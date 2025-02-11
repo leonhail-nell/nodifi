@@ -11,7 +11,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('terms', function (Blueprint $table) {
-            $table->string('slug')->unique()->change();
+            $table->string('slug')->nullable()->default(null)->unique()->change();
         });
     }
 };

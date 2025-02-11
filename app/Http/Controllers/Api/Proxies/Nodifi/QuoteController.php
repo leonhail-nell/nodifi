@@ -160,7 +160,7 @@ class QuoteController extends NodifiApiController
             abort(500, $exception->getMessage());
         }
 
-        //* Check if Settings is in the request
+        // * Check if Settings is in the request
         $this->lendersSelected = $meta['lenders'];
 
         $results = $this->handleSettings($application);
@@ -190,7 +190,7 @@ class QuoteController extends NodifiApiController
                     ? Date::parse($data)->format('Y-m-d')
                     : null,
                 'term_current_residential' => filled($data)
-                    ? Date::parse($data)->diffInMonths(Date::now())
+                    ? (int) Date::parse($data)->diffInMonths(Date::now(), absolute: true)
                     : '0',
                 'term_current_employment' => filled($data)
                     ? Date::parse($data)->diffInDays(Date::now()) * (1 / 30)

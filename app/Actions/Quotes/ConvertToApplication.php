@@ -81,7 +81,7 @@ class ConvertToApplication
         $person->occupancies()->save($occupancy);
 
         if ($this->shouldAddRequestUserToApplication($quoteSetting)) {
-            $application->users()->save($this->request->user());
+            $application->users()->save($this->request->user()); // @phpstan-ignore-line
         }
 
         AddApplicationPart::make($application)

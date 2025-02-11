@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts\Services;
+declare(strict_types=1);
 
 use App\Mail\SendMail;
 use App\User;
@@ -9,35 +9,30 @@ use Illuminate\Support\Facades\Mail;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class EmailServiceTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Services');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Mail::fake();
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Mail::fake();
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('can email a user', function () {
+    /** @var \App\User */
+    $user = User::factory()->create();
 
-    /** @test */
-    public function it_can_email_a_user(): void
-    {
-        /** @var \App\User */
-        $user = User::factory()->create();
+    $this
+        ->withResourceType('users')
+        ->doUpdate([
+            'type' => 'users',
+            'id' => (string) $user->getKey(),
+        ], [
+            'run-email' => ['template' => 'welcome'],
+        ])
+        ->assertOk()
+        ->assertJsonSchema('schemas/services/email.json');
 
-        $this
-            ->withResourceType('users')
-            ->doUpdate([
-                'type' => 'users',
-                'id' => (string) $user->getKey(),
-            ], [
-                'run-email' => ['template' => 'welcome'],
-            ])
-            ->assertOk()
-            ->assertJsonSchema('schemas/services/email.json');
-
-        Mail::assertSent(SendMail::class);
-    }
-}
+    Mail::assertSent(SendMail::class);
+});

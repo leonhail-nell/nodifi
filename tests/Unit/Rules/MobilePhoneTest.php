@@ -4,6 +4,8 @@ namespace Tests\Unit\Rules;
 
 use App\Rules\MobilePhone;
 use Illuminate\Support\Facades\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase as TestsTestCase;
 
 class MobilePhoneTest extends TestsTestCase
@@ -69,11 +71,8 @@ class MobilePhoneTest extends TestsTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider mobilePhoneProvider
-     */
+    #[DataProvider('mobilePhoneProvider')]
+    #[Test]
     public function it_requires_a_valid_mobile_phone(?string $mobile, bool $passes, ?callable $failure = null): void
     {
         $rule = Validator::make(['mobile-phone' => $mobile], ['mobile-phone' => new MobilePhone()]);

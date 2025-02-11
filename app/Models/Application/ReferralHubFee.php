@@ -25,6 +25,9 @@ class ReferralHubFee extends Model
 
     protected $guarded = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'referral_hub_id' => 'string',

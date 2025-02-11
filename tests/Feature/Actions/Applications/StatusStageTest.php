@@ -1,7 +1,5 @@
 <?php
 
-namespace Tests\Feature\Actions\Applications;
-
 use App\Actions\Applications\StatusStage;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -9,47 +7,41 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class StatusStageTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_updates_a_status_and_stage()
-    {
-        $application = Application::factory()->consumerIndividual()->create();
+uses(TenantedTestCase::class)
+    ->group('Applications');
 
-        StatusStage::make()->__invoke($application, ApplicationStatus::closedWon(), ApplicationStage::closedWon());
+it('updates a status and stage', function () {
+    $application = Application::factory()->consumerIndividual()->create();
 
-        $application->refresh();
+    StatusStage::make()->__invoke($application, ApplicationStatus::closedWon(), ApplicationStage::closedWon());
 
-        $this->assertEquals(ApplicationStatus::closedWon(), $application->status);
-        $this->assertEquals(ApplicationStage::closedWon(), $application->stage);
-    }
+    $application->refresh();
 
-    /** @test */
-    public function it_updates_a_status_and_stage_controller()
-    {
-        Passport::actingAs($this->resolveActor('admin'));
+    expect($application->status)->toEqual(ApplicationStatus::closedWon());
+    expect($application->stage)->toEqual(ApplicationStage::closedWon());
+});
 
-        $application = Application::factory()->consumerIndividual()->create();
+it('updates a status and stage controller', function () {
+    Passport::actingAs($this->resolveActor('admin'));
 
-        $this->post(route('inertia.applications.statusstage', $application), [
-            'status' => ApplicationStatus::closedWon(),
-            'stage' => ApplicationStage::closedWon(),
-        ])->assertRedirect();
+    $application = Application::factory()->consumerIndividual()->create();
 
-        $application->refresh();
+    $this->post(route('inertia.applications.statusstage', $application), [
+        'status' => ApplicationStatus::closedWon(),
+        'stage' => ApplicationStage::closedWon(),
+    ])->assertRedirect();
 
-        $this->assertEquals(ApplicationStatus::closedWon(), $application->status);
-        $this->assertEquals(ApplicationStage::closedWon(), $application->stage);
-    }
+    $application->refresh();
 
-    /** @test */
-    public function it_fails_validation_if_status_or_stage_not_present()
-    {
-        Passport::actingAs($this->resolveActor('admin'));
+    expect($application->status)->toEqual(ApplicationStatus::closedWon());
+    expect($application->stage)->toEqual(ApplicationStage::closedWon());
+});
 
-        $application = Application::factory()->consumerIndividual()->create();
+it('fails validation if status or stage not present', function () {
+    Passport::actingAs($this->resolveActor('admin'));
 
-        $this->post(route('inertia.applications.statusstage', $application), [
-        ])->assertSessionHasErrors(['status', 'stage']);
-    }
-}
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $this->post(route('inertia.applications.statusstage', $application), [
+    ])->assertSessionHasErrors(['status', 'stage']);
+});

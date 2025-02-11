@@ -23,6 +23,9 @@ class KycLookup extends Model
 
     protected $guarded = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'user_id' => 'string',

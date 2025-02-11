@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App;
 
 use App\Enums\Platform;
@@ -86,7 +88,7 @@ class User extends Authenticatable implements LodataReadonly
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $fillable = [
         'active',
@@ -106,7 +108,7 @@ class User extends Authenticatable implements LodataReadonly
     /**
      * The attributes that should be hidden for arrays.
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $hidden = [
         'password',
@@ -116,10 +118,13 @@ class User extends Authenticatable implements LodataReadonly
         'default_group_id',
     ];
 
+    // laravel model hooks https://laravel.com/docs/6.x/eloquent#events
+    protected $dispatchesEvents = [
+        'saved' => Saved::class,
+    ];
+
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -139,11 +144,6 @@ class User extends Authenticatable implements LodataReadonly
         'is_invited_applicant' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-    ];
-
-    //laravel model hooks https://laravel.com/docs/6.x/eloquent#events
-    protected $dispatchesEvents = [
-        'saved' => Saved::class,
     ];
 
     public static function foreignKeyName()

@@ -4,6 +4,8 @@ namespace Tests\Unit\Values;
 
 use App\Values\Acn;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class AcnTest extends TestCase
@@ -29,12 +31,9 @@ class AcnTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider validAcnProvider
-     */
-    public function it_handles_valid_abn(string $value)
+    #[DataProvider('validAcnProvider')]
+    #[Test]
+    public function it_handles_valid_abn(string $value): void
     {
         $acn = Acn::make($value);
 
@@ -46,12 +45,9 @@ class AcnTest extends TestCase
         $this->assertSame('619419028', $acn->__toString());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidAcnProvider
-     */
-    public function it_handles_invalid_abn(?string $value)
+    #[DataProvider('invalidAcnProvider')]
+    #[Test]
+    public function it_handles_invalid_abn(?string $value): void
     {
         $this->expectException(InvalidArgumentException::class);
 

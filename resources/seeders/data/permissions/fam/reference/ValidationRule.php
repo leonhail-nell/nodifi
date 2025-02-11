@@ -3,7 +3,6 @@
 $resource = 'validation-rules';
 
 return [
-
     'resource' => $resource,
 
     [

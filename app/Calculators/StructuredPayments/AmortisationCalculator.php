@@ -11,6 +11,7 @@ use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
+use Brick\Money\Money as BrickMoney;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use MathPHP\Finance;
@@ -115,7 +116,7 @@ class AmortisationCalculator
                 period: $period,
                 date: $payments->first()->date,
                 amount: $payments->reduce(
-                    fn (Money $carry, AdditionalPayment $payment) => $carry->plus($payment->amount), Money::make(0)
+                    fn (BrickMoney|Money $carry, AdditionalPayment $payment, int $key) => $carry->plus($payment->amount), Money::make(0)
                 ),
                 plusRegularPayment: $payments->filter->plusRegularPayment->isNotEmpty(),
             ))

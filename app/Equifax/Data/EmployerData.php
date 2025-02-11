@@ -19,7 +19,7 @@ class EmployerData extends Data
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
-        $properties['name'] = trim($properties['employerName'] ?? '') ?: null;
+        $properties['name'] = trim($properties->get('employerName') ?? '') ?: null;
         $properties['type'] = EmploymentType::Current;
 
         return $properties;

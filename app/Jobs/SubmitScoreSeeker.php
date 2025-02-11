@@ -26,7 +26,7 @@ class SubmitScoreSeeker implements ShouldQueue
         public ScoreSeekerData $data,
     ) {}
 
-    public function handle()
+    public function handle(): void
     {
         $request = new ScoreSeekerRequest($this->data, $this->report->user->isInternal());
 
@@ -45,10 +45,13 @@ class SubmitScoreSeeker implements ShouldQueue
                 'response' => $response->body(),
             ]);
         } catch (RequestException $e) {
+            /** @var \App\Equifax\Responses\EquifaxResponse */
+            $response = $e->getResponse();
+
             $this->report->fill([
-                'equifax_id' => $e->getResponse()->equifaxId(),
+                'equifax_id' => $response->equifaxId(),
                 'status' => Status::Failed,
-                'response' => $e->getResponse()->body(),
+                'response' => $response->body(),
             ]);
         } catch (EquifaxClientException $e) {
             $this->report->fill([

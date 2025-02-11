@@ -8,6 +8,7 @@ use App\Models\Application\Loan;
 use Database\Seeders\ConnectorTypesSeeder;
 use Database\Seeders\Lenders\LenderSeeder;
 use Database\Seeders\Tenant\SeedActualLenderField;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class SetsLoanActualLenderTest extends TenantedTestCase
@@ -17,8 +18,8 @@ class SetsLoanActualLenderTest extends TenantedTestCase
         LenderSeeder::class,
     ];
 
-    /** @test */
-    public function it_correctly_maps_an_assister_application()
+    #[Test]
+    public function it_correctly_maps_an_assister_application(): void
     {
         $loan = Loan::factory()
             ->for(Application::factory()->targetAssister())
@@ -33,8 +34,8 @@ class SetsLoanActualLenderTest extends TenantedTestCase
         );
     }
 
-    /** @test */
-    public function it_correctly_maps_a_lender_application()
+    #[Test]
+    public function it_correctly_maps_a_lender_application(): void
     {
         $loan = Loan::factory()
             ->for(Application::factory()->targetLender())
@@ -49,8 +50,8 @@ class SetsLoanActualLenderTest extends TenantedTestCase
         );
     }
 
-    /** @test */
-    public function it_ignores_application_with_no_target()
+    #[Test]
+    public function it_ignores_application_with_no_target(): void
     {
         $loan = Loan::factory()
             ->for(Application::factory()->targetNone())
@@ -66,8 +67,8 @@ class SetsLoanActualLenderTest extends TenantedTestCase
         $this->assertNull($loan->fresh()->actual_lender_id);
     }
 
-    /** @test */
-    public function it_handles_missing_actual_lender_quote_algorithm_slug()
+    #[Test]
+    public function it_handles_missing_actual_lender_quote_algorithm_slug(): void
     {
         $loan = Loan::factory()
             ->for(Application::factory()->targetAssister())
@@ -80,8 +81,8 @@ class SetsLoanActualLenderTest extends TenantedTestCase
         $this->assertNull($loan->fresh()->actual_lender_id);
     }
 
-    /** @test */
-    public function it_handles_missing_selected_lender_quote_algorithm_slug()
+    #[Test]
+    public function it_handles_missing_selected_lender_quote_algorithm_slug(): void
     {
         $loan = Loan::factory()
             ->for(Application::factory()->targetLender())

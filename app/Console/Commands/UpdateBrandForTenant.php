@@ -24,7 +24,7 @@ class UpdateBrandForTenant extends Command
 
     protected Tenant $tenant;
 
-    public function handle(UpdateBrandConfig $updateBrandConfig)
+    public function handle(UpdateBrandConfig $updateBrandConfig): int
     {
         $this->tenant = $this->askForTenant('For which tenant do you need to update the brand?');
 

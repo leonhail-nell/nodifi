@@ -22,7 +22,9 @@ class Organisation extends Model
         'slug',
     ];
 
-    // The 'data' field is json data.
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'name' => 'string',

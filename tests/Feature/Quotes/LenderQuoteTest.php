@@ -10,6 +10,9 @@ use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksGuzzle;
@@ -23,9 +26,8 @@ use Tests\TenantedTestCase;
  * @link https://uat-partner-api.societyone.com.au/api-docs/index.html#/Broker/getRateEstimate Society One docs - getRateEstimate
  * @link https://documenter.getpostman.com/view/13117721/Tz5iB21u#73d24239-e973-4fea-bcaf-f7f6284c5999 Now Finance docs - getCustomerRate
  * @link https://api.ratesetter.com.au/integrationguide/personalLoan#/paths/~1FinanceQuote~1application~1quote/post Plent docs - FinanceQuote/application/quote
- *
- * @group Lenders
  */
+#[Group('Lenders')]
 class LenderQuoteTest extends TenantedTestCase
 {
     use MocksGuzzle;
@@ -88,11 +90,8 @@ class LenderQuoteTest extends TenantedTestCase
         ]];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderProvider
-     */
+    #[DataProvider('lenderProvider')]
+    #[Test]
     public function it_runs_a_quote(string $lender, string $response, array $assertions): void
     {
         Storage::fake();
@@ -188,9 +187,7 @@ class LenderQuoteTest extends TenantedTestCase
         $this->assertSame($value, data_get($lenders, "{$lender}.actual-payment.{$key}"));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_returns_complete_quotable_results(): void
     {
         Saloon::fake([
@@ -252,7 +249,7 @@ class LenderQuoteTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
+    #[Test]
     public function its_not_quotable_when_the_result_is_no_offer_for_money_place(): void
     {
         Saloon::fake([
@@ -328,11 +325,8 @@ class LenderQuoteTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider incomeProvider
-     */
+    #[DataProvider('incomeProvider')]
+    #[Test]
     public function its_not_quotable_when_applicant_is_unemployed_for_money_place(callable $kind): void
     {
         Saloon::fake([

@@ -16,7 +16,7 @@ return new class() extends Migration
         });
 
         Schema::table('quotes', function (Blueprint $table) {
-            $table->longText('results')->change();
+            $table->longText('results')->nullable()->default(null)->change();
         });
     }
 

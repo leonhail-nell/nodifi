@@ -8,14 +8,14 @@ use App\Data\Applications\AddressData;
 use App\Data\LenderData;
 use App\Models\Application\Address;
 use App\Models\Application\Lender;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group Data
- */
+#[Group('Data')]
 class LenderDataTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_creates_the_data_object(): void
     {
         $this->assertInstanceOf(
@@ -26,7 +26,7 @@ class LenderDataTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_lender_with_address(): void
     {
         $lender = Lender::factory()->create();
@@ -40,7 +40,7 @@ class LenderDataTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_lender_without_address(): void
     {
         $this->assertNull(LenderData::from(Lender::first())->address);

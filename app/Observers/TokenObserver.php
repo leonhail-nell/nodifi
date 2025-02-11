@@ -27,7 +27,7 @@ class TokenObserver
         private ConfirmTwoFactor $confirmTwoFactor,
     ) {}
 
-    public function created(Token $token)
+    public function created(Token $token): void
     {
         throw_if(
             $this->requiresPlatformCheck($token) && $this->shouldLogInWithAfx($token->user) && $this->usesNodifiCloudClient($token),

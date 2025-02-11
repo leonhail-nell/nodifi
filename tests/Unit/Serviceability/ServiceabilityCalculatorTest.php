@@ -24,15 +24,16 @@ use App\Nodifi\Serviceability\Calculator\Wisr;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
 use App\Nodifi\Serviceability\Enum\ApplicableCalculation;
 use Illuminate\Support\Facades\App;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\AssertsMoney;
 use Tests\Feature\Services\ServiceabilityCalculator\Concerns\HasServiceabilityInput;
 use Tests\TestCase;
 
-/**
- * @group Serviceability
- * @group ServiceabilityCalculator
- */
+#[Group('Serviceability')]
+#[Group('ServiceabilityCalculator')]
 class ServiceabilityCalculatorTest extends TestCase
 {
     use AssertsMoney;
@@ -194,11 +195,8 @@ class ServiceabilityCalculatorTest extends TestCase
         yield 'With round off' => [400000, 2416.66];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicableHemsProvider
-     */
+    #[DataProvider('applicableHemsProvider')]
+    #[Test]
     public function it_correctly_identifies_the_applicable_hems(
         int $applicants,
         int $dependants,
@@ -214,11 +212,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSameAmount($hems, $calculator->applicableHems());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicableNbsHemsProvider
-     */
+    #[DataProvider('applicableNbsHemsProvider')]
+    #[Test]
     public function it_correctly_identifies_the_applicable_nbs_split(
         int $dependants,
         int $nbsIncome,
@@ -235,11 +230,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSameAmount($nbsHems, $calculator->applicableNbsHems());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicableCalculationProvider
-     */
+    #[DataProvider('applicableCalculationProvider')]
+    #[Test]
     public function it_correctly_identifies_the_applicable_calculation(
         int $applicants,
         string $relationshipStatus,
@@ -257,7 +249,7 @@ class ServiceabilityCalculatorTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_correctly_identifies_applicable_calculation_when_servicing_on_primary_alone(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput([
@@ -272,7 +264,7 @@ class ServiceabilityCalculatorTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_correctly_identifies_applicable_calculation_when_not_servicing_on_primary_alone(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput([
@@ -287,11 +279,8 @@ class ServiceabilityCalculatorTest extends TestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider surplusProvider
-     */
+    #[DataProvider('surplusProvider')]
+    #[Test]
     public function it_correctly_identifies_the_surplus_amount(
         float $newCommitment,
         int $applicants,
@@ -307,11 +296,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSameAmount($surplus, $calculator->surplus());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicableAccommodationProvider
-     */
+    #[DataProvider('applicableAccommodationProvider')]
+    #[Test]
     public function it_correctly_identifies_the_applicable_accommodation_expense(
         int $applicants,
         string $relationshipStatus,
@@ -327,11 +313,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSameAmount($applicableAccommodationExpense, $calculator->applicableAccommodationExpense());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider mortgageBalanceProvider
-     */
+    #[DataProvider('mortgageBalanceProvider')]
+    #[Test]
     public function it_correctly_identifies_mortgage_percentage_as_accommodation_expense(
         float $mortgageBalance,
         float $expectedAmount,
@@ -348,11 +331,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSameAmount($expectedAmount, $calculator->applicableAccommodationExpense());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider dependantAdditionProvider
-     */
+    #[DataProvider('dependantAdditionProvider')]
+    #[Test]
     public function it_correctly_identifies_applicable_dependant_addition(int $dependants, float $dependantAddition): void
     {
         $calculator = new class($this->serviceabilityInput(['dependant_count' => $dependants])) extends Calculator
@@ -366,11 +346,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSameAmount($dependantAddition, $calculator->applicableDependantAddition());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider nonBorrowingSpouseWarningProvider
-     */
+    #[DataProvider('nonBorrowingSpouseWarningProvider')]
+    #[Test]
     public function it_determines_non_borrowing_spouse_warning(
         float $newCommitmentMonthlyPayment,
         bool $nonBorrowingSpouseWarning,
@@ -384,11 +361,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSame($nonBorrowingSpouseWarning, $calculator->nonBorrowingSpouseWarning());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider primaryServiceabilityProvider
-     */
+    #[DataProvider('primaryServiceabilityProvider')]
+    #[Test]
     public function it_determines_primary_income_serviceability(
         float $newCommitmentMonthlyPayment,
         bool $serviceability,
@@ -401,11 +375,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSame($serviceability, $calculator->servicesOnPrimaryAlone());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider jointServiceabilityProvider
-     */
+    #[DataProvider('jointServiceabilityProvider')]
+    #[Test]
     public function it_determines_joint_income_serviceability(
         float $newCommitmentMonthlyPayment,
         bool $serviceability,
@@ -421,11 +392,8 @@ class ServiceabilityCalculatorTest extends TestCase
         $this->assertSame($serviceability, $calculator->servicesWithJoint());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider nbsServiceabilityProvider
-     */
+    #[DataProvider('nbsServiceabilityProvider')]
+    #[Test]
     public function it_determines_nbs_income_serviceability(
         float $newCommitmentMonthlyPayment,
         bool $serviceability,
@@ -442,12 +410,10 @@ class ServiceabilityCalculatorTest extends TestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider lenderIdentifierProvider
-     *
      * @param  class-string<\App\Nodifi\Enum\Serviceability\Calculator\Calculator>  $calculator
      */
+    #[DataProvider('lenderIdentifierProvider')]
+    #[Test]
     public function it_correctly_identifies_the_lender_from_the_calculator(string $calculator, LenderIdentifier $lender): void
     {
         $calculator = App::make($calculator, [

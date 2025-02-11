@@ -62,7 +62,7 @@ it('builds request from application with self employed without payg', function (
         ])
     )->application()->associate($application)->save();
 
-    //Reference
+    // Reference
     $application->references()->save(
         Reference::factory()->accountant()->create()
     );

@@ -30,37 +30,37 @@ class EquifaxReportPolicy
         return null;
     }
 
-    public function viewAny(User $user)
+    public function viewAny(User $user): bool
     {
         return false;
     }
 
-    public function view(User $user, EquifaxReport $equifaxReport)
+    public function view(User $user, EquifaxReport $equifaxReport): bool
     {
         return $equifaxReport->group_id === $user->default_group_id;
     }
 
-    public function create(User $user)
+    public function create(User $user): bool
     {
         return $user->defaultGroup?->isEquifaxEnabled() === true;
     }
 
-    public function update(User $user, EquifaxReport $equifaxReport)
+    public function update(User $user, EquifaxReport $equifaxReport): bool
     {
         return $equifaxReport->group_id === $user->default_group_id;
     }
 
-    public function delete(User $user)
+    public function delete(User $user): bool
     {
         return false;
     }
 
-    public function restore(User $user)
+    public function restore(User $user): bool
     {
         return false;
     }
 
-    public function forceDelete(User $user)
+    public function forceDelete(User $user): bool
     {
         return false;
     }

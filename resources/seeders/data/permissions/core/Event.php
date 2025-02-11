@@ -3,7 +3,6 @@
 $resource = 'events';
 
 return [
-
     'resource' => $resource,
 
     [

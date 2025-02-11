@@ -17,7 +17,9 @@ class Theme extends Model
     // No mass assignment.
     protected $fillable = [];
 
-    // The 'data' field is json data.
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'organisation_id' => 'string',

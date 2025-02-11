@@ -4,12 +4,13 @@ namespace Tests\Unit\DataTransferObjects;
 
 use App\DataTransferObjects\Dashboard\Metric;
 use App\DataTransferObjects\Dashboard\Metrics\Interval;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * @group Dashboard
- * @group Dashboard-Metrics
- */
+#[Group('Dashboard')]
+#[Group('Dashboard-Metrics')]
 class DashboardTest extends TestCase
 {
     public static function intervalFormatProvider(): array
@@ -33,11 +34,8 @@ class DashboardTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider intervalFormatProvider
-     */
+    #[DataProvider('intervalFormatProvider')]
+    #[Test]
     public function it_correctly_formats_a_metric_interval(
         int $interval,
         string $unit,
@@ -55,11 +53,8 @@ class DashboardTest extends TestCase
         });
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider metricFormatProvider
-     */
+    #[DataProvider('metricFormatProvider')]
+    #[Test]
     public function it_correctly_formats_metric_labels(
         mixed $label,
         string $serialised,

@@ -9,18 +9,18 @@ use App\Lenders\Integrations\Pepper\Enum\Owner;
 use App\Models\Application\Application;
 use App\Models\Application\Asset as NodifiAsset;
 use App\Models\Application\Loan;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Pepper
- * @group Lenders-Pepper-Mapping
- */
+#[Group('Lenders')]
+#[Group('Lenders-Mapping')]
+#[Group('Lenders-Submission')]
+#[Group('Lenders-Pepper')]
+#[Group('Lenders-Pepper-Mapping')]
 final class ApplicantAssetTest extends ApplicationSubmission
 {
-    /** @test */
+    #[Test]
     public function it_returns_asset_owner_if_primary_applicant(): void
     {
         $this->application->primaryApplicant()->assets()->delete();
@@ -38,7 +38,7 @@ final class ApplicantAssetTest extends ApplicationSubmission
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_asset_owner_if_spouse_applicant(): void
     {
         $secondaryPerson = $this->application->people->filter->isSpouse()->first();
@@ -57,7 +57,7 @@ final class ApplicantAssetTest extends ApplicationSubmission
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_asset_owner_as_joint(): void
     {
         $secondaryPerson = $this->application->people->filter->isSpouse()->first();

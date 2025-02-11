@@ -7,17 +7,17 @@ namespace Tests\Feature\Controllers\Api\Document\BrokerageAndOriginationInvoice;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AssertsApiEndpoints;
 use Tests\TenantedTestCase;
 
-/**
- * @group Documents
- */
+#[Group('Documents')]
 class SuggestedTargetControllerTest extends TenantedTestCase
 {
     use AssertsApiEndpoints;
 
-    /** @test */
+    #[Test]
     public function it_returns_suggested_target(): void
     {
         $application = Application::factory()->create();
@@ -37,7 +37,7 @@ class SuggestedTargetControllerTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_the_suggested_target_request(): void
     {
         $this->assertValidation(
@@ -53,13 +53,13 @@ class SuggestedTargetControllerTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_authenticates_the_suggested_target_endpoint(): void
     {
         $this->assertAuthentication('get', route('api.v2.documents.brokerage-and-origination-invoice.suggested-target'));
     }
 
-    /** @test */
+    #[Test]
     public function it_authorises_the_suggested_target_endpoint(): void
     {
         $application = Application::factory()->create();

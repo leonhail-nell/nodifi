@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Bus;
 use Laravel\Passport\Passport;
 use Laravel\Passport\RefreshToken;
 use Laravel\Passport\Token;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -15,8 +16,8 @@ class TokenRevocationTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
 
-    /** @test */
-    public function it_revokes_tokens_for_a_user()
+    #[Test]
+    public function it_revokes_tokens_for_a_user(): void
     {
         Passport::actingAs($user = User::factory()->active()->create([
             'username' => 'testing.jonny.revoker',
@@ -32,8 +33,8 @@ class TokenRevocationTest extends TenantedTestCase
         $this->assertTrue(RefreshToken::firstWhere('access_token_id', $token->id)->revoked);
     }
 
-    /** @test */
-    public function it_dispatches_a_job_if_user_is_deactivated()
+    #[Test]
+    public function it_dispatches_a_job_if_user_is_deactivated(): void
     {
         Bus::fake();
 
@@ -46,8 +47,8 @@ class TokenRevocationTest extends TenantedTestCase
         Bus::assertDispatched(RevokePassportTokens::class);
     }
 
-    /** @test */
-    public function it_handles_active_set_as_boolean()
+    #[Test]
+    public function it_handles_active_set_as_boolean(): void
     {
         Bus::fake();
 
@@ -60,8 +61,8 @@ class TokenRevocationTest extends TenantedTestCase
         Bus::assertDispatched(RevokePassportTokens::class);
     }
 
-    /** @test */
-    public function it_does_not_dispatch_for_other_active_values()
+    #[Test]
+    public function it_does_not_dispatch_for_other_active_values(): void
     {
         Bus::fake();
 

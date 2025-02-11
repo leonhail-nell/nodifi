@@ -10,12 +10,12 @@ use Illuminate\Validation\Rules\Enum;
 
 class UpdateGroupWidgetRequest extends FormRequest
 {
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'origination_fee' => [

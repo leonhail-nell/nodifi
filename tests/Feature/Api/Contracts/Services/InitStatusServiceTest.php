@@ -9,6 +9,7 @@ use Database\Seeders\Flex\V1\Flows\FlowSeeder;
 use Database\Seeders\Flex\V1\Local\FlowStepStatusSeeder;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class InitStatusServiceTest extends TenantedTestCase
@@ -27,7 +28,7 @@ class InitStatusServiceTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
-    /** @test */
+    #[Test]
     public function it_can_run_init_status_service_with_schema_assertion(): void
     {
         $application = Application::latest()->first();

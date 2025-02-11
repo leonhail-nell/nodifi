@@ -8,9 +8,9 @@ use App\Box\Connector\BoxUploadConnector;
 use App\Box\DataTransferObjects\File;
 use Illuminate\Support\Arr;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Data\MultipartValue;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasMultipartBody;
 
 class UploadFile extends BoxRequest implements HasBody

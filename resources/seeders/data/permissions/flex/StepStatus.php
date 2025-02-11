@@ -3,7 +3,6 @@
 $resource = 'step-statuses';
 
 return [
-
     'resource' => $resource,
 
     [

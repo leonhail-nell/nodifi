@@ -4,6 +4,8 @@ namespace Tests\Unit;
 
 use Illuminate\Support\Str;
 use League\ISO3166\ISO3166;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class StringableTest extends TestCase
@@ -38,24 +40,21 @@ class StringableTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider phoneNumberProvider
-     */
+    #[DataProvider('phoneNumberProvider')]
+    #[Test]
     public function it_handles_phone_numbers(?string $number, string $expected): void
     {
         $this->assertSame($expected, Str::of($number)->toPhoneNumber()->__toString());
     }
 
-    /** @test */
+    #[Test]
     public function it_optionally_handles_australian_mobile_numbers(): void
     {
         $this->assertSame('', Str::of('0498 765 432')->toAustralianPhoneNumber()->__toString());
         $this->assertSame('0498765432', Str::of('0498 765 432')->toAustralianPhoneNumber(disallowMobile: false)->__toString());
     }
 
-    /** @test */
+    #[Test]
     public function it_truncates_australian_phone_numbers(): void
     {
         $this->assertSame('132233', Str::of('1322332223333')->toAustralianPhoneNumber()->__toString());
@@ -75,7 +74,7 @@ class StringableTest extends TestCase
         $this->assertSame('', Str::of('0498 765 43')->toAustralianPhoneNumber()->__toString());
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_mobile_numbers(): void
     {
         $this->assertSame('0498765432', Str::of('0498 765 432')->toMobileNumber()->__toString());
@@ -91,7 +90,7 @@ class StringableTest extends TestCase
         $this->assertSame('', Str::of('08 9876 5432')->toMobileNumber()->__toString());
     }
 
-    /** @test */
+    #[Test]
     public function it_converts_country_name_to_iso_alpha3(): void
     {
         $this->assertSame('AUS', Str::of('Australia')->toISO3166()->__toString());
@@ -108,7 +107,7 @@ class StringableTest extends TestCase
         $this->assertSame('', Str::of(null)->toCountryCode()->__toString());
     }
 
-    /** @test */
+    #[Test]
     public function it_supports_different_key_names(): void
     {
         $string = Str::of('Australia');
@@ -130,8 +129,8 @@ class StringableTest extends TestCase
         $this->assertSame('AUS', $string->toCountryCode()->__toString());
     }
 
-    /** @test */
-    public function it_handles_abn_conversion()
+    #[Test]
+    public function it_handles_abn_conversion(): void
     {
         $this->assertSame('89105230019', Str::of('89 105 230 019')->toAbn()->toString());
         $this->assertSame('89105230019', Str::of('89105230019')->toAbn()->toString());
@@ -146,8 +145,8 @@ class StringableTest extends TestCase
         $this->assertSame('', Str::of('ab 90 cd105 ef 230 19g hi')->toAbn()->toString());
     }
 
-    /** @test */
-    public function it_handles_acn_conversion()
+    #[Test]
+    public function it_handles_acn_conversion(): void
     {
         $this->assertSame('105230019', Str::of('105 230 019')->toAcn()->toString());
         $this->assertSame('105230019', Str::of('105230019')->toAcn()->toString());

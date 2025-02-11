@@ -5,14 +5,14 @@ namespace Tests\Unit\Flex;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Nodifi\StateMethods\StateMethod;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group Flex
- */
+#[Group('Flex')]
 class StateMethodTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_correctly_check_if_application_has_accountant_reference_and_self_employed(): void
     {
         $application = Application::factory()
@@ -28,7 +28,7 @@ class StateMethodTest extends TenantedTestCase
         $this->stateMethodRequest($application, 'doesApplicantHaveAccountantReference', true);
     }
 
-    /** @test */
+    #[Test]
     public function it_correctly_check_if_application_has_no_accountant_reference_and_not_self_employed(): void
     {
         $application = Application::factory()

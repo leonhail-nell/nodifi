@@ -7,12 +7,13 @@ namespace Tests\Unit\Enum;
 use App\Enums\LenderSlug;
 use App\Models\Application\Lender;
 use Illuminate\Support\Facades\Schema;
+use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TenantedTestCase;
 
 class LenderSlugTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_returns_a_lender(): void
     {
         $this->assertInstanceOf(
@@ -21,7 +22,7 @@ class LenderSlugTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_explodes_when_lenders_mismatch(): void
     {
         Schema::disableForeignKeyConstraints();

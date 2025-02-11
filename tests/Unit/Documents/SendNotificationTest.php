@@ -9,20 +9,20 @@ use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\SMS\SMS;
 use Illuminate\Foundation\Testing\WithFaker;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 use Vinkla\Hashids\Facades\Hashids;
 
-/**
- * @group DocumentGeneration
- * @group DocumentGeneration-PrivacyDisclosure
- * @group DocumentGeneration-CreditGuide
- */
+#[Group('DocumentGeneration')]
+#[Group('DocumentGeneration-PrivacyDisclosure')]
+#[Group('DocumentGeneration-CreditGuide')]
 class SendNotificationTest extends TenantedTestCase
 {
     use WithFaker;
 
-    /** @test */
-    public function it_sends_a_notification_for_a_pccg()
+    #[Test]
+    public function it_sends_a_notification_for_a_pccg(): void
     {
         $person = Person::factory()
             ->has(PrivacyDisclosure::factory([
@@ -47,8 +47,8 @@ class SendNotificationTest extends TenantedTestCase
         expect($person->privacyDisclosure->refresh()->sent_at)->not->toBeNull();
     }
 
-    /** @test */
-    public function it_doesnt_send_if_no_pccg_generated()
+    #[Test]
+    public function it_doesnt_send_if_no_pccg_generated(): void
     {
         $person = Person::factory()
             ->has(PrivacyDisclosure::factory())
@@ -59,8 +59,8 @@ class SendNotificationTest extends TenantedTestCase
         SendPrivacyAndCreditGuideNotification::dispatch($person->privacyDisclosure);
     }
 
-    /** @test */
-    public function it_doesnt_send_if_no_mobile_number()
+    #[Test]
+    public function it_doesnt_send_if_no_mobile_number(): void
     {
         $person = Person::factory()
             ->has(PrivacyDisclosure::factory([

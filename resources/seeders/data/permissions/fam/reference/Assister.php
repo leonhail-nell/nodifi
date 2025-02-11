@@ -3,7 +3,6 @@
 $resource = 'assisters';
 
 return [
-
     'resource' => $resource,
 
     [

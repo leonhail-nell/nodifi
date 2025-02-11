@@ -7,9 +7,9 @@ namespace App\Lenders\Requests;
 use App\Lenders\Credentials\Credentials;
 use Illuminate\Log\Logger;
 use Illuminate\Support\Facades\Log;
-use Saloon\Contracts\PendingRequest;
-use Saloon\Contracts\Response;
+use Saloon\Http\PendingRequest;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Saloon\Traits\Request\HasConnector;
 
 abstract class TestCredentialsRequest extends Request

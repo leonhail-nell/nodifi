@@ -10,13 +10,12 @@ use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Kyc\LookupStatus;
 use App\Nodifi\Enum\Kyc\Source;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes;
 use Saloon;
 use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
-/**
- * @group SimpleKyc
- */
+#[Attributes\Group('SimpleKyc')]
 class KycApplicationControllerTest extends TenantedTestCase
 {
     public static function invalidCreateStatusProvider(): array
@@ -38,8 +37,8 @@ class KycApplicationControllerTest extends TenantedTestCase
         ];
     }
 
-    /** @test */
-    public function it_allows_a_user_to_create_an_application_for_a_lookup_they_own()
+    #[Attributes\Test]
+    public function it_allows_a_user_to_create_an_application_for_a_lookup_they_own(): void
     {
         Saloon::fake([
             MockResponse::make($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -77,8 +76,8 @@ class KycApplicationControllerTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
-    public function it_allows_an_admin_to_create_an_application_for_another_users_lookup()
+    #[Attributes\Test]
+    public function it_allows_an_admin_to_create_an_application_for_another_users_lookup(): void
     {
         Saloon::fake([
             MockResponse::make($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -115,8 +114,8 @@ class KycApplicationControllerTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
-    public function it_allows_specifying_a_group_for_the_application()
+    #[Attributes\Test]
+    public function it_allows_specifying_a_group_for_the_application(): void
     {
         Saloon::fake([
             MockResponse::make($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -160,12 +159,9 @@ class KycApplicationControllerTest extends TenantedTestCase
         ]);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider groupAssignmentProvider
-     */
-    public function it_allows_specifying_any_group_for_the_application_for_a_tenant_app_manager(string $username)
+    #[Attributes\DataProvider('groupAssignmentProvider')]
+    #[Attributes\Test]
+    public function it_allows_specifying_any_group_for_the_application_for_a_tenant_app_manager(string $username): void
     {
         Saloon::fake([
             MockResponse::make($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -207,8 +203,8 @@ class KycApplicationControllerTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
-    public function it_disallows_specifying_a_group_the_user_cannot_access()
+    #[Attributes\Test]
+    public function it_disallows_specifying_a_group_the_user_cannot_access(): void
     {
         Saloon::fake([
             MockResponse::make($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -237,8 +233,8 @@ class KycApplicationControllerTest extends TenantedTestCase
         $this->assertDatabaseCount(Loan::class, 0);
     }
 
-    /** @test */
-    public function it_cannot_create_an_application_from_another_users_app()
+    #[Attributes\Test]
+    public function it_cannot_create_an_application_from_another_users_app(): void
     {
         Passport::actingAs($this->resolveActor('user'));
 
@@ -255,14 +251,11 @@ class KycApplicationControllerTest extends TenantedTestCase
         $this->assertDatabaseEmpty(Application::class);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidCreateStatusProvider
-     */
+    #[Attributes\DataProvider('invalidCreateStatusProvider')]
+    #[Attributes\Test]
     public function it_cannot_create_an_application_for_an_incomplete_app(
         LookupStatus $status,
-    ) {
+    ): void {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
         $kycLookup = $actor->kycLookups()->save(

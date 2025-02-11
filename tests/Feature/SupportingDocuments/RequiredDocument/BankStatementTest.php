@@ -6,10 +6,9 @@ use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\SupportingDocuments\RequiredDocument\BankStatement\BankStatement;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group SupportingDocuments
- */
+#[Group('SupportingDocuments')]
 class BankStatementTest extends IndividualDocumentTest
 {
     protected static string $document = BankStatement::class;

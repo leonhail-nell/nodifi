@@ -6,9 +6,9 @@ namespace App\Lenders\Integrations\Wisr\Requests;
 
 use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Partner;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Saloon\Traits\Request\HasConnector;
 
 final class GetPartners extends Request

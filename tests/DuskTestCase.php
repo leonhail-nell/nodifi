@@ -9,15 +9,14 @@ use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Support\Collection;
 use Laravel\Dusk\TestCase as BaseTestCase;
+use PHPUnit\Framework\Attributes\BeforeClass;
 use Tests\Concerns\CreatesApplication;
 
 abstract class DuskTestCase extends BaseTestCase
 {
     use CreatesApplication;
 
-    /**
-     * @beforeClass
-     */
+    #[BeforeClass]
     public static function prepare(): void
     {
         if (! static::runningInSail()) {

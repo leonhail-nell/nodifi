@@ -13,7 +13,7 @@ final class ResetParallel extends Command
 
     protected $description = 'Resets test databases when performing parallel testing';
 
-    public function handle()
+    public function handle(): int
     {
         if (! app()->runningUnitTests()) {
             $this->error('Unable to run this command on any other environment but `testing`.');

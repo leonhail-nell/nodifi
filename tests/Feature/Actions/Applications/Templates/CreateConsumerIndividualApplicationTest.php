@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications\Templates;
-
 use App\Actions\Applications\Templates\CreateConsumerIndividualApplication;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
@@ -12,68 +10,56 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AssertsApplications;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
-/**
- * @group CreateApplicationTemplates
- */
-class CreateConsumerIndividualApplicationTest extends TenantedTestCase
-{
-    use AssertsApplications;
-    use InvokesActions;
+uses(
+    TenantedTestCase::class,
+    AssertsApplications::class,
+    InvokesActions::class,
+)->group('Applications', 'Templates');
 
-    private CreateApplicationTemplateRequest $request;
+beforeEach(function () {
+    Event::fake([
+        ApplicationCreated::class,
+    ]);
 
-    private User $user;
+    $this->user = $this->resolveActor('admin');
 
-    public function setUp(): void
-    {
-        parent::setUp();
+    $this->app->bind('request', fn () => Request::create('/', 'POST', [
+        'group_id' => $this->user->groups->first()->id,
+        'owner_user_id' => $this->user->id,
+        'template' => ApplicationType::consumerIndividual(),
+    ])->setUserResolver(fn () => $this->user));
 
-        Event::fake([
-            ApplicationCreated::class,
-        ]);
+    $this->request = $this->app->get(CreateApplicationTemplateRequest::class);
+});
 
-        $this->user = $this->resolveActor('admin');
+it('creates application', function () {
+    $this->invokeAction(CreateConsumerIndividualApplication::class, $this->request);
 
-        $this->app->bind('request', fn () => Request::create('/', 'POST', [
-            'group_id' => $this->user->groups->first()->id,
-            'owner_user_id' => $this->user->id,
-            'template' => ApplicationType::consumerIndividual(),
-        ])->setUserResolver(fn () => $this->user));
+    /** @var Application $application */
+    $application = Application::first();
 
-        $this->request = $this->app->get(CreateApplicationTemplateRequest::class);
-    }
+    $partOne = $application->parts->get(0);
 
-    /** @test */
-    public function it_creates_application()
-    {
-        $this->invokeAction(CreateConsumerIndividualApplication::class, $this->request);
+    expect($application->loan->kind_id)->toBe(Loan::individual()->value);
+    expect($application->loan->finance_for_business_purposes)->toBe(YesNo::No->value);
+    expect($application->parts)->toHaveCount(1);
 
-        /** @var Application $application */
-        $application = Application::first();
+    $this->assertPart(
+        $application,
+        $partOne,
+        'loans',
+        $application->loan->id,
+        'people',
+        $application->people->get(0)->id,
+        Part::applicant(),
+        1
+    );
 
-        $partOne = $application->parts->get(0);
-
-        $this->assertSame(Loan::individual()->value, $application->loan->kind_id);
-        $this->assertSame(YesNo::No->value, $application->loan->finance_for_business_purposes);
-        $this->assertCount(1, $application->parts);
-        $this->assertPart(
-            $application,
-            $partOne,
-            'loans',
-            $application->loan->id,
-            'people',
-            $application->people->get(0)->id,
-            Part::applicant(),
-            1
-        );
-
-        Event::assertDispatched(ApplicationCreated::class);
-    }
-}
+    Event::assertDispatched(ApplicationCreated::class);
+});

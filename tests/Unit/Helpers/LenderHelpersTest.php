@@ -3,6 +3,8 @@
 namespace Tests\Unit\Helpers;
 
 use App\Http\Helpers\LenderHelpers;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class LenderHelpersTest extends TestCase
@@ -30,11 +32,8 @@ class LenderHelpersTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider flowSlugProvider
-     */
+    #[DataProvider('flowSlugProvider')]
+    #[Test]
     public function it_can_get_base_flow_slug_correctly($flowSlug, $expected): void
     {
         $this->assertSame($expected, LenderHelpers::getBaseFlowSlug($flowSlug));

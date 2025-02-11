@@ -51,7 +51,7 @@ it('sends bid pdf to sign by the applicant and broker', function () {
     ]);
 
     $signRequest = new SignRequest(
-        id: $this->faker->uuid,
+        id: $this->faker->uuid(),
         url: null,
         status: 'successful'
     );

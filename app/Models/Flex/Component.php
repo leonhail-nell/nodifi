@@ -3,9 +3,10 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Component extends FlexModel
+class Component extends Model
 {
     use HasFactory;
 
@@ -16,7 +17,7 @@ class Component extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}components';
+    protected $table = 'flx1_components';
 
     /**
      * The attributes that are mass assignable.
@@ -25,6 +26,9 @@ class Component extends FlexModel
      */
     protected $fillable = ['name'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'name' => 'string',

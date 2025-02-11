@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications\Templates;
-
 use App\Actions\Applications\Templates\CreateCommercialLendingApplication;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
@@ -15,7 +13,8 @@ use App\Nodifi\Enum\Values\LoanType;
 use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)
+    ->group('Applications', 'Templates');
 
 describe(CreateCommercialLendingApplication::class, function () {
     it('creates the application', function () {

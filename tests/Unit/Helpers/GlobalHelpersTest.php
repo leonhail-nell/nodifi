@@ -7,13 +7,14 @@ use App\Lenders\Integrations\Westpac\Enum\ApplicantRole;
 use App\Nodifi\Enum\Values\Assister;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Stringable;
 use Tests\TenantedTestCase;
 
 class GlobalHelpersTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_handles_getting_bare_nodifi_cloud_url(): void
     {
         config([
@@ -24,7 +25,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame('https://nodifi.nodifidata.test', getNodifiCloudUrl());
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_getting_nodifi_cloud_url_with_path(): void
     {
         config([
@@ -36,7 +37,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame('https://nodifi.nodifidata.test/testing', getNodifiCloudUrl('testing'));
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_getting_nodifi_cloud_url_with_query_params(): void
     {
         config([
@@ -49,7 +50,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame('https://nodifi.nodifidata.test/?testing=something', getNodifiCloudUrl(null, ['testing' => 'something']));
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_getting_nodifi_cloud_url_with_path_and_query_params(): void
     {
         config([
@@ -62,7 +63,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame('https://nodifi.nodifidata.test/something?testing=something', getNodifiCloudUrl('something', ['testing' => 'something']));
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_the_nodifi_cloud_domain(): void
     {
         config([
@@ -72,7 +73,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame('nodifi.nodificloud.test', getNodifiCloudDomain());
     }
 
-    /** @test */
+    #[Test]
     public function it_generates_a_token_url(): void
     {
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
@@ -83,7 +84,7 @@ class GlobalHelpersTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_generates_a_token_url_with_a_path(): void
     {
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
@@ -94,7 +95,7 @@ class GlobalHelpersTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_generates_a_token_url_with_a_query_string(): void
     {
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
@@ -110,7 +111,7 @@ class GlobalHelpersTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_generates_a_token_url_with_a_path_and_query_string(): void
     {
         config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
@@ -126,7 +127,7 @@ class GlobalHelpersTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_if_an_array_is_a_multidimensional(): void
     {
         $this->assertFalse(array_is_multidimensional(['key' => 'value']));
@@ -140,7 +141,7 @@ class GlobalHelpersTest extends TenantedTestCase
         ]));
     }
 
-    /** @test */
+    #[Test]
     public function it_converts_to_an_array_of_arrays(): void
     {
         $this->assertSame([
@@ -157,7 +158,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame([], array_of_arrays(null));
     }
 
-    /** @test */
+    #[Test]
     public function it_converts_an_array_to_an_array_of_objects(): void
     {
         $this->assertContainsOnlyInstancesOf(
@@ -175,21 +176,21 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertCount(1, $collection);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_converting_an_empty_array(): void
     {
         $this->assertEmpty(array_of(ValueObject::class, null));
         $this->assertEmpty(array_of(ValueObject::class, []));
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_getting_default_assister(): void
     {
         config(['tenants.nodifitestingtenant.assisters.default' => 'nodifi-referral-hub']);
         EnumAssertions::assertSameEnum(Assister::nodifiReferralHub(), getDefaultAssister());
     }
 
-    /** @test */
+    #[Test]
     public function it_converts_arrays_of_strings(): void
     {
         $this->assertSame([
@@ -212,7 +213,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame([], array_of_strings(null));
     }
 
-    /** @test */
+    #[Test]
     public function it_selectively_converts_arrays_of_strings(): void
     {
         $this->assertSame([
@@ -234,7 +235,7 @@ class GlobalHelpersTest extends TenantedTestCase
         ]));
     }
 
-    /** @test */
+    #[Test]
     public function it_selectively_omits_arrays_of_strings(): void
     {
         $this->assertSame([
@@ -256,7 +257,7 @@ class GlobalHelpersTest extends TenantedTestCase
         ]));
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_cast_objects(): void
     {
         $object = new class()
@@ -267,7 +268,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame($object, array_of_strings([$object])[0]);
     }
 
-    /** @test */
+    #[Test]
     public function it_casts_stringables(): void
     {
         $object = new class() implements Stringable
@@ -283,7 +284,7 @@ class GlobalHelpersTest extends TenantedTestCase
         $this->assertSame('Hello', array_of_strings([$object])[0]);
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_cast_nested_arrays(): void
     {
         $this->assertSame([
@@ -292,8 +293,8 @@ class GlobalHelpersTest extends TenantedTestCase
         ], array_of_strings(['string', []]));
     }
 
-    /** @test */
-    public function it_handles_no_linked_domains_when_resolving_subdomain()
+    #[Test]
+    public function it_handles_no_linked_domains_when_resolving_subdomain(): void
     {
         $originalDomain = tenant()->domains->first()->domain;
 

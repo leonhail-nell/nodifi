@@ -29,13 +29,13 @@ use DateTimeInterface;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
-/**
- * @group Quotes
- */
+#[Group('Quotes')]
 class RunQuoteTest extends TenantedTestCase
 {
     use MatchesSnapshots;
@@ -51,9 +51,7 @@ class RunQuoteTest extends TenantedTestCase
         ]);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_runs_a_quote(): void
     {
         $result = App::make(RunWidgetQuote::class)->__invoke(

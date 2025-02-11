@@ -12,8 +12,8 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\User;
 use Illuminate\Validation\ValidationException;
-use Saloon\Contracts\Response;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Throwable;
 
 abstract class SubmitApplication extends BaseApi

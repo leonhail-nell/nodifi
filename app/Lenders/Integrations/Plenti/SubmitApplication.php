@@ -9,7 +9,7 @@ use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\Plenti\Requests\SubmitApplicationRequest;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Models\Application\Lender;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
 {

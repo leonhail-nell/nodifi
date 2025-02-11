@@ -23,18 +23,21 @@ class LivingExpense extends Model
     use HasFactory;
     use HasSnowflakes;
 
+    protected $fillable = [
+        'type',
+        'amount',
+        'frequency',
+    ];
+
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'expense_id' => 'string',
         'type' => LivingExpenseType::class,
         'frequency' => 'string',
         'amount' => Casts\Money::class,
-    ];
-
-    protected $fillable = [
-        'type',
-        'amount',
-        'frequency',
     ];
 
     public function expense(): BelongsTo

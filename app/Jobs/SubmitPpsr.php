@@ -30,7 +30,7 @@ class SubmitPpsr implements ShouldQueue
         public PpsrSoapRequest $request,
     ) {}
 
-    public function handle()
+    public function handle(): void
     {
         $this->report->update([
             'status' => Status::Running,
@@ -38,6 +38,7 @@ class SubmitPpsr implements ShouldQueue
         ]);
 
         try {
+            /** @var \App\Equifax\Responses\EquifaxResponse */
             $response = $this->request->send();
             $dto = $response->dto();
 
@@ -57,10 +58,13 @@ class SubmitPpsr implements ShouldQueue
                 'status' => Status::Complete,
             ]);
         } catch (RequestException $e) {
+            /** @var \App\Equifax\Responses\EquifaxResponse */
+            $response = $e->getResponse();
+
             $this->report->fill([
-                'equifax_id' => $e->getResponse()->equifaxId(),
+                'equifax_id' => $response->equifaxId(),
                 'status' => Status::Failed,
-                'response' => $e->getResponse()->body(),
+                'response' => $response->body(),
             ]);
         } catch (PpsrException $e) {
             $this->report->fill([

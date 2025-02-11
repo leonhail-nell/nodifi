@@ -7,6 +7,7 @@ use App\Models\Application\Business;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use App\Nodifi\ValidationEngine\Validators\RelatedRequiredValidator;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class RelatedRequiredTest extends TenantedTestCase
@@ -40,7 +41,7 @@ class RelatedRequiredTest extends TenantedTestCase
         ]))->save();
     }
 
-    /** @test */
+    #[Test]
     public function it_has_valid_required_records_within_the_bound_range(): void
     {
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
@@ -52,7 +53,7 @@ class RelatedRequiredTest extends TenantedTestCase
         $this->assertTrue($this->validator->validate($asset, $this->rule));
     }
 
-    /** @test */
+    #[Test]
     public function it_has_less_required_records_than_the_minimum_required(): void
     {
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {
@@ -64,7 +65,7 @@ class RelatedRequiredTest extends TenantedTestCase
         $this->assertFalse($this->validator->validate($asset, $this->rule));
     }
 
-    /** @test */
+    #[Test]
     public function it_has_more_required_records_than_the_maximum_allowed(): void
     {
         $asset = tap(Asset::factory()->create(), function (Asset $asset) {

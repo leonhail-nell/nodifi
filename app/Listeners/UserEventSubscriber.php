@@ -84,11 +84,11 @@ class UserEventSubscriber
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(Registered::class, self::class.'@addDefaultRole');
-        $events->listen(Registered::class, self::class.'@addDefaultSetting');
-        $events->listen(Registered::class, self::class.'@attachCreator');
+        $events->listen(Registered::class, [self::class, 'addDefaultRole']);
+        $events->listen(Registered::class, [self::class, 'addDefaultSetting']);
+        $events->listen(Registered::class, [self::class, 'attachCreator']);
 
-        $events->listen(Invited::class, self::class.'@addDefaultRole');
-        $events->listen(Invited::class, self::class.'@addDefaultSetting');
+        $events->listen(Invited::class, [self::class, 'addDefaultRole']);
+        $events->listen(Invited::class, [self::class, 'addDefaultSetting']);
     }
 }

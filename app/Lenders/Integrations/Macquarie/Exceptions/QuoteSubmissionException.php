@@ -6,13 +6,13 @@ namespace App\Lenders\Integrations\Macquarie\Exceptions;
 
 use App\Lenders\Integrations\Macquarie\Exceptions\Concerns\HasResponseExceptions;
 use Exception;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class QuoteSubmissionException extends Exception
 {
     use HasResponseExceptions;
 
-    public static function submissionFailed(Response $response): static
+    public static function submissionFailed(Response $response): self
     {
         return static::fromResponse(
             'Macquarie submit quote request was not successful',
@@ -20,7 +20,7 @@ class QuoteSubmissionException extends Exception
         );
     }
 
-    public static function unableToQuote(Response $response): static
+    public static function unableToQuote(?Response $response): self
     {
         return static::fromResponse(
             'Unable to submit Macquarie quote',

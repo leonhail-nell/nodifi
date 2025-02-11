@@ -8,7 +8,6 @@ use App\SMS\Connector\MagicSMSConnector;
 use App\SMS\Data\SaloonResponses\SmsMagicStatusData;
 use App\SMS\SaloonRequests\SendSMSRequest;
 use App\SMS\SaloonRequests\SMSStatusRequest;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 
 class SMS
@@ -38,11 +37,8 @@ class SMS
 
         $smsQueue = $queueResponse->dto();
 
-        $response = (new MagicSMSConnector())->sendAndRetry(
-            new SMSStatusRequest($smsQueue->id),
-            maxAttempts: (int) (Config::get('services.smsmagic.polling_attempts')),
-            interval: (int) (Config::get('services.smsmagic.polling_interval')),
-            throw: false
+        $response = (new MagicSMSConnector())->send(
+            new SMSStatusRequest($smsQueue->id)
         );
 
         Log::info('SMS Response', [

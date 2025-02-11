@@ -9,11 +9,12 @@ use App\Models\Flex\Layout;
 use App\Models\Flex\Space;
 use App\Models\Flex\Step;
 use App\Models\Flex\Subscription;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group Flex
- */
+#[Group('Flex')]
 class RelationshipsTest extends TenantedTestCase
 {
     public static function inverseRelationshipProvider(): array
@@ -66,11 +67,8 @@ class RelationshipsTest extends TenantedTestCase
         ]);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider relationshipProvider
-     */
+    #[DataProvider('relationshipProvider')]
+    #[Test]
     public function it_correctly_relates_resources(array $parent, array $child): void
     {
         [$parentRelationship, $parentField, $parentModel] = $parent;
@@ -91,11 +89,8 @@ class RelationshipsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider inverseRelationshipProvider
-     */
+    #[DataProvider('inverseRelationshipProvider')]
+    #[Test]
     public function it_correctly_associates_resources(array $child, array $parent): void
     {
         [$parentRelationship, $parentField, $parentModel] = $parent;

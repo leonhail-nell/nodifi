@@ -71,6 +71,7 @@ class Scorecard extends CalculatorInput
 
     public function aggregate(Scorecard $scorecard): static
     {
+        /** @var \Illuminate\Support\Collection $periods */
         $periods = $this->periods->toCollection()
             ->concat($scorecard->periods)
             ->groupBy('year')

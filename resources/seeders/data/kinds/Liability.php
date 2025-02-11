@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     'resource' => 'liabilities',
 
     // Head

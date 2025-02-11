@@ -36,6 +36,6 @@ class LeadifyEventSubscriber implements ShouldQueue
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(Created::class, self::class.'@sendSMS');
+        $events->listen(Created::class, [self::class, 'sendSMS']);
     }
 }

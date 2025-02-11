@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications\Templates;
-
 use App\Actions\Applications\Templates\CreateConsumerJointApplication;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
@@ -12,81 +10,68 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AssertsApplications;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
-/**
- * @group CreateApplicationTemplates
- */
-class CreateConsumerJointApplicationTest extends TenantedTestCase
-{
-    use AssertsApplications;
-    use InvokesActions;
+uses(
+    TenantedTestCase::class,
+    AssertsApplications::class,
+    InvokesActions::class,
+)->group('Applications', 'Templates');
 
-    private CreateConsumerJointApplication $action;
+beforeEach(function () {
+    Event::fake([
+        ApplicationCreated::class,
+    ]);
 
-    private CreateApplicationTemplateRequest $request;
+    $this->user = $this->resolveActor('admin');
 
-    private User $user;
+    $this->app->bind('request', fn () => Request::create('/', 'POST', [
+        'group_id' => $this->user->groups->first()->id,
+        'owner_user_id' => $this->user->id,
+        'template' => ApplicationType::consumerJoint(),
+    ])->setUserResolver(fn () => $this->user));
 
-    public function setUp(): void
-    {
-        parent::setUp();
+    $this->request = $this->app->get(CreateApplicationTemplateRequest::class);
+});
 
-        Event::fake([
-            ApplicationCreated::class,
-        ]);
+it('creates application', function () {
+    $this->invokeAction(CreateConsumerJointApplication::class, $this->request);
 
-        $this->user = $this->resolveActor('admin');
+    /** @var Application $application */
+    $application = Application::first();
 
-        $this->app->bind('request', fn () => Request::create('/', 'POST', [
-            'group_id' => $this->user->groups->first()->id,
-            'owner_user_id' => $this->user->id,
-            'template' => ApplicationType::consumerJoint(),
-        ])->setUserResolver(fn () => $this->user));
+    $partOne = $application->parts->get(0);
+    $partTwo = $application->parts->get(1);
 
-        $this->request = $this->app->get(CreateApplicationTemplateRequest::class);
-    }
+    expect($application->loan->kind_id)->toBe(Loan::individual()->value);
+    expect($application->loan->finance_for_business_purposes)->toBe(YesNo::No->value);
+    expect(count($application->parts))->toBe(2);
 
-    /** @test */
-    public function it_creates_application()
-    {
-        $this->invokeAction(CreateConsumerJointApplication::class, $this->request);
+    $this->assertPart(
+        $application,
+        $partOne,
+        'loans',
+        $application->loan->id,
+        'people',
+        $application->people->get(0)->id,
+        Part::applicant(),
+        1
+    );
 
-        /** @var Application $application */
-        $application = Application::first();
+    $this->assertPart(
+        $application,
+        $partTwo,
+        'loans',
+        $application->loan->id,
+        'people',
+        $application->people->get(1)->id,
+        Part::applicant(),
+        2
+    );
 
-        $partOne = $application->parts->get(0);
-        $partTwo = $application->parts->get(1);
-
-        $this->assertSame(Loan::individual()->value, $application->loan->kind_id);
-        $this->assertSame(YesNo::No->value, $application->loan->finance_for_business_purposes);
-        $this->assertSame(2, count($application->parts));
-        $this->assertPart(
-            $application,
-            $partOne,
-            'loans',
-            $application->loan->id,
-            'people',
-            $application->people->get(0)->id,
-            Part::applicant(),
-            1
-        );
-        $this->assertPart(
-            $application,
-            $partTwo,
-            'loans',
-            $application->loan->id,
-            'people',
-            $application->people->get(1)->id,
-            Part::applicant(),
-            2
-        );
-
-        Event::assertDispatched(ApplicationCreated::class);
-    }
-}
+    Event::assertDispatched(ApplicationCreated::class);
+});

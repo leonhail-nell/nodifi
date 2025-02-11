@@ -3,12 +3,11 @@
 namespace Tests\Feature\Permissions\Applications\Fam\RelatedResource;
 
 use App\User;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group Permissions
- * @group FAM
- * @group FAM-Related
- */
+#[Group('Permissions')]
+#[Group('FAM')]
+#[Group('FAM-Related')]
 final class TenantAppManagerTest extends IncludeRelatedResource
 {
     public function actor(): User

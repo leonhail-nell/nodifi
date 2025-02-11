@@ -25,7 +25,7 @@ it('returns error with file size under 1 byte', function () {
         ])
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('Settings/GroupSettingsPage')
-            ->where('errors.logo', 'The logo must be between 1 and 2000000 kilobytes.')
+            ->where('errors.logo', 'The logo field must be between 1 and 2000000 kilobytes.')
         );
 });
 
@@ -42,7 +42,7 @@ it('returns error with  file size over 2 megabyte', function () {
         ])
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('Settings/GroupSettingsPage')
-            ->where('errors.logo', 'The logo must be between 1 and 2000000 kilobytes.')
+            ->where('errors.logo', 'The logo field must be between 1 and 2000000 kilobytes.')
         );
 });
 

@@ -3,7 +3,6 @@
 $resource = 'users';
 
 return [
-
     'resource' => $resource,
 
     [

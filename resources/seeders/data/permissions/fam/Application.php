@@ -3,7 +3,6 @@
 $resource = 'applications';
 
 return [
-
     'resource' => $resource,
 
     [

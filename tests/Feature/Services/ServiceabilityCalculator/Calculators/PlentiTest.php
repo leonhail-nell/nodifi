@@ -5,17 +5,17 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators;
 use App\Nodifi\Serviceability\Calculator\Calculator;
 use App\Nodifi\Serviceability\Calculator\Plenti;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Plenti as PlentiHems;
 
-/**
- * @group Serviceability
- * @group ServiceabilityCalculator
- * @group HemsServiceabilityCalculator
- * @group PlentiHemsServiceabilityCalculator
- */
+#[Group('Serviceability')]
+#[Group('ServiceabilityCalculator')]
+#[Group('HemsServiceabilityCalculator')]
+#[Group('PlentiHemsServiceabilityCalculator')]
 class PlentiTest extends PlentiHems
 {
-    /** @test */
+    #[Test]
     public function it_identifies_calculator_defaults(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput());

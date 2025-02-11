@@ -9,8 +9,8 @@ use App\Lenders\Integrations\FinanceOne\Connectors\FinanceOneConnector;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Response\Document;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\SubmitDocument;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasMultipartBody;
 
 final class SubmitDocumentRequest extends FinanceOneRequest implements HasBody, ShouldTraceRequest

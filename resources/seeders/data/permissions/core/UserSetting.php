@@ -3,7 +3,6 @@
 $resource = 'user-settings';
 
 return [
-
     'resource' => $resource,
 
     [

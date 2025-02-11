@@ -4,10 +4,9 @@ namespace Tests\Feature\SupportingDocuments\RequiredDocument;
 
 use App\Models\Application\Person;
 use App\SupportingDocuments\RequiredDocument\ProofOfIdentity\Passport;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group SupportingDocuments
- */
+#[Group('SupportingDocuments')]
 class PassportTest extends IndividualDocumentTest
 {
     protected static string $document = Passport::class;

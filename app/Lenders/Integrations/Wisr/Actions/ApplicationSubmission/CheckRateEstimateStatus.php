@@ -93,7 +93,7 @@ final class CheckRateEstimateStatus extends ApplicationSubmission
                 )
             );
 
-            if ($this->traveler->getLastResponse()->status() === Response::HTTP_NOT_FOUND) {
+            if ($this->traveler->getLastResponse()?->status() === Response::HTTP_NOT_FOUND) {
                 throw RateEstimateException::stillProcessing();
             }
 

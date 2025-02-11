@@ -5,14 +5,13 @@ namespace Tests\Unit\Lenders\Wisr;
 use App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\Applications\Consumer\WisrSeeder;
+use PHPUnit\Framework\Attributes\Group;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Wisr
- */
+#[Group('Lenders')]
+#[Group('Lenders-Submission')]
+#[Group('Lenders-Wisr')]
 abstract class ApplicationSubmission extends TenantedTestCase
 {
     use InvokesActions;

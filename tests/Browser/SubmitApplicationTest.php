@@ -7,19 +7,17 @@ namespace Tests\Browser;
 use App\Models\Application\Application;
 use App\User;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Browser\Components\ApplicationActions;
 use Tests\Browser\Pages\ApplicationPeoplePage;
 use Tests\Browser\Pages\ApplicationRolesPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Group('Browser')]
 class SubmitApplicationTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_does_not_show_submit_to_hub_button_for_users(): void
     {
         $user = $this->resolveActor('user');
@@ -35,9 +33,7 @@ class SubmitApplicationTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_does_not_show_submit_to_hub_button_for_commercial(): void
     {
         $user = $this->resolveActor('user');
@@ -53,9 +49,7 @@ class SubmitApplicationTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_does_not_show_submit_to_lender_button_if_user_is_assister(): void
     {
         User::factory()->assister()->withDefaultGroup()->create([

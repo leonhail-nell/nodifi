@@ -12,8 +12,7 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
-it('maps body data with file correctly', function (
-) {
+it('maps body data with file correctly', function () {
     $bodyData = FileBodyData::from(new FakeEquifaxApplyRequest([
         'clientReference' => '892612274473336832',
         'operatorId' => '1',

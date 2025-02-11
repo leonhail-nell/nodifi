@@ -59,7 +59,7 @@ class SendBidDocumentToSign implements ShouldQueue
             $this->tempFolderId,
         );
 
-        //Create a sign request
+        // Create a sign request
         $signRequest = $box->createSignRequest(
             email: $emails,
             fileIds: [$bidFile?->id],

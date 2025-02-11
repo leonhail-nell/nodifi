@@ -3,7 +3,6 @@
 $resource = 'addresses';
 
 return [
-
     'resource' => $resource,
 
     [

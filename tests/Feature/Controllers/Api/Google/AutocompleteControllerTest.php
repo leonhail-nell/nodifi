@@ -9,9 +9,8 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
-uses(
-    TenantedTestCase::class
-)->group('Google Places');
+uses(TenantedTestCase::class)
+    ->group('Google Places');
 
 beforeEach(function () {
     $this->actor = $this->resolveActor('admin');
@@ -68,14 +67,14 @@ it('returns an unauthorised response if the user is not authenticated and using 
     Saloon::assertNotSent(AutocompleteRequest::class);
 });
 
-dataset('autocompleteExamples', function () {
-    yield 'invalid_search_query' => [
-        'address_fragment' => 'Fake Street No Returns',
+dataset('autocompleteExamples', [
+    'invalid_search_query' => [
+        'Fake Street No Returns',
         [],
-    ];
+    ],
 
-    yield 'street_with_suffix_results' => [
-        'address_fragment' => '88 Beardow Street',
+    'street_with_suffix_results' => [
+        '88 Beardow Street',
         [
             [
                 'placeId' => 'ChIJ-8xk8AmekGsRbEStXp3il7E',
@@ -90,10 +89,10 @@ dataset('autocompleteExamples', function () {
                 'description' => '88 Beardow Road, Tuntable Creek NSW, Australia',
             ],
         ],
-    ];
+    ],
 
-    yield 'street_with_subpremise_results' => [
-        'address_fragment' => 'Unit 1 262 Marion Road',
+    'street_with_subpremise_results' => [
+        'Unit 1 262 Marion Road',
         [
             [
                 'placeId' => 'Eix1bml0IDEvMjYyIE1hcmlvbiBSb2FkLCBOZXRsZXkgU0EsIEF1c3RyYWxpYSIiGiAKFgoUChIJ9arpPGTFsGoR3H3iXN9pstQSBnVuaXQgMQ',
@@ -116,10 +115,10 @@ dataset('autocompleteExamples', function () {
                 'description' => 'unit 1/262 Marion Street, Bankstown NSW, Australia',
             ],
         ],
-    ];
+    ],
 
-    yield 'street_with_mixed_country_results' => [
-        'address_fragment' => '22 First Street Wellington',
+    'street_with_mixed_country_results' => [
+        '22 First Street Wellington',
         [
             [
                 'placeId' => 'ChIJWw5Ej0QhQW0R_l8v7Y5YAz4',
@@ -142,5 +141,5 @@ dataset('autocompleteExamples', function () {
                 'description' => '22 Old State Highway 1st, Ōtaki, Wellington, New Zealand',
             ],
         ],
-    ];
-});
+    ],
+]);

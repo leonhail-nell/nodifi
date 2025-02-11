@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     'resource' => 'user-settings', // prefix: 42
 
     ['id' => '1', 'active' => 1, 'name' => 'bid'],

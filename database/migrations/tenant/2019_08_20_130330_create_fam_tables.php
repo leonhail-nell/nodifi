@@ -53,8 +53,6 @@ return new class() extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->timestamps();
-            // foreign keys
-            //$table->foreign('organisation_id')->references('id')->on('organisations')->onDelete('cascade');
         });
 
         Schema::create('groups', function (Blueprint $table) {
@@ -62,18 +60,7 @@ return new class() extends Migration
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
             $table->integer('active_theme_id')->nullable();
-
-            // note: commented this since groups can't be created via API for now (FLEX1-2161)
-
-            // $table->integer('created_by_user_id')->unsigned();
-
             $table->timestamps();
-
-            // foreign keys
-
-            // note: commented this since groups can't be created via API for now (FLEX1-2161)
-
-            // $table->foreign('created_by_user_id')->references('id')->on('users')->onDelete('cascade');
         });
 
         Schema::create('group_theme', function (Blueprint $table) {
@@ -471,25 +458,6 @@ return new class() extends Migration
             $table->morphs('expenseable');
         });
 
-        // ! [FLEX1-569]
-        // Schema::create('businessables', function (Blueprint $table) {
-        //     $table->bigInteger('business_id')->nullable()->unsigned();
-        //     $table->morphs('businessable');
-        //     $table->bigInteger('role_id')->nullable();
-        // });
-
-        // Schema::create('personables', function (Blueprint $table) {
-        //     $table->bigInteger('person_id')->nullable()->unsigned();
-        //     $table->morphs('personable');
-        //     $table->bigInteger('role_id')->nullable();
-        // });
-
-        // Schema::create('referenceables', function (Blueprint $table) {
-        //     $table->bigInteger('reference_id')->nullable()->unsigned();
-        //     $table->morphs('referenceable');
-        //     $table->bigInteger('role_id')->nullable();
-        // });
-
         Schema::create('application_permissions', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedInteger('application_id');
@@ -513,13 +481,6 @@ return new class() extends Migration
             $table->timestamps();
         });
 
-        // ! [FLEX1-569]
-        // Schema::create('approles', function (Blueprint $table) {
-        //     $table->increments('id');
-        //     $table->string('name')->nullable();
-        //     $table->timestamps();
-        // });
-
         Schema::create('parts', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->smallInteger('priority')->nullable();
@@ -532,7 +493,6 @@ return new class() extends Migration
             $table->timestamps();
 
             $table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
-            // $table->foreign('kind_id')->references('id')->on('kinds');
         });
 
         Schema::create('validation_rules', function (Blueprint $table) {
@@ -628,14 +588,9 @@ return new class() extends Migration
         Schema::dropIfExists('incomes');
         Schema::dropIfExists('purchases');
         Schema::dropIfExists('references');
-        // ! [FLEX1-569]
-        // Schema::dropIfExists('businessables');
-        // Schema::dropIfExists('businesses');
-        // Schema::dropIfExists('personables');
         Schema::dropIfExists('people');
         Schema::dropIfExists('loans');
         Schema::dropIfExists('password_resets');
-        // Schema::dropIfExists('approles'); // ! [FLEX1-569]
 
         Schema::dropIfExists('organisations');
         Schema::dropIfExists('themes');
@@ -674,10 +629,6 @@ return new class() extends Migration
             $table->dropForeign(['user_id']);
         });
 
-        // Schema::table('themes', function (Blueprint $table) {
-        //     $table->dropForeign(['organisation_id']);
-        // });
-
         Schema::table('group_user', function (Blueprint $table) {
             $table->dropForeign(['group_id']);
             $table->dropForeign(['user_id']);
@@ -692,11 +643,6 @@ return new class() extends Migration
             $table->dropForeign(['group_id']);
             $table->dropForeign(['created_by_user_id']);
         });
-
-        // Schema::table('parts', function (Blueprint $table) {
-        //     $table->dropForeign(['application_id']);
-        //     $table->dropForeign(['kind_id']);
-        // });
 
         Schema::table('validations', function (Blueprint $table) {
             $table->dropForeign(['application_id']);

@@ -7,12 +7,12 @@ namespace Tests\Feature\Middleware;
 use App\Enums\NotificationType;
 use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Tests\TenantedTestCase;
 
-/**
- * @group Inertia
- */
+#[Group('Inertia')]
 class HandleInertiaRequestsTest extends TenantedTestCase
 {
     protected function setUp(): void
@@ -20,8 +20,8 @@ class HandleInertiaRequestsTest extends TenantedTestCase
         parent::setUp();
     }
 
-    /** @test */
-    public function it_should_contain_user_and_tenant_data()
+    #[Test]
+    public function it_should_contain_user_and_tenant_data(): void
     {
         $this
             ->actingAs($this->resolveActor('admin'))
@@ -95,8 +95,8 @@ class HandleInertiaRequestsTest extends TenantedTestCase
             );
     }
 
-    /** @test */
-    public function it_should_contain_notification_data_on_redirect()
+    #[Test]
+    public function it_should_contain_notification_data_on_redirect(): void
     {
         Route::get('/redirect-with-notification', fn () => redirect(route('inertia.home'))->withNotification(NotificationType::Warning, 'Foo', 'Bar'))
             ->middleware(['universal', InitializeTenancyByDomain::class]);
@@ -118,8 +118,8 @@ class HandleInertiaRequestsTest extends TenantedTestCase
             );
     }
 
-    /** @test */
-    public function it_should_provide_empty_user_when_unauthenticated()
+    #[Test]
+    public function it_should_provide_empty_user_when_unauthenticated(): void
     {
         $this
             ->get(route('login'))

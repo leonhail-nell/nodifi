@@ -32,15 +32,13 @@ The Nodifi Codebase
    `cp .env.example .env`
 3. Generate app key
    `php artisan key:generate`
-4. Ensure telescope temporary database exists
-   `touch database/telescope.sqlite`
-5. Create database in your DB tool of choice or CLI
+4. Create database in your DB tool of choice or CLI
    `mysqladmin create dat_central`
-6. Migrate central database
-7. Generate passport keys
+5. Migrate central database
+6. Generate passport keys
    `php artisan passport:keys`
    `php artisan migrate`
-8. Create initial tenant
+7. Create initial tenant
 
 ```
 php artisan tinker
@@ -70,6 +68,9 @@ If you find you are missing completion of model properties, facade methods, etc.
 
 1. Install dependencies
    `yarn`
+
+2. Generate routes, type definitions, and constants
+   `yarn generate`
 
 2. Build packages
    `yarn build:nodifi-ui`

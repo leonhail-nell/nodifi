@@ -3,10 +3,11 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-class Setting extends FlexModel
+class Setting extends Model
 {
     use HasFactory;
 
@@ -17,7 +18,7 @@ class Setting extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}settings';
+    protected $table = 'flx1_settings';
 
     /**
      * The attributes that are mass assignable.
@@ -26,6 +27,9 @@ class Setting extends FlexModel
      */
     protected $fillable = [/* 'block_id', */ 'name', 'value', 'context'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'block_id' => 'integer',

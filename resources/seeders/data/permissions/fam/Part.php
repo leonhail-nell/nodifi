@@ -3,7 +3,6 @@
 $resource = 'parts';
 
 return [
-
     'resource' => $resource,
 
     [

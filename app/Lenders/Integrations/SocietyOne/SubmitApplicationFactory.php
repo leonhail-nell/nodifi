@@ -10,7 +10,7 @@ use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationQuoteRequest;
 use App\Lenders\Integrations\SocietyOne\Requests\SubmitApplicationRequest;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Models\Application\Lender;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class SubmitApplicationFactory extends BaseSubmitApplication implements SubmitsApplications
 {

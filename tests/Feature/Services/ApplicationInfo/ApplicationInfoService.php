@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use Illuminate\Support\Arr;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
@@ -17,10 +18,10 @@ abstract class ApplicationInfoService extends TenantedTestCase
 
     public array $expectedResultStructure = [];
 
-    /** @test */
+    #[Test]
     abstract public function it_handles_invalid_monthly_frequency();
 
-    /** @test */
+    #[Test]
     public function it_cannot_run_the_service_when_application_id_is_invalid(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -36,7 +37,7 @@ abstract class ApplicationInfoService extends TenantedTestCase
             ->assertNotFound();
     }
 
-    /** @test */
+    #[Test]
     public function it_matches_the_total_field_calculation_of_financial_objects(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -69,7 +70,7 @@ abstract class ApplicationInfoService extends TenantedTestCase
         $this->assertSame('73098.00', data_get($assetPosition, 'total-net-position'));
     }
 
-    /** @test */
+    #[Test]
     public function total_income_has_a_maximum_of_two_people(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -92,7 +93,7 @@ abstract class ApplicationInfoService extends TenantedTestCase
         $this->assertSame(2, count(data_get($response, 'finance-position.servicing.total-income')));
     }
 
-    /** @test */
+    #[Test]
     public function total_income_returns_a_json_object_contains_income_per_role_related_to_the_application(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -114,7 +115,7 @@ abstract class ApplicationInfoService extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function total_expenses_contains_general_expense_and_financial_expense(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -142,7 +143,7 @@ abstract class ApplicationInfoService extends TenantedTestCase
         ], $totalExpenses);
     }
 
-    /** @test */
+    #[Test]
     public function total_expenses_general_expenses_does_not_contain_expenses_with_related_liabilities(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -164,7 +165,7 @@ abstract class ApplicationInfoService extends TenantedTestCase
         $this->assertNotSame('6860.00', data_get($totalExpenses, 'financial-expense'));
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -205,7 +206,7 @@ abstract class ApplicationInfoService extends TenantedTestCase
         ], $assetPosition);
     }
 
-    /** @test */
+    #[Test]
     public function total_finance_position_return_values_should_be_always_string_with_2_decimal_places(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -243,7 +244,7 @@ abstract class ApplicationInfoService extends TenantedTestCase
         $this->assertDecimalLength(data_get($assetPosition, 'total-net-position'), 2);
     }
 
-    /** @test */
+    #[Test]
     public function total_expense_excluded_daily_frequency_expenses(): void
     {
         /** @var \App\Models\Application\Application $application */

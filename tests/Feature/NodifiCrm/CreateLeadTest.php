@@ -28,6 +28,8 @@ beforeEach(function () {
 
     config(['bits.epoch' => test()->now()]);
 
+    $this->withoutDefer();
+
     $this->withWorker(1)->withSequence(1)->mockSnowflakes();
 });
 

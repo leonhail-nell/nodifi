@@ -11,6 +11,10 @@ use Spatie\LaravelData\Support\DataProperty;
 
 class AbrDateCast implements Cast
 {
+    public function __construct(
+        public string $format = 'Y-m-d',
+    ) {}
+
     public function cast(DataProperty $property, mixed $value, array $context): mixed
     {
         if (blank($value)) {

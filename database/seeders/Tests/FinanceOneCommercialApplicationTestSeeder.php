@@ -229,7 +229,7 @@ class FinanceOneCommercialApplicationTestSeeder extends Seeder
         $currentAddress->occupancies()->save($currentOccupancy);
         $currentAddress->occupancies()->save($currentOccupancy2);
 
-        //Person Income
+        // Person Income
         $primary->incomes()->save(
             Income::factory()->currentCompanyDirectorIncome()->create()
         )->application()->associate($application)->save();

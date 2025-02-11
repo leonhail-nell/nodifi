@@ -3,6 +3,8 @@
 namespace Tests\Unit\Helpers;
 
 use App\Http\Helpers\DataHelpers;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class DataHelpersTest extends TestCase
@@ -40,11 +42,8 @@ class DataHelpersTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider emptyItemsArrayProvider
-     */
+    #[DataProvider('emptyItemsArrayProvider')]
+    #[Test]
     public function it_removes_empty_items_from_an_array($input, $expected): void
     {
         $this->assertEqualsCanonicalizing($expected, DataHelpers::removeEmptyItemsFromArray($input));

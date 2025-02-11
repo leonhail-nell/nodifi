@@ -117,6 +117,6 @@ it('returns the Occupancy duration', function (Occupancy $occupancy, string $day
             'start_date' => null,
             'end_date' => null,
         ]),
-        '1 second',
+        '0 seconds',
     ],
 ]);

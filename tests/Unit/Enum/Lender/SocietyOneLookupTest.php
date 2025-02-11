@@ -11,11 +11,12 @@ use App\Lenders\Integrations\SocietyOne\Enum\Lookups\MaritalStatus;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Purpose;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\State;
 use App\Lenders\Integrations\SocietyOne\Enum\Lookups\Term;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
-/**
- * @group Lenders
- */
+#[Group('Lenders')]
 class SocietyOneLookupTest extends Lookup
 {
     public static function lenderLookupProvider(): array
@@ -33,11 +34,8 @@ class SocietyOneLookupTest extends Lookup
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderLookupProvider
-     */
+    #[DataProvider('lenderLookupProvider')]
+    #[Test]
     public function it_maps_ownership_status(string $key, string $enum): void
     {
         foreach ($this->lookup($key) as $nodifi => $plenti) {
@@ -45,7 +43,7 @@ class SocietyOneLookupTest extends Lookup
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_uses_correct_fallback_values(): void
     {
         EnumAssertions::assertSameEnumValue(Frequency::fromNodifi('does not exist'), 'Monthly');

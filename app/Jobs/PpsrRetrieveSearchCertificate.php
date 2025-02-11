@@ -27,7 +27,7 @@ class PpsrRetrieveSearchCertificate implements ShouldQueue
         public PpsrDetail $ppsrDetail,
     ) {}
 
-    public function handle()
+    public function handle(): void
     {
         try {
             $response = (new PpsrRetrieveSearchCertificateRequest(

@@ -5,12 +5,13 @@ namespace App\JsonApi\V1\People;
 use App\JsonApi\V1\FamAdapter;
 use App\Nodifi\Service;
 use App\Nodifi\Services\EquifaxService;
+use CloudCreativity\LaravelJsonApi\Eloquent\BelongsTo;
 
 class Adapter extends FamAdapter
 {
     protected $resourceType = 'people';
 
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo();
     }

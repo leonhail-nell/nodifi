@@ -7,6 +7,8 @@ use App\Nodifi\Enum\Values\Gender;
 use App\Rules\AcceptedEnum;
 use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class AcceptedEnumTest extends TenantedTestCase
@@ -38,11 +40,8 @@ class AcceptedEnumTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider validatorRuleProvider
-     */
+    #[DataProvider('validatorRuleProvider')]
+    #[Test]
     public function it_has_valid_field_within_country_list(string $rule): void
     {
         $this->assertTrue(
@@ -53,7 +52,7 @@ class AcceptedEnumTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_works_with_valid_country_with_comma(): void
     {
         $this->assertTrue(
@@ -64,11 +63,8 @@ class AcceptedEnumTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider validatorRuleProvider
-     */
+    #[DataProvider('validatorRuleProvider')]
+    #[Test]
     public function it_has_invalid_field_within_country_list(string $rule): void
     {
         $this->assertFalse(
@@ -79,7 +75,7 @@ class AcceptedEnumTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_with_enum_class_that_does_not_exist(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -90,7 +86,7 @@ class AcceptedEnumTest extends TenantedTestCase
         )->passes();
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_with_invalid_enum_class(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -101,11 +97,8 @@ class AcceptedEnumTest extends TenantedTestCase
         )->passes();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider blankRuleProvider
-     */
+    #[DataProvider('blankRuleProvider')]
+    #[Test]
     public function it_handles_nothing_passed_as_rule(?string $rule): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -116,7 +109,7 @@ class AcceptedEnumTest extends TenantedTestCase
         )->passes();
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_typo_in_config_definition(): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -127,11 +120,8 @@ class AcceptedEnumTest extends TenantedTestCase
         )->passes();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider otherEnumValuesProvider
-     */
+    #[DataProvider('otherEnumValuesProvider')]
+    #[Test]
     public function it_works_with_other_enum_config_values(string $rule, string $value, bool $expected): void
     {
         $this->assertSame(

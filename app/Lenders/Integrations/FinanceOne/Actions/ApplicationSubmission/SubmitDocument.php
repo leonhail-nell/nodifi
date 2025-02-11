@@ -23,14 +23,16 @@ final class SubmitDocument extends ApplicationSubmission
             SubmitDocumentRequest::make($this->traveler->getLenderSubmission())
         );
 
-        if (($error = $this->traveler->getLastResponse())->failed()) {
+        $error = $this->traveler->getLastResponse();
+
+        if (is_null($error) || $error->failed()) {
             Log::error('Validation errors encountered when estimating offer with Macquarie', [
-                'reference' => $error->json('traceId'), // Not to be confused with our internal trace ID
-                'message' => $error->json('title'),
-                'errors' => $error->json('errors'),
+                'reference' => $error?->json('traceId'), // Not to be confused with our internal trace ID
+                'message' => $error?->json('title'),
+                'errors' => $error?->json('errors'),
             ]);
 
-            throw DocumentSubmissionException::unableToSubmitDocuments($this->traveler->getLastResponse());
+            throw DocumentSubmissionException::unableToSubmitDocuments($error);
         }
 
         $this->traveler->setFinanceOneDocumentId($response->documentId);

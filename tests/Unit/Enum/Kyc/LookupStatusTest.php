@@ -3,6 +3,8 @@
 namespace Tests\Unit\Enum\Kyc;
 
 use App\Nodifi\Enum\Kyc\LookupStatus;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class LookupStatusTest extends TestCase
@@ -18,15 +20,12 @@ class LookupStatusTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lookupStatusProvider
-     */
+    #[DataProvider('lookupStatusProvider')]
+    #[Test]
     public function it_identifies_final_lookup_status(
         LookupStatus $status,
         bool $isFinal,
-    ) {
+    ): void {
         $this->assertSame($isFinal, $status->isFinal());
     }
 }

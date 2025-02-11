@@ -6,6 +6,8 @@ namespace Tests\Unit\Rules;
 
 use App\Rules\Acn;
 use Illuminate\Support\Facades\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class AcnTest extends TenantedTestCase
@@ -42,11 +44,8 @@ class AcnTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider acnProvider
-     */
+    #[DataProvider('acnProvider')]
+    #[Test]
     public function it_requires_a_valid_acn_number(?string $acn, bool $passes): void
     {
         $this->assertSame(
@@ -55,12 +54,9 @@ class AcnTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider validAcnProvider
-     */
-    public function it_validates_acn_number(string $acn)
+    #[DataProvider('validAcnProvider')]
+    #[Test]
+    public function it_validates_acn_number(string $acn): void
     {
         $this->assertTrue(Validator::make(compact('acn'), ['acn' => new Acn()])->passes());
     }

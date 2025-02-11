@@ -81,7 +81,11 @@ class BusinessIncome extends LixiDataTransferObject
 
     public function isCurrent(): bool
     {
-        return Date::now()->between($this->startDate, $this->endDate?->endOfDay());
+        if (is_null($this->endDate)) {
+            return true;
+        }
+
+        return Date::now()->between($this->startDate ?: Date::now(), $this->endDate->endOfDay());
     }
 
     public function isPrevious(): bool

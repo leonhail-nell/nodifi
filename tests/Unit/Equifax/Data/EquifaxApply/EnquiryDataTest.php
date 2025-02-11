@@ -13,9 +13,9 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
-it('maps enquiry data correctly', function (
-) {
+it('maps enquiry data correctly', function () {
     $enquiryData = EnquiryData::from(new FakeEquifaxApplyRequest());
+
     expect($enquiryData)
         ->individual->toBeInstanceOf(IndividualData::class)
         ->and($enquiryData->enquiry)

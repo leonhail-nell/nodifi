@@ -22,7 +22,7 @@ class ConsumerEnquiryData extends EnquiryData
     public static function prepareForPipeline(Collection $properties): Collection
     {
         $properties['enquiryAmount'] = [
-            'enquiryAmount' => $properties['enquiryAmount'],
+            'enquiryAmount' => $properties->get('enquiryAmount'),
         ];
 
         return $properties;

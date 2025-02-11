@@ -6,12 +6,14 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Middleware\HandleCors as BaseHandleCors;
+use Illuminate\Http\Request;
 
 class HandleCors extends BaseHandleCors
 {
     public function handle($request, Closure $next)
     {
         if ($this->inExceptedArray($request)) {
+            /** @var \Illuminate\Http\Response $response */
             $response = $next($request);
 
             $response->headers->set('Access-Control-Allow-Origin', (string) $request->headers->get('Origin'));
@@ -24,7 +26,7 @@ class HandleCors extends BaseHandleCors
         return parent::handle($request, $next);
     }
 
-    protected function inExceptedArray($request)
+    protected function inExceptedArray(Request $request)
     {
         return collect(config('cors.excepted_routes'))
             ->map(fn ($url) => $url !== '/' ? trim($url, '/') : $url)

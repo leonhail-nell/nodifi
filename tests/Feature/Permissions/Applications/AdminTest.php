@@ -6,12 +6,12 @@ use App\Models\Application\Application;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-/**
- * @group Permissions
- */
+#[Group('Permissions')]
 class AdminTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
@@ -26,7 +26,7 @@ class AdminTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function can_create_an_application(): void
     {
         $this
@@ -40,7 +40,7 @@ class AdminTest extends TenantedTestCase
         $this->assertNull(Application::value('target'));
     }
 
-    /** @test */
+    #[Test]
     public function can_read_an_application(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -52,7 +52,7 @@ class AdminTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Test]
     public function can_read_a_guest_application(): void
     {
         /** @var \App\Models\Application $application */
@@ -64,7 +64,7 @@ class AdminTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Test]
     public function can_update_an_application(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -89,7 +89,7 @@ class AdminTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function can_update_a_guest_application(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -114,7 +114,7 @@ class AdminTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function can_delete_an_application(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -130,7 +130,7 @@ class AdminTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function can_delete_a_guest_application(): void
     {
         /** @var \App\Models\Application\Application $application */

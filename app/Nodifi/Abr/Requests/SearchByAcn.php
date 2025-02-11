@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Nodifi\Abr\Requests;
 
 use App\Nodifi\Abr\Responses\AcnSearchResponse;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 
 final class SearchByAcn extends Request
 {

@@ -4,8 +4,8 @@ namespace App\Box\Requests;
 
 use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\File;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 
 class ListItemsInFolderRequest extends BoxRequest
 {

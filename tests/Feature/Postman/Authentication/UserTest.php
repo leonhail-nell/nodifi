@@ -5,6 +5,7 @@ namespace Tests\Feature\Postman\Authentication;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -13,7 +14,7 @@ class UserTest extends TenantedTestCase
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
 
-    /** @test */
+    #[Test]
     public function it_can_authenticate_as_a_regular_user(): void
     {
         $client = $this->createClient(

@@ -7,6 +7,7 @@ use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Collection;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\AssertApplication;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FlushesJsonApiRequests;
@@ -72,9 +73,8 @@ abstract class Application extends TenantedTestCase
      * This test is designed to replace an end to end application process that is
      * otherwise run as a Postman collection. By creating an application test,
      * we ensure that changes don't inadvertently break critical app paths.
-     *
-     * @test
      */
+    #[Test]
     public function it_can_create_a_complete_application(): void
     {
         // Initialise the application, and set the resource instance on the test case

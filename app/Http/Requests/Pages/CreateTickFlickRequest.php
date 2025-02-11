@@ -8,7 +8,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class CreateTickFlickRequest extends FormRequest
 {
-    public function attributes()
+    public function attributes(): array
     {
         return [
             'person_1_first_name' => 'first name',
@@ -19,14 +19,14 @@ class CreateTickFlickRequest extends FormRequest
         ];
     }
 
-    public function authorize()
+    public function authorize(): bool
     {
         return $this->canCreateForSelf() ||
             $this->user()->canSelectForOther($this->input('owner_user_id')) &&
             $this->user()->canSelectForGroup($this->input('group_id'));
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'group_id' => [

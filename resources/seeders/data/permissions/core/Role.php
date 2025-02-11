@@ -3,7 +3,6 @@
 $resource = 'roles';
 
 return [
-
     'resource' => $resource,
 
     [

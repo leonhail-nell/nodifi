@@ -6,7 +6,7 @@ namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\Enum\Kyc\SimpleKyc\ReportType;
 use App\Nodifi\SimpleKyc\Verify\Resources\GetReportResponse;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class GetReport extends Request
 {

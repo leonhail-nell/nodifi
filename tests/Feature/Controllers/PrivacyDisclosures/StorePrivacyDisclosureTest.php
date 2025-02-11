@@ -12,12 +12,13 @@ use App\Nodifi\Enum\Kinds;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group DocumentGeneration
- * @group DocumentGeneration-PrivacyDisclosure
- */
+#[Group('DocumentGeneration')]
+#[Group('DocumentGeneration-PrivacyDisclosure')]
 class StorePrivacyDisclosureTest extends TenantedTestCase
 {
     public static function permissionProvider(): array
@@ -40,8 +41,8 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         ];
     }
 
-    /** @test */
-    public function it_can_create_a_privacy_disclosure_for_a_person()
+    #[Test]
+    public function it_can_create_a_privacy_disclosure_for_a_person(): void
     {
         Queue::fake();
 
@@ -74,8 +75,8 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
     }
 
-    /** @test */
-    public function it_ensures_application_and_person_are_related()
+    #[Test]
+    public function it_ensures_application_and_person_are_related(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->for(Application::factory())->create();
@@ -95,12 +96,9 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
             ->assertNotFound();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider permissionProvider
-     */
-    public function it_ensures_user_has_access_to_create_disclosure(string $user, int $expected)
+    #[DataProvider('permissionProvider')]
+    #[Test]
+    public function it_ensures_user_has_access_to_create_disclosure(string $user, int $expected): void
     {
         Queue::fake();
 
@@ -122,8 +120,8 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
             ->assertStatus($expected);
     }
 
-    /** @test */
-    public function it_allows_group_app_manager_with_access()
+    #[Test]
+    public function it_allows_group_app_manager_with_access(): void
     {
         Queue::fake();
 
@@ -150,8 +148,8 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(PrivacyDisclosure::class, 1);
     }
 
-    /** @test */
-    public function it_disallows_regular_group_user()
+    #[Test]
+    public function it_disallows_regular_group_user(): void
     {
         Queue::fake();
 
@@ -178,8 +176,8 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(PrivacyDisclosure::class, 0);
     }
 
-    /** @test */
-    public function it_allows_application_owner_to_create_privacy_disclosure()
+    #[Test]
+    public function it_allows_application_owner_to_create_privacy_disclosure(): void
     {
         Queue::fake();
 
@@ -206,8 +204,8 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(PrivacyDisclosure::class, 1);
     }
 
-    /** @test */
-    public function it_allows_application_user_to_create_privacy_disclosure()
+    #[Test]
+    public function it_allows_application_user_to_create_privacy_disclosure(): void
     {
         Queue::fake();
 
@@ -232,8 +230,8 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(PrivacyDisclosure::class, 1);
     }
 
-    /** @test */
-    public function a_user_cannot_create_privacy_disclosure_for_another_person()
+    #[Test]
+    public function a_user_cannot_create_privacy_disclosure_for_another_person(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -255,12 +253,9 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(PrivacyDisclosure::class, 0);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider changedDataProvider
-     * */
-    public function it_replaces_existing_privacy_disclosure_if_it_exists(string $key, string $value)
+    #[DataProvider('changedDataProvider')]
+    #[Test]
+    public function it_replaces_existing_privacy_disclosure_if_it_exists(string $key, string $value): void
     {
         Queue::fake();
 
@@ -320,8 +315,8 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
     }
 
-    /** @test */
-    public function it_does_not_create_a_new_privacy_disclosure_if_nothing_changes_and_sends_a_notification()
+    #[Test]
+    public function it_does_not_create_a_new_privacy_disclosure_if_nothing_changes_and_sends_a_notification(): void
     {
         Queue::fake();
 
@@ -364,7 +359,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
     }
 
-    /** @test */
+    #[Test]
     public function it_can_create_a_privacy_disclosure_with_one_char_first_name()
     {
         Queue::fake();

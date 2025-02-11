@@ -9,6 +9,8 @@ use App\Data\GlassGuide\KilometersAdjustmentData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use Exception;
 use Illuminate\Support\Facades\Cache;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
 use RicorocksDigitalAgency\Soap\Response\Response;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -16,9 +18,7 @@ use stdClass;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group GlassGuide
- */
+#[Group('GlassGuide')]
 class GetKilometersAdjustmentTest extends TestCase
 {
     use HasPayloads;
@@ -26,7 +26,7 @@ class GetKilometersAdjustmentTest extends TestCase
 
     private $action;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -35,8 +35,8 @@ class GetKilometersAdjustmentTest extends TestCase
         $this->action = $this->app->get(GetKilometersAdjustment::class);
     }
 
-    /** @test */
-    public function it_retrieves_data()
+    #[Test]
+    public function it_retrieves_data(): void
     {
         Soap::fake([
             config('services.glassguide.base_url') => Response::new(
@@ -67,16 +67,16 @@ class GetKilometersAdjustmentTest extends TestCase
         $this->assertMatchesSnapshot($result->toArray());
     }
 
-    /** @test */
-    public function it_handles_invalid_request()
+    #[Test]
+    public function it_handles_invalid_request(): void
     {
         $result = call_user_func($this->action, new GlassGuidePageRequest([]));
 
         $this->assertNull($result);
     }
 
-    /** @test */
-    public function it_doesnt_cache_invalid_response()
+    #[Test]
+    public function it_doesnt_cache_invalid_response(): void
     {
         Soap::fake([
             config('services.glassguide.base_url') => Response::new(

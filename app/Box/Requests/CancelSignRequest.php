@@ -6,8 +6,8 @@ namespace App\Box\Requests;
 
 use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\SignRequest;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 
 class CancelSignRequest extends BoxRequest
 {

@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Saloon\Contracts\PendingRequest;
+use Saloon\Http\PendingRequest;
 
 abstract class LenderQuoteRequest extends LenderRequest
 {
@@ -80,7 +80,7 @@ abstract class LenderQuoteRequest extends LenderRequest
             return null;
         }
 
-        return Date::parse($start)->diffInMonths();
+        return (int) Date::parse($start)->diffInMonths(absolute: true);
     }
 
     protected function inYears(?int $months, ?string $start): ?int
@@ -91,6 +91,6 @@ abstract class LenderQuoteRequest extends LenderRequest
             return null;
         }
 
-        return Date::parse($start)->diffInYears();
+        return (int) Date::parse($start)->diffInYears(absolute: true);
     }
 }

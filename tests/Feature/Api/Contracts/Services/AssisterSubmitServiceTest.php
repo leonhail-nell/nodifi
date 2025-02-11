@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts\Services;
+declare(strict_types=1);
 
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
@@ -11,28 +11,26 @@ use Tests\Fakes\Nodifi\Salesforce\FakeMappingService;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
-class AssisterSubmitServiceTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_can_submit_an_application_to_an_assister_with_schema_assertion(): void
-    {
-        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+uses(TenantedTestCase::class)
+    ->group('Services');
 
-        Event::fake(TriggeredService::class);
+it('can submit an application to an assister with schema assertion', function () {
+    $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->withFlowStatuses()
-            ->create();
+    Event::fake(TriggeredService::class);
 
-        $this
-            ->postJson(route('run-service', 'assister-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'flow' => $application->flowStatuses->first()->flow->slug,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonSchema('schemas/services/assister-submit.json');
-    }
-}
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withFlowStatuses()
+        ->create();
+
+    $this
+        ->postJson(route('run-service', 'assister-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'flow' => $application->flowStatuses->first()->flow->slug,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonSchema('schemas/services/assister-submit.json');
+});

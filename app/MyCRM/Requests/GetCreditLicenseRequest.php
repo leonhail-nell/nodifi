@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\MyCRM\Requests;
 
 use App\MyCRM\Data\CreditLicense;
-use Saloon\Contracts\Response as SaloonResponse;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Http\Response as SaloonResponse;
 
 class GetCreditLicenseRequest extends Request
 {

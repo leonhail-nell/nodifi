@@ -357,7 +357,6 @@ it('does not override the opportunity id if it is already set', function () {
     })->exists());
 });
 
-/** @group Slow */
 it('resolves the correct redirect target for the experience salesforce organisation', function () {
     config([
         'salesforce.organisations.psp' => $organisation = Str::random(),
@@ -386,13 +385,8 @@ it('resolves the correct redirect target for the experience salesforce organisat
             ]))
             ->assertRedirectContains('&target=my-app');
     });
-});
+})->group('Slow');
 
-/**
- * @group Slow
- *
- * @dataProvider mainSalesforceOrganisationProvider
- */
 it('resolves the correct redirect target for the main salesforce organisation', function (
     string $subdomain,
     string $target,
@@ -442,7 +436,7 @@ it('resolves the correct redirect target for the main salesforce organisation', 
     yield 'Plan' => ['plan', 'snapshot'];
 
     yield 'Anything' => ['anything', 'snapshot'];
-});
+})->group('Slow');
 
 function signPayload(string $payload, ?string $organisation = 'organisation-id')
 {

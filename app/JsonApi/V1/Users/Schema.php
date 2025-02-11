@@ -27,7 +27,7 @@ class Schema extends BaseSchema
             'applications' => 'exclude',
             'committed-commitments' => 'exclude',
             'committer-commitments' => 'exclude',
-            //'preference'           => array(),
+            // 'preference'           => array(),
             'event-logs' => 'exclude',
         ]);
     }

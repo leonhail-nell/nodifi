@@ -8,10 +8,10 @@ use App\Lenders\Integrations\Macquarie\Connectors\MacquarieConnector;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Authenticate;
 use Saloon\Contracts\Authenticator;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Auth\BasicAuthenticator;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 use Saloon\Traits\Request\HasConnector;
 

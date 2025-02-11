@@ -9,12 +9,12 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateGroupThemeRequest extends FormRequest
 {
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'primary_colour' => [

@@ -41,7 +41,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_FINANCE_ONE = '8c938f57-dec4-45bc-a3db-df2dfc7c091e';
 
-    public function run()
+    public function run(): void
     {
         $this->call(TermSeeder::class);
 
@@ -209,7 +209,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         );
         $currentAddress->occupancies()->save($currentOccupancy);
 
-        //References
+        // References
         $currentAddress->references()->save(
             Reference::factory()->make()
         );
@@ -439,7 +439,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         $part3->child()->associate($secondary);
         $part3->save();
 
-        //Reference
+        // Reference
         $application->references()->save(
             Reference::factory()->accountant()->create()
         );

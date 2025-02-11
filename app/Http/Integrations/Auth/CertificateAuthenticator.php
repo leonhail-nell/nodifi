@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Integrations\Auth;
 
 use Saloon\Contracts\Authenticator;
-use Saloon\Contracts\PendingRequest;
+use Saloon\Http\PendingRequest;
 
 class CertificateAuthenticator implements Authenticator
 {

@@ -11,8 +11,8 @@ use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\StartLoanApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
 final class RequestRateEstimateRequest extends AuthenticatedLenderRequest implements HasBody, ShouldTraceRequest

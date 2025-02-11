@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\ParallelTesting;
-use Saloon\Helpers\MockConfig;
+use Saloon\MockConfig;
 use Tests\Concerns\CreatesApplication;
 use Tests\Concerns\PreventSaloonRequests;
 

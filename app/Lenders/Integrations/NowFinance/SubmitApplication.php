@@ -57,7 +57,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $this->termGroup = "{$this->termGroup}{$this->appType}";
             $this->termSlugs = data_get($this->enums, "terms.personal.{$this->appType}");
 
-            //run access Seeker
+            // run access Seeker
             $accessSeeker = new AccessSeeker($application, $this->enums);
             $this->payload = array_merge(
                 $accessSeeker->setPayload(),
@@ -81,7 +81,7 @@ class SubmitApplication extends BaseApi implements SubmitsApplications
             $this->customerId = data_get($responseArr, 'data.customerId');
             $this->hash = data_get($responseArr, 'data.hash');
 
-            //run Submit app
+            // run Submit app
             $this->setPayload();
             $this->setRequest();
 

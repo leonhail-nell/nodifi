@@ -14,9 +14,9 @@ trait CalculatesAverageKilometers
         int $averageKilometersFor,
         int $averageKilometersThen,
     ): int {
-        $age = Date::now()
+        $age = (int) Date::now()
             ->addSecond()
-            ->diffInYears(Date::createFromDate($year));
+            ->diffInYears(Date::createFromDate($year), absolute: true);
 
         if ($age <= $averageKilometersFor) {
             return (int) round($averageKilometers * $age) * 1000;

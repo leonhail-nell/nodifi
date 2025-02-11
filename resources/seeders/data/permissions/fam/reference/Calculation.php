@@ -3,7 +3,6 @@
 $resource = 'calculations';
 
 return [
-
     'resource' => $resource,
 
     [

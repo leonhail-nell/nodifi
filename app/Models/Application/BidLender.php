@@ -49,9 +49,7 @@ class BidLender extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -101,7 +99,7 @@ class BidLender extends Model
     public function getRelated()
     {
         return [
-            //'application' => null,
+            // 'application' => null,
             'bid' => null,
             'validations' => null,
         ];

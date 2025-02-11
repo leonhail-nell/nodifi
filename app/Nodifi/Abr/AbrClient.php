@@ -13,8 +13,8 @@ use App\Nodifi\Abr\Requests\SearchByName;
 use App\Nodifi\Abr\Responses\AbnSearchResponse;
 use App\Nodifi\Abr\Responses\AcnSearchResponse;
 use App\Nodifi\Abr\Responses\SearchByNameResponse;
-use Saloon\Contracts\Response as SaloonResponse;
 use Saloon\Http\Request;
+use Saloon\Http\Response as SaloonResponse;
 
 class AbrClient
 {

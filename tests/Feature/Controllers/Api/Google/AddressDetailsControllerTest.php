@@ -100,37 +100,43 @@ dataset('errorResponseProvider', function () {
     ];
 });
 
-dataset('placesProvider', function () {
-    yield 'address_with_unit_subpremise' => [[
-        'id' => 'Eit1MS8yNjIgTWFyaW9uIFJkLCBOZXRsZXkgU0EgNTAzNywgQXVzdHJhbGlhIh4aHAoWChQKEgn1quk8ZMWwahHcfeJc32my1BICdTE',
-        'streetNumber' => 'U1/262',
-        'streetName' => 'Marion',
-        'streetType' => 'Road',
-        'suburb' => 'Netley',
-        'state' => 'South Australia',
-        'postcode' => '5037',
-        'country' => 'Australia',
-    ]];
+dataset('placesProvider', [
+    'address_with_unit_subpremise' => [
+        [
+            'id' => 'Eit1MS8yNjIgTWFyaW9uIFJkLCBOZXRsZXkgU0EgNTAzNywgQXVzdHJhbGlhIh4aHAoWChQKEgn1quk8ZMWwahHcfeJc32my1BICdTE',
+            'streetNumber' => 'U1/262',
+            'streetName' => 'Marion',
+            'streetType' => 'Road',
+            'suburb' => 'Netley',
+            'state' => 'South Australia',
+            'postcode' => '5037',
+            'country' => 'Australia',
+        ],
+    ],
 
-    yield 'address_with_suffix' => [[
-        'id' => 'ChIJFSQIWwmekGsRKVmIHH-5egk',
-        'streetNumber' => '88',
-        'streetName' => 'Beardow',
-        'streetType' => 'Street West',
-        'suburb' => 'Lismore Heights',
-        'state' => 'New South Wales',
-        'postcode' => '2480',
-        'country' => 'Australia',
-    ]];
+    'address_with_suffix' => [
+        [
+            'id' => 'ChIJFSQIWwmekGsRKVmIHH-5egk',
+            'streetNumber' => '88',
+            'streetName' => 'Beardow',
+            'streetType' => 'Street West',
+            'suburb' => 'Lismore Heights',
+            'state' => 'New South Wales',
+            'postcode' => '2480',
+            'country' => 'Australia',
+        ],
+    ],
 
-    yield 'new_zealand_address_without_street_number' => [[
-        'id' => 'EjRGaXJzdCBTdHJlZXQsIExhbnNkb3duZSwgTWFzdGVydG9uIDU4MTAsIE5ldyBaZWFsYW5kIi4qLAoUChIJ-2SsfUQhQW0RljqVAl2pZukSFAoSCaFiAXFnIUFtERDZokNh7wAF',
-        'streetNumber' => null,
-        'streetName' => 'First',
-        'streetType' => 'Street',
-        'suburb' => 'Lansdowne, Masterton',
-        'state' => 'Wellington',
-        'postcode' => '5810',
-        'country' => 'New Zealand',
-    ]];
-});
+    'new_zealand_address_without_street_number' => [
+        [
+            'id' => 'EjRGaXJzdCBTdHJlZXQsIExhbnNkb3duZSwgTWFzdGVydG9uIDU4MTAsIE5ldyBaZWFsYW5kIi4qLAoUChIJ-2SsfUQhQW0RljqVAl2pZukSFAoSCaFiAXFnIUFtERDZokNh7wAF',
+            'streetNumber' => null,
+            'streetName' => 'First',
+            'streetType' => 'Street',
+            'suburb' => 'Lansdowne, Masterton',
+            'state' => 'Wellington',
+            'postcode' => '5810',
+            'country' => 'New Zealand',
+        ],
+    ],
+]);

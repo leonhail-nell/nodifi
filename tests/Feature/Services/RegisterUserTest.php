@@ -216,10 +216,10 @@ it('validates password complexity to register a user', function (string $passwor
 
 dataset('invalidPasswordProvider', function () {
     return [
-        'too short' => ['secrets', 'The password must be at least 8 characters.'],
-        'lowercase' => ['lowercase', 'The password must contain at least one uppercase and one lowercase letter.'],
-        'uppercase' => ['uppercase', 'The password must contain at least one uppercase and one lowercase letter.'],
-        'number' => ['Secrets!', 'The password must contain at least one number.'],
-        'symbol' => ['Secret123', 'The password must contain at least one symbol.'],
+        'too short' => ['secrets', 'The password field must be at least 8 characters.'],
+        'lowercase' => ['lowercase', 'The password field must contain at least one uppercase and one lowercase letter.'],
+        'uppercase' => ['uppercase', 'The password field must contain at least one uppercase and one lowercase letter.'],
+        'number' => ['Secrets!', 'The password field must contain at least one number.'],
+        'symbol' => ['Secret123', 'The password field must contain at least one symbol.'],
     ];
 });

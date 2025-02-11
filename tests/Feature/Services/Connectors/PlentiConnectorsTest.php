@@ -6,6 +6,8 @@ namespace Tests\Feature\Services\Connectors;
 
 use App\Lenders\Integrations\Plenti\Requests\TestPersonalCredentialsRequest;
 use App\Lenders\Integrations\Plenti\Requests\TestSecuredCredentialsRequest;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Feature\Services\ConnectorsTest;
@@ -193,12 +195,10 @@ class PlentiConnectorsTest extends ConnectorsTest
     }
 
     /**
-     * @test
-     *
-     * @dataProvider createWorkingConnectorDataProvider
-     *
      * @param  class-string|null  $request
      */
+    #[DataProvider('createWorkingConnectorDataProvider')]
+    #[Test]
     public function it_creates_a_working_connector($connectorName, $settingsMap, ?string $request = null): void
     {
         Saloon::fake([
@@ -209,12 +209,10 @@ class PlentiConnectorsTest extends ConnectorsTest
     }
 
     /**
-     * @test
-     *
-     * @dataProvider failsToCreateConnectorThatDoesntWorkDataProvider
-     *
      * @param  class-string|null  $request
      */
+    #[DataProvider('failsToCreateConnectorThatDoesntWorkDataProvider')]
+    #[Test]
     public function it_fails_to_create_a_connector_that_doesnt_work($connectorTypeSlug, $settings, ?string $request = null): void
     {
         Saloon::fake([
@@ -225,12 +223,10 @@ class PlentiConnectorsTest extends ConnectorsTest
     }
 
     /**
-     * @test
-     *
-     * @dataProvider updatesWorkingConnectorDataProvider
-     *
      * @param  class-string|null  $request
      */
+    #[DataProvider('updatesWorkingConnectorDataProvider')]
+    #[Test]
     public function it_updates_a_working_connector($connectorName, $settings, $settingsMap, ?string $request = null): void
     {
         Saloon::fake([

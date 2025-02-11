@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -15,8 +16,7 @@ class GuestApplicationTest extends TenantedTestCase
     use MakesJsonApiRequests;
 
     // Guest user
-
-    /** @test */
+    #[Test]
     public function it_allows_a_guest_to_create_their_guest_application(): void
     {
         $this
@@ -29,7 +29,7 @@ class GuestApplicationTest extends TenantedTestCase
         $this->assertDatabaseCount(Application::class, 1);
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_a_guest_to_read_their_guest_application(): void
     {
         $application = Application::factory()->guest()->create();
@@ -44,7 +44,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_a_guest_to_update_their_guest_application(): void
     {
         $application = Application::factory()->guest()->create();
@@ -67,7 +67,7 @@ class GuestApplicationTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_guest_to_delete_their_guest_application(): void
     {
         $application = Application::factory()->guest()->create();
@@ -86,7 +86,7 @@ class GuestApplicationTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_guest_to_read_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();
@@ -102,7 +102,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_guest_to_update_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();
@@ -127,7 +127,7 @@ class GuestApplicationTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_guest_to_delete_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();
@@ -148,8 +148,7 @@ class GuestApplicationTest extends TenantedTestCase
     }
 
     // Group app manager
-
-    /** @test */
+    #[Test]
     public function it_allows_a_group_app_manager_to_create_a_guest_application_in_their_own_group(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -164,7 +163,7 @@ class GuestApplicationTest extends TenantedTestCase
         $this->assertDatabaseCount(Application::class, 1);
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_a_group_app_manager_to_read_a_guest_application_in_their_own_group(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -179,7 +178,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_a_group_app_manager_to_update_a_guest_application_in_their_own_group(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -202,7 +201,7 @@ class GuestApplicationTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_a_group_app_manager_to_delete_a_guest_application_in_their_own_group(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -221,7 +220,7 @@ class GuestApplicationTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_group_app_manager_to_create_a_guest_application_in_a_group_they_are_not_in(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -235,7 +234,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertStatus(422);
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -249,7 +248,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertBadRequest();
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_a_group_app_manager_to_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -267,7 +266,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertStatus(200);
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_group_app_manager_to_update_a_guest_application_in_a_group_they_are_not_in(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -286,7 +285,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertBadRequest();
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_group_app_manager_to_delete_a_guest_application_in_a_group_they_are_not_in(): void
     {
         $actor = $this->resolveActor('group_app_manager');
@@ -301,7 +300,7 @@ class GuestApplicationTest extends TenantedTestCase
             ->assertBadRequest();
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_a_group_app_manager_to_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         $actor = $this->resolveActor('group_app_manager');

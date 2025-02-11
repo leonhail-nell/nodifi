@@ -32,6 +32,13 @@ class EventLog extends Model
         'group_id',
     ];
 
+    protected $dispatchesEvents = [
+        'created' => Created::class,
+    ];
+
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'client_id' => 'string',
@@ -44,10 +51,6 @@ class EventLog extends Model
         'meta' => 'json',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-    ];
-
-    protected $dispatchesEvents = [
-        'created' => Created::class,
     ];
 
     public static function foreignKeyName()
@@ -91,7 +94,7 @@ class EventLog extends Model
      */
     public function client(): BelongsTo
     {
-        return $this->belongsTo(Passport::clientModel());
+        return $this->belongsTo(Passport::clientModel()); // @phpstan-ignore-line
     }
 
     public function user(): BelongsTo

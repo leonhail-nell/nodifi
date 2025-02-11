@@ -2,9 +2,10 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class MethodType extends FlexModel
+class MethodType extends Model
 {
     protected const FOREIGN_KEY_NAME = 'method_type_id';
 
@@ -13,7 +14,7 @@ class MethodType extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}method_types';
+    protected $table = 'flx1_method_types';
 
     /**
      * The attributes that are mass assignable.
@@ -22,6 +23,9 @@ class MethodType extends FlexModel
      */
     protected $fillable = ['client', 'side', 'name'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'side' => 'string',

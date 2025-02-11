@@ -50,7 +50,7 @@ class MigrateGroupToTenant extends Command
         parent::__construct();
     }
 
-    public function handle()
+    public function handle(): int
     {
         $this->source = $this->askForTenant('Which tenant are you moving the group from?', $this->option('source'));
         $this->target = $this->askForTenant('Which tenant are you moving the group to?', $this->option('target'));
@@ -103,6 +103,8 @@ class MigrateGroupToTenant extends Command
                 themeId: $theme->id,
             )->onQueue('migration');
         });
+
+        return static::SUCCESS;
     }
 
     private function defaultTheme(): Theme

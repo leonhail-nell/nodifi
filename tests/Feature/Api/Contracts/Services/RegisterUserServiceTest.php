@@ -1,34 +1,29 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts\Services;
+declare(strict_types=1);
 
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class RegisterUserServiceTest extends TenantedTestCase
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
+uses(TenantedTestCase::class)
+    ->group('Services');
 
-        Storage::fake();
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+beforeEach(function () {
+    Storage::fake();
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-    /** @test */
-    public function it_can_register_a_user(): void
-    {
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Hoity',
-                    'last-name' => "O'Toity",
-                    'email' => 'hoity.otoity@nodifi.com.au',
-                    'password' => 'Secret123!',
-                ],
-            ])
-            ->assertCreated()
-            ->assertJsonSchema('schemas/services/register-user.json');
-    }
-}
+it('can register a user', function () {
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Hoity',
+                'last-name' => "O'Toity",
+                'email' => 'hoity.otoity@nodifi.com.au',
+                'password' => 'Secret123!',
+            ],
+        ])
+        ->assertCreated()
+        ->assertJsonSchema('schemas/services/register-user.json');
+});

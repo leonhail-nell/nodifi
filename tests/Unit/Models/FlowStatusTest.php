@@ -4,14 +4,14 @@ namespace Tests\Unit\Models;
 
 use App\Models\Application\Application;
 use App\Models\Flex\FlowStatus;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group Models
- */
+#[Group('Models')]
 class FlowStatusTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_identifies_completed_scope(): void
     {
         FlowStatus::factory()->create([
@@ -21,7 +21,7 @@ class FlowStatusTest extends TenantedTestCase
         $this->assertCount(1, FlowStatus::completed()->get());
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_not_b2c_scope(): void
     {
         $application = Application::factory()
@@ -32,7 +32,7 @@ class FlowStatusTest extends TenantedTestCase
         $this->assertCount(1, FlowStatus::notb2c()->get());
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_not_b2c_scope_with_b2c_flow(): void
     {
         $this->withoutEvents();

@@ -61,7 +61,7 @@ final class SecuredAssetDetails extends DataTransferObject
             return 0;
         }
 
-        return Date::parse("01-01-{$yearOfManufacture}")->diffInYears();
+        return (int) Date::parse("01-01-{$yearOfManufacture}")->diffInYears(absolute: true);
     }
 
     public function toArray(): array

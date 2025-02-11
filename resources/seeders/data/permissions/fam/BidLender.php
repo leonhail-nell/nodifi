@@ -3,7 +3,6 @@
 $resource = 'bid-lenders';
 
 return [
-
     'resource' => $resource,
 
     [

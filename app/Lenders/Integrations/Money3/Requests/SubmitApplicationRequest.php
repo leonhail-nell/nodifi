@@ -12,9 +12,9 @@ use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use Saloon\Contracts\Authenticator;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Auth\TokenAuthenticator;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
 final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements HasBody, ShouldTraceRequest

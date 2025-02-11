@@ -3,13 +3,14 @@
 namespace Tests\Feature\Services\ServiceabilityCalculator;
 
 use Illuminate\Http\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-/**
- * @group Services
- * @group Serviceability
- */
+#[Group('Services')]
+#[Group('Serviceability')]
 class ServiceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
@@ -110,7 +111,7 @@ class ServiceTest extends TenantedTestCase
         yield 'Hutt River' => ['Hutt River', Response::HTTP_UNPROCESSABLE_ENTITY];
     }
 
-    /** @test */
+    #[Test]
     public function it_can_determine_loan_serviceability(): void
     {
         $this
@@ -122,7 +123,7 @@ class ServiceTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_numeric_values_for_optional_fields(): void
     {
         $this
@@ -148,7 +149,7 @@ class ServiceTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_values_greater_than_zero_for_numeric_fields(): void
     {
         $this
@@ -172,7 +173,7 @@ class ServiceTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_zero_values_for_certain_numeric_fields(): void
     {
         $this
@@ -188,11 +189,8 @@ class ServiceTest extends TenantedTestCase
             ->assertStatus(Response::HTTP_OK);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider numberOfApplicantsProvider
-     */
+    #[DataProvider('numberOfApplicantsProvider')]
+    #[Test]
     public function it_requires_a_valid_number_of_applicants(?int $applicants, int $status): void
     {
         $response = $this
@@ -208,7 +206,7 @@ class ServiceTest extends TenantedTestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_secondary_applicant_income_if_two_applicents(): void
     {
         $this
@@ -220,7 +218,7 @@ class ServiceTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_secondary_applicant_income_greater_than_or_equal_to_zero(): void
     {
         $this
@@ -233,11 +231,8 @@ class ServiceTest extends TenantedTestCase
             ]);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider dependantCountProvider
-     */
+    #[DataProvider('dependantCountProvider')]
+    #[Test]
     public function it_requires_a_valid_number_of_dependants(?int $dependants, int $status): void
     {
         $response = $this
@@ -253,11 +248,8 @@ class ServiceTest extends TenantedTestCase
         }
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider relationshipStatusProvider
-     */
+    #[DataProvider('relationshipStatusProvider')]
+    #[Test]
     public function it_requires_a_valid_relationship_status(?string $relationshipStatus, int $status): void
     {
         $response = $this
@@ -273,11 +265,8 @@ class ServiceTest extends TenantedTestCase
         }
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider residentialStatusProvider
-     */
+    #[DataProvider('residentialStatusProvider')]
+    #[Test]
     public function it_requires_a_valid_residential_status(?string $residentialStatus, int $status): void
     {
         $response = $this
@@ -293,11 +282,8 @@ class ServiceTest extends TenantedTestCase
         }
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider stateProvider
-     */
+    #[DataProvider('stateProvider')]
+    #[Test]
     public function it_requires_a_valid_state(?string $state, int $status): void
     {
         $response = $this

@@ -26,7 +26,7 @@ class SubmitPreviousEnquiry implements ShouldQueue
         public EquifaxReport $equifaxReport,
     ) {}
 
-    public function handle()
+    public function handle(): void
     {
         try {
             $response = (new PreviousEnquiryRequest(

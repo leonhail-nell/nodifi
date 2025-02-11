@@ -758,87 +758,85 @@ it('will get related people parent parts', function (): void {
     $this->assertEquals(2, $application->relatedPeople()->get()->count());
 });
 
-it('resolves the application type', function ($application, $type) {
-    expect($application()->type)->toBe($type());
-})
-    ->with([
-        'Consumer Individual' => [
-            'application' => fn () => Application::factory()->consumerIndividual()->create(),
-            'type' => fn () => ApplicationType::consumerIndividual(),
-        ],
-        'Consumer Individual NBS' => [
-            'application' => fn () => Application::factory()->consumerIndividualNbs()->create(),
-            'type' => fn () => ApplicationType::consumerIndividualNonBorrowingSpouse(),
-        ],
-        'Consumer Joint' => [
-            'application' => fn () => Application::factory()->consumerJoint()->create(),
-            'type' => fn () => ApplicationType::consumerJoint(),
-        ],
-        'Commercial Company' => [
-            'application' => fn () => Application::factory()->withLoan([
-                'finance_for_business_purposes' => YesNo::Yes->value,
-                'kind_id' => Kinds\Loan::company()->value,
-            ])->create(),
-            'type' => fn () => ApplicationType::commercialCompany(),
-        ],
-        'Commercial Sole Trader' => [
-            'application' => fn () => Application::factory()->commercialSoleTrader()->create(),
-            'type' => fn () => ApplicationType::commercialSoleTrader(),
-        ],
-        'Commercial Partnership' => [
-            'application' => fn () => Application::factory()->commercialPartnership()->create(),
-            'type' => fn () => ApplicationType::commercialPartnership(),
-        ],
-        'Commercial PayG Chattel Mortgage' => [
-            'application' => fn () => Application::factory()->commercialPaygChattelMortgage()->create(),
-            'type' => fn () => ApplicationType::commercialPAYGChattelMortgage(),
-        ],
-        'Commercial Trust Individual Trustee' => [
-            'application' => fn () => Application::factory()->commercialTrustIndividualTrustee()->create(),
-            'type' => fn () => ApplicationType::commercialTrustIndividualTrustee(),
-        ],
-        'Commercial Lending' => [
-            'application' => fn () => Application::factory()->commercialLending()->create(),
-            'type' => fn () => ApplicationType::commercialLending(),
-        ],
-    ]);
+it('resolves the application type', function (Application $application, ApplicationType $type) {
+    expect($application->type)->toBe($type);
+})->with([
+    'Consumer Individual' => [
+        fn () => Application::factory()->consumerIndividual()->create(),
+        fn () => ApplicationType::consumerIndividual(),
+    ],
+    'Consumer Individual NBS' => [
+        fn () => Application::factory()->consumerIndividualNbs()->create(),
+        fn () => ApplicationType::consumerIndividualNonBorrowingSpouse(),
+    ],
+    'Consumer Joint' => [
+        fn () => Application::factory()->consumerJoint()->create(),
+        fn () => ApplicationType::consumerJoint(),
+    ],
+    'Commercial Company' => [
+        fn () => Application::factory()->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'kind_id' => Kinds\Loan::company()->value,
+        ])->create(),
+        fn () => ApplicationType::commercialCompany(),
+    ],
+    'Commercial Sole Trader' => [
+        fn () => Application::factory()->commercialSoleTrader()->create(),
+        fn () => ApplicationType::commercialSoleTrader(),
+    ],
+    'Commercial Partnership' => [
+        fn () => Application::factory()->commercialPartnership()->create(),
+        fn () => ApplicationType::commercialPartnership(),
+    ],
+    'Commercial PayG Chattel Mortgage' => [
+        fn () => Application::factory()->commercialPaygChattelMortgage()->create(),
+        fn () => ApplicationType::commercialPAYGChattelMortgage(),
+    ],
+    'Commercial Trust Individual Trustee' => [
+        fn () => Application::factory()->commercialTrustIndividualTrustee()->create(),
+        fn () => ApplicationType::commercialTrustIndividualTrustee(),
+    ],
+    'Commercial Lending' => [
+        fn () => Application::factory()->commercialLending()->create(),
+        fn () => ApplicationType::commercialLending(),
+    ],
+]);
 
-it('resolves the application type when the type is explicitly set', function ($type) {
+it('resolves the application type when the type is explicitly set', function (ApplicationType $type) {
     $application = Application::factory()->create([
         'type' => $type,
     ]);
 
     expect($application->refresh()->type)->toBe($type);
-})
-    ->with([
-        'Consumer Individual' => [
-            'type' => fn () => ApplicationType::consumerIndividual(),
-        ],
-        'Consumer Individual NBS' => [
-            'type' => fn () => ApplicationType::consumerIndividualNonBorrowingSpouse(),
-        ],
-        'Consumer Joint' => [
-            'type' => fn () => ApplicationType::consumerJoint(),
-        ],
-        'Commercial Company' => [
-            'type' => fn () => ApplicationType::commercialCompany(),
-        ],
-        'Commercial Sole Trader' => [
-            'type' => fn () => ApplicationType::commercialSoleTrader(),
-        ],
-        'Commercial Partnership' => [
-            'type' => fn () => ApplicationType::commercialPartnership(),
-        ],
-        'Commercial PayG Chattel Mortgage' => [
-            'type' => fn () => ApplicationType::commercialPAYGChattelMortgage(),
-        ],
-        'Commercial Trust Individual Trustee' => [
-            'type' => fn () => ApplicationType::commercialTrustIndividualTrustee(),
-        ],
-        'Commercial Lending' => [
-            'type' => fn () => ApplicationType::commercialLending(),
-        ],
-    ]);
+})->with([
+    'Consumer Individual' => [
+        fn () => ApplicationType::consumerIndividual(),
+    ],
+    'Consumer Individual NBS' => [
+        fn () => ApplicationType::consumerIndividualNonBorrowingSpouse(),
+    ],
+    'Consumer Joint' => [
+        fn () => ApplicationType::consumerJoint(),
+    ],
+    'Commercial Company' => [
+        fn () => ApplicationType::commercialCompany(),
+    ],
+    'Commercial Sole Trader' => [
+        fn () => ApplicationType::commercialSoleTrader(),
+    ],
+    'Commercial Partnership' => [
+        fn () => ApplicationType::commercialPartnership(),
+    ],
+    'Commercial PayG Chattel Mortgage' => [
+        fn () => ApplicationType::commercialPAYGChattelMortgage(),
+    ],
+    'Commercial Trust Individual Trustee' => [
+        fn () => ApplicationType::commercialTrustIndividualTrustee(),
+    ],
+    'Commercial Lending' => [
+        fn () => ApplicationType::commercialLending(),
+    ],
+]);
 
 it('has an application type that falls through to computed application type', function () {
     $application = Application::create();
@@ -1358,38 +1356,36 @@ it('can identify when a user is the applications Co-Pilot referrer or within the
         ->and($application->isCoPilotReferredBy(User::factory()->create()))->toBeFalse();
 })->with('applicationCoPilotProvider');
 
-dataset('applicationCoPilotProvider', function () {
-    return [
-        'Co-Pilot' => [
-            'application' => fn () => Application::factory()->coPilotApplication()->create(),
-            'expected' => true,
-        ],
-        'Co-Pilot without a hub set' => [
-            'application' => fn () => Application::factory()->coPilotApplication()->create([
-                'referred_to_id' => null,
-            ]),
-            'expected' => false,
-        ],
-        'Tick n Flick with Referred' => [
-            'application' => fn () => Application::factory()->withReferral()->referred()->create([
-                'referred_to_id' => ReferralHub::factory()->create()->id,
-            ]),
-            'expected' => false,
-        ],
-        'Tick n Flick without Referred' => [
-            'application' => fn () => Application::factory()->withReferral()->create(),
-            'expected' => false,
-        ],
-        'Consumer application not referred' => [
-            'application' => fn () => Application::factory()->consumerNonBorrowingSpouse()->create(),
-            'expected' => false,
-        ],
-        'Commercial application not referred' => [
-            'application' => fn () => Application::factory()->commercialEntity()->create(),
-            'expected' => false,
-        ],
-    ];
-});
+dataset('applicationCoPilotProvider', [
+    'Co-Pilot' => [
+        fn () => Application::factory()->coPilotApplication()->create(),
+        true,
+    ],
+    'Co-Pilot without a hub set' => [
+        fn () => Application::factory()->coPilotApplication()->create([
+            'referred_to_id' => null,
+        ]),
+        false,
+    ],
+    'Tick n Flick with Referred' => [
+        fn () => Application::factory()->withReferral()->referred()->create([
+            'referred_to_id' => ReferralHub::factory()->create()->id,
+        ]),
+        false,
+    ],
+    'Tick n Flick without Referred' => [
+        fn () => Application::factory()->withReferral()->create(),
+        false,
+    ],
+    'Consumer application not referred' => [
+        fn () => Application::factory()->consumerNonBorrowingSpouse()->create(),
+        false,
+    ],
+    'Commercial application not referred' => [
+        fn () => Application::factory()->commercialEntity()->create(),
+        false,
+    ],
+]);
 
 /**
  * Note:

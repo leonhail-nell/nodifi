@@ -31,6 +31,8 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $monthly_amount
  * @property-read \App\Nodifi\Money\Money $total_monthly_amount
  * @property-read \Carbon\CarbonInterval $duration
+ * @property-read int $months_active
+ * @property-read int $duration_in_months
  */
 class Income extends Model
 {
@@ -105,9 +107,7 @@ class Income extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -273,7 +273,7 @@ class Income extends Model
             return $this->estimated_term_in_months;
         }
 
-        return $this->start_date?->diffInMonths($this->end_date) ?: 0;
+        return (int) $this->start_date?->diffInMonths($this->end_date, absolute: true) ?: 0;
     }
 
     public function getYearsAttribute(): int
@@ -337,13 +337,6 @@ class Income extends Model
         return $this->income_kind?->equals(IncomeKind::selfEmployed()) ?: false;
     }
 
-    public function monthsActive(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))
-        );
-    }
-
     public function isPAYGEmployment(): bool
     {
         return IncomeKind::tryFrom($this->income_kind)?->equals(IncomeKind::PAYGEmployment()) ?: false;
@@ -352,20 +345,6 @@ class Income extends Model
     public function getEmployerContactPhoneAttribute(): ?string
     {
         return $this->employment_contact_phone ?: $this->contact_person_direct_mobile;
-    }
-
-    public function durationInMonths(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => (int) round(Date::parse($this->end_date)->floatDiffInMonths(Date::parse($this->start_date)))
-        );
-    }
-
-    public function occupation(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => $this->isSelfEmployed() ? $this->nature_of_business : $this->job_title
-        );
     }
 
     public function isNoIncome(): bool
@@ -386,6 +365,33 @@ class Income extends Model
     public function isSecondaryNonEmployed(): bool
     {
         return ! $this->isEmployed() && $this->isSecondary();
+    }
+
+    protected function monthsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => (int) Date::parse($this->end_date)->diffInMonths(
+                Date::parse($this->start_date),
+                absolute: true
+            )
+        );
+    }
+
+    protected function durationInMonths(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => (int) round(Date::parse($this->end_date)->diffInMonths(
+                Date::parse($this->start_date),
+                absolute: true
+            ))
+        );
+    }
+
+    protected function occupation(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => $this->isSelfEmployed() ? $this->nature_of_business : $this->job_title
+        );
     }
 
     protected function lender(): Attribute

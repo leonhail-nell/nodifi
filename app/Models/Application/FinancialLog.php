@@ -56,6 +56,9 @@ class FinancialLog extends Model implements FamResource
         'external_reference',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'application_id' => 'string',
         'kind_id' => 'string',

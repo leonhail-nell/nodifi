@@ -7,16 +7,16 @@ namespace Tests\Browser;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Browser\Pages\ApplicationFilesPage;
 use Tests\Browser\Pages\ListDraftsPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Group('Browser')]
 class ViewApplicationFilesTest extends TenantedDuskTestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -25,10 +25,8 @@ class ViewApplicationFilesTest extends TenantedDuskTestCase
         }
     }
 
-    /**
-     * @test
-     */
-    public function it_creates_and_displays_correct_box_folders()
+    #[Test]
+    public function it_creates_and_displays_correct_box_folders(): void
     {
         $application = Application::factory()
             ->draft()

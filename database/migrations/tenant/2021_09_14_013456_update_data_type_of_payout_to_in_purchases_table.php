@@ -12,7 +12,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('purchases', function (Blueprint $table) {
-            $table->string('payout_to', 50)->change();
+            $table->string('payout_to', 50)->nullable()->change();
         });
     }
 

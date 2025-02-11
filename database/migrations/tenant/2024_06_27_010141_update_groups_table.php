@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,7 +15,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('groups', function (Blueprint $table) {
-            $table->string('crm')->nullable()->change();
+            $table->string('crm')->nullable()->default(Crm::MyCRM)->change();
         });
     }
 };

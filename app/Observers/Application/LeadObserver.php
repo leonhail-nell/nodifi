@@ -47,10 +47,10 @@ class LeadObserver
 
     private function routeLeadToCrm(Lead $lead): void
     {
-        match (true) {
-            $lead->application?->group?->usesNodifiCrm() => PushLeadToNodifiCrm::dispatch($lead)->afterCommit(),
-            $lead->application?->group?->usesPsp() => PushLeadToPSP::dispatch($lead)->afterCommit(),
+        defer(fn () => match (true) {
+            $lead->application?->group?->usesNodifiCrm() => PushLeadToNodifiCrm::dispatch($lead),
+            $lead->application?->group?->usesPsp() => PushLeadToPSP::dispatch($lead),
             default => null,
-        };
+        });
     }
 }

@@ -27,6 +27,9 @@ class Lender extends Model
 
     protected $guarded = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'categories' => 'array',
         'centrelink_only' => 'boolean',

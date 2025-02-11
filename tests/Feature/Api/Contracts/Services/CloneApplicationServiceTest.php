@@ -1,38 +1,33 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts\Services;
+declare(strict_types=1);
 
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class CloneApplicationServiceTest extends TenantedTestCase
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
+uses(TenantedTestCase::class)
+    ->group('Services');
 
-        Storage::fake();
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+beforeEach(function () {
+    Storage::fake();
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-    /** @test */
-    public function it_can_clone_an_application(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->consumerIndividual()->create();
+it('can clone an application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->consumerIndividual()->create();
 
-        $this
-            ->postJson(
-                route('run-service', 'clone'),
-                [
-                    'data' => [
-                        'source-application-id' => $application->getKey(),
-                    ],
+    $this
+        ->postJson(
+            route('run-service', 'clone'),
+            [
+                'data' => [
+                    'source-application-id' => $application->getKey(),
                 ],
-            )
-            ->assertOk()
-            ->assertJsonSchema('schemas/services/clone-application.json');
-    }
-}
+            ],
+        )
+        ->assertOk()
+        ->assertJsonSchema('schemas/services/clone-application.json');
+});

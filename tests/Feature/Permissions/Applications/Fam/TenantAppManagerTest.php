@@ -7,13 +7,14 @@ use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\Lender;
 use App\User;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FactoryHelpers;
 
-/**
- * @group Permissions
- * @group FAM
- * @group FAM-Resource
- */
+#[Group('Permissions')]
+#[Group('FAM')]
+#[Group('FAM-Resource')]
 final class TenantAppManagerTest extends FamResource
 {
     public function actor(): User
@@ -24,10 +25,10 @@ final class TenantAppManagerTest extends FamResource
     /**
      * This exists only to be able to run create tests for this actor exclusively.
      *
-     * @test
      *
-     * @dataProvider famResourceProvider
      **/
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_create_a_resource(string $resource, string $relationship): void
     {
         parent::can_create_a_resource(...func_get_args());
@@ -35,11 +36,9 @@ final class TenantAppManagerTest extends FamResource
 
     /**
      * This exists only to be able to run read tests for this actor exclusively.
-     *
-     * @test
-     *
-     * @dataProvider famResourceProvider
      */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_read_a_resource(
         string $resource,
         string $method,
@@ -51,11 +50,9 @@ final class TenantAppManagerTest extends FamResource
 
     /**
      * This exists only to be able to run update tests for this actor exclusively.
-     *
-     * @test
-     *
-     * @dataProvider famResourceProvider
      */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_update_a_resource(
         string $resource,
         string $method,
@@ -67,11 +64,9 @@ final class TenantAppManagerTest extends FamResource
 
     /**
      * This exists only to be able to run delete tests for this actor exclusively.
-     *
-     * @test
-     *
-     * @dataProvider famResourceProvider
      */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_delete_a_resource(
         string $resource,
         string $method,
@@ -81,11 +76,8 @@ final class TenantAppManagerTest extends FamResource
         parent::can_delete_a_resource(...func_get_args());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_read_resources_in_a_group_they_are_not_in(
         string $resource,
         string $method,
@@ -103,11 +95,8 @@ final class TenantAppManagerTest extends FamResource
             ->assertFetchedOne($related);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_create_resources_in_a_group_they_are_not_in(
         string $resource,
         string $method,
@@ -139,17 +128,14 @@ final class TenantAppManagerTest extends FamResource
             $this->assertSame(1, $application->{$method}()->count());
         } else {
             $this->assertDatabaseHas(
-                Resources::getModel($resource),
+                Resources::getClass($resource),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_update_resources_in_a_group_they_are_not_in(
         string $resource,
         string $method,
@@ -184,11 +170,8 @@ final class TenantAppManagerTest extends FamResource
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_delete_resources_in_a_group_they_are_not_in(
         string $resource,
         string $method,

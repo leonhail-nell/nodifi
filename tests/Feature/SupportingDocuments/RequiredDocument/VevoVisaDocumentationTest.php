@@ -4,10 +4,9 @@ namespace Tests\Feature\SupportingDocuments\RequiredDocument;
 
 use App\Models\Application\Person;
 use App\SupportingDocuments\RequiredDocument\ProofOfIdentity\VevoVisaDocumentation;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group SupportingDocuments
- */
+#[Group('SupportingDocuments')]
 class VevoVisaDocumentationTest extends IndividualDocumentTest
 {
     protected static string $document = VevoVisaDocumentation::class;

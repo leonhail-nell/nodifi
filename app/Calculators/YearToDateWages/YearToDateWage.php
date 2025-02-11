@@ -46,9 +46,10 @@ class YearToDateWage
 
     private function weeklyAndFortnightly(): int
     {
+        $start = $this->wage->midYearStartDate ?: $this->wage->financialYearStart;
+
         return (int) ceil(
-            ($this->wage->midYearStartDate ?: $this->wage->financialYearStart)->diffInDays($this->wage->paidToDate) /
-            $this->wage->frequency->toDaysCycle()
+            ($start)->diffInDays($this->wage->paidToDate, absolute: true) / $this->wage->frequency->toDaysCycle()
         );
     }
 

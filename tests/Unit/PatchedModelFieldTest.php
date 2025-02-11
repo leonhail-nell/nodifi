@@ -4,11 +4,12 @@ namespace Tests\Unit;
 
 use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Model;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class PatchedModelFieldTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_patches_a_single_property_in_a_patched_field(): void
     {
         $patchModel = PatchModel::make([
@@ -30,7 +31,7 @@ class PatchedModelFieldTest extends TestCase
         ], $patchModel->patched_field);
     }
 
-    /** @test */
+    #[Test]
     public function it_patches_a_single_property_in_a_nested_patched_field(): void
     {
         $patchModel = PatchModel::make([
@@ -60,7 +61,7 @@ class PatchedModelFieldTest extends TestCase
         ], $patchModel->patched_field);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_empty_a_patched_field(): void
     {
         $patchModel = PatchModel::make([
@@ -80,7 +81,7 @@ class PatchedModelFieldTest extends TestCase
         $this->assertNull($patchModel->patched_field);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_set_a_single_property_null(): void
     {
         $patchModel = PatchModel::make([

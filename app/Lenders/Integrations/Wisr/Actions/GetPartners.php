@@ -6,7 +6,7 @@ namespace App\Lenders\Integrations\Wisr\Actions;
 
 use App\Lenders\Integrations\Wisr\Requests;
 use Illuminate\Support\Collection;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 final readonly class GetPartners
 {

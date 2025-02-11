@@ -9,16 +9,16 @@ use App\Models\Application\Liability as NodifiLiability;
 use Database\Seeders\Tests\PepperCommercialApplicationTestSeeder;
 use Database\Seeders\Tests\PepperCommercialSoleTraderApplicationTestSeeder;
 use Illuminate\Support\Carbon;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Pepper
- * @group Lenders-Pepper-Mapping
- */
+#[Group('Lenders')]
+#[Group('Lenders-Mapping')]
+#[Group('Lenders-Submission')]
+#[Group('Lenders-Pepper')]
+#[Group('Lenders-Pepper-Mapping')]
 final class LiabilityTest extends TenantedTestCase
 {
     use MatchesSnapshots;
@@ -37,7 +37,7 @@ final class LiabilityTest extends TenantedTestCase
         $this->application = Application::firstWhere('guid', PepperCommercialApplicationTestSeeder::APPLICATION_SECURED);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_liability_owner_in_liabilities_for_additional_applicant(): void
     {
         $this->application->getPrimaryPerson()->liabilities()->delete();
@@ -54,7 +54,7 @@ final class LiabilityTest extends TenantedTestCase
         $this->assertSame(Owner::Primary, $details->owner);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_null_if_primary_business(): void
     {
         $newLiability = $this->application->primaryBusiness()->liabilities()->save(

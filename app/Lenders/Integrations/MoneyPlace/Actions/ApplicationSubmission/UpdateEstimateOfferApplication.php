@@ -36,21 +36,23 @@ final class UpdateEstimateOfferApplication extends ApplicationSubmission
             )
         );
 
-        if (($error = $this->traveler->getLastResponse())->failed()) {
+        $error = $this->traveler->getLastResponse();
+
+        if (is_null($error) || $error->failed()) {
             Log::error('Validation errors encountered when estimating offer with Money Place', [
-                'reference' => $error->json('id'),
-                'errors' => $error->json('errors'),
+                'reference' => $error?->json('id'),
+                'errors' => $error?->json('errors'),
             ]);
 
-            throw EstimateOfferException::unableToEstimate($this->traveler->getLastResponse());
+            throw EstimateOfferException::unableToEstimate($error);
         }
 
         if (! $response->success) {
             $error = $this->traveler->getLastResponse();
 
             Log::error('Validation errors encountered when estimating offer with Money Place', [
-                'reference' => $error->json('id'),
-                'errors' => $error->json('errors'),
+                'reference' => $error?->json('id'),
+                'errors' => $error?->json('errors'),
             ]);
 
             throw EstimateOfferException::invalidEstimateStatus($error);

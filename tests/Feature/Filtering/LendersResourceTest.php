@@ -7,14 +7,14 @@ use App\Models\Application\Lender;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
-/**
- * @group Filtering
- * @group FAM
- */
+#[Group('Filtering')]
+#[Group('FAM')]
 final class LendersResourceTest extends TenantedTestCase
 {
     use FiltersJsonApiRequests;
@@ -28,8 +28,8 @@ final class LendersResourceTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
-    /** @test */
-    public function it_can_filter_lenders_by_supported_features()
+    #[Test]
+    public function it_can_filter_lenders_by_supported_features(): void
     {
         [$consumerSecured, $commercialSecured] = Lender::factory()->createMany([
             ['name' => 'testing secured consumer first', 'features' => LenderFeature::ConsumerSecured->value],
@@ -66,8 +66,8 @@ final class LendersResourceTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
-    public function it_handles_invalid_support_flags()
+    #[Test]
+    public function it_handles_invalid_support_flags(): void
     {
         $consumerSecured = Lender::factory()->create([
             'name' => 'testing consumer secured',
@@ -90,8 +90,8 @@ final class LendersResourceTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
-    public function it_handles_empty_support_flags()
+    #[Test]
+    public function it_handles_empty_support_flags(): void
     {
         $this
             ->withResourceType('lenders')

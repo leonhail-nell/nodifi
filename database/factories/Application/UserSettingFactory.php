@@ -15,7 +15,7 @@ class UserSettingFactory extends Factory
             'bid' => $this->faker->randomElement([0, 1, null]),
             'b2b' => $this->faker->randomElement([0, 1, null]),
             'assister' => $this->faker->randomElement([0, 1, null]),
-            'locked_rate' => $this->faker->randomElement([0, 1, null]),
+            'locked_rate' => $this->faker->boolean(),
             'locked_discount' => $this->faker->numberBetween(0, 100),
             'can_submit_app_own' => $this->faker->randomElement([0, 1]),
             'can_submit_app_others' => $this->faker->randomElement([0, 1]),

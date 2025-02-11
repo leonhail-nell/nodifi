@@ -10,6 +10,7 @@ use App\Traits\EmailData;
 use App\User;
 use Illuminate\Support\Str;
 use Mail;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class SendEmailTest extends TenantedTestCase
@@ -21,7 +22,7 @@ class SendEmailTest extends TenantedTestCase
         Mail::fake();
     }
 
-    /** @test */
+    #[Test]
     public function it_can_send_an_email(): void
     {
         $data = (object) [
@@ -43,7 +44,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_can_send_an_email_without_cc(): void
     {
         $data = (object) [
@@ -62,7 +63,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_can_send_an_email_without_bcc(): void
     {
         $data = (object) [
@@ -81,7 +82,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_correct_welcome_email(): void
     {
         config([
@@ -102,7 +103,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_correct_error_file_note_email(): void
     {
         $data = (object) [
@@ -131,7 +132,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_correct_forgot_password_user_email(): void
     {
         $user = User::factory()->make();
@@ -160,7 +161,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_correct_applicant_invite_email(): void
     {
         /** @var \App\User $user */
@@ -193,7 +194,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_correct_flow_completed_by_applicant_email(): void
     {
         /** @var \App\User $applicant */
@@ -224,7 +225,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_correct_flow_completed_by_guest_applicant_email(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -249,7 +250,7 @@ class SendEmailTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_sends_correct_sf_error_email(): void
     {
         $data = (object) [

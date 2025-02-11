@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Abr\Responses;
 
 use App\Nodifi\Abr\Data\SearchResult;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

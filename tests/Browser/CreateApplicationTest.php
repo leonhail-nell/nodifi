@@ -5,17 +5,15 @@ declare(strict_types=1);
 namespace Tests\Browser;
 
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Browser\Pages\CreateApplicationPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Group('Browser')]
 class CreateApplicationTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_creates_commercial_company_entity_application_for_logged_in_user_successfully(): void
     {
         $this->resolveActor('user')->userSetting()->update([
@@ -59,9 +57,7 @@ class CreateApplicationTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_creates_consumer_asset_application_for_logged_in_user_successfully(): void
     {
         $this->resolveActor('user')->userSetting()->update([
@@ -107,9 +103,7 @@ class CreateApplicationTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_creates_consumer_asset_application_for_another_user_successfully(): void
     {
         $this->resolveActor('user')->userSetting()->update([

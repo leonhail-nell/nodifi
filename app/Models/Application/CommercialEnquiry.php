@@ -14,6 +14,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Collection;
 
+/**
+ * @property-read \Illuminate\Support\Collection<int, \App\Models\Application\Lender> $all_other_lenders
+ */
 class CommercialEnquiry extends Model
 {
     use CastsEnums;
@@ -37,9 +40,7 @@ class CommercialEnquiry extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -74,7 +75,12 @@ class CommercialEnquiry extends Model
         return $this->belongsToMany(Lender::class);
     }
 
-    public function allOtherLenders(): Attribute
+    public function primaryBankName(): string
+    {
+        return $this->primaryBank?->name ?: $this->other_bank ?: '';
+    }
+
+    protected function allOtherLenders(): Attribute
     {
         return Attribute::make(
             get: fn (mixed $value, array $attributes) => $this->alternativeLenders
@@ -84,10 +90,5 @@ class CommercialEnquiry extends Model
                     ]))->merge($lenders);
                 })
         );
-    }
-
-    public function primaryBankName(): string
-    {
-        return $this->primaryBank?->name ?: $this->other_bank ?: '';
     }
 }

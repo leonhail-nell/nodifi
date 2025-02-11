@@ -11,12 +11,20 @@ use App\Equifax\Requests\EquifaxApplyFormRequest;
 use Spatie\LaravelData\Attributes\MapOutputName;
 
 #[MapOutputName(EquifaxApplyCaseMapper::class)]
-class EmployerData extends BaseEmployerData
+final class EmployerData extends BaseEmployerData
 {
     public static function fromRequest(EquifaxApplyFormRequest $request): static
     {
-        return new static(
+        return new self(
             name: $request->input('employerName'),
+            type: EmploymentType::Current
+        );
+    }
+
+    public static function fromString(string $employerName): static
+    {
+        return new static(
+            name: $employerName,
             type: EmploymentType::Current
         );
     }

@@ -3,6 +3,8 @@
 namespace Tests\Unit\Enum;
 
 use App\Nodifi\Enum\Values\State;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TestCase;
 
@@ -36,11 +38,8 @@ class StateTest extends TestCase
         yield 'Spaces' => ['    '];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider stateAbbreviationProvider
-     */
+    #[DataProvider('stateAbbreviationProvider')]
+    #[Test]
     public function it_loads_state_from_abbreviation(string $abbreviation, string $state): void
     {
         EnumAssertions::assertSameEnum(
@@ -49,12 +48,9 @@ class StateTest extends TestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider emptyStateAbbreviationProvider
-     */
-    public function it_handles_empty_state(?string $abbreviation)
+    #[DataProvider('emptyStateAbbreviationProvider')]
+    #[Test]
+    public function it_handles_empty_state(?string $abbreviation): void
     {
         $this->assertNull(State::fromAbbreviation($abbreviation));
     }

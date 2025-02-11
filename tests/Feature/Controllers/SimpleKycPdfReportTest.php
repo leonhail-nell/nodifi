@@ -4,17 +4,17 @@ namespace Tests\Feature\Controllers;
 
 use App\Models\Application\KycLookup;
 use Illuminate\Support\Facades\URL;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Saloon;
 use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
-/**
- * @group SimpleKyc
- */
+#[Group('SimpleKyc')]
 class SimpleKycPdfReportTest extends TenantedTestCase
 {
-    /** @test */
-    public function it_redirects_to_the_simple_kyc_pdf_report()
+    #[Test]
+    public function it_redirects_to_the_simple_kyc_pdf_report(): void
     {
         Saloon::fake([
             MockResponse::make($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
@@ -34,8 +34,8 @@ class SimpleKycPdfReportTest extends TenantedTestCase
             ->assertDownload('KYC-ABC123-a-test-company.pdf');
     }
 
-    /** @test */
-    public function it_requires_valid_signature_to_download_pdf()
+    #[Test]
+    public function it_requires_valid_signature_to_download_pdf(): void
     {
         $lookup = KycLookup::factory()->complete()->create([
             'guid' => 'ABC123',
@@ -49,8 +49,8 @@ class SimpleKycPdfReportTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
-    public function it_returns_error_for_incomplete_lookup()
+    #[Test]
+    public function it_returns_error_for_incomplete_lookup(): void
     {
         $this
             ->getJson(URL::signedRoute('kyc.reports.pdf.show', KycLookup::factory()->inProgress()->create()))

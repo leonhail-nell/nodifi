@@ -38,8 +38,8 @@ class AddressData extends Data
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
-        $properties['countryCode'] = CountryCodeType::from($properties['countryCode'])->toCode();
-        $properties['streetType'] = trim($properties['streetType'] ?? '') ?: null;
+        $properties['countryCode'] = CountryCodeType::from($properties->get('countryCode'))->toCode();
+        $properties['streetType'] = trim($properties->get('streetType') ?? '') ?: null;
 
         return $properties;
     }

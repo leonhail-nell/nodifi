@@ -3,7 +3,6 @@
 $resource = 'fields';
 
 return [
-
     'resource' => $resource,
 
     [

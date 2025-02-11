@@ -7,8 +7,8 @@ use App\Box\DataTransferObjects\Folder;
 use Exception;
 use Illuminate\Http\Response as IlluminateResponse;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 use Saloon\Traits\Request\HasConnector;
 

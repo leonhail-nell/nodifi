@@ -8,6 +8,8 @@ use App\Models\Application\Group;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Database\Seeders\Tests\ValidationRulesTestSeeder;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class StrictRulesTest extends TenantedTestCase
@@ -96,11 +98,8 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider assetDescriptionProvider
-     */
+    #[DataProvider('assetDescriptionProvider')]
+    #[Test]
     public function it_requires_an_asset_description_be_provided_when_creating(?string $description, int $status): void
     {
         $this
@@ -114,11 +113,8 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider assetDescriptionProvider
-     */
+    #[DataProvider('assetDescriptionProvider')]
+    #[Test]
     public function it_requires_an_asset_description_be_provided_when_updating(?string $description, int $status): void
     {
         /** @var \App\Models\Application\Asset $asset */
@@ -136,11 +132,8 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider bankAccountNameProvider
-     */
+    #[DataProvider('bankAccountNameProvider')]
+    #[Test]
     public function it_requires_valid_bank_account_name_when_creating_an_asset(?string $name, int $status): void
     {
         $this->seed(ValidationRulesTestSeeder::class);
@@ -168,7 +161,7 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_run_non_strict_validations_when_reading_an_asset(): void
     {
         /** @var \App\Models\Application\Asset $asset */
@@ -184,7 +177,7 @@ class StrictRulesTest extends TenantedTestCase
         $this->assertSame(0, $asset->validations()->count());
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_run_non_strict_validations_when_updating_an_asset(): void
     {
         /** @var \App\Models\Application\Asset $asset */
@@ -206,11 +199,8 @@ class StrictRulesTest extends TenantedTestCase
         $this->assertSame(0, $asset->validations()->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationCreateStatusProvider
-     */
+    #[DataProvider('applicationCreateStatusProvider')]
+    #[Test]
     public function it_requires_valid_status_when_creating_an_application(?string $statusName, int $status): void
     {
         /** @var \App\Models\Application\Group $group */
@@ -235,11 +225,8 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationUpdateStatusProvider
-     */
+    #[DataProvider('applicationUpdateStatusProvider')]
+    #[Test]
     public function it_requires_valid_status_when_updating_an_application(?string $statusName, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -257,11 +244,8 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationCreateStageProvider
-     */
+    #[DataProvider('applicationCreateStageProvider')]
+    #[Test]
     public function it_requires_valid_stage_when_creating_an_application(?string $stage, int $status): void
     {
         /** @var \App\Models\Application\Group $group */
@@ -286,11 +270,8 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationUpdateStageProvider
-     */
+    #[DataProvider('applicationUpdateStageProvider')]
+    #[Test]
     public function it_requires_valid_stage_when_updating_an_application(?string $stage, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -308,11 +289,8 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationTargetProvider
-     */
+    #[DataProvider('applicationTargetProvider')]
+    #[Test]
     public function it_requires_valid_target_when_updating_an_application(?string $target, int $status): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -330,11 +308,8 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider primaryCountryOfCitizenshipProvider
-     */
+    #[DataProvider('primaryCountryOfCitizenshipProvider')]
+    #[Test]
     public function it_validates_primary_country_of_citizenship_should_exists_in_country_enum(?string $name, int $statusCode): void
     {
         /** @var \App\Models\Application\Application $application */

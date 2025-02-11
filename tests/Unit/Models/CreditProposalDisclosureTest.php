@@ -178,7 +178,12 @@ it('determines record will not be void if credit proposal disclosure has no chan
     );
 });
 
-it('handles the rendering for different estimate fee types', function (bool $hasPayment, ?ReferralHubFeeType $method, ?float $estimate, ?string $expected) {
+it('handles the rendering for different estimate fee types', function (
+    bool $hasPayment,
+    ?ReferralHubFeeType $method,
+    ?float $estimate,
+    ?string $expected,
+) {
     /** @var \App\Models\Application\Application */
     $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
 

@@ -3,7 +3,6 @@
 // * Plenti Nodifi value => API value
 
 return [
-
     'ownership_status' => [
         'Mortgage - Owner Occupied' => 'OwnAHomeWithMortgage',
         'Own Outright' => 'OwnAHomeWithoutMortgage',
@@ -83,10 +82,10 @@ return [
         'Private Sale' => 'Purchase',
         'Refinance' => 'Refinance',
         'Sale & Buyback' => 'Purchase',
-        'Pre-Approval' => '', //* No Mapping
-        'Purchase' => '', //* No Mapping
-        'Top up' => '', //* No Mapping
-        'Variation' => '', //* No Mapping
+        'Pre-Approval' => '', // * No Mapping
+        'Purchase' => '', // * No Mapping
+        'Top up' => '', // * No Mapping
+        'Variation' => '', // * No Mapping
     ],
     'sale_type' => [
         'Dealer' => 'Dealer',
@@ -140,5 +139,4 @@ return [
             'balloonPaymentConsentConfirmation' => 'plenti-balloon-001',
         ],
     ],
-
 ];

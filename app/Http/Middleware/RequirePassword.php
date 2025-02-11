@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class RequirePassword
 {
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): \Symfony\Component\HttpFoundation\Response
     {
         abort_if(
             blank($request->input('password')),

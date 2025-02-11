@@ -6,6 +6,7 @@ use App\Models\Application\EventLog;
 use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -13,10 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
-/**
- * @property string $slug
- */
-class Flow extends FlexModel
+class Flow extends Model
 {
     use HasFactory;
 
@@ -39,7 +37,7 @@ class Flow extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}flows';
+    protected $table = 'flx1_flows';
 
     /**
      * The attributes that are mass assignable.
@@ -48,6 +46,9 @@ class Flow extends FlexModel
      */
     protected $fillable = ['slug', 'description', 'controller', 'config'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'slug' => 'string',
@@ -171,7 +172,7 @@ class Flow extends FlexModel
 
                         foreach ($block->settings as $setting) {
                             // default value
-                            $settingValue = $setting->value;
+                            $settingValue = $setting->value ?: '';
 
                             // lets check the value for listeners then overwrite
                             $values = json_decode($settingValue, true);
@@ -331,8 +332,8 @@ class Flow extends FlexModel
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, vsprintf('%s_%s', [
-            $this->prefix('flow'),
-            $this->prefix('tag'),
+            'flx1_flow',
+            'flx1_tag',
         ]));
     }
 

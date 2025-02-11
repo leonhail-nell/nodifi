@@ -5,6 +5,8 @@ namespace Tests\Unit\Enum;
 use App\Nodifi\Enum\Kinds\Asset;
 use App\Nodifi\Enum\Kinds\Expense;
 use App\Nodifi\Enum\Kinds\Liability;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class KindsTest extends TestCase
@@ -18,12 +20,9 @@ class KindsTest extends TestCase
         yield 'Stock & Equipment' => [fn () => Asset::stockEquipment(), 'Stock & Equipment'];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider kindsWithAmpersandProvider
-     */
-    public function it_handles_enum_with_ampersand(callable $kind, string $expected)
+    #[DataProvider('kindsWithAmpersandProvider')]
+    #[Test]
+    public function it_handles_enum_with_ampersand(callable $kind, string $expected): void
     {
         $this->assertSame($expected, $kind()->label);
     }

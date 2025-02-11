@@ -26,7 +26,7 @@ class Identifier extends Data
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
-        $properties->put('isCurrentIndicator', $properties->get('isCurrentIndicator') === 'Y' ? YesNo::Yes : YesNo::No);
+        $properties['isCurrentIndicator'] = ($properties->get('isCurrentIndicator') === 'Y') ? YesNo::Yes : YesNo::No;
 
         return $properties;
     }

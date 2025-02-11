@@ -4,19 +4,17 @@ namespace Tests\Browser;
 
 use App\Models\Application\Application;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Browser\Pages\ListLostPage;
 use Tests\Browser\Pages\ListSettledPage;
 use Tests\Browser\Pages\ListSubmissionsPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Group('Browser')]
 class CloseApplicationTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_closes_applications(): void
     {
         $application1 = Application::factory()

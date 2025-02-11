@@ -5,6 +5,8 @@ namespace Tests\Feature\Api\Resources\Fam;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 final class AssisterSubmissionTest extends SubmissionResources
 {
@@ -12,11 +14,8 @@ final class AssisterSubmissionTest extends SubmissionResources
 
     public string $submissionResource = 'assister-submissions';
 
-    /**
-     * @test
-     *
-     * @dataProvider externalDataProvider
-     */
+    #[DataProvider('externalDataProvider')]
+    #[Test]
     public function it_requires_an_external_data_in_array_format_when_creating(
         ?array $externalData,
         int $status,
@@ -60,19 +59,19 @@ final class AssisterSubmissionTest extends SubmissionResources
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_update_a_single_property_in_nested_object_in_external_data(): void
     {
         parent::it_can_update_a_single_property_in_nested_object_in_external_data();
     }
 
-    /** @test */
+    #[Test]
     public function it_can_return_a_json_object_from_external_data(): void
     {
         parent::it_can_return_a_json_object_from_external_data();
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_active_submissions(): void
     {
         parent::it_identifies_active_submissions();

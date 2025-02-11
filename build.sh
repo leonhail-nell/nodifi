@@ -2,13 +2,6 @@
 
 echo "# Preparing backend #"
 
-if ! [ -f "./database/telescope.sqlite" ]; then
-    echo "Telescope DB does not exist, creating now..."
-    touch database/telescope.sqlite
-else
-    echo "Telescope DB already exists"
-fi
-
 if ! [ -f "./storage/oauth-private.key" -a -f "./storage/oauth-public.key" ]; then
     echo "Passport keys do not exist"
     php artisan passport:keys
@@ -44,7 +37,6 @@ fi
 
 echo "# Fix permissions for Apache #"
 
-chown www-data:www-data database/telescope.sqlite
 chown -R www-data:www-data storage/
 
 echo "Done!"

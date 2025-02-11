@@ -14,7 +14,7 @@ class EmploymentData extends BaseEmploymentData
 {
     public static function prepareForPipeline(Collection $properties): Collection
     {
-        $properties['employer'] = EmployerData::from($properties->only('employerName'));
+        $properties['employer'] = EmployerData::fromString($properties->get('employerName'));
 
         return $properties;
     }

@@ -8,18 +8,12 @@ use App\Data\Quotes\QuoteSettingDetailedData;
 use App\Models\Application\QuoteSetting;
 use Tests\TenantedTestCase;
 
-/**
- * @group Quotes
- */
-class QuoteSettingDetailedDataTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_build_a_quote_setting_dto_from_quote_setting(): void
-    {
-        $quoteSetting = QuoteSetting::factory()->forJetski()->create([
-            'property_owner' => null,
-        ]);
+uses(TenantedTestCase::class)->group('Quotes');
 
-        $this->assertInstanceOf(QuoteSettingDetailedData::class, QuoteSettingDetailedData::from($quoteSetting));
-    }
-}
+it('build a quote setting dto from quote setting', function () {
+    $quoteSetting = QuoteSetting::factory()->forJetski()->create([
+        'property_owner' => null,
+    ]);
+
+    expect(QuoteSettingDetailedData::from($quoteSetting))->toBeInstanceOf(QuoteSettingDetailedData::class);
+});

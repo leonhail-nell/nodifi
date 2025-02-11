@@ -6,18 +6,15 @@ namespace Tests\Browser;
 
 use App\Models\Application\Group;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes;
 use Tests\Browser\Components\DefaultGroupModal;
 use Tests\Browser\Pages\HomePage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Attributes\Group('Browser')]
 class SaveDefaultGroupTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_auto_selects_group_on_login(): void
     {
         $user = $this->resolveActor('user');
@@ -34,9 +31,7 @@ class SaveDefaultGroupTest extends TenantedDuskTestCase
         $this->assertEquals(1, $user->refresh()->default_group_id);
     }
 
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_selects_a_group_manually(): void
     {
         $user = $this->resolveActor('group_app_manager');

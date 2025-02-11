@@ -18,13 +18,15 @@ final class SubmitQuote extends ApplicationSubmission
             SubmitQuoteRequest::make($this->traveler->getLenderSubmission(), $this->traveler->getMacquarieAccessTokenId())
         );
 
-        if (($error = $this->traveler->getLastResponse())->failed()) {
+        $error = $this->traveler->getLastResponse();
+
+        if (is_null($error) || $error->failed()) {
             Log::error('Validation errors encountered when quoting to Macquarie', [
-                'message' => $error->json('errors')[0]['message'],
-                'errors' => $error->json('errors'),
+                'message' => $error?->json('errors')[0]['message'],
+                'errors' => $error?->json('errors'),
             ]);
 
-            throw QuoteSubmissionException::unableToQuote($this->traveler->getLastResponse());
+            throw QuoteSubmissionException::unableToQuote($error);
         }
 
         $this->traveler->setMacquarieQuote($response);

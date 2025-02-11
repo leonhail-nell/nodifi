@@ -89,7 +89,7 @@ class UploadSupportingDocuments implements ShouldQueue
             ->map(fn (Requirement $requirement) => $requirement->requirements()->map(function (RequiredDocument $document) {
                 $owner = $document instanceof OtherDocument
                     ? $document->owner->applicationName()
-                    : $document->owner->name();
+                    : ($document->owner instanceof Application ? $document->owner->name : $document->owner->name());
 
                 return collect($document->existingFiles())->mapWithKeys(fn (string $path) => [
                     "{$this->application->file_path}/{$path}" => vsprintf('%s - %s - %s', [

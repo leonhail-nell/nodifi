@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use PHPUnit\Framework\Attributes\Test;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
 use RicorocksDigitalAgency\Soap\Response\Response;
 use Tests\TenantedTestCase;
 
 class GlassGuideControllerTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_returns_unauthorized_for_years_endpoint(): void
     {
         $this
@@ -18,7 +19,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_unauthorized_for_manufacturers_endpoint(): void
     {
         $this
@@ -26,7 +27,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_unauthorized_for_models_endpoint(): void
     {
         $this
@@ -34,7 +35,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_unauthorized_for_variants_endpoint(): void
     {
         $this
@@ -42,7 +43,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_unauthorized_for_auto_details_endpoint(): void
     {
         $this
@@ -50,7 +51,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_unauthorized_for_vehicle_specification_endpoint(): void
     {
         $this
@@ -58,7 +59,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_unauthorized_for_kilometer_adjustment_endpoint(): void
     {
         $this
@@ -66,7 +67,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_years(): void
     {
         $this->fakeSoapRequest('GetListOfYears(A)');
@@ -79,7 +80,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ->assertJsonStructure([]);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_manufacturers(): void
     {
         $this->fakeSoapRequest('GetListOfMakesyearFromTo(A,2022,2022)');
@@ -97,7 +98,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_models(): void
     {
         $this->fakeSoapRequest('GetListOfModelsYearFromTo(A,TOY,2022,2022)');
@@ -118,7 +119,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_variants(): void
     {
         $this->fakeSoapRequest('GetListOfVariants(CAM,TOY,A,2022,2022,2022)');
@@ -139,7 +140,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_auto_details(): void
     {
         $this->fakeSoapRequest('GetAutoDetailsSpeByMake(CAM,TOY,A,2022,ASCENT + SAT NAV HYBRID)');
@@ -174,7 +175,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_vehicle_specification(): void
     {
         $this->fakeSoapRequest('GetAutoDetailsSpecification(08XK22)');
@@ -275,7 +276,7 @@ class GlassGuideControllerTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_kilometer_adjustment(): void
     {
         $this->fakeSoapRequest('GetKilometerAdjustment(A,08XI22,15,12)');

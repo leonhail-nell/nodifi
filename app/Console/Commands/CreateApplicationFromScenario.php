@@ -33,7 +33,7 @@ class CreateApplicationFromScenario extends Command
     /** @var class-string<\Database\Seeders\Scenarios\SubmissionScenarioSeeder> */
     protected string $scenario;
 
-    public function handle()
+    public function handle(): void
     {
         $this->tenant = $this->askForTenant('Which tenant do you want to seed an application for?');
 

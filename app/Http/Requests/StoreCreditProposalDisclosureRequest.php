@@ -21,7 +21,7 @@ class StoreCreditProposalDisclosureRequest extends FormRequest
         ]);
     }
 
-    public function attributes()
+    public function attributes(): array
     {
         return [
             'needs_objectives' => 'immediate goals and objectives',

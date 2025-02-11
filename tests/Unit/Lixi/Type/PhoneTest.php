@@ -4,15 +4,15 @@ namespace Tests\Unit\Lixi\Type;
 
 use App\Nodifi\Lixi\Resources\Types\Phone;
 use Illuminate\Testing\Assert;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Type
- */
+#[Group('Lixi')]
+#[Group('Lixi-Type')]
 class PhoneTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_handles_e164_number_format(): void
     {
         $phone = new Phone([
@@ -26,7 +26,7 @@ class PhoneTest extends TestCase
         $this->assertSame('0883338833', $phone->number);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_human_number_format(): void
     {
         $phone = new Phone([
@@ -40,7 +40,7 @@ class PhoneTest extends TestCase
         $this->assertSame('0883338833', $phone->number);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_e164_mobile_number(): void
     {
         $phone = new Phone([
@@ -54,7 +54,7 @@ class PhoneTest extends TestCase
         $this->assertSame('0498765432', $phone->number);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_human_mobile_number(): void
     {
         $phone = new Phone([
@@ -68,7 +68,7 @@ class PhoneTest extends TestCase
         $this->assertSame('0498765432', $phone->number);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_no_phone_number(): void
     {
         $phone = new Phone([
@@ -82,7 +82,7 @@ class PhoneTest extends TestCase
         $this->assertNull($phone->number);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_null_phone_number(): void
     {
         $phone = new Phone([
@@ -96,7 +96,7 @@ class PhoneTest extends TestCase
         $this->assertNull($phone->number);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_phone_number_with_spaces(): void
     {
         $phone = new Phone([
@@ -110,7 +110,7 @@ class PhoneTest extends TestCase
         $this->assertSame('0883338833', $phone->number);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_e164_phone_number_with_spaces(): void
     {
         $phone = new Phone([

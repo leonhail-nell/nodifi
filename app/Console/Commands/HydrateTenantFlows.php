@@ -12,7 +12,7 @@ class HydrateTenantFlows extends Command
 
     protected $description = 'Hydrate flow configuration for all tenants.';
 
-    public function handle()
+    public function handle(): void
     {
         Tenant::all()
             ->each(function (Tenant $tenant) {

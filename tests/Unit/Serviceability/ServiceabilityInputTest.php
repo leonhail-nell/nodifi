@@ -4,11 +4,12 @@ namespace Tests\Unit\Serviceability;
 
 use App\Nodifi\Money\Money;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * @group Serviceability
- */
+#[Group('Serviceability')]
 class ServiceabilityInputTest extends TestCase
 {
     public static function totalMonthlyIncomeProvider(): iterable
@@ -209,11 +210,8 @@ class ServiceabilityInputTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider totalMonthlyIncomeProvider
-     */
+    #[DataProvider('totalMonthlyIncomeProvider')]
+    #[Test]
     public function it_calculates_total_net_monthly_income(array $incomes, Money $total): void
     {
         $inputs = $this->serviceabilityInput($incomes);
@@ -221,7 +219,7 @@ class ServiceabilityInputTest extends TestCase
         $this->assertEquals($total, $inputs->totalNetMonthlyIncome());
     }
 
-    /** @test */
+    #[Test]
     public function it_calculates_credit_card_expense(): void
     {
         $inputs = $this->serviceabilityInput();
@@ -229,7 +227,7 @@ class ServiceabilityInputTest extends TestCase
         $this->assertEquals(Money::make(400), $inputs->creditCardExpense());
     }
 
-    /** @test */
+    #[Test]
     public function it_calculates_non_borrowing_spouse_income_split(): void
     {
         $inputs = $this->serviceabilityInput([
@@ -240,7 +238,7 @@ class ServiceabilityInputTest extends TestCase
         $this->assertSame(0.4, $inputs->nonBorrowingSpouseIncomeSplit());
     }
 
-    /** @test */
+    #[Test]
     public function it_calculates_non_borrowing_spouse_income_split_on_decimal(): void
     {
         $inputs = $this->serviceabilityInput([
@@ -251,11 +249,8 @@ class ServiceabilityInputTest extends TestCase
         $this->assertSame(0.4, $inputs->nonBorrowingSpouseIncomeSplit());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider hemsProportionateIncomeProvider
-     */
+    #[DataProvider('hemsProportionateIncomeProvider')]
+    #[Test]
     public function it_calculates_hems_proportionate_income_split(array $inputs, float $split): void
     {
         $inputs = $this->serviceabilityInput($inputs);
@@ -263,11 +258,8 @@ class ServiceabilityInputTest extends TestCase
         $this->assertSame($split, $inputs->hemsProportionateSplitApplicable());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider usedIncomeProvider
-     */
+    #[DataProvider('usedIncomeProvider')]
+    #[Test]
     public function it_calculates_used_income(array $inputs, Money $usedIncome): void
     {
         $inputs = $this->serviceabilityInput($inputs);
@@ -275,11 +267,8 @@ class ServiceabilityInputTest extends TestCase
         $this->assertEquals($usedIncome, $inputs->usedIncome());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider hasNonBorrowingSpouseProvider
-     */
+    #[DataProvider('hasNonBorrowingSpouseProvider')]
+    #[Test]
     public function it_determines_if_applicant_has_non_borrowing_spouse(array $inputs, bool $hasNonBorrowingSpouse): void
     {
         $inputs = $this->serviceabilityInput($inputs);
@@ -287,11 +276,8 @@ class ServiceabilityInputTest extends TestCase
         $this->assertSame($hasNonBorrowingSpouse, $inputs->hasNonBorrowingSpouse());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider hemsReferenceProvider
-     */
+    #[DataProvider('hemsReferenceProvider')]
+    #[Test]
     public function it_determines_hems_reference(array $inputs, string $hemsReference): void
     {
         $inputs = $this->serviceabilityInput($inputs);
@@ -299,11 +285,8 @@ class ServiceabilityInputTest extends TestCase
         $this->assertSame($hemsReference, $inputs->hemsReference());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider nonBorrowingSpouseIncomeProvider
-     */
+    #[DataProvider('nonBorrowingSpouseIncomeProvider')]
+    #[Test]
     public function it_determines_if_non_borrowing_spouse_income_is_entered(
         array $inputs,
         ?bool $nonBorrowingSpouseIncomeEntered,

@@ -25,7 +25,7 @@ uses(
 
 it('will return the default flow slug', function (string $lenderSlug, string $flowConfigSlug) {
     $application = Application::factory()->consumerIndividual()->create();
-    prepFlowConfig($application, $flowConfigSlug);
+    prepFlowConfigForInitDataServiceTest($application, $flowConfigSlug);
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -45,7 +45,7 @@ it('will return the default flow slug', function (string $lenderSlug, string $fl
 
 it('will return the correct flow slug if the loan type is asset', function (string $lenderSlug, string $flowConfigSlug) {
     $application = Application::factory()->consumerIndividual()->create();
-    prepFlowConfig($application, $flowConfigSlug);
+    prepFlowConfigForInitDataServiceTest($application, $flowConfigSlug);
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -65,7 +65,7 @@ it('will return the correct flow slug if the loan type is asset', function (stri
 
 it('will return the correct config', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    $flow = prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    $flow = prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -92,7 +92,7 @@ it('will return the correct term group', function (string $selectedLenderQuoteAl
         'selected_lender_quote_algorithm_slug' => $selectedLenderQuoteAlgorithmSlug,
         'loan_type' => $loanType,
     ]);
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -128,7 +128,7 @@ it('will return 404 status when application is invalid', function () {
 
 it('should create flow step and status with entity type in the payload', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -152,7 +152,7 @@ it('should create flow step and status with entity type in the payload', functio
 
 it('should create flow step and status without entity type in the payload', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -174,7 +174,7 @@ it('should create flow step and status without entity type in the payload', func
 
 it('should return the same loan data with the application loan data', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -199,7 +199,7 @@ it('should return empty loan data if there is no loan data in application', func
     $application = Application::factory()->consumerIndividual()->create();
     $application->loan()->delete();
 
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -242,7 +242,7 @@ it('will check the commitment records should not be null if it has a term group'
 
     $commitment->terms()->sync([$term->getKey()]);
 
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $data = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -263,7 +263,7 @@ it('will check the commitment records should not be null if it has a term group'
 
 it('should return a null term group and commitment if there is no term group in application', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -293,7 +293,7 @@ it('will check if box job run if the application has no box data', function () {
     $application = Application::factory()->consumerIndividual()->create();
     $application->box()->delete();
 
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     Config::set(['services.box.enabled' => true]);
 
@@ -325,7 +325,7 @@ it('will check if the init data response is same with the application box data',
     $application = Application::factory()->consumerIndividual()->create();
     $box = $application->refresh()->box;
 
-    prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+    prepFlowConfigForInitDataServiceTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
     $response = $this
         ->postJson(route('run-service', 'init-data'), [
@@ -348,7 +348,7 @@ it('will check if the init data response is same with the application box data',
 
 it('will return 422 when flow slug is not in config', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    prepFlowConfig($application);
+    prepFlowConfigForInitDataServiceTest($application);
 
     $this
         ->postJson(route('run-service', 'init-data'), [
@@ -425,7 +425,7 @@ dataset('termAndTermGroupProvider', function () {
     yield 'Wisr' => ['nod-personal-wisr', 'wisr-meets-eligibility-001'];
 });
 
-function prepFlowConfig($application, $flowConfigSlug = 'test-flow-slug')
+function prepFlowConfigForInitDataServiceTest($application, $flowConfigSlug = 'test-flow-slug')
 {
     $flow = Flow::factory()->create(['slug' => $flowConfigSlug]);
     $status = $application->flowStatuses()->create();

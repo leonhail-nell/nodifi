@@ -7,6 +7,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\Nodifi\Initialisers\ConsumerIndividual;
 use Illuminate\Support\Facades\Auth;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -14,7 +15,7 @@ class ConsumerIndividualTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
 
-    /** @test */
+    #[Test]
     public function it_can_initialise_a_new_consumer_individual_application(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -39,7 +40,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertTrue($application->has('loan')->exists());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_specify_primary_applicant_details_when_intialising_an_application(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -58,7 +59,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_can_specify_loan_details_when_initialising_an_application(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -73,7 +74,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertEquals(65765, $application->loan->requested_required_loan_amount);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_specify_sub_details_when_initialising_an_application(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -89,7 +90,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertEquals('the-sf-opportunity', data_get($application->assisterSubmissions->first()->external_data, 'sf-opportunity'));
     }
 
-    /** @test */
+    #[Test]
     public function it_can_specify_current_occupancy_details_when_initialising_an_application(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -116,7 +117,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertEquals('Australia', $occupancy->address->country);
     }
 
-    /** @test */
+    #[Test]
     public function it_associates_the_request_user_if_set(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -130,7 +131,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertTrue($application->users()->where('user_id', $user->id)->exists());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_associate_an_application_with_a_group(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -145,7 +146,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertTrue($application->group->is($group));
     }
 
-    /** @test */
+    #[Test]
     public function it_accounts_for_missing_group(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -160,7 +161,7 @@ class ConsumerIndividualTest extends TenantedTestCase
         $this->assertNull($application->group);
     }
 
-    /** @test */
+    #[Test]
     public function it_prevents_using_groups_that_cannot_own_applications(): void
     {
         /** @var \App\Models\Application\Application $application */

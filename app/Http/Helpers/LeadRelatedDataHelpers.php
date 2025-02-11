@@ -110,7 +110,7 @@ class LeadRelatedDataHelpers
 
     public static function getRoleBelongsToFO($accounts, $resource)
     {
-        //get the role ids
+        // get the role ids
         $ids = [];
         $roles = [];
         array_walk_recursive($accounts, function ($item, $key) use (&$ids) {
@@ -352,9 +352,9 @@ class LeadRelatedDataHelpers
 
     public static function getCurrentOccupancy($occupancies, $addresses, $person = null)
     {
-        //Logic need to resolve: if occupancy has no relationship with business (primary applicant),
-        //how to know the primary occupancy if Joint account?
-        //I might need to change the logic of this tomorrow
+        // Logic need to resolve: if occupancy has no relationship with business (primary applicant),
+        // how to know the primary occupancy if Joint account?
+        // I might need to change the logic of this tomorrow
         $current_address = '';
         $current_occupancy = '';
 
@@ -529,9 +529,9 @@ class LeadRelatedDataHelpers
             }
         }
 
-        //* If the primary person is empty, get the first person in the record
+        // * If the primary person is empty, get the first person in the record
         if (empty($primary_person)) {
-            //* get the first person from $people array
+            // * get the first person from $people array
             return $people[0];
         }
 
@@ -596,7 +596,7 @@ class LeadRelatedDataHelpers
                     Log::info('Create Address in Salesforce for Application : '.$relationships['application']['data']['id']);
                     Log::info('Address ID : '.$value['id']);
 
-                    //create a new address
+                    // create a new address
                     $sf_address_id = $salesforce::insertAddress($addresses_arr);
                 } else {
                     $sf_address_id = $sf_address_id[0]->Id;
@@ -698,7 +698,7 @@ class LeadRelatedDataHelpers
         return $array;
     }
 
-    //* getIntroducerOLD is deprecated method, please don't use this
+    // * getIntroducerOLD is deprecated method, please don't use this
 
     public static function getIntroducerOLD($username, $isSupport = false, $sf_object = 'Leads')
     {

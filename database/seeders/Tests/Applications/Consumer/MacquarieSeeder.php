@@ -10,7 +10,7 @@ use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 
 class MacquarieSeeder extends SubmittableConsumerApplicationsTestSeeder
 {
-    public function run()
+    public function run(): void
     {
         parent::run();
 

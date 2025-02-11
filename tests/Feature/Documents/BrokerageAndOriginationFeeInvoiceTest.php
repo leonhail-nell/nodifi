@@ -27,16 +27,12 @@ use function Pest\Laravel\postJson;
 uses(
     TenantedTestCase::class,
     MocksSnowflakes::class,
-)
-    ->group('Documents');
+)->group('Documents');
 
 beforeEach(function () {
     $this->travelTo('2017-06-15');
 });
 
-/**
- * @group Documents
- */
 it('maps data for many application types', function (
     callable $createApplication,
 ): void {
@@ -114,7 +110,6 @@ it('maps data for many application types', function (
     fn () => test()->seedScenario(SoleTraderWithDealerMotorVehicleSale::class),
 ]);
 
-/** @test */
 it('handles null applicant', function () {
     $application = Application::factory()->create();
     $application->group()->associate(Group::factory()->canOwnApplications()->withBankDetails()->create());
@@ -138,7 +133,6 @@ it('handles null applicant', function () {
     expect(removeEnvironmentData($document->data()))->toMatchSnapshot();
 });
 
-/** @test */
 it('creates drafts', function () {
     $application = Application::factory()->create();
     $application->group()->associate(Group::factory()->canOwnApplications()->withBankDetails()->create());

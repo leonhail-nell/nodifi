@@ -76,9 +76,6 @@ class SalesforceEventSubscriberNonQueue
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(
-            FileNoteCreated::class,
-            'App\Listeners\SalesforceEventSubscriberNonQueue@sendFileNoteToSalesforce'
-        );
+        $events->listen(FileNoteCreated::class, [self::class, 'sendFileNoteToSalesforce']);
     }
 }

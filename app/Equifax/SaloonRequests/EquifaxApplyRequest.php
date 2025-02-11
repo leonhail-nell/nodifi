@@ -7,7 +7,7 @@ namespace App\Equifax\SaloonRequests;
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Data\EquifaxApply\Responses\EquifaxApplyData as EquifaxApplyDataResponse;
 use App\Equifax\Exceptions\EquifaxClientException;
-use Saloon\Contracts\Response as SaloonResponse;
+use Saloon\Http\Response as SaloonResponse;
 
 class EquifaxApplyRequest extends EquifaxSoapRequest
 {

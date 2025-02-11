@@ -10,15 +10,16 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Database\Seeders\Scenarios;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Westpac
- */
+#[Group('Lenders')]
+#[Group('Lenders-Westpac')]
 class SubmitApplicationTest extends TenantedTestCase
 {
     public static function submissionScenarioProvider(): array
@@ -53,13 +54,11 @@ class SubmitApplicationTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider submissionScenarioProvider
-     *
      * @param  class-string<\Database\Seeders\Tests\Lenders\SubmissionScenarioSeeder>  $seeder
      */
-    public function it_submits_application_to_westpac(string $seeder)
+    #[DataProvider('submissionScenarioProvider')]
+    #[Test]
+    public function it_submits_application_to_westpac(string $seeder): void
     {
         Saloon::fake([
             SubmitApplicationRequest::class => MockResponse::fixture(
@@ -79,8 +78,8 @@ class SubmitApplicationTest extends TenantedTestCase
         $this->assertInstanceOf(SendApplicationRequestResponse::class, $response);
     }
 
-    /** @test */
-    public function it_handles_failure_with_invalid_response_xml()
+    #[Test]
+    public function it_handles_failure_with_invalid_response_xml(): void
     {
         $application = $this->seedScenario(Scenarios\SoleTraderWithDealerMotorVehicleSale::class);
 

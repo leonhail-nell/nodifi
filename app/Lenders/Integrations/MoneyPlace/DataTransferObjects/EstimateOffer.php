@@ -196,10 +196,10 @@ class EstimateOffer extends DataTransferObject
                 : null,
             'personalLoanPayments' => $primaryApplicant->liabilities->first->isUnsecuredPersonalLoan()?->lender->moneyPlace->personalLoanPayments,
             'address' => $primaryApplicant->current_occupancy->address->complete,
-            'addressMonths' => $primaryApplicant->current_occupancy->monthsActive,
+            'addressMonths' => $primaryApplicant->current_occupancy->months_active,
             'addressStatus' => AddressStatus::fromNodifi($primaryApplicant->current_occupancy->residential_situation),
             'previousAddress' => $primaryApplicant->previous_occupancy->address?->complete,
-            'previousAddressMonths' => $primaryApplicant->previous_occupancy?->monthsActive,
+            'previousAddressMonths' => $primaryApplicant->previous_occupancy?->months_active,
             'noDriversLicense' => $applicantHasDriversLicence === false,
             'licenceNumber' => $applicantHasDriversLicence
                 ? $primaryApplicant->drivers_licence_number

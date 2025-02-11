@@ -3,6 +3,8 @@
 namespace Tests\Unit\Traits;
 
 use App\Traits\FinancialObjectsTotalCalculation;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class FinancialObjectsTotalCalculationTest extends TestCase
@@ -22,11 +24,8 @@ class FinancialObjectsTotalCalculationTest extends TestCase
         yield 'use daily frequency' => [5000, 'Daily', 0];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider monthlyFrequencyProvider
-     */
+    #[DataProvider('monthlyFrequencyProvider')]
+    #[Test]
     public function it_handles_monthly_value_and_frequency_for_expenses(
         ?float $amount,
         ?string $frequency,

@@ -155,7 +155,7 @@ class BaseData
             'description' => 'B2B full application for commercial business funding loans.',
             'config' => 'b2b/b2b-commercial-funding.json',
         ],
-        //JOY: Temporarily used the menu-test-1.json for seeder
+        // JOY: Temporarily used the menu-test-1.json for seeder
         [
             'slug' => 'quick-quote-1',
             'description' => 'Quick Quote Form',

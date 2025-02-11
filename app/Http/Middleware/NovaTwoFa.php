@@ -5,12 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Middleware;
 
 use Closure;
-use Symfony\Component\HttpFoundation\Response;
 use Visanduma\NovaTwoFactor\Http\Middleware\TwoFa;
 
 class NovaTwoFa extends TwoFa
 {
-    public function handle($request, Closure $next): Response
+    public function handle($request, Closure $next)
     {
         if (tenancy()->initialized) {
             return $next($request);

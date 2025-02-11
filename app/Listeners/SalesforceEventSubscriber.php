@@ -110,9 +110,6 @@ class SalesforceEventSubscriber implements ShouldQueue
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(
-            LeadCreated::class,
-            'App\Listeners\SalesforceEventSubscriber@sendLeadCreatedToSalesforce'
-        );
+        $events->listen(LeadCreated::class, [self::class, 'sendLeadCreatedToSalesforce']);
     }
 }

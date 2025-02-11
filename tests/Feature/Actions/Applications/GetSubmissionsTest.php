@@ -14,14 +14,15 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Http\Request;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class GetSubmissionsTestRequest extends ListApplicationsRequest {}
 
-/**
- * @group Applications
- */
+#[Group('Applications')]
 class GetSubmissionsTest extends TenantedTestCase
 {
     use InteractsWithTime;
@@ -31,7 +32,7 @@ class GetSubmissionsTest extends TenantedTestCase
 
     private ListApplicationsRequest $request;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -57,12 +58,9 @@ class GetSubmissionsTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_out_unowned_applications(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_out_unowned_applications(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->create();
         Application::factory()->withLoan()->$status()->create();
@@ -75,12 +73,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_out_unaccessible_applications(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_out_unaccessible_applications(string $status): void
     {
         Application::factory()->withLoan()->$status()->create([
             'owner_user_id' => $this->resolveActor('admin'),
@@ -97,12 +92,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_out_applications_with_other_statuses(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_out_applications_with_other_statuses(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->create();
         Application::factory()->owned()->withLoan()->review()->create();
@@ -122,12 +114,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(2, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_lead_name(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_lead_name(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->create()
             ->leads()
@@ -150,12 +139,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_business_name(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_business_name(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->create()
             ->businesses()
@@ -178,12 +164,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_people_first_name(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_people_first_name(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->create()
             ->people()
@@ -208,12 +191,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_people_last_name(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_people_last_name(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->create()
             ->people()
@@ -238,12 +218,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_people_full_name(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_people_full_name(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->create()
             ->people()
@@ -268,12 +245,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_owner(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_owner(string $status): void
     {
         Application::factory()->withLoan()->$status()->create([
             'owner_user_id' => $this->resolveActor('admin'),
@@ -293,12 +267,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals($app->id, $applications->all()[0]->id);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_sorts_by_default(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_sorts_by_default(string $status): void
     {
         $this->travelTo('2020-01-01 00:00:00');
         Application::factory()->owned()->withLoan()->$status()->create();
@@ -314,12 +285,9 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals($app->id, $applications->first()->id);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_returns_the_correct_amount_of_data(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_returns_the_correct_amount_of_data(string $status): void
     {
         $user = User::factory()->active()->create();
 

@@ -7,10 +7,10 @@ namespace App\MyCRM\Connector;
 use App\MyCRM\Resources\CreditLicenseResource;
 use App\MyCRM\Resources\EngagementResource;
 use App\MyCRM\Resources\TopLendersResource;
-use Saloon\Contracts\PendingRequest;
 use Saloon\Helpers\OAuth2\OAuthConfig;
 use Saloon\Http\Connector;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Http\PendingRequest;
 use Saloon\Traits\OAuth2\ClientCredentialsGrant;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 
@@ -32,9 +32,10 @@ class MyCRMConnector extends Connector
             return;
         }
 
-        $pendingRequest->authenticate(
-            $this->getAccessToken()
-        );
+        /** @var \Saloon\Contracts\OAuthAuthenticator */
+        $authenticator = $this->getAccessToken();
+
+        $pendingRequest->authenticate($authenticator);
     }
 
     public function resolveBaseUrl(): string

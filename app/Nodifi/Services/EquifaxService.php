@@ -135,7 +135,7 @@ class EquifaxService extends Service
             */
         }
 
-        //load street type lookup
+        // load street type lookup
         $path = CommonHelpers::isWindows() ? self::CONFIG_PATH_WINDOWS.'\streettype.json' : self::CONFIG_PATH_LINUX.'/streettype.json';
         $streetTypePath = base_path($path);
         $this->streetTypes = json_decode(file_get_contents($streetTypePath), true);

@@ -2,99 +2,88 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Abr;
-
 use App\Enums\YesNo;
 use App\Nodifi\Abr\Data\SearchResult;
 use App\Nodifi\Abr\Enums\EntityStatusCode;
 use App\Nodifi\Abr\Requests\SearchByName;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
+use Tests\Unit\Abr\AbrTestCase;
 
-/**
- * @group Abr
- * @group Abr-Integration
- */
-class SearchByNameTest extends AbrTestCase
-{
-    /** @test */
-    public function it_can_search_by_abn()
-    {
-        Saloon::fake([
-            SearchByName::class => MockResponse::fixture('abr/name-search-nodifi'),
-        ]);
+uses(AbrTestCase::class);
 
-        $response = $this->client->searchByName(
-            searchTerm: 'nodifi',
-            activeAbn: false,
-            state: null,
-            postcode: ''
-        );
+it('can search by abn', function () {
+    Saloon::fake([
+        SearchByName::class => MockResponse::fixture('abr/name-search-nodifi'),
+    ]);
 
-        tap($response->results[0], function (SearchResult $entity) {
-            $this->assertCount(1, $entity->ABN);
-            $this->assertSame('19619419028', $entity->ABN[0]->identifierValue);
-            $this->assertSame(EntityStatusCode::Active, $entity->ABN[0]->identifierStatus);
+    $response = $this->client->searchByName(
+        searchTerm: 'nodifi',
+        activeAbn: false,
+        state: null,
+        postcode: ''
+    );
 
-            $this->assertCount(1, $entity->mainName);
-            $this->assertSame('NODIFI PTY LTD', $entity->mainName[0]->organisationName);
-            $this->assertSame(100, $entity->mainName[0]->score);
-            $this->assertSame(YesNo::Yes, $entity->mainName[0]->isCurrentIndicator);
+    tap($response->results[0], function (SearchResult $entity) {
+        expect($entity->ABN)->toHaveCount(1);
+        expect($entity->ABN[0]->identifierValue)->toBe('19619419028');
+        expect($entity->ABN[0]->identifierStatus)->toBe(EntityStatusCode::Active);
 
-            $this->assertEmpty($entity->legalName);
-            $this->assertEmpty($entity->mainTradingName);
-            $this->assertEmpty($entity->otherTradingName);
-            $this->assertEmpty($entity->PBIEName);
-            $this->assertEmpty($entity->AWEFName);
-            $this->assertEmpty($entity->businessName);
-            $this->assertEmpty($entity->dgrFundName);
+        expect($entity->mainName)->toHaveCount(1);
+        expect($entity->mainName[0]->organisationName)->toBe('NODIFI PTY LTD');
+        expect($entity->mainName[0]->score)->toBe(100);
+        expect($entity->mainName[0]->isCurrentIndicator)->toBe(YesNo::Yes);
 
-            $this->assertCount(1, $entity->mainBusinessPhysicalAddress);
-            $this->assertSame(YesNo::Yes, $entity->mainBusinessPhysicalAddress[0]->isCurrentIndicator);
-            $this->assertSame('SA', $entity->mainBusinessPhysicalAddress[0]->stateCode);
-            $this->assertSame('5037', $entity->mainBusinessPhysicalAddress[0]->postcode);
-        });
-    }
+        expect($entity->legalName)->toBeEmpty();
+        expect($entity->mainTradingName)->toBeEmpty();
+        expect($entity->otherTradingName)->toBeEmpty();
+        expect($entity->PBIEName)->toBeEmpty();
+        expect($entity->AWEFName)->toBeEmpty();
+        expect($entity->businessName)->toBeEmpty();
+        expect($entity->dgrFundName)->toBeEmpty();
 
-    /** @test */
-    public function it_searches_for_business_abn_entity()
-    {
-        Saloon::fake([
-            SearchByName::class => MockResponse::fixture('abr/abn-search-dyrynda'),
-        ]);
+        expect($entity->mainBusinessPhysicalAddress)->toHaveCount(1);
+        expect($entity->mainBusinessPhysicalAddress[0]->isCurrentIndicator)->toBe(YesNo::Yes);
+        expect($entity->mainBusinessPhysicalAddress[0]->stateCode)->toBe('SA');
+        expect($entity->mainBusinessPhysicalAddress[0]->postcode)->toBe('5037');
+    });
+});
+it('searches for business abn entity', function () {
+    Saloon::fake([
+        SearchByName::class => MockResponse::fixture('abr/abn-search-dyrynda'),
+    ]);
 
-        $response = $this->client->searchByName(
-            searchTerm: 'Michael Dyrynda',
-            activeAbn: false,
-            state: null,
-            postcode: ''
-        );
+    $response = $this->client->searchByName(
+        searchTerm: 'Michael Dyrynda',
+        activeAbn: false,
+        state: null,
+        postcode: ''
+    );
 
-        tap($response->results[0], function (SearchResult $entity) {
-            $this->assertCount(1, $entity->ABN);
-            $this->assertSame('83453536834', $entity->ABN[0]->identifierValue);
-            $this->assertSame(EntityStatusCode::Active, $entity->ABN[0]->identifierStatus);
+    tap($response->results[0], function (SearchResult $entity) {
+        expect($entity->ABN)->toHaveCount(1);
+        expect($entity->ABN[0]->identifierValue)->toBe('83453536834');
+        expect($entity->ABN[0]->identifierStatus)->toBe(EntityStatusCode::Active);
 
-            $this->assertCount(1, $entity->legalName);
-            $this->assertSame('MICHAEL RICHARD DYRYNDA', $entity->legalName[0]->fullName);
-            $this->assertNull($entity->legalName[0]->givenName);
-            $this->assertNull($entity->legalName[0]->otherGivenName);
-            $this->assertNull($entity->legalName[0]->familyName);
-            $this->assertSame(97, $entity->legalName[0]->score);
-            $this->assertSame(YesNo::Yes, $entity->legalName[0]->isCurrentIndicator);
+        expect($entity->legalName)->toHaveCount(1);
+        expect($entity->legalName[0]->fullName)->toBe('MICHAEL RICHARD DYRYNDA');
+        expect($entity->legalName[0]->givenName)->toBeNull();
+        expect($entity->legalName[0]->otherGivenName)->toBeNull();
+        expect($entity->legalName[0]->familyName)->toBeNull();
+        expect($entity->legalName[0]->score)->toBe(97);
+        expect($entity->legalName[0]->isCurrentIndicator)->toBe(YesNo::Yes);
 
-            $this->assertEmpty($entity->mainName);
-            $this->assertEmpty($entity->mainTradingName);
-            $this->assertEmpty($entity->otherTradingName);
-            $this->assertEmpty($entity->PBIEName);
-            $this->assertEmpty($entity->AWEFName);
-            $this->assertEmpty($entity->businessName);
-            $this->assertEmpty($entity->dgrFundName);
+        expect($entity->mainName)->toBeEmpty();
+        expect($entity->mainTradingName)->toBeEmpty();
+        expect($entity->otherTradingName)->toBeEmpty();
+        expect($entity->PBIEName)->toBeEmpty();
+        expect($entity->AWEFName)->toBeEmpty();
+        expect($entity->businessName)->toBeEmpty();
+        expect($entity->dgrFundName)->toBeEmpty();
 
-            $this->assertCount(1, $entity->mainBusinessPhysicalAddress);
-            $this->assertSame(YesNo::Yes, $entity->mainBusinessPhysicalAddress[0]->isCurrentIndicator);
-            $this->assertSame('SA', $entity->mainBusinessPhysicalAddress[0]->stateCode);
-            $this->assertSame('5019', $entity->mainBusinessPhysicalAddress[0]->postcode);
-        });
-    }
-}
+        expect($entity->mainBusinessPhysicalAddress)->toHaveCount(1);
+        expect($entity->mainBusinessPhysicalAddress[0]->isCurrentIndicator)->toBe(YesNo::Yes);
+        expect($entity->mainBusinessPhysicalAddress[0]->stateCode)->toBe('SA');
+        expect($entity->mainBusinessPhysicalAddress[0]->postcode)->toBe('5019');
+    });
+});

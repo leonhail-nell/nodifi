@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Tests\Unit;
 
 use App\Data\Set;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class SetTest extends TestCase
 {
-    /** @test */
-    public function it_can_construct_a_set()
+    #[Test]
+    public function it_can_construct_a_set(): void
     {
         $set = new Set('one', 'two', 'three');
 
@@ -25,8 +26,8 @@ class SetTest extends TestCase
         $this->assertSame('three', $set[2]);
     }
 
-    /** @test */
-    public function it_can_construct_a_set_with_an_array()
+    #[Test]
+    public function it_can_construct_a_set_with_an_array(): void
     {
         $set = new Set(['one', 'two', 'three']);
 
@@ -41,8 +42,8 @@ class SetTest extends TestCase
         $this->assertSame('three', $set[2]);
     }
 
-    /** @test */
-    public function it_can_construct_a_set_with_array_and_single_values()
+    #[Test]
+    public function it_can_construct_a_set_with_array_and_single_values(): void
     {
         $set = new Set('zero', ['one', 'two', 'three'], 'four');
 
@@ -61,8 +62,8 @@ class SetTest extends TestCase
         $this->assertSame('four', $set[4]);
     }
 
-    /** @test */
-    public function it_enforces_unique_values()
+    #[Test]
+    public function it_enforces_unique_values(): void
     {
         $set = new Set('zero', 'one', ['two', 'three'], 'one', 'four', ['five', 'zero']);
 
@@ -83,16 +84,16 @@ class SetTest extends TestCase
         $this->assertSame('five', $set[5]);
     }
 
-    /** @test */
-    public function it_can_construct_an_empty_set()
+    #[Test]
+    public function it_can_construct_an_empty_set(): void
     {
         $set = new Set();
 
         $this->assertEmpty($set->all());
     }
 
-    /** @test */
-    public function it_can_append_to_a_set()
+    #[Test]
+    public function it_can_append_to_a_set(): void
     {
         $set = new Set();
 
@@ -118,8 +119,8 @@ class SetTest extends TestCase
         ], $set->all());
     }
 
-    /** @test */
-    public function it_can_unset_an_item()
+    #[Test]
+    public function it_can_unset_an_item(): void
     {
         $set = new Set('one', 'two', 'three');
 

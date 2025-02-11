@@ -6,9 +6,9 @@ namespace App\Google\SaloonRequests;
 
 use App\Google\Connector\AutocompleteConnector;
 use App\Google\Data\SimpleAddress;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Saloon\Traits\Request\HasConnector;
 use Spatie\LaravelData\DataCollection;
 

@@ -11,9 +11,6 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
-/**
- * @dataProvider leadLoanTypeProvider
- */
 it('correctly identifies the loan type', function (
     ?string $loanType,
     ?string $forBusinessPurposes,

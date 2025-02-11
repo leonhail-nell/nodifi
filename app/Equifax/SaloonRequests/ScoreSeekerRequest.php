@@ -7,7 +7,7 @@ namespace App\Equifax\SaloonRequests;
 use App\Equifax\Data\ScoreSeeker\Responses\ScorecardData;
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
 use App\Equifax\Exceptions\EquifaxClientException;
-use Saloon\Contracts\Response as SaloonResponse;
+use Saloon\Http\Response as SaloonResponse;
 
 class ScoreSeekerRequest extends EquifaxSoapRequest
 {

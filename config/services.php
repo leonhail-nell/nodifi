@@ -1,33 +1,11 @@
 <?php
 
 return [
-    /*
-    |--------------------------------------------------------------------------
-    | Third Party Services
-    |--------------------------------------------------------------------------
-    |
-    | This file is for storing the credentials for third party services such
-    | as Mailgun, Postmark, AWS and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
-    |
-    */
-
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),
         'endpoint' => env('MAILGUN_ENDPOINT', 'api.mailgun.net'),
         'scheme' => 'https',
-    ],
-
-    'postmark' => [
-        'token' => env('POSTMARK_TOKEN'),
-    ],
-
-    'ses' => [
-        'key' => env('AWS_ACCESS_KEY_ID'),
-        'secret' => env('AWS_SECRET_ACCESS_KEY'),
-        'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
     'sparkpost' => [
@@ -90,33 +68,22 @@ return [
         'auth_guid' => env('ABR_API_AUTH_GUID'),
     ],
 
-    /**
-     * Box
-     *
-     * Box has its own config at config/boxapi.php, but it can be
-     * enabled/disabled globally via the service setting here.
-     */
     'box' => [
         'enabled' => env('BOX_ENABLED', true),
     ],
 
-    /**
-     * Identity Providers
-     */
     'okta' => [
         'client_id' => env('OKTA_CLIENT_ID'),
         'client_secret' => env('OKTA_CLIENT_SECRET'),
         'base_url' => env('OKTA_BASE_URL'),
     ],
+
     'salesforce' => [
         'client_id' => env('SALESFORCE_NODIFICRM_API_CLIENT_ID'),
         'client_secret' => env('SALESFORCE_NODIFICRM_API_CLIENT_SECRET'),
         'redirect' => env('SALESFORCE_NODIFICRM_CALLBACK_URL'),
     ],
 
-    /**
-     * Lenders
-     */
     'society-one' => [
         'url' => env('SOCIETYONE_URL'),
         'mode' => env('SOCIETYONE_MODE', 'development'),
@@ -287,10 +254,5 @@ return [
             'contact_person' => '/lightning/r/Contact/{contactId}/view',
             'contact_account' => '/lightning/r/Account/{accountId}/view',
         ],
-    ],
-
-    'smsmagic' => [
-        'polling_attempts' => env('SMSMAGIC_POLLING_ATTEMPTS', 5),
-        'polling_interval' => env('SMSMAGIC_POLLING_INTERVAL', 1000), // milliseconds
     ],
 ];

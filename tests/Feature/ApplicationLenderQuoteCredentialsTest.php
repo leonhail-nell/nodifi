@@ -78,9 +78,6 @@ it('correctly gets app owner lender quote credentials', function (
     }
 })->with('lenderQuoteCredentialsProvider');
 
-/**
- * @dataProvider lenderQuoteCredentialsProvider
- */
 it('correctly gets app credit officer lender quote credentials', function (
     array $defaults,
     string $credentialsClass,

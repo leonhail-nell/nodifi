@@ -18,7 +18,7 @@ class PpsrDetailFactory extends Factory
     /**
      * Define the model's default state.
      */
-    public function definition()
+    public function definition(): array
     {
         return [
             'registration_number' => '0000123456',

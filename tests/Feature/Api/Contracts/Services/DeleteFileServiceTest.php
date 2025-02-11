@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts\Services;
+declare(strict_types=1);
 
 use App\Models\Application\Application;
 use Illuminate\Http\UploadedFile;
@@ -8,61 +8,54 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class DeleteFileServiceTest extends TenantedTestCase
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
+uses(TenantedTestCase::class)
+    ->group('Services');
 
-        Passport::actingAs($this->resolveActor('admin'));
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
 
-        Storage::fake();
-    }
+    Storage::fake();
+});
 
-    /** @test */
-    public function it_can_delete_a_file_from_application(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
+it('can delete a file from application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
 
-        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.txt'), 'sample.txt');
+    Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.txt'), 'sample.txt');
 
-        $this
-            ->postJson(
-                route('run-service', 'delete-file'),
-                [
-                    'application' => $application->guid,
-                    'file' => 'sample.txt',
-                ],
-                $this->authenticateAs($this->resolveActor('user'))
-            )
-            ->assertOk()
-            ->assertJsonSchema('schemas/services/delete-file.json');
+    $this
+        ->postJson(
+            route('run-service', 'delete-file'),
+            [
+                'application' => $application->guid,
+                'file' => 'sample.txt',
+            ],
+            $this->authenticateAs($this->resolveActor('user'))
+        )
+        ->assertOk()
+        ->assertJsonSchema('schemas/services/delete-file.json');
 
-        Storage::assertMissing("{$application->file_path}/sample.txt");
-    }
+    Storage::assertMissing("{$application->file_path}/sample.txt");
+});
 
-    /** @test */
-    public function it_cannot_delete_files_for_an_inaccessible_application()
-    {
-        Passport::actingAs($this->resolveActor('user'));
+it('cannot delete files for an inaccessible application', function () {
+    Passport::actingAs($this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->owned()->create();
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->owned()->create();
 
-        Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.txt'), 'sample.txt');
+    Storage::putFileAs($application->file_path, UploadedFile::fake()->create('sample.txt'), 'sample.txt');
 
-        $this
-            ->postJson(
-                route('run-service', 'delete-file'),
-                [
-                    'application' => $application->guid,
-                    'file' => 'sample.txt',
-                ],
-                $this->authenticateAs($this->resolveActor('user'))
-            )
-            ->assertForbidden();
+    $this
+        ->postJson(
+            route('run-service', 'delete-file'),
+            [
+                'application' => $application->guid,
+                'file' => 'sample.txt',
+            ],
+            $this->authenticateAs($this->resolveActor('user'))
+        )
+        ->assertForbidden();
 
-        Storage::assertExists("{$application->file_path}/sample.txt");
-    }
-}
+    Storage::assertExists("{$application->file_path}/sample.txt");
+});

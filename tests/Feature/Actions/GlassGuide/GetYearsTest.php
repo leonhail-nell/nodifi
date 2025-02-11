@@ -8,6 +8,8 @@ use App\Actions\GlassGuide\GetYears;
 use App\Nodifi\GlassGuide\Exceptions\ClientException;
 use Exception;
 use Illuminate\Support\Facades\Cache;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
 use RicorocksDigitalAgency\Soap\Response\Response;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -15,9 +17,7 @@ use stdClass;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group GlassGuide
- */
+#[Group('GlassGuide')]
 class GetYearsTest extends TestCase
 {
     use HasPayloads;
@@ -25,7 +25,7 @@ class GetYearsTest extends TestCase
 
     private $action;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -34,8 +34,8 @@ class GetYearsTest extends TestCase
         $this->action = $this->app->get(GetYears::class);
     }
 
-    /** @test */
-    public function it_retrieves_data()
+    #[Test]
+    public function it_retrieves_data(): void
     {
         Soap::fake([
             config('services.glassguide.base_url') => Response::new(
@@ -52,8 +52,8 @@ class GetYearsTest extends TestCase
         $this->assertMatchesSnapshot($result);
     }
 
-    /** @test */
-    public function it_handles_invalid_response()
+    #[Test]
+    public function it_handles_invalid_response(): void
     {
         $this->expectException(ClientException::class);
         $this->expectExceptionCode(1);
@@ -70,8 +70,8 @@ class GetYearsTest extends TestCase
         $this->assertNull(Cache::get('glassguide.getYears'));
     }
 
-    /** @test */
-    public function it_doesnt_cache_invalid_response()
+    #[Test]
+    public function it_doesnt_cache_invalid_response(): void
     {
         Soap::fake([
             config('services.glassguide.base_url') => Response::new(

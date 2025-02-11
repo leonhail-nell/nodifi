@@ -6,18 +6,17 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use PHPUnit\Framework\Attributes;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-/**
- * @group Permissions
- */
+#[Attributes\Group('Permissions')]
 class GuestTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
 
-    /** @test */
+    #[Attributes\Test]
     public function can_create_a_guest_application(): void
     {
         $this
@@ -31,7 +30,7 @@ class GuestTest extends TenantedTestCase
         $this->assertNull(Application::value('target'));
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_read_a_guest_application_with_guid(): void
     {
         $application = Application::factory()->guest()->create();
@@ -46,7 +45,7 @@ class GuestTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_update_a_guest_application_with_guid(): void
     {
         $application = Application::factory()->guest()->create([
@@ -72,7 +71,7 @@ class GuestTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_delete_a_guest_application(): void
     {
         $application = Application::factory()->guest()->create();
@@ -91,7 +90,7 @@ class GuestTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_read_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();
@@ -107,7 +106,7 @@ class GuestTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_update_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();
@@ -132,7 +131,7 @@ class GuestTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_delete_another_guests_application(): void
     {
         $mine = Application::factory()->guest()->create();

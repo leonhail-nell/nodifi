@@ -8,16 +8,17 @@ use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\PreventSaloonRequests;
 use Tests\TenantedTestCase;
 
-/**
- * @group Slow
- * @group Lenders
- * @group LenderConnectors
- */
+#[Group('Slow')]
+#[Group('Lenders')]
+#[Group('LenderConnectors')]
 class ConnectorsTest extends TenantedTestCase
 {
     use PreventSaloonRequests;
@@ -368,12 +369,10 @@ class ConnectorsTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider createWorkingConnectorDataProvider
-     *
      * @param  class-string|null  $request
      */
+    #[DataProvider('createWorkingConnectorDataProvider')]
+    #[Test]
     public function it_creates_a_working_connector($connectorName, $settingsMap, ?string $request = null): void
     {
         Saloon::fake([
@@ -411,12 +410,10 @@ class ConnectorsTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider failsToCreateConnectorThatDoesntWorkDataProvider
-     *
      * @param  class-string|null  $request
      */
+    #[DataProvider('failsToCreateConnectorThatDoesntWorkDataProvider')]
+    #[Test]
     public function it_fails_to_create_a_connector_that_doesnt_work($connectorTypeSlug, $settings, ?string $request = null): void
     {
         Saloon::fake([
@@ -432,11 +429,8 @@ class ConnectorsTest extends TenantedTestCase
             ->assertJsonValidationErrors('settings');
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider createConnectorDataProvider
-     */
+    #[DataProvider('createConnectorDataProvider')]
+    #[Test]
     public function it_creates_a_connector($connectorTypeSlug, $settings, $expectedSettings, $testerResponse = []): void
     {
         Saloon::fake([
@@ -467,11 +461,8 @@ class ConnectorsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider createInvalidConnectorDataProvider
-     */
+    #[DataProvider('createInvalidConnectorDataProvider')]
+    #[Test]
     public function it_fails_to_create_connector_with_invalid_settings($request, $errorKeys): void
     {
         Saloon::fake([
@@ -483,7 +474,7 @@ class ConnectorsTest extends TenantedTestCase
             ->assertJsonValidationErrors($errorKeys);
     }
 
-    /** @test */
+    #[Test]
     public function it_fails_to_create_connector_if_one_exists(): void
     {
         Saloon::fake([
@@ -512,11 +503,8 @@ class ConnectorsTest extends TenantedTestCase
             ->assertJsonValidationErrors('connector-type');
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider unauthorisedUserProvider
-     */
+    #[DataProvider('unauthorisedUserProvider')]
+    #[Test]
     public function it_fails_to_create_connector_with_unauthorised_user($username, $ownerUsername): void
     {
         Saloon::fake([
@@ -535,11 +523,8 @@ class ConnectorsTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider authorisedUserProvider
-     */
+    #[DataProvider('authorisedUserProvider')]
+    #[Test]
     public function it_creates_connector_with_authorised_user($username, $ownerUsername): void
     {
         Saloon::fake([
@@ -558,7 +543,7 @@ class ConnectorsTest extends TenantedTestCase
             ->assertCreated();
     }
 
-    /** @test */
+    #[Test]
     public function it_fails_to_create_connector_with_unauthenticated_user(): void
     {
         Saloon::fake([
@@ -577,7 +562,7 @@ class ConnectorsTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_correctly_handles_integers_when_validating_merchant_credentials(): void
     {
         Saloon::fake([
@@ -607,12 +592,10 @@ class ConnectorsTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider updatesWorkingConnectorDataProvider
-     *
      * @param  class-string|null  $request
      */
+    #[DataProvider('updatesWorkingConnectorDataProvider')]
+    #[Test]
     public function it_updates_a_working_connector($connectorName, $settings, $settingsMap, ?string $request = null): void
     {
         Saloon::fake([
@@ -644,11 +627,8 @@ class ConnectorsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider failsToUpdateConnectorThatDoesntWorkDataProvider
-     */
+    #[DataProvider('failsToUpdateConnectorThatDoesntWorkDataProvider')]
+    #[Test]
     public function it_fails_to_update_connector_that_doesnt_work($connectorSlug, $settings, $updatedSettings, $expectedSettings): void
     {
         Saloon::fake([
@@ -677,11 +657,8 @@ class ConnectorsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider updateConnectorDataProvider
-     */
+    #[DataProvider('updateConnectorDataProvider')]
+    #[Test]
     public function it_updates_a_connector(
         $connectorTypeSlug,
         $settings,
@@ -714,11 +691,8 @@ class ConnectorsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider updateInvalidConnectorDataProvider
-     */
+    #[DataProvider('updateInvalidConnectorDataProvider')]
+    #[Test]
     public function it_fails_to_update_connector_with_invalid_settings(
         $connectorTypeSlug,
         $settings,
@@ -753,11 +727,8 @@ class ConnectorsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider unauthorisedUserProvider
-     */
+    #[DataProvider('unauthorisedUserProvider')]
+    #[Test]
     public function it_fails_to_update_connector_with_unauthorised_user($username, $ownerUsername): void
     {
         Saloon::fake([
@@ -787,11 +758,8 @@ class ConnectorsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider authorisedUserProvider
-     */
+    #[DataProvider('authorisedUserProvider')]
+    #[Test]
     public function it_updates_connector_with_authorised_user($username, $ownerUsername): void
     {
         Saloon::fake([
@@ -821,7 +789,7 @@ class ConnectorsTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_fails_to_update_connector_with_unauthenticated_user(): void
     {
         Saloon::fake([
@@ -840,7 +808,7 @@ class ConnectorsTest extends TenantedTestCase
         ])->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_displays_connectors(): void
     {
         $fields = ['owner_user_id' => static::ACTOR_ID];
@@ -869,11 +837,8 @@ class ConnectorsTest extends TenantedTestCase
             ->assertJsonCount(2, 'data');
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider displayConnectorsInvalidRequestProvider
-     */
+    #[DataProvider('displayConnectorsInvalidRequestProvider')]
+    #[Test]
     public function it_fails_to_display_connectors_for_invalid_requests($request, $errorKeys): void
     {
         $this
@@ -881,11 +846,8 @@ class ConnectorsTest extends TenantedTestCase
             ->assertJsonValidationErrors($errorKeys);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider unauthorisedUserProvider
-     */
+    #[DataProvider('unauthorisedUserProvider')]
+    #[Test]
     public function it_fails_to_display_connectors_for_unauthorised_users($username, $ownerUsername): void
     {
         $this
@@ -896,11 +858,8 @@ class ConnectorsTest extends TenantedTestCase
             ->assertJsonMissing(['owned-connectors' => []]);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider authorisedUserProvider
-     */
+    #[DataProvider('authorisedUserProvider')]
+    #[Test]
     public function it_displays_connectors_for_authorised_users($username, $ownerUsername): void
     {
         $this
@@ -910,7 +869,7 @@ class ConnectorsTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
+    #[Test]
     public function it_fails_to_display_connectors_for_unauthenticated_users(): void
     {
         $this
@@ -920,11 +879,8 @@ class ConnectorsTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider deleteConnectorDataProvider
-     */
+    #[DataProvider('deleteConnectorDataProvider')]
+    #[Test]
     public function it_deletes_a_connector($connectorTypeSlug, $settings): void
     {
         $connectorType = ConnectorType::firstWhere('slug', $connectorTypeSlug);
@@ -949,7 +905,7 @@ class ConnectorsTest extends TenantedTestCase
         $this->assertEquals(1, Connector::value('id'));
     }
 
-    /** @test */
+    #[Test]
     public function it_fails_to_delete_if_not_found(): void
     {
         $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-plenti-secured');
@@ -970,11 +926,8 @@ class ConnectorsTest extends TenantedTestCase
         $this->assertDatabaseCount(Connector::class, 1);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider unauthorisedUserProvider
-     */
+    #[DataProvider('unauthorisedUserProvider')]
+    #[Test]
     public function it_fails_to_delete_if_unauthorised($username, $ownerUsername): void
     {
         $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-plenti-secured');
@@ -999,7 +952,7 @@ class ConnectorsTest extends TenantedTestCase
         $this->assertDatabaseCount(Connector::class, 1);
     }
 
-    /** @test */
+    #[Test]
     public function it_fails_to_delete_if_unauthenticated(): void
     {
         $connectorType = ConnectorType::firstWhere('slug', 'connector-submission-plenti-secured');

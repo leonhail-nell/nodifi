@@ -6,13 +6,13 @@ namespace App\Lenders\Integrations\Wisr\Exceptions;
 
 use App\Lenders\Integrations\Wisr\Exceptions\Concerns\HasResponseExceptions;
 use RuntimeException;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class RateEstimateException extends RuntimeException
 {
     use HasResponseExceptions;
 
-    public static function applicationNotAllowed(Response $response): static
+    public static function applicationNotAllowed(?Response $response): self
     {
         return static::fromResponse(
             'Wisr application not permitted to proceed without lender intervention',
@@ -20,7 +20,7 @@ class RateEstimateException extends RuntimeException
         );
     }
 
-    public static function rateEstimateOutcomeTimedOut(Response $response): static
+    public static function rateEstimateOutcomeTimedOut(?Response $response): self
     {
         return static::fromResponse(
             'Timed out waiting to obtain a Wisr rate estimate outcome',
@@ -28,12 +28,12 @@ class RateEstimateException extends RuntimeException
         );
     }
 
-    public static function stillProcessing(): static
+    public static function stillProcessing(): self
     {
-        return new static('Wisr application not yet ready to provide rate estimate status');
+        return new self('Wisr application not yet ready to provide rate estimate status');
     }
 
-    public static function submissionFailed(Response $response): static
+    public static function submissionFailed(?Response $response): self
     {
         return static::fromResponse(
             'Wisr rate estimate request was not successful',
@@ -41,7 +41,7 @@ class RateEstimateException extends RuntimeException
         );
     }
 
-    public static function unableToStart(Response $response): static
+    public static function unableToStart(?Response $response): self
     {
         return static::fromResponse(
             'Unable to start Wisr rate estimate',
@@ -49,8 +49,8 @@ class RateEstimateException extends RuntimeException
         );
     }
 
-    public static function missingWisrApplicationId(): static
+    public static function missingWisrApplicationId(): self
     {
-        return new static('Unable to check rate estimate status. `wisrApplicationId` is blank.');
+        return new self('Unable to check rate estimate status. `wisrApplicationId` is blank.');
     }
 }

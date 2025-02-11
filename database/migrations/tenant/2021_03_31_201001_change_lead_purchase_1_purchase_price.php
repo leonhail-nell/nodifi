@@ -12,7 +12,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('leads', function (Blueprint $table) {
-            $table->decimal('purchase_1_purchase_price', 10, 2)->change();
+            $table->decimal('purchase_1_purchase_price', 10, 2)->nullable()->default(null)->change();
         });
     }
 
@@ -22,7 +22,7 @@ return new class() extends Migration
     public function down(): void
     {
         Schema::table('leads', function (Blueprint $table) {
-            $table->decimal('purchase_1_purchase_price', 7, 2)->change();
+            $table->decimal('purchase_1_purchase_price', 7, 2)->nullable()->default(null)->change();
         });
     }
 };

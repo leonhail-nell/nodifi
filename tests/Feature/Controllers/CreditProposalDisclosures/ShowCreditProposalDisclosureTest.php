@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Controllers\CreditProposalDisclosures;
+declare(strict_types=1);
 
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Enums\LenderSlug;
@@ -12,182 +12,157 @@ use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-/**
- * @group DocumentGeneration
- * @group DocumentGeneration-CreditProposalDisclosure
- */
-class ShowCreditProposalDisclosureTest extends TenantedTestCase
-{
-    public static function permissionProvider(): array
-    {
-        return [
-            'Admin' => ['admin', Response::HTTP_OK],
-            'Tenant App Manager' => ['tenant_app_manager', Response::HTTP_OK],
-            'Group App Manager' => ['group_app_manager', Response::HTTP_FORBIDDEN],
-            'User' => ['user', Response::HTTP_FORBIDDEN],
-        ];
-    }
+uses(TenantedTestCase::class)
+    ->group('DocumentGeneration', 'DocumentGeneration-CreditProposalDisclosure');
 
-    /** @test */
-    public function it_shows_the_current_credit_proposal_disclosure_for_a_person()
-    {
-        Date::setTestNow('2023-08-11 16:15:00');
+it('shows the current credit proposal disclosure for a person', function () {
+    Date::setTestNow('2023-08-11 16:15:00');
 
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
-            ->has(CreditProposalDisclosure::factory([
-                'lender_id' => Models\Lender::where('slug', LenderSlug::Pepper)->value('id'),
-                'tmd_client_fit' => false,
-                'tmd_client_recommendation_reason' => "This is a test of the computer's navigational systems.",
-                'referral_payment' => true,
-                'referral_partner_name' => "Sam's Loans",
-                'referral_fee_estimate' => 125,
-                'sent_at' => Date::now(),
-            ])->current())
-            ->create();
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()
+        ->has(CreditProposalDisclosure::factory([
+            'lender_id' => Models\Lender::where('slug', LenderSlug::Pepper)->value('id'),
+            'tmd_client_fit' => false,
+            'tmd_client_recommendation_reason' => "This is a test of the computer's navigational systems.",
+            'referral_payment' => true,
+            'referral_partner_name' => "Sam's Loans",
+            'referral_fee_estimate' => 125,
+            'sent_at' => Date::now(),
+        ])->current())
+        ->create();
 
-        Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs($this->resolveActor('admin'));
 
-        $this
-            ->getJson(route('applications.credit-proposal-disclosures.show', $application))
-            ->assertOk()
-            ->tap(function (TestResponse $response) {
-                $this->assertSame(CreditProposalDisclosureStatus::Current->name, $response->json('data.status'));
-                $this->assertFalse($response->json('data.tmd_client_fit'));
-                $this->assertSame("This is a test of the computer's navigational systems.", $response->json('data.tmd_client_recommendation_reason'));
-                $this->assertArrayHasKey('referral', $response->json('data'));
-                $this->assertSame("Sam's Loans", $response->json('data.referral.partner_name'));
-                $this->assertSame('$125.00', $response->json('data.referral.fee_estimate'));
-                $this->assertSame(Date::now()->toJSON(), $response->json('data.sent_at'));
-            });
-    }
+    $this
+        ->getJson(route('applications.credit-proposal-disclosures.show', $application))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json('data.status'))->toBe(CreditProposalDisclosureStatus::Current->name);
+            expect($response->json('data.tmd_client_fit'))->toBeFalse();
+            expect($response->json('data.tmd_client_recommendation_reason'))->toBe("This is a test of the computer's navigational systems.");
+            expect($response->json('data'))->toHaveKey('referral');
+            expect($response->json('data.referral.partner_name'))->toBe("Sam's Loans");
+            expect($response->json('data.referral.fee_estimate'))->toBe('$125.00');
+            expect($response->json('data.sent_at'))->toBe(Date::now()->toJSON());
+        });
+});
 
-    /** @test */
-    public function it_ommits_referral_if_not_present()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
-            ->has(CreditProposalDisclosure::factory([
-                'referral_payment' => false,
-                'referral_partner_name' => "Sam's Loans",
-                'referral_fee_estimate' => 125,
-            ])->current())
-            ->create();
+it('ommits referral if not present', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()
+        ->has(CreditProposalDisclosure::factory([
+            'referral_payment' => false,
+            'referral_partner_name' => "Sam's Loans",
+            'referral_fee_estimate' => 125,
+        ])->current())
+        ->create();
 
-        Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs($this->resolveActor('admin'));
 
-        $this
-            ->getJson(route('applications.credit-proposal-disclosures.show', $application))
-            ->assertOk()
-            ->tap(function (TestResponse $response) {
-                $this->assertArrayNotHasKey('referral', $response->json('data'));
-            });
-    }
+    $this
+        ->getJson(route('applications.credit-proposal-disclosures.show', $application))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            $this->assertArrayNotHasKey('referral', $response->json('data'));
+        });
+});
 
-    /** @test */
-    public function it_returns_not_found_if_there_is_no_current_credit_proposal_disclosure()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
-            ->has(CreditProposalDisclosure::factory()->void())
-            ->create();
+it('returns not found if there is no current credit proposal disclosure', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()
+        ->has(CreditProposalDisclosure::factory()->void())
+        ->create();
 
-        Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs($this->resolveActor('admin'));
 
-        $this
-            ->getJson(route('applications.credit-proposal-disclosures.show', [
-                $application,
-            ]))
-            ->assertNotFound();
-    }
+    $this
+        ->getJson(route('applications.credit-proposal-disclosures.show', [
+            $application,
+        ]))
+        ->assertNotFound();
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider permissionProvider
-     */
-    public function it_ensures_user_has_access_to_application(string $user, int $expected)
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
-            ->has(CreditProposalDisclosure::factory()->current())
-            ->create();
+it('ensures user has access to application', function (string $user, int $expected) {
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()
+        ->has(CreditProposalDisclosure::factory()->current())
+        ->create();
 
-        Passport::actingAs($this->resolveActor($user));
+    Passport::actingAs($this->resolveActor($user));
 
-        $this
-            ->getJson(route('applications.credit-proposal-disclosures.show', [
-                $application,
-            ]))
-            ->assertStatus($expected);
-    }
+    $this
+        ->getJson(route('applications.credit-proposal-disclosures.show', [
+            $application,
+        ]))
+        ->assertStatus($expected);
+})->with('permissionProvider');
 
-    /** @test */
-    public function it_allows_group_app_manager_with_access()
-    {
-        Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
+it('allows group app manager with access', function () {
+    Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
-            ->has(CreditProposalDisclosure::factory()->current())
-            ->create([
-                'group_id' => $actor->groups->first()->id,
-            ]);
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()
+        ->has(CreditProposalDisclosure::factory()->current())
+        ->create([
+            'group_id' => $actor->groups->first()->id,
+        ]);
 
-        $this
-            ->getJson(route('applications.credit-proposal-disclosures.show', $application))
-            ->assertOk();
-    }
+    $this
+        ->getJson(route('applications.credit-proposal-disclosures.show', $application))
+        ->assertOk();
+});
 
-    /** @test */
-    public function it_disallows_regular_group_user()
-    {
-        Passport::actingAs($actor = $this->resolveActor('user'));
+it('disallows regular group user', function () {
+    Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
-            ->has(CreditProposalDisclosure::factory()->current())
-            ->create([
-                'group_id' => $actor->groups->first()->id,
-            ]);
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()
+        ->has(CreditProposalDisclosure::factory()->current())
+        ->create([
+            'group_id' => $actor->groups->first()->id,
+        ]);
 
-        $this
-            ->getJson(route('applications.credit-proposal-disclosures.show', $application))
-            ->assertForbidden();
-    }
+    $this
+        ->getJson(route('applications.credit-proposal-disclosures.show', $application))
+        ->assertForbidden();
+});
 
-    /** @test */
-    public function it_allows_application_owner_to_view()
-    {
-        Passport::actingAs($actor = $this->resolveActor('user'));
+it('allows application owner to view', function () {
+    Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
-            ->has(CreditProposalDisclosure::factory()->current())
-            ->create([
-                'owner_user_id' => $actor->id,
-            ]);
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()
+        ->has(CreditProposalDisclosure::factory()->current())
+        ->create([
+            'owner_user_id' => $actor->id,
+        ]);
 
-        $this
-            ->getJson(route('applications.credit-proposal-disclosures.show', $application))
-            ->assertOk();
-    }
+    $this
+        ->getJson(route('applications.credit-proposal-disclosures.show', $application))
+        ->assertOk();
+});
 
-    /** @test */
-    public function it_allows_application_user_to_view()
-    {
-        Passport::actingAs($actor = $this->resolveActor('user'));
+it('allows application user to view', function () {
+    Passport::actingAs($actor = $this->resolveActor('user'));
 
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()
-            ->has(CreditProposalDisclosure::factory()->current())
-            ->create([
-                'owner_user_id' => $actor->id,
-            ]);
-        $application->users()->attach($actor);
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()
+        ->has(CreditProposalDisclosure::factory()->current())
+        ->create([
+            'owner_user_id' => $actor->id,
+        ]);
+    $application->users()->attach($actor);
 
-        $this
-            ->getJson(route('applications.credit-proposal-disclosures.show', $application))
-            ->assertOk();
-    }
-}
+    $this
+        ->getJson(route('applications.credit-proposal-disclosures.show', $application))
+        ->assertOk();
+});
+
+dataset('permissionProvider', function () {
+    return [
+        'Admin' => ['admin', Response::HTTP_OK],
+        'Tenant App Manager' => ['tenant_app_manager', Response::HTTP_OK],
+        'Group App Manager' => ['group_app_manager', Response::HTTP_FORBIDDEN],
+        'User' => ['user', Response::HTTP_FORBIDDEN],
+    ];
+});

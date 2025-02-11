@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications\Templates;
-
 use App\Actions\Applications\Templates\CreateCommercialCompanyApplication;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
@@ -14,7 +12,10 @@ use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AssertsApplications;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, AssertsApplications::class);
+uses(
+    TenantedTestCase::class,
+    AssertsApplications::class
+)->group('Applications', 'Templates');
 
 describe(CreateCommercialCompanyApplication::class, function () {
     it('creates the application', function () {
@@ -32,9 +33,9 @@ describe(CreateCommercialCompanyApplication::class, function () {
 
         $partOne = $application->parts->get(0);
 
-        $this->assertSame(Loan::company()->value, $application->loan->kind_id);
-        $this->assertSame(YesNo::Yes->value, $application->loan->finance_for_business_purposes);
-        $this->assertCount(1, $application->parts);
+        expect($application->loan->kind_id)->toBe(Loan::company()->value);
+        expect($application->loan->finance_for_business_purposes)->toBe(YesNo::Yes->value);
+        expect($application->parts)->toHaveCount(1);
         $this->assertPart(
             $application,
             $partOne,

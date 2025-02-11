@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\SimpleKyc\Verify\Resources\LoginApiResponse;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Saloon\Traits\Request\HasConnector;
 
 class Login extends Request

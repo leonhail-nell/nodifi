@@ -534,7 +534,7 @@ return [
     ],
     [
         'id' => '31',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -546,7 +546,7 @@ return [
     ],
     [
         'id' => '32',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -558,7 +558,7 @@ return [
     ],
     [
         'id' => '33',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -570,7 +570,7 @@ return [
     ],
     [
         'id' => '34',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -582,7 +582,7 @@ return [
     ],
     [
         'id' => '35',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -594,7 +594,7 @@ return [
     ],
     [
         'id' => '36',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -606,7 +606,7 @@ return [
     ],
     [
         'id' => '37',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -618,7 +618,7 @@ return [
     ],
     [
         'id' => '38',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -630,7 +630,7 @@ return [
     ],
     [
         'id' => '39',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -642,7 +642,7 @@ return [
     ],
     [
         'id' => '40',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -654,7 +654,7 @@ return [
     ],
     [
         'id' => '41',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -666,7 +666,7 @@ return [
     ],
     [
         'id' => '42',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -678,7 +678,7 @@ return [
     ],
     [
         'id' => '43',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -690,7 +690,7 @@ return [
     ],
     [
         'id' => '44',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -702,7 +702,7 @@ return [
     ],
     [
         'id' => '45',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -714,7 +714,7 @@ return [
     ],
     [
         'id' => '46',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -726,7 +726,7 @@ return [
     ],
     [
         'id' => '47',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -738,7 +738,7 @@ return [
     ],
     [
         'id' => '48',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -750,7 +750,7 @@ return [
     ],
     [
         'id' => '49',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -762,7 +762,7 @@ return [
     ],
     [
         'id' => '50',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -774,7 +774,7 @@ return [
     ],
     [
         'id' => '51',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -786,7 +786,7 @@ return [
     ],
     [
         'id' => '52',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -798,7 +798,7 @@ return [
     ],
     [
         'id' => '53',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -810,7 +810,7 @@ return [
     ],
     [
         'id' => '54',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -822,7 +822,7 @@ return [
     ],
     [
         'id' => '55',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -834,7 +834,7 @@ return [
     ],
     [
         'id' => '56',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -846,7 +846,7 @@ return [
     ],
     [
         'id' => '57',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -858,7 +858,7 @@ return [
     ],
     [
         'id' => '58',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -870,7 +870,7 @@ return [
     ],
     [
         'id' => '59',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -882,7 +882,7 @@ return [
     ],
     [
         'id' => '60',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -894,7 +894,7 @@ return [
     ],
     [
         'id' => '61',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -906,7 +906,7 @@ return [
     ],
     [
         'id' => '62',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -918,7 +918,7 @@ return [
     ],
     [
         'id' => '63',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -930,7 +930,7 @@ return [
     ],
     [
         'id' => '65',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -942,7 +942,7 @@ return [
     ],
     [
         'id' => '66',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -954,7 +954,7 @@ return [
     ],
     [
         'id' => '67',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -966,7 +966,7 @@ return [
     ],
     [
         'id' => '68',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -978,7 +978,7 @@ return [
     ],
     [
         'id' => '69',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -990,7 +990,7 @@ return [
     ],
     [
         'id' => '70',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1002,7 +1002,7 @@ return [
     ],
     [
         'id' => '71',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -1014,7 +1014,7 @@ return [
     ],
     [
         'id' => '72',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1026,7 +1026,7 @@ return [
     ],
     [
         'id' => '73',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1038,7 +1038,7 @@ return [
     ],
     [
         'id' => '74',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -1050,7 +1050,7 @@ return [
     ],
     [
         'id' => '75',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1062,7 +1062,7 @@ return [
     ],
     [
         'id' => '76',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1074,7 +1074,7 @@ return [
     ],
     [
         'id' => '77',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1086,7 +1086,7 @@ return [
     ],
     [
         'id' => '78',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1098,7 +1098,7 @@ return [
     ],
     [
         'id' => '79',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1110,7 +1110,7 @@ return [
     ],
     [
         'id' => '80',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1122,7 +1122,7 @@ return [
     ],
     [
         'id' => '81',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1134,7 +1134,7 @@ return [
     ],
     [
         'id' => '82',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1146,7 +1146,7 @@ return [
     ],
     [
         'id' => '83',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -1158,7 +1158,7 @@ return [
     ],
     [
         'id' => '84',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1170,7 +1170,7 @@ return [
     ],
     [
         'id' => '85',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '0',
         'level' => 'field',
@@ -1182,7 +1182,7 @@ return [
     ],
     [
         'id' => '86',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1194,7 +1194,7 @@ return [
     ],
     [
         'id' => '87',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1704,7 +1704,7 @@ return [
     ],
     [
         'id' => '129',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1716,7 +1716,7 @@ return [
     ],
     [
         'id' => '130',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1728,7 +1728,7 @@ return [
     ],
     [
         'id' => '131',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1740,7 +1740,7 @@ return [
     ],
     [
         'id' => '132',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1752,7 +1752,7 @@ return [
     ],
     [
         'id' => '133',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1764,7 +1764,7 @@ return [
     ],
     [
         'id' => '134',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1776,7 +1776,7 @@ return [
     ],
     [
         'id' => '135',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1788,7 +1788,7 @@ return [
     ],
     [
         'id' => '136',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1800,7 +1800,7 @@ return [
     ],
     [
         'id' => '137',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1812,7 +1812,7 @@ return [
     ],
     [
         'id' => '138',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1824,7 +1824,7 @@ return [
     ],
     [
         'id' => '139',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1848,7 +1848,7 @@ return [
     ],
     [
         'id' => '141',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1860,7 +1860,7 @@ return [
     ],
     [
         'id' => '142',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1884,7 +1884,7 @@ return [
     ],
     [
         'id' => '144',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1896,7 +1896,7 @@ return [
     ],
     [
         'id' => '146',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1908,7 +1908,7 @@ return [
     ],
     [
         'id' => '147',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1920,7 +1920,7 @@ return [
     ],
     [
         'id' => '148',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1932,7 +1932,7 @@ return [
     ],
     [
         'id' => '149',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1945,7 +1945,7 @@ return [
 
     [
         'id' => '150',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1957,7 +1957,7 @@ return [
     ],
     [
         'id' => '151',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1969,7 +1969,7 @@ return [
     ],
     [
         'id' => '152',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1981,7 +1981,7 @@ return [
     ],
     [
         'id' => '153',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -1993,7 +1993,7 @@ return [
     ],
     [
         'id' => '154',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2005,7 +2005,7 @@ return [
     ],
     [
         'id' => '155',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2017,7 +2017,7 @@ return [
     ],
     [
         'id' => '156',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2029,7 +2029,7 @@ return [
     ],
     [
         'id' => '157',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2041,7 +2041,7 @@ return [
     ],
     [
         'id' => '158',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2053,7 +2053,7 @@ return [
     ],
     [
         'id' => '159',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2065,7 +2065,7 @@ return [
     ],
     [
         'id' => '160',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2077,7 +2077,7 @@ return [
     ],
     [
         'id' => '161',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2089,7 +2089,7 @@ return [
     ],
     [
         'id' => '162',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2101,7 +2101,7 @@ return [
     ],
     [
         'id' => '163',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2113,7 +2113,7 @@ return [
     ],
     [
         'id' => '164',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2125,7 +2125,7 @@ return [
     ],
     [
         'id' => '165',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2137,7 +2137,7 @@ return [
     ],
     [
         'id' => '166',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2149,7 +2149,7 @@ return [
     ],
     [
         'id' => '167',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2161,7 +2161,7 @@ return [
     ],
     [
         'id' => '168',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2185,7 +2185,7 @@ return [
     ],
     [
         'id' => '170',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2197,7 +2197,7 @@ return [
     ],
     [
         'id' => '171',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2209,7 +2209,7 @@ return [
     ],
     [
         'id' => '172',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2221,7 +2221,7 @@ return [
     ],
     [
         'id' => '173',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2233,7 +2233,7 @@ return [
     ],
     [
         'id' => '174',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2245,7 +2245,7 @@ return [
     ],
     [
         'id' => '175',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2257,7 +2257,7 @@ return [
     ],
     [
         'id' => '176',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2269,7 +2269,7 @@ return [
     ],
     [
         'id' => '177',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2281,7 +2281,7 @@ return [
     ],
     [
         'id' => '178',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2293,7 +2293,7 @@ return [
     ],
     [
         'id' => '179',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2305,7 +2305,7 @@ return [
     ],
     [
         'id' => '180',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2317,7 +2317,7 @@ return [
     ],
     [
         'id' => '181',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2329,7 +2329,7 @@ return [
     ],
     [
         'id' => '182',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2341,7 +2341,7 @@ return [
     ],
     [
         'id' => '183',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2353,7 +2353,7 @@ return [
     ],
     [
         'id' => '184',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2365,7 +2365,7 @@ return [
     ],
     [
         'id' => '185',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2377,7 +2377,7 @@ return [
     ],
     [
         'id' => '186',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2389,7 +2389,7 @@ return [
     ],
     [
         'id' => '187',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2401,7 +2401,7 @@ return [
     ],
     [
         'id' => '188',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2413,7 +2413,7 @@ return [
     ],
     [
         'id' => '189',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2425,7 +2425,7 @@ return [
     ],
     [
         'id' => '190',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2437,7 +2437,7 @@ return [
     ],
     [
         'id' => '191',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2449,7 +2449,7 @@ return [
     ],
     [
         'id' => '192',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2461,7 +2461,7 @@ return [
     ],
     [
         'id' => '193',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2473,7 +2473,7 @@ return [
     ],
     [
         'id' => '194',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2485,7 +2485,7 @@ return [
     ],
     [
         'id' => '195',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2497,7 +2497,7 @@ return [
     ],
     [
         'id' => '196',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2509,7 +2509,7 @@ return [
     ],
     [
         'id' => '197',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2521,7 +2521,7 @@ return [
     ],
     [
         'id' => '198',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2533,7 +2533,7 @@ return [
     ],
     [
         'id' => '199',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2545,7 +2545,7 @@ return [
     ],
     [
         'id' => '200',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2557,7 +2557,7 @@ return [
     ],
     [
         'id' => '201',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2569,7 +2569,7 @@ return [
     ],
     [
         'id' => '202',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2581,7 +2581,7 @@ return [
     ],
     [
         'id' => '203',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2593,7 +2593,7 @@ return [
     ],
     [
         'id' => '204',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2605,7 +2605,7 @@ return [
     ],
     [
         'id' => '205',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2617,7 +2617,7 @@ return [
     ],
     [
         'id' => '206',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2629,7 +2629,7 @@ return [
     ],
     [
         'id' => '207',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2641,7 +2641,7 @@ return [
     ],
     [
         'id' => '208',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2653,7 +2653,7 @@ return [
     ],
     [
         'id' => '209',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2665,7 +2665,7 @@ return [
     ],
     [
         'id' => '210',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2677,7 +2677,7 @@ return [
     ],
     [
         'id' => '211',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2689,7 +2689,7 @@ return [
     ],
     [
         'id' => '212',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2701,7 +2701,7 @@ return [
     ],
     [
         'id' => '213',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2713,7 +2713,7 @@ return [
     ],
     [
         'id' => '214',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2725,7 +2725,7 @@ return [
     ],
     [
         'id' => '215',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2737,7 +2737,7 @@ return [
     ],
     [
         'id' => '216',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2749,7 +2749,7 @@ return [
     ],
     [
         'id' => '217',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2761,7 +2761,7 @@ return [
     ],
     [
         'id' => '218',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2773,7 +2773,7 @@ return [
     ],
     [
         'id' => '219',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2785,7 +2785,7 @@ return [
     ],
     [
         'id' => '220',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2797,7 +2797,7 @@ return [
     ],
     [
         'id' => '221',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2809,7 +2809,7 @@ return [
     ],
     [
         'id' => '222',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2821,7 +2821,7 @@ return [
     ],
     [
         'id' => '223',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2833,7 +2833,7 @@ return [
     ],
     [
         'id' => '224',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2845,7 +2845,7 @@ return [
     ],
     [
         'id' => '225',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2857,7 +2857,7 @@ return [
     ],
     [
         'id' => '226',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2869,7 +2869,7 @@ return [
     ],
     [
         'id' => '227',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2881,7 +2881,7 @@ return [
     ],
     [
         'id' => '228',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -2893,7 +2893,7 @@ return [
     ],
     [
         'id' => '229',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',

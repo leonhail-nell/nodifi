@@ -7,8 +7,8 @@ namespace App\Lenders\Integrations\MoneyPlace\Travelers;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Concerns\Makeable;
-use Saloon\Contracts\Response;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class SubmissionTraveler

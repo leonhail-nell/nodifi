@@ -43,7 +43,7 @@ class SendSMS
     {
         $response = $this->post();
 
-        //* Use this for test purposes. This is the sample response from SMS Magic API
+        // * Use this for test purposes. This is the sample response from SMS Magic API
         // $response = (object) [
         //     "status" => "submitted",
         //     "message" => "queued",

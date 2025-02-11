@@ -5,12 +5,13 @@ namespace Tests\Unit\Lixi\Type;
 use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
 use App\Nodifi\Lixi\Enum\HousingStatus;
 use App\Nodifi\Lixi\Enum\OtherCommitmentCategory;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Type
- */
+#[Group('Lixi')]
+#[Group('Lixi-Type')]
 class AccommodationExpenseTest extends TestCase
 {
     public static function accommodationExpenseProvider(): iterable
@@ -42,11 +43,8 @@ class AccommodationExpenseTest extends TestCase
         yield 'With Parents' => [HousingStatus::withParents(), true];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider accommodationExpenseProvider
-     */
+    #[DataProvider('accommodationExpenseProvider')]
+    #[Test]
     public function it_identifies_an_accommodation_expense(ExpenseIdentifier $type, bool $expectation): void
     {
         $this->assertSame($expectation, $type->isAccommodationExpense());

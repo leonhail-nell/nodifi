@@ -25,6 +25,6 @@ class CommitmentEventSubscriber
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(Created::class, self::class.'@attachCommitter');
+        $events->listen(Created::class, [self::class, 'attachCommitter']);
     }
 }

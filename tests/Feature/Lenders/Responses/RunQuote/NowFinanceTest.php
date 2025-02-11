@@ -7,14 +7,14 @@ use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\DataTransferObjects\Variables;
 use App\Lenders\Integrations\NowFinance\DataTransferObjects\RunQuote;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group Lenders
- * @group RunQuote
- * @group RunQuoteResponses
- */
+#[Group('Lenders')]
+#[Group('RunQuote')]
+#[Group('RunQuoteResponses')]
 class NowFinanceTest extends TestCase
 {
     use HasPayloads;
@@ -26,7 +26,7 @@ class NowFinanceTest extends TestCase
         Storage::fake();
     }
 
-    /** @test */
+    #[Test]
     public function it_transforms_run_quote_request_from_now_finance(): void
     {
         $dto = RunQuoteResponse::fromNowFinance(
@@ -61,7 +61,7 @@ class NowFinanceTest extends TestCase
         $this->assertSame(0.00, $dto->variables->setupRiskFee);
     }
 
-    /** @test */
+    #[Test]
     public function it_correctly_maps_monthly_payment(): void
     {
         $dto = RunQuoteResponse::fromNowFinance(

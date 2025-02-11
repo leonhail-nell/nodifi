@@ -6,9 +6,9 @@ namespace App\Box\Requests;
 
 use App\Box\Connector\BoxAuthenticationConnector;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasFormBody;
 use Saloon\Traits\Request\HasConnector;
 

@@ -8,12 +8,13 @@ use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\Data\ServicingCalculator\LenderData;
 use App\Http\Requests\LoanServiceabilityRequest;
 use Illuminate\Http\Request;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
-/**
- * @group ServicingCalculator
- */
+#[Group('ServicingCalculator')]
 class CalculateServiceabilityTest extends TenantedTestCase
 {
     public static function itCalculatesFromRequestProvider(): iterable
@@ -69,12 +70,9 @@ class CalculateServiceabilityTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider itCalculatesFromRequestProvider
-     */
-    public function it_returns_lender_results(array $payload)
+    #[DataProvider('itCalculatesFromRequestProvider')]
+    #[Test]
+    public function it_returns_lender_results(array $payload): void
     {
         $user = $this->resolveActor('admin');
         $this->app->bind('request',

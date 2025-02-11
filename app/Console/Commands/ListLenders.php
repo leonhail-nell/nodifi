@@ -17,7 +17,7 @@ class ListLenders extends Command
 
     protected $description = 'List all lenders and their supported loan types.';
 
-    public function handle()
+    public function handle(): void
     {
         tenancy()->initialize(Tenant::first());
 

@@ -3,6 +3,8 @@
 namespace Tests\Unit\Enum;
 
 use App\Enums\YesNo;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class YesNoTest extends TestCase
@@ -32,18 +34,15 @@ class YesNoTest extends TestCase
         yield 'String' => [null, 'not a boolean']; // We don't want implicit casting
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider booleanYesNoProvider
-     */
-    public function it_resolves_enum_from_boolean(?YesNo $enum, mixed $boolean)
+    #[DataProvider('booleanYesNoProvider')]
+    #[Test]
+    public function it_resolves_enum_from_boolean(?YesNo $enum, mixed $boolean): void
     {
         $this->assertSame($enum, YesNo::fromBooleanValue($boolean));
     }
 
-    /** @test */
-    public function it_resolves_enum_to_boolean()
+    #[Test]
+    public function it_resolves_enum_to_boolean(): void
     {
         $this->assertTrue(YesNo::Yes->toBoolean());
         $this->assertFalse(YesNo::No->toBoolean());

@@ -195,9 +195,9 @@ final class SubmitApplication extends DataTransferObject
         ]))
             ->groupBy(fn ($_, $field) => ExpenseType::fromFieldNamed($field)->value)
             ->map(fn (Collection $amounts, $type) => Expense::fromLivingExpense($livingExpense)
-                ->setId($livingExpense->id, $type)
+                ->setId($livingExpense->id, (string) $type)
                 ->setAmount($amounts->filter()->bcsum())
-                ->setExpenseType($type))
+                ->setExpenseType((string) $type))
             ->merge(self::mapExpenses($application))
             ->values()
             ->toArray();

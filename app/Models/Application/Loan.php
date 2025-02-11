@@ -33,6 +33,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $total_upfront_fees
  * @property-read string $lender_name
  * @property-read \Brick\Math\BigDecimal $brokerage_net_percentage
+ * @property string $consolidated_group_name
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
@@ -134,9 +135,7 @@ class Loan extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -397,39 +396,6 @@ class Loan extends Model
         return PersonalLoanReason::tryFrom($this->personal_loan_reason)?->equals(PersonalLoanReason::other()) ?: false;
     }
 
-    public function totalNaf(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => array_sum([
-                $this->actual_required_loan_amount,
-                $this->ppsr_fee_financed ? $this->actual_ppsr_fee : 0,
-                $this->risk_fee_financed ? $this->actual_risk_fee : 0,
-                $this->origination_fee_financed ? $this->actual_broker_fee : 0,
-                $this->bank_fees_financed ? $this->actual_bank_fees : 0,
-                $this->other_bank_fees_financed ? $this->actual_other_bank_fees : 0,
-            ]) ?: null,
-        );
-    }
-
-    public function consolidatedGroupName(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this
-                ->childParts
-                ->first->isApplicant()
-                ?->metadata?->consolidatedGroupName ?: '',
-            set: function (string $value) {
-                if (is_null($applicant = $this->childParts->first->isApplicant())) {
-                    return;
-                }
-
-                $applicant->update([
-                    'metadata->consolidatedGroupName' => $value,
-                ]);
-            }
-        );
-    }
-
     public function hasConsolidatedGroup(): bool
     {
         return $this
@@ -448,6 +414,39 @@ class Loan extends Model
             $isForBusiness => AppLoanType::commercialAsset(),
             default => AppLoanType::consumerAsset(),
         };
+    }
+
+    protected function totalNaf(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => array_sum([
+                $this->actual_required_loan_amount,
+                $this->ppsr_fee_financed ? $this->actual_ppsr_fee : 0,
+                $this->risk_fee_financed ? $this->actual_risk_fee : 0,
+                $this->origination_fee_financed ? $this->actual_broker_fee : 0,
+                $this->bank_fees_financed ? $this->actual_bank_fees : 0,
+                $this->other_bank_fees_financed ? $this->actual_other_bank_fees : 0,
+            ]) ?: null,
+        );
+    }
+
+    protected function consolidatedGroupName(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this
+                ->childParts
+                ->first->isApplicant()
+                ?->metadata?->consolidatedGroupName ?: '',
+            set: function (string $value) {
+                if (is_null($applicant = $this->childParts->first->isApplicant())) {
+                    return;
+                }
+
+                $applicant->update([
+                    'metadata->consolidatedGroupName' => $value,
+                ]);
+            }
+        );
     }
 
     protected function lender(): Attribute

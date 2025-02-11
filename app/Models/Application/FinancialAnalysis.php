@@ -21,6 +21,9 @@ class FinancialAnalysis extends Model
 
     protected $guarded = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'profitability_charts' => AsEnumCollection::class.':'.ProfitabilityChart::class,

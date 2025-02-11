@@ -22,6 +22,7 @@ use Illuminate\Support\Str;
 /**
  * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
  * @property string $formatted_referral_fee
+ * @property-read  string $referral_partner_name
  */
 #[ObservedBy(CreditProposalDisclosureObserver::class)]
 class CreditProposalDisclosure extends Model
@@ -65,6 +66,9 @@ class CreditProposalDisclosure extends Model
         'changing_circumstances_details',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',
@@ -160,14 +164,19 @@ class CreditProposalDisclosure extends Model
         return Str::replace(',', ', ', trim($this->priorities ?: '', '[]'));
     }
 
-    public function referralPartnerName(): Attribute
+    public function isSent(): bool
+    {
+        return filled($this->sent_at);
+    }
+
+    protected function referralPartnerName(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => Str::title($value),
         );
     }
 
-    public function formattedReferralFee(): Attribute
+    protected function formattedReferralFee(): Attribute
     {
         return Attribute::make(
             get: fn () => match (true) {
@@ -179,15 +188,10 @@ class CreditProposalDisclosure extends Model
         );
     }
 
-    public function isSent(): bool
-    {
-        return filled($this->sent_at);
-    }
-
     protected function customerPriorities(): Attribute
     {
         return Attribute::make(
-            get: fn () => Str::of($this->priorities)
+            get: fn () => Str::of($this->priorities ?: '')
                 ->trim('[]')
                 ->explode(',')
                 ->unique()

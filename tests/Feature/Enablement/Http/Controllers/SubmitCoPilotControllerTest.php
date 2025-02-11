@@ -110,14 +110,14 @@ describe(SubmitCoPilotController::class, function () {
             ->assertValidationFields(...$expectedValidationErrors);
     })->with([
         'Empty Application' => [
-            'application' => fn () => Application::factory()->create(),
-            'expectedValidationErrors' => [
+            fn () => Application::factory()->create(),
+            [
                 'applicantType',
                 'missingIncomeOnBusinessOrApplicant',
             ],
         ],
         'Primary applicant missing information' => [
-            'application' => fn () => Application::factory()
+            fn () => Application::factory()
                 ->commercialIndividual()
                 ->afterCreating(function (Application $application) {
                     $application->primaryApplicant()->update([
@@ -135,7 +135,7 @@ describe(SubmitCoPilotController::class, function () {
                     );
                 })
                 ->create(),
-            'expectedValidationErrors' => [
+            [
                 'primaryApplicant.email',
                 'primaryApplicant.first_name',
                 'primaryApplicant.last_name',
@@ -143,7 +143,7 @@ describe(SubmitCoPilotController::class, function () {
             ],
         ],
         'Primary business missing information' => [
-            'application' => fn () => Application::factory()
+            fn () => Application::factory()
                 ->commercialEntity()
                 ->afterCreating(function (Application $application) {
                     $application->primaryBusiness()->update([
@@ -151,12 +151,12 @@ describe(SubmitCoPilotController::class, function () {
                     ]);
                 })
                 ->create(),
-            'expectedValidationErrors' => [
+            [
                 'primaryBusinessLegalName',
             ],
         ],
         'Current occupancy missing situation data' => [
-            'application' => fn () => Application::factory()
+            fn () => Application::factory()
                 ->commercialIndividual()
                 ->afterCreating(function (Application $application) {
                     Occupancy::factory()
@@ -187,14 +187,14 @@ describe(SubmitCoPilotController::class, function () {
                     );
                 })
                 ->create(),
-            'expectedValidationErrors' => [
+            [
                 'missingResidentialSituationOnOccupancy',
             ],
         ], 'Missing a current income on Business application' => [
-            'application' => fn () => Application::factory()
+            fn () => Application::factory()
                 ->commercialIndividual()
                 ->create(),
-            'expectedValidationErrors' => [
+            [
                 'missingIncomeOnBusinessOrApplicant',
             ],
         ]]);

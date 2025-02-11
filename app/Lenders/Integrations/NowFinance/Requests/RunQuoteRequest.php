@@ -12,9 +12,9 @@ use App\Nodifi\Enum\Values\Lookups\NowFinance\BillingFrequency;
 use Illuminate\Validation\Rule;
 use Saloon\Contracts\Authenticator;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Auth\TokenAuthenticator;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
 class RunQuoteRequest extends LenderQuoteRequest implements HasBody, ShouldTraceRequest

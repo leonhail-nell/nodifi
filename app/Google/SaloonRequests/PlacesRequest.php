@@ -7,9 +7,9 @@ namespace App\Google\SaloonRequests;
 use App\Google\Connector\PlacesConnector;
 use App\Google\Data\Place;
 use Illuminate\Http\Response;
-use Saloon\Contracts\Response as SaloonResponse;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Http\Response as SaloonResponse;
 use Saloon\Traits\Request\HasConnector;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Throwable;
@@ -34,7 +34,7 @@ class PlacesRequest extends Request
         if ($response->status() === Response::HTTP_BAD_REQUEST) {
             return new HttpException(
                 Response::HTTP_BAD_REQUEST,
-                $response?->json('error.message') ?? 'Unable to complete Places request.'
+                $response->json('error.message') ?? 'Unable to complete Places request.'
             );
         }
 

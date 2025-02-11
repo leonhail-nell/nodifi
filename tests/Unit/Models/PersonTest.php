@@ -569,26 +569,26 @@ it('returns ', function (array $attributes, bool $expected) {
     ],
 ]);
 
-it('computes total employment history', function (callable $employments, CarbonInterval $expected) {
+it('computes total employment history', function (array $employments, CarbonInterval $expected) {
     Date::setTestNow('2020-01-01');
 
     /** @var \App\Models\Application\Person $person */
     $person = Person::factory()->create();
 
-    $person->employments()->saveMany($employments());
+    $person->employments()->saveMany($employments);
 
     expect($person->total_employment_history->equalTo($expected))->toBeTrue();
 })->with([
     'Current' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->current()->create([
                 'start_date' => '2015-01-01',
             ]),
         ],
-        'expected' => CarbonInterval::years(5),
+        CarbonInterval::years(5),
     ],
     'Current and previous' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->current()->create([
                 'start_date' => '2015-01-01',
             ]),
@@ -597,10 +597,10 @@ it('computes total employment history', function (callable $employments, CarbonI
                 'end_date' => '2017-01-01',
             ]),
         ],
-        'expected' => CarbonInterval::years(10),
+        CarbonInterval::years(10),
     ],
     'Current and multiple previous' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->current()->create([
                 'start_date' => '2015-01-01',
             ]),
@@ -613,10 +613,10 @@ it('computes total employment history', function (callable $employments, CarbonI
                 'end_date' => '2007-01-01',
             ]),
         ],
-        'expected' => CarbonInterval::years(15),
+        CarbonInterval::years(15),
     ],
     'Multiple current' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->current()->create([
                 'start_date' => '2015-01-01',
             ]),
@@ -624,10 +624,10 @@ it('computes total employment history', function (callable $employments, CarbonI
                 'start_date' => '2010-01-01',
             ]),
         ],
-        'expected' => CarbonInterval::years(10),
+        CarbonInterval::years(10),
     ],
     'Multiple previous' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->previous()->create([
                 'start_date' => '2010-01-01',
                 'end_date' => '2017-01-01',
@@ -637,10 +637,10 @@ it('computes total employment history', function (callable $employments, CarbonI
                 'end_date' => '2007-01-01',
             ]),
         ],
-        'expected' => CarbonInterval::years(12),
+        CarbonInterval::years(12),
     ],
     'Null start dates' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->current()->create([
                 'start_date' => null,
             ]),
@@ -649,10 +649,10 @@ it('computes total employment history', function (callable $employments, CarbonI
                 'end_date' => '2007-01-01',
             ]),
         ],
-        'expected' => CarbonInterval::years(0),
+        CarbonInterval::years(0),
     ],
     'Null end dates' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->previous()->create([
                 'start_date' => '2015-01-01',
                 'end_date' => null,
@@ -662,19 +662,19 @@ it('computes total employment history', function (callable $employments, CarbonI
                 'end_date' => null,
             ]),
         ],
-        'expected' => CarbonInterval::years(0),
+        CarbonInterval::years(0),
     ],
     'Null dates' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->previous()->create([
                 'start_date' => null,
                 'end_date' => null,
             ]),
         ],
-        'expected' => CarbonInterval::years(0),
+        CarbonInterval::years(0),
     ],
     'Previous before current' => [
-        'employemnts' => fn () => [
+        fn () => [
             Employment::factory()->paygEmployment()->previous()->create([
                 'start_date' => '2015-01-01',
                 'end_date' => null,
@@ -684,11 +684,11 @@ it('computes total employment history', function (callable $employments, CarbonI
                 'end_date' => null,
             ]),
         ],
-        'expected' => CarbonInterval::years(0),
+        CarbonInterval::years(0),
     ],
     'No Employments' => [
-        'employemnts' => fn () => [],
-        'expected' => CarbonInterval::years(0),
+        fn () => [],
+        CarbonInterval::years(0),
     ],
 ]);
 
@@ -700,19 +700,18 @@ it('computes total occupancy duration', function (callable $occupancies, CarbonI
 
     $person->occupancies()->saveMany($occupancies());
 
-    ray($person->total_occupancy_duration);
     expect($person->total_occupancy_duration->equalTo($expected))->toBeTrue();
 })->with([
     'Current' => [
-        'occupancies' => fn () => [
+        fn () => [
             Occupancy::factory()->current()->create([
                 'start_date' => '2020-06-25',
             ]),
         ],
-        'expected' => CarbonInterval::years(4),
+        CarbonInterval::years(4),
     ],
     'Current and previous' => [
-        'occupancies' => fn () => [
+        fn () => [
             Occupancy::factory()->current()->create([
                 'start_date' => '2020-06-25',
             ]),
@@ -721,10 +720,10 @@ it('computes total occupancy duration', function (callable $occupancies, CarbonI
                 'end_date' => '2020-06-24',
             ]),
         ],
-        'expected' => CarbonInterval::years(10),
+        CarbonInterval::years(10),
     ],
     'Current and multiple previous' => [
-        'occupancies' => fn () => [
+        fn () => [
             Occupancy::factory()->current()->create([
                 'start_date' => '2020-06-25',
             ]),
@@ -737,10 +736,10 @@ it('computes total occupancy duration', function (callable $occupancies, CarbonI
                 'end_date' => '2014-06-24',
             ]),
         ],
-        'expected' => CarbonInterval::years(15),
+        CarbonInterval::years(15),
     ],
     'Multiple current' => [
-        'occupancies' => fn () => [
+        fn () => [
             Occupancy::factory()->current()->create([
                 'start_date' => '2020-06-25',
             ]),
@@ -748,10 +747,10 @@ it('computes total occupancy duration', function (callable $occupancies, CarbonI
                 'start_date' => '2014-06-25',
             ]),
         ],
-        'expected' => CarbonInterval::years(10),
+        CarbonInterval::years(10),
     ],
     'Multiple previous' => [
-        'occupancies' => fn () => [
+        fn () => [
             Occupancy::factory()->previous()->create([
                 'start_date' => '2020-06-25',
                 'end_date' => '2023-06-25',
@@ -761,10 +760,10 @@ it('computes total occupancy duration', function (callable $occupancies, CarbonI
                 'end_date' => '2020-06-24',
             ]),
         ],
-        'expected' => CarbonInterval::years(9),
+        CarbonInterval::years(9),
     ],
     'Null start dates' => [
-        'occupancies' => fn () => [
+        fn () => [
             Occupancy::factory()->current()->create([
                 'start_date' => null,
             ]),
@@ -773,10 +772,10 @@ it('computes total occupancy duration', function (callable $occupancies, CarbonI
                 'end_date' => '2020-06-24',
             ]),
         ],
-        'expected' => CarbonInterval::years(0),
+        CarbonInterval::years(0),
     ],
     'Null end dates' => [
-        'occupancies' => fn () => [
+        fn () => [
             Occupancy::factory()->previous()->create([
                 'start_date' => '2020-06-25',
                 'end_date' => null,
@@ -786,20 +785,20 @@ it('computes total occupancy duration', function (callable $occupancies, CarbonI
                 'end_date' => null,
             ]),
         ],
-        'expected' => CarbonInterval::years(0),
+        CarbonInterval::years(0),
     ],
     'Null dates' => [
-        'occupancies' => fn () => [
+        fn () => [
             Occupancy::factory()->previous()->create([
                 'start_date' => null,
                 'end_date' => null,
             ]),
         ],
-        'expected' => CarbonInterval::years(0),
+        CarbonInterval::years(0),
     ],
     'No Occupancies' => [
-        'occupancies' => fn () => [],
-        'expected' => CarbonInterval::years(0),
+        fn () => [],
+        CarbonInterval::years(0),
     ],
 ]);
 

@@ -7,6 +7,8 @@ use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
@@ -26,11 +28,8 @@ abstract class ReferenceResource extends TenantedTestCase
 
     abstract public function actor(): User;
 
-    /**
-     * @test
-     *
-     * @dataProvider famReferenceResourceProvider
-     */
+    #[DataProvider('famReferenceResourceProvider')]
+    #[Test]
     public function cannot_create_a_reference_resource(string $resource): void
     {
         $this
@@ -39,11 +38,8 @@ abstract class ReferenceResource extends TenantedTestCase
             ->assertStatus(Response::HTTP_METHOD_NOT_ALLOWED);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famReferenceResourceProvider
-     */
+    #[DataProvider('famReferenceResourceProvider')]
+    #[Test]
     public function can_read_a_reference_resource(string $resource): void
     {
         $record = Resources::getModel($resource)->first();
@@ -54,11 +50,8 @@ abstract class ReferenceResource extends TenantedTestCase
             ->assertFetchedOne($record);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famReferenceResourceProvider
-     */
+    #[DataProvider('famReferenceResourceProvider')]
+    #[Test]
     public function cannot_update_a_reference_resource(string $resource): void
     {
         $record = Resources::getModel($resource)->first();
@@ -73,11 +66,8 @@ abstract class ReferenceResource extends TenantedTestCase
             ->assertStatus(Response::HTTP_METHOD_NOT_ALLOWED);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famReferenceResourceProvider
-     */
+    #[DataProvider('famReferenceResourceProvider')]
+    #[Test]
     public function cannot_delete_a_reference_resource(string $resource): void
     {
         $record = Resources::getModel($resource)->first();

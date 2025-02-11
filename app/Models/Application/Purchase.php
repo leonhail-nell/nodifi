@@ -21,6 +21,7 @@ use Illuminate\Support\Str;
 /**
  * @property \App\DataTransferObjects\Lender\Purchase $lender
  * @property-read string $formatted_description
+ * @property-read float|null $recalculated_required_loan_amount
  */
 #[ObservedBy(PurchaseObserver::class)]
 class Purchase extends Model
@@ -92,9 +93,7 @@ class Purchase extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -276,29 +275,6 @@ class Purchase extends Model
         return PurchaseKind::tryFrom($this->kind?->parent?->name)?->equals(PurchaseKind::otherEquipment()) ?: false;
     }
 
-    /**
-     * Generate a loan description based on various fields that describe the purchase
-     *
-     * If all the fields are `null` then just use the Kind description.
-     * e.g. Motor Vehicle
-     */
-    public function formattedDescription(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => filled($formattedDescription = Str::of(collect([
-                $this->year_of_manufacture,
-                $this->make,
-                $this->model,
-                $this->variant,
-            ])->implode(' '))
-                ->trim()
-                ->squish()
-                ->toString())
-                ? $formattedDescription
-                : (PurchaseKind::tryFromNull($this->kind_id)?->label ?: '')
-        );
-    }
-
     public function securityType(): ?string
     {
         if ($this->kind_id == PurchaseKind::motorVehicle()->value) {
@@ -317,7 +293,30 @@ class Purchase extends Model
         ]);
     }
 
-    public function recalculatedRequiredLoanAmount(): Attribute
+    /**
+     * Generate a loan description based on various fields that describe the purchase
+     *
+     * If all the fields are `null` then just use the Kind description.
+     * e.g. Motor Vehicle
+     */
+    protected function formattedDescription(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => filled($formattedDescription = Str::of(collect([
+                $this->year_of_manufacture,
+                $this->make,
+                $this->model,
+                $this->variant,
+            ])->implode(' '))
+                ->trim()
+                ->squish()
+                ->toString())
+                ? $formattedDescription
+                : (PurchaseKind::tryFromNull($this->kind_id)?->label ?: '')
+        );
+    }
+
+    protected function recalculatedRequiredLoanAmount(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => ($this->purchase_price + $this->payout_amount) - ($this->cash_deposit + $this->trade_in_amount)

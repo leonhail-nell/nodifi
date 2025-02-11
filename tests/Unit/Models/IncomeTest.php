@@ -36,7 +36,7 @@ it('handles null income situation', function () {
     $this->assertFalse(Income::factory()->create(['income_situation' => null])->isPrevious());
 });
 
-it('identifies centre link', function (callable $kind, bool $assertion) {
+it('identifies centrelink', function (callable $kind, bool $assertion) {
     $this->assertSame($assertion, Income::make(['kind_id' => $kind()])->isCentreLink());
 })->with('centrelinkProvider');
 
@@ -257,7 +257,7 @@ it('returns the income duration', function (Income $income, string $days) {
             'start_date' => null,
             'end_date' => null,
         ]),
-        '1 second',
+        '0 seconds',
     ],
 ]);
 

@@ -10,13 +10,13 @@ use App\Models\Application\QuoteSetting;
 use App\User;
 use Config;
 use Illuminate\Http\Request;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TenantedTestCase;
 
-/**
- * @group Quotes
- */
+#[Group('Quotes')]
 class ConvertToApplicationTest extends TenantedTestCase
 {
     use MatchesSnapshots;
@@ -33,9 +33,7 @@ class ConvertToApplicationTest extends TenantedTestCase
         $user->defaultGroup()->associate($user->groups->first())->save();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_converts_an_application_from_a_quote(): void
     {
         $this->assertConvertedApplicationFields(
@@ -46,9 +44,7 @@ class ConvertToApplicationTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_converts_a_commercial_application_from_a_quote(): void
     {
         $this->assertConvertedApplicationFields(
@@ -59,9 +55,7 @@ class ConvertToApplicationTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_fails_when_a_quote_from_the_selected_lender_is_not_available(): void
     {
         $this->expectException(HttpException::class);
@@ -72,9 +66,7 @@ class ConvertToApplicationTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_adds_the_request_user_to_the_application(): void
     {
         $user = User::factory()->create();

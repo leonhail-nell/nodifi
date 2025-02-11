@@ -84,7 +84,7 @@ class Array2XML
      */
     private static function bool2str($v): string
     {
-        //convert boolean to text value.
+        // convert boolean to text value.
         $v = $v === true ? 'true' : $v;
         $v = $v === false ? 'false' : $v;
 
@@ -101,7 +101,7 @@ class Array2XML
      */
     private static function convert(string $node_name, array $arr = []): DOMNode
     {
-        //print_arr($node_name);
+        // print_arr($node_name);
         $xml = self::getXMLRoot();
         $node = $xml->createElement($node_name);
 
@@ -132,27 +132,27 @@ class Array2XML
                     }
                     $node->setAttribute($key, self::bool2str($value));
                 }
-                unset($arr['@attributes']); //remove the key from the array once done.
+                unset($arr['@attributes']); // remove the key from the array once done.
             }
 
             // check if it has a value stored in @value, if yes store the value and return
             // else check if its directly stored as string
             if (array_key_exists('@value', $arr)) {
                 $node->appendChild($xml->createTextNode(self::bool2str($arr['@value'])));
-                unset($arr['@value']);    //remove the key from the array once done.
+                unset($arr['@value']);    // remove the key from the array once done.
 
-                //return from recursion, as a note with value cannot have child nodes.
+                // return from recursion, as a note with value cannot have child nodes.
                 return $node;
             } elseif (array_key_exists('@cdata', $arr)) {
                 $node->appendChild($xml->createCDATASection(self::bool2str($arr['@cdata'])));
-                unset($arr['@cdata']);    //remove the key from the array once done.
+                unset($arr['@cdata']);    // remove the key from the array once done.
 
-                //return from recursion, as a note with cdata cannot have child nodes.
+                // return from recursion, as a note with cdata cannot have child nodes.
                 return $node;
             }
         }
 
-        //create subnodes using recursion
+        // create subnodes using recursion
         if (is_array($arr)) {
             // recurse to get the node for that key
             foreach ($arr as $key => $value) {
@@ -176,7 +176,7 @@ class Array2XML
                     // ONLY ONE NODE OF ITS KIND
                     $node->appendChild(self::convert($key, $value));
                 }
-                unset($arr[$key]); //remove the key from the array once done.
+                unset($arr[$key]); // remove the key from the array once done.
             }
         }
 

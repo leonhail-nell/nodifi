@@ -24,6 +24,9 @@ class Calculation extends Model
     // No mass assignment.
     protected $fillable = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',

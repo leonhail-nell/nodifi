@@ -10,6 +10,8 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AttachesRelatedResources;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
@@ -55,11 +57,8 @@ class RelationshipModificationTest extends TenantedTestCase
         return $this->resolveActor('admin');
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_requires_one_and_only_one_related_resource(string $resource): void
     {
         $this->createValidationRule($resource);
@@ -74,11 +73,8 @@ class RelationshipModificationTest extends TenantedTestCase
             ]);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_disallows_more_than_one_when_one_and_only_one_are_required(
         string $resource,
         string $method,
@@ -110,11 +106,8 @@ class RelationshipModificationTest extends TenantedTestCase
             ]);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famRelatedResourceProvider
-     */
+    #[DataProvider('famRelatedResourceProvider')]
+    #[Test]
     public function it_cannot_delete_a_related_resource(
         int $status,
         string $resource,
@@ -138,11 +131,8 @@ class RelationshipModificationTest extends TenantedTestCase
             ->assertStatus($status);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famRelatedResourceProvider
-     */
+    #[DataProvider('famRelatedResourceProvider')]
+    #[Test]
     public function it_cannot_create_a_related_application_resource(
         int $status,
         string $resource,
@@ -166,11 +156,8 @@ class RelationshipModificationTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider replaceFamRelatedResourceProvider
-     */
+    #[DataProvider('replaceFamRelatedResourceProvider')]
+    #[Test]
     public function it_cannot_replace_a_related_application_resource(
         int $status,
         string $resource,

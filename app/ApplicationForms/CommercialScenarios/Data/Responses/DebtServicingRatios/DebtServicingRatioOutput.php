@@ -29,16 +29,19 @@ class DebtServicingRatioOutput extends Data
 
     public static function fromDebtServicingRatios(DebtServicingRatios $debtServicingRatio): self
     {
-        $years = $debtServicingRatio
-            ->years->toCollection()
-            ->map->year
-            ->toArray();
+        $years = $debtServicingRatio->years->toCollection()->pluck('year')->toArray();
 
+        /** @var \Illuminate\Support\Collection<int, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period> $debtServicingPeriods */
         $debtServicingPeriods = $debtServicingRatio
             ->years->toCollection();
 
         $availableServicingByBusiness = $debtServicingPeriods
-            ->flatMap(fn (Period $period) => $period->availableServicings->toCollection())
+            ->flatMap(function (Period $period, int $key) {
+                /** @var \Illuminate\Support\Collection */
+                $result = $period->availableServicings->toCollection();
+
+                return $result;
+            })
             ->groupBy(fn (AvailableServicing $availableServicing) => $availableServicing->id)
             ->values();
 

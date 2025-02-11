@@ -24,7 +24,7 @@ class EnquiryHeaderData extends Data
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
-        $properties['permissionTypeCode'] = PermissionType::from($properties['permissionType'])->toCode();
+        $properties['permissionTypeCode'] = PermissionType::from($properties->get('permissionType'))->toCode();
 
         return $properties;
     }

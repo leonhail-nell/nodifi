@@ -12,7 +12,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('purchases', function (Blueprint $table) {
-            $table->string('vendor_name', 200)->change();
+            $table->string('vendor_name', 200)->nullable()->default(null)->change();
         });
     }
 
@@ -22,7 +22,7 @@ return new class() extends Migration
     public function down(): void
     {
         Schema::table('purchases', function (Blueprint $table) {
-            $table->string('vendor_name', 20)->change();
+            $table->string('vendor_name', 20)->nullable()->default(null)->change();
         });
     }
 };

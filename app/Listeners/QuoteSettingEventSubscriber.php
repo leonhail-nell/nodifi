@@ -43,8 +43,8 @@ class QuoteSettingEventSubscriber
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(Registered::class, self::class.'@createDefaultTemplate');
-        $events->listen(Updated::class, self::class.'@updatesFromUserSetting');
+        $events->listen(Registered::class, [self::class, 'createDefaultTemplate']);
+        $events->listen(Updated::class, [self::class, 'updatesFromUserSetting']);
     }
 
     /**

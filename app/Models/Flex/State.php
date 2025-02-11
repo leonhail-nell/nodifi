@@ -2,10 +2,11 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-class State extends FlexModel
+class State extends Model
 {
     protected const FOREIGN_KEY_NAME = 'state_id';
 
@@ -14,7 +15,7 @@ class State extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}states';
+    protected $table = 'flx1_states';
 
     /**
      * The attributes that are mass assignable.
@@ -23,6 +24,9 @@ class State extends FlexModel
      */
     protected $fillable = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'step_id' => 'integer',

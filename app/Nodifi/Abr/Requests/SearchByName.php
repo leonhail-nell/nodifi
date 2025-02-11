@@ -7,9 +7,9 @@ namespace App\Nodifi\Abr\Requests;
 use App\Enums\AuState;
 use App\Nodifi\Abr\Responses\SearchByNameResponse;
 use Illuminate\Support\Collection;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 
 class SearchByName extends Request
 {

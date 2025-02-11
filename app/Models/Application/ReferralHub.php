@@ -25,6 +25,11 @@ class ReferralHub extends Model
     use HasSnowflakes;
     use SoftDeletes;
 
+    protected $guarded = [];
+
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'available' => 'boolean',
@@ -40,8 +45,6 @@ class ReferralHub extends Model
         'enterprise_ids' => 'array',
         'requires_credit_licensing' => 'boolean',
     ];
-
-    protected $guarded = [];
 
     public function agreements(): HasMany
     {

@@ -3,13 +3,12 @@
 namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Lookup;
 
 use App\Nodifi\Serviceability\Calculator\SocietyOne;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group Serviceability
- * @group ServiceabilityCalculator
- * @group HemsServiceabilityCalculator
- * @group HemsLookup
- */
+#[Group('Serviceability')]
+#[Group('ServiceabilityCalculator')]
+#[Group('HemsServiceabilityCalculator')]
+#[Group('HemsLookup')]
 class SocietyOneLookupTest extends WisrLookupTest
 {
     protected function calculator(): string

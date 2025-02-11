@@ -3,11 +3,12 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-class Step extends FlexModel
+class Step extends Model
 {
     use HasFactory;
 
@@ -18,15 +19,18 @@ class Step extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}steps';
+    protected $table = 'flx1_steps';
 
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
-    protected $fillable = [/* 'flow_id', 'layout_id',  */ 'index', 'name', 'css_class'];
+    protected $fillable = [/* 'flow_id', 'layout_id', */ 'index', 'name', 'css_class'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'flow_id' => 'integer',

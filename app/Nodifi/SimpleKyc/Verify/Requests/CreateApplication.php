@@ -6,7 +6,7 @@ namespace App\Nodifi\SimpleKyc\Verify\Requests;
 
 use App\Nodifi\Enum\Kyc\SimpleKyc\ApplicationResponseType;
 use App\Nodifi\SimpleKyc\Verify\Resources\CreateApplicationApiResponse;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class CreateApplication extends Request
 {

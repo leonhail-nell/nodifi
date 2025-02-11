@@ -16,8 +16,8 @@ use App\Nodifi\Enum\Values\Lookups\Plenti\Purpose;
 use App\Nodifi\Support\OriginationFee;
 use Illuminate\Validation\Rule;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
 class RunQuoteRequest extends LenderQuoteRequest implements HasBody, ShouldTraceRequest
@@ -55,7 +55,7 @@ class RunQuoteRequest extends LenderQuoteRequest implements HasBody, ShouldTrace
     protected function defaultBody(): array
     {
         $primaryApplicant = $this->application->primaryApplicant();
-        $income = $primaryApplicant->incomes()->firstWhere('income_situation', 'Current');
+        $income = $primaryApplicant->incomes()->current()->firstOrFail();
         $occupancy = $this->occupancy($primaryApplicant);
 
         return [

@@ -5,21 +5,19 @@ namespace Tests\Unit\FAM;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Validation;
 use App\Nodifi\ValidationEngine\ValidationEngine;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
-/**
- * @group FAM
- */
+#[Group('FAM')]
 class ValidationResourcesRelationshipTest extends TenantedTestCase
 {
     use YieldsResources;
 
-    /**
-     * @test
-     *
-     * @dataProvider validatableFamResourceProvider
-     */
+    #[DataProvider('validatableFamResourceProvider')]
+    #[Test]
     public function it_validates_resource_relationships(string $resource, string $method, string $model): void
     {
         $record = $model::factory()->create();

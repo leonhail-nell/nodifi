@@ -25,7 +25,7 @@ class DataHelpers
 
                     break;
 
-                default: //Kebab Case
+                default: // Kebab Case
                     if (is_string($key)) {
                         $key = (strpos($key, ' ') !== false || strpos($key, '_') !== false) ? strtolower($key) : $key;
 
@@ -117,10 +117,10 @@ class DataHelpers
     {
         $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
 
-        //Clean up multiple dashes or whitespaces
+        // Clean up multiple dashes or whitespaces
         $string = preg_replace("/[\s-]+/", ' ', $string);
 
-        //Convert whitespaces and underscore to dash
+        // Convert whitespaces and underscore to dash
         $string = preg_replace("/[\s_]/", '-', $string);
 
         return $string;
@@ -130,10 +130,10 @@ class DataHelpers
     {
         $string = strtolower(preg_replace('%([A-Z])([a-z])%', '-\1\2', $string));
 
-        //Clean up multiple underscores or whitespaces
+        // Clean up multiple underscores or whitespaces
         $string = preg_replace("/[\s_]+/", ' ', $string);
 
-        //Convert whitespaces and dash to underscore
+        // Convert whitespaces and dash to underscore
         $string = preg_replace("/[\s-]/", '_', $string);
 
         return $string;

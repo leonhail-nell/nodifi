@@ -3,9 +3,10 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-class Tag extends FlexModel
+class Tag extends Model
 {
     use HasFactory;
 
@@ -16,15 +17,18 @@ class Tag extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}tags';
+    protected $table = 'flx1_tags';
 
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
-    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */ 'name', 'order'];
+    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id', */ 'name', 'order'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'name' => 'string',
@@ -53,8 +57,8 @@ class Tag extends FlexModel
     public function flows(): BelongsToMany
     {
         return $this->belongsToMany(Flow::class, vsprintf('%s_%s', [
-            $this->prefix('flow'),
-            $this->prefix('tag'),
+            'flx1_flows',
+            'flx1_tags',
         ]));
     }
 }

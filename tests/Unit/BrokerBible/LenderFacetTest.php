@@ -6,11 +6,11 @@ use App\Models\Central\Lender;
 use App\Models\Central\LenderFacet;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * @group BrokerBible
- */
+#[Group('BrokerBible')]
 class LenderFacetTest extends TestCase
 {
     use RefreshDatabase;
@@ -19,7 +19,7 @@ class LenderFacetTest extends TestCase
         'central',
     ];
 
-    /** @test */
+    #[Test]
     public function a_lender_has_facets(): void
     {
         $lender = Lender::factory()->create();
@@ -33,7 +33,7 @@ class LenderFacetTest extends TestCase
         $this->assertTrue(LenderFacet::first()->lender->is($lender));
     }
 
-    /** @test */
+    #[Test]
     public function it_excludes_facet_appendices(): void
     {
         LenderFacet::factory()->createMany([
@@ -56,7 +56,7 @@ class LenderFacetTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_can_filter_by_appendix(): void
     {
         LenderFacet::factory()->createMany([
@@ -79,7 +79,7 @@ class LenderFacetTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_omits_null_appendices_when_filtering(): void
     {
         LenderFacet::factory()->createMany([

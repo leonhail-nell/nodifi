@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications;
-
 use App\Actions\Applications\CloneApplication;
 use App\Enums\LenderSlug;
 use App\Events\Application\Cloned;
@@ -13,27 +11,21 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class CloneApplicationTest extends TenantedTestCase
-{
-    /**
-     * @test
-     */
-    public function it_clones_an_application(): void
-    {
-        Event::fake();
-        Auth::login($this->resolveActor('admin'));
+uses(TenantedTestCase::class)
+    ->group('Applications');
 
-        $application = $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
+it('clones an application', function () {
+    Event::fake();
+    Auth::login($this->resolveActor('admin'));
 
-        $clone = CloneApplication::make()->__invoke($application);
+    $application = $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
 
-        $this->assertInstanceOf(Application::class, $clone);
-        Event::assertDispatched(Cloned::class, fn (Cloned $e) => $e->eventName === 'run.clone'
-                && $e->application->is($application)
-                && $e->clonedApp->is($clone)
-        );
-    }
-}
+    $clone = CloneApplication::make()->__invoke($application);
+
+    expect($clone)->toBeInstanceOf(Application::class);
+
+    Event::assertDispatched(Cloned::class, fn (Cloned $e) => $e->eventName === 'run.clone'
+            && $e->application->is($application)
+            && $e->clonedApp->is($clone)
+    );
+});

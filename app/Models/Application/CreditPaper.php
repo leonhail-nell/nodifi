@@ -30,6 +30,9 @@ class CreditPaper extends Model
         'generated_at',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'user_id' => 'string',

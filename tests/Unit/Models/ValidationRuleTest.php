@@ -4,11 +4,12 @@ namespace Tests\Unit\Models;
 
 use App\Models\Application\Field;
 use App\Models\Application\ValidationRule;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class ValidationRuleTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_identifies_a_laravel_validation_rule(): void
     {
         $this->assertTrue(
@@ -20,7 +21,7 @@ class ValidationRuleTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_the_field_rule_name(): void
     {
         /** @var \App\Models\Application\ValidationRule $rule */

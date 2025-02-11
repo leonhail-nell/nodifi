@@ -34,7 +34,7 @@ class SMSService extends Service
 
         $this->handleRequest($data);
 
-        //* send sms magic
+        // * send sms magic
 
         $this->params = [
             'sms_text' => "Hi {$this->applicantName},
@@ -55,10 +55,10 @@ class SMSService extends Service
 
     private function handleRequest($data)
     {
-        //* data might coming from application or lead
+        // * data might coming from application or lead
 
         if (isset($data['lead-id'])) {
-            //* Get Lead records
+            // * Get Lead records
             $this->recordId = $data['lead-id'];
 
             /** @var \App\Models\Application\Lead */

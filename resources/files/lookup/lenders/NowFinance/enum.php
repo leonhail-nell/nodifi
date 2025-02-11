@@ -3,7 +3,6 @@
 // * Plenti Nodifi value => API value
 
 return [
-
     'residential_status' => [
         'Mortgage - Owner Occupied' => 'mortgaged',
         'Own Outright' => 'owner',

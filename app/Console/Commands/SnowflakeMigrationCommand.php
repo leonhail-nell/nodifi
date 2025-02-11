@@ -26,7 +26,7 @@ abstract class SnowflakeMigrationCommand extends Command
 
     abstract public function resource(): string;
 
-    public function handle()
+    public function handle(): void
     {
         $this
             ->askForTenant('Which tenant should we migrate resources for?')

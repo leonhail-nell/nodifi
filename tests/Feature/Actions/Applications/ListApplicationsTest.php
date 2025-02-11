@@ -15,14 +15,15 @@ use App\User;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Http\Request;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class ListApplicationsTestRequest extends ListApplicationsRequest {}
 
-/**
- * @group Applications
- */
+#[Group('Applications')]
 class ListApplicationsTest extends TenantedTestCase
 {
     use InteractsWithTime;
@@ -32,7 +33,7 @@ class ListApplicationsTest extends TenantedTestCase
 
     private ListApplicationsRequest $request;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -62,12 +63,9 @@ class ListApplicationsTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_out_unowned_applications(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_out_unowned_applications(string $list, string $state): void
     {
         Application::factory()->owned()->withLoan()->$state()->create();
         Application::factory()->withLoan()->$state()->create();
@@ -80,12 +78,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_out_unaccessible_applications(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_out_unaccessible_applications(string $list, string $state): void
     {
         Application::factory()->withLoan()->$state()->create([
             'owner_user_id' => $this->resolveActor('admin'),
@@ -102,12 +97,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_out_applications_in_other_lists(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_out_applications_in_other_lists(string $list, string $state): void
     {
         Application::factory()->owned()->withLoan()->$state()->create();
         Application::factory()->owned()->withLoan()->review()->create();
@@ -127,12 +119,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(2, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_out_commercial_applications_by_default(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_out_commercial_applications_by_default(string $list, string $state): void
     {
         $this->seed(CommercialLendingSeeder::class);
         $commercialApp = Application::first();
@@ -151,12 +140,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_by_lead_name(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_by_lead_name(string $list, string $state): void
     {
         Application::factory()->owned()->withLoan()->$state()->create()
             ->leads()
@@ -179,12 +165,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_by_business_name(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_by_business_name(string $list, string $state): void
     {
         Application::factory()->owned()->withLoan()->$state()->create()
             ->businesses()
@@ -207,12 +190,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_by_people_first_name(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_by_people_first_name(string $list, string $state): void
     {
         Application::factory()->owned()->withLoan()->$state()->create()
             ->people()
@@ -237,12 +217,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_by_people_last_name(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_by_people_last_name(string $list, string $state): void
     {
         Application::factory()->owned()->withLoan()->$state()->create()
             ->people()
@@ -267,12 +244,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_by_people_full_name(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_by_people_full_name(string $list, string $state): void
     {
         Application::factory()->owned()->withLoan()->$state()->create()
             ->people()
@@ -297,12 +271,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_by_owner(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_by_owner(string $list, string $state): void
     {
         Application::factory()->withLoan()->$state()->create([
             'owner_user_id' => $this->resolveActor('admin'),
@@ -322,12 +293,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals($app->id, $applications->all()[0]->id);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_filters_by_applications_type(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_filters_by_applications_type(string $list, string $state): void
     {
         if ($state === 'draft') {
             $state = 'drafts';
@@ -352,9 +320,7 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_filters_by_applications_type_with_data_set_commercial_lending(): void
     {
         $this->seed(CommercialLendingSeeder::class);
@@ -372,12 +338,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(1, $applications->count());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_sorts_by_default(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_sorts_by_default(string $list, string $state): void
     {
         $this->travelTo('2020-01-01 00:00:00');
         $app1 = Application::factory()->owned()->withLoan()->$state()->create();
@@ -404,12 +367,9 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals($app1->id, $applications->all()[0]->id);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationListDataProvider
-     */
-    public function it_paginates_the_data(string $list, string $state)
+    #[DataProvider('applicationListDataProvider')]
+    #[Test]
+    public function it_paginates_the_data(string $list, string $state): void
     {
         Application::factory()->owned()->withLoan()->$state()->count(14)->create();
 

@@ -2,6 +2,8 @@
 
 namespace Tests\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
@@ -9,11 +11,8 @@ class SubmissionResourcesTest extends TenantedTestCase
 {
     use YieldsResources;
 
-    /**
-     * @test
-     *
-     * @dataProvider famSubmissionResourceProvider
-     */
+    #[DataProvider('famSubmissionResourceProvider')]
+    #[Test]
     public function it_can_update_a_single_property_in_external_data(?string $submissionResource, string $model): void
     {
         $submission = $model::factory()->create([
@@ -35,11 +34,8 @@ class SubmissionResourcesTest extends TenantedTestCase
         ], $submission->external_data);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famSubmissionResourceProvider
-     */
+    #[DataProvider('famSubmissionResourceProvider')]
+    #[Test]
     public function it_can_update_a_single_property_in_nested_object_in_external_data(
         ?string $submissionResource,
         string $model,
@@ -71,11 +67,8 @@ class SubmissionResourcesTest extends TenantedTestCase
         ], $submission->external_data);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famSubmissionResourceProvider
-     */
+    #[DataProvider('famSubmissionResourceProvider')]
+    #[Test]
     public function it_can_return_a_json_object_from_external_data(?string $submissionResource, string $model): void
     {
         $submission = $model::factory()->create([
@@ -88,11 +81,8 @@ class SubmissionResourcesTest extends TenantedTestCase
         $this->assertJson($submission->getRawOriginal('external_data'));
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famSubmissionResourceProvider
-     */
+    #[DataProvider('famSubmissionResourceProvider')]
+    #[Test]
     public function it_can_empty_an_external_data(?string $submissionResource, string $model): void
     {
         $submission = $model::factory()->create([
@@ -109,11 +99,8 @@ class SubmissionResourcesTest extends TenantedTestCase
         $this->assertNull($submission->external_data);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famSubmissionResourceProvider
-     */
+    #[DataProvider('famSubmissionResourceProvider')]
+    #[Test]
     public function it_can_set_a_single_property_null_in_external_data(?string $submissionResource, string $model): void
     {
         $submission = $model::factory()->create([

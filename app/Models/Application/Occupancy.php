@@ -19,7 +19,8 @@ use Illuminate\Support\Facades\Date;
 
 /**
  * @property-read \Carbon\CarbonInterval $duration
- * @property-read float $durationInMonths
+ * @property-read int $duration_in_months
+ * @property-read int $months_active
  */
 class Occupancy extends Model
 {
@@ -53,9 +54,7 @@ class Occupancy extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -168,13 +167,6 @@ class Occupancy extends Model
         return $this->diffDatesAsMonths($this->start_date, $this->end_date ?: Date::now());
     }
 
-    public function monthsActive(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))
-        );
-    }
-
     public function isMortgageOwnOutright(): bool
     {
         return in_array(ResidentialSituation::tryFrom($this->residential_situation), [
@@ -188,10 +180,23 @@ class Occupancy extends Model
         return State::tryFrom($this->address?->state)?->value === State::outsideAustralia()->value;
     }
 
-    public function durationInMonths(): Attribute
+    protected function durationInMonths(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => (int) round(Date::parse($this->end_date)->floatDiffInMonths(Date::parse($this->start_date)))
+            get: fn () => (int) round(Date::parse($this->end_date)->diffInMonths(
+                Date::parse($this->start_date),
+                absolute: true
+            ))
+        );
+    }
+
+    protected function monthsActive(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => (int) Date::parse($this->end_date)->diffInMonths(
+                Date::parse($this->start_date),
+                absolute: true
+            )
         );
     }
 

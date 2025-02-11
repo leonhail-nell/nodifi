@@ -6,15 +6,14 @@ use App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use Database\Seeders\Tests\Applications\Consumer\Money3Seeder;
+use PHPUnit\Framework\Attributes\Group;
 use Tests\Concerns\InvokesActions;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- */
+#[Group('Lenders')]
+#[Group('Lenders-Submission')]
+#[Group('Lenders-Money3')]
 abstract class ApplicationSubmission extends TenantedTestCase
 {
     use InvokesActions;

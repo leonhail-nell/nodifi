@@ -352,7 +352,7 @@ class PepperCommercialApplicationTestSeeder extends Seeder
         $currentAddress->occupancies()->save($currentOccupancy3);
         $currentAddress->occupancies()->save($currentOccupancy4);
 
-        //Person Income
+        // Person Income
         $primary->incomes()->save(
             $directorIncome = Income::factory()->currentCompanyDirectorIncome()->create([
                 'abn' => '85661663681',
@@ -472,7 +472,7 @@ class PepperCommercialApplicationTestSeeder extends Seeder
         $asset4->liabilities()->attach($liability4);
         $asset4->save();
 
-        //Partner Income
+        // Partner Income
         $partnerPerson->incomes()->save(
             $partnerIncome = Income::factory()->selfEmployedCompany()->create([
                 'abn' => '85661663681',
@@ -547,7 +547,7 @@ class PepperCommercialApplicationTestSeeder extends Seeder
         $part7->child()->associate($trusteeBusiness);
         $part7->save();
 
-        //Reference
+        // Reference
         $application->references()->save(
             Reference::factory()->accountant()->create()
         );

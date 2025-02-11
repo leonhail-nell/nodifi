@@ -1,0 +1,26 @@
+<?php
+
+return [
+    App\Providers\AppServiceProvider::class,
+    App\Providers\EventServiceProvider::class,
+    App\Providers\HorizonServiceProvider::class,
+    App\Providers\NovaServiceProvider::class,
+    App\Providers\TenancyServiceProvider::class,
+    App\Providers\SalesforceServiceProvider::class,
+    App\Providers\ValidationServiceProvider::class,
+    App\Providers\DataDogProvider::class,
+    App\Providers\CollectionServiceProvider::class,
+    App\Providers\TenantEncryptionProvider::class,
+    App\Providers\GoogleDriveServiceProvider::class,
+    App\Providers\BoxApiServiceProvider::class,
+    App\Providers\StringableServiceProvider::class,
+    App\Providers\IntegrationsProvider::class,
+    App\Providers\BladeDirectivesProvider::class,
+    App\Providers\FortifyServiceProvider::class,
+    App\Providers\InertiaServiceProvider::class,
+    App\Providers\PennantServiceProvider::class,
+    App\Providers\LodataServiceProvider::class,
+    App\Providers\DocumentsServiceProvider::class,
+    App\Providers\LaravelDataProvider::class,
+    App\Providers\MacroServiceProvider::class,
+];

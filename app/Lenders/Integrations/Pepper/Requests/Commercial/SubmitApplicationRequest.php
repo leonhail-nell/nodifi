@@ -13,9 +13,9 @@ use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Nodifi\Concerns\Makeable;
 use Saloon\Contracts\Authenticator;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
 use Saloon\Http\Auth\BasicAuthenticator;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
 final class SubmitApplicationRequest extends AuthenticatedLenderRequest implements HasBody, ShouldTraceRequest

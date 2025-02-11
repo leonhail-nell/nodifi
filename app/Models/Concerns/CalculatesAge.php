@@ -32,9 +32,11 @@ trait CalculatesAge
 
         // Calculate the remaining number of months
         if ($isMonths) {
-            return $overall ? $end->diffInMonths($start) : $end->diffInMonths($start) % 12;
+            return $overall
+                ? (int) $end->diffInMonths($start, absolute: true)
+                : (int) $end->diffInMonths($start, absolute: true) % 12;
         }
 
-        return $end->diffInYears($start);
+        return (int) $end->diffInYears($start, absolute: true);
     }
 }

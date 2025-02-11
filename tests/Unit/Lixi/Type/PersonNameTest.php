@@ -3,15 +3,15 @@
 namespace Tests\Unit\Lixi\Type;
 
 use App\Nodifi\Lixi\Resources\Types\PersonName;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @group Lixi
- * @group Lixi-Type
- */
+#[Group('Lixi')]
+#[Group('Lixi-Type')]
 class PersonNameTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_can_identify_a_person_name(): void
     {
         $person = new PersonName([
@@ -25,7 +25,7 @@ class PersonNameTest extends TestCase
         $this->assertSame('Mr Michael Richard Dyrynda', (string) $person);
     }
 
-    /** @test */
+    #[Test]
     public function it_prefers_known_as(): void
     {
         $person = new PersonName([
@@ -40,7 +40,7 @@ class PersonNameTest extends TestCase
         $this->assertSame('Mr Michael Richard Dyrynda', (string) $person);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_missing_fields(): void
     {
         $person = new PersonName([

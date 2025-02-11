@@ -13,6 +13,8 @@ use App\Models\Application\Lender;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Collection;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FactoryHelpers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
@@ -37,11 +39,8 @@ class NullFieldsTest extends TenantedTestCase
             ->andReturn('abc123');
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_create_a_resource_with_all_fields_set_to_null(string $resource): void
     {
         if ($resource === 'bid-lenders') {
@@ -64,17 +63,14 @@ class NullFieldsTest extends TenantedTestCase
         // Box resources are created with attributes returned from an external source
         if (! in_array($resource, ['boxes'])) {
             $this->assertDatabaseHas(
-                Resources::getModel($resource),
+                Resources::getClass($resource),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_update_a_resource_with_all_fields_set_to_null(
         string $resourceType,
         string $method,
@@ -107,7 +103,7 @@ class NullFieldsTest extends TenantedTestCase
         // Box resources are created with attributes returned from an external source
         if (! in_array($resourceType, ['boxes'])) {
             $this->assertDatabaseHas(
-                Resources::getModel($resourceType),
+                Resources::getClass($resourceType),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }

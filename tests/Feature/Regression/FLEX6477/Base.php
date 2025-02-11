@@ -8,14 +8,14 @@ use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Database\Seeders\Tests\FLEX1_6477Seeder;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
 
+#[Attributes\Group('Regression')]
+#[Attributes\Group('FLEX-6477')]
 /**
  * Objective: Assert user and group options for user and new applications.
- *
- * @group Regression
- * @group FLEX-6477
  */
 abstract class Base extends TenantedTestCase
 {
@@ -52,11 +52,8 @@ abstract class Base extends TenantedTestCase
         return "g{$groupId}";
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider userProvider
-     */
+    #[Attributes\DataProvider('userProvider')]
+    #[Attributes\Test]
     public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner): void
     {
         $owner = User::firstWhere('username', $username);

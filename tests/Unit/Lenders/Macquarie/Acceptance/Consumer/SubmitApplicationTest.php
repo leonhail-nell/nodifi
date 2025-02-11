@@ -29,7 +29,7 @@ beforeEach(function () {
 });
 
 it('submits individual consumer application', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_individual_consumer_application');
 
     $this->application->calculation->forceFill([
         'application_type' => (string) ApplicationType::consumerIndividual(),
@@ -58,7 +58,7 @@ it('submits individual consumer application', function () {
 });
 
 it('submits nbs consumer application', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_nbs_consumer_application');
 
     $this->application->calculation->forceFill([
         'application_type' => (string) ApplicationType::consumerIndividualNonBorrowingSpouse(),
@@ -88,7 +88,7 @@ it('submits nbs consumer application', function () {
 });
 
 it('submits joint consumer application', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_joint_consumer_application');
 
     $this->application->loan->update([
         'customer_discount_rate' => 1.00,
@@ -107,7 +107,7 @@ it('submits joint consumer application', function () {
 });
 
 it('submits individual consumer application with other asset', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_individual_consumer_application_with_other_asset');
 
     $this->application->calculation->forceFill([
         'application_type' => (string) ApplicationType::consumerIndividual(),
@@ -149,7 +149,7 @@ it('submits individual consumer application with other asset', function () {
 });
 
 it('submits nbs consumer application with other asset', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_nbs_consumer_application_with_other_asset');
 
     $this->application->calculation->forceFill([
         'application_type' => (string) ApplicationType::consumerIndividualNonBorrowingSpouse(),
@@ -202,7 +202,7 @@ it('submits nbs consumer application with other asset', function () {
 });
 
 it('submits individual consumer application with renting as residential status', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_individual_consumer_application_with_renting_as_residential_status');
 
     $this->application->calculation->forceFill([
         'application_type' => (string) ApplicationType::consumerIndividual(),
@@ -225,7 +225,7 @@ it('submits individual consumer application with renting as residential status',
 });
 
 it('submits individual consumer application with own mortgage as residential status', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_individual_consumer_application_with_own_mortgage_as_residential_status');
 
     $this->application->calculation->forceFill([
         'application_type' => (string) ApplicationType::consumerIndividual(),
@@ -254,7 +254,7 @@ it('submits individual consumer application with own mortgage as residential sta
 });
 
 it('submits individual consumer application with nvic in quote', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_individual_consumer_application_with_nvic_in_quote');
 
     $this->application->calculation->forceFill([
         'application_type' => (string) ApplicationType::consumerIndividual(),
@@ -266,7 +266,7 @@ it('submits individual consumer application with nvic in quote', function () {
 });
 
 it('submits individual consumer application with sale type dealer', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_submits_individual_consumer_application_with_sale_type_dealer');
 
     $this->application->calculation->forceFill([
         'application_type' => (string) ApplicationType::consumerIndividual(),
@@ -282,7 +282,7 @@ it('submits individual consumer application with sale type dealer', function () 
 });
 
 it('can submit new motor vehicle with nvic', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_new_motor_vehicle_with_nvic');
 
     $purchase = $this->application->purchases->first();
 

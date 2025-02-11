@@ -3,7 +3,6 @@
 $resource = 'purchases';
 
 return [
-
     'resource' => $resource,
 
     [

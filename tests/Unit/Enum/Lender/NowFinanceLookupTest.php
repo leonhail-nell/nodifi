@@ -4,11 +4,12 @@ namespace Tests\Unit\Enum\Lender;
 
 use App\Nodifi\Enum\Values\Lookups\NowFinance\BillingFrequency;
 use App\Nodifi\Enum\Values\Lookups\NowFinance\LoanPurpose;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
-/**
- * @group Lenders
- */
+#[Group('Lenders')]
 class NowFinanceLookupTest extends Lookup
 {
     public static function lenderLookupProvider(): array
@@ -19,11 +20,8 @@ class NowFinanceLookupTest extends Lookup
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderLookupProvider
-     */
+    #[DataProvider('lenderLookupProvider')]
+    #[Test]
     public function it_maps_enum_values(string $key, string $enum): void
     {
         foreach ($this->lookup($key) as $nodifi => $plenti) {

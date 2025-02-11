@@ -3,12 +3,13 @@
 namespace App\JsonApi\V1\Businesses;
 
 use App\JsonApi\V1\FamAdapter;
+use CloudCreativity\LaravelJsonApi\Eloquent\BelongsTo;
 
 class Adapter extends FamAdapter
 {
     protected $resourceType = 'businesses';
 
-    public function kind()
+    public function kind(): BelongsTo
     {
         return $this->belongsTo();
     }

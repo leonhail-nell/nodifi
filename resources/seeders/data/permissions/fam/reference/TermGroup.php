@@ -3,7 +3,6 @@
 $resource = 'term-groups';
 
 return [
-
     'resource' => $resource,
 
     [

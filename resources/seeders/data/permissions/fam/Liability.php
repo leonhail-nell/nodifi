@@ -3,7 +3,6 @@
 $resource = 'liabilities';
 
 return [
-
     'resource' => $resource,
 
     [

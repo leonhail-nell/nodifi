@@ -67,17 +67,17 @@ abstract class BaseApi
         $this->lender = $this->application->loan->actualLender ?: Lender::fromQuoteAlgorithmSlug($lenderSlug);
         $this->lenderSubmission ??= $this->application->getActiveLenderSubmissionFromLender($this->lender);
 
-        //* Load all the enums
+        // * Load all the enums
         $this->loadRelatedEnums();
 
         $this->setApiUrl();
 
         $this->isLocal = ! NodifiData::isInProduction();
 
-        //* Set the Default Quote Response
+        // * Set the Default Quote Response
         $this->setDefaultQuoteResponse();
 
-        //* Set prefix for target field
+        // * Set prefix for target field
         $this->prefix = $this->application->targetField();
 
         $this->authenticatedUser = $authenticatedUser;

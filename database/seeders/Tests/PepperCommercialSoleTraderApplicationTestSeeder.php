@@ -149,7 +149,7 @@ class PepperCommercialSoleTraderApplicationTestSeeder extends Seeder
         $currentOccupancy->application()->associate($application);
         $currentAddress->occupancies()->save($currentOccupancy);
 
-        //Person Income
+        // Person Income
         $primary->incomes()->save(
             $directorIncome = Income::factory()->currentCompanyDirectorIncome()->create([
                 'abn' => '85661663681',
@@ -197,7 +197,7 @@ class PepperCommercialSoleTraderApplicationTestSeeder extends Seeder
         $part2->child()->associate($primary);
         $part2->save();
 
-        //Reference
+        // Reference
         $application->references()->save(
             Reference::factory()->accountant()->create()
         );

@@ -16,6 +16,7 @@ use Spatie\DataTransferObject\DataTransferObject;
 
 final class RateEstimate extends DataTransferObject
 {
+    /** @var float[] */
     public const ALLOWED_DISCOUNTS = [0.00, 0.25, 0.50, 0.75, 1.00, 1.25, 1.50, 1.75, 2.00];
 
     /** @var \App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate\Applicant[] */
@@ -75,7 +76,10 @@ final class RateEstimate extends DataTransferObject
 
     private static function getRateDiscount(float $discount): float
     {
-        return Arr::last(self::ALLOWED_DISCOUNTS, fn ($number) => $number <= $discount) ?? Arr::last(self::ALLOWED_DISCOUNTS);
+        return (float) (Arr::last(
+            self::ALLOWED_DISCOUNTS,
+            fn ($number) => $number <= $discount,
+        ) ?? Arr::last(self::ALLOWED_DISCOUNTS));
     }
 
     private static function getLoanPurpose(Loan $loan): string

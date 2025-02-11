@@ -9,7 +9,7 @@ use App\Equifax\BeneficialOwner\Data\Responses\BeneficialOwnerData as Beneficial
 use App\Equifax\Exceptions\BeneficialOwnerException;
 use App\Equifax\SaloonRequests\EquifaxSoapRequest;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class BeneficialOwnerRequest extends EquifaxSoapRequest implements HasBody
 {

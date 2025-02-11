@@ -17,6 +17,9 @@ class AmortisationSchedule extends Model
 
     protected $guarded = ['id'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'calculator_id' => 'string',

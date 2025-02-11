@@ -7,6 +7,8 @@ namespace Tests\Feature\Api\Resources\Fam;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 
 final class LenderSubmissionTest extends SubmissionResources
 {
@@ -25,11 +27,8 @@ final class LenderSubmissionTest extends SubmissionResources
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider externalDataProvider
-     */
+    #[DataProvider('externalDataProvider')]
+    #[Test]
     public function it_requires_an_external_data_in_array_format_when_creating(
         ?array $externalData,
         int $status,
@@ -73,27 +72,26 @@ final class LenderSubmissionTest extends SubmissionResources
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_update_a_single_property_in_nested_object_in_external_data(): void
     {
         parent::it_can_update_a_single_property_in_nested_object_in_external_data();
     }
 
-    /** @test */
+    #[Test]
     public function it_can_return_a_json_object_from_external_data(): void
     {
         parent::it_can_return_a_json_object_from_external_data();
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_active_submissions(): void
     {
         parent::it_identifies_active_submissions();
     }
 
-    /** @test
-     *  @dataProvider statusMessageProvider
-     */
+    #[DataProvider('statusMessageProvider')]
+    #[Test]
     public function it_requires_valid_status_when_creating(?string $statusName, int $status): void
     {
         /** @var \App\Models\Application\Application $application */

@@ -3,7 +3,6 @@
 $resource = 'expenses';
 
 return [
-
     'resource' => $resource,
 
     [

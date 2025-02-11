@@ -26,12 +26,12 @@ class CarBuyersEventSubscriber implements ShouldQueue
         // if ($application->group->name != self::name) return;
 
         if (! is_null($lead)) {
-            //* coming from leads, get the data from lead
+            // * coming from leads, get the data from lead
             $name = $lead->person_1_first_name;
             $mobile = $lead->person_1_mobile;
         }
 
-        //* check if application has primary person data
+        // * check if application has primary person data
 
         $primaryPerson = $application->getPrimaryPerson();
 
@@ -56,6 +56,6 @@ class CarBuyersEventSubscriber implements ShouldQueue
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(Created::class, self::class.'@sendSMS');
+        $events->listen(Created::class, [self::class, 'sendSMS']);
     }
 }

@@ -2,117 +2,96 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Scenarios;
-
 use App\Actions\Scenarios\ListScenarios;
 use App\Data\Scenarios\ScenarioData;
 use App\Http\Requests\Pages\Scenarios\ListScenariosRequest;
 use App\Models\Application\Application;
-use Date;
 use Spatie\LaravelData\PaginatedDataCollection;
 use Tests\TenantedTestCase;
 
-/**
- * @group Scenarios
- */
-class ListScenariosTest extends TenantedTestCase
-{
-    private ListScenarios $action;
+uses(TenantedTestCase::class)
+    ->group('Scenarios');
 
-    private ListScenariosRequest $request;
+beforeEach(function () {
+    Date::setTestNow('2028-01-01');
 
-    public function setUp(): void
-    {
-        parent::setUp();
+    $this->action = $this->app->get(ListScenarios::class);
 
-        Date::setTestNow('2028-01-01');
+    $this->request = $this->app->get(ListScenariosRequest::class)
+        ->setUserResolver(fn () => $this->resolveActor('admin'));
+});
 
-        $this->action = $this->app->get(ListScenarios::class);
+it('lists scenarios', function () {
+    Application::factory()->scenario()->owned()->count(5)->create();
+    Application::factory()->owned()->count(5)->create();
 
-        $this->request = $this->app->get(ListScenariosRequest::class)
-            ->setUserResolver(fn () => $this->resolveActor('admin'));
-    }
+    $scenarios = $this->action->__invoke($this->request);
 
-    /** @test */
-    public function it_lists_scenarios()
-    {
-        Application::factory()->scenario()->owned()->count(5)->create();
-        Application::factory()->owned()->count(5)->create();
+    expect($scenarios)->toBeInstanceOf(PaginatedDataCollection::class);
+    expect($scenarios)->toHaveCount(5);
+    expect($scenarios->items()->items()[0])->toBeInstanceOf(ScenarioData::class);
+});
 
-        $scenarios = $this->action->__invoke($this->request);
-
-        $this->assertInstanceOf(PaginatedDataCollection::class, $scenarios);
-        $this->assertCount(5, $scenarios);
-        $this->assertInstanceOf(ScenarioData::class, $scenarios->items()->items()[0]);
-    }
-
-    /** @test */
-    public function it_filters_scenarios()
-    {
-        Application::factory()->scenario()->owned()->count(5)->create();
-        Application::factory()->scenario()->owned()->create()
-            ->leads()
-            ->first()
-            ->update([
-                'name' => 'foobarbaz',
-            ]);
-
-        $scenarios = $this->action->__invoke(tap($this->request)->initialize([
-            'filter' => 'BAR',
-        ]));
-
-        $this->assertInstanceOf(PaginatedDataCollection::class, $scenarios);
-        $this->assertCount(1, $scenarios);
-        $this->assertInstanceOf(ScenarioData::class, $scenarios->items()->items()[0]);
-    }
-
-    /** @test */
-    public function it_filters_by_user()
-    {
-        Application::factory()->scenario()->owned()->count(5)->create();
-        Application::factory()
-            ->scenario()
-            ->create([
-                'owner_user_id' => $this->resolveActor('admin')->id,
-            ]);
-
-        $scenarios = $this->action->__invoke(tap($this->request)->initialize([
-            'user' => $this->resolveActor('admin')->id,
-        ]));
-
-        $this->assertInstanceOf(PaginatedDataCollection::class, $scenarios);
-        $this->assertCount(1, $scenarios);
-        $this->assertInstanceOf(ScenarioData::class, $scenarios->items()->items()[0]);
-    }
-
-    /** @test */
-    public function it_sorts_scenarios()
-    {
-        Application::factory()->scenario()->owned()->create([
-            'created_at' => Date::create(2012, 1, 1),
-        ]);
-        Application::factory()->scenario()->owned()->create([
-            'created_at' => Date::create(2012, 1, 2),
+it('filters scenarios', function () {
+    Application::factory()->scenario()->owned()->count(5)->create();
+    Application::factory()->scenario()->owned()->create()
+        ->leads()
+        ->first()
+        ->update([
+            'name' => 'foobarbaz',
         ]);
 
-        $scenarios = $this->action->__invoke(tap($this->request)->initialize([
-            'sort' => 'created_at',
-            'order' => -1,
-        ]));
+    $scenarios = $this->action->__invoke(tap($this->request)->initialize([
+        'filter' => 'BAR',
+    ]));
 
-        $this->assertInstanceOf(PaginatedDataCollection::class, $scenarios);
-        $this->assertCount(2, $scenarios);
-        $this->assertInstanceOf(ScenarioData::class, $scenarios->items()->items()[0]);
-        $this->assertEquals(Date::create(2012, 1, 2), $scenarios->items()->items()[0]->createdAt);
+    expect($scenarios)->toBeInstanceOf(PaginatedDataCollection::class);
+    expect($scenarios)->toHaveCount(1);
+    expect($scenarios->items()->items()[0])->toBeInstanceOf(ScenarioData::class);
+});
 
-        $scenarios = $this->action->__invoke(tap($this->request)->initialize([
-            'sort' => 'created_at',
-            'order' => 1,
-        ]));
+it('filters by user', function () {
+    Application::factory()->scenario()->owned()->count(5)->create();
+    Application::factory()
+        ->scenario()
+        ->create([
+            'owner_user_id' => $this->resolveActor('admin')->id,
+        ]);
 
-        $this->assertInstanceOf(PaginatedDataCollection::class, $scenarios);
-        $this->assertCount(2, $scenarios);
-        $this->assertInstanceOf(ScenarioData::class, $scenarios->items()->items()[0]);
-        $this->assertEquals(Date::create(2012, 1, 1), $scenarios->items()->items()[0]->createdAt);
-    }
-}
+    $scenarios = $this->action->__invoke(tap($this->request)->initialize([
+        'user' => $this->resolveActor('admin')->id,
+    ]));
+
+    expect($scenarios)->toBeInstanceOf(PaginatedDataCollection::class);
+    expect($scenarios)->toHaveCount(1);
+    expect($scenarios->items()->items()[0])->toBeInstanceOf(ScenarioData::class);
+});
+
+it('sorts scenarios', function () {
+    Application::factory()->scenario()->owned()->create([
+        'created_at' => Date::create(2012, 1, 1),
+    ]);
+    Application::factory()->scenario()->owned()->create([
+        'created_at' => Date::create(2012, 1, 2),
+    ]);
+
+    $scenarios = $this->action->__invoke(tap($this->request)->initialize([
+        'sort' => 'created_at',
+        'order' => -1,
+    ]));
+
+    expect($scenarios)->toBeInstanceOf(PaginatedDataCollection::class);
+    expect($scenarios)->toHaveCount(2);
+    expect($scenarios->items()->items()[0])->toBeInstanceOf(ScenarioData::class);
+    expect($scenarios->items()->items()[0]->createdAt)->toEqual(Date::create(2012, 1, 2));
+
+    $scenarios = $this->action->__invoke(tap($this->request)->initialize([
+        'sort' => 'created_at',
+        'order' => 1,
+    ]));
+
+    expect($scenarios)->toBeInstanceOf(PaginatedDataCollection::class);
+    expect($scenarios)->toHaveCount(2);
+    expect($scenarios->items()->items()[0])->toBeInstanceOf(ScenarioData::class);
+    expect($scenarios->items()->items()[0]->createdAt)->toEqual(Date::create(2012, 1, 1));
+});

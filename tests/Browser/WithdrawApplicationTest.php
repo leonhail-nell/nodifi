@@ -4,18 +4,16 @@ namespace Tests\Browser;
 
 use App\Models\Application\Application;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Browser\Pages\ListSubmissionsPage;
 use Tests\Browser\Pages\WithdrawApplicationPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Group('Browser')]
 class WithdrawApplicationTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_withdraws_an_application(): void
     {
         $application = Application::factory()

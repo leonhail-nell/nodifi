@@ -35,7 +35,7 @@ class EventLogEventSubscriber
      */
     public function subscribe(Dispatcher $events)
     {
-        $logFunction = 'App\Listeners\EventLogEventSubscriber@log';
+        $logFunction = [self::class, 'log'];
 
         $events->listen(LeadCreated::class, $logFunction);
         $events->listen(BidGeneratedPdf::class, $logFunction);

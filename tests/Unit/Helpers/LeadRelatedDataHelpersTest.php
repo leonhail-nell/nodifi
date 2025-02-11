@@ -8,6 +8,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\User;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
@@ -129,11 +131,8 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider leadChannelDataProvider
-     */
+    #[DataProvider('leadChannelDataProvider')]
+    #[Test]
     public function it_correctly_identifies_the_lead_channel(string $domain, string $channel): void
     {
         $originalDomain = tenant()->domains->first()->domain;
@@ -145,27 +144,21 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->setTenantDomain($originalDomain);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider loanTypeProvider
-     */
+    #[DataProvider('loanTypeProvider')]
+    #[Test]
     public function it_should_return_correct_record_type_id_for_loan_type(?string $loan_type, string $record_type_id): void
     {
         $this->assertSame($record_type_id, LeadRelatedDataHelpers::getLeadRecordType($loan_type));
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_invalid_record_type(): void
     {
         $this->assertNull(LeadRelatedDataHelpers::getRecordTypeId('lkjhsdf', 'sdkjh'));
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider submissionTypeProvider
-     */
+    #[DataProvider('submissionTypeProvider')]
+    #[Test]
     public function it_should_return_correct_submission_type(string $expected, ?string $form, array $applicationData): void
     {
         /** @var \App\Models\Application\Person $application */
@@ -183,24 +176,18 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->assertSame($expected, LeadRelatedDataHelpers::setSubmissionType($application));
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider childProvider
-     */
+    #[DataProvider('childProvider')]
+    #[Test]
     public function it_should_return_related_relationship_id(
         int $partID,
         array $resource,
         $response,
-    ) {
+    ): void {
         $this->assertSame($response, LeadRelatedDataHelpers::getRelatedRelationshipId($partID, 'child', $resource));
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider locationProvider
-     */
+    #[DataProvider('locationProvider')]
+    #[Test]
     public function it_should_return_location_object_id(
         array $attributes,
         ?string $expected,
@@ -208,7 +195,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->assertSame($expected, LeadRelatedDataHelpers::getLocation($attributes));
     }
 
-    /** @test */
+    #[Test]
     public function it_will_set_the_introducer_if_application_belongs_to_manheim(): void
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -239,7 +226,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         ], LeadRelatedDataHelpers::setIntroducerAndSupport($application));
     }
 
-    /** @test */
+    #[Test]
     public function it_will_return_an_empty_array_if_guest_user_and_not_manheim(): void
     {
         $application = Application::factory()->create([
@@ -250,7 +237,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->assertEmpty(LeadRelatedDataHelpers::setIntroducerAndSupport($application));
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_lead_submission_type_if_group_is_manheim(): void
     {
         $group = Group::factory()->create([

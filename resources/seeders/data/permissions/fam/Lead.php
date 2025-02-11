@@ -3,7 +3,6 @@
 $resource = 'leads';
 
 return [
-
     'resource' => $resource,
 
     [

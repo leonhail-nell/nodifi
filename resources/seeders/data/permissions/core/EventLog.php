@@ -3,7 +3,6 @@
 $resource = 'event-logs';
 
 return [
-
     'resource' => $resource,
 
     [

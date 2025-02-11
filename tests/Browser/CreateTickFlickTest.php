@@ -6,17 +6,14 @@ namespace Tests\Browser;
 
 use App\Models\Application\Group;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes;
 use Tests\Browser\Pages\CreateTicknFlickPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Attributes\Group('Browser')]
 class CreateTickFlickTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_creates_consumer_asset_tick_n_flick_for_registered_user(): void
     {
         $this->resolveActor('user')->userSetting()->update([
@@ -107,9 +104,7 @@ class CreateTickFlickTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_creates_commercial_asset_tick_n_flick_for_registered_user(): void
     {
         $this->resolveActor('user')->userSetting()->update([
@@ -202,9 +197,7 @@ class CreateTickFlickTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_creates_commercial_asset_tick_n_flick_for_other_user(): void
     {
         $this->resolveActor('admin')->userSetting()->update([

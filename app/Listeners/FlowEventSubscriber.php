@@ -24,14 +24,7 @@ class FlowEventSubscriber
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(
-            FlowCompleted::class,
-            [static::class, 'sendFlowCompletedEmail'],
-        );
-
-        $events->listen(
-            FlowCompleted::class,
-            [static::class, 'uploadSupportingDocumentsToBox'],
-        );
+        $events->listen(FlowCompleted::class, [self::class, 'sendFlowCompletedEmail']);
+        $events->listen(FlowCompleted::class, [self::class, 'uploadSupportingDocumentsToBox']);
     }
 }

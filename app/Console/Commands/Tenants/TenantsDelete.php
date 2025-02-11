@@ -8,7 +8,7 @@ use Illuminate\Console\Command;
 use Stancl\Tenancy\Tenancy;
 use Throwable;
 
-//use Tenancy;
+// use Tenancy;
 
 class TenantsDelete extends Command
 {
@@ -88,7 +88,7 @@ class TenantsDelete extends Command
         $db_type = \Config::get('database.default');
         $connection = \Config::get('database.connections.'.$db_type);
 
-        //dd($connection);
+        // dd($connection);
 
         $host = $connection['host'];
         $username = $connection['username'];

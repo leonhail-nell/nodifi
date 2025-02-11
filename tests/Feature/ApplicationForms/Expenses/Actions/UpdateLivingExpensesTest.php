@@ -265,8 +265,8 @@ it('fails if the expense record has an invalid kind', function () {
 );
 
 it('normalises the frequencies of living expenses when updating the total', function (
-    callable $frequency1,
-    callable $frequency2,
+    Frequency $frequency1,
+    Frequency $frequency2,
     float $total,
 ) {
     $expense = Application\Expense::factory()->livingExpenses()->make();
@@ -274,12 +274,12 @@ it('normalises the frequencies of living expenses when updating the total', func
     (new UpdateLivingExpenses())->__invoke(
         $expense,
         new LivingExpense(
-            frequency: $frequency1(),
+            frequency: $frequency1,
             type: LivingExpenseType::GroceriesFoodAndAlcohol,
             amount: Money::make(100)
         ),
         new LivingExpense(
-            frequency: $frequency2(),
+            frequency: $frequency2,
             type: LivingExpenseType::ClothingAndPersonalCare,
             amount: Money::make(100)
         ),
@@ -291,29 +291,29 @@ it('normalises the frequencies of living expenses when updating the total', func
         ->living_food_and_clothing->toBe($total);
 })->with([
     'daily and weekly' => [
-        'frequency1' => fn () => Frequency::daily(),
-        'frequency2' => fn () => Frequency::weekly(),
-        'total' => 3_475.0,
+        fn () => Frequency::daily(),
+        fn () => Frequency::weekly(),
+        3_475.0,
     ],
     'weekly and fortnightly' => [
-        'frequency1' => fn () => Frequency::weekly(),
-        'frequency2' => fn () => Frequency::fortnightly(),
-        'total' => 650.0,
+        fn () => Frequency::weekly(),
+        fn () => Frequency::fortnightly(),
+        650.0,
     ],
     'fortnightly and monthly' => [
-        'frequency1' => fn () => Frequency::fortnightly(),
-        'frequency2' => fn () => Frequency::monthly(),
-        'total' => 316.67,
+        fn () => Frequency::fortnightly(),
+        fn () => Frequency::monthly(),
+        316.67,
     ],
     'monthly and quarterly' => [
-        'frequency1' => fn () => Frequency::monthly(),
-        'frequency2' => fn () => Frequency::quarterly(),
-        'total' => 133.33,
+        fn () => Frequency::monthly(),
+        fn () => Frequency::quarterly(),
+        133.33,
     ],
     'quarterly asn annual' => [
-        'frequency1' => fn () => Frequency::quarterly(),
-        'frequency2' => fn () => Frequency::annual(),
-        'total' => 41.66,
+        fn () => Frequency::quarterly(),
+        fn () => Frequency::annual(),
+        41.66,
     ],
 ]);
 

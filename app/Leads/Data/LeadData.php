@@ -45,7 +45,7 @@ class LeadData extends Data
             address: new AddressData(
                 postcode: $request->input('postcode'),
             ),
-            form: $request->enum('form', Form::class) ?? Form::lead(),
+            form: Form::tryFrom($request->input('form')) ?? Form::lead(),
             groupId: (int) $request->user()?->default_group_id,
             utm: new UtmData(
                 content: $request->input('utm_content'),

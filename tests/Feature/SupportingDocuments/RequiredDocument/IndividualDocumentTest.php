@@ -2,19 +2,19 @@
 
 namespace Tests\Feature\SupportingDocuments\RequiredDocument;
 
-/**
- * @group SupportingDocuments
- */
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
+
+#[Group('SupportingDocuments')]
 abstract class IndividualDocumentTest extends RequiredDocumentTest
 {
     /**
-     * @test
-     *
-     * @dataProvider requirementProvider
-     *
      * @param  callable(): \App\Models\Application\Person  $owner
      */
-    public function it_identifies_when_document_is_required(callable $owner, bool $expected)
+    #[DataProvider('requirementProvider')]
+    #[Test]
+    public function it_identifies_when_document_is_required(callable $owner, bool $expected): void
     {
         $this->assertSame(
             $expected,

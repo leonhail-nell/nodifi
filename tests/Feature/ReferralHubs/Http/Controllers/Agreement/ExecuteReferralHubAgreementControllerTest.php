@@ -58,7 +58,7 @@ describe(ExecuteReferralHubAgreementController::class, function () {
         ))->assertUnauthorized();
     });
 
-    it('fail authorization when user isn\'t a principal', function () {
+    it('fails authorization when user is not a principal', function () {
         postJson(
             uri: route(
                 name: 'api.v2.referral-hubs.agreement.execute',
@@ -83,7 +83,10 @@ describe(ExecuteReferralHubAgreementController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
         )->assertCreated()
             ->tap(fn (TestResponse $response) => expect($response->json('agreement'))->not()->toBeNull());
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('creates related agreement fees', function () {
         ReferralHubAgreementTerms::factory()->available()->create();
@@ -98,5 +101,8 @@ describe(ExecuteReferralHubAgreementController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
         )->assertCreated()
             ->tap(fn (TestResponse $response) => expect($response->json('agreement.fees'))->toHaveCount(2));
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 });

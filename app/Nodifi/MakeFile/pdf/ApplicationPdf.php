@@ -95,7 +95,7 @@ class ApplicationPdf
             $pdfData['General Household Expenses']['Combined General Monthly Expenses'],
         ] = self::getExpenses($general_expenses);
 
-        //* Generate pdf data in test mode
+        // * Generate pdf data in test mode
         if (array_key_exists('test-mode', $request) && $request['test-mode'] == 1) {
             return [
                 'status' => 200,

@@ -4,11 +4,12 @@ namespace Tests\Feature\LenderIntegrations\Traits;
 
 use App\Lenders\CommonHelper;
 use App\Models\Application\Person;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group Services
- */
+#[Group('Services')]
 class CommonHelperTest extends TenantedTestCase
 {
     use CommonHelper;
@@ -39,27 +40,21 @@ class CommonHelperTest extends TenantedTestCase
         yield 'Null' => ['AUS', null];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider countryProvider
-     */
+    #[DataProvider('countryProvider')]
+    #[Test]
     public function it_can_get_country_code_alpha3_correctly(?string $expected, ?string $country): void
     {
         $this->assertSame($expected, $this->getCountryCode($country));
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_no_value_passed_to_get_country_code(): void
     {
         $this->assertSame('AUS', $this->getCountryCode());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider titleProvider
-     */
+    #[DataProvider('titleProvider')]
+    #[Test]
     public function it_can_get_person_title_correctly(string $expected, ?string $gender, ?string $maritalStatus): void
     {
         /** @var \App\Models\Application\Person $person */

@@ -6,14 +6,15 @@ use App\Lenders\DataTransferObjects\ActualPayment;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\DataTransferObjects\Variables;
 use App\Lenders\Integrations\Plenti\DataTransferObjects\RunQuote;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group Lenders
- * @group RunQuote
- * @group RunQuoteResponses
- */
+#[Group('Lenders')]
+#[Group('RunQuote')]
+#[Group('RunQuoteResponses')]
 class PlentiTest extends TestCase
 {
     use HasPayloads;
@@ -80,11 +81,8 @@ class PlentiTest extends TestCase
         yield 'Null customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-null-annual-rate'];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider transformsRunQuoteRequestFromPlentiProvider
-     */
+    #[DataProvider('transformsRunQuoteRequestFromPlentiProvider')]
+    #[Test]
     public function it_transforms_run_quote_request_from_plenti($fixture, $term, $expected): void
     {
         $dto = RunQuoteResponse::fromPlenti($this->fixture($fixture), [
@@ -120,9 +118,7 @@ class PlentiTest extends TestCase
         $this->assertEquals($expected['ppsr'], $dto->variables->ppsr);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_transforms_run_quote_request_from_plenti_with_bad_term(): void
     {
         $dto = RunQuoteResponse::fromPlenti(
@@ -137,9 +133,7 @@ class PlentiTest extends TestCase
         $this->assertFalse($dto->quotable);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_transforms_run_quote_request_from_plenti_with_missing_term(): void
     {
         $dto = RunQuoteResponse::fromPlenti(
@@ -152,11 +146,8 @@ class PlentiTest extends TestCase
         $this->assertFalse($dto->quotable);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lessThanOneRatePlentiProvider
-     */
+    #[DataProvider('lessThanOneRatePlentiProvider')]
+    #[Test]
     public function it_transforms_run_quote_request_from_plenti_but_returns_not_quotable(
         string $fixture,
     ): void {

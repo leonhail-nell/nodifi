@@ -787,7 +787,7 @@ return [
     ],
     [
         'id' => '58',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -799,7 +799,7 @@ return [
     ],
     [
         'id' => '59',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',

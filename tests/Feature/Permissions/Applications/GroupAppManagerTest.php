@@ -8,12 +8,11 @@ use App\Models\Application\Person;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-/**
- * @group Permissions
- */
+#[Attributes\Group('Permissions')]
 class GroupAppManagerTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
@@ -28,7 +27,7 @@ class GroupAppManagerTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_create_a_guest_application_in_their_own_group(): void
     {
         $this
@@ -42,7 +41,7 @@ class GroupAppManagerTest extends TenantedTestCase
         $this->assertNull(Application::value('target'));
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_read_a_guest_application_in_their_own_group(): void
     {
         $application = Application::factory()->guest()->create([
@@ -55,7 +54,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_read_another_users_application_in_their_own_group(): void
     {
         $application = Application::factory()->owned()->create([
@@ -68,7 +67,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_update_a_guest_application_in_their_own_group(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -94,7 +93,7 @@ class GroupAppManagerTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_update_another_users_application_in_their_own_group(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -120,7 +119,7 @@ class GroupAppManagerTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_delete_a_guest_application_in_their_own_group(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -138,7 +137,7 @@ class GroupAppManagerTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_delete_another_users_application_in_their_own_group(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -156,7 +155,7 @@ class GroupAppManagerTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_create_a_guest_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Group $group */
@@ -170,7 +169,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertStatus(422);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_create_another_users_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Group $group */
@@ -188,7 +187,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertStatus(422);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_read_a_guest_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -202,7 +201,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertBadRequest();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_read_another_users_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -216,7 +215,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_read_a_guest_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -234,7 +233,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertStatus(200);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_read_another_users_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -252,7 +251,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_update_a_guest_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -272,7 +271,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertBadRequest();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_update_another_users_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -292,7 +291,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_delete_a_guest_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -306,7 +305,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertBadRequest();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_delete_another_users_application_in_a_group_they_are_not_in(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -320,7 +319,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_delete_a_guest_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -338,7 +337,7 @@ class GroupAppManagerTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function cannot_delete_another_users_application_in_a_group_they_are_not_in_with_the_guid(): void
     {
         /** @var \App\Models\Application\Application $application */

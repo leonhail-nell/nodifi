@@ -6,15 +6,15 @@ use App\Nodifi\Serviceability\Calculator\Calculator;
 use App\Nodifi\Serviceability\Calculator\Finance1;
 use App\Nodifi\Serviceability\DataTransferObjects\ServiceabilityInput;
 use App\Nodifi\Serviceability\Enum\ApplicableCalculation;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
-/**
- * @group Serviceability
- * @group ServiceabilityCalculator
- */
+#[Group('Serviceability')]
+#[Group('ServiceabilityCalculator')]
 class Finance1Test extends CalculatorTestCase
 {
-    /** @test */
+    #[Test]
     public function it_identifies_calculator_defaults(): void
     {
         $calculator = $this->calculator($this->serviceabilityInput());
@@ -29,7 +29,7 @@ class Finance1Test extends CalculatorTestCase
         $this->assertSameAmount(230, $calculator->dependantAddition());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_single_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->singleApplicantInput());
@@ -55,7 +55,7 @@ class Finance1Test extends CalculatorTestCase
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_joint_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput());
@@ -81,7 +81,7 @@ class Finance1Test extends CalculatorTestCase
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_single_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->singleApplicantInput(1));
@@ -107,7 +107,7 @@ class Finance1Test extends CalculatorTestCase
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_joint_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput(2));
@@ -133,7 +133,7 @@ class Finance1Test extends CalculatorTestCase
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_single_applicant_with_nbs_with_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput(2));
@@ -159,7 +159,7 @@ class Finance1Test extends CalculatorTestCase
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_single_applicant_with_nbs_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput());

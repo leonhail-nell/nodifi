@@ -11,8 +11,8 @@ use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\UpdateEstimateOffer;
 use App\Lenders\Requests\LenderRequest;
 use App\Models\Application\LenderSubmission;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
 final class UpdateEstimateOfferApplication extends LenderRequest implements HasBody, ShouldTraceRequest

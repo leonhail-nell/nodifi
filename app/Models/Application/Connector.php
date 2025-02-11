@@ -22,15 +22,18 @@ class Connector extends Model
         'settings',
     ];
 
+    protected $hidden = [
+        'settings',
+    ];
+
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'connector_type_id' => 'string',
         'owner_user_id' => 'string',
         'deleted_at' => 'datetime',
-    ];
-
-    protected $hidden = [
-        'settings',
     ];
 
     public function owner(): BelongsTo

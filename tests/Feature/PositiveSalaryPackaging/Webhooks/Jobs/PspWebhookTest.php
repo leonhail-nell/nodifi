@@ -20,7 +20,7 @@ use function Pest\Laravel\postJson;
 uses(TenantedTestCase::class);
 
 describe(PspWebhook::class, function () {
-    it('processes a valid psp webhook', function (callable $status, callable $stage) {
+    it('processes a valid psp webhook', function (ApplicationStatus $status, ApplicationStage $stage) {
         config()->set('webhook-client.configs.3.signing_secret', 'thisisasecret');
 
         $owner = User::factory()->create([
@@ -53,8 +53,8 @@ describe(PspWebhook::class, function () {
 
         $data = [
             'applicationGuid' => $application->guid,
-            'status' => $status(),
-            'stage' => $stage(),
+            'status' => $status,
+            'stage' => $stage,
         ];
         $secret = hash_hmac('sha256', json_encode($data), 'thisisasecret');
 
@@ -69,28 +69,28 @@ describe(PspWebhook::class, function () {
             ->toEqual(1)
 
             ->and($application->refresh())
-            ->status->toEqual($status())
-            ->stage->toEqual($stage());
+            ->status->toEqual($status)
+            ->stage->toEqual($stage);
     })->with([
         'Closed Won' => [
-            'status' => fn () => ApplicationStatus::closedWon(),
-            'stage' => fn () => ApplicationStage::closedWon(),
+            fn () => ApplicationStatus::closedWon(),
+            fn () => ApplicationStage::closedWon(),
         ],
         'Closed Lost' => [
-            'status' => fn () => ApplicationStatus::closedLost(),
-            'stage' => fn () => ApplicationStage::closedLost(),
+            fn () => ApplicationStatus::closedLost(),
+            fn () => ApplicationStage::closedLost(),
         ],
         'Approved' => [
-            'status' => fn () => ApplicationStatus::approved(),
-            'stage' => fn () => ApplicationStage::approvedWithConditions(),
+            fn () => ApplicationStatus::approved(),
+            fn () => ApplicationStage::approvedWithConditions(),
         ],
         'Review' => [
-            'status' => fn () => ApplicationStatus::review(),
-            'stage' => fn () => ApplicationStage::appDocsReceivedNotChecked(),
+            fn () => ApplicationStatus::review(),
+            fn () => ApplicationStage::appDocsReceivedNotChecked(),
         ],
         'Draft' => [
-            'status' => fn () => ApplicationStatus::draft(),
-            'stage' => fn () => ApplicationStage::active(),
+            fn () => ApplicationStatus::draft(),
+            fn () => ApplicationStage::active(),
         ],
     ]);
 
@@ -149,10 +149,10 @@ describe(PspWebhook::class, function () {
             ->closed_date->toEqual($date());
     })->with([
         'No closeDate' => [
-            'date' => fn () => null,
+            fn () => null,
         ],
         'With closeDate' => [
-            'date' => fn () => Carbon::parse('2023-06-25'),
+            fn () => Carbon::parse('2023-06-25'),
         ],
     ]);
 

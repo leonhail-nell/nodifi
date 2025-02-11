@@ -84,8 +84,8 @@ trait SecuresCredentials
                 'App\Lenders\SocietyOne\Credentials\Unsecured' => SocietyOne::make($credentials),
                 'App\Nodifi\Lenders\Credentials\SocietyOne\Personal' => SocietyOne::make($credentials),
 
-                'App\Lenders\Integrations\Wisr\Credentials\Secured' => Wisr::make($credentials),
-                'App\Lenders\Integrations\Wisr\Credentials\Unsecured' => Wisr::make($credentials),
+                \App\Lenders\Integrations\Wisr\Credentials\Secured::class => Wisr::make($credentials),
+                \App\Lenders\Integrations\Wisr\Credentials\Unsecured::class => Wisr::make($credentials),
                 'App\Lenders\Wisr\Credentials\Secured' => Wisr::make($credentials),
                 'App\Lenders\Wisr\Credentials\Unsecured' => Wisr::make($credentials),
 

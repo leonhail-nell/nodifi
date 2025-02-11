@@ -24,7 +24,7 @@ class CreateSimpleKycApplication implements ShouldQueue
         public KycLookup $kycLookup,
     ) {}
 
-    public function handle(Client $client)
+    public function handle(Client $client): void
     {
         $this->kycLookup->update([
             'status' => LookupStatus::InProgress,

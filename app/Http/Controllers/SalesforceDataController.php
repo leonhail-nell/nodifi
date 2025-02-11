@@ -679,13 +679,13 @@ class SalesforceDataController extends Controller
 
         $repeat = true;
         $all_info = [];
-        $start_created_date = '2010-01-01T01:46:49.000Z';  //initial created_date: all records were created after 2010;
+        $start_created_date = '2010-01-01T01:46:49.000Z';  // initial created_date: all records were created after 2010;
         $n = 1;
 
-        $max_fetch = 10;  //set max_fetch to avoid excessive API calls; It's a maximum of 10*2000 = 20000 records
+        $max_fetch = 10;  // set max_fetch to avoid excessive API calls; It's a maximum of 10*2000 = 20000 records
 
         while ($repeat && $n < $max_fetch) {
-            //following Workaround for Offset 2000 limit on SOQL Query: https://help.salesforce.com/articleView?id=000232691&type=1
+            // following Workaround for Offset 2000 limit on SOQL Query: https://help.salesforce.com/articleView?id=000232691&type=1
             $query_input_data['conditions']['additional'] = "CreatedDate > {$start_created_date} ORDER BY CreatedDate LIMIT 2000";
             $fetched_info = self::tryFetchData($query_input_data);
 

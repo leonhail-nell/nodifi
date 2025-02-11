@@ -6,13 +6,15 @@ namespace Tests\Feature\Console;
 
 use App\Tenant;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Exception\RuntimeException;
 use Tests\TestCase;
 
+#[Group('Slow')]
+#[Group('Branding')]
 /**
- * @group Slow
- * @group Branding
- *
  * Don't convert this to Pest; there is some issue resetting Artisan expectations between
  * the two test functions that use data providers that cause mock expectations to fail.
  */
@@ -28,21 +30,21 @@ class UpdateBrandForTenantTest extends TestCase
 
         config([
             'tenancy.create_database' => false,
-            //'tenancy.delete_database_after_tenant_deletion' => true,
+            // 'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
         $this->tenant = tenancy()->model()->create([
             'name' => 'Tenant Brand',
         ]);
 
-        //$this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
+        // $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
     }
 
     protected function tearDown(): void
     {
         config([
-            //'tenancy.create_database' => false,
-            //'tenancy.delete_database_after_tenant_deletion' => false,
+            // 'tenancy.create_database' => false,
+            // 'tenancy.delete_database_after_tenant_deletion' => false,
         ]);
 
         parent::tearDown();
@@ -110,8 +112,8 @@ class UpdateBrandForTenantTest extends TestCase
         ];
     }
 
-    /** @test */
-    public function it_updates_a_tenant()
+    #[Test]
+    public function it_updates_a_tenant(): void
     {
         $this
             ->artisan('tenants:update-brand onlineloans #000000 #bbbbbb #ffffff')
@@ -126,12 +128,9 @@ class UpdateBrandForTenantTest extends TestCase
         });
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider itErrorsWhenInvalidProvider
-     */
-    public function it_errors_when_invalid(string $logo, string $primary, string $secondary, string $tertiary)
+    #[DataProvider('itErrorsWhenInvalidProvider')]
+    #[Test]
+    public function it_errors_when_invalid(string $logo, string $primary, string $secondary, string $tertiary): void
     {
         $this
             ->artisan(sprintf('tenants:update-brand %s %s %s %s', $logo, $primary, $secondary, $tertiary))
@@ -143,12 +142,9 @@ class UpdateBrandForTenantTest extends TestCase
         });
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider itErrorsWithInvalidArgsProvider
-     */
-    public function it_errors_with_invalid_args(string $logo, string $primary, string $secondary, string $tertiary)
+    #[DataProvider('itErrorsWithInvalidArgsProvider')]
+    #[Test]
+    public function it_errors_with_invalid_args(string $logo, string $primary, string $secondary, string $tertiary): void
     {
         $this->expectException(RuntimeException::class);
 

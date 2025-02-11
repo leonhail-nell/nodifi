@@ -6,6 +6,8 @@ namespace Tests\Unit\Rules;
 
 use App\Rules\Abn;
 use Illuminate\Support\Facades\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class AbnTest extends TenantedTestCase
@@ -23,11 +25,8 @@ class AbnTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider abnProvider
-     */
+    #[DataProvider('abnProvider')]
+    #[Test]
     public function it_requires_a_valid_abn_number(?string $abn, bool $passes): void
     {
         $this->assertSame(

@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api\Document\TaxInvoiceRequest;
 
 use App\Models\Application\Application;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class GetCustomerControllerTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_returns_a_customer_from_a_person(): void
     {
         $application = Application::factory()->consumerIndividual()->create();
@@ -28,7 +29,7 @@ class GetCustomerControllerTest extends TenantedTestCase
             );
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_a_customer_from_a_business(): void
     {
         $application = Application::factory()->commercialEntity()->create();
@@ -54,7 +55,7 @@ class GetCustomerControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_no_application(): void
     {
         $this
@@ -67,7 +68,7 @@ class GetCustomerControllerTest extends TenantedTestCase
             ->assertNotFound();
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_no_primary_applicant(): void
     {
         $application = Application::factory()->create();
@@ -82,7 +83,7 @@ class GetCustomerControllerTest extends TenantedTestCase
             ->assertNoContent(200);
     }
 
-    /** @test */
+    #[Test]
     public function it_authenticates_when_returning_customer(): void
     {
         $application = Application::factory()->create();
@@ -96,7 +97,7 @@ class GetCustomerControllerTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_authorises_when_returning_customer(): void
     {
         $application = Application::factory()->create();

@@ -167,7 +167,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
             Address::factory()->business()->create()
         );
 
-        //Person Income
+        // Person Income
         $primaryPerson->incomes()->save(
             $directorIncome = Income::factory()->currentCompanyDirectorIncome()->create([
                 'abn' => '85661663681',
@@ -246,7 +246,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
         $part3->child()->associate($primaryPerson);
         $part3->save();
 
-        //Reference
+        // Reference
         $application->references()->save(
             Reference::factory()->accountant()->create()
         );

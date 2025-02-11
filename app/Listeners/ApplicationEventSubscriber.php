@@ -57,9 +57,9 @@ class ApplicationEventSubscriber
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(Created::class, self::class.'@attachOwner');
-        $events->listen(Created::class, self::class.'@attachOwnerToUser');
-        $events->listen(Created::class, self::class.'@attachAuthUserToUsers');
-        $events->listen(Updated::class, self::class.'@attachAuthUserToUsers');
+        $events->listen(Created::class, [self::class, 'attachOwner']);
+        $events->listen(Created::class, [self::class, 'attachOwnerToUser']);
+        $events->listen(Created::class, [self::class, 'attachAuthUserToUsers']);
+        $events->listen(Updated::class, [self::class, 'attachAuthUserToUsers']);
     }
 }

@@ -245,7 +245,7 @@ class ApiDocsController extends Controller
      */
     public function index(): RedirectResponse
     {
-        //return view('api-docs.index');
+        // return view('api-docs.index');
 
         return redirect('/api/docs/v1/introduction');
     }
@@ -392,7 +392,7 @@ class ApiDocsController extends Controller
             }
         }
 
-        //$json = json_decode($jsonContents, true);
+        // $json = json_decode($jsonContents, true);
 
         return $examples;
     }

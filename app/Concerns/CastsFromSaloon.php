@@ -2,7 +2,7 @@
 
 namespace App\Concerns;
 
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 trait CastsFromSaloon
 {

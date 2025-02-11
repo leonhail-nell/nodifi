@@ -5,70 +5,70 @@ namespace Tests\Feature\Services\ApplicationInfo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Expense;
 use Illuminate\Support\Facades\Date;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 
-/**
- * @group ApplicationInfo
- * @group Services
- */
+#[Group('ApplicationInfo')]
+#[Group('Services')]
 final class ApplicationSummaryServiceTest extends ApplicationInfoService
 {
     public string $summariseService = 'application-summary';
 
-    /** @test */
+    #[Test]
     public function it_cannot_run_the_service_when_application_id_is_invalid(): void
     {
         parent::it_cannot_run_the_service_when_application_id_is_invalid();
     }
 
-    /** @test */
+    #[Test]
     public function it_matches_the_total_field_calculation_of_financial_objects(): void
     {
         parent::it_matches_the_total_field_calculation_of_financial_objects();
     }
 
-    /** @test */
+    #[Test]
     public function total_income_has_a_maximum_of_two_people(): void
     {
         parent::total_income_has_a_maximum_of_two_people();
     }
 
-    /** @test */
+    #[Test]
     public function total_income_returns_a_json_object_contains_income_per_role_related_to_the_application(): void
     {
         parent::total_income_returns_a_json_object_contains_income_per_role_related_to_the_application();
     }
 
-    /** @test */
+    #[Test]
     public function total_expenses_contains_general_expense_and_financial_expense(): void
     {
         parent::total_expenses_contains_general_expense_and_financial_expense();
     }
 
-    /** @test */
+    #[Test]
     public function total_expenses_general_expenses_does_not_contain_expenses_with_related_liabilities(): void
     {
         parent::total_expenses_general_expenses_does_not_contain_expenses_with_related_liabilities();
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind(): void
     {
         parent::it_does_not_include_in_the_total_if_the_financial_object_has_no_related_kind();
     }
 
-    /** @test */
+    #[Test]
     public function total_finance_position_return_values_should_be_always_string_with_2_decimal_places(): void
     {
         parent::total_finance_position_return_values_should_be_always_string_with_2_decimal_places();
     }
 
-    /** @test */
+    #[Test]
     public function total_expense_excluded_daily_frequency_expenses(): void
     {
         parent::total_expense_excluded_daily_frequency_expenses();
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_invalid_monthly_frequency(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -110,7 +110,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoService
         ], data_get($response, 'loan-details'));
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_key_information_and_loan_details_with_matched_data(): void
     {
         Date::setTestNow('2022-08-25 06:05:38');
@@ -167,7 +167,7 @@ final class ApplicationSummaryServiceTest extends ApplicationInfoService
         ], data_get($response, 'loan-details'));
     }
 
-    /** @test */
+    #[Test]
     public function submitted_date_will_be_lender_submitted_date_when_target_is_lender(): void
     {
         /** @var \App\Models\Application\Application $application */

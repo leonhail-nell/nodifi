@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Postman\Application;
 
+use PHPUnit\Framework\Attributes\Group;
 use Tests\AssertApplication;
 use Tests\Feature\Postman\Application\Resources\Address;
 use Tests\Feature\Postman\Application\Resources\CreditCard;
@@ -10,11 +11,9 @@ use Tests\Feature\Postman\Application\Resources\Investment;
 use Tests\Feature\Postman\Application\Resources\Person;
 use Tests\Feature\Postman\Application\Resources\Savings;
 
-/**
- * @group Postman
- * @group Consumer
- * @group Consumer-Joint
- */
+#[Group('Postman')]
+#[Group('Consumer')]
+#[Group('Consumer-Joint')]
 class ConsumerJointTest extends Application
 {
     protected CreditCard $creditCard;

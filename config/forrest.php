@@ -16,7 +16,7 @@ return [
      * OAuthJWT requires a key, username, and private key (SF_CONSUMER_SECRET)
      */
     'credentials' => [
-        //Required:
+        // Required:
         'consumerKey' => env('SALESFORCE_API_CLIENT_ID'),
         'consumerSecret' => env('SALESFORCE_API_CLIENT_SECRET'),
         'callbackURI' => env('SALESFORCE_API_CALLBACK_URL'),
@@ -31,7 +31,7 @@ return [
     ],
 
     'nodificrm_credentials' => [
-        //Required:
+        // Required:
         'consumerKey' => env('SALESFORCE_NODIFICRM_API_CLIENT_ID'),
         'consumerSecret' => env('SALESFORCE_NODIFICRM_API_CLIENT_SECRET'),
         'callbackURI' => env('SALESFORCE_NODIFICRM_CALLBACK_URL'),
@@ -46,7 +46,7 @@ return [
     ],
 
     'psp_credentials' => [
-        //Required:
+        // Required:
         'consumerKey' => env('SALESFORCE_PSP_API_CLIENT_ID'),
         'consumerSecret' => env('SALESFORCE_PSP_API_CLIENT_SECRET'),
         'callbackURI' => env('SALESFORCE_PSP_CALLBACK_URL'),

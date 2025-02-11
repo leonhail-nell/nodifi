@@ -46,8 +46,7 @@ class UserFactory extends Factory
             'phone' => $this->faker->e164PhoneNumber(),
             'email' => "{$username}@nodifi.test",
             'email_verified_at' => Date::now(),
-            'password' => '$2y$10$FAOee1fvKCMgHXE4PW4qr.XadxCLYOBdZs6say1k36kotgtO4sWFi',
-            // secret
+            'password' => '$2y$10$FAOee1fvKCMgHXE4PW4qr.XadxCLYOBdZs6say1k36kotgtO4sWFi', // secret
             'remember_token' => 'yes',
         ];
     }

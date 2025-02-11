@@ -94,8 +94,8 @@ it('returns errors when request values null', function () {
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('Settings/GroupSettingsPage')
-            ->where('errors.origination_fee', 'The origination fee must be a number.')
-            ->where('errors.customer_discount_rate', 'The customer discount rate must be a number.')
+            ->where('errors.origination_fee', 'The origination fee field must be a number.')
+            ->where('errors.customer_discount_rate', 'The customer discount rate field must be a number.')
         );
 
     $group = Group::find(1);

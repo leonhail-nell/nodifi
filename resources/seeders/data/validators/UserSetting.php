@@ -4,7 +4,6 @@ $resource = 'user-settings';
 
 return [
     [
-
         'id' => '1',
         'resource' => $resource,
         'active' => 0, // ! No longer applies as of FLEX1-6441
@@ -28,7 +27,7 @@ return [
     ],
     [
         'id' => '3',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -40,7 +39,7 @@ return [
     ],
     [
         'id' => '4',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -52,7 +51,7 @@ return [
     ],
     [
         'id' => '5',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -64,7 +63,7 @@ return [
     ],
     [
         'id' => '6',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -76,7 +75,7 @@ return [
     ],
     [
         'id' => '7',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -157,7 +156,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '14',
@@ -194,7 +192,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '17',
@@ -207,7 +204,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '18',
@@ -220,7 +216,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '19',
@@ -233,7 +228,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '20',
@@ -246,7 +240,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '21',
@@ -259,7 +252,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '22',
@@ -272,7 +264,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '23',
@@ -285,7 +276,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '24',
@@ -298,7 +288,6 @@ return [
         'data' => [
             'rule' => 'integer',
         ],
-
     ],
     [
         'id' => '25',
@@ -311,7 +300,6 @@ return [
         'data' => [
             'rule' => 'in:1,0',
         ],
-
     ],
     [
         'id' => '26',

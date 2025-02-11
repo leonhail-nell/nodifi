@@ -3,22 +3,7 @@
 use Illuminate\Support\Collection;
 
 return [
-    /*
-    |--------------------------------------------------------------------------
-    | Cross-Origin Resource Sharing (CORS) Configuration
-    |--------------------------------------------------------------------------
-    |
-    | Here you may configure your settings for cross-origin resource sharing
-    | or "CORS". This determines what cross-origin operations may execute
-    | in web browsers. You are free to adjust these settings as needed.
-    |
-    | To learn more: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
-    |
-    */
-
     'paths' => ['*'],
-
-    'allowed_methods' => ['*'],
 
     'allowed_origins' => collect([
         '*.nodifi.cloud',
@@ -44,20 +29,6 @@ return [
         '*.dev-nodifi.com.au',
     ]))->filter()->toArray(),
 
-    'allowed_origins_patterns' => [],
-
-    'allowed_headers' => ['*'],
-
-    'exposed_headers' => [],
-
-    'max_age' => 0,
-
-    'supports_credentials' => false,
-
-    /**
-     * Routes that are excepted from CORS will be given a response header
-     * Access-Control-Allow-Origin of the request's origin.
-     */
     'excepted_routes' => [
         '/widget/nodificx.js',
         '/widget/nodificx-widget.js',

@@ -7,17 +7,14 @@ namespace Tests\Browser;
 use App\Enums\Scenarios\ScenarioType;
 use App\Models\Application\Group;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes;
 use Tests\Browser\Pages\CreateScenarioPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Attributes\Group('Browser')]
 class CreateScenarioTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_creates_commercial_scenario_for_registered_user(): void
     {
         $user = $this->resolveActor('user');
@@ -87,9 +84,7 @@ class CreateScenarioTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_creates_consumer_scenario_for_group_app_manager(): void
     {
         $user = $this->resolveActor('group_app_manager');

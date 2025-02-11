@@ -6,12 +6,12 @@ use App\Models\Application\Application;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-/**
- * @group Permissions
- */
+#[Group('Permissions')]
 class RegisteredTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
@@ -26,7 +26,7 @@ class RegisteredTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function can_create_a_new_application(): void
     {
         $this
@@ -40,7 +40,7 @@ class RegisteredTest extends TenantedTestCase
         $this->assertNull(Application::value('target'));
     }
 
-    /** @test */
+    #[Test]
     public function can_read_an_application(): void
     {
         /** @var \App\Models\Application $application */
@@ -56,7 +56,7 @@ class RegisteredTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Test]
     public function can_update_an_application(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -84,7 +84,7 @@ class RegisteredTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function cannot_delete_an_application(): void
     {
         /** @var \App\Models\Application $application */
@@ -104,7 +104,7 @@ class RegisteredTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function cannot_read_an_application_belonging_to_somebody_else(): void
     {
         /** @var \App\Models\Application $application */
@@ -116,7 +116,7 @@ class RegisteredTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Test]
     public function cannot_update_an_application_belonging_to_somebody_else(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -138,7 +138,7 @@ class RegisteredTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function cannot_delete_an_application_belonging_to_somebody_else(): void
     {
         /** @var \App\Models\Application $application */

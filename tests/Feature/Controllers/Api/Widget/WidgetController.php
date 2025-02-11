@@ -7,6 +7,7 @@ namespace Tests\Feature\Controllers\Api\Widget;
 use App\Models\Application\Group;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Crypt;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 abstract class WidgetController extends TenantedTestCase
@@ -19,8 +20,8 @@ abstract class WidgetController extends TenantedTestCase
 
     protected int $statusCode = Response::HTTP_OK;
 
-    /** @test */
-    public function it_allows_valid_secret()
+    #[Test]
+    public function it_allows_valid_secret(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -33,8 +34,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertStatus($this->statusCode);
     }
 
-    /** @test */
-    public function it_disallows_incomplete_secret()
+    #[Test]
+    public function it_disallows_incomplete_secret(): void
     {
         $secret = $this->resolveSecret(tenant()->id);
 
@@ -43,8 +44,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertBadRequest();
     }
 
-    /** @test */
-    public function it_disallows_no_secret_with_incorrect_header()
+    #[Test]
+    public function it_disallows_no_secret_with_incorrect_header(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -57,8 +58,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertUnauthorized();
     }
 
-    /** @test */
-    public function it_allows_admins_to_access_all_groups()
+    #[Test]
+    public function it_allows_admins_to_access_all_groups(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -71,8 +72,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertStatus($this->statusCode);
     }
 
-    /** @test */
-    public function it_allows_group_app_managers_to_access_groups()
+    #[Test]
+    public function it_allows_group_app_managers_to_access_groups(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -85,8 +86,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertStatus($this->statusCode);
     }
 
-    /** @test */
-    public function it_disallows_users_to_access_unauthorized_groups()
+    #[Test]
+    public function it_disallows_users_to_access_unauthorized_groups(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -99,8 +100,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertUnauthorized();
     }
 
-    /** @test */
-    public function it_disallows_missing_tenant()
+    #[Test]
+    public function it_disallows_missing_tenant(): void
     {
         $secret = $this->resolveSecret(
             'not-a-uuid',
@@ -113,8 +114,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertNotFound();
     }
 
-    /** @test */
-    public function it_disallows_missing_group()
+    #[Test]
+    public function it_disallows_missing_group(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -127,8 +128,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertNotFound();
     }
 
-    /** @test */
-    public function it_disallows_non_numeric_group_id()
+    #[Test]
+    public function it_disallows_non_numeric_group_id(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -141,8 +142,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertNotFound();
     }
 
-    /** @test */
-    public function it_disallows_missing_user()
+    #[Test]
+    public function it_disallows_missing_user(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -155,8 +156,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertNotFound();
     }
 
-    /** @test */
-    public function it_disallows_non_numeric_user_id()
+    #[Test]
+    public function it_disallows_non_numeric_user_id(): void
     {
         $secret = $this->resolveSecret(
             tenant()->id,
@@ -169,8 +170,8 @@ abstract class WidgetController extends TenantedTestCase
         ])->assertNotFound();
     }
 
-    /** @test */
-    public function it_disallows_invalid_encrypted_secret()
+    #[Test]
+    public function it_disallows_invalid_encrypted_secret(): void
     {
         $this->postJson($this->route, [], [
             'Authorization' => 'Bearer aksljfdhg',

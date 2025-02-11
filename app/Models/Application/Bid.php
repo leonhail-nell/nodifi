@@ -23,6 +23,7 @@ use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
  * @property-read \App\Models\Application\BidLender|null $primary_lender
  * @property-read \App\Models\Application\BidLender|null $alternative_lender
  * @property-read string $formatted_referral_fee
+ * @property-read string|null $token
  */
 class Bid extends Model
 {
@@ -70,9 +71,7 @@ class Bid extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -149,20 +148,6 @@ class Bid extends Model
         return $this->hasMany(BidLender::class);
     }
 
-    public function primaryLender(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->bidLenders()->primary()->latest()->first()
-        );
-    }
-
-    public function alternativeLender(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->bidLenders()->alternative()->latest()->first()
-        );
-    }
-
     /**
      * Return validations attached.
      */
@@ -186,7 +171,18 @@ class Bid extends Model
         return asset($this->attributes['file_url']);
     }
 
-    public function bidFilename(): Attribute
+    public function borrowers(): Collection
+    {
+        return $this->application->people
+            ->filter->isBorrower();
+    }
+
+    public function isSent(): bool
+    {
+        return filled($this->document_sent_at);
+    }
+
+    protected function bidFilename(): Attribute
     {
         return Attribute::make(
             get: function ($value) {
@@ -202,18 +198,7 @@ class Bid extends Model
         );
     }
 
-    public function borrowers(): Collection
-    {
-        return $this->application->people
-            ->filter->isBorrower();
-    }
-
-    public function isSent(): bool
-    {
-        return filled($this->document_sent_at);
-    }
-
-    public function formattedReferralFee(): Attribute
+    protected function formattedReferralFee(): Attribute
     {
         return Attribute::make(
             get: fn () => match (true) {
@@ -221,6 +206,20 @@ class Bid extends Model
                 $this->referral_fee_method === ReferralHubFeeType::Percentage => $this->referral_fee_estimate.'%',
                 default => Money::make(0)->toDollars(),
             },
+        );
+    }
+
+    protected function primaryLender(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->bidLenders()->primary()->latest()->first()
+        );
+    }
+
+    protected function alternativeLender(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->bidLenders()->alternative()->latest()->first()
         );
     }
 

@@ -5,6 +5,8 @@ namespace Tests\Unit\Enum\Lender;
 use App\Models\Central\Lender;
 use App\Nodifi\Enum\LenderIdentifier;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class LenderIdentifierTest extends TestCase
@@ -44,11 +46,8 @@ class LenderIdentifierTest extends TestCase
         yield 'WISR' => ['Wisr', 'lender-logo-wisr', Lender::WISR];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderIdentifierProvider
-     */
+    #[DataProvider('lenderIdentifierProvider')]
+    #[Test]
     public function it_identifies_lenders(string $name, string $logo, ?int $hemsLender): void
     {
         $identifier = LenderIdentifier::from(Str::camel($name));

@@ -56,21 +56,21 @@ class RelationshipList
                     $related_kind = $this->getRoleType($child_parts);
 
                     Log::info('child_parts '.$child_parts, ['attributes ' => $attributes]);
-                    //Master_Account__c
+                    // Master_Account__c
 
-                    //get the related parent
+                    // get the related parent
                     $related_parent = Helpers::getRelatedRelationshipId($child_parts, 'parent', $this->parts);
 
-                    //get the account of related child
+                    // get the account of related child
                     $related_parent_account = $this->getAccountAssigned($related_parent);
                     $role_record_type_id = $related_parent_account['RecordTypeId'];
 
-                    //Associated_Account__c
+                    // Associated_Account__c
 
-                    //get the related child
+                    // get the related child
                     $related_child = Helpers::getRelatedRelationshipId($child_parts, 'child', $this->parts);
 
-                    //get the account of related child
+                    // get the account of related child
                     $related_child_account = $this->getAccountAssigned($related_child);
 
                     // ======================================================
@@ -91,11 +91,11 @@ class RelationshipList
 
                 foreach ($this->people as $key => $person) {
                     if ($this->calculations['attributes']['primary-applicant-id'] == $person['id']) {
-                        //Master Account
+                        // Master Account
                         $related_parent_account = $this->getAccountAssigned($person['id']);
                         $role_record_type_id = $related_parent_account['RecordTypeId'];
                     } else {
-                        //Associated_Account__c
+                        // Associated_Account__c
                         $related_child_account = $this->getAccountAssigned($person['id']);
                     }
                 }
@@ -154,13 +154,13 @@ class RelationshipList
                 break;
         }
 
-        //Applicant Trust , Partner Trust, Trustee Company
+        // Applicant Trust , Partner Trust, Trustee Company
         if (($role_record_type == '0126F00000175xtQAA' || $role_record_type == '0126F00000198k4QAA' || $role_record_type == '0126F00000175y3QAA')
         && $role_type == 'Beneficial Owner') {
             $role_type = 'Primary Beneficiary';
         }
 
-        //Partner - Company
+        // Partner - Company
         if ($role_record_type == '0126F00000198k3QAA' && $role_type == 'Beneficial Owner') {
             $role_type = 'Major Shareholder';
         }

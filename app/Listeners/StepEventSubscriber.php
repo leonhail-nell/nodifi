@@ -18,9 +18,6 @@ class StepEventSubscriber
      */
     public function subscribe(Dispatcher $events)
     {
-        $events->listen(
-            StepStatusUpdated::class,
-            self::class.'@evaluateAllStepStates'
-        );
+        $events->listen(StepStatusUpdated::class, [self::class, 'evaluateAllStepStates']);
     }
 }

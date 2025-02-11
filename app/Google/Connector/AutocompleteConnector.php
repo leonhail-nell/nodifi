@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Google\Connector;
 
-use Saloon\Contracts\PendingRequest;
-use Saloon\Contracts\Response;
 use Saloon\Http\Connector;
+use Saloon\Http\PendingRequest;
+use Saloon\Http\Response;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 
 class AutocompleteConnector extends Connector

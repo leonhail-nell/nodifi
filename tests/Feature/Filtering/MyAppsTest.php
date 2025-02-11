@@ -5,6 +5,8 @@ namespace Tests\Feature\Filtering;
 use App\Models\Application\Application;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
 
@@ -33,11 +35,8 @@ class MyAppsTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider filterProvider
-     */
+    #[DataProvider('filterProvider')]
+    #[Test]
     public function it_returns_my_applications(array $states, string $filter, array $otherApps): void
     {
         $application = Application::factory()->states($states)->create([

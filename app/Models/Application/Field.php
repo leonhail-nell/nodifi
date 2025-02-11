@@ -18,13 +18,16 @@ class Field extends Model
 
     protected $keyType = 'string';
 
-    //No mass assignment.
+    // No mass assignment.
     protected $fillable = [
         'resource',
         'name',
         'label',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'resource' => 'string',

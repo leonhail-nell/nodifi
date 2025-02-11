@@ -13,9 +13,6 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)
     ->group('Calculators');
 
-/**
- * @group Calculators
- */
 beforeEach(function () {
     $this->travelTo('2023-06-01');
 });

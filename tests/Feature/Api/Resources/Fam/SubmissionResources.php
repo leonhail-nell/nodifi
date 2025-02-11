@@ -6,6 +6,8 @@ use App\Http\Helpers\JsonApi\Resources;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Database\Seeders\Tests\ValidationRulesTestSeeder;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 abstract class SubmissionResources extends TenantedTestCase
@@ -37,18 +39,15 @@ abstract class SubmissionResources extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider externalDataProvider
-     */
+    #[DataProvider('externalDataProvider')]
+    #[Test]
     abstract public function it_requires_an_external_data_in_array_format_when_creating(
         ?array $externalData,
         int $status,
         ?array $returnedExternalData,
     );
 
-    /** @test */
+    #[Test]
     public function it_can_update_a_single_property_in_nested_object_in_external_data(): void
     {
         $submission = $this->submissionModel::factory()->create([
@@ -93,7 +92,7 @@ abstract class SubmissionResources extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_return_a_json_object_from_external_data(): void
     {
         $submission = $this->submissionModel::factory()->create([
@@ -114,7 +113,7 @@ abstract class SubmissionResources extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_active_submissions(): void
     {
         $active = $this->submissionModel::factory()->active()->create();

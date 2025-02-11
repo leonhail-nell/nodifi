@@ -3,7 +3,6 @@
 $resource = 'terms';
 
 return [
-
     'resource' => $resource,
 
     [

@@ -7,12 +7,11 @@ use App\Models\Application\Group;
 use App\Models\Application\Person;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-/**
- * @group Permissions
- */
+#[Attributes\Group('Permissions')]
 class TenantAppManagerTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
@@ -27,7 +26,7 @@ class TenantAppManagerTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_read_a_guest_application_for_a_group_they_belong_to(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -41,7 +40,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_update_a_guest_application_for_a_group_they_belong_to(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -67,7 +66,7 @@ class TenantAppManagerTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_delete_a_guest_application_for_a_group_they_belong_to(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -85,7 +84,7 @@ class TenantAppManagerTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_create_a_guest_application_for_a_group_they_do_not_belong_to(): void
     {
         /** @var \App\Models\Application\Group $group */
@@ -102,7 +101,7 @@ class TenantAppManagerTest extends TenantedTestCase
         $this->assertNull(Application::value('target'));
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_read_a_guest_application_for_a_group_they_do_not_belong_to(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -116,7 +115,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_update_a_guest_application_for_a_group_they_do_not_belong_to(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -142,7 +141,7 @@ class TenantAppManagerTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_delete_a_guest_application_for_a_group_they_do_not_belong_to(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -158,7 +157,7 @@ class TenantAppManagerTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_create_an_application_for_a_group_they_belong_to(): void
     {
         $this
@@ -172,7 +171,7 @@ class TenantAppManagerTest extends TenantedTestCase
         $this->assertNull(Application::value('target'));
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_read_an_application_for_a_group_they_belong_to(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -186,7 +185,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_update_an_application_for_a_group_they_belong_to(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -212,7 +211,7 @@ class TenantAppManagerTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_delete_an_application_for_a_group_they_belong_to(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -230,7 +229,7 @@ class TenantAppManagerTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_create_an_application_for_a_group_they_do_not_belong_to(): void
     {
         /** @var \App\Models\Application\Group $group */
@@ -247,7 +246,7 @@ class TenantAppManagerTest extends TenantedTestCase
         $this->assertNull(Application::value('target'));
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_read_an_application_for_a_group_they_do_not_belong_to(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -261,7 +260,7 @@ class TenantAppManagerTest extends TenantedTestCase
             ->assertFetchedOne($application);
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_update_an_application_for_a_group_they_do_not_belong_to(): void
     {
         /** @var \App\Models\Application\Person $person */
@@ -287,7 +286,7 @@ class TenantAppManagerTest extends TenantedTestCase
         });
     }
 
-    /** @test */
+    #[Attributes\Test]
     public function can_delete_an_application_for_a_group_they_do_not_belong_to(): void
     {
         /** @var \App\Models\Application\Application $application */

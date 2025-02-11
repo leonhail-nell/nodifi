@@ -58,8 +58,8 @@ class SearchResultData extends Data
      */
     private static function ensureValidResponse(array $result, string $xml)
     {
-        throw_if(
-            Arr::exists($result, 'env:Fault.Detail.ns11:VedaValidationFaultDetail'),
+        throw_unless(
+            is_null(Arr::get($result, 'env:Fault.Detail.ns11:VedaValidationFaultDetail')),
             PpsrException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $xml),
         );
     }

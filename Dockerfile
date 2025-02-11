@@ -1,7 +1,7 @@
 FROM composer:2 AS composer
 
 # This stage installs everything necessary to run the TypeScript transformer files
-FROM php:8.3-cli AS php_types_build
+FROM php:8.4-cli AS php_types_build
 
 ARG NOVA_USERNAME
 ARG NOVA_LICENSE_KEY
@@ -52,7 +52,7 @@ RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
 
 # This stage installs everything to run nodifi-data in production
 # including puppeteer and PHP extensions.
-FROM php:8.3-apache AS production
+FROM php:8.4-apache AS production
 
 ARG APP_ENV=production
 ARG NOVA_USERNAME
@@ -72,14 +72,14 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
     apt-get update && \
-    apt-get install git unzip bc xfonts-75dpi xfonts-base xfonts-utils xfonts-encodings libzip-dev libpng-dev libxml2-dev nodejs chromium --yes --no-install-recommends && \
+    apt-get install git unzip bc xfonts-75dpi xfonts-base xfonts-utils xfonts-encodings libzip-dev libpng-dev libxml2-dev nodejs chromium mariadb-client --yes --no-install-recommends && \
     curl -sLO https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     dpkg -i wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     rm wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     a2enmod rewrite headers && \
     docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl && \
     PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm install -g puppeteer@v21.11.0 && \
-    curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.4.0/datadog-setup.php && \
+    curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.6.3/datadog-setup.php && \
     php datadog-setup.php --php-bin=all && \
     rm datadog-setup.php && \
     apt-get purge -y $PHPIZE_DEPS && \

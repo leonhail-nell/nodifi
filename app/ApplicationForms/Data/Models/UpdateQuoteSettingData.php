@@ -101,7 +101,10 @@ final class UpdateQuoteSettingData extends Data
             ->first();
         $currentOccupancy = $person?->current_occupancy;
         $previousOccupancies = $person?->occupancies->filter->isPrevious();
-        $gapBetweenJobs = ($previousEmployment?->end_date?->diffInDays($currentIncome?->start_date) * (1 / 7)) ?: 0;
+        $gapBetweenJobs = ($previousEmployment?->end_date?->diffInDays(
+            $currentIncome?->start_date,
+            absolute: true
+        ) * (1 / 7)) ?: 0;
 
         return new self(
             abn_registered_term: null,
@@ -163,7 +166,10 @@ final class UpdateQuoteSettingData extends Data
             ->first();
         $currentOccupancy = $person?->current_occupancy;
         $previousOccupancies = $person?->occupancies->filter->isPrevious();
-        $gapBetweenJobs = ($previousEmployment?->end_date?->diffInDays($currentIncome?->start_date) * (1 / 7)) ?: 0;
+        $gapBetweenJobs = ($previousEmployment?->end_date?->diffInDays(
+            $currentIncome?->start_date,
+            absolute: true
+        ) * (1 / 7)) ?: 0;
 
         return new self(
             abn_registered_term: $currentIncome?->self_employed_date_registered_abn?->format('Y-m-d') ?: Date::now()->format('Y-m-d'),
@@ -227,7 +233,10 @@ final class UpdateQuoteSettingData extends Data
             ->first();
         $currentOccupancy = $person?->current_occupancy;
         $previousOccupancies = $person?->occupancies->filter->isPrevious();
-        $gapBetweenJobs = ($previousEmployment?->end_date?->diffInDays($currentEmployment?->start_date) * (1 / 7)) ?: 0;
+        $gapBetweenJobs = (int) ($previousEmployment?->end_date?->diffInDays(
+            $currentEmployment?->start_date,
+            absolute: true
+        ) * (1 / 7)) ?: 0;
 
         return new self(
             abn_registered_term: $business?->date_registered_abn?->format('Y-m-d') ?: Date::now()->format('Y-m-d'),
@@ -290,9 +299,9 @@ final class UpdateQuoteSettingData extends Data
     private static function previousEmploymentTerm(?Employment $currentEmployment, ?Employment $previousEmployment): string
     {
         // The gnarly math here is to match the old indicative quote tool.
-        return $currentEmployment?->duration->lessThan(CarbonInterval::years(3))
-            ? (string) (($previousEmployment?->start_date?->diffInDays($previousEmployment?->end_date) * (1 / 30)) ?: '0')
-            : '0';
+        return (string) ($currentEmployment?->duration->lessThan(CarbonInterval::years(3))
+            ? (($previousEmployment?->start_date?->diffInDays($previousEmployment?->end_date, absolute: true) * (1 / 30)) ?: 0)
+            : 0);
     }
 
     private static function currentResidentialTerm(?Occupancy $currentOccupancy): string
@@ -303,7 +312,7 @@ final class UpdateQuoteSettingData extends Data
     private static function previousResidentialTerm(?Occupancy $currentOccupancy, ?Collection $previousOccupancies): string
     {
         return $currentOccupancy?->duration->lessThan(CarbonInterval::years(3))
-            ? (string) ($previousOccupancies?->sum(fn (Occupancy $occupancy) => $occupancy->durationInMonths) ?: 0)
+            ? (string) ($previousOccupancies?->sum(fn (Occupancy $occupancy) => $occupancy->duration_in_months) ?: 0)
             : '0';
     }
 

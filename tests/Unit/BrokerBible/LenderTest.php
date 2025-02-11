@@ -9,11 +9,12 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * @group BrokerBible
- */
+#[Group('BrokerBible')]
 class LenderTest extends TestCase
 {
     use RefreshDatabase;
@@ -46,11 +47,8 @@ class LenderTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider loanCategoryProvider
-     */
+    #[DataProvider('loanCategoryProvider')]
+    #[Test]
     public function it_identifies_lender_category(string $category, string $assertion): void
     {
         $lender = Lender::factory()->{$category}()->create();
@@ -61,7 +59,7 @@ class LenderTest extends TestCase
         $this->assertTrue($lender->{$assertion}());
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_a_lender_with_multiple_categories(): void
     {
         $lender = Lender::factory()->create([
@@ -77,7 +75,7 @@ class LenderTest extends TestCase
         $this->assertTrue($lender->isSubPrime());
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_unsupported_categories(): void
     {
         $lender = Lender::factory()->create([
@@ -93,7 +91,7 @@ class LenderTest extends TestCase
         $this->assertFalse($lender->isSubPrime());
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_no_lender_categories(): void
     {
         $lender = Lender::factory()->create(['categories' => null]);
@@ -103,7 +101,7 @@ class LenderTest extends TestCase
         $this->assertFalse($lender->isSubPrime());
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_lender_for_centrelink(): void
     {
         $lender = Lender::factory()->centrelinkOnly()->create();
@@ -115,7 +113,7 @@ class LenderTest extends TestCase
         $this->assertFalse($lender->centrelink_only);
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_an_active_lender(): void
     {
         $lender = Lender::factory()->active()->create();
@@ -126,7 +124,7 @@ class LenderTest extends TestCase
         $this->assertTrue(Lender::active()->where('id', $lender->id)->exists());
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_an_inactive_lender_with_no_dates(): void
     {
         $lender = Lender::factory()->create([
@@ -140,7 +138,7 @@ class LenderTest extends TestCase
         $this->assertTrue(Lender::active()->where('id', $lender->id)->doesntExist());
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_an_inactive_lender_with_no_start_date(): void
     {
         $lender = Lender::factory()->create([
@@ -152,7 +150,7 @@ class LenderTest extends TestCase
         $this->assertTrue(Lender::active()->where('id', $lender->id)->doesntExist());
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_a_future_active_lender(): void
     {
         Carbon::setTestNow('2022-08-09 13:52:00');
@@ -175,7 +173,7 @@ class LenderTest extends TestCase
         $this->assertTrue(Lender::active()->where('id', $lender->id)->exists());
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_a_past_active_lender(): void
     {
         Carbon::setTestNow('2022-08-09 14:06:01');
@@ -199,7 +197,7 @@ class LenderTest extends TestCase
         $this->assertTrue(Lender::active()->where('id', $lender->id)->doesntExist());
     }
 
-    /** @test */
+    #[Test]
     public function it_always_sorts_facets_alphabetically(): void
     {
         $lender = Lender::factory()->create();
@@ -215,7 +213,7 @@ class LenderTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_lender_applicant_types(): void
     {
         $lender = Lender::factory()->create([
@@ -227,7 +225,7 @@ class LenderTest extends TestCase
         $this->assertIsArray($lender->applicant_types);
     }
 
-    /** @test */
+    #[Test]
     public function it_identifies_lender_loan_types(): void
     {
         $lender = Lender::factory()->create([
@@ -239,7 +237,7 @@ class LenderTest extends TestCase
         $this->assertIsArray($lender->loan_types);
     }
 
-    /** @test */
+    #[Test]
     public function it_scopes_for_appendices(): void
     {
         /** @var \App\Models\Central\Lender $lender */
@@ -253,7 +251,7 @@ class LenderTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_scopes_for_other_income(): void
     {
         /** @var \App\Models\Central\Lender $lender */
@@ -273,8 +271,8 @@ class LenderTest extends TestCase
         });
     }
 
-    /** @test */
-    public function it_scopes_for_classification()
+    #[Test]
+    public function it_scopes_for_classification(): void
     {
         /** @var \App\Models\Central\Lender $lender */
         $lender = Lender::factory()->create();
@@ -293,8 +291,8 @@ class LenderTest extends TestCase
         });
     }
 
-    /** @test */
-    public function it_scopes_for_industry()
+    #[Test]
+    public function it_scopes_for_industry(): void
     {
         /** @var \App\Models\Central\Lender $lender */
         $lender = Lender::factory()->create();
@@ -313,12 +311,9 @@ class LenderTest extends TestCase
         });
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider filterForProvider
-     **/
-    public function it_filters_for_knowledge(string $key, ?string $filter, bool $show, bool $expected)
+    #[DataProvider('filterForProvider')]
+    #[Test]
+    public function it_filters_for_knowledge(string $key, ?string $filter, bool $show, bool $expected): void
     {
         /** @var \App\Models\Central\Lender */
         $lender = Lender::factory()->create([

@@ -2,9 +2,10 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class StateType extends FlexModel
+class StateType extends Model
 {
     protected const FOREIGN_KEY_NAME = 'state_type_id';
 
@@ -13,7 +14,7 @@ class StateType extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}state_types';
+    protected $table = 'flx1_state_types';
 
     /**
      * The attributes that are mass assignable.
@@ -22,6 +23,9 @@ class StateType extends FlexModel
      */
     protected $fillable = ['name'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'name' => 'string',

@@ -160,9 +160,9 @@ class GuestAppValidation
                 }
             }
 
-            //$this->validateAppGuid($app);
+            // $this->validateAppGuid($app);
         } catch (\Throwable $th) {
-            //throw $th;
+            // throw $th;
         }
     }
 

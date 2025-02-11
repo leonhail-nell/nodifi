@@ -33,7 +33,7 @@ class RunQuote
     ) {
         $request->replace([
             'abn_registered_term' => $request->abnRegisteredTerm()
-                ? (float) (Date::now()->diffInDays($request->abnRegisteredTerm())) / 365
+                ? Date::now()->diffInDays($request->abnRegisteredTerm(), absolute: true) / 365
                 : null,
             'active' => 1,
             'amount_required' => (string) $request->amountRequired(),
@@ -52,7 +52,7 @@ class RunQuote
             'employment_type' => $this->employmentStatus($request->employmentStatus()),
             'gap_between_jobs' => null,
             'gst_registered_term' => $request->gstRegisteredTerm
-                ? (float) (Date::now()->diffInDays($request->gstRegisteredTerm())) / 365
+                ? Date::now()->diffInDays($request->gstRegisteredTerm(), absolute: true) / 365
                 : 0,
             'loan_product' => $request->loanProduct()->value,
             'name' => $request->name(),

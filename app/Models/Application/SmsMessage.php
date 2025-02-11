@@ -24,6 +24,9 @@ class SmsMessage extends Model
         'sms_from_name',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',

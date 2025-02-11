@@ -3,12 +3,13 @@
 namespace Tests\Feature\Regression\FLEX6477;
 
 use App\User;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 
-/**
- * @group Regression
- * @group FLEX-6477
- * @group GroupAppManager
- */
+#[Group('Regression')]
+#[Group('FLEX-6477')]
+#[Group('GroupAppManager')]
 final class GroupAppManagerOneTest extends Base
 {
     public static function userProvider(): iterable
@@ -113,7 +114,7 @@ final class GroupAppManagerOneTest extends Base
         yield 'u7_sf_introducer2, group 7' => ['u7_sf_introducer2', 7, true];
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_correct_application_owner_options(): void
     {
         $this
@@ -129,7 +130,7 @@ final class GroupAppManagerOneTest extends Base
             ->assertJsonMissing(['username' => 'u6_sf_support']);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_correct_application_group_options(): void
     {
         $this
@@ -147,11 +148,9 @@ final class GroupAppManagerOneTest extends Base
 
     /**
      * This exists only to be able to run create tests for this actor exclusively.
-     *
-     * @test
-     *
-     * @dataProvider userProvider
      */
+    #[DataProvider('userProvider')]
+    #[Test]
     public function it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(string $username, int $owningGroup, bool $validGroupOwner): void
     {
         parent::it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(...func_get_args());

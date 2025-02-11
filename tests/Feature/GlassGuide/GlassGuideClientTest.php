@@ -5,15 +5,16 @@ namespace Tests\Feature\GlassGuide;
 use App\Nodifi\GlassGuide\Contracts\Client;
 use App\Nodifi\GlassGuide\Exceptions\ClientException;
 use Illuminate\Support\Facades\Date;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
 use RicorocksDigitalAgency\Soap\Response\Response;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group GlassGuide
- */
+#[Group('GlassGuide')]
 class GlassGuideClientTest extends TestCase
 {
     use HasPayloads;
@@ -21,7 +22,7 @@ class GlassGuideClientTest extends TestCase
 
     private Client $client;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -144,8 +145,8 @@ class GlassGuideClientTest extends TestCase
         ];
     }
 
-    /** @test */
-    public function it_can_get_years()
+    #[Test]
+    public function it_can_get_years(): void
     {
         $this->fakeSoapRequest('GetListOfYears(A)');
 
@@ -154,8 +155,8 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot($response);
     }
 
-    /** @test */
-    public function it_can_get_manufacturers()
+    #[Test]
+    public function it_can_get_manufacturers(): void
     {
         $this->fakeSoapRequest('GetListOfMakesyearFromTo(A,2022,2022)');
 
@@ -164,12 +165,9 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidManufacturersProvider
-     */
-    public function it_fails_to_get_manufacturers($year)
+    #[DataProvider('invalidManufacturersProvider')]
+    #[Test]
+    public function it_fails_to_get_manufacturers($year): void
     {
         $this->fakeSoapRequest(vsprintf('GetListOfMakesyearFromTo(A,%s,%s)', [
             $year,
@@ -182,8 +180,8 @@ class GlassGuideClientTest extends TestCase
         $this->client->getManufacturers($year);
     }
 
-    /** @test */
-    public function it_can_get_models()
+    #[Test]
+    public function it_can_get_models(): void
     {
         $this->fakeSoapRequest('GetListOfModelsYearFromTo(A,TOY,2022,2022)');
 
@@ -192,12 +190,9 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidModelsProvider
-     */
-    public function it_fails_to_get_models($year, $manufacturer)
+    #[DataProvider('invalidModelsProvider')]
+    #[Test]
+    public function it_fails_to_get_models($year, $manufacturer): void
     {
         $this->fakeSoapRequest(vsprintf('GetListOfModelsYearFromTo(A,%s,%s,%s)', [
             $manufacturer,
@@ -211,8 +206,8 @@ class GlassGuideClientTest extends TestCase
         $this->client->getModels($year, $manufacturer);
     }
 
-    /** @test */
-    public function it_can_get_variants()
+    #[Test]
+    public function it_can_get_variants(): void
     {
         $this->fakeSoapRequest('GetListOfVariants(CAM,TOY,A,2022,2022,2022)');
 
@@ -221,12 +216,9 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidVariantsProvider
-     */
-    public function it_fails_to_get_variants($year, $manufacturer, $model)
+    #[DataProvider('invalidVariantsProvider')]
+    #[Test]
+    public function it_fails_to_get_variants($year, $manufacturer, $model): void
     {
         $this->fakeSoapRequest(vsprintf('GetListOfVariants(%s,%s,A,%s,%s,%s)', [
             $model,
@@ -242,8 +234,8 @@ class GlassGuideClientTest extends TestCase
         $this->client->getVariants($year, $manufacturer, $model);
     }
 
-    /** @test */
-    public function it_can_get_auto_details()
+    #[Test]
+    public function it_can_get_auto_details(): void
     {
         $this->fakeSoapRequest('GetAutoDetailsSpeByMake(CAM,TOY,A,2022,ASCENT + SAT NAV HYBRID)');
 
@@ -252,8 +244,8 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
-    /** @test */
-    public function it_can_get_auto_details_without_variant()
+    #[Test]
+    public function it_can_get_auto_details_without_variant(): void
     {
         $this->fakeSoapRequest('GetAutoDetailsSpeByMake(CAM,TOY,A,2022,)');
 
@@ -262,12 +254,9 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot(collect($response)->toArray());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidAutoDetailsProvider
-     */
-    public function it_fails_to_get_auto_details($year, $manufacturer, $model, $variant)
+    #[DataProvider('invalidAutoDetailsProvider')]
+    #[Test]
+    public function it_fails_to_get_auto_details($year, $manufacturer, $model, $variant): void
     {
         $this->fakeSoapRequest(vsprintf('GetAutoDetailsSpeByMake(%s,%s,A,%s,%s)', [
             $model,
@@ -282,8 +271,8 @@ class GlassGuideClientTest extends TestCase
         $this->client->getAutoDetails($year, $manufacturer, $model, $variant);
     }
 
-    /** @test */
-    public function it_can_get_auto_details_specification()
+    #[Test]
+    public function it_can_get_auto_details_specification(): void
     {
         $this->fakeSoapRequest('GetAutoDetailsSpecification(08XK22)');
 
@@ -292,12 +281,9 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot($response->toArray());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidAutoDetailsSpecificationProvider
-     */
-    public function it_fails_to_get_auto_details_specification($nvic)
+    #[DataProvider('invalidAutoDetailsSpecificationProvider')]
+    #[Test]
+    public function it_fails_to_get_auto_details_specification($nvic): void
     {
         $this->fakeSoapRequest(vsprintf('GetAutoDetailsSpecification(%s)', [
             $nvic,
@@ -309,8 +295,8 @@ class GlassGuideClientTest extends TestCase
         $this->client->getAutoDetailsSpecification($nvic);
     }
 
-    /** @test */
-    public function it_can_get_kilometers_adjustment()
+    #[Test]
+    public function it_can_get_kilometers_adjustment(): void
     {
         $this->fakeSoapRequest('GetKilometerAdjustment(A,08XI22,15,12)');
 

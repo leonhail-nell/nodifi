@@ -9,14 +9,13 @@ use App\User;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\Test;
 use Stancl\Tenancy\Facades\Tenancy;
 use Tests\TenantedTestCase;
 
 class InitializeTenantsByWidgetSecretTest extends TenantedTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_runs_in_central_context(): void
     {
         $secret = Crypt::encryptString(implode('.', [
@@ -38,9 +37,7 @@ class InitializeTenantsByWidgetSecretTest extends TenantedTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_decrypts_a_user_with_old_ids(): void
     {
         Storage::fake();

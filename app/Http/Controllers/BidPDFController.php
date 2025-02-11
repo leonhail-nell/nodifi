@@ -37,7 +37,7 @@ class BidPDFController extends Controller
         $pdfData['rationale_recommendation'] = self::getRationaleRecommendation($application);
         $pdfData['alternative'] = self::getSelectedProduct($application, 'Alternative');
 
-        //page 7
+        // page 7
         $pdfData['loan_preferences'] = self::getLoanPreferences($application);
 
         // page 8

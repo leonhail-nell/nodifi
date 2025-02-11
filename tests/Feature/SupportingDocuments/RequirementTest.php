@@ -14,11 +14,12 @@ use App\SupportingDocuments\Requirements\BankStatements;
 use App\SupportingDocuments\Requirements\ProofOfIdentity;
 use App\SupportingDocuments\Requirements\ProofOfIncome;
 use App\SupportingDocuments\Requirements\ProofOfProperty;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group SupportingDocuments
- */
+#[Group('SupportingDocuments')]
 class RequirementTest extends TenantedTestCase
 {
     public static function requiredPersonProvider(): iterable
@@ -382,17 +383,15 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider personRequirementCategoryProvider
-     *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
+    #[DataProvider('personRequirementCategoryProvider')]
+    #[Test]
     public function it_correctly_resolves_person_requirement_name_category_and_prefix(
         string $requirement,
         string $name,
         string $category,
-    ) {
+    ): void {
         $person = Person::factory()
             ->withoutIdentification()
             ->for(Application::factory()->has(Loan::factory()))
@@ -406,17 +405,15 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider assetRequirementCategoryProvider
-     *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
+    #[DataProvider('assetRequirementCategoryProvider')]
+    #[Test]
     public function it_correctly_resolves_asset_requirement_name_and_category(
         string $requirement,
         string $name,
         string $category,
-    ) {
+    ): void {
         $asset = Asset::factory()->create();
 
         tap($requirement::make($asset), function (Requirement $requirement) use ($name, $category) {
@@ -427,18 +424,16 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider requiredPersonProvider
-     *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
+    #[DataProvider('requiredPersonProvider')]
+    #[Test]
     public function it_returns_keys_when_person_documents_are_required(
         string $requirement,
         callable $person,
         string $languageKey,
         string $prefix,
-    ) {
+    ): void {
         $person = $person();
 
         tap($requirement::make($person, primaryPerson: $person), function (Requirement $requirement) use ($languageKey, $prefix) {
@@ -461,18 +456,16 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider requiredAssetProvider
-     *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
+    #[DataProvider('requiredAssetProvider')]
+    #[Test]
     public function it_returns_keys_when_asset_documents_are_required(
         string $requirement,
         callable $asset,
         string $languageKey,
         string $prefix,
-    ) {
+    ): void {
         $asset = $asset();
 
         tap($requirement::make($asset), function (Requirement $requirement) use ($languageKey, $prefix) {
@@ -493,17 +486,15 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     *  @test
-     *
-     *  @dataProvider omissionPersonProvider
-     *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
+    #[DataProvider('omissionPersonProvider')]
+    #[Test]
     public function it_omits_keys_when_person_documents_are_not_required(
         string $requirement,
         callable $person,
         string $languageKey,
-    ) {
+    ): void {
         $label = __("supportingDocuments.label.{$languageKey}");
 
         tap($requirement::make($person = $person(), primaryPerson: $person), function (Requirement $requirement) use ($label) {
@@ -514,17 +505,15 @@ class RequirementTest extends TenantedTestCase
     }
 
     /**
-     *  @test
-     *
-     *  @dataProvider omissionAssetProvider
-     *
      * @param  class-string<\App\SupportingDocuments\Requirement>  $requirement
      */
+    #[DataProvider('omissionAssetProvider')]
+    #[Test]
     public function it_omits_keys_when_asset_documents_are_not_required(
         string $requirement,
         callable $asset,
         string $languageKey,
-    ) {
+    ): void {
         $label = __("supportingDocuments.label.{$languageKey}");
 
         tap($requirement::make($asset = $asset()), function (Requirement $requirement) use ($label) {

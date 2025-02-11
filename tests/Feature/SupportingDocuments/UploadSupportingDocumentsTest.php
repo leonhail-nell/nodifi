@@ -18,11 +18,11 @@ use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group SupportingDocuments
- */
+#[Group('SupportingDocuments')]
 class UploadSupportingDocumentsTest extends TenantedTestCase
 {
     protected Application $application;
@@ -54,8 +54,8 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
         Storage::fake();
     }
 
-    /** @test */
-    public function it_will_upload_documents_for_an_authorised_user()
+    #[Test]
+    public function it_will_upload_documents_for_an_authorised_user(): void
     {
         $person = $this->application->people->first();
 
@@ -139,8 +139,8 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
         Storage::assertDirectoryEmpty($this->application->file_path);
     }
 
-    /** @test */
-    public function it_will_not_delete_from_storage_if_document_upload_fails()
+    #[Test]
+    public function it_will_not_delete_from_storage_if_document_upload_fails(): void
     {
         $person = $this->application->people->first();
 
@@ -170,8 +170,8 @@ class UploadSupportingDocumentsTest extends TenantedTestCase
         Storage::assertExists("{$this->application->file_path}/person_{$person->id}_proof_of_identity_drivers_licence_Uploaded drivers licence.jpg");
     }
 
-    /** @test */
-    public function it_uploads_documents_on_flow_completion()
+    #[Test]
+    public function it_uploads_documents_on_flow_completion(): void
     {
         Bus::fake(UploadSupportingDocuments::class);
 

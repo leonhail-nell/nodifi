@@ -87,177 +87,175 @@ use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['universal', 'tenant', 'web'])->group(function () {
-    Route::get('login/{provider}', [Auth\ProviderLoginController::class, 'redirectToProvider'])->name('sso-login');
-    Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'handleProviderCallback'])->name('sso-callback');
+Route::get('login/{provider}', [Auth\ProviderLoginController::class, 'redirectToProvider'])->name('sso-login');
+Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'handleProviderCallback'])->name('sso-callback');
 
-    Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
-    Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm-setup');
+Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
+Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm-setup');
 
-    Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
+Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
 
-    // This is for the old SF org and will be removed
-    Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
+// This is for the old SF org and will be removed
+Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
 
-    Route::middleware(SalesforceCanvasMiddleware::class, AddCspHeaders::class.':'.NodifiPolicy::class)->group(function () {
-        Route::post('salesforce/canvas/tool', SalesforceToolController::class)->name('salesforce.canvas.tool');
-        Route::post('salesforce/canvas/application', SalesforceApplicationController::class)->name('salesforce.canvas.application');
-        Route::post('salesforce/canvas', SalesforceCanvasController::class)->name('salesforce.canvas');
-    });
+Route::middleware(SalesforceCanvasMiddleware::class, AddCspHeaders::class.':'.NodifiPolicy::class)->group(function () {
+    Route::post('salesforce/canvas/tool', SalesforceToolController::class)->name('salesforce.canvas.tool');
+    Route::post('salesforce/canvas/application', SalesforceApplicationController::class)->name('salesforce.canvas.application');
+    Route::post('salesforce/canvas', SalesforceCanvasController::class)->name('salesforce.canvas');
+});
 
-    Route::get('/report-incident', SecurityIncidentReportController::class)->name('report-incident');
-    Route::get('/data-request', DataRequestController::class)->name('data-request');
-    Route::get('/terms-of-use', TermsOfUseController::class)->name('terms-of-use');
-    Route::get('/privacy-policy', PrivacyPolicyController::class)->name('privacy-policy');
+Route::get('/report-incident', SecurityIncidentReportController::class)->name('report-incident');
+Route::get('/data-request', DataRequestController::class)->name('data-request');
+Route::get('/terms-of-use', TermsOfUseController::class)->name('terms-of-use');
+Route::get('/privacy-policy', PrivacyPolicyController::class)->name('privacy-policy');
 
-    Route::middleware(['auth', 'role:admin'])->group(function () {
-        Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
-        Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
-    });
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
+    Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
+});
 
-    Route::middleware(
-        PreventAccessFromCentralDomains::class,
-        'auth',
-        'throttle:tenant',
-        AddCspHeaders::class.':'.NodifiPolicy::class,
-    )->group(function () {
-        // Inertia page routes.
-        Route::name('inertia.')->group(function () {
-            Route::get('/', IndexPageController::class)->name('index');
-            // Dashboards.
-            Route::get('/home', HomePageController::class)->name('home');
-            Route::get('/contacts', ContactPageController::class)->name('contacts');
+Route::middleware(
+    PreventAccessFromCentralDomains::class,
+    'auth',
+    'throttle:tenant',
+    AddCspHeaders::class.':'.NodifiPolicy::class,
+)->group(function () {
+    // Inertia page routes.
+    Route::name('inertia.')->group(function () {
+        Route::get('/', IndexPageController::class)->name('index');
+        // Dashboards.
+        Route::get('/home', HomePageController::class)->name('home');
+        Route::get('/contacts', ContactPageController::class)->name('contacts');
 
-            // Applications.
-            Route::get('credit-paper', CreditPaperController::class)->name('credit-papers');
-            Route::get('credit-paper/create', CreateCreditPaperController::class)->name('credit-paper');
-            Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])
-                ->name('scenarios.convert.show')
-                ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
-            Route::put('scenarios/{application:guid}/convert', [ScenarioController::class, 'convert'])
-                ->name('scenarios.convert.update')
-                ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
-            Route::resource('scenarios', ScenarioController::class)->only([
-                'index',
-                'create',
-                'store',
-            ])->middleware(EnsureFeaturesAreActive::using(Scenario::class));
-            Route::resource('tickflick', TickFlickController::class)->only([
-                'index',
-                'store',
-            ])->middleware(EnsureFeaturesAreActive::using(TickNFlick::class));
+        // Applications.
+        Route::get('credit-paper', CreditPaperController::class)->name('credit-papers');
+        Route::get('credit-paper/create', CreateCreditPaperController::class)->name('credit-paper');
+        Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])
+            ->name('scenarios.convert.show')
+            ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+        Route::put('scenarios/{application:guid}/convert', [ScenarioController::class, 'convert'])
+            ->name('scenarios.convert.update')
+            ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+        Route::resource('scenarios', ScenarioController::class)->only([
+            'index',
+            'create',
+            'store',
+        ])->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+        Route::resource('tickflick', TickFlickController::class)->only([
+            'index',
+            'store',
+        ])->middleware(EnsureFeaturesAreActive::using(TickNFlick::class));
 
-            Route::get('quotes{path}', [QuoteController::class, 'index'])->name('quotes')->where(['path' => '.*']);
+        Route::get('quotes{path}', [QuoteController::class, 'index'])->name('quotes')->where(['path' => '.*']);
 
-            Route::get('applications/startapp/{quoteSetting:id}', [CreateApplicationController::class, 'convertQuoteSetting'])->name('applications.create.quote-setting');
-            Route::get('applications/create', [CreateApplicationController::class, 'create'])->name('applications.create');
-            Route::post('applications/create', [CreateApplicationController::class, 'store'])->name('applications.store');
-            Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
-            Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
-            Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
-            Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
-            Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
-            Route::get('applications/{application:guid}', [ApplicationController::class, 'show'])->name('applications.show');
-            Route::get('applications/{application:guid}/edit', [ApplicationController::class, 'edit'])->name('applications.edit');
-            Route::get('applications/{application:guid}/lender', [ApplicationController::class, 'lenderFlow'])->name('applications.lender');
+        Route::get('applications/startapp/{quoteSetting:id}', [CreateApplicationController::class, 'convertQuoteSetting'])->name('applications.create.quote-setting');
+        Route::get('applications/create', [CreateApplicationController::class, 'create'])->name('applications.create');
+        Route::post('applications/create', [CreateApplicationController::class, 'store'])->name('applications.store');
+        Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
+        Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
+        Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
+        Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
+        Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
+        Route::get('applications/{application:guid}', [ApplicationController::class, 'show'])->name('applications.show');
+        Route::get('applications/{application:guid}/edit', [ApplicationController::class, 'edit'])->name('applications.edit');
+        Route::get('applications/{application:guid}/lender', [ApplicationController::class, 'lenderFlow'])->name('applications.lender');
 
-            Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
-            Route::get('applications/{application:guid}/roles', [ApplicationController::class, 'roles'])->name('applications.roles');
-            Route::get('applications/{application:guid}/assets', [ApplicationController::class, 'assets'])->name('applications.assets');
-            Route::get('applications/{application:guid}/expenses', [ApplicationController::class, 'expenses'])->name('applications.expenses');
-            Route::get('applications/{application:guid}/purchases', [ApplicationController::class, 'purchases'])->name('applications.purchases');
-            Route::get('applications/{application:guid}/references', [ApplicationController::class, 'references'])->name('applications.references');
-            Route::get('applications/{application:guid}/services', [ApplicationController::class, 'services'])->name('applications.services');
-            Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
-            Route::get('applications/{application:guid}/loan-calculator', [ApplicationController::class, 'loanCalculator'])->name('applications.loan-calculator');
-            Route::get('applications/{application:guid}/loan-calculator/amortisation-calculator', AmortisationCalculatorController::class)
-                ->name('applications.amortisation-calculator');
-            Route::get('applications/{application:guid}/documents', [ApplicationController::class, 'documents'])->name('applications.documents');
-            Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
-            Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
-            Route::post('applications/{application:guid}/unarchive', UnarchiveApplicationController::class)->name('applications.unarchive');
-            Route::get('applications/{application:guid}/print', PrintApplicationController::class)->name('applications.print');
-            Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
-            Route::put('applications/{application:guid}/invite', InviteApplicantController::class)->name('applications.invite');
-            Route::put('applications/{application:guid}/submit', SubmitApplicationController::class)->name('applications.submit');
-            Route::get('applications/{application:guid}/withdraw', [WithdrawApplicationController::class, 'show'])->name('applications.withdraw.show');
-            Route::post('applications/{application:guid}/withdraw', WithdrawApplicationController::class)->name('applications.withdraw');
-            Route::post('applications/{application:guid}/close', CloseApplicationController::class)->name('applications.close');
-            Route::post('applications/{application:guid}/status-stage', StatusStageController::class)->name('applications.statusstage');
-            Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
-            Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
-            Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
+        Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
+        Route::get('applications/{application:guid}/roles', [ApplicationController::class, 'roles'])->name('applications.roles');
+        Route::get('applications/{application:guid}/assets', [ApplicationController::class, 'assets'])->name('applications.assets');
+        Route::get('applications/{application:guid}/expenses', [ApplicationController::class, 'expenses'])->name('applications.expenses');
+        Route::get('applications/{application:guid}/purchases', [ApplicationController::class, 'purchases'])->name('applications.purchases');
+        Route::get('applications/{application:guid}/references', [ApplicationController::class, 'references'])->name('applications.references');
+        Route::get('applications/{application:guid}/services', [ApplicationController::class, 'services'])->name('applications.services');
+        Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
+        Route::get('applications/{application:guid}/loan-calculator', [ApplicationController::class, 'loanCalculator'])->name('applications.loan-calculator');
+        Route::get('applications/{application:guid}/loan-calculator/amortisation-calculator', AmortisationCalculatorController::class)
+            ->name('applications.amortisation-calculator');
+        Route::get('applications/{application:guid}/documents', [ApplicationController::class, 'documents'])->name('applications.documents');
+        Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
+        Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
+        Route::post('applications/{application:guid}/unarchive', UnarchiveApplicationController::class)->name('applications.unarchive');
+        Route::get('applications/{application:guid}/print', PrintApplicationController::class)->name('applications.print');
+        Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
+        Route::put('applications/{application:guid}/invite', InviteApplicantController::class)->name('applications.invite');
+        Route::put('applications/{application:guid}/submit', SubmitApplicationController::class)->name('applications.submit');
+        Route::get('applications/{application:guid}/withdraw', [WithdrawApplicationController::class, 'show'])->name('applications.withdraw.show');
+        Route::post('applications/{application:guid}/withdraw', WithdrawApplicationController::class)->name('applications.withdraw');
+        Route::post('applications/{application:guid}/close', CloseApplicationController::class)->name('applications.close');
+        Route::post('applications/{application:guid}/status-stage', StatusStageController::class)->name('applications.statusstage');
+        Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
+        Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
+        Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
 
-            Route::get('v2/applications/{application:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
+        Route::get('v2/applications/{application:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
 
-            Route::get('applications/{application:guid}/sms-widget', SmsWidgetController::class)->name('applications.sms-widget');
+        Route::get('applications/{application:guid}/sms-widget', SmsWidgetController::class)->name('applications.sms-widget');
 
-            // Referral Hubs
-            Route::get('referral-hubs{path?}', ReferralHubsController::class)->where('path', '.*')->name('referral-hubs');
+        // Referral Hubs
+        Route::get('referral-hubs{path?}', ReferralHubsController::class)->where('path', '.*')->name('referral-hubs');
 
-            // Marketplace
-            Route::get('marketplace{path?}', MarketplaceController::class)->where('path', '.*')->name('marketplace');
+        // Marketplace
+        Route::get('marketplace{path?}', MarketplaceController::class)->where('path', '.*')->name('marketplace');
 
-            // Referrals
-            Route::get('create-referral{path?}', CreateReferralController::class)->where('path', '.*')->name('create-referral');
+        // Referrals
+        Route::get('create-referral{path?}', CreateReferralController::class)->where('path', '.*')->name('create-referral');
 
-            // Afx Dashbaord
-            Route::get('dashboard{path?}', DashboardController::class)->where('path', '.*')->name('dashboard');
+        // Afx Dashbaord
+        Route::get('dashboard{path?}', DashboardController::class)->where('path', '.*')->name('dashboard');
 
-            // Settings.
-            Route::name('settings.')->group(function () {
-                Route::get('settings/user', UserPageController::class)->name('user');
-                Route::put('settings/user/default-group', UserDefaultGroupController::class)->name('user.default-group.update');
-                Route::get('settings/group', [GroupPageController::class, 'index'])->name('group.index');
-                Route::get('settings/group/{group}', GroupPageController::class)->name('group');
-                Route::get('/settings/user/two-factor-authentication', [TwoFactorPageController::class, 'store'])->middleware(['auth', 'password.confirm'])->name('user.two-factor-authentication');
-                Route::post('/settings/user/verify-two-factor', [TwoFactorPageController::class, 'verify'])->middleware(['auth', 'password.confirm'])->name('user.verify-two-factor');
-                Route::delete('/settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->middleware(['auth', 'password.confirm'])->name('user.two-factor-authentication.delete');
-                Route::put('settings/group/{group}/widget', [GroupWidgetController::class, 'update'])->name('group.widget.update');
-                Route::post('/settings/group/{group}/logo', [GroupLogoController::class, 'store'])->name('group.logo.store');
-                Route::delete('/settings/group/{group}/logo', [GroupLogoController::class, 'delete'])->name('group.logo.destroy');
-                Route::put('/settings/group/{group}/theme', [GroupThemeController::class, 'update'])->name('group.theme.update');
+        // Settings.
+        Route::name('settings.')->group(function () {
+            Route::get('settings/user', UserPageController::class)->name('user');
+            Route::put('settings/user/default-group', UserDefaultGroupController::class)->name('user.default-group.update');
+            Route::get('settings/group', [GroupPageController::class, 'index'])->name('group.index');
+            Route::get('settings/group/{group}', GroupPageController::class)->name('group');
+            Route::get('/settings/user/two-factor-authentication', [TwoFactorPageController::class, 'store'])->middleware(['auth', 'password.confirm'])->name('user.two-factor-authentication');
+            Route::post('/settings/user/verify-two-factor', [TwoFactorPageController::class, 'verify'])->middleware(['auth', 'password.confirm'])->name('user.verify-two-factor');
+            Route::delete('/settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->middleware(['auth', 'password.confirm'])->name('user.two-factor-authentication.delete');
+            Route::put('settings/group/{group}/widget', [GroupWidgetController::class, 'update'])->name('group.widget.update');
+            Route::post('/settings/group/{group}/logo', [GroupLogoController::class, 'store'])->name('group.logo.store');
+            Route::delete('/settings/group/{group}/logo', [GroupLogoController::class, 'delete'])->name('group.logo.destroy');
+            Route::put('/settings/group/{group}/theme', [GroupThemeController::class, 'update'])->name('group.theme.update');
 
-                Route::get('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'index'])->name('user.two-factor-authentication.index');
-                Route::post('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'store'])->name('user.two-factor-authentication.store');
-                Route::delete('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->name('user.two-factor-authentication.delete');
-            });
-
-            // Tools.
-            Route::get('tools', NodifiToolsController::class)->name('tools');
-            Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
-            Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
-            Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
-            Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
-            Route::get('simplekyc{path?}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');
-            Route::get('equifax{path?}', EquifaxController::class)->where('path', '.*')->name('equifax');
-            Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
-            Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
-            Route::get('statement-of-position', StatementOfPositionController::class)->name('statement-of-position');
-            Route::get('financial-scorecard', FinancialScorecardController::class)->name('financial-scorecard');
-            Route::get('property-development-funding-worksheet', PropertyDevelopmentFundingWorksheetController::class)->name('property-development-funding-worksheet');
-            Route::get('weighted-average-lease-expiry', WeightedAverageLeaseExpiryController::class)->name('weighted-average-lease-expiry');
-            Route::get('system-management/{path?}', SystemManagementController::class)->where('path', '.*')->name('system-management');
-            Route::get('new-referral', NewReferralController::class)->name('new-referral');
-
-            // Download documents.
-            Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)
-                ->name('brokerage-and-origination-invoice.download');
-            Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationFeeInvoice\PreviewDocumentController::class)
-                ->name('brokerage-and-origination-invoice.preview');
+            Route::get('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'index'])->name('user.two-factor-authentication.index');
+            Route::post('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'store'])->name('user.two-factor-authentication.store');
+            Route::delete('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->name('user.two-factor-authentication.delete');
         });
 
-        // Sanctum API routes.
-        Route::prefix('api/v2')->name('api.v2.')->group(function () {
-            Route::get('/csrf-cookie', [CsrfCookieController::class, 'show'])->name('csrf-cookie');
+        // Tools.
+        Route::get('tools', NodifiToolsController::class)->name('tools');
+        Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
+        Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
+        Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
+        Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
+        Route::get('simplekyc{path?}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');
+        Route::get('equifax{path?}', EquifaxController::class)->where('path', '.*')->name('equifax');
+        Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
+        Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
+        Route::get('statement-of-position', StatementOfPositionController::class)->name('statement-of-position');
+        Route::get('financial-scorecard', FinancialScorecardController::class)->name('financial-scorecard');
+        Route::get('property-development-funding-worksheet', PropertyDevelopmentFundingWorksheetController::class)->name('property-development-funding-worksheet');
+        Route::get('weighted-average-lease-expiry', WeightedAverageLeaseExpiryController::class)->name('weighted-average-lease-expiry');
+        Route::get('system-management/{path?}', SystemManagementController::class)->where('path', '.*')->name('system-management');
+        Route::get('new-referral', NewReferralController::class)->name('new-referral');
 
-            Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
-            Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
-            Route::get('application-status-map', ApplicationStatusController::class)->name('application-status-map');
-            Route::get('application-lenders', ApplicationLendersController::class)->name('application-lenders');
-            Route::post('applications/{application:guid}/valid-credit-license', ValidCreditLicenseController::class)->name('applications.valid-credit-license');
-            Route::post('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('people.privacy-disclosures.store');
-            Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
-        })->middleware(EnsureFrontendRequestsAreStateful::class);
+        // Download documents.
+        Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)
+            ->name('brokerage-and-origination-invoice.download');
+        Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationFeeInvoice\PreviewDocumentController::class)
+            ->name('brokerage-and-origination-invoice.preview');
     });
+
+    // Sanctum API routes.
+    Route::prefix('api/v2')->name('api.v2.')->group(function () {
+        Route::get('/csrf-cookie', [CsrfCookieController::class, 'show'])->name('csrf-cookie');
+
+        Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
+        Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
+        Route::get('application-status-map', ApplicationStatusController::class)->name('application-status-map');
+        Route::get('application-lenders', ApplicationLendersController::class)->name('application-lenders');
+        Route::post('applications/{application:guid}/valid-credit-license', ValidCreditLicenseController::class)->name('applications.valid-credit-license');
+        Route::post('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('people.privacy-disclosures.store');
+        Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
+    })->middleware(EnsureFrontendRequestsAreStateful::class);
 });

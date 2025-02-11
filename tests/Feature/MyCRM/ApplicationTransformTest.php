@@ -12,11 +12,12 @@ use App\User;
 use DateTime;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class ApplicationTransformTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_uses_null_values_as_defaults_instead_of_0(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
@@ -63,9 +64,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals($user->name, $response['data']['referral-agent']);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_transforms_application_to_mycrm_format(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
@@ -162,7 +161,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('2023-01-01T00:00:00.000000Z', $response['data']['submitted-date']);
     }
 
-    /** @test */
+    #[Test]
     public function it_needs_authentication(): void
     {
         $application = Application::factory()->create();
@@ -172,7 +171,7 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertUnauthorized();
     }
 
-    /** @test */
+    #[Test]
     public function it_needs_permissions_to_read_application(): void
     {
         $application = Application::factory()->owned()->withLoan()->create();
@@ -184,7 +183,7 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
+    #[Test]
     public function it_needs_permissions_to_update_application(): void
     {
         $application = Application::factory()->owned()->withLoan()->create();
@@ -196,9 +195,7 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_can_read_owned_application(): void
     {
         $application = Application::factory()->owned()->consumerIndividual()->withActiveLenderSubmissionsNowFinance()->create();
@@ -212,7 +209,7 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertSuccessful();
     }
 
-    /** @test */
+    #[Test]
     public function it_errors_when_no_loan(): void
     {
         $application = Application::factory()->create();
@@ -224,8 +221,8 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertJsonValidationErrors('application');
     }
 
-    /** @test */
-    public function it_doesnt_error_with_no_purchase()
+    #[Test]
+    public function it_doesnt_error_with_no_purchase(): void
     {
         /** @var Application $application */
         $application = Application::factory()->create();
@@ -245,8 +242,8 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertStatus(200);
     }
 
-    /** @test */
-    public function it_doesnt_error_with_no_lender()
+    #[Test]
+    public function it_doesnt_error_with_no_lender(): void
     {
         /** @var Application $application */
         $application = Application::factory()->create();
@@ -263,8 +260,8 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertStatus(200);
     }
 
-    /** @test */
-    public function it_doesnt_error_with_no_repayment_information()
+    #[Test]
+    public function it_doesnt_error_with_no_repayment_information(): void
     {
         /** @var Application $application */
         $application = Application::factory()->create();
@@ -281,8 +278,8 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertStatus(200);
     }
 
-    /** @test */
-    public function it_doesnt_resolve_parent_kind_if_motor_vehicle()
+    #[Test]
+    public function it_doesnt_resolve_parent_kind_if_motor_vehicle(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -315,8 +312,8 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Motor Vehicle', $response->json('data.security-type'));
     }
 
-    /** @test */
-    public function it_uses_parent_kind_for_not_motor_vehicle()
+    #[Test]
+    public function it_uses_parent_kind_for_not_motor_vehicle(): void
     {
         $this->withoutExceptionHandling();
 
@@ -351,8 +348,8 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Real Estate - Established', $response->json('data.security-type'));
     }
 
-    /** @test */
-    public function it_returns_json_schema()
+    #[Test]
+    public function it_returns_json_schema(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -368,15 +365,15 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
-    public function it_doesnt_return_schema_on_index_without_content_type()
+    #[Test]
+    public function it_doesnt_return_schema_on_index_without_content_type(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
         $this->getJson(route('mycrm.application.schema'))->assertNotFound();
     }
 
-    /** @test */
-    public function it_updates_an_application()
+    #[Test]
+    public function it_updates_an_application(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -430,8 +427,8 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertSame(100_000.00, $application->purchases[0]->purchase_price);
     }
 
-    /** @test */
-    public function it_adds_a_purchase_if_no_id_specified()
+    #[Test]
+    public function it_adds_a_purchase_if_no_id_specified(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -477,8 +474,8 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('test', $application->purchases[1]->description);
     }
 
-    /** @test */
-    public function it_updates_the_lender_by_slug()
+    #[Test]
+    public function it_updates_the_lender_by_slug(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 

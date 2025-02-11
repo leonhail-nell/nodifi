@@ -4,13 +4,14 @@ namespace Tests\Feature\Permissions\Applications\Fam;
 
 use App\Models\Application\Application;
 use App\User;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FactoryHelpers;
 
-/**
- * @group Permissions
- * @group FAM
- * @group FAM-Resource
- */
+#[Group('Permissions')]
+#[Group('FAM')]
+#[Group('FAM-Resource')]
 final class RegisteredUserTest extends FamResource
 {
     public function actor(): User
@@ -21,10 +22,10 @@ final class RegisteredUserTest extends FamResource
     /**
      * This exists only to be able to run create tests for this actor exclusively.
      *
-     * @test
      *
-     * @dataProvider famResourceProvider
      **/
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_create_a_resource(string $resource, string $relationship): void
     {
         parent::can_create_a_resource(...func_get_args());
@@ -32,11 +33,9 @@ final class RegisteredUserTest extends FamResource
 
     /**
      * This exists only to be able to run read tests for this actor exclusively.
-     *
-     * @test
-     *
-     * @dataProvider famResourceProvider
      */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_read_a_resource(
         string $resource,
         string $method,
@@ -48,11 +47,9 @@ final class RegisteredUserTest extends FamResource
 
     /**
      * This exists only to be able to run update tests for this actor exclusively.
-     *
-     * @test
-     *
-     * @dataProvider famResourceProvider
      */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_update_a_resource(
         string $resource,
         string $method,
@@ -64,11 +61,9 @@ final class RegisteredUserTest extends FamResource
 
     /**
      * This exists only to be able to run delete tests for this actor exclusively.
-     *
-     * @test
-     *
-     * @dataProvider famResourceProvider
      */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_delete_a_resource(
         string $resource,
         string $method,
@@ -78,11 +73,8 @@ final class RegisteredUserTest extends FamResource
         parent::can_delete_a_resource(...func_get_args());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function cannot_read_another_users_resource(
         string $resource,
         string $method,
@@ -100,11 +92,8 @@ final class RegisteredUserTest extends FamResource
             ->assertForbidden();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function cannot_update_another_users_resources(
         string $resource,
         string $method,
@@ -141,11 +130,8 @@ final class RegisteredUserTest extends FamResource
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function cannot_delete_another_users_resources(
         string $resource,
         string $method,

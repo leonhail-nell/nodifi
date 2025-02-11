@@ -5,15 +5,15 @@ namespace Tests\Unit\FAM;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Models\Application\Person;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FactoryHelpers;
 use Tests\TenantedTestCase;
 
-/**
- * @group FAM
- */
+#[Group('FAM')]
 class PrimaryApplicantTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_identifies_the_primary_applicant_of_a_consumer_application(): void
     {
         /** @var \App\Models\Application\Application $application */

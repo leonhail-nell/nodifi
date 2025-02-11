@@ -11,11 +11,11 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('credit_proposal_disclosures', function (Blueprint $table) {
-            $table->text('why_this_lender')->change();
-            $table->text('looking_for')->change();
-            $table->text('priorities')->change();
-            $table->text('needs_objectives')->change();
-            $table->text('other_priorities')->change();
+            $table->text('why_this_lender')->nullable()->default(null)->change();
+            $table->text('looking_for')->nullable()->default(null)->change();
+            $table->text('priorities')->nullable()->default(null)->change();
+            $table->text('needs_objectives')->nullable()->default(null)->change();
+            $table->text('other_priorities')->nullable()->default(null)->change();
         });
     }
 };

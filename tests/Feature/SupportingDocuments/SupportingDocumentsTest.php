@@ -10,11 +10,12 @@ use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group SupportingDocuments
- */
+#[Group('SupportingDocuments')]
 class SupportingDocumentsTest extends TenantedTestCase
 {
     public static function personDocumentTypeProvider(): array
@@ -48,14 +49,11 @@ class SupportingDocumentsTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider personDocumentTypeProvider
-     */
+    #[DataProvider('personDocumentTypeProvider')]
+    #[Test]
     public function it_omits_person_requirement_types_when_not_required(
         string $documentType,
-    ) {
+    ): void {
         $person = Person::factory()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
             ->for(Application::factory()->has(Loan::factory()))
             ->create();
@@ -68,14 +66,11 @@ class SupportingDocumentsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider assetDocumentTypeProvider
-     */
+    #[DataProvider('assetDocumentTypeProvider')]
+    #[Test]
     public function it_omits_asset_requirement_types_when_not_required(
         string $documentType,
-    ) {
+    ): void {
         $person = Person::factory()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
             ->for(
                 Application::factory()
@@ -93,17 +88,14 @@ class SupportingDocumentsTest extends TenantedTestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider personDocumentTypeProvider
-     */
+    #[DataProvider('personDocumentTypeProvider')]
+    #[Test]
     public function it_returns_existing_person_paths_when_present(
         string $documentGroup,
         string $documentPrefix,
         string $documentCategory,
         string $documentType,
-    ) {
+    ): void {
         Storage::fake();
 
         $person = Person::factory()
@@ -139,17 +131,14 @@ class SupportingDocumentsTest extends TenantedTestCase
         ));
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider assetDocumentTypeProvider
-     */
+    #[DataProvider('assetDocumentTypeProvider')]
+    #[Test]
     public function it_returns_existing_asset_paths_when_present(
         string $documentGroup,
         string $documentPrefix,
         string $documentCategory,
         string $documentType,
-    ) {
+    ): void {
         Storage::fake();
 
         $person = Person::factory()
@@ -172,17 +161,14 @@ class SupportingDocumentsTest extends TenantedTestCase
         ));
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationDocumentTypeProvider
-     */
+    #[DataProvider('applicationDocumentTypeProvider')]
+    #[Test]
     public function it_returns_existing_application_paths_when_present(
         string $documentGroup,
         string $documentPrefix,
         string $documentCategory,
         string $documentType,
-    ) {
+    ): void {
         Storage::fake();
 
         $application = Application::factory()->create();

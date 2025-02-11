@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Scenarios;
-
 use App\Actions\Scenarios\ConvertToApplication;
 use App\Enums\YesNo;
 use App\Exceptions\ScenarioException;
@@ -18,203 +16,190 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\LoanType;
 use Tests\TenantedTestCase;
 
-/**
- * @group Scenarios
- */
-class ConvertToApplicationTest extends TenantedTestCase
-{
-    public static function convertsAScenarioToAnActionDataProvider(): iterable
-    {
-        yield 'Consumer Individual' => [
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Consumer - Individual',
-            ],
-            1,
-            'individual',
-            'applicant',
-            0,
-            '',
-        ];
+uses(TenantedTestCase::class)
+    ->group('Scenarios');
 
-        yield 'Consumer Joint' => [
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Consumer - Joint',
-            ],
-            2,
-            'individual',
-            'applicant',
-            0,
-            '',
-        ];
+it('converts a scenario to an action', function (
+    array $payload,
+    int $expectedAmountOfPeople,
+    string $expectedLoanKind,
+    string $expectedPersonPartKind,
+    int $expectedAmountOfBusinesses,
+    string $expectedBusinessKind,
+) {
+    $action = $this->app->get(ConvertToApplication::class);
 
-        yield 'Commercial Company' => [
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Commercial - Company',
-                'person_part_kind' => '3-3',
-            ],
-            1,
-            'company',
-            'beneficialOwner',
-            1,
-            'company',
-        ];
+    $scenario = Application::factory()->scenario()->create();
 
-        yield 'Commercial Partnership' => [
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Commercial - Partnership',
-            ],
-            1,
-            'partnership',
-            'partner',
-            1,
-            'partnership',
-        ];
+    $application = $action(ConvertToApplicationRequest::create('', '', $payload), $scenario);
 
-        yield 'Commercial Trust Individual' => [
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Commercial - Trust - Individual Trustee',
-            ],
-            1,
-            'trust',
-            'trustee',
-            1,
-            'trust',
-        ];
+    expect($application)->toBeInstanceOf(Application::class);
+    expect($application->stage)->toEqual(ApplicationStage::active()->value);
+    expect($application->status)->toEqual(ApplicationStatus::draft()->value);
 
-        yield 'Commercial Trust Company' => [
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Commercial - Trust - Company Trustee',
-                'person_part_kind' => '3-4',
-            ],
-            1,
-            'trust',
-            'director',
-            2,
-            'trust',
-        ];
+    $loan = $application->loan;
+    expect($loan->kind_id)->toEqual(Loan::{$expectedLoanKind}()->value);
+    expect($loan->loan_type)->toEqual(LoanType::assetFinance()->value);
 
-        yield 'Commercial Sole Trader' => [
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Commercial - Sole Trader',
-            ],
-            1,
-            'soleTrader',
-            'applicant',
-            0,
-            '',
-        ];
+    $person = $application->people->first();
+    expect($application->people->count())->toEqual($expectedAmountOfPeople);
+    expect($person->kind_id)->toEqual(KindsPerson::individual()->value);
+    expect($person->first_name)->toEqual($payload['first_name']);
+    expect($person->last_name)->toEqual($payload['last_name']);
+    expect($person->email)->toEqual($payload['email']);
+    expect($person->mobile_phone)->toEqual($payload['mobile']);
+    expect($person->parentParts->first()->kind_id)->toEqual(Part::{$expectedPersonPartKind}()->value);
 
-        yield 'Commercial Chattel Mortgage' => [
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Commercial - PAYG Chattel Mortgage',
-            ],
-            1,
-            'individual',
-            'applicant',
-            0,
-            '',
-        ];
+    $business = $application->businesses->first();
+    expect($application->businesses)->toHaveCount($expectedAmountOfBusinesses);
+
+    if ($business) {
+        expect($business->kind_id)->toEqual(Business::{$expectedBusinessKind}()->value);
+        expect($business->abn_number)->toEqual('19619419028');
+        expect($business->gst_registered)->toEqual(YesNo::Yes->value);
     }
+})->with('convertsAScenarioToAnActionDataProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider convertsAScenarioToAnActionDataProvider
-     */
-    public function it_converts_a_scenario_to_an_action(
-        array $payload,
-        int $expectedAmountOfPeople,
-        string $expectedLoanKind,
-        string $expectedPersonPartKind,
-        int $expectedAmountOfBusinesses,
-        string $expectedBusinessKind,
-    ): void {
-        $action = $this->app->get(ConvertToApplication::class);
+it('throws an error when scenario has no lead', function () {
+    $action = $this->app->get(ConvertToApplication::class);
 
-        $scenario = Application::factory()->scenario()->create();
+    $scenario = Application::factory()->scenario()->create();
+    $scenario->leads()->delete();
 
-        $application = $action(ConvertToApplicationRequest::create('', '', $payload), $scenario);
+    $this->expectException(ScenarioException::class);
+    $this->expectExceptionCode(1);
 
-        $this->assertInstanceOf(Application::class, $application);
-        $this->assertEquals(ApplicationStage::active()->value, $application->stage);
-        $this->assertEquals(ApplicationStatus::draft()->value, $application->status);
+    $action(ConvertToApplicationRequest::create('', '',
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Consumer - Individual',
+        ]
+    ), $scenario);
+});
 
-        $loan = $application->loan;
-        $this->assertEquals(Loan::{$expectedLoanKind}()->value, $loan->kind_id);
-        $this->assertEquals(LoanType::assetFinance()->value, $loan->loan_type);
+dataset('convertsAScenarioToAnActionDataProvider', function () {
+    yield 'Consumer Individual' => [
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Consumer - Individual',
+        ],
+        1,
+        'individual',
+        'applicant',
+        0,
+        '',
+    ];
 
-        $person = $application->people->first();
-        $this->assertEquals($expectedAmountOfPeople, $application->people->count());
-        $this->assertEquals(KindsPerson::individual()->value, $person->kind_id);
-        $this->assertEquals($payload['first_name'], $person->first_name);
-        $this->assertEquals($payload['last_name'], $person->last_name);
-        $this->assertEquals($payload['email'], $person->email);
-        $this->assertEquals($payload['mobile'], $person->mobile_phone);
-        $this->assertEquals(Part::{$expectedPersonPartKind}()->value, $person->parentParts->first()->kind_id);
+    yield 'Consumer Joint' => [
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Consumer - Joint',
+        ],
+        2,
+        'individual',
+        'applicant',
+        0,
+        '',
+    ];
 
-        $business = $application->businesses->first();
-        $this->assertCount($expectedAmountOfBusinesses, $application->businesses);
+    yield 'Commercial Company' => [
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Commercial - Company',
+            'person_part_kind' => '3-3',
+        ],
+        1,
+        'company',
+        'beneficialOwner',
+        1,
+        'company',
+    ];
 
-        if ($business) {
-            $this->assertEquals(Business::{$expectedBusinessKind}()->value, $business->kind_id);
-            $this->assertEquals('19619419028', $business->abn_number);
-            $this->assertEquals(YesNo::Yes->value, $business->gst_registered);
-        }
-    }
+    yield 'Commercial Partnership' => [
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Commercial - Partnership',
+        ],
+        1,
+        'partnership',
+        'partner',
+        1,
+        'partnership',
+    ];
 
-    /**
-     * @test
-     */
-    public function it_throws_an_error_when_scenario_has_no_lead(): void
-    {
-        $action = $this->app->get(ConvertToApplication::class);
+    yield 'Commercial Trust Individual' => [
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Commercial - Trust - Individual Trustee',
+        ],
+        1,
+        'trust',
+        'trustee',
+        1,
+        'trust',
+    ];
 
-        $scenario = Application::factory()->scenario()->create();
-        $scenario->leads()->delete();
+    yield 'Commercial Trust Company' => [
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Commercial - Trust - Company Trustee',
+            'person_part_kind' => '3-4',
+        ],
+        1,
+        'trust',
+        'director',
+        2,
+        'trust',
+    ];
 
-        $this->expectException(ScenarioException::class);
-        $this->expectExceptionCode(1);
+    yield 'Commercial Sole Trader' => [
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Commercial - Sole Trader',
+        ],
+        1,
+        'soleTrader',
+        'applicant',
+        0,
+        '',
+    ];
 
-        $action(ConvertToApplicationRequest::create('', '',
-            [
-                'first_name' => 'Barney',
-                'last_name' => 'Rubble',
-                'mobile' => '0412 345 678',
-                'email' => 'barney@rubble.test',
-                'application_type' => 'Consumer - Individual',
-            ]
-        ), $scenario);
-    }
-}
+    yield 'Commercial Chattel Mortgage' => [
+        [
+            'first_name' => 'Barney',
+            'last_name' => 'Rubble',
+            'mobile' => '0412 345 678',
+            'email' => 'barney@rubble.test',
+            'application_type' => 'Commercial - PAYG Chattel Mortgage',
+        ],
+        1,
+        'individual',
+        'applicant',
+        0,
+        '',
+    ];
+});

@@ -6,13 +6,13 @@ namespace App\Lenders\Integrations\MoneyPlace\Exceptions;
 
 use App\Lenders\Integrations\MoneyPlace\Exceptions\Concerns\HasResponseExceptions;
 use Exception;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class EstimateOfferException extends Exception
 {
     use HasResponseExceptions;
 
-    public static function submissionFailed(Response $response): static
+    public static function submissionFailed(Response $response): self
     {
         return static::fromResponse(
             'Money Place estimate offer request was not successful',
@@ -20,7 +20,7 @@ class EstimateOfferException extends Exception
         );
     }
 
-    public static function unableToEstimate(Response $response): static
+    public static function unableToEstimate(?Response $response): self
     {
         return static::fromResponse(
             'Unable to estimate Money Place offer',
@@ -28,8 +28,12 @@ class EstimateOfferException extends Exception
         );
     }
 
-    public static function noOffer(Response $response): static
+    public static function noOffer(?Response $response): self
     {
+        if (is_null($response)) {
+            return static::noResponse('Money Place no offer');
+        }
+
         $mainError = $response->json('contributing_factors')
             ? 'contributing_factors: '.implode(', ', $response->json('contributing_factors') ?: [])
             : $response->json('result');
@@ -40,8 +44,12 @@ class EstimateOfferException extends Exception
         );
     }
 
-    public static function invalidEstimateStatus(Response $response): static
+    public static function invalidEstimateStatus(?Response $response): self
     {
+        if (is_null($response)) {
+            return static::noResponse('Money Place Invalid Estimate Status');
+        }
+
         $mainError = $response->json('contributing_factors')
             ? 'contributing_factors: '.implode(', ', $response->json('contributing_factors') ?: [])
             : $response->json('result');
@@ -52,7 +60,7 @@ class EstimateOfferException extends Exception
         );
     }
 
-    public static function missingEstimateId(): static
+    public static function missingEstimateId(): self
     {
         return new static('Unable reprocess estimate. `estimateId` is blank.');
     }

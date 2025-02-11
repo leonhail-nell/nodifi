@@ -26,16 +26,16 @@ use App\Models\Salesforce\Relationship;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-/**
- * @group DocumentGeneration
- * @group DocumentGeneration-CreditGuide
- * @group DocumentGeneration-PrivacyDisclosure
- */
+#[Group('DocumentGeneration')]
+#[Group('DocumentGeneration-CreditGuide')]
+#[Group('DocumentGeneration-PrivacyDisclosure')]
 class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 {
     use MocksSnowflakes;
@@ -47,7 +47,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
     protected ?Documents $documentsService = null;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         $this->travelTo('2017-06-15');
 
@@ -149,7 +149,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $this->mock(PrivacyForApplicant::class)->shouldReceive('__invoke')->andReturn($this->privacyDisclosure);
     }
 
-    /** @test */
+    #[Test]
     public function it_generates_a_privacy_pdf_document_from_object(): void
     {
         $this->documentsService
@@ -159,7 +159,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         Storage::assertExists('test.pdf');
     }
 
-    /** @test */
+    #[Test]
     public function it_generates_a_credit_guide_pdf_document_from_object(): void
     {
         $this->documentsService
@@ -169,8 +169,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         Storage::assertExists('test.pdf');
     }
 
-    /** @test */
-    public function it_generates_a_combined_privacy_and_credit_guide_from_templates_and_updates_the_applicant_for_assister()
+    #[Test]
+    public function it_generates_a_combined_privacy_and_credit_guide_from_templates_and_updates_the_applicant_for_assister(): void
     {
         $this->freezeTime();
 
@@ -184,8 +184,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $primaryApplicant = $application->primaryApplicant()->refresh();
 
         $signRequest = new SignRequest(
-            id: $this->faker->uuid,
-            url: $this->faker->url,
+            id: $this->faker->uuid(),
+            url: $this->faker->url(),
             status: 'successful'
         );
 
@@ -223,8 +223,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $this->assertFileDoesNotExist(base_path("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"));
     }
 
-    /** @test */
-    public function it_will_error_if_there_is_no_privacy_disclosure()
+    #[Test]
+    public function it_will_error_if_there_is_no_privacy_disclosure(): void
     {
         $this->expectException(DocumentGenerationFailed::class);
 
@@ -233,8 +233,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         );
     }
 
-    /** @test */
-    public function it_will_error_if_there_is_no_current_privacy_disclosure()
+    #[Test]
+    public function it_will_error_if_there_is_no_current_privacy_disclosure(): void
     {
         $this->expectException(DocumentGenerationFailed::class);
 
@@ -248,8 +248,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
     }
 
-    /** @test */
-    public function it_will_error_if_privacy_disclosure_is_unable_to_upload()
+    #[Test]
+    public function it_will_error_if_privacy_disclosure_is_unable_to_upload(): void
     {
         $this->expectException(DocumentGenerationFailed::class);
 
@@ -267,8 +267,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
     }
 
-    /** @test */
-    public function it_handles_error_when_sign_request_creation_failed()
+    #[Test]
+    public function it_handles_error_when_sign_request_creation_failed(): void
     {
         $this->expectException(DocumentGenerationFailed::class);
 
@@ -286,8 +286,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
     }
 
-    /** @test */
-    public function it_generates_privacy_template_only_for_commercial_application()
+    #[Test]
+    public function it_generates_privacy_template_only_for_commercial_application(): void
     {
         $this->freezeTime();
 
@@ -305,8 +305,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         );
 
         $signRequest = new SignRequest(
-            id: $this->faker->uuid,
-            url: $this->faker->url,
+            id: $this->faker->uuid(),
+            url: $this->faker->url(),
             status: 'successful'
         );
 

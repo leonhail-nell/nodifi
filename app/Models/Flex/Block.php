@@ -3,12 +3,13 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-class Block extends FlexModel
+class Block extends Model
 {
     use HasFactory;
 
@@ -19,15 +20,18 @@ class Block extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}blocks';
+    protected $table = 'flx1_blocks';
 
     /**
      * The attributes that are mass assignable.
      *
      * @var array
      */
-    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id',  */ 'order'];
+    protected $fillable = [/* 'step_id', 'omponent_id', 'space_id', */ 'order'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'step_id' => 'integer',
@@ -84,8 +88,8 @@ class Block extends FlexModel
     public function subscriptions(): BelongsToMany
     {
         return $this->belongsToMany(Subscription::class, vsprintf('%s_%s', [
-            $this->prefix('block'),
-            $this->prefix('subscription'),
+            'flx1_block',
+            'flx1_subscription',
         ]));
     }
 

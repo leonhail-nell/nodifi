@@ -3,7 +3,6 @@
 $resource = 'visas';
 
 return [
-
     'resource' => $resource,
 
     [

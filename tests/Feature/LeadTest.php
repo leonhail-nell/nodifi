@@ -34,15 +34,12 @@ it('wont expand an already expanded lead', function () {
     $this->assertCount(0, $lead->application->people);
 });
 
-it('defaults part kind for commercial applications', function (
-    string $type,
-    callable $kind,
-) {
+it('defaults part kind for commercial applications', function (string $type, Part $kind) {
     $lead = Lead::factory()->create();
     $lead->application_type = $type;
     $lead->save();
 
-    $this->assertEquals($lead->person_1_part, $kind());
+    $this->assertEquals($lead->person_1_part, $kind);
 })->with('defaultPartKindProvider');
 
 it('calculates after lead expansion', function () {
@@ -54,34 +51,34 @@ it('calculates after lead expansion', function () {
     expect($lead->refresh()->application->calculation->exists())->toBeTrue();
 });
 
-dataset('defaultPartKindProvider', function () {
-    yield [
-        'type' => 'Commercial - Company',
-        'kind' => fn () => Part::director()->value,
-    ];
+dataset('defaultPartKindProvider', [
+    [
+        'Commercial - Company',
+        fn () => Part::director(),
+    ],
 
-    yield [
-        'type' => 'Commercial - Partnership',
-        'kind' => fn () => Part::partner()->value,
-    ];
+    [
+        'Commercial - Partnership',
+        fn () => Part::partner(),
+    ],
 
-    yield [
-        'type' => 'Commercial - PAYG Chattel Mortgage',
-        'kind' => fn () => Part::applicant()->value,
-    ];
+    [
+        'Commercial - PAYG Chattel Mortgage',
+        fn () => Part::applicant(),
+    ],
 
-    yield [
-        'type' => 'Commercial - Sole Trader',
-        'kind' => fn () => Part::applicant()->value,
-    ];
+    [
+        'Commercial - Sole Trader',
+        fn () => Part::applicant(),
+    ],
 
-    yield [
-        'type' => 'Commercial - Trust - Individual Trustee',
-        'kind' => fn () => Part::trustee()->value,
-    ];
+    [
+        'Commercial - Trust - Individual Trustee',
+        fn () => Part::trustee(),
+    ],
 
-    yield [
-        'type' => 'Commercial - Trust - Company Trustee',
-        'kind' => fn () => Part::director()->value,
-    ];
-});
+    [
+        'Commercial - Trust - Company Trustee',
+        fn () => Part::director(),
+    ],
+]);

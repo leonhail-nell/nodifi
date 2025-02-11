@@ -9,7 +9,7 @@ use App\Equifax\CompanyFileCurrent\Data\Responses\CompanyFileCurrentData as Comp
 use App\Equifax\Exceptions\CompanyFileCurrentException;
 use App\Equifax\SaloonRequests\EquifaxSoapRequest;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class CompanyFileCurrentRequest extends EquifaxSoapRequest implements HasBody
 {

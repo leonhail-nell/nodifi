@@ -10,15 +10,16 @@ use App\Models\Application\Person;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
 
 /**
- * @group Filtering
- * @group Documentation
- *
  * @see http://<tenant>.<central_domain>/api/docs/v1/filtering
  */
+#[Group('Filtering')]
+#[Group('Documentation')]
 class DocumentationExamplesTest extends TenantedTestCase
 {
     use FiltersJsonApiRequests;
@@ -33,9 +34,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters applications by guid.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_applications_by_guid(): void
     {
         $application = Application::factory()->create();
@@ -48,9 +48,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for people named John Smith.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_for_people_named_john_smith(): void
     {
         $person = Person::factory()->create([
@@ -71,9 +70,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for loans with a $55,000 loan amount.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_for_loans_with_given_loan_amount(): void
     {
         $loan = Loan::factory()->create([
@@ -93,9 +91,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for applications that are related to users $id.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_for_applications_related_to_user(): void
     {
         $application = tap(Application::factory()->create(), function (Application $application) {
@@ -120,9 +117,8 @@ class DocumentationExamplesTest extends TenantedTestCase
     /**
      * Filters for applications whose owner is the user's $id. Note that owner is the name of the
      * relationship on the applications resource, as opposed to being the related resource, users.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_for_an_application_by_owner(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -146,9 +142,8 @@ class DocumentationExamplesTest extends TenantedTestCase
     /**
      * Filters for assets that belong to application by given $id values. Note that application is the name
      * of the relationship on the assets resource, as opposed to being the related resource, applications.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_for_assets_belonging_to_an_application(): void
     {
         $assets = Asset::factory()->count(2)->create([
@@ -174,9 +169,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for applications that belong to a user with the given username.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_applications_by_username(): void
     {
         /** @var \App\Models\Application\Application $application */
@@ -198,9 +192,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for assets that DON'T have an asset value.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_assets_that_do_not_have_a_value(): void
     {
         $asset = Asset::factory()->create([
@@ -220,9 +213,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for assets that have an asset value.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_assets_that_have_a_value(): void
     {
         $asset = Asset::factory()->create([
@@ -242,9 +234,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for assets that have an asset value of either 5000, 6500, or 8000.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_assets_that_have_one_or_more_values(): void
     {
         $assets = Asset::factory()->createMany([
@@ -266,9 +257,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for assets that have a value greater than 5000.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_assets_greater_than_a_value(): void
     {
         $assets = Asset::factory()->createMany([
@@ -290,9 +280,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for assets that have an asset value of less than equal 8000.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_assets_less_than_or_equal_to_a_value(): void
     {
         $assets = Asset::factory()->createMany([
@@ -319,9 +308,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for assets that have an asset value of greater than 5000 AND less than equal 8000.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_assets_greater_than_and_less_than_or_equal_to_a_value(): void
     {
         $missing = Asset::factory()->createMany([
@@ -348,9 +336,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for occupancies that have a start date later than 2020-01-01.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_occupancies_for_start_date_later_than_value(): void
     {
         $missing = Occupancy::factory()->create(['start_date' => '2020-01-01']);
@@ -375,9 +362,8 @@ class DocumentationExamplesTest extends TenantedTestCase
     /**
      * Filters for occupancies that have a start date later than 2020-02-29
      * AND without an end date AND residential category that IS NOT Renting.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_occupancies_with_complex_boolean_logic(): void
     {
         // Will be missing because end_date will not be null
@@ -409,9 +395,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for users whose emails are LIKE gmail (e.g. their value contains the substring "gmail").
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_for_partial_user_email(): void
     {
         $positive = User::factory()->create([
@@ -440,9 +425,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for people where credit-status is LIKE Infringements and first-name is LIKE John.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_people_by_credit_status_and_first_name(): void
     {
         // Won't be found because credit status is not like Infringements
@@ -467,9 +451,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Filters for applications with related records with the id of $a or $b OR applications WITHOUT assets.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_applications_by_asset_id(): void
     {
         // Won't be found because we're not looking for this asset, and the application will have assets
@@ -497,9 +480,8 @@ class DocumentationExamplesTest extends TenantedTestCase
     /**
      * Filters for assets that either have an asset value of greater than 5000 and less than equal 8000
      * OR a financial institution of AdelaideBank and which asset value's not null.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_by_complex_asset_filter(): void
     {
         // Won't be found because asset value is too low
@@ -542,9 +524,8 @@ class DocumentationExamplesTest extends TenantedTestCase
 
     /**
      * Same logic as the one above but retrieves the applications with the asset filter.
-     *
-     * @test
      */
+    #[Test]
     public function can_filter_applications_by_complex_asset_filter(): void
     {
         // Won't be found because asset value is too low

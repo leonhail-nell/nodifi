@@ -15,6 +15,8 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AttachesRelatedResources;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\FactoryHelpers;
@@ -72,11 +74,8 @@ abstract class FamResource extends TenantedTestCase
         $this->applicationScaffolds[] = $callback;
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     **/
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_create_a_resource(string $resource, string $relationship): void
     {
         if ($resource === 'bid-lenders') {
@@ -100,20 +99,17 @@ abstract class FamResource extends TenantedTestCase
 
         // Box resources have values set from the creation of the external resource
         if ($resource === 'boxes') {
-            $this->assertDatabaseCount(Resources::getModel($resource), 1);
+            $this->assertDatabaseCount(Resources::getClass($resource), 1);
         } else {
             $this->assertDatabaseHas(
-                Resources::getModel($resource),
+                Resources::getClass($resource),
                 FactoryHelpers::normalise($attributes)->toArray()
             );
         }
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_read_a_resource(
         string $resource,
         string $method,
@@ -128,11 +124,8 @@ abstract class FamResource extends TenantedTestCase
             ->assertFetchedOne($related);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_update_a_resource(
         string $resource,
         string $method,
@@ -155,18 +148,15 @@ abstract class FamResource extends TenantedTestCase
         if ($resource === 'bid-lenders') {
             BidLender::where(FactoryHelpers::normalise($attributes)->toArray())->exists();
         } else {
-            $this->assertDatabaseHas(Resources::getModel($resource), array_merge([
+            $this->assertDatabaseHas(Resources::getClass($resource), array_merge([
                 'id' => $related->getKey(),
                 'application_id' => $this->application->getKey(),
             ], FactoryHelpers::normalise($attributes)->toArray()));
         }
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function can_delete_a_resource(
         string $resource,
         string $method,

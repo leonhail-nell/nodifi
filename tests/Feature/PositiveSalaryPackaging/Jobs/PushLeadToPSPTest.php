@@ -29,6 +29,8 @@ beforeEach(function () {
         'forrest.psp_credentials.default_owner_id' => '0052v00000C5Z3AAAV',
     ]);
 
+    $this->withoutDefer();
+
     $this->pspHub = ReferralHub::factory()
         ->open()
         ->withLoanType(ReferralHubLoanType::NovatedLease)

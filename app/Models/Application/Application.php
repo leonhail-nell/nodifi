@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Application as LenderApplication;
@@ -61,6 +63,8 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $purchase_trade_in_amount
  * @property-read \App\Nodifi\Money\Money $purchase_payout_amount
  * @property-read \App\Enums\Applications\ApplicationFormType $application_form_type
+ * @property string|null $name
+ * @property-read string $file_path
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -116,10 +120,12 @@ class Application extends Model
         'actual_early_payout_date',
     ];
 
+    protected $dispatchesEvents = [
+        'updated' => UpdatedWebhook::class,
+    ];
+
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -157,10 +163,6 @@ class Application extends Model
         'referred_by_id' => 'string',
         'referred_to_id' => 'string',
         'actual_early_payout_date' => 'date:Y-m-d',
-    ];
-
-    protected $dispatchesEvents = [
-        'updated' => UpdatedWebhook::class,
     ];
 
     public static function boot()
@@ -889,13 +891,6 @@ class Application extends Model
         return $this->primaryBusiness()?->name();
     }
 
-    public function name(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($name) => $name ?: $this->applicationName()
-        );
-    }
-
     public function loanAmount()
     {
         return $this->loan->requested_required_loan_amount ?? 0;
@@ -1302,13 +1297,6 @@ class Application extends Model
         return $this->purchases->first()?->kind->parent?->name;
     }
 
-    public function filePath(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => "files/{$this->guid}"
-        );
-    }
-
     public function opportunityOwner(): ?array
     {
         if (! $this->target?->equals(ApplicationTarget::assister())) {
@@ -1470,7 +1458,31 @@ class Application extends Model
             && $this->stage?->isNew();
     }
 
-    public function applicationFormType(): Attribute
+    public function toggleLocked(): self
+    {
+        $this->update([
+            'locked' => ! $this->isLocked(),
+        ]);
+
+        return $this;
+    }
+
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($name) => $name ?: $this->applicationName(),
+            set: fn ($name) => $name,
+        );
+    }
+
+    protected function filePath(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => "files/{$this->guid}"
+        );
+    }
+
+    protected function applicationFormType(): Attribute
     {
         return Attribute::get(
             function () {
@@ -1485,15 +1497,6 @@ class Application extends Model
                 };
             }
         );
-    }
-
-    public function toggleLocked(): self
-    {
-        $this->update([
-            'locked' => ! $this->isLocked(),
-        ]);
-
-        return $this;
     }
 
     protected function associatedReferralHubAgreement(): Attribute
@@ -1528,7 +1531,7 @@ class Application extends Model
     {
         return Attribute::make(
             get: fn ($value) => ApplicationType::tryFromNull($this->applicationType() ?: $value),
-            set: fn ($value) => ApplicationType::tryFromNull($value)?->value,
+            set: fn ($value) => ApplicationType::tryFromNull((string) $value)?->value,
         );
     }
 
@@ -1549,9 +1552,9 @@ class Application extends Model
     protected function actualEarlyPayoutDate(): Attribute
     {
         return new Attribute(
-            get: fn ($actualEarlyPayoutDate) => $actualEarlyPayoutDate
+            get: fn ($actualEarlyPayoutDate) => filled($actualEarlyPayoutDate)
                 ? Date::parse($actualEarlyPayoutDate)
-                : $this->settlement_date?->addMonths($this->loan?->actual_term_months)->setTime(0, 0)
+                : $this->settlement_date?->addMonths($this->loan?->actual_term_months ?: 0)->setTime(0, 0)
         );
     }
 

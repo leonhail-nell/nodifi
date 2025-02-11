@@ -33,7 +33,7 @@ beforeEach(function () {
 });
 
 it('can submit motor vehicle as solve trader with abn', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_motor_vehicle_as_solve_trader_with_abn');
 
     $purchase = $this->application->purchases->first();
 
@@ -47,7 +47,7 @@ it('can submit motor vehicle as solve trader with abn', function () {
 });
 
 it('can submit motor vehicle as solve trader without abn', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_motor_vehicle_as_solve_trader_without_abn');
 
     $purchase = $this->application->purchases->first();
     $loan = $this->application->loan;
@@ -70,7 +70,7 @@ it('can submit motor vehicle as solve trader without abn', function () {
 });
 
 it('can submit partnership application with two partners', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_partnership_application_with_two_partners');
 
     $this->application->primaryBusiness()->update([
         'kind_id' => (string) BusinessKind::partnership(),
@@ -126,7 +126,7 @@ it('can submit partnership application with two partners', function () {
     $asset->liabilities()->attach($liability2);
     $asset->save();
 
-    //Partner Income
+    // Partner Income
     $partnerPerson->incomes()->save(
         $partnerIncome = Income::factory()->selfEmployedCompany()->create([
             'abn' => '85661663681',
@@ -152,7 +152,7 @@ it('can submit partnership application with two partners', function () {
 });
 
 it('can submit partnership application with company partner', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_partnership_application_with_company_partner');
 
     $business = $this->application->primaryBusiness();
     $business->update([
@@ -180,7 +180,7 @@ it('can submit partnership application with company partner', function () {
 });
 
 it('can submit trust company with trustee directors', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_trust_company_with_trustee_directors');
 
     $business = $this->application->primaryBusiness();
     $business->update([
@@ -199,7 +199,7 @@ it('can submit trust company with trustee directors', function () {
 });
 
 it('can submit trust with individual trustee', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_trust_with_individual_trustee');
 
     $business = $this->application->primaryBusiness();
     $business->update([
@@ -214,7 +214,7 @@ it('can submit trust with individual trustee', function () {
 });
 
 it('can submit company with directors and beneficial ownners', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_company_with_directors_and_beneficial_ownners');
 
     $secondDirectorPerson = $this->application->people()->save(
         Person::factory()->primaryPerson()->create([
@@ -262,7 +262,7 @@ it('can submit company with directors and beneficial ownners', function () {
     $asset->liabilities()->attach($liability2);
     $asset->save();
 
-    //Partner Income
+    // Partner Income
     $secondDirectorPerson->incomes()->save(
         $partnerIncome = Income::factory()->selfEmployedCompany()->create([
             'abn' => '85661663681',
@@ -293,7 +293,7 @@ it('can submit company with directors and beneficial ownners', function () {
 });
 
 it('can submit new motor vehicle with nvic', function () {
-    $this->setupFake(__FUNCTION__);
+    $this->setupFake('it_can_submit_new_motor_vehicle_with_nvic');
 
     $purchase = $this->application->purchases->first();
 

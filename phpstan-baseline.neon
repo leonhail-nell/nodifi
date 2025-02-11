@@ -287,7 +287,7 @@ parameters:
 
 		-
 			message: "#^Call to an undefined method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\:\\:commercialLending\\(\\)\\.$#"
-			count: 2
+			count: 1
 			path: app/Actions/Applications/ListApplications.php
 
 		-
@@ -596,11 +596,6 @@ parameters:
 			path: app/Actions/Quotes/ConvertToApplication.php
 
 		-
-			message: "#^Parameter \\#1 \\$model of method Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\BelongsToMany\\<App\\\\User\\>\\:\\:save\\(\\) expects Illuminate\\\\Database\\\\Eloquent\\\\Model, App\\\\User\\|null given\\.$#"
-			count: 1
-			path: app/Actions/Quotes/ConvertToApplication.php
-
-		-
 			message: "#^Parameter \\#1 \\$value of static method App\\\\Enums\\\\Quote\\\\AssetType\\:\\:tryFrom\\(\\) expects int\\|string, string\\|null given\\.$#"
 			count: 1
 			path: app/Actions/Quotes/ConvertToApplication.php
@@ -716,23 +711,8 @@ parameters:
 			path: app/Actions/Referral/CreateReferral.php
 
 		-
-			message: "#^Cannot call method update\\(\\) on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/Actions/Scenarios/ConvertToApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$lead of method App\\\\Nodifi\\\\Services\\\\LeadExpandService\\:\\:expandTo\\(\\) expects App\\\\Models\\\\Application\\\\Lead, App\\\\Models\\\\Application\\\\Lead\\|null given\\.$#"
-			count: 1
-			path: app/Actions/Scenarios/ConvertToApplication.php
-
-		-
 			message: "#^Cannot access property \\$value on App\\\\Enums\\\\YesNo\\|null\\.$#"
 			count: 2
-			path: app/Actions/Scenarios/StoreScenario.php
-
-		-
-			message: "#^Parameter \\#1 \\$lead of class App\\\\Events\\\\Lead\\\\Created constructor expects App\\\\Models\\\\Application\\\\Lead\\|null, Illuminate\\\\Database\\\\Eloquent\\\\Model given\\.$#"
-			count: 1
 			path: app/Actions/Scenarios/StoreScenario.php
 
 		-
@@ -1031,21 +1011,6 @@ parameters:
 			path: app/ApplicationForms/CommercialScenarios/Data/Responses/CommercialScenarioEntityData.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Support\\\\Enumerable\\<\\(int\\|string\\), mixed\\>\\:\\:\\$map\\.$#"
-			count: 6
-			path: app/ApplicationForms/CommercialScenarios/Data/Responses/DebtServicingRatios/DebtServicingRatioOutput.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Enumerable\\<\\(int\\|string\\),mixed\\>\\:\\:flatMap\\(\\) expects callable\\(mixed, int\\|string\\)\\: \\(array\\|Illuminate\\\\Support\\\\Collection\\<int\\|string, mixed\\>\\), Closure\\(App\\\\ApplicationForms\\\\CommercialScenarios\\\\Data\\\\DebtServicingRatios\\\\Period\\)\\: Illuminate\\\\Support\\\\Enumerable\\<int\\|string, mixed\\> given\\.$#"
-			count: 1
-			path: app/ApplicationForms/CommercialScenarios/Data/Responses/DebtServicingRatios/DebtServicingRatioOutput.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Enumerable\\<int,Illuminate\\\\Support\\\\Enumerable\\<\\(int\\|string\\), mixed\\>\\>\\:\\:map\\(\\) expects callable\\(Illuminate\\\\Support\\\\Enumerable\\<int\\|string, mixed\\>, int\\)\\: App\\\\ApplicationForms\\\\CommercialScenarios\\\\Data\\\\Responses\\\\DebtServicingRatios\\\\ServicingExercise, Closure\\(Illuminate\\\\Support\\\\Collection\\)\\: App\\\\ApplicationForms\\\\CommercialScenarios\\\\Data\\\\Responses\\\\DebtServicingRatios\\\\ServicingExercise given\\.$#"
-			count: 1
-			path: app/ApplicationForms/CommercialScenarios/Data/Responses/DebtServicingRatios/DebtServicingRatioOutput.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/CommercialScenarios/Data/Responses/DebtServicingRatios/DebtServicingRatioOutput.php
@@ -1264,11 +1229,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 2
 			path: app/ApplicationForms/Enquiry/Data/Responses/CommercialLenderData.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\CommercialEnquiry\\:\\:\\$all_other_lenders\\.$#"
-			count: 1
-			path: app/ApplicationForms/Enquiry/Data/Responses/EnquiryData.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -1836,11 +1796,6 @@ parameters:
 			path: app/Box/Jobs/CreateFoldersForApplication.php
 
 		-
-			message: "#^Parameter \\#2 \\$parentFolderId of method App\\\\Box\\\\Box\\:\\:createFolder\\(\\) expects int, int\\|null given\\.$#"
-			count: 1
-			path: app/Box/Jobs/CreateFoldersForApplication.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Box/Requests/BoxRequest.php
@@ -2216,11 +2171,6 @@ parameters:
 			path: app/Calculators/FinancialScorecards/Data/Profitability.php
 
 		-
-			message: "#^Call to an undefined method Illuminate\\\\Support\\\\Enumerable\\<\\(int\\|string\\), Illuminate\\\\Support\\\\Enumerable\\<\\(int\\|string\\), mixed\\>\\>\\:\\:transform\\(\\)\\.$#"
-			count: 1
-			path: app/Calculators/FinancialScorecards/Data/Scorecard.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 4
 			path: app/Calculators/FinancialScorecards/Data/Scorecard.php
@@ -2407,11 +2357,6 @@ parameters:
 
 		-
 			message: "#^Method App\\\\Calculators\\\\StructuredPayments\\\\AmortisationCalculator\\:\\:fromInput\\(\\) should return static\\(App\\\\Calculators\\\\StructuredPayments\\\\AmortisationCalculator\\) but returns App\\\\Calculators\\\\StructuredPayments\\\\AmortisationCalculator\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/AmortisationCalculator.php
-
-		-
-			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\),App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\>\\:\\:reduce\\(\\) expects callable\\(App\\\\Nodifi\\\\Money\\\\Money\\|Brick\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment, int\\|string\\)\\: Brick\\\\Money\\\\Money, Closure\\(App\\\\Nodifi\\\\Money\\\\Money, App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\AdditionalPayment\\)\\: Brick\\\\Money\\\\Money given\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/AmortisationCalculator.php
 
@@ -3219,11 +3164,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$tenant of method App\\\\Console\\\\Commands\\\\Tenants\\\\TenantsDelete\\:\\:deleteTenant\\(\\) expects App\\\\Tenant, Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null given\\.$#"
 			count: 2
 			path: app/Console/Commands/Tenants/TenantsDelete.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Console/Kernel.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -4201,11 +4141,6 @@ parameters:
 			path: app/Equifax/Data/EquifaxApply/BureauReferenceData.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/EmployerData.php
-
-		-
 			message: "#^Match expression does not handle remaining values\\: App\\\\Equifax\\\\Enums\\\\FormRequest\\\\PermissionType\\|null$#"
 			count: 1
 			path: app/Equifax/Data/EquifaxApply/EnquiryData.php
@@ -4689,11 +4624,6 @@ parameters:
 			message: "#^Method App\\\\Google\\\\SaloonRequests\\\\AutocompleteRequest\\:\\:createDtoFromResponse\\(\\) should return Spatie\\\\LaravelData\\\\DataCollection but returns Spatie\\\\LaravelData\\\\CursorPaginatedDataCollection\\<\\(int\\|string\\), App\\\\Google\\\\Data\\\\SimpleAddress\\>\\|Spatie\\\\LaravelData\\\\DataCollection\\<\\(int\\|string\\), App\\\\Google\\\\Data\\\\SimpleAddress\\>\\|Spatie\\\\LaravelData\\\\PaginatedDataCollection\\<\\(int\\|string\\), App\\\\Google\\\\Data\\\\SimpleAddress\\>\\.$#"
 			count: 1
 			path: app/Google/SaloonRequests/AutocompleteRequest.php
-
-		-
-			message: "#^Using nullsafe method call on non\\-nullable type Saloon\\\\Contracts\\\\Response\\. Use \\-\\> instead\\.$#"
-			count: 1
-			path: app/Google/SaloonRequests/PlacesRequest.php
 
 		-
 			message: "#^Parameter \\#1 \\$user of callable App\\\\Actions\\\\Group\\\\GetAccessibleGroups expects App\\\\User, App\\\\User\\|null given\\.$#"
@@ -6031,11 +5961,6 @@ parameters:
 			path: app/Http/Helpers/LeadRelatedDataHelpers.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$current_step\\.$#"
-			count: 1
-			path: app/Http/Helpers/LenderHelpers.php
-
-		-
 			message: "#^Cannot access property \\$slug on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 1
 			path: app/Http/Helpers/LenderHelpers.php
@@ -6116,31 +6041,6 @@ parameters:
 			path: app/Http/Helpers/ThemeHelper.php
 
 		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Http/Kernel.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Http\\\\Kernel\\:\\:\\$middleware is not covariant with PHPDoc type array\\<int, string\\> of overridden property Illuminate\\\\Foundation\\\\Http\\\\Kernel\\:\\:\\$middleware\\.$#"
-			count: 1
-			path: app/Http/Kernel.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Http\\\\Kernel\\:\\:\\$middlewareAliases is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Foundation\\\\Http\\\\Kernel\\:\\:\\$middlewareAliases\\.$#"
-			count: 1
-			path: app/Http/Kernel.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Http\\\\Kernel\\:\\:\\$middlewareGroups is not covariant with PHPDoc type array\\<string, array\\<int, string\\>\\> of overridden property Illuminate\\\\Foundation\\\\Http\\\\Kernel\\:\\:\\$middlewareGroups\\.$#"
-			count: 1
-			path: app/Http/Kernel.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Http\\\\Kernel\\:\\:\\$middlewarePriority is not covariant with PHPDoc type array\\<string\\> of overridden property Illuminate\\\\Foundation\\\\Http\\\\Kernel\\:\\:\\$middlewarePriority\\.$#"
-			count: 1
-			path: app/Http/Kernel.php
-
-		-
 			message: "#^Call to function is_null\\(\\) with mixed will always evaluate to false\\.$#"
 			count: 1
 			path: app/Http/Middleware/AuthToken.php
@@ -6179,16 +6079,6 @@ parameters:
 			message: "#^PHPDoc tag @return with type mixed is not subtype of native type Symfony\\\\Component\\\\HttpFoundation\\\\Response\\.$#"
 			count: 1
 			path: app/Http/Middleware/Debug.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Http/Middleware/EncryptCookies.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Http\\\\Middleware\\\\EncryptCookies\\:\\:\\$except is not covariant with PHPDoc type array\\<int, string\\> of overridden property Illuminate\\\\Cookie\\\\Middleware\\\\EncryptCookies\\:\\:\\$except\\.$#"
-			count: 1
-			path: app/Http/Middleware/EncryptCookies.php
 
 		-
 			message: "#^Cannot call method hasRole\\(\\) on App\\\\User\\|null\\.$#"
@@ -6281,21 +6171,6 @@ parameters:
 			path: app/Http/Middleware/PreventAccessFromTenantDomains.php
 
 		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Http/Middleware/PreventRequestsDuringMaintenance.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Http/Middleware/RedirectIfAuthenticated.php
-
-		-
-			message: "#^PHPDoc tag @param for parameter \\$guards with type string\\|null is not subtype of native type string\\.$#"
-			count: 1
-			path: app/Http/Middleware/RedirectIfAuthenticated.php
-
-		-
 			message: "#^Cannot access property \\$timestamp on Carbon\\\\CarbonImmutable\\|null\\.$#"
 			count: 1
 			path: app/Http/Middleware/RedirectWithTokenIfAuthenticated.php
@@ -6353,16 +6228,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Http/Middleware/TrimStrings.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Http/Middleware/TrustHosts.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Http/Middleware/TrustProxies.php
 
 		-
@@ -6373,27 +6238,12 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Http/Middleware/ValidateSignature.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Http/Middleware/Validation.php
 
 		-
 			message: "#^PHPDoc tag @return with type mixed is not subtype of native type Symfony\\\\Component\\\\HttpFoundation\\\\Response\\.$#"
 			count: 1
 			path: app/Http/Middleware/Validation.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Http/Middleware/VerifyCsrfToken.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Http\\\\Middleware\\\\VerifyCsrfToken\\:\\:\\$except is not covariant with PHPDoc type array\\<int, string\\> of overridden property Illuminate\\\\Foundation\\\\Http\\\\Middleware\\\\VerifyCsrfToken\\:\\:\\$except\\.$#"
-			count: 1
-			path: app/Http/Middleware/VerifyCsrfToken.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -6616,11 +6466,6 @@ parameters:
 			path: app/Http/Requests/MyCRM/UpdateApplicationRequest.php
 
 		-
-			message: "#^Parameter \\#1 \\$values of static method Illuminate\\\\Validation\\\\Rule\\:\\:in\\(\\) expects array\\|Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\|string, int given\\.$#"
-			count: 1
-			path: app/Http/Requests/Pages/Applications/ListSubmissionsRequest.php
-
-		-
 			message: "#^Cannot access property \\$id on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Http/Requests/Pages/CreateTickFlickRequest.php
@@ -6639,11 +6484,6 @@ parameters:
 			message: "#^Cannot call method canSelectForOwn\\(\\) on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Http/Requests/Pages/CreateTickFlickRequest.php
-
-		-
-			message: "#^Parameter \\#1 \\$values of static method Illuminate\\\\Validation\\\\Rule\\:\\:in\\(\\) expects array\\|Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\|string, int given\\.$#"
-			count: 1
-			path: app/Http/Requests/Pages/ListApplicationsRequest.php
 
 		-
 			message: "#^Cannot call method can\\(\\) on App\\\\User\\|null\\.$#"
@@ -7031,16 +6871,6 @@ parameters:
 			path: app/Jobs/LenderSubmitApplication.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$flow_id\\.$#"
-			count: 1
-			path: app/Jobs/MigrateTenantGroup.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Step\\:\\:\\$flow_id\\.$#"
-			count: 1
-			path: app/Jobs/MigrateTenantGroup.php
-
-		-
 			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$id\\.$#"
 			count: 4
 			path: app/Jobs/MigrateTenantGroup.php
@@ -7226,26 +7056,6 @@ parameters:
 			path: app/Jobs/Salesforce/ScenarioCompleted.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$completed\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$current_step\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$highest_step\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$updated_at\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
 			message: "#^Cannot access property \\$assisterSubmissions on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
@@ -7301,24 +7111,9 @@ parameters:
 			path: app/Jobs/SendInviteToEditSMS.php
 
 		-
-			message: "#^Call to an undefined method Saloon\\\\Contracts\\\\Response\\:\\:equifaxId\\(\\)\\.$#"
-			count: 1
-			path: app/Jobs/SubmitEquifaxApply.php
-
-		-
 			message: "#^Cannot call method isInternal\\(\\) on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Jobs/SubmitEquifaxApply.php
-
-		-
-			message: "#^Call to an undefined method Saloon\\\\Contracts\\\\Response\\:\\:equifaxId\\(\\)\\.$#"
-			count: 1
-			path: app/Jobs/SubmitPpsr.php
-
-		-
-			message: "#^Call to an undefined method Saloon\\\\Contracts\\\\Response\\:\\:transactionReferenceId\\(\\)\\.$#"
-			count: 1
-			path: app/Jobs/SubmitPpsr.php
 
 		-
 			message: "#^Parameter \\#1 \\$callback of method Illuminate\\\\Support\\\\Enumerable\\<\\(int\\|string\\),mixed\\>\\:\\:whenEmpty\\(\\) expects callable\\(Illuminate\\\\Support\\\\Enumerable\\<int\\|string, mixed\\>\\)\\: Illuminate\\\\Support\\\\Collection, Closure\\(Illuminate\\\\Support\\\\Collection\\)\\: Illuminate\\\\Support\\\\Collection given\\.$#"
@@ -7329,11 +7124,6 @@ parameters:
 			message: "#^Cannot call method isInternal\\(\\) on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Jobs/SubmitPreviousEnquiry.php
-
-		-
-			message: "#^Call to an undefined method Saloon\\\\Contracts\\\\Response\\:\\:equifaxId\\(\\)\\.$#"
-			count: 1
-			path: app/Jobs/SubmitScoreSeeker.php
 
 		-
 			message: "#^Cannot call method isInternal\\(\\) on App\\\\User\\|null\\.$#"
@@ -9006,21 +8796,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Actions/ApplicationSubmission.php
 
 		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Actions/ApplicationSubmission/SubmitDocument.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 3
-			path: app/Lenders/Integrations/FinanceOne/Actions/ApplicationSubmission/SubmitDocument.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\Exceptions\\\\DocumentSubmissionException\\:\\:unableToSubmitDocuments\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Actions/ApplicationSubmission/SubmitDocument.php
-
-		-
 			message: "#^Call to an undefined method Saloon\\\\Http\\\\Request\\:\\:body\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/Commercial/SubmitApplication.php
@@ -9104,16 +8879,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$income of static method App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Individual\\\\Employment\\\\SelfEmployment\\\\Entity\\:\\:fromIncome\\(\\) expects App\\\\Models\\\\Application\\\\Income, App\\\\Models\\\\Application\\\\Income\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/Entities/SoleTrader.php
-
-		-
-			message: "#^Parameter \\#1 \\$address of static method App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Address\\:\\:fromAddress\\(\\) expects App\\\\Models\\\\Application\\\\Address, App\\\\Models\\\\Application\\\\Address\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/Entity.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Commercial/GuarantorEmployment.php
 
 		-
 			message: "#^Cannot access property \\$lender on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
@@ -9266,29 +9031,9 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/CreditHistory.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Current/Benefit.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Current/SelfEmployment.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Current/StandardEmployment.php
-
-		-
 			message: "#^Parameter \\#1 \\$address of static method App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Address\\:\\:fromAddress\\(\\) expects App\\\\Models\\\\Application\\\\Address, App\\\\Models\\\\Application\\\\Address\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Current/StandardEmployment.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Current/Unemployment.php
 
 		-
 			message: "#^Cannot access property \\$label on App\\\\Nodifi\\\\Enum\\\\Kinds\\\\Income\\|null\\.$#"
@@ -9296,29 +9041,9 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Current/Unemployment.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Previous/Benefit.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Previous/SelfEmployment.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Previous/StandardEmployment.php
-
-		-
 			message: "#^Parameter \\#1 \\$address of static method App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Address\\:\\:fromAddress\\(\\) expects App\\\\Models\\\\Application\\\\Address, App\\\\Models\\\\Application\\\\Address\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Previous/StandardEmployment.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Employment/Previous/Unemployment.php
 
 		-
 			message: "#^Cannot access property \\$label on App\\\\Nodifi\\\\Enum\\\\Kinds\\\\Income\\|null\\.$#"
@@ -9381,11 +9106,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Personal.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Occupancy\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Residential/Current.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Occupancy\\:\\:\\$lender\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Residential/Current.php
@@ -9394,11 +9114,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$address of static method App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Address\\:\\:fromAddress\\(\\) expects App\\\\Models\\\\Application\\\\Address, App\\\\Models\\\\Application\\\\Address\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Residential/Current.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Occupancy\\:\\:\\$duration_in_months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/DataTransferObjects/Individual/Residential/Previous.php
 
 		-
 			message: "#^Parameter \\#1 \\$address of static method App\\\\Lenders\\\\Integrations\\\\FinanceOne\\\\DataTransferObjects\\\\Address\\:\\:fromAddress\\(\\) expects App\\\\Models\\\\Application\\\\Address, App\\\\Models\\\\Application\\\\Address\\|null given\\.$#"
@@ -9821,39 +9536,9 @@ parameters:
 			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission.php
 
 		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission/AuthenticateApplication.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 2
-			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission/AuthenticateApplication.php
-
-		-
 			message: "#^Parameter \\#1 \\$id of method App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Travelers\\\\SubmissionTraveler\\:\\:setMacquarieAccessTokenId\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission/AuthenticateApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Exceptions\\\\AuthenticationException\\:\\:unableToAuthenticate\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission/AuthenticateApplication.php
-
-		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission/SubmitQuote.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 2
-			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission/SubmitQuote.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Macquarie\\\\Exceptions\\\\QuoteSubmissionException\\:\\:unableToQuote\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Macquarie/Actions/ApplicationSubmission/SubmitQuote.php
 
 		-
 			message: "#^Call to an undefined method Spatie\\\\Enum\\\\Enum\\|UnitEnum\\:\\:equals\\(\\)\\.$#"
@@ -11251,21 +10936,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Actions/ApplicationSubmission.php
 
 		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Money3/Actions/ApplicationSubmission/SubmitLoanApplication.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 3
-			path: app/Lenders/Integrations/Money3/Actions/ApplicationSubmission/SubmitLoanApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Money3\\\\Exceptions\\\\LoanApplicationException\\:\\:unableToSubmitLoanApplication\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Money3/Actions/ApplicationSubmission/SubmitLoanApplication.php
-
-		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$work_phone\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/Applicant.php
@@ -11831,11 +11501,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/Enum/State.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 3
-			path: app/Lenders/Integrations/Money3/Exceptions/LoanApplicationException.php
-
-		-
 			message: "#^Parameter \\#1 \\$broker of method App\\\\Lenders\\\\Integrations\\\\Money3\\\\DataTransferObjects\\\\SubmitApplication\\:\\:withBroker\\(\\) expects App\\\\User, Illuminate\\\\Database\\\\Eloquent\\\\Model\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/Requests/SubmitApplicationRequest.php
@@ -11901,79 +11566,9 @@ parameters:
 			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/EstimateOfferApplication.php
 
 		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/EstimateOfferApplication.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 4
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/EstimateOfferApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Exceptions\\\\EstimateOfferException\\:\\:noOffer\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/EstimateOfferApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Exceptions\\\\EstimateOfferException\\:\\:unableToEstimate\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/EstimateOfferApplication.php
-
-		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/SubmitQuoteApplication.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 2
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/SubmitQuoteApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Exceptions\\\\QuoteSubmissionException\\:\\:unableToQuote\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/SubmitQuoteApplication.php
-
-		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/UpdateEstimateOfferApplication.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 4
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/UpdateEstimateOfferApplication.php
-
-		-
 			message: "#^PHPDoc tag @throws with type App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\EstimateOfferException is not subtype of Throwable$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/UpdateEstimateOfferApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Exceptions\\\\EstimateOfferException\\:\\:invalidEstimateStatus\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/UpdateEstimateOfferApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\Exceptions\\\\EstimateOfferException\\:\\:unableToEstimate\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Actions/ApplicationSubmission/UpdateEstimateOfferApplication.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Address\\:\\:\\$complete\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$months_active\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Occupancy\\:\\:\\$monthsActive\\.$#"
-			count: 2
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/EstimateOffer.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$get_kind\\.$#"
@@ -12064,11 +11659,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/Responses/RunQuote.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$months_active\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/RunQuote.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$get_kind\\.$#"
@@ -12199,11 +11789,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication/Loan.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$months_active\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitQuote.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$get_kind\\.$#"
@@ -13036,19 +12621,9 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicants/Address.php
 
 		-
-			message: "#^Cannot call method diffInMonths\\(\\) on Carbon\\\\CarbonImmutable\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicants/Address.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicants/Address.php
-
-		-
-			message: "#^Parameter \\#1 \\$address of static method App\\\\Lenders\\\\Integrations\\\\Pepper\\\\DataTransferObjects\\\\Commercial\\\\Address\\:\\:fromAddress\\(\\) expects App\\\\Models\\\\Application\\\\Address, App\\\\Models\\\\Application\\\\Address\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicants/Addresses.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -13077,11 +12652,6 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$suburb on App\\\\Models\\\\Application\\\\Address\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicants/Addresses/CurrentAddress.php
-
-		-
-			message: "#^Cannot call method diffInMonths\\(\\) on Carbon\\\\CarbonImmutable\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/AdditionalApplicants/Addresses/CurrentAddress.php
 
@@ -13129,11 +12699,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/Address.php
-
-		-
-			message: "#^Parameter \\#1 \\$address of static method App\\\\Lenders\\\\Integrations\\\\Pepper\\\\DataTransferObjects\\\\Commercial\\\\Address\\:\\:fromAddress\\(\\) expects App\\\\Models\\\\Application\\\\Address, App\\\\Models\\\\Application\\\\Address\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Commercial/Addresses.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -13346,11 +12911,6 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
 
 		-
-			message: "#^Cannot call method diffInMonths\\(\\) on Carbon\\\\CarbonImmutable\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Address.php
@@ -13359,11 +12919,6 @@ parameters:
 			message: "#^Cannot call method isPaygEmployment\\(\\) on App\\\\Nodifi\\\\Enum\\\\Kinds\\\\Income\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant.php
-
-		-
-			message: "#^Cannot call method diffInMonths\\(\\) on Carbon\\\\CarbonImmutable\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/AdditionalIndividualApplicant/CurrentAddress.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -13397,11 +12952,6 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$suburb on App\\\\Models\\\\Application\\\\Address\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
-
-		-
-			message: "#^Cannot call method diffInMonths\\(\\) on Carbon\\\\CarbonImmutable\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Applicant/Addresses/CurrentAddress.php
 
@@ -14417,21 +13967,6 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Lenders\\\\Credentials\\\\Credentials\\:\\:\\$partnerId\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Plenti/Requests/RunQuoteRequest.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\MorphToMany\\<App\\\\Models\\\\Application\\\\Income\\>\\:\\:\\$employment_job_status\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Plenti/Requests/RunQuoteRequest.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\MorphToMany\\<App\\\\Models\\\\Application\\\\Income\\>\\:\\:\\$months\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Plenti/Requests/RunQuoteRequest.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\MorphToMany\\<App\\\\Models\\\\Application\\\\Income\\>\\:\\:\\$years\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Plenti/Requests/RunQuoteRequest.php
 
@@ -15976,16 +15511,6 @@ parameters:
 			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission.php
 
 		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\LoanApplicationException\\:\\:loanApplicationStatusOutcomeTimedOut\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckLoanApplicationStatus.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\LoanApplicationException\\:\\:submissionFailed\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckLoanApplicationStatus.php
-
-		-
 			message: "#^Ternary operator condition is always true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckLoanApplicationStatus.php
@@ -16006,27 +15531,7 @@ parameters:
 			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckRateEstimateStatus.php
 
 		-
-			message: "#^Cannot call method status\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckRateEstimateStatus.php
-
-		-
 			message: "#^PHPDoc tag @param has invalid value \\(\\\\App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Travelers\\\\SubmissionTraveler  \\$this\\-\\>traveler\\)\\: Unexpected token \"\\$this\", expected variable at offset 80$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckRateEstimateStatus.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\RateEstimateException\\:\\:applicationNotAllowed\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckRateEstimateStatus.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\RateEstimateException\\:\\:rateEstimateOutcomeTimedOut\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckRateEstimateStatus.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\RateEstimateException\\:\\:submissionFailed\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckRateEstimateStatus.php
 
@@ -16034,56 +15539,6 @@ parameters:
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Lenders\\\\Integrations\\\\Wisr\\\\DataTransferObjects\\\\Response\\\\CheckRateEstimateStatus\\. Use \\-\\> instead\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/CheckRateEstimateStatus.php
-
-		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/DraftLoanApplication.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 3
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/DraftLoanApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\LoanApplicationException\\:\\:unableToDraftLoanApplication\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/DraftLoanApplication.php
-
-		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/RequestRateEstimate.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 3
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/RequestRateEstimate.php
-
-		-
-			message: "#^Parameter \\#1 \\$id of method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Travelers\\\\SubmissionTraveler\\:\\:setWisrApplicationId\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/RequestRateEstimate.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\RateEstimateException\\:\\:unableToStart\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/RequestRateEstimate.php
-
-		-
-			message: "#^Cannot call method failed\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/SubmitLoanApplication.php
-
-		-
-			message: "#^Cannot call method json\\(\\) on Saloon\\\\Contracts\\\\Response\\|null\\.$#"
-			count: 3
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/SubmitLoanApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$response of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Exceptions\\\\LoanApplicationException\\:\\:submissionFailed\\(\\) expects Saloon\\\\Contracts\\\\Response, Saloon\\\\Contracts\\\\Response\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/Actions/ApplicationSubmission/SubmitLoanApplication.php
 
 		-
 			message: "#^Cannot call method format\\(\\) on Carbon\\\\CarbonImmutable\\|null\\.$#"
@@ -16316,11 +15771,6 @@ parameters:
 			path: app/Lenders/Integrations/Wisr/DataTransferObjects/SubmitApplication/Employment.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Income\\:\\:\\$months_active\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Wisr/DataTransferObjects/SubmitApplication/Employment.php
-
-		-
 			message: "#^Cannot call method toFloat\\(\\) on App\\\\Nodifi\\\\Money\\\\Money\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Wisr/DataTransferObjects/SubmitApplication/Employment.php
@@ -16344,16 +15794,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$expense of static method App\\\\Lenders\\\\Integrations\\\\Wisr\\\\DataTransferObjects\\\\SubmitApplication\\\\Applicant\\\\FinancialDetails\\\\LivingExpensesMonthly\\:\\:fromModel\\(\\) expects App\\\\Models\\\\Application\\\\Expense, App\\\\Models\\\\Application\\\\Expense\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Wisr/DataTransferObjects/SubmitApplication/FinancialDetails.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 3
-			path: app/Lenders/Integrations/Wisr/Exceptions/LoanApplicationException.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 3
-			path: app/Lenders/Integrations/Wisr/Exceptions/RateEstimateException.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -16696,22 +16136,12 @@ parameters:
 			path: app/Migration.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Migration\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Migration.php
-
-		-
 			message: "#^Cannot access property \\$guid on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Models/Application/Address.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Address.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Address\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Address.php
 
@@ -16727,11 +16157,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/AppObject.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\AppObject\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/AppObject.php
 
@@ -16781,16 +16206,6 @@ parameters:
 			path: app/Models/Application/Application.php
 
 		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Application.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Application\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Application.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
 			count: 2
 			path: app/Models/Application/Application.php
@@ -16803,11 +16218,6 @@ parameters:
 		-
 			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, string\\|null given\\.$#"
 			count: 3
-			path: app/Models/Application/Application.php
-
-		-
-			message: "#^Parameter \\#1 \\$value of method Carbon\\\\CarbonImmutable\\:\\:addMonths\\(\\) expects int, int\\|null given\\.$#"
-			count: 1
 			path: app/Models/Application/Application.php
 
 		-
@@ -16846,11 +16256,6 @@ parameters:
 			path: app/Models/Application/Asset.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Asset\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Asset.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
 			count: 2
 			path: app/Models/Application/Asset.php
@@ -16861,22 +16266,12 @@ parameters:
 			path: app/Models/Application/Assister.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Assister\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Assister.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
 			count: 2
 			path: app/Models/Application/Assister.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/AssisterSubmission.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\AssisterSubmission\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/AssisterSubmission.php
 
@@ -16896,11 +16291,6 @@ parameters:
 			path: app/Models/Application/Bid.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Bid\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Bid.php
-
-		-
 			message: "#^Cannot call method application\\(\\) on App\\\\Models\\\\Application\\\\Bid\\|null\\.$#"
 			count: 1
 			path: app/Models/Application/BidLender.php
@@ -16911,17 +16301,7 @@ parameters:
 			path: app/Models/Application/BidLender.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\BidLender\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/BidLender.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Box.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Box\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Box.php
 
@@ -16937,11 +16317,6 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$guid on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Models/Application/Business.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Business\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Business.php
 
@@ -16976,11 +16351,6 @@ parameters:
 			path: app/Models/Application/Calculator.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\CommercialEnquiry\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/CommercialEnquiry.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
 			count: 2
 			path: app/Models/Application/CommercialEnquiry.php
@@ -17002,11 +16372,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Commitment.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Commitment\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Commitment.php
 
@@ -17051,17 +16416,7 @@ parameters:
 			path: app/Models/Application/Employment.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\EquifaxReport\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/EquifaxReport.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Event.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Event\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Event.php
 
@@ -17081,11 +16436,6 @@ parameters:
 			path: app/Models/Application/Expense.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Expense\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Expense.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
 			count: 2
 			path: app/Models/Application/Expense.php
@@ -17097,11 +16447,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/FileNote.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\FileNote\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/FileNote.php
 
@@ -17141,11 +16486,6 @@ parameters:
 			path: app/Models/Application/Group.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Group\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Group.php
-
-		-
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Data\\\\Groups\\\\GroupSettingsData\\. Use \\-\\> instead\\.$#"
 			count: 1
 			path: app/Models/Application/Group.php
@@ -17171,22 +16511,12 @@ parameters:
 			path: app/Models/Application/Income.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Income\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Income.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
 			count: 2
 			path: app/Models/Application/Income.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Kind.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Kind\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Kind.php
 
@@ -17202,11 +16532,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Lead.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Lead\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Lead.php
 
@@ -17231,27 +16556,12 @@ parameters:
 			path: app/Models/Application/Lender.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Lender\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Lender.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Application/LenderQuoteAlgorithm.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\LenderQuoteAlgorithm\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/LenderQuoteAlgorithm.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/LenderSubmission.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\LenderSubmission\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/LenderSubmission.php
 
@@ -17267,11 +16577,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Liability.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Liability\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Liability.php
 
@@ -17331,11 +16636,6 @@ parameters:
 			path: app/Models/Application/Loan.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Loan\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Loan.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func expects callable\\(\\)\\: mixed, array\\{App\\\\Nodifi\\\\Support\\\\NormalisePaymentFrequency, non\\-falsy\\-string\\} given\\.$#"
 			count: 1
 			path: app/Models/Application/Loan.php
@@ -17356,27 +16656,12 @@ parameters:
 			path: app/Models/Application/Location.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Location\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Location.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Application/Mapping.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Mapping\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Mapping.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/MappingResult.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\MappingResult\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/MappingResult.php
 
@@ -17391,22 +16676,12 @@ parameters:
 			path: app/Models/Application/Occupancy.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Occupancy\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Occupancy.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Application/Organisation.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Part.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Part\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Part.php
 
@@ -17441,11 +16716,6 @@ parameters:
 			path: app/Models/Application/Person.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Person\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Person.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
 			count: 2
 			path: app/Models/Application/Person.php
@@ -17476,11 +16746,6 @@ parameters:
 			path: app/Models/Application/Person.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\PpsrDetail\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/PpsrDetail.php
-
-		-
 			message: "#^Cannot access property \\$guid on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Models/Application/Purchase.php
@@ -17506,11 +16771,6 @@ parameters:
 			path: app/Models/Application/Purchase.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Purchase.php
-
-		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
 			count: 2
 			path: app/Models/Application/Purchase.php
@@ -17526,27 +16786,12 @@ parameters:
 			path: app/Models/Application/Quote.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Quote\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Quote.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Application/QuoteSetting.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\QuoteSetting\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/QuoteSetting.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Reference.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Reference\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Reference.php
 
@@ -17586,17 +16831,7 @@ parameters:
 			path: app/Models/Application/Role.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Role\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Role.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Software.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Software\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Software.php
 
@@ -17611,27 +16846,12 @@ parameters:
 			path: app/Models/Application/Sub.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Sub\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Sub.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Application/Term.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Term\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Models/Application/Term.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/TermGroup.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\TermGroup\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/TermGroup.php
 
@@ -17647,11 +16867,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/UserSetting.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\UserSetting\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/UserSetting.php
 
@@ -17672,11 +16887,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Application/Visa.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Models\\\\Application\\\\Visa\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Models/Application/Visa.php
 
@@ -17779,61 +16989,6 @@ parameters:
 			message: "#^PHPDoc type array of property App\\\\Models\\\\Flex\\\\Component\\:\\:\\$fillable is not covariant with PHPDoc type array\\<int, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$fillable\\.$#"
 			count: 1
 			path: app/Models/Flex/Component.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Flex/FlexModel.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Setting\\:\\:\\$context\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Setting\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Setting\\:\\:\\$value\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Space\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Step\\:\\:\\$can_bypass\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Step\\:\\:\\$css_class\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Step\\:\\:\\$icon\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Step\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Subscription\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Tag\\:\\:\\$name\\.$#"
-			count: 1
-			path: app/Models/Flex/Flow.php
 
 		-
 			message: "#^Cannot access property \\$name on App\\\\Models\\\\Flex\\\\StateType\\|null\\.$#"
@@ -18044,11 +17199,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Salesforce/Relationship.php
-
-		-
-			message: "#^Parameter \\#1 \\$authenticator of method Saloon\\\\Contracts\\\\Authenticatable\\:\\:authenticate\\(\\) expects Saloon\\\\Contracts\\\\Authenticator, Saloon\\\\Contracts\\\\OAuthAuthenticator\\|Saloon\\\\Contracts\\\\Response given\\.$#"
-			count: 1
-			path: app/MyCRM/Connector/MyCRMConnector.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -18474,16 +17624,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/BrokerBible/Parsers/Unsecured/Consumer.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/CalculationEngine.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\CalculationEngine\\:\\:calculateValuesInApplication\\(\\) should return App\\\\Models\\\\Application\\\\Calculation but returns Illuminate\\\\Database\\\\Eloquent\\\\Model\\.$#"
-			count: 1
-			path: app/Nodifi/CalculationEngine.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -35191,16 +34331,6 @@ parameters:
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/CompanyApplicant.php
 
 		-
-			message: "#^Parameter \\#1 \\$groupBy of method Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\),App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Household\\\\ExpenseDetails\\\\LivingExpense\\>\\:\\:groupBy\\(\\) expects array\\|\\(callable\\(App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Household\\\\ExpenseDetails\\\\LivingExpense, int\\|string\\)\\: \\(int\\|string\\)\\)\\|string, Closure\\(App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Household\\\\ExpenseDetails\\\\LivingExpense\\)\\: \\(string\\|null\\) given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Household/ExpenseDetails.php
-
-		-
-			message: "#^Parameter \\#1 \\$groupBy of method Illuminate\\\\Support\\\\Collection\\<\\(int\\|string\\),App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Household\\\\ExpenseDetails\\\\OtherCommitment\\>\\:\\:groupBy\\(\\) expects array\\|\\(callable\\(App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Household\\\\ExpenseDetails\\\\OtherCommitment, int\\|string\\)\\: \\(int\\|string\\)\\)\\|string, Closure\\(App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Household\\\\ExpenseDetails\\\\OtherCommitment\\)\\: \\(string\\|null\\) given\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Household/ExpenseDetails.php
-
-		-
 			message: "#^Parameter \\#1 \\$items of method Illuminate\\\\Support\\\\Collection\\<int,mixed\\>\\:\\:merge\\(\\) expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<int, mixed\\>\\|iterable\\<int, mixed\\>, array\\{kind_id\\: int\\|string, payment_frequency\\: int\\|string, payment_amount\\: mixed\\} given\\.$#"
 			count: 2
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Household/ExpenseDetails.php
@@ -35536,11 +34666,6 @@ parameters:
 			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
 
 		-
-			message: "#^Ternary operator condition is always true\\.$#"
-			count: 1
-			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
-
-		-
 			message: "#^Unreachable statement \\- code above always terminates\\.$#"
 			count: 4
 			path: app/Nodifi/MakeFile/pdf/QuotePdf.php
@@ -35552,11 +34677,6 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Mapping/Salesforce/ApplicationData.php
-
-		-
-			message: "#^Parameter \\#1 \\$application of static method App\\\\Nodifi\\\\CalculationEngine\\:\\:calculateValuesInApplication\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Application\\>\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Mapping/Salesforce/ApplicationData.php
 
@@ -36516,11 +35636,6 @@ parameters:
 			path: app/Nodifi/Services/AppCloneService.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\StepStatus\\:\\:\\$value\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AppConvertService.php
-
-		-
 			message: "#^Cannot access property \\$loan on App\\\\Models\\\\Application\\\\Application\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Application\\>\\|null\\.$#"
 			count: 3
 			path: app/Nodifi/Services/AppConvertService.php
@@ -36756,11 +35871,6 @@ parameters:
 			path: app/Nodifi/Services/EquifaxService.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\Flow\\:\\:\\$config\\.$#"
-			count: 1
-			path: app/Nodifi/Services/EvaluateStepStatesService.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Services/EvaluateStepStatesService.php
@@ -36774,21 +35884,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Services/GreetingService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$entity_id\\.$#"
-			count: 2
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$entity_type\\.$#"
-			count: 2
-			path: app/Nodifi/Services/InitDataService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$flow_id\\.$#"
-			count: 1
-			path: app/Nodifi/Services/InitDataService.php
 
 		-
 			message: "#^Access to an undefined property object\\:\\:\\$entity_type\\.$#"
@@ -36949,31 +36044,6 @@ parameters:
 			message: "#^Negated boolean expression is always false\\.$#"
 			count: 1
 			path: app/Nodifi/Services/InitPageService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$current_step\\.$#"
-			count: 1
-			path: app/Nodifi/Services/InitStatusesService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$entity_id\\.$#"
-			count: 1
-			path: app/Nodifi/Services/InitStatusesService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\FlowStatus\\:\\:\\$entity_type\\.$#"
-			count: 1
-			path: app/Nodifi/Services/InitStatusesService.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\StepStatus\\:\\:\\$value\\.$#"
-			count: 1
-			path: app/Nodifi/Services/InitStatusesService.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Services/InitStatusesService.php
 
 		-
 			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
@@ -37271,11 +36341,6 @@ parameters:
 			path: app/Nodifi/Services/SalesforceLeadToLeadService.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Application\\:\\:\\$file_path\\.$#"
-			count: 1
-			path: app/Nodifi/Services/UploadFileService.php
-
-		-
 			message: "#^Cannot access property \\$file_path on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Services/UploadFileService.php
@@ -37449,21 +36514,6 @@ parameters:
 			message: "#^Access to protected property App\\\\Lenders\\\\Integrations\\\\SimpleKyc\\\\Credentials\\\\SimpleKyc\\:\\:\\$username\\.$#"
 			count: 1
 			path: app/Nodifi/SimpleKyc/Verify/SimpleKycVerifyClient.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\StepStatus\\:\\:\\$enabled\\.$#"
-			count: 3
-			path: app/Nodifi/StateMethods/StateMethod.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\StepStatus\\:\\:\\$included\\.$#"
-			count: 3
-			path: app/Nodifi/StateMethods/StateMethod.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Flex\\\\StepStatus\\:\\:\\$value\\.$#"
-			count: 3
-			path: app/Nodifi/StateMethods/StateMethod.php
 
 		-
 			message: "#^Call to an undefined method object\\:\\:doesntExist\\(\\)\\.$#"
@@ -38091,11 +37141,6 @@ parameters:
 			path: app/Observers/Application/LeadObserver.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Purchase\\:\\:\\$recalculated_required_loan_amount\\.$#"
-			count: 1
-			path: app/Observers/Application/PurchaseObserver.php
-
-		-
 			message: "#^Cannot access property \\$two_factor_confirmed on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Observers/TokenObserver.php
@@ -38301,17 +37346,7 @@ parameters:
 			path: app/PasswordReset.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\PasswordReset\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/PasswordReset.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Permission.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Permission\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
 			count: 1
 			path: app/Permission.php
 
@@ -38413,22 +37448,7 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Providers/AuthServiceProvider.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\Providers\\\\AuthServiceProvider\\:\\:\\$policies is not covariant with PHPDoc type array\\<class\\-string, class\\-string\\> of overridden property Illuminate\\\\Foundation\\\\Support\\\\Providers\\\\AuthServiceProvider\\:\\:\\$policies\\.$#"
-			count: 1
-			path: app/Providers/AuthServiceProvider.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Providers/BoxApiServiceProvider.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Providers/BroadcastServiceProvider.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -38489,11 +37509,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Providers/ParallelTestingProvider.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Providers/RouteServiceProvider.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -38796,11 +37811,6 @@ parameters:
 			path: app/Role.php
 
 		-
-			message: "#^PHPDoc type array of property App\\\\Role\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/Role.php
-
-		-
 			message: "#^Method App\\\\Rules\\\\Abn\\:\\:passesChecksum\\(\\) is unused\\.$#"
 			count: 1
 			path: app/Rules/Abn.php
@@ -38979,11 +37989,6 @@ parameters:
 			message: "#^Parameter \\#2 \\$application of class App\\\\Rules\\\\BelongsToApplication constructor expects App\\\\Models\\\\Application\\\\Application\\|null, object\\|string\\|null given\\.$#"
 			count: 1
 			path: app/SMS/Requests/CreateSmsMessageRequest.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Application\\:\\:\\$file_path\\.$#"
-			count: 2
-			path: app/SupportingDocuments/Jobs/UploadSupportingDocuments.php
 
 		-
 			message: "#^Call to an undefined method App\\\\Models\\\\Application\\\\Application\\|App\\\\Models\\\\Application\\\\Asset\\|App\\\\Models\\\\Application\\\\Person\\:\\:applicationName\\(\\)\\.$#"
@@ -39246,49 +38251,9 @@ parameters:
 			path: app/User.php
 
 		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/User.php
-
-		-
 			message: "#^Method App\\\\User\\:\\:nextId\\(\\) should return int but returns string\\.$#"
 			count: 1
 			path: app/User.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\User\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/User.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\User\\:\\:\\$fillable is not covariant with PHPDoc type array\\<int, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$fillable\\.$#"
-			count: 1
-			path: app/User.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\User\\:\\:\\$hidden is not covariant with PHPDoc type array\\<int, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$hidden\\.$#"
-			count: 1
-			path: app/User.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/UserPreference.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\UserPreference\\:\\:\\$casts is not covariant with PHPDoc type array\\<string, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$casts\\.$#"
-			count: 1
-			path: app/UserPreference.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\UserPreference\\:\\:\\$fillable is not covariant with PHPDoc type array\\<int, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$fillable\\.$#"
-			count: 1
-			path: app/UserPreference.php
-
-		-
-			message: "#^PHPDoc type array of property App\\\\UserPreference\\:\\:\\$hidden is not covariant with PHPDoc type array\\<int, string\\> of overridden property Illuminate\\\\Database\\\\Eloquent\\\\Model\\:\\:\\$hidden\\.$#"
-			count: 1
-			path: app/UserPreference.php
 
 		-
 			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, string\\|null given\\.$#"

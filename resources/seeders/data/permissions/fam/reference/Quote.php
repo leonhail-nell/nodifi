@@ -3,7 +3,6 @@
 $resource = 'quotes';
 
 return [
-
     'resource' => $resource,
 
     [

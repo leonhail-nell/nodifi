@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts\Services;
+declare(strict_types=1);
 
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
@@ -9,86 +9,72 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
-class LenderApiConnectorServiceTest extends TenantedTestCase
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
+uses(TenantedTestCase::class)
+    ->group('Services');
 
-        $this->withoutExceptionHandling();
+beforeEach(function () {
+    $this->withoutExceptionHandling();
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-    public static function connectorTypeProvider(): iterable
-    {
-        yield 'Now Finance' => ['connector-submission-now-finance'];
+it('creates lender api connector', function () {
+    Saloon::fake([
+        MockResponse::make([], 200),
+    ]);
 
-        yield 'Plenti - Secured' => ['connector-submission-plenti-secured'];
+    $this
+        ->postJson(route('connectors.store'), [
+            'connector-type' => 'connector-submission-plenti-secured',
+            'settings' => [
+                'partner-id' => 'test_id',
+                'broker-email' => 'test@nodifi.com.au',
+            ],
+            'users' => [$this->resolveActor('admin')->id],
+        ])
+        ->assertCreated()
+        ->assertJsonSchema('schemas/services/lender-api-connector.json');
+});
 
-        yield 'Plenti - Unsecured' => ['connector-submission-plenti-unsecured'];
+it('sets valid connector type values', function (string $connectorType) {
+    Connector::factory()->active()->create([
+        'connector_type_id' => ConnectorType::where('slug', $connectorType)->value('id'),
+        'owner_user_id' => ($user = $this->resolveActor('admin'))->id,
+    ]);
 
-        yield 'Society One' => ['connector-submission-society-one'];
+    $this
+        ->getJson(route('connectors.index', [
+            'users' => [$user->id],
+        ]))
+        ->assertJsonSchema('schemas/connector.index.json');
+})->with('connectorTypeProvider');
 
-        yield 'Pepper' => ['connector-submission-pepper'];
-
-        yield 'Morris' => ['connector-submission-morris'];
-    }
-
-    /** @test */
-    public function it_creates_lender_api_connector(): void
-    {
-        Saloon::fake([
-            MockResponse::make([], 200),
+it('returns the paginated list of lender api connectors', function () {
+    Connector::factory()
+        ->nowFinance()
+        ->active()
+        ->create([
+            'owner_user_id' => $this->resolveActor('admin')->id,
         ]);
 
-        $this
-            ->postJson(route('connectors.store'), [
-                'connector-type' => 'connector-submission-plenti-secured',
-                'settings' => [
-                    'partner-id' => 'test_id',
-                    'broker-email' => 'test@nodifi.com.au',
-                ],
-                'users' => [$this->resolveActor('admin')->id],
-            ])
-            ->assertCreated()
-            ->assertJsonSchema('schemas/services/lender-api-connector.json');
-    }
+    $this
+        ->getJson(route('connectors.index', [
+            'users' => [$this->resolveActor('admin')->id],
+        ]))
+        ->assertOk()
+        ->assertJsonSchema('schemas/connector.index.json');
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider connectorTypeProvider
-     */
-    public function it_sets_valid_connector_type_values(string $connectorType): void
-    {
-        Connector::factory()->active()->create([
-            'connector_type_id' => ConnectorType::where('slug', $connectorType)->value('id'),
-            'owner_user_id' => ($user = $this->resolveActor('admin'))->id,
-        ]);
+dataset('connectorTypeProvider', function () {
+    yield 'Now Finance' => ['connector-submission-now-finance'];
 
-        $this
-            ->getJson(route('connectors.index', [
-                'users' => [$user->id],
-            ]))
-            ->assertJsonSchema('schemas/connector.index.json');
-    }
+    yield 'Plenti - Secured' => ['connector-submission-plenti-secured'];
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_lender_api_connectors(): void
-    {
-        Connector::factory()
-            ->nowFinance()
-            ->active()
-            ->create([
-                'owner_user_id' => $this->resolveActor('admin')->id,
-            ]);
+    yield 'Plenti - Unsecured' => ['connector-submission-plenti-unsecured'];
 
-        $this
-            ->getJson(route('connectors.index', [
-                'users' => [$this->resolveActor('admin')->id],
-            ]))
-            ->assertOk()
-            ->assertJsonSchema('schemas/connector.index.json');
-    }
-}
+    yield 'Society One' => ['connector-submission-society-one'];
+
+    yield 'Pepper' => ['connector-submission-pepper'];
+
+    yield 'Morris' => ['connector-submission-morris'];
+});

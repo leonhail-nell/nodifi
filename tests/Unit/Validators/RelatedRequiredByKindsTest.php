@@ -8,6 +8,7 @@ use App\Models\Application\Kind;
 use App\Models\Application\ValidationRule;
 use App\Nodifi\ValidationEngine\ValidatorInterface;
 use App\Nodifi\ValidationEngine\Validators\RelatedRequiredByKindsValidator;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class RelatedRequiredByKindsTest extends TenantedTestCase
@@ -49,7 +50,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
         ]))->save();
     }
 
-    /** @test */
+    #[Test]
     public function it_has_valid_related_records_within_the_bound_range(): void
     {
         /** @var \App\Models\Application\Asset $asset */
@@ -64,7 +65,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
         $this->assertTrue($this->validator->validate($asset, $this->rule));
     }
 
-    /** @test */
+    #[Test]
     public function it_has_valid_related_records_from_other_kind_group_as_kind_is_not_validated(): void
     {
         /** @var \App\Models\Application\Asset $asset */
@@ -75,7 +76,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
         $this->assertTrue($this->validator->validate($asset, $this->rule));
     }
 
-    /** @test */
+    #[Test]
     public function it_has_valid_related_records_below_the_minimum_required(): void
     {
         /** @var \App\Models\Application\Asset $asset */
@@ -90,7 +91,7 @@ class RelatedRequiredByKindsTest extends TenantedTestCase
         $this->assertFalse($this->validator->validate($asset, $this->rule));
     }
 
-    /** @test */
+    #[Test]
     public function it_has_valid_related_kinds_above_the_maximum_allowed(): void
     {
         /** @var \App\Models\Application\Asset $asset */

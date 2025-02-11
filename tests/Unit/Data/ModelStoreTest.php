@@ -4,6 +4,7 @@ namespace Tests\Unit\Data;
 
 use App\Models\Application\Asset;
 use App\Nodifi\ModelStore;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class ModelStoreTest extends TestCase
@@ -15,8 +16,8 @@ class ModelStoreTest extends TestCase
         ModelStore::purge();
     }
 
-    /** @test */
-    public function it_can_key_a_model()
+    #[Test]
+    public function it_can_key_a_model(): void
     {
         $this->assertSame(
             'App\Models\Application\Asset:34567',
@@ -24,8 +25,8 @@ class ModelStoreTest extends TestCase
         );
     }
 
-    /** @test */
-    public function it_remembers_a_model()
+    #[Test]
+    public function it_remembers_a_model(): void
     {
         $ulid = ModelStore::remember($model = Asset::make()->forceFill([
             'id' => 12345,
@@ -38,8 +39,8 @@ class ModelStoreTest extends TestCase
         $this->assertSame($ulid, ModelStore::get($model));
     }
 
-    /** @test */
-    public function it_does_not_duplicate_an_existing_mapped_value()
+    #[Test]
+    public function it_does_not_duplicate_an_existing_mapped_value(): void
     {
         $ulid = ModelStore::remember($model = Asset::make()->forceFill([
             'id' => 12345,
@@ -50,8 +51,8 @@ class ModelStoreTest extends TestCase
         $this->assertCount(1, ModelStore::map());
     }
 
-    /** @test */
-    public function it_can_forget_a_mapped_value()
+    #[Test]
+    public function it_can_forget_a_mapped_value(): void
     {
         $ulid = ModelStore::remember($model = Asset::make()->forceFill([
             'id' => 23456,
@@ -65,8 +66,8 @@ class ModelStoreTest extends TestCase
         $this->assertNull(ModelStore::get($model));
     }
 
-    /** @test */
-    public function it_can_flush_a_model_store()
+    #[Test]
+    public function it_can_flush_a_model_store(): void
     {
         $ulid = ModelStore::remember($model = Asset::make()->forceFill([
             'id' => 45678,

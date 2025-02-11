@@ -10,7 +10,7 @@ use App\Equifax\Ppsr\Data\Responses\SearchResultData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
 use App\Models\Application\EquifaxReport;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasXmlBody;
 use Saloon\Traits\Request\HasConnector;
 use Spatie\ArrayToXml\ArrayToXml;

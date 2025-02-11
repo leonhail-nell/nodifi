@@ -3,14 +3,13 @@
 namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\Lookup;
 
 use App\Nodifi\Serviceability\Calculator\Plenti;
+use PHPUnit\Framework\Attributes\Group;
 use Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems\HemsLookup;
 
-/**
- * @group Serviceability
- * @group ServiceabilityCalculator
- * @group HemsServiceabilityCalculator
- * @group HemsLookup
- */
+#[Group('Serviceability')]
+#[Group('ServiceabilityCalculator')]
+#[Group('HemsServiceabilityCalculator')]
+#[Group('HemsLookup')]
 class PlentiLookupTest extends HemsLookup
 {
     public static function hemsLookupProvider(): iterable

@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications;
-
 use App\Actions\Applications\GetSelectedRole;
 use App\Enums\Applications\RoleType;
 use App\Http\Requests\Pages\Applications\RolesPageRequest;
@@ -11,134 +9,98 @@ use App\Models\Application\Application;
 use Illuminate\Support\Collection;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class GetSelectedRoleTest extends TenantedTestCase
-{
-    private GetSelectedRole $action;
+uses(TenantedTestCase::class)
+    ->group('Applications');
 
-    private RolesPageRequest $request;
+beforeEach(function () {
+    $this->action = $this->app->get(GetSelectedRole::class);
 
-    private Application $application;
+    $this->request = $this->app->get(RolesPageRequest::class);
 
-    public function setUp(): void
-    {
-        parent::setUp();
+    $this->application = Application::factory()->commercialEntity()->create();
+});
 
-        $this->action = $this->app->get(GetSelectedRole::class);
+it('returns null when selected type is missing', function () {
+    $this->request->merge(['selected' => ['id' => '1']]);
 
-        $this->request = $this->app->get(RolesPageRequest::class);
+    $result = ($this->action)($this->request, $this->application);
 
-        $this->application = Application::factory()->commercialEntity()->create();
-    }
+    expect($result)->toBeNull();
+});
 
-    /**
-     * @test
-     */
-    public function it_returns_null_when_selected_type_is_missing()
-    {
-        $this->request->merge(['selected' => ['id' => '1']]);
+it('returns null when selected id is missing', function () {
+    $this->request->merge(['selected' => ['type' => RoleType::Person->value]]);
 
-        $result = ($this->action)($this->request, $this->application);
+    $result = ($this->action)($this->request, $this->application);
 
-        $this->assertNull($result);
-    }
+    expect($result)->toBeNull();
+});
 
-    /**
-     * @test
-     */
-    public function it_returns_null_when_selected_id_is_missing()
-    {
-        $this->request->merge(['selected' => ['type' => RoleType::Person->value]]);
+it('returns null with invalid selected id', function () {
+    $this->request->merge(['selected' => ['type' => RoleType::Person->value, 'id' => 'invalid_id']]);
 
-        $result = ($this->action)($this->request, $this->application);
+    $result = ($this->action)($this->request, $this->application);
 
-        $this->assertNull($result);
-    }
+    expect($result)->toBeNull();
+});
 
-    /**
-     * @test
-     */
-    public function it_returns_null_with_invalid_selected_id()
-    {
-        $this->request->merge(['selected' => ['type' => RoleType::Person->value, 'id' => 'invalid_id']]);
+it('returns null with invalid selected type', function () {
+    $this->request->merge(['selected' => ['type' => 'invalid_type', $this->application->people->first()->id]]);
 
-        $result = ($this->action)($this->request, $this->application);
+    $result = ($this->action)($this->request, $this->application);
 
-        $this->assertNull($result);
-    }
+    expect($result)->toBeNull();
+});
 
-    /**
-     * @test
-     */
-    public function it_returns_null_with_invalid_selected_type()
-    {
-        $this->request->merge(['selected' => ['type' => 'invalid_type', $this->application->people->first()->id]]);
+it('returns correct structure from person data', function () {
+    $this->request->merge(['selected' => ['type' => RoleType::Person->value, 'id' => $this->application->people->first()->id]]);
 
-        $result = ($this->action)($this->request, $this->application);
+    $result = ($this->action)($this->request, $this->application);
 
-        $this->assertNull($result);
-    }
+    expect($result)->toBeInstanceOf(Collection::class);
+    expect($result)->toHaveKey('incomes');
+    expect($result)->toHaveKey('occupancies');
+    expect($result)->toHaveKey('details');
 
-    /**
-     * @test
-     */
-    public function it_returns_correct_structure_from_person_data()
-    {
-        $this->request->merge(['selected' => ['type' => RoleType::Person->value, 'id' => $this->application->people->first()->id]]);
+    expect($result)->toHaveKey('assets');
+    expect($result['assets'])->toBeInstanceOf(Collection::class);
+    expect($result['assets']->first())->toHaveKey('people');
+    expect($result['assets']->first())->toHaveKey('liabilities');
+    expect($result['assets']->first())->toHaveKey('expenses');
 
-        $result = ($this->action)($this->request, $this->application);
+    expect($result)->toHaveKey('liabilities');
+    expect($result['liabilities'])->toBeInstanceOf(Collection::class);
+    expect($result['liabilities']->first())->toHaveKey('people');
+    expect($result['liabilities']->first())->toHaveKey('expenses');
 
-        $this->assertInstanceOf(Collection::class, $result);
-        $this->assertArrayHasKey('incomes', $result);
-        $this->assertArrayHasKey('occupancies', $result);
-        $this->assertArrayHasKey('details', $result);
+    expect($result)->toHaveKey('expenses');
+    expect($result['expenses'])->toBeInstanceOf(Collection::class);
+    expect($result['expenses']->first())->toHaveKey('people');
 
-        $this->assertArrayHasKey('assets', $result);
-        $this->assertInstanceOf(Collection::class, $result['assets']);
-        $this->assertArrayHasKey('people', $result['assets']->first());
-        $this->assertArrayHasKey('liabilities', $result['assets']->first());
-        $this->assertArrayHasKey('expenses', $result['assets']->first());
+    expect($result)->toHaveKey('totalExpenses');
+});
 
-        $this->assertArrayHasKey('liabilities', $result);
-        $this->assertInstanceOf(Collection::class, $result['liabilities']);
-        $this->assertArrayHasKey('people', $result['liabilities']->first());
-        $this->assertArrayHasKey('expenses', $result['liabilities']->first());
+it('returns correct structure from business data', function () {
+    $this->request->merge(['selected' => ['type' => RoleType::Business->value, 'id' => $this->application->businesses->first()->id]]);
 
-        $this->assertArrayHasKey('expenses', $result);
-        $this->assertInstanceOf(Collection::class, $result['expenses']);
-        $this->assertArrayHasKey('people', $result['expenses']->first());
+    $result = ($this->action)($this->request, $this->application);
 
-        $this->assertArrayHasKey('totalExpenses', $result);
-    }
+    expect($result)->toBeInstanceOf(Collection::class);
+    expect($result)->toHaveKey('incomes');
+    expect($result)->toHaveKey('details');
 
-    /**
-     * @test
-     */
-    public function it_returns_correct_structure_from_business_data()
-    {
-        $this->request->merge(['selected' => ['type' => RoleType::Business->value, 'id' => $this->application->businesses->first()->id]]);
+    expect($result)->toHaveKey('assets');
+    expect($result['assets'])->toBeInstanceOf(Collection::class);
+    expect($result['assets']->first())->toHaveKey('people');
+    expect($result['assets']->first())->toHaveKey('liabilities');
+    expect($result['assets']->first())->toHaveKey('expenses');
 
-        $result = ($this->action)($this->request, $this->application);
+    expect($result)->toHaveKey('liabilities');
+    expect($result['liabilities'])->toBeInstanceOf(Collection::class);
+    expect($result['liabilities']->first())->toHaveKey('people');
+    expect($result['liabilities']->first())->toHaveKey('expenses');
 
-        $this->assertInstanceOf(Collection::class, $result);
-        $this->assertArrayHasKey('incomes', $result);
-        $this->assertArrayHasKey('details', $result);
-
-        $this->assertArrayHasKey('assets', $result);
-        $this->assertInstanceOf(Collection::class, $result['assets']);
-        $this->assertArrayHasKey('people', $result['assets']->first());
-        $this->assertArrayHasKey('liabilities', $result['assets']->first());
-        $this->assertArrayHasKey('expenses', $result['assets']->first());
-
-        $this->assertArrayHasKey('liabilities', $result);
-        $this->assertInstanceOf(Collection::class, $result['liabilities']);
-        $this->assertArrayHasKey('people', $result['liabilities']->first());
-        $this->assertArrayHasKey('expenses', $result['liabilities']->first());
-
-        $this->assertArrayHasKey('expenses', $result);
-        $this->assertInstanceOf(Collection::class, $result['expenses']);
-        $this->assertArrayHasKey('people', $result['expenses']->first());
-    }
-}
+    expect($result)->toHaveKey('expenses');
+    expect($result['expenses'])->toBeInstanceOf(Collection::class);
+    expect($result['expenses']->first())->toHaveKey('people');
+});

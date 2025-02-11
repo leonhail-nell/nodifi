@@ -7,12 +7,13 @@ use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group DocumentGeneration
- * @group DocumentGeneration-PrivacyDisclosure
- */
+#[Group('DocumentGeneration')]
+#[Group('DocumentGeneration-PrivacyDisclosure')]
 class ViewPrivacyDisclosuresTest extends TenantedTestCase
 {
     public static function permissionProvider(): array
@@ -25,8 +26,8 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         ];
     }
 
-    /** @test */
-    public function it_lists_all_privacy_disclosures_for_a_person()
+    #[Test]
+    public function it_lists_all_privacy_disclosures_for_a_person(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->for(Application::factory())->create();
@@ -58,8 +59,8 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
         $this->assertSame('0498765433', $response->json('data.2.phone'));
     }
 
-    /** @test */
-    public function it_ensures_application_and_person_are_related()
+    #[Test]
+    public function it_ensures_application_and_person_are_related(): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->for(Application::factory())->create();
@@ -74,12 +75,9 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
             ->assertNotFound();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider permissionProvider
-     */
-    public function it_ensures_user_has_access_to_application(string $user, int $expected)
+    #[DataProvider('permissionProvider')]
+    #[Test]
+    public function it_ensures_user_has_access_to_application(string $user, int $expected): void
     {
         /** @var \App\Models\Application\Person */
         $person = Person::factory()->for(Application::factory())->create();
@@ -98,8 +96,8 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
             ->assertStatus($expected);
     }
 
-    /** @test */
-    public function it_allows_group_access_manager_with_access()
+    #[Test]
+    public function it_allows_group_access_manager_with_access(): void
     {
         Passport::actingAs($actor = $this->resolveActor('group_app_manager'));
 
@@ -120,8 +118,8 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
-    public function it_disallows_regular_group_user()
+    #[Test]
+    public function it_disallows_regular_group_user(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -142,8 +140,8 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
-    public function it_allows_application_owner_to_view()
+    #[Test]
+    public function it_allows_application_owner_to_view(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -164,8 +162,8 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
-    public function it_allows_application_user_to_view()
+    #[Test]
+    public function it_allows_application_user_to_view(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 

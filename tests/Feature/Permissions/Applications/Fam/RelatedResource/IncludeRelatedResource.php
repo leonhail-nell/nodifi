@@ -8,6 +8,8 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Str;
 use Illuminate\Testing\Assert;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
@@ -20,11 +22,8 @@ abstract class IncludeRelatedResource extends TenantedTestCase
 
     abstract public function actor(): User;
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_includes_the_requested_related_resource(
         string $resource,
         string $relationship,

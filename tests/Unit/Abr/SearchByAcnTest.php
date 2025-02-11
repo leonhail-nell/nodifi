@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Abr;
-
 use App\Enums\YesNo;
 use App\Nodifi\Abr\Data\BusinessEntity;
 use App\Nodifi\Abr\Enums\EntityStatusCode;
@@ -11,127 +9,119 @@ use App\Nodifi\Abr\Requests\SearchByAcn;
 use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
+use Tests\Unit\Abr\AbrTestCase;
 
-/**
- * @group Abr
- * @group Abr-Integration
- */
-class SearchByAcnTest extends AbrTestCase
-{
-    /** @test */
-    public function it_can_search_by_acn()
-    {
-        Saloon::fake([
-            SearchByAcn::class => MockResponse::fixture('abr/acn-search-661663681'),
-        ]);
+uses(AbrTestCase::class);
 
-        $response = $this->client->searchByAcn('661663681');
+it('can search by acn', function () {
+    Saloon::fake([
+        SearchByAcn::class => MockResponse::fixture('abr/acn-search-661663681'),
+    ]);
 
-        tap($response->results[0], function (BusinessEntity $entity) {
-            $this->assertTrue(Date::parse('2022-08-12')->equalTo($entity->recordLastUpdatedDate));
+    $response = $this->client->searchByAcn('661663681');
 
-            $this->assertCount(1, $entity->ABN);
-            $this->assertSame('85661663681', $entity->ABN[0]->identifierValue);
-            $this->assertSame(YesNo::Yes, $entity->ABN[0]->isCurrentIndicator);
-            $this->assertNull($entity->ABN[0]->replacedIdentifierValue);
-            $this->assertNull($entity->ABN[0]->replacedFrom);
+    tap($response->results[0], function (BusinessEntity $entity) {
+        expect(Date::parse('2022-08-12')->equalTo($entity->recordLastUpdatedDate))->toBeTrue();
 
-            $this->assertCount(1, $entity->entityStatus);
-            $this->assertSame(EntityStatusCode::Active, $entity->entityStatus[0]->entityStatusCode);
-            $this->assertTrue(Date::parse('2022-08-12')->equalTo($entity->entityStatus[0]->effectiveFrom));
-            $this->assertNull($entity->entityStatus[0]->effectiveTo);
+        expect($entity->ABN)->toHaveCount(1);
+        expect($entity->ABN[0]->identifierValue)->toBe('85661663681');
+        expect($entity->ABN[0]->isCurrentIndicator)->toBe(YesNo::Yes);
+        expect($entity->ABN[0]->replacedIdentifierValue)->toBeNull();
+        expect($entity->ABN[0]->replacedFrom)->toBeNull();
 
-            $this->assertSame('661663681', $entity->ASICNumber);
+        expect($entity->entityStatus)->toHaveCount(1);
+        expect($entity->entityStatus[0]->entityStatusCode)->toBe(EntityStatusCode::Active);
+        expect(Date::parse('2022-08-12')->equalTo($entity->entityStatus[0]->effectiveFrom))->toBeTrue();
+        expect($entity->entityStatus[0]->effectiveTo)->toBeNull();
 
-            $this->assertSame('PRV', $entity->entityType->entityTypeCode);
-            $this->assertSame('Australian Private Company', $entity->entityType->entityDescription);
+        expect($entity->ASICNumber)->toBe('661663681');
 
-            $this->assertCount(1, $entity->goodsAndServicesTax);
-            $this->assertTrue(Date::parse('2022-08-12')->equalTo($entity->goodsAndServicesTax[0]->effectiveFrom));
-            $this->assertNull($entity->goodsAndServicesTax[0]->effectiveTo);
+        expect($entity->entityType->entityTypeCode)->toBe('PRV');
+        expect($entity->entityType->entityDescription)->toBe('Australian Private Company');
 
-            // Applies only to individuals / sole traders
-            $this->assertEmpty($entity->legalName);
+        expect($entity->goodsAndServicesTax)->toHaveCount(1);
+        expect(Date::parse('2022-08-12')->equalTo($entity->goodsAndServicesTax[0]->effectiveFrom))->toBeTrue();
+        expect($entity->goodsAndServicesTax[0]->effectiveTo)->toBeNull();
 
-            $this->assertCount(1, $entity->mainName);
-            $this->assertSame('ELEGANT BRICKWORX PTY LTD', $entity->mainName[0]->organisationName);
-            $this->assertTrue(Date::parse('2022-08-12')->equalTo($entity->mainName[0]->effectiveFrom));
-            $this->assertNull($entity->mainName[0]->effectiveTo);
-            $this->assertNull($entity->mainName[0]->effectiveToBlank);
+        // Applies only to individuals / sole traders
+        expect($entity->legalName)->toBeEmpty();
 
-            $this->assertEmpty($entity->mainTradingName);
-            $this->assertEmpty($entity->otherTradingName);
+        expect($entity->mainName)->toHaveCount(1);
+        expect($entity->mainName[0]->organisationName)->toBe('ELEGANT BRICKWORX PTY LTD');
+        expect(Date::parse('2022-08-12')->equalTo($entity->mainName[0]->effectiveFrom))->toBeTrue();
+        expect($entity->mainName[0]->effectiveTo)->toBeNull();
+        expect($entity->mainName[0]->effectiveToBlank)->toBeNull();
 
-            $this->assertCount(1, $entity->mainBusinessPhysicalAddress);
-            $this->assertSame('NSW', $entity->mainBusinessPhysicalAddress[0]->stateCode);
-            $this->assertSame('2163', $entity->mainBusinessPhysicalAddress[0]->postcode);
-            $this->assertTrue(Date::parse('2022-08-12')->equalTo($entity->mainBusinessPhysicalAddress[0]->effectiveFrom));
-            $this->assertNull($entity->mainBusinessPhysicalAddress[0]->effectiveTo);
+        expect($entity->mainTradingName)->toBeEmpty();
+        expect($entity->otherTradingName)->toBeEmpty();
 
-            $this->assertNull($entity->mainPostalPhysicalAddress);
-            $this->assertEmpty($entity->businessName);
-            $this->assertEmpty($entity->ACNCRegistration);
-        });
-    }
+        expect($entity->mainBusinessPhysicalAddress)->toHaveCount(1);
+        expect($entity->mainBusinessPhysicalAddress[0]->stateCode)->toBe('NSW');
+        expect($entity->mainBusinessPhysicalAddress[0]->postcode)->toBe('2163');
+        expect(Date::parse('2022-08-12')->equalTo($entity->mainBusinessPhysicalAddress[0]->effectiveFrom))->toBeTrue();
+        expect($entity->mainBusinessPhysicalAddress[0]->effectiveTo)->toBeNull();
 
-    /** @test */
-    public function it_searches_for_business_acn_entity()
-    {
-        Saloon::fake([
-            SearchByAcn::class => MockResponse::fixture('abr/acn-search-619419028'),
-        ]);
+        expect($entity->mainPostalPhysicalAddress)->toBeNull();
+        expect($entity->businessName)->toBeEmpty();
+        expect($entity->ACNCRegistration)->toBeEmpty();
+    });
+});
 
-        $response = $this->client->searchByAcn('619419028');
+it('searches for business acn entity', function () {
+    Saloon::fake([
+        SearchByAcn::class => MockResponse::fixture('abr/acn-search-619419028'),
+    ]);
 
-        tap($response->results[0], function (BusinessEntity $entity) {
-            $this->assertTrue(Date::parse('2023-01-11')->equalTo($entity->recordLastUpdatedDate));
+    $response = $this->client->searchByAcn('619419028');
 
-            $this->assertCount(1, $entity->ABN);
-            $this->assertSame('19619419028', $entity->ABN[0]->identifierValue);
-            $this->assertSame(YesNo::Yes, $entity->ABN[0]->isCurrentIndicator);
-            $this->assertNull($entity->ABN[0]->replacedIdentifierValue);
-            $this->assertNull($entity->ABN[0]->replacedFrom);
+    tap($response->results[0], function (BusinessEntity $entity) {
+        expect(Date::parse('2023-01-11')->equalTo($entity->recordLastUpdatedDate))->toBeTrue();
 
-            $this->assertCount(1, $entity->entityStatus);
-            $this->assertSame(EntityStatusCode::Active, $entity->entityStatus[0]->entityStatusCode);
-            $this->assertTrue(Date::parse('2018-12-18')->equalTo($entity->entityStatus[0]->effectiveFrom));
-            $this->assertNull($entity->entityStatus[0]->effectiveTo);
+        expect($entity->ABN)->toHaveCount(1);
+        expect($entity->ABN[0]->identifierValue)->toBe('19619419028');
+        expect($entity->ABN[0]->isCurrentIndicator)->toBe(YesNo::Yes);
+        expect($entity->ABN[0]->replacedIdentifierValue)->toBeNull();
+        expect($entity->ABN[0]->replacedFrom)->toBeNull();
 
-            $this->assertSame('619419028', $entity->ASICNumber);
+        expect($entity->entityStatus)->toHaveCount(1);
+        expect($entity->entityStatus[0]->entityStatusCode)->toBe(EntityStatusCode::Active);
+        expect(Date::parse('2018-12-18')->equalTo($entity->entityStatus[0]->effectiveFrom))->toBeTrue();
+        expect($entity->entityStatus[0]->effectiveTo)->toBeNull();
 
-            $this->assertSame('PRV', $entity->entityType->entityTypeCode);
-            $this->assertSame('Australian Private Company', $entity->entityType->entityDescription);
+        expect($entity->ASICNumber)->toBe('619419028');
 
-            $this->assertCount(1, $entity->goodsAndServicesTax);
-            $this->assertTrue(Date::parse('2019-04-01')->equalTo($entity->goodsAndServicesTax[0]->effectiveFrom));
-            $this->assertNull($entity->goodsAndServicesTax[0]->effectiveTo);
+        expect($entity->entityType->entityTypeCode)->toBe('PRV');
+        expect($entity->entityType->entityDescription)->toBe('Australian Private Company');
 
-            $this->assertEmpty($entity->legalName);
+        expect($entity->goodsAndServicesTax)->toHaveCount(1);
+        expect(Date::parse('2019-04-01')->equalTo($entity->goodsAndServicesTax[0]->effectiveFrom))->toBeTrue();
+        expect($entity->goodsAndServicesTax[0]->effectiveTo)->toBeNull();
 
-            $this->assertCount(2, $entity->mainName);
-            $this->assertSame('NODIFI PTY LTD', $entity->mainName[0]->organisationName);
-            $this->assertTrue(Date::parse('2018-12-20')->equalTo($entity->mainName[0]->effectiveFrom));
-            $this->assertNull($entity->mainName[0]->effectiveTo);
-            $this->assertNull($entity->mainName[0]->effectiveToBlank);
+        expect($entity->legalName)->toBeEmpty();
 
-            $this->assertEmpty($entity->mainTradingName);
-            $this->assertEmpty($entity->otherTradingName);
+        expect($entity->mainName)->toHaveCount(2);
+        expect($entity->mainName[0]->organisationName)->toBe('NODIFI PTY LTD');
+        expect(Date::parse('2018-12-20')->equalTo($entity->mainName[0]->effectiveFrom))->toBeTrue();
+        expect($entity->mainName[0]->effectiveTo)->toBeNull();
+        expect($entity->mainName[0]->effectiveToBlank)->toBeNull();
 
-            $this->assertCount(2, $entity->mainBusinessPhysicalAddress);
-            $this->assertSame('SA', $entity->mainBusinessPhysicalAddress[0]->stateCode);
-            $this->assertSame('5037', $entity->mainBusinessPhysicalAddress[0]->postcode);
-            $this->assertTrue(Date::parse('2022-12-05')->equalTo($entity->mainBusinessPhysicalAddress[0]->effectiveFrom));
-            $this->assertNull($entity->mainBusinessPhysicalAddress[0]->effectiveTo);
+        expect($entity->mainTradingName)->toBeEmpty();
+        expect($entity->otherTradingName)->toBeEmpty();
 
-            $this->assertNull($entity->mainPostalPhysicalAddress);
+        expect($entity->mainBusinessPhysicalAddress)->toHaveCount(2);
+        expect($entity->mainBusinessPhysicalAddress[0]->stateCode)->toBe('SA');
+        expect($entity->mainBusinessPhysicalAddress[0]->postcode)->toBe('5037');
+        expect(Date::parse('2022-12-05')->equalTo($entity->mainBusinessPhysicalAddress[0]->effectiveFrom))->toBeTrue();
+        expect($entity->mainBusinessPhysicalAddress[0]->effectiveTo)->toBeNull();
 
-            $this->assertCount(2, $entity->businessName);
-            $this->assertSame('Nodifi', $entity->businessName[0]->organisationName);
-            $this->assertTrue(Date::parse('2023-01-11')->equalTo($entity->businessName[0]->effectiveFrom));
-            $this->assertNull($entity->businessName[0]->effectiveTo);
-            $this->assertNull($entity->businessName[0]->effectiveToBlank);
+        expect($entity->mainPostalPhysicalAddress)->toBeNull();
 
-            $this->assertEmpty($entity->ACNCRegistration);
-        });
-    }
-}
+        expect($entity->businessName)->toHaveCount(2);
+        expect($entity->businessName[0]->organisationName)->toBe('Nodifi');
+        expect(Date::parse('2023-01-11')->equalTo($entity->businessName[0]->effectiveFrom))->toBeTrue();
+        expect($entity->businessName[0]->effectiveTo)->toBeNull();
+        expect($entity->businessName[0]->effectiveToBlank)->toBeNull();
+
+        expect($entity->ACNCRegistration)->toBeEmpty();
+    });
+});

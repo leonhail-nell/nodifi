@@ -12,7 +12,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('flx1_settings', function (Blueprint $table) {
-            $table->text('value')->change();
+            $table->text('value')->nullable()->default(null)->change();
         });
     }
 

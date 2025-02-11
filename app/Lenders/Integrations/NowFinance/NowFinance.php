@@ -120,8 +120,8 @@ trait NowFinance
             $previousIncome = ($incomes->first->isPrevious()) ? $incomes->first->isPrevious() : $incomes->first->isSecondary();
 
             $details = [
-                $prefix.'duration_months' => $currentIncome?->start_date?->diffInMonths($currentIncome->end_date) ?: 1,
-                $prefix.'previous_duration_months' => $previousIncome?->start_date?->diffInMonths($previousIncome->end_date),
+                $prefix.'duration_months' => (int) $currentIncome?->months_active ?: 1,
+                $prefix.'previous_duration_months' => (int) $previousIncome?->months_active,
             ];
 
             $applicantEmployerDetails = array_merge($applicantEmployerDetails, $details, $employerIncomeDetails);

@@ -8,6 +8,8 @@ use App\Actions\GlassGuide\GetVariants;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use Exception;
 use Illuminate\Support\Facades\Cache;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use RicorocksDigitalAgency\Soap\Facades\Soap;
 use RicorocksDigitalAgency\Soap\Response\Response;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -15,9 +17,7 @@ use stdClass;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group GlassGuide
- */
+#[Group('GlassGuide')]
 class GetVariantsTest extends TestCase
 {
     use HasPayloads;
@@ -25,7 +25,7 @@ class GetVariantsTest extends TestCase
 
     private $action;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -34,8 +34,8 @@ class GetVariantsTest extends TestCase
         $this->action = $this->app->get(GetVariants::class);
     }
 
-    /** @test */
-    public function it_retrieves_data()
+    #[Test]
+    public function it_retrieves_data(): void
     {
         Soap::fake([
             config('services.glassguide.base_url') => Response::new(
@@ -64,16 +64,16 @@ class GetVariantsTest extends TestCase
         $this->assertMatchesSnapshot(collect($result)->toArray());
     }
 
-    /** @test */
-    public function it_handles_invalid_request()
+    #[Test]
+    public function it_handles_invalid_request(): void
     {
         $result = call_user_func($this->action, new GlassGuidePageRequest([]));
 
         $this->assertEquals([], $result);
     }
 
-    /** @test */
-    public function it_doesnt_cache_invalid_response()
+    #[Test]
+    public function it_doesnt_cache_invalid_response(): void
     {
         Soap::fake([
             config('services.glassguide.base_url') => Response::new(

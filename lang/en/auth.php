@@ -12,10 +12,6 @@ return [
     |
     */
 
-    'failed' => 'These credentials do not match our records.',
-    'password' => 'The provided password is incorrect.',
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
-
     'two_factor_setup_required' => 'Two factor authentication must be configured.',
     'two_factor_code_required' => 'Two factor authentication code is required.',
     'two_factor_code_invalid' => 'Two factor authentication code is invalid.',

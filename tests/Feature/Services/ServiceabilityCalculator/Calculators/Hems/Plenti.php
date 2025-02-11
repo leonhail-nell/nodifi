@@ -3,11 +3,12 @@
 namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems;
 
 use App\Nodifi\Serviceability\Enum\ApplicableCalculation;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
 abstract class Plenti extends Hems
 {
-    /** @test */
+    #[Test]
     public function it_services_a_single_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->singleApplicantInput());
@@ -22,7 +23,7 @@ abstract class Plenti extends Hems
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_joint_applicant_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput());
@@ -37,7 +38,7 @@ abstract class Plenti extends Hems
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_single_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->singleApplicantInput(1));
@@ -52,7 +53,7 @@ abstract class Plenti extends Hems
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_joint_applicant_with_dependants(): void
     {
         $calculator = $this->calculator($this->jointApplicantInput(1, [
@@ -69,7 +70,7 @@ abstract class Plenti extends Hems
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_single_applicant_with_nbs_with_no_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput());
@@ -84,7 +85,7 @@ abstract class Plenti extends Hems
         $this->assertTrue($calculator->serviceable());
     }
 
-    /** @test */
+    #[Test]
     public function it_services_a_single_applicant_with_nbs_with_dependants(): void
     {
         $calculator = $this->calculator($this->nonBorrowingSpouseInput(1, [

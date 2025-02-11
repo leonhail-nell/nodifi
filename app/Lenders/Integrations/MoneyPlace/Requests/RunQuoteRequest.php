@@ -18,8 +18,8 @@ use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
 use App\Lenders\Requests\LenderQuoteRequest;
 use Illuminate\Validation\Rule;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
 class RunQuoteRequest extends LenderQuoteRequest implements HasBody, ShouldTraceRequest

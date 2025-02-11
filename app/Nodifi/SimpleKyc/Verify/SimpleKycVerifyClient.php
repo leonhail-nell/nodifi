@@ -24,7 +24,7 @@ use App\Nodifi\SimpleKyc\Verify\Resources\GetReportResponse;
 use App\Nodifi\SimpleKyc\Verify\Resources\SearchApiResponse;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Http\Response;
-use Saloon\Contracts\Response as SaloonResponse;
+use Saloon\Http\Response as SaloonResponse;
 
 class SimpleKycVerifyClient implements Client
 {

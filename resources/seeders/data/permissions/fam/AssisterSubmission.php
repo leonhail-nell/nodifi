@@ -3,7 +3,6 @@
 $resource = 'assister-submissions';
 
 return [
-
     'resource' => $resource,
 
     [

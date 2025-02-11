@@ -3,7 +3,6 @@
 $resource = 'organisations';
 
 return [
-
     'resource' => $resource,
 
     [

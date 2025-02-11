@@ -154,7 +154,7 @@ class ProxyHelpers
                     break;
 
                 default:
-                    //quotes
+                    // quotes
 
                     $attributes = (empty($payloadData['attributes'])) ? null : self::setComparisonRate($payloadData['attributes']);
 
@@ -414,14 +414,14 @@ class ProxyHelpers
         }
     }
 
-    public static function getTimeInPreviousEmploymentMonths($incomes)  //get the time in previous employment month  (round one month to 30 days, return a float value)
+    public static function getTimeInPreviousEmploymentMonths($incomes)  // get the time in previous employment month  (round one month to 30 days, return a float value)
     {
         $previous_income = self::getLatestPreviousIncome($incomes);
 
         if (! empty($previous_income->start_date) && ! empty($previous_income->end_date)) {
             $days = self::diff_in_days($previous_income->start_date->toDateString(), $previous_income->end_date->toDateString());
 
-            return (float) $days / 30;  //round one month to 30 days;
+            return (float) $days / 30;  // round one month to 30 days;
         }
 
         return data_get($previous_income, 'estimated_term_in_months', 0);
@@ -446,7 +446,7 @@ class ProxyHelpers
         return self::diff_in_days($start_date, $now);
     }
 
-    public static function getGstRegisteredTerm($income, $business) //term in year
+    public static function getGstRegisteredTerm($income, $business) // term in year
     {
         if (! empty($business->date_registered_gst)) {
             return (float) (self::diff_in_days_from_now($business->date_registered_gst)) / 365;
@@ -459,7 +459,7 @@ class ProxyHelpers
         return 0;
     }
 
-    public static function getAbnRegisteredTerm($income, $business)  //term in year
+    public static function getAbnRegisteredTerm($income, $business)  // term in year
     {
         if (! empty($business->date_registered_abn)) {
             return (float) (self::diff_in_days_from_now($business->date_registered_abn)) / 365;
@@ -472,7 +472,7 @@ class ProxyHelpers
         return 0;
     }
 
-    public static function getTimeInEmploymentMonths($income)  //get the time in current employment month (round one month to 30 days, return a float value)
+    public static function getTimeInEmploymentMonths($income)  // get the time in current employment month (round one month to 30 days, return a float value)
     {
         $current_income = self::getCurrentIncome($income);
         $months = 0;
@@ -481,7 +481,7 @@ class ProxyHelpers
             $now = Date::now();
             $days = self::diff_in_days($current_income->start_date, $now);
 
-            return (float) $days / 30;  //round one month to 30 days;
+            return (float) $days / 30;  // round one month to 30 days;
         }
 
         if (! empty($current_income->estimated_term_in_months)) {
@@ -513,9 +513,9 @@ class ProxyHelpers
         $start_date = Date::parse($occupancies->start_date);
         $now = Date::now();
 
-        $diff = $start_date->diffInMonths($now);
+        $diff = $start_date->diffInMonths($now, absolute: true);
 
-        return $diff;
+        return (int) $diff;
     }
 
     public static function getTermPreviousResidential($occupancy)
@@ -536,7 +536,7 @@ class ProxyHelpers
                     $start_date = Date::parse($value['start_date']);
                     $end_date = Date::parse($value['end_date']);
 
-                    $diff = $start_date->diffInMonths($end_date);
+                    $diff = (int) $start_date->diffInMonths($end_date, absolute: true);
 
                     $date_diff[] = $diff;
                 }

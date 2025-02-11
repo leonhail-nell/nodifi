@@ -5,10 +5,9 @@ namespace Tests\Feature\SupportingDocuments\RequiredDocument;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\SupportingDocuments\RequiredDocument\BankStatement\CentrelinkStatement;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group SupportingDocuments
- */
+#[Group('SupportingDocuments')]
 class CentrelinkStatementTest extends IndividualDocumentTest
 {
     protected static string $document = CentrelinkStatement::class;

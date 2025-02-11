@@ -21,14 +21,16 @@ final class RequestRateEstimate extends ApplicationSubmission
             RequestRateEstimateRequest::make($this->traveler->getLenderSubmission())
         );
 
-        if (($error = $this->traveler->getLastResponse())->failed()) {
+        $error = $this->traveler->getLastResponse();
+
+        if (is_null($error) || $error->failed()) {
             Log::error('Validation errors encountered when starting rate estimate with Wisr', [
-                'reference' => $error->json('traceId'), // Not to be confused with our internal trace ID
-                'message' => $error->json('title'),
-                'errors' => $error->json('errors'),
+                'reference' => $error?->json('traceId'), // Not to be confused with our internal trace ID
+                'message' => $error?->json('title'),
+                'errors' => $error?->json('errors'),
             ]);
 
-            throw RateEstimateException::unableToStart($this->traveler->getLastResponse());
+            throw RateEstimateException::unableToStart($error);
         }
 
         $this->traveler->setWisrApplicationId($response->wisrApplicationId);

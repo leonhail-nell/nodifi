@@ -18,8 +18,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Saloon\Contracts\Response;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 
 class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications
 {

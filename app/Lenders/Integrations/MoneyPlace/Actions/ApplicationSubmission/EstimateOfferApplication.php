@@ -37,7 +37,7 @@ final class EstimateOfferApplication extends ApplicationSubmission
 
         $errorResponse = $this->traveler->getLastResponse();
 
-        if (is_string($errors = $errorResponse->json('errors'))) {
+        if (is_string($errors = $errorResponse?->json('errors'))) {
             $applicantEmail = $this->traveler->getApplication()->primaryApplicant()->email;
 
             if (Str::contains($errors, 'Customer has already received a rate estimate')
@@ -50,7 +50,7 @@ final class EstimateOfferApplication extends ApplicationSubmission
         }
 
         Log::error('Validation errors encountered when estimating offer with Money Place', [
-            'reference' => $errorResponse->json('id'), // Not to be confused with our internal trace ID
+            'reference' => $errorResponse?->json('id'), // Not to be confused with our internal trace ID
             'errors' => $errors,
         ]);
 
@@ -68,13 +68,13 @@ final class EstimateOfferApplication extends ApplicationSubmission
                 EstimateOfferApplicationRequest::make($this->traveler->getLenderSubmission())
             );
 
-            if (($error = $this->traveler->getLastResponse())->failed()) {
+            if (($error = $this->traveler->getLastResponse())?->failed()) {
                 Log::error('Validation errors encountered when estimating offer with Money Place', [
                     'reference' => $error->json('id'), // Not to be confused with our internal trace ID
                     'errors' => $error->json('errors'),
                 ]);
 
-                throw EstimateOfferException::unableToEstimate($this->traveler->getLastResponse());
+                throw EstimateOfferException::unableToEstimate($error);
             }
 
             $estimateId = $this->getEstimateId($response);

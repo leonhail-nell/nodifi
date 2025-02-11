@@ -7,6 +7,7 @@ namespace Tests\Unit\TypeScriptTransformer;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use App\TypeScriptTransformer\EnumWriter;
 use App\TypeScriptTransformer\TypeWriter;
+use PHPUnit\Framework\Attributes\Test;
 use ReflectionClass;
 use Spatie\Enum\Enum;
 use Spatie\LaravelData\Data;
@@ -20,9 +21,7 @@ class WriterTest extends TestCase
 {
     use MatchesSnapshots;
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_transforms_types_seperated_from_enums_correctly(): void
     {
         $collection = TypesCollection::create();
@@ -39,9 +38,7 @@ class WriterTest extends TestCase
         $this->assertMatchesTextSnapshot((new EnumWriter())->format($collection));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_handles_non_backed_enums(): void
     {
         $shouldFailGracefullyAndReturnNull = $this->app->make(AsConstEnumTransformer::class)->transform(new ReflectionClass(TestEnum::class), 'TestEnum');

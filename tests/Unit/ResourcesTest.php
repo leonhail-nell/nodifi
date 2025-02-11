@@ -4,12 +4,13 @@ namespace Tests\Unit;
 
 use App\Http\Helpers\JsonApi\Resources;
 use Illuminate\Database\Eloquent\Model;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class ResourcesTest extends TestCase
 {
-    /** @test */
-    public function it_can_fetch_related_aliases()
+    #[Test]
+    public function it_can_fetch_related_aliases(): void
     {
         config(['models.tenants.related.class' => Related::class]);
 

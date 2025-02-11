@@ -2,49 +2,36 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications;
-
 use App\Actions\Applications\ConvertToFile;
 use App\Enums\LenderSlug;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Illuminate\Support\Facades\Storage;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class ConvertToFileTest extends TenantedTestCase
-{
-    /**
-     * @test
-     */
-    public function it_returns_a_valid_file_path(): void
-    {
-        Storage::fake();
+uses(TenantedTestCase::class)
+    ->group('Applications');
 
-        $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+it('returns a valid file path', function () {
+    Storage::fake();
 
-        $path = ConvertToFile::make()->__invoke($application);
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
 
-        Storage::assertExists($path);
-    }
+    $path = ConvertToFile::make()->__invoke($application);
 
-    /**
-     * @test
-     */
-    public function it_returns_the_file_url()
-    {
-        Storage::fake();
+    Storage::assertExists($path);
+});
 
-        $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+it('returns the file url', function () {
+    Storage::fake();
 
-        $path = ConvertToFile::make()->__invoke($application);
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
 
-        $uri = ConvertToFile::make()->__invoke(
-            application: $application,
-            returnUrl: true,
-        );
+    $path = ConvertToFile::make()->__invoke($application);
 
-        $this->assertEquals(asset($path), $uri);
-    }
-}
+    $uri = ConvertToFile::make()->__invoke(
+        application: $application,
+        returnUrl: true,
+    );
+
+    expect($uri)->toEqual(asset($path));
+});

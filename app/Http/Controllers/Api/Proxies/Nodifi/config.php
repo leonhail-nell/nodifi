@@ -204,14 +204,14 @@ $quotes = [
         'function' => null,
     ],
 
-    //assets
+    // assets
     'property_owner' => [
         'resource' => 'assets',
         'field' => null,
         'function' => 'setPropertyOwner',
     ],
 
-    //user settings
+    // user settings
     'asset_broker' => [
         'resource' => 'user_settings',
         'field' => null,

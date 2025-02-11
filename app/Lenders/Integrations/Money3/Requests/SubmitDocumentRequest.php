@@ -11,9 +11,9 @@ use App\Lenders\Requests\LenderRequest;
 use App\Models\Application\LenderSubmission;
 use Illuminate\Support\Facades\Storage;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Data\MultipartValue;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasMultipartBody;
 
 final class SubmitDocumentRequest extends LenderRequest implements HasBody, ShouldTraceRequest

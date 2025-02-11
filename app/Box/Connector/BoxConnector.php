@@ -5,8 +5,8 @@ namespace App\Box\Connector;
 use App\Box\Requests\TokenRequest;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
-use Saloon\Contracts\PendingRequest;
 use Saloon\Http\Connector;
+use Saloon\Http\PendingRequest;
 
 class BoxConnector extends Connector
 {

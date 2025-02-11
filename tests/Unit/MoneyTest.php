@@ -4,17 +4,18 @@ namespace Tests\Unit;
 
 use App\Nodifi\Money\Money;
 use Brick\Money\Currency;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class MoneyTest extends TestCase
 {
-    /** @test */
+    #[Test]
     public function it_always_uses_aud(): void
     {
         $this->assertEquals(Money::make(10000)->getCurrency(), Currency::ofCountry('AU'));
     }
 
-    /** @test */
+    #[Test]
     public function it_can_convert_money_to_decimal(): void
     {
         $this->assertSame('10000.00', Money::make(10000)->toDecimal());
@@ -23,7 +24,7 @@ class MoneyTest extends TestCase
         $this->assertSame('0.00', Money::make(null)->toDecimal());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_convert_money_to_dollars(): void
     {
         $this->assertSame('$10,000.00', Money::make(10000)->toDollars());
@@ -32,7 +33,7 @@ class MoneyTest extends TestCase
         $this->assertSame('$0.00', Money::make(null)->toDollars());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_convert_money_to_float(): void
     {
         $this->assertSame(10000.00, Money::make(10000)->toFloat());
@@ -41,7 +42,7 @@ class MoneyTest extends TestCase
         $this->assertSame(0.0, Money::make(null)->toFloat());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_convert_money_to_integer(): void
     {
         $this->assertSame(10000, Money::make(10000)->toInteger());
@@ -51,8 +52,8 @@ class MoneyTest extends TestCase
         $this->assertSame(0, Money::make(null)->toInteger());
     }
 
-    /** @test */
-    public function it_can_resolve_money_from_serialised_json()
+    #[Test]
+    public function it_can_resolve_money_from_serialised_json(): void
     {
         $this->assertEquals(
             $money = Money::make(100),
@@ -60,7 +61,7 @@ class MoneyTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_can_call_static_methods_on_base_class(): void
     {
         $this->assertEquals(
@@ -69,7 +70,7 @@ class MoneyTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_can_negate_a_money_instance(): void
     {
         $this->assertEquals(

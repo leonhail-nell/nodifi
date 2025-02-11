@@ -3,7 +3,6 @@
 $resource = 'occupancies';
 
 return [
-
     'resource' => $resource,
 
     [

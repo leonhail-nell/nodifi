@@ -3,7 +3,6 @@
 $resource = 'kinds';
 
 return [
-
     'resource' => $resource,
 
     [

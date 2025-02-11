@@ -3,11 +3,12 @@
 namespace Tests\Unit\Enum\Kyc\SimpleKyc;
 
 use App\Nodifi\Enum\Kyc\SimpleKyc\ResponseCode;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * @group SimpleKyc
- */
+#[Group('SimpleKyc')]
 class ResponseCodeTest extends TestCase
 {
     public static function responseCodeProvider(): array
@@ -24,15 +25,12 @@ class ResponseCodeTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider responseCodeProvider
-     */
+    #[DataProvider('responseCodeProvider')]
+    #[Test]
     public function it_resolves_enum_from_response_code_string(
         string $responseCode,
         ?ResponseCode $enum,
-    ) {
+    ): void {
         $this->assertSame($enum, ResponseCode::fromResponseCode($responseCode));
     }
 }

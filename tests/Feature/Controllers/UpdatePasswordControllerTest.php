@@ -90,6 +90,6 @@ describe(PasswordController::class, function () {
             headers: $this->authenticateAs($this->user),
         )
             ->assertUnprocessable()
-            ->assertJsonPath('message', 'The password confirmation does not match.');
+            ->assertJsonPath('message', 'The password field confirmation does not match.');
     });
 });

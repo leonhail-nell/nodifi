@@ -8,8 +8,8 @@ use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\Requests\SubmitApplicationRequest;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Models\Application\Lender;
-use Saloon\Contracts\Response;
 use Saloon\Http\Request;
+use Saloon\Http\Response;
 
 class SubmitApplication extends BaseSubmitApplication
 {

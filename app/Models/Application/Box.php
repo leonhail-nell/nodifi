@@ -32,9 +32,7 @@ class Box extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -82,7 +80,7 @@ class Box extends Model
         return $this->morphMany(Validation::class, 'validatable');
     }
 
-    public function token(): Attribute
+    protected function token(): Attribute
     {
         return Attribute::make(
             get: fn ($value, $attributes) => app(BoxApi::class)->token()

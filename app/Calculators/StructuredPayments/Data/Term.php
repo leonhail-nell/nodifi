@@ -64,9 +64,9 @@ final readonly class Term
     private function addPeriod(CarbonInterface $period): CarbonInterface
     {
         return match ($this->frequency) {
-            PaymentFrequency::Weekly => $period->addRealWeek(),
+            PaymentFrequency::Weekly => $period->addUTCUnit('week', 1),
             PaymentFrequency::Monthly => $period->addMonthNoOverflow(),
-            PaymentFrequency::Fortnightly => $period->addRealWeeks(2),
+            PaymentFrequency::Fortnightly => $period->addUTCUnit('week', 2),
             PaymentFrequency::Quarterly => $period->addQuarterNoOverflow(),
             PaymentFrequency::HalfYearly => $period->addMonthsNoOverflow(6),
             PaymentFrequency::Annual => $period->addYearNoOverflow(),

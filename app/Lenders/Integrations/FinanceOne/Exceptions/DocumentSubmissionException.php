@@ -6,13 +6,13 @@ namespace App\Lenders\Integrations\FinanceOne\Exceptions;
 
 use App\Lenders\Integrations\FinanceOne\Exceptions\Concerns\HasResponseExceptions;
 use Exception;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class DocumentSubmissionException extends Exception
 {
     use HasResponseExceptions;
 
-    public static function submissionFailed(Response $response): static
+    public static function submissionFailed(Response $response): self
     {
         return static::fromResponse(
             'Finance One submit document request was not successful',
@@ -20,7 +20,7 @@ class DocumentSubmissionException extends Exception
         );
     }
 
-    public static function unableToSubmitDocuments(Response $response): static
+    public static function unableToSubmitDocuments(?Response $response): self
     {
         return static::fromResponse(
             'Unable to submit Finance One document',

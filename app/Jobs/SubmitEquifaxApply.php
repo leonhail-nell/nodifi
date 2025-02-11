@@ -26,7 +26,7 @@ class SubmitEquifaxApply implements ShouldQueue
         public EquifaxApplyData $data,
     ) {}
 
-    public function handle()
+    public function handle(): void
     {
         $request = new EquifaxApplyRequest($this->data, $this->report->user->isInternal());
 
@@ -50,10 +50,13 @@ class SubmitEquifaxApply implements ShouldQueue
                 SubmitPreviousEnquiry::dispatch($this->report);
             }
         } catch (RequestException $e) {
+            /** @var \App\Equifax\Responses\EquifaxResponse */
+            $response = $e->getResponse();
+
             $this->report->fill([
-                'equifax_id' => $e->getResponse()->equifaxId(),
+                'equifax_id' => $response->equifaxId(),
                 'status' => Status::Failed,
-                'response' => $e->getResponse()->body(),
+                'response' => $response->body(),
             ]);
         } catch (EquifaxClientException $e) {
             $this->report->fill([

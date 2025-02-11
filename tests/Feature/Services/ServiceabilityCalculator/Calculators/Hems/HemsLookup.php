@@ -6,6 +6,8 @@ use Database\Seeders\HemsLendersSeeder;
 use Database\Seeders\HemsTableSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\App;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AssertsMoney;
 use Tests\Feature\Services\ServiceabilityCalculator\Concerns\HasServiceabilityInput;
 use Tests\TestCase;
@@ -31,11 +33,8 @@ abstract class HemsLookup extends TestCase
      */
     abstract protected function calculator(): string;
 
-    /**
-     * @test
-     *
-     * @dataProvider hemsLookupProvider
-     */
+    #[DataProvider('hemsLookupProvider')]
+    #[Test]
     public function it_runs_through_the_entire_hems_table(
         int $applicants,
         int $dependants,

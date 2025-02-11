@@ -581,7 +581,7 @@ it('set the invitee as owner of application', function () {
         ], $this->authenticateAsGuest())
         ->assertOk();
 
-    //Refresh the application to get the owner
+    // Refresh the application to get the owner
     $application = Application::firstWhere('guid', $application->guid);
 
     Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application) {
@@ -633,7 +633,7 @@ it('disallows invitee as application owner in owned application', function () {
 
     expect($user)->id->toBe('852942001275138051');
 
-    //set the owner of the application
+    // set the owner of the application
     $application->owner()->associate($user)->save();
 
     $this
@@ -649,7 +649,7 @@ it('disallows invitee as application owner in owned application', function () {
         ], $this->authenticateAsGuest())
         ->assertOk();
 
-    //Refresh the application to get the owner
+    // Refresh the application to get the owner
     $application = Application::firstWhere('guid', $application->guid);
 
     Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application) {

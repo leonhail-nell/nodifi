@@ -8,6 +8,8 @@ use App\Models\Application\AssisterSubmission;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
@@ -28,7 +30,7 @@ class SalesforceEventSubscriberNonQueueTest extends TenantedTestCase
         yield 'Lead Id only' => [['sf-lead' => 'lead-id']];
     }
 
-    /** @test */
+    #[Test]
     public function it_wont_create_file_not_if_any_lead_opportunity_id_doesnt_exist(): void
     {
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -59,11 +61,8 @@ class SalesforceEventSubscriberNonQueueTest extends TenantedTestCase
             ->assertNotFound();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider sfExternalDataProvider
-     */
+    #[DataProvider('sfExternalDataProvider')]
+    #[Test]
     public function it_will_create_file_note(
         array $assisterSubmission,
     ): void {

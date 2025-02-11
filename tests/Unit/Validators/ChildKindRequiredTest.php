@@ -6,6 +6,7 @@ use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Asset;
 use App\Models\Application\Kind;
 use App\Nodifi\ValidationEngine\Validators\ChildKindRequiredValidator;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class ChildKindRequiredTest extends TenantedTestCase
@@ -14,7 +15,7 @@ class ChildKindRequiredTest extends TenantedTestCase
 
     private $kindIds = [];
 
-    /** @test */
+    #[Test]
     public function it_validates_child_kinds_required(): void
     {
         $validator = new $this->validator();

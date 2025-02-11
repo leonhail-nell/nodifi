@@ -11,19 +11,19 @@ use App\Http\Requests\Pages\Quotes\ListQuotesRequest;
 use App\Models\Application\QuoteSetting;
 use App\User;
 use Date;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\LaravelData\PaginatedDataCollection;
 use Tests\TenantedTestCase;
 
-/**
- * @group Quotes
- */
+#[Group('Quotes')]
 class ListQuotesTest extends TenantedTestCase
 {
     private ListQuotes $action;
 
     private ListQuotesRequest $request;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -35,8 +35,8 @@ class ListQuotesTest extends TenantedTestCase
             ->setUserResolver(fn () => $this->resolveActor('admin'));
     }
 
-    /** @test */
-    public function it_lists_quotes()
+    #[Test]
+    public function it_lists_quotes(): void
     {
         QuoteSetting::factory()->create([
             'user_id' => User::factory()->inactive(),
@@ -59,8 +59,8 @@ class ListQuotesTest extends TenantedTestCase
         $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
     }
 
-    /** @test */
-    public function it_lists_quote_templates()
+    #[Test]
+    public function it_lists_quote_templates(): void
     {
         QuoteSetting::factory()->create([
             'user_id' => User::factory()->inactive(),
@@ -80,8 +80,8 @@ class ListQuotesTest extends TenantedTestCase
         $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
     }
 
-    /** @test */
-    public function it_only_lists_quotes_and_not_templates()
+    #[Test]
+    public function it_only_lists_quotes_and_not_templates(): void
     {
         QuoteSetting::factory()->create([
             'user_id' => User::factory()->inactive(),
@@ -101,8 +101,8 @@ class ListQuotesTest extends TenantedTestCase
         $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
     }
 
-    /** @test */
-    public function it_filters_quotes()
+    #[Test]
+    public function it_filters_quotes(): void
     {
         QuoteSetting::factory()->count(5)->create();
         QuoteSetting::factory()->create([
@@ -118,8 +118,8 @@ class ListQuotesTest extends TenantedTestCase
         $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
     }
 
-    /** @test */
-    public function it_filters_by_user()
+    #[Test]
+    public function it_filters_by_user(): void
     {
         QuoteSetting::factory()->count(5)->create([
             'user_id' => $this->resolveActor('admin')->id,
@@ -137,8 +137,8 @@ class ListQuotesTest extends TenantedTestCase
         $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
     }
 
-    /** @test */
-    public function it_sorts_quotes()
+    #[Test]
+    public function it_sorts_quotes(): void
     {
         QuoteSetting::factory()->create([
             'created_at' => Date::create(2012, 1, 1),

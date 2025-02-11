@@ -29,13 +29,14 @@ use App\Nodifi\Encryption\Encrypter;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TenantedTestCase;
 
-/**
- * @group LenderConnectors
- * @group LenderConnectorCredentials
- */
+#[Group('LenderConnectors')]
+#[Group('LenderConnectorCredentials')]
 class CredentialsTest extends TenantedTestCase
 {
     public static function connectorTypeLenderProvider(): iterable
@@ -296,11 +297,8 @@ class CredentialsTest extends TenantedTestCase
         yield 'Existing saved credentials' => ['nodifi', null, 'nodifi-token'];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider connectorTypesProvider
-     */
+    #[DataProvider('connectorTypesProvider')]
+    #[Test]
     public function it_can_resolve_provider_credentials(
         string $connectorType,
         string $credentialClass,
@@ -320,7 +318,7 @@ class CredentialsTest extends TenantedTestCase
         $this->assertNotSame($connector->settings->toJson(), $connector->settings->__toString());
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_a_connector_without_settings(): void
     {
         /** @var \App\Models\Application\Connector $connector */
@@ -329,7 +327,7 @@ class CredentialsTest extends TenantedTestCase
         $this->assertNull($connector->settings);
     }
 
-    /** @test */
+    #[Test]
     public function it_allows_direct_property_access_to_real_mapped_properties(): void
     {
         $class = new class() extends Credentials
@@ -361,7 +359,7 @@ class CredentialsTest extends TenantedTestCase
         $this->assertSame('the accessible snake', $credentials->accessibleSnake);
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_mapping_of_credential_keys_to_real_properties(): void
     {
         $class = new class() extends Credentials
@@ -384,7 +382,7 @@ class CredentialsTest extends TenantedTestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_setting_of_arbitrary_properties(): void
     {
         $class = new class() extends Credentials
@@ -407,7 +405,7 @@ class CredentialsTest extends TenantedTestCase
         $credentials->dynamic = 'disallowed';
     }
 
-    /** @test */
+    #[Test]
     public function it_disallows_direct_credential_access(): void
     {
         $nowFinance = NowFinance::make([
@@ -419,11 +417,8 @@ class CredentialsTest extends TenantedTestCase
         $nowFinance->credentials;
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider connectorTypesProvider
-     */
+    #[DataProvider('connectorTypesProvider')]
+    #[Test]
     public function it_requires_valid_lender_credentials(
         string $connectorType,
         string $credentialClass,
@@ -442,12 +437,10 @@ class CredentialsTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider defaultCredentialsProvider
-     *
      * @param  callable(): \App\Models\Application\Application  $application
      */
+    #[DataProvider('defaultCredentialsProvider')]
+    #[Test]
     public function it_resolves_default_lender_credentials(
         LenderSlug $lenderSlug,
         bool $secured,
@@ -464,7 +457,7 @@ class CredentialsTest extends TenantedTestCase
         $this->assertEqualsCanonicalizing($defaults, $credentials->toArray());
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_missing_lender_quote_algorithm(): void
     {
         $this->expectException(CredentialsException::class);
@@ -472,7 +465,7 @@ class CredentialsTest extends TenantedTestCase
         Credentials::defaultFor('some-missing-lender');
     }
 
-    /** @test */
+    #[Test]
     public function it_describes_the_credentials_object(): void
     {
         $this->assertSame(
@@ -506,7 +499,7 @@ class CredentialsTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_throws_exception_when_plenti_experience_not_set(): void
     {
         $this->expectException(RuntimeException::class);
@@ -517,11 +510,8 @@ class CredentialsTest extends TenantedTestCase
         $credentials->experience();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider connectorTypeLenderProvider
-     */
+    #[DataProvider('connectorTypeLenderProvider')]
+    #[Test]
     public function it_correctly_handles_connectors_with_lenders(
         string $state,
         LenderSlug $slug,
@@ -551,7 +541,7 @@ class CredentialsTest extends TenantedTestCase
         $this->assertInstanceOf($class, $credentials);
     }
 
-    /** @test */
+    #[Test]
     public function it_returns_exception_when_connector_has_no_lender(): void
     {
         $user = User::firstWhere('username', 'testing.admin');
@@ -577,7 +567,7 @@ class CredentialsTest extends TenantedTestCase
         Credentials::forApplication($application);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_morris_no_default_credentials(): void
     {
         $this->expectException(CredentialsException::class);
@@ -585,11 +575,8 @@ class CredentialsTest extends TenantedTestCase
         Credentials::defaultFor('morris');
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider oldCredentialsProvider
-     */
+    #[DataProvider('oldCredentialsProvider')]
+    #[Test]
     public function it_remaps_old_lender_credentials_to_new_classes(
         string $fixture,
         string $credentialsClass,
@@ -601,7 +588,7 @@ class CredentialsTest extends TenantedTestCase
         $this->assertInstanceOf($credentialsClass, Connector::find($id)->settings);
     }
 
-    /** @test */
+    #[Test]
     public function it_resolves_default_simple_kyc_credentials(): void
     {
         config(['services.simplekyc.verify_api' => [
@@ -617,9 +604,7 @@ class CredentialsTest extends TenantedTestCase
         ], SimpleKyc::default()->toArray());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_resolves_default_wisr_partner_company_id_if_omitted(): void
     {
         config(['services.wisr' => [

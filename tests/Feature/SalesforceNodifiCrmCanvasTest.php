@@ -4,19 +4,19 @@ namespace Tests\Feature;
 
 use App\Models\Application\Application;
 use App\User;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
-/**
- * @group ExcludeParallel
- * @group Slow
- * @group SalesforceCanvas
- */
+#[Group('ExcludeParallel')]
+#[Group('Slow')]
+#[Group('SalesforceCanvas')]
 class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
 
-    /** @test */
+    #[Test]
     public function it_requires_the_consumer_secret_to_be_set(): void
     {
         $payload = $this->canvasPayload([]);
@@ -28,7 +28,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertStatus(500);
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_the_signed_request_be_present_in_the_payload(): void
     {
         $this
@@ -39,7 +39,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertStatus(401);
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_authorise_an_invalid_signed_request(): void
     {
         $payload = base64_encode(json_encode($this->canvasPayload([])));
@@ -52,7 +52,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertStatus(401);
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_a_valid_request_context(): void
     {
         $this
@@ -65,7 +65,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_authorises_a_validly_signed_request(): void
     {
         $payload = $this->canvasPayload([
@@ -81,7 +81,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertRedirectToRoute('inertia.applications.show', ['application' => $application, 'embed' => 'salesforce']);
     }
 
-    /** @test */
+    #[Test]
     public function it_only_authorises_an_active_user(): void
     {
         $payload = $this->canvasPayload([
@@ -97,7 +97,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertSessionHasErrors('user_id');
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_a_valid_application_guid(): void
     {
         $payload = $this->canvasPayload([
@@ -113,7 +113,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertSessionHasErrors('guid');
     }
 
-    /** @test */
+    #[Test]
     public function it_loads_tools(): void
     {
         $this->withoutExceptionHandling();
@@ -130,7 +130,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertRedirectToRoute('inertia.tools', ['embed' => 'salesforce']);
     }
 
-    /** @test */
+    #[Test]
     public function it_loads_any_route(): void
     {
         $payload = $this->canvasPayload([
@@ -146,7 +146,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertRedirect('some-url-goes-here?embed=salesforce');
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_a_url_to_redirect_to(): void
     {
         $payload = $this->canvasPayload([
@@ -162,7 +162,7 @@ class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
             ->assertValidationFields('url');
     }
 
-    /** @test */
+    #[Test]
     public function it_appends_query_paramaters_to_provided_redirect_url(): void
     {
         $payload = $this->canvasPayload([

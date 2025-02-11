@@ -6,14 +6,14 @@ use App\Lenders\DataTransferObjects\ActualPayment;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Responses\RunQuote;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group Lenders
- * @group RunQuote
- * @group RunQuoteResponses
- */
+#[Group('Lenders')]
+#[Group('RunQuote')]
+#[Group('RunQuoteResponses')]
 class MoneyPlaceTest extends TestCase
 {
     use HasPayloads;
@@ -25,7 +25,7 @@ class MoneyPlaceTest extends TestCase
         Storage::fake();
     }
 
-    /** @test */
+    #[Test]
     public function it_transforms_run_quote_request_from_money_place(): void
     {
         $dto = RunQuoteResponse::fromMoneyPlace(
@@ -56,7 +56,7 @@ class MoneyPlaceTest extends TestCase
         $this->assertSame(10.18, $dto->actualPayment->comparisonRate);
     }
 
-    /** @test */
+    #[Test]
     public function it_correctly_maps_monthly_payment(): void
     {
         $dto = RunQuoteResponse::fromMoneyPlace(

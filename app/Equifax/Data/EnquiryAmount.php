@@ -18,7 +18,7 @@ class EnquiryAmount extends Data
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
-        $properties['enquiryAmount'] = Money::make($properties['enquiryAmount'] ?? 0);
+        $properties['enquiryAmount'] = Money::make($properties->get('enquiryAmount') ?? 0);
 
         return $properties;
     }

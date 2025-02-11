@@ -34,9 +34,9 @@ class Lead extends Model implements FamResource
     ];
 
     // default `type`
-    //public $type = 'leads';
+    // public $type = 'leads';
     // base `route`
-    //public $baseRoute = 'leads';
+    // public $baseRoute = 'leads';
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lead_id';
 
@@ -84,9 +84,7 @@ class Lead extends Model implements FamResource
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',

@@ -5,19 +5,19 @@ namespace Tests\Feature\Lenders\Responses\RunQuote;
 use App\Lenders\DataTransferObjects\ActualPayment;
 use App\Lenders\DataTransferObjects\RunQuoteResponse;
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\RunQuoteResponse as SocietyOneRunQuoteResponse;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-/**
- * @group Lenders
- * @group RunQuote
- * @group RunQuoteResponses
- */
+#[Group('Lenders')]
+#[Group('RunQuote')]
+#[Group('RunQuoteResponses')]
 class SocietyOneTest extends TestCase
 {
     use HasPayloads;
 
-    /** @test */
+    #[Test]
     public function it_transforms_run_quote_request_from_society_one(): void
     {
         $dto = SocietyOneRunQuoteResponse::fromSocietyOne(

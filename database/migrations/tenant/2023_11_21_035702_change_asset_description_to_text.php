@@ -11,7 +11,7 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('assets', function (Blueprint $table) {
-            $table->text('asset_description')->change();
+            $table->text('asset_description')->nullable()->change();
         });
     }
 };

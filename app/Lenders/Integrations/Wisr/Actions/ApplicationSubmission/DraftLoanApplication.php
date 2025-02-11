@@ -48,14 +48,16 @@ final class DraftLoanApplication extends ApplicationSubmission
             )
         );
 
-        if (($error = $this->traveler->getLastResponse())->failed()) {
+        $error = $this->traveler->getLastResponse();
+
+        if (is_null($error) || $error->failed()) {
             Log::error('Validation errors encountered when drafting application with Wisr', [
-                'reference' => $error->json('traceId'), // Not to be confused with our internal trace ID
-                'message' => $error->json('title'),
-                'errors' => $error->json('errors'),
+                'reference' => $error?->json('traceId'), // Not to be confused with our internal trace ID
+                'message' => $error?->json('title'),
+                'errors' => $error?->json('errors'),
             ]);
 
-            throw LoanApplicationException::unableToDraftLoanApplication($this->traveler->getLastResponse());
+            throw LoanApplicationException::unableToDraftLoanApplication($error);
         }
     }
 }

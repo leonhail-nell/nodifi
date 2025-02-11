@@ -3,7 +3,6 @@
 $resource = 'commitments';
 
 return [
-
     'resource' => $resource,
 
     [

@@ -5,6 +5,8 @@ namespace Tests\Feature\Permissions;
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -27,11 +29,8 @@ class UserResourceTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider userTypeProvider
-     */
+    #[DataProvider('userTypeProvider')]
+    #[Test]
     public function it_shows_only_permitted_user_resources(string $actor, array $visible): void
     {
         Passport::actingAs($this->resolveActor($actor));

@@ -13,7 +13,6 @@ return new class() extends Migration
     {
         Schema::create('bid_lenders', function (Blueprint $table) {
             $table->increments('id');
-            //$table->unsignedInteger('application_id');
             $table->unsignedInteger('bid_id');
             $table->string('lender_type')->nullable();
             $table->string('lender_name')->nullable();
@@ -38,7 +37,6 @@ return new class() extends Migration
             $table->decimal('monthly_account_fee', 10, 2)->nullable();
             $table->timestamps();
 
-            //$table->foreign('application_id')->references('id')->on('applications')->onDelete('cascade');
             $table->foreign('bid_id')->references('id')->on('bids')->onDelete('cascade');
         });
     }

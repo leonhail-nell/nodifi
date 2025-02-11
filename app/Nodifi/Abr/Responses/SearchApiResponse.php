@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Abr\Responses;
 
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Spatie\LaravelData\Data;
 use Vyuldashev\XmlToArray\XmlToArray;
 

@@ -43,7 +43,7 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
 {
     public const APPLICATION_SECURED_MACQUARIE = 'b3cefa7c-5e47-4eaa-a995-175997eba7e9';
 
-    public function run()
+    public function run(): void
     {
         $this->call(TermSeeder::class);
 
@@ -246,7 +246,7 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
         );
         $currentAddress->occupancies()->save($currentOccupancy);
 
-        //References
+        // References
         $currentAddress->references()->save(
             Reference::factory()->make()
         );
@@ -517,12 +517,12 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
         $part2->child()->associate($secondary);
         $part2->save();
 
-        //Reference
+        // Reference
         $application->references()->save(
             Reference::factory()->accountant()->create()
         );
 
-        //Reference
+        // Reference
         $application->references()->save(
             Reference::factory()->landlord()->create()
         );

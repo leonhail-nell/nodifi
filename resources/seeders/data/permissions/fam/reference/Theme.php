@@ -3,7 +3,6 @@
 $resource = 'themes';
 
 return [
-
     'resource' => $resource,
 
     [

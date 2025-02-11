@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\CreditProposalDisclosures;
-
 use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Enums\LenderSlug;
@@ -43,19 +41,19 @@ it('lists all credit proposal disclosures for an application', function () {
         ->assertOk()
         ->assertJsonCount(3, 'data');
 
-    $this->assertSame(CreditProposalDisclosureStatus::Current->name, $response->json('data.0.status'));
-    $this->assertNull($response->json('data.0.tmd_client_fit'));
-    $this->assertNull($response->json('data.0.referral_payment'));
+    expect($response->json('data.0.status'))->toBe(CreditProposalDisclosureStatus::Current->name);
+    expect($response->json('data.0.tmd_client_fit'))->toBeNull();
+    expect($response->json('data.0.referral_payment'))->toBeNull();
 
-    $this->assertSame(CreditProposalDisclosureStatus::Void->name, $response->json('data.1.status'));
-    $this->assertFalse($response->json('data.1.tmd_client_fit'));
-    $this->assertArrayHasKey('referral', $response->json('data.1'));
+    expect($response->json('data.1.status'))->toBe(CreditProposalDisclosureStatus::Void->name);
+    expect($response->json('data.1.tmd_client_fit'))->toBeFalse();
+    expect($response->json('data.1'))->toHaveKey('referral');
 
-    $this->assertSame(CreditProposalDisclosureStatus::Void->name, $response->json('data.2.status'));
-    $this->assertTrue($response->json('data.2.tmd_client_fit'));
+    expect($response->json('data.2.status'))->toBe(CreditProposalDisclosureStatus::Void->name);
+    expect($response->json('data.2.tmd_client_fit'))->toBeTrue();
     $this->assertArrayNotHasKey('referral', $response->json('data.2'));
 
-    $this->assertSame(LenderSlug::Pepper->name, $response->json('data.0.lender_name'));
+    expect($response->json('data.0.lender_name'))->toBe(LenderSlug::Pepper->name);
 });
 
 it('ensures user has access to application', function (string $user, int $expected) {
@@ -156,7 +154,7 @@ it('populates the lender name', function () {
         ->getJson(route('applications.credit-proposal-disclosures.index', $application))
         ->assertOk();
 
-    $this->assertSame(LenderSlug::Pepper->name, $response->json('data.0.lender_name'));
+    expect($response->json('data.0.lender_name'))->toBe(LenderSlug::Pepper->name);
 });
 
 dataset('permissionProvider', [

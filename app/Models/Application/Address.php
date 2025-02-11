@@ -23,6 +23,7 @@ use Illuminate\Support\Stringable;
  * @property string|null $street_number
  * @property-read string|null $street_number_raw
  * @property string|null $unit_number
+ * @property string $complete
  */
 class Address extends Model
 {
@@ -52,9 +53,7 @@ class Address extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -181,7 +180,16 @@ class Address extends Model
         return (string) FullAddress::from($this);
     }
 
-    public function complete(): Attribute
+    public function isOutsideAustralia(): bool
+    {
+        if (is_null($state = State::tryFrom($this->state))) {
+            return true;
+        }
+
+        return $state->equals(State::outsideAustralia()) || Country::outsideAustralia($this->country);
+    }
+
+    protected function complete(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => trim(vsprintf('%s %s %s %s %s', [
@@ -192,15 +200,6 @@ class Address extends Model
                 $this->country,
             ]))
         );
-    }
-
-    public function isOutsideAustralia(): bool
-    {
-        if (is_null($state = State::tryFrom($this->state))) {
-            return true;
-        }
-
-        return $state->equals(State::outsideAustralia()) || Country::outsideAustralia($this->country);
     }
 
     protected function streetNumber(): Attribute

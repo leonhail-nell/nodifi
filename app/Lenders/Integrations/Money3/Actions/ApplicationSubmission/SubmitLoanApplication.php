@@ -31,11 +31,11 @@ final class SubmitLoanApplication extends ApplicationSubmission
             )
         );
 
-        if (($error = $this->traveler->getLastResponse())->failed() || ! empty($response->errors)) {
+        if (($error = $this->traveler->getLastResponse())?->failed() || ! empty($response->errors)) {
             Log::error('Validation errors encountered when submitting application to Money 3', [
-                'reference' => $error->json('traceId'), // Not to be confused with our internal trace ID
-                'message' => $error->json('title'),
-                'errors' => $error->json('errors'),
+                'reference' => $error?->json('traceId'), // Not to be confused with our internal trace ID
+                'message' => $error?->json('title'),
+                'errors' => $error?->json('errors'),
             ]);
 
             throw LoanApplicationException::unableToSubmitLoanApplication($error);

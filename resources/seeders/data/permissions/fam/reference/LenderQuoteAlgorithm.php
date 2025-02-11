@@ -3,7 +3,6 @@
 $resource = 'lender-quote-algorithms';
 
 return [
-
     'resource' => $resource,
 
     [

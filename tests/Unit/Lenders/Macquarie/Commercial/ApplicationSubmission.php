@@ -13,14 +13,13 @@ use App\Models\Application\LenderSubmission;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Tests\MacquarieCommercialApplicationTestSeeder;
 use Illuminate\Support\Carbon;
+use PHPUnit\Framework\Attributes\Group;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- */
+#[Group('Lenders')]
+#[Group('Lenders-Submission')]
+#[Group('Lenders-Macquarie')]
 abstract class ApplicationSubmission extends TenantedTestCase
 {
     use InvokesActions;

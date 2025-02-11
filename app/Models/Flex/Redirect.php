@@ -2,9 +2,10 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Redirect extends FlexModel
+class Redirect extends Model
 {
     protected const FOREIGN_KEY_NAME = 'redirect_id';
 
@@ -13,7 +14,7 @@ class Redirect extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}redirects';
+    protected $table = 'flx1_redirects';
 
     /**
      * The attributes that are mass assignable.
@@ -22,6 +23,9 @@ class Redirect extends FlexModel
      */
     protected $fillable = ['name'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'flow_id' => 'integer',

@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 use Throwable;
 
 class SubmitApplication extends BaseSubmitApplication implements SubmitsApplications

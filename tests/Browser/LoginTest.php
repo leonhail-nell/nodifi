@@ -9,6 +9,8 @@ use App\User;
 use Illuminate\Auth\Passwords\DatabaseTokenRepository;
 use Illuminate\Support\Facades\App;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Browser\Components\TopBar;
 use Tests\Browser\Pages\ForgotPasswordPage;
 use Tests\Browser\Pages\HomePage;
@@ -16,14 +18,10 @@ use Tests\Browser\Pages\LoginPage;
 use Tests\Browser\Pages\ResetPasswordPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Group('Browser')]
 class LoginTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_logs_into_and_out_of_nodifi(): void
     {
         $this->browse(function (Browser $browser) {
@@ -43,9 +41,7 @@ class LoginTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_does_the_password_reset_flow(): void
     {
         $this->browse(function (Browser $browser) {

@@ -114,7 +114,7 @@ class InitDataService extends Service
                     && $status->entity_id == $entityId;
             });
 
-            //get the parent flow of sub flow
+            // get the parent flow of sub flow
             $flowStatusParentFlow = $flowStatusData->map(function ($status) {
                 if (! is_null($flowId = $status->flow->parent_flow_id)) {
                     return $this->application->flowStatuses->where('flow_id', $flowId)->first();
@@ -459,7 +459,7 @@ class InitDataService extends Service
             $attributes[$key] = in_array($k, $fieldValueToString) && ! empty($v) ? (string) $v : $v;
         }
 
-        //lets modify the result if flow status
+        // lets modify the result if flow status
         if ($resourceType == 'flow-statuses') {
             $relationships['flow']['data'] = [
                 'type' => 'flow',
@@ -475,7 +475,7 @@ class InitDataService extends Service
             unset($attributes['entity-id']);
         }
 
-        //lets modify the result if step-status
+        // lets modify the result if step-status
         if ($resourceType == 'step-statuses') {
             $relationships['flow-status']['data'] = [
                 'type' => 'flow-statuses',

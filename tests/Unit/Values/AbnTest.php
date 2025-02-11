@@ -4,6 +4,8 @@ namespace Tests\Unit\Values;
 
 use App\Values\Abn;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class AbnTest extends TestCase
@@ -29,12 +31,9 @@ class AbnTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider validAbnProvider
-     */
-    public function it_handles_valid_abn(string $value)
+    #[DataProvider('validAbnProvider')]
+    #[Test]
+    public function it_handles_valid_abn(string $value): void
     {
         $abn = Abn::make($value);
 
@@ -46,12 +45,9 @@ class AbnTest extends TestCase
         $this->assertSame('19619419028', $abn->__toString());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidAbnProvider
-     */
-    public function it_handles_invalid_abn(?string $value)
+    #[DataProvider('invalidAbnProvider')]
+    #[Test]
+    public function it_handles_invalid_abn(?string $value): void
     {
         $this->expectException(InvalidArgumentException::class);
 

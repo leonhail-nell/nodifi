@@ -15,8 +15,8 @@ use App\Models\Application\ConnectorType;
 use App\Models\Application\Person;
 use Illuminate\Validation\Rule;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 use Saloon\Traits\Body\HasJsonBody;
 
 class RunQuoteRequest extends LenderQuoteRequest implements HasBody, ShouldTraceRequest

@@ -13,7 +13,7 @@ use Illuminate\Validation\Rule;
 
 class CreateApplicationTemplateRequest extends FormRequest
 {
-    public function rules()
+    public function rules(): array
     {
         return [
             'group_id' => [

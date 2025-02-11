@@ -26,10 +26,8 @@ class KycLookupPolicy
 
     /**
      * Determine whether the user can view any models.
-     *
-     * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function viewAny(User $user)
+    public function viewAny(User $user): bool
     {
         return true;
     }
@@ -38,19 +36,16 @@ class KycLookupPolicy
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\KycLookup  $kycLookup
-     * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, KycLookup $kycLookup)
+    public function view(User $user, KycLookup $kycLookup): bool
     {
         return $kycLookup->user_id === $user->id;
     }
 
     /**
      * Determine whether the user can create models.
-     *
-     * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function create(User $user)
+    public function create(User $user): bool
     {
         return $user
             ->ownedConnectors()
@@ -62,9 +57,8 @@ class KycLookupPolicy
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\KycLookup  $kycLookup
-     * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, KycLookup $kycLookup)
+    public function update(User $user, KycLookup $kycLookup): bool
     {
         return $kycLookup->user_id === $user->id;
     }
@@ -73,9 +67,8 @@ class KycLookupPolicy
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\KycLookup  $kycLookup
-     * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, KycLookup $kycLookup)
+    public function delete(User $user, KycLookup $kycLookup): bool
     {
         return false;
     }
@@ -84,9 +77,8 @@ class KycLookupPolicy
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\KycLookup  $kycLookup
-     * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, KycLookup $kycLookup)
+    public function restore(User $user, KycLookup $kycLookup): bool
     {
         return false;
     }
@@ -95,9 +87,8 @@ class KycLookupPolicy
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\KycLookup  $kycLookup
-     * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, KycLookup $kycLookup)
+    public function forceDelete(User $user, KycLookup $kycLookup): bool
     {
         return false;
     }

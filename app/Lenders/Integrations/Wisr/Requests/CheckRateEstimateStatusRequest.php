@@ -9,8 +9,8 @@ use App\Lenders\Integrations\Wisr\Connectors\WisrConnector;
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Response\CheckRateEstimateStatus;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
-use Saloon\Contracts\Response;
 use Saloon\Enums\Method;
+use Saloon\Http\Response;
 
 final class CheckRateEstimateStatusRequest extends AuthenticatedLenderRequest
 {

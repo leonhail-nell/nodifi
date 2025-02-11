@@ -30,7 +30,7 @@ class CurrentAddress extends DataTransferObject
         return new static([
             'mailingAsResidential' => $occupancy->lender_pepper_is_mailing_residential,
             'residentialStatus' => ResidentialStatus::fromNodifi($occupancy->residential_situation),
-            'timeAtAddressInMonths' => $occupancy->start_date->diffInMonths($occupancy->end_date),
+            'timeAtAddressInMonths' => $occupancy->months_active,
         ]);
     }
 

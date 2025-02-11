@@ -5,6 +5,8 @@ namespace Tests\Unit;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class NormalisePaymentFrequencyTest extends TestCase
@@ -43,7 +45,7 @@ class NormalisePaymentFrequencyTest extends TestCase
         yield 'Annual' => ['Annual', Money::make(365.00), Money::make(365.00)];
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_no_input(): void
     {
         // @phpstan-ignore-next-line
@@ -53,7 +55,7 @@ class NormalisePaymentFrequencyTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_explicit_null_input(): void
     {
         tap(NormalisePaymentFrequency::make(null, null), function (NormalisePaymentFrequency $payment) {
@@ -62,18 +64,15 @@ class NormalisePaymentFrequencyTest extends TestCase
         });
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_integers_passed_as_amount(): void
     {
         $this->assertSame(5.00, NormalisePaymentFrequency::make(Frequency::monthly(), 5)->toMonthly());
         $this->assertSame(60.00, NormalisePaymentFrequency::make(Frequency::monthly(), 5)->toAnnual());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider monthlyFrequencyProvider
-     */
+    #[DataProvider('monthlyFrequencyProvider')]
+    #[Test]
     public function it_normalises_to_monthly(string $frequency, Money $amount, Money $monthlyAmount): void
     {
         $this->assertSame(
@@ -82,11 +81,8 @@ class NormalisePaymentFrequencyTest extends TestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider annualFrequencyProvider
-     */
+    #[DataProvider('annualFrequencyProvider')]
+    #[Test]
     public function it_normalises_to_annual(string $frequency, Money $amount, Money $annualAmount): void
     {
         $this->assertSame(

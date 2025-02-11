@@ -9,7 +9,7 @@ use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 
 class NowFinanceSeeder extends SubmittableConsumerApplicationsTestSeeder
 {
-    public function run()
+    public function run(): void
     {
         parent::run();
 

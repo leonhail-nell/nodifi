@@ -1,55 +1,124 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Create The Application
-|--------------------------------------------------------------------------
-|
-| The first thing we will do is create a new Laravel application instance
-| which serves as the "glue" for all the components of Laravel, and is
-| the IoC container for the system binding all of the various parts.
-|
-*/
+use App\Providers\AppServiceProvider;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Support\Facades\Route;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
+use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
-$app = new Illuminate\Foundation\Application(
-    $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
-);
+return Application::configure(basePath: dirname(__DIR__))
+    ->withProviders([
+        \SocialiteProviders\Manager\ServiceProvider::class,
+    ])
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',
+        // channels: __DIR__.'/../routes/channels.php',
+        health: '/up',
+        then: function () {
+            Route::middleware([
+                'universal',
+                'tenant',
+                'web',
+            ])->group(__DIR__.'/../routes/tenant.php');
 
-/*
-|--------------------------------------------------------------------------
-| Bind Important Interfaces
-|--------------------------------------------------------------------------
-|
-| Next, we need to bind some important interfaces into the container so
-| we will be able to resolve them when needed. The kernels serve the
-| incoming requests to this application from both the web and CLI.
-|
-*/
+            Route::middleware([
+                InitializeTenancyByDomain::class,
+                PreventAccessFromCentralDomains::class,
+                'throttle:tenant',
+                'auth.token',
+                'store.keys',
+                'guest.app.validation',
+                'resource.links',
+                'nodifi.services',
+                'wildcard.include',
+            ])->group(__DIR__.'/../routes/json-api.php');
 
-$app->singleton(
-    Illuminate\Contracts\Http\Kernel::class,
-    App\Http\Kernel::class
-);
+            Route::name('passport.')
+                ->middleware([
+                    InitializeTenancyByDomain::class,
+                    PreventAccessFromCentralDomains::class,
+                ])
+                ->namespace('Laravel\Passport\Http\Controllers')
+                ->prefix(config('passport.path', 'oauth'))
+                ->group(__DIR__.'/../vendor/laravel/passport/routes/web.php');
+        }
+    )
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(AppServiceProvider::HOME);
 
-$app->singleton(
-    Illuminate\Contracts\Console\Kernel::class,
-    App\Console\Kernel::class
-);
+        $middleware->throttleApi();
 
-$app->singleton(
-    Illuminate\Contracts\Debug\ExceptionHandler::class,
-    App\Exceptions\Handler::class
-);
+        $middleware->validateCsrfTokens(except: [
+            'oauth/*',
+            'salesforce/*',
+            'webhooks',
+        ]);
 
-/*
-|--------------------------------------------------------------------------
-| Return The Application
-|--------------------------------------------------------------------------
-|
-| This script returns the application instance. The instance is given to
-| the calling script so we can separate the building of the instances
-| from the actual running of the application and sending responses.
-|
-*/
+        $middleware->append([
+            \App\Http\Middleware\HandleBrowserTests::class,
+        ]);
 
-return $app;
+        $middleware->web([
+            \App\Http\Middleware\HandleEmbedding::class,
+            \App\Http\Middleware\HandleInertiaRequests::class,
+        ]);
+
+        $middleware->group('universal', []);
+
+        $middleware->group('tenant', [
+            \Stancl\Tenancy\Middleware\InitializeTenancyByDomain::class,
+        ]);
+
+        $middleware->replace(
+            \Illuminate\Http\Middleware\TrustProxies::class,
+            \App\Http\Middleware\TrustProxies::class
+        );
+
+        $middleware->replace(
+            \Illuminate\Http\Middleware\HandleCors::class,
+            \App\Http\Middleware\HandleCors::class,
+        );
+
+        $middleware->alias([
+            'auth.guest' => \App\Http\Middleware\AuthenticateWithGuest::class,
+            'auth.token' => \App\Http\Middleware\AuthToken::class,
+            'client' => \Laravel\Passport\Http\Middleware\CheckClientCredentials::class,
+            'debug' => \App\Http\Middleware\Debug::class,
+            'feature' => \App\Http\Middleware\FeatureFlag::class,
+            'guest.app.validation' => \App\Http\Middleware\GuestAppValidation::class,
+            'headers' => \App\Http\Middleware\Headers::class,
+            'nodifi.services' => \App\Http\Middleware\NodifiServices::class,
+            'password.require' => \App\Http\Middleware\RequirePassword::class,
+            'request.identify' => \App\Http\Middleware\IdentifyRequest::class,
+            'resource.links' => \App\Http\Middleware\ResourceLinks::class,
+            'resource.validate' => \App\Http\Middleware\Validation::class,
+            'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'store.keys' => \App\Http\Middleware\StoreKeys::class,
+            'wildcard.include' => \App\Http\Middleware\WildcardInclude::class,
+        ]);
+
+        $middleware->priority([
+            \Illuminate\Session\Middleware\StartSession::class,
+            \App\Http\Middleware\HandleEmbedding::class,
+            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+            \App\Http\Middleware\AuthToken::class,
+            \Illuminate\Auth\Middleware\Authenticate::class,
+            \App\Http\Middleware\AuthenticateWithGuest::class,
+            \Illuminate\Session\Middleware\AuthenticateSession::class,
+            \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \Illuminate\Auth\Middleware\Authorize::class,
+            \App\Http\Middleware\HandleInertiaRequests::class,
+        ]);
+    })
+    ->withCommands([
+        __DIR__.'/../app/OpenApi/Commands',
+        __DIR__.'/../app/Console/Commands/Tenants',
+    ])
+    ->withExceptions(function (Exceptions $exceptions) {
+        //
+    })->create();

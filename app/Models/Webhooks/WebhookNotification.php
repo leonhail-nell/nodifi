@@ -17,6 +17,9 @@ class WebhookNotification extends Model
 
     protected $guarded = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'subscription_id' => 'string',

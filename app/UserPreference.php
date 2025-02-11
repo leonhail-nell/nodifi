@@ -1,10 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\Group;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Collection;
 
 class UserPreference extends Model
@@ -16,23 +19,7 @@ class UserPreference extends Model
     protected const FOREIGN_KEY_NAME = 'user_preference_id';
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [];
-
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array
-     */
-    protected $hidden = [];
-
-    /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'active_group_id' => 'integer',
@@ -69,12 +56,12 @@ class UserPreference extends Model
         return $this->casts;
     }
 
-    public function activeGroup()
+    public function activeGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'active_group_id');
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

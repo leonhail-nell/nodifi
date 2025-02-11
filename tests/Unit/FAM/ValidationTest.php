@@ -6,15 +6,17 @@ use App\Models\Application\Field;
 use App\Models\Application\Validation;
 use App\Models\Application\ValidationRule;
 use App\Models\Flex\Flow;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 /**
  * I'm not certian that this test provides much value as it is ultimately
  * justing Laravel's relationship methods in a somewhat convoluted way.
  * Nonetheless, it's been ported across to the modern test structure.
- *
- * @group FAM
  */
+#[Group('FAM')]
 class ValidationTest extends TenantedTestCase
 {
     public static function validationRelationshipProvider(): iterable
@@ -40,11 +42,8 @@ class ValidationTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider validationRelationshipProvider
-     */
+    #[DataProvider('validationRelationshipProvider')]
+    #[Test]
     public function it_validates_field_validation_rule_relationships(array $parentData, array $childData): void
     {
         [$parent, , $relationshipToChild] = $parentData;

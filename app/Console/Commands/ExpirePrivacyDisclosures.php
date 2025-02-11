@@ -27,7 +27,7 @@ class ExpirePrivacyDisclosures extends Command
      */
     protected $description = 'Mark all expiring privacy disclosures as expired';
 
-    public function handle()
+    public function handle(): void
     {
         tenancy()->query()->each(function (Tenant $tenant) {
             info("Expiring privacy disclosures for tenant {$tenant->name} [{$tenant->id}]");

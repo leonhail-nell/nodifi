@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api\Document;
 
 use App\Models\Application\Application;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Documents
- */
+#[Group('Documents')]
 class ListDocumentsControllerTest extends TenantedTestCase
 {
     use MatchesSnapshots;
 
-    /** @test */
+    #[Test]
     public function it_returns_a_list_of_documents(): void
     {
         $application = Application::factory()->create();
@@ -28,7 +28,7 @@ class ListDocumentsControllerTest extends TenantedTestCase
             ->tap(fn ($response) => $this->assertMatchesSnapshot($response->json()));
     }
 
-    /** @test */
+    #[Test]
     public function it_fails_when_an_application_is_not_provided(): void
     {
         $this
@@ -38,7 +38,7 @@ class ListDocumentsControllerTest extends TenantedTestCase
             ->assertNotFound();
     }
 
-    /** @test */
+    #[Test]
     public function it_is_authenticated(): void
     {
         $this

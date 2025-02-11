@@ -108,7 +108,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         Mail::assertQueuedCount(2);
         Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will create agreement fees', function () {
         ReferralHubAgreementTerms::factory()->available()->create();
@@ -120,7 +123,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         Mail::assertQueuedCount(2);
         Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will allow the user to execute an existing pending agreement', function () {
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
@@ -144,7 +150,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         Mail::assertQueuedCount(2);
         Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will create a new one if existing agreement terminate', function () {
         $terms = ReferralHubAgreementTerms::factory()
@@ -174,7 +183,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         Mail::assertQueuedCount(2);
         Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will not create agreement fees if referral hub has no fees', function () {
         ReferralHubAgreementTerms::factory()->available()->create();
@@ -187,7 +199,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         Mail::assertQueuedCount(2);
         Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will save a copy of the agreement', function () {
         ReferralHubAgreementTerms::factory()->available()->create();
@@ -199,7 +214,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         Mail::assertQueuedCount(2);
         Mail::assertQueued(NewReferralAgreementAcceptedMailable::class);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will dispatch multiple emails to the appropriate hub representatives', function () {
         $this->hub->group->users()->save(
@@ -242,7 +260,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
                 return $mailable->hasTo($notSentToMe->email, $notSentToMe->name);
             }
         );
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will have the agreement group information in the mailable', function () {
         $terms = ReferralHubAgreementTerms::factory()->available()->create();
@@ -281,7 +302,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
                 return $mailable->hasTo($principal->email, $principal->name);
             });
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will use specific terms if they are available', function () {
         // Default terms
@@ -296,7 +320,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->__invoke($this->user, $this->hub)
         )->toBeInstanceOf(ReferralHubAgreement::class)
             ->rendered_terms->toBe('Hub specific terms');
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will use default terms if no specific terms are available', function () {
         // Default terms
@@ -308,7 +335,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->__invoke($this->user, $this->hub)
         )->toBeInstanceOf(ReferralHubAgreement::class)
             ->rendered_terms->toBe('Default terms');
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will not dispatch the mailable if a first time agreement for a default hub', function () {
         $this->hub->update([
@@ -327,7 +357,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->executed_at->toBeInstanceOf(CarbonInterface::class);
 
         Mail::assertNotQueued(NewReferralAgreementAcceptedMailable::class);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will not dispatch the mailable if a first time agreement for a enterprise only hub', function () {
         $this->hub->update([
@@ -346,7 +379,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->executed_at->toBeInstanceOf(CarbonInterface::class);
 
         Mail::assertNotQueued(NewReferralAgreementAcceptedMailable::class);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will dispatch the mailable if a not a first time agreement for a default hub', function () {
         $this->hub->update([
@@ -375,7 +411,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
             ->executed_at->toBeInstanceOf(CarbonInterface::class);
 
         Mail::assertQueuedCount(2);
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will not send any mailables if no executor for a hub group', function () {
         $this->principals->each->delete();
@@ -420,7 +459,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
         Queue::assertPushed(PspSyncIntroducer::class, function (PspSyncIntroducer $job) {
             return $job->introducer->is($this->user);
         });
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will trigger a NodifiCRM introducer sync when hub group uses NodifiCRM', function () {
         Queue::fake();
@@ -444,7 +486,10 @@ describe(ExecuteReferralHubAgreement::class, function () {
         Queue::assertPushed(NodifiCRMSyncIntroducer::class, function (NodifiCRMSyncIntroducer $job) {
             return $job->introducer->is($this->user) && $job->owner->is($this->hub->group->groupAppManagers()->first());
         });
-    });
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 
     it('will generate a pdf of the agreement', function () {
         // Need some terms

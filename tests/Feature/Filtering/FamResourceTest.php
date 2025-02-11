@@ -5,14 +5,15 @@ namespace Tests\Feature\Filtering;
 use App\Models\Application\Address;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\Concerns\YieldsResources;
 use Tests\TenantedTestCase;
 
-/**
- * @group Filtering
- * @group FAM
- */
+#[Group('Filtering')]
+#[Group('FAM')]
 final class FamResourceTest extends TenantedTestCase
 {
     use FiltersJsonApiRequests;
@@ -29,11 +30,8 @@ final class FamResourceTest extends TenantedTestCase
         Address::query()->delete();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_locates_a_specific_resource(
         string $resource,
         string $method,
@@ -48,11 +46,8 @@ final class FamResourceTest extends TenantedTestCase
             ->assertFetchedMany($entity);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_does_not_locate_a_specific_resource(
         string $resource,
         string $method,
@@ -68,11 +63,8 @@ final class FamResourceTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_locates_a_resource_greater_than_a_given_id(
         string $resource,
         string $method,
@@ -97,11 +89,8 @@ final class FamResourceTest extends TenantedTestCase
             ->assertFetchedMany($entity);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_locates_a_resource_less_than_a_given_id(
         string $resource,
         string $method,
@@ -126,11 +115,8 @@ final class FamResourceTest extends TenantedTestCase
             ->assertFetchedMany($entity);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_locates_a_resource_greater_than_or_equal_to_a_given_id(
         string $resource,
         string $method,
@@ -154,11 +140,8 @@ final class FamResourceTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_locates_a_resource_less_than_or_equal_to_a_given_id(
         string $resource,
         string $method,
@@ -182,11 +165,8 @@ final class FamResourceTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_locates_a_resource_like_a_given_id(
         string $resource,
         string $method,
@@ -201,11 +181,8 @@ final class FamResourceTest extends TenantedTestCase
             ->assertFetchedMany($entity);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_locates_a_resource_not_like_a_given_id(
         string $resource,
         string $method,

@@ -5,13 +5,12 @@ namespace Tests\Feature\Services\ServiceabilityCalculator\Calculators\Hems;
 use Database\Seeders\HemsLendersSeeder;
 use Database\Seeders\HemsTableSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use PHPUnit\Framework\Attributes\Group;
 use Tests\Feature\Services\ServiceabilityCalculator\Calculators\CalculatorTestCase;
 
-/**
- * @group Serviceability
- * @group ServiceabilityCalculator
- * @group HemsServiceabilityCalculator
- */
+#[Group('Serviceability')]
+#[Group('ServiceabilityCalculator')]
+#[Group('HemsServiceabilityCalculator')]
 abstract class Hems extends CalculatorTestCase
 {
     use DatabaseTransactions;

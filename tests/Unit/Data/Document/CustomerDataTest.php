@@ -7,14 +7,14 @@ namespace Tests\Unit\Data\Document;
 use App\Data\Document\CustomerData;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group Data
- */
+#[Group('Data')]
 class CustomerDataTest extends TenantedTestCase
 {
-    /** @test */
+    #[Test]
     public function it_creates_customer_data_from_person(): void
     {
         $this->assertInstanceOf(
@@ -25,7 +25,7 @@ class CustomerDataTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_customer_data_from_business(): void
     {
         $this->assertInstanceOf(
@@ -36,7 +36,7 @@ class CustomerDataTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_customer_data_from_person_without_address(): void
     {
         $this->assertInstanceOf(
@@ -47,7 +47,7 @@ class CustomerDataTest extends TenantedTestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_creates_customer_data_from_business_without_address(): void
     {
         $this->assertInstanceOf(

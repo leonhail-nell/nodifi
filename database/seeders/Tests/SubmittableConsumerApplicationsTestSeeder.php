@@ -78,7 +78,7 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     protected User $user;
 
-    public function run()
+    public function run(): void
     {
         $this->call(TermSeeder::class);
 
@@ -739,9 +739,9 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
         $part3->child()->associate($secondary);
         $part3->save();
 
-        //for finance one application
+        // for finance one application
         if ($lenderSlug == 'api-finance-one') {
-            //Reference
+            // Reference
             $application->references()->save(
                 Reference::factory()->accountant()->create()
             );

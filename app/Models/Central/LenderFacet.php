@@ -31,6 +31,9 @@ class LenderFacet extends Model
 
     protected $guarded = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'classification' => Category::class,
         'industry' => Industry::class,

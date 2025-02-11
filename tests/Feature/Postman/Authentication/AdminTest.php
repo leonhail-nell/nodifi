@@ -4,6 +4,7 @@ namespace Tests\Feature\Postman\Authentication;
 
 use App\User;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
@@ -12,7 +13,7 @@ class AdminTest extends TenantedTestCase
     use AuthenticatesApiUsers;
     use MakesJsonApiRequests;
 
-    /** @test */
+    #[Test]
     public function it_can_authenticate_as_an_admin_user(): void
     {
         $client = $this->createClient(

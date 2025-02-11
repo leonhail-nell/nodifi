@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts\Services;
+declare(strict_types=1);
 
 use App\Events\Application\Invited;
 use App\Events\Services\TriggeredService;
@@ -12,48 +12,46 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Tests\TenantedTestCase;
 
-class InviteToApplicationServiceTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_can_invite_an_applicant_to_an_application_with_schema_assertion(): void
-    {
-        Mail::fake();
-        SmsSender::fake();
-        Event::fake([TriggeredService::class, Invited::class]);
+uses(TenantedTestCase::class)
+    ->group('Services');
 
-        config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
+it('can invite an applicant to an application with schema assertion', function () {
+    Mail::fake();
+    SmsSender::fake();
+    Event::fake([TriggeredService::class, Invited::class]);
 
-        $application = Application::factory()->guest()->create();
+    config(['app.nodifi_cloud_domain' => 'nodificloud.test']);
 
-        $userCount = User::count();
+    $application = Application::factory()->guest()->create();
 
-        $this
-            ->postJson(route('run-service', 'invite'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'email' => 'michael.dyrynda@nodifi.test',
-                    'first-name' => 'Michael',
-                    'last-name' => 'Dyrynda',
-                    'email-template' => 'tenant-default',
-                    'redirect-url' => 'http://nodifi.nodificloud.test/some/path?with=parameters',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk()
-            ->assertJsonSchema('schemas/services/invite-to-application.json');
+    $userCount = User::count();
 
-        $this->assertTrue($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists());
-        $this->assertEquals(++$userCount, User::count());
+    $this
+        ->postJson(route('run-service', 'invite'), [
+            'data' => [
+                'application' => $application->guid,
+                'email' => 'michael.dyrynda@nodifi.test',
+                'first-name' => 'Michael',
+                'last-name' => 'Dyrynda',
+                'email-template' => 'tenant-default',
+                'redirect-url' => 'http://nodifi.nodificloud.test/some/path?with=parameters',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->assertJsonSchema('schemas/services/invite-to-application.json');
 
-        Event::assertNotDispatched(
-            TriggeredService::class, fn (TriggeredService $event) => $event->eventName === 'run.invite'
-        );
+    expect($application->users()->where('email', 'michael.dyrynda@nodifi.test')->exists())->toBeTrue();
+    expect(User::count())->toEqual(++$userCount);
 
-        Event::assertDispatched(Invited::class, function (Invited $event) use ($application) {
-            return $event->application->is($application)
-                && $event->user->is(User::firstWhere('email', 'michael.dyrynda@nodifi.test'));
-        });
+    Event::assertNotDispatched(
+        TriggeredService::class, fn (TriggeredService $event) => $event->eventName === 'run.invite'
+    );
 
-        Mail::assertSent(SendMail::class);
-        SmsSender::assertNothingSent();
-    }
-}
+    Event::assertDispatched(Invited::class, function (Invited $event) use ($application) {
+        return $event->application->is($application)
+            && $event->user->is(User::firstWhere('email', 'michael.dyrynda@nodifi.test'));
+    });
+
+    Mail::assertSent(SendMail::class);
+    SmsSender::assertNothingSent();
+});

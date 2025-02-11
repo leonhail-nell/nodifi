@@ -30,12 +30,13 @@ use App\Nodifi\Facades\SmsSender;
 use App\User;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 
-/**
- * @group Widget
- */
+#[Group('Widget')]
 class SubmitControllerTest extends WidgetController
 {
     use MocksSnowflakes;
@@ -265,9 +266,7 @@ class SubmitControllerTest extends WidgetController
         ];
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_submits_an_application(): void
     {
         $this->postJson($this->route, static::$params, [
@@ -364,9 +363,7 @@ class SubmitControllerTest extends WidgetController
         SmsSender::assertNothingSent();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_disallows_when_user_is_not_authorised_to_read_quote(): void
     {
         $this->postJson($this->route, static::$params, [
@@ -378,11 +375,8 @@ class SubmitControllerTest extends WidgetController
         ])->assertForbidden();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider itHandlesAnInvalidRequestDataProvider
-     */
+    #[DataProvider('itHandlesAnInvalidRequestDataProvider')]
+    #[Test]
     public function it_handles_an_invalid_request($params, $errorFields): void
     {
         $this->postJson($this->route, $params, [
@@ -395,9 +389,7 @@ class SubmitControllerTest extends WidgetController
             ->assertJsonValidationErrors($errorFields);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_invites_applicant_if_target_is_invite(): void
     {
         $group = $this->user->groups->first();
@@ -420,9 +412,7 @@ class SubmitControllerTest extends WidgetController
         SmsSender::assertNothingSent();
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_saves_as_draft_if_target_is_draft(): void
     {
         $group = $this->user->groups->first();

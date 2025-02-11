@@ -8,9 +8,9 @@ use App\SMS\Connector\MagicSMSConnector;
 use App\SMS\Data\SaloonResponses\SmsMagicSendData;
 use Illuminate\Support\Str;
 use Saloon\Contracts\Body\HasBody;
-use Saloon\Contracts\Response as SaloonResponse;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Http\Response as SaloonResponse;
 use Saloon\Traits\Body\HasJsonBody;
 use Saloon\Traits\Request\HasConnector;
 

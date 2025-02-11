@@ -29,6 +29,9 @@ class CommercialScenario extends Model
         'debt_servicing_method',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',

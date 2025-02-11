@@ -12,11 +12,12 @@ use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Models\Application\Reference;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
-/**
- * @group FAM
- */
+#[Group('FAM')]
 class RelationshipsTest extends TenantedTestCase
 {
     public static function relationshipProvider(): iterable
@@ -40,11 +41,8 @@ class RelationshipsTest extends TenantedTestCase
         yield 'References' => ['references', '6-2', Reference::class];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider relationshipProvider
-     */
+    #[DataProvider('relationshipProvider')]
+    #[Test]
     public function it_correctly_relates_resources_and_kinds(string $relationship, string $kindId, string $model): void
     {
         /** @var \Illuminate\Database\Eloquent\Model $related */
@@ -56,7 +54,7 @@ class RelationshipsTest extends TenantedTestCase
         $this->assertTrue($kind->whereHas($relationship, fn ($q) => $q->where('kind_id', $kind->id))->exists());
     }
 
-    /** @test */
+    #[Test]
     public function it_correctly_resolves_parent_and_child_relationships(): void
     {
         /** @var \App\Models\Application\Kind $kind */

@@ -32,10 +32,15 @@ class CommercialScenarioEntity extends Model
         'securities',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'commercial_scenario_id' => 'string',
         'business_id' => 'string',
+        'securities' => DataCollection::class.':'.SecurityData::class.',default',
+        'facilities' => DataCollection::class.':'.FacilityData::class.',default',
     ];
 
     public function commercialScenario(): BelongsTo

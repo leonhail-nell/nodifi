@@ -7,7 +7,7 @@ namespace App\Equifax\SaloonRequests;
 use App\Equifax\Data\PreviousEnquiry\PreviousEnquiryData;
 use App\Equifax\Data\PreviousEnquiry\Responses\PreviousEnquiryResponse;
 use App\Equifax\Exceptions\EquifaxClientException;
-use Saloon\Contracts\Response as SaloonResponse;
+use Saloon\Http\Response as SaloonResponse;
 
 class PreviousEnquiryRequest extends EquifaxSoapRequest
 {

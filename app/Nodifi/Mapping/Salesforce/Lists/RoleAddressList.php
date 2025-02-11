@@ -64,7 +64,7 @@ class RoleAddressList
             $attributes = $val['attributes'];
 
             if ($val['type'] == 'businesses') {
-                //get the related address
+                // get the related address
                 $relationships = $val['relationships'];
                 $addreses = $val['relationships']['addresses']['data'];
 

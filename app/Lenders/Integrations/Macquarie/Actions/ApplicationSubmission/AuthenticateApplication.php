@@ -16,13 +16,15 @@ final class AuthenticateApplication extends ApplicationSubmission
         /** @var \App\Lenders\Integrations\Macquarie\DataTransferObjects\Response\Authenticate */
         $response = $this->traveler->sendRequest(AuthenticateRequest::make());
 
-        if (($error = $this->traveler->getLastResponse())->failed()) {
+        $error = $this->traveler->getLastResponse();
+
+        if (is_null($error) || $error->failed()) {
             Log::error('Validation errors encountered when authenticating to Macquarie', [
-                'message' => $error->json('message'),
-                'errors' => $error->json('error'),
+                'message' => $error?->json('message'),
+                'errors' => $error?->json('error'),
             ]);
 
-            throw AuthenticationException::unableToAuthenticate($this->traveler->getLastResponse());
+            throw AuthenticationException::unableToAuthenticate($error);
         }
 
         $this->traveler->setMacquarieAccessTokenId($response->access_token);

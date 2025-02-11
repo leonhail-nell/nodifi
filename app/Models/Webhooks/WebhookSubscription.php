@@ -24,6 +24,9 @@ class WebhookSubscription extends Model
         'signing_key',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'user_id' => 'string',

@@ -14,10 +14,8 @@ class StoreKycLookupRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize()
+    public function authorize(): bool
     {
         return $this->user()->can('create', KycLookup::class);
     }
@@ -27,7 +25,7 @@ class StoreKycLookupRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
+    public function rules(): array
     {
         return [
             'entity' => [
@@ -61,7 +59,7 @@ class StoreKycLookupRequest extends FormRequest
         ];
     }
 
-    public function attributes()
+    public function attributes(): array
     {
         return [
             'abn' => 'ABN',

@@ -12,11 +12,12 @@ use App\Nodifi\Enum\Values\Lookups\Plenti\Provider;
 use App\Nodifi\Enum\Values\Lookups\Plenti\Purpose;
 use App\Nodifi\Enum\Values\Lookups\Plenti\SaleType;
 use App\Nodifi\Enum\Values\Lookups\Plenti\State;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 
-/**
- * @group Lenders
- */
+#[Group('Lenders')]
 class PlentiLookupTest extends Lookup
 {
     public static function lenderLookupProvider(): array
@@ -35,11 +36,8 @@ class PlentiLookupTest extends Lookup
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderLookupProvider
-     */
+    #[DataProvider('lenderLookupProvider')]
+    #[Test]
     public function it_maps_ownership_status(string $key, string $enum): void
     {
         foreach ($this->lookup($key) as $nodifi => $plenti) {
@@ -47,7 +45,7 @@ class PlentiLookupTest extends Lookup
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_value_with_no_mapping(): void
     {
         $this->assertNull(FinanceType::fromNodifi('Pre-Approval'));
@@ -56,7 +54,7 @@ class PlentiLookupTest extends Lookup
         $this->assertNull(FinanceType::fromNodifi('Variation'));
     }
 
-    /** @test */
+    #[Test]
     public function it_uses_correct_fallback_values(): void
     {
         EnumAssertions::assertSameEnumValue(IncomeType::fromNodifi('does not exist'), 'Other');

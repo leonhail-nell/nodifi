@@ -5,13 +5,13 @@ namespace Tests\Feature\Filtering;
 use App\Models\Application\Application;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FiltersJsonApiRequests;
 use Tests\TenantedTestCase;
 
-/**
- * @group Filtering
- * @group Application
- */
+#[Group('Filtering')]
+#[Group('Application')]
 class ApplicationResourceTest extends TenantedTestCase
 {
     use FiltersJsonApiRequests;
@@ -28,7 +28,7 @@ class ApplicationResourceTest extends TenantedTestCase
         $this->resource = Application::factory()->create(['id' => '987']);
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_a_specific_application(): void
     {
         $this
@@ -37,7 +37,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedMany($this->resource);
     }
 
-    /** @test */
+    #[Test]
     public function it_does_not_locate_a_specific_application(): void
     {
         $this
@@ -46,7 +46,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_greater_than_a_given_id(): void
     {
         $search = $this->resource->getKey();
@@ -65,7 +65,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_less_than_a_given_id(): void
     {
         $search = $this->resource->getKey();
@@ -84,7 +84,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_greater_than_or_equal_to_a_given_id(): void
     {
         $search = $this->resource->getKey();
@@ -102,7 +102,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_less_than_or_equal_to_a_given_id(): void
     {
         $search = $this->resource->getKey();
@@ -120,7 +120,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedNone();
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_like_a_given_id(): void
     {
         $search = substr((string) $this->resource->getKey(), 0, -1);
@@ -131,7 +131,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedMany($this->resource);
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_not_like_a_given_id(): void
     {
         $search = substr((string) $this->resource->getKey(), 0, -1);
@@ -147,7 +147,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedMany($this->resource);
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_using_a_logical_or(): void
     {
         $application = Application::factory()->create();
@@ -158,7 +158,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedMany([$this->resource, $application]);
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_using_a_logical_and(): void
     {
         $this
@@ -167,7 +167,7 @@ class ApplicationResourceTest extends TenantedTestCase
             ->assertFetchedMany($this->resource);
     }
 
-    /** @test */
+    #[Test]
     public function it_locates_an_application_using_combined_logical_conditions(): void
     {
         $application = Application::factory()->create();

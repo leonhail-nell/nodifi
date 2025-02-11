@@ -171,7 +171,7 @@ describe('calculating amortisation schedules', function () {
             ->principal->toEqual(Money::make(715.69))
             ->interest->toEqual(Money::make(526.02))
             ->amount->toEqual(Money::make(1_241.71))
-            ->runningBalance->toEqual(Money::make(83_260.89)); //83,260.78 in excel, but precision/rounding
+            ->runningBalance->toEqual(Money::make(83_260.89)); // 83,260.78 in excel, but precision/rounding
 
         expect($calculator->schedule->get(1))
             ->toBeInstanceOf(ScheduledPayment::class)
@@ -181,7 +181,7 @@ describe('calculating amortisation schedules', function () {
             ->principal->toEqual(Money::make(721.48))
             ->interest->toEqual(Money::make(520.23))
             ->amount->toEqual(Money::make(1_241.71))
-            ->runningBalance->toEqual(Money::make(82_019.18)); //83,260.78 in excel, but precision/rounding
+            ->runningBalance->toEqual(Money::make(82_019.18)); // 83,260.78 in excel, but precision/rounding
 
         expect($calculator->schedule->last())
             ->toBeInstanceOf(ScheduledPayment::class)

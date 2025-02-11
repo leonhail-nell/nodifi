@@ -14,13 +14,14 @@ use App\Box\Requests\UploadFile;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\User;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Blake2b;
 use Lcobucci\JWT\Signer\Key\InMemory;
-use Queue;
+use PHPUnit\Framework\Attributes\Test;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -48,8 +49,8 @@ class BoxTest extends TenantedTestCase
         ));
     }
 
-    /** @test */
-    public function it_returns_a_list_of_files()
+    #[Test]
+    public function it_returns_a_list_of_files(): void
     {
         Saloon::fake([
             TokenRequest::class => MockResponse::fixture('box_token_request'),
@@ -65,8 +66,8 @@ class BoxTest extends TenantedTestCase
         $this->assertTrue($files->pluck('name')->contains('decree.md'), 'decree.md does not exist');
     }
 
-    /** @test */
-    public function it_can_create_box_folder()
+    #[Test]
+    public function it_can_create_box_folder(): void
     {
         Saloon::fake([
             TokenRequest::class => MockResponse::fixture('box_token_request'),
@@ -90,8 +91,8 @@ class BoxTest extends TenantedTestCase
         $this->assertIsNumeric($application->box->b2c_folder);
     }
 
-    /** @test */
-    public function it_uploads_a_file_to_box()
+    #[Test]
+    public function it_uploads_a_file_to_box(): void
     {
         Saloon::fake([
             TokenRequest::class => MockResponse::fixture('box_token_request'),
@@ -120,8 +121,8 @@ class BoxTest extends TenantedTestCase
         $this->assertNotNull($file);
     }
 
-    /** @test */
-    public function it_returns_box_token()
+    #[Test]
+    public function it_returns_box_token(): void
     {
         Saloon::fake([
             TokenRequest::class => MockResponse::fixture('box_token_request'),
@@ -135,8 +136,8 @@ class BoxTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_creates_an_esign_request()
+    #[Test]
+    public function it_creates_an_esign_request(): void
     {
         Saloon::fake([
             TokenRequest::class => MockResponse::fixture('box_token_request'),
@@ -154,9 +155,7 @@ class BoxTest extends TenantedTestCase
         $this->assertEquals('cancelled', $cancelResponse->dto()->status);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_downscopes_a_token(): void
     {
         Saloon::fake([
@@ -176,9 +175,7 @@ class BoxTest extends TenantedTestCase
         $this->assertNotNull($token);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_downscopes_a_token_with_empty_values(): void
     {
         Saloon::fake([
@@ -194,8 +191,8 @@ class BoxTest extends TenantedTestCase
         $this->assertNotNull($token);
     }
 
-    /** @test */
-    public function it_will_error_if_unable_to_upload()
+    #[Test]
+    public function it_will_error_if_unable_to_upload(): void
     {
         $this->expectException(DocumentGenerationFailed::class);
 

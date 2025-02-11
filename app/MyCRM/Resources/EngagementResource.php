@@ -7,7 +7,7 @@ namespace App\MyCRM\Resources;
 use App\Models\Application\Application;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
-use Saloon\Contracts\Response;
+use Saloon\Http\Response;
 
 class EngagementResource extends BaseResource
 {

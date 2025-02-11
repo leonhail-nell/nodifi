@@ -15,7 +15,7 @@ class GenerateTypeScript extends Command
 
     protected $description = 'Generates TypeScript types from PHP DTOs and enums.';
 
-    public function handle(TypeScriptTransformerConfig $config)
+    public function handle(TypeScriptTransformerConfig $config): void
     {
         $this->info('Transforming PHP types to TypeScript typedefs for Vue.');
         $config->outputFile(resource_path('apps/nodifi-inertia/src/Types/generated.d.ts'));

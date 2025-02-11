@@ -11,11 +11,10 @@ use App\Calculators\YearToDateWages\Requests\YTDWageCalculatorRequest;
 use App\Calculators\YearToDateWages\YearToDateWage as Output;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
+use PHPUnit\Framework\Attributes\Group;
 use Tests\TenantedTestCase;
 
-/**
- * @group Calculators
- */
+#[Group('Calculators')]
 abstract class YTDWageCalculator extends TenantedTestCase
 {
     protected YTDWage $wage;

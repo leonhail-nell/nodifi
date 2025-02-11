@@ -3,7 +3,6 @@
 $resource = 'groups';
 
 return [
-
     'resource' => $resource,
 
     [

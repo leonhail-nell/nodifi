@@ -21,6 +21,6 @@ class BidSubscriber
 
     public function subscribe($events)
     {
-        $events->listen(GeneratedPdf::class, self::class.'@pushToGoogleSheet');
+        $events->listen(GeneratedPdf::class, [self::class, 'pushToGoogleSheet']);
     }
 }

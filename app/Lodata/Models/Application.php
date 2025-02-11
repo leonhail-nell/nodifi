@@ -77,6 +77,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
 #[ObservedBy(ApplicationObserver::class)]
+/**
+ * @property-read string|null $finance_for_business_purposes
+ * @property-read string|null $lender
+ * @property-read string|null $loan_type
+ */
 class Application extends NodifiApplication
 {
     public $writeable = [
@@ -116,27 +121,6 @@ class Application extends NodifiApplication
                 ], false))->run();
             }
         });
-    }
-
-    public function financeForBusinessPurposes(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->loan?->finance_for_business_purposes
-        );
-    }
-
-    public function lender(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->loan?->actualLender?->name
-        );
-    }
-
-    public function loanType(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->loan?->loan_type,
-        );
     }
 
     public function getAttribute($key)
@@ -205,6 +189,27 @@ class Application extends NodifiApplication
 
             return null;
         });
+    }
+
+    protected function loanType(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->loan?->loan_type,
+        );
+    }
+
+    protected function lender(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->loan?->actualLender?->name
+        );
+    }
+
+    protected function financeForBusinessPurposes(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->loan?->finance_for_business_purposes
+        );
     }
 
     /**

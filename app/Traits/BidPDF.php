@@ -227,7 +227,7 @@ trait BidPDF
                     $borrower[$name]['address_history'][] = ['address' => $occupancy->address->complete, 'date' => $date, 'status' => $residential_status];
                 }
 
-                //employment history
+                // employment history
                 $incomes = $person->incomes()->orderBy('start_date', 'desc')->get();
 
                 $borrower[$name]['employment_history'] = Helpers::getDataArrayFormat('situation');
@@ -287,10 +287,10 @@ trait BidPDF
             $licensee = null;
 
             if (isset($brokerData[0]->Partner__c)) {
-                //get Partner Name
+                // get Partner Name
                 $partnerSF = $salesforce->fetchPartnerById($brokerData[0]->Partner__c);
 
-                //get the Legal Entity Name
+                // get the Legal Entity Name
                 if ($partnerSF) {
                     $legal_entity_name = $salesforce->fetchLegalEntityName($partnerSF[0]->Legal_Entity_Name__c);
                 }

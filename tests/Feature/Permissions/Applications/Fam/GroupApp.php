@@ -6,6 +6,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\Lender;
 use App\User;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Concerns\FactoryHelpers;
 
 abstract class GroupApp extends FamResource
@@ -19,11 +21,8 @@ abstract class GroupApp extends FamResource
         });
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function cannot_read_resources_in_a_group_they_are_not_in(
         string $resource,
         string $method,
@@ -41,11 +40,8 @@ abstract class GroupApp extends FamResource
             ->assertForbidden();
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function cannot_create_resources_in_a_group_they_are_not_in(
         string $resource,
         string $method,
@@ -78,11 +74,8 @@ abstract class GroupApp extends FamResource
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function cannot_update_resources_in_a_group_they_are_not_in(
         string $resource,
         string $method,
@@ -119,11 +112,8 @@ abstract class GroupApp extends FamResource
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function cannot_delete_resources_in_a_group_they_are_not_in(
         string $resource,
         string $method,

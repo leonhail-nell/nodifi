@@ -4,6 +4,8 @@ namespace Tests\Unit\Fields;
 
 use App\DataTransferObjects\Lender as Fields;
 use App\Models\Application as Models;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class LenderFieldTest extends TenantedTestCase
@@ -37,14 +39,12 @@ class LenderFieldTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider lenderFieldsProvider
-     *
      * @param  class-string<\App\Models\Model>  $model
      * @param  class-string<\App\DataTransferObjects\Lender>  $lender
      */
-    public function it_handles_null_lender_fields(string $model, string $lender)
+    #[DataProvider('lenderFieldsProvider')]
+    #[Test]
+    public function it_handles_null_lender_fields(string $model, string $lender): void
     {
         $this->assertInstanceOf($lender, $model = $model::factory()->make([
             'lender' => null,
@@ -52,14 +52,12 @@ class LenderFieldTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider lenderFieldsProvider
-     *
      * @param  class-string<\App\Models\Model>  $model
      * @param  class-string<\App\DataTransferObjects\Lender>  $lender
      */
-    public function it_ignores_unmapped_lender_fields(string $model, string $lender)
+    #[DataProvider('lenderFieldsProvider')]
+    #[Test]
+    public function it_ignores_unmapped_lender_fields(string $model, string $lender): void
     {
         $model = $model::factory()->make([
             'lender' => [

@@ -3,7 +3,6 @@
 $resource = 'file-notes';
 
 return [
-
     'resource' => $resource,
 
     [

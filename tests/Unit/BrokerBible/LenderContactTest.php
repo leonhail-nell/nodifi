@@ -5,11 +5,11 @@ namespace Tests\Unit\BrokerBible;
 use App\Models\Central\Lender;
 use App\Models\Central\LenderContact;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * @group BrokerBible
- */
+#[Group('BrokerBible')]
 class LenderContactTest extends TestCase
 {
     use RefreshDatabase;
@@ -18,7 +18,7 @@ class LenderContactTest extends TestCase
         'central',
     ];
 
-    /** @test */
+    #[Test]
     public function a_lender_has_contacts(): void
     {
         $lender = Lender::factory()->create();

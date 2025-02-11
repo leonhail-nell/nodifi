@@ -79,7 +79,7 @@ class Adapter extends FamAdapter
             ];
             event(new Completed($flowStatus, $data));
         }
-        //JOY: commenting this as old logic in getting the last step of the flow to trigger the event
+        // JOY: commenting this as old logic in getting the last step of the flow to trigger the event
         /*$application = $flowstatus->application;
         $last_step = $application->getlastFlowStep();
 

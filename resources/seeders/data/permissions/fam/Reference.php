@@ -3,7 +3,6 @@
 $resource = 'references';
 
 return [
-
     'resource' => $resource,
 
     [

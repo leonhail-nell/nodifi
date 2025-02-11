@@ -55,6 +55,9 @@ class ConnectorType extends Model
         'supported_loans',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'lender_id' => 'string',

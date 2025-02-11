@@ -2,171 +2,130 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Middleware;
-
 use App\Http\Controllers\Auth\ProviderLoginController;
 use App\Http\Middleware\HandleEmbedding;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
 use Tests\TenantedTestCase;
 
-/**
- * @group Middleware
- */
-class HandleEmbeddingTest extends TenantedTestCase
-{
-    /**
-     * @test
-     */
-    public function it_redirects_to_sso_when_conditions_are_met(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleEmbedding::class);
+uses(TenantedTestCase::class)
+    ->group('Middleware');
 
-        config(['features.login_with_mycrm.enabled' => true]);
+it('redirects to sso when conditions are met', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleEmbedding::class);
 
-        $this
-            ->get('/test-route?embed=mycrm')
-            ->assertRedirectToRoute('sso-login', [
-                'okta',
-            ]);
-    }
+    config(['features.login_with_mycrm.enabled' => true]);
 
-    /**
-     * @test
-     */
-    public function it_redirects_to_sso_when_autheticated_flag_is_not_set(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleEmbedding::class);
+    $this
+        ->get('/test-route?embed=mycrm')
+        ->assertRedirectToRoute('sso-login', [
+            'okta',
+        ]);
+});
 
-        config(['features.login_with_mycrm.enabled' => true]);
-        config(['features.login_with_mycrm_session_flag.enabled' => true]);
+it('redirects to sso when autheticated flag is not set', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleEmbedding::class);
 
-        $this
-            ->get('/test-route?embed=mycrm')
-            ->assertRedirectToRoute('sso-login', [
-                'okta',
-            ]);
-    }
+    config(['features.login_with_mycrm.enabled' => true]);
+    config(['features.login_with_mycrm_session_flag.enabled' => true]);
 
-    /**
-     * @test
-     */
-    public function it_redirects_to_sso_using_full_middleware_stack(): void
-    {
-        config(['features.login_with_mycrm.enabled' => true]);
+    $this
+        ->get('/test-route?embed=mycrm')
+        ->assertRedirectToRoute('sso-login', [
+            'okta',
+        ]);
+});
 
-        $this
-            ->get(route('inertia.home').'?embed=mycrm')
-            ->assertRedirectToRoute('sso-login', [
-                'okta',
-            ]);
-    }
+it('redirects to sso using full middleware stack', function () {
+    config(['features.login_with_mycrm.enabled' => true]);
 
-    /**
-     * @test
-     */
-    public function it_stores_redirect_url_in_session(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleEmbedding::class);
+    $this
+        ->get(route('inertia.home').'?embed=mycrm')
+        ->assertRedirectToRoute('sso-login', [
+            'okta',
+        ]);
+});
 
-        config(['features.login_with_mycrm.enabled' => true]);
+it('stores redirect url in session', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleEmbedding::class);
 
-        $this
-            ->get('/test-route?embed=mycrm')
-            ->assertRedirectToRoute('sso-login', [
-                'okta',
-            ]);
+    config(['features.login_with_mycrm.enabled' => true]);
 
-        $this->assertEquals('http://nodifi.testing.localhost/test-route?embed=mycrm', Session::get('url.intended'));
-    }
+    $this
+        ->get('/test-route?embed=mycrm')
+        ->assertRedirectToRoute('sso-login', [
+            'okta',
+        ]);
 
-    /**
-     * @test
-     */
-    public function it_doesnt_redirect_when_feature_is_disabled(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleEmbedding::class);
+    $this->assertEquals('http://nodifi.testing.localhost/test-route?embed=mycrm', Session::get('url.intended'));
+});
 
-        config(['features.login_with_mycrm.enabled' => false]);
+it('doesnt redirect when feature is disabled', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleEmbedding::class);
 
-        $this
-            ->get('/test-route?embed=mycrm')
-            ->assertOk()
-            ->assertContent('All good!');
-    }
+    config(['features.login_with_mycrm.enabled' => false]);
 
-    /**
-     * @test
-     */
-    public function it_doesnt_redirect_when_query_parameter_isnt_present(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleEmbedding::class);
+    $this
+        ->get('/test-route?embed=mycrm')
+        ->assertOk()
+        ->assertContent('All good!');
+});
 
-        config(['features.login_with_mycrm.enabled' => true]);
+it('doesnt redirect when query parameter isnt present', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleEmbedding::class);
 
-        $this
-            ->get('/test-route')
-            ->assertOk()
-            ->assertContent('All good!');
-    }
+    config(['features.login_with_mycrm.enabled' => true]);
 
-    /**
-     * @test
-     */
-    public function it_doesnt_redirect_when_already_authenticated(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleEmbedding::class);
+    $this
+        ->get('/test-route')
+        ->assertOk()
+        ->assertContent('All good!');
+});
 
-        config(['features.login_with_mycrm.enabled' => true]);
+it('doesnt redirect when already authenticated', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleEmbedding::class);
 
-        $this
-            ->actingAs($this->resolveActor('user'))
-            ->get('/test-route?embed=mycrm')
-            ->assertOk()
-            ->assertContent('All good!');
-    }
+    config(['features.login_with_mycrm.enabled' => true]);
 
-    /**
-     * @test
-     */
-    public function it_doesnt_redirect_when_authenticated_flag_is_set(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleEmbedding::class);
+    $this
+        ->actingAs($this->resolveActor('user'))
+        ->get('/test-route?embed=mycrm')
+        ->assertOk()
+        ->assertContent('All good!');
+});
 
-        config(['features.login_with_mycrm.enabled' => true]);
-        config(['features.login_with_mycrm_session_flag.enabled' => true]);
+it('doesnt redirect when authenticated flag is set', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleEmbedding::class);
 
-        $this
-            ->actingAs($this->resolveActor('user'))
-            ->withSession([ProviderLoginController::HAS_COMPLETED_OAUTH_FLAG => true])
-            ->get('/test-route?embed=mycrm')
-            ->assertOk()
-            ->assertContent('All good!');
-    }
+    config(['features.login_with_mycrm.enabled' => true]);
+    config(['features.login_with_mycrm_session_flag.enabled' => true]);
 
-    /**
-     * @test
-     */
-    public function it_redirects_when_a_user_has_not_recently_authenticated()
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleEmbedding::class);
+    $this
+        ->actingAs($this->resolveActor('user'))
+        ->withSession([ProviderLoginController::HAS_COMPLETED_OAUTH_FLAG => true])
+        ->get('/test-route?embed=mycrm')
+        ->assertOk()
+        ->assertContent('All good!');
+});
 
-        config(['features.login_with_mycrm.enabled' => true]);
-        config(['features.login_with_mycrm_session_flag.enabled' => true]);
+it('redirects when a user has not recently authenticated', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleEmbedding::class);
 
-        $this
-            ->actingAs($this->resolveActor('user'))
-            ->get('/test-route?embed=mycrm')
-            ->assertRedirectToRoute('sso-login', [
-                'okta',
-            ]);
-    }
-}
+    config(['features.login_with_mycrm.enabled' => true]);
+    config(['features.login_with_mycrm_session_flag.enabled' => true]);
+
+    $this
+        ->actingAs($this->resolveActor('user'))
+        ->get('/test-route?embed=mycrm')
+        ->assertRedirectToRoute('sso-login', [
+            'okta',
+        ]);
+});

@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications\Templates;
-
 use App\Actions\Applications\Templates\CreateCommercialTrustCompanyTrusteeApplication;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
@@ -13,84 +11,73 @@ use App\Nodifi\Enum\Kinds\Business;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AssertsApplications;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
-/**
- * @group CreateApplicationTemplates
- */
-class CreateCommercialTrustCompanyTrusteeApplicationTest extends TenantedTestCase
-{
-    use AssertsApplications;
-    use InvokesActions;
+uses(
+    TenantedTestCase::class,
+    AssertsApplications::class,
+    InvokesActions::class,
+)->group('Applications', 'Templates');
 
-    private CreateApplicationTemplateRequest $request;
+beforeEach(function () {
+    Event::fake([
+        ApplicationCreated::class,
+    ]);
 
-    private User $user;
+    $this->user = $this->resolveActor('admin');
 
-    public function setUp(): void
-    {
-        parent::setUp();
+    $this->app->bind('request', fn () => Request::create('/', 'POST', [
+        'group_id' => $this->user->groups->first()->id,
+        'owner_user_id' => $this->user->id,
+        'template' => ApplicationType::consumerIndividual(),
+    ])->setUserResolver(fn () => $this->user));
 
-        Event::fake([
-            ApplicationCreated::class,
-        ]);
+    $this->request = $this->app->get(CreateApplicationTemplateRequest::class);
+});
 
-        $this->user = $this->resolveActor('admin');
+it('creates application', function () {
+    $this->invokeAction(CreateCommercialTrustCompanyTrusteeApplication::class, $this->request);
 
-        $this->app->bind('request', fn () => Request::create('/', 'POST', [
-            'group_id' => $this->user->groups->first()->id,
-            'owner_user_id' => $this->user->id,
-            'template' => ApplicationType::consumerIndividual(),
-        ])->setUserResolver(fn () => $this->user));
+    /** @var Application $application */
+    $application = Application::first();
 
-        $this->request = $this->app->get(CreateApplicationTemplateRequest::class);
-    }
+    $partOne = $application->parts->get(0);
+    $partTwo = $application->parts->get(1);
+    $businessOne = $application->businesses->get(0);
+    $businessTwo = $application->businesses->get(1);
 
-    /** @test */
-    public function it_creates_application()
-    {
-        $this->invokeAction(CreateCommercialTrustCompanyTrusteeApplication::class, $this->request);
+    expect($application->loan->kind_id)->toBe(Loan::trust()->value);
+    expect($businessOne->kind_id)->toBe(Business::trust()->value);
+    expect($businessTwo->kind_id)->toBe(Business::company()->value);
+    expect($application->loan->kind_id)->toBe(Loan::trust()->value);
+    expect($application->loan->finance_for_business_purposes)->toBe(YesNo::Yes->value);
+    expect($application->parts)->toHaveCount(2);
 
-        /** @var Application $application */
-        $application = Application::first();
+    $this->assertPart(
+        $application,
+        $partOne,
+        'loans',
+        $application->loan->id,
+        'businesses',
+        $application->businesses->get(0)->id,
+        Part::applicant(),
+        1
+    );
 
-        $partOne = $application->parts->get(0);
-        $partTwo = $application->parts->get(1);
-        $businessOne = $application->businesses->get(0);
-        $businessTwo = $application->businesses->get(1);
+    $this->assertPart(
+        $application,
+        $partTwo,
+        'businesses',
+        $application->businesses->get(0)->id,
+        'businesses',
+        $application->businesses->get(1)->id,
+        Part::trustee(),
+        1
+    );
 
-        $this->assertSame(Loan::trust()->value, $application->loan->kind_id);
-        $this->assertSame(Business::trust()->value, $businessOne->kind_id);
-        $this->assertSame(Business::company()->value, $businessTwo->kind_id);
-        $this->assertSame(Loan::trust()->value, $application->loan->kind_id);
-        $this->assertSame(YesNo::Yes->value, $application->loan->finance_for_business_purposes);
-        $this->assertCount(2, $application->parts);
-        $this->assertPart(
-            $application,
-            $partOne,
-            'loans',
-            $application->loan->id,
-            'businesses',
-            $application->businesses->get(0)->id,
-            Part::applicant(),
-            1
-        );
-        $this->assertPart(
-            $application,
-            $partTwo,
-            'businesses',
-            $application->businesses->get(0)->id,
-            'businesses',
-            $application->businesses->get(1)->id,
-            Part::trustee(),
-            1
-        );
-
-        Event::assertDispatched(ApplicationCreated::class);
-    }
-}
+    Event::assertDispatched(ApplicationCreated::class);
+});

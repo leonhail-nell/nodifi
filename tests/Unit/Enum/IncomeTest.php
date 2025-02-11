@@ -4,6 +4,8 @@ namespace Tests\Unit\Enum;
 
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class IncomeTest extends TestCase
@@ -72,21 +74,15 @@ class IncomeTest extends TestCase
         yield 'Centrelink' => [fn () => Income::centrelink(), false];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider propertyIncomeProvider
-     */
+    #[DataProvider('propertyIncomeProvider')]
+    #[Test]
     public function it_identifies_property_income(callable $kind, bool $expected): void
     {
         $this->assertSame($expected, $kind()->isProperty());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider constructsFromEmploymentJobStatusProvider
-     */
+    #[DataProvider('constructsFromEmploymentJobStatusProvider')]
+    #[Test]
     public function it_constructs_from_employment_job_status($expected, $employmentJobStatus): void
     {
         $this->assertEquals($expected(), Income::fromEmploymentJobStatus($employmentJobStatus()));

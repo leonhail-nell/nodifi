@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     'resource' => 'quote-settings',
 
     ['id' => '1', 'active' => 1, 'name' => 'active'],

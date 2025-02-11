@@ -11,8 +11,8 @@ return new class() extends Migration
     public function up(): void
     {
         Schema::table('equifax_reports', function (Blueprint $table) {
-            $table->longText('request')->change();
-            $table->longText('response')->change();
+            $table->longText('request')->nullable()->default(null)->change();
+            $table->longText('response')->nullable()->default(null)->change();
         });
     }
 };

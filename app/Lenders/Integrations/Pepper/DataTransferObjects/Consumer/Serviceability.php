@@ -71,7 +71,7 @@ final class Serviceability extends DataTransferObject
             'living_utilities_and_rates',
         ]))
             ->groupBy(fn ($_, $field) => BasicExpenseType::fromFieldNamed($field)->value)
-            ->map(fn (Collection $amounts, string $type) => [
+            ->map(fn (Collection $amounts, int|string $type) => [
                 'type' => $type,
                 'amount' => $amounts->filter()->bcsum(),
                 'frequency' => Frequency::monthly(),
@@ -101,7 +101,7 @@ final class Serviceability extends DataTransferObject
             ->merge(self::housingExpenses($application))
             ->merge(self::educationLoanExpenses($application))
             ->merge(self::privateSchoolFees($application))
-            ->map(fn (Collection $amounts, string $type) => [
+            ->map(fn (Collection $amounts, int|string $type) => [
                 'type' => $type,
                 'amount' => $amounts->filter()->bcsum(),
                 'frequency' => Frequency::monthly(),

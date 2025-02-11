@@ -3,7 +3,6 @@
 $resource = 'flow-statuses';
 
 return [
-
     'resource' => $resource,
 
     [

@@ -31,6 +31,9 @@ class ReferralHubAgreement extends Model
 
     protected $guarded = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'group_id' => 'string',
@@ -116,7 +119,7 @@ class ReferralHubAgreement extends Model
             && is_null($this->deleted_at);
     }
 
-    public function documentUrl(): Attribute
+    protected function documentUrl(): Attribute
     {
         return Attribute::get(fn () => filled($this->document_path)
                 ? self::fileUrl($this->document_path)

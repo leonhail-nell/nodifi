@@ -5,6 +5,8 @@ namespace Tests\Unit\Enum\Lender;
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
 use App\Nodifi\Enum\Values\Frequency;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Enum as BaseEnum;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TestCase;
@@ -61,7 +63,7 @@ class MappingTest extends TestCase
         yield 'third-value - monthly' => ['third-value', 'Monthly'];
     }
 
-    /** @test */
+    #[Test]
     public function it_maps_a_string_to_the_correct_lender_value(): void
     {
         EnumAssertions::assertSameEnum(
@@ -70,7 +72,7 @@ class MappingTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_maps_an_enum_to_the_correct_lender_value(): void
     {
         EnumAssertions::assertSameEnum(
@@ -79,7 +81,7 @@ class MappingTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_maps_a_blank_value_to_the_lender_default(): void
     {
         EnumAssertions::assertSameEnum(
@@ -93,11 +95,8 @@ class MappingTest extends TestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider reverseLenderMappingProvider
-     */
+    #[DataProvider('reverseLenderMappingProvider')]
+    #[Test]
     public function it_maps_a_lender_value_to_the_correct_nodifi_value(string $lender, string $nodifi): void
     {
         EnumAssertions::assertSameEnum(
@@ -106,40 +105,31 @@ class MappingTest extends TestCase
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderMappingProvider
-     */
+    #[DataProvider('lenderMappingProvider')]
+    #[Test]
     public function it_maps_an_enum_to_the_correct_lender_value_with_kebab_case(string $expected, string $nodifi): void
     {
         $this->assertSame($expected, Mappable::fromNodifi(Frequency::{$nodifi}())->value);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider fromNativeEnumProvider
-     */
+    #[DataProvider('fromNativeEnumProvider')]
+    #[Test]
     public function it_maps_a_native_enumeration(
         TestBasicFrequency|TestBackedFrequency $nodifi,
         callable $lender,
-    ) {
+    ): void {
         EnumAssertions::assertSameEnum(
             $lender(),
             Mappable::fromNodifi($nodifi)
         );
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider toNativeEnumProvider
-     */
+    #[DataProvider('toNativeEnumProvider')]
+    #[Test]
     public function it_maps_from_a_native_enumeration(
         callable $lender,
         TestBasicFrequency|TestBackedFrequency $nodifi,
-    ) {
+    ): void {
         $this->assertSame($nodifi, $lender()->toNodifi());
     }
 }

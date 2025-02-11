@@ -3,10 +3,11 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Space extends FlexModel
+class Space extends Model
 {
     use HasFactory;
 
@@ -17,7 +18,7 @@ class Space extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}spaces';
+    protected $table = 'flx1_spaces';
 
     /**
      * The attributes that are mass assignable.
@@ -26,6 +27,9 @@ class Space extends FlexModel
      */
     protected $fillable = ['name'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'name' => 'string',
@@ -59,6 +63,6 @@ class Space extends FlexModel
 
     public function layouts(): BelongsToMany
     {
-        return $this->belongsToMany(Layout::class, $this->prefix('layout_space'));
+        return $this->belongsToMany(Layout::class, 'flx1_layout_space');
     }
 }

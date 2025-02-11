@@ -11,7 +11,7 @@ class DateTransformer extends DateTimeInterfaceTransformer
     public const FORMAT = 'Y-m-d';
 
     public function __construct(
-        protected ?string $format = DateTransformer::FORMAT,
+        ?string $format = DateTransformer::FORMAT,
         protected ?string $setTimeZone = null,
     ) {
         parent::__construct(

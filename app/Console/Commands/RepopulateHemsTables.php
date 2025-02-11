@@ -32,7 +32,7 @@ class RepopulateHemsTables extends Command
      */
     protected $description = 'Drop any existing, then re-seed, HEMS table data.';
 
-    public function handle()
+    public function handle(): int
     {
         if (app()->isProduction()) {
             $this->error('This command can only be run in a non-production environment');

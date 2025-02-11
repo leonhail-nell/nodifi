@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Contracts\Services;
+declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Flex\Flow;
@@ -10,60 +10,55 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class InitDataServiceTest extends TenantedTestCase
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
+uses(TenantedTestCase::class)
+    ->group('Services');
 
-        Storage::fake();
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+beforeEach(function () {
+    Storage::fake();
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-    /** @test */
-    public function it_can_get_init_data_service_details(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->consumerIndividual()->create();
-        $this->prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
+it('can get init data service details', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->consumerIndividual()->create();
+    prepFlowConfigForContractTest($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
 
-        $this
-            ->postJson(route('run-service', 'init-data'), [
-                'data' => [
-                    [
-                        'type' => 'init-flow',
-                        'input' => [
-                            'guid' => $application->guid,
-                            'slug' => 'b2b-consumer-personal',
-                        ],
+    $this
+        ->postJson(route('run-service', 'init-data'), [
+            'data' => [
+                [
+                    'type' => 'init-flow',
+                    'input' => [
+                        'guid' => $application->guid,
+                        'slug' => 'b2b-consumer-personal',
                     ],
                 ],
-            ], $this->authenticateAs($this->resolveActor('user')))
-            ->assertOk()
-            ->assertJsonSchema('schemas/services/init-data.json');
-    }
+            ],
+        ], $this->authenticateAs($this->resolveActor('user')))
+        ->assertOk()
+        ->assertJsonSchema('schemas/services/init-data.json');
+});
 
-    private function prepFlowConfig($application, $flowConfigSlug = 'test-flow-slug')
-    {
-        $flow = Flow::factory()->create(['slug' => $flowConfigSlug]);
-        $status = $application->flowStatuses()->create();
-        $status->flow()->associate($flow)->save();
+function prepFlowConfigForContractTest($application, $flowConfigSlug = 'test-flow-slug')
+{
+    $flow = Flow::factory()->create(['slug' => $flowConfigSlug]);
+    $status = $application->flowStatuses()->create();
+    $status->flow()->associate($flow)->save();
 
-        $layout = Layout::factory()->create();
-        collect(['First', 'Second', 'Third', 'Fourth', 'Fifth'])
-            ->map(fn ($name, $key): Step => Step::make([
-                'name' => $name,
-                'index' => $key + 1,
-            ]))
-            ->each(function (Step $step) use ($layout, $flow) {
-                $step->flow()->associate($flow);
-                $step->layout()->associate($layout);
-                $step->save();
-            });
-        $flow->update([
-            'config' => Flow::configuration($flow->id),
-        ]);
+    $layout = Layout::factory()->create();
+    collect(['First', 'Second', 'Third', 'Fourth', 'Fifth'])
+        ->map(fn ($name, $key): Step => Step::make([
+            'name' => $name,
+            'index' => $key + 1,
+        ]))
+        ->each(function (Step $step) use ($layout, $flow) {
+            $step->flow()->associate($flow);
+            $step->layout()->associate($layout);
+            $step->save();
+        });
+    $flow->update([
+        'config' => Flow::configuration($flow->id),
+    ]);
 
-        return $flow;
-    }
+    return $flow;
 }

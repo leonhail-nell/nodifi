@@ -2,11 +2,12 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
-class Listener extends FlexModel
+class Listener extends Model
 {
     protected const FOREIGN_KEY_NAME = 'listener_id';
 
@@ -15,7 +16,7 @@ class Listener extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}listeners';
+    protected $table = 'flx1_listeners';
 
     /**
      * The attributes that are mass assignable.
@@ -24,6 +25,9 @@ class Listener extends FlexModel
      */
     protected $fillable = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'listenerable_id' => 'integer',

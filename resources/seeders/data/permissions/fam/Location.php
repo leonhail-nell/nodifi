@@ -3,7 +3,6 @@
 $resource = 'locations';
 
 return [
-
     'resource' => $resource,
 
     [

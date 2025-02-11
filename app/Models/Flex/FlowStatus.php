@@ -9,12 +9,13 @@ use App\Traits\PatchesJsonAttribute;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 #[ObservedBy(FlowStatusObserver::class)]
-class FlowStatus extends FlexModel
+class FlowStatus extends Model
 {
     use HasFactory;
     use PatchesJsonAttribute;
@@ -30,7 +31,7 @@ class FlowStatus extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}flow_statuses';
+    protected $table = 'flx1_flow_statuses';
 
     protected $fillable = [
         'entity_id',
@@ -40,6 +41,9 @@ class FlowStatus extends FlexModel
         'data',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'application_id' => 'integer',

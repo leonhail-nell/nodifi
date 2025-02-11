@@ -3,9 +3,10 @@
 namespace App\Models\Flex;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class StepStatus extends FlexModel
+class StepStatus extends Model
 {
     use HasFactory;
 
@@ -16,12 +17,21 @@ class StepStatus extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}step_statuses';
+    protected $table = 'flx1_step_statuses';
 
     protected $fillable = [
         'value',
     ];
 
+    // default values
+    protected $attributes = [
+        'included' => 1,
+        'enabled' => 1,
+    ];
+
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'flow_status_id' => 'integer',
@@ -31,12 +41,6 @@ class StepStatus extends FlexModel
         'enabled' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
-    ];
-
-    // default values
-    protected $attributes = [
-        'included' => 1,
-        'enabled' => 1,
     ];
 
     public static function foreignKeyName()

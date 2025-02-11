@@ -3,7 +3,6 @@
 $resource = 'assets';
 
 return [
-
     'resource' => $resource,
 
     [

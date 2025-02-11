@@ -2,10 +2,11 @@
 
 namespace App\Models\Flex;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
-class Method extends FlexModel
+class Method extends Model
 {
     protected const FOREIGN_KEY_NAME = 'method_id';
 
@@ -14,7 +15,7 @@ class Method extends FlexModel
      *
      * @var string
      */
-    protected $table = '{prefix}methods';
+    protected $table = 'flx1_methods';
 
     /**
      * The attributes that are mass assignable.
@@ -23,6 +24,9 @@ class Method extends FlexModel
      */
     protected $fillable = ['arguments'];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'integer',
         'methodable_id' => 'integer',

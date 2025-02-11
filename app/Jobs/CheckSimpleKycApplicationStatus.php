@@ -24,7 +24,7 @@ class CheckSimpleKycApplicationStatus implements ShouldQueue
         public readonly KycLookup $kycLookup,
     ) {}
 
-    public function handle(Client $client)
+    public function handle(Client $client): void
     {
         if ($this->kycLookup->isFinalised()) {
             return;

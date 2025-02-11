@@ -23,6 +23,9 @@ class Validation extends Model
     // No mass assignment.
     protected $fillable = [];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'field_id' => 'string',

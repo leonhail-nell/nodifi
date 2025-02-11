@@ -28,9 +28,7 @@ class PasswordReset extends Model
     protected $table = 'password_resets';
 
     /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
+     * @var array<string, string>
      */
     protected $casts = [
         'email' => 'string',

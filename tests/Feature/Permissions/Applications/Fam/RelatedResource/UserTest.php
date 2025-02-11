@@ -6,12 +6,13 @@ use App\Models\Application\Application;
 use App\User;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 
-/**
- * @group Permissions
- * @group FAM
- * @group FAM-Related
- */
+#[Group('Permissions')]
+#[Group('FAM')]
+#[Group('FAM-Related')]
 final class UserTest extends IncludeRelatedResource
 {
     public function actor(): User
@@ -19,11 +20,8 @@ final class UserTest extends IncludeRelatedResource
         return $this->resolveActor('user');
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider famResourceProvider
-     */
+    #[DataProvider('famResourceProvider')]
+    #[Test]
     public function it_includes_the_requested_related_resource(
         string $resource,
         string $relationship,

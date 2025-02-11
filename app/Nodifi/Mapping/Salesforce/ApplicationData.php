@@ -31,8 +31,12 @@ abstract class ApplicationData extends AuthenticateController
     public function __construct($app_id)
     {
         parent::__construct();
-        $application = Application::find($app_id);
+
+        /** @var \App\Models\Application\Application */
+        $application = Application::findOrFail($app_id);
+
         CalculationEngine::calculateValuesInApplication($application);
+
         $this->apiRouteNOD = 'applications/'.$app_id.'?include='.implode(',', $this->include_resources);
         self::$resources = $this->data();
         self::$levin = time();

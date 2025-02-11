@@ -4,12 +4,13 @@ namespace Tests\Unit\Enum\Lender;
 
 use App\Lenders\Integrations\Pepper\Enum\Consumer\BasicExpenseType;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\OtherExpenseType;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TestCase;
 
-/**
- * @group Lenders
- */
+#[Group('Lenders')]
 class PepperLookupTest extends TestCase
 {
     public static function fromNodifiFieldLookupProvider(): iterable
@@ -53,11 +54,8 @@ class PepperLookupTest extends TestCase
         yield 'other expenses' => [OtherExpenseType::class, 'living_other_living_expenses', 'Other'];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider fromNodifiFieldLookupProvider
-     */
+    #[DataProvider('fromNodifiFieldLookupProvider')]
+    #[Test]
     public function it_correctly_maps_from_nodifi_field_lookup(string $enum, string $nodifi, string $pepper): void
     {
         EnumAssertions::assertSameEnum($enum::from($pepper), $enum::fromFieldNamed($nodifi));

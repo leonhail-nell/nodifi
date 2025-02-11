@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Tests\Unit\Data;
 
 use App\Data\FeatureData;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * @group Data
- */
+#[Group('Data')]
 class FeatureDataTest extends TestCase
 {
     public static function itBuildsFeatureDataFromConfigDataProvider(): iterable
@@ -89,11 +90,8 @@ class FeatureDataTest extends TestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider itBuildsFeatureDataFromConfigDataProvider
-     */
+    #[DataProvider('itBuildsFeatureDataFromConfigDataProvider')]
+    #[Test]
     public function it_builds_feature_data_from_config(array $featureConfig, array $expected): void
     {
         config(['features' => $featureConfig]);

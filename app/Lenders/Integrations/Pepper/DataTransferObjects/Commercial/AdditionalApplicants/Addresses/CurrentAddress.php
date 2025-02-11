@@ -28,7 +28,7 @@ final class CurrentAddress extends Address
             'state' => State::fromNodifi($occupancy->address->state),
             'postcode' => $occupancy->address->postcode,
             'countryCode' => $occupancy->address->country,
-            'timeAtAddressInMonths' => $occupancy->start_date->diffInMonths($occupancy->end_date),
+            'timeAtAddressInMonths' => $occupancy->months_active,
             'residentialStatus' => ResidentialStatus::fromNodifi($occupancy->residential_situation),
         ]);
     }

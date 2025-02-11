@@ -4,6 +4,8 @@ namespace Tests\Unit\Rules;
 
 use App\Rules\AustralianPhone;
 use Illuminate\Support\Facades\Validator;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase as TestsTestCase;
 
 class AustralianPhoneTest extends TestsTestCase
@@ -64,11 +66,8 @@ class AustralianPhoneTest extends TestsTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider australianPhoneProvider
-     */
+    #[DataProvider('australianPhoneProvider')]
+    #[Test]
     public function it_requires_a_valid_australian_phone(?string $phone, bool $passes, ?callable $failure = null): void
     {
         $rule = Validator::make(['phone' => $phone], ['phone' => new AustralianPhone()]);

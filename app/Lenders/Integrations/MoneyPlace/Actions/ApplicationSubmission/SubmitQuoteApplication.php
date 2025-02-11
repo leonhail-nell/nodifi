@@ -20,13 +20,15 @@ final class SubmitQuoteApplication extends ApplicationSubmission
             SubmitQuoteRequest::make($this->traveler->getLenderSubmission())
         );
 
-        if (($error = $this->traveler->getLastResponse())->failed()) {
+        $error = $this->traveler->getLastResponse();
+
+        if (is_null($error) || $error->failed()) {
             Log::error('Validation errors encountered when submiting quote with Money Place', [
-                'reference' => $error->json('id'),
-                'errors' => $error->json('errors'),
+                'reference' => $error?->json('id'),
+                'errors' => $error?->json('errors'),
             ]);
 
-            throw QuoteSubmissionException::unableToQuote($this->traveler->getLastResponse());
+            throw QuoteSubmissionException::unableToQuote($error);
         }
     }
 }

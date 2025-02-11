@@ -21,6 +21,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property-read string $reference
+ * @property-read string|null $kind_name
  */
 #[
     LodataIdentifier('FinancialLogs'),
@@ -86,14 +87,14 @@ class FinancialLog extends NodifiFinancialLog
         return parent::kind();
     }
 
-    public function reference(): Attribute
+    protected function reference(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => Str::of((string) $value)->padLeft(8, '0')->toString(),
         );
     }
 
-    public function kindName(): Attribute
+    protected function kindName(): Attribute
     {
         return Attribute::make(
             get: fn () => $this->kind?->name,

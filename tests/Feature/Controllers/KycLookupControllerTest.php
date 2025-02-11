@@ -15,13 +15,14 @@ use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Saloon;
 use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
-/**
- * @group SimpleKyc
- */
+#[Group('SimpleKyc')]
 class KycLookupControllerTest extends TenantedTestCase
 {
     public static function createKycLookupProvider(): array
@@ -32,8 +33,8 @@ class KycLookupControllerTest extends TenantedTestCase
         ];
     }
 
-    /** @test */
-    public function it_can_load_kyc_lookups()
+    #[Test]
+    public function it_can_load_kyc_lookups(): void
     {
         Passport::actingAs($this->resolveActor('user'));
 
@@ -42,8 +43,8 @@ class KycLookupControllerTest extends TenantedTestCase
             ->assertOk();
     }
 
-    /** @test */
-    public function it_returns_kyc_lookups()
+    #[Test]
+    public function it_returns_kyc_lookups(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -71,8 +72,8 @@ class KycLookupControllerTest extends TenantedTestCase
             ->assertJsonMissingPath('data.0.owner');
     }
 
-    /** @test */
-    public function it_includes_signed_urls_when_lookup_is_complete()
+    #[Test]
+    public function it_includes_signed_urls_when_lookup_is_complete(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -95,8 +96,8 @@ class KycLookupControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_does_not_show_other_user_lookups()
+    #[Test]
+    public function it_does_not_show_other_user_lookups(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -125,8 +126,8 @@ class KycLookupControllerTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
-    public function it_sorts_by_lookup_date_descending_by_default()
+    #[Test]
+    public function it_sorts_by_lookup_date_descending_by_default(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -151,8 +152,8 @@ class KycLookupControllerTest extends TenantedTestCase
             ->assertJsonPath('data.1.id', 'first');
     }
 
-    /** @test */
-    public function it_allows_specifying_per_page_limit()
+    #[Test]
+    public function it_allows_specifying_per_page_limit(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -173,8 +174,8 @@ class KycLookupControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_can_filter_by_entity_name()
+    #[Test]
+    public function it_can_filter_by_entity_name(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -198,8 +199,8 @@ class KycLookupControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_can_filter_by_status()
+    #[Test]
+    public function it_can_filter_by_status(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -223,8 +224,8 @@ class KycLookupControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_can_filter_by_owner()
+    #[Test]
+    public function it_can_filter_by_owner(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -246,8 +247,8 @@ class KycLookupControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_can_filter_by_abn()
+    #[Test]
+    public function it_can_filter_by_abn(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -270,8 +271,8 @@ class KycLookupControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_can_filter_by_acn()
+    #[Test]
+    public function it_can_filter_by_acn(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -294,8 +295,8 @@ class KycLookupControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_returns_all_kyc_lookups_for_admin_users()
+    #[Test]
+    public function it_returns_all_kyc_lookups_for_admin_users(): void
     {
         Carbon::setTestNow('2023-04-18 05:31:18');
 
@@ -327,8 +328,8 @@ class KycLookupControllerTest extends TenantedTestCase
             ->assertJsonPath('data.5.owner.name', $actor->name);
     }
 
-    /** @test */
-    public function it_can_load_an_individual_lookup()
+    #[Test]
+    public function it_can_load_an_individual_lookup(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -353,8 +354,8 @@ class KycLookupControllerTest extends TenantedTestCase
             ]);
     }
 
-    /** @test */
-    public function it_includes_signed_reports_for_complete_lookups()
+    #[Test]
+    public function it_includes_signed_reports_for_complete_lookups(): void
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
@@ -379,8 +380,8 @@ class KycLookupControllerTest extends TenantedTestCase
             });
     }
 
-    /** @test */
-    public function it_cannot_load_another_user_lookups()
+    #[Test]
+    public function it_cannot_load_another_user_lookups(): void
     {
         Passport::actingAs($this->resolveActor('user'));
 
@@ -389,8 +390,8 @@ class KycLookupControllerTest extends TenantedTestCase
             ->assertForbidden();
     }
 
-    /** @test */
-    public function it_allows_admin_users_to_see_all_lookups()
+    #[Test]
+    public function it_allows_admin_users_to_see_all_lookups(): void
     {
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -407,17 +408,14 @@ class KycLookupControllerTest extends TenantedTestCase
             ]);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider createKycLookupProvider
-     */
+    #[DataProvider('createKycLookupProvider')]
+    #[Test]
     public function it_can_create_a_new_kyc_lookup(
         ?string $abn,
         ?string $storedAbn,
         ?string $acn,
         ?string $storedAcn,
-    ) {
+    ): void {
         Bus::fake(CreateSimpleKycApplication::class);
 
         Passport::actingAs($actor = $this->resolveActor('user'));
@@ -455,8 +453,8 @@ class KycLookupControllerTest extends TenantedTestCase
         Bus::assertDispatched(fn (CreateSimpleKycApplication $job) => $job->kycLookup->is($kycLookup));
     }
 
-    /** @test */
-    public function it_dispatches_application_status_check()
+    #[Test]
+    public function it_dispatches_application_status_check(): void
     {
         Carbon::setTestNow('2023-04-19 14:15:00');
 
@@ -495,8 +493,8 @@ class KycLookupControllerTest extends TenantedTestCase
         });
     }
 
-    /** @test */
-    public function it_requires_a_kyc_connector_to_create_lookups()
+    #[Test]
+    public function it_requires_a_kyc_connector_to_create_lookups(): void
     {
         Bus::fake([
             CreateSimpleKycApplication::class,

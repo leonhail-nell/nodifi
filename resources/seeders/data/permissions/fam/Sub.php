@@ -3,7 +3,6 @@
 $resource = 'subs';
 
 return [
-
     'resource' => $resource,
 
     [

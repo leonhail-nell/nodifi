@@ -2,15 +2,14 @@
 
 namespace Tests\Feature\Postman\Application;
 
+use PHPUnit\Framework\Attributes\Group;
 use Tests\AssertApplication;
 use Tests\Feature\Postman\Application\Resources\Business;
 use Tests\Feature\Postman\Application\Resources\Purchase;
 
-/**
- * @group Postman
- * @group Commercial
- * @group Commercial-Company
- */
+#[Group('Postman')]
+#[Group('Commercial')]
+#[Group('Commercial-Company')]
 class CommercialCompanyTest extends Application
 {
     public function arrange(): void

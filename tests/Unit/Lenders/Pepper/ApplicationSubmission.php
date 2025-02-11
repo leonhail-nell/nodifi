@@ -4,14 +4,13 @@ namespace Tests\Unit\Lenders\Pepper;
 
 use App\Models\Application\Application;
 use Database\Seeders\Tests\Applications\Consumer\PepperSeeder;
+use PHPUnit\Framework\Attributes\Group;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Pepper
- */
+#[Group('Lenders')]
+#[Group('Lenders-Submission')]
+#[Group('Lenders-Pepper')]
 abstract class ApplicationSubmission extends TenantedTestCase
 {
     use MocksSnowflakes;

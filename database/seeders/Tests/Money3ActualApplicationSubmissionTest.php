@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\Date;
 
 class Money3ActualApplicationSubmissionTest extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $this->call(TermSeeder::class);
 

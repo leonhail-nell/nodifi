@@ -3,7 +3,6 @@
 $resource = 'mapping-results';
 
 return [
-
     'resource' => $resource,
 
     [

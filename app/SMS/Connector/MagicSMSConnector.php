@@ -8,6 +8,12 @@ use Saloon\Http\Connector;
 
 class MagicSMSConnector extends Connector
 {
+    public ?int $tries = 5;
+
+    public ?int $retryInterval = 1000;
+
+    public ?bool $throwOnMaxTries = false;
+
     public function resolveBaseUrl(): string
     {
         return config('sms.url');

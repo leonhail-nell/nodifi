@@ -29,6 +29,11 @@ class Calculator extends Model
     use HasFactory;
     use HasSnowflakes;
 
+    protected $guarded = [];
+
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',
@@ -37,8 +42,6 @@ class Calculator extends Model
         'input' => CalculatorInput::class,
         'data_source' => DataSource::class,
     ];
-
-    protected $guarded = [];
 
     public function amortisationSchedule(): HasMany
     {

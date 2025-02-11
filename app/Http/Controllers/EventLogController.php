@@ -146,32 +146,32 @@ class EventLogController extends Controller
 
         $eventLogs = new EventLog();
 
-        //group
+        // group
         if (! empty($group)) {
             $eventLogs->group()->associate($group);
         } else {
             if (! empty($application)) {
-                //applications always have a group, add it to the log.
+                // applications always have a group, add it to the log.
                 $group = $application->group()->first();
                 $eventLogs->group()->associate($group);
             }
         }
 
-        //application
+        // application
         if (! empty($application)) {
             $eventLogs->application()->associate($application);
         }
 
-        //user
+        // user
         $eventLogs->user_id = $user ? $user->id : (Auth::user()->id ?? null);
 
-        //events
+        // events
         $eventLogs->event()->associate($events);
 
-        //ip address
+        // ip address
         $eventLogs->ip = (! empty($ip)) ? $ip : Request::ip();
 
-        //flow_id
+        // flow_id
         if (! empty($flow)) {
             $flow->eventLogs()->save($eventLogs);
         }

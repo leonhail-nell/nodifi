@@ -110,7 +110,7 @@ return [
     ],
     [
         'id' => '9',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -122,7 +122,7 @@ return [
     ],
     [
         'id' => '10',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
@@ -134,7 +134,7 @@ return [
     ],
     [
         'id' => '11',
-        'resource' => "$resource",
+        'resource' => "{$resource}",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',

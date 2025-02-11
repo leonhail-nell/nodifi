@@ -32,7 +32,7 @@ it('updates loan specific details', function (): void {
 
     $application = $loan->application;
 
-    $this->assertEquals(2, $application->loan->actual_lender_id);
+    expect($application->loan->actual_lender_id)->toEqual(2);
 });
 
 it('allows saving of 0$ origination fee', function (): void {

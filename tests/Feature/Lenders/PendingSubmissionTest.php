@@ -16,6 +16,8 @@ use App\Lenders\Integrations\Wisr\SubmitApplication as SubmitWisr;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class PendingSubmissionTest extends TenantedTestCase
@@ -102,18 +104,16 @@ class PendingSubmissionTest extends TenantedTestCase
     }
 
     /**
-     * @test
-     *
-     * @dataProvider submissionClassProvider
-     *
      * @param  class-string<\App\Lenders\SubmitsApplications>  $loanType
      */
+    #[DataProvider('submissionClassProvider')]
+    #[Test]
     public function it_resolves_the_correct_submission_class(
         LenderSlug $lender,
         string $applicantType,
         string $loanType,
         string $submissionClass,
-    ) {
+    ): void {
         $application = Application::factory()
             ->targetLender()
             ->has(Loan::factory([

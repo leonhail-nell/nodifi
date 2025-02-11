@@ -3,11 +3,12 @@
 namespace Tests\Unit\SimpleKyc\Verify\Resources;
 
 use App\Nodifi\SimpleKyc\Verify\Resources\Address;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * @group SimpleKyc
- */
+#[Group('SimpleKyc')]
 class AddressTest extends TestCase
 {
     public static function emptySuburbProvider(): array
@@ -19,8 +20,8 @@ class AddressTest extends TestCase
         ];
     }
 
-    /** @test */
-    public function it_uses_suburb_when_present()
+    #[Test]
+    public function it_uses_suburb_when_present(): void
     {
         $address = new Address([
             'lines' => [],
@@ -41,12 +42,9 @@ class AddressTest extends TestCase
         $this->assertSame('Brisbane', $address->sanitisedSuburb());
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider emptySuburbProvider
-     */
-    public function it_falls_back_to_city_on_empty_suburb(?string $suburb)
+    #[DataProvider('emptySuburbProvider')]
+    #[Test]
+    public function it_falls_back_to_city_on_empty_suburb(?string $suburb): void
     {
         $address = new Address([
             'lines' => [],
@@ -67,8 +65,8 @@ class AddressTest extends TestCase
         $this->assertSame('Brisbane', $address->sanitisedSuburb());
     }
 
-    /** @test */
-    public function it_allows_empty_suburb_and_state()
+    #[Test]
+    public function it_allows_empty_suburb_and_state(): void
     {
         $address = new Address([
             'lines' => [],

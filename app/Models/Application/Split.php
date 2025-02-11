@@ -24,6 +24,9 @@ class Split extends Model
         'split_percentage',
     ];
 
+    /**
+     * @var array<string, string>
+     */
     protected $casts = [
         'kind_id' => 'string',
         'group_id' => 'string',

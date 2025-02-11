@@ -64,9 +64,18 @@ class UserSetting extends Model
     ];
 
     /**
-     * The attributes that should be cast to native types.
+     * The model's default values for attributes.
      *
      * @var array
+     */
+    protected $attributes = [
+        'bid' => 0,
+        'b2b' => 0,
+        'assister' => 0,
+    ];
+
+    /**
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
@@ -96,20 +105,8 @@ class UserSetting extends Model
         'can_select_credit_papers' => 'integer',
         'can_use_application_forms' => 'boolean',
         'can_execute_referral_hub_agreement' => 'boolean',
-        'can_use_document_data_via_mycrm' => 'boolean',
         'asset_broker' => 'integer',
         'restrict_to_lightning_lenders' => 'array',
-    ];
-
-    /**
-     * The model's default values for attributes.
-     *
-     * @var array
-     */
-    protected $attributes = [
-        'bid' => 0,
-        'b2b' => 0,
-        'assister' => 0,
     ];
 
     public static function foreignKeyName()

@@ -2,53 +2,43 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Middleware;
-
 use App\Http\Middleware\HandleCors;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
-class HandleCorsTest extends TestCase
-{
-    /**
-     * @test
-     */
-    public function it_has_allow_all_headers_on_excepted_routes(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleCors::class);
+uses(TestCase::class)
+    ->group('Middleware');
 
-        config(['cors.excepted_routes' => ['/test-route']]);
-        config(['cors.allowed_origins' => ['https://example.com/']]);
+it('has allow all headers on excepted routes', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleCors::class);
 
-        $this->get('/test-route', [
-            'Origin' => 'https://this-could-be-anything.com/',
-        ])
-            ->assertOk()
-            ->assertContent('All good!')
-            ->assertHeader('Access-Control-Allow-Origin', 'https://this-could-be-anything.com/')
-            ->assertHeader('Access-Control-Allow-Methods', 'PATCH, GET, POST, PUT, OPTIONS, DELETE')
-            ->assertHeader('Access-Control-Allow-Headers', '*,Authorization');
-    }
+    config(['cors.excepted_routes' => ['/test-route']]);
+    config(['cors.allowed_origins' => ['https://example.com/']]);
 
-    /**
-     * @test
-     */
-    public function it_has_allow_origin_headers_on_non_excepted_routes(): void
-    {
-        Route::get('/test-route', fn () => 'All good!')
-            ->middleware(HandleCors::class);
+    $this->get('/test-route', [
+        'Origin' => 'https://this-could-be-anything.com/',
+    ])
+        ->assertOk()
+        ->assertContent('All good!')
+        ->assertHeader('Access-Control-Allow-Origin', 'https://this-could-be-anything.com/')
+        ->assertHeader('Access-Control-Allow-Methods', 'PATCH, GET, POST, PUT, OPTIONS, DELETE')
+        ->assertHeader('Access-Control-Allow-Headers', '*,Authorization');
+});
 
-        config(['cors.excepted_routes' => ['/not-this-route']]);
-        config(['cors.allowed_origins' => ['http://localhost/']]);
+it('has allow origin headers on non excepted routes', function () {
+    Route::get('/test-route', fn () => 'All good!')
+        ->middleware(HandleCors::class);
 
-        $this->get('/test-route', [
-            'Origin' => 'http://localhost/',
-        ])
-            ->assertOk()
-            ->assertContent('All good!')
-            ->assertHeader('Access-Control-Allow-Origin', 'http://localhost/')
-            ->assertHeaderMissing('Access-Control-Allow-Methods')
-            ->assertHeaderMissing('Access-Control-Allow-Headers');
-    }
-}
+    config(['cors.excepted_routes' => ['/not-this-route']]);
+    config(['cors.allowed_origins' => ['http://localhost/']]);
+
+    $this->get('/test-route', [
+        'Origin' => 'http://localhost/',
+    ])
+        ->assertOk()
+        ->assertContent('All good!')
+        ->assertHeader('Access-Control-Allow-Origin', 'http://localhost/')
+        ->assertHeaderMissing('Access-Control-Allow-Methods')
+        ->assertHeaderMissing('Access-Control-Allow-Headers');
+});

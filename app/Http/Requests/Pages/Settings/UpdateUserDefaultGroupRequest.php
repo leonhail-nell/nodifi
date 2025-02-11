@@ -21,7 +21,7 @@ class UpdateUserDefaultGroupRequest extends FormRequest
         ]);
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'default_group_id' => [

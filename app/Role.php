@@ -29,12 +29,15 @@ class Role extends Model
     // base `route`
     public $baseRoute = 'roles';
 
+    /**
+     * @var array<int, string>
+     */
     protected $fillable = [
         'name',
         'active',
     ];
 
-    //protected $table = 'approles';
+    // protected $table = 'approles';
 
     /**
      * Primary key type.
@@ -44,23 +47,21 @@ class Role extends Model
     protected $keyType = 'string';
 
     /**
-     * The attributes that should be cast to native types.
+     * The model's default values for attributes.
      *
-     * @var array
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'active' => 1,
+    ];
+
+    /**
+     * @var array<string, string>
      */
     protected $casts = [
         'id' => 'string',
         'name' => 'string',
         'active' => 'integer',
-    ];
-
-    /**
-     * The model's default values for attributes.
-     *
-     * @var array
-     */
-    protected $attributes = [
-        'active' => 1,
     ];
 
     // * ------------------------------------------------

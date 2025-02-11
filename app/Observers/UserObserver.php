@@ -21,7 +21,7 @@ class UserObserver
         }
     }
 
-    public function updated(User $user)
+    public function updated(User $user): void
     {
         RevokePassportTokens::dispatchIf(
             $user->isDirty('active') && $user->active === 0,

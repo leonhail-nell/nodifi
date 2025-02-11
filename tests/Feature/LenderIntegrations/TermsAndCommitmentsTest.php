@@ -8,6 +8,8 @@ use App\Models\Application\Loan;
 use App\Models\Application\Term;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class TermsAndCommitmentsTest extends TenantedTestCase
@@ -138,7 +140,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         ];
     }
 
-    /** @test */
+    #[Test]
     public function application_can_have_multiple_lender_commitments(): void
     {
         $application = Application::factory()->create();
@@ -176,11 +178,8 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         });
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider termsPerLenderProvider
-     */
+    #[DataProvider('termsPerLenderProvider')]
+    #[Test]
     public function it_correctly_gets_the_terms_and_conditions(
         string $groupSlug,
         array $expectedCommitedTerms,
@@ -205,7 +204,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         $this->assertEqualsCanonicalizing($expectedResult, LenderHelpers::getCommitmentTerms($actualCommittedTerms, $termSlugs));
     }
 
-    /** @test */
+    #[Test]
     public function it_correctly_gets_the_terms_and_conditions_even_with_multiple_commitments(): void
     {
         $application = Application::factory()->create();

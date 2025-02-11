@@ -33,7 +33,7 @@ trait Sortable
             ],
             $this->sortOrderParameter => [
                 'required_with:sort',
-                Rule::in(-1, 0, 1),
+                Rule::in([-1, 0, 1]),
             ],
         ];
     }

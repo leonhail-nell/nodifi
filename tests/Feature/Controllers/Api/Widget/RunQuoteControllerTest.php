@@ -9,14 +9,14 @@ use App\Models\Application\QuoteSetting;
 use App\User;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Http\Response as HttpResponse;
+use PHPUnit\Framework\Attributes;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
 
+#[Attributes\Group('Widget')]
 /**
  * Don't convert this to Pest, weird things happen due to the way it is scaffolded.
- *
- * @group Widget
  */
 class RunQuoteControllerTest extends WidgetController
 {
@@ -321,8 +321,8 @@ class RunQuoteControllerTest extends WidgetController
         ];
     }
 
-    /** @test */
-    public function it_runs_a_quote()
+    #[Attributes\Test]
+    public function it_runs_a_quote(): void
     {
         $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
@@ -348,8 +348,8 @@ class RunQuoteControllerTest extends WidgetController
         });
     }
 
-    /** @test */
-    public function it_reads_widget_settings()
+    #[Attributes\Test]
+    public function it_reads_widget_settings(): void
     {
         $group = $this->user->groups->first();
 
@@ -373,8 +373,8 @@ class RunQuoteControllerTest extends WidgetController
         });
     }
 
-    /** @test */
-    public function it_runs_with_no_widget_settings()
+    #[Attributes\Test]
+    public function it_runs_with_no_widget_settings(): void
     {
         $this->user->defaultGroup()->associate(null);
         $this->user->save();
@@ -394,8 +394,8 @@ class RunQuoteControllerTest extends WidgetController
         });
     }
 
-    /** @test */
-    public function it_converts_loan_term()
+    #[Attributes\Test]
+    public function it_converts_loan_term(): void
     {
         $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
@@ -409,12 +409,9 @@ class RunQuoteControllerTest extends WidgetController
         $this->assertEquals(72, QuoteSetting::first()->term_requested);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider itValidatesAQuoteRequestDataProvider
-     */
-    public function it_validates_a_quote_request($params, $errorFields)
+    #[Attributes\DataProvider('itValidatesAQuoteRequestDataProvider')]
+    #[Attributes\Test]
+    public function it_validates_a_quote_request($params, $errorFields): void
     {
         $this->postJson($this->route, $params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
@@ -426,9 +423,7 @@ class RunQuoteControllerTest extends WidgetController
             ->assertJsonValidationErrors($errorFields);
     }
 
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_sets_customer_discount_percentage_to_widget_settings_value(): void
     {
         $this->user->userSetting->update([
@@ -452,9 +447,7 @@ class RunQuoteControllerTest extends WidgetController
         $this->assertEquals(1.2, QuoteSetting::first()->customer_discount_rate);
     }
 
-    /**
-     * @test
-     */
+    #[Attributes\Test]
     public function it_sets_customer_discount_percentage_to_locked_discount_for_bid(): void
     {
         $this->user->userSetting->forceFill([

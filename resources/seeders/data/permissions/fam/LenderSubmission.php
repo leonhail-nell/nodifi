@@ -3,7 +3,6 @@
 $resource = 'lender-submissions';
 
 return [
-
     'resource' => $resource,
 
     [

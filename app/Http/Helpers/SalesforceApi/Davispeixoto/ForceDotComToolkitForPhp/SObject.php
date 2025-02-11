@@ -166,7 +166,7 @@ class SObject
             return [];
         }
 
-        //Initializations
+        // Initializations
         $xml_array = [];
         $parents = [];
         $opened_tags = [];
@@ -175,11 +175,11 @@ class SObject
         $current = &$xml_array;
 
         foreach ($xml_values as $data) {
-            unset($attributes, $value); //Remove existing values, or there will be trouble
+            unset($attributes, $value); // Remove existing values, or there will be trouble
 
-            //This command will extract these variables into the foreach scope
+            // This command will extract these variables into the foreach scope
             // tag(string), type(string), level(int), attributes(array).
-            extract($data); //We could use the array by itself, but this cooler.
+            extract($data); // We could use the array by itself, but this cooler.
 
             $result = '';
 
@@ -192,12 +192,12 @@ class SObject
                             $result['value'] = $value;
                         }
 
-                        //Set the attributes too.
+                        // Set the attributes too.
                         if (isset($attributes)) {
                             foreach ($attributes as $attr => $val) {
                                 if ($get_attributes == 1) {
                                     $result['attr'][$attr] = $val;
-                                } //Set all the attributes in a array called 'attr'
+                                } // Set all the attributes in a array called 'attr'
                                 /*  :TODO: should we change the key name to '_attr'? Someone may use the tagname 'attr'. Same goes for 'value' too */
                             }
                         }
@@ -211,7 +211,7 @@ class SObject
                             $result = $value;
                         }
 
-                        //Check for nil and ignore other attributes.
+                        // Check for nil and ignore other attributes.
                         if (isset($attributes) && isset($attributes['xsi:nil']) && ! strcasecmp($attributes['xsi:nil'],
                             'true')
                         ) {
@@ -224,14 +224,14 @@ class SObject
                 $result = $value;
             }
 
-            //See tag status and do the needed.
-            if ($type == 'open') {//The starting of the tag '<tag>'
+            // See tag status and do the needed.
+            if ($type == 'open') {// The starting of the tag '<tag>'
                 $parent[$level - 1] = &$current;
 
-                if (! is_array($current) || (! in_array($tag, array_keys($current)))) { //Insert New tag
+                if (! is_array($current) || (! in_array($tag, array_keys($current)))) { // Insert New tag
                     $current[$tag] = $result;
                     $current = &$current[$tag];
-                } else { //There was another element with the same tag name
+                } else { // There was another element with the same tag name
                     if (isset($current[$tag][0])) {
                         array_push($current[$tag], $result);
                     } else {
@@ -240,23 +240,23 @@ class SObject
                     $last = count($current[$tag]) - 1;
                     $current = &$current[$tag][$last];
                 }
-            } elseif ($type == 'complete') { //Tags that ends in 1 line '<tag />'
-                //See if the key is already taken.
-                if (! isset($current[$tag])) { //New Key
+            } elseif ($type == 'complete') { // Tags that ends in 1 line '<tag />'
+                // See if the key is already taken.
+                if (! isset($current[$tag])) { // New Key
                     $current[$tag] = $result;
-                } else { //If taken, put all things inside a list(array)
-                    if ((is_array($current[$tag]) && $get_attributes == 0)//If it is already an array...
+                } else { // If taken, put all things inside a list(array)
+                    if ((is_array($current[$tag]) && $get_attributes == 0)// If it is already an array...
                         || (isset($current[$tag][0]) && is_array($current[$tag][0]) && ($get_attributes == 1 || $get_attributes == 2))
                     ) {
                         array_push($current[$tag], $result); // ...push the new element into that array.
-                    } else { //If it is not an array...
+                    } else { // If it is not an array...
                         $current[$tag] = [
                             $current[$tag],
                             $result,
-                        ]; //...Make it an array using using the existing value and the new value
+                        ]; // ...Make it an array using using the existing value and the new value
                     }
                 }
-            } elseif ($type == 'close') { //End of tag '</tag>'
+            } elseif ($type == 'close') { // End of tag '</tag>'
                 $current = &$parent[$level - 1];
             }
         }

@@ -7,19 +7,17 @@ namespace Tests\Browser;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\Browser\Pages\ConvertScenarioPage;
 use Tests\Browser\Pages\ListDraftsPage;
 use Tests\Browser\Pages\ListScenariosPage;
 use Tests\TenantedDuskTestCase;
 
-/**
- * @group Browser
- */
+#[Group('Browser')]
 class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_can_convert_a_consumer_scenario_to_an_application(): void
     {
         $this->resolveActor('admin')->userSetting()->update([
@@ -71,9 +69,7 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
         });
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_can_convert_a_commercial_scenario_to_an_application(): void
     {
         $this->resolveActor('admin')->userSetting()->update([

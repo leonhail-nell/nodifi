@@ -12,13 +12,14 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Http\Request;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
 class GetTotalSubmissionsTestRequest extends ListApplicationsRequest {}
 
-/**
- * @group Applications
- */
+#[Group('Applications')]
 class GetTotalSubmissionsTest extends TenantedTestCase
 {
     use InteractsWithTime;
@@ -27,7 +28,7 @@ class GetTotalSubmissionsTest extends TenantedTestCase
 
     private ListApplicationsRequest $request;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -53,12 +54,9 @@ class GetTotalSubmissionsTest extends TenantedTestCase
         ];
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_out_unowned_applications(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_out_unowned_applications(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->count(20)->create();
         Application::factory()->withLoan()->$status()->create();
@@ -71,12 +69,9 @@ class GetTotalSubmissionsTest extends TenantedTestCase
         $this->assertEquals(20, $total);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_out_unaccessible_applications(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_out_unaccessible_applications(string $status): void
     {
         Application::factory()->withLoan()->$status()->create([
             'owner_user_id' => $this->resolveActor('admin'),
@@ -93,12 +88,9 @@ class GetTotalSubmissionsTest extends TenantedTestCase
         $this->assertEquals(20, $total);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_out_applications_with_other_statuses(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_out_applications_with_other_statuses(string $status): void
     {
         Application::factory()->owned()->withLoan()->$status()->count(20)->create();
         Application::factory()->owned()->withLoan()->review()->create();
@@ -118,12 +110,9 @@ class GetTotalSubmissionsTest extends TenantedTestCase
         $this->assertEquals(21, $total);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_first_name(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_first_name(string $status): void
     {
         Application::factory()->owned()->withLoan()->whereIsBarney()->$status()->count(20)->create();
         Application::factory()->owned()->withLoan()->$status()->create()
@@ -143,12 +132,9 @@ class GetTotalSubmissionsTest extends TenantedTestCase
         $this->assertEquals(20, $total);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_last_name(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_last_name(string $status): void
     {
         Application::factory()->owned()->withLoan()->whereIsBarney()->$status()->count(20)->create();
         Application::factory()->owned()->withLoan()->$status()->create()
@@ -168,12 +154,9 @@ class GetTotalSubmissionsTest extends TenantedTestCase
         $this->assertEquals(20, $total);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_people_full_name(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_people_full_name(string $status): void
     {
         Application::factory()->owned()->withLoan()->whereIsBarney()->$status()->count(20)->create();
         Application::factory()->owned()->withLoan()->$status()->create()
@@ -193,12 +176,9 @@ class GetTotalSubmissionsTest extends TenantedTestCase
         $this->assertEquals(20, $total);
     }
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationStatusDataProvider
-     */
-    public function it_filters_by_owner(string $status)
+    #[DataProvider('applicationStatusDataProvider')]
+    #[Test]
+    public function it_filters_by_owner(string $status): void
     {
         Application::factory()->withLoan()->$status()->create([
             'owner_user_id' => $this->resolveActor('admin'),

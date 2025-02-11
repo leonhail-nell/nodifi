@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\CreditProposalDisclosures;
-
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Application as Models;
 use App\Models\Application\CreditProposalDisclosure;
