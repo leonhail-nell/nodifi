@@ -310,7 +310,7 @@ export const SplitsRow = ({ row, columns }: SplitsRowProps) => {
       <TableCell {...columns.Owners}>
         <Stack>
           {row.splits.map((split, idx) => (
-            <Typography key={idx} noWrap>
+            <Typography key={idx} noWrap color={'textSecondary'}>
               {split.lender}
             </Typography>
           ))}
