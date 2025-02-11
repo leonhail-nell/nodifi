@@ -3,17 +3,14 @@ import { useAccessibleGroups } from './useAccessibleGroups.mock';
 import { useAccessibleUsers } from './useAccessibleUsers.mock';
 import { useAccommodationExpenses } from './useAccommodationExpenses.mock';
 import { useAddPrimaryBorrower } from './useAddPrimaryBorrower.mock';
-import { useAddressAutocomplete } from './useAddressAutocomplete.mock';
 import { useAddSpv } from './useAddSpv.mock';
+import { useAddressAutocomplete } from './useAddressAutocomplete.mock';
 import { useApplicants } from './useApplicants.mock';
 import { useApplication } from './useApplication.mock';
 import { useApplicationQuotes } from './useApplicationQuotes.mock';
 import { useAssetsAndLiabilities } from './useAssetsAndLiabilities.mock';
 import { useBASCalculator } from './useBASCalculator.mock';
 import { useBrokerHub } from './useBrokerHub.mock';
-import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator.mock';
-import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecardCalculator.mock';
-import { useGetBusinessesAttached } from './useGetBusinessesAttached.mock';
 import { useChangeApplicationType } from './useChangeApplicationType.mock';
 import { useCommercialEntities } from './useCommercialEntities.mock';
 import { useCommercialLenders } from './useCommercialLenders.mock';
@@ -25,13 +22,17 @@ import { useCreditPapers } from './useCreditPapers.mock';
 import { useCurrentUser } from './useCurrentUser.mock';
 import { useCustomer } from './useCustomer.mock';
 import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBrokerageAndOriginationFeeInvoice.mock';
+import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecardCalculator.mock';
 import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.mock';
 import { useEnquiry } from './useEnquiry.mock';
 import { useEquifax } from './useEquifax.mock';
+import { useExecuteReferralHubAgreement } from './useExecuteReferralHubAgreement.mock';
 import { useGetAmortisationCalculator } from './useGetAmortisationCalculator.mock';
 import { useGetApplicationQuote } from './useGetApplicationQuote.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
+import { useGetBusinessesAttached } from './useGetBusinessesAttached.mock';
 import { useGetFinancialAnalysis } from './useGetFinancialAnalysis.mock';
+import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
@@ -40,9 +41,9 @@ import { useGetOwnedReferralHubAgreement } from './useGetOwnedReferralHubAgreeme
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
 import { useGetQuotes } from './useGetQuotes.mock';
 import { useGetReferralHubAgreement } from './useGetReferralHubAgreement.mock';
-import {useGetRoleTreeBusinesses} from './useGetRoleTreeBusinesses.mock'
 import { useGetReferralHubAgreements } from './useGetReferralHubAgreements.mock';
 import { useGetReferralHubs } from './useGetReferralHubs.mock';
+import { useGetRoleTreeBusinesses } from './useGetRoleTreeBusinesses.mock';
 import { useGetSecurities } from './useGetSecurities.mock';
 import { useGetServicingDetails } from './useGetServicingDetails.mock';
 import { useGetTheme } from './useGetTheme.mock';
@@ -148,4 +149,5 @@ export const handlers = [
   ...useGetAmortisationCalculator,
   ...useGetApplicationQuote,
   ...useToggleApplicationLocked,
+  ...useExecuteReferralHubAgreement,
 ];
