@@ -99,7 +99,7 @@ export const AccordionSelector = <T,>({
               <StyledListItem disablePadding noChildren={noChildren}>
                 <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickParent(item)}>
                   <ListItemText>
-                    <Typography lineHeight={1} variant={'body2'}>
+                    <Typography lineHeight={1} variant={noChildren ? 'body1' : 'body2'}>
                       {item.label}
                     </Typography>
                   </ListItemText>
