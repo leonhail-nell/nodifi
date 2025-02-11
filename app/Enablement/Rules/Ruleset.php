@@ -316,4 +316,38 @@ class Ruleset
             ],
         ];
     }
+
+    public static function coPilotApplication(): array
+    {
+        return [
+            'applicantType' => [
+                'required',
+            ],
+            'primaryApplicant.first_name' => [
+                'required_if:applicantType,people',
+            ],
+            'primaryApplicant.last_name' => [
+                'required_if:applicantType,people',
+            ],
+            'primaryApplicant.mobile_phone' => [
+                'required_if:applicantType,people',
+                'required_if:primaryApplicant.email,null',
+            ],
+            'primaryApplicant.email' => [
+                'required_if:applicantType,people',
+                'required_if:primaryApplicant.mobile_phone,null',
+            ],
+            'primaryBusinessLegalName' => [
+                'required_if:applicantType,businesses',
+            ],
+            'missingResidentialSituationOnOccupancy' => [
+                'boolean',
+                'declined',
+            ],
+            'missingIncomeOnBusinessOrApplicant' => [
+                'boolean',
+                'declined',
+            ],
+        ];
+    }
 }

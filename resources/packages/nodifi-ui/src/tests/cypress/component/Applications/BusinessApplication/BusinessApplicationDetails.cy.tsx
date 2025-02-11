@@ -264,4 +264,61 @@ describe('Business application details', () => {
     cy.contains('Loan Calculator').should('exist').click();
     cy.contains('button', 'Set Primary Preference').should('exist');
   });
+
+  it('show the validation errors when trying to submit a co-pilot application', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          applicationType: NodifiEnumValuesApplicationType.CommercialCompany,
+          applicantType: NodifiEnumApplicantType.Business,
+          status: NodifiEnumValuesApplicationStatus.Draft,
+          isCommercial: true,
+          loan: {
+            ...application.get.loan,
+            loanType: NodifiEnumValuesLoanType.AssetFinance,
+            financeForBusiness: true,
+          },
+          applicationUserContext: {
+            ...application.get.applicationUserContext,
+            isCoPilotReferredBy: true,
+          },
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
+        return HttpResponse.json(roleTree.get);
+      }),
+      http.post(`http://localhost/applications/${application.get.guid}/enablement/submit-copilot`, () => {
+        return HttpResponse.json(
+          {
+            errors: {
+              primaryBusinessLegalName: ['Primary business legal name'],
+            },
+          },
+          { status: 422 }
+        );
+      }),
+    ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+
+    cy.get('span').contains('Loan Details').should('exist');
+    cy.get('span').contains('Entities').should('exist');
+    cy.get('span').contains('Securities').should('exist');
+    cy.get('a').contains('Documents').should('exist');
+    cy.get('span').contains('Quotes').should('exist');
+    cy.contains('h4', 'Co-Pilot Referral').should('exist');
+    cy.contains('h6', NodifiEnumValuesApplicationStatus.Draft).should('exist');
+    cy.contains('button', 'Submit To Lender').should('not.exist');
+
+    cy.clickButton('More').letItCook();
+
+    cy.contains('Submit CoPilot Application').should('exist').click();
+
+    cy.contains('h6', 'Submit Co-Pilot').should('exist');
+    cy.clickButton('Submit Co-Pilot');
+
+    cy.contains('p', 'Failed to submit.').should('exist');
+    cy.contains('li', 'Primary Business Legal Name').should('exist');
+  });
 });

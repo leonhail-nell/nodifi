@@ -7,6 +7,8 @@ use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
+use App\Models\Application\Income;
+use App\Models\Application\Occupancy;
 use App\Models\Application\ReferralHub;
 use App\Models\Flex\Flow;
 use App\Models\Flex\Layout;
@@ -94,7 +96,110 @@ describe(SubmitCoPilotController::class, function () {
             ->assertValidationFields('application');
     });
 
-    it('will throw a runtime exception if submission not a valid commercial b2b flow', function () {
+    it('will throw a validation exception if application missing key information for the mapping service to process', function (Application $application, array $expectedValidationErrors) {
+        $user = $this->resolveActor('admin');
+        $user->defaultGroup->settings->canSubmitCoPilot = true;
+        $user->defaultGroup->save();
+
+        Passport::actingAs($user->refresh());
+
+        postJson(route('api.v2.applications.enablement.submit-copilot', [
+            'application' => $application->guid,
+        ]))
+            ->assertUnprocessable()
+            ->assertValidationFields(...$expectedValidationErrors);
+    })->with([
+        'Empty Application' => [
+            'application' => fn () => Application::factory()->create(),
+            'expectedValidationErrors' => [
+                'applicantType',
+                'missingIncomeOnBusinessOrApplicant',
+            ],
+        ],
+        'Primary applicant missing information' => [
+            'application' => fn () => Application::factory()
+                ->commercialIndividual()
+                ->afterCreating(function (Application $application) {
+                    $application->primaryApplicant()->update([
+                        'first_name' => null,
+                        'last_name' => null,
+                        'email' => null,
+                        'mobile_phone' => null,
+                    ]);
+
+                    $application->incomes()->save(
+                        Income::factory()
+                            ->currentPaygEmployment()
+                            ->hasAttached($application->primaryApplicant())
+                            ->make()
+                    );
+                })
+                ->create(),
+            'expectedValidationErrors' => [
+                'primaryApplicant.email',
+                'primaryApplicant.first_name',
+                'primaryApplicant.last_name',
+                'primaryApplicant.mobile_phone',
+            ],
+        ],
+        'Primary business missing information' => [
+            'application' => fn () => Application::factory()
+                ->commercialEntity()
+                ->afterCreating(function (Application $application) {
+                    $application->primaryBusiness()->update([
+                        'business_legal_name' => null,
+                    ]);
+                })
+                ->create(),
+            'expectedValidationErrors' => [
+                'primaryBusinessLegalName',
+            ],
+        ],
+        'Current occupancy missing situation data' => [
+            'application' => fn () => Application::factory()
+                ->commercialIndividual()
+                ->afterCreating(function (Application $application) {
+                    Occupancy::factory()
+                        ->for($application)
+                        ->for($application->primaryApplicant())
+                        ->current()
+                        ->create([
+                            'residential_situation' => null,
+                        ]);
+                    Occupancy::factory()
+                        ->for($application)
+                        ->for($application->primaryApplicant())
+                        ->current()
+                        ->create([
+                            'residential_situation' => null,
+                        ]);
+                    Occupancy::factory()
+                        ->for($application)
+                        ->for($application->primaryApplicant())
+                        ->current()
+                        ->create();
+
+                    $application->incomes()->save(
+                        Income::factory()
+                            ->currentPaygEmployment()
+                            ->hasAttached($application->primaryApplicant())
+                            ->make()
+                    );
+                })
+                ->create(),
+            'expectedValidationErrors' => [
+                'missingResidentialSituationOnOccupancy',
+            ],
+        ], 'Missing a current income on Business application' => [
+            'application' => fn () => Application::factory()
+                ->commercialIndividual()
+                ->create(),
+            'expectedValidationErrors' => [
+                'missingIncomeOnBusinessOrApplicant',
+            ],
+        ]]);
+
+    it('will throw a validation exception if submission not a valid commercial b2b flow', function () {
         $application = Application::factory()
             ->for($this->referralHub, 'referredTo')
             ->for($user = $this->resolveActor('user'), 'referredBy')

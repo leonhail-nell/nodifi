@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Actions;
 
+use App\Enablement\Rules\Ruleset;
 use App\Enums\ReferralType;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
@@ -13,6 +14,7 @@ use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Services\AssisterSubmitService;
 use App\Nodifi\Services\InitDataService;
 use App\User;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
@@ -26,6 +28,8 @@ final readonly class SubmitCoPilot
                 'application' => 'Only Co-Pilot applications can be submitted.',
             ])
         );
+
+        $this->checkApplicationMeetsMinimumRequirements($application);
 
         $this->updateReferralDetails($application, $referrer);
 
@@ -57,6 +61,9 @@ final readonly class SubmitCoPilot
             new RuntimeException('Unable to determine flow slug.')
         );
 
+        $application->getMostRecentFlowStatus()->update([
+            'completed' => true,
+        ]);
         AssisterSubmitService::$routeName = 'assister-submit';
         (new AssisterSubmitService([
             'data' => [
@@ -66,6 +73,26 @@ final readonly class SubmitCoPilot
         ], false))->run();
 
         return $application->refresh();
+    }
+
+    private function checkApplicationMeetsMinimumRequirements(Application $application): void
+    {
+        Validator::make([
+            'applicantType' => $application->applicant_type,
+            'primaryApplicant' => $application->primaryApplicant(),
+            'primaryBusinessLegalName' => $application->primaryBusiness()?->business_legal_name,
+            'missingResidentialSituationOnOccupancy' => $application->occupancies->filter->isCurrent()->pluck('residential_situation')->contains(null),
+            'missingIncomeOnBusinessOrApplicant' => $application->incomes->isEmpty(),
+        ], Ruleset::coPilotApplication(), [
+            'applicantType' => 'Primary Entity or Applicant',
+            'primaryApplicant.first_name' => 'Applicant first name',
+            'primaryApplicant.last_name' => 'Applicant last name',
+            'primaryApplicant.email' => 'Applicant email',
+            'primaryApplicant.mobile_phone' => 'Applicant mobile number',
+            'primaryBusinessLegalName' => 'Primary business legal name',
+            'missingResidentialSituationOnOccupancy' => 'Address and residential situation for all individuals',
+            'missingIncomeOnBusinessOrApplicant' => 'Income for an applicant or business',
+        ])->validate();
     }
 
     private function updateReferralDetails(Application $application, User $referrer): void
