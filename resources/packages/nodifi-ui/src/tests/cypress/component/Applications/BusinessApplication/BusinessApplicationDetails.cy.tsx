@@ -64,6 +64,7 @@ describe('Business application details', () => {
           applicantType: NodifiEnumApplicantType.Business,
           status: NodifiEnumValuesApplicationStatus.Draft,
           isCommercial: true,
+          isCoPilot: true,
           loan: {
             ...application.get.loan,
             loanType: NodifiEnumValuesLoanType.AssetFinance,
@@ -274,6 +275,7 @@ describe('Business application details', () => {
           applicantType: NodifiEnumApplicantType.Business,
           status: NodifiEnumValuesApplicationStatus.Draft,
           isCommercial: true,
+          isCoPilot: true,
           loan: {
             ...application.get.loan,
             loanType: NodifiEnumValuesLoanType.AssetFinance,

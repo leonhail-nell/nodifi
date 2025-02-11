@@ -390,7 +390,7 @@ describe('Change Application Type', () => {
     });
   });
 
-  it.only('can hide the commerical option and for business field on a co-pilot application', () => {
+  it('can hide the commerical option and for business field on a co-pilot application', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/enablement/application-type`, () => {
         return HttpResponse.json(applicationType.get.business.secured);

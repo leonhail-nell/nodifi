@@ -12,7 +12,7 @@
     "applicantType": "people",
     "applicationFormType": "individual",
     "isCommercial": false,
-    "isCoPilot": true,
+    "isCoPilot": false,
     "target": null,
     "referralType": "Co-Pilot",
     "referralNumber": "",
