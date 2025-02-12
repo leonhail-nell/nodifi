@@ -46,7 +46,10 @@ class DebtServicingRatioOutput extends Data
             ->values();
 
         return new static(
-            existingServicingRatios: ServicingRatios::from($debtServicingPeriods->map->existingServicingRatio, $years),
+            existingServicingRatios: ServicingRatios::fromExistingServicingRatios(
+                $debtServicingPeriods->map->existingServicingRatio,
+                $years
+            ),
             availableServicing: ServicingExercise::collection([
                 ...$availableServicingByBusiness->map(
                     fn (Collection $availableServicings) => ServicingExercise::from($availableServicings, $years)
@@ -58,8 +61,15 @@ class DebtServicingRatioOutput extends Data
             ),
                 ServicingExercise::from($debtServicingPeriods->map->totalCommitments, $years, ServicingExercise::TOTAL_COMMITMENTS),
             ]),
-            surplusOrDeficit: ServicingExercise::from($debtServicingPeriods->map->surplusOrDeficit, $years, ServicingExercise::SURPLUS_CALCULATION),
-            proposedServicingRatios: ServicingRatios::fromProposedServicingRatios($debtServicingPeriods->map->proposedServicingRatio, $years),
+            surplusOrDeficit: ServicingExercise::fromTotalCalculations(
+                $debtServicingPeriods->map->surplusOrDeficit,
+                $years,
+                ServicingExercise::SURPLUS_CALCULATION
+            ),
+            proposedServicingRatios: ServicingRatios::fromProposedServicingRatios(
+                $debtServicingPeriods->map->proposedServicingRatio,
+                $years
+            ),
         );
     }
 }

@@ -3,6 +3,7 @@ import {
   CommentaryFields,
   DebtServicingRatios,
   DeleteDialog,
+  EditScenarioSecurityDrawer,
   FieldWrapper,
   NavigationBack,
   PageActions,
@@ -11,12 +12,16 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  SecuritiesTable,
   TextEditorField,
+  UseOfFundsTable,
 } from '@/components';
+import { Modal } from '@/constants';
 import {
   useAvailableScorecards,
   useDebtServicingRatios,
   useDeleteScenario,
+  useModal,
   useScenario,
   useUpdateScenario,
 } from '@/hooks';
@@ -34,6 +39,9 @@ export const EditScenario = () => {
   const { application, scenario: scenarioId } = useParams();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [security, setSecurity] =
+    useState<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioSecurityData>();
+  const [openSecurityDrawer] = useModal(Modal.EditScenarioSecurityDrawer);
 
   const scenario = useScenario(application, scenarioId, { useErrorBoundary: true });
   const { data: availableScorecards } = useAvailableScorecards(application, scenarioId);
@@ -135,6 +143,14 @@ export const EditScenario = () => {
     navigate(`./create`);
   }, [updateScenario, application, scenarioId, getValues, navigate, addNotification]);
 
+  const handleAddEditSecurity = useCallback(
+    (security?: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioSecurityData) => {
+      setSecurity(security);
+      openSecurityDrawer();
+    },
+    [openSecurityDrawer]
+  );
+
   useEffect(() => {
     const formWatch = watch(() => {
       handleSubmit((values) => {
@@ -150,7 +166,7 @@ export const EditScenario = () => {
 
   const scenarioName = watch('name');
 
-  if (scenario.isFetching) {
+  if (scenario.isLoading) {
     return <PageLoader isLoading />;
   }
 
@@ -194,6 +210,11 @@ export const EditScenario = () => {
 
             <BorrowingEntities
               borrowingEntities={scenario.data?.entities}
+              totalExistingAmountFinanced={scenario.data?.totalExistingAmountFinanced}
+              totalExistingMonthlyRepayment={scenario.data?.totalExistingMonthlyRepayment}
+              totalProposedAmountFinanced={scenario.data?.totalProposedAmountFinanced}
+              totalProposedMonthlyRepayment={scenario.data?.totalProposedMonthlyRepayment}
+              totalFacilityCount={scenario.data?.totalFacilityCount}
               addBorrowingEntityButtonProps={{
                 onClick: handleAddBorrowingEntity,
               }}
@@ -201,6 +222,13 @@ export const EditScenario = () => {
                 navigate(`./${entity.id}`);
               }}
             />
+
+            <UseOfFundsTable
+              totalAdditionalFunds={scenario.data?.totalAdditionalFunds}
+              sourcesOfAdditionalFunds={scenario.data?.sourcesOfAdditionalFunds}
+            />
+
+            <SecuritiesTable securities={scenario.data?.securities} onClickAddEditSecurity={handleAddEditSecurity} />
 
             <DebtServicingRatios
               debtRatios={debtRatios}
@@ -236,6 +264,8 @@ export const EditScenario = () => {
           onClick: () => setOpen(true),
         }}
       />
+
+      <EditScenarioSecurityDrawer security={security} />
 
       <DeleteDialog
         onDelete={handleDeleteScenario}

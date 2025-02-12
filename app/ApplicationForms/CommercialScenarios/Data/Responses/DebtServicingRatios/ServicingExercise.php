@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios;
 
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\CommittedRepayment;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedCommitment;
-use App\Data\CommercialScenarios\FacilityData;
 use App\Data\Data;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
@@ -72,11 +72,11 @@ class ServicingExercise extends Data
             businessName: $proposedCommitment->name,
             years: $years,
             data: ServicingExerciseData::collection(
-                $proposedCommitment->facilities->map(
-                    fn (FacilityData $facility) => ServicingExerciseData::from(
-                        collect($years)->map(fn () => $facility->proposedRepaymentInYears()),
+                $proposedCommitment->repayments->map(
+                    fn (CommittedRepayment $committedRepayment) => ServicingExerciseData::from(
+                        collect($years)->map(fn () => $committedRepayment->proposedAnnualRepayment),
                         $years,
-                        $facility->product?->value ?: '',
+                        $committedRepayment->proposedProduct->value,
                     ),
                 ),
             ),

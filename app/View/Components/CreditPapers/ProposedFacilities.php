@@ -7,9 +7,12 @@ namespace App\View\Components\CreditPapers;
 use App\ApplicationForms\CommercialScenarios\Actions\CalculateDebtServicingRatios;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Calculator;
+use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\CommercialScenarioFacility;
 use App\Models\Application\CreditPaper;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\View\Components\CreditPapers\Concerns\InteractsWithCreditPaperReports;
+use App\View\Components\CreditPapers\Data\ProposedFacilities\DetailedFacilityBreakdown;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -37,6 +40,10 @@ class ProposedFacilities extends Component
             ? $scenario->businesses
             : PartTree::make($this->creditPaper->application)->businesses()->pluck('id');
 
+        $facilities = $scenario->commercialScenarioEntities
+            ->flatMap(fn (CommercialScenarioEntity $entity) => $entity->commercialScenarioFacilities->values())
+            ->sort(fn (CommercialScenarioFacility $a, CommercialScenarioFacility $b) => $a->commercialScenarioEntity?->business?->name <=> $b->commercialScenarioEntity?->business?->name);
+
         $scorecards = $scenario->debt_servicing_method === DebtServicingMethod::ConsolidatedGroup
             ? Calculator::financialScorecards()
                 ->forApplication($this->creditPaper->application)
@@ -57,6 +64,14 @@ class ProposedFacilities extends Component
 
         return view('components.credit-papers.proposed-facilities', [
             'scenario' => $this->displayableScenario($this->creditPaper),
+            'sourceAndUseOfFunds' => $scenario->sources_of_additional_funds,
+            'sourceAndUseOfFundsTotal' => $scenario->total_additional_funds,
+            'totalExistingAmountFinanced' => $scenario->total_existing_amount_financed,
+            'totalExistingMonthlyRepayment' => $scenario->total_existing_monthly_repayment,
+            'totalProposedAmountFinanced' => $scenario->total_proposed_amount_financed,
+            'totalProposedMonthlyRepayment' => $scenario->total_proposed_monthly_repayment,
+            'totalFacilityCount' => $scenario->total_facility_count,
+            'facilities' => $facilities->map(DetailedFacilityBreakdown::fromFacility(...)),
             'scorecards' => $scorecards,
             'debtServicingRatios' => $debtServicingRatios,
             'displayServicing' => $this->creditPaper->report_data->proposedScenario->servicing,

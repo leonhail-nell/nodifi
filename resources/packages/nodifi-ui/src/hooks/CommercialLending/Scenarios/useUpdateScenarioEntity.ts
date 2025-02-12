@@ -3,7 +3,7 @@ import { EditScenarioEntitySchemaType } from '@/schemas';
 import { HTTP_METHOD, HTTP_METHODS } from '@/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const transformRequest = (
+const transformRequest = (
   data: UpdateScenarioEntityParams['data'],
   method: Extract<HTTP_METHOD, 'POST' | 'PATCH'> = HTTP_METHODS.PATCH
 ) => {

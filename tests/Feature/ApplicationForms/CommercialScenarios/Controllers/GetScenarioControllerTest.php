@@ -10,6 +10,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\CommercialScenarioSecurity;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Laravel\Passport\Passport;
@@ -133,6 +134,45 @@ describe(GetScenarioController::class, function () {
             ->tap(fn ($response) => expect($response->json())
                 ->entities->{0}->business->id->toBe($business1->id)
                 ->entities->{1}->business->id->toBe($business2->id)
+            );
+    });
+
+    it('returns securities in order of creation', function () {
+        $this->travelTo('2024-01-01');
+
+        $scenario = CommercialScenario::factory()
+            ->for($this->application = Application::factory()
+                ->withLoan()
+                ->create([
+                    'owner_user_id' => $this->actor->id,
+                ])
+            )
+            ->create();
+
+        $this->travelTo('2024-01-03');
+
+        $scenario->commercialScenarioSecurities()->save(
+            $security1 = CommercialScenarioSecurity::factory()->make([
+                'id' => 100,
+            ]),
+        );
+
+        $this->travelTo('2024-01-02');
+
+        $scenario->commercialScenarioSecurities()->save(
+            $security2 = CommercialScenarioSecurity::factory()->make([
+                'id' => 101,
+            ]),
+        );
+
+        getJson(route('api.v2.applications.forms.commercial-scenarios.show', [
+            'application' => $this->application->guid,
+            'commercialScenario' => $scenario->id,
+        ]))
+            ->assertOk()
+            ->tap(fn ($response) => expect($response->json())
+                ->securities->{0}->id->toBe($security2->id)
+                ->securities->{1}->id->toBe($security1->id)
             );
     });
 });

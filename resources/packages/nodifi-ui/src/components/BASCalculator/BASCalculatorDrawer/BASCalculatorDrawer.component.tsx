@@ -68,7 +68,7 @@ export const BASCalculatorDrawer = ({ onSave }: BASCalculatorDrawerProps) => {
         text: 'Save',
         onClick: handleSave,
       }}
-      PaperProps={{ sx: { maxWidth: 440 } }}
+      size={'sm'}
     >
       <Stack spacing={2}>
         <Typography>Please select up to four consecutive quarters to run the BAS Profit Calculator against.</Typography>

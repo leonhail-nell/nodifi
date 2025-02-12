@@ -1,0 +1,208 @@
+{
+  "get": {
+    "id": "1009667324890480640",
+    "business": {
+      "id": "1004609185542451200",
+      "entityType": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "industry": "6631 - Heavy machinery and scaffolding rental and hiring",
+      "abn": "17186936926",
+      "acn": "",
+      "name": "Smith Scaffolding",
+      "legalEntityName": "Smith Scaffolding",
+      "businessName": "Smith Scaffolding Pty Ltd",
+      "website": "http:\/\/smithscaffolding.com",
+      "abnRegistrationDate": "2010-06-30",
+      "gstRegistrationDate": "2010-06-30",
+      "businessNotes": "<p>Provision of scaffolding to the construction industry.<\/p>",
+      "address": {
+        "id": "1004609185563422720",
+        "streetNumber": "123",
+        "streetName": "Fake",
+        "streetType": "Street",
+        "suburb": "Brisbane",
+        "postcode": "4000",
+        "state": "South Australia",
+        "country": "Australia",
+        "fullAddress": "123 Fake Street, Brisbane, South Australia, Australia, 4000",
+        "addressLine1": "123 Fake Street",
+        "addressLine2": "Brisbane, South Australia, 4000, Australia"
+      },
+      "financialScorecardId": "1004609186402283520"
+    },
+    "existingFacilities": [
+      {
+        "id": 38,
+        "key": "F2",
+        "type": "Existing to be Updated",
+        "payout": false,
+        "product": "Other",
+        "lender": "",
+        "amountFinanced": {
+          "value": "500000.00",
+          "currency": "$500,000.00"
+        },
+        "rate": 0,
+        "buffer": 0,
+        "term": 60,
+        "repaymentType": "Principal And Interest",
+        "monthlyRepayment": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "bufferedRepayment": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "securedBy": [
+          {
+            "id": 20,
+            "key": "",
+            "description": "Commercial Crane",
+            "descriptionWithKey": "Commercial Crane",
+            "comments": "Lease of crane for everyday scaffolding activities.",
+            "businesses": ["1004609185542451200"],
+            "people": [],
+            "ownerName": "Smith Scaffolding",
+            "hasFacilities": true
+          },
+          {
+            "id": 22,
+            "key": "",
+            "description": "Commercial Tools",
+            "descriptionWithKey": "Commercial Tools",
+            "comments": "Tools of trade.",
+            "businesses": [],
+            "people": ["1004609185953492992"],
+            "ownerName": "Barry Smith",
+            "hasFacilities": true
+          }
+        ]
+      }
+    ],
+    "proposedFacilities": [
+      {
+        "id": 37,
+        "key": "F1",
+        "type": "New",
+        "payout": false,
+        "product": "Other",
+        "lender": "ANZ",
+        "amountFinanced": {
+          "value": "1000000.00",
+          "currency": "$1,000,000.00"
+        },
+        "rate": 5,
+        "buffer": 2,
+        "term": 60,
+        "repaymentType": "Principal And Interest",
+        "monthlyRepayment": {
+          "value": "18871.25",
+          "currency": "$18,871.25"
+        },
+        "bufferedRepayment": {
+          "value": "19801.18",
+          "currency": "$19,801.18"
+        },
+        "securedBy": [
+          {
+            "id": 21,
+            "key": "",
+            "description": "Scaffolding",
+            "descriptionWithKey": "Scaffolding",
+            "comments": "Scaffolding used to build structures.",
+            "businesses": [],
+            "people": ["1004609185353707520"],
+            "ownerName": "Gary Smith",
+            "hasFacilities": true
+          },
+          {
+            "id": 23,
+            "key": "",
+            "description": "Work Vehicles",
+            "descriptionWithKey": "Work Vehicles",
+            "comments": "Company fleet, mostly compromising of utility vehicles.",
+            "businessese": ["1004609185542451200"],
+            "people": [],
+            "ownerName": "Smith Scaffolding",
+            "hasFacilities": true
+          }
+        ]
+      },
+      {
+        "id": 38,
+        "key": "F2",
+        "type": "Existing to be Updated",
+        "payout": false,
+        "product": "Other",
+        "lender": "ING",
+        "amountFinanced": {
+          "value": "2000000.00",
+          "currency": "$2,000,000.00"
+        },
+        "rate": 4,
+        "buffer": 4,
+        "term": 60,
+        "repaymentType": "Principal And Interest",
+        "monthlyRepayment": {
+          "value": "40000.00",
+          "currency": "$40,000.00"
+        },
+        "bufferedRepayment": {
+          "value": "5000.00",
+          "currency": "$5,000.00"
+        },
+        "securedBy": [
+          {
+            "id": 20,
+            "key": "",
+            "description": "Commercial Crane",
+            "descriptionWithKey": "Commercial Crane",
+            "comments": "Lease of crane for everyday scaffolding activities.",
+            "businesses": ["1004609185542451200"],
+            "people": [],
+            "ownerName": "Smith Scaffolding",
+            "hasFacilities": true
+          },
+          {
+            "id": 22,
+            "key": "",
+            "description": "Commercial Tools",
+            "descriptionWithKey": "Commercial Tools",
+            "comments": "Tools of trade.",
+            "businesses": [],
+            "people": ["1004609185953492992"],
+            "ownerName": "Barry Smith",
+            "hasFacilities": true
+          }
+        ]
+      }
+    ],
+    "existingAmountFinanced": {
+      "value": "500000.00",
+      "currency": "$500,000.00"
+    },
+    "existingMonthlyRepayment": {
+      "value": "0.00",
+      "currency": "$0.00"
+    },
+    "existingBufferedMonthlyRepayment": {
+      "value": "0.00",
+      "currency": "$0.00"
+    },
+    "proposedAmountFinanced": {
+      "value": "3000000.00",
+      "currency": "$3,000,000.00"
+    },
+    "proposedMonthlyRepayment": {
+      "value": "58871.25",
+      "currency": "$58,871.25"
+    },
+    "proposedBufferedMonthlyRepayment": {
+      "value": "24801.18",
+      "currency": "$24,801.18"
+    }
+  }
+}

@@ -14,7 +14,12 @@ import {
 } from '@mui/material';
 
 interface BorrowingEntitiesProps {
-  borrowingEntities?: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData['entities'];
+  borrowingEntities?: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData[];
+  totalExistingAmountFinanced?: App.Data.MoneyData;
+  totalExistingMonthlyRepayment?: App.Data.MoneyData;
+  totalProposedAmountFinanced?: App.Data.MoneyData;
+  totalProposedMonthlyRepayment?: App.Data.MoneyData;
+  totalFacilityCount?: number;
   addBorrowingEntityButtonProps?: Omit<ButtonProps, 'startIcon' | 'variant'>;
   onClickBorrowingEntity?: (
     entity: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData
@@ -25,6 +30,11 @@ export const BorrowingEntities = ({
   addBorrowingEntityButtonProps,
   onClickBorrowingEntity,
   borrowingEntities = [],
+  totalExistingAmountFinanced,
+  totalExistingMonthlyRepayment,
+  totalProposedAmountFinanced,
+  totalProposedMonthlyRepayment,
+  totalFacilityCount = 0,
 }: BorrowingEntitiesProps) => {
   return (
     <Stack spacing={2}>
@@ -43,33 +53,77 @@ export const BorrowingEntities = ({
       <TableContainer>
         <Table id="borrowing-entities">
           <TableHead>
-            <TableRow sx={{ cursor: 'auto' }}>
-              <TableCell>Business</TableCell>
-              <TableCell align={'right'}>Existing Lending</TableCell>
-              <TableCell align={'right'}>Existing Repayment</TableCell>
-              <TableCell align={'right'}>Proposed Lending</TableCell>
-              <TableCell align={'right'}>Proposed Repayment</TableCell>
-              <TableCell align={'right'}>Facility Count</TableCell>
+            <TableRow sx={{ cursor: 'auto', '& th': { verticalAlign: 'bottom' } }}>
+              <TableCell width={'32%'}>Business</TableCell>
+              <TableCell width={'14%'} align={'right'}>
+                Existing Lending
+              </TableCell>
+              <TableCell width={'13%'} align={'right'}>
+                Existing Monthly Repayment
+              </TableCell>
+              <TableCell width={'14%'} align={'right'}>
+                Proposed Lending
+              </TableCell>
+              <TableCell width={'15%'} align={'right'}>
+                Proposed Monthly Repayment
+              </TableCell>
+              <TableCell width={'12%'} align={'right'}>
+                Facility Count
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {borrowingEntities.length > 0 ? (
               borrowingEntities.map((entity) => (
                 <TableRow key={entity.id} onClick={() => onClickBorrowingEntity?.(entity)}>
-                  <TableCell>
+                  <TableCell data-testid="business-name">
                     <Typography>{entity.business.name}</Typography>
                   </TableCell>
-                  <TableCell align="right">{entity.existingLending.currency}</TableCell>
-                  <TableCell align="right">{entity.existingRepayment.currency}</TableCell>
-                  <TableCell align="right">{entity.proposedLending.currency}</TableCell>
-                  <TableCell align="right">{entity.proposedRepayment.currency}</TableCell>
-                  <TableCell align="right">{entity.facilities.length}</TableCell>
+                  <TableCell data-testid="existing-lending" align="right">
+                    {entity.existingAmountFinanced.currency}
+                  </TableCell>
+                  <TableCell data-testid="existing-monthly" align="right">
+                    {entity.existingMonthlyRepayment.currency}
+                  </TableCell>
+                  <TableCell data-testid="proposed-lending" align="right">
+                    {entity.proposedAmountFinanced.currency}
+                  </TableCell>
+                  <TableCell data-testid="proposed-monthly" align="right">
+                    {entity.proposedMonthlyRepayment.currency}
+                  </TableCell>
+                  <TableCell data-testid="facility-count" align="right">
+                    {entity.totalFacilities}
+                  </TableCell>
                 </TableRow>
               ))
             ) : (
-              <StyledTableRow>
+              <StyledTableRow noCursor noHover noBorderBottom>
                 <TableCell colSpan={6}>
-                  <Typography>No borrowing entities found.</Typography>
+                  <Typography sx={{ color: (theme) => theme.palette.text.secondary }}>
+                    No borrowing entities.
+                  </Typography>
+                </TableCell>
+              </StyledTableRow>
+            )}
+            {borrowingEntities.length > 0 && (
+              <StyledTableRow noCursor noHover noBorderBottom>
+                <TableCell data-testid="business-name">
+                  <Typography variant="body2">Total</Typography>
+                </TableCell>
+                <TableCell data-testid="existing-lending" align="right">
+                  <Typography variant="body2">{totalExistingAmountFinanced?.currency}</Typography>
+                </TableCell>
+                <TableCell data-testid="existing-monthly" align="right">
+                  <Typography variant="body2">{totalExistingMonthlyRepayment?.currency}</Typography>
+                </TableCell>
+                <TableCell data-testid="proposed-lending" align="right">
+                  <Typography variant="body2">{totalProposedAmountFinanced?.currency}</Typography>
+                </TableCell>
+                <TableCell data-testid="proposed-monthly" align="right">
+                  <Typography variant="body2">{totalProposedMonthlyRepayment?.currency}</Typography>
+                </TableCell>
+                <TableCell data-testid="facility-count" align="right">
+                  <Typography variant="body2">{totalFacilityCount}</Typography>
                 </TableCell>
               </StyledTableRow>
             )}

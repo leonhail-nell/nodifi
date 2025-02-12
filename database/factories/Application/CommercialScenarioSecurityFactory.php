@@ -12,6 +12,7 @@ class CommercialScenarioSecurityFactory extends Factory
     public function definition(): array
     {
         return [
+            'key' => $this->faker->regexify('[A-Za-z0-9]{8}'),
             'description' => $this->faker->sentence(),
             'comments' => $this->faker->sentence(),
         ];

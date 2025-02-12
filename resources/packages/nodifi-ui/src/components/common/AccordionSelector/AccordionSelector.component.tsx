@@ -95,7 +95,7 @@ export const AccordionSelector = <T,>({
       ) : (
         <List data-testid={'type-selector'}>
           {filteredItems.map((item) => (
-            <Box key={item.id} marginBottom={1.5}>
+            <Box key={item.id} marginBottom={noChildren ? 0 : 1.5}>
               <StyledListItem disablePadding noChildren={noChildren}>
                 <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickParent(item)}>
                   <ListItemText>

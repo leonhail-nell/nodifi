@@ -1,7 +1,11 @@
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
-export const useAvailableBusinesses = (application?: string, scenario?: string) => {
+export const useAvailableBusinesses = (
+  application?: string,
+  scenario?: string,
+  options?: { useErrorBoundary: boolean }
+) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
@@ -9,5 +13,6 @@ export const useAvailableBusinesses = (application?: string, scenario?: string) 
     queryFn: (): Promise<App.ApplicationForms.Data.Responses.BusinessData[]> =>
       client.get(`applications/${application}/forms/commercial-scenarios/${scenario}/available-businesses`),
     enabled: !!application && !!scenario,
+    ...options,
   });
 };

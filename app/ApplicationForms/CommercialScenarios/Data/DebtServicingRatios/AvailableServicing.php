@@ -15,6 +15,7 @@ class AvailableServicing extends Data
         public string $id,
         public string $name,
         public Money $netProfitBeforeTax,
+        // TODO: Add amortisation amount here.
         public Money $depreciation,
         public Money $interest,
         public Money $ownersSalaryAdjustments,

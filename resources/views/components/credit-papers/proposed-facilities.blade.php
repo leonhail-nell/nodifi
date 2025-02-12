@@ -6,49 +6,79 @@
 
     {!! $scenario->description !!}
 
-    @foreach($scenario->commercialScenarioEntities as $entity)
-        <p class="h2">{{ $entity->business->name }}</p>
+    <p class="h2">Borrowing Entities</p>
 
-        <table class="table table-sm">
+    <table class="table table-sm">
+        <tr>
+            <th style="width: 25px">Business</th>
+            <th style="width: 15%" class="text-right">Existing Lending</th>
+            <th style="width: 20%" class="text-right">Existing Monthly Repayment</th>
+            <th style="width: 15%" class="text-right">Proposed Lending</th>
+            <th style="width: 20%" class="text-right">Proposed Monthly Repayment</th>
+            <th style="width: 5%" class="text-right">Facilities</th>
+        </tr>
+
+        @if($scenario->commercialScenarioEntities->isEmpty())
             <tr>
-                <th style="width: 50px">Facility</th>
-                <th style="width: 13%">Product</th>
-                <th style="width: 13%">Lender</th>
-                <th style="width: 14%" class="text-right">Existing Loan</th>
-                <th style="width: 14%" class="text-right">Existing Repayment</th>
-                <th style="width: 14%" class="text-right">Proposed Loan</th>
-                <th style="width: 14%" class="text-right">Proposed Repayment</th>
-                <th style="width: 12%">Secured By</th>
+                <td colspan="6" class="text-muted">No borrowing entities</td>
             </tr>
-
-            @foreach($entity->facilitiesWithPrettyKeys() as $facility)
+        @else
+            @foreach($scenario->commercialScenarioEntities as $entity)
                 <tr>
-                    <td>{{ $facility->key }}</td>
-                    <td>{{ $facility->product?->value ?: '-'}}</td>
-                    <td>{{ $facility->lender ?: '-' }}</td>
-                    <td class="text-right">{{ $facility->existingLoan?->toDollars() ?: '-' }}</td>
-                    <td class="text-right">{{ $facility->existingRepayment?->toDollars() ?: '-' }}</td>
-                    <td class="text-right">{{ $facility->proposedLoan?->toDollars() ?: '-' }}</td>
-                    <td class="text-right">{{ $facility->proposedRepayment?->toDollars() ?: '-' }}</td>
-                    <td>{{ collect($facility->securedBy)->join(', ') }}</td>
+                    <td>{{ $entity->business->name }}</td>
+                    <td class="text-right">{{ $entity->existingAmountFinanced->toDollars() }}</td>
+                    <td class="text-right">{{ $entity->existingMonthlyRepayment->toDollars() }}</td>
+                    <td class="text-right">{{ $entity->proposedAmountFinanced->toDollars() }}</td>
+                    <td class="text-right">{{ $entity->proposedMonthlyRepayment->toDollars() }}</td>
+                    <td class="text-right">{{ $entity->commercialScenarioFacilities->count() }}</td>
                 </tr>
             @endforeach
-        </table><!-- /.table -->
+            <tr>
+                <td><strong>Total</strong></td>
+                <td class="text-right"><strong>{{ $totalExistingAmountFinanced?->toDollars() }}</strong></td>
+                <td class="text-right"><strong>{{ $totalExistingMonthlyRepayment?->toDollars() }}</strong></td>
+                <td class="text-right"><strong>{{ $totalProposedAmountFinanced?->toDollars() }}</strong></td>
+                <td class="text-right"><strong>{{ $totalProposedMonthlyRepayment?->toDollars() }}</strong></td>
+                <td class="text-right"><strong>{{ $totalFacilityCount }}</strong></td>
+            </tr>
+        @endif
+    </table><!-- /.table -->
 
-        <p class="h3">Securities</p>
+    <p class="h3">Source and use of Funds</p>
 
-        <table class="table">
-            @foreach($entity->securitiesWithPrettyKeys() as $security)
+    <table class="table table-sm">
+        <tr>
+            <th style="width: 25%">Business</th>
+            <th style="width: 17%">Product Type</th>
+            <th style="width: 17%" class="text-right">Additional Funds</th>
+            <th style="width: 41%">Use of Funds</th>
+        </tr>
+
+        @if($sourceAndUseOfFunds->isEmpty())
+            <tr>
+                <td colspan="4" class="text-muted">No additional funds</td>
+            </tr>
+        @else
+            @foreach($sourceAndUseOfFunds as $facility)
                 <tr>
-                    <td style="width: 55px">{{ $security->key }}</td>
-                    <td>{{ $security->description }}</td>
+                    <td>{{ $facility->key }}. {{ $facility->commercialScenarioEntity->business->name}}</td>
+                    <td>{{ $facility->proposed_product}}</td>
+                    <td class="text-right">{{ $facility->additional_funds->toDollars() }}</td>
+                    <td>{{ $facility->use_of_funds ?: '-' }}</td>
                 </tr>
             @endforeach
-        </table>
-    @endforeach
+
+            <tr>
+                <td><strong>Total</strong></td>
+                <td></td>
+                <td class="text-right"><strong>{{ $sourceAndUseOfFundsTotal->toDollars() }}</strong></td>
+                <td></td>
+            </tr>
+        @endif
+    </table><!-- /.table -->
 
     @if ($displayServicing)
-        <p class="h2">Debt Servicing Exercise</p>
+        <p class="h2">Debt Servicing Ratios</p>
 
         <p class="h3">Existing Servicing Ratios</p>
 
@@ -68,6 +98,13 @@
                 @endforeach
             </tr>
             <tr>
+                <td>Debt Service Cover ("DSC")</td>
+
+                @foreach ($debtServicingRatios->years as $year)
+                    <td class="text-right" style="width: 100px">{{ $year->existingServicingRatio->debtServiceCover }}</td>
+                @endforeach
+            </tr>
+            <tr>
                 <td>Interest Cover ("ICR")</td>
 
                 @foreach ($debtServicingRatios->years as $year)
@@ -76,7 +113,7 @@
             </tr>
         </table>
 
-        <p class="h3">Available Servicings</p>
+        <p class="h3">Debt Servicing Exercise</p>
 
         <table class="table">
             @foreach($scorecards as $scenarioScorecard)
@@ -90,7 +127,7 @@
                             'name' => $year->availableServicings->first(fn ($servicing) => $servicing->id === $scenarioScorecard->input->businessId)->name,
                             'data' => $year->availableServicings->first(fn ($servicing) => $servicing->id === $scenarioScorecard->input->businessId)
                         ])
-                        ->sortBy('year')
+                        ->sortByDesc('year')
                         ->values();
                 @endphp
 
@@ -151,12 +188,12 @@
                     @endforeach
                 </tr>
 
-                @foreach($commitment->facilities as $facility)
+                @foreach($commitment->repayments as $repayment)
                     <tr>
-                        <td>{{ $facility->product?->value ?: '-' }}</td>
+                        <td>{{$repayment->proposedProduct?->value ?: '-' }}</td>
 
                         @foreach ($debtServicingRatios->years as $year)
-                            <td class="text-right">{{ $facility->proposedRepaymentInYears()->toDollars() }}</td>
+                            <td class="text-right">{{$repayment->proposedAnnualRepayment->toDollars() }}</td>
                         @endforeach
                     </tr>
                 @endforeach
@@ -203,6 +240,13 @@
                     <td class="text-right">{{ $year->proposedServicingRatio->debtServiceCover }}</td>
                 @endforeach
             </tr>
+            <tr>
+                <td>Interest Cover ("ICR")</td>
+
+                @foreach ($debtServicingRatios->years as $year)
+                    <td class="text-right">{{ $year->proposedServicingRatio->interestCover }}</td>
+                @endforeach
+            </tr>
         </table>
     @endif
 
@@ -241,4 +285,123 @@
             </div>
         @endif
     @endif
-</section><!-- /.proposed-facilities -->
+</section>
+
+<div class="page-break"></div>
+
+<h2>Facilities Detailed Breakdown</h2>
+
+<br/>
+
+@foreach($facilities as $facility)
+    <p class="h3 mb-0">{{ $facility->key }}. {{ $facility->businessName }}</p>
+    <p class="h4 text-muted">{{ $facility->type }}</p>
+
+    <div class="row">
+        <div class="col-6">
+            <table class="table table-sm">
+                <thead>
+                <tr>
+                    <th style="width: 30%"></th>
+                    <th style="width: 35%"><strong>Existing</strong></th>
+                    <th style="width: 35%"><strong>Proposed</strong></th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <td><strong>Lender</strong></td>
+                    <td>{{ $facility->existingLender }}</td>
+                    <td>{{ $facility->proposedLender }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Product Type</strong></td>
+                    <td>{{ $facility->existingProductType }}</td>
+                    <td>{{ $facility->proposedProductType }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Term</strong></td>
+                    <td>{{ $facility->existingTerm }}</td>
+                    <td>{{ $facility->proposedTerm }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Repayment Type</strong></td>
+                    <td>{{ $facility->existingRepaymentType }}</td>
+                    <td>{{ $facility->proposedRepaymentType }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Loan Reference</strong></td>
+                    <td>{{ $facility->existingLoanReference }}</td>
+                    <td></td>
+                </tr>
+                </tbody>
+            </table><!-- /.table -->
+        </div>
+
+        <div class="col-6">
+            <table class="table table-sm">
+                <thead>
+                <tr>
+                    <th style="width: 45%"></th>
+                    <th class="text-right" style="width: 27.5%"><strong>Existing</strong></th>
+                    <th class="text-right" style="width: 27.5%"><strong>Proposed</strong></th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr>
+                    <td><strong>Interest Rate</strong></td>
+                    <td class="text-right" >{{ $facility->existingInterestRate }}</td>
+                    <td class="text-right" >{{ $facility->proposedInterestRate }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Buffer</strong></td>
+                    <td class="text-right" >{{ $facility->existingBuffer }}</td>
+                    <td class="text-right" >{{ $facility->proposedBuffer }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Amount Financed</strong></td>
+                    <td class="text-right" >{{ $facility->existingAmountFinanced }}</td>
+                    <td class="text-right" >{{ $facility->proposedAmountFinanced }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Monthly Repayment</strong></td>
+                    <td class="text-right" >{{ $facility->existingMonthlyRepayment }}</td>
+                    <td class="text-right" >{{ $facility->proposedMonthlyRepayment}}</td>
+                </tr>
+                <tr>
+                    <td><strong>Monthly Repayment (Buffer)</strong></td>
+                    <td class="text-right" >{{ $facility->existingRepaymentBuffer }}</td>
+                    <td class="text-right" >{{ $facility->proposedRepaymentBuffer }}</td>
+                </tr>
+                </tbody>
+            </table><!-- /.table -->
+        </div>
+    </div>
+
+    @if($facility->securities->isNotEmpty())
+        <p class="h4 text-muted">Securities</p>
+
+        <table class="table table-sm">
+            <thead>
+            <tr>
+                <th style="width: 30%">Description</th>
+                <th style="width: 30%">Owner</th>
+                <th style="width: 40%">Comments</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            @foreach($facility->securities as $security)
+                <tr>
+                    <td>{{ $security->key }}. {{ $security->description }}</td>
+                    <td>{{ $security->owner }}</td>
+                    <td>{{ $security->comments }}</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table><!-- /.table -->
+    @endif
+
+    <br/>
+@endforeach

@@ -21,7 +21,11 @@
             <li><a href="#toc-entity-structure">Business Structure</a></li>
         @endif
 
-        @if ($hasBusinesses)
+        @if ($hasProposedFacilities)
+            <li><a href="#toc-proposed-facilities">Proposed Facilities</a></li>
+        @endif
+
+        @if ($hasBusinesses) 
             <li>
                 <a href="#toc-business-details">Business Details</a>
                 <ul>
@@ -32,10 +36,6 @@
                     @endforeach
                 </ul>
             </li>
-        @endif
-
-        @if ($hasProposedFacilities)
-            <li><a href="#toc-proposed-facilities">Proposed Facilities</a></li>
         @endif
 
         @if ($hasAnnexures)

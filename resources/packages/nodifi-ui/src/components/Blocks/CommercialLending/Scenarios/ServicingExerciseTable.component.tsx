@@ -28,15 +28,15 @@ export const StyledTableFooter = styled(TableFooter)(() => ({
 export const ServicingExerciseTable = ({ servicingExercises, surplusOrDeficit }: ServicingExerciseTableProps) => {
   return (
     <TableContainer>
-      <Table>
+      <Table data-testid="servicing-exercise-table">
         {servicingExercises?.map((exercise, index) => (
           <Fragment key={`servicingtablerow-${index}`}>
-            {exercise.businessName && (
+            {exercise.businessName !== null && (
               <TableHead>
                 <TableRow sx={{ cursor: 'auto' }}>
                   <TableCell>{exercise.businessName}&nbsp;</TableCell>
                   {exercise.years.map((year) => (
-                    <TableCell align={'right'}>
+                    <TableCell key={year} align={'right'} width="160px">
                       <Typography variant={'body2'}>{year}</Typography>
                     </TableCell>
                   ))}
@@ -44,15 +44,15 @@ export const ServicingExerciseTable = ({ servicingExercises, surplusOrDeficit }:
               </TableHead>
             )}
             <TableBody>
-              {exercise?.data.map((data) => {
-                const totalsRowStyle = exercise.businessName ? 'body1' : 'body2';
+              {exercise?.data.map((data, index) => {
+                const totalsRowStyle = exercise.businessName !== null ? 'body1' : 'body2';
                 return (
-                  <StyledTableRow key={data.label}>
+                  <StyledTableRow key={data.label + index} noCursor noHover>
                     <TableCell>
                       <Typography variant={totalsRowStyle}>{data.label}</Typography>
                     </TableCell>
-                    {data.values.map((value) => (
-                      <TableCell align={'right'}>
+                    {data.values.map((value, index) => (
+                      <TableCell key={index} align={'right'}>
                         <Typography variant={totalsRowStyle}>{value.data.currency}</Typography>
                       </TableCell>
                     ))}
@@ -65,18 +65,12 @@ export const ServicingExerciseTable = ({ servicingExercises, surplusOrDeficit }:
                 surplusOrDeficit?.data.map((data, index) => {
                   return (
                     <Fragment key={`tablefooterrow-${index}`}>
-                      <StyledTableRow key={'spacer-row'}>
-                        <TableCell />
-                        {data.values.map(() => (
-                          <TableCell />
-                        ))}
-                      </StyledTableRow>
-                      <StyledTableRow key={data.label}>
+                      <StyledTableRow key={data.label} noCursor noHover>
                         <TableCell>
                           <Typography variant={'body2'}>{data.label}</Typography>
                         </TableCell>
-                        {data.values.map((value) => (
-                          <TableCell align={'right'}>
+                        {data.values.map((value, index) => (
+                          <TableCell key={index} align={'right'}>
                             <Typography variant={'body2'}>{value.data.currency}</Typography>
                           </TableCell>
                         ))}

@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Data\CommercialScenarios\FacilityData;
-use App\Data\CommercialScenarios\SecurityData;
 use App\Models\Model;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\PartTree\PartTree;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -14,12 +13,18 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Collection;
-use Spatie\LaravelData\DataCollection;
 
 /**
- * @property-read \Spatie\LaravelData\DataCollection<array-key, \App\Data\CommercialScenarios\FacilityData> $facilities
- * @property-read \Spatie\LaravelData\DataCollection<array-key, \App\Data\CommercialScenarios\SecurityData> $securities
+ * @property-read \App\Nodifi\Money\Money $existing_amount_financed
+ * @property-read \App\Nodifi\Money\Money $existing_monthly_repayment
+ * @property-read \App\Nodifi\Money\Money $existing_annual_repayment
+ * @property-read \App\Nodifi\Money\Money $existing_buffered_monthly_repayment
+ * @property-read \App\Nodifi\Money\Money $proposed_amount_financed
+ * @property-read \App\Nodifi\Money\Money $proposed_annual_repayment
+ * @property-read \App\Nodifi\Money\Money $proposed_monthly_repayment
+ * @property-read \App\Nodifi\Money\Money $proposed_buffered_monthly_repayment
+ * @property-read \App\Nodifi\Money\Money $proposed_annual_estimated_interest_paid
+ * @property-read int $total_facilities
  */
 class CommercialScenarioEntity extends Model
 {
@@ -27,20 +32,10 @@ class CommercialScenarioEntity extends Model
     use HasSnowflakes;
     use SoftDeletes;
 
-    protected $fillable = [
-        'facilities',
-        'securities',
-    ];
-
-    /**
-     * @var array<string, string>
-     */
     protected $casts = [
         'id' => 'string',
         'commercial_scenario_id' => 'string',
         'business_id' => 'string',
-        'securities' => DataCollection::class.':'.SecurityData::class.',default',
-        'facilities' => DataCollection::class.':'.FacilityData::class.',default',
     ];
 
     public function commercialScenario(): BelongsTo
@@ -60,66 +55,120 @@ class CommercialScenarioEntity extends Model
 
     public function commercialScenarioFacilities(): HasMany
     {
-        return $this->hasMany(CommercialScenarioFacility::class);
+        return $this->hasMany(CommercialScenarioFacility::class)->orderBy('created_at');
     }
 
     public function commercialScenarioSecurities(): HasMany
     {
-        return $this->hasMany(CommercialScenarioSecurity::class);
+        return $this->hasMany(CommercialScenarioSecurity::class)->orderBy('created_at');
     }
 
-    public function facilitiesWithPrettyKeys(): Collection
-    {
-        return collect(
-            $this
-                ->facilities
-                ->map(fn ($facility, $index) => $this
-                    ->securityMappings()
-                    ->reduce(fn ($facility, $newKey, $oldKey) => $facility->replaceSecurity($oldKey, $newKey), $facility)
-                    ->withKey(sprintf('F%s', $index + 1))
-                )
-                ->toCollection()
-        );
-    }
-
-    public function securitiesWithPrettyKeys(): Collection
-    {
-        return collect(
-            $this
-                ->securities
-                ->map(fn ($security) => $security->withKey(
-                    $this->securityMappings()->get($security->key)
-                ))
-                ->toCollection()
-        );
-    }
-
-    protected function facilities(): Attribute
+    protected function existingAmountFinanced(): Attribute
     {
         return Attribute::make(
-            get: fn () => new DataCollection(
-                dataClass: FacilityData::class,
-                items: $this->commercialScenarioFacilities->map(FacilityData::fromCommercialScenarioFacility(...))
-            ),
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasExistingFinancials()
+                ->map->existing_amount_financed
+                ->filter()
+            )
         );
     }
 
-    protected function securities(): Attribute
+    protected function existingMonthlyRepayment(): Attribute
     {
         return Attribute::make(
-            get: fn () => new DataCollection(
-                dataClass: SecurityData::class,
-                items: $this->commercialScenarioSecurities->map(SecurityData::fromCommercialScenarioSecurity(...))
-            ),
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasExistingFinancials()
+                ->map->existing_monthly_repayment
+            )
         );
     }
 
-    private function securityMappings(): Collection
+    protected function existingAnnualRepayment(): Attribute
     {
-        // Remaps the keys of each security to S1, S2, etc...
-        return collect($this->securities->toCollection())
-            ->mapWithKeys(
-                fn ($security, $index) => [$security->key => sprintf('S%s', $index + 1)]
-            );
+        return Attribute::make(
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasExistingFinancials()
+                ->map->existing_annual_repayment
+            )
+        );
+    }
+
+    protected function existingBufferedMonthlyRepayment(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasExistingFinancials()
+                ->map->existing_buffered_monthly_repayment
+            )
+        );
+    }
+
+    protected function proposedAmountFinanced(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasProposedFinancials()
+                ->map->proposed_amount_financed
+                ->filter()
+            )
+        );
+    }
+
+    protected function proposedMonthlyRepayment(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasProposedFinancials()
+                ->map->proposed_monthly_repayment
+            )
+        );
+    }
+
+    protected function proposedAnnualRepayment(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasProposedFinancials()
+                ->map->proposed_annual_repayment
+            )
+        );
+    }
+
+    protected function proposedAnnualEstimatedInterestPaid(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasProposedFinancials()
+                ->map->proposed_annual_estimated_interest_paid
+            )
+        );
+    }
+
+    protected function proposedBufferedMonthlyRepayment(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make(0)->add(...$this
+                ->commercialScenarioFacilities
+                ->filter->hasProposedFinancials()
+                ->map->proposed_buffered_monthly_repayment
+            )
+        );
+    }
+
+    protected function totalFacilities(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this
+                ->commercialScenarioFacilities->count()
+        );
     }
 }

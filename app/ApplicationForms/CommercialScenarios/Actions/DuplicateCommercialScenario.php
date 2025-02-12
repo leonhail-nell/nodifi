@@ -13,15 +13,24 @@ class DuplicateCommercialScenario
     {
         $duplicated = $this->duplicateScenario($scenario);
 
-        $duplicatedEntities = $scenario->commercialScenarioEntities->map($this->duplicateEntity(...));
+        $duplicated->commercialScenarioSecurities()->saveMany(
+            $scenario->commercialScenarioSecurities->map->replicate()
+        );
+
+        $duplicatedEntities = $scenario->commercialScenarioEntities->map(fn ($entity) => $this->duplicateEntity(
+            $duplicated,
+            $entity
+        ));
 
         $duplicated->commercialScenarioEntities()->saveMany($duplicatedEntities);
 
         return $duplicated;
     }
 
-    private function duplicateEntity(CommercialScenarioEntity $entity): CommercialScenarioEntity
-    {
+    private function duplicateEntity(
+        CommercialScenario $newScenario,
+        CommercialScenarioEntity $entity,
+    ): CommercialScenarioEntity {
         $duplicated = $entity->replicate();
 
         $duplicated->save();
@@ -30,18 +39,14 @@ class DuplicateCommercialScenario
             $entity->commercialScenarioFacilities->map->replicate()
         );
 
-        $duplicated->commercialScenarioSecurities()->saveMany(
-            $entity->commercialScenarioSecurities->map->replicate()
-        );
-
-        $duplicated->commercialScenarioFacilities->each(function ($facility) use ($entity, $duplicated) {
+        $duplicated->commercialScenarioFacilities->each(function ($facility) use ($entity, $newScenario) {
             $keysOfSecuritiesToAttach = $entity
                 ->commercialScenarioFacilities
                 ->firstWhere('key', $facility->key)
                 ?->commercialScenarioSecurities
                 ->map->key ?: collect();
 
-            $securities = $duplicated
+            $securities = $newScenario
                 ->commercialScenarioSecurities
                 ->whereIn('key', $keysOfSecuritiesToAttach)
                 ->map->id;

@@ -1,0 +1,132 @@
+[
+  {
+    "title": "Cash Paid to Suppliers",
+    "formula": "( Cost of Goods Sold + Previous Year Accounts Payable - Accounts Payable ) + ( Inventory - Previous Year Inventory )",
+    "subtitle": ""
+  },
+  {
+    "title": "Total Available For Servicing",
+    "formula": "Net Profit Before Tax + Depreciation + Interest + Owners Salary Adjustment",
+    "subtitle": ""
+  },
+  {
+    "title": "Debt Service Cover (DSC) from EBITDA",
+    "formula": "EBITDA \u00f7 Principal & Interest",
+    "subtitle": ""
+  },
+  {
+    "title": "Debt to EBITDA",
+    "formula": "Total Existing Lending \u00f7 EBITDA",
+    "subtitle": ""
+  },
+  {
+    "title": "Indicative Valuation - Ave. EBITDA",
+    "formula": "Rounded ( Sum Indicative Valuation \/ Count of Reporting Periods )",
+    "subtitle": ""
+  },
+  {
+    "title": "Indicative Valuation from EBITDA",
+    "formula": "Adjusted EBITDA x EBITDA Multiplier",
+    "subtitle": ""
+  },
+  {
+    "title": "Adjusted EBITDA",
+    "formula": "EBITDA + Normalisation Adjustments (+\/-)",
+    "subtitle": ""
+  },
+  {
+    "title": "Interest Cover (ICR) from EBITDA",
+    "formula": "( EBITDA - Depreciation & Amortisation ) \u00f7 Interest",
+    "subtitle": ""
+  },
+  {
+    "title": "Debt to EBITDA",
+    "formula": "Total Existing Lending \u00f7 EBITDA",
+    "subtitle": ""
+  },
+  {
+    "title": "Debt to Equity",
+    "formula": "Total Existing Lending \u00f7 ( Total Assets - Total Liabilities )",
+    "subtitle": ""
+  },
+  {
+    "title": "Debt to Assets",
+    "formula": "Total Existing Lending \u00f7 Total Assets",
+    "subtitle": ""
+  },
+  {
+    "title": "Difference Between EBITDA & Profit",
+    "formula": "Net Cash Profit - EBITDA",
+    "subtitle": ""
+  },
+  {
+    "title": "Gross Cash Margin",
+    "formula": "Cash Received from Customers - Cash Paid to Suppliers",
+    "subtitle": ""
+  },
+  {
+    "title": "Gross Margin",
+    "formula": "Operating Revenue - Cost of Goods Sold",
+    "subtitle": ""
+  },
+  {
+    "title": "Cash Received from Customers",
+    "formula": "Operating Revenue + Previous Year Accounts Receivable - Accounts Receivable",
+    "subtitle": ""
+  },
+  {
+    "title": "Working Capital Days",
+    "formula": "( Receivable Days + Inventory Days - Payables Days )",
+    "subtitle": ""
+  },
+  {
+    "title": "Payable Days",
+    "formula": "( Accounts Payable \u00f7 Cost of Goods Sold ) x Reporting Days",
+    "subtitle": "Note: Reporting days for 12 months = 365. Otherwise = Months * 30.41666666"
+  },
+  {
+    "title": "Receivable Days",
+    "formula": "( Inventory \u00f7 Cost of Goods Sold ) x Reporting Days",
+    "subtitle": "Note: Reporting days for 12 months = 365. Otherwise = Months * 30.41666666"
+  },
+  {
+    "title": "Return on Total Equity %",
+    "formula": "Profit After Tax \u00f7 ( ( Total Assets - Total Liabilities ) + ( Previous Year Total Assets - Previous Year Total Liabilities ) \u00f7 2 )",
+    "subtitle": ""
+  },
+  {
+    "title": "Return on Total Assets %",
+    "formula": "Net Profit Before Tax \u00f7 ( ( Previous Year Total Assets + Total Assets ) \u00f7 2 )",
+    "subtitle": ""
+  },
+  {
+    "title": "Net Profit Margin %",
+    "formula": "Net Profile Before Tax \u00f7 Operating Revenue",
+    "subtitle": ""
+  },
+  {
+    "title": "Gross Profit Margin %",
+    "formula": "Gross Margin \u00f7 Operating Revenue",
+    "subtitle": ""
+  },
+  {
+    "title": "Revenue Growth %",
+    "formula": "( Operating Revenue - Previous Year Operating Revenue ) \u00f7 Operating Revenue",
+    "subtitle": ""
+  },
+  {
+    "title": "Total Existing Lending",
+    "formula": "Loans Current + Loans Non Current",
+    "subtitle": ""
+  },
+  {
+    "title": "EBITDA",
+    "formula": "Net Profit Before Tax + Interest Paid + Depreciation & Amortisation + Total Income Expense Adjustments",
+    "subtitle": "Earnings Before Interest, Taxes, Depreciation and Amortisation"
+  },
+  {
+    "title": "Net Profix after Tax",
+    "formula": "Net Profit Before Tax - Tax Paid",
+    "subtitle": ""
+  }
+]

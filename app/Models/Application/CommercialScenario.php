@@ -6,13 +6,25 @@ namespace App\Models\Application;
 
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Model;
+use App\Nodifi\Money\Money;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\CommercialScenarioFacility> $sources_of_additional_funds
+ * @property-read \App\Nodifi\Money\Money $total_additional_funds
+ * @property-read \App\Nodifi\Money\Money $total_existing_amount_financed
+ * @property-read \App\Nodifi\Money\Money $total_existing_monthly_repayment
+ * @property-read \App\Nodifi\Money\Money $total_proposed_amount_financed
+ * @property-read \App\Nodifi\Money\Money $total_proposed_monthly_repayment
+ * @property-read int $total_facility_count
+ * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\CommercialScenarioFacility> $facilities
+ */
 class CommercialScenario extends Model
 {
     use HasFactory;
@@ -55,6 +67,66 @@ class CommercialScenario extends Model
 
     public function commercialScenarioSecurities(): HasMany
     {
-        return $this->hasMany(CommercialScenarioSecurity::class);
+        return $this->hasMany(CommercialScenarioSecurity::class)->orderBy('created_at');
+    }
+
+    public function sourcesOfAdditionalFunds(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->commercialScenarioEntities
+            ->flatMap(fn (CommercialScenarioEntity $entity) => $entity
+                ->commercialScenarioFacilities
+                ->reject(fn (CommercialScenarioFacility $facility) => $facility->additional_funds->isZero())
+            )
+        );
+    }
+
+    public function totalAdditionalFunds(): Attribute
+    {
+        return Attribute::get(fn () => Money::make(
+            $this
+                ->sources_of_additional_funds
+                ->sum(fn ($facility) => $facility->additional_funds->toFloat())
+        ));
+    }
+
+    public function totalExistingAmountFinanced(): Attribute
+    {
+        return Attribute::get(fn () => Money::make(0)->add(...$this
+            ->commercialScenarioEntities
+            ->map->existing_amount_financed
+        ));
+    }
+
+    public function totalExistingMonthlyRepayment(): Attribute
+    {
+        return Attribute::get(fn () => Money::make(0)->add(...$this
+            ->commercialScenarioEntities
+            ->map->existing_monthly_repayment
+        ));
+    }
+
+    public function totalProposedAmountFinanced(): Attribute
+    {
+        return Attribute::get(fn () => Money::make(0)->add(...$this
+            ->commercialScenarioEntities
+            ->map->proposed_amount_financed
+        ));
+    }
+
+    public function totalProposedMonthlyRepayment(): Attribute
+    {
+        return Attribute::get(fn () => Money::make(0)->add(...$this
+            ->commercialScenarioEntities
+            ->map->proposed_monthly_repayment
+        ));
+    }
+
+    public function totalFacilityCount(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->commercialScenarioEntities
+            ->sum(fn ($entity) => $entity->commercialScenarioFacilities->count())
+        );
     }
 }

@@ -10,7 +10,6 @@ use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ExistingSe
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedCommitment;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedServicingRatios;
-use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioEntityData;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Money\Money;
@@ -18,14 +17,13 @@ use Brick\Math\BigNumber;
 use Brick\Math\RoundingMode;
 use Illuminate\Support\Collection;
 
-class CalculateDebtServicingRatios
+final readonly class CalculateDebtServicingRatios
 {
     /**
      * @var \Illuminate\Support\Collection<array-key, \App\Calculators\FinancialScorecards\Data\Scorecard>
      */
     public function __invoke(CommercialScenario $scenario, Collection $scorecards): DebtServicingRatios
     {
-        // Reject nulls.
         $scorecards = $scorecards->filter();
 
         $scorecardPeriodsByYear = $scorecards
@@ -33,34 +31,35 @@ class CalculateDebtServicingRatios
             ->groupBy('year')
             ->sortKeysDesc()
             ->filter(fn ($periods) => $periods->count() === $scorecards->count())
-            ->slice(0, 4)->reverse()->values();
+            ->slice(0, 4)
+            ->values();
 
-        $entitiesAsDto = $scenario->commercialScenarioEntities->map(
-            fn ($entity) => CommercialScenarioEntityData::from($entity)
-        );
+        $entities = $scenario
+            ->load([
+                'commercialScenarioEntities.commercialScenarioFacilities',
+            ])
+            ->commercialScenarioEntities;
 
         return new DebtServicingRatios(
-            proposedCommitments: ProposedCommitment::collection($scenario->commercialScenarioEntities),
+            proposedCommitments: ProposedCommitment::collection($entities),
             years: Period::collection($scorecardPeriodsByYear->map(fn (Collection $year) => new Period(
                 year: $year->first()->year,
-                totalCommitments: $this->totalYearlyCommitments($scenario->commercialScenarioEntities),
+                totalCommitments: Money::make(0)->add(...$entities->map->proposed_annual_repayment),
                 existingServicingRatio: new ExistingServicingRatios(
-                    // Total existing lending from scorecard lending divided
-                    // by the sum of all ebitdas for all scorecard periods
-                    // for this year.
                     debtToEbitda: $this->ratio(
-                        Money::make(0)->add(...$year->map->lending->filter()->map->totalExistingLending),
+                        Money::make(0)->add(...$entities->map->existing_amount_financed),
                         Money::make(0)->add(...$year->map->ebitda)
                     ),
-                    // The sum of all ebitdas for all scorecard periods for this
-                    // year, minus the total depreciation amount for all scorecard
-                    // periods by year, divided by the total interest paid for
-                    // all scorecard periods by year.
                     interestCover: $this->ratio(
                         Money::make(0)->add(...$year->map->ebitda)->minus(
+                            // TODO: Add amortisation amount.
                             Money::make(0)->add(...$year->map->depreciationAmount)
                         ),
                         Money::make(0)->add(...$year->map->interestPaid)
+                    ),
+                    debtServiceCover: $this->ratio(
+                        Money::make(0)->add(...$year->map->ebitda),
+                        Money::make(0)->add(...$entities->map->existing_annual_repayment)
                     ),
                 ),
                 availableServicings: AvailableServicing::collection(
@@ -70,27 +69,26 @@ class CalculateDebtServicingRatios
                     ))
                 ),
                 proposedServicingRatio: new ProposedServicingRatios(
-                    // Total proposed lending for all scenario entities divided
-                    // by the sum of all ebitdas for all scorecard periods
-                    // for this year.
                     debtToEbitda: $this->ratio(
-                        Money::make(0)->add(...$entitiesAsDto->map->proposedLending),
+                        Money::make(0)->add(...$entities->map->proposed_amount_financed),
                         Money::make(0)->add(...$year->map->ebitda)
                     ),
-                    // The sum of all ebitdas for all scorecard periods for this
-                    // year divided by the total proposed repayments for all
-                    // scenario entities.
+                    interestCover: $this->ratio(
+                        Money::make(0)->add(...$year->map->ebitda)->minus(
+                            Money::make(0)->add(...$year->map->depreciationAmount)
+                        ),
+                        Money::make(0)->add(...$entities->map->proposed_annual_estimated_interest_paid)
+                    ),
                     debtServiceCover: $this->ratio(
                         Money::make(0)->add(...$year->map->ebitda),
-                        Money::make(0)->add(...$entitiesAsDto->map->proposedRepayment)
-                            ->multipliedBy(12)
+                        Money::make(0)->add(...$entities->map->proposed_annual_repayment)
                     ),
                 )
             )))
         );
     }
 
-    public function ratio(BigNumber|Money $dividend, BigNumber|Money $divisor): string
+    private function ratio(BigNumber|Money $dividend, BigNumber|Money $divisor): string
     {
         if ($dividend instanceof Money) {
             $dividend = $dividend->getAmount();
@@ -104,22 +102,10 @@ class CalculateDebtServicingRatios
             return '0';
         }
 
-        return $dividend
+        $ratio = $dividend
             ->toBigDecimal()
-            ->dividedBy($divisor, 2, RoundingMode::HALF_UP)
-            ->__toString();
-    }
+            ->dividedBy($divisor, 2, RoundingMode::HALF_UP);
 
-    /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\CommercialScenarioEntity>  $commercialScenarioEntities
-     */
-    public function totalYearlyCommitments(Collection $commercialScenarioEntities): Money
-    {
-        return Money::make(0)
-            ->add(...$commercialScenarioEntities
-                ->flatMap(fn ($entity) => collect($entity->facilities->toCollection()))
-                ->map->proposedRepaymentInYears()
-                ->filter()
-            );
+        return $ratio->isZero() ? '0' : $ratio->__toString();
     }
 }

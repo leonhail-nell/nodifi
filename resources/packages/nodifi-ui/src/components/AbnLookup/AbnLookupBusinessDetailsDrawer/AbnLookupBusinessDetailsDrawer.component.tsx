@@ -44,7 +44,7 @@ export const AbnLookupBusinessDetailsDrawer = ({
           variant: 'contained',
         },
       }}
-      PaperProps={{ sx: { minWidth: 631 } }}
+      size={'lg'}
     >
       <Tabs value={tab} onChange={(_, value) => setTab(value)} sx={{ borderBottom: 1, borderColor: 'divider' }}>
         {AbnTabItems.map((tab) => (

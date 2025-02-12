@@ -817,8 +817,9 @@ class CommercialLendingSeeder extends Seeder
         ]);
         $primaryBorrowerFacility = $primaryBorrowerEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
             'key' => 'F1',
-            'product' => Product::Overdraft,
-            'lender' => 'ANZ',
+            'existing_product' => Product::Overdraft,
+            'existing_lender' => 'ANZ',
+            'use_of_funds' => '',
             'existing_loan_amount' => Money::make(700_000),
             'existing_loan_repayment' => Money::make(5_833),
             'proposed_loan_amount' => Money::make(1_000_000),
@@ -858,8 +859,9 @@ class CommercialLendingSeeder extends Seeder
         ]);
         $spvFacility1 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
             'key' => 'F1',
-            'product' => Product::AssetFinance,
-            'lender' => 'ANZ',
+            'existing_product' => Product::AssetFinance,
+            'existing_lender' => 'ANZ',
+            'use_of_funds' => '',
             'existing_loan_amount' => Money::make(462_870),
             'existing_loan_repayment' => Money::make(7_832),
             'proposed_loan_amount' => Money::make(462_870),
@@ -871,8 +873,9 @@ class CommercialLendingSeeder extends Seeder
         ]);
         $spvFacility2 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
             'key' => 'F2',
-            'product' => Product::AssetFinance,
-            'lender' => 'Various Lenders',
+            'existing_product' => Product::AssetFinance,
+            'existing_lender' => 'Various Lenders',
+            'use_of_funds' => '',
             'existing_loan_amount' => Money::make(859_091),
             'existing_loan_repayment' => Money::make(14_805),
             'proposed_loan_amount' => Money::make(859_091),
@@ -884,8 +887,9 @@ class CommercialLendingSeeder extends Seeder
         ]);
         $spvFacility3 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
             'key' => 'F3',
-            'product' => Product::AssetFinanceMasterLimit,
-            'lender' => 'TBC',
+            'existing_product' => Product::AssetFinanceMasterLimit,
+            'existing_lender' => 'TBC',
+            'use_of_funds' => '',
             'existing_loan_amount' => Money::make(0),
             'existing_loan_repayment' => Money::make(0),
             'proposed_loan_amount' => Money::make(3_500_000),
@@ -897,8 +901,9 @@ class CommercialLendingSeeder extends Seeder
         ]);
         $spvFacility4 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
             'key' => 'F4',
-            'product' => Product::CommercialTermLoan,
-            'lender' => 'ANZ',
+            'existing_product' => Product::CommercialTermLoan,
+            'existing_lender' => 'ANZ',
+            'use_of_funds' => '',
             'existing_loan_amount' => Money::make(926_150),
             'existing_loan_repayment' => Money::make(31_793),
             'proposed_loan_amount' => Money::make(926_150),
@@ -911,8 +916,9 @@ class CommercialLendingSeeder extends Seeder
         ]);
         $spvFacility5 = $spvEntity->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
             'key' => 'F5',
-            'product' => Product::CommercialTermLoan,
-            'lender' => 'ANZ',
+            'existing_product' => Product::CommercialTermLoan,
+            'existing_lender' => 'ANZ',
+            'use_of_funds' => '',
             'existing_loan_amount' => Money::make(395_955),
             'existing_loan_repayment' => Money::make(15_654),
             'proposed_loan_amount' => Money::make(395_955),

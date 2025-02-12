@@ -1,0 +1,44 @@
+{
+  "post": {
+    "additionalFunds": {
+      "value": "1500000.00",
+      "currency": "$1,500,000.00"
+    },
+    "existing": {
+      "actualMonthlyRepayment": {
+        "value": "8763.89",
+        "currency": "$8,763.89"
+      },
+      "actualAnnualRepayment": {
+        "value": "14383.98",
+        "currency": "$14,383.98"
+      },
+      "bufferMonthlyRepayment": {
+        "value": "9666.40",
+        "currency": "$9,666.40"
+      },
+      "bufferAnnualRepayment": {
+        "value": "30937.86",
+        "currency": "$30,937.86"
+      }
+    },
+    "proposed": {
+      "actualMonthlyRepayment": {
+        "value": "36833.01",
+        "currency": "$36,833.01"
+      },
+      "actualAnnualRepayment": {
+        "value": "88403.69",
+        "currency": "$88,403.69"
+      },
+      "bufferMonthlyRepayment": {
+        "value": "40552.83",
+        "currency": "$40,552.83"
+      },
+      "bufferAnnualRepayment": {
+        "value": "161595.90",
+        "currency": "$161,595.90"
+      }
+    }
+  }
+}

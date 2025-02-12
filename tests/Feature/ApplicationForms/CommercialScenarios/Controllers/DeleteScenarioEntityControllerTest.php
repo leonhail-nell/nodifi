@@ -9,6 +9,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\CommercialScenarioFacility;
+use App\Models\Application\CommercialScenarioSecurity;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -55,7 +57,15 @@ describe(DeleteScenarioEntityController::class, function () {
 
         expect(CommercialScenario::count())->toBe(1);
         expect(CommercialScenarioEntity::count())->toBe(1);
+        expect(CommercialScenarioSecurity::count())->toBe(4);
+        expect(CommercialScenarioFacility::count())->toBe(2);
         expect(Application::count())->toBeOne();
         expect(Business::count())->toBe(2);
+        expect($this->scenario->refresh()->commercialScenarioSecurities->pluck('key')->all())->toBe([
+            '',
+            '',
+            'S1',
+            'S2',
+        ]);
     });
 });

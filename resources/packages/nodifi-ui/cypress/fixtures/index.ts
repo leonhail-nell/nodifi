@@ -24,6 +24,7 @@ import expenses from './expenses.json';
 import feasibilityBusinesses from './feasibilityBusinesses.json';
 import feasibilityPeople from './feasibilityPeople.json';
 import financialAnalysis from './financialAnalysis.json';
+import formulas from './formulas.json';
 import incomes from './incomes.json';
 import individualDetails from './individualDetails.json';
 import lenderFlow from './lenderFlow.json';
@@ -77,6 +78,7 @@ export {
   feasibilityBusinesses,
   feasibilityPeople,
   financialAnalysis,
+  formulas,
   incomes,
   individualDetails,
   lenderFlow,

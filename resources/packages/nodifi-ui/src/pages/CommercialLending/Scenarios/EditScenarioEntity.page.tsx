@@ -8,15 +8,12 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  PageTitleProps,
 } from '@/components';
-import { useCreateScenarioEntity, useDeleteScenarioEntity, useScenarioEntity, useUpdateScenarioEntity } from '@/hooks';
+import { useDeleteScenarioEntity, useScenarioEntity } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { EditScenarioEntitySchemaType, editScenarioEntitySchema } from '@/schemas';
-import { createId } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
-import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { useCallback, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { Add, DeleteOutlined } from '@mui/icons-material';
+import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditScenarioEntity = () => {
@@ -24,79 +21,10 @@ export const EditScenarioEntity = () => {
   const [open, setOpen] = useState(false);
   const notification = useNotifications();
   const navigate = useNavigate();
-  const scenarioEntity = useScenarioEntity(application, scenario, entity, { useErrorBoundary: true });
-  const deleteScenarioEntity = useDeleteScenarioEntity();
-  const updateScenarioEntity = useUpdateScenarioEntity();
-  const createScenarioEntity = useCreateScenarioEntity();
-  const isExistingEntity = !!entity;
-
-  const methods = useForm<EditScenarioEntitySchemaType>({
-    resolver: zodResolver(editScenarioEntitySchema),
-    mode: 'onChange',
-    defaultValues: {
-      businessId: undefined,
-      name: '',
-      facilities: [
-        {
-          key: createId(),
-          product: '',
-          lender: null,
-          existingLoan: '',
-          existingRepayment: '',
-          proposedLoan: '',
-          proposedRepayment: '',
-          securedBy: [],
-        },
-      ],
-      securities: [],
-    },
-    ...(scenarioEntity && {
-      values: scenarioEntity.data,
-    }),
+  const { data: scenarioEntity, isSuccess } = useScenarioEntity(application, scenario, entity, {
+    useErrorBoundary: true,
   });
-  const { handleSubmit, watch } = methods;
-
-  const scenarioEntityBusinessName = watch('name');
-
-  const handleCreateScenarioEntity = useCallback(
-    (data: EditScenarioEntitySchemaType) => {
-      createScenarioEntity.mutate(
-        { application, scenario, data },
-        {
-          onSuccess: () => navigate('../'),
-          onError: () => {
-            notification.addNotification({
-              title: 'Failed to update scenario entity',
-              severity: 'error',
-            });
-          },
-        }
-      );
-    },
-    [createScenarioEntity, application, scenario, navigate, notification]
-  );
-
-  const handleUpdateScenario = useCallback(
-    (data: EditScenarioEntitySchemaType) => {
-      updateScenarioEntity.mutate(
-        { application, scenario, entity, data },
-        {
-          onSuccess: () => navigate('../'),
-          onError: () => {
-            notification.addNotification({
-              title: 'Failed to create scenario entity',
-              severity: 'error',
-            });
-          },
-        }
-      );
-    },
-    [application, entity, navigate, notification, scenario, updateScenarioEntity]
-  );
-
-  const handleSaveScenarioEntity = useCallback(() => {
-    handleSubmit((data) => (isExistingEntity ? handleUpdateScenario(data) : handleCreateScenarioEntity(data)))();
-  }, [handleCreateScenarioEntity, handleSubmit, handleUpdateScenario, isExistingEntity]);
+  const deleteScenarioEntity = useDeleteScenarioEntity();
 
   const handleDeleteScenarioEntity = useCallback(() => {
     deleteScenarioEntity.mutate(
@@ -114,9 +42,20 @@ export const EditScenarioEntity = () => {
     );
   }, [application, deleteScenarioEntity, entity, navigate, notification, scenario]);
 
-  const businessName = isExistingEntity ? scenarioEntityBusinessName : '';
+  const pageActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        label: 'Facility',
+        onClick: () => {
+          navigate('./facilities');
+        },
+        icon: Add,
+        variant: 'light',
+      },
+    ];
+  }, [navigate]);
 
-  if (scenarioEntity.isFetching) {
+  if (!isSuccess) {
     return <PageLoader isLoading />;
   }
 
@@ -125,27 +64,18 @@ export const EditScenarioEntity = () => {
       <PageHeader>
         <NavigationBack label={'Back'} onClick={() => navigate('../')} />
 
-        <PageTitle title={'Business Lending Facilities'} subtitle={businessName} />
+        <PageTitle
+          title={'Business Lending Facilities'}
+          subtitle={scenarioEntity.business.name ?? ''}
+          actions={pageActions}
+        />
       </PageHeader>
 
       <PageContent>
-        <FormProvider {...methods}>
-          <EditScenarioEntityBlock isExisting={isExistingEntity} />
-        </FormProvider>
+        <EditScenarioEntityBlock entity={scenarioEntity} />
       </PageContent>
 
       <PageActions
-        primaryAction={{
-          text: 'Save',
-          onClick: handleSaveScenarioEntity,
-          buttonProps: {
-            loading: false,
-          },
-        }}
-        secondaryAction={{
-          text: 'Cancel',
-          onClick: () => navigate('../'),
-        }}
         tertiaryAction={{
           text: 'Delete',
           icon: DeleteOutlined,

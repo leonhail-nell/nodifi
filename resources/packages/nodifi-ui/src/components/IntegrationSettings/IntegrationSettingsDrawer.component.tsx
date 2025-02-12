@@ -133,7 +133,7 @@ export const IntegrationSettingsDrawer = ({ connectorType }: IntegrationSettings
             }
           : undefined
       }
-      PaperProps={{ sx: { width: 630 } }}
+      size={'lg'}
     >
       {isLoading && <PageLoader isLoading={true} />}
       <FormProvider {...methods}>{integration && <IntegrationSettings integration={integration} />}</FormProvider>

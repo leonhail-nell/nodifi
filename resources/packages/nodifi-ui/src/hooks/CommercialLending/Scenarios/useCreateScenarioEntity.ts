@@ -1,26 +1,27 @@
-import { transformRequest } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
-import { EditScenarioEntitySchemaType } from '@/schemas';
-import { HTTP_METHODS } from '@/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { AxiosError } from 'axios';
 
 interface CreateScenarioEntityParams {
   application?: string;
   scenario?: string;
-  data?: EditScenarioEntitySchemaType;
+  businessId?: string;
 }
 
 export const useCreateScenarioEntity = () => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
-  return useMutation({
+  return useMutation<
+    App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData,
+    AxiosError,
+    CreateScenarioEntityParams
+  >({
     mutationKey: ['useCreateScenarioEntity'],
-    mutationFn: ({ application, scenario, data }: CreateScenarioEntityParams) =>
-      client.post(
-        `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities`,
-        transformRequest(data, HTTP_METHODS.POST)
-      ),
+    mutationFn: ({ application, scenario, businessId }: CreateScenarioEntityParams) =>
+      client.post(`applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities`, {
+        businessId,
+      }),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'commercial-scenarios'] });
     },

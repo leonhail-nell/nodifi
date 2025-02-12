@@ -1,3 +1,4 @@
+import { BaseDrawerSizes } from '@/constants';
 import { Box, Button, Drawer, Stack } from '@mui/material';
 import { BaseDrawerProps } from './BaseDrawer.types';
 import { BaseDrawerHeader } from './BaseDrawerHeader.component';
@@ -10,6 +11,7 @@ export const BaseDrawer = ({
   secondaryAction,
   tertiaryAction,
   disableContentPadding = false,
+  size,
   ...rest
 }: BaseDrawerProps) => {
   const hasAction = primaryAction || secondaryAction || tertiaryAction;
@@ -20,7 +22,12 @@ export const BaseDrawer = ({
       ModalProps={{
         onClose,
       }}
-      PaperProps={{ sx: { overflow: 'hidden', width: { xs: '100%', sm: '95%', md: '80%', lg: '50%', xl: '50%' } } }}
+      PaperProps={{
+        sx: {
+          overflow: 'hidden',
+          width: size ? BaseDrawerSizes[size] : { xs: '100%', sm: '95%', md: '80%', lg: '50%', xl: '50%' },
+        },
+      }}
       {...rest}
     >
       <Stack height={'100%'} direction={'column'}>

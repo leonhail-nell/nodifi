@@ -10,6 +10,7 @@ class ProposedServicingRatios extends Data
 {
     public function __construct(
         public string $debtToEbitda,
+        public string $interestCover,
         public string $debtServiceCover,
     ) {}
 }

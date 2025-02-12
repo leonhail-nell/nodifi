@@ -98,7 +98,7 @@ export const ExistingServicingRatiosTable = ({
           </TableRow>
 
           {transformedData.rows.map((row, index) => (
-            <StyledTableRow key={index}>
+            <StyledTableRow key={index} noHover noCursor>
               <TableCell>
                 <Typography>{row.label}</Typography>
               </TableCell>

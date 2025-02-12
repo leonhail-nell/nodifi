@@ -33,21 +33,48 @@ class CommercialScenarioData extends Data
         public DataCollection $debtServicingBusinesses,
         #[DataCollectionOf(CommercialScenarioEntityData::class)]
         public DataCollection $entities,
+        #[DataCollectionOf(CommercialScenarioSecurityData::class)]
+        public DataCollection $securities,
+        #[DataCollectionOf(SourcesOfAdditionalFundsData::class)]
+        public DataCollection $sourcesOfAdditionalFunds,
+        public Money $totalAdditionalFunds,
+        public Money $totalExistingAmountFinanced,
+        public Money $totalExistingMonthlyRepayment,
+        public Money $totalProposedAmountFinanced,
+        public Money $totalProposedMonthlyRepayment,
+        public int $totalFacilityCount,
     ) {}
 
     public static function fromCommercialScenario(CommercialScenario $commercialScenario)
     {
+        $commercialScenario->load([
+            'application',
+            'businesses.calculators',
+            'businesses.kind',
+            'commercialScenarioSecurities.businesses',
+            'commercialScenarioSecurities.people',
+            'commercialScenarioEntities.commercialScenarioFacilities.commercialScenarioSecurities',
+            'commercialScenarioEntities.business',
+        ]);
+
+        $partTree = PartTree::make($commercialScenario->application);
+
         $entities = CommercialScenarioEntityData::collection($commercialScenario
             ->commercialScenarioEntities
-            ->filter->isInPartTree()
+            ->filter(fn ($entity) => filled($entity->business) && $partTree->has($entity->business))
             ->values()
         );
 
-        $businesses = BusinessData::collection(
-            $commercialScenario->businesses->filter->isInPartTree()
+        $sourcesOfAdditionalFunds = SourcesOfAdditionalFundsData::collection(
+            $commercialScenario->sources_of_additional_funds->map(fn ($facility) => SourcesOfAdditionalFundsData::fromCommercialScenarioFacility($facility))
         );
 
-        $partTree = PartTree::make($commercialScenario->application);
+        $businesses = BusinessData::collection($commercialScenario->businesses
+            ->filter(fn ($business) => filled($business) && $partTree->has($business))
+            ->values()
+        );
+
+        $securities = CommercialScenarioSecurityData::collection($commercialScenario->commercialScenarioSecurities);
 
         return new static(
             id: $commercialScenario->id,
@@ -57,12 +84,22 @@ class CommercialScenarioData extends Data
             proposedCreditConditions: $commercialScenario->proposed_credit_conditions,
             proposedPricing: $commercialScenario->proposed_pricing,
             recommendations: $commercialScenario->recommendations,
-            proposedLending: Money::make(0)->add(...$entities->toCollection()->map->proposedLending),
+            proposedLending: Money::make(0)->add(...collect($entities->toCollection())
+                ->map->proposedAmountFinanced
+            ),
             debtServicingMethod: $commercialScenario->debt_servicing_method,
             debtServicingBusinesses: $businesses,
             entities: $entities,
             hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
             hasSummarisedFinancials: $partTree->hasSummarisedFinancials(),
+            securities: $securities,
+            sourcesOfAdditionalFunds: $sourcesOfAdditionalFunds,
+            totalAdditionalFunds: $commercialScenario->total_additional_funds,
+            totalExistingAmountFinanced: $commercialScenario->total_existing_amount_financed,
+            totalExistingMonthlyRepayment: $commercialScenario->total_existing_monthly_repayment,
+            totalProposedAmountFinanced: $commercialScenario->total_proposed_amount_financed,
+            totalProposedMonthlyRepayment: $commercialScenario->total_proposed_monthly_repayment,
+            totalFacilityCount: $commercialScenario->total_facility_count,
         );
     }
 }

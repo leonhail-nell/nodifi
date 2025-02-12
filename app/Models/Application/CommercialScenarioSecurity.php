@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * @property-read string|null $owner_names
+ */
 class CommercialScenarioSecurity extends Model
 {
     use HasFactory;
@@ -36,9 +40,14 @@ class CommercialScenarioSecurity extends Model
         return $this->belongsTo(CommercialScenarioEntity::class);
     }
 
-    public function business(): BelongsTo
+    public function businesses(): BelongsToMany
     {
-        return $this->belongsTo(Business::class);
+        return $this->belongsToMany(Business::class, 'commercial_scenario_securities_owners_businesses');
+    }
+
+    public function people(): BelongsToMany
+    {
+        return $this->belongsToMany(Person::class, 'commercial_scenario_securities_owners_people');
     }
 
     public function facilities(): BelongsToMany
@@ -46,6 +55,20 @@ class CommercialScenarioSecurity extends Model
         return $this->belongsToMany(
             related: CommercialScenarioFacility::class,
             table: 'commercial_scenario_facilities_securities',
+        );
+    }
+
+    public function secures(): BelongsToMany
+    {
+        return $this->facilities();
+    }
+
+    protected function ownerNames(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->businesses->map(fn (Business $business) => $business->display_name)
+            ->concat($this->people->map(fn (Person $person) => $person->display_name))
+            ->join(', ')
         );
     }
 }

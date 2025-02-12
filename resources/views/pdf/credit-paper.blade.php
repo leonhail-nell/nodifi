@@ -23,9 +23,9 @@
 
     <x-credit-papers.entity-structures :credit-paper="$creditPaper" :part-tree="$partTree" />
 
-    <x-credit-papers.businesses :credit-paper="$creditPaper" />
-
     <x-credit-papers.proposed-facilities :credit-paper="$creditPaper" />
+
+    <x-credit-papers.businesses :credit-paper="$creditPaper" />
 
     <x-credit-papers.annexures-title :credit-paper="$creditPaper" />
 

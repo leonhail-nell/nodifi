@@ -1,0 +1,12 @@
+{
+  "get": {
+    "id": 20,
+    "key": "S1",
+    "description": "Commercial Crane",
+    "descriptionWithKey": "Commercial Crane",
+    "comments": "Lease of crane for everyday scaffolding activities.",
+    "businessId": "1004609185542451200",
+    "ownerName": "Smith Scaffolding",
+    "hasFacilities": true
+  }
+}

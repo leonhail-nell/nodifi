@@ -1,6 +1,7 @@
 import {
   EnablementQuotesEnumsClientRecommendationReason,
   EnumsApplicationsApplicationFormType,
+  EnumsCommercialLendingFacilityType,
   NodifiEnumApplicantType,
   NodifiEnumKindsAsset,
   NodifiEnumKindsExpense,
@@ -307,5 +308,11 @@ export default {
       'The product is in the best interests of the client',
     [EnablementQuotesEnumsClientRecommendationReason.ClientRequested]: 'The client specifically requested this product',
     [EnablementQuotesEnumsClientRecommendationReason.Other]: 'Other',
+  },
+  commercialScenarioFacilityTypes: {
+    [EnumsCommercialLendingFacilityType.New]: 'New facility',
+    [EnumsCommercialLendingFacilityType.Existing]: 'Existing facility',
+    [EnumsCommercialLendingFacilityType.ExistingToBeUpdated]: 'Existing facility to be updated',
+    [EnumsCommercialLendingFacilityType.ExistingToBePaidOut]: 'Existing facility to be paid out',
   },
 } as const;

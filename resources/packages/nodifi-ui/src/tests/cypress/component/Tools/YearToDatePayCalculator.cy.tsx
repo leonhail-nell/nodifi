@@ -32,7 +32,9 @@ describe('YTDPayCalculator', () => {
 
     cy.getByName('paidToDate').clear().type(`03122021`);
 
-    cy.autocomplete('payFrequency', ['Monthly', 'Calculate', 'Pay Period Ending must be from']);
+    cy.autocomplete('payFrequency', ['Monthly']);
+    cy.clickButton('Calculate');
+    cy.contains('Pay Period Ending must be from').should('exist');
 
     cy.getByName('paidToDate').clear().type(payPeriodEnding);
 

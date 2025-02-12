@@ -29,6 +29,7 @@ export const FormulaDrawer = () => {
 
   return (
     <BaseDrawer
+      data-testid="formulas-drawer"
       open={isOpen}
       title={'Formulas'}
       onClose={close}
@@ -40,7 +41,8 @@ export const FormulaDrawer = () => {
         },
       }}
       disableContentPadding
-      PaperProps={{ sx: { width: 630, p: 0 } }}
+      size={'lg'}
+      PaperProps={{ sx: { p: 0 } }}
     >
       <Stack>
         <Stack direction="row" spacing={1} sx={{ px: 3, pb: 2 }}>

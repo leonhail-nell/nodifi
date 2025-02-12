@@ -15,6 +15,7 @@ import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import {
+  CircularProgress,
   Stack,
   Table,
   TableBody,
@@ -33,6 +34,7 @@ export const ScenariosIndex = (): ReactElement => {
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(25);
   const {
+    isLoading,
     data: scenarios,
     total,
     perPage,
@@ -44,7 +46,7 @@ export const ScenariosIndex = (): ReactElement => {
   const duplicateScenario = useDuplicateScenario();
   const [open, setOpen] = useState(false);
   const [selectedScenario, setSelectedScenario] =
-    useState<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData>();
+    useState<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioRowData>();
   const notification = useNotifications();
   const navigate = useNavigate();
 
@@ -119,7 +121,7 @@ export const ScenariosIndex = (): ReactElement => {
   );
 
   const referenceActions = useCallback(
-    (scenario: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData) => {
+    (scenario: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioRowData) => {
       return [
         {
           icon: EditOutlined,
@@ -193,8 +195,12 @@ export const ScenariosIndex = (): ReactElement => {
                 ))
               ) : (
                 <StyledTableRow>
-                  <TableCell colSpan={2}>
-                    <Typography>No scenarios found.</Typography>
+                  <TableCell colSpan={3}>
+                    {isLoading ? (
+                      <CircularProgress size={32} sx={{ position: 'sticky', top: '50%', left: '50%' }} />
+                    ) : (
+                      <Typography>No scenarios found.</Typography>
+                    )}
                   </TableCell>
                 </StyledTableRow>
               )}

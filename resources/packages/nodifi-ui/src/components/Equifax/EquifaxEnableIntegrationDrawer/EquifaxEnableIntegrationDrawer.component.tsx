@@ -32,7 +32,7 @@ export const EquifaxEnableIntegrationDrawer = ({
         text: 'Enable Integration',
         onClick: () => onSave(enabled),
       }}
-      PaperProps={{ sx: { maxWidth: 440 } }}
+      size={'sm'}
     >
       <Stack spacing={2}>
         <Box component={'img'} src={LenderResultsLogo.equifax} alt="Equifax" maxHeight={32} alignSelf={'start'} />

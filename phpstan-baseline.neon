@@ -991,11 +991,6 @@ parameters:
 			path: app/ApplicationForms/CommercialScenarios/Data/DebtServicingRatios/ProposedCommitment.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Support\\\\Enumerable\\<\\(int\\|string\\), App\\\\ApplicationForms\\\\CommercialScenarios\\\\Data\\\\Responses\\\\CommercialScenarioEntityData\\>\\:\\:\\$map\\.$#"
-			count: 1
-			path: app/ApplicationForms/CommercialScenarios/Data/Responses/CommercialScenarioData.php
-
-		-
 			message: "#^Parameter \\#1 \\$application of static method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:make\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
 			count: 1
 			path: app/ApplicationForms/CommercialScenarios/Data/Responses/CommercialScenarioData.php
@@ -1064,16 +1059,6 @@ parameters:
 			message: "#^Parameter \\#2 \\$application of static method App\\\\ApplicationForms\\\\Rules\\\\Ruleset\\:\\:debtServicing\\(\\) expects App\\\\Models\\\\Application\\\\Application\\|null, object\\|string\\|null given\\.$#"
 			count: 1
 			path: app/ApplicationForms/CommercialScenarios/Requests/DebtServicingRatioRequest.php
-
-		-
-			message: "#^Cannot access property \\$commercialScenarioEntities on object\\|string\\.$#"
-			count: 1
-			path: app/ApplicationForms/CommercialScenarios/Requests/UpdateScenarioEntityRequest.php
-
-		-
-			message: "#^Parameter \\#2 \\$application of class App\\\\Rules\\\\BelongsToApplication constructor expects App\\\\Models\\\\Application\\\\Application\\|null, object\\|string\\|null given\\.$#"
-			count: 1
-			path: app/ApplicationForms/CommercialScenarios/Requests/UpdateScenarioEntityRequest.php
 
 		-
 			message: "#^Parameter \\#2 \\$application of static method App\\\\ApplicationForms\\\\Rules\\\\Ruleset\\:\\:debtServicing\\(\\) expects App\\\\Models\\\\Application\\\\Application\\|null, object\\|string\\|null given\\.$#"
@@ -3304,16 +3289,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$loanType of class App\\\\Data\\\\Blocks\\\\LoanTypeData constructor expects App\\\\Nodifi\\\\Enum\\\\Values\\\\LoanType, App\\\\Nodifi\\\\Enum\\\\Values\\\\LoanType\\|null given\\.$#"
 			count: 1
 			path: app/Data/Blocks/LoanTypeData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
-			path: app/Data/CommercialScenarios/FacilityData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Data/CommercialScenarios/SecurityData.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"

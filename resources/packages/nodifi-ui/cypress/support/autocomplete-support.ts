@@ -7,7 +7,9 @@ export const autocomplete = (name: string, options: { label: string; value: stri
     cy.get(selector)
       .click()
       .then(() => {
-        cy.contains(typeof option === 'string' ? option : option.label).click();
+        cy.get('[role="listbox"]').within(() =>
+          cy.contains(typeof option === 'string' ? option : option.label).click()
+        );
       });
   }
 

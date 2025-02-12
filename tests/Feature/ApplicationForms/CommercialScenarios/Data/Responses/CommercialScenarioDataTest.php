@@ -34,9 +34,7 @@ describe(CommercialScenarioData::class, function () {
             ->debtServicingMethod->toBe(DebtServicingMethod::SelectBusinesses)
             ->proposedLending->toDecimal()->toBe('2000000.00')
             ->entities->toHaveCount(2)
-            ->entities->first()->existingLending->toDecimal()->toBe('600000.00')
-            ->entities->first()->existingRepayment->toDecimal()->toBe('800000.00')
-            ->entities->first()->proposedLending->toDecimal()->toBe('1000000.00')
-            ->entities->first()->proposedRepayment->toDecimal()->toBe('1200000.00');
+            ->entities->first()->proposedAmountFinanced->toDecimal()->toBe('1000000.00')
+            ->entities->first()->proposedMonthlyRepayment->toDecimal()->toBe('1200000.00');
     });
 });

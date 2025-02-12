@@ -6,12 +6,10 @@ namespace Tests\Feature\ApplicationForms\CreditPapers\Controllers;
 
 use App\Actions\Applications\Templates\CreateCommercialLendingApplication;
 use App\ApplicationForms\CreditPapers\Actions\SyncReportData;
-use App\Data\CommercialScenarios\FacilityData;
 use App\Documents\CreditPaperDocument;
 use App\Documents\Documents;
 use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
 use App\Models\Application\Application;
-use App\Models\Application\CommercialScenarioEntity;
 use App\Models\Application\CreditPaper;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Facades\Storage;
@@ -66,41 +64,6 @@ describe(CreditPaperDocument::class, function () {
             ->save('empty-commercial-lending-application.pdf');
 
         Storage::assertExists('empty-commercial-lending-application.pdf');
-    })->skip(
-        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
-        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
-    );
-
-    it('generates with empty facilities', function () {
-        $this->seed(CommercialLendingSeeder::class);
-
-        $application = Application::first();
-
-        $creditPaper = $application->creditPapers->first();
-
-        CommercialScenarioEntity::first()->update([
-            'facilities' => [
-                new FacilityData(
-                    key: 'F1',
-                    product: null,
-                    lender: '',
-                    existingLoan: null,
-                    existingRepayment: null,
-                    proposedLoan: null,
-                    proposedRepayment: null,
-                    securedBy: [],
-                ),
-            ],
-        ]);
-
-        $document = new CreditPaperDocument($creditPaper);
-
-        $this
-            ->documents
-            ->generatePdf($document)
-            ->save('commercial-lending-application-with-empty-facility.pdf');
-
-        Storage::assertExists('commercial-lending-application-with-empty-facility.pdf');
     })->skip(
         conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'

@@ -11,9 +11,18 @@ import { useApplicationQuotes } from './useApplicationQuotes.mock';
 import { useAssetsAndLiabilities } from './useAssetsAndLiabilities.mock';
 import { useBASCalculator } from './useBASCalculator.mock';
 import { useBrokerHub } from './useBrokerHub.mock';
+import { useCalculateDebtServicing } from './useCalculateDebtServicing';
 import { useChangeApplicationType } from './useChangeApplicationType.mock';
 import { useCommercialEntities } from './useCommercialEntities.mock';
 import { useCommercialLenders } from './useCommercialLenders.mock';
+import { useCommercialScenarios } from './useCommercialScenarios';
+import { useCommercialScenariosAvailableBusinesses } from './useCommercialScenariosAvailableBusinesses';
+import { useCommercialScenariosAvailableScorecards } from './useCommercialScenariosAvailableScorecards';
+import { useCommercialScenariosAvailableSecuritiesOwners } from './useCommercialScenariosAvailableSecuritiesOwners';
+import { useCommercialScenariosEntities } from './useCommercialScenariosEntities';
+import { useCommercialScenariosFacilites } from './useCommercialScenariosFacilities';
+import { useCommercialScenariosFacilityCalculatiuons } from './useCommercialScenariosFacilityCalculations';
+import { useCommercialScenariosSecurities } from './useCommercialScenariosSecurities';
 import { useCopyableAddressHistories } from './useCopyableAddressHistories.mock';
 import { useCopyableAddresses } from './useCopyableAddresses.mock';
 import { useCreateApplication } from './useCreateApplication.mock';
@@ -27,6 +36,7 @@ import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.moc
 import { useEnquiry } from './useEnquiry.mock';
 import { useEquifax } from './useEquifax.mock';
 import { useExecuteReferralHubAgreement } from './useExecuteReferralHubAgreement.mock';
+import { useFormulas } from './useFormulas';
 import { useGetAmortisationCalculator } from './useGetAmortisationCalculator.mock';
 import { useGetApplicationQuote } from './useGetApplicationQuote.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
@@ -150,4 +160,14 @@ export const handlers = [
   ...useGetApplicationQuote,
   ...useToggleApplicationLocked,
   ...useExecuteReferralHubAgreement,
+  ...useCommercialScenarios,
+  ...useCommercialScenariosAvailableSecuritiesOwners,
+  ...useCommercialScenariosAvailableScorecards,
+  ...useCommercialScenariosAvailableBusinesses,
+  ...useCommercialScenariosSecurities,
+  ...useCommercialScenariosEntities,
+  ...useCommercialScenariosFacilites,
+  ...useCommercialScenariosFacilityCalculatiuons,
+  ...useCalculateDebtServicing,
+  ...useFormulas,
 ];

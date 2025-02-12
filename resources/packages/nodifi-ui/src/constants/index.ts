@@ -5,6 +5,7 @@ export * from './amortisation';
 export * from './applicationOwner';
 export * from './assetFinanceExchange';
 export * from './assetsAndLiabilities';
+export * from './basedrawer';
 export * from './businessActivityStatement';
 export * from './commercialLending';
 export * from './common';

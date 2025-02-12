@@ -66,6 +66,16 @@ describe(GetScenariosController::class, function () {
             'application' => $this->application->guid,
         ]))
             ->assertOk()
+            ->assertJsonStructure([
+                'data' => [
+                    [
+                        'id',
+                        'name',
+                        'description',
+                        'proposedLending',
+                    ],
+                ],
+            ])
             ->tap(function ($response) {
                 expect($response->json('data'))
                     ->toHaveCount(1);

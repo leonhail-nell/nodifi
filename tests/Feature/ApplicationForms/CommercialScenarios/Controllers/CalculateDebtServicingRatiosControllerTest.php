@@ -10,7 +10,6 @@ use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Calculators\FinancialScorecards\Data\Period;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
-use App\Data\CommercialScenarios\FacilityData;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -225,38 +224,6 @@ describe(CalculateDebtServicingRatiosController::class, function () {
 
         $firstScorecard->update([
             'input' => null,
-        ]);
-
-        postJson(
-            route(
-                'api.v2.applications.forms.commercial-scenarios.calculate-debt-servicing', [
-                    'application' => $this->application->guid,
-                    'commercialScenario' => $this->scenario->id,
-                ]
-            ),
-            [
-                'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
-            ],
-            $this->authenticateAsActor()
-        )
-            ->assertOk();
-    });
-
-    it('calculates when empty facilities are present', function () {
-        $this->scenario->commercialScenarioEntities->first()->update([
-            'facilities' => [
-                new FacilityData(
-                    key: 'F1',
-                    product: null,
-                    lender: '',
-                    existingLoan: null,
-                    existingRepayment: null,
-                    proposedLoan: null,
-                    proposedRepayment: null,
-                    securedBy: [],
-                ),
-            ],
         ]);
 
         postJson(

@@ -11,6 +11,8 @@ use App\ApplicationForms\Businesses\Controllers as Businesses;
 use App\ApplicationForms\CommercialAsset\EntityStructure\Http\Controllers as CommercialAssetEntityStructure;
 use App\ApplicationForms\CommercialAsset\PrimaryBorrower\Http\Controllers as CommercialAssetPrimaryBorrower;
 use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
+use App\ApplicationForms\CommercialScenarios\Controllers\Facilities;
+use App\ApplicationForms\CommercialScenarios\Controllers\Securities;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
 use App\ApplicationForms\Enquiry\Controllers as Enquiry;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
@@ -229,12 +231,27 @@ Route::middleware('auth:mycrm,api')->group(function () {
                     Route::get('{commercialScenario:id}/available-scorecards', CommercialScenarios\GetAvailableScorecardsController::class)->name('available-scorecards');
                     Route::get('{commercialScenario:id}/available-businesses', CommercialScenarios\GetAvailableBusinessesForScenarioEntity::class)->name('available-businesses');
                     Route::post('{commercialScenario:id}/calculate-debt-servicing', CommercialScenarios\CalculateDebtServicingRatiosController::class)->name('calculate-debt-servicing');
+                    Route::get('{commercialScenario:id}/available-securities-owners', CommercialScenarios\GetAvailableScenarioSecuritiesOwners::class)->name('available-securities-owners');
 
                     Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
                         Route::post('/', CommercialScenarios\CreateScenarioEntityController::class)->name('store');
                         Route::get('{commercialScenarioEntity:id}', CommercialScenarios\GetScenarioEntityController::class)->name('show');
-                        Route::patch('{commercialScenarioEntity:id}', CommercialScenarios\UpdateScenarioEntityController::class)->name('update');
                         Route::delete('{commercialScenarioEntity:id}', CommercialScenarios\DeleteScenarioEntityController::class)->name('destroy');
+
+                        Route::prefix('{commercialScenarioEntity:id}/facilities')->name('facilities.')->group(function () {
+                            Route::post('/', Facilities\CreateOrUpdateScenarioFacilityController::class)->name('store');
+                            Route::get('/{commercialScenarioFacility:id}', Facilities\GetScenarioFacilityController::class)->name('show');
+                            Route::patch('/{commercialScenarioFacility:id}', Facilities\CreateOrUpdateScenarioFacilityController::class)->name('update');
+                            Route::delete('/{commercialScenarioFacility:id}', Facilities\DeleteScenarioFacilityController::class)->name('destroy');
+                            Route::post('/calculate-repayments', Facilities\CalculateScenarioFacilityRepaymentsController::class)->name('calculate-repayments');
+                        });
+                    });
+
+                    Route::prefix('{commercialScenario:id}/securities')->name('securities.')->group(function () {
+                        Route::post('/', Securities\CreateOrUpdateScenarioSecurityController::class)->name('store');
+                        Route::get('/{commercialScenarioSecurity:id}', Securities\GetScenarioSecurityController::class)->name('show');
+                        Route::patch('/{commercialScenarioSecurity:id}', Securities\CreateOrUpdateScenarioSecurityController::class)->name('update');
+                        Route::delete('/{commercialScenarioSecurity:id}', Securities\DeleteScenarioSecurityController::class)->name('destroy');
                     });
                 });
 

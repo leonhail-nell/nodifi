@@ -12,12 +12,12 @@ export const ServiceRatiosTable = ({ serviceRatio, label }: ServiceRatiosTablePr
       <Typography variant={'h4'}>{label} Servicing Ratios</Typography>
 
       <TableContainer>
-        <Table>
+        <Table data-testid="servicing-ratios-table">
           <TableHead>
             <TableRow sx={{ cursor: 'auto' }}>
               <TableCell>&nbsp;</TableCell>
               {serviceRatio?.years.map((year) => (
-                <TableCell align={'right'}>
+                <TableCell key={year} align={'right'} width="160px">
                   <Typography variant={'body2'}>{year}</Typography>
                 </TableCell>
               ))}
@@ -25,12 +25,12 @@ export const ServiceRatiosTable = ({ serviceRatio, label }: ServiceRatiosTablePr
           </TableHead>
           <TableBody>
             {serviceRatio?.data.map((data) => (
-              <StyledTableRow key={data.label}>
+              <StyledTableRow key={data.label} noCursor noHover>
                 <TableCell>
                   <Typography>{data.label}</Typography>
                 </TableCell>
-                {data.values.map((value) => (
-                  <TableCell align={'right'}>
+                {data.values.map((value, index) => (
+                  <TableCell key={index} align={'right'}>
                     <Typography>{value.data}</Typography>
                   </TableCell>
                 ))}

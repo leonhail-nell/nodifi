@@ -1,0 +1,246 @@
+{
+  "get": {
+    "new": {
+      "id": 37,
+      "key": "F1",
+      "type": "New",
+      "useOfFunds": "Purchase of commercial equipment.",
+      "additionalFunds": {
+        "value": "1000000.00",
+        "currency": "$1,000,000.00"
+      },
+      "existingAmountFinanced": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingProduct": "Other",
+      "existingLender": "",
+      "existingTerm": 0,
+      "existingRepaymentType": "Interest Only",
+      "existingInterestRate": 0,
+      "existingInterestRateBuffer": 0,
+      "existingLoanReference": "",
+      "existingHasManualRepaymentsCalculation": false,
+      "existingManualMonthlyRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingManualAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingManualBufferedRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingManualBufferedAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingMonthlyRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingBufferedMonthlyRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingBufferedAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "proposedAmountFinanced": {
+        "value": "1000000.00",
+        "currency": "$1,000,000.00"
+      },
+      "proposedProduct": "Other",
+      "proposedLender": "ANZ",
+      "proposedTerm": 60,
+      "proposedRepaymentType": "Principal And Interest",
+      "proposedInterestRate": 5,
+      "proposedInterestRateBuffer": 2,
+      "proposedHasManualRepaymentsCalculation": false,
+      "proposedManualMonthlyRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "proposedManualAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "proposedManualBufferedRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "proposedManualBufferedAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "proposedMonthlyRepayment": {
+        "value": "18871.25",
+        "currency": "$18,871.25"
+      },
+      "proposedAnnualRepayment": {
+        "value": "52828.18",
+        "currency": "$52,828.18"
+      },
+      "proposedBufferedMonthlyRepayment": {
+        "value": "19801.18",
+        "currency": "$19,801.18"
+      },
+      "proposedBufferedAnnualRepayment": {
+        "value": "71229.23",
+        "currency": "$71,229.23"
+      },
+      "securities": [
+        {
+          "id": 21,
+          "key": "S2",
+          "description": "Scaffolding",
+          "descriptionWithKey": "S2. Scaffolding",
+          "comments": "Scaffolding used to build structures.",
+          "businesses": [],
+          "people": ["1004609185353707520"],
+          "ownerName": "Gary Smith",
+          "hasFacilities": true
+        },
+        {
+          "id": 23,
+          "key": "S4",
+          "description": "Work Vehicles",
+          "descriptionWithKey": "S4. Work Vehicles",
+          "comments": "Company fleet, mostly compromising of utility vehicles.",
+          "businesses": ["1004609185542451200"],
+          "people": [],
+          "ownerName": "Smith Scaffolding",
+          "hasFacilities": true
+        }
+      ]
+    },
+    "newAndExisting": {
+      "id": 38,
+      "key": "F2",
+      "type": "Existing to be Updated",
+      "useOfFunds": "Purchase of commercial equipment.",
+      "additionalFunds": {
+        "value": "1500000.00",
+        "currency": "$1,500,000.00"
+      },
+      "existingAmountFinanced": {
+        "value": "500000.00",
+        "currency": "$500,000.00"
+      },
+      "existingProduct": "Other",
+      "existingLender": "ANZ",
+      "existingTerm": 60,
+      "existingRepaymentType": "Principal And Interest",
+      "existingInterestRate": 2.5,
+      "existingInterestRateBuffer": 4.25,
+      "existingLoanReference": "REF123",
+      "existingHasManualRepaymentsCalculation": false,
+      "existingManualMonthlyRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingManualAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingManualBufferedRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingManualBufferedAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingMonthlyRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingBufferedMonthlyRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "existingBufferedAnnualRepayment": {
+        "value": "0.00",
+        "currency": "$0.00"
+      },
+      "proposedAmountFinanced": {
+        "value": "2000000.00",
+        "currency": "$2,000,000.00"
+      },
+      "proposedProduct": "Other",
+      "proposedLender": "ING",
+      "proposedTerm": 60,
+      "proposedRepaymentType": "Principal And Interest",
+      "proposedInterestRate": 4,
+      "proposedInterestRateBuffer": 4,
+      "proposedHasManualRepaymentsCalculation": true,
+      "proposedManualMonthlyRepayment": {
+        "value": "40000.00",
+        "currency": "$40,000.00"
+      },
+      "proposedManualAnnualRepayment": {
+        "value": "480000.00",
+        "currency": "$480,000.00"
+      },
+      "proposedManualBufferedRepayment": {
+        "value": "58000.00",
+        "currency": "$58,000.00"
+      },
+      "proposedManualBufferedAnnualRepayment": {
+        "value": "600000.00",
+        "currency": "$600,000.00"
+      },
+      "proposedMonthlyRepayment": {
+        "value": "40000.00",
+        "currency": "$40,000.00"
+      },
+      "proposedAnnualRepayment": {
+        "value": "480000.00",
+        "currency": "$480,000.00"
+      },
+      "proposedBufferedMonthlyRepayment": {
+        "value": "5000.00",
+        "currency": "$5,000.00"
+      },
+      "proposedBufferedAnnualRepayment": {
+        "value": "600000.00",
+        "currency": "$600,000.00"
+      },
+      "securities": [
+        {
+          "id": 20,
+          "key": "S1",
+          "description": "Commercial Crane",
+          "descriptionWithKey": "Commercial Crane",
+          "comments": "Lease of crane for everyday scaffolding activities.",
+          "businesses": ["1004609185542451200"],
+          "people": [],
+          "ownerName": "Smith Scaffolding",
+          "hasFacilities": true
+        },
+        {
+          "id": 22,
+          "key": "S2",
+          "description": "Commercial Tools",
+          "descriptionWithKey": "Commercial Tools",
+          "comments": "Tools of trade.",
+          "businesses": [],
+          "people": ["1004609185953492992"],
+          "ownerName": "Barry Smith",
+          "hasFacilities": true
+        }
+      ]
+    }
+  }
+}

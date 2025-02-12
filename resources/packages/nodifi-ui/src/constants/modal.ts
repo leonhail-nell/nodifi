@@ -51,4 +51,7 @@ export const Modal = {
   BugFeedbackDialog: 'bug-feedback-dialog',
   ConfigurePrintApplicationForBusinessApplicantDialog: 'configure-print-application-for-business-applicant-dialog',
   FormulaDrawer: 'formula-drawer',
+  EditScenarioSecurityDrawer: 'edit-scenario-security-drawer',
+  CommercialScenarioFacilityDeleteDialog: 'commercial-scenario-facility-delete',
+  FacilitySetupDrawer: 'facility-setup-drawer',
 } as const;

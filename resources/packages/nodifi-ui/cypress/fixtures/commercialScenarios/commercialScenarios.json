@@ -1,0 +1,382 @@
+{
+  "get": {
+    "data": [
+      {
+        "id": "1004609186817519616",
+        "name": "Proposed Financial Structure",
+        "description": "<p>Cash flow projection has been provided by the client showing performance to June 2024 and respective financial performance and measures.<\/p>",
+        "securityComments": "<p>Smith Scaffolding has a number of securities attached to existing loans.<\/p>",
+        "proposedCreditConditions": "<p>No conditions mentioned<\/p>",
+        "proposedPricing": "<p>A broker fee may be attached to the approval of the proposed loan.<\/p>",
+        "recommendations": "<p>This proposed scenario should be actioned three or less months from the date of this document in order for it to remain relevant<\/p>",
+        "hasConsolidatedGroup": true,
+        "hasSummarisedFinancials": true,
+        "proposedLending": {
+          "value": "3000000.00",
+          "currency": "$3,000,000.00"
+        },
+        "debtServicingMethod": "Select Businesses",
+        "debtServicingBusinesses": [
+          {
+            "id": "1004609185542451200",
+            "entityType": {
+              "id": "5-2",
+              "name": "Company"
+            },
+            "industry": "6631 - Heavy machinery and scaffolding rental and hiring",
+            "abn": "17186936926",
+            "acn": "",
+            "name": "Smith Scaffolding",
+            "legalEntityName": "Smith Scaffolding",
+            "businessName": "Smith Scaffolding Pty Ltd",
+            "website": "http:\/\/smithscaffolding.com",
+            "abnRegistrationDate": "2010-06-30",
+            "gstRegistrationDate": "2010-06-30",
+            "businessNotes": "<p>Provision of scaffolding to the construction industry.<\/p>",
+            "address": {
+              "id": "1004609185563422720",
+              "streetNumber": "123",
+              "streetName": "Fake",
+              "streetType": "Street",
+              "suburb": "Brisbane",
+              "postcode": "4000",
+              "state": "South Australia",
+              "country": "Australia",
+              "fullAddress": "123 Fake Street, Brisbane, South Australia, Australia, 4000",
+              "addressLine1": "123 Fake Street",
+              "addressLine2": "Brisbane, South Australia, 4000, Australia"
+            },
+            "financialScorecardId": "1004609186402283520"
+          }
+        ],
+        "entities": [
+          {
+            "id": "1009667324890480640",
+            "business": {
+              "id": "1004609185542451200",
+              "entityType": {
+                "id": "5-2",
+                "name": "Company"
+              },
+              "industry": "6631 - Heavy machinery and scaffolding rental and hiring",
+              "abn": "17186936926",
+              "acn": "",
+              "name": "Smith Scaffolding",
+              "legalEntityName": "Smith Scaffolding",
+              "businessName": "Smith Scaffolding Pty Ltd",
+              "website": "http:\/\/smithscaffolding.com",
+              "abnRegistrationDate": "2010-06-30",
+              "gstRegistrationDate": "2010-06-30",
+              "businessNotes": "<p>Provision of scaffolding to the construction industry.<\/p>",
+              "address": {
+                "id": "1004609185563422720",
+                "streetNumber": "123",
+                "streetName": "Fake",
+                "streetType": "Street",
+                "suburb": "Brisbane",
+                "postcode": "4000",
+                "state": "South Australia",
+                "country": "Australia",
+                "fullAddress": "123 Fake Street, Brisbane, South Australia, Australia, 4000",
+                "addressLine1": "123 Fake Street",
+                "addressLine2": "Brisbane, South Australia, 4000, Australia"
+              },
+              "financialScorecardId": "1004609186402283520"
+            },
+            "existingFacilities": [
+              {
+                "id": 38,
+                "key": "F2",
+                "type": "Existing to be Updated",
+                "payout": false,
+                "product": "Other",
+                "lender": "",
+                "amountFinanced": {
+                  "value": "500000.00",
+                  "currency": "$500,000.00"
+                },
+                "rate": 0,
+                "buffer": 0,
+                "term": 60,
+                "repaymentType": "Principal And Interest",
+                "monthlyRepayment": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "bufferedRepayment": {
+                  "value": "0.00",
+                  "currency": "$0.00"
+                },
+                "securedBy": [
+                  {
+                    "id": 20,
+                    "key": "",
+                    "description": "Commercial Crane",
+                    "descriptionWithKey": "Commercial Crane",
+                    "comments": "Lease of crane for everyday scaffolding activities.",
+                    "businessId": "1004609185542451200",
+                    "ownerName": "Smith Scaffolding",
+                    "hasFacilities": true
+                  },
+                  {
+                    "id": 22,
+                    "key": "",
+                    "description": "Commercial Tools",
+                    "descriptionWithKey": "Commercial Tools",
+                    "comments": "Tools of trade.",
+                    "personId": "1004609185953492992",
+                    "ownerName": "Barry Smith",
+                    "hasFacilities": true
+                  }
+                ]
+              }
+            ],
+            "proposedFacilities": [
+              {
+                "id": 37,
+                "key": "F1",
+                "type": "New",
+                "payout": false,
+                "product": "Other",
+                "lender": "ANZ",
+                "amountFinanced": {
+                  "value": "1000000.00",
+                  "currency": "$1,000,000.00"
+                },
+                "rate": 5,
+                "buffer": 2,
+                "term": 60,
+                "repaymentType": "Principal And Interest",
+                "monthlyRepayment": {
+                  "value": "18871.25",
+                  "currency": "$18,871.25"
+                },
+                "bufferedRepayment": {
+                  "value": "19801.18",
+                  "currency": "$19,801.18"
+                },
+                "securedBy": [
+                  {
+                    "id": 21,
+                    "key": "",
+                    "description": "Scaffolding",
+                    "descriptionWithKey": "Scaffolding",
+                    "comments": "Scaffolding used to build structures.",
+                    "personId": "1004609185353707520",
+                    "ownerName": "Gary Smith",
+                    "hasFacilities": true
+                  },
+                  {
+                    "id": 23,
+                    "key": "",
+                    "description": "Work Vehicles",
+                    "descriptionWithKey": "Work Vehicles",
+                    "comments": "Company fleet, mostly compromising of utility vehicles.",
+                    "businessId": "1004609185542451200",
+                    "ownerName": "Smith Scaffolding",
+                    "hasFacilities": true
+                  }
+                ]
+              },
+              {
+                "id": 38,
+                "key": "F2",
+                "type": "Existing to be Updated",
+                "payout": false,
+                "product": "Other",
+                "lender": "ING",
+                "amountFinanced": {
+                  "value": "2000000.00",
+                  "currency": "$2,000,000.00"
+                },
+                "rate": 4,
+                "buffer": 4,
+                "term": 60,
+                "repaymentType": "Principal And Interest",
+                "monthlyRepayment": {
+                  "value": "40000.00",
+                  "currency": "$40,000.00"
+                },
+                "bufferedRepayment": {
+                  "value": "5000.00",
+                  "currency": "$5,000.00"
+                },
+                "securedBy": [
+                  {
+                    "id": 20,
+                    "key": "",
+                    "description": "Commercial Crane",
+                    "descriptionWithKey": "Commercial Crane",
+                    "comments": "Lease of crane for everyday scaffolding activities.",
+                    "businessId": "1004609185542451200",
+                    "ownerName": "Smith Scaffolding",
+                    "hasFacilities": true
+                  },
+                  {
+                    "id": 22,
+                    "key": "",
+                    "description": "Commercial Tools",
+                    "descriptionWithKey": "Commercial Tools",
+                    "comments": "Tools of trade.",
+                    "personId": "1004609185953492992",
+                    "ownerName": "Barry Smith",
+                    "hasFacilities": true
+                  }
+                ]
+              }
+            ],
+            "existingAmountFinanced": {
+              "value": "500000.00",
+              "currency": "$500,000.00"
+            },
+            "existingMonthlyRepayment": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "existingBufferedMonthlyRepayment": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "proposedAmountFinanced": {
+              "value": "3000000.00",
+              "currency": "$3,000,000.00"
+            },
+            "proposedMonthlyRepayment": {
+              "value": "58871.25",
+              "currency": "$58,871.25"
+            },
+            "proposedBufferedMonthlyRepayment": {
+              "value": "24801.18",
+              "currency": "$24,801.18"
+            }
+          }
+        ],
+        "securities": [
+          {
+            "id": 20,
+            "key": "",
+            "description": "Commercial Crane",
+            "descriptionWithKey": "Commercial Crane",
+            "comments": "Lease of crane for everyday scaffolding activities.",
+            "businessId": "1004609185542451200",
+            "ownerName": "Smith Scaffolding",
+            "hasFacilities": true
+          },
+          {
+            "id": 21,
+            "key": "",
+            "description": "Scaffolding",
+            "descriptionWithKey": "Scaffolding",
+            "comments": "Scaffolding used to build structures.",
+            "personId": "1004609185353707520",
+            "ownerName": "Gary Smith",
+            "hasFacilities": true
+          },
+          {
+            "id": 22,
+            "key": "",
+            "description": "Commercial Tools",
+            "descriptionWithKey": "Commercial Tools",
+            "comments": "Tools of trade.",
+            "personId": "1004609185953492992",
+            "ownerName": "Barry Smith",
+            "hasFacilities": true
+          },
+          {
+            "id": 23,
+            "key": "",
+            "description": "Work Vehicles",
+            "descriptionWithKey": "Work Vehicles",
+            "comments": "Company fleet, mostly compromising of utility vehicles.",
+            "businessId": "1004609185542451200",
+            "ownerName": "Smith Scaffolding",
+            "hasFacilities": true
+          },
+          {
+            "id": 24,
+            "key": "",
+            "description": "Undisclosed",
+            "descriptionWithKey": "Undisclosed",
+            "comments": "Client has indicated the existing of other funds.",
+            "businessId": "1004609185542451200",
+            "ownerName": "Smith Scaffolding",
+            "hasFacilities": false
+          }
+        ],
+        "sourcesOfAdditionalFunds": [
+          {
+            "key": "F1",
+            "name": "Smith Scaffolding",
+            "facility": "Other",
+            "additionalFunds": {
+              "value": "1000000.00",
+              "currency": "$1,000,000.00"
+            },
+            "useOfFunds": "Purchase of commercial equipment."
+          },
+          {
+            "key": "F2",
+            "name": "Smith Scaffolding",
+            "facility": "Other",
+            "additionalFunds": {
+              "value": "1500000.00",
+              "currency": "$1,500,000.00"
+            },
+            "useOfFunds": "Purchase of commercial equipment."
+          }
+        ],
+        "totalAdditionalFunds": {
+          "value": "2500000.00",
+          "currency": "$2,500,000.00"
+        },
+        "totalExistingAmountFinanced": {
+          "value": "500000.00",
+          "currency": "$500,000.00"
+        },
+        "totalExistingMonthlyRepayment": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "totalProposedAmountFinanced": {
+          "value": "3000000.00",
+          "currency": "$3,000,000.00"
+        },
+        "totalProposedMonthlyRepayment": {
+          "value": "58871.25",
+          "currency": "$58,871.25"
+        },
+        "totalFacilityCount": 2
+      }
+    ],
+    "links": [
+      {
+        "url": null,
+        "label": "&laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "https:\/\/app.nodifi.test\/api\/v2\/applications\/8070dbd6-9e5d-382c-b77d-07789d0229df\/forms\/commercial-scenarios?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": null,
+        "label": "Next &raquo;",
+        "active": false
+      }
+    ],
+    "meta": {
+      "current_page": 1,
+      "first_page_url": "https:\/\/app.nodifi.test\/api\/v2\/applications\/8070dbd6-9e5d-382c-b77d-07789d0229df\/forms\/commercial-scenarios?page=1",
+      "from": 1,
+      "last_page": 1,
+      "last_page_url": "https:\/\/app.nodifi.test\/api\/v2\/applications\/8070dbd6-9e5d-382c-b77d-07789d0229df\/forms\/commercial-scenarios?page=1",
+      "next_page_url": null,
+      "path": "https:\/\/app.nodifi.test\/api\/v2\/applications\/8070dbd6-9e5d-382c-b77d-07789d0229df\/forms\/commercial-scenarios",
+      "per_page": 25,
+      "prev_page_url": null,
+      "to": 1,
+      "total": 1
+    }
+  }
+}
