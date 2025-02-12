@@ -218,13 +218,13 @@ it('creates a proposed facility with automated repayment calculations', function
                 'value' => '18871.25',
             ],
             'proposedAnnualRepayment' => [
-                'value' => '52828.18',
+                'value' => '226455.00',
             ],
             'proposedBufferedMonthlyRepayment' => [
                 'value' => '19566.17',
             ],
             'proposedBufferedAnnualRepayment' => [
-                'value' => '66520.47',
+                'value' => '234794.04',
             ],
         ]);
 

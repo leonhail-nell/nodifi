@@ -37,11 +37,11 @@ describe(CommercialScenarioFacilityCalculation::class, function () {
     })->with([
         'basic principal + interest' => [
             Money::make(1_000_000), 60, RepaymentType::PrincipalAndInterest, 5.0, 1.5,
-            Money::make(18_871.25), Money::make(52_828.18), Money::make(19_566.17), Money::make(66_520.47),
+            Money::make(18_871.25), Money::make(226_455.00), Money::make(19_566.17), Money::make(234_794.04),
         ],
         'basic interest only' => [
-            Money::make(1_000_000), 60, RepaymentType::PrincipalAndInterest, 5.0, 1.5,
-            Money::make(18_871.25), Money::make(52_828.18), Money::make(19_566.17), Money::make(66_520.47),
+            Money::make(1_000_000), 60, RepaymentType::InterestOnly, 5.0, 1.5,
+            Money::make(4_166.70), Money::make(50_000.40), Money::make(5_416.70), Money::make(65_000.40),
         ],
         'does not throw on loan with 0 term' => [
             Money::make(1_000_000), 0, RepaymentType::PrincipalAndInterest, 0, 0,

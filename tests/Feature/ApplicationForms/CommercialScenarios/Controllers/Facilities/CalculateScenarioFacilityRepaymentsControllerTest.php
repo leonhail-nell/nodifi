@@ -144,8 +144,8 @@ describe(CalculateScenarioFacilityRepaymentsController::class, function () {
     {
         expect($response->json($facilityTypeKey))
             ->actualMonthlyRepayment->value->toBe('18871.25')
-            ->actualAnnualRepayment->value->toBe('52828.18')
+            ->actualAnnualRepayment->value->toBe('226455.00')
             ->bufferMonthlyRepayment->value->toBe('19566.17')
-            ->bufferAnnualRepayment->value->toBe('66520.47');
+            ->bufferAnnualRepayment->value->toBe('234794.04');
     }
 });

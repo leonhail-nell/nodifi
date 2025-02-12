@@ -129,25 +129,25 @@ final readonly class CommercialScenarioFacilityCalculation
     {
         return Money::make(
             abs(Finance::pmt(
-                rate: $this->normaliseInterestRate($isAnnual, $addBuffer),
+                rate: $this->normaliseInterestRate(isAnnual: false, addBuffer: $addBuffer),
                 periods: $this->termInMonths,
                 present_value: $this->amountFinanced->toFloat(),
                 future_value: 0,
             ))
-        );
+        )->multipliedBy($isAnnual ? 12 : 1);
     }
 
     private function interestOnly(bool $isAnnual = false, bool $addBuffer = false): Money
     {
         return Money::make(
             abs(Finance::ipmt(
-                rate: $this->normaliseInterestRate($isAnnual, $addBuffer),
+                rate: $this->normaliseInterestRate(isAnnual: false, addBuffer: $addBuffer),
                 period: 1,
                 periods: $this->termInMonths,
                 present_value: $this->amountFinanced->toFloat(),
                 future_value: $this->amountFinanced->toFloat(),
             ))
-        );
+        )->multipliedBy($isAnnual ? 12 : 1);
     }
 
     /**

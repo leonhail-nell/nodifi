@@ -182,7 +182,9 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
             'proposed_repayment_type' => RepaymentType::PrincipalAndInterest,
             'existing_has_manual_repayments_calculation' => true,
             'existing_manual_annual_repayment' => 24_000,
-            'proposed_has_manual_repayments_calculation' => false,
+            'proposed_has_manual_repayments_calculation' => true,
+            'proposed_has_manual_repayments_calculation' => true,
+            'proposed_manual_annual_repayment' => 40_131.80,
         ]));
 
         $scorecard = Calculator::factory()
@@ -308,7 +310,8 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
             'proposed_repayment_type' => RepaymentType::PrincipalAndInterest,
             'existing_has_manual_repayments_calculation' => true,
             'existing_manual_annual_repayment' => 24_000,
-            'proposed_has_manual_repayments_calculation' => false,
+            'proposed_has_manual_repayments_calculation' => true,
+            'proposed_manual_annual_repayment' => 40_131.80,
         ]));
 
         $scorecard1 = Calculator::factory()
@@ -485,7 +488,8 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
             'proposed_repayment_type' => RepaymentType::PrincipalAndInterest,
             'existing_has_manual_repayments_calculation' => true,
             'existing_manual_annual_repayment' => 24_000,
-            'proposed_has_manual_repayments_calculation' => false,
+            'proposed_has_manual_repayments_calculation' => true,
+            'proposed_manual_annual_repayment' => 40_131.80,
         ]));
 
         $facility2 = $entity->commercialScenarioFacilities()->save(CommercialScenarioFacility::factory()->make([
@@ -497,7 +501,8 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
             'proposed_repayment_type' => RepaymentType::PrincipalAndInterest,
             'existing_has_manual_repayments_calculation' => true,
             'existing_manual_annual_repayment' => 24_000,
-            'proposed_has_manual_repayments_calculation' => false,
+            'proposed_has_manual_repayments_calculation' => true,
+            'proposed_manual_annual_repayment' => 40_131.80,
         ]));
 
         $scorecard = Calculator::factory()
