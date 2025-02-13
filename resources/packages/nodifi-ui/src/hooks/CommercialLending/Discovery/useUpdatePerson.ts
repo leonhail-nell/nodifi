@@ -29,6 +29,9 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.details(application) });
+      queryClient.invalidateQueries({
+        queryKey: ['applications', application, 'enablement', 'privacy-policy-recipients'],
+      });
       onSuccess?.();
     },
     onError: () => onError?.(),

@@ -17,7 +17,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
 }) => {
   const [, close, isOpen] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
   const [selectedPerson, setSelectedPerson] = useState<string | null>(null);
-  const { data: recipients } = useGetPrivacyAndCreditGuideRecipients(application);
+  const { data: recipients } = useGetPrivacyAndCreditGuideRecipients(application, { enabled: !!application && isOpen });
   const {
     error: validatePrivacyAndCreditGuideErrorData,
     isError: validatePrivacyAndCreditGuideError,
@@ -145,6 +145,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
         label={'Select Person'}
         renderField={() => (
           <Select
+            data-testid={'person'}
             onChange={(e) => {
               setSelectedPerson(e.target.value);
             }}

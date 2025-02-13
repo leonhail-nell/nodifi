@@ -38,6 +38,7 @@ import preferencesAndPriorities from './preferencesAndPriorities.json';
 import primaryEntity from './primaryEntity.json';
 import privacyRecipients from './privacyRecipients.json';
 import quotes from './quotes.json';
+import recipients from './recipcients.json'
 import references from './references.json';
 import referralHub from './referralHub.json';
 import referralHubAgreement from './referralHubAgreement.json';
@@ -93,6 +94,7 @@ export {
   primaryEntity,
   privacyRecipients,
   quotes,
+  recipients,
   references,
   referralHub,
   referralHubAgreement,

@@ -75,6 +75,8 @@ import { usePreferencesAndPriorities } from './usePreferencesAndPriorities.mock'
 import { usePrimaryEntity } from './usePrimaryEntity.mock';
 import { useReferences } from './useReferences.mock';
 import { useRoleTree } from './useRoleTree.mock';
+import { useSendFactFind } from './useSendFactFind.mock';
+import { useSendPrivacyAndCreditGuide } from './useSendPrivacyAndCreditGuide.mock';
 import { useServiceabilityCalculator } from './useServiceabilityCalculator.mock';
 import { useSimpleKYC } from './useSimpleKYC.mock';
 import { useStructure } from './useStructure.mock';
@@ -85,6 +87,7 @@ import { useToggleApplicationLocked } from './useToggleApplicationLocked.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUpdateFinancialAnalysis } from './useUpdateFinancialAnalysis.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
+import { useValidatePrivacyAndCreditGuide } from './useValidatePrivacyAndCreditGuide.mock';
 import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
 
 export const handlers = [
@@ -137,6 +140,8 @@ export const handlers = [
   ...usePrimaryEntity,
   ...useAddPrimaryBorrower,
   ...useRoleTree,
+  ...useSendFactFind,
+  ...useSendPrivacyAndCreditGuide,
   ...usePaginatedBusinessesCalculator,
   ...usePaginatedPeopleCalculator,
   ...useNode,
@@ -163,6 +168,7 @@ export const handlers = [
   ...useGetAmortisationCalculator,
   ...useGetApplicationQuote,
   ...useToggleApplicationLocked,
+  ...useValidatePrivacyAndCreditGuide,
   ...useExecuteReferralHubAgreement,
   ...useCommercialScenarios,
   ...useCommercialScenariosAvailableSecuritiesOwners,

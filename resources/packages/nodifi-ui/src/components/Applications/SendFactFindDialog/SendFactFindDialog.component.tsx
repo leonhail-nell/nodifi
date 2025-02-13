@@ -21,7 +21,7 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
   const [, close, isOpen] = useModal(Modal.SendFactFindDialog);
   const [hasWarning, setHasWarning] = useState<boolean>(false);
   const { addNotification } = useNotifications();
-  const { data: recipients } = useGetPrivacyAndCreditGuideRecipients(application);
+  const { data: recipients } = useGetPrivacyAndCreditGuideRecipients(application, { enabled: !!application && isOpen });
 
   const methods = useForm<SendFactFindSchemaType>({
     resolver: zodResolver(sendFactFindSchema),
