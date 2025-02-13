@@ -14,6 +14,8 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\State;
+use Illuminate\Support\Facades\Date;
 use RuntimeException;
 
 abstract class CreateApplication
@@ -101,6 +103,10 @@ abstract class CreateApplication
             'date_of_birth' => $data['dateOfBirth'] ?? null,
             'email' => $data['email'] ?? null,
             'mobile_phone' => $data['mobilePhone'] ?? null,
+            'drivers_licence_number' => $data['driversLicenceNumber'] ?? null,
+            'drivers_licence_card_number' => $data['driversLicenceCardNumber'] ?? null,
+            'drivers_licence_state' => State::tryFrom($data['driversLicenceState'] ?? null),
+            'drivers_licence_expiry' => ($date = $data['driversLicenceExpiry'] ?? null) ? Date::parse($date) : null,
         ]);
 
         $this->createOccupancy($person, $data['residentialAddress'] ?? null);

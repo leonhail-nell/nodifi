@@ -66,6 +66,8 @@ describe(CreateSalesforceApplicationController::class, function () {
     ]);
 
     it('requires a primary applicant for each individual application type', function (ApplicationType $type) {
+        test()->travelTo('2025-02-13');
+
         Passport::actingAs($user = test()->resolveActor('user'));
 
         postJson(route('api.v2.salesforce.applications.store', [
@@ -110,6 +112,10 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'email' => 'testy.test@nodifi.test',
                     'mobilePhone' => '0498765432',
                     'isApplicant' => true,
+                    'driversLicenceNumber' => '123456789',
+                    'driversLicenceCardNumber' => 'AB12345',
+                    'driversLicenceState' => 'South Australia',
+                    'driversLicenceExpiry' => '2025-12-31',
                     'residentialAddress' => [
                         'streetNumber' => 1,
                         'streetName' => 'Testing',
@@ -152,6 +158,10 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->people->first()->date_of_birth->toDateString()->toBe('1970-01-01')
             ->people->first()->email->toBe('testy.test@nodifi.test')
             ->people->first()->mobile_phone->toBe('0498765432')
+            ->people->first()->drivers_licence_number->toBe('123456789')
+            ->people->first()->drivers_licence_card_number->toBe('AB12345')
+            ->people->first()->drivers_licence_state->toBe('South Australia')
+            ->people->first()->drivers_licence_expiry->toDateString()->toBe('2025-12-31')
             ->people->first()->occupancies->toHaveCount(1)
             ->people->first()->occupancies->first()->address->street_number->toBe('1')
             ->people->first()->occupancies->first()->address->street_name->toBe('Testing')

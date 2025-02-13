@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Kinds\Business;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\State;
 use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
 use App\User;
@@ -111,6 +112,27 @@ class CreateSalesforceApplicationRequest extends FormRequest
             'people.*.dateOfBirth' => [
                 'nullable',
                 'date',
+            ],
+            'people.*.driversLicenceNumber' => [
+                'nullable',
+                'string',
+            ],
+            'people.*.driversLicenceCardNumber' => [
+                'nullable',
+                'string',
+            ],
+            'people.*.driversLicenceState' => [
+                'nullable',
+                'string',
+                function ($attribute, $value, $fail) {
+                    if (is_null(State::tryFrom($value))) {
+                        $fail(':attribute is invalid. Must be one of '.implode(', ', State::toValues()));
+                    }
+                },
+            ],
+            'people.*.driversLicenceExpiry' => [
+                'nullable',
+                Rule::date()->after(today()),
             ],
             'people.*.residentialAddress' => [
                 'array:streetNumber,streetName,streetType,suburb,state,postcode,country',

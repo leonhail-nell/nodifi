@@ -43,7 +43,7 @@ it('clones an application when a source is specified on creation', function () {
     expect($clone->assets->count())->toBe($source->assets->count());
     expect($clone->liabilities->count())->toBe($source->liabilities->count());
     expect($clone->people->count())->toBe($source->people->count());
-})->skip('sam needs to update lodata - see PR#2991');
+});
 
 it('returns associated purchase descriptions when present', function () {
     test()->actingAs($actor = $this->resolveActor('user'));

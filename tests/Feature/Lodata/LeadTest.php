@@ -38,7 +38,7 @@ it('expands when lodata lead model is updated', function () {
         ->lead->expanded->toBe(1)
         ->people->toHaveCount(1)
         ->calculation->not->toBeNull();
-})->skip('sam needs to update lodata - see PR#2991');
+});
 
 it('does not expands when should expand is not set to true', function () {
     $app = Application::factory()->create();
