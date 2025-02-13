@@ -4,7 +4,7 @@ import {
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
 } from '@/types/enums';
-import { application, business, structure } from '@cy/fixtures';
+import { application, businessEntities, structure } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Commercial application details', () => {
@@ -40,28 +40,28 @@ describe('Commercial application details', () => {
       .should('exist')
       .within(() => {
         cy.contains('p', 'ABN').should('exist');
-        cy.contains('p', business.get.partnership.businessDetails.abn).should('exist');
+        cy.contains('p', businessEntities.get.partnership.businessDetails.abn).should('exist');
 
         cy.contains('p', 'ABN Registration Date').should('exist');
-        cy.contains('p', business.get.partnership.businessDetails.abnRegistrationDate).should('exist');
+        cy.contains('p', businessEntities.get.partnership.businessDetails.abnRegistrationDate).should('exist');
 
         cy.contains('p', 'GST Registration Date').should('exist');
-        cy.contains('p', business.get.partnership.businessDetails.gstRegistrationDate).should('exist');
+        cy.contains('p', businessEntities.get.partnership.businessDetails.gstRegistrationDate).should('exist');
 
         cy.contains('p', 'Nature of Business').should('exist');
         cy.contains('p', '-').should('exist');
 
         cy.contains('p', 'Registered Business Name').should('exist');
-        cy.contains('p', business.get.partnership.businessDetails.registeredBusinessName).should('exist');
+        cy.contains('p', businessEntities.get.partnership.businessDetails.registeredBusinessName).should('exist');
 
         cy.contains('p', 'Address').should('exist');
-        cy.contains('p', business.get.partnership.businessDetails.fullAddress).should('exist');
+        cy.contains('p', businessEntities.get.partnership.businessDetails.fullAddress).should('exist');
 
         cy.getByData('parts-table').should('exist');
         cy.getByData('parts-table')
           .find('tbody')
           .find('tr')
-          .should('have.length', business.get.partnership.businessChildren.partners.length);
+          .should('have.length', businessEntities.get.partnership.businessChildren.partners.length);
       });
 
     cy.worker([
@@ -69,7 +69,7 @@ describe('Commercial application details', () => {
         return HttpResponse.json(structure.get.company);
       }),
       http.get(`http://localhost/applications/${application.get.guid}/enablement/business-entities/business/*`, () => {
-        return HttpResponse.json(business.get.company);
+        return HttpResponse.json(businessEntities.get.company);
       }),
     ]);
     cy.clickButton('Back');
@@ -105,14 +105,14 @@ describe('Commercial application details', () => {
           .eq(0)
           .find('tbody')
           .find('tr')
-          .should('have.length', business.get.company.businessChildren.beneficialOwners.length);
+          .should('have.length', businessEntities.get.company.businessChildren.beneficialOwners.length);
 
         cy.getByData('parts-table').eq(1).contains('h4', 'Directors').should('exist');
         cy.getByData('parts-table')
           .eq(1)
           .find('tbody')
           .find('tr')
-          .should('have.length', business.get.company.businessChildren.directors.length);
+          .should('have.length', businessEntities.get.company.businessChildren.directors.length);
       });
 
     cy.worker([
@@ -120,7 +120,7 @@ describe('Commercial application details', () => {
         return HttpResponse.json(structure.get.trustee);
       }),
       http.get(`http://localhost/applications/${application.get.guid}/enablement/business-entities/business/*`, () => {
-        return HttpResponse.json(business.get.trustee);
+        return HttpResponse.json(businessEntities.get.trustee);
       }),
     ]);
     cy.clickButton('Back');
@@ -156,7 +156,7 @@ describe('Commercial application details', () => {
           .eq(0)
           .find('tbody')
           .find('tr')
-          .should('have.length', business.get.trustee.businessChildren.trustees.length);
+          .should('have.length', businessEntities.get.trustee.businessChildren.trustees.length);
       });
 
     cy.worker([
@@ -164,7 +164,7 @@ describe('Commercial application details', () => {
         return HttpResponse.json(structure.get.partnership);
       }),
       http.get(`http://localhost/applications/${application.get.guid}/enablement/business-entities/business/*`, () => {
-        return HttpResponse.json(business.get.partnership);
+        return HttpResponse.json(businessEntities.get.partnership);
       }),
     ]);
     cy.clickButton('Back');

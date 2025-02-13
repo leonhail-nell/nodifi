@@ -16,6 +16,8 @@ const transformFinancialData = (data?: FinancialScorecardFormSchemaType) => {
       netProfitBeforeTax: period?.netProfitBeforeTax,
       interestPaid: period?.interestPaid,
       depreciationAmount: period?.depreciationAmount,
+      amortisationAmount: period?.amortisationAmount,
+      incomeExpenseAdjustments: period?.incomeExpenseAdjustments,
       totalIncomeExpenseAdjustments: period?.totalIncomeExpenseAdjustments,
       ownersSalaryAdjustments: period?.ownersSalaryAdjustments,
       dividends: period?.dividends,
@@ -47,7 +49,7 @@ export const useFinancialScorecard = (data?: { input: FinancialScorecardFormSche
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['calculators', 'financial-scorecard', data?.input.periods],
+    queryKey: ['calculators', 'financial-scorecard', data],
     queryFn: (): Promise<App.Calculators.FinancialScorecards.Data.Scorecard> =>
       client.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
     enabled: !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear,

@@ -1,15 +1,17 @@
 @php
-    $profitabilities = $data->profitability->data;
+    $profitabilities = $data->profitability->data->toCollection()->sortByDesc('year');
 
-    $filteredYears = $profitabilities->filter(fn ($p) => $p->revenueGrowth)->toCollection()->map->year;
+    $filteredYears = $profitabilities->filter(fn ($p) => $p->revenueGrowth)->map->year;
 
-    $cashRatios = $data->cashFlow->cashRatioData;
+    $cashRatios = $data->cashFlow->cashRatioData->toCollection()->sortByDesc('year');
 
-    $cashFlows = $data->cashFlow->cashFlowData;
+    $cashFlows = $data->cashFlow->cashFlowData->toCollection()->sortByDesc('year');
 
-    $servicingRatios = $data->fundingAndServicing->data;
+    $servicingRatios = $data->fundingAndServicing->data->toCollection()->sortByDesc('year');
 
-    $businessValues = $data->businessValue->data;
+    $businessValues = $data->businessValue->data->toCollection()->sortByDesc('year');
+
+    $periods = $scorecard->input->periods->toCollection()->sortByDesc('year');
 @endphp
 
 <section class="financial-analysis new-page">
@@ -27,7 +29,7 @@
             <tr>
                 <th>&nbsp;</th>
 
-                @foreach($scorecard->input->periods as $period)
+                @foreach($periods as $period)
                     <th class="text-right" style="width: 100px">
                         @if ($period->isAnnualised())
                             <i class="annualised"></i>
@@ -83,7 +85,7 @@
                     <p class="h4">Revenue Growth</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->revenueGrowth->filter()"
+                        :data="$profitabilities->map->revenueGrowth->filter()"
                         :labels="$filteredYears"
                         :formatAsPercentage="true"
                     />
@@ -95,8 +97,8 @@
                     <p class="h4">Gross Profit Margin</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->grossProfitMarginPercentage"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$profitabilities->map->grossProfitMarginPercentage"
+                        :labels="$profitabilities->map->year"
                         :formatAsPercentage="true"
                     />
                 </div>
@@ -107,8 +109,8 @@
                     <p class="h4">Net Profit Margin</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->netProfitMarginPercentage"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$profitabilities->map->netProfitMarginPercentage"
+                        :labels="$profitabilities->map->year"
                         :formatAsPercentage="true"
                     />
                 </div>
@@ -119,8 +121,8 @@
                     <p class="h4">EBITDA</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->ebitda->map->toFloat()"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$profitabilities->map->ebitda->map->toFloat()"
+                        :labels="$profitabilities->map->year"
                     />
                 </div>
             @endif
@@ -130,7 +132,7 @@
                     <p class="h4">Return on Total Assets</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->returnOnAssets->filter()"
+                        :data="$profitabilities->map->returnOnAssets->filter()"
                         :labels="$filteredYears"
                         :formatAsPercentage="true"
                     />
@@ -142,7 +144,7 @@
                     <p class="h4">Return on Total Equity</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->returnOnEquity->filter()"
+                        :data="$profitabilities->map->returnOnEquity->filter()"
                         :labels="$filteredYears"
                         :formatAsPercentage="true"
                     />
@@ -160,7 +162,7 @@
             <tr>
                 <th>&nbsp;</th>
 
-                @foreach($scorecard->input->periods as $period)
+                @foreach($periods as $period)
                     <th class="text-right" style="width: 100px">
                         @if ($period->isAnnualised())
                             <i class="annualised"></i>
@@ -209,8 +211,8 @@
                     <p class="h4">Receivable Days</p>
 
                     <x-credit-papers.chart
-                        :data="$cashRatios->toCollection()->map->receivableDays"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$cashRatios->map->receivableDays"
+                        :labels="$profitabilities->map->year"
                     />
                 </div>
             @endif
@@ -220,8 +222,8 @@
                     <p class="h4">Inventory Days</p>
 
                     <x-credit-papers.chart
-                        :data="$cashRatios->toCollection()->map->inventoryDays"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$cashRatios->map->inventoryDays"
+                        :labels="$profitabilities->map->year"
                     />
                 </div>
             @endif
@@ -231,8 +233,8 @@
                     <p class="h4">Payables Days</p>
 
                     <x-credit-papers.chart
-                        :data="$cashRatios->toCollection()->map->payablesDays"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$cashRatios->map->payablesDays"
+                        :labels="$profitabilities->map->year"
                     />
                 </div>
             @endif
@@ -242,8 +244,8 @@
                     <p class="h4">Working Capital Days</p>
 
                     <x-credit-papers.chart
-                        :data="$cashRatios->toCollection()->map->workingCapitalDays"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$cashRatios->map->workingCapitalDays"
+                        :labels="$profitabilities->map->year"
                     />
                 </div>
             @endif
@@ -253,7 +255,7 @@
             <tr>
                 <th>&nbsp;</th>
 
-                @foreach($scorecard->input->periods as $period)
+                @foreach($periods as $period)
                     <th class="text-right" style="width: 100px">
                         @if ($period->isAnnualised())
                             <i class="annualised"></i>
@@ -313,7 +315,7 @@
             <tr>
                 <th>&nbsp;</th>
 
-                @foreach($scorecard->input->periods as $period)
+                @foreach($periods as $period)
                     <th class="text-right" style="width: 100px">
                         @if ($period->isAnnualised())
                             <i class="annualised"></i>
@@ -362,8 +364,8 @@
                     <p class="h4">Debt To Assets</p>
 
                     <x-credit-papers.chart
-                        :data="$servicingRatios->toCollection()->map->debtToAssets"
-                        :labels="$servicingRatios->toCollection()->map->year"
+                        :data="$servicingRatios->map->debtToAssets"
+                        :labels="$servicingRatios->map->year"
                     />
                 </div>
             @endif
@@ -373,8 +375,8 @@
                     <p class="h4">Debt To Equity</p>
 
                     <x-credit-papers.chart
-                        :data="$servicingRatios->toCollection()->map->debtToEquity"
-                        :labels="$servicingRatios->toCollection()->map->year"
+                        :data="$servicingRatios->map->debtToEquity"
+                        :labels="$servicingRatios->map->year"
                     />
                 </div>
             @endif
@@ -384,8 +386,8 @@
                     <p class="h4">Debt To EBITDA</p>
 
                     <x-credit-papers.chart
-                        :data="$servicingRatios->toCollection()->map->debtToEbitda"
-                        :labels="$servicingRatios->toCollection()->map->year"
+                        :data="$servicingRatios->map->debtToEbitda"
+                        :labels="$servicingRatios->map->year"
                     />
                 </div>
             @endif
@@ -395,8 +397,8 @@
                     <p class="h4">Interest Cover</p>
 
                     <x-credit-papers.chart
-                        :data="$servicingRatios->toCollection()->map->interestCover"
-                        :labels="$servicingRatios->toCollection()->map->year"
+                        :data="$servicingRatios->map->interestCover"
+                        :labels="$servicingRatios->map->year"
                     />
                 </div>
             @endif
@@ -412,7 +414,7 @@
             <tr>
                 <th>&nbsp;</th>
 
-                @foreach($scorecard->input->periods as $period)
+                @foreach($periods as $period)
                     <th class="text-right" style="width: 100px">
                         @if ($period->isAnnualised())
                             <i class="annualised"></i>

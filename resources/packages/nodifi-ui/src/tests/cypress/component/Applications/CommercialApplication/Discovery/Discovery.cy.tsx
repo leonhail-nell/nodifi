@@ -26,7 +26,14 @@ describe('Discovery', () => {
           },
         });
       }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/calculators/${financialScorecardCalculator.get.discoveryScorecard.id}`,
+        () => {
+          return HttpResponse.json(financialScorecardCalculator.get.discoveryScorecard);
+        }
+      ),
     ]);
+
     cy.navigateTo(
       `/v2/applications/${application.get.guid}/commercial/discovery/role-tree/${roleTree.get.structures.at(0)?.id}`
     );
@@ -175,7 +182,7 @@ describe('Discovery', () => {
         });
       }),
       http.get(
-        `http://localhost/applications/${application.get.guid}/forms/calculators/${financialScorecardCalculator.get.id}`,
+        `http://localhost/applications/${application.get.guid}/forms/calculators/${financialScorecardCalculator.get.discoveryScorecard.id}`,
         () => {
           return HttpResponse.json({
             ...financialScorecardCalculator.get,
@@ -191,7 +198,7 @@ describe('Discovery', () => {
     cy.contains('Financial Analysis').should('exist');
     cy.contains('Summarised Financials').should('exist');
     cy.clickButton('Configure Summarised Financials');
-    cy.getByName('method').last().should('have.attr', 'checked');
+    cy.getByName('method').last().should('be.checked');
     cy.getByName('dataSource').should('not.exist');
   });
 
@@ -246,7 +253,7 @@ describe('Discovery', () => {
         });
       }),
       http.get(
-        `http://localhost/applications/${application.get.guid}/forms/calculators/${financialScorecardCalculator.get.id}`,
+        `http://localhost/applications/${application.get.guid}/forms/calculators/${financialScorecardCalculator.get.discoveryScorecard.id}`,
         () => {
           return HttpResponse.json({
             ...financialScorecardCalculator.get,

@@ -292,11 +292,14 @@ describe('Scenarios', () => {
         cy.get('tr:nth-child(2)').contains('Depreciation').should('exist');
         cy.get('tr:nth-child(2)').contains('$300,000.00').should('exist');
 
-        cy.get('tr:nth-child(3)').contains('Interest').should('exist');
-        cy.get('tr:nth-child(3)').contains('$200,000.00').should('exist');
+        cy.get('tr:nth-child(3)').contains('Amortisation').should('exist');
+        cy.get('tr:nth-child(3)').contains('$666,000.00').should('exist');
 
-        cy.get('tr:nth-child(4)').contains("Owner's Salary Adjustment").should('exist');
-        cy.get('tr:nth-child(4)').contains('$400,000.00').should('exist');
+        cy.get('tr:nth-child(4)').contains('Interest').should('exist');
+        cy.get('tr:nth-child(4)').contains('$200,000.00').should('exist');
+
+        cy.get('tr:nth-child(5)').contains("Owner's Salary Adjustment").should('exist');
+        cy.get('tr:nth-child(5)').contains('$400,000.00').should('exist');
 
         cy.get('tbody:nth-child(4) > tr').contains('Total Available for Servicing').should('exist');
         cy.get('tbody:nth-child(4) > tr').contains('$2,000,000.00').should('exist');

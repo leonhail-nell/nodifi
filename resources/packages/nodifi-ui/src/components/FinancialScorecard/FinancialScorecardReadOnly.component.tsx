@@ -1,7 +1,7 @@
 import { StyledTableRow } from '@/components';
 import { DEFAULT_COLUMN_WIDTH } from '@/constants';
 import { useGetFinancialScorecardCalculator, useRoleTree } from '@/hooks';
-import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
 
 export interface FinancialScorecardReadOnlyProps {
@@ -13,7 +13,7 @@ export const FinancialScorecardReadOnly = () => {
   const { data: roleTree } = useRoleTree(application);
   const { data } = useGetFinancialScorecardCalculator(application, roleTree?.financialScorecardId);
 
-  const periods = data?.input.periods ?? [];
+  const periods = data?.input.periods.toSorted((a, b) => b.year.localeCompare(a.year)) ?? [];
 
   return (
     <Table
@@ -23,7 +23,7 @@ export const FinancialScorecardReadOnly = () => {
     >
       <TableHead>
         <TableRow>
-          <TableCell></TableCell>
+          <TableCell width={500}></TableCell>
           {!!periods.length &&
             periods.map((period, index) => (
               <TableCell key={`period-${index}`} width={DEFAULT_COLUMN_WIDTH} align={'right'}>
@@ -32,6 +32,7 @@ export const FinancialScorecardReadOnly = () => {
             ))}
         </TableRow>
       </TableHead>
+
       <TableBody>
         <TableRow>
           <TableCell>Data Type</TableCell>
@@ -41,6 +42,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Number of Months</TableCell>
           {periods.map((period, index) => (
@@ -49,6 +51,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell colSpan={periods?.length + 1}>
             <Typography variant="body2" paddingTop={3}>
@@ -56,6 +59,7 @@ export const FinancialScorecardReadOnly = () => {
             </Typography>
           </TableCell>
         </TableRow>
+
         <TableRow>
           <TableCell>Operating Revenue</TableCell>
           {periods.map((period, index) => (
@@ -64,6 +68,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Cost of Goods Sold</TableCell>
           {periods.map((period, index) => (
@@ -72,6 +77,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Gross Margin</TableCell>
           {periods.map((period, index) => (
@@ -80,6 +86,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow sx={{ '& > .MuiTableCell-root': { borderBottom: 'none' } }}>
           <TableCell>
             <Typography variant="body2">Net Profit Before Tax</Typography>
@@ -90,6 +97,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell colSpan={periods?.length + 1}>
             <Typography variant="body2" paddingTop={3}>
@@ -97,6 +105,7 @@ export const FinancialScorecardReadOnly = () => {
             </Typography>
           </TableCell>
         </TableRow>
+
         <TableRow>
           <TableCell>Tax Paid</TableCell>
           {periods.map((period, index) => (
@@ -105,6 +114,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Net Profit After Tax</TableCell>
           {periods.map((period, index) => (
@@ -113,6 +123,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Interest Paid</TableCell>
           {periods.map((period, index) => (
@@ -121,22 +132,66 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
-          <TableCell>Depreciation & Amortisation</TableCell>
+          <TableCell>Depreciation</TableCell>
           {periods.map((period, index) => (
-            <TableCell key={`depreciation-and-amortisation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+            <TableCell key={`depreciation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
               <Typography align="right">{period.depreciationAmount.currency}</Typography>
             </TableCell>
           ))}
         </TableRow>
+
+        <TableRow>
+          <TableCell>Amortisation</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`amortisation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.amortisationAmount?.currency || '$0'}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+
         <TableRow>
           <TableCell>Total Income/(Expense) Adjustments*</TableCell>
           {periods.map((period, index) => (
             <TableCell key={`total-income-expense-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-              <Typography align="right">{period.totalIncomeExpenseAdjustments.currency}</Typography>
+              <Typography align="right">{period.totalIncomeExpenseAdjustments?.currency ?? '$0'}</Typography>
             </TableCell>
           ))}
         </TableRow>
+
+        {data?.input.collectedIncomeExpenseAdjustments?.map((collectedIncomeAdjustment, index) => (
+          <TableRow
+            key={`adjustment-row-${index}`}
+            sx={(theme) => ({
+              backgroundColor: theme.palette.grey[50],
+              '&:hover': {
+                background: `${theme.palette.grey[50]} !important`,
+              },
+              cursor: 'auto',
+            })}
+          >
+            <TableCell align={'left'}>
+              <Box paddingLeft={3}>{collectedIncomeAdjustment.description}</Box>
+            </TableCell>
+            {periods.map((period) => (
+              <TableCell width={DEFAULT_COLUMN_WIDTH} align={'right'}>
+                {period.incomeExpenseAdjustments?.find((adjustment) => adjustment.id === collectedIncomeAdjustment.id)
+                  ?.amount?.currency ?? '$0'}
+              </TableCell>
+            ))}
+          </TableRow>
+        ))}
+
+        <TableRow>
+          <TableCell>EBITDA</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.ebitda.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+
         <TableRow>
           <TableCell>Owners' Salary Adjustments (+ / -)</TableCell>
           {periods.map((period, index) => (
@@ -145,6 +200,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Dividends</TableCell>
           {periods.map((period, index) => (
@@ -153,14 +209,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
-        <TableRow sx={{ '& > .MuiTableCell-root': { borderBottom: 'none' } }}>
-          <TableCell>EBITDA</TableCell>
-          {periods.map((period, index) => (
-            <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-              <Typography align="right">{period.ebitda.currency}</Typography>
-            </TableCell>
-          ))}
-        </TableRow>
+
         <TableRow>
           <TableCell colSpan={periods?.length + 1}>
             <Typography variant="body2" paddingTop={3}>
@@ -168,6 +217,7 @@ export const FinancialScorecardReadOnly = () => {
             </Typography>
           </TableCell>
         </TableRow>
+
         <TableRow>
           <TableCell>Number of Months</TableCell>
           {periods.map((period, index) => (
@@ -176,6 +226,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>
             <Typography variant="body2">Total Assets</Typography>
@@ -186,6 +237,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Cash</TableCell>
           {periods.map((period, index) => (
@@ -194,6 +246,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Accounts Receivable</TableCell>
           {periods.map((period, index) => (
@@ -202,6 +255,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Accounts Receivable</TableCell>
           {periods.map((period, index) => (
@@ -210,6 +264,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Inventory</TableCell>
           {periods.map((period, index) => (
@@ -218,6 +273,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Fixed Assets</TableCell>
           {periods.map((period, index) => (
@@ -226,6 +282,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Total Current Assets</TableCell>
           {periods.map((period, index) => (
@@ -234,6 +291,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>
             <Typography variant="body2">Total Liabilities</Typography>
@@ -244,6 +302,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Accounts Payable</TableCell>
           {periods.map((period, index) => (
@@ -252,6 +311,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow sx={{ '& > MuiTableCell-root': { borderBottom: 'none' } }}>
           <TableCell>Total Current Liabilities</TableCell>
           {periods.map((period, index) => (
@@ -260,6 +320,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell colSpan={periods?.length + 1}>
             <Typography variant="body2" paddingTop={3}>
@@ -267,6 +328,7 @@ export const FinancialScorecardReadOnly = () => {
             </Typography>
           </TableCell>
         </TableRow>
+
         <TableRow>
           <TableCell>Loans - Current</TableCell>
           {periods.map((period, index) => (
@@ -275,6 +337,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <TableRow>
           <TableCell>Loans - Non Current</TableCell>
           {periods.map((period, index) => (
@@ -283,6 +346,7 @@ export const FinancialScorecardReadOnly = () => {
             </TableCell>
           ))}
         </TableRow>
+
         <StyledTableRow>
           <TableCell>Total Existing Lending</TableCell>
           {periods.map((period, index) => (

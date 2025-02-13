@@ -10,9 +10,9 @@ import assetsAndLiabilities from './assetsAndLiabilities.json';
 import basCalculator from './basCalculator.json';
 import brokerHub from './brokerHub.json';
 import business from './business.json';
+import businessEntities from './businessEntities.json';
+import businesses from './businesses.json';
 import calculator from './calculator.json';
-import businesses from './businesses.json'
-import financialScorecardCalculator from './financialScorecardCalculator.json'
 import connectors from './connectors.json';
 import creditPapers from './creditPapers.json';
 import currentUser from './currentUser.json';
@@ -24,6 +24,7 @@ import expenses from './expenses.json';
 import feasibilityBusinesses from './feasibilityBusinesses.json';
 import feasibilityPeople from './feasibilityPeople.json';
 import financialAnalysis from './financialAnalysis.json';
+import financialScorecardCalculator from './financialScorecardCalculator.json';
 import formulas from './formulas.json';
 import incomes from './incomes.json';
 import individualDetails from './individualDetails.json';
@@ -64,9 +65,9 @@ export {
   basCalculator,
   brokerHub,
   business,
-  calculator,
+  businessEntities,
   businesses,
-  financialScorecardCalculator,
+  calculator,
   connectors,
   creditPapers,
   currentUser,
@@ -78,6 +79,7 @@ export {
   feasibilityBusinesses,
   feasibilityPeople,
   financialAnalysis,
+  financialScorecardCalculator,
   formulas,
   incomes,
   individualDetails,

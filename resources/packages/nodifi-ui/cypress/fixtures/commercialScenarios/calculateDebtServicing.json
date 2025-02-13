@@ -1,7 +1,9 @@
 {
   "post": {
     "existingServicingRatios": {
-      "years": ["2023"],
+      "years": [
+        "2023"
+      ],
       "data": [
         {
           "label": "Debt to EBITDA",
@@ -35,7 +37,9 @@
     "availableServicing": [
       {
         "businessName": "Smith Scaffolding",
-        "years": ["2023"],
+        "years": [
+          "2023"
+        ],
         "data": [
           {
             "label": "Net Profit Before Tax",
@@ -57,6 +61,18 @@
                 "data": {
                   "value": "300000.00",
                   "currency": "$300,000.00"
+                }
+              }
+            ]
+          },
+          {
+            "label": "Amortisation",
+            "values": [
+              {
+                "year": "2023",
+                "data": {
+                  "value": "666000.00",
+                  "currency": "$666,000.00"
                 }
               }
             ]
@@ -89,7 +105,9 @@
       },
       {
         "businessName": null,
-        "years": ["2023"],
+        "years": [
+          "2023"
+        ],
         "data": [
           {
             "label": "Total Available for Servicing",
@@ -109,7 +127,9 @@
     "commitments": [
       {
         "businessName": "Smith Scaffolding",
-        "years": ["2023"],
+        "years": [
+          "2023"
+        ],
         "data": [
           {
             "label": "Other",
@@ -139,7 +159,9 @@
       },
       {
         "businessName": null,
-        "years": ["2023"],
+        "years": [
+          "2023"
+        ],
         "data": [
           {
             "label": "Total Commitments",
@@ -158,7 +180,9 @@
     ],
     "surplusOrDeficit": {
       "businessName": null,
-      "years": ["2023"],
+      "years": [
+        "2023"
+      ],
       "data": [
         {
           "label": "Surplus \/ (Deficit)",
@@ -175,7 +199,9 @@
       ]
     },
     "proposedServicingRatios": {
-      "years": ["2023"],
+      "years": [
+        "2023"
+      ],
       "data": [
         {
           "label": "Debt to EBITDA",

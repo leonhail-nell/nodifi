@@ -9,7 +9,9 @@ use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
 use InvalidArgumentException;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Attributes\WithoutValidation;
+use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -33,6 +35,9 @@ class Period extends Data
     #[WithoutValidation]
     public readonly CashRatio $cashRatio;
 
+    #[WithoutValidation]
+    public readonly Money $totalIncomeExpenseAdjustments;
+
     public function __construct(
         public string $year,
         public DataType $dataType,
@@ -43,13 +48,17 @@ class Period extends Data
         public Money $netProfitBeforeTax,
         public Money $interestPaid,
         public Money $depreciationAmount,
-        public Money $totalIncomeExpenseAdjustments,
         public Money $ownersSalaryAdjustments,
         public Money $dividends,
         public ?BalanceSheet $balanceSheet = null,
         public ?Lending $lending = null,
         public ?AnnualisationCommentary $annualisationCommentary = null,
+        public ?Money $amortisationAmount = null,
+        #[DataCollectionOf(IncomeExpenseAdjustment::class)]
+        public ?DataCollection $incomeExpenseAdjustments = null,
     ) {
+        $this->totalIncomeExpenseAdjustments = $this->sumAdjustments($incomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, []));
+        $this->amortisationAmount = $amortisationAmount ?? Money::make(0);
         $this->grossMargin = $this->grossMargin();
         $this->netProfitAfterTax = $this->netProfitAfterTax();
         $this->ebitda = $this->ebitda();
@@ -62,6 +71,28 @@ class Period extends Data
         }
     }
 
+    public static function fromRequest(DataCollection $periods): DataCollection
+    {
+        return self::collection(
+            $periods->map(fn ($period) => new self(
+                year: $period->year,
+                dataType: $period->dataType,
+                numberOfMonths: $period->numberOfMonths,
+                operatingRevenue: $period->operatingRevenue,
+                costOfGoodsSold: $period->costOfGoodsSold,
+                netProfitBeforeTax: $period->netProfitBeforeTax,
+                taxPaid: $period->taxPaid,
+                interestPaid: $period->interestPaid,
+                depreciationAmount: $period->depreciationAmount,
+                amortisationAmount: $period->amortisationAmount,
+                incomeExpenseAdjustments: $period->incomeExpenseAdjustments,
+                ownersSalaryAdjustments: $period->ownersSalaryAdjustments,
+                dividends: $period->dividends,
+                balanceSheet: $period->balanceSheet,
+                lending: $period->lending,
+            )));
+    }
+
     public static function blank(): static
     {
         return new static(
@@ -70,15 +101,24 @@ class Period extends Data
             numberOfMonths: '12',
             operatingRevenue: Money::make(0),
             costOfGoodsSold: Money::make(0),
-            netProfitBeforeTax: Money::make(0),
             taxPaid: Money::make(0),
+            netProfitBeforeTax: Money::make(0),
             interestPaid: Money::make(0),
             depreciationAmount: Money::make(0),
-            totalIncomeExpenseAdjustments: Money::make(0),
             ownersSalaryAdjustments: Money::make(0),
             dividends: Money::make(0),
             balanceSheet: BalanceSheet::blank(),
+            lending: null,
+            annualisationCommentary: null,
+            amortisationAmount: Money::make(0),
+            incomeExpenseAdjustments: null,
         );
+    }
+
+    private static function sumAdjustments(DataCollection $incomeExpenseAdjustments): Money
+    {
+        return Money::make(0)
+            ->add(...$incomeExpenseAdjustments->map(fn (IncomeExpenseAdjustment $incomeExpense) => $incomeExpense->amount ?? Money::make(0))->toCollection());
     }
 
     public function annualise(bool $forAggregation = false): static
@@ -102,7 +142,10 @@ class Period extends Data
             taxPaid: $this->toAnnual($this->taxPaid),
             interestPaid: $this->toAnnual($this->interestPaid),
             depreciationAmount: $this->toAnnual($this->depreciationAmount),
-            totalIncomeExpenseAdjustments: $this->toAnnual($this->totalIncomeExpenseAdjustments),
+            amortisationAmount: $this->toAnnual(Money::make($this->amortisationAmount)),
+            incomeExpenseAdjustments: is_null($this->incomeExpenseAdjustments)
+                ? null
+                : $this->incomeExpenseAdjustments->map(fn (IncomeExpenseAdjustment $incomeExpense) => $incomeExpense->toAnnual($this->numberOfMonths)),
             ownersSalaryAdjustments: $this->toAnnual($this->ownersSalaryAdjustments),
             dividends: $this->toAnnual($this->dividends),
         );
@@ -123,8 +166,10 @@ class Period extends Data
             netProfitBeforeTax: $this->netProfitBeforeTax->add($period->netProfitBeforeTax),
             taxPaid: $this->taxPaid->add($period->taxPaid),
             interestPaid: $this->interestPaid->add($period->interestPaid),
+            incomeExpenseAdjustments: ($this->incomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, []))
+                ->merge($period->incomeExpenseAdjustments ?? new DataCollection(IncomeExpenseAdjustment::class, [])),
             depreciationAmount: $this->depreciationAmount->add($period->depreciationAmount),
-            totalIncomeExpenseAdjustments: $this->totalIncomeExpenseAdjustments->add($period->totalIncomeExpenseAdjustments),
+            amortisationAmount: Money::make($this->amortisationAmount)->add(Money::make($period->amortisationAmount)),
             ownersSalaryAdjustments: $this->ownersSalaryAdjustments->add($period->ownersSalaryAdjustments),
             dividends: $this->dividends->add($period->dividends),
             balanceSheet: $this->balanceSheet?->aggregate($period->balanceSheet) ?: $period->balanceSheet,
@@ -155,7 +200,8 @@ class Period extends Data
         return $this->netProfitBeforeTax
             ->add($this->interestPaid)
             ->add($this->depreciationAmount)
-            ->add($this->totalIncomeExpenseAdjustments);
+            ->add(Money::make($this->amortisationAmount))
+            ->add(Money::make($this->totalIncomeExpenseAdjustments));
     }
 
     private function netProfitAfterTax(): Money

@@ -91,6 +91,7 @@ class ServicingRatios extends Data
 
         return $this->period->ebitda
             ->minus($this->period->depreciationAmount)
+            ->minus(Money::make($this->period->amortisationAmount ?: 0))
             ->toRational()
             ->dividedBy($this->period->interestPaid)
             ->toMoney()

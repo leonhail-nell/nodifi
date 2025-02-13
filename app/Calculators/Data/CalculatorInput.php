@@ -28,7 +28,7 @@ abstract class CalculatorInput extends Data
 
         [$class, $method] = match ($type) {
             CalculatorType::BusinessActivityStatement => [BasCalculatorInput::class, 'from'],
-            CalculatorType::FinancialScorecard => [Scorecard::class, 'from'],
+            CalculatorType::FinancialScorecard => [Scorecard::class, 'fromArray'],
             CalculatorType::StatementOfPosition => [Input::class, 'from'],
             CalculatorType::PropertyDevelopmentFundingWorksheet => [PropertyDevelopmentFundingWorksheetInput::class, 'from'],
             CalculatorType::WeightedAverageLeaseExpiry => [WaleInput::class, 'from'],

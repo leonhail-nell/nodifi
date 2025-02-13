@@ -15,7 +15,7 @@ class AvailableServicing extends Data
         public string $id,
         public string $name,
         public Money $netProfitBeforeTax,
-        // TODO: Add amortisation amount here.
+        public Money $amortisation,
         public Money $depreciation,
         public Money $interest,
         public Money $ownersSalaryAdjustments,
@@ -30,6 +30,7 @@ class AvailableServicing extends Data
             id: $scorecard->businessId,
             name: $scorecard->businessName,
             netProfitBeforeTax: $period->netProfitBeforeTax,
+            amortisation: $period->amortisationAmount,
             depreciation: $period->depreciationAmount,
             interest: $period->interestPaid,
             ownersSalaryAdjustments: $period->ownersSalaryAdjustments,

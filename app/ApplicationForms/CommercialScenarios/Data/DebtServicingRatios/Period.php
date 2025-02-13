@@ -29,7 +29,7 @@ class Period extends Data
         $this->totalAvailableForServicing = $availableServicings->reduce(
             fn (Money $acc, AvailableServicing $availableServicing) => $acc->add(
                 $availableServicing->netProfitBeforeTax,
-                // TODO: add amortisation amount
+                $availableServicing->amortisation,
                 $availableServicing->depreciation,
                 $availableServicing->interest,
                 $availableServicing->ownersSalaryAdjustments,

@@ -36,6 +36,29 @@ class FinancialScorecardRequest extends CalculatorInputRequest
                 'required',
                 Rule::enum(PeriodType::class),
             ],
+            'collectedIncomeExpenseAdjustments' => [
+                'sometimes',
+                'array',
+            ],
+            'collectedIncomeExpenseAdjustments.*.id' => [
+                'required',
+                'string',
+            ],
+            'collectedIncomeExpenseAdjustments.*.description' => [
+                'nullable',
+                'string',
+            ],
+            'collectedIncomeExpenseAdjustments.*.periods' => [
+                'array',
+            ],
+            'collectedIncomeExpenseAdjustments.*.periods.*.year' => [
+                'required',
+                'date_format:Y',
+            ],
+            'collectedIncomeExpenseAdjustments.*.periods.*.amount' => [
+                'required',
+                'numeric',
+            ],
             'periods' => [
                 'present',
                 'array',
@@ -74,7 +97,7 @@ class FinancialScorecardRequest extends CalculatorInputRequest
                 'required',
                 'numeric',
             ],
-            'periods.*.totalIncomeExpenseAdjustments' => [
+            'periods.*.amortisationAmount' => [
                 'required',
                 'numeric',
             ],

@@ -31,7 +31,7 @@ class AnnualiseFinancialPeriodRequest extends FormRequest
                 'required',
                 'numeric',
                 'min:1',
-                'max:11',
+                'max:12',
             ],
             'operatingRevenue' => [
                 'required',
@@ -63,9 +63,19 @@ class AnnualiseFinancialPeriodRequest extends FormRequest
                 'numeric',
                 'min:0',
             ],
-            'totalIncomeExpenseAdjustments' => [
+            'amortisationAmount' => [
                 'required',
                 'numeric',
+                'min:0',
+            ],
+            'incomeExpenseAdjustments' => [
+                'array',
+            ],
+            'incomeExpenseAdjustments.*.description' => [
+                'nullable',
+            ],
+            'incomeExpenseAdjustments.*.amount' => [
+                'nullable',
             ],
             'ownersSalaryAdjustments' => [
                 'required',

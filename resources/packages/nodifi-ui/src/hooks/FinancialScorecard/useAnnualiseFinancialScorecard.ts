@@ -14,6 +14,8 @@ const transformAnnualisedData = (data?: PeriodFormSchemaType) => {
     taxPaid: removeNonNumeric(data?.taxPaid || '0'),
     interestPaid: removeNonNumeric(data?.interestPaid || '0'),
     depreciationAmount: removeNonNumeric(data?.depreciationAmount || '0'),
+    amortisationAmount: removeNonNumeric(data?.amortisationAmount || '0'),
+    incomeExpenseAdjustments: data?.incomeExpenseAdjustments ?? [],
     totalIncomeExpenseAdjustments: removeNonNumeric(data?.totalIncomeExpenseAdjustments || '0'),
     ownersSalaryAdjustments: removeNonNumeric(data?.ownersSalaryAdjustments || '0'),
     dividends: removeNonNumeric(data?.dividends || '0'),

@@ -15,7 +15,14 @@ export const transformPeriodResponseData = (
     netProfitBeforeTax: period.netProfitBeforeTax.value,
     interestPaid: period.interestPaid.value,
     depreciationAmount: period.depreciationAmount.value,
-    totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments.value,
+    amortisationAmount: period.amortisationAmount?.value ?? '',
+    incomeExpenseAdjustments:
+      period.incomeExpenseAdjustments?.map((adjustment) => ({
+        ...adjustment,
+        description: adjustment.description,
+        amount: adjustment.amount?.value ?? '',
+      })) ?? [],
+    totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments?.value ?? '',
     ownersSalaryAdjustments: period.ownersSalaryAdjustments.value,
     dividends: period.dividends.value,
     cashRatio: period.cashRatio,
@@ -72,7 +79,14 @@ export const transformPeriodResponseData = (
       netProfitBeforeTax: period.netProfitBeforeTax.value,
       interestPaid: period.interestPaid.value,
       depreciationAmount: period.depreciationAmount.value,
-      totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments.value,
+      totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments?.value ?? '',
+      amortisationAmount: period.amortisationAmount?.value ?? '',
+      incomeExpenseAdjustments:
+        period.incomeExpenseAdjustments?.map((adjustment) => ({
+          ...adjustment,
+          description: adjustment.description,
+          amount: adjustment.amount?.value ?? '',
+        })) ?? [],
       ownersSalaryAdjustments: period.ownersSalaryAdjustments.value,
       dividends: period.dividends.value,
       balanceSheet: {

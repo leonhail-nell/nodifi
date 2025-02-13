@@ -26,6 +26,8 @@ class Scorecard extends CalculatorInput
         public string $toYear,
         #[DataCollectionOf(Period::class)]
         public DataCollection $periods,
+        #[DataCollectionOf(CollectedIncomeExpenseAdjustment::class)]
+        public DataCollection $collectedIncomeExpenseAdjustments,
         #[DataCollectionOf(Period::class)]
         public ?DataCollection $collectedPeriods = null,
     ) {
@@ -36,20 +38,46 @@ class Scorecard extends CalculatorInput
     {
         $properties['businessName'] = $properties->get('businessName') ?: '';
         $properties['businessId'] = $properties->get('businessId') ?: '';
+        $properties['collectedIncomeExpenseAdjustments'] = $properties->get('collectedIncomeExpenseAdjustments') ?: [];
 
         return $properties;
     }
 
+    public static function fromArray(array $data): self
+    {
+        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
+        $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collection($data['collectedIncomeExpenseAdjustments'] ?? []);
+
+        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\Period> $collectedPeriods */
+        $collectedPeriods = Period::collection($data['collectedPeriods'] ?? []);
+
+        return new self(
+            businessName: $data['businessName'] ?? '',
+            businessId: $data['businessId'] ?? '',
+            numberOfPeriods: $data['numberOfPeriods'],
+            description: $data['description'] ?? '',
+            toYear: $data['toYear'],
+            collectedIncomeExpenseAdjustments: $collectedIncomeExpenseAdjustments,
+            periodType: PeriodType::from($data['periodType']),
+            periods: Period::fromRequest(new DataCollection(Period::class, $data['periods'])),
+            collectedPeriods: $collectedPeriods,
+        );
+    }
+
     public static function fromRequest(FinancialScorecardRequest $request): static
     {
+        /** @var DataCollection<\App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment> */
+        $collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collection($request->input('collectedIncomeExpenseAdjustments') ?? []);
+
         return new static(
             businessName: $request->input('businessName') ?? '',
             businessId: $request->input('businessId') ?? '',
             numberOfPeriods: $request->input('numberOfPeriods'),
             description: $request->input('description') ?? '',
             toYear: $request->input('toYear'),
+            collectedIncomeExpenseAdjustments: $collectedIncomeExpenseAdjustments,
             periodType: $request->enum('periodType', PeriodType::class),
-            periods: Period::collection($request->input('periods')),
+            periods: Period::fromRequest(new DataCollection(Period::class, $request->input('periods'))),
             collectedPeriods: Period::collection($request->input('collectedPeriods')),
         );
     }
@@ -63,6 +91,7 @@ class Scorecard extends CalculatorInput
             periodType: PeriodType::Financial,
             description: '',
             toYear: (string) Date::today()->year,
+            collectedIncomeExpenseAdjustments: new DataCollection(CollectedIncomeExpenseAdjustment::class, []),
             periods: Period::collection([
                 Period::blank(),
             ]),
@@ -86,11 +115,12 @@ class Scorecard extends CalculatorInput
             periodType: $this->periodType,
             description: $this->description,
             toYear: (string) $periods->keys()->max(),
+            collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments->merge($scorecard->collectedIncomeExpenseAdjustments),
             periods: Period::collection(
                 $periods->transform(fn (Collection $periods) => $periods->reduce(
                     fn (Period $carry, Period $period) => $carry->aggregate($period),
                     Period::blank()
-                ))->values()
+                ))->values(),
             ),
         );
     }
@@ -104,6 +134,7 @@ class Scorecard extends CalculatorInput
             periodType: $this->periodType,
             description: $this->description,
             toYear: $this->toYear,
+            collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
             periods: $this->periods,
         );
     }

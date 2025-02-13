@@ -153,6 +153,13 @@
                     @endforeach
                 </tr>
                 <tr>
+                    <td>Amortisation</td>
+
+                    @foreach ($availableServicing as $year)
+                        <td class="text-right" style="width: 100px">{{ ($year['data'])->amortisation->toDollars() }}</td>
+                    @endforeach
+                </tr>
+                <tr>
                     <td>Interest</td>
 
                     @foreach ($availableServicing as $year)

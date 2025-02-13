@@ -5,7 +5,9 @@ import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from '@/schema
 import { formatCurrency } from '@/utils';
 import RestoreOutlined from '@mui/icons-material/RestoreOutlined';
 import {
+  Box,
   IconButton,
+  InputAdornment,
   Stack,
   Table,
   TableBody,
@@ -16,8 +18,10 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
+import { debounce } from 'lodash';
 import { Dispatch, SetStateAction, memo, useCallback, useEffect, useMemo, useState } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, useFormState } from 'react-hook-form';
+import { NumericFormat } from 'react-number-format';
 
 type ScorecardFormState = [
   { input: FinancialScorecardFormSchemaType } | undefined,
@@ -55,7 +59,13 @@ export const transformResponse = (
     netProfitBeforeTax: data?.netProfitBeforeTax.value,
     interestPaid: data?.interestPaid.value,
     depreciationAmount: data?.depreciationAmount.value,
-    totalIncomeExpenseAdjustments: data?.totalIncomeExpenseAdjustments.value,
+    amortisationAmount: data?.amortisationAmount?.value ?? '',
+    incomeExpenseAdjustments: data?.incomeExpenseAdjustments?.map((adjustment) => ({
+      id: adjustment.id,
+      description: adjustment.description,
+      amount: adjustment.amount?.value ?? '',
+    })),
+    totalIncomeExpenseAdjustments: data?.totalIncomeExpenseAdjustments?.value ?? '0',
     ownersSalaryAdjustments: data?.ownersSalaryAdjustments.value,
     dividends: data?.dividends.value,
   };
@@ -77,15 +87,11 @@ export const AnnualiseDataDrawer = ({
     isOpen
   );
 
-  const {
-    register,
-    control,
-    watch,
-    setValue,
-    getValues,
-    handleSubmit,
-    formState: { errors },
-  } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
+  const { register, control, watch, setValue, getValues, handleSubmit } = useFormContext<{
+    input: FinancialScorecardFormSchemaType;
+  }>();
+
+  const { errors } = useFormState({ control });
 
   const resetForm = useCallback(() => {
     setValue(`input.periods.${currentPeriodIndex}.annualised`, initialAnnualised?.annualised);
@@ -99,6 +105,16 @@ export const AnnualiseDataDrawer = ({
   );
 
   const watchAnnualised = watch(`input.periods.${currentPeriodIndex}.annualised`);
+
+  const incomeAdjustments = getValues('input.collectedIncomeExpenseAdjustments');
+
+  const debouncedHandleSubmit = useMemo(
+    () =>
+      debounce(() => {
+        handleSubmit((values) => setFormState?.(values))();
+      }, 200),
+    [handleSubmit, setFormState]
+  );
 
   useEffect(() => {
     if (!isOpen) return;
@@ -117,13 +133,23 @@ export const AnnualiseDataDrawer = ({
     const formWatch = watch((_, { name }) => {
       if (!name?.includes('annualised')) return;
 
-      handleSubmit((values) => {
-        setFormState?.(values);
-      })();
+      debouncedHandleSubmit();
     });
 
     return () => formWatch.unsubscribe();
-  }, [currentPeriodIndex, data, getValues, handleSubmit, initialiseForm, isOpen, setFormState, setValue, watch]);
+  }, [
+    currentPeriodIndex,
+    data,
+    debouncedHandleSubmit,
+    getValues,
+    handleSubmit,
+    initialiseForm,
+    isOpen,
+    scorecardData?.periods,
+    setFormState,
+    setValue,
+    watch,
+  ]);
 
   return (
     <BaseDrawer
@@ -514,7 +540,7 @@ export const AnnualiseDataDrawer = ({
                 </TableCell>
               </TableRow>
               <TableRow>
-                <TableCell>Depreciation & Amortisation</TableCell>
+                <TableCell>Depreciation</TableCell>
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.depreciationAmount`}
@@ -569,17 +595,17 @@ export const AnnualiseDataDrawer = ({
                 </TableCell>
               </TableRow>
               <TableRow>
-                <TableCell>Total Income/Expense Adjustments</TableCell>
+                <TableCell>Amortisation</TableCell>
                 <TableCell width={150}>
                   <FieldWrapper
-                    fieldId={`periods.${currentPeriodIndex}.totalIncomeExpenseAdjustments`}
-                    error={!!errors.input?.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments}
-                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments?.message}
+                    fieldId={`periods.${currentPeriodIndex}.amortisationAmount`}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.amortisationAmount}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.amortisationAmount?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
-                        id={`periods.${currentPeriodIndex}.totalIncomeExpenseAdjustments`}
-                        name={`input.periods.${currentPeriodIndex}.totalIncomeExpenseAdjustments`}
+                        id={`periods.${currentPeriodIndex}.amortisationAmount`}
+                        name={`input.periods.${currentPeriodIndex}.amortisationAmount`}
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
@@ -592,14 +618,14 @@ export const AnnualiseDataDrawer = ({
                 </TableCell>
                 <TableCell width={150}>
                   <FieldWrapper
-                    fieldId={`totalIncomeExpenseAdjustments`}
-                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.totalIncomeExpenseAdjustments}
-                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments?.message}
+                    fieldId={`amortisationAmount`}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.amortisationAmount}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.annualised?.amortisationAmount?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
-                        id={`totalIncomeExpenseAdjustments`}
-                        name={`input.periods.${currentPeriodIndex}.annualised.totalIncomeExpenseAdjustments`}
+                        id={`amortisationAmount`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.amortisationAmount`}
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
@@ -611,18 +637,126 @@ export const AnnualiseDataDrawer = ({
                 </TableCell>
                 <TableCell>
                   {initialAnnualised &&
-                    watchAnnualised?.totalIncomeExpenseAdjustments !==
-                      initialAnnualised?.totalIncomeExpenseAdjustments && (
+                    watchAnnualised?.amortisationAmount !== initialAnnualised.amortisationAmount && (
                       <ResetAnnualisedButton
                         onClick={() =>
                           setValue(
-                            `input.periods.${currentPeriodIndex}.annualised.totalIncomeExpenseAdjustments`,
-                            initialAnnualised?.totalIncomeExpenseAdjustments ?? ''
+                            `input.periods.${currentPeriodIndex}.annualised.amortisationAmount`,
+                            initialAnnualised?.amortisationAmount ?? ''
                           )
                         }
                       />
                     )}
                 </TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>Total Income/(Expense) Adjustments*</TableCell>
+                <TableCell width={150}>
+                  <Typography align="right">
+                    {scorecardData?.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments?.currency ||
+                      formatCurrency(0)}
+                  </Typography>
+                </TableCell>
+                <TableCell width={150}>
+                  <Typography align="right">
+                    {data?.totalIncomeExpenseAdjustments?.currency || formatCurrency(0)}
+                  </Typography>
+                </TableCell>
+                <TableCell />
+              </TableRow>
+              {incomeAdjustments.map((incomeAdjustment, index) => (
+                <TableRow
+                  key={`adjustment-row-${index}`}
+                  sx={(theme) => ({
+                    backgroundColor: theme.palette.grey[50],
+                    '&:hover': {
+                      background: `${theme.palette.grey[50]} !important`,
+                    },
+                    cursor: 'auto',
+                  })}
+                >
+                  <TableCell align={'left'}>
+                    <Box paddingLeft={3}>{incomeAdjustment.description}</Box>
+                  </TableCell>
+                  <TableCell width={150} align={'right'}>
+                    <NumericFormat
+                      disabled
+                      customInput={TextField}
+                      placeholder={'0'}
+                      decimalScale={0}
+                      thousandSeparator={','}
+                      allowNegative={true}
+                      slotProps={{
+                        input: {
+                          startAdornment: <InputAdornment position="start">$</InputAdornment>,
+                          inputProps: { style: { textAlign: 'right' } },
+                        },
+                      }}
+                      value={
+                        scorecardData?.periods?.[currentPeriodIndex]?.incomeExpenseAdjustments?.find(
+                          (adjustment) => adjustment.id === incomeAdjustment.id
+                        )?.amount?.value ?? '0'
+                      }
+                    />
+                  </TableCell>
+                  <TableCell width={150} align={'right'}>
+                    <FieldWrapper
+                      fieldId={`incomeAdjustments.${index}.amount`}
+                      error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.ownersSalaryAdjustments}
+                      errorMessage={
+                        errors.input?.periods?.[currentPeriodIndex]?.annualised?.ownersSalaryAdjustments?.message
+                      }
+                      renderField={(error, id) => (
+                        <CurrencyField
+                          control={control}
+                          id={id}
+                          name={`input.periods.${currentPeriodIndex}.annualised.incomeExpenseAdjustments.${index}.amount`}
+                          decimalScale={0}
+                          allowNegative={true}
+                          placeholder="0"
+                          error={error}
+                          sx={(theme) => ({
+                            backgroundColor: theme.palette.common.white,
+                          })}
+                        />
+                      )}
+                      disableHelperText
+                    />
+                  </TableCell>
+
+                  <TableCell>
+                    {initialAnnualised &&
+                      watchAnnualised?.incomeExpenseAdjustments.find(
+                        (adjustment) => adjustment.id === incomeAdjustment.id
+                      )?.amount !==
+                        initialAnnualised?.incomeExpenseAdjustments?.find(
+                          (adjustment) => adjustment.id === incomeAdjustment.id
+                        )?.amount && (
+                        <ResetAnnualisedButton
+                          onClick={() =>
+                            setValue(
+                              `input.periods.${currentPeriodIndex}.annualised.incomeExpenseAdjustments.${index}.amount`,
+                              initialAnnualised?.incomeExpenseAdjustments?.find(
+                                (adjustment) => adjustment.id === incomeAdjustment.id
+                              )?.amount ?? ''
+                            )
+                          }
+                        />
+                      )}
+                  </TableCell>
+                </TableRow>
+              ))}
+              <TableRow>
+                <TableCell>EBITDA</TableCell>
+                <TableCell width={150}>
+                  <Typography align="right">
+                    {scorecardData?.periods?.[currentPeriodIndex]?.ebitda.currency || formatCurrency(0)}
+                  </Typography>
+                </TableCell>
+                <TableCell width={150}>
+                  <Typography align="right">{data?.ebitda.currency || formatCurrency(0)}</Typography>
+                </TableCell>
+                <TableCell></TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Owners' Salary Adjustments</TableCell>
@@ -734,18 +868,6 @@ export const AnnualiseDataDrawer = ({
                     />
                   )}
                 </TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>EBITDA</TableCell>
-                <TableCell width={150}>
-                  <Typography align="right">
-                    {scorecardData?.periods?.[currentPeriodIndex]?.ebitda.currency || formatCurrency(0)}
-                  </Typography>
-                </TableCell>
-                <TableCell width={150}>
-                  <Typography align="right">{data?.ebitda.currency || formatCurrency(0)}</Typography>
-                </TableCell>
-                <TableCell></TableCell>
               </TableRow>
             </TableBody>
           </Table>

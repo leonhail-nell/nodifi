@@ -14,7 +14,9 @@ use App\Calculators\FinancialScorecards\Data\BalanceSheet;
 use App\Calculators\FinancialScorecards\Data\BusinessValuationData;
 use App\Calculators\FinancialScorecards\Data\CashFlow;
 use App\Calculators\FinancialScorecards\Data\CashRatio;
+use App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment;
 use App\Calculators\FinancialScorecards\Data\FinancialAnalysisData;
+use App\Calculators\FinancialScorecards\Data\IncomeExpenseAdjustment;
 use App\Calculators\FinancialScorecards\Data\Lending;
 use App\Calculators\FinancialScorecards\Data\LiquidityRatios;
 use App\Calculators\FinancialScorecards\Data\Period;
@@ -23,6 +25,7 @@ use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Data\ServicingRatios;
 use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
+use App\Calculators\FinancialScorecards\Requests\FinancialScorecardRequest;
 use App\Models\Application\Calculator;
 use App\Models\Application\FinancialAnalysis;
 use App\Nodifi\Money\Money;
@@ -33,17 +36,52 @@ uses(TenantedTestCase::class)
     ->group('Calculators');
 
 describe('Financial Scorecard calculator', function () {
+    beforeEach(function () {
+        $this->collectedIncomeExpenseAdjustments = CollectedIncomeExpenseAdjustment::collection([
+            [
+                'id' => 'income-adjustment-1',
+                'description' => 'my first income adjustment',
+                'amount' => '0',
+                'periods' => [
+                    [
+                        'year' => '2020',
+                        'amount' => '40',
+                    ],
+                    [
+                        'year' => '2022',
+                        'amount' => '12',
+                    ],
+                ],
+            ],
+            [
+                'id' => 'income-adjustment-2',
+                'description' => 'my second income adjustment',
+                'amount' => '0',
+                'periods' => [
+                    [
+                        'year' => '2020',
+                        'amount' => '40',
+                    ],
+                    [
+                        'year' => '2021',
+                        'amount' => '-23',
+                    ],
+                ],
+            ],
+        ]);
+    });
+
     it('generates a financial analysis from a scorecard', function () {
         $scorecard = new Scorecard(
-            "Mike's Crayon Emporium",
-            'id',
-            '2',
-            PeriodType::Financial,
-            "Mike's Elite Crayon Emporium",
-            '2024',
-            Period::collection([periodCle2020(), periodCle2021()]),
+            businessName: "Mike's Crayon Emporium",
+            businessId: 'id',
+            numberOfPeriods: '2',
+            periodType: PeriodType::Financial,
+            description: "Mike's Elite Crayon Emporium",
+            toYear: '2024',
+            periods: Period::collection([periodCle2020(), periodCle2021()]),
+            collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collection([])
         );
-
         expect(new FinancialAnalysisData($scorecard))
             ->profitabilities->toHaveCount(2)
             ->cashFlows->toHaveCount(2);
@@ -152,7 +190,13 @@ describe('Financial Scorecard calculator', function () {
             taxPaid: Money::make(rand(0, 100_000)),
             interestPaid: Money::make(rand(0, 100_000)),
             depreciationAmount: Money::make(rand(0, 100_000)),
-            totalIncomeExpenseAdjustments: Money::make(rand(0, 100_000)),
+            incomeExpenseAdjustments: IncomeExpenseAdjustment::collection([
+                [
+                    'id' => '1',
+                    'description' => 'PAYG',
+                    'amount' => Money::make(rand(0, 100_000)),
+                ],
+            ]),
             ownersSalaryAdjustments: Money::make(rand(0, 100_000)),
             dividends: Money::make(rand(0, 100_000)),
             balanceSheet: new BalanceSheet(
@@ -198,7 +242,7 @@ describe('Financial Scorecard calculator', function () {
             taxPaid: Money::make(rand(0, 100_000)),
             interestPaid: Money::make(0),
             depreciationAmount: Money::make(0),
-            totalIncomeExpenseAdjustments: Money::make(0),
+            incomeExpenseAdjustments: null,
             ownersSalaryAdjustments: Money::make(0),
             dividends: Money::make(rand(0, 100_000)),
             balanceSheet: new BalanceSheet(
@@ -241,9 +285,38 @@ describe('Financial Scorecard calculator', function () {
             ->netProfitAfterTax->toEqual(Money::make(180_000))
             ->interestPaid->toEqual(Money::make(0))
             ->depreciationAmount->toEqual(Money::make(32_000))
-            ->totalIncomeExpenseAdjustments->toEqual(Money::make(48_000))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(120_000))
             ->ownersSalaryAdjustments->toEqual(Money::make(120_000))
-            ->ebitda->toEqual(Money::make(320_000));
+            ->ebitda->toEqual(Money::make(392_000));
+    });
+
+    it('can annualise an interim period with the list of expense adjustments', function () {
+        $period = period('2024', DataType::Interim, '3');
+        $period->incomeExpenseAdjustments = IncomeExpenseAdjustment::collection([
+            [
+                'id' => '1',
+                'description' => 'PAYG',
+                'amount' => 12_000,
+            ],
+            [
+                'id' => '2',
+                'description' => 'Rent',
+                'amount' => 23_000,
+            ],
+        ]);
+
+        expect($period->annualise())
+            ->numberOfMonths->toBe('12')
+            ->operatingRevenue->toEqual(Money::make(400_000))
+            ->costOfGoodsSold->toEqual(Money::make(160_000))
+            ->grossMargin->toEqual(Money::make(240_000))
+            ->netProfitBeforeTax->toEqual(Money::make(240_000))
+            ->netProfitAfterTax->toEqual(Money::make(180_000))
+            ->interestPaid->toEqual(Money::make(0))
+            ->depreciationAmount->toEqual(Money::make(32_000))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(140_000))
+            ->ownersSalaryAdjustments->toEqual(Money::make(120_000))
+            ->ebitda->toEqual(Money::make(412_000));
     });
 
     it('can update an already annualised period', function () {
@@ -256,9 +329,9 @@ describe('Financial Scorecard calculator', function () {
             ->netProfitAfterTax->toEqual(Money::make(45_000))
             ->interestPaid->toEqual(Money::make(0))
             ->depreciationAmount->toEqual(Money::make(8_000))
-            ->totalIncomeExpenseAdjustments->toEqual(Money::make(12_000))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(30_000))
             ->ownersSalaryAdjustments->toEqual(Money::make(30_000))
-            ->ebitda->toEqual(Money::make(80_000));
+            ->ebitda->toEqual(Money::make(98_000));
     });
 
     it('only allows annualising interim or pre-annualised periods', function () {
@@ -336,10 +409,11 @@ describe('Financial Scorecard calculator', function () {
             periodType: PeriodType::Financial,
             description: 'description',
             toYear: '2022',
-            periods: Period::collection([
+            collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            periods: Period::fromRequest(Period::collection([
                 periodCle2020(),
                 periodCle2021(),
-            ]),
+            ])),
         );
 
         $aggregateChild = new Scorecard(
@@ -349,10 +423,11 @@ describe('Financial Scorecard calculator', function () {
             periodType: PeriodType::Financial,
             description: 'child description',
             toYear: '2023',
-            periods: Period::collection([
+            collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            periods: Period::fromRequest(Period::collection([
                 periodCle2021(),
                 period('2022', DataType::Finalised),
-            ]),
+            ])),
         );
 
         expect($aggregated = $consolidatedGroup->aggregate($aggregateChild))
@@ -368,7 +443,7 @@ describe('Financial Scorecard calculator', function () {
             ->taxPaid->toEqual(Money::make(130_000))
             ->interestPaid->toEqual(Money::make(80_000))
             ->depreciationAmount->toEqual(Money::make(6_432))
-            ->totalIncomeExpenseAdjustments->toEqual(Money::make(80_000))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(80000))
             ->ownersSalaryAdjustments->toEqual(Money::make(-150_000))
             ->dividends->toEqual(Money::make(175_000))
 
@@ -428,7 +503,7 @@ describe('Financial Scorecard calculator', function () {
             ->taxPaid->toEqual(Money::make(15_000))
             ->interestPaid->toEqual(Money::make(0))
             ->depreciationAmount->toEqual(Money::make(8_000))
-            ->totalIncomeExpenseAdjustments->toEqual(Money::make(12_000))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(30_000))
             ->ownersSalaryAdjustments->toEqual(Money::make(30_000))
             ->dividends->toEqual(Money::make(5_000))
 
@@ -464,7 +539,7 @@ describe('Financial Scorecard calculator', function () {
             ->indicativeValuationAveEbitda->toEqual(Money::make(1_862_088));
     });
 
-    it('orders business value ascending by year', function () {
+    it('orders business value in descending by year', function () {
         $analysis = FinancialAnalysis::factory()
             ->for(Calculator::factory()->financialScorecard())
             ->create();
@@ -472,8 +547,8 @@ describe('Financial Scorecard calculator', function () {
         expect(BusinessValueData::from($analysis))
             ->comments->toBe($analysis->business_value)
             ->data->toHaveCount(4)
-            ->data->first()->year->toBe('2021')
-            ->data->last()->year->toBe('2024');
+            ->data->last()->year->toBe('2021')
+            ->data->first()->year->toBe('2024');
     });
 
     it('respected earnings multiple set on financial analysis', function () {
@@ -505,11 +580,126 @@ describe('Financial Scorecard calculator', function () {
 
         expect(CashFlowData::fromFinancialAnalysis($analysis, FinancialAnalysisData::fromScorecard($analysis->calculator->input)))
             ->cashFlowData->toHaveCount(5)
-            ->cashFlowData->first()->year->toBe('2020')
-            ->cashFlowData->first()->cashReceivedFromCustomers->toBeNull()
-            ->cashFlowData->first()->cashPaidToSuppliers->toBeNull()
-            ->cashFlowData->first()->grossCashMargin->toBeNull()
-            ->cashFlowData->first()->netCashProfit->toBeNull();
+            ->cashFlowData->last()->year->toBe('2020')
+            ->cashFlowData->last()->cashReceivedFromCustomers->toBeNull()
+            ->cashFlowData->last()->cashPaidToSuppliers->toBeNull()
+            ->cashFlowData->last()->grossCashMargin->toBeNull()
+            ->cashFlowData->last()->netCashProfit->toBeNull();
+    });
+
+    it('maps the income expense adjustments from scorecard request', function () {
+        $scorecard = Scorecard::fromRequest(new FinancialScorecardRequest([
+            'businessName' => 'This is business test',
+            'toYear' => '2024',
+            'id' => '123',
+            'numberOfPeriods' => '1',
+            'periodType' => PeriodType::Financial->value,
+            'collectedIncomeExpenseAdjustments' => CollectedIncomeExpenseAdjustment::collection([
+                [
+                    'id' => 'income-adjustment-1',
+                    'description' => 'my first income adjustment',
+                    'periods' => [
+                        [
+                            'year' => '2025',
+                            'amount' => '90',
+                        ],
+                        [
+                            'year' => '2024',
+                            'amount' => '10',
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 'income-adjustment-2',
+                    'description' => 'my second income adjustment',
+                    'periods' => [
+                        [
+                            'year' => '2025',
+                            'amount' => '20',
+                        ],
+                        [
+                            'year' => '2024',
+                            'amount' => '10',
+                        ],
+                    ],
+                ],
+            ]),
+            'periods' => [period('2024', DataType::Interim)->toArray()],
+        ]));
+
+        $adjustment = $scorecard->collectedIncomeExpenseAdjustments->toCollection()->first();
+
+        expect($adjustment)
+            ->toBeInstanceOf(CollectedIncomeExpenseAdjustment::class)
+            ->and($adjustment->id)->toBe('income-adjustment-1')
+            ->and($adjustment->description)->toBe('my first income adjustment')
+            ->and($adjustment->periods)->toHaveCount(2);
+
+        expect($scorecard->periods->first())
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(30_000));
+    });
+
+    it('calculates the total income expense with list of expense adjustments', function () {
+        $period = Period::collection([
+            period('2020', DataType::Interim),
+            period('2021', DataType::Interim),
+        ]);
+
+        expect(Period::fromRequest($period))
+            ->toHaveCount(2)
+            ->first()->totalIncomeExpenseAdjustments->toEqual(Money::make(30_000))
+            ->last()->totalIncomeExpenseAdjustments->toEqual(Money::make(30_000));
+    });
+
+    it('calculates the total income expense in aggregate values', function () {
+        $consolidatedGroup = new Scorecard(
+            businessName: 'Consolidated Group',
+            businessId: 'id',
+            numberOfPeriods: '12',
+            periodType: PeriodType::Financial,
+            description: 'description',
+            toYear: '2022',
+            collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            periods: Period::fromRequest(
+                Period::collection([
+                    period('2020'),
+                    period('2021'),
+                ])
+            ),
+        );
+
+        $aggregateChild = new Scorecard(
+            businessName: 'Aggregated Child',
+            businessId: 'id',
+            numberOfPeriods: '12',
+            periodType: PeriodType::Financial,
+            description: 'child description',
+            toYear: '2023',
+            collectedIncomeExpenseAdjustments: $this->collectedIncomeExpenseAdjustments,
+            periods: Period::fromRequest(Period::collection([
+                period('2021'),
+                period('2022', DataType::Finalised),
+            ])),
+        );
+
+        expect($aggregated = $consolidatedGroup->aggregate($aggregateChild))
+            ->numberOfPeriods->toBe('3')
+            ->periods->toHaveCount(3)
+
+            // 2020 aggregated data
+            ->and($aggregated->periods[0])
+            ->year->toBe('2020')
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(30_000))
+
+            // 2021 aggregated data
+            ->and($aggregated->periods[1])
+            ->year->toBe('2021')
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(60_000))
+
+            // 2022 aggregated data
+            ->and($aggregated->periods[2])
+            ->year->toBe('2022')
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(30_000));
     });
 });
 
@@ -525,7 +715,18 @@ function periodCle2020(): Period
         taxPaid: Money::make(130_000),
         interestPaid: Money::make(80_000),
         depreciationAmount: Money::make(6_432),
-        totalIncomeExpenseAdjustments: Money::make(80_000),
+        incomeExpenseAdjustments: IncomeExpenseAdjustment::collection([
+            [
+                'id' => '1',
+                'description' => 'PAYG',
+                'amount' => 50_000,
+            ],
+            [
+                'id' => '2',
+                'description' => 'Rent',
+                'amount' => 30_000,
+            ],
+        ]),
         ownersSalaryAdjustments: Money::make(-150_000),
         dividends: Money::make(175_000),
         balanceSheet: new BalanceSheet(
@@ -559,7 +760,18 @@ function periodCle2021(): Period
         taxPaid: Money::make(175_000),
         interestPaid: Money::make(82_000),
         depreciationAmount: Money::make(12_544),
-        totalIncomeExpenseAdjustments: Money::make(-23_000),
+        incomeExpenseAdjustments: IncomeExpenseAdjustment::collection([
+            [
+                'id' => '1',
+                'description' => 'PAYG',
+                'amount' => -10_000,
+            ],
+            [
+                'id' => '2',
+                'description' => 'Rent',
+                'amount' => -13_000,
+            ],
+        ]),
         ownersSalaryAdjustments: Money::make(-150_000),
         dividends: Money::make(125_000),
         balanceSheet: new BalanceSheet(
@@ -597,7 +809,18 @@ function period(
         taxPaid: Money::make(15_000),
         interestPaid: Money::make(0),
         depreciationAmount: Money::make(8_000),
-        totalIncomeExpenseAdjustments: Money::make(12_000),
+        incomeExpenseAdjustments: IncomeExpenseAdjustment::collection([
+            [
+                'id' => '1',
+                'description' => 'PAYG',
+                'amount' => 10000,
+            ],
+            [
+                'id' => '2',
+                'description' => 'Rent',
+                'amount' => 20000,
+            ],
+        ]),
         ownersSalaryAdjustments: Money::make(30_000),
         dividends: Money::make(5_000),
         balanceSheet: new BalanceSheet(

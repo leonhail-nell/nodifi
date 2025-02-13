@@ -52,6 +52,12 @@ describe('the serialisation process of calculator inputs.', function () {
                 'input' => 'calculators-financial-scorecard',
                 'output' => Scorecard::class,
             ],
+            'Financial Scorecard (With income expense adjustments)' => [
+                'class' => FinancialScorecard::class,
+                'type' => CalculatorType::FinancialScorecard,
+                'input' => 'calculators-financial-scorecard-with-income-adjustments',
+                'output' => Scorecard::class,
+            ],
             'WALE (Initial Data Structure)' => [
                 'class' => WaleCalculator::class,
                 'type' => CalculatorType::WeightedAverageLeaseExpiry,

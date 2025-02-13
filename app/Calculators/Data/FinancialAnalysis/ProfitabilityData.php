@@ -34,7 +34,7 @@ class ProfitabilityData extends Data
         return new static(
             charts: $analysis->profitability_charts ?: collect(),
             comments: $analysis->profitability_comments ?: '',
-            data: $data->profitabilities
+            data: Profitability::collection($data->profitabilities->toCollection()->sortByDesc('year')->values()),
         );
     }
 }

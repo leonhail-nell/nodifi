@@ -3,7 +3,7 @@
         <tr>
             <th>&nbsp;</th>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <th class="text-right" style="width: 100px">{{ $period->year }}</th>
             @endforeach
         </tr>
@@ -13,7 +13,7 @@
         <tr>
             <td>Data Type</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->dataType->value }}</td>
             @endforeach
         </tr>
@@ -21,7 +21,7 @@
         <tr>
             <td>Number of Months</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->numberOfMonths }}</td>
             @endforeach
         </tr>
@@ -35,28 +35,28 @@
         <tr>
             <td>Operating Revenue</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->operatingRevenue->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Cost of Goods Sold</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->costOfGoodsSold->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Gross Margin</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->grossMargin->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
         <tr class="table-space-after">
             <td class="strong">Net Profit Before Tax</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right strong">{{ $period->netProfitBeforeTax->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
@@ -69,57 +69,72 @@
         <tr>
             <td>Tax Paid</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->taxPaid->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Net Profit After Tax</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->netProfitAfterTax->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Interest Paid</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->interestPaid->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
         <tr>
-            <td>Depreciation &amp; Amortisation</td>
+            <td>Depreciation</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->depreciationAmount->toDollars(allowWholeNumber: true) }}</td>
+            @endforeach
+        </tr>
+        <tr>
+            <td>Amortisation</td>
+
+            @foreach($periods as $period)
+                <td class="text-right">{{ $period->amortisationAmount->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Total Income/(Expense) Adjustments*</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->totalIncomeExpenseAdjustments->toDollars(allowWholeNumber: true) }}</td>
+            @endforeach
+        </tr>
+        @foreach($incomeExpenseAdjustments as $description => $period)
+            <tr style="background-color: #fafafa">
+                <td class="text-left" style="padding-left: 32px">{{ $description }}</td>
+            @foreach($period as $adjustment)
+                <td class="text-right bg-gray">{{ $adjustment->amount->toDollars(allowWholeNumber: true) }}</td>
+            @endforeach
+            </tr>
+        @endforeach
+        <tr>
+            <td>EBITDA</td>
+
+            @foreach($periods as $period)
+                <td class="text-right">{{ $period->ebitda->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Owners&apos; Salary Adjustment (+/-)</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->ownersSalaryAdjustments->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
-        <tr>
+        <tr class="table-space-after">
             <td>Dividends</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->dividends->toDollars(allowWholeNumber: true) }}</td>
-            @endforeach
-        </tr>
-        <tr class="table-space-after">
-            <td>EBITDA</td>
-
-            @foreach($scorecard->periods as $period)
-                <td class="text-right">{{ $period->ebitda->toDollars(allowWholeNumber: true) }}</td>
             @endforeach
         </tr>
 
@@ -131,61 +146,61 @@
         <tr>
             <td class="strong">Total Assets</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right strong">{{ $period->balanceSheet?->totalAssets->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Cash</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->balanceSheet?->cash->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Accounts Receivable</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->balanceSheet?->accountsReceivable->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Inventory</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->balanceSheet?->inventory->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Fixed Assets</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->balanceSheet?->fixedAssets->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Total Current Assets</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->balanceSheet?->totalCurrentAssets->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr class="table-space-after">
             <td class="strong">Total Liabilities</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right strong">{{ $period->balanceSheet?->totalLiabilities->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Accounts Payable</td>
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->balanceSheet?->accountsPayable->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Total Current Liabilities</td>
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->balanceSheet?->totalCurrentLiabilities->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
@@ -197,21 +212,21 @@
         <tr>
             <td>Loans - Current</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->lending?->currentLoans->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Loans - Non Current</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->lending?->nonCurrentLoans->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>
         <tr>
             <td>Total Existing Lending</td>
 
-            @foreach($scorecard->periods as $period)
+            @foreach($periods as $period)
                 <td class="text-right">{{ $period->lending?->totalExistingLending->toDollars(allowWholeNumber: true) ?: '-' }}</td>
             @endforeach
         </tr>

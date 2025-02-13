@@ -37,8 +37,8 @@ class CashFlowData extends Data
         return new static(
             charts: $analysis->cash_flow_charts ?: collect(),
             comments: $analysis->cash_flow_comments ?: '',
-            cashFlowData: $data->cashFlows,
-            cashRatioData: $data->cashRatios
+            cashFlowData: CashFlow::collection($data->cashFlows->toCollection()->sortByDesc('year')->values()),
+            cashRatioData: FinancialAnalysisCashRatio::collection($data->cashRatios->toCollection()->sortByDesc('year')->values())
         );
     }
 }

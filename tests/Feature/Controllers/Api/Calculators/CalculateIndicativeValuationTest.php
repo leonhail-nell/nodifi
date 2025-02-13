@@ -123,7 +123,13 @@ describe(CalculateIndicativeValuation::class, function () {
                             'taxPaid' => 175_000,
                             'interestPaid' => 82_000,
                             'depreciationAmount' => 12_544,
-                            'totalIncomeExpenseAdjustments' => -23_000,
+                            'incomeExpenseAdjustments' => [
+                                [
+                                    'id' => '1',
+                                    'description' => 'Adjustment 1',
+                                    'amount' => -23_000,
+                                ],
+                            ],
                             'ownersSalaryAdjustments' => -150_000,
                             'dividends' => 125_000,
                         ],

@@ -8,6 +8,7 @@ use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
+
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -35,6 +36,36 @@ describe(CalculateFinancialScorecardController::class, function () {
             'toYear' => '2021',
             'numberOfPeriods' => '1',
             'periodType' => PeriodType::Financial->value,
+            'collectedIncomeExpenseAdjustments' => [
+                [
+                    'id' => 'income-adjustment-1',
+                    'description' => 'my first income adjustment',
+                    'periods' => [
+                        [
+                            'year' => '2020',
+                            'amount' => '50',
+                        ],
+                        [
+                            'year' => '2021',
+                            'amount' => '666',
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 'income-adjustment-2',
+                    'description' => 'my second income adjustment',
+                    'periods' => [
+                        [
+                            'year' => '2020',
+                            'amount' => '-200',
+                        ],
+                        [
+                            'year' => '2021',
+                            'amount' => '-66',
+                        ],
+                    ],
+                ],
+            ],
             'periods' => [
                 [
                     'year' => '2021',
@@ -46,9 +77,16 @@ describe(CalculateFinancialScorecardController::class, function () {
                     'taxPaid' => 175_000,
                     'interestPaid' => 82_000,
                     'depreciationAmount' => 12_544,
-                    'totalIncomeExpenseAdjustments' => -23_000,
+                    'amortisationAmount' => 666,
                     'ownersSalaryAdjustments' => -150_000,
                     'dividends' => 125_000,
+                    'incomeExpenseAdjustments' => [
+                        [
+                            'id' => 'income-adjustment-1',
+                            'description' => 'my first income adjustment',
+                            'amount' => '600',
+                        ],
+                    ],
                     'balanceSheet' => [
                         'numberOfMonths' => '12',
                         'cash' => 56_338,
@@ -87,7 +125,8 @@ describe(CalculateFinancialScorecardController::class, function () {
                 ->taxPaid->value->toEqual(175_000)
                 ->interestPaid->value->toEqual(82_000)
                 ->depreciationAmount->value->toEqual(12_544)
-                ->totalIncomeExpenseAdjustments->value->toEqual(-23_000)
+                ->amortisationAmount->value->toEqual(666)
+                ->totalIncomeExpenseAdjustments->value->toEqual(600)
                 ->ownersSalaryAdjustments->value->toEqual(-150_000)
                 ->dividends->value->toEqual(125_000)
                 ->balanceSheet->numberOfMonths->toEqual(12)
@@ -131,7 +170,7 @@ describe(CalculateFinancialScorecardController::class, function () {
                         'taxPaid' => 175_000,
                         'interestPaid' => 82_000,
                         'depreciationAmount' => 12_544,
-                        'totalIncomeExpenseAdjustments' => -23_000,
+                        'amortisationAmount' => 666,
                         'ownersSalaryAdjustments' => -150_000,
                         'dividends' => 125_000,
                         'balanceSheet' => [
@@ -172,7 +211,7 @@ describe(CalculateFinancialScorecardController::class, function () {
                         'taxPaid' => 175_000,
                         'interestPaid' => 82_000,
                         'depreciationAmount' => 12_544,
-                        'totalIncomeExpenseAdjustments' => -23_000,
+                        'amortisationAmount' => 666,
                         'ownersSalaryAdjustments' => -150_000,
                         'dividends' => 125_000,
                         'balanceSheet' => [
@@ -222,5 +261,158 @@ describe(CalculateFinancialScorecardController::class, function () {
             'periods' => [],
         ])
             ->assertOk();
+    });
+
+    it('allows empty income expense adjustments', function (array $incomeExpenseAdjustments) {
+        Passport::actingAs(test()->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.financial-scorecard'), [
+            'businessName' => 'Test Business',
+            'businessId' => '123',
+            'description' => 'this is description',
+            'toYear' => '2021',
+            'numberOfPeriods' => '1',
+            'periodType' => PeriodType::Financial->value,
+            'collectedIncomeExpenseAdjustments' => [],
+            'periods' => [
+                [
+                    'year' => '2020',
+                    'dataType' => DataType::Draft->value,
+                    'numberOfMonths' => '12',
+                    'operatingRevenue' => 5_000_000,
+                    'costOfGoodsSold' => 1_475_000,
+                    'netProfitBeforeTax' => 780_000,
+                    'taxPaid' => 175_000,
+                    'interestPaid' => 82_000,
+                    'depreciationAmount' => 12_544,
+                    'amortisationAmount' => 0,
+                    'incomeExpenseAdjustments' => $incomeExpenseAdjustments,
+                    'ownersSalaryAdjustments' => -150_000,
+                    'dividends' => 125_000,
+                    'balanceSheet' => [
+                        'numberOfMonths' => '12',
+                        'cash' => 56_338,
+                        'accountsReceivable' => 410_000,
+                        'inventory' => 230_000,
+                        'fixedAssets' => 45_000,
+                        'totalAssets' => 3_371_082,
+                        'totalCurrentAssets' => 800_000,
+                        'accountsPayable' => 275_000,
+                        'totalLiabilities' => 2_800_000,
+                        'totalCurrentLiabilities' => 425_000,
+                    ],
+                    'lending' => [
+                        'currentLoans' => 100_000,
+                        'nonCurrentLoans' => 1_800_000,
+                    ],
+                ],
+            ],
+        ])
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(Scorecard::class)
+                ->and($response->json())
+                ->incomeExpenseAdjustments->{0}->description->toBeNull()
+                ->incomeExpenseAdjustments->{0}->amount->toBeNull()
+                ->totalIncomeExpenseAdjustments->value->toEqual(0)
+            );
+    })->with([
+        'Empty description and amount' => [
+            [
+                [
+                    'id' => '123',
+                    'description' => '',
+                    'amount' => '',
+                ],
+            ],
+        ],
+        'Empty incomeExpenseAdjustments' => [[]],
+    ]);
+
+    it('returns the new fields of financial scorecard', function () {
+        Passport::actingAs(test()->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.financial-scorecard'), [
+            'businessName' => 'Test Business',
+            'businessId' => '123',
+            'description' => 'this is description',
+            'toYear' => '2021',
+            'numberOfPeriods' => '1',
+            'periodType' => PeriodType::Financial->value,
+            'collectedIncomeExpenseAdjustments' => [
+                [
+                    'id' => 'income-adjustment-1',
+                    'description' => 'my first income adjustment',
+                    'periods' => [
+                        [
+                            'year' => '2020',
+                            'amount' => '10',
+                        ],
+                        [
+                            'year' => '2021',
+                            'amount' => '10',
+                        ],
+                    ],
+                ],
+                [
+                    'id' => 'income-adjustment-2',
+                    'description' => 'my second income adjustment',
+                    'periods' => [
+                        [
+                            'year' => '2021',
+                            'amount' => '10',
+                        ],
+                    ],
+                ],
+            ],
+            'periods' => [
+                [
+                    'year' => '2020',
+                    'dataType' => DataType::Draft->value,
+                    'numberOfMonths' => '12',
+                    'operatingRevenue' => 5_000_000,
+                    'costOfGoodsSold' => 1_475_000,
+                    'netProfitBeforeTax' => 780_000,
+                    'taxPaid' => 175_000,
+                    'interestPaid' => 82_000,
+                    'depreciationAmount' => 11_544,
+                    'amortisationAmount' => 1_000,
+                    'ownersSalaryAdjustments' => -150_000,
+                    'incomeExpenseAdjustments' => [
+                        [
+                            'id' => 'income-adjustment-1',
+                            'description' => 'my first income adjustment',
+                            'amount' => '10',
+                        ],
+                    ],
+                    'dividends' => 125_000,
+                    'balanceSheet' => [
+                        'numberOfMonths' => '12',
+                        'cash' => 56_338,
+                        'accountsReceivable' => 410_000,
+                        'inventory' => 230_000,
+                        'fixedAssets' => 45_000,
+                        'totalAssets' => 3_371_082,
+                        'totalCurrentAssets' => 800_000,
+                        'accountsPayable' => 275_000,
+                        'totalLiabilities' => 2_800_000,
+                        'totalCurrentLiabilities' => 425_000,
+                    ],
+                    'lending' => [
+                        'currentLoans' => 100_000,
+                        'nonCurrentLoans' => 1_800_000,
+                    ],
+                ],
+            ],
+        ])
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(Scorecard::class)
+                ->and($response->json())
+                ->periods->{0}->totalIncomeExpenseAdjustments->value->toEqual(10)
+                ->periods->{0}->amortisationAmount->value->toEqual(1_000)
+                ->periods->{0}->ebitda->value->toEqual(874_554)
+                ->periods->toHaveCount(1)
+            );
     });
 });

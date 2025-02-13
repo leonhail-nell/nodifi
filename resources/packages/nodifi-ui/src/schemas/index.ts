@@ -68,6 +68,7 @@ export * from './ForgotPassword.schema';
 export * from './GroupSettingColorEdit.schema';
 export * from './GroupSettingWidgetEdit.schema';
 export * from './IdInformation.schema';
+export * from './IncomeExpenseAdjustment.schema';
 export * from './IncomeSplitForm.schema';
 export * from './IndividualIncomeAdditionalPackageForm.schema';
 export * from './IndividualIncomeBaseSalaryForm.schema';

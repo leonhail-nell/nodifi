@@ -7,6 +7,7 @@ namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 use App\ApplicationForms\CommercialScenarios\Controllers\CalculateDebtServicingRatiosController;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios\DebtServicingRatioOutput;
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
+use App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment;
 use App\Calculators\FinancialScorecards\Data\Period;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
@@ -263,6 +264,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
                 businessId: '',
                 numberOfPeriods: '1',
                 periodType: PeriodType::Financial,
+                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collection([]),
                 periods: Period::collection([$scorecard->input->periods->first()]),
                 toYear: '2024',
             ),

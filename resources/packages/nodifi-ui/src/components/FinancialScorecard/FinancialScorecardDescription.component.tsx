@@ -6,22 +6,17 @@ import { calculateYearsToAdd, generateYearOptions } from '@/utils';
 import { Autocomplete, TextField } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useEffect } from 'react';
-import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
+import { Controller, useFieldArray, useFormContext, useFormState } from 'react-hook-form';
 
 export const FinancialScorecardDescription = () => {
-  const {
-    control,
-    formState: { errors },
-    register,
-    getValues,
-    setValue,
-  } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
+  const { control, register, getValues, setValue } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
+
+  const { errors } = useFormState({ control });
 
   const {
     fields: periods,
     remove: removePeriodField,
     append: appendPeriodField,
-    prepend: prependPeriodField,
   } = useFieldArray({
     control,
     name: 'input.periods',
@@ -29,25 +24,27 @@ export const FinancialScorecardDescription = () => {
 
   const toYearOptions = generateYearOptions();
 
-  const handlePrependingPeriods = useCallback(
+  const handleAppendingPeriods = useCallback(
     (yearsToAdd: string[]) => {
       const existingPeriodState = getValues('input.collectedPeriods');
 
       yearsToAdd.forEach((year) => {
-        prependPeriodField(
+        appendPeriodField(
           existingPeriodState?.[year] ?? {
             ...defaultFinancialScorecardItem,
             year,
-          }
+          },
+          { shouldFocus: false }
         );
       });
     },
-    [getValues, prependPeriodField]
+    [getValues, appendPeriodField]
   );
 
   const handleRemoveAndCachePeriods = useCallback(
     (removeLength: number) => {
-      const indexesToRemove = Array.from({ length: removeLength }, (_, index) => index);
+      const indexesToRemove = Array.from({ length: removeLength }, (_, i) => periods.length - i - 1);
+
       indexesToRemove.forEach((index) => {
         const periodToCache = getValues(`input.periods.${index}`);
         setValue('input.collectedPeriods', {
@@ -58,7 +55,7 @@ export const FinancialScorecardDescription = () => {
 
       removePeriodField(indexesToRemove);
     },
-    [getValues, removePeriodField, setValue]
+    [getValues, periods.length, removePeriodField, setValue]
   );
 
   const handleNumberOfPeriods = useCallback(
@@ -68,19 +65,23 @@ export const FinancialScorecardDescription = () => {
         return;
       }
 
-      handlePrependingPeriods(
-        calculateYearsToAdd(periods.at(0)?.year ?? getValues('input.toYear'), Number(value) - periods.length, true)
+      handleAppendingPeriods(
+        calculateYearsToAdd(
+          periods.at(periods.length - 1)?.year ?? getValues('input.toYear'),
+          Number(value) - periods.length,
+          true
+        )
       );
     },
-    [getValues, handlePrependingPeriods, handleRemoveAndCachePeriods, periods]
+    [getValues, handleAppendingPeriods, handleRemoveAndCachePeriods, periods]
   );
 
   const handleToYear = useCallback(
     (value: string) => {
       handleRemoveAndCachePeriods(periods.length);
-      handlePrependingPeriods(calculateYearsToAdd(value, Number(getValues('input.numberOfPeriods'))));
+      handleAppendingPeriods(calculateYearsToAdd(value, Number(getValues('input.numberOfPeriods'))));
     },
-    [getValues, handlePrependingPeriods, handleRemoveAndCachePeriods, periods.length]
+    [getValues, handleAppendingPeriods, handleRemoveAndCachePeriods, periods.length]
   );
 
   useEffect(() => {

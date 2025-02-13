@@ -75,7 +75,15 @@ export const periodFormSchema = z.object({
   netProfitBeforeTax: z.string().transform((val) => removeNonNumeric(val) || '0'),
   interestPaid: z.string().transform((val) => removeNonNumeric(val) || '0'),
   depreciationAmount: z.string().transform((val) => removeNonNumeric(val) || '0'),
+  amortisationAmount: z.string().transform((val) => removeNonNumeric(val) || '0'),
   totalIncomeExpenseAdjustments: z.string().transform((val) => removeNonNumeric(val) || '0'),
+  incomeExpenseAdjustments: z.array(
+    z.object({
+      id: z.string(),
+      description: z.string(),
+      amount: z.string(),
+    })
+  ),
   ownersSalaryAdjustments: z.string().transform((val) => removeNonNumeric(val) || '0'),
   dividends: z.string().transform((val) => removeNonNumeric(val) || '0'),
   balanceSheet: balanceSheetSchema,
@@ -98,7 +106,15 @@ export const periodFormSchema = z.object({
       netProfitBeforeTax: z.string().transform((val) => removeNonNumeric(val) || '0'),
       interestPaid: z.string().transform((val) => removeNonNumeric(val) || '0'),
       depreciationAmount: z.string().transform((val) => removeNonNumeric(val) || '0'),
+      amortisationAmount: z.string().transform((val) => removeNonNumeric(val) || '0'),
       totalIncomeExpenseAdjustments: z.string().transform((val) => removeNonNumeric(val) || '0'),
+      incomeExpenseAdjustments: z.array(
+        z.object({
+          id: z.string(),
+          description: z.string(),
+          amount: z.string(),
+        })
+      ),
       ownersSalaryAdjustments: z.string().transform((val) => removeNonNumeric(val) || '0'),
       dividends: z.string().transform((val) => removeNonNumeric(val) || '0'),
       balanceSheet: balanceSheetSchema,
@@ -117,6 +133,18 @@ export const financialScorecardFormSchema = z.object({
   periodType: z.nativeEnum(CalculatorsFinancialScorecardsEnumsPeriodType),
   periods: z.array(periodFormSchema),
   collectedPeriods: collectedPeriods,
+  collectedIncomeExpenseAdjustments: z.array(
+    z.object({
+      id: z.string(),
+      description: z.string(),
+      periods: z.array(
+        z.object({
+          year: z.string(),
+          amount: z.string(),
+        })
+      ),
+    })
+  ),
   description: z.string().optional().nullable(),
   toYear: z.string(),
 });

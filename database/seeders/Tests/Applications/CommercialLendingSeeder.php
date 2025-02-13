@@ -9,6 +9,7 @@ use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\BusinessActivityStatements\Data\FiscalQuarter;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecards\Data\BalanceSheet;
+use App\Calculators\FinancialScorecards\Data\CollectedIncomeExpenseAdjustment;
 use App\Calculators\FinancialScorecards\Data\Lending;
 use App\Calculators\FinancialScorecards\Data\Period;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
@@ -365,6 +366,7 @@ class CommercialLendingSeeder extends Seeder
                 description: 'description',
                 toYear: '2024',
                 periodType: PeriodType::Financial,
+                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collection([]),
                 periods: Period::collection([
                     new Period(
                         year: '2020',
@@ -376,7 +378,6 @@ class CommercialLendingSeeder extends Seeder
                         taxPaid: Money::make(0),
                         interestPaid: Money::make(22_305),
                         depreciationAmount: Money::make(1_286),
-                        totalIncomeExpenseAdjustments: Money::make(0),
                         ownersSalaryAdjustments: Money::make(0),
                         dividends: Money::make(0),
                         balanceSheet: new BalanceSheet(
@@ -406,7 +407,6 @@ class CommercialLendingSeeder extends Seeder
                         taxPaid: Money::make(0),
                         interestPaid: Money::make(37_410),
                         depreciationAmount: Money::make(26_462),
-                        totalIncomeExpenseAdjustments: Money::make(0),
                         ownersSalaryAdjustments: Money::make(0),
                         dividends: Money::make(15_000),
                         balanceSheet: new BalanceSheet(
@@ -436,7 +436,6 @@ class CommercialLendingSeeder extends Seeder
                         taxPaid: Money::make(0),
                         interestPaid: Money::make(49_975),
                         depreciationAmount: Money::make(26_287),
-                        totalIncomeExpenseAdjustments: Money::make(0),
                         ownersSalaryAdjustments: Money::make(0),
                         dividends: Money::make(0),
                         balanceSheet: new BalanceSheet(
@@ -466,7 +465,6 @@ class CommercialLendingSeeder extends Seeder
                         taxPaid: Money::make(0),
                         interestPaid: Money::make(66_157),
                         depreciationAmount: Money::make(47_773),
-                        totalIncomeExpenseAdjustments: Money::make(0),
                         ownersSalaryAdjustments: Money::make(0),
                         dividends: Money::make(318_000),
                         balanceSheet: new BalanceSheet(
@@ -532,6 +530,7 @@ class CommercialLendingSeeder extends Seeder
                 description: 'description',
                 toYear: '2024',
                 periodType: PeriodType::Financial,
+                collectedIncomeExpenseAdjustments: CollectedIncomeExpenseAdjustment::collection([]),
                 periods: Period::collection([
                     new Period(
                         year: '2020',
@@ -543,7 +542,6 @@ class CommercialLendingSeeder extends Seeder
                         taxPaid: Money::make(0),
                         interestPaid: Money::make(7_227),
                         depreciationAmount: Money::make(0),
-                        totalIncomeExpenseAdjustments: Money::make(0),
                         ownersSalaryAdjustments: Money::make(0),
                         dividends: Money::make(75_000),
                         balanceSheet: new BalanceSheet(
@@ -573,7 +571,6 @@ class CommercialLendingSeeder extends Seeder
                         taxPaid: Money::make(0),
                         interestPaid: Money::make(58_045),
                         depreciationAmount: Money::make(0),
-                        totalIncomeExpenseAdjustments: Money::make(0),
                         ownersSalaryAdjustments: Money::make(0),
                         dividends: Money::make(285_000),
                         balanceSheet: new BalanceSheet(
@@ -603,7 +600,6 @@ class CommercialLendingSeeder extends Seeder
                         taxPaid: Money::make(33_087),
                         interestPaid: Money::make(83_535),
                         depreciationAmount: Money::make(0),
-                        totalIncomeExpenseAdjustments: Money::make(0),
                         ownersSalaryAdjustments: Money::make(0),
                         dividends: Money::make(365_000),
                         balanceSheet: new BalanceSheet(
@@ -633,7 +629,6 @@ class CommercialLendingSeeder extends Seeder
                         taxPaid: Money::make(34_908),
                         interestPaid: Money::make(80_126),
                         depreciationAmount: Money::make(0),
-                        totalIncomeExpenseAdjustments: Money::make(0),
                         ownersSalaryAdjustments: Money::make(0),
                         dividends: Money::make(256_000),
                         balanceSheet: new BalanceSheet(

@@ -5,16 +5,18 @@ import {
   FieldWrapper,
   MaskedNumberField,
 } from '@/components';
-import { DEFAULT_COLUMN_WIDTH } from '@/constants';
-import { UseModalReturn } from '@/hooks';
-import { FinancialScorecardFormSchemaType } from '@/schemas';
+import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
+import { UseModalReturn, useModal } from '@/hooks';
+import { CollectedPeriodsType, FinancialScorecardFormSchemaType, IncomeExpenseAdjustmentSchemaType } from '@/schemas';
 import {
   CalculatorsFinancialScorecardsEnumsDataType,
   TypeOfCalculatorsFinancialScorecardsEnumsDataType,
 } from '@/types/enums';
 import { formatCurrency } from '@/utils';
+import EditOutlined from '@mui/icons-material/EditOutlined';
 import {
   Autocomplete,
+  Box,
   Button,
   Stack,
   Table,
@@ -26,7 +28,8 @@ import {
   Typography,
 } from '@mui/material';
 import { useCallback, useState } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Controller, useFormContext, useFormState } from 'react-hook-form';
+import { IncomeAdjustmentDrawer } from './IncomeAdjustmentDrawer.component';
 
 export interface FinancialScorecardTableProps {
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
@@ -42,18 +45,34 @@ export const FinancialScorecardTable = ({
   const [currentPeriodIndex, setCurrentPeriodIndex] = useState<number>(0);
   const currentFormState = useState<{ input: FinancialScorecardFormSchemaType }>();
   const [, setCurrentState] = currentFormState;
+  const [open] = useModal(Modal.IncomeExpenseAdjustmentDrawer);
 
-  const {
-    control,
-    getValues,
-    setValue,
-    formState: { errors },
-  } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
+  const { control, getValues, setValue, watch } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
+
+  const { errors } = useFormState({ control });
 
   const [setCommentsOpen, closeComments, isCommentsOpen] = commentaryDrawerMethods;
   const [setAnnualiseDataOpen, closeAnnualiseData, isAnnualiseDataOpen] = annualisedDrawerMethods;
 
-  const periods = getValues('input.periods');
+  const periods = watch('input.periods');
+  const collectedIncomeExpenseAdjustments = getValues('input.collectedIncomeExpenseAdjustments');
+
+  const mapIncomeAdjustments = useCallback(
+    (collectedAdjustments: IncomeExpenseAdjustmentSchemaType['incomeAdjustments']) => {
+      return collectedAdjustments?.map((collectedAdjustment) => ({
+        ...collectedAdjustment,
+        periods:
+          periods?.map((period) => {
+            const adjustment = period.incomeExpenseAdjustments.find((adj) => adj.id === collectedAdjustment.id);
+            return {
+              year: period.year,
+              amount: adjustment?.amount ?? '',
+            };
+          }) ?? [],
+      }));
+    },
+    [periods]
+  );
 
   const handleAnnualiseDataDrawerOpen = useCallback(
     (index: number) => {
@@ -77,19 +96,102 @@ export const FinancialScorecardTable = ({
     closeAnnualiseData();
   }, [closeAnnualiseData, setCurrentState]);
 
+  const handleSaveIncomeAdjustments = useCallback(
+    (data: IncomeExpenseAdjustmentSchemaType['incomeAdjustments']) => {
+      const existingAdjustments = getValues('input.collectedIncomeExpenseAdjustments') || [];
+
+      const syncedAdjustments = data.map((adjustment) => {
+        const existingAdjustment = existingAdjustments.find((existing) => existing.id === adjustment.id);
+
+        if (!existingAdjustment) {
+          adjustment.periods = adjustment.periods.filter((period) => period.amount !== '');
+          return adjustment;
+        }
+
+        return {
+          ...adjustment,
+          periods: [
+            ...existingAdjustment.periods.filter((period) => !adjustment.periods.some((p) => p.year === period.year)),
+            ...adjustment.periods.filter((period) => period.amount !== ''),
+          ],
+        };
+      });
+
+      setValue('input.collectedIncomeExpenseAdjustments', syncedAdjustments);
+
+      const periods = getValues('input.periods');
+
+      setValue(
+        'input.periods',
+        periods.map((period) => ({
+          ...period,
+          incomeExpenseAdjustments: syncedAdjustments.map((adjustment) => ({
+            id: adjustment.id,
+            description: adjustment.description,
+            amount: adjustment.periods.find((p) => p.year === period.year)?.amount ?? '0',
+          })),
+        }))
+      );
+    },
+    [getValues, setValue]
+  );
+
+  const handleDeleteIncomeExpense = useCallback(
+    (id: string) => {
+      const existingAdjustments = structuredClone(getValues('input.collectedIncomeExpenseAdjustments') || []);
+      const existingCollectedPeriods = structuredClone(getValues('input.collectedPeriods') || {});
+
+      // Remove the adjustment from the collected periods
+      const updatedCollectedPeriods = Object.keys(existingCollectedPeriods).reduce(
+        (acc: CollectedPeriodsType, year) => {
+          const period = existingCollectedPeriods[year];
+
+          if (period && acc) {
+            acc[year] = {
+              ...period,
+              incomeExpenseAdjustments: period.incomeExpenseAdjustments.filter((adjustment) => adjustment.id !== id),
+            };
+          }
+
+          return acc;
+        },
+        {}
+      );
+      setValue('input.collectedPeriods', updatedCollectedPeriods);
+
+      // Remove the adjustment from the collected adjustments
+      setValue(
+        'input.collectedIncomeExpenseAdjustments',
+        existingAdjustments.filter((existing) => existing.id !== id)
+      );
+    },
+    [getValues, setValue]
+  );
+
   return (
     <>
       <Table
         data-testid="financial-scorecard-table"
         stickyHeader
-        sx={{ '& .MuiTableRow-root': { '&:hover': { background: 'transparent' } } }}
+        sx={{
+          '& .MuiTableRow-root': {
+            '&:hover': {
+              background: 'transparent',
+            },
+          },
+        }}
       >
         <TableHead>
           <TableRow>
             <TableCell width={500}></TableCell>
             {!!periods.length &&
               periods.map((period, index) => (
-                <TableCell key={`period-${index}`} width={DEFAULT_COLUMN_WIDTH} align={'right'}>
+                <TableCell
+                  key={`period-${index}`}
+                  width={DEFAULT_COLUMN_WIDTH}
+                  align={'right'}
+                  data-testid={`period-header-cell-${index}`}
+                >
                   {period.year}
                 </TableCell>
               ))}
@@ -369,11 +471,11 @@ export const FinancialScorecardTable = ({
             ))}
           </TableRow>
           <TableRow>
-            <TableCell>Depreciation & Amortisation</TableCell>
+            <TableCell>Depreciation</TableCell>
             {periods.map((value, index) => (
-              <TableCell key={`depreciation-and-amortisation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <TableCell key={`depreciation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.decpriciationAmount`}
+                  fieldId={`periods.${index}.depreciationAmount`}
                   error={!!errors.input?.periods?.[index]?.depreciationAmount}
                   errorMessage={errors.input?.periods?.[index]?.depreciationAmount?.message}
                   renderField={(error) => (
@@ -394,19 +496,19 @@ export const FinancialScorecardTable = ({
             ))}
           </TableRow>
           <TableRow>
-            <TableCell>Total Income/Expense Adjustments</TableCell>
+            <TableCell>Amortisation</TableCell>
             {periods.map((value, index) => (
-              <TableCell key={`total-income-expense-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <TableCell key={`amortisation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.totalIncomeExpenseAdjustments`}
-                  error={!!errors.input?.periods?.[index]?.totalIncomeExpenseAdjustments}
-                  errorMessage={errors.input?.periods?.[index]?.totalIncomeExpenseAdjustments?.message}
+                  fieldId={`periods.${index}.amortisation`}
+                  error={!!errors.input?.periods?.[index]?.amortisationAmount}
+                  errorMessage={errors.input?.periods?.[index]?.amortisationAmount?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`input.periods.${index}.totalIncomeExpenseAdjustments`}
-                      name={`input.periods.${index}.totalIncomeExpenseAdjustments`}
-                      value={value.totalIncomeExpenseAdjustments}
+                      id={`input.periods.${index}.amortisationAmount`}
+                      name={`input.periods.${index}.amortisationAmount`}
+                      value={value.amortisationAmount}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -418,6 +520,84 @@ export const FinancialScorecardTable = ({
               </TableCell>
             ))}
           </TableRow>
+          <TableRow>
+            <TableCell>Total Income/(Expense) Adjustments*</TableCell>
+            {periods.map((_, index) => (
+              <TableCell
+                key={`total-income-expense-adjustments-${index}`}
+                data-testid={`period-total-income-adjustment-cell-${index}`}
+                width={DEFAULT_COLUMN_WIDTH}
+                align={'right'}
+              >
+                {formatCurrency(scorecardData?.periods?.[index]?.totalIncomeExpenseAdjustments?.value ?? 0, 0)}
+              </TableCell>
+            ))}
+          </TableRow>
+
+          {collectedIncomeExpenseAdjustments.map((incomeAdjustment, index) => (
+            <TableRow
+              key={`adjustment-row-${index}`}
+              sx={(theme) => ({
+                backgroundColor: theme.palette.grey[50],
+                '&:hover': {
+                  background: `${theme.palette.grey[50]} !important`,
+                },
+                cursor: 'auto',
+              })}
+            >
+              <TableCell align={'left'}>
+                <Box paddingLeft={3}>{incomeAdjustment.description}</Box>
+              </TableCell>
+              {scorecardData?.periods.map((period, periodIndex) => (
+                <TableCell
+                  width={DEFAULT_COLUMN_WIDTH}
+                  align={'right'}
+                  data-testid={`income-adjustment-row-${index}-period-adjustment-cell-${periodIndex}`}
+                >
+                  {formatCurrency(
+                    period.incomeExpenseAdjustments?.find(
+                      (periodAdjustment) => periodAdjustment.id === incomeAdjustment.id
+                    )?.amount?.value ?? 0,
+                    0
+                  )}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+
+          <TableRow
+            sx={(theme) => ({
+              backgroundColor: theme.palette.grey[50],
+              '&:hover': {
+                background: `${theme.palette.grey[50]} !important`,
+              },
+              cursor: 'auto',
+            })}
+          >
+            <TableCell colSpan={1 + periods.length}>
+              <Stack direction={'row'} justifyContent={'flex-end'}>
+                <Button startIcon={<EditOutlined />} variant={'contained'} color={'info'} onClick={open} size={'small'}>
+                  Adjustments
+                </Button>
+              </Stack>
+            </TableCell>
+          </TableRow>
+
+          <TableRow>
+            <TableCell>EBITDA</TableCell>
+            {periods.map((_, index) => (
+              <TableCell
+                key={`net-profit-after-tax-${index}`}
+                width={DEFAULT_COLUMN_WIDTH}
+                data-testid={`period-ebitda-cell-${index}`}
+              >
+                <Typography align="right">
+                  {formatCurrency(scorecardData?.periods?.[index]?.ebitda.value, 0) || formatCurrency(0, 0)}
+                </Typography>
+              </TableCell>
+            ))}
+          </TableRow>
+
           <TableRow>
             <TableCell>Owners' Salary Adjustments</TableCell>
             {periods.map((value, index) => (
@@ -465,16 +645,6 @@ export const FinancialScorecardTable = ({
                   )}
                   disableHelperText
                 />
-              </TableCell>
-            ))}
-          </TableRow>
-          <TableRow sx={{ '& > .MuiTableCell-root': { borderBottom: 'none' } }}>
-            <TableCell>EBITDA</TableCell>
-            {periods.map((_, index) => (
-              <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-                <Typography align="right">
-                  {formatCurrency(scorecardData?.periods?.[index]?.ebitda.value, 0) || formatCurrency(0, 0)}
-                </Typography>
               </TableCell>
             ))}
           </TableRow>
@@ -829,6 +999,13 @@ export const FinancialScorecardTable = ({
         currentPeriodIndex={currentPeriodIndex}
         scorecardData={scorecardData}
         currentFormState={currentFormState}
+      />
+
+      <IncomeAdjustmentDrawer
+        onCancel={handleSaveIncomeAdjustments}
+        onDelete={handleDeleteIncomeExpense}
+        incomeAdjustments={mapIncomeAdjustments(collectedIncomeExpenseAdjustments)}
+        periods={periods.map((period) => ({ year: period.year }))}
       />
     </>
   );

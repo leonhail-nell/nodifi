@@ -12,8 +12,8 @@ export const generateYearOptions = () => {
   });
 };
 
-export const calculateYearsToAdd = (toYear: string, periodLength: number, isPrepending: boolean = false) => {
-  const startYear = isPrepending ? Number(toYear) - 1 : Number(toYear);
+export const calculateYearsToAdd = (toYear: string, periodLength: number, isAppending: boolean = false) => {
+  const startYear = isAppending ? Number(toYear) - 1 : Number(toYear);
 
   return Array.from({ length: periodLength }, (_, index) => {
     return format(subYears(startYear.toString(), index), 'yyyy');

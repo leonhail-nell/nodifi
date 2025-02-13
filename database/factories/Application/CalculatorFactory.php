@@ -72,6 +72,34 @@ class CalculatorFactory extends Factory
                 'toYear' => '2024',
                 'numberOfPeriods' => '4',
                 'periodType' => PeriodType::Financial->value,
+                'collectedIncomeExpenseAdjustments' => [
+                    [
+                        'id' => 'income-adjustment-1',
+                        'description' => 'my first income adjustment',
+                        'periods' => [
+                            [
+                                'year' => '2020',
+                                'amount' => '-230',
+                            ],
+                            [
+                                'year' => '2021',
+                                'amount' => '-230',
+                            ],
+                            [
+                                'year' => '2022',
+                                'amount' => '-230',
+                            ],
+                            [
+                                'year' => '2023',
+                                'amount' => '-230',
+                            ],
+                            [
+                                'year' => '2024',
+                                'amount' => '-230',
+                            ],
+                        ],
+                    ],
+                ],
                 'periods' => [
                     [
                         'year' => '2020',
@@ -83,7 +111,6 @@ class CalculatorFactory extends Factory
                         'taxPaid' => 175_000,
                         'interestPaid' => 82_000,
                         'depreciationAmount' => 12_544,
-                        'totalIncomeExpenseAdjustments' => -23_000,
                         'ownersSalaryAdjustments' => -150_000,
                         'dividends' => 125_000,
                         'balanceSheet' => [
@@ -101,6 +128,13 @@ class CalculatorFactory extends Factory
                         'lending' => [
                             'currentLoans' => 100_000,
                             'nonCurrentLoans' => 1_800_000,
+                        ],
+                        'incomeExpenseAdjustments' => [
+                            [
+                                'id' => 'income-adjustment-1',
+                                'description' => 'my first income adjustment',
+                                'amount' => -23_000,
+                            ],
                         ],
                     ],
                     [
@@ -113,7 +147,6 @@ class CalculatorFactory extends Factory
                         'taxPaid' => 175_000,
                         'interestPaid' => 82_000,
                         'depreciationAmount' => 12_544,
-                        'totalIncomeExpenseAdjustments' => -23_000,
                         'ownersSalaryAdjustments' => -150_000,
                         'dividends' => 125_000,
                         'balanceSheet' => [
@@ -132,6 +165,13 @@ class CalculatorFactory extends Factory
                             'currentLoans' => 100_000,
                             'nonCurrentLoans' => 1_800_000,
                         ],
+                        'incomeExpenseAdjustments' => [
+                            [
+                                'id' => 'income-adjustment-1',
+                                'description' => 'my first income adjustment',
+                                'amount' => -23_000,
+                            ],
+                        ],
                     ],
                     [
                         'year' => '2022',
@@ -143,7 +183,6 @@ class CalculatorFactory extends Factory
                         'taxPaid' => 175_000,
                         'interestPaid' => 84_000,
                         'depreciationAmount' => 22_544,
-                        'totalIncomeExpenseAdjustments' => -23_000,
                         'ownersSalaryAdjustments' => -150_000,
                         'dividends' => 125_000,
                         'balanceSheet' => [
@@ -161,6 +200,13 @@ class CalculatorFactory extends Factory
                         'lending' => [
                             'currentLoans' => 100_000,
                             'nonCurrentLoans' => 1_800_000,
+                        ],
+                        'incomeExpenseAdjustments' => [
+                            [
+                                'id' => 'income-adjustment-1',
+                                'description' => 'my first income adjustment',
+                                'amount' => -23_000,
+                            ],
                         ],
                     ],
                     [
@@ -173,7 +219,6 @@ class CalculatorFactory extends Factory
                         'taxPaid' => 175_000,
                         'interestPaid' => 84_000,
                         'depreciationAmount' => 22_544,
-                        'totalIncomeExpenseAdjustments' => -23_000,
                         'ownersSalaryAdjustments' => -150_000,
                         'dividends' => 125_000,
                         'balanceSheet' => [
@@ -191,6 +236,13 @@ class CalculatorFactory extends Factory
                         'lending' => [
                             'currentLoans' => 100_000,
                             'nonCurrentLoans' => 1_800_000,
+                        ],
+                        'incomeExpenseAdjustments' => [
+                            [
+                                'id' => 'income-adjustment-1',
+                                'description' => 'my first income adjustment',
+                                'amount' => -23_000,
+                            ],
                         ],
                     ],
                     [
@@ -203,7 +255,6 @@ class CalculatorFactory extends Factory
                         'taxPaid' => 175_000,
                         'interestPaid' => 84_000,
                         'depreciationAmount' => 22_544,
-                        'totalIncomeExpenseAdjustments' => -23_000,
                         'ownersSalaryAdjustments' => -150_000,
                         'dividends' => 125_000,
                         'balanceSheet' => [
@@ -221,6 +272,13 @@ class CalculatorFactory extends Factory
                         'lending' => [
                             'currentLoans' => 100_000,
                             'nonCurrentLoans' => 1_800_000,
+                        ],
+                        'incomeExpenseAdjustments' => [
+                            [
+                                'id' => 'income-adjustment-1',
+                                'description' => 'my first income adjustment',
+                                'amount' => -23_000,
+                            ],
                         ],
                     ],
                 ],

@@ -18,6 +18,8 @@ class ServicingExerciseData extends Data
 
     const DEPRECIATION = 'Depreciation';
 
+    const AMORTISATION = 'Amortisation';
+
     const INTEREST = 'Interest';
 
     const OWNERS_SALARY_ADJUSTMENTS = 'Owner\'s Salary Adjustment';

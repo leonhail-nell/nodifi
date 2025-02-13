@@ -50,9 +50,8 @@ class BusinessValueData extends Data
                         year: $period->year,
                         ebitdaMultiplier: (float) data_get($analysis->earnings_multiple?->firstWhere('year', $period->year), 'ebitda_multiplier') ?: 1
                     ))
-                    ->reverse()
                     ->values()
-            ),
+            )
         );
     }
 }

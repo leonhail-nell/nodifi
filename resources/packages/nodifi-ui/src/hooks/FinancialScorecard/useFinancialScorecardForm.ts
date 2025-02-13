@@ -66,6 +66,7 @@ export const useFinancialScorecardForm = () => {
         numberOfPeriods: NumberOfPeriodsOptions[0],
         periodType: CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
         periods: [],
+        collectedIncomeExpenseAdjustments: [],
         collectedPeriods: undefined,
         description: '',
         toYear: getYear(new Date()).toString(),
@@ -83,6 +84,13 @@ export const useFinancialScorecardForm = () => {
                 (data?.isAggregable ? { id: '', kind: { id: '', name: '' }, name: 'Consolidated Group' } : undefined),
               businessId: data?.parties?.at(0)?.id || data?.id,
               businessName: data?.parties?.at(0)?.name || '',
+              collectedIncomeExpenseAdjustments: data.input.collectedIncomeExpenseAdjustments.map((adjustment) => ({
+                ...adjustment,
+                periods: adjustment.periods.map((period) => ({
+                  year: period.year,
+                  amount: period.amount.value,
+                })),
+              })),
               numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
               periodType: data?.input?.periodType || CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
               periods: data?.input?.periods?.map((period) => transformPeriodResponseData(period)) || [],
@@ -100,28 +108,30 @@ export const useFinancialScorecardForm = () => {
 
   const store = useCallback(
     () =>
-      handleSubmit((data) =>
-        business?.financialScorecardId || roleTree?.financialScorecardId
-          ? editCalculatorMutation(
-              { application, calculator: business?.financialScorecardId ?? roleTree?.financialScorecardId, data },
-              {
-                onSuccess: () =>
-                  addNotification({
-                    title: 'Saved Successfully',
-                    severity: 'success',
-                  }),
-              }
-            )
-          : createCalculatorMutation(
-              { application, data },
-              {
-                onSuccess: () =>
-                  addNotification({
-                    title: 'Saved Successfully',
-                    severity: 'success',
-                  }),
-              }
-            )
+      handleSubmit(
+        (data) =>
+          business?.financialScorecardId || roleTree?.financialScorecardId
+            ? editCalculatorMutation(
+                { application, calculator: business?.financialScorecardId ?? roleTree?.financialScorecardId, data },
+                {
+                  onSuccess: () =>
+                    addNotification({
+                      title: 'Saved Successfully',
+                      severity: 'success',
+                    }),
+                }
+              )
+            : createCalculatorMutation(
+                { application, data },
+                {
+                  onSuccess: () =>
+                    addNotification({
+                      title: 'Saved Successfully',
+                      severity: 'success',
+                    }),
+                }
+              ),
+        (errors) => console.error('Form errors:', errors)
       )(),
     [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, handleSubmit, addNotification]
   );

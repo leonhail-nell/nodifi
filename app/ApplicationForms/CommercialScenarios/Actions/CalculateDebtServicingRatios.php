@@ -52,8 +52,7 @@ final readonly class CalculateDebtServicingRatios
                     ),
                     interestCover: $this->ratio(
                         Money::make(0)->add(...$year->map->ebitda)->minus(
-                            // TODO: Add amortisation amount.
-                            Money::make(0)->add(...$year->map->depreciationAmount)
+                            Money::make(0)->add(...$year->map->depreciationAmount, ...$year->map->amortisationAmount)
                         ),
                         Money::make(0)->add(...$year->map->interestPaid)
                     ),
@@ -75,7 +74,7 @@ final readonly class CalculateDebtServicingRatios
                     ),
                     interestCover: $this->ratio(
                         Money::make(0)->add(...$year->map->ebitda)->minus(
-                            Money::make(0)->add(...$year->map->depreciationAmount)
+                            Money::make(0)->add(...$year->map->depreciationAmount, ...$year->map->amortisationAmount)
                         ),
                         Money::make(0)->add(...$entities->map->proposed_annual_estimated_interest_paid)
                     ),

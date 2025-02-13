@@ -9,8 +9,8 @@ import { useFinancialScorecard, useModal } from '@/hooks';
 import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@/types/enums';
 import { Stack } from '@mui/material';
-import { debounce } from 'lodash';
-import { useCallback, useEffect, useState } from 'react';
+import debounce from 'lodash/debounce';
+import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsEnumsAggregationMethod | null }) => {
@@ -29,26 +29,29 @@ export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsE
 
   const { data } = useFinancialScorecard(formState);
 
-  const handleSubmitForm = useCallback(() => {
-    handleSubmit((values) => {
-      setFormState(values);
-    })();
-  }, [handleSubmit]);
+  const debouncedHandleSubmit = useMemo(
+    () =>
+      debounce(() => {
+        handleSubmit((values) => {
+          setFormState(values);
+        })();
+      }, 200),
+    [handleSubmit, setFormState]
+  );
 
   useEffect(() => {
     if (isOpen) return;
 
-    const formWatch = watch((_, { name }) => {
-      if (name === 'input.numberOfPeriods' || name === 'input.toYear') {
-        handleSubmitForm();
-        return;
-      }
+    const formWatch = watch(() => {
+      debouncedHandleSubmit();
 
-      debounce(() => handleSubmitForm(), 100)();
+      return;
     });
 
+    debouncedHandleSubmit();
+
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmitForm, isOpen]);
+  }, [watch, debouncedHandleSubmit, isOpen]);
 
   return (
     <>
@@ -62,7 +65,7 @@ export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsE
             annualisedDrawerMethods={annualisedModal}
             commentaryDrawerMethods={commentaryModal}
           />
-          <UnsavedChangesDialog shouldBlock={isDirty} onNavigate={handleSubmitForm} />
+          <UnsavedChangesDialog shouldBlock={isDirty} onNavigate={debouncedHandleSubmit} />
         </Stack>
       )}
     </>

@@ -33,7 +33,7 @@ describe(AnnualiseFinancialPeriodController::class, function () {
             'netProfitBeforeTax' => 60_000,
             'interestPaid' => 0,
             'depreciationAmount' => 8_000,
-            'totalIncomeExpenseAdjustments' => 12_000,
+            'amortisationAmount' => 0,
             'ownersSalaryAdjustments' => 30_000,
             'dividends' => 5_000,
         ])
@@ -54,7 +54,19 @@ describe(AnnualiseFinancialPeriodController::class, function () {
             'netProfitBeforeTax' => 90_000,
             'interestPaid' => 100,
             'depreciationAmount' => 8_000,
-            'totalIncomeExpenseAdjustments' => 12_000,
+            'amortisationAmount' => 0,
+            'incomeExpenseAdjustments' => [
+                [
+                    'id' => '1',
+                    'description' => 'Rent',
+                    'amount' => 6_000,
+                ],
+                [
+                    'id' => '2',
+                    'description' => 'Insurance',
+                    'amount' => 6_000,
+                ],
+            ],
             'ownersSalaryAdjustments' => 30_000,
             'dividends' => 5_000,
         ])
@@ -97,7 +109,7 @@ describe(AnnualiseFinancialPeriodController::class, function () {
                 'netProfitBeforeTax' => 60_000,
                 'interestPaid' => 0,
                 'depreciationAmount' => 8_000,
-                'totalIncomeExpenseAdjustments' => 12_000,
+                'amortisationAmount' => 0,
                 'ownersSalaryAdjustments' => 30_000,
                 'dividends' => 5_000,
             ],
@@ -114,11 +126,87 @@ describe(AnnualiseFinancialPeriodController::class, function () {
                 'netProfitBeforeTax' => 60_000,
                 'interestPaid' => 0,
                 'depreciationAmount' => 8_000,
-                'totalIncomeExpenseAdjustments' => 12_000,
+                'amortisationAmount' => 0,
                 'ownersSalaryAdjustments' => 30_000,
                 'dividends' => 5_000,
             ],
             ['numberOfMonths'],
         ],
     ]);
+
+    it('allows empty income expense adjustments', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.annualise-financial-period'), [
+            'year' => '2024',
+            'dataType' => DataType::Annualised->value,
+            'numberOfMonths' => '12',
+            'operatingRevenue' => 200_000,
+            'costOfGoodsSold' => 70_000,
+            'taxPaid' => 25_000,
+            'netProfitBeforeTax' => 90_000,
+            'interestPaid' => 100,
+            'depreciationAmount' => 8_000,
+            'amortisationAmount' => 0,
+            'incomeExpenseAdjustments' => [[
+                'id' => '123',
+                'description' => '',
+                'amount' => '',
+            ]],
+            'ownersSalaryAdjustments' => 30_000,
+            'dividends' => 5_000,
+        ])
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(Period::class)
+                ->and($response->json())
+                ->incomeExpenseAdjustments->{0}->description->toBeNull()
+                ->incomeExpenseAdjustments->{0}->amount->toBeNull()
+                ->totalIncomeExpenseAdjustments->value->toEqual(0)
+            );
+    });
+
+    it('returns the new fields added in annualisation', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.annualise-financial-period'), [
+            'year' => '2024',
+            'dataType' => DataType::Interim->value,
+            'numberOfMonths' => '3',
+            'operatingRevenue' => 200_000,
+            'costOfGoodsSold' => 70_000,
+            'taxPaid' => 25_000,
+            'netProfitBeforeTax' => 90_000,
+            'interestPaid' => 100,
+            'depreciationAmount' => 8_000,
+            'amortisationAmount' => 1_000,
+            'incomeExpenseAdjustments' => [
+                [
+                    'id' => '1',
+                    'description' => 'Rent',
+                    'amount' => 2_000,
+                ],
+                [
+                    'id' => '2',
+                    'description' => 'Insurance',
+                    'amount' => 3_000,
+                ],
+            ],
+            'ownersSalaryAdjustments' => 30_000,
+            'dividends' => 5_000,
+        ])
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(Period::class)
+                ->and($response->json())
+                ->depreciationAmount->value->toEqual(32_000)
+                ->amortisationAmount->value->toEqual(4_000)
+                ->incomeExpenseAdjustments->{0}->description->toBe('Rent')
+                ->incomeExpenseAdjustments->{0}->amount->value->toEqual(8_000)
+                ->incomeExpenseAdjustments->{1}->description->toBe('Insurance')
+                ->incomeExpenseAdjustments->{1}->amount->value->toEqual(12_000)
+                ->ebitda->value->toEqual(41_6400)
+                ->totalIncomeExpenseAdjustments->value->toEqual(20_000)
+            );
+    });
 });

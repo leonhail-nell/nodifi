@@ -50,6 +50,11 @@ class ServicingExercise extends Data
                     ServicingExerciseData::DEPRECIATION
                 ),
                 ServicingExerciseData::from(
+                    $availableServicings->map->amortisation,
+                    $years,
+                    ServicingExerciseData::AMORTISATION
+                ),
+                ServicingExerciseData::from(
                     $availableServicings->map->interest,
                     $years,
                     ServicingExerciseData::INTEREST

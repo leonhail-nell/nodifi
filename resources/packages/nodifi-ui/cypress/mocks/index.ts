@@ -11,6 +11,7 @@ import { useApplicationQuotes } from './useApplicationQuotes.mock';
 import { useAssetsAndLiabilities } from './useAssetsAndLiabilities.mock';
 import { useBASCalculator } from './useBASCalculator.mock';
 import { useBrokerHub } from './useBrokerHub.mock';
+import { useBusiness } from './useBusiness.mock';
 import { useCalculateDebtServicing } from './useCalculateDebtServicing';
 import { useChangeApplicationType } from './useChangeApplicationType.mock';
 import { useCommercialEntities } from './useCommercialEntities.mock';
@@ -36,11 +37,13 @@ import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.moc
 import { useEnquiry } from './useEnquiry.mock';
 import { useEquifax } from './useEquifax.mock';
 import { useExecuteReferralHubAgreement } from './useExecuteReferralHubAgreement.mock';
+import { useFinancialScorecard } from './useFinancialScorecard.mock';
 import { useFormulas } from './useFormulas';
 import { useGetAmortisationCalculator } from './useGetAmortisationCalculator.mock';
 import { useGetApplicationQuote } from './useGetApplicationQuote.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
 import { useGetBusinessesAttached } from './useGetBusinessesAttached.mock';
+import { useGetCalculator } from './useGetCalculator.mock';
 import { useGetFinancialAnalysis } from './useGetFinancialAnalysis.mock';
 import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
@@ -99,6 +102,7 @@ export const handlers = [
   ...useGetFinancialScorecardCalculator,
   ...useEditFinancialScorecardCalculator,
   ...useGetBusinessesAttached,
+  ...useBusiness,
   ...useLenders,
   ...useSuggestedTarget,
   ...useDownloadBrokerageAndOriginationFeeInvoice,
@@ -170,4 +174,6 @@ export const handlers = [
   ...useCommercialScenariosFacilityCalculatiuons,
   ...useCalculateDebtServicing,
   ...useFormulas,
+  ...useGetCalculator,
+  ...useFinancialScorecard,
 ];

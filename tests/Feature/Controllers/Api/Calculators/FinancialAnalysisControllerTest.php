@@ -95,7 +95,18 @@ describe('Show Financial Analysis', function () {
                             'taxPaid' => 175_000,
                             'interestPaid' => 82_000,
                             'depreciationAmount' => 12_544,
-                            'totalIncomeExpenseAdjustments' => -23_000,
+                            'incomeExpenseAdjustments' => [
+                                [
+                                    'id' => '1',
+                                    'description' => 'Adjustment 1',
+                                    'amount' => -10_000,
+                                ],
+                                [
+                                    'id' => '2',
+                                    'description' => 'Adjustment 2',
+                                    'amount' => -13_000,
+                                ],
+                            ],
                             'ownersSalaryAdjustments' => -150_000,
                             'dividends' => 125_000,
                         ],
@@ -109,7 +120,18 @@ describe('Show Financial Analysis', function () {
                             'taxPaid' => 175_000,
                             'interestPaid' => 82_000,
                             'depreciationAmount' => 12_544,
-                            'totalIncomeExpenseAdjustments' => -23_000,
+                            'incomeExpenseAdjustments' => [
+                                [
+                                    'id' => '1',
+                                    'description' => 'Adjustment 1',
+                                    'amount' => -10_000,
+                                ],
+                                [
+                                    'id' => '2',
+                                    'description' => 'Adjustment 2',
+                                    'amount' => -13_000,
+                                ],
+                            ],
                             'ownersSalaryAdjustments' => -150_000,
                             'dividends' => 125_000,
                         ],
@@ -131,17 +153,17 @@ describe('Show Financial Analysis', function () {
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructure(FinancialAnalysisData::class)
                 ->and($response->json())
-                ->profitability->data->{0}->period2->dataType->not->toBe(DataType::Annualised->value)
-                ->fundingAndServicing->data->{0}->isAnnualised->toBeFalse()
-                ->businessValue->data->{0}->isAnnualised->toBeFalse()
-                ->cashFlow->cashFlowData->{0}->period2->dataType->not->toBe(DataType::Annualised->value)
-                ->cashFlow->cashRatioData->{0}->isAnnualised->toBeFalse()
                 // Annualised period
-                ->profitability->data->{1}->period2->dataType->toBe(DataType::Annualised->value)
-                ->fundingAndServicing->data->{1}->isAnnualised->toBeTrue()
-                ->businessValue->data->{1}->isAnnualised->toBeTrue()
-                ->cashFlow->cashFlowData->{1}->period2->dataType->toBe(DataType::Annualised->value)
-                ->cashFlow->cashRatioData->{1}->isAnnualised->toBeTrue()
+                ->profitability->data->{1}->period2->dataType->not->toBe(DataType::Annualised->value)
+                ->fundingAndServicing->data->{1}->isAnnualised->toBeFalse()
+                ->businessValue->data->{1}->isAnnualised->toBeFalse()
+                ->cashFlow->cashFlowData->{1}->period2->dataType->not->toBe(DataType::Annualised->value)
+                ->cashFlow->cashRatioData->{1}->isAnnualised->toBeFalse()
+                ->profitability->data->{0}->period2->dataType->toBe(DataType::Annualised->value)
+                ->fundingAndServicing->data->{0}->isAnnualised->toBeTrue()
+                ->businessValue->data->{0}->isAnnualised->toBeTrue()
+                ->cashFlow->cashFlowData->{0}->period2->dataType->toBe(DataType::Annualised->value)
+                ->cashFlow->cashRatioData->{0}->isAnnualised->toBeTrue()
             );
     });
 });

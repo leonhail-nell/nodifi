@@ -87,7 +87,6 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                 taxPaid: Money::make(0),
                 interestPaid: Money::make(0),
                 depreciationAmount: Money::make(0),
-                totalIncomeExpenseAdjustments: Money::make(0),
                 ownersSalaryAdjustments: Money::make(0),
                 dividends: Money::make(0),
                 lending: new Lending(
@@ -134,7 +133,6 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                 taxPaid: Money::make(0),
                 interestPaid: Money::make(0),
                 depreciationAmount: Money::make(0),
-                totalIncomeExpenseAdjustments: Money::make(0),
                 ownersSalaryAdjustments: Money::make(0),
                 dividends: Money::make(0),
                 lending: null,
@@ -211,7 +209,13 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                             'taxPaid' => 100_000,
                             'interestPaid' => 200_000,
                             'depreciationAmount' => 300_000,
-                            'totalIncomeExpenseAdjustments' => 400_000,
+                            'incomeExpenseAdjustments' => [
+                                [
+                                    'id' => '1',
+                                    'description' => 'Adjustment 1',
+                                    'amount' => 400_000,
+                                ],
+                            ],
                             'ownersSalaryAdjustments' => 400_000,
                             'dividends' => 500_000,
                             'balanceSheet' => [
@@ -338,7 +342,13 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                             'taxPaid' => 100_000,
                             'interestPaid' => 200_000,
                             'depreciationAmount' => 300_000,
-                            'totalIncomeExpenseAdjustments' => 400_000,
+                            'incomeExpenseAdjustments' => [
+                                [
+                                    'id' => '1',
+                                    'description' => 'Adjustment 1',
+                                    'amount' => 400_000,
+                                ],
+                            ],
                             'ownersSalaryAdjustments' => 400_000,
                             'dividends' => 500_000,
                             'balanceSheet' => [
@@ -386,7 +396,13 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                             'taxPaid' => 100_000,
                             'interestPaid' => 200_000,
                             'depreciationAmount' => 300_000,
-                            'totalIncomeExpenseAdjustments' => 400_000,
+                            'incomeExpenseAdjustments' => [
+                                [
+                                    'id' => '1',
+                                    'description' => 'Adjustment 1',
+                                    'amount' => 400_000,
+                                ],
+                            ],
                             'ownersSalaryAdjustments' => 400_000,
                             'dividends' => 500_000,
                             'balanceSheet' => [
@@ -529,7 +545,13 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                             'taxPaid' => 100_000,
                             'interestPaid' => 200_000,
                             'depreciationAmount' => 300_000,
-                            'totalIncomeExpenseAdjustments' => 400_000,
+                            'incomeExpenseAdjustments' => [
+                                [
+                                    'id' => '1',
+                                    'description' => 'Adjustment 1',
+                                    'amount' => 400_000,
+                                ],
+                            ],
                             'ownersSalaryAdjustments' => 400_000,
                             'dividends' => 500_000,
                             'balanceSheet' => [
@@ -642,7 +664,7 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                             'taxPaid' => 0,
                             'interestPaid' => 0,
                             'depreciationAmount' => 0,
-                            'totalIncomeExpenseAdjustments' => 0,
+                            'incomeExpenseAdjustments' => [],
                             'ownersSalaryAdjustments' => 0,
                             'dividends' => 0,
                             'balanceSheet' => [

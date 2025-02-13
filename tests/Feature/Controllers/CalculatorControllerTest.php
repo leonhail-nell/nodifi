@@ -293,7 +293,12 @@ describe('Create application calculators', function () {
                                 'taxPaid' => '100000',
                                 'interestPaid' => '100000',
                                 'depreciationAmount' => '100000',
-                                'totalIncomeExpenseAdjustments' => '100000',
+                                'incomeExpenseAdjustment' => [
+                                    [
+                                        'description' => 'Some adjustment',
+                                        'amount' => '100000',
+                                    ],
+                                ],
                                 'ownersSalaryAdjustments' => '100000',
                                 'dividends' => '100000',
                             ],
@@ -491,7 +496,6 @@ describe('Create application calculators', function () {
                         'taxPaid' => '0',
                         'interestPaid' => '0',
                         'depreciationAmount' => '0',
-                        'totalIncomeExpenseAdjustments' => '0',
                         'ownersSalaryAdjustments' => '0',
                         'dividends' => '0',
                     ],
@@ -1176,7 +1180,6 @@ describe('Update application calculators', function () {
                         'taxPaid' => '0',
                         'interestPaid' => '0',
                         'depreciationAmount' => '0',
-                        'totalIncomeExpenseAdjustments' => '0',
                         'ownersSalaryAdjustments' => '0',
                         'dividends' => '0',
                     ],
@@ -1245,7 +1248,6 @@ describe('Update application calculators', function () {
                         'taxPaid' => '0',
                         'interestPaid' => '0',
                         'depreciationAmount' => '0',
-                        'totalIncomeExpenseAdjustments' => '0',
                         'ownersSalaryAdjustments' => '0',
                         'dividends' => '0',
                     ],
@@ -1338,7 +1340,6 @@ describe('Update application calculators', function () {
                         'taxPaid' => '0',
                         'interestPaid' => '0',
                         'depreciationAmount' => '0',
-                        'totalIncomeExpenseAdjustments' => '0',
                         'ownersSalaryAdjustments' => '0',
                         'dividends' => '0',
                     ],
@@ -1367,7 +1368,6 @@ describe('Update application calculators', function () {
                         'taxPaid' => '0',
                         'interestPaid' => '0',
                         'depreciationAmount' => '0',
-                        'totalIncomeExpenseAdjustments' => '0',
                         'ownersSalaryAdjustments' => '0',
                         'dividends' => '0',
                     ],
@@ -1383,7 +1383,6 @@ describe('Update application calculators', function () {
                         'taxPaid' => '0',
                         'interestPaid' => '0',
                         'depreciationAmount' => '0',
-                        'totalIncomeExpenseAdjustments' => '0',
                         'ownersSalaryAdjustments' => '0',
                         'dividends' => '0',
                     ],
@@ -1391,6 +1390,125 @@ describe('Update application calculators', function () {
             ],
             CalculatorType::FinancialScorecard,
             DataSource::Manual->value,
+            Scorecard::class,
+        ],
+        'Financial Scorecard with Income Expense Adjustments and Amortisation' => [
+            [
+                'businessName' => "Mike's Crayon Emporium",
+                'businessId' => 'some business id',
+                'numberOfPeriods' => '1',
+                'periodType' => PeriodType::Financial->value,
+                'description' => 'some calculator description',
+                'toYear' => '2024',
+                'incomeExpenseAdjustments' => [
+                    [
+                        'id' => 'income-adjustment-1',
+                        'description' => 'my first income adjustment',
+                        'periods' => [
+                            [
+                                'year' => '2025',
+                                'amount' => '90',
+                            ],
+                            [
+                                'year' => '2024',
+                                'amount' => '10',
+                            ],
+                        ],
+                    ],
+                    [
+                        'id' => 'income-adjustment-2',
+                        'description' => 'my second income adjustment',
+                        'periods' => [
+                            [
+                                'year' => '2025',
+                                'amount' => '20',
+                            ],
+                            [
+                                'year' => '2024',
+                                'amount' => '10',
+                            ],
+                        ],
+                    ],
+                ],
+                'periods' => [
+                    [
+                        'year' => '2024',
+                        'dataType' => DataType::Interim->value,
+                        'numberOfMonths' => '1',
+                        'operatingRevenue' => '0',
+                        'costOfGoodsSold' => '0',
+                        'netProfitBeforeTax' => '0',
+                        'taxPaid' => '0',
+                        'interestPaid' => '0',
+                        'depreciationAmount' => '0',
+                        'amortisationAmount' => '0',
+                        'ownersSalaryAdjustments' => '0',
+                        'dividends' => '0',
+                    ],
+                ],
+            ],
+            CalculatorType::FinancialScorecard,
+            null,
+            Scorecard::class,
+        ],
+        'Financial Scorecard with Income Expense Adjustments and Amortisation' => [
+            [
+                'businessName' => "Mike's Crayon Emporium",
+                'businessId' => 'some business id',
+                'numberOfPeriods' => '1',
+                'periodType' => PeriodType::Financial->value,
+                'description' => 'some calculator description',
+                'toYear' => '2024',
+                'incomeExpenseAdjustments' => [
+                    [
+                        'id' => 'income-adjustment-1',
+                        'description' => 'my first income adjustment',
+                        'periods' => [
+                            [
+                                'year' => '2025',
+                                'amount' => '90',
+                            ],
+                            [
+                                'year' => '2024',
+                                'amount' => '10',
+                            ],
+                        ],
+                    ],
+                    [
+                        'id' => 'income-adjustment-2',
+                        'description' => 'my second income adjustment',
+                        'periods' => [
+                            [
+                                'year' => '2025',
+                                'amount' => '20',
+                            ],
+                            [
+                                'year' => '2024',
+                                'amount' => '10',
+                            ],
+                        ],
+                    ],
+                ],
+                'periods' => [
+                    [
+                        'year' => '2024',
+                        'dataType' => DataType::Interim->value,
+                        'numberOfMonths' => '1',
+                        'operatingRevenue' => '0',
+                        'costOfGoodsSold' => '0',
+                        'netProfitBeforeTax' => '0',
+                        'taxPaid' => '0',
+                        'interestPaid' => '0',
+                        'depreciationAmount' => '0',
+                        'amortisationAmount' => '0',
+                        'totalIncomeExpenseAdjustments' => '20',
+                        'ownersSalaryAdjustments' => '0',
+                        'dividends' => '0',
+                    ],
+                ],
+            ],
+            CalculatorType::FinancialScorecard,
+            null,
             Scorecard::class,
         ],
         'BAS Calculator' => [
