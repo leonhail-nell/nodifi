@@ -136,6 +136,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
                 <AssetsAndLiabilitiesTable
                   assetsLiabilities={individualPersonData?.assetsLiabilities}
                   showHeaderTotals
+                  showOwners
                 />
               </Stack>
             </Stack>

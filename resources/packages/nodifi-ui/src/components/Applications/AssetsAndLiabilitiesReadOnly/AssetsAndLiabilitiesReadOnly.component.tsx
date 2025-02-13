@@ -78,19 +78,19 @@ export const AssetsAndLiabilitiesReadOnly = ({ assetsLiabilities }: AssetsAndLia
 
       {assetsLiabilities.household && (
         <TabPanel currentTab={currentTab} value={assetsLiabilities.household.id}>
-          <AssetsAndLiabilitiesTable assetsLiabilities={assetsLiabilities.household} showHeaderTotals />
+          <AssetsAndLiabilitiesTable assetsLiabilities={assetsLiabilities.household} showHeaderTotals showOwners />
         </TabPanel>
       )}
 
       {assetsLiabilities.primary && (
         <TabPanel currentTab={currentTab} value={assetsLiabilities.primary.id}>
-          <AssetsAndLiabilitiesTable assetsLiabilities={assetsLiabilities.primary} showHeaderTotals />
+          <AssetsAndLiabilitiesTable assetsLiabilities={assetsLiabilities.primary} showHeaderTotals showOwners />
         </TabPanel>
       )}
 
       {assetsLiabilities.secondary && (
         <TabPanel currentTab={currentTab} value={assetsLiabilities.secondary.id}>
-          <AssetsAndLiabilitiesTable assetsLiabilities={assetsLiabilities.secondary} showHeaderTotals />
+          <AssetsAndLiabilitiesTable assetsLiabilities={assetsLiabilities.secondary} showHeaderTotals showOwners />
         </TabPanel>
       )}
     </>

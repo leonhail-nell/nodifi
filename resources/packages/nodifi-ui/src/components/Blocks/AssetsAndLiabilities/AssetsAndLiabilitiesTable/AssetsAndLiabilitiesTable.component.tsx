@@ -113,7 +113,7 @@ export const AssetsAndLiabilitiesTable = ({
           {isAssetsAndLiabilitiesEmpty ? (
             <TableBody>
               <StyledTableRow noCursor>
-                <TableCell colSpan={6}>No Assets & Liabilities Found</TableCell>
+                <TableCell colSpan={showOwners ? 7 : 6}>No Assets & Liabilities Found</TableCell>
               </StyledTableRow>
             </TableBody>
           ) : (

@@ -140,6 +140,7 @@ export const IndividualCommercialPersonDetails = ({
                 <AssetsAndLiabilitiesTable
                   assetsLiabilities={individualPersonData?.assetsLiabilities}
                   showHeaderTotals
+                  showOwners
                 />
               </Stack>
             </Stack>
