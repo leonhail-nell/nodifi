@@ -102,11 +102,11 @@ class CreateSalesforceApplicationRequest extends FormRequest
                 'boolean',
             ],
             'people.*.email' => [
-                'required_without:mobilePhone',
+                'nullable',
                 'email',
             ],
             'people.*.mobilePhone' => [
-                'required_without:email',
+                'nullable',
                 new MobilePhone(),
             ],
             'people.*.dateOfBirth' => [
@@ -159,7 +159,7 @@ class CreateSalesforceApplicationRequest extends FormRequest
                 'required',
             ],
             'businesses.*.businessPhoneNumber' => [
-                'required',
+                'nullable',
                 new AustralianPhone(),
             ],
             'businesses.*.kind' => [
