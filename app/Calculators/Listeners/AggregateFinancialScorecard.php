@@ -34,13 +34,6 @@ class AggregateFinancialScorecard
         }
 
         $this->when($this->calculator->shouldAggregate() && $this->calculator->isAggregateRoot(), function () {
-            ray($this->childScorecards());
-
-            ray($this->childScorecards()->reduce(
-                fn (Scorecard $carry, ?Scorecard $child) => $carry->aggregate($child ?: Scorecard::blank()),
-                Scorecard::blank()
-            ));
-
             $this->calculator->update([
                 'input' => $this->childScorecards()->reduce(
                     fn (Scorecard $carry, ?Scorecard $child) => $carry->aggregate($child ?: Scorecard::blank()),
