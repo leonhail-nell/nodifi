@@ -72,3 +72,19 @@ it('removes a person from the loan and makes the applicant primary', function ()
     expect($parts)->toHaveCount(1);
     expect($parts->first()->priority)->toBe(1);
 });
+
+it('removes a correct person from the application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->consumerJoint()->create();
+
+    $primaryApplicant = $application->primaryApplicant();
+    $secondaryPerson = $application->secondaryPerson();
+
+    (new RemovePersonFromLoan())->__invoke($primaryApplicant);
+
+    $parts = $application->parts->filter->isApplicant();
+
+    expect($parts)->toHaveCount(1);
+    expect($primaryApplicant->parentParts()->first())->toBeNull();
+    expect($parts->pluck('id')->toArray())->toContain($secondaryPerson->parentParts()->first()->id);
+});

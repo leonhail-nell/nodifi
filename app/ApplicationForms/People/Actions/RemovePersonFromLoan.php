@@ -32,29 +32,26 @@ class RemovePersonFromLoan
             ValidationException::withMessages(['application' => 'Cannot remove person as they are the only applicant on this application.'])
         );
 
-        if ($person->isNonBorrower()) {
-            $person->parentParts()->delete();
+        $person->parentParts()->delete();
 
+        if ($person->isNonBorrower()) {
             return $person;
         }
 
         $partTree = PartTree::make($application);
 
-        $secondaryApplicant = $partTree
-            ->applicants(Person::class)
-            ->filter(fn (Person $person) => $person->isNonPrimaryApplicant())
-            ->first();
+        if ($secondaryPerson = $application->secondaryPerson()) {
+            $partTree
+                ->parts()
+                ->where('kind_id', Kinds\Part::applicant())
+                ->each(fn (Part $part) => $part->delete());
 
-        $partTree
-            ->parts()
-            ->where('kind_id', Kinds\Part::applicant())
-            ->each(fn (Part $part) => $part->delete());
-
-        AddApplicationPart::make($application->refresh())
-            ->add($secondaryApplicant)
-            ->toLoan()
-            ->asPrimaryApplicant()
-            ->save();
+            AddApplicationPart::make($application->refresh())
+                ->add($secondaryPerson)
+                ->toLoan()
+                ->asPrimaryApplicant()
+                ->save();
+        }
 
         return $person->refresh();
     }
