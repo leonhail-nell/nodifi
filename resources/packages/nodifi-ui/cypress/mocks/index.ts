@@ -61,6 +61,7 @@ import { useGetSecurities } from './useGetSecurities.mock';
 import { useGetServicingDetails } from './useGetServicingDetails.mock';
 import { useGetTheme } from './useGetTheme.mock';
 import { useGlassGuide } from './useGlassGuide.mock';
+import { useIncome } from './useIncome.mock';
 import { useIncomes } from './useIncomes.mock';
 import { useIndividualDetails } from './useIndividualDetails.mock';
 import { useLenders } from './useLenders.mock';
@@ -182,4 +183,5 @@ export const handlers = [
   ...useFormulas,
   ...useGetCalculator,
   ...useFinancialScorecard,
+  ...useIncome,
 ];

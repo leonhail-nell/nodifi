@@ -1,4 +1,5 @@
 import { EmploymentJobStatusOptions, PeopleFrequencyOptions, stateOptions } from '@/constants';
+import { NodifiEnumValuesEmploymentJobStatus } from '@/types/enums';
 import { application, incomes, person } from '@cy/fixtures';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
@@ -250,6 +251,40 @@ describe('Income Step', () => {
       cy.contains('p', 'Commission').should('not.exist');
       cy.contains('p', 'Work Allowance').should('not.exist');
       cy.contains('p', 'On Probation').should('not.exist');
+    });
+  });
+
+  it('will not validate the on-probation field if the person is self-employed', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json({
+          ...incomes.get,
+          currentIncomes: [{ ...incomes.incomes[0], kind: { id: '12-29', name: 'Self-Employed' } }],
+        });
+      }),
+    ]);
+
+    cy.clickButton('Income');
+
+    cy.contains('Self Employed').click();
+
+    cy.getByName('individualIncome.startDate').clear().type(format(new Date(), 'dd/MM/yyyy'));
+    cy.autocomplete('individualIncome.employmentStatus', [
+      NodifiEnumValuesEmploymentJobStatus.SelfEmployedOther,
+      NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany,
+      NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader,
+    ]);
+    cy.getByName('individualIncome.employmentStatus').should('have.value', 'Self-Employed - Sole-Trader');
+
+    cy.getByName('individualIncome.onProbation').should('not.exist');
+
+    cy.clickByData('primaryAction');
+    cy.contains('On probation is required').should('not.exist');
+
+    cy.getByData('current-income-table').within(() => {
+      cy.get('tbody').children().should('have.length', 2);
+
+      cy.contains('td', 'Self-Employed').should('exist');
     });
   });
 });

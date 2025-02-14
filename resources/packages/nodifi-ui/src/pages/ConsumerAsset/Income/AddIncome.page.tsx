@@ -168,38 +168,36 @@ export const AddIncome = () => {
   }, [addNotification, application, createIncome, handleSubmit, navigate, person]);
 
   return (
-    <>
-      <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
-        <PageHeader>
-          <NavigationBack to={'../'} />
+    <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
+      <PageHeader>
+        <NavigationBack to={'../'} />
 
-          <PageTitle title={title} subtitle={data?.name} subtitleProps={{ textTransform: 'capitalize' }}></PageTitle>
-        </PageHeader>
+        <PageTitle title={title} subtitle={data?.name} subtitleProps={{ textTransform: 'capitalize' }}></PageTitle>
+      </PageHeader>
 
-        <PageContent>
-          {!kind ? (
-            <IncomeTypeSelector onSelected={handleSelect} />
-          ) : (
-            <FormProvider {...methods}>
-              <IncomeFormMapper kind={kind} applicants={applicants} />
-            </FormProvider>
-          )}
-        </PageContent>
-
-        {!!kind && (
-          <PageActions
-            primaryAction={{
-              text: 'Save',
-              onClick: handleSave,
-              buttonProps: { loading: createIncomeIsLoading },
-            }}
-            secondaryAction={{
-              text: 'Cancel',
-              onClick: () => navigate('../'),
-            }}
-          />
+      <PageContent>
+        {!kind ? (
+          <IncomeTypeSelector onSelected={handleSelect} />
+        ) : (
+          <FormProvider {...methods}>
+            <IncomeFormMapper kind={kind} applicants={applicants} />
+          </FormProvider>
         )}
-      </PageContainer>
-    </>
+      </PageContent>
+
+      {!!kind && (
+        <PageActions
+          primaryAction={{
+            text: 'Save',
+            onClick: handleSave,
+            buttonProps: { loading: createIncomeIsLoading },
+          }}
+          secondaryAction={{
+            text: 'Cancel',
+            onClick: () => navigate('../'),
+          }}
+        />
+      )}
+    </PageContainer>
   );
 };

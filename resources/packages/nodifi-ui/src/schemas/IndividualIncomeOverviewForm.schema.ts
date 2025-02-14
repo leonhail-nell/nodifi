@@ -19,7 +19,12 @@ export const individualIncomeOverviewFormSchema = z.object({
       employmentStatus: z.nativeEnum(NodifiEnumValuesEmploymentJobStatus).nullable(),
       jobTitle: z.string(),
     })
-    .superRefine(({ startDate, endDate, onProbation }, ctx) => {
+    .superRefine(({ startDate, endDate, onProbation, employmentStatus }, ctx) => {
+      const isSelfEmployed =
+        employmentStatus === NodifiEnumValuesEmploymentJobStatus.SelfEmployedOther ||
+        employmentStatus === NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader ||
+        employmentStatus === NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany;
+
       if (startDate && endDate && isBefore(endDate, startDate)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
@@ -28,7 +33,7 @@ export const individualIncomeOverviewFormSchema = z.object({
         });
       }
 
-      if (startDate && differenceInMonths(new Date(), startDate) <= 6 && onProbation === null) {
+      if (startDate && differenceInMonths(new Date(), startDate) <= 6 && onProbation === null && !isSelfEmployed) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: 'On probation is required',
