@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Lodata;
 
-use App\Data\PartMetaData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
@@ -118,8 +117,8 @@ it('can create a part with metadata', function () {
             'parent_partable_type' => 'businesses',
             'child_partable_id' => $person->id,
             'child_partable_type' => 'people',
-            'metadata_purpose' => 'This is my purpose',
-            'metadata_consolidatedGroupName' => 'Starks Industry Pty Ltd',
+            'purpose' => 'This is my purpose',
+            'consolidatedGroupName' => 'Starks Industry Pty Ltd',
         ])
         ->assertCreated();
 
@@ -149,18 +148,21 @@ it('can get part with metadata', function () {
             'parent_partable_type' => 'businesses',
             'child_partable_id' => $person->id,
             'child_partable_type' => 'people',
-            'metadata_purpose' => 'This is my purpose',
-            'metadata_consolidatedGroupName' => 'Starks Industry Pty Ltd',
+            'purpose' => 'This is my purpose',
+            'consolidatedGroupName' => 'Starks Industry Pty Ltd',
         ])
         ->assertCreated();
 
     $response = $this
         ->actingAs($user)
-        ->getJson("/odata/Parts/{$application->parts->first()->id}")
+        ->getJson("/odata/Parts({$application->parts->first()->id})")
         ->assertOk();
 
-    expect($response->getResource()->getSource()->metadata)
-        ->toBeInstanceOf(PartMetaData::class)
-        ->purpose->toBe('This is my purpose')
-        ->consolidatedGroupName->toBe('Starks Industry Pty Ltd');
+    ob_start();
+    $response->sendContent();
+    $content = ob_get_clean();
+
+    expect(json_decode($content))
+        ->metadata_purpose->toBe('This is my purpose')
+        ->metadata_consolidatedGroupName->toBe('Starks Industry Pty Ltd');
 });

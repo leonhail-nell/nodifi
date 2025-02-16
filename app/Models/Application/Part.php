@@ -9,6 +9,7 @@ use App\Models\Model;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -158,6 +159,20 @@ class Part extends Model implements FamResource
                 PartKind::partner(),
                 PartKind::trustee(),
             ]
+        );
+    }
+
+    protected function metadataPurpose(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->metadata->purpose,
+        );
+    }
+
+    protected function metadataConsolidatedGroupName(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->metadata->consolidatedGroupName,
         );
     }
 }

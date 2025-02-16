@@ -23,8 +23,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     LodataString(name: 'child_partable_id', source: 'child_partable_id'),
     LodataString(name: 'child_partable_type', source: 'child_partable_type'),
     LodataString(name: 'priority', source: 'priority'),
-    LodataString(name: 'metadata_purpose', source: 'metadata->purpose'),
-    LodataString(name: 'metadata_consolidatedGroupName', source: 'metadata->consolidatedGroupName'),
+    LodataString(name: 'purpose', source: 'metadata->purpose'),
+    LodataString(name: 'consolidatedGroupName', source: 'metadata->consolidatedGroupName'),
+    LodataString(name: 'metadata_purpose', source: 'metadata_purpose'),
+    LodataString(name: 'metadata_consolidatedGroupName', source: 'metadata_consolidatedGroupName'),
 ]
 class Part extends NodifiPart
 {
