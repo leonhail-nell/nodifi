@@ -207,6 +207,6 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
         expect($consolidatedScorecard->refresh())
             ->aggregate_children->toHaveCount(2)
             ->input->not->toBeNull()
-            ->input->periods->first()->operatingRevenue->toEqual(Money::make(10_000_000));
+            ->input->periods->first()->operatingRevenue->toEqual(Money::make(8_000_000));
     });
 });

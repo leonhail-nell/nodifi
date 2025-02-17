@@ -59,7 +59,7 @@ class Scorecard extends CalculatorInput
             toYear: $data['toYear'],
             collectedIncomeExpenseAdjustments: $collectedIncomeExpenseAdjustments,
             periodType: PeriodType::from($data['periodType']),
-            periods: Period::fromRequest(new DataCollection(Period::class, $data['periods'])),
+            periods: Period::fromRequest(new DataCollection(Period::class, collect($data['periods'])->sortByDesc('year')->values())),
             collectedPeriods: $collectedPeriods,
         );
     }

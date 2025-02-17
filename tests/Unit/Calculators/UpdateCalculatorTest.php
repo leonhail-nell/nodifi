@@ -51,7 +51,7 @@ describe(UpdateCalculatorAction::class, function () {
         expect($parent->refresh()->input)
             ->not->toBeNull()
             ->and($parent->input->periods->toCollection()->last())
-            ->operatingRevenue->toEqual(Money::make(100_000));
+            ->operatingRevenue->toEqual(Money::make(5_000_000));
     });
 
     it('recalculates the consolidated group scorecard each time a child is updated', function () {
@@ -75,7 +75,7 @@ describe(UpdateCalculatorAction::class, function () {
         expect($parent->refresh()->input)
             ->not->toBeNull()
             ->and($parent->input->periods->toCollection()->last())
-            ->operatingRevenue->toEqual(Money::make(4_100_000));
+            ->operatingRevenue->toEqual(Money::make(10_000_000));
 
         $child2 = Calculator::find($parent->aggregate_children[1]);
 
@@ -87,6 +87,6 @@ describe(UpdateCalculatorAction::class, function () {
         expect($parent->refresh()->input)
             ->not->toBeNull()
             ->and($parent->input->periods->toCollection()->last())
-            ->operatingRevenue->toEqual(Money::make(200_000));
+            ->operatingRevenue->toEqual(Money::make(10_000_000));
     });
 });

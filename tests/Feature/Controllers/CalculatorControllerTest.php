@@ -251,10 +251,10 @@ describe('Create application calculators', function () {
                     ->aggregateChildren->toHaveCount(2)
                     ->input->not->toBeNull()
                     ->input->periods->toHaveCount(4)
-                    ->input->periods->{0}->year->toBe('2021')
+                    ->input->periods->{0}->year->toBe('2024')
                     ->and($calculator->input->periods->toCollection()->pluck('year'))
                     ->toHaveCount(5)
-                    ->first()->toBe('2020')
+                    ->first()->toBe('2024')
             );
 
         Event::assertDispatched(
@@ -317,8 +317,8 @@ describe('Create application calculators', function () {
                     ->aggregateChildren->toHaveCount(2)
                     ->input->not->toBeNull()
                     ->input->periods->toHaveCount(4)
-                    ->input->periods->{3}->year->toBe('2024')
-                    ->input->periods->{3}->operatingRevenue->value->toBe('4600000.00')
+                    ->input->periods->{3}->year->toBe('2021')
+                    ->input->periods->{3}->operatingRevenue->value->toBe('5000000.00')
             );
 
         Event::assertDispatched(
