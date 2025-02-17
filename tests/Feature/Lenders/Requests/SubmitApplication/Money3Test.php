@@ -2,8 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Lenders\Integrations\Money3\DataTransferObjects\Expense;
+use App\Lenders\Integrations\Money3\Enum\ExpenseType;
 use App\Lenders\Integrations\Money3\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
+use App\Models\Application\Expense as ApplicationExpense;
+use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
+use App\Nodifi\Enum\Values\Frequency;
 use Database\Seeders\Tests\Applications\Consumer\Money3Seeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
@@ -68,3 +73,23 @@ function money3ApplicationRequestFromApplication(Application $application)
 
     expect($data)->toMatchSnapshot();
 }
+
+it('correctly sets expense type', function () {
+    $application = Application::firstWhere('guid', Money3Seeder::APPLICATION_SECURED_MONEY_3);
+    $application->expenses()->delete();
+
+    $application->primaryApplicant()->expenses()->save(
+        $expense = ApplicationExpense::factory()->create([
+            'kind_id' => (string) ExpenseKind::buyNowPayLater(),
+            'payment_amount' => 2412,
+            'payment_frequency' => (string) Frequency::monthly(),
+        ])
+    );
+    $application->expenses()->save($expense);
+
+    $expense = Expense::fromModel($expense);
+
+    expect(($expenseTypeEnum = $expense->expenseType)->value)
+        ->toBe('Other Expenses')
+        ->and($expenseTypeEnum)->toBeInstanceOf(ExpenseType::class);
+});

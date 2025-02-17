@@ -79,6 +79,7 @@ class ExpenseType extends BaseEnum implements Nodifiable
             NodifiExpense::mortgageInvestment()->value => static::mortgageRent()->value,
             NodifiExpense::otherExpense()->value => static::otherLoans()->value,
             NodifiExpense::outstandingTaxation()->value => static::otherLoans()->value,
+            NodifiExpense::buyNowPayLater()->value => static::otherExpenses()->value,
         ];
     }
 
