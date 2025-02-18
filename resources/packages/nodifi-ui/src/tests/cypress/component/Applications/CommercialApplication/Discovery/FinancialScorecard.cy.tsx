@@ -36,7 +36,7 @@ describe('FinancialScorecard', () => {
     cy.letItCook();
 
     cy.contains('Financial Scorecard').should('exist');
-    cy.autocomplete('input.periodType', ['Financial Scorecard']);
+    cy.autocomplete('input.periodType', ['Financial Year']);
     cy.autocomplete('input.numberOfPeriods', ['4']);
     cy.autocomplete('input.toYear', ['2025']);
 

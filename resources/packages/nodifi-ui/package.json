@@ -18,7 +18,7 @@
     "test": "vitest run",
     "cypress:component": "cypress run --component --quiet",
     "cypress:e2e": "cypress run --e2e",
-    "cypress:open": "cypress open-ct --browser electron",
+    "cypress:open": "npx cypress open --component --browser electron",
     "initMsw": "npx msw init"
   },
   "dependencies": {
@@ -92,7 +92,7 @@
     "@typescript-eslint/parser": "^8.20.0",
     "@vitejs/plugin-react-swc": "^3.3.2",
     "babel-plugin-istanbul": "^7.0.0",
-    "cypress": "^13.17.0",
+    "cypress": "14.0.3",
     "cypress-real-events": "^1.13.0",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.0.1",

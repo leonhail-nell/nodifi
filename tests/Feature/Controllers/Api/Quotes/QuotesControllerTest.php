@@ -346,7 +346,7 @@ it('can edit quote setting', function (): void {
             'assetType' => AssetType::MotorVehicle->value,
             'saleType' => SaleType::dealer()->value,
             'assetCondition' => Condition::new()->value,
-            'purchasePrice' => 10000,
+            'purchasePrice' => 20000,
             'amountRequired' => 10000,
             'deposit' => 0,
             'vehicleYear' => '2022',

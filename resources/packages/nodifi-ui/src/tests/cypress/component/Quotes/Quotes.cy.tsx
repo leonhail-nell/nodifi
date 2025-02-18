@@ -29,4 +29,10 @@ describe('Quotes', () => {
     cy.contains('Loan Requirement Details').should('exist');
     cy.contains('Applicant Situation').should('exist');
   });
+
+  it('back button navigates from template page back to create quote page', () => {
+    cy.navigateTo('/quotes/create/template');
+    cy.clickButton('Back');
+    cy.contains('Quote Wizard').should('exist');
+  });
 });

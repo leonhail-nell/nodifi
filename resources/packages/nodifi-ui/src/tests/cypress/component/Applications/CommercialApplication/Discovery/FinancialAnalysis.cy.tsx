@@ -40,7 +40,7 @@ describe('Discovery', () => {
     cy.clickByData('profitabilityCharts.ebitda');
     cy.clickByData('profitabilityCharts.returnOnTotalAssets');
     cy.clickByData('profitabilityCharts.returnOnTotalEquity');
-    cy.getByName('profitabilityComments').clear().type('Sample Comments');
+    cy.textBoxField('profitabilityComments').clear().type('Sample Comments');
     cy.clickByData('primaryAction');
     cy.contains('Successfully Saved').should('exist');
     cy.contains('h2', 'Profitability').should('exist');
@@ -53,7 +53,7 @@ describe('Discovery', () => {
     cy.clickByData('cashFlowCharts.inventoryDays');
     cy.clickByData('cashFlowCharts.payableDays');
     cy.clickByData('cashFlowCharts.workingCapitalDays');
-    cy.getByName('cashFlowComments').clear().type('Sample Comments');
+    cy.textBoxField('cashFlowComments').clear().type('Sample Comments');
     cy.clickByData('primaryAction');
     cy.contains('Successfully Saved').should('exist');
     cy.contains('h2', 'Cash Flow').should('exist');
@@ -66,7 +66,7 @@ describe('Discovery', () => {
     cy.clickByData('fundingAndServicingCharts.debtToEquity');
     cy.clickByData('fundingAndServicingCharts.debtToEbitda');
     cy.clickByData('fundingAndServicingCharts.interestCover');
-    cy.getByName('fundingAndServicingComments').clear().type('Sample Comments');
+    cy.textBoxField('fundingAndServicingComments').clear().type('Sample Comments');
     cy.clickByData('primaryAction');
     cy.contains('Successfully Saved').should('exist');
     cy.contains('h2', 'Funding and Debt Servicing').should('exist');
@@ -75,7 +75,7 @@ describe('Discovery', () => {
   it('can render and save the business value page', () => {
     cy.clickByData('business-value-tab').click();
     cy.contains('h2', 'Business Value').should('exist');
-    cy.getByName('businessValue').clear().type('Sample data');
+    cy.textBoxField('businessValue').clear().type('Sample data');
     cy.clickByData('primaryAction');
     cy.contains('Successfully Saved').should('exist');
     cy.contains('h2', 'Business Value').should('exist');
@@ -84,7 +84,7 @@ describe('Discovery', () => {
   it('can render and save the industry analysis page', () => {
     cy.clickByData('industry-analysis-tab').click();
     cy.contains('h2', 'Industry Analysis').should('exist');
-    cy.getByName('industryAnalysis').clear().type('Sample data');
+    cy.textBoxField('industryAnalysis').clear().type('Sample data');
     cy.clickByData('primaryAction');
     cy.contains('Successfully Saved').should('exist');
     cy.contains('h2', 'Industry Analysis').should('exist');
@@ -93,7 +93,7 @@ describe('Discovery', () => {
   it('can render and save the observations page', () => {
     cy.clickByData('observations-tab').click();
     cy.contains('h2', 'Observations').should('exist');
-    cy.getByName('observations').type('Sample data');
+    cy.textBoxField('observations').clear().type('Sample data');
     cy.clickByData('primaryAction');
     cy.contains('Successfully Saved').should('exist');
     cy.contains('h2', 'Observations').should('exist');

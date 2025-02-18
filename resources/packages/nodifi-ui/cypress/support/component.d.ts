@@ -1,4 +1,4 @@
-import { mount } from 'cypress/react18';
+import { mount } from 'cypress/react';
 import { HttpHandler } from 'msw';
 import { RouterNavigateOptions, To } from 'react-router-dom';
 import { mountRouterComponentWithContainerType } from './component-support';
@@ -21,6 +21,7 @@ declare global {
       ignoreHttpErrors: () => void;
       drag: (options: DragType) => Chainable;
       radioByName: (name: string, options: string[]) => Chainable;
+      textBoxField: (name: string) => Chainable;
       checkboxByName: (name: string, options: string[]) => Chainable;
       autocomplete: (name: string, options: { label: string; value: string }[] | string[]) => Chainable;
       getByName: (name: string) => Chainable;

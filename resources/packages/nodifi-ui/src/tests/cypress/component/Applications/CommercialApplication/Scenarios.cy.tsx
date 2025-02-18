@@ -95,14 +95,14 @@ describe('Scenarios', () => {
 
     cy.getByName('name').clear().type('This is the scenario name');
     cy.getByName('description').clear().type('This is the scenario description');
-    cy.getByName('securityComments').scrollIntoView().click().clear().type('This is the security comments.');
-    cy.getByName('proposedCreditConditions')
+    cy.textBoxField('securityComments').scrollIntoView().click().clear().type('This is the security comments.');
+    cy.textBoxField('proposedCreditConditions')
       .scrollIntoView()
       .click()
       .clear()
       .type('This is the proposed credit conditions');
-    cy.getByName('proposedPricing').scrollIntoView().click().clear().type('This is the proposed pricing.');
-    cy.getByName('recommendations').scrollIntoView().click().clear().type('This is the recommendations.');
+    cy.textBoxField('proposedPricing').scrollIntoView().click().clear().type('This is the proposed pricing.');
+    cy.textBoxField('recommendations').scrollIntoView().click().clear().type('This is the recommendations.');
   });
 
   it('populates the borrowing entities table', () => {

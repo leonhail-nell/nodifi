@@ -1,5 +1,5 @@
 /// <reference types="./component.d.ts" />
-import { mount } from 'cypress/react18';
+import { mount } from 'cypress/react';
 import { HttpHandler } from 'msw';
 import { handlers } from '../mocks';
 import { autocomplete } from './autocomplete-support';
@@ -10,6 +10,7 @@ import { containsExact } from './contains-support';
 import { drag } from './drag-support';
 import { getByData, getByName } from './get-support';
 import { checkboxByName, radioByName } from './radio-support';
+import { textBoxField } from './text-box-field-support';
 
 Cypress.Commands.add('mount', mount);
 
@@ -79,4 +80,5 @@ Cypress.Commands.add('containsExact', containsExact);
 Cypress.Commands.add('clickByName', clickByName);
 Cypress.Commands.add('clickByData', clickByData);
 Cypress.Commands.add('clickButton', clickButton);
+Cypress.Commands.add('textBoxField', textBoxField);
 Cypress.Commands.add('mountRouterComponentWithContainer', mountRouterComponentWithContainer);

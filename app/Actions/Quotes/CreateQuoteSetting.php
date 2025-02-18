@@ -45,7 +45,7 @@ class CreateQuoteSetting
             'credit_history' => $request->creditStatus()->value,
             'property_owner' => YesNo::fromBooleanValue($request->residentialStatus()->isPropertyOwner())->value,
             'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
-            'vehicle_purchase_price' => $request->amountRequired(),
+            'vehicle_purchase_price' => $request->vehiclePurchasePrice(),
             'deposit' => $request->deposit(),
             'payout_amount' => $request->payoutAmount(),
             'credit_score_range' => $request->creditScore(),

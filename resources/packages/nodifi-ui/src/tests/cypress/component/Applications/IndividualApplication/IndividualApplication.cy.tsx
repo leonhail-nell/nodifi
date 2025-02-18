@@ -564,6 +564,8 @@ describe('Individual application', () => {
       backButton?: string;
     }) => {
       for (const [index, item] of level.entries()) {
+        cy.letItCook(500);
+
         cy.getByData('type-selector').within(($selector) => {
           if (
             $selector.find(`[data-testid="${item.label}-type-selector-collapse"]`).length > 0 &&
@@ -602,10 +604,7 @@ describe('Individual application', () => {
 
     traverseTypeSelector({
       level: AssetsAndLiabilitiesTypes,
-      assertion: () =>
-        cy.wrap(<></>).then(() => {
-          cy.contains('Add Record').should('exist');
-        }),
+      assertion: () => cy.contains('Add Record').should('exist'),
     });
 
     paths.clear();

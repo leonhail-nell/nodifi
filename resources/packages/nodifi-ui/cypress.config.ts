@@ -6,6 +6,7 @@ import istanbul from 'vite-plugin-istanbul';
 
 export default defineConfig({
   component: {
+    projectId: '9ub87d',
     specPattern: '**/*.cy.tsx',
     experimentalSingleTabRunMode: true,
     devServerPublicPathRoute: '',

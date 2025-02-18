@@ -403,7 +403,17 @@ jobs:
       - run: npm install -g yarn
       - run: yarn
       - run: yarn generate
-      - run: yarn workspace nodifi-ui cypress:component
+      - name: Cypress run
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: resources/packages/nodifi-ui
+          install: false
+          component: true
+          quiet: true
+          record: true
+        env:
+          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   docker-lint:
     runs-on: ubuntu-latest
     steps:

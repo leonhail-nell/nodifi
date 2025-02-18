@@ -6,6 +6,7 @@ import {
   FieldWrapper,
   LayoutGrid,
   LoanRequirementsForm,
+  NavigationBack,
   NavigationCard,
   PageContainer,
   PageHeader,
@@ -164,6 +165,8 @@ export const EditQuoteTemplate = ({
   return (
     <PageContainer size="md">
       <PageHeader>
+        <NavigationBack to={'/quotes/create'} />
+
         <PageTitle title="Edit Template" />
       </PageHeader>
 
