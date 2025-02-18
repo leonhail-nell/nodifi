@@ -48,3 +48,27 @@ it('handles a failure in response', function () {
         GetPartners::make('testing', 'elliot.bloem@nodifi.com.au')->send()->dto()
     );
 });
+
+it('can get a partner from email that is not suspended', function () {
+    Saloon::fake([
+        GetPartners::class => MockResponse::fixture('lenders/wisr/get-partners-by-email-with-suspended'),
+    ]);
+
+    $partners = (new GetPartners(
+        partnerCompanyId: config('services.wisr.partner-company-id'),
+        email: 'elliot.bloem@nodifi.test'
+    ))->send();
+
+    expect(count($partners->dto()))
+        ->toBe(2);
+
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $response = $this
+        ->get(route('wisr.partners', ['email' => 'elliot.bloem@nodifi.test']))
+        ->assertOk();
+
+    expect(count($result = $response->json()))
+        ->toBe(1)
+        ->and($result[0])->emailAddress->toBe('elliot.bloem@nodifi.test');
+});

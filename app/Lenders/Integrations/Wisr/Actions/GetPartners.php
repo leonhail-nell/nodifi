@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Wisr\Actions;
 
+use App\Lenders\Integrations\Wisr\DataTransferObjects\Partner;
 use App\Lenders\Integrations\Wisr\Requests;
 use Illuminate\Support\Collection;
 use Saloon\Http\Response;
@@ -24,6 +25,7 @@ final readonly class GetPartners
             ->map(fn (Response $response) => $response->dto())
             ->flatten(1)
             ->filter()
+            ->reject(fn (Partner $partner) => $partner->isSuspended)
             ->values();
     }
 }

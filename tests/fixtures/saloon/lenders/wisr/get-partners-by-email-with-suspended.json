@@ -1,0 +1,17 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "application/json; charset=utf-8",
+    "Strict-Transport-Security": "max-age=2592000max-age=62536000; includeSubDomains; preload",
+    "Request-Context": "appId=",
+    "api-supported-versions": "2.0",
+    "X-WISR-Correlation-ID": "b561eff2-4c92-4407-9b57-3f3efea0d3ad",
+    "X-Cache": "CONFIG_NOCACHE",
+    "X-Azure-Ref": "0wffLZQAAAACV9ILquaSCSbUSMWtGcIAMTUVMMDFFREdFMDkwNgAyYmY1YWU1Zi1iNzYzLTQ5MGYtYjE4NC0yM2QwMzExM2ZhZjM=",
+    "X-APIM-Debug-RateLimit-RemainingCalls": "9",
+    "X-APIM-Debug-RateLimit-TotalCalls": "10",
+    "Date": "Tue, 13 Feb 2024 23:14:08 GMT"
+  },
+  "data": "[{\"emailAddress\":\"elliot.bloem@nodifi.test\",\"partnerId\":\"35e0dcd2-a198-4a9f-b424-a6e6c8f0df8f\",\"brokerageName\":\"sb_Nodifi Brokerage\",\"isSuspended\":false,\"bdm\":\"tester\"},{\"emailAddress\":\"elliot.bloem@nodifi.test\",\"partnerId\":\"35e0dcd2-a198-1we2-h432-a6e6c8f0df8f\",\"brokerageName\":\"sb_Nodifi Brokerage\",\"isSuspended\":true,\"bdm\":\"tester suspended\"}]"
+}
