@@ -10,6 +10,7 @@ use App\Enablement\Actions\GetBoxTokenForApplication;
 use App\Enablement\Data\Responses\ApplicationFilesData;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use Illuminate\Support\Facades\Log;
 
 class ApplicationFilesController extends Controller
 {
@@ -18,6 +19,11 @@ class ApplicationFilesController extends Controller
         GetBoxTokenForApplication $getBoxTokenForApplication,
     ) {
         if (is_null($application->box)) {
+            Log::info('Dispatching `CreateFoldersForApplication` job for `{application}` from `{class}`.', [
+                'application' => $application->guid,
+                'class' => self::class,
+            ]);
+
             CreateFoldersForApplication::dispatch($application);
         }
 

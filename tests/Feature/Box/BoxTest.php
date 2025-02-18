@@ -6,6 +6,7 @@ use App\Box\Box;
 use App\Box\Enums\BoxScope;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Box\Requests\CancelSignRequest;
+use App\Box\Requests\CreateFolder;
 use App\Box\Requests\CreateSignRequest;
 use App\Box\Requests\DownscopeTokenRequest;
 use App\Box\Requests\ListItemsInFolderRequest;
@@ -211,5 +212,36 @@ class BoxTest extends TenantedTestCase
             'test content ignore',
             12345678
         );
+    }
+
+    #[Test]
+    public function returns_a_folder_id_of_zero_when_folder_name_is_reserved(): void
+    {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            CreateFolder::class => MockResponse::fixture('box_folder_conflict_error_name_temporarily_reserved'),
+        ]);
+
+        $box = app(Box::class);
+
+        $folder = $box->createFolder('BoxConflict-NameTemporarilyReserved', self::BOX_TEST_FOLDER);
+
+        $this->assertEquals(0, $folder->id);
+    }
+
+    #[Test]
+    public function it_returns_the_folder_when_it_already_exists(): void
+    {
+        Saloon::fake([
+            TokenRequest::class => MockResponse::fixture('box_token_request'),
+            CreateFolder::class => MockResponse::fixture('box_folder_conflict_error_item_in_use'),
+        ]);
+
+        $box = app(Box::class);
+
+        $response = $box->createFolder('BoxConflict-ItemInUse', self::BOX_TEST_FOLDER);
+
+        $this->assertEquals(145342170946, $response->id);
+        $this->assertEquals('BoxConflict-ItemInUse', $response->name);
     }
 }

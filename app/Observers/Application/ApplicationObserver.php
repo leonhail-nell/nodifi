@@ -11,12 +11,18 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Date;
+use Illuminate\Support\Facades\Log;
 
 class ApplicationObserver
 {
     public function created(Application $application): void
     {
         if (is_null($application->box)) {
+            Log::info('Dispatching `CreateFoldersForApplication` job for `{application}` from `{class}`.', [
+                'application' => $application->guid,
+                'class' => self::class,
+            ]);
+
             CreateFoldersForApplication::dispatch($application)->afterCommit();
         }
     }

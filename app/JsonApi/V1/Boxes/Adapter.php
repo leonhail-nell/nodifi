@@ -4,6 +4,7 @@ namespace App\JsonApi\V1\Boxes;
 
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\JsonApi\V1\FamAdapter;
+use Illuminate\Support\Facades\Log;
 
 class Adapter extends FamAdapter
 {
@@ -20,6 +21,11 @@ class Adapter extends FamAdapter
             return;
         }
 
+        Log::info('Dispatching `CreateFoldersForApplication` job for `{application}` on create from `{class}`.', [
+            'application' => $box->application?->guid ?: '',
+            'class' => self::class,
+        ]);
+
         CreateFoldersForApplication::dispatch($box->application);
     }
 
@@ -33,6 +39,11 @@ class Adapter extends FamAdapter
         if (! config('boxapi.enabled')) {
             return;
         }
+
+        Log::info('Dispatching `CreateFoldersForApplication` job for `{application}` on update from `{class}`.', [
+            'application' => $box->application?->guid ?: '',
+            'class' => self::class,
+        ]);
 
         CreateFoldersForApplication::dispatch($box->application);
     }

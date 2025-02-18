@@ -17,6 +17,7 @@ use App\Nodifi\Services\EvaluateStepStatesService as EvaluateService;
 use App\Role;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class InitDataService extends Service
@@ -254,6 +255,11 @@ class InitDataService extends Service
         ];
 
         if (blank(data_get($boxInfo = $this->application->box, 'folder'))) {
+            Log::info('Dispatching `CreateFoldersForApplication` job for `{application}` from `{class}`.', [
+                'application' => $this->application->guid,
+                'class' => self::class,
+            ]);
+
             CreateFoldersForApplication::dispatchIf(config('services.box.enabled'), $this->application);
 
             return $result;

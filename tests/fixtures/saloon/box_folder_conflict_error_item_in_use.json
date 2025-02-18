@@ -1,0 +1,15 @@
+{
+  "statusCode": 409,
+  "headers": {
+    "Date": "Tue, 26 Sep 2023 06:34:49 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "x-envoy-upstream-service-time": "1014",
+    "box-request-id": "04852d09956406e86b78b27dfade45fab",
+    "cache-control": "no-cache, no-store",
+    "strict-transport-security": "max-age=31536000",
+    "Via": "1.1 google",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+  },
+  "data": "{\"type\":\"error\",\"status\":409,\"code\":\"item_name_in_use\",\"context_info\":{\"conflicts\":[{\"type\":\"folder\",\"id\":\"145342170946\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"BoxConflict-ItemInUse\"}]},\"help_url\":\"http:\\/\\/developers.box.com\\/docs\\/#errors\",\"message\":\"Item with the same name already exists\",\"request_id\":\"j4fyflhi9z387bbz\"}"
+}

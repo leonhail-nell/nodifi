@@ -30,7 +30,7 @@ class CreateFolder extends BoxRequest implements HasBody
 
     public function createDtoFromResponse(Response $response): mixed
     {
-        if ($response->status() == IlluminateResponse::HTTP_CONFLICT) {
+        if ($response->status() === IlluminateResponse::HTTP_CONFLICT) {
             return Folder::make(['id' => (int) $response->json('context_info.conflicts.0.id'), 'name' => $this->name]);
         }
 
@@ -38,7 +38,7 @@ class CreateFolder extends BoxRequest implements HasBody
             return Folder::make(['id' => (int) $response->json('id'), 'name' => $this->name]);
         }
 
-        throw new Exception(sprintf('Unable to create Box folder. %s', $response->json()));
+        throw new Exception(sprintf('Unable to create Box folder. %s', $response->body()));
     }
 
     protected function defaultBody(): array

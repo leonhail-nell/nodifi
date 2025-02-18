@@ -39,18 +39,29 @@ class CreateFoldersForApplication implements ShouldQueue
         $path = sprintf('nodifi-cloud/%s/applications/%s/%s', getCurrentTenantSubDomain(), $b2bFolderName, $b2cFolderName);
 
         $folderId = $this->parentFolderId;
+        $hasEncounteredFolderLock = false;
 
-        $boxFolders = Str::of($path)->explode('/')->mapWithKeys(function ($folder) use (&$folderId, $path, $box) {
+        $boxFolders = Str::of($path)->explode('/')->mapWithKeys(function ($folder) use (&$folderId, $path, $box, &$hasEncounteredFolderLock) {
+            if ($hasEncounteredFolderLock) {
+                return [];
+            }
+
             $folderId = Cache::remember(
                 sprintf('box.%s.%s', $folderId, $folder),
                 null,
                 fn () => $box->createFolder($folder, $folderId)?->id,
             );
 
-            throw_unless($folderId, new Exception("Unable to create Box hierarchy ({$path}) ({$folderId})"));
+            throw_unless(filled($folderId), new Exception("Unable to create Box hierarchy ({$path}) ({$folderId})"));
+
+            $hasEncounteredFolderLock = $folderId === 0;
 
             return [$folder => $folderId];
         });
+
+        if ($hasEncounteredFolderLock) {
+            return;
+        }
 
         $this->application->box()->save(tap(
             $this->application->box ?? BoxModel::make(),

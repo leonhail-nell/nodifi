@@ -10,6 +10,7 @@ use App\Box\Jobs\CreateFoldersForApplication;
 use App\Data\Applications\ApplicationListData;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class ApplicationFilesController extends Controller
@@ -21,6 +22,11 @@ class ApplicationFilesController extends Controller
         $this->authorize('view', $application);
 
         if (is_null($application->box)) {
+            Log::info('Dispatching `CreateFoldersForApplication` job for `{application}` from `{class}`.', [
+                'application' => $application->guid,
+                'class' => self::class,
+            ]);
+
             CreateFoldersForApplication::dispatch($application);
         }
 

@@ -39,6 +39,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Services\LenderFlowService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class ApplicationController extends Controller
@@ -396,6 +397,11 @@ class ApplicationController extends Controller
         ]);
 
         if (is_null($application->box)) {
+            Log::info('Dispatching `CreateFoldersForApplication` job for `{application}` from `{class}`.', [
+                'application' => $application->guid,
+                'class' => self::class,
+            ]);
+
             CreateFoldersForApplication::dispatch($application);
         }
 
