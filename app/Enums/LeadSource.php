@@ -24,8 +24,6 @@ enum LeadSource: string
 
     case ReferralEmployee = 'Referral - Employee';
 
-    case ReferralLMGIntroducer = 'Referral - LMG Introducer';
-
     case ReferralPrivateIntroducer = 'Referral - Private Introducer';
 
     case ReferralWordOfMouth = 'Referral - Word of Mouth';
@@ -38,5 +36,5 @@ enum LeadSource: string
 
     case WebformNodifiCX = 'Webform - NodifiCX';
 
-    case AssetFinanceExchange = 'Asset Finance Exchange';
+    case AssetFinanceExchange = 'Referral - Asset Finance Exchange';
 }

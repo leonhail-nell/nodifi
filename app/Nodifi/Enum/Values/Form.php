@@ -76,7 +76,6 @@ class Form extends Value
             self::nodifiCx() => LeadSource::Purchased,
             self::preApproval() => LeadSource::ReferralWordOfMouth,
             self::priceMyCar() => LeadSource::PaidNodifiCX,
-            self::quickQuote() => LeadSource::ReferralLMGIntroducer,
             self::scenario() => LeadSource::RepeatClientEmailCampaign,
             self::startQuote() => LeadSource::ReferralPrivateIntroducer,
             self::tickNFlick() => LeadSource::RepeatClientReactive,

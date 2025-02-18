@@ -51,7 +51,7 @@ describe(Form::class, function () {
         ],
         'Quick Quote' => [
             fn () => Form::quickQuote(),
-            LeadSource::ReferralLMGIntroducer,
+            LeadSource::Other,
         ],
         'Nodifi CRM' => [
             fn () => Form::nodifiCRM(),
