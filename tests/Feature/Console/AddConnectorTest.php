@@ -28,7 +28,7 @@ beforeEach(function () {
     ]);
 
     $this->tenant = $this->createTenant([
-        'id' => 'tenantconnector'.Str::random(4).ParallelTesting::token(),
+        'id' => 'tenantconnector'.strtolower(Str::random(4).ParallelTesting::token()),
     ], domain: Str::random(10).'.nodifi.test', createDatabase: true);
 
     $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
