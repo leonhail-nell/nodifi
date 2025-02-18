@@ -7,14 +7,7 @@ import {
   SubmitCoPilotDialog,
 } from '@/components';
 import { Modal } from '@/constants';
-import {
-  useApplication,
-  useApplicationType,
-  useFeatureAccess,
-  useModal,
-  usePrintApplication,
-  usePrintIndividualApplication,
-} from '@/hooks';
+import { useApplication, useApplicationType, useFeatureAccess, useModal, usePrintIndividualApplication } from '@/hooks';
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@/types/enums';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
@@ -40,7 +33,6 @@ export const ApplicationHeaderMenu = ({
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
   const { isCommercial } = useApplicationType();
-  const { mutateAsync: printApplication, isLoading: isGeneratingPdf } = usePrintApplication(application);
   const { mutateAsync: printIndividualApplication, isLoading: isPrintingIndividualPdf } =
     usePrintIndividualApplication(application);
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
@@ -79,15 +71,6 @@ export const ApplicationHeaderMenu = ({
       openConfigurePrintApplicationPdfForBusinessApplicantDialog,
       printIndividualApplication,
     ]
-  );
-
-  const handlePrintApplication = useCallback(
-    async (e: MouseEvent<HTMLElement>) => {
-      const { uri } = await printApplication();
-      window.open(uri, '_blank');
-      handleClose(e);
-    },
-    [printApplication, handleClose]
   );
 
   const handleChangeApplicationType = useCallback(
@@ -205,12 +188,6 @@ export const ApplicationHeaderMenu = ({
         : []),
       {
         label: 'Print Application',
-        onClick: handlePrintApplication,
-        icon: isGeneratingPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />,
-        disabled: isGeneratingPdf || applicationData?.applicationUserContext?.isEditApplicationDisabled,
-      },
-      {
-        label: 'Print Application - New',
         onClick: handleNewPrintApplication,
         icon: isPrintingIndividualPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />,
         disabled: isPrintingIndividualPdf || applicationData?.applicationUserContext?.isEditApplicationDisabled,
@@ -258,14 +235,12 @@ export const ApplicationHeaderMenu = ({
     handleGenerateCpdd,
     handleNewPrintApplication,
     handleOpenBugFeedbackDialog,
-    handlePrintApplication,
     handleSendBid,
     handleSendFactFind,
     handleSendPrivacyAndCreditGuide,
     handleSubmitCoPilotApplication,
     isAccessible,
     isCommercial,
-    isGeneratingPdf,
     isPrintingIndividualPdf,
   ]);
 
