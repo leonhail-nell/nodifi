@@ -33,6 +33,7 @@ export const InitialPreferences = ({ loanType }: InitialPreferencesProps) => {
             name="initialPreferences.preferredLoanAmount"
             control={control}
             error={error}
+            placeholder={''}
             decimalScale={2}
           />
         )}
@@ -142,6 +143,7 @@ export const InitialPreferences = ({ loanType }: InitialPreferencesProps) => {
             name="initialPreferences.preferredPayment"
             control={control}
             error={error}
+            placeholder={''}
             decimalScale={2}
           />
         )}

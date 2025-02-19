@@ -16,6 +16,7 @@ describe('Preferences and Priorities Step', () => {
 
     cy.contains('Preferences and Priorities').should('exist');
 
+    cy.getByName('initialPreferences.preferredLoanAmount').should('have.attr', 'placeholder', '');
     cy.getByName('initialPreferences.preferredLoanAmount').clear().type('50,000.00');
     cy.getByName('initialPreferences.preferredLoanAmount').should('have.value', '50,000.00');
 
@@ -36,6 +37,7 @@ describe('Preferences and Priorities Step', () => {
 
     cy.getByName('initialPreferences.preferredSettlement').should('have.value', settlementOptions.at(-1)?.label);
 
+    cy.getByName('initialPreferences.preferredPayment').should('have.attr', 'placeholder', '');
     cy.getByName('initialPreferences.preferredPayment').clear().type('750.00');
     cy.getByName('initialPreferences.preferredPayment').should('have.value', '750.00');
 
