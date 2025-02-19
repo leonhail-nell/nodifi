@@ -13,13 +13,13 @@ export const DriversLicenceIdInformation = () => {
   return (
     <Box data-testid={'drivers-licence-information-section'}>
       <Box marginBottom={1}>
-        <Typography variant="h6">Drivers License</Typography>
+        <Typography variant="h6">Drivers Licence</Typography>
       </Box>
 
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
         <FieldWrapper
           fieldId={'licenceNumber'}
-          label={'License Number'}
+          label={'Licence Number'}
           error={!!errors.idInformation?.driversLicence?.licenceNumber}
           errorMessage={errors.idInformation?.message}
           renderField={(error) => (

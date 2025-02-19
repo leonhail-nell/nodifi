@@ -44,7 +44,7 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
                 name="driversLicence"
               />
             }
-            label="Drivers License"
+            label="Drivers Licence"
           />
           <FormControlLabel
             control={

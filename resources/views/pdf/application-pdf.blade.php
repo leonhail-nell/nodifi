@@ -936,7 +936,7 @@
                                             <div class="data-table-title">Identification</div>
                                             <tr>
                                                 <td style="width: 25%;">
-                                                    <div class="data-table-label">Drivers License State</div>
+                                                    <div class="data-table-label">Drivers Licence State</div>
                                                     <div class="data-table-field">{{$applicant[$key]['Detailed Information']['Identification']['Drivers Licence State'] ? $applicant[$key]['Detailed Information']['Identification']['Drivers Licence State'] : '-'}}</div>
                                                 </td>
                                                 <td style="width: 25%;">
