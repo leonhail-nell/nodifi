@@ -50,7 +50,7 @@ class IndividualIncomeEmployerDetailsData extends Data
             abn: $income->abn ?: '',
             natureOfBusiness: $income->nature_of_business ?: '',
             address: new AddressData(
-                streetNumber: $income->address?->street_number ?: '',
+                streetNumber: $income->address?->street_number_raw ?: '',
                 streetName: $income->address?->street_name ?: '',
                 streetType: $income->address?->street_type ?: '',
                 suburb: $income->address?->suburb ?: '',

@@ -52,7 +52,7 @@ class IndividualIncomeBusinessDetailsData extends Data
             gstRegistered: YesNo::tryFromNull($income->self_employed_gst_registered)?->toBoolean(),
             gstDateRegistered: $income->self_employed_date_registered_gst,
             address: new AddressData(
-                streetNumber: $income->address?->street_number ?: '',
+                streetNumber: $income->address?->street_number_raw ?: '',
                 streetName: $income->address?->street_name ?: '',
                 streetType: $income->address?->street_type ?: '',
                 suburb: $income->address?->suburb ?: '',
