@@ -204,4 +204,4 @@ describe(DownloadPersonStatementOfPositionController::class, function () {
                 ->assertUnauthorized();
         });
     });
-})->only();
+});

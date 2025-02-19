@@ -185,7 +185,7 @@ describe('People Step', () => {
     cy.getByName('creditInformation.bankruptcyDischargedDate').should('exist');
   });
 
-  it.only('will allow for age of 0 for dependants', () => {
+  it('will allow for age of 0 for dependants', () => {
     cy.getByName('personalDetails.firstName').clear().type('Steve');
     cy.getByName('personalDetails.lastName').clear().type('Buscemi');
     cy.getByName('personalDetails.dateOfBirth').clear().type('01021982');
