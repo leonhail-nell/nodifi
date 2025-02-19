@@ -287,7 +287,7 @@
   <Assets>
     <Asset>
       <AssetType>CashInvestments</AssetType>
-      <Description>Savings account (CBA)</Description>
+      <Description>Business Account (CBA)</Description>
       <Ownership>
         <PercentOwned>
           <Percent>100</Percent>

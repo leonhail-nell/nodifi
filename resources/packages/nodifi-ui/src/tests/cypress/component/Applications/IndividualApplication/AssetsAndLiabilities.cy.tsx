@@ -44,4 +44,33 @@ describe('Assets and Liabilities', () => {
     cy.contains('$200,000.00').should('exist');
     cy.contains('Bank Of South Australia').should('exist');
   });
+
+  it('can see the generate statement of position button disabled when no individuals assets & liabilities', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.empty);
+      }),
+    ]);
+
+    cy.contains('button', 'Generate SOP').should('be.disabled');
+  });
+
+  it('can see the generate statement of position button active when at least one individual assets & liabilities set but throws an error', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.get);
+      }),
+    ]);
+
+    cy.clickButton('Generate SOP');
+    cy.contains('Failed to download PDF').should('exist');
+  });
 });

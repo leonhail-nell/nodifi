@@ -1,5 +1,6 @@
 import { AssetsAndLiabilitiesTableCategory, KeyValue, StyledTableRow } from '@/components';
 import { AssetsAndLiabilitiesTableColumnConfig, AssetsAndLiabilitiesTableSections } from '@/constants';
+import Description from '@mui/icons-material/Description';
 import UnfoldMore from '@mui/icons-material/UnfoldMore';
 import {
   Button,
@@ -18,6 +19,7 @@ import { useCallback, useMemo, useState } from 'react';
 type AssetsAndLiabilitiesTableProps = {
   assetsLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData | null;
   onClickRow?: (id: string, kindId: string) => void;
+  onDownload?: () => void;
   showHeaderTotals?: boolean;
   showOwners?: boolean;
 };
@@ -25,6 +27,7 @@ type AssetsAndLiabilitiesTableProps = {
 export const AssetsAndLiabilitiesTable = ({
   assetsLiabilities,
   onClickRow = () => {},
+  onDownload,
   showHeaderTotals = false,
   showOwners = false,
 }: AssetsAndLiabilitiesTableProps) => {
@@ -95,6 +98,16 @@ export const AssetsAndLiabilitiesTable = ({
         <Button variant={'text'} startIcon={<UnfoldMore />} onClick={handleExpandCollapse}>
           {allExpanded ? 'Collapse All' : 'Expand All'}
         </Button>
+        {onDownload && (
+          <Button
+            variant={'light'}
+            startIcon={<Description />}
+            onClick={onDownload}
+            disabled={isAssetsAndLiabilitiesEmpty}
+          >
+            Generate SOP
+          </Button>
+        )}
       </Stack>
 
       <TableContainer>

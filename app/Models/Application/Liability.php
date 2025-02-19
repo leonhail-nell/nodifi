@@ -20,10 +20,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Str;
 
 /**
  * @property \App\DataTransferObjects\Lender\Liability $lender
  * @property \App\Nodifi\Money\Money $amount_borrowed
+ * @property-read string $description
  * @property-read string $financial_institution_name
  */
 class Liability extends Model
@@ -278,5 +280,16 @@ class Liability extends Model
                 default => Money::make($this->amount_financed),
             }
         );
+    }
+
+    protected function description(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            filled($this->financial_institution_name) => Str::of($this->liability_kind?->label ?: 'Liability')
+                ->append(" ({$this->financial_institution_name})")
+                ->toString(),
+            filled($this->liability_description) => $this->liability_description,
+            default => $this->liability_kind?->label ?: 'Liability',
+        });
     }
 }

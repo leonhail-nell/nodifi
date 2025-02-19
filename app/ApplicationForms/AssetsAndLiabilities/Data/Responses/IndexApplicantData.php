@@ -104,11 +104,7 @@ class IndexApplicantData extends Data
     private static function group(Collection $assetsOrLiabilities, iterable $kinds): IndexGroupedRowData
     {
         return IndexGroupedRowData::fromFinancialObjects(
-            ...$assetsOrLiabilities
-                ->filter->hasKind(...$kinds)
-                ->unique('id')
-                ->values()
-                ->map(FinancialObject::from(...))
+            ...FinancialObject::collection(...$assetsOrLiabilities->filter->hasKind(...$kinds))
         );
     }
 }

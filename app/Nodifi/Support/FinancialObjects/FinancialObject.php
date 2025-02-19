@@ -46,6 +46,19 @@ final readonly class FinancialObject
         };
     }
 
+    /**
+     * @return \Illuminate\Support\Collection<array-key, self>
+     */
+    public static function collection(Asset|Liability|Expense|Income ...$entities): Collection
+    {
+        return collect($entities)
+            ->unique('id')
+            ->values()
+            ->map(fn (Asset|Liability|Expense|Income $entity): FinancialObject => self::from($entity))
+            ->unique(fn (FinancialObject $financialObject): ?string => $financialObject->fingerprint())
+            ->values();
+    }
+
     private static function fromAsset(Asset $asset): self
     {
         return new self(
@@ -412,5 +425,10 @@ final readonly class FinancialObject
         }
 
         return $this;
+    }
+
+    private function fingerprint(): ?string
+    {
+        return $this->asset?->id ?: $this->income?->id ?: $this->liabilities->first()?->id ?: $this->expenses->first()?->id;
     }
 }

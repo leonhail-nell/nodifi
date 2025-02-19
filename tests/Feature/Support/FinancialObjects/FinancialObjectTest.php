@@ -68,6 +68,67 @@ describe('creating a financial object', function () {
             ->liabilities->toBeEmpty()
             ->expenses->toHaveCount(1);
     });
+
+    it('creates a financial object collection from a collection of assets, liabilities, expenses and income collection', function () {
+        expect(FinancialObject::collection(...$liabilities = Liability::factory()->count(5)->create()))
+            ->toHaveCount(5)
+            ->each->toBeInstanceOf(FinancialObject::class);
+
+        expect(FinancialObject::collection(...$assets = Asset::factory()->count(5)->create()))
+            ->toHaveCount(5)
+            ->each->toBeInstanceOf(FinancialObject::class);
+
+        expect(FinancialObject::collection(...$expenses = Expense::factory()->count(5)->create()))
+            ->toHaveCount(5)
+            ->each->toBeInstanceOf(FinancialObject::class);
+
+        expect(FinancialObject::collection(...$incomes = Income::factory()->count(5)->create()))
+            ->toHaveCount(5)
+            ->each->toBeInstanceOf(FinancialObject::class);
+
+        expect(FinancialObject::collection(...$assets->concat($liabilities)->concat($expenses)->concat($incomes)))
+            ->toHaveCount(20)
+            ->each->toBeInstanceOf(FinancialObject::class);
+    });
+
+    it('avoids duplication of entities if attach to an existing asset when creating a collection', function () {
+        FinancialObject::empty()
+            ->addAsset($asset = Asset::factory()->create())
+            ->addLiability(
+                liability: $liability = Liability::factory()->create(),
+            )
+            ->addLiability(
+                liability: $liability2 = Liability::factory()->create(),
+            );
+
+        FinancialObject::empty()
+            ->addAsset($asset2 = Asset::factory()->create())
+            ->addLiability(
+                liability: $liability3 = Liability::factory()->create(),
+                attachedExpense: $expense = Expense::factory()->create()
+            )->addIncome(
+                income: $income = $income = Income::factory()->create(),
+            );
+
+        $orphanLiability = Liability::factory()->create([
+            'kind_id' => (string) Kinds\Liability::mortgageOwnerOccupied(),
+            'amount_owing' => 400_000,
+            'amount_financed' => 420_000,
+            'financial_institution' => (string) FinancialInstitution::other(),
+            'other_institution' => 'Test',
+        ]);
+
+        expect(FinancialObject::collection(...[
+            $asset,
+            $asset2,
+            $liability,
+            $liability2,
+            $liability3,
+            $income,
+            $orphanLiability,
+            $expense,
+        ])->count())->toBe(3);
+    });
 });
 
 describe('fetching data from a financial object', function () {

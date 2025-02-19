@@ -191,7 +191,10 @@ Route::middleware('auth:mycrm,api')->group(function () {
                 Route::prefix('assets-liabilities')->name('assets-liabilities.')->group(function () {
                     Route::get('/', AssetsAndLiabilities\GetAssetsAndLiabilitiesController::class)->name('index');
                     Route::get('/businesses/{business:id}', AssetsAndLiabilities\GetBusinessAssetsAndLiabilitiesController::class)->name('business.show');
+                    Route::get('/businesses/{business:id}/download', AssetsAndLiabilities\DownloadBusinessStatementOfPositionController::class)->name('business.download');
                     Route::get('/people/{person:id}', AssetsAndLiabilities\GetPersonAssetsAndLiabilitiesController::class)->name('people.show');
+                    Route::get('/people/household/download', AssetsAndLiabilities\DownloadPersonStatementOfPositionController::class)->name('household.download');
+                    Route::get('/people/{person:id}/download', AssetsAndLiabilities\DownloadPersonStatementOfPositionController::class)->name('person.download');
 
                     Route::post('/liabilities', AssetsAndLiabilities\CreateLiabilityController::class)->name('liabilities.store');
                     Route::get('/liabilities/{liability:id}', AssetsAndLiabilities\GetLiabilityController::class)->name('liabilities.show');

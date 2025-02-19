@@ -181,6 +181,189 @@
     "secondary": null,
     "household": null
   },
+  "empty": {
+    "primary": {
+      "id": "243858675221446656",
+      "name": "Person 243858675221446656",
+      "totals": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        }
+      },
+      "property": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "vehicles": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "cashInBank": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": [
+        ]
+      },
+      "otherInvestments": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "cardsAndCredit": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "otherLoans": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "otherLiabilities": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "homeContents": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "kind": {
+        "id": "3-2",
+        "name": "Applicant"
+      }
+    },
+    "secondary": null,
+    "household": null
+  },
   "get": {
     "primary": {
       "id": "243858675221446656",

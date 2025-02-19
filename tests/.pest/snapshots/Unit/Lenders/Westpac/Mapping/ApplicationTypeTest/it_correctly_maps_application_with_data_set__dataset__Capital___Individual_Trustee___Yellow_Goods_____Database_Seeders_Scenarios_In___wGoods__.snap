@@ -203,7 +203,7 @@
     </Asset>
     <Asset>
       <AssetType>RealEstate</AssetType>
-      <Description>Owner Occupied</Description>
+      <Description>Owner Occupied (Level 1B, 262 Marion Road Netley South Australia 5037)</Description>
       <Ownership>
         <PercentOwned>
           <Percent>100</Percent>
@@ -213,7 +213,7 @@
     </Asset>
     <Asset>
       <AssetType>RealEstateInvestment</AssetType>
-      <Description>Investment Property</Description>
+      <Description>Investment Property (1E, 262 Marion Road Netley South Australia 5037)</Description>
       <Ownership>
         <PercentOwned>
           <Percent>100</Percent>

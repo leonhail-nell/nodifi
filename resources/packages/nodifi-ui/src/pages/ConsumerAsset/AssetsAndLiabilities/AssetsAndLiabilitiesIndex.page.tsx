@@ -1,5 +1,6 @@
 import { AssetsAndLiabilitiesTable, PageLoader } from '@/components';
-import { useAssetsAndLiabilities } from '@/hooks';
+import { useAssetsAndLiabilities, useDownloadPersonStatementOfPosition } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -15,6 +16,8 @@ export const AssetsAndLiabilitiesIndex = ({ household = false }: AssetsAndLiabil
     isSuccess,
   } = useAssetsAndLiabilities(application, { useErrorBoundary: true });
   const navigate = useNavigate();
+  const { addNotification } = useNotifications();
+  const { mutate: downloadPersonPdf } = useDownloadPersonStatementOfPosition();
 
   const handleClickRow = useCallback(
     (id: string, kind: string) => {
@@ -26,6 +29,19 @@ export const AssetsAndLiabilitiesIndex = ({ household = false }: AssetsAndLiabil
     },
     [household, navigate, person]
   );
+
+  const handleGeneratePdf = useCallback(async () => {
+    if (!application || (!household && !person)) {
+      return;
+    }
+
+    downloadPersonPdf(
+      { application, person },
+      {
+        onError: () => addNotification({ title: 'Failed to download PDF', severity: 'error' }),
+      }
+    );
+  }, [addNotification, application, downloadPersonPdf, household, person]);
 
   if (isFetching && !isSuccess) {
     return <PageLoader isLoading />;
@@ -39,5 +55,13 @@ export const AssetsAndLiabilitiesIndex = ({ household = false }: AssetsAndLiabil
     throw new Error('No data found');
   }
 
-  return <AssetsAndLiabilitiesTable key={data.id} assetsLiabilities={data} onClickRow={handleClickRow} showOwners />;
+  return (
+    <AssetsAndLiabilitiesTable
+      key={data.id}
+      assetsLiabilities={data}
+      onClickRow={handleClickRow}
+      onDownload={handleGeneratePdf}
+      showOwners
+    />
+  );
 };

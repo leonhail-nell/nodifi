@@ -308,23 +308,26 @@ class Asset extends Model implements Nameable
 
     protected function description(): Attribute
     {
-        return Attribute::make(
-            get: fn () => match (true) {
-                filled($this->asset_description) => $this->asset_description,
+        return Attribute::get(fn () => match (true) {
+            filled($this->asset_description) => $this->asset_description,
 
-                $this->asset_kind?->equals(Kinds\Asset::motorVehicle()) => Str::of("{$this->year_of_manufacture} {$this->make} {$this->model}")
-                    ->squish()
-                    ->trim()
-                    ->toString(),
+            $this->asset_kind?->equals(Kinds\Asset::motorVehicle()) => Str::of("{$this->year_of_manufacture} {$this->make} {$this->model}")
+                ->squish()
+                ->trim()
+                ->toString(),
 
-                $this->isSavings() => Str::of('Savings account')
-                    ->when(filled($this->financial_institution), fn (Stringable $string) => $string->append(" ({$this->financial_institution})"))
-                    ->toString(),
+            $this->isSavings() => Str::of($this->asset_kind?->label ?: 'Savings account')
+                ->when(filled($this->financial_institution), fn (Stringable $string) => $string->append(" ({$this->financial_institution})"))
+                ->toString(),
 
-                $this->asset_kind?->equals(Kinds\Asset::otherNotListed()) && filled($this->description_other) => $this->description_other,
+            $this->isProperty() => Str::of($this->asset_kind?->label ?: 'Property')
+                ->when(filled($address = $this->address?->complete), fn (Stringable $string): Stringable => $string->append(" ({$address})"))
+                ->toString(),
 
-                default => $this->asset_kind?->label,
-            }
+            $this->asset_kind?->equals(Kinds\Asset::otherNotListed()) && filled($this->description_other) => $this->description_other,
+
+            default => $this->asset_kind?->label,
+        }
         );
     }
 }

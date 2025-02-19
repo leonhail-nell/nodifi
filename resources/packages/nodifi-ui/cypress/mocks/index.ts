@@ -32,6 +32,8 @@ import { useCreditPapers } from './useCreditPapers.mock';
 import { useCurrentUser } from './useCurrentUser.mock';
 import { useCustomer } from './useCustomer.mock';
 import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBrokerageAndOriginationFeeInvoice.mock';
+import { useDownloadBusinessStatementOfPosition } from './useDownloadBusinessStatementOfPosition.mock';
+import { useDownloadPersonStatementOfPosition } from './useDownloadPersonStatementOfPosition.mock';
 import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecardCalculator.mock';
 import { useEditMonthlyLivingExpenses } from './useEditMonthlyLivingExpenses.mock';
 import { useEnquiry } from './useEnquiry.mock';
@@ -184,4 +186,6 @@ export const handlers = [
   ...useGetCalculator,
   ...useFinancialScorecard,
   ...useIncome,
+  ...useDownloadBusinessStatementOfPosition,
+  ...useDownloadPersonStatementOfPosition,
 ];

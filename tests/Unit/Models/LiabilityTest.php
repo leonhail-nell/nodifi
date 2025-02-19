@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Money\Money;
 use Tests\TenantedTestCase;
 
@@ -53,6 +54,16 @@ it('shows the relevant amount borrowed depending on the liability type', functio
     'Store card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::storeCard(), 'amount_financed' => 500, 'credit_limit' => 1000])],
     'Line of credit' => [fn () => Liability::make(['kind_id' => Kinds\Liability::lineOfCreditUnsecured(), 'amount_financed' => 1000, 'credit_limit' => 500])],
     'Null' => [fn () => Liability::make(['kind_id' => null,  'amount_financed' => 1000, 'credit_limit' => 500])],
+]);
+
+it('provides a description for liability', function (callable $liability, string $description): void {
+    expect($liability())->description->toBe($description);
+})->with([
+    'Just Kind set' => [fn () => Liability::make(['kind_id' => Kinds\Liability::HECSHELP()]), 'HECS-HELP'],
+    'Existing Description' => [fn () => Liability::make(['kind_id' => Kinds\Liability::HECSHELP(), 'liability_description' => 'Existing Description']), 'Existing Description'],
+    'With financial institution' => [fn () => Liability::make(['kind_id' => Kinds\Liability::storeCard(), 'financial_institution' => FinancialInstitution::CBA()->value]), 'Store Card (CBA)'],
+    'With other financial institution' => [fn () => Liability::make(['kind_id' => Kinds\Liability::lineOfCreditUnsecured(), 'financial_institution' => FinancialInstitution::other()->value, 'other_institution' => 'Bank of Jeff']), 'Line of Credit - Unsecured (Bank of Jeff)'],
+    'Null' => [fn () => Liability::make(['kind_id' => null]), 'Liability'],
 ]);
 
 dataset('creditCardProvider', function () {

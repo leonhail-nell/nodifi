@@ -71,18 +71,23 @@ dataset('assetDescriptionProvider', function () {
             'year_of_manufacture' => '2023',
         ]],
 
-        'Savings account' => ['Savings account (Westpac)', fn () => [
+        'Business Account' => ['Business Account (Westpac)', fn () => [
             'kind_id' => Kinds\Asset::businessAccount()->value,
             'financial_institution' => Values\FinancialInstitution::westpac()->value,
         ]],
 
-        'Savings account (no institution)' => ['Savings account', fn () => [
+        'Business Account (no institution)' => ['Business Account', fn () => [
             'kind_id' => Kinds\Asset::businessAccount()->value,
             'financial_institution' => null,
         ]],
 
         'Property' => ['Investment Property', fn () => [
             'kind_id' => Kinds\Asset::investmentProperty()->value,
+        ]],
+
+        'Property with address' => ['Investment Property (262 Marion Road Netley South Australia 5037 Australia)', fn () => [
+            'kind_id' => Kinds\Asset::investmentProperty()->value,
+            'address_id' => Address::factory()->business()->create()->id,
         ]],
 
         'Other investment' => ['Business Equity', fn () => [

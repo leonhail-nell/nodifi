@@ -9,6 +9,8 @@ export * from './useCreateLiability';
 export * from './useCreateOwnerOccupiedProperty';
 export * from './useDeleteAsset';
 export * from './useDeleteLiability';
+export * from './useDownloadBusinessStatementOfPosition';
+export * from './useDownloadPersonStatementOfPosition';
 export * from './useInvestmentProperty';
 export * from './useLiability';
 export * from './useOwnerOccupiedProperty';
