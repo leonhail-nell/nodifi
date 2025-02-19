@@ -86,7 +86,7 @@ class UpdatePersonData extends Data
                 fn ($val) => (int) $val
             ),
             age_of_dependants: $request->has('dependants.ageOfDependants')
-                ? (collect($request->input('dependants.ageOfDependants'))->pluck('age')->join(',') ?: null)
+                ? (collect($request->input('dependants.ageOfDependants'))->pluck('age')->join(','))
                 : Optional::create(),
             primary_country_of_citizenship: $request->optional('citizenshipInformation.primaryCountryOfCitizenship'),
             secondary_country_of_citizenship: $request->optional('citizenshipInformation.secondaryCountryOfCitizenship'),

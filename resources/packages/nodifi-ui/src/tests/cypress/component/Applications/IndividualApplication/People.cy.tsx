@@ -184,4 +184,43 @@ describe('People Step', () => {
     cy.getByName('creditInformation.bankruptcyDeclaredDate').should('exist');
     cy.getByName('creditInformation.bankruptcyDischargedDate').should('exist');
   });
+
+  it.only('will allow for age of 0 for dependants', () => {
+    cy.getByName('personalDetails.firstName').clear().type('Steve');
+    cy.getByName('personalDetails.lastName').clear().type('Buscemi');
+    cy.getByName('personalDetails.dateOfBirth').clear().type('01021982');
+    cy.getByName('personalDetails.phone').clear().type('0416760486');
+    cy.getByName('personalDetails.otherPhone').clear().type('0411111111');
+    cy.getByName('personalDetails.email').clear().type('steve.buscemi@lmg.broker');
+
+    cy.radioByName('personalDetails.gender', ['Male']);
+    cy.radioByName('personalDetails.maritalStatus', ['Married']);
+
+    cy.getByName('dependants.numberOfDependants').clear().type('2');
+    cy.getByData('ageOfDependants').children().should('have.length', 2);
+
+    cy.getByName('dependants.ageOfDependants.0.age').clear().type('0');
+    cy.getByName('dependants.ageOfDependants.1.age').clear().type('7');
+
+    cy.clickByData('primaryAction');
+
+    cy.contains('Saved people details').should('exist');
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/people/${person.get.id}`, () => {
+        return HttpResponse.json({
+          ...person.get,
+          dependants: {
+            numberOfDependants: '2',
+            ageOfDependants: ['0', '7'],
+          },
+        });
+      }),
+    ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/people`);
+
+    cy.getByName('dependants.ageOfDependants.0.age').should('have.value', '0');
+    cy.getByName('dependants.ageOfDependants.1.age').should('have.value', '7');
+  });
 });
