@@ -13,4 +13,5 @@ export interface MonthYearFieldProps<
   control: Control<TFieldValues>;
   error?: boolean;
   id?: string;
+  isCard?: boolean;
 }

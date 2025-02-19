@@ -12,6 +12,7 @@ export const MonthYearField = <
   control,
   name,
   error = false,
+  isCard = false,
   ...rest
 }: MonthYearFieldProps<TDate, TFieldValues, TName>) => {
   return (
@@ -21,7 +22,7 @@ export const MonthYearField = <
       disabled={rest.disabled}
       render={({ field: { value, onBlur, ...field } }) => (
         <DesktopDatePicker
-          format={DateFormat.MONTH_YEAR}
+          format={isCard ? DateFormat.MONTH_YEAR_FOR_CARD : DateFormat.MONTH_YEAR}
           views={['year', 'month']}
           value={value ?? null}
           slotProps={{ textField: { error, id, onBlur } }}

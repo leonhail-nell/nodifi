@@ -135,7 +135,7 @@ describe('People Step', () => {
     cy.getByData('medicare-information-section').within(() => {
       cy.getByName('idInformation.medicare.number').clear().type('0000000000');
       cy.getByName('idInformation.medicare.cardPosition').clear().type('1');
-      cy.getByName('idInformation.medicare.expiryDate').clear().type('01012026');
+      cy.getByName('idInformation.medicare.expiryDate').clear().type('0226');
 
       cy.radioByName('idInformation.medicare.cardType', ['Green', 'Blue', 'Yellow']);
     });

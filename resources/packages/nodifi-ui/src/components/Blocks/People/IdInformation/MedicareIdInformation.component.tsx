@@ -1,10 +1,8 @@
-import { FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
-import { DateFormat } from '@/constants';
+import { FieldWrapper, LayoutGrid, MaskedNumberField, MonthYearField, ToggleButtonField } from '@/components';
 import { IdInformationSchemaType } from '@/schemas';
 import { NodifiEnumValuesMedicareColourOfCard } from '@/types/enums';
 import { Box, ToggleButton, Typography } from '@mui/material';
-import { DesktopDatePicker } from '@mui/x-date-pickers';
-import { Controller, useFormContext } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 
 export const MedicareIdInformation = () => {
   const {
@@ -61,24 +59,8 @@ export const MedicareIdInformation = () => {
           label={'Expiry Date'}
           error={!!errors.idInformation?.medicare?.expiryDate}
           errorMessage={errors.idInformation?.medicare?.expiryDate?.message}
-          renderField={(error) => (
-            <Controller
-              control={control}
-              name="idInformation.medicare.expiryDate"
-              render={({ field: { value, onChange, ...field } }) => (
-                <DesktopDatePicker
-                  format={DateFormat.DAY_MONTH_YEAR}
-                  value={value ?? null}
-                  onChange={(value) => {
-                    onChange(value);
-                  }}
-                  {...field}
-                  slotProps={{
-                    textField: { error, id: 'medicareExpiryDate' },
-                  }}
-                />
-              )}
-            />
+          renderField={(error, id) => (
+            <MonthYearField id={id} name={'idInformation.medicare.expiryDate'} control={control} error={error} isCard />
           )}
         />
 
