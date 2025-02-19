@@ -8,7 +8,6 @@ use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Models\Application\Application as NodifiApplication;
 use App\Nodifi\Services\AppCloneService;
-use App\Observers\Application\ApplicationObserver;
 use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataDate;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
@@ -19,7 +18,6 @@ use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -76,7 +74,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
-#[ObservedBy(ApplicationObserver::class)]
 /**
  * @property-read string|null $finance_for_business_purposes
  * @property-read string|null $lender

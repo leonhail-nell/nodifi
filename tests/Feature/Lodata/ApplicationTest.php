@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Lodata;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Purchase;
@@ -101,13 +102,13 @@ it('returns empty string when purchase descriptions when present', function () {
 });
 
 it('syncs application when settled', function () {
-    Queue::fake();
-
     $application = Application::factory()
         ->for(Group::factory()->nodifiCrm())
         ->withLoan()->create([
             'owner_user_id' => $actor = $this->resolveActor('user'),
         ]);
+
+    Queue::fake();
 
     $this->actingAs($actor);
 
@@ -123,6 +124,21 @@ it('syncs application when settled', function () {
         ->status->value->toBe((string) ApplicationStatus::closedWon())
         ->stage->value->toBe((string) ApplicationStage::closedWon());
 
-    Queue::assertPushed(SyncTRODataToNodifiCrm::class);
-    Queue::assertPushed(SyncApplicationToNodifiCrm::class);
+    Queue::assertPushed(SyncTRODataToNodifiCrm::class, 1);
+    Queue::assertPushed(SyncApplicationToNodifiCrm::class, 1);
+});
+
+it('creates the application folder structures on creation', function () {
+    Queue::fake();
+
+    $actor = $this->resolveActor('user');
+    $this->actingAs($actor);
+
+    postJson('/odata/Applications', [
+        'user_id' => $actor->id,
+        'group_id' => $actor->groups->first()->id,
+    ])
+        ->assertCreated();
+
+    Queue::assertPushed(CreateFoldersForApplication::class, 1);
 });
