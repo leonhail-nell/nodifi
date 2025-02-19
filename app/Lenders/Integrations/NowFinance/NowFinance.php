@@ -5,6 +5,7 @@ namespace App\Lenders\Integrations\NowFinance;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\CommonHelper;
 use App\Lenders\Integrations\NowFinance\Enum\StreetType;
+use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
@@ -14,6 +15,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -87,23 +89,31 @@ trait NowFinance
         })->collapse()->toArray();
     }
 
-    public function getNumberOfDebts($loan_purpose, $liabilities)
+    public function getNumberOfDebts(array $debts)
     {
-        if ($loan_purpose == 'Debt Consolidation') {
-            return $liabilities->filter->isToBePaidOut()->count();
-        }
-
-        return 0;
+        return count(Arr::where($debts, function ($value, $key) {
+            return str_starts_with($key, 'debt_amount_');
+        }));
     }
 
-    public function getDebtsDetails($liabilities)
+    public function getDebts(string $loanPurpose, Application $application)
     {
-        return $liabilities->filter->isToBePaidOut()
-            ->values()
-            ->mapWithKeys(fn (Liability $liability, int $key) => [
-                'debt_payee_'.($key = ++$key) => $liability->kind->name,
-                'debt_amount_'.($key) => Money::make($liability->amount_owing)->toDecimal(),
-            ])->all();
+        if ($loanPurpose === 'Debt Consolidation') {
+            return collect([
+                ...$application->primaryApplicant()?->liabilities->filter->isToBePaidOut() ?? [],
+                ...optional($application->secondaryPerson()?->liabilities)
+                    ->filter(fn ($liability) => $liability->isToBePaidOut())
+                    ?->reject(fn ($liability) => $liability->isShared()) ?? [],
+            ])
+                ->values()
+                ->mapWithKeys(fn (Liability $liability, int $key) => [
+                    'debt_payee_'.($key + 1) => $liability->kind->name,
+                    'debt_amount_'.($key + 1) => Money::make($liability->amount_owing)->toDecimal(),
+                ])
+                ->all();
+        }
+
+        return [];
     }
 
     public function getApplicantEmployerDetails($applicants, $enums)
@@ -333,7 +343,7 @@ trait NowFinance
 
     public function getAdditionalLoanPurpose($loan, $applicants, $numOfDebts)
     {
-        $totalDebtAmount = $applicants->map(fn ($person) => collect($this->getDebtsDetails($person->liabilities))->sum(fn ($value) => is_numeric($value) ? $value : 0))->sum();
+        $totalDebtAmount = $applicants->map(fn ($person) => collect($this->getDebts($loan->personal_loan_reason, $person->application))->sum(fn ($value) => is_numeric($value) ? $value : 0))->sum();
 
         if ($numOfDebts > 0
             && $totalDebtAmount < $loan->lender_submission_fields->requiredLoanAmount->toInteger()

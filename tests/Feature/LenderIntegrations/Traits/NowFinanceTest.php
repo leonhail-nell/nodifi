@@ -11,9 +11,9 @@ use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
+use App\Models\Application\Liability;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Models\Application\Occupancy;
-use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
@@ -163,8 +163,10 @@ it('correctly gets duration months', function () {
 });
 
 it('correctly sets debts to be paid out yes', function () {
-    $application = Application::factory()->has(
-        NodifiLiability::factory()->count(4)->creditCard()->state(new Sequence(
+    $application = Application::factory()->consumerJoint()->create();
+    $application->liabilities()->delete();
+    $application->liabilities()->saveMany(
+        $set1liabilities = NodifiLiability::factory()->count(4)->creditCard()->state(new Sequence(
             [
                 'amount_owing' => 1000,
                 'to_be_paid_out' => 'Yes',
@@ -181,10 +183,12 @@ it('correctly sets debts to be paid out yes', function () {
                 'amount_owing' => 123456.126,
                 'to_be_paid_out' => 'Yes',
             ]
-        ))
-    )->create();
+        ))->create()
+    );
 
-    $nfDebts = $this->getDebtsDetails($application->liabilities);
+    $set1liabilities->each(fn ($liability) => $liability->people()->attach($application->primaryApplicant()));
+
+    $nfDebts = $this->getDebts('Debt Consolidation', $application);
 
     $this->assertSame('Credit Card', $nfDebts['debt_payee_1']);
     $this->assertSame('1000.00', $nfDebts['debt_amount_1']);
@@ -862,45 +866,45 @@ it('correctly correctly round up the amount for living expenses', function () {
 });
 
 it('correctly combine debt details for 2 persons to be paid out', function () {
-    $application = Application::factory()->create();
-    $application->people()->saveMany([
-        Person::factory()->primaryPerson()->has(
-            $set1liabilities = NodifiLiability::factory()->count(4)->creditCard()->state(new Sequence(
-                [
-                    'amount_owing' => 1000,
-                    'to_be_paid_out' => 'Yes',
-                ],
-                [
-                    'amount_owing' => 12345,
-                    'to_be_paid_out' => 'No',
-                ],
-                [
-                    'amount_owing' => 123456.1,
-                    'to_be_paid_out' => 'Yes',
-                ],
-                [
-                    'amount_owing' => 123456.126,
-                    'to_be_paid_out' => 'Yes',
-                ]
-            ))
-        )->create(),
-        Person::factory()->secondaryPerson()->has(
-            $set2liabilities = NodifiLiability::factory()->count(2)->creditCard()->state(new Sequence(
-                [
-                    'amount_owing' => 5432,
-                    'to_be_paid_out' => 'Yes',
-                ],
-                [
-                    'amount_owing' => 12345,
-                    'to_be_paid_out' => 'No',
-                ],
-            ))
-        )->create(),
-    ]);
-    $application->liabilities()->saveMany($set1liabilities->create());
-    $application->liabilities()->saveMany($set2liabilities->create());
+    $application = Application::factory()->consumerJoint()->create();
+    $application->liabilities()->delete();
+    $application->liabilities()->saveMany(
+        $set1liabilities = NodifiLiability::factory()->count(4)->creditCard()->state(new Sequence(
+            [
+                'amount_owing' => 1000,
+                'to_be_paid_out' => 'Yes',
+            ],
+            [
+                'amount_owing' => 12345,
+                'to_be_paid_out' => 'No',
+            ],
+            [
+                'amount_owing' => 123456.1,
+                'to_be_paid_out' => 'Yes',
+            ],
+            [
+                'amount_owing' => 123456.126,
+                'to_be_paid_out' => 'Yes',
+            ]
+        ))->create()
+    );
+    $application->liabilities()->saveMany(
+        $set2liabilities = NodifiLiability::factory()->count(2)->creditCard()->state(new Sequence(
+            [
+                'amount_owing' => 5432,
+                'to_be_paid_out' => 'Yes',
+            ],
+            [
+                'amount_owing' => 12345,
+                'to_be_paid_out' => 'No',
+            ],
+        ))->create()
+    );
 
-    expect($this->getDebtsDetails($application->liabilities))
+    $set1liabilities->each(fn ($liability) => $liability->people()->attach($application->primaryApplicant()));
+    $set2liabilities->each(fn ($liability) => $liability->people()->attach($application->secondaryPerson()));
+
+    expect($this->getDebts('Debt Consolidation', $application))
         ->toEqualCanonicalizing([
             'debt_payee_1' => 'Credit Card',
             'debt_amount_1' => '1000.00',
@@ -978,6 +982,29 @@ it('will not fail when there is no non-borrowing spouse', function () {
         'lender_now_finance_accommodations_payed_by_partner' => 0,
         'lender_now_finance_living_expenses_payed_by_partner' => 0,
     ]);
+});
+
+it('counts shared liability as one', function () {
+    $application = Application::factory()->consumerJoint()->create();
+    $application->liabilities()->delete();
+
+    $liability1 = $application->liabilities()->save(
+        Liability::factory()->creditCard()->make([
+            'to_be_paid_out' => 'Yes',
+        ])
+    );
+
+    $liability1->people()->attach($application->primaryApplicant());
+    $liability1->people()->attach($application->secondaryPerson());
+    $liability1->save();
+
+    $debts = $this->getDebts('Debt Consolidation', $application);
+    expect($debts)
+        ->toEqualCanonicalizing([
+            'debt_payee_1' => 'Credit Card',
+            'debt_amount_1' => '10000.00',
+        ]);
+    expect($this->getNumberOfDebts($debts))->toBe(1);
 });
 
 dataset('monthlyFrequencyValueProvider', function () {

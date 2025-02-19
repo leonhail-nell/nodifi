@@ -249,6 +249,11 @@ class Liability extends Model
             ->whereHas('assets', fn ($query) => $query->where('id', $asset?->id));
     }
 
+    public function isShared(): bool
+    {
+        return $this->people->count() > 1;
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(
