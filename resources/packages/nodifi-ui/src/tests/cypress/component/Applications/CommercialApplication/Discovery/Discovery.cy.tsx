@@ -315,4 +315,50 @@ describe('Discovery', () => {
     cy.clickByName('save-summarised-financials');
     cy.contains('Please select one or more businesses').should('exist');
   });
+
+  it('can update spv purpose', () => {
+    addEntity(roleTree.get.structures.at(1)?.id);
+
+    cy.clickByData('editSPVPurposeIcon');
+    cy.contains('Edit Purpose').should('exist');
+    cy.contains('Please enter a purpose for the additional entity.').should('exist');
+    cy.getByName('purpose')
+      .should('have.value', `Sample Purpose ${roleTree.get.structures.at(1)?.id}`)
+      .should('exist');
+    cy.getByName('purpose').clear().type('New Purpose');
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          applicationType: NodifiEnumValuesApplicationType.CommercialLending,
+          applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
+          isCommercial: true,
+          loan: {
+            ...application.get.loan,
+            loanType: NodifiEnumValuesLoanType.Unknown,
+          },
+        });
+      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/role-tree/${roleTree.get.structures.at(1)?.id}`,
+        () => {
+          return HttpResponse.json({
+            ...structure.get.spv,
+            meta: { purpose: 'New Purpose', consolidatedGroupName: '', applicationType: 'Commercial - Lending' },
+          });
+        }
+      ),
+      http.patch(
+        `http://localhost/applications/${application.get.guid}/forms/role-tree/spv/${roleTree.get.structures.at(1)?.id}`,
+        () => {
+          return HttpResponse.json(structure.get.spv);
+        }
+      ),
+    ]);
+
+    cy.clickByData('primary-action');
+    cy.contains('New Purpose').should('exist');
+  });
 });

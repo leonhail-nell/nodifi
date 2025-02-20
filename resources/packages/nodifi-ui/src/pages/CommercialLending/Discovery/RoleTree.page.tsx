@@ -4,6 +4,7 @@ import { useDeleteNode, useModal, useNode } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { getNodeTitle } from '@/utils';
+import EditOutlined from '@mui/icons-material/EditOutlined';
 import Shuffle from '@mui/icons-material/Shuffle';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo, useState } from 'react';
@@ -82,6 +83,11 @@ export const RoleTree = ({ allowDeleteNode = true }: RoleTreeProps) => {
         >
           {title}
         </Typography>
+        {isSpv && (
+          <IconButton data-testid={'editSPVPurposeIcon'} color={'info'} onClick={() => setOpenEditSpvDialog(true)}>
+            <EditOutlined fontSize={'small'} />
+          </IconButton>
+        )}
         {data?.kind.id === NodifiEnumKindsPart.Applicant && (
           <Tooltip title={'Change Primary Entity'} placement={'top'}>
             <IconButton color={'primary'} onClick={() => open()}>
