@@ -10,6 +10,7 @@ export const idInformationSchema = z.object({
     expiryDate: z.date().or(z.null()).transform(dateInUtc),
     state: z.nativeEnum(NodifiEnumValuesState).or(z.null()),
     cardNumber: z.string(),
+    hasDriversLicenseInformation: z.boolean(),
   }),
   medicare: z.object({
     number: z
@@ -25,6 +26,7 @@ export const idInformationSchema = z.object({
         z.literal(NodifiEnumValuesMedicareColourOfCard.Yellow),
       ])
       .or(z.null()),
+    hasMedicareInformation: z.boolean(),
   }),
   passport: z
     .object({
@@ -38,6 +40,7 @@ export const idInformationSchema = z.object({
           message: t('date.past', { ns: 'fields' }),
         }),
       expiryDate: z.date().or(z.null()).transform(dateInUtc),
+      hasPassportInformation: z.boolean(),
     })
     .superRefine(({ issueDate, expiryDate }, ctx) => {
       if (issueDate && expiryDate && isBefore(expiryDate, issueDate)) {
@@ -51,6 +54,7 @@ export const idInformationSchema = z.object({
   proofOfAge: z.object({
     number: z.string(),
     state: z.nativeEnum(NodifiEnumValuesState).or(z.null()),
+    hasProofOfAgeInformation: z.boolean(),
   }),
 });
 

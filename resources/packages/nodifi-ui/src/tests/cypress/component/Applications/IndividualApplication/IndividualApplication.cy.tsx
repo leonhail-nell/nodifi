@@ -154,10 +154,10 @@ describe('Individual application', () => {
     cy.getByName('citizenshipInformation.visaExpiryDate').clear().type('01022026');
 
     cy.getByData('idInformationOptions').within(() => {
-      cy.getByName('driversLicence').click();
-      cy.getByName('medicare').click();
-      cy.getByName('passport').click();
-      cy.getByName('proofOfAge').click();
+      cy.getByName('idInformation.driversLicence.hasDriversLicenseInformation').click();
+      cy.getByName('idInformation.medicare.hasMedicareInformation').click();
+      cy.getByName('idInformation.passport.hasPassportInformation').click();
+      cy.getByName('idInformation.proofOfAge.hasProofOfAgeInformation').click();
     });
 
     cy.getByData('drivers-licence-information-section').should('be.visible');

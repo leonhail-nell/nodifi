@@ -25,13 +25,13 @@ import {
   useUpdatePerson,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { EditPersonDetailsSchemaType, editPersonDetailsSchema, idInformationSchema } from '@/schemas';
+import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '@/schemas';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
 import { Box, Button, Stack } from '@mui/material';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -106,14 +106,6 @@ export const PeopleIndex = () => {
   const navigate = useNavigate();
   const applicants = useApplicants(application);
   const { mutate: removePerson } = useRemovePerson();
-  const [idOptions, setIdOptions] = useState({
-    driversLicence: false,
-    medicare: false,
-    passport: false,
-    proofOfAge: false,
-  });
-
-  const initialiseData = useRef(false);
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: {
@@ -158,7 +150,6 @@ export const PeopleIndex = () => {
 
   const {
     handleSubmit,
-    getValues,
     trigger,
     formState: { isDirty, isValid },
   } = methods;
@@ -168,30 +159,33 @@ export const PeopleIndex = () => {
     openEditAddress();
   };
 
-  const getIdInformation = useCallback((): EditPersonDetailsSchemaType['idInformation'] => {
-    const values = idInformationSchema.parse(getValues('idInformation'));
-
-    return {
-      driversLicence: idOptions.driversLicence ? values.driversLicence : IdInformationDefaultValues.driversLicence,
-      medicare: idOptions.medicare ? values.medicare : IdInformationDefaultValues.medicare,
-      passport: idOptions.passport ? values.passport : IdInformationDefaultValues.passport,
-      proofOfAge: idOptions.proofOfAge ? values.proofOfAge : IdInformationDefaultValues.proofOfAge,
-    };
-  }, [getValues, idOptions.driversLicence, idOptions.medicare, idOptions.passport, idOptions.proofOfAge]);
-
-  // Used to update id information checkboxes based on the person data that is asynchronously loaded
-  useEffect(() => {
-    if (person.data && !initialiseData.current) {
-      setIdOptions({
-        driversLicence: Object.values(person.data.idInformation.driversLicence).some((value) => !!value),
-        medicare: Object.values(person.data.idInformation.medicare).some((value) => !!value),
-        passport: Object.values(person.data.idInformation.passport).some((value) => !!value),
-        proofOfAge: Object.values(person.data.idInformation.proofOfAge).some((value) => !!value),
-      });
-
-      initialiseData.current = true;
-    }
-  }, [person]);
+  const getIdInformation = useCallback(
+    (data: EditPersonDetailsSchemaType): EditPersonDetailsSchemaType['idInformation'] => {
+      return {
+        driversLicence: {
+          ...(data.idInformation.driversLicence.hasDriversLicenseInformation
+            ? data.idInformation.driversLicence
+            : IdInformationDefaultValues.driversLicence),
+        },
+        medicare: {
+          ...(data.idInformation.medicare.hasMedicareInformation
+            ? data.idInformation.medicare
+            : IdInformationDefaultValues.medicare),
+        },
+        passport: {
+          ...(data.idInformation.passport.hasPassportInformation
+            ? data.idInformation.passport
+            : IdInformationDefaultValues.passport),
+        },
+        proofOfAge: {
+          ...(data.idInformation.proofOfAge.hasProofOfAgeInformation
+            ? data.idInformation.proofOfAge
+            : IdInformationDefaultValues.proofOfAge),
+        },
+      };
+    },
+    []
+  );
 
   const handleDeleteAddress = useCallback(
     (addressId?: string) => {
@@ -225,7 +219,7 @@ export const PeopleIndex = () => {
         person: personId,
         data: {
           ...data,
-          idInformation: getIdInformation(),
+          idInformation: getIdInformation(data),
         },
       });
     })();
@@ -308,7 +302,7 @@ export const PeopleIndex = () => {
 
             <CitizenshipInformation />
 
-            <IdInformation state={idOptions} stateSetter={setIdOptions} />
+            <IdInformation />
 
             <CreditInformation />
 

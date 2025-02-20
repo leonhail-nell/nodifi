@@ -1,32 +1,36 @@
 import {
+  CheckboxField,
   DriversLicenceIdInformation,
-  IdInformationProps,
-  IdInformationState,
   MedicareIdInformation,
   PassportIdInformation,
   ProofOfAgeIdInformation,
 } from '@/components';
 import { EditPersonDetailsSchemaType, IdInformationSchemaType } from '@/schemas';
-import { Checkbox, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
+import { useFormContext, useWatch } from 'react-hook-form';
 
 export type IdInformation = {
   idInformation: IdInformationSchemaType;
 };
 
-export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
-  const { setValue, getValues } = useFormContext<EditPersonDetailsSchemaType>();
-
-  const handleChange = useCallback(
-    (data: IdInformationState) => {
-      setValue('idInformation.proofOfAge.number', `${getValues('idInformation.proofOfAge.number')} `, {
-        shouldDirty: true,
-      });
-      stateSetter(data);
-    },
-    [stateSetter, getValues, setValue]
-  );
+export const IdInformation = () => {
+  const { control } = useFormContext<EditPersonDetailsSchemaType>();
+  const hasDriversLicenseInformation = useWatch({
+    control,
+    name: 'idInformation.driversLicence.hasDriversLicenseInformation',
+  });
+  const hasMedicareInformation = useWatch({
+    control,
+    name: 'idInformation.medicare.hasMedicareInformation',
+  });
+  const hasPassportInformation = useWatch({
+    control,
+    name: 'idInformation.passport.hasPassportInformation',
+  });
+  const hasProofOfAgeInformation = useWatch({
+    control,
+    name: 'idInformation.proofOfAge.hasProofOfAgeInformation',
+  });
 
   return (
     <>
@@ -35,63 +39,33 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
 
         <FormGroup row sx={{ paddingLeft: 1 }} data-testid={'idInformationOptions'}>
           <FormControlLabel
-            control={
-              <Checkbox
-                checked={state.driversLicence}
-                onChange={(e) => {
-                  handleChange({ ...state, driversLicence: e.target.checked });
-                }}
-                name="driversLicence"
-              />
-            }
             label="Drivers Licence"
+            control={
+              <CheckboxField control={control} name="idInformation.driversLicence.hasDriversLicenseInformation" />
+            }
           />
           <FormControlLabel
-            control={
-              <Checkbox
-                checked={state.medicare}
-                onChange={(e) => {
-                  handleChange({ ...state, medicare: e.target.checked });
-                }}
-                name="medicare"
-              />
-            }
             label="Medicare"
+            control={<CheckboxField control={control} name="idInformation.medicare.hasMedicareInformation" />}
           />
           <FormControlLabel
-            control={
-              <Checkbox
-                checked={state.passport}
-                onChange={(e) => {
-                  handleChange({ ...state, passport: e.target.checked });
-                }}
-                name="passport"
-              />
-            }
             label="Passport"
+            control={<CheckboxField control={control} name="idInformation.passport.hasPassportInformation" />}
           />
           <FormControlLabel
-            control={
-              <Checkbox
-                checked={state.proofOfAge}
-                onChange={(e) => {
-                  handleChange({ ...state, proofOfAge: e.target.checked });
-                }}
-                name="proofOfAge"
-              />
-            }
             label="Proof of Age Card"
+            control={<CheckboxField control={control} name="idInformation.proofOfAge.hasProofOfAgeInformation" />}
           />
         </FormGroup>
       </Stack>
 
-      {state.driversLicence && <DriversLicenceIdInformation />}
+      {hasDriversLicenseInformation && <DriversLicenceIdInformation />}
 
-      {state.medicare && <MedicareIdInformation />}
+      {hasMedicareInformation && <MedicareIdInformation />}
 
-      {state.passport && <PassportIdInformation />}
+      {hasPassportInformation && <PassportIdInformation />}
 
-      {state.proofOfAge && <ProofOfAgeIdInformation />}
+      {hasProofOfAgeInformation && <ProofOfAgeIdInformation />}
     </>
   );
 };

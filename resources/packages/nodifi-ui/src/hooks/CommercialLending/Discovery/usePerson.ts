@@ -45,22 +45,26 @@ const transformResponse = (
           : null,
         state: data.idInformation.driversLicence.state,
         cardNumber: data.idInformation.driversLicence.cardNumber,
+        hasDriversLicenseInformation: data.idInformation.driversLicence.hasDriversLicenseInformation,
       },
       medicare: {
         number: data.idInformation.medicare.number,
         cardPosition: data.idInformation.medicare.cardPosition,
         expiryDate: data.idInformation.medicare.expiryDate ? new Date(data.idInformation.medicare.expiryDate) : null,
         cardType: data.idInformation.medicare.cardType,
+        hasMedicareInformation: data.idInformation.medicare.hasMedicareInformation,
       },
       passport: {
         number: data.idInformation.passport.number,
         countryOfIssue: data.idInformation.passport.countryOfIssue,
         issueDate: data.idInformation.passport.issueDate ? new Date(data.idInformation.passport.issueDate) : null,
         expiryDate: data.idInformation.passport.expiryDate ? new Date(data.idInformation.passport.expiryDate) : null,
+        hasPassportInformation: data.idInformation.passport.hasPassportInformation,
       },
       proofOfAge: {
         number: data.idInformation.proofOfAge.number,
         state: data.idInformation.proofOfAge.state,
+        hasProofOfAgeInformation: data.idInformation.proofOfAge.hasProofOfAgeInformation,
       },
     },
     creditInformation: {

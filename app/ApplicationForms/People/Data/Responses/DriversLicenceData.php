@@ -18,15 +18,17 @@ class DriversLicenceData extends Data
         public ?DateTimeImmutable $expiryDate,
         public ?State $state,
         public string $cardNumber,
+        public bool $hasDriversLicenseInformation,
     ) {}
 
     public static function fromPerson(Person $person): self
     {
-        return new static(
+        return new self(
             licenceNumber: $person->drivers_licence_number ?: '',
             expiryDate: $person->drivers_licence_expiry,
             state: State::whenFilled($person->drivers_licence_state),
             cardNumber: $person->drivers_licence_card_number ?: '',
+            hasDriversLicenseInformation: $person->isDriversLicencePopulated(),
         );
     }
 }

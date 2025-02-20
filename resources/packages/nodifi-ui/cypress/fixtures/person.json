@@ -31,23 +31,27 @@
         "licenceNumber": "",
         "expiryDate": null,
         "state": null,
-        "cardNumber": ""
+        "cardNumber": "",
+        "hasDriversLicenseInformation": false
       },
       "medicare": {
         "number": "",
         "expiryDate": null,
         "cardPosition": "",
-        "cardType": null
+        "cardType": null,
+        "hasMedicareInformation": false
       },
       "passport": {
         "number": "",
         "countryOfIssue": null,
         "issueDate": null,
-        "expiryDate": null
+        "expiryDate": null,
+        "hasPassportInformation": false
       },
       "proofOfAge": {
         "number": "",
-        "state": null
+        "state": null,
+        "hasProofOfAgeInformation": false
       }
     },
     "creditInformation": {

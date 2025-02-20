@@ -15,13 +15,15 @@ class ProofOfAgeData extends Data
     public function __construct(
         public string $number,
         public ?State $state,
+        public bool $hasProofOfAgeInformation,
     ) {}
 
     public static function fromPerson(Person $person): self
     {
-        return new static(
+        return new self(
             number: $person->proof_of_age_card_number ?: '',
             state: State::whenFilled($person->proof_of_age_card_state),
+            hasProofOfAgeInformation: $person->isProofOfAgePopulated(),
         );
     }
 }

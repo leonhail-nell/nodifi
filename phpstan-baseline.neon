@@ -1518,11 +1518,6 @@ parameters:
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
-			path: app/ApplicationForms/People/Data/Responses/DriversLicenceData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
 			path: app/ApplicationForms/People/Data/Responses/ExpenseData.php
 
 		-
@@ -1538,22 +1533,12 @@ parameters:
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
-			path: app/ApplicationForms/People/Data/Responses/MedicareData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
 			path: app/ApplicationForms/People/Data/Responses/OccupancyData.php
 
 		-
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\Application\\\\Occupancy\\. Use \\-\\> instead\\.$#"
 			count: 3
 			path: app/ApplicationForms/People/Data/Responses/OccupancyData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/People/Data/Responses/PassportData.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
@@ -1569,11 +1554,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/People/Data/Responses/PersonalDetailsData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/People/Data/Responses/ProofOfAgeData.php
 
 		-
 			message: "#^Parameter \\#2 \\$timestamp of function date expects int\\|null, float\\|int\\|string given\\.$#"

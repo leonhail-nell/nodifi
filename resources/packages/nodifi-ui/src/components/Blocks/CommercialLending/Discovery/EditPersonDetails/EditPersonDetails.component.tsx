@@ -8,7 +8,6 @@ import {
   Dependants,
   EditAddressDrawer,
   IdInformation,
-  IdInformationProps,
   PeopleDetails,
 } from '@/components';
 import { Modal } from '@/constants';
@@ -19,17 +18,10 @@ import { useParams } from 'react-router-dom';
 
 export interface EditPersonDetailsProps {
   addresses?: App.ApplicationForms.People.Data.Responses.OccupancyData[];
-  idOptionsState: IdInformationProps['state'];
   onDeleteAddress?: AddressHistoryProps['onDelete'];
-  setIdOptionsState: IdInformationProps['stateSetter'];
 }
 
-export const EditPersonDetails = ({
-  addresses,
-  idOptionsState,
-  setIdOptionsState,
-  onDeleteAddress,
-}: EditPersonDetailsProps) => {
+export const EditPersonDetails = ({ addresses, onDeleteAddress }: EditPersonDetailsProps) => {
   const [openEditAddress] = useModal(Modal.PeopleEditAddress);
   const [openAddAddress] = useModal(Modal.PeopleAddAddress);
   const [openCopyApplicantDrawer] = useModal(Modal.PeopleCopyApplicantAddressHistory);
@@ -66,7 +58,7 @@ export const EditPersonDetails = ({
 
         <CitizenshipInformation />
 
-        <IdInformation state={idOptionsState} stateSetter={setIdOptionsState} />
+        <IdInformation />
 
         <CreditInformation />
 

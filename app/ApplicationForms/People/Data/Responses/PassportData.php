@@ -18,15 +18,17 @@ class PassportData extends Data
         public ?Country $countryOfIssue,
         public ?DateTimeImmutable $issueDate,
         public ?DateTimeImmutable $expiryDate,
+        public bool $hasPassportInformation,
     ) {}
 
     public static function fromPerson(Person $person): self
     {
-        return new static(
+        return new self(
             number: $person->passport_number ?: '',
             countryOfIssue: $person->passport_country_of_issue,
             issueDate: $person->passport_issue_date,
-            expiryDate: $person->passport_expiry
+            expiryDate: $person->passport_expiry,
+            hasPassportInformation: $person->isPassportPopulated(),
         );
     }
 }

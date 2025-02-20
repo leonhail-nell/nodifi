@@ -31,7 +31,7 @@ describe('People Step', () => {
     cy.getByName('citizenshipInformation.visaExpiryDate').clear().type('01022026');
 
     cy.getByData('idInformationOptions').within(() => {
-      cy.getByName('driversLicence').click();
+      cy.getByName('idInformation.driversLicence.hasDriversLicenseInformation').click();
     });
 
     cy.getByData('drivers-licence-information-section').should('be.visible');
@@ -111,7 +111,7 @@ describe('People Step', () => {
 
   it('can show drivers licence form and be filled out', () => {
     cy.getByData('idInformationOptions').within(() => {
-      cy.getByName('driversLicence').click();
+      cy.getByName('idInformation.driversLicence.hasDriversLicenseInformation').click();
     });
 
     cy.getByData('drivers-licence-information-section').should('be.visible');
@@ -127,7 +127,7 @@ describe('People Step', () => {
 
   it('can show medicare form and be filled out', () => {
     cy.getByData('idInformationOptions').within(() => {
-      cy.getByName('medicare').click();
+      cy.getByName('idInformation.medicare.hasMedicareInformation').click();
     });
 
     cy.getByData('medicare-information-section').should('be.visible');
@@ -143,7 +143,7 @@ describe('People Step', () => {
 
   it('can show passport form and be filled out', () => {
     cy.getByData('idInformationOptions').within(() => {
-      cy.getByName('passport').click();
+      cy.getByName('idInformation.passport.hasPassportInformation').click();
     });
 
     cy.getByData('passport-information-section').within(() => {
@@ -157,7 +157,7 @@ describe('People Step', () => {
 
   it('can show proof of age form and be filled out', () => {
     cy.getByData('idInformationOptions').within(() => {
-      cy.getByName('proofOfAge').click();
+      cy.getByName('idInformation.proofOfAge.hasProofOfAgeInformation').click();
     });
 
     cy.getByData('proof-of-age-information-section').within(() => {
@@ -222,5 +222,34 @@ describe('People Step', () => {
 
     cy.getByName('dependants.ageOfDependants.0.age').should('have.value', '0');
     cy.getByName('dependants.ageOfDependants.1.age').should('have.value', '7');
+  });
+
+  it('renders id information if they are partially filled out', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/people/${person.get.id}`, () => {
+        return HttpResponse.json({
+          ...person.get,
+          idInformation: {
+            ...person.get.idInformation,
+            medicare: {
+              number: '123456',
+              expiryDate: null,
+              cardPosition: '',
+              cardType: null,
+              hasMedicareInformation: true,
+            },
+          },
+        });
+      }),
+    ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/people`);
+
+    cy.getByData('drivers-licence-information-section').should('not.exist');
+    cy.getByData('medicare-information-section').within(() => {
+      cy.getByName('idInformation.medicare.number').should('exist');
+    });
+    cy.getByData('passport-information-section').should('not.exist');
+    cy.getByData('proof-of-age-information-section').should('not.exist');
   });
 });
