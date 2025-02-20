@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
+use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\Person;
@@ -165,5 +166,19 @@ describe(Calculator::class, function () {
 
         expect($child)->parent()->is($parent)->toBeTrue();
         expect($parent)->children()->contains($child)->toBeTrue();
+    });
+
+    it('can differentiate "for-loan" structured payments calculators from "quote" structured payment calculators', function () {
+        $application = Application::factory()
+            ->has(ApplicationQuote::factory()->lenderComparison())
+            ->has(ApplicationQuote::factory()->loanCalculator())
+            ->withLoan()
+            ->has(Calculator::factory()->amortisation())
+            ->create();
+
+        expect($application->calculators)
+            ->toHaveCount(2)
+            ->first()->isForLoan()->toBeFalse()
+            ->last()->isForLoan()->toBeTrue();
     });
 });

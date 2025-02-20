@@ -9,6 +9,7 @@ use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Calculators\StructuredPayments\Requests\CalculateStructuredPaymentsRequest;
 use App\Enums\FinancialMethod;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
@@ -173,6 +174,41 @@ final readonly class Input
             isFuelEfficient: $request->boolean('fuelEfficient'),
             purchaseAmountExGst: $request->money('purchaseAmountExGst'),
             isGstExempt: $request->boolean('isGstExempt'),
+        );
+    }
+
+    public function withLoanDetails(Loan $loan): self
+    {
+        return new self(
+            type: $this->type,
+            annualInterestRate: $this->annualInterestRate->toFloat(),
+            balloonPercentage: $this->balloonPercentage->toFloat(),
+            brokeragePercentage: $this->brokeragePercentage->toFloat(),
+            settlementDate: $this->settlementDate,
+            paymentFrequency: $this->paymentFrequency,
+            periods: $this->periods,
+            paymentTerm: $this->paymentTerm,
+            balloonMethod: $this->balloonMethod,
+            balloonAmount: $this->balloonAmount,
+            standardPaymentAdjustment: $this->standardPaymentAdjustment,
+            fundingAmount: $this->fundingAmount,
+            depositAmount: $this->depositAmount,
+            tradeInAmount: $this->tradeInAmount,
+            payoutAmount: $this->payoutAmount,
+            upfrontFees: $this->upfrontFees,
+            financedFees: $this->financedFees,
+            monthlyFee: $this->monthlyFee,
+            itcApplicable: $this->itcApplicable,
+            brokerageMethod: $this->brokerageMethod,
+            brokerageAmount: $this->brokerageAmount,
+            additionalPayments: $this->additionalPayments,
+            costOfGoodsSubjectToGst: $this->costOfGoodsSubjectToGst,
+            totalGstFreeAmount: $this->totalGstFreeAmount,
+            isCarLoan: $this->isCarLoan,
+            lctApplies: $this->lctApplies,
+            isFuelEfficient: $this->isFuelEfficient,
+            purchaseAmountExGst: $this->purchaseAmountExGst,
+            isGstExempt: $this->isGstExempt,
         );
     }
 

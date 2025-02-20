@@ -123,6 +123,11 @@ class Calculator extends Model
         return $this->people->isNotEmpty();
     }
 
+    public function isForLoan(): bool
+    {
+        return is_null($this->applicationQuote);
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Collection<\App\Models\Application\Calculator>
      */
