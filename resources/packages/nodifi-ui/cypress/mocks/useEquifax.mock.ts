@@ -23,4 +23,29 @@ export const useEquifax = [
   http.get('http://localhost/equifax/924826598103683072', () => {
     return HttpResponse.json(equifax.get.ppsr);
   }),
+  http.post('http://localhost/equifax/company-file-current' , async ({request }) => {
+
+    const payload = (await request.json()) as { acn?: string };
+
+    switch (payload?.acn) {
+      case '007249989':
+      return HttpResponse.json(equifax.get.companyFilePending);
+      case '004499987':
+      return HttpResponse.json(equifax.get.companyFileError);
+      default:
+        return HttpResponse.json(equifax.get.companyFileSuccess);
+    }
+  }),
+  http.get('http://localhost/equifax/000425865', () => {
+    return HttpResponse.json(equifax.get.companyFileSuccess);
+  }),
+  http.get('http://localhost/equifax/007249989', () => {
+    return HttpResponse.json(equifax.get.companyFilePending);
+  }),
+  http.get('http://localhost/equifax/004499987', () => {
+    return HttpResponse.json(equifax.get.companyFileError);
+  }),
+  http.get('http://localhost/equifax/summary', () => {
+    return HttpResponse.json(equifax.get.summary);
+  }),
 ];

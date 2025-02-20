@@ -57,6 +57,7 @@ export * from './EditScenarioSecurity.schema';
 export * from './Enquiry.schema';
 export * from './EquifaxAddressField.schema';
 export * from './EquifaxBeneficialOwnershipForm.schema';
+export * from './EquifaxCompanyFileCurrentForm.schema';
 export * from './EquifaxPPSRSearch.schema';
 export * from './EquifaxReportRequestDetails.schema';
 export * from './EquifaxReportsApplyOptions.schema';

@@ -1,4 +1,4 @@
-import { EquifaxReportIndexFilter, Motion, PageLoader, SearchField } from '@/components';
+import { EquifaxReportIndexFilter, EquifaxReportSummary, Motion, PageLoader, SearchField } from '@/components';
 import {
   DateFormat,
   EQUIFAX_DEFAULT_ROWS_PER_PAGE,
@@ -117,7 +117,9 @@ export const EquifaxReportIndex = () => {
   }, [filters]);
 
   return (
-    <Stack>
+    <Stack spacing={2} mt={2}>
+      <EquifaxReportSummary />
+      <Typography variant="h3">Full History</Typography>
       <SearchField
         onSearch={(text) => setSearchTerm(text)}
         endInputAdornment={

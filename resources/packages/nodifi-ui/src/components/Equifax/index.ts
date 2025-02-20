@@ -1,5 +1,6 @@
 export * from './EquifaxAddressField';
 export * from './EquifaxBeneficialOwnershipForm';
+export * from './EquifaxCompanyFileCurrentForm';
 export * from './EquifaxEnableIntegrationDrawer';
 export * from './EquifaxPPSRDetails';
 export * from './EquifaxPPSRSearch';
@@ -9,6 +10,7 @@ export * from './EquifaxReportIndex';
 export * from './EquifaxReportIndexFilter';
 export * from './EquifaxReportRequestDetails';
 export * from './EquifaxReportRunning';
+export * from './EquifaxReportSummary';
 export * from './EquifaxReportsApplyOptions';
 export * from './EquifaxReportsScoreSeekerOptions';
 export * from './EquifaxScoreSeekerDetails';

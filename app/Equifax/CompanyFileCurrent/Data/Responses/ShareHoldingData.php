@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Equifax\CompanyFileCurrent\Data\Responses;
 
-use App\Equifax\Data\EquifaxResponseData;
+use App\Data\Data;
 use App\Equifax\Enums\YesNo;
 use Illuminate\Support\Arr;
 
-class ShareHoldingData extends EquifaxResponseData
+class ShareHoldingData extends Data
 {
     public function __construct(
         public string $type,

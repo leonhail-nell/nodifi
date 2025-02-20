@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Equifax\CompanyFileCurrent\Data\Responses;
 
-use App\Equifax\Data\EquifaxResponseData;
+use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
 
-class ShareStructureData extends EquifaxResponseData
+class ShareStructureData extends Data
 {
     public function __construct(
         public string $type,

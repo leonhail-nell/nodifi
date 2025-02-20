@@ -3,9 +3,13 @@
 declare(strict_types=1);
 
 use App\Equifax\CompanyFileCurrent\Data\Responses\AddressData;
+use App\Equifax\CompanyFileCurrent\Data\Responses\CourtDetailData;
 use App\Equifax\CompanyFileCurrent\Data\Responses\OfficerData;
+use App\Equifax\CompanyFileCurrent\Enums\OfficerType;
 use App\Equifax\Enums\State;
+use App\Equifax\Enums\YesNo;
 use Illuminate\Support\Arr;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 use Vyuldashev\XmlToArray\XmlToArray;
 
@@ -13,25 +17,58 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-CompanyFileCurrent');
 
 it('maps officer data correctly', function () {
-    $xml = $this->xmlFixture('equifax/equifax-company-file-current-response');
-    $result = XmlToArray::convert($xml)['soapenv:Envelope']['soapenv:Body'];
+    $xml = $this->xmlFixture('equifax/company-file-current-from-xsd-response');
+    $result = XmlToArray::convert($xml)['soapenv:Envelope']['soap:Body'];
     $company = $result['ns5:company-file-current-response']['ns5:company-file'];
+    $officers = Arr::get(
+        $company,
+        'ns5:asic-organisation-extract.ns7:company-officers.ns7:company-officer',
+        []
+    );
 
-    expect($officer = OfficerData::fromArray(Arr::get($company,
-        'ns5:asic-organisation-extract.ns7:company-officers.ns7:company-officer.0'))
-    )->toBeInstanceOf(OfficerData::class)
-        ->type->toBe('current')
+    expect($officers = OfficerData::collection(collect($officers)->map(
+        fn ($officer) => OfficerData::fromArray($officer)
+    )))->toBeInstanceOf(DataCollection::class)
+        ->toHaveCount(5)
+        ->and($officers[0])
+        ->toBeInstanceOf(OfficerData::class)
+        ->type->toBe(OfficerType::Individual)
         ->role->toBe('Director')
         ->jointHolder->toBeNull()
         ->appointmentDate->toDateString()->toBe('2022-10-13')
-        ->birthDate->toDateString()->toBe('1978-03-31')
-        ->birthPlace->toBe('BAMAGA')
-        ->address->toBeInstanceOf(AddressData::class)
-        ->and($officer->address)
-        ->type->toBeNull()
+        ->ceaseDate->toDateString()->toBe('2024-10-13')
+        ->name->toBe('NORMA ZACHARIAH RATNASYN')
+        ->familyName->toBe('RATNASYN')
+        ->birthDetail->date->toDateString()->toBe('1978-03-31')
+        ->birthDetail->locality->toBe('BAMAGA')
+        ->hasCessationDocuments->toBe(YesNo::Yes)
+
+        ->and($officers[0]->courtdetail)
+        ->toBeInstanceOf(CourtDetailData::class)
+        ->description->toBe('Test Court')
+        ->state->toBe(State::NewSouthWales)
+        ->applicationNumber->toBe('123')
+        ->applicationYear->toBe('2024')
+        ->and($officers[0]->address)
+        ->toBeInstanceOf(AddressData::class)
+        ->type->toBeEmpty()
         ->startDate->toBeNull()
         ->street->toBe('103 BROUGHTON STREET')
         ->locality->toBe('KIRRIBILLI')
         ->state->toBe(State::NewSouthWales)
-        ->postcode->toBe('2061');
+        ->postcode->toBe('2061')
+
+        ->and($officers[1])
+        ->toBeInstanceOf(OfficerData::class)
+        ->type->toBe(OfficerType::Organisation)
+        ->role->toBe('Director')
+        ->jointHolder->toBeNull()
+        ->appointmentDate->toDateString()->toBe('2022-10-13')
+        ->ceaseDate->toBeNull()
+        ->hasCessationDocuments->toBe(YesNo::No)
+        ->and($officers[1]->organisation)
+        ->number->toBe('800012')
+        ->numberHeading->toBe('Org')
+        ->officerName->toBe('Onic Inc')
+        ->australianBusinessNumber->toBe('90786452');
 });

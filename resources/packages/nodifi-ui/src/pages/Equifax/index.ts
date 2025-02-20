@@ -3,6 +3,8 @@ export * from './EquifaxApplyReport.page';
 export * from './EquifaxCommercialApplyReport.page';
 export * from './EquifaxCompanyBeneficialOwnership.page';
 export * from './EquifaxCompanyBeneficialOwnershipReport.page';
+export * from './EquifaxCompanyFileCurrent.page';
+export * from './EquifaxCompanyFileCurrentReport.page';
 export * from './EquifaxNewApplyReport.page';
 export * from './EquifaxNewCommercialApplyReport.page';
 export * from './EquifaxNewPPSRReport.page';

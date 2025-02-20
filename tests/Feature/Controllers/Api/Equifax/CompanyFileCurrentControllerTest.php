@@ -2,30 +2,35 @@
 
 declare(strict_types=1);
 
+use App\Documents\Enums\PdfGenerator;
 use App\Equifax\CompanyFileCurrent\Data\Responses\AddressData;
 use App\Equifax\CompanyFileCurrent\Data\Responses\CompanyData;
 use App\Equifax\CompanyFileCurrent\Data\Responses\CompanyFileCurrentData;
 use App\Equifax\CompanyFileCurrent\Data\Responses\OfficerData;
 use App\Equifax\CompanyFileCurrent\Data\Responses\OrganisationData;
+use App\Equifax\CompanyFileCurrent\Data\Responses\RegistrySummaryData;
 use App\Equifax\CompanyFileCurrent\Data\Responses\ShareStructureData;
 use App\Equifax\CompanyFileCurrent\SaloonRequests\CompanyFileCurrentRequest;
 use App\Equifax\Data\EquifaxReportData;
+
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\State;
-
 use App\Equifax\Enums\Status;
 use App\Jobs\SubmitCompanyFileCurrent;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Storage;
 use Saloon\Http\Faking\MockResponse;
+
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\LaravelData\DataCollection;
+use Tests\Concerns\MocksPdfGenerator;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
 
-uses(TenantedTestCase::class)
+uses(TenantedTestCase::class, MocksPdfGenerator::class)
     ->group('Equifax');
 
 beforeEach(function () {
@@ -90,28 +95,26 @@ it('validates acn in the request', function () {
 
 it('returns company file current data correctly', function () {
     Date::setTestNow('2024-12-04 03:00:48');
+    Storage::fake();
     Saloon::fake([
         CompanyFileCurrentRequest::class => MockResponse::fixture('equifax/company-file-current-response'),
     ]);
 
-    $response = postJson(route('api.v2.equifax-reports.company-file-current'), [
+    $this->mockPdfGeneratorWithNoContent(PdfGenerator::Gotenberg);
+
+    postJson(route('api.v2.equifax-reports.company-file-current'), [
         'acn' => '600819609',
-    ], $this->authenticateAs($this->user)
-    )->assertCreated();
+    ], $this->authenticateAs($this->user))->assertCreated();
 
     $equifaxReport = EquifaxReport::firstWhere('description',
         'ACN: 600 819 609 | ***TEST DATABASE*** RAILESH CHIEF CATALYST OPERATOR PTY. LTD.'
     );
 
-    $equifaxReport->update([
-        'id' => '989038163461103616',
-    ]);
-
     expect($dto = EquifaxReportData::fromModel($equifaxReport)->success)
         ->toBeInstanceOf(CompanyFileCurrentData::class)
         ->equifaxId->toBe('241202-E6E48-60576')
-        ->searchDate->toBe('2024-07-16')
-        ->registrySummary->toBe('Entity not found on the Australian Business Registry')
+        ->searchDate->toDateString()->toBe('2024-07-16')
+        ->registrySummary->toBeInstanceOf(RegistrySummaryData::class)
         ->company->toBeInstanceOf(CompanyData::class)
         ->company->name->toBe('***TEST DATABASE*** RAILESH CHIEF CATALYST OPERATOR PTY. LTD.')
         ->company->state->toBe(State::Queensland)
@@ -158,4 +161,10 @@ it('returns company file current data correctly', function () {
         ->report_type->toBe(ReportType::CompanyFileCurrent)
         ->status->toBe(Status::Complete)
         ->response->not->toBeNull();
+
+    Storage::assertExists(sprintf(
+        'equifax/cfc/%s/%s.pdf',
+        $equifaxReport->equifax_id,
+        'Company File Current of 600819609'
+    ));
 });

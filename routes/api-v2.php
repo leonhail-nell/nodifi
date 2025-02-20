@@ -54,6 +54,7 @@ use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\BeneficialOwnerController;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\CompanyFileCurrentController;
+use App\Equifax\Controllers\DownloadReportsCsvController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
 use App\Equifax\Controllers\EquifaxApplyController;
 use App\Equifax\Controllers\GetEquifaxProductController;
@@ -61,6 +62,7 @@ use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
 use App\Equifax\Controllers\PpsrController;
 use App\Equifax\Controllers\ScoreSeekerController;
+use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Features\Equifax;
 use App\Features\Integration;
 use App\Features\InternalUser;
@@ -510,12 +512,14 @@ Route::middleware('auth:mycrm,api')->group(function () {
 
         Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
             Route::get('/', ListEquifaxReportsController::class)->name('index');
+            Route::get('/download-reports', DownloadReportsCsvController::class)->name('download-reports');
+            Route::get('/summary', SummaryEquifaxReportsController::class)->name('summary');
             Route::get('/{equifax}', GetEquifaxReportController::class)->name('show');
             Route::post('score-seeker', ScoreSeekerController::class)->name('score-seeker')->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
             Route::post('apply', EquifaxApplyController::class)->name('apply');
             Route::post('ppsr', PpsrController::class)->name('ppsr');
             Route::post('beneficial-owner', BeneficialOwnerController::class)->name('beneficial-owner');
-            Route::post('company-file-current', CompanyFileCurrentController::class)->name('company-file-current');
+            Route::post('company-file-current', CompanyFileCurrentController::class)->name('company-file-current')->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
         });
 
         Route::prefix('group')->group(function () {

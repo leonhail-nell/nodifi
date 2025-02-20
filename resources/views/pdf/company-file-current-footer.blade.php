@@ -1,0 +1,1 @@
+@include('pdf.equifax.footer-layout', ['documentName' => 'Equifax Company File Current', 'logoPath'=> $logoPath])

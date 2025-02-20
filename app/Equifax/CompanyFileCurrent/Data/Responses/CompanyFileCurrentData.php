@@ -4,20 +4,26 @@ declare(strict_types=1);
 
 namespace App\Equifax\CompanyFileCurrent\Data\Responses;
 
+use App\Equifax\Concerns\FormatsArray;
 use App\Equifax\Data\EquifaxResponseData;
+use App\Equifax\Enums\YesNo;
 use App\Equifax\Exceptions\CompanyFileCurrentException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 use Vyuldashev\XmlToArray\XmlToArray;
 
 class CompanyFileCurrentData extends EquifaxResponseData
 {
+    use FormatsArray;
+
     public function __construct(
         public ?string $equifaxId,
-        public ?string $searchDate,
-        public ?string $registrySummary,
+        public ?Carbon $searchDate,
+        public YesNo $hasExternalAdminDocuments,
+        public RegistrySummaryData $registrySummary,
         public CompanyData $company,
         public OrganisationData $organisation,
 
@@ -34,6 +40,21 @@ class CompanyFileCurrentData extends EquifaxResponseData
 
         #[DataCollectionOf(DocumentData::class)]
         public DataCollection $documents,
+
+        #[DataCollectionOf(DocumentData::class)]
+        public DataCollection $externalAdminDocuments,
+
+        #[DataCollectionOf(DocumentData::class)]
+        public DataCollection $preAsicDocuments,
+
+        #[DataCollectionOf(FinancialReportData::class)]
+        public DataCollection $financialReports,
+
+        #[DataCollectionOf(AnnualReturnData::class)]
+        public DataCollection $annualReturns,
+
+        #[DataCollectionOf(ChargeData::class)]
+        public DataCollection $charges,
     ) {}
 
     public static function fromCompanyFileCurrent(string $xml): self
@@ -41,37 +62,63 @@ class CompanyFileCurrentData extends EquifaxResponseData
         $result = static::ensureValidResponse($xml);
 
         $company = Arr::get($result,
-            'soapenv:Body.ns5:company-file-current-response.ns5:company-file', []);
+            'soap:Body.ns5:company-file-current-response.ns5:company-file') ?: [];
         $addresses = Arr::get($company,
-            'ns5:asic-organisation-extract.ns7:company-addresses.ns7:company-address', []);
+            'ns5:asic-organisation-extract.ns7:company-addresses.ns7:company-address') ?: [];
         $officers = Arr::get($company,
-            'ns5:asic-organisation-extract.ns7:company-officers.ns7:company-officer', []);
+            'ns5:asic-organisation-extract.ns7:company-officers.ns7:company-officer') ?: [];
         $shareHoldings = Arr::get($company,
-            'ns5:asic-organisation-extract.ns7:share-holdings.ns7:share-holding', []);
+            'ns5:asic-organisation-extract.ns7:share-holdings.ns7:share-holding') ?: [];
         $documents = Arr::get($company,
-            'ns5:asic-organisation-extract.ns7:document-list.ns7:document', []);
+            'ns5:asic-organisation-extract.ns7:document-list.ns7:document') ?: [];
+        $externalDocuments = Arr::get($company,
+            'ns5:asic-organisation-extract.ns7:external-administration-documents.ns7:external-administration-document-detail') ?: [];
+        $preAsicDocuments = Arr::get($company,
+            'ns5:asic-organisation-extract.ns7:pre-asic-document-list.ns7:pre-asic-document') ?: [];
+        $financialReports = Arr::get($company,
+            'ns5:asic-organisation-extract.ns7:financial-reports.ns7:financial-report') ?: [];
+        $annualReturns = Arr::get($company,
+            'ns5:asic-organisation-extract.ns7:annual-returns.ns7:annual-return') ?: [];
+        $charges = Arr::get($company,
+            'ns5:asic-organisation-extract.ns7:charges.ns7:charge') ?: [];
 
         return new self(
             equifaxId: Arr::get($result, 'soapenv:Header.wsa:MessageID'),
-            searchDate: Arr::get($company, 'ns5:last-asic-search-date'),
-            registrySummary: Arr::get($company, 'ns5:australian-business-registry-summary.ns6:general-messages.ns6:general-message.ns6:message-string'),
+            searchDate: Carbon::make(Arr::get($company, 'ns5:last-asic-search-date')),
+            hasExternalAdminDocuments: filled($externalDocuments) ? YesNo::Yes : YesNo::No,
+            registrySummary: RegistrySummaryData::fromArray(Arr::get($company, 'ns5:australian-business-registry-summary') ?: []),
             company: CompanyData::fromArray(Arr::get($company,
-                'ns5:asic-organisation-extract.ns7:company-details', [])),
+                'ns5:asic-organisation-extract.ns7:company-details') ?: []),
             organisation: OrganisationData::fromArray(Arr::get($company,
-                'ns5:asic-organisation-extract.ns7:organisation-details.ns7:organisation-detail', [])),
-            addresses: AddressData::collection(collect($addresses)->map(
+                'ns5:asic-organisation-extract.ns7:organisation-details.ns7:organisation-detail') ?: []),
+            addresses: AddressData::collection(collect(self::toInnerArrayItem($addresses))->map(
                 fn ($address) => AddressData::fromArray($address)
             )),
-            officers: OfficerData::collection(collect($officers)->map(
+            officers: OfficerData::collection(collect(self::toInnerArrayItem($officers))->map(
                 fn ($officer) => OfficerData::fromArray($officer)
             )),
             shareStructure: ShareStructureData::fromArray(Arr::get($company,
-                'ns5:asic-organisation-extract.ns7:share-structure.ns7:share-capital', [])),
-            shareHoldings: ShareHoldingData::collection(collect($shareHoldings)->map(
+                'ns5:asic-organisation-extract.ns7:share-structure.ns7:share-capital') ?: []),
+            shareHoldings: ShareHoldingData::collection(collect(self::toInnerArrayItem($shareHoldings))->map(
                 fn ($shareHolding) => ShareHoldingData::fromArray($shareHolding)
             )),
             documents: DocumentData::collection(collect($documents)->map(
                 fn ($document) => DocumentData::fromArray($document)
+            )),
+            externalAdminDocuments: DocumentData::collection(collect(self::toInnerArrayItem($externalDocuments))->map(
+                fn ($externalDocument) => DocumentData::fromArray($externalDocument)
+            )),
+            preAsicDocuments: DocumentData::collection(collect(self::toInnerArrayItem($preAsicDocuments))->map(
+                fn ($preAsicDocument) => DocumentData::fromArray($preAsicDocument)
+            )),
+            financialReports: FinancialReportData::collection(collect(self::toInnerArrayItem($financialReports))->map(
+                fn ($financialReport) => FinancialReportData::fromArray($financialReport)
+            )),
+            annualReturns: AnnualReturnData::collection(collect(self::toInnerArrayItem($annualReturns))->map(
+                fn ($annualReturn) => AnnualReturnData::fromArray($annualReturn)
+            )),
+            charges: ChargeData::collection(collect(self::toInnerArrayItem($charges))->map(
+                fn ($charge) => ChargeData::fromArray($charge)
             )),
         );
     }
@@ -85,12 +132,12 @@ class CompanyFileCurrentData extends EquifaxResponseData
 
         throw_if(
             Arr::exists($result['soapenv:Body']['soapenv:Fault']['soapenv:Detail'] ?? [], 'l7:policyResult'),
-            CompanyFileCurrentException::unauthorized($result['soapenv:Body'], Response::HTTP_UNAUTHORIZED, $xml),
+            CompanyFileCurrentException::unauthorized($result['soapenv:Body'] ?? [], Response::HTTP_UNAUTHORIZED, $xml),
         );
 
         throw_if(
             Arr::exists($result['soapenv:Body']['company-file-current-response'] ?? [], 'error'),
-            CompanyFileCurrentException::invalidRequest($result['soapenv:Body'], Response::HTTP_BAD_REQUEST, $xml),
+            CompanyFileCurrentException::invalidRequest($result['soapenv:Body'] ?? [], Response::HTTP_BAD_REQUEST, $xml),
         );
 
         return $result;

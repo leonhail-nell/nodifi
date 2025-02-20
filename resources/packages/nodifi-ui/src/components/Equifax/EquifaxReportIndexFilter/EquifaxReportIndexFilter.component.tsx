@@ -85,6 +85,8 @@ export const EquifaxReportIndexFilter = ({
                 EquifaxEnumsReportType.ScoreSeeker,
                 EquifaxEnumsReportType.Apply,
                 EquifaxEnumsReportType.PpsrSearch,
+                EquifaxEnumsReportType.CompanyBeneficialOwnership,
+                EquifaxEnumsReportType.CompanyFileCurrent,
               ].map((type) => (
                 <MenuItem value={type} key={type}>
                   {type}

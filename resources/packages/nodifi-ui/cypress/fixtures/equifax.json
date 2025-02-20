@@ -264,6 +264,78 @@
         ]
       },
       "failure": null
+    },
+    "companyFileSuccess": {
+      "id": "000425865",
+      "fullName": "",
+      "reportType": "Company File Current",
+      "description": "ACN: 000 425 865",
+      "status": "Complete",
+      "equifaxId": "250214-A6695-74B20",
+      "formRequest": {
+        "acn": "000425865"
+      },
+      "links": {
+        "pdf": null,
+        "download": null
+      },
+      "createdAt": "2025-02-13",
+      "success": {
+        "equifaxId": "250214-A6695-74B20",
+        "searchDate": null,
+        "registrySummary": null,
+        "shareHoldings": [],
+        "documents": []
+      },
+      "failure": null
+    },
+    "companyFileError": {
+      "id": "004499987",
+      "fullName": "",
+      "reportType": "Company File Current",
+      "description": "ACN: 000 425 865",
+      "status": "Failed",
+      "equifaxId": null,
+      "formRequest": {
+        "acn": "004499987"
+      },
+      "links": {
+        "pdf": null,
+        "download": null
+      },
+      "createdAt": "2025-02-13",
+      "success": null,
+      "failure": {
+        "code": 400,
+        "message": "Invalid Request",
+        "title": "Invalid Request"
+      }
+    },
+    "companyFilePending": {
+      "id": "007249989",
+      "fullName": "",
+      "reportType": "Company File Current",
+      "description": "ACN: 000 425 865",
+      "status": "Pending",
+      "equifaxId": null,
+      "formRequest": {
+        "acn": "007249989"
+      },
+      "links": {
+        "pdf": null,
+        "download": null
+      },
+      "createdAt": "2025-02-13",
+      "success": null,
+      "failure": null
+    },
+    "summary": {
+      "completed": 1,
+      "failed": 1,
+      "cost": {
+        "value": "21.99",
+        "currency": "$21.99"
+      }
     }
   }
 }

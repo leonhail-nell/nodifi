@@ -1,5 +1,6 @@
 export * from './useEquifaxApplyReport';
 export * from './useEquifaxCheck';
+export * from './useEquifaxDownloadReportsCsv';
 export * from './useEquifaxEnable';
 export * from './useEquifaxGetApplyReport';
 export * from './useEquifaxGetBeneficialOwnership';
@@ -7,5 +8,7 @@ export * from './useEquifaxGetPPSRDetails';
 export * from './useEquifaxGetScoreSeekerReport';
 export * from './useEquifaxReports';
 export * from './useEquifaxRunBeneficialOwnership';
+export * from './useEquifaxRunCompanyFileCurrent';
 export * from './useEquifaxRunPPSRSearch';
 export * from './useEquifaxRunScoreSeeker';
+export * from './useEquifaxSummary';

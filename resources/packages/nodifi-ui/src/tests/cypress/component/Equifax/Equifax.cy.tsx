@@ -158,4 +158,48 @@ describe('Equifax', () => {
       cy.contains('JDAG100S000732580').should('exist');
     });
   });
+
+  it('it can run company file (current) search', () => {
+    enableEquifax();
+
+    cy.navigateTo('/equifax/company-file-current');
+
+    cy.getByName('acn').clear().type('000425865');
+
+    cy.clickButton('Run Report').then(() => {
+      cy.contains('Company File Current').should('exist');
+      cy.contains('Download PDF').should('exist');
+    });
+  });
+
+  it('it shows the loading screen if the status is pending', () => {
+    enableEquifax();
+
+    cy.navigateTo('/equifax/company-file-current');
+    cy.getByName('acn').clear().type('007249989');
+
+    cy.clickButton('Run Report').then(() => {
+      cy.contains('Running Company File Current Search Search for 007 249 989').should('exist');
+    });
+  });
+
+  it('it shows the error screen if the status is failed', () => {
+    enableEquifax();
+
+    cy.navigateTo('/equifax/company-file-current');
+    cy.getByName('acn').clear().type('004499987');
+
+    cy.clickButton('Run Report').then(() => {
+      cy.contains('Invalid Request').should('exist');
+      cy.contains('400').should('exist');
+    });
+  });
+
+  it('displays summary of reports', () => {
+    enableEquifax();
+    cy.clickButton('Report History');
+    cy.contains('h3', 'Summary').should('exist');
+    cy.contains('h4', '1').should('exist');
+    cy.contains('h4', '$21.99').should('exist');
+  });
 });

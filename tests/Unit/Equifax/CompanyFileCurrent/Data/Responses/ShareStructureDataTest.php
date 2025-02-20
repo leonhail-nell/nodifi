@@ -11,8 +11,8 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-CompanyFileCurrent');
 
 it('maps share structure data correctly', function () {
-    $xml = $this->xmlFixture('equifax/equifax-company-file-current-response');
-    $result = XmlToArray::convert($xml)['soapenv:Envelope']['soapenv:Body'];
+    $xml = $this->xmlFixture('equifax/company-file-current-from-xsd-response');
+    $result = XmlToArray::convert($xml)['soapenv:Envelope']['soap:Body'];
     $company = $result['ns5:company-file-current-response']['ns5:company-file'];
 
     expect(ShareStructureData::fromArray(Arr::get($company,

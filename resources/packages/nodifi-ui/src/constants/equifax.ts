@@ -186,7 +186,7 @@ export const EquifaxReportTypeRouteMap: EquifaxReportTypeRouteMapType = {
   [EquifaxEnumsReportType.CommercialApply]: 'commercial-apply',
   [EquifaxEnumsReportType.PpsrSearch]: 'ppsr',
   [EquifaxEnumsReportType.CompanyFileComprehensive]: 'comprehensive',
-  [EquifaxEnumsReportType.CompanyFileCurrent]: 'current',
+  [EquifaxEnumsReportType.CompanyFileCurrent]: 'company-file-current',
   [EquifaxEnumsReportType.CompanyBeneficialOwnership]: 'beneficial-owner',
 };
 
@@ -326,3 +326,8 @@ export const EquifaxCollateralClassUnsupportedOptions = [
     value: EquifaxEnumsSerialNumberType.Unsupported,
   },
 ];
+
+export const EquifaxSummaryDateFilter = {
+  startDate: 'startDate',
+  endDate: 'endDate',
+} as const;

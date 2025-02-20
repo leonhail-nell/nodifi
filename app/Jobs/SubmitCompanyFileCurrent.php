@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
+use App\Documents\CompanyFileCurrent;
+use App\Documents\Documents;
 use App\Equifax\CompanyFileCurrent\Data\CompanyFileCurrentData;
 use App\Equifax\CompanyFileCurrent\SaloonRequests\CompanyFileCurrentRequest;
 use App\Equifax\Enums\Status;
@@ -25,7 +27,7 @@ class SubmitCompanyFileCurrent implements ShouldQueue
         public CompanyFileCurrentData $data,
     ) {}
 
-    public function handle()
+    public function handle(Documents $documents)
     {
         $request = new CompanyFileCurrentRequest($this->data, $this->report->user?->isInternal() ?: false);
 
@@ -37,6 +39,7 @@ class SubmitCompanyFileCurrent implements ShouldQueue
         try {
             $response = $request->send();
             $dto = $response->dto();
+
             $this->report->fill([
                 'status' => Status::Complete,
                 'equifax_id' => $dto->equifaxId,
@@ -46,6 +49,13 @@ class SubmitCompanyFileCurrent implements ShouldQueue
                     $name,
                 ]) : $this->report->description,
             ]);
+
+            $this->report->pdf_path = $documents->generatePdf(new CompanyFileCurrent(
+                companyFileCurrentData: $dto,
+                logoPath: $this->report->user?->defaultGroup?->logoPath(),
+            ))->save(
+                sprintf('equifax/cfc/%s/%s.pdf', $dto->equifaxId, 'Company File Current of '.$dto->company->number)
+            );
 
             $this->report->save();
         } catch (RequestException $e) {

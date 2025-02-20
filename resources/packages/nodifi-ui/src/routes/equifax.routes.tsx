@@ -4,6 +4,8 @@ import {
   EquifaxCommercialApplyReportPage,
   EquifaxCompanyBeneficialOwnership,
   EquifaxCompanyBeneficialOwnershipReport,
+  EquifaxCompanyFileCurrentPage,
+  EquifaxCompanyFileCurrentReportPage,
   EquifaxNewApplyReportPage,
   EquifaxNewCommercialApplyReportPage,
   EquifaxNewPPSRReportPage,
@@ -128,6 +130,28 @@ export const equifaxRoutes = (): RouteObject[] => [
               {
                 path: 'edit',
                 element: <EquifaxCompanyBeneficialOwnership />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: 'company-file-current',
+        children: [
+          {
+            index: true,
+            element: <EquifaxCompanyFileCurrentPage />,
+          },
+          {
+            path: ':id',
+            children: [
+              {
+                index: true,
+                element: <EquifaxCompanyFileCurrentReportPage />,
+              },
+              {
+                path: 'edit',
+                element: <EquifaxCompanyFileCurrentPage />,
               },
             ],
           },
