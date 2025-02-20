@@ -35,8 +35,9 @@ beforeEach(function () {
 
     $this->security = CommercialScenarioSecurity::factory()->create([
         'commercial_scenario_id' => $this->scenario->id,
-        'business_id' => $this->business->id,
     ]);
+
+    $this->security->businesses()->sync([$this->business->id]);
 });
 
 describe(GetScenarioSecurityController::class, function () {

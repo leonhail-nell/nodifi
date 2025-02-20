@@ -38,8 +38,9 @@ beforeEach(function () {
             'key' => '',
             'description' => 'some description',
             'comments' => 'some comments',
-            'business_id' => $this->business->id,
         ]);
+
+    $this->security->businesses()->sync([$this->business->id]);
 });
 
 describe(DeleteScenarioSecurityController::class, function () {

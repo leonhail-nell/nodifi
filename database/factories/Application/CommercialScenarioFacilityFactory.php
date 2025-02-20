@@ -19,10 +19,6 @@ class CommercialScenarioFacilityFactory extends Factory
             'key' => $this->faker->regexify('[A-Za-z0-9]{8}'),
             'type' => $this->faker->randomElement(FacilityType::cases()),
             'use_of_funds' => $this->faker->sentence(),
-            'existing_loan_amount' => $this->faker->randomFloat(2, 0, 10000),
-            'existing_loan_repayment' => $this->faker->randomFloat(2, 0, 10000),
-            'proposed_loan_amount' => $this->faker->randomFloat(2, 0, 10000),
-            'proposed_loan_repayment' => $this->faker->randomFloat(2, 0, 10000),
 
             'existing_lender' => $this->faker->word(),
             'existing_product' => $this->faker->randomElement(Product::cases()),

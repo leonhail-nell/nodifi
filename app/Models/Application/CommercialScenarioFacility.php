@@ -43,10 +43,6 @@ class CommercialScenarioFacility extends Model
         'key' => 'string',
         'type' => FacilityType::class,
         'use_of_funds' => 'string',
-        'existing_loan_amount' => Casts\Money::class,
-        'existing_loan_repayment' => Casts\Money::class,
-        'proposed_loan_amount' => Casts\Money::class,
-        'proposed_loan_repayment' => Casts\Money::class,
 
         'existing_lender' => 'string',
         'existing_product' => Product::class,

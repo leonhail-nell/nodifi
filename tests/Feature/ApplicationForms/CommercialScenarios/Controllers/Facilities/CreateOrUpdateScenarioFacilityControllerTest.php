@@ -156,7 +156,6 @@ it('creates a proposed facility with automated repayment calculations', function
 
     $security = CommercialScenarioSecurity::factory()
         ->for($entity->commercialScenario)
-        ->for($entity)
         ->create();
 
     postJson(
@@ -473,7 +472,6 @@ it('updates a facility', function () {
 
     $security = CommercialScenarioSecurity::factory()
         ->for($entity->commercialScenario)
-        ->for($entity)
         ->create();
 
     patchJson(

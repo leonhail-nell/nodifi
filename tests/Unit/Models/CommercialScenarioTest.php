@@ -87,7 +87,6 @@ describe(CommercialScenario::class, function () {
             'key' => 'F3',
             'commercial_scenario_entity_id' => $entity->id,
             'type' => FacilityType::Existing,
-            'existing_loan_amount' => Money::make(100000),
         ]));
 
         expect($scenario->sources_of_additional_funds->pluck('key')->toArray())
@@ -107,7 +106,6 @@ describe(CommercialScenario::class, function () {
             'key' => 'F3',
             'commercial_scenario_entity_id' => $entity->id,
             'type' => FacilityType::Existing,
-            'existing_loan_amount' => Money::make(100000),
         ]));
 
         expect($scenario->total_additional_funds->toFloat())->toBe(1_000_000.0);

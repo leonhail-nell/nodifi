@@ -22,10 +22,7 @@ class CommercialScenarioEntityFactory extends Factory
      */
     public function definition(): array
     {
-        return [
-            'facilities' => null,
-            'securities' => null,
-        ];
+        return [];
     }
 
     public function withFacility(array $attributes = [])
@@ -41,27 +38,24 @@ class CommercialScenarioEntityFactory extends Factory
             $securities = $model->commercialScenario?->commercialScenarioSecurities()->saveMany([
                 CommercialScenarioSecurity::factory()->make([
                     'commercial_scenario_id' => $model->commercial_scenario_id,
-                    'business_id' => $model->business_id,
                     'key' => 'S1',
                     'description' => 'Test Security 1',
                 ]),
                 CommercialScenarioSecurity::factory()->make([
                     'commercial_scenario_id' => $model->commercial_scenario_id,
-                    'business_id' => $model->business_id,
                     'key' => 'S2',
                     'description' => 'Test Security 2',
                 ]),
             ]);
 
+            $model->commercialScenario
+                ?->commercialScenarioSecurities
+                ->each(fn ($security) => $security->businesses()->sync([$model->business_id]));
+
             $facility1 = $model->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
                 'key' => 'F1',
                 'type' => FacilityType::New,
                 'use_of_funds' => '',
-
-                'existing_loan_amount' => Money::make(100000),
-                'existing_loan_repayment' => Money::make(200000),
-                'proposed_loan_amount' => Money::make(300000),
-                'proposed_loan_repayment' => Money::make(400000),
 
                 'existing_product' => Product::Overdraft,
                 'existing_lender' => 'ANZ',
@@ -75,11 +69,6 @@ class CommercialScenarioEntityFactory extends Factory
                 'key' => 'F2',
                 'type' => FacilityType::New,
                 'use_of_funds' => '',
-
-                'existing_loan_amount' => Money::make(500000),
-                'existing_loan_repayment' => Money::make(600000),
-                'proposed_loan_amount' => Money::make(700000),
-                'proposed_loan_repayment' => Money::make(800000),
 
                 'existing_product' => Product::CommercialTermLoan,
                 'existing_lender' => 'Westpac',

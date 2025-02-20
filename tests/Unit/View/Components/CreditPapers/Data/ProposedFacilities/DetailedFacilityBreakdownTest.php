@@ -46,10 +46,6 @@ describe(DetailedFacilityBreakdown::class, function () {
             ->hasAttached(CommercialScenarioSecurity::factory()->for($scenario))
             ->create([
                 'type' => FacilityType::New,
-                'existing_loan_amount' => 0.0,
-                'existing_loan_repayment' => 0.0,
-                'proposed_loan_amount' => 0.0,
-                'proposed_loan_repayment' => 0.0,
                 'existing_lender' => '',
                 'existing_product' => Product::Other,
                 'existing_amount_financed' => 0.0,
