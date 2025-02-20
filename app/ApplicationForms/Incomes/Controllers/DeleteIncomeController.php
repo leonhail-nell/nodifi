@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Incomes\Controllers;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\IncomeSituation;
 
 class DeleteIncomeController
 {
@@ -16,6 +17,8 @@ class DeleteIncomeController
         Income $income,
     ) {
         $income->delete();
+
+        $person->refresh()->incomes()->first()?->forceFill(['income_situation' => IncomeSituation::current()])?->save();
 
         return response()->noContent();
     }

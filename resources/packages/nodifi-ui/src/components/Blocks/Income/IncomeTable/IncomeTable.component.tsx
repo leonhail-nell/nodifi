@@ -20,7 +20,7 @@ export const IncomeTable = ({ onClick, situation, data = [], ...rest }: IncomeTa
             <TableCell>Start Date</TableCell>
             {situation === NodifiEnumValuesIncomeSituation.Previous && <TableCell>End Date</TableCell>}
             <TableCell>Time</TableCell>
-            {situation === NodifiEnumValuesIncomeSituation.Current && (
+            {situation !== NodifiEnumValuesIncomeSituation.Previous && (
               <TableCell align={'right'}>Net Monthly</TableCell>
             )}
             <TableCell width={60}></TableCell>

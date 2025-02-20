@@ -26,7 +26,11 @@ final class ApplicantData extends Data
         return new self(
             id: $person->id,
             personDetails: PersonDetailsData::fromPerson($person),
-            currentIncomes: $person->incomes->filter->isCurrent()->values()->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))->all(),
+            currentIncomes: $person->incomes
+                ->filter(fn ($income) => $income->isCurrent() || $income->isSecondary())
+                ->values()
+                ->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))
+                ->all(),
             previousIncomes: $person->incomes->filter->isPrevious()->values()->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))->all(),
         );
     }

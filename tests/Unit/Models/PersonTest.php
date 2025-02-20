@@ -22,8 +22,10 @@ use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Kinds as Kinds;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use Carbon\CarbonInterval;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -927,14 +929,16 @@ it('identifies correct external link for a person', function (?Crm $crm, array $
             'services.mycrm.nodifi.url' => 'https://mycrm.test',
             'services.mycrm.links.contact_person' => '/nodifi/person/{personId}',
         ],
-        'expected' => 'https://mycrm.test/nodifi/person/1234567'],
+        'expected' => 'https://mycrm.test/nodifi/person/1234567',
+    ],
     'Nodifi CRM' => [
         'crm' => Crm::NodifiCRM,
         'config' => [
             'services.salesforce_nodificrm.base_url' => 'https://nodificrm.test',
             'services.salesforce_nodificrm.links.contact_person' => '/r/Person/{personId}',
         ],
-        'expected' => 'https://nodificrm.test/r/Person/1234567'],
+        'expected' => 'https://nodificrm.test/r/Person/1234567',
+    ],
     'None set' => [
         'crm' => null,
         'config' => [],
@@ -1086,4 +1090,105 @@ dataset('bankruptcyAttributesProvider', function () {
         BankruptcyClaimed::Current,
         false,
     ];
+});
+
+it('returns secondary incomes excluding the current income', function () {
+    // Create a person with multiple incomes
+    $person = Person::factory()
+        ->for(Application::factory())
+        ->create();
+
+    // Create current income
+    $currentIncome = Income::factory()
+        ->for($person->application)
+        ->hasAttached($person)
+        ->create([
+            'income_situation' => IncomeSituation::current(),
+        ]);
+
+    // Create secondary income
+    $secondaryIncome = Income::factory()
+        ->for($person->application)
+        ->hasAttached($person)
+        ->create([
+            'income_situation' => IncomeSituation::secondary(),
+        ]);
+
+    // Create another secondary income
+    $anotherSecondaryIncome = Income::factory()
+        ->for($person->application)
+        ->hasAttached($person)
+        ->create([
+            'income_situation' => IncomeSituation::secondary(),
+        ]);
+
+    // Create a previous income (should not be included)
+    $previousIncome = Income::factory()
+        ->for($person->application)
+        ->hasAttached($person)
+        ->create([
+            'income_situation' => IncomeSituation::previous(),
+        ]);
+
+    // Refresh the person model to get latest relationships
+    $person->refresh();
+
+    // Get secondary incomes
+    $secondaryIncomes = $person->secondaryIncomes;
+
+    expect($secondaryIncomes)
+        ->toHaveCount(2)
+        ->and($secondaryIncomes->pluck('id'))
+        ->toContain($secondaryIncome->id, $anotherSecondaryIncome->id)
+        ->not->toContain($currentIncome->id, $previousIncome->id);
+});
+
+it('returns empty collection when no secondary incomes exist', function () {
+    // Create a person with only current income
+    $person = Person::factory()
+        ->for(Application::factory())
+        ->create();
+
+    $currentIncome = Income::factory()
+        ->for($person->application)
+        ->hasAttached($person)
+        ->create([
+            'income_situation' => IncomeSituation::current(),
+        ]);
+
+    // Refresh the person model
+    $person->refresh();
+
+    expect($person->secondaryIncomes)
+        ->toBeInstanceOf(Collection::class)
+        ->toBeEmpty();
+});
+
+it('includes current incomes that are not the primary current income', function () {
+    $person = Person::factory()
+        ->for(Application::factory())
+        ->create();
+
+    // Create primary current income
+    $primaryCurrentIncome = Income::factory()
+        ->for($person->application)
+        ->hasAttached($person)
+        ->create([
+            'income_situation' => IncomeSituation::current(),
+        ]);
+
+    // Create another current income
+    $anotherCurrentIncome = Income::factory()
+        ->for($person->application)
+        ->hasAttached($person)
+        ->create([
+            'income_situation' => IncomeSituation::current(),
+        ]);
+
+    $person->refresh();
+
+    expect($person->secondaryIncomes)
+        ->toHaveCount(1)
+        ->and($person->secondaryIncomes->first()->id)
+        ->toBe($anotherCurrentIncome->id);
 });

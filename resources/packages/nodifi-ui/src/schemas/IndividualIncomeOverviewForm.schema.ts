@@ -1,6 +1,6 @@
 import { NodifiEnumValuesEmploymentJobStatus } from '@/types/enums';
 import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
-import { differenceInMonths, isBefore } from 'date-fns';
+import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
 
@@ -19,25 +19,12 @@ export const individualIncomeOverviewFormSchema = z.object({
       employmentStatus: z.nativeEnum(NodifiEnumValuesEmploymentJobStatus).nullable(),
       jobTitle: z.string(),
     })
-    .superRefine(({ startDate, endDate, onProbation, employmentStatus }, ctx) => {
-      const isSelfEmployed =
-        employmentStatus === NodifiEnumValuesEmploymentJobStatus.SelfEmployedOther ||
-        employmentStatus === NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader ||
-        employmentStatus === NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany;
-
+    .superRefine(({ startDate, endDate }, ctx) => {
       if (startDate && endDate && isBefore(endDate, startDate)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: t('date.after', { ns: 'fields', date: 'Start date' }),
           path: ['endDate'],
-        });
-      }
-
-      if (startDate && differenceInMonths(new Date(), startDate) <= 6 && onProbation === null && !isSelfEmployed) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: 'On probation is required',
-          path: ['onProbation'],
         });
       }
     }),

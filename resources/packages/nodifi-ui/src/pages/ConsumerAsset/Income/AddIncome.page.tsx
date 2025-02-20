@@ -14,7 +14,7 @@ import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -166,6 +166,15 @@ export const AddIncome = () => {
       (errors) => console.warn('Form errors:', errors)
     )();
   }, [addNotification, application, createIncome, handleSubmit, navigate, person]);
+
+  useEffect(() => {
+    setValue(
+      'situation',
+      data?.currentIncomes && data?.currentIncomes.length <= 0
+        ? NodifiEnumValuesIncomeSituation.Current
+        : NodifiEnumValuesIncomeSituation.Secondary
+    );
+  }, [data?.currentIncomes, setValue]);
 
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>

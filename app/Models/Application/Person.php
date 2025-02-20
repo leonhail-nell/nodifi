@@ -807,8 +807,8 @@ class Person extends Model implements FamResource, Nameable
         return Attribute::make(
             get: fn () => $this
                 ->incomes
-                ->filter->isCurrent()
-                ->reject(fn (Income $income) => $income->id === $this->current_employment?->id),
+                ->filter((fn ($income) => $income->isCurrent() || $income->isSecondary()))
+                ->reject(fn (Income $income) => $income->id === $this->currentIncome()?->id),
         );
     }
 
@@ -933,7 +933,7 @@ class Person extends Model implements FamResource, Nameable
             get: fn () => Money::make(0)->add(
                 ...$this
                     ->incomes
-                    ->filter->isCurrent()
+                    ->filter(fn ($income) => $income->isCurrent() || $income->isSecondary())
                     ->map(fn (Income $income) => match (true) {
                         IncomeSplit::make($income)->isSplit() && $this->isPrimaryApplicant() => IncomeSplit::make($income)->primarySplitMonthlyAmount(),
                         IncomeSplit::make($income)->isSplit() && $this->isSecondaryPerson() => IncomeSplit::make($income)->secondarySplitMonthlyAmount(),

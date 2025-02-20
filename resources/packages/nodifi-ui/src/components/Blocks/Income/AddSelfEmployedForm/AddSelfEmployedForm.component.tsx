@@ -90,7 +90,7 @@ export const AddSelfEmployedForm = ({ situation }: AddSelfEmployedFormProps) => 
 
       <AddSelfEmployedFormBusinessDetails situation={situation} />
 
-      {situation === NodifiEnumValuesIncomeSituation.Current && <AddSelfEmployedFormBaseSalaryDetails />}
+      {situation !== NodifiEnumValuesIncomeSituation.Previous && <AddSelfEmployedFormBaseSalaryDetails />}
     </Stack>
   );
 };

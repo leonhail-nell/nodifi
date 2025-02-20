@@ -26,7 +26,7 @@ class MonthlyIncomeData extends Data
 
     public static function fromPerson(Person $person): self
     {
-        $primaryIncome = ! is_null($current = $person->current_employment)
+        $primaryIncome = ! is_null($current = $person->currentIncome())
             ? ServicingIncomeData::fromIncomeAndPerson($current, $person)->monthlyAmount
             : Money::make(0);
 

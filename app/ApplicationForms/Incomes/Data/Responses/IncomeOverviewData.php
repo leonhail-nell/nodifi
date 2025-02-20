@@ -37,7 +37,11 @@ final class IncomeOverviewData extends Data
             totalEmploymentHistory: self::toYearsMonths($person->total_employment_history),
             hasSufficientEmploymentHistory: $person->total_employment_history->y >= self::REQUIRED_EMPLOYMENT_YEARS,
             totalMonthlyIncome: $person->total_monthly_income,
-            currentIncomes: $person->incomes->filter->isCurrent()->values()->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))->all(),
+            currentIncomes: $person->incomes
+                ->filter(fn ($income) => $income->isCurrent() || $income->isSecondary())
+                ->values()
+                ->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))
+                ->all(),
             previousIncomes: $person->incomes->filter->isPrevious()->values()->map(fn ($income) => IncomeData::fromIncomeAndPerson($income, $person))->all(),
         );
     }

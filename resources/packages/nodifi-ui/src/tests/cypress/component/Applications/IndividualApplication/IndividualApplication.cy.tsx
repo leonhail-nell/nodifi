@@ -273,7 +273,10 @@ describe('Individual application', () => {
     // STEP: INCOME STEP
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json(incomes.get);
+        return HttpResponse.json({
+          ...incomes.get,
+          currentIncomes: [],
+        });
       }),
     ]);
 

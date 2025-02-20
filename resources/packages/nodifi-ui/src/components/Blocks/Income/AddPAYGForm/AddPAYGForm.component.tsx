@@ -50,7 +50,7 @@ export const AddPAYGForm = ({ situation }: AddPAYGFormProps) => {
           )}
         />
 
-        {situation === NodifiEnumValuesIncomeSituation.Current && isStartDateWithin6Months && (
+        {situation !== NodifiEnumValuesIncomeSituation.Previous && isStartDateWithin6Months && (
           <FieldWrapper
             fieldId={'onProbation'}
             label={'On Probation'}
@@ -131,9 +131,9 @@ export const AddPAYGForm = ({ situation }: AddPAYGFormProps) => {
 
       <AddPAYGFormEmployerDetails situation={situation} />
 
-      {situation === NodifiEnumValuesIncomeSituation.Current && <AddPAYGFormBaseSalaryDetails />}
+      {situation !== NodifiEnumValuesIncomeSituation.Previous && <AddPAYGFormBaseSalaryDetails />}
 
-      {situation === NodifiEnumValuesIncomeSituation.Current && <AddPAYGFormAdditionalPackageElements />}
+      {situation !== NodifiEnumValuesIncomeSituation.Previous && <AddPAYGFormAdditionalPackageElements />}
     </Stack>
   );
 };

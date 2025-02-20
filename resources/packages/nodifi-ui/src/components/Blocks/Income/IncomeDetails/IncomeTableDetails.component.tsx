@@ -75,7 +75,7 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
         <RentalIncomeRow propertyAddress={row.address?.fullAddress} />
       )}
 
-      {situation === NodifiEnumValuesIncomeSituation.Current &&
+      {situation !== NodifiEnumValuesIncomeSituation.Previous &&
         itemDoesNotExist(
           [
             NodifiEnumKindsIncome.SelfEmployed,
@@ -110,10 +110,10 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
       ) && <AdditionalCommentsRow additionalComments={row.additionalComments} />}
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) &&
-        situation === NodifiEnumValuesIncomeSituation.Current && <OnProbationRow onProbation={row.isOnProbation} />}
+        situation !== NodifiEnumValuesIncomeSituation.Previous && <OnProbationRow onProbation={row.isOnProbation} />}
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment, NodifiEnumKindsIncome.SelfEmployed], kind) &&
-        situation === NodifiEnumValuesIncomeSituation.Current && (
+        situation !== NodifiEnumValuesIncomeSituation.Previous && (
           <>
             <ContactInformationRow
               contactName={row?.contactPersonName}
@@ -131,7 +131,7 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
         )}
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) &&
-        situation === NodifiEnumValuesIncomeSituation.Current && (
+        situation !== NodifiEnumValuesIncomeSituation.Previous && (
           <AdditionalPackageRow
             overtimePay={row.netMonthlyOvertimePay?.currency}
             bonus={row.netMonthlyBonuses?.currency}

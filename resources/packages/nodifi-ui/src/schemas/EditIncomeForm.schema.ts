@@ -1,4 +1,5 @@
 import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { differenceInMonths } from 'date-fns';
 import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 import { incomeSplitFormSchema } from './IncomeSplitForm.schema';
@@ -42,6 +43,19 @@ export const editIncomeFormSchema = z
         code: z.ZodIssueCode.custom,
         message: 'Assigned to is required',
         path: ['individualIncomeRentalAssetDetails.assignedTo'],
+      });
+    }
+
+    if (
+      data.individualIncome.startDate &&
+      differenceInMonths(new Date(), data.individualIncome.startDate) <= 7 &&
+      data.individualIncome.onProbation === null &&
+      data.kind === NodifiEnumKindsIncome.PAYGEmployment
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'On probation is required',
+        path: ['individualIncome.onProbation'],
       });
     }
   });

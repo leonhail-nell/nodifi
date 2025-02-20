@@ -466,7 +466,7 @@ class Income extends Model
                 filled($this->start_date) && filled($this->end_date) => CarbonInterval::make(
                     $this->start_date->diff($this->end_date)
                 ),
-                filled($this->start_date) && $this->isCurrent() => CarbonInterval::make(
+                filled($this->start_date) => CarbonInterval::make(
                     $this->start_date->diff(Date::now())
                 ),
                 default => CarbonInterval::years(0),

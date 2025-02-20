@@ -100,7 +100,7 @@ export const IncomeTableRow = ({
 
         <TableCell>{row.duration}</TableCell>
 
-        {row.situation === NodifiEnumValuesIncomeSituation.Current && (
+        {row.situation !== NodifiEnumValuesIncomeSituation.Previous && (
           <TableCell align={'right'}>{row.monthlyAmount?.currency}</TableCell>
         )}
 
