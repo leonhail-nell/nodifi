@@ -13,5 +13,6 @@ class UtmData extends Data
         public ?string $medium = null,
         public ?string $source = null,
         public ?string $campaign = null,
+        public ?string $term = null,
     ) {}
 }

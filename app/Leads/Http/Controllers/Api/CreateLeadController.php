@@ -5,17 +5,17 @@ declare(strict_types=1);
 namespace App\Leads\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\CreateLeadResponse;
 use App\Leads\Actions\CreateLead;
-use App\Leads\Data\LeadResponse;
 use App\Leads\Http\Requests\Api\CreateLeadRequest;
 use Illuminate\Http as Http;
 
 class CreateLeadController extends Controller
 {
-    public function __invoke(CreateLeadRequest $leadRequest, CreateLead $createLead): LeadResponse
+    public function __invoke(CreateLeadRequest $leadRequest, CreateLead $createLead): CreateLeadResponse
     {
-        abort_if(! ($lead = $createLead($leadRequest->dto())), Http\Response::HTTP_UNPROCESSABLE_ENTITY);
+        abort_if(! $lead = $createLead($leadRequest->dto()), Http\Response::HTTP_UNPROCESSABLE_ENTITY);
 
-        return LeadResponse::fromLead($lead);
+        return CreateLeadResponse::make($lead);
     }
 }

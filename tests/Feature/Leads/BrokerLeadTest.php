@@ -22,7 +22,7 @@ it('it cant create a lead using a PAT without a scope', function () {
         'first_name' => 'John',
         'last_name' => 'Sims',
         'email' => 'john.sims@gmail.com',
-        'mobile' => '0455678416',
+        'phone' => '0455678416',
         'postcode' => '5000',
         'amount' => 50000,
     ];
@@ -44,6 +44,8 @@ it('it can create a lead using a PAT', function () {
         'mobile' => '0455678416',
         'postcode' => '5000',
         'amount' => 50000,
+        'external_id' => 'abc123',
+        'utm_source' => 'facebook',
     ];
 
     $this
@@ -57,6 +59,8 @@ it('it can create a lead using a PAT', function () {
         'person_1_mobile' => '0455678416',
         'person_1_address_1_postcode' => '5000',
         'purchase_1_purchase_price' => 50000,
+        'external_id' => 'abc123',
+        'utm_source' => 'facebook',
     ]);
 
     assertDatabaseHas('applications', [

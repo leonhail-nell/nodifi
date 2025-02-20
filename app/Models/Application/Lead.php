@@ -64,6 +64,7 @@ class Lead extends Model implements FamResource
         'person_1_address_1_postcode',
         'person_1_address_1_country',
         'person_1_part',
+        'business_1_name',
         'business_1_abn_number',
         'business_1_gst_registered',
         'purchase_1_purchase_price',
@@ -81,6 +82,19 @@ class Lead extends Model implements FamResource
         'lead_type',
         'employer_name',
         'client_permission_given',
+        'external_id',
+        'introducer',
+        'utm_source',
+        'utm_content',
+        'utm_medium',
+        'utm_term',
+        'utm_campaign',
+        'introducer_first_name',
+        'introducer_last_name',
+        'introducer_email',
+        'introducer_phone',
+        'introducer_busiess_name',
+        'introducer_business_abn',
     ];
 
     /**

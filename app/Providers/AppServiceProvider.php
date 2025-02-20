@@ -11,6 +11,9 @@ use App\Nodifi\SMS\SendSMS;
 use App\Observers\TokenObserver;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
+use Dedoc\Scramble\Scramble;
+use Dedoc\Scramble\Support\Generator\OpenApi;
+use Dedoc\Scramble\Support\Generator\SecurityScheme;
 use Exception;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Debug\ExceptionHandler;
@@ -19,10 +22,12 @@ use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Passport\Passport;
 use Laravel\Passport\Token;
@@ -109,6 +114,18 @@ class AppServiceProvider extends ServiceProvider
 
         $this->bootAuth();
         $this->configureRateLimiting();
+
+        Scramble::configure()
+            ->routes(function ($route) {
+                return Str::startsWith($route->uri, 'api/v2/client/leads');
+            })
+            ->withDocumentTransformers(function (OpenApi $openApi) {
+                $openApi->secure(
+                    SecurityScheme::http('bearer')
+                );
+            });
+
+        Gate::define('viewApiDocs', fn () => true); // api docs are public
     }
 
     public function bootAuth(): void

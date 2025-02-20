@@ -21,9 +21,12 @@ class LeadData extends Data
         public Form $form,
         public int $groupId,
         public ?UtmData $utm = null,
+        public ?BusinessData $business = null,
+        public ?IntroducerData $introducer = null,
         public bool $forBusinessUse = false,
         public string $notes = '',
         public ?int $ownerId = null,
+        public ?string $externalId = null,
     ) {}
 
     public static function fromCreateLeadRequest(CreateLeadRequest $request): self
@@ -37,12 +40,13 @@ class LeadData extends Data
             ),
             purchase: new PurchaseData(
                 amount: Money::make($request->float('amount')),
-                yearOfManufacture: $request->input('year'),
-                make: $request->input('vehicle_make'),
-                model: $request->input('vehicle_model'),
-                variant: $request->input('vehicle_type'),
+                yearOfManufacture: $request->input('purchase.year'),
+                make: $request->input('purchase.make'),
+                model: $request->input('purchase.model'),
+                variant: $request->input('purchase.variant'),
             ),
             address: new AddressData(
+                state: $request->input('state'),
                 postcode: $request->input('postcode'),
             ),
             form: Form::tryFrom($request->input('form')) ?? Form::lead(),
@@ -52,8 +56,23 @@ class LeadData extends Data
                 medium: $request->input('utm_medium'),
                 source: $request->input('utm_source'),
                 campaign: $request->input('utm_campaign'),
+                term: $request->input('utm_term'),
             ),
+            business: new BusinessData(
+                name: $request->input('business_name'),
+                abn: $request->input('business_abn'),
+            ),
+            introducer: new IntroducerData(
+                firstName: $request->input('introducer_first_name'),
+                lastName: $request->input('introducer_last_name'),
+                email: $request->input('introducer_email'),
+                phone: $request->input('introducer_phone'),
+                businessName: $request->input('introducer_business_name'),
+                businessAbn: $request->input('introducer_business_abn'),
+            ),
+            notes: $request->input('notes', ''),
             ownerId: (int) $request->user()?->id,
+            externalId: $request->input('external_id'),
         );
     }
 
