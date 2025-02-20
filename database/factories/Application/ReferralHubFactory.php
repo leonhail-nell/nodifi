@@ -80,7 +80,7 @@ class ReferralHubFactory extends Factory
     public function withReferralAgreementExecutor(): self
     {
         return $this->afterCreating(fn (ReferralHub $referralHub) => $referralHub->group->users()->save(
-            User::factory()->referralAgreementExecutor()->create([
+            User::factory()->referralAgreementExecutor()->groupAppManager()->create([
                 'default_group_id' => $referralHub->group->id,
             ])
         ));
