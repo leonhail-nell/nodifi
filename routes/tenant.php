@@ -79,6 +79,7 @@ use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Spatie\Csp\AddCspHeaders;
+use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 /*
@@ -112,6 +113,17 @@ Route::get('/privacy-policy', PrivacyPolicyController::class)->name('privacy-pol
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
     Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
+});
+
+Route::middleware([
+    InitializeTenancyByDomain::class,
+    PreventAccessFromCentralDomains::class,
+    'throttle:tenant',
+])->group(function () {
+    Route::webhooks('webhooks/applications/psp', 'applications.psp');
+    Route::webhooks('webhooks/box-sign', 'box-sign');
+    Route::webhooks('webhooks/leads/unbounce', 'leads.unbounce');
+    Route::webhooks('webhooks/leads/gravity-forms-broker-websites', 'leads.gravity-forms-broker-websites');
 });
 
 Route::middleware(

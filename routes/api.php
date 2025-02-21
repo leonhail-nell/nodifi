@@ -76,11 +76,6 @@ Route::middleware([
     PreventAccessFromCentralDomains::class,
     'throttle:tenant',
 ])->group(function () {
-    Route::webhooks('webhooks/applications/psp', 'applications.psp');
-    Route::webhooks('webhooks/box-sign', 'box-sign');
-    Route::webhooks('webhooks/leads/unbounce', 'leads.unbounce');
-    Route::webhooks('webhooks/leads/gravity-forms-broker-websites', 'leads.gravity-forms-broker-websites');
-
     Route::middleware([
         'request.identify',
     ])->prefix('v2')->name('api.v2.')->group(base_path('routes/api-v2.php'));
