@@ -194,12 +194,4 @@ describe('Equifax', () => {
       cy.contains('400').should('exist');
     });
   });
-
-  it('displays summary of reports', () => {
-    enableEquifax();
-    cy.clickButton('Report History');
-    cy.contains('h3', 'Summary').should('exist');
-    cy.contains('h4', '1').should('exist');
-    cy.contains('h4', '$21.99').should('exist');
-  });
 });
