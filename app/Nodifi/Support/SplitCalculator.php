@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Support;
 
 use App\Enums\ReferralHubs\ReferralHubFeeType;
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Loan;
 use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Money\Money;
@@ -39,7 +40,12 @@ final readonly class SplitCalculator
 
     private function calculatePartnerSplitFromAgreement(ReferralHubAgreement $agreement): Money
     {
-        $agreementFee = $agreement->fees->firstWhere('loan_type', $this->loan->getAppLoanType()->toReferralHubLoanType());
+        $agreementFee = $agreement->fees->firstWhere(
+            'loan_type',
+            ($this->loan->application?->isCoPilot() ?: false)
+                ? ReferralHubLoanType::CommercialAssetCopilot
+                : $this->loan->getAppLoanType()->toReferralHubLoanType()
+        );
 
         return match ($agreementFee?->fee_type) {
             ReferralHubFeeType::FlatFee => $this->calculateFlatFeeBasedSplit($agreementFee->flat_fees),

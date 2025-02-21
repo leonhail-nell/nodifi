@@ -7,6 +7,7 @@ use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
+use App\Models\Application\ReferralHubAgreementFee;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\User;
@@ -186,6 +187,54 @@ describe(GenerateLevinAgreements::class, function () {
 
         expect(ReferralHubAgreement::where('referral_hub_id', $hub->id)->count())
             ->toBe(2);
+    });
+
+    it('will terminate an existing agreement if not matching the new implementation.', function (): void {
+        createTmpTable();
+
+        DB::table('tmp_afx_fees_levin')->insert([
+            [
+                'group_id' => ($group = Group::factory()
+                    ->withBrokerDetails()
+                    ->withReferralAgreementExecutor()
+                    ->create())
+                    ->id,
+                'name' => 'Super Group',
+                'tnf_split' => '10',
+                'copilot_split' => '10',
+            ],
+        ]);
+
+        $hub = ReferralHub::factory()
+            ->supportsCoPilots()
+            ->create([
+                'trigger_assister_submission' => true,
+            ]);
+
+        User::factory()
+            ->hasAttached($hub->group)
+            ->groupAppManager()
+            ->create([
+                'default_group_id' => $hub->group->id,
+            ]);
+
+        $existingAgreement = ReferralHubAgreement::factory()
+            ->has(
+                ReferralHubAgreementFee::factory()->commercialAsset()->flatFee(),
+                'fees'
+            )
+            ->create([
+                'referral_hub_id' => $hub->id,
+                'group_id' => $group->id,
+            ]);
+
+        $key = tenant()->getTenantKey();
+        $this->artisan('generate-levin-agreements '.$key);
+
+        expect(ReferralHubAgreement::forHubAndGroup($hub, $group)->count())
+            ->toBe(2);
+
+        expect($existingAgreement->fresh()->isTerminated())->toBeTrue();
     });
 });
 

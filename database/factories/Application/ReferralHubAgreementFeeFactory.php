@@ -78,6 +78,13 @@ class ReferralHubAgreementFeeFactory extends Factory
         ]);
     }
 
+    public function coPilot(): self
+    {
+        return $this->state([
+            'loan_type' => ReferralHubLoanType::CommercialAssetCopilot,
+        ]);
+    }
+
     public function consumerAsset(): self
     {
         return $this->state([

@@ -189,8 +189,8 @@ final class GenerateLevinAgreements extends Command
     {
         return $referralHubAgreement->fees->every(
             fn (ReferralHubAgreementFee $fee) => $fee->loan_type === ReferralHubLoanType::CommercialAssetCopilot
-                ? $fee->percentage_fees->first()?->amount === $coPilotPercentage
-                : $fee->percentage_fees->first()?->amount === $tickFlickPercentage
+                ? $fee->percentage_fees?->first()?->amount === $coPilotPercentage
+                : $fee->percentage_fees?->first()?->amount === $tickFlickPercentage
         );
     }
 }
