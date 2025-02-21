@@ -174,9 +174,7 @@ describe('Income Step', () => {
       .clear()
       .type(format(sub(new Date(), { years: 5 }), 'dd/MM/yyyy'));
 
-    cy.getByName('individualIncome.endDate')
-      .clear()
-      .type(format(sub(new Date(), { years: 2 }), 'dd/MM/yyyy'));
+    cy.getByName('individualIncome.endDate').should('have.value', '21/06/2022');
 
     cy.autocomplete('individualIncome.employmentStatus', EmploymentJobStatusOptions);
     cy.getByName('individualIncome.employmentStatus').should('have.value', EmploymentJobStatusOptions.at(-1)?.label);
@@ -210,7 +208,10 @@ describe('Income Step', () => {
 
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json({ ...incomes.get, previousIncomes: [incomes.incomes[1]] });
+        return HttpResponse.json({
+          ...incomes.get,
+          previousIncomes: [{ ...incomes.incomes[1], endDate: '2022-06-21' }],
+        });
       }),
     ]);
 
@@ -223,7 +224,7 @@ describe('Income Step', () => {
       cy.contains('td', 'Contract').should('exist');
       cy.contains('td', 'Pumpkin Farmer').should('exist');
       cy.contains('td', '25/11/2019').should('exist');
-      cy.contains('td', '25/11/2022').should('exist');
+      cy.contains('td', '21/06/2022').should('exist');
       cy.contains('td', '3 years').should('exist');
 
       cy.clickByData('expand-row');
@@ -231,7 +232,7 @@ describe('Income Step', () => {
       cy.contains('p', 'Income Situation').should('exist');
       cy.contains('p', 'Previous').should('exist');
       cy.contains('p', 'Start Date').parent().contains('p', '25/11/2019').should('exist');
-      cy.contains('p', 'End Date').parent().contains('p', '25/11/2022').should('exist');
+      cy.contains('p', 'End Date').parent().contains('p', '21/06/2022').should('exist');
       cy.contains('p', 'Time').parent().contains('p', '3 years').should('exist');
       cy.contains('p', 'Employment Status').parent().contains('p', 'Contract').should('exist');
       cy.contains('p', 'Job Title').parent().contains('p', 'Pumpkin Farmer').should('exist');

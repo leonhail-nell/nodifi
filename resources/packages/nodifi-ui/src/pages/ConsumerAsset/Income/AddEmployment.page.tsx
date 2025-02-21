@@ -8,11 +8,12 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useApplicant, useCreateIncome } from '@/hooks';
+import { useApplicant, useCreateIncome, useIncomes } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { subDays } from 'date-fns';
 import { t } from 'i18next';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -21,6 +22,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const AddEmployment = () => {
   const { application, person } = useParams();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
+  const { data: incomeData } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
@@ -132,11 +134,29 @@ export const AddEmployment = () => {
   });
   const { setValue, watch, handleSubmit } = methods;
 
+  const earliestIncomeStartDate = useMemo(() => {
+    if (!incomeData?.currentIncomes || incomeData.currentIncomes.length === 0) return;
+
+    const earliestStartDate = [...incomeData.currentIncomes, ...incomeData.previousIncomes]?.reduce(
+      (latest, current) => {
+        const currentStartDate = new Date(current.startDate ?? '');
+        return currentStartDate < latest ? currentStartDate : latest;
+      },
+      new Date()
+    );
+
+    return subDays(earliestStartDate, 1);
+  }, [incomeData]);
+
   const handleSelect = useCallback(
     (selectedItem: { value: { kind: string } }) => {
       setValue('kind', selectedItem.value.kind);
+
+      if (earliestIncomeStartDate) {
+        setValue('individualIncome.endDate', earliestIncomeStartDate);
+      }
     },
-    [setValue]
+    [setValue, earliestIncomeStartDate]
   );
 
   const kind = watch('kind');
