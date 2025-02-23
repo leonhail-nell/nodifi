@@ -7,6 +7,8 @@ return [
 
     'requests_per_minute' => env('APP_REQUESTS_PER_MINUTE', 60),
 
+    'api_requests_per_minute' => env('APP_API_REQUESTS_PER_MINUTE', 120),
+
     'web_url' => env('APP_WEB_URL', 'https://nodifi.1nodifi.cloud'),
 
     'nodifi_cloud_domain' => env('APP_NODIFI_CLOUD_DOMAIN', '1nodifi.cloud'),

@@ -156,7 +156,7 @@ class AppServiceProvider extends ServiceProvider
     protected function configureRateLimiting(): void
     {
         RateLimiter::for('api', function (Request $request) {
-            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+            return Limit::perMinute(config('app.api_requests_per_minute'))->by($request->user()?->id ?: $request->ip());
         });
 
         RateLimiter::for('tenant', function (Request $request) {
