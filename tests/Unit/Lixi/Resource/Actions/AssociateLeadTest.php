@@ -11,6 +11,7 @@ use App\Nodifi\Lixi\Actions\AssociateLead;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Validation\ValidationException;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -106,3 +107,12 @@ it('handles each of the loan types when submitting', function (?string $setLoanV
     'Novated Lease' => ['NovatedLease', YesNo::No, 'Novated Lease'],
     'Handles Null' => [null, YesNo::No, 'Asset Finance'],
 ]);
+
+it('throws a validation exception when the lead details are missing', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-missing-first-name')))
+        ->setReferralType(Form::tickNFlick());
+
+    $this->invokeAction(AssociateLead::class, $traveler);
+})->throws(ValidationException::class);

@@ -107,7 +107,7 @@ class AssociateLead extends LixiAction
 
     protected function contactNameMissing(): bool
     {
-        if (blank($this->applicant->contactFirstName()) && blank($this->applicant->contactLastName())) {
+        if (blank($this->applicant->contactFirstName()) || blank($this->applicant->contactLastName())) {
             return true;
         }
 
