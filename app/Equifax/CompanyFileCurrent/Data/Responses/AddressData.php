@@ -26,10 +26,10 @@ class AddressData extends Data
         return new self(
             type: Arr::get($array, "{$prefix}:address-type._attributes.description", ''),
             startDate: Carbon::make(Arr::get($array, "{$prefix}:start-date.{$prefix}:date")),
-            street: Arr::get($array, "{$prefix}:address.{$prefix}:street", ''),
-            locality: Arr::get($array, "{$prefix}:address.{$prefix}:locality", ''),
-            state: State::tryFromNull(Arr::get($array, "{$prefix}:address.{$prefix}:state")),
-            postcode: Arr::get($array, "{$prefix}:address.{$prefix}:postcode", ''),
+            street: Arr::get($array, "{$prefix}:address.{$prefix}:street") ?: Arr::get($array, "{$prefix}:street", ''),
+            locality: Arr::get($array, "{$prefix}:address.{$prefix}:locality") ?: Arr::get($array, "{$prefix}:locality", ''),
+            state: State::tryFromNull(Arr::get($array, "{$prefix}:address.{$prefix}:state") ?: Arr::get($array, "{$prefix}:state")),
+            postcode: Arr::get($array, "{$prefix}:address.{$prefix}:postcode") ?: Arr::get($array, "{$prefix}:postcode", ''),
             careOfText: Arr::get($array, "{$prefix}:care-of-text", ''),
         );
     }

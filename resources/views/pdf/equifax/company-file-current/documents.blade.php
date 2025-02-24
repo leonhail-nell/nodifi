@@ -15,12 +15,12 @@
     <tbody>
         @foreach($documents as $document)
           <tr>
-              <td>{{ $document->number ?? '-' }}</td>
-              <td>{{ $document->formCode ?? '-' }}</td>
+              <td>{{ $document->number ?: '-' }}</td>
+              <td>{{ $document->formCode ?: '-' }}</td>
               <td>{{ $document->numberOfPages }}</td>
-              <td>{{ $document->receivedDate?->format('d/m/Y') ?? '-' }}</td>
-              <td>{{ $document->processedDate?->format('d/m/Y') ?? '-' }}</td>
-              <td>{{ $document->effectiveDate?->format('d/m/Y') ?? '-' }}</td>
+              <td>{{ $document->receivedDate?->format('d/m/Y') ?: '-' }}</td>
+              <td>{{ $document->processedDate?->format('d/m/Y') ?: '-' }}</td>
+              <td>{{ $document->effectiveDate?->format('d/m/Y') ?: '-' }}</td>
           </tr>
         @endforeach
     </tbody>

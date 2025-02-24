@@ -11,13 +11,17 @@
     </thead>
     <tbody>
 
-    @foreach($shareHoldings as $share)
-          <tr>
-            <td>{{ $share->member->name ?? '-' }}</td>
-            <td>{{ $share->class ?? '-' }}</td>
-            <td>{{ $share->numberHeld ?? '-' }}</td>
-            <td>{{ $share->beneficiallyOwned ?? '-' }}</td>
-        </tr>
+    @php
+      $members = $shareHoldings->toCollection()->flatMap(fn($share) => $share->members->toCollection());
+    @endphp
+
+    @foreach($members as $member)
+      <tr>
+        <td>{{ ($member->type->name === 'Organisation' ? $member->organisation->memberName : $member->name) ?? '-' }}</td>
+        <td>{{ $member->class ?: '-' }}</td>
+        <td>{{ $member->numberHeld ?: '-' }}</td>
+        <td>{{ $member->beneficiallyOwned ?: '-' }}</td>
+      </tr>
     @endforeach
 
     </tbody>

@@ -16,7 +16,7 @@
     @foreach($directors as $director)
         <tr>
             <td>{{ $director->name }}</td>
-            <td>{{ $director->appointmentDate?->format('d/m/Y') ?? '-' }}</td>
+            <td>{{ $director->appointmentDate?->format('d/m/Y') ?: '-' }}</td>
         </tr>
     @endforeach
 

@@ -13,11 +13,11 @@
  
     <div class="col-3 mt-2">
         <div class="strong one-line">Total Amount Paid</div>
-        <div class="one-line">{{ $shareStructure->totalAmountPaid ?? '-' }}</div>
+        <div class="one-line">{{ $shareStructure->totalAmountPaid ?: '-' }}</div>
     </div>
 
     <div class="col-3 mt-2">
         <div class="strong one-line">Total Amount Due</div>
-        <div class="one-line">{{ $shareStructure->totalAmountDue ?? '-' }}</div>
+        <div class="one-line">{{ $shareStructure->totalAmountDue ?: '-' }}</div>
     </div>
 </div>

@@ -41,7 +41,7 @@
 
     <div class="col-3 mt-2"> 
         <div class="strong one-line">Address</div>
-        <div class="one-line">
+        <div>
             {{ $individual->address->street ?? '' }}
             {{ $individual->address->locality ?? '' }}
             {{ $individual->address->state->value ?? ''  }}

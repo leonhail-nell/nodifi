@@ -16,27 +16,17 @@
                     <ns5:adverse-present>true</ns5:adverse-present>
                 </ns5:credit-data>
                 <ns5:australian-business-registry-summary>
-                        <ns6:abn description="ABN">600819609</ns6:abn>
-                        <ns6:legal-name>600819609</ns6:legal-name>
-                        <ns6:abn-status>Active</ns6:abn-status>
-                        <ns6:abn-supplied-date>
-                            <ns6:date>2022-10-12</ns6:date>
-                        </ns6:abn-supplied-date>
-                        <ns6:abn-status-from-date>
-                            <ns6:date>2022-10-11</ns6:date>
-                        </ns6:abn-status-from-date>
+                        <ns6:ABN>600819609</ns6:ABN>
+                        <ns6:legal-name>BUK TUNISIA SINKHOLE WIDE PTY LTD</ns6:legal-name>
+                        <ns6:ABN-status>ACT</ns6:ABN-status>
+                        <ns6:ABN-supplied-date>20221028</ns6:ABN-supplied-date>
+                        <ns6:ABN-status-from-date>20221011</ns6:ABN-status-from-date>
                         <ns6:entity-type-indicator>PRV</ns6:entity-type-indicator>
-                        <ns6:business-address detail-type="current" document-number="567865434">
-                            <ns6:address-type description="Business Address">RG</ns6:address-type>
-                            <ns6:start-date>
-                                <ns6:date>2022-10-13</ns6:date>
-                            </ns6:start-date>
-                            <ns6:address>
-                                <ns6:street>45 BELLOMBI STREET</ns6:street>
-                                <ns6:locality>CAMPSIE</ns6:locality>
-                                <ns6:state>NSW</ns6:state>
-                                <ns6:postcode>2194</ns6:postcode>
-                            </ns6:address>
+                        <ns6:business-address>
+                            <ns6:street>45 BELLOMBI STREET</ns6:street>
+                            <ns6:locality>CAMPSIE</ns6:locality>
+                            <ns6:state>NSW</ns6:state>
+                            <ns6:postcode>2194</ns6:postcode>
                         </ns6:business-address>
                 </ns5:australian-business-registry-summary>
                 <ns5:asic-organisation-extract>
@@ -282,25 +272,24 @@
                         </ns7:share-holding>
                         <ns7:share-holding detail-type="current" document-number="567865434">
                             <ns7:share-holding>
-                                <ns7:class-code>BAN</ns7:class-code>
-                                <ns7:number-held>20</ns7:number-held>
-                                <ns7:beneficially-owned>N</ns7:beneficially-owned>
+                                <ns7:class-code>ORD1</ns7:class-code>
+                                <ns7:number-held>1</ns7:number-held>
+                                <ns7:beneficially-owned>Y</ns7:beneficially-owned>
                                 <ns7:fully-paid>Y</ns7:fully-paid>
                             </ns7:share-holding>
                             <ns7:members>
                                 <ns7:member>
                                     <ns7:joint-holder>N</ns7:joint-holder>
-                                    <ns7:individual>
-                                        <ns7:name>
-                                            <ns7:family-name>LEVACICSYN</ns7:family-name>
-                                            <ns7:first-given-name>TOHME</ns7:first-given-name>
-                                        </ns7:name>
-                                    </ns7:individual>
+                                    <ns7:organisation>
+                                        <ns7:organisation-number>050361987</ns7:organisation-number>
+                                        <ns7:organisation-number-heading description="ARBN">2</ns7:organisation-number-heading>
+                                        <ns7:member-name>INFOBROKER TEST RACN RELATIONAL EXTRACT TRUST</ns7:member-name>
+                                    </ns7:organisation>
                                     <ns7:address>
-                                        <ns7:street>45 BELLOMBI STREET</ns7:street>
-                                        <ns7:locality>CAMPSIE</ns7:locality>
-                                        <ns7:state>NSW</ns7:state>
-                                        <ns7:postcode>2194</ns7:postcode>
+                                        <ns7:street>59 PEARSON STREET</ns7:street>
+                                        <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                        <ns7:state>VIC</ns7:state>
+                                        <ns7:postcode>3055</ns7:postcode>
                                     </ns7:address>
                                 </ns7:member>
                             </ns7:members>

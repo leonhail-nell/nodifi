@@ -25,9 +25,12 @@ class OfficerData extends Data
         public ?OfficerOrganisationData $organisation,
         public CourtDetailData $courtdetail,
         public YesNo $hasCessationDocuments,
+        public string $class,
+        public string $numberHeld,
+        public YesNo $beneficiallyOwned,
     ) {}
 
-    public static function fromArray(array $array): self
+    public static function fromArray(array $array, array $shares = []): self
     {
         return new self(
             type: Arr::exists($array, 'ns7:individual') ? OfficerType::Individual : OfficerType::Organisation,
@@ -46,6 +49,9 @@ class OfficerData extends Data
             organisation: OfficerOrganisationData::fromArray(Arr::get($array, 'ns7:organisation', [])),
             courtdetail: CourtDetailData::fromArray(Arr::get($array, 'ns7:court-details') ?: []),
             hasCessationDocuments: filled(Arr::get($array, 'ns7:director-cessation-documents') ?: []) ? YesNo::Yes : YesNo::No,
+            class: Arr::get($shares, 'ns7:class-code', ''),
+            numberHeld: Arr::get($shares, 'ns7:number-held', ''),
+            beneficiallyOwned: YesNo::from(Arr::get($shares, 'ns7:beneficially-owned') ?: 'N'),
         );
     }
 }
