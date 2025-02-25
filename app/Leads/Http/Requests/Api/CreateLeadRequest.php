@@ -212,16 +212,6 @@ class CreateLeadRequest extends FormRequest
             ],
 
             /**
-             * Is this lead for business purposes?
-             *
-             * @var bool
-             *
-             * @example true
-             */
-            'for_business_purposes' => [
-                'boolean',
-            ],
-            /**
              * Introducer contact's first name
              *
              * @var string
@@ -230,6 +220,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_first_name' => [
                 'string',
+                'required_with_all:introducer_first_name,introducer_last_name,introducer_business_name',
             ],
             /**
              * Introducer contact's last name
@@ -240,6 +231,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_last_name' => [
                 'string',
+                'required_with_all:introducer_first_name,introducer_last_name,introducer_business_name',
             ],
             /**
              * Introducer contact's email
@@ -250,6 +242,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_email' => [
                 'string',
+                'required_with_all:introducer_first_name,introducer_last_name,introducer_business_name',
             ],
             /**
              * Introducer contact's phone number
@@ -260,6 +253,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_phone' => [
                 new MobilePhone(),
+                'required_with_all:introducer_first_name,introducer_last_name,introducer_business_name',
             ],
             /**
              * Introducer contact's business name
@@ -270,6 +264,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_business_name' => [
                 'string',
+                'required_with_all:introducer_first_name,introducer_last_name,introducer_business_name',
             ],
             /**
              * Introducers contact's ABN
@@ -280,6 +275,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_business_abn' => [
                 new Abn(),
+                'required_with_all:introducer_first_name,introducer_last_name,introducer_business_name',
             ],
         ];
     }

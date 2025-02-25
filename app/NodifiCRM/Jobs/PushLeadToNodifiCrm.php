@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\NodifiCRM\Jobs;
 
 use App\Enums\YesNo;
+use App\Leads\Data\IntroducerData;
+use App\Leads\Data\UtmData;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
@@ -34,6 +36,10 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         }
 
         if (! $this->lead->application) {
+            return;
+        }
+
+        if (! $this->lead->application->owner) {
             return;
         }
 
@@ -73,6 +79,15 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             $data['Introducer__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
         }
 
+        $privateIntroducer = IntroducerData::fromLead($this->lead);
+
+        if ($privateIntroducer->shouldCreate()) {
+            SyncPrivateIntroducer::dispatchSync($privateIntroducer, $this->lead->application->owner);
+
+            $data['IntroducerAccount__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $privateIntroducer->individualHash(), $ownerId)), 'records.0.Id');
+            $data['Introducer__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $privateIntroducer->individualHash(), $ownerId)), 'records.0.Id');
+        }
+
         // Some forms are always for a specific owner, so we set it, otherwise Salesforce handles the distribution.
         if ($this->lead->form->isNodifiCX() || $this->lead->form->isEmbr()) {
             $data['OwnerId'] = $ownerId;
@@ -93,22 +108,24 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                     'nodifi_crm_reference' => data_get($response, 'id'),
                 ]);
 
-                if ($notes = $this->formatNotes($this->lead->notes, Purchase::tryFrom($this->lead->purchase_1_kind))) {
-                    $noteResponse = $salesforce->sobjects('ContentNote', [
-                        'method' => 'POST',
-                        'body' => [
-                            'Title' => 'Submission Notes',
-                            'Content' => base64_encode($notes),
-                        ]]);
+                $notes = $this->formatNotes($this->lead->notes, Purchase::tryFrom($this->lead->purchase_1_kind)).UtmData::fromLead($this->lead)->asNotesString();
 
-                    $salesforce->sobjects('ContentDocumentLink', [
-                        'method' => 'POST',
-                        'body' => [
-                            'ShareType' => 'V',
-                            'LinkedEntityId' => data_get($response, 'id'),
-                            'ContentDocumentId' => data_get($noteResponse, 'id'),
-                        ]]);
-                }
+                $noteResponse = $salesforce->sobjects('ContentNote', [
+                    'method' => 'POST',
+                    'body' => [
+                        'Title' => 'Submission Notes',
+                        'Content' => base64_encode(
+                            $notes
+                        ),
+                    ]]);
+
+                $salesforce->sobjects('ContentDocumentLink', [
+                    'method' => 'POST',
+                    'body' => [
+                        'ShareType' => 'V',
+                        'LinkedEntityId' => data_get($response, 'id'),
+                        'ContentDocumentId' => data_get($noteResponse, 'id'),
+                    ]]);
             } else {
                 Log::info('Lead not pushed to NodifiCRM', ['response' => $response]);
             }

@@ -36836,11 +36836,6 @@ parameters:
 			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
-
-		-
 			message: "#^Cannot call method isEmbr\\(\\) on App\\\\Nodifi\\\\Enum\\\\Values\\\\Form\\|null\\.$#"
 			count: 1
 			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
@@ -36857,11 +36852,6 @@ parameters:
 
 		-
 			message: "#^Cannot call method usesNodifiCrm\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
-
-		-
-			message: "#^Parameter \\#2 \\$owner of job class App\\\\NodifiCRM\\\\Jobs\\\\SyncIntroducer constructor expects App\\\\User in App\\\\NodifiCRM\\\\Jobs\\\\SyncIntroducer\\:\\:dispatchSync\\(\\), App\\\\User\\|null given\\.$#"
 			count: 1
 			path: app/NodifiCRM/Jobs/PushLeadToNodifiCrm.php
 
@@ -36899,6 +36889,11 @@ parameters:
 			message: "#^Cannot call method usesMyCrm\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 1
 			path: app/NodifiCRM/Jobs/SyncIntroducer.php
+
+		-
+			message: "#^Call to function is_null\\(\\) with array\\|string will always evaluate to false\\.$#"
+			count: 2
+			path: app/NodifiCRM/Jobs/SyncPrivateIntroducer.php
 
 		-
 			message: "#^Cannot call method usesNodifiCrm\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
