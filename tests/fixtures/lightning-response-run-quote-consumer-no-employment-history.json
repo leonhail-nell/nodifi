@@ -1,0 +1,685 @@
+{
+    "id": "",
+    "type": "quotes",
+    "attributes": {
+        "lenders": {
+            "NOD Asset First Mac": {
+                "name": "First Mac",
+                "logoClass": "lender-logo-first-mac",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 8.59,
+                    "Customer Rate": 8.59,
+                    "Term in Months": "84",
+                    "Monthly Payment": 514.31,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 400,
+                    "Broker Fee": "990",
+                    "NAF": 31880,
+                    "Balloon": 0,
+                    "Account Fee": 8,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 0
+                },
+                "base_rate_payment": {
+                    "Base Rate": 8.59,
+                    "Customer Rate": 8.59,
+                    "Term in Months": "84",
+                    "Monthly Payment": 514.31,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 400,
+                    "Broker Fee": 1210,
+                    "NAF": 31880,
+                    "Balloon": 0,
+                    "Account Fee": 8
+                },
+                "max_rate_payment": {
+                    "Base Rate": 8.59,
+                    "Customer Rate": 10.59,
+                    "Term in Months": "84",
+                    "Monthly Payment": 547.02,
+                    "Commission Inc GST": 2166.97,
+                    "Bank Fees": 400,
+                    "Broker Fee": 1210,
+                    "NAF": 31880,
+                    "Balloon": 0,
+                    "Account Fee": 8
+                },
+                "comparison_rate": {
+                    "Customer Rate": 9.702042159399042
+                },
+                "variables": {
+                    "ppsr": 0,
+                    "monthly_account_fee": 8,
+                    "setup_risk_fee": 400
+                },
+                "model": {}
+            },
+            "NOD Asset Plenti": {
+                "name": "Plenti",
+                "logoClass": "lender-logo-plenti",
+                "supportingDocs": [
+                    "Privacy Consent",
+                    "Interview Guide (supplied by PLS)",
+                    "Last 2 pay slips",
+                    "ID and Medicare Card"
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 9.09,
+                    "Customer Rate": 9.09,
+                    "Term in Months": "84",
+                    "Monthly Payment": 525.87,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 499,
+                    "Broker Fee": "990",
+                    "NAF": 31979,
+                    "Balloon": 0,
+                    "Account Fee": 9.9,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 0
+                },
+                "base_rate_payment": {
+                    "Base Rate": 9.09,
+                    "Customer Rate": 9.09,
+                    "Term in Months": "84",
+                    "Monthly Payment": 525.87,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 499,
+                    "Broker Fee": "990",
+                    "NAF": 31979,
+                    "Balloon": 0,
+                    "Account Fee": 9.9
+                },
+                "max_rate_payment": {
+                    "Base Rate": 9.09,
+                    "Customer Rate": 11.09,
+                    "Term in Months": "84",
+                    "Monthly Payment": 558.97,
+                    "Commission Inc GST": 1598.95,
+                    "Bank Fees": 499,
+                    "Broker Fee": "990",
+                    "NAF": 31979,
+                    "Balloon": 0,
+                    "Account Fee": 9.9
+                },
+                "comparison_rate": {
+                    "Customer Rate": 10.47
+                },
+                "variables": {
+                    "ppsr": 0,
+                    "monthly_account_fee": 9.9,
+                    "setup_risk_fee": 499
+                },
+                "model": {}
+            },
+            "NOD Asset Pepper Consumer": {
+                "name": "Pepper Consumer",
+                "logoClass": "lender-logo-pepper",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 9.19,
+                    "Customer Rate": 9.19,
+                    "Term in Months": "84",
+                    "Monthly Payment": 526.5986547486151,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 505,
+                    "Broker Fee": 990,
+                    "NAF": 31985,
+                    "Balloon": 0,
+                    "Account Fee": 8.9,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 6
+                },
+                "base_rate_payment": {
+                    "Base Rate": 9.19,
+                    "Customer Rate": 9.19,
+                    "Term in Months": "84",
+                    "Monthly Payment": 526.5986547486151,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 505,
+                    "Broker Fee": 990,
+                    "NAF": 31985,
+                    "Balloon": 0,
+                    "Account Fee": 8.9
+                },
+                "max_rate_payment": {
+                    "Base Rate": 9.19,
+                    "Customer Rate": 11.19,
+                    "Term in Months": "84",
+                    "Monthly Payment": 559.7616646175503,
+                    "Commission Inc GST": 1770.3285107854654,
+                    "Bank Fees": 505,
+                    "Broker Fee": 990,
+                    "NAF": 31985,
+                    "Balloon": 0,
+                    "Account Fee": 8.9
+                },
+                "comparison_rate": {
+                    "Customer Rate": 10.508967387418359
+                },
+                "variables": {
+                    "ppsr": 6,
+                    "monthly_account_fee": 8.9,
+                    "setup_risk_fee": 499
+                },
+                "model": {}
+            },
+            "NOD Asset AFS": {
+                "name": "AFS",
+                "logoClass": "lender-logo-afs",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 9.089999999999998,
+                    "Customer Rate": 9.089999999999998,
+                    "Term in Months": 84,
+                    "Monthly Payment": "531.19",
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 512.6,
+                    "Broker Fee": 990,
+                    "NAF": 31992.6,
+                    "Balloon": 0,
+                    "Account Fee": 15,
+                    "Risk Fee": 7.75,
+                    "PPSR Fee": 9.85
+                },
+                "base_rate_payment": {
+                    "Base Rate": 9.089999999999998,
+                    "Customer Rate": 9.089999999999998,
+                    "Term in Months": 84,
+                    "Monthly Payment": "531.19",
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 512.6,
+                    "Broker Fee": 990,
+                    "NAF": 31992.6,
+                    "Balloon": 0,
+                    "Account Fee": 15
+                },
+                "max_rate_payment": {
+                    "Base Rate": 9.089999999999998,
+                    "Customer Rate": 9.09,
+                    "Term in Months": 84,
+                    "Monthly Payment": "564.31",
+                    "Commission Inc GST": 1759.5930000000003,
+                    "Bank Fees": 512.6,
+                    "Broker Fee": 990,
+                    "NAF": 31992.6,
+                    "Balloon": 0,
+                    "Account Fee": 15
+                },
+                "comparison_rate": {
+                    "Customer Rate": 10.829520819529435
+                },
+                "variables": {
+                    "ppsr": 9.85,
+                    "monthly_account_fee": 15,
+                    "setup_risk_fee": 502.75
+                },
+                "model": {}
+            },
+            "NOD Asset Wisr Auto": {
+                "name": "Wisr Auto",
+                "logoClass": "lender-logo-wisr",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 8.14,
+                    "Customer Rate": 8.14,
+                    "Term in Months": 84,
+                    "Monthly Payment": 513.4987490175042,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 680,
+                    "Broker Fee": "990",
+                    "NAF": 32160,
+                    "Balloon": 0,
+                    "Account Fee": 10,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 10
+                },
+                "base_rate_payment": {
+                    "Base Rate": 8.14,
+                    "Customer Rate": 8.14,
+                    "Term in Months": 84,
+                    "Monthly Payment": 513.4987490175042,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 680,
+                    "Broker Fee": "990",
+                    "NAF": 32160,
+                    "Balloon": 0,
+                    "Account Fee": 10
+                },
+                "max_rate_payment": {
+                    "Base Rate": 8.14,
+                    "Customer Rate": 10.14,
+                    "Term in Months": 84,
+                    "Monthly Payment": 546.2233300132954,
+                    "Commission Inc GST": 1219.6000000000001,
+                    "Bank Fees": 680,
+                    "Broker Fee": "990",
+                    "NAF": 32160,
+                    "Balloon": 0,
+                    "Account Fee": 10
+                },
+                "comparison_rate": {
+                    "Customer Rate": 9.77787281530119
+                },
+                "variables": {
+                    "ppsr": 10,
+                    "monthly_account_fee": 10,
+                    "setup_risk_fee": 670
+                },
+                "model": {}
+            },
+            "NOD Asset Alex Bank": {
+                "name": "Alex Bank",
+                "logoClass": "lender-logo-alexbank",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 18.990000000000002,
+                    "Customer Rate": 18.990000000000002,
+                    "Term in Months": "84",
+                    "Monthly Payment": 686.406007463948,
+                    "Commission Inc GST": 762.25,
+                    "Bank Fees": 295,
+                    "Broker Fee": "990",
+                    "NAF": 31775,
+                    "Balloon": 0,
+                    "Account Fee": 0,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 0
+                },
+                "base_rate_payment": {
+                    "Base Rate": 18.990000000000002,
+                    "Customer Rate": 18.990000000000002,
+                    "Term in Months": "84",
+                    "Monthly Payment": 686.406007463948,
+                    "Commission Inc GST": 762.25,
+                    "Bank Fees": 295,
+                    "Broker Fee": "990",
+                    "NAF": 31775,
+                    "Balloon": 0,
+                    "Account Fee": 0
+                },
+                "max_rate_payment": {
+                    "Base Rate": 18.990000000000002,
+                    "Customer Rate": 18.990000000000002,
+                    "Term in Months": "84",
+                    "Monthly Payment": 686.406007463948,
+                    "Commission Inc GST": 762.25,
+                    "Bank Fees": 295,
+                    "Broker Fee": "990",
+                    "NAF": 31775,
+                    "Balloon": 0,
+                    "Account Fee": 0
+                },
+                "comparison_rate": {
+                    "Customer Rate": 19.452333914431442
+                },
+                "variables": {
+                    "ppsr": 0,
+                    "monthly_account_fee": 0,
+                    "setup_risk_fee": 295
+                },
+                "model": {}
+            },
+            "NOD Asset Latitude": {
+                "name": "Latitude",
+                "logoClass": "lender-logo-latitude",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 11.24,
+                    "Customer Rate": 11.24,
+                    "Term in Months": "84",
+                    "Monthly Payment": 562.95,
+                    "Commission Inc GST": 175.36,
+                    "Bank Fees": 403,
+                    "Broker Fee": 990,
+                    "NAF": 31883,
+                    "Balloon": 0,
+                    "Account Fee": 13,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 8
+                },
+                "base_rate_payment": {
+                    "Base Rate": 11.24,
+                    "Customer Rate": 11.24,
+                    "Term in Months": "84",
+                    "Monthly Payment": 562.95,
+                    "Commission Inc GST": 175.36,
+                    "Bank Fees": 403,
+                    "Broker Fee": 990,
+                    "NAF": 31883,
+                    "Balloon": 0,
+                    "Account Fee": 13
+                },
+                "max_rate_payment": {
+                    "Base Rate": 11.24,
+                    "Customer Rate": "13.24",
+                    "Term in Months": "84",
+                    "Monthly Payment": 597.18,
+                    "Commission Inc GST": 1578.21,
+                    "Bank Fees": 403,
+                    "Broker Fee": 990,
+                    "NAF": 31883,
+                    "Balloon": 0,
+                    "Account Fee": 13
+                },
+                "comparison_rate": {
+                    "Customer Rate": 12.679458250519893
+                },
+                "variables": {
+                    "ppsr": 8,
+                    "monthly_account_fee": 13,
+                    "setup_risk_fee": 395
+                },
+                "model": {}
+            },
+            "NOD Asset Metro": {
+                "name": "Metro Consumer",
+                "logoClass": "lender-logo-metro",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 7.890000000000001,
+                    "Customer Rate": 7.890000000000001,
+                    "Term in Months": 84,
+                    "Monthly Payment": 505.51185991130296,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 501,
+                    "Broker Fee": "990",
+                    "NAF": 31981,
+                    "Balloon": 0,
+                    "Account Fee": 8.8,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 6
+                },
+                "base_rate_payment": {
+                    "Base Rate": 7.890000000000001,
+                    "Customer Rate": 7.890000000000001,
+                    "Term in Months": 84,
+                    "Monthly Payment": 505.51185991130296,
+                    "Commission Inc GST": -3.2741809263825417e-12,
+                    "Bank Fees": 501,
+                    "Broker Fee": "990",
+                    "NAF": 31981,
+                    "Balloon": 0,
+                    "Account Fee": 8.8
+                },
+                "max_rate_payment": {
+                    "Base Rate": 7.890000000000001,
+                    "Customer Rate": 9.89,
+                    "Term in Months": 84,
+                    "Monthly Payment": 537.9065483233317,
+                    "Commission Inc GST": 1379.3415728995294,
+                    "Bank Fees": 501,
+                    "Broker Fee": "990",
+                    "NAF": 31981,
+                    "Balloon": 0,
+                    "Account Fee": 8.8
+                },
+                "comparison_rate": {
+                    "Customer Rate": 9.198573047168498
+                },
+                "variables": {
+                    "ppsr": 6,
+                    "monthly_account_fee": 8.8,
+                    "setup_risk_fee": 495
+                },
+                "model": {}
+            },
+            "NOD Asset Now Finance": {
+                "name": "Now Finance",
+                "logoClass": "lender-logo-now-finance",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 8.59,
+                    "Customer Rate": 8.59,
+                    "Term in Months": "84",
+                    "Monthly Payment": 507.8199511724935,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 495,
+                    "Broker Fee": "990",
+                    "NAF": 31975,
+                    "Balloon": 0,
+                    "Account Fee": 0,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 0
+                },
+                "base_rate_payment": {
+                    "Base Rate": 8.59,
+                    "Customer Rate": 8.59,
+                    "Term in Months": "84",
+                    "Monthly Payment": 507.8199511724935,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 495,
+                    "Broker Fee": "990",
+                    "NAF": 31975,
+                    "Balloon": 0,
+                    "Account Fee": 0
+                },
+                "max_rate_payment": {
+                    "Base Rate": 10.59,
+                    "Customer Rate": 10.59,
+                    "Term in Months": "84",
+                    "Monthly Payment": 540.6212479904475,
+                    "Commission Inc GST": 1406.9,
+                    "Bank Fees": 495,
+                    "Broker Fee": "990",
+                    "NAF": 31975,
+                    "Balloon": 0,
+                    "Account Fee": 0
+                },
+                "comparison_rate": {
+                    "Customer Rate": 9.28956910038012
+                },
+                "variables": {
+                    "ppsr": 0,
+                    "monthly_account_fee": 0,
+                    "setup_risk_fee": 495
+                },
+                "model": {}
+            },
+            "NOD Asset Autopay Consumer": {
+                "name": "Autopay Consumer",
+                "logoClass": "lender-logo-autopay",
+                "supportingDocs": [
+                    "Please check with lender."
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 9.7,
+                    "Customer Rate": 9.7,
+                    "Term in Months": "84",
+                    "Monthly Payment": 539.28,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 550,
+                    "Broker Fee": "990",
+                    "NAF": 32030,
+                    "Balloon": 0,
+                    "Account Fee": 12.5,
+                    "Risk Fee": 0,
+                    "PPSR Fee": 0
+                },
+                "base_rate_payment": {
+                    "Base Rate": 9.7,
+                    "Customer Rate": 9.7,
+                    "Term in Months": "84",
+                    "Monthly Payment": 539.28,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 550,
+                    "Broker Fee": "990",
+                    "NAF": 32030,
+                    "Balloon": 0,
+                    "Account Fee": 12.5
+                },
+                "max_rate_payment": {
+                    "Base Rate": 11.7,
+                    "Customer Rate": 11.7,
+                    "Term in Months": "84",
+                    "Monthly Payment": 572.79,
+                    "Commission Inc GST": 1601.5,
+                    "Bank Fees": 550,
+                    "Broker Fee": "990",
+                    "NAF": 32030,
+                    "Balloon": 0,
+                    "Account Fee": 12.5
+                },
+                "variables": {
+                    "ppsr": 0,
+                    "monthly_account_fee": 12.5,
+                    "setup_risk_fee": 550
+                },
+                "model": {}
+            },
+            "NOD Asset Liberty": {
+                "name": "Liberty",
+                "logoClass": "lender-logo-liberty",
+                "supportingDocs": [
+                    "Privacy Consent",
+                    "Interview Guide (supplied by PLS)",
+                    "Last 2 pay slips",
+                    "ID and Medicare Card"
+                ],
+                "quotable": "Yes",
+                "actual_payment": {
+                    "Base Rate": 8.45,
+                    "Customer Rate": 8.45,
+                    "Term in Months": 60,
+                    "Monthly Payment": 672.7276118476417,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 860.1,
+                    "Broker Fee": "990",
+                    "NAF": 32340.1,
+                    "Balloon": 0,
+                    "Account Fee": 10
+                },
+                "base_rate_payment": {
+                    "Base Rate": 8.45,
+                    "Customer Rate": 8.45,
+                    "Term in Months": 60,
+                    "Monthly Payment": 672.7276118476417,
+                    "Commission Inc GST": 0,
+                    "Bank Fees": 860.1,
+                    "Broker Fee": "990",
+                    "NAF": 32340.1,
+                    "Balloon": 0,
+                    "Account Fee": 10
+                },
+                "max_rate_payment": {
+                    "Base Rate": 8.45,
+                    "Customer Rate": 10.45,
+                    "Term in Months": 60,
+                    "Monthly Payment": 704.3141250489996,
+                    "Commission Inc GST": 1147.2650475000003,
+                    "Bank Fees": 860.1,
+                    "Broker Fee": "990",
+                    "NAF": 32340.1,
+                    "Balloon": 0,
+                    "Account Fee": 10
+                },
+                "comparison_rate": {
+                    "Customer Rate": 10.337103672109702
+                },
+                "variables": {
+                    "ppsr": 10.2,
+                    "monthly_account_fee": 10,
+                    "setup_risk_fee": 849.9
+                },
+                "model": {}
+            }
+        },
+        "required_amount": "$30,490.00",
+        "term_years": "7 years",
+        "interest_rate": "0",
+        "broker_fee": "990",
+        "discount_rate": "2",
+        "inputs": {
+            "quote_type": "",
+            "loan_product": "Consumer Asset",
+            "amount_required": "30490",
+            "term_requested": "84",
+            "balloon_requested": 0,
+            "payment_terms": "In Arrears",
+            "residential_status": "Renter Agent",
+            "employment_type": "Full Time",
+            "credit_history": "No Infringements",
+            "business_income_verification_method": null,
+            "credit_score_range": "800",
+            "asset_type": "Motor Vehicle",
+            "sub_asset_type": null,
+            "vendor_type": "Dealer",
+            "vehicle_condition": "New",
+            "vehicle_year": "2025",
+            "nvic": null,
+            "trade_low": 0,
+            "trade_value": 0,
+            "retail_value": 0,
+            "dealer_retail": null,
+            "vehicle_make": null,
+            "vehicle_model": null,
+            "vehicle_variant": null,
+            "vehicle_series": null,
+            "vehicle_transmission": null,
+            "vehicle_fuel_type": null,
+            "vehicle_body_type": null,
+            "vehicle_glasses_description": null,
+            "vehicle_doors": null,
+            "vehicle_gross_mass": null,
+            "vehicle_rrp": null,
+            "guid": "",
+            "quote-id": "",
+            "page": "",
+            "requested_broker_fee": "990",
+            "requested_writing_rate": "0",
+            "customer_discount_rate": "2",
+            "term_current_employment": "0",
+            "previous_bankrupt": "No",
+            "abn_registered_term": null,
+            "gst_registered_term": 0,
+            "gap_between_jobs": null,
+            "deposit": 0,
+            "vehicle_purchase_price": "30490",
+            "payout_amount": 0,
+            "trade_in_amount": 0,
+            "active": 1,
+            "applicant_type": null,
+            "business_in_operation_term": null,
+            "created_at": null,
+            "date_of_birth": "1996-02-05",
+            "description": "Created: 24/02/2025",
+            "name": "New Quote",
+            "brokerage_amount": null,
+            "status": null,
+            "term_current_residential": null,
+            "term_previous_employment": null,
+            "term_previous_residential": null,
+            "updated_at": null,
+            "property_owner": "No",
+            "is_gst_registered": null,
+            "asset_broker": "Yes",
+            "electric_vehicle": "No"
+        }
+    }
+}

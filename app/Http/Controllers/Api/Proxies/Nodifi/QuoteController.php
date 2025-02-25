@@ -193,11 +193,11 @@ class QuoteController extends NodifiApiController
                     ? (int) Date::parse($data)->diffInMonths(Date::now(), absolute: true)
                     : '0',
                 'term_current_employment' => filled($data)
-                    ? Date::parse($data)->diffInDays(Date::now()) * (1 / 30)
-                    : null,
+                    ? floor(Date::parse($data)->startOfDay()->diffInDays(Date::now())) * (1 / 30)
+                    : '0',
                 'term_previous_employment' => filled($quoteSetting->term_current_employment)
                     ? ($data ?: '0')
-                    : null,
+                    : '0',
                 'abn_registered_term' => filled($data)
                     ? $data
                     : '0',

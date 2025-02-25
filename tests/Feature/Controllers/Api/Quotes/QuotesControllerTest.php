@@ -619,6 +619,32 @@ it('returns a quote with less than 3 years employment history', function () {
         ->assertOk();
 });
 
+it('returns a quote with 0 years employment history', function () {
+    $this->mockGuzzle([
+        new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+        new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-no-employment-history', false)),
+    ]);
+
+    $user = $this->resolveActor('user');
+
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
+
+    $quote = QuoteSetting::factory()->forJetski()->create([
+        'user_id' => $user->id,
+        'term_current_employment' => Date::now()->format('Y-m-d'),
+        'term_previous_employment' => null,
+        'template' => 1,
+    ]);
+
+    $response = $this
+        ->getJson(route('api.v2.quotes.show', $quote->id), $this->authenticateAs($user))
+        ->assertOk();
+
+    expect(count($response->json('results')))->toBe(11);
+});
+
 dataset('assetBrokerProvider', function () {
     return [
         'Yes' => [1, 'Yes'],

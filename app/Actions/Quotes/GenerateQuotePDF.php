@@ -74,6 +74,7 @@ class GenerateQuotePDF
             'nod-asset-alex-bank' => 'Alex Bank',
             'api-westpac' => 'Westpac',
             'api-capital' => 'Capital',
+            'nod-asset-autopay-consumer' => 'Autopay Consumer'
         };
     }
 }
