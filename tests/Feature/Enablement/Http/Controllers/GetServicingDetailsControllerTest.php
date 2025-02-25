@@ -3,13 +3,17 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\GetServicingDetailsController;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application as Models;
 use App\Models\Application\Expense;
 
 use App\Models\Application\Income;
+use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\User;
 
 use Illuminate\Testing\TestResponse;
@@ -135,6 +139,60 @@ describe(GetServicingDetailsController::class, function () {
                     ->incomes->toHaveCount(3)
                     ->totalMonthlyIncome->value->toBe('0.00')
                     ->totalExpenses->totalMonthlyExpense->value->toBe('0.00');
+            });
+    });
+
+    it('filters out is to be paid out expenses', function () {
+        $application = Application::factory()->withPrimaryIndividualApplicant()->create([
+            'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+        ]);
+
+        $creditCard = Liability::factory()
+            ->creditCard()
+            ->create([
+                'to_be_paid_out' => YesNo::No,
+            ]);
+
+        FinancialObject::from($creditCard)
+            ->addExpense(Expense::factory()->creditCard()->create([
+                'payment_frequency' => (string) Frequency::monthly(),
+            ]), $creditCard)
+            ->attachApplication($application);
+
+        $creditCardToBePaidOut = Liability::factory()
+            ->creditCard()
+            ->create([
+                'to_be_paid_out' => YesNo::Yes,
+            ]);
+
+        FinancialObject::from($creditCardToBePaidOut)
+            ->addExpense(Expense::factory()->creditCard()->create([
+                'payment_frequency' => (string) Frequency::monthly(),
+            ]), $creditCardToBePaidOut)
+            ->attachApplication($application);
+
+        $personalLoan = Liability::factory()
+            ->unsecuredPersonalLoan()
+            ->create([
+                'to_be_paid_out' => null,
+            ]);
+
+        FinancialObject::from($personalLoan)
+            ->addExpense(Expense::factory()->unsecuredPersonalLoan()->create([
+                'payment_frequency' => (string) Frequency::monthly(),
+            ]), $personalLoan)
+            ->attachApplication($application);
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.servicing-details', [
+            'application' => $application->guid,
+        ]))->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())
+                    ->totalExpenses->unsecuredLoans->value->toBe('900.00')
+                    ->totalExpenses->cardsAndCredit->value->toBe('2000.00')
+                    ->totalExpenses->totalMonthlyExpense->value->toBe('2900.00');
             });
     });
 });

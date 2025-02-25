@@ -2,9 +2,14 @@
 
 namespace Tests\Unit;
 
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\Liability;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\Nodifi\Support\SumOfExpenses;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
@@ -36,6 +41,13 @@ class SumOfExpensesTest extends TenantedTestCase
             Expense::factory()->carLoan()->make(),
             Expense::factory()->lineOfCreditSecured()->make(),
         ]);
+    }
+
+    public static function dataProviderItFiltersOutToBePaidOutExpenses(): iterable
+    {
+        yield 'not to be paid out expenses' => [YesNo::No, 4_000.00];
+
+        yield 'to be paid out expenses' => [YesNo::Yes, 2_000.00];
     }
 
     #[Test]
@@ -109,5 +121,39 @@ class SumOfExpensesTest extends TenantedTestCase
     public function it_returns_sum_of_monthly_total_expenses(): void
     {
         $this->assertSame(36462.66, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyTotalExpenses());
+    }
+
+    #[Test]
+    #[DataProvider('dataProviderItFiltersOutToBePaidOutExpenses')]
+    public function it_filters_out_is_to_be_paid_out_expenses(YesNo $toBePaidOut, float $expected): void
+    {
+        /** @var Application $application */
+        $application = tap(Application::factory()->create(), function (Application $application) use ($toBePaidOut) {
+            $liability = Liability::factory()
+                ->creditCard()
+                ->create([
+                    'to_be_paid_out' => $toBePaidOut,
+                ]);
+
+            FinancialObject::from($liability)
+                ->addExpense(Expense::factory()->creditCard()->create([
+                    'payment_frequency' => (string) Frequency::monthly(),
+                ]), $liability)
+                ->attachApplication($application);
+
+            $secondLiability = Liability::factory()
+                ->creditCard()
+                ->create([
+                    'to_be_paid_out' => YesNo::No,
+                ]);
+
+            FinancialObject::from($secondLiability)
+                ->addExpense(Expense::factory()->creditCard()->create([
+                    'payment_frequency' => (string) Frequency::monthly(),
+                ]), $secondLiability)
+                ->attachApplication($application);
+        });
+
+        $this->assertSame($expected, SumOfExpenses::make($application->expenses, true)->monthlyCardsExpenses());
     }
 }

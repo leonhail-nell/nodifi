@@ -25,6 +25,10 @@ export const Servicing = () => {
         <Typography variant={'h3'}>Monthly Income</Typography>
         <ServicingMonthlyIncome />
         <Typography variant={'h3'}>Monthly Expenses</Typography>
+        <Typography variant={'small'}>
+          Monthly expenses shows servicing after liabilities to be paid out and does not include any new repayments from
+          this opportunity.
+        </Typography>
         <ServicingMonthlyExpenses />
       </PageContent>
     </PageContainer>

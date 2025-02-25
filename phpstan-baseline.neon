@@ -36816,16 +36816,6 @@ parameters:
 			path: app/Nodifi/Support/PartTree/PartTreeException.php
 
 		-
-			message: "#^PHPDoc tag @method has invalid value \\(static self make\\(\\\\Illuminate\\\\Support\\\\Collection\\<array\\-key, \\\\App\\\\Models\\\\Application\\\\Expense \\$expenses\\)\\)\\: Unexpected token \"\\$expenses\", expected '\\>' at offset 106$#"
-			count: 1
-			path: app/Nodifi/Support/SumOfExpenses.php
-
-		-
-			message: "#^PHPDoc tag @param has invalid value \\(\\\\Illuminate\\\\Support\\\\Collection\\<array\\-key, \\\\App\\\\Models\\\\Application\\\\Expense\\>\\)\\: Unexpected token \"\\\\n     \", expected variable at offset 92$#"
-			count: 1
-			path: app/Nodifi/Support/SumOfExpenses.php
-
-		-
 			message: "#^Parameter \\#1 \\$tenantId of class App\\\\Nodifi\\\\Widget\\\\Secrets constructor expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Widget/Secrets.php

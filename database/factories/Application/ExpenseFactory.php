@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\LivingExpense;
@@ -213,5 +214,12 @@ class ExpenseFactory extends Factory
                 ...LivingExpense::factory()->times(3)->make(),
             ]);
         });
+    }
+
+    public function isToBePaidOut()
+    {
+        return $this->state(fn () => [
+            'to_be_paid_out' => YesNo::Yes,
+        ]);
     }
 }

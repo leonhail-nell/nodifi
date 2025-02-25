@@ -5,24 +5,30 @@ declare(strict_types=1);
 namespace App\Nodifi\Support;
 
 use App\Models\Application\Expense;
-use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Support\Collection;
 
-/**
- * @method static self make(\Illuminate\Support\Collection<array-key, \App\Models\Application\Expense $expenses)
- */
-class SumOfExpenses
+final class SumOfExpenses
 {
-    use Makeable;
+    private function __construct(
+        private Collection $expenses,
+        readonly bool $excludeToBePaidOut = false,
+    ) {
+        if ($excludeToBePaidOut) {
+            $this->expenses = $this->expenses->reject(function (Expense $expense) {
+                return $expense->liabilities->first()?->isToBePaidOut() ?? false;
+            });
+        }
+    }
 
     /**
-     * @param \Illuminate\Support\Collection<array-key, \App\Models\Application\Expense>
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Expense>  $expenses
      */
-    public function __construct(
-        private Collection $expenses,
-    ) {}
+    public static function make(Collection $expenses, bool $excludeToBePaidOut = false): self
+    {
+        return new self($expenses, $excludeToBePaidOut);
+    }
 
     public function monthlyAccommodationExpenses()
     {
