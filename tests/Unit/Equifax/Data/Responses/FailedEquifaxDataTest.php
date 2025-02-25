@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
 use App\Equifax\Data\Responses\FailedEquifaxData;
+use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\ScoreSeekerError;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Http\Response;
@@ -73,5 +74,17 @@ it('returns failed data if response is empty', function () {
     expect(FailedEquifaxData::from($report))
         ->title->toBe(ScoreSeekerError::InvalidRequest)
         ->message->toBe(ScoreSeekerError::InvalidRequest->value)
+        ->code->toBe(Response::HTTP_BAD_REQUEST);
+});
+
+it('returns failed message correctly if company file current', function () {
+    $report = EquifaxReport::factory()->failed()->create([
+        'report_type' => ReportType::CompanyFileCurrent,
+        'response' => $this->xmlFixture('equifax/errors/cfc-failed-to-obtain-asic'),
+    ]);
+
+    expect(FailedEquifaxData::fromModel($report))
+        ->title->toBe(ScoreSeekerError::InvalidRequest)
+        ->message->toBe('Failed to obtain ASIC extract')
         ->code->toBe(Response::HTTP_BAD_REQUEST);
 });

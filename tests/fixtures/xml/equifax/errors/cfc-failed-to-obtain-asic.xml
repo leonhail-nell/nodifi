@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope" xmlns:vh="http://vedaxml.com/soap/header/v-header-v1-8.xsd" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soapenv:Header>
+        <wsa:MessageID>250225-BA848-F9A46</wsa:MessageID>
+        <wsa:RelatesTo/>
+        <wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From>
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/company-file-current-v1</wsa:Address>
+        </wsa:From>
+        <wsa:Action>http://vedaxml.com/cfc/GetCompanyFileCurrentResult</wsa:Action>
+    </soapenv:Header>
+    <soap:Body xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+        <company-file-current-response xmlns="http://vedaxml.com/vxml2/company-file-current-v1.xsd">
+            <error>
+                <fault-code>001</fault-code>
+                <fault-string>System Error</fault-string>
+                <fault-actor>ASIC</fault-actor>
+                <detail>Failed to obtain ASIC extract</detail>
+            </error>
+        </company-file-current-response>
+    </soap:Body>
+</soapenv:Envelope>

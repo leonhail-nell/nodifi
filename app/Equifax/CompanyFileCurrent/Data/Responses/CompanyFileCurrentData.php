@@ -132,12 +132,17 @@ class CompanyFileCurrentData extends EquifaxResponseData
 
         throw_if(
             Arr::exists($result['soapenv:Body']['soapenv:Fault']['soapenv:Detail'] ?? [], 'l7:policyResult'),
-            CompanyFileCurrentException::unauthorized($result['soapenv:Body'] ?? [], Response::HTTP_UNAUTHORIZED, $xml),
+            CompanyFileCurrentException::unauthorized($result['soap:Body'] ?? [], Response::HTTP_UNAUTHORIZED, $xml),
         );
 
         throw_if(
-            Arr::exists($result['soapenv:Body']['company-file-current-response'] ?? [], 'error'),
-            CompanyFileCurrentException::invalidRequest($result['soapenv:Body'] ?? [], Response::HTTP_BAD_REQUEST, $xml),
+            Arr::exists($result['soap:Body']['soapenv:Fault']['soapenv:Detail'] ?? [], 'l7:policyResult'),
+            CompanyFileCurrentException::unauthorized($result['soap:Body'] ?? [], Response::HTTP_UNAUTHORIZED, $xml),
+        );
+
+        throw_if(
+            Arr::exists($result['soap:Body']['company-file-current-response'] ?? [], 'error'),
+            CompanyFileCurrentException::invalidRequest($result['soap:Body'] ?? [], Response::HTTP_BAD_REQUEST, $xml),
         );
 
         return $result;

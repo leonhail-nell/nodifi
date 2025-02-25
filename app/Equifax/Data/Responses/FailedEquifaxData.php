@@ -34,9 +34,11 @@ class FailedEquifaxData extends EquifaxResponseData
             );
         }
 
-        $result = XmlToArray::convert(
+        $xmlArray = XmlToArray::convert(
             preg_replace("/>[\\s\r\n]*</", '><', $equifax->response)
-        )['soapenv:Envelope']['soapenv:Body'] ?? [];
+        )['soapenv:Envelope'] ?? [];
+
+        $result = $xmlArray['soapenv:Body'] ?? $xmlArray['soap:Body'];
 
         [$title, $message, $code] = match (true) {
             Arr::exists($result['vs:response'] ?? [], 'vs:general-messages') => [

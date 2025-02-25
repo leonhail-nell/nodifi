@@ -1,9 +1,13 @@
 {
     "statusCode": 200,
     "headers": {
-        "Date": "Wed, 04 Dec 2024 02:46:06 GMT",
-        "Content-Type": "application\/soap+xml;charset=UTF-8",
-        "Content-Length": "1036"
+        "Date": "Tue, 25 Feb 2025 03:37:00 GMT",
+        "Content-Type": "application\/soap+xml;charset=ISO-8859-1",
+        "Content-Length": "1018",
+        "Connection": "keep-alive",
+        "cf-cache-status": "DYNAMIC",
+        "Server": "cloudflare",
+        "CF-RAY": "9174a77c5a5d9c50-SIN"
     },
-    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http:\/\/www.w3.org\/2003\/05\/soap-envelope\" xmlns:ns5=\"http:\/\/vedaxml.com\/vxml2\/company-file-current-v1.xsd\" xmlns:vh=\"http:\/\/vedaxml.com\/soap\/header\/v-header-v1-8.xsd\" xmlns:wsa=\"http:\/\/www.w3.org\/2005\/08\/addressing\" xmlns:xsi=\"http:\/\/www.w3.org\/2001\/XMLSchema-instance\"><soapenv:Header><wsa:MessageID>241204-BAAD1-FE47A<\/wsa:MessageID><wsa:RelatesTo\/><wsa:To>http:\/\/www.w3.org\/2005\/08\/addressing\/anonymous<\/wsa:To><wsa:From><wsa:Address>https:\/\/ctaau.vedaxml.com\/cta\/sys2\/company-file-current-v1<\/wsa:Address><\/wsa:From><wsa:Action>http:\/\/vedaxml.com\/cfc\/GetCompanyFileCurrentResult<\/wsa:Action><\/soapenv:Header><soapenv:Body><company-file-current-response xmlns=\"http:\/\/vedaxml.com\/vxml2\/company-file-current-v1.xsd\"><error><fault-code>001<\/fault-code><fault-string>System Error<\/fault-string><fault-actor>ASIC<\/fault-actor><detail>Failed to obtain ASIC extract<\/detail><\/error><\/company-file-current-response><\/soapenv:Body><\/soapenv:Envelope>\n"
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http:\/\/www.w3.org\/2003\/05\/soap-envelope\" xmlns:vh=\"http:\/\/vedaxml.com\/soap\/header\/v-header-v1-8.xsd\" xmlns:wsa=\"http:\/\/www.w3.org\/2005\/08\/addressing\" xmlns:xsi=\"http:\/\/www.w3.org\/2001\/XMLSchema-instance\"><soapenv:Header><wsa:MessageID>250225-98543-1A8A6<\/wsa:MessageID><wsa:RelatesTo\/><wsa:To>http:\/\/www.w3.org\/2005\/08\/addressing\/anonymous<\/wsa:To><wsa:From><wsa:Address>https:\/\/ctaau.vedaxml.com\/cta\/sys2\/company-file-current-v1<\/wsa:Address><\/wsa:From><wsa:Action>http:\/\/vedaxml.com\/cfc\/GetCompanyFileCurrentResult<\/wsa:Action><\/soapenv:Header><soap:Body xmlns:soap=\"http:\/\/www.w3.org\/2003\/05\/soap-envelope\"><company-file-current-response xmlns=\"http:\/\/vedaxml.com\/vxml2\/company-file-current-v1.xsd\"><error><fault-code>001<\/fault-code><fault-string>System Error<\/fault-string><fault-actor>ASIC<\/fault-actor><detail>Failed to obtain ASIC extract<\/detail><\/error><\/company-file-current-response><\/soap:Body><\/soapenv:Envelope>\n"
 }
