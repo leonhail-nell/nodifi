@@ -197,7 +197,7 @@ class CreateLeadRequest extends FormRequest
              * @example The client would like to be contacted between 10am and 12pm
              */
             'notes' => [
-                'text',
+                'string',
             ],
 
             /**
