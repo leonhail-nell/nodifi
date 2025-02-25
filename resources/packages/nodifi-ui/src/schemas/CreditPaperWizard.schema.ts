@@ -3,6 +3,14 @@ import { z } from 'zod';
 export const creditPaperWizardSchema = z.object({
   isDraft: z.boolean(),
   reportUrl: z.string().optional(),
+  group: z.object({
+    id: z.string(),
+    name: z.string(),
+    phone: z.string().nullable(),
+    email: z.string().nullable(),
+    address: z.string().nullable(),
+    abn: z.string().nullable(),
+  }),
   documentSetup: z.object({
     documentName: z.string(),
     introduction: z.object({

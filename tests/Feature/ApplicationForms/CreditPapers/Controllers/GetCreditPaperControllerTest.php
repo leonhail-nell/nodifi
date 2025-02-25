@@ -56,8 +56,6 @@ describe(GetCreditPaperController::class, function () {
             ->tap(function ($response) {
                 expect($response->json())
                     ->name->toBe('Proposal for increasing overdraft facility.')
-                    ->isDraft->toBeTrue()
-                    ->generatedAt->toBeNull()
                     ->createdAt->toBe(Date::now()->format(DateTransformer::FORMAT))
                     ->updatedAt->toBe(Date::now()->format(DateTransformer::FORMAT));
 

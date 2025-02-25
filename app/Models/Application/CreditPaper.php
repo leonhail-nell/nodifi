@@ -15,7 +15,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
 /**
+ * @property \App\Data\CreditPapers\CreditPaperReportData $report_data
  * @property-read \App\Models\Application\Application $application
+ * @property-read \DateTimeImmutable $created_at
+ * @property-read \DateTimeImmutable $updated_at
  */
 class CreditPaper extends Model
 {

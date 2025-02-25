@@ -4,7 +4,7 @@
         <h1 id="toc-2">Client Overview</h1>
     </div>
 
-    @if ($primaryBorrower)
+    @if ($shouldDisplayPrimaryBorrower && $primaryBorrower)
         <p class="h2 mb-0">{{ $primaryBorrower->display_name }}</p>
         <p class="text-muted">Primary Borrower</p>
 
@@ -89,7 +89,7 @@
         <div class="avoid-break mb-4">
             <p class="h2">Business Background</p>
 
-            {!! $businessBackground !!}
+            {{ $businessBackground }}
         </div>
     @endif
 
@@ -97,7 +97,7 @@
         <div class="avoid-break mb-4">
             <p class="h2">Management Experience</p>
 
-            {!! $managementExperience !!}
+            {{ $managementExperience }}
         </div>
     @endif
 </section><!-- /.client-overview -->

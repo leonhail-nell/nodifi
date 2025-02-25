@@ -24,9 +24,11 @@ class TableOfContents extends Component
     {
         return view('components.credit-papers.table-of-contents', [
             // flags
+            'hasBrokerContactDetails' => $this->creditPaper->report_data->sections?->brokerContactDetails?->enabled ?? true,
             'hasIntroduction' => $this->shouldDisplayIntroduction($this->creditPaper),
+            'hasClientOverview' => $this->creditPaper->report_data->sections?->clientOverview?->enabled ?? true,
             'hasConsolidatedGroup' => $this->shouldDisplayConsolidatedGroup($this->creditPaper),
-            'hasEntityStructures' => $this->shouldDisplayEntityStructures($this->creditPaper, $this->partTree),
+            'hasEntityStructures' => $this->shouldDisplayEntityStructures($this->partTree, $this->creditPaper),
             'hasBusinesses' => $this->shouldDisplayBusinesses($this->creditPaper),
             'hasProposedFacilities' => $this->shouldDisplayProposedFacilities($this->creditPaper),
             'hasAnnexures' => $this->shouldDisplayCalculators($this->creditPaper)

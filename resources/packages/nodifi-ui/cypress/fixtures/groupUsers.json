@@ -1,0 +1,16 @@
+{
+  "get": [
+    {
+      "id": "270502251365953536",
+      "name": "app.user1",
+      "phone": "",
+      "email": "app.user1@lmg.broker"
+    },
+    {
+      "id": "270502251646971904",
+      "name": "app.user2",
+      "phone": "",
+      "email": "app.user2@lmg.broker"
+    }
+  ]
+}

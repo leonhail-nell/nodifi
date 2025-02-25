@@ -49,12 +49,12 @@ const TextEditorContainer = styled(Box, {
       margin: '14px 0',
     },
     ul: {
-      'padding-inline-start': '20px',
-      'list-style': 'revert',
+      paddingInlineStart: '20px',
+      listStyle: 'revert',
     },
     ol: {
-      'padding-inline-start': '20px',
-      'list-style': 'revert',
+      paddingInlineStart: '20px',
+      listStyle: 'revert',
     },
     h1: typography.h1,
     h2: typography.h2,

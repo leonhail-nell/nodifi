@@ -1,4 +1,4 @@
-<section id="toc-calculator-{{ $calculatorId }}" class="weighted-average-lease-expiry page-break">
+<section id="toc-calculator-{{ $calculatorId }}" class="weighted-average-lease-expiry" style="margin-bottom: 2rem;">
     <div class="section-header section-header-tool">
         @if ($logoPath)
             <img class="width-auto" style="height: 40px; margin-bottom: 24px;" src="{{ $logoPath }}" />

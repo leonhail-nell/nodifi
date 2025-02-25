@@ -1,6 +1,12 @@
 import { ErrorBoundary } from '@/components';
-import { CreditPapersIndex, NoPrimaryEntity, ViewCreditPaper } from '@/pages';
-import { CreditPaperWizard } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.page';
+import {
+  CreditPaperContent,
+  CreditPaperExport,
+  CreditPaperLayout,
+  CreditPapersIndex,
+  CreditPaperViewExisting,
+  NoPrimaryEntity,
+} from '@/pages';
 import { RouteObject } from 'react-router-dom';
 import { CreditPapersLoader } from './loaders/CreditPapersLoader.loader';
 
@@ -19,15 +25,24 @@ export const creditPaperRoutes = (): RouteObject[] => {
           ),
         },
         {
+          path: ':creditPaper/existing',
+          element: <CreditPaperViewExisting />,
+        },
+        {
           path: ':creditPaper',
           children: [
             {
-              index: true,
-              element: <ViewCreditPaper />,
-            },
-            {
-              path: 'edit',
-              element: <CreditPaperWizard />,
+              element: <CreditPaperLayout />,
+              children: [
+                {
+                  path: 'edit',
+                  element: <CreditPaperContent />,
+                },
+                {
+                  path: 'export',
+                  element: <CreditPaperExport />,
+                },
+              ],
             },
           ],
         },

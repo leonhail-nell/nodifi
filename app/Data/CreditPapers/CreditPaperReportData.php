@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\CreditPapers;
 
+use App\ApplicationForms\CreditPapers\Requests\UpdateCreditPaperRequest;
 use App\Data\Data;
 use App\Models\Application\CommercialEnquiry;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
@@ -25,7 +26,20 @@ class CreditPaperReportData extends Data
         public DataCollection $businessFeasibilities,
         #[DataCollectionOf(FeasibilityData::class)]
         public DataCollection $personFeasibilities,
-    ) {}
+        public ?SectionsData $sections = null,
+        public ?CoverPageData $coverPage = null,
+        public ?ClientOverviewData $clientOverview = null,
+        public ?BrokerContactDetailsData $brokerContactDetails = null,
+        public ?ConsolidatedGroupData $consolidatedGroup = null,
+        public ?BusinessStructureTreeData $businessStructureTree = null,
+    ) {
+        $this->sections ??= new SectionsData();
+        $this->coverPage ??= new CoverPageData();
+        $this->brokerContactDetails ??= new BrokerContactDetailsData();
+        $this->clientOverview ??= new ClientOverviewData();
+        $this->consolidatedGroup ??= new ConsolidatedGroupData();
+        $this->businessStructureTree ??= new BusinessStructureTreeData();
+    }
 
     public static function fromCommercialEnquiry(?CommercialEnquiry $commercialEnquiry): self
     {
@@ -48,6 +62,165 @@ class CreditPaperReportData extends Data
             personDetails: PersonData::collection([]),
             businessFeasibilities: FeasibilityData::collection([]),
             personFeasibilities: FeasibilityData::collection([])
+        );
+    }
+
+    public static function fromUpdateCreditPaperRequest(UpdateCreditPaperRequest $request): self
+    {
+        return new self(
+            sections: new SectionsData(
+                coverPage: new SectionData(
+                    enabled: $request->input('reportData.coverPage.enabled'),
+                    expanded: $request->input('reportData.coverPage.expanded'),
+                ),
+                tableOfContents: new SectionData(
+                    enabled: $request->input('reportData.tableOfContents.enabled'),
+                    expanded: $request->input('reportData.tableOfContents.expanded'),
+                    pageBreak: $request->input('reportData.tableOfContents.pageBreak'),
+                ),
+                brokerContactDetails: new SectionData(
+                    enabled: $request->input('reportData.brokerContactDetails.enabled'),
+                    expanded: $request->input('reportData.brokerContactDetails.expanded'),
+                    pageBreak: $request->input('reportData.brokerContactDetails.pageBreak'),
+                ),
+                purpose: new SectionData(
+                    enabled: $request->input('reportData.purpose.enabled'),
+                    expanded: $request->input('reportData.purpose.expanded'),
+                    pageBreak: $request->input('reportData.purpose.pageBreak'),
+                ),
+                clientOverview: new SectionData(
+                    enabled: $request->input('reportData.clientOverview.enabled'),
+                    expanded: $request->input('reportData.clientOverview.expanded'),
+                    pageBreak: $request->input('reportData.clientOverview.pageBreak'),
+                ),
+                consolidatedGroup: new SectionData(
+                    enabled: $request->input('reportData.consolidatedGroup.enabled'),
+                    expanded: $request->input('reportData.consolidatedGroup.expanded'),
+                    pageBreak: $request->input('reportData.consolidatedGroup.pageBreak'),
+                ),
+                businessStructureTree: new SectionData(
+                    enabled: $request->input('reportData.businessStructureTree.enabled'),
+                    expanded: $request->input('reportData.businessStructureTree.expanded'),
+                    pageBreak: $request->input('reportData.businessStructureTree.pageBreak'),
+                ),
+                proposedScenario: new SectionData(
+                    enabled: $request->input('reportData.proposedScenario.enabled'),
+                    expanded: $request->input('reportData.proposedScenario.expanded'),
+                    pageBreak: $request->input('reportData.proposedScenario.pageBreak'),
+                ),
+                businessDetails: new SectionData(
+                    enabled: $request->input('reportData.businessDetails.enabled'),
+                    expanded: $request->input('reportData.businessDetails.expanded'),
+                    pageBreak: $request->input('reportData.businessDetails.pageBreak'),
+                ),
+                peopleDetails: new SectionData(
+                    enabled: $request->input('reportData.peopleDetails.enabled'),
+                    expanded: $request->input('reportData.peopleDetails.expanded'),
+                    pageBreak: $request->input('reportData.peopleDetails.pageBreak'),
+                ),
+                feasibility: new SectionData(
+                    enabled: $request->input('reportData.feasibility.enabled'),
+                    expanded: $request->input('reportData.feasibility.expanded'),
+                    pageBreak: $request->input('reportData.feasibility.pageBreak'),
+                ),
+                formulas: new SectionData(
+                    enabled: $request->input('reportData.formulas.enabled'),
+                    expanded: $request->input('reportData.formulas.expanded'),
+                    // The formulas page is the last page in the PDF so we don't want a page break after
+                    pageBreak: false,
+                ),
+            ),
+            coverPage: new CoverPageData(
+                colour: $request->input('reportData.coverPage.documentColour'),
+                title: $request->input('reportData.coverPage.title'),
+                subtitle: $request->input('reportData.coverPage.subtitle'),
+            ),
+            brokerContactDetails: new BrokerContactDetailsData(
+                group: $request->input('reportData.brokerContactDetails.group'),
+                users: $request->collect('reportData.brokerContactDetails.people')->all(),
+            ),
+            introduction: new TextData(
+                text: $request->input('reportData.purpose.content') ?: '',
+                enabled: $request->input('reportData.purpose.enabled'),
+            ),
+            clientOverview: new ClientOverviewData(
+                showPrimaryBorrowerDetails: $request->input('reportData.clientOverview.showPrimaryBorrowerDetails'),
+            ),
+            businessBackground: new TextData(
+                text: $request->input('reportData.clientOverview.businessBackground') ?: '',
+                enabled: $request->input('reportData.clientOverview.showBusinessBackground'),
+            ),
+            managementExperience: new TextData(
+                text: $request->input('reportData.clientOverview.managementExperience') ?: '',
+                enabled: $request->input('reportData.clientOverview.showManagementExperience'),
+            ),
+            consolidatedGroup: new ConsolidatedGroupData(
+                financialScorecard: $request->input('reportData.consolidatedGroup.financialScorecard'),
+                profitability: $request->input('reportData.consolidatedGroup.profitability'),
+                cashFlow: $request->input('reportData.consolidatedGroup.cashFlow'),
+                fundingAndDebtServicing: $request->input('reportData.consolidatedGroup.fundingAndDebtServicing'),
+                businessValue: $request->input('reportData.consolidatedGroup.businessValue'),
+                industryAnalysis: $request->input('reportData.consolidatedGroup.industryAnalysis'),
+                observations: $request->input('reportData.consolidatedGroup.observations'),
+            ),
+            structure: new StructureData(),
+            businessStructureTree: new BusinessStructureTreeData(
+                structures: BusinessStructureTreeNodeData::collection(
+                    $request->collect('reportData.businessStructureTree.structures')
+                        ->map(fn ($arr) => new BusinessStructureTreeNodeData(
+                            id: data_get($arr, 'id'),
+                            enabled: data_get($arr, 'enabled'),
+                        ))
+                        ->all()
+                )
+            ),
+            proposedScenario: new ProposedScenarioData(
+                includeScenario: $request->input('reportData.proposedScenario.enabled'),
+                id: $request->input('reportData.proposedScenario.scenario'),
+                servicing: $request->input('reportData.proposedScenario.debtServicingRatios'),
+                commentary: $request->input('reportData.proposedScenario.commentary'),
+                entitySummary: $request->input('reportData.proposedScenario.entitySummary'),
+                sourceAndFunds: $request->input('reportData.proposedScenario.sourceAndFunds'),
+                facilitiesDetailsBreakdown: $request->input('reportData.proposedScenario.facilitiesDetailsBreakdown'),
+            ),
+            businessDetails: BusinessData::collection(
+                $request->collect('reportData.businessDetails.businesses')->map(fn ($arr) => new BusinessData(
+                    id: data_get($arr, 'id'),
+                    details: data_get($arr, 'details'),
+                    financialScorecard: data_get($arr, 'financialScorecard'),
+                    financialAnalysis: data_get($arr, 'financialAnalysis'),
+                ))
+            ),
+            personDetails: PersonData::collection(
+                $request->collect('reportData.peopleDetails.people')->map(fn ($arr) => new PersonData(
+                    id: data_get($arr, 'id'),
+                    personalDetails: data_get($arr, 'personalDetails'),
+                    idInformation: data_get($arr, 'idInformation'),
+                    creditInformation: data_get($arr, 'creditInformation'),
+                    addressHistory: data_get($arr, 'addressHistory'),
+                    assetsAndLiabilities: data_get($arr, 'assetsAndLiabilities'),
+                    incomes: data_get($arr, 'incomes'),
+                    generalExpenses: data_get($arr, 'generalExpenses'),
+                ))
+            ),
+            businessFeasibilities: FeasibilityData::collection(
+                $request->collect('reportData.feasibility.businesses')->map(fn ($arr) => new FeasibilityData(
+                    id: data_get($arr, 'id'),
+                    calculators: CalculatorData::collection(collect(data_get($arr, 'tools'))->map(fn ($arr) => new CalculatorData(
+                        id: data_get($arr, 'id'),
+                        enabled: data_get($arr, 'enabled'),
+                    )))
+                ))
+            ),
+            personFeasibilities: FeasibilityData::collection(
+                $request->collect('reportData.feasibility.people')->map(fn ($arr) => new FeasibilityData(
+                    id: data_get($arr, 'id'),
+                    calculators: CalculatorData::collection(collect(data_get($arr, 'tools'))->map(fn ($arr) => new CalculatorData(
+                        id: data_get($arr, 'id'),
+                        enabled: data_get($arr, 'enabled'),
+                    )))
+                ))
+            )
         );
     }
 }

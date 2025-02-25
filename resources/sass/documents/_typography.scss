@@ -90,10 +90,6 @@ a {
 .section-header {
     margin-bottom: 24px;
 
-    &:not(.no-page-break) {
-        page-break-before: always; //Trigger a page break
-    }
-
     p {
         font-size: 14px;
         font-weight: 400;

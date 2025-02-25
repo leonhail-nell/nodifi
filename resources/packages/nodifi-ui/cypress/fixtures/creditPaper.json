@@ -1,0 +1,436 @@
+{
+  "initial": {
+    "id": "275086858900000768",
+    "coverPage": {
+      "enabled": true,
+      "expanded": true,
+      "title": "",
+      "subtitle": "",
+      "documentColour": ""
+    },
+    "tableOfContents": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true
+    },
+    "brokerContactDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "people": [],
+      "group": {
+        "name": "Nodifi",
+        "phone": "08 8234 5678",
+        "email": "test@email.com",
+        "address": "123 test street, Adelaide, South Australia 5000",
+        "abn": "11111111111"
+      }
+    },
+    "purpose": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "content": ""
+    },
+    "clientOverview": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "showPrimaryBorrowerDetails": true,
+      "showBusinessBackground": true,
+      "showManagementExperience": true,
+      "businessBackground": "",
+      "managementExperience": ""
+    },
+    "consolidatedGroup": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "financialScorecard": true,
+      "profitability": true,
+      "cashFlow": true,
+      "fundingAndDebtServicing": true,
+      "businessValue": true,
+      "industryAnalysis": true,
+      "observations": true
+    },
+    "businessStructureTree": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "structures": [
+        {
+          "id": "272202399770636288",
+          "name": "Business 272202399590281216",
+          "enabled": true
+        }
+      ]
+    },
+    "proposedScenario": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "scenario": "275086858900000768",
+      "entitySummary": true,
+      "sourceAndFunds": true,
+      "debtServicingRatios": true,
+      "commentary": true,
+      "facilitiesDetailsBreakdown": true
+    },
+    "businessDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "businesses": [
+        {
+          "id": "272202399590281216",
+          "name": "Business 272202399590281216",
+          "details": true,
+          "financialScorecard": true,
+          "financialAnalysis": true
+        }
+      ]
+    },
+    "feasibility": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "businesses": [
+        {
+          "id": "272202399590281216",
+          "name": "Business 272202399590281216",
+          "tools": [
+            {
+              "id": "277594213761081344",
+              "name": "Statement Of Position",
+              "description": "",
+              "createdAt": "2025-02-05",
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "people": []
+    },
+    "peopleDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "people": [
+        {
+          "id": "277676361158815744",
+          "name": "Person 277676361158815744",
+          "personalDetails": true,
+          "idInformation": true,
+          "creditInformation": true,
+          "addressHistory": true,
+          "assetsAndLiabilities": true,
+          "incomes": true,
+          "generalExpenses": true
+        }
+      ]
+    },
+    "formulas": {
+      "enabled": true,
+      "expanded": true
+    }
+  },
+  "get": {
+    "id": "275086858900000768",
+    "coverPage": {
+      "enabled": true,
+      "expanded": true,
+      "title": "Cover Page Title",
+      "subtitle": "Cover Page Subtitle",
+      "documentColour": "#2b7e28"
+    },
+    "tableOfContents": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true
+    },
+    "brokerContactDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "people": [
+        {
+          "id": "270502251365953536",
+          "name": "app.user1",
+          "phone": "",
+          "email": "app.user1@lmg.broker"
+        },
+        {
+          "id": "270502251646971904",
+          "name": "app.user2",
+          "phone": "",
+          "email": "app.user2@lmg.broker"
+        }
+      ],
+      "group": {
+        "name": "Nodifi",
+        "phone": "08 8234 5678",
+        "email": "test@email.com",
+        "address": "123 test street, Adelaide, South Australia 5000",
+        "abn": "11111111111"
+      }
+    },
+    "purpose": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "content": "<p>Purpose content</p>"
+    },
+    "clientOverview": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "showPrimaryBorrowerDetails": true,
+      "showBusinessBackground": true,
+      "showManagementExperience": true,
+      "businessBackground": "<p>Business Background Content</p>",
+      "managementExperience": "<p>Management Experience Content</p>"
+    },
+    "consolidatedGroup": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "financialScorecard": true,
+      "profitability": true,
+      "cashFlow": true,
+      "fundingAndDebtServicing": true,
+      "businessValue": true,
+      "industryAnalysis": true,
+      "observations": true
+    },
+    "businessStructureTree": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "structures": [
+        {
+          "id": "272202399770636288",
+          "name": "Business 272202399590281216",
+          "enabled": true
+        }
+      ]
+    },
+    "proposedScenario": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "scenario": "275086858900000768",
+      "entitySummary": true,
+      "sourceAndFunds": true,
+      "debtServicingRatios": true,
+      "commentary": true,
+      "facilitiesDetailsBreakdown": true
+    },
+    "businessDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "businesses": [
+        {
+          "id": "272202399590281216",
+          "name": "Business 272202399590281216",
+          "details": true,
+          "financialScorecard": true,
+          "financialAnalysis": true
+        }
+      ]
+    },
+    "feasibility": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "businesses": [
+        {
+          "id": "272202399590281216",
+          "name": "Business 272202399590281216",
+          "tools": [
+            {
+              "id": "277594213761081344",
+              "name": "Statement Of Position",
+              "description": "",
+              "createdAt": "2025-02-05",
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "people": []
+    },
+    "peopleDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "people": [
+        {
+          "id": "277676361158815744",
+          "name": "Person 277676361158815744",
+          "personalDetails": true,
+          "idInformation": true,
+          "creditInformation": true,
+          "addressHistory": true,
+          "assetsAndLiabilities": true,
+          "incomes": true,
+          "generalExpenses": true
+        }
+      ]
+    },
+    "formulas": {
+      "enabled": true,
+      "expanded": true
+    }
+  },
+  "patch": {
+    "id": "275086858900000768",
+    "coverPage": {
+      "enabled": true,
+      "expanded": true,
+      "title": "Cover Page Title",
+      "subtitle": "Cover Page Subtitle",
+      "documentColour": "#2b7e28"
+    },
+    "tableOfContents": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true
+    },
+    "brokerContactDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "people": [
+        {
+          "id": "270502251365953536",
+          "name": "app.user1",
+          "phone": "",
+          "email": "app.user1@lmg.broker"
+        },
+        {
+          "id": "270502251646971904",
+          "name": "app.user2",
+          "phone": "",
+          "email": "app.user2@lmg.broker"
+        }
+      ],
+      "group": {
+        "name": "Nodifi",
+        "phone": "08 8234 5678",
+        "email": "test@email.com",
+        "address": "123 test street, Adelaide, South Australia 5000",
+        "abn": "11111111111"
+      }
+    },
+    "purpose": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "content": "<p>Purpose content</p>"
+    },
+    "clientOverview": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "showPrimaryBorrowerDetails": true,
+      "showBusinessBackground": true,
+      "showManagementExperience": true,
+      "businessBackground": "<p>Business Background Content</p>",
+      "managementExperience": "<p>Management Experience Content</p>"
+    },
+    "consolidatedGroup": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "financialScorecard": true,
+      "profitability": true,
+      "cashFlow": true,
+      "fundingAndDebtServicing": true,
+      "businessValue": true,
+      "industryAnalysis": true,
+      "observations": true
+    },
+    "businessStructureTree": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "structures": [
+        {
+          "id": "272202399770636288",
+          "name": "Business 272202399590281216",
+          "enabled": true
+        }
+      ]
+    },
+    "proposedScenario": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "scenario": "275086858900000768",
+      "entitySummary": true,
+      "sourceAndFunds": true,
+      "debtServicingRatios": true,
+      "commentary": true,
+      "facilitiesDetailsBreakdown": true
+    },
+    "businessDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "businesses": [
+        {
+          "id": "272202399590281216",
+          "name": "Business 272202399590281216",
+          "details": true,
+          "financialScorecard": true,
+          "financialAnalysis": true
+        }
+      ]
+    },
+    "feasibility": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "businesses": [
+        {
+          "id": "272202399590281216",
+          "name": "Business 272202399590281216",
+          "tools": [
+            {
+              "id": "277594213761081344",
+              "name": "Statement Of Position",
+              "description": "",
+              "createdAt": "2025-02-05",
+              "enabled": true
+            }
+          ]
+        }
+      ],
+      "people": []
+    },
+    "peopleDetails": {
+      "enabled": true,
+      "pageBreak": true,
+      "expanded": true,
+      "people": [
+        {
+          "id": "277676361158815744",
+          "name": "Person 277676361158815744",
+          "personalDetails": true,
+          "idInformation": true,
+          "creditInformation": true,
+          "addressHistory": true,
+          "assetsAndLiabilities": true,
+          "incomes": true,
+          "generalExpenses": true
+        }
+      ]
+    },
+    "formulas": {
+      "enabled": true,
+      "expanded": true
+    }
+  }
+}

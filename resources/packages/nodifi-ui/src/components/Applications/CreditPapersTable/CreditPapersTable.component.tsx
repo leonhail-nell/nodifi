@@ -1,9 +1,15 @@
 import { ActionsMenu } from '@/components';
 import { DateFormat } from '@/constants';
-import { useApplication, useCreditPapers, useDeleteCreditPaper, useIncludesApplicationPath } from '@/hooks';
+import {
+  useApplication,
+  useCreditPapers,
+  useDeleteCreditPaper,
+  useDuplicateCreditPaper,
+  useIncludesApplicationPath,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
+import ContentCopy from '@mui/icons-material/ContentCopy';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
 import {
@@ -29,10 +35,11 @@ export const CreditPapersTable = () => {
   const { application } = useParams();
   const { data: applicationData } = useApplication(application);
   const { mutate: deleteCreditPaper } = useDeleteCreditPaper();
+  const { mutate: duplicateCreditPaper } = useDuplicateCreditPaper();
   const includesApplicationPath = useIncludesApplicationPath();
 
   const navigate = useNavigate();
-  const notification = useNotifications();
+  const { addNotification } = useNotifications();
 
   const {
     data: creditPapers,
@@ -47,13 +54,39 @@ export const CreditPapersTable = () => {
     return includesApplicationPath ? '.' : `../${applicationData?.applicationFormType}/credit-papers`;
   }, [applicationData, includesApplicationPath]);
 
-  const handleClickRow = (creditPaper: string, isDraft: boolean) => {
-    if (isDraft) {
-      return navigate(`${basePath}/${creditPaper}/edit`);
+  const handleClickRow = (creditPaper: App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperListData) => {
+    if (!creditPaper.isDraft) {
+      return navigate(`${basePath}/${creditPaper.id}/existing`);
     }
 
-    navigate(`${basePath}/${creditPaper}`);
+    return navigate(`${basePath}/${creditPaper.id}/edit`);
   };
+
+  const handleDuplicateCreditPaper = useCallback(
+    (id: string) => {
+      if (!application || !id) {
+        return addNotification({
+          title: 'Failed to duplicate credit paper',
+          severity: 'error',
+        });
+      }
+
+      duplicateCreditPaper(
+        {
+          application,
+          creditPaper: id,
+        },
+        {
+          onError: () =>
+            addNotification({
+              title: 'Failed to duplicate credit paper',
+              severity: 'error',
+            }),
+        }
+      );
+    },
+    [addNotification, application, duplicateCreditPaper]
+  );
 
   const handleDeleteCreditPaper = useCallback(
     (creditPaper: string) => {
@@ -64,55 +97,39 @@ export const CreditPapersTable = () => {
         },
         {
           onError: () =>
-            notification.addNotification({
+            addNotification({
               title: 'Failed to delete credit paper',
               severity: 'error',
             }),
         }
       );
     },
-    [application, deleteCreditPaper, notification]
+    [application, deleteCreditPaper, addNotification]
   );
 
-  const referenceActions = useCallback(
-    (creditPaper: string) => {
+  const creditPaperActions = useCallback(
+    (creditPaper: App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperListData) => {
       return [
+        creditPaper.isDraft
+          ? { icon: EditOutlined, title: 'Edit', onClick: () => navigate(`${basePath}/${creditPaper.id}/edit`) }
+          : {
+              icon: VisibilityOutlined,
+              title: 'View',
+              onClick: () => navigate(`${basePath}/${creditPaper.id}/existing`),
+            },
         {
-          icon: VisibilityOutlined,
-          title: 'View',
-          onClick: () => navigate(`${basePath}/${creditPaper}`),
-        },
-        {
-          icon: DownloadOutlined,
-          title: 'Download',
-          onClick: () => navigate(`${basePath}/${creditPaper}`),
+          icon: ContentCopy,
+          title: 'Duplicate',
+          onClick: () => handleDuplicateCreditPaper(creditPaper.id),
         },
         {
           icon: DeleteOutlined,
           title: 'Delete',
-          onClick: () => handleDeleteCreditPaper(creditPaper),
+          onClick: () => handleDeleteCreditPaper(creditPaper.id),
         },
       ];
     },
-    [basePath, handleDeleteCreditPaper, navigate]
-  );
-
-  const referenceActionsDraft = useCallback(
-    (creditPaper: string) => {
-      return [
-        {
-          icon: EditOutlined,
-          title: 'Edit',
-          onClick: () => navigate(`${basePath}/${creditPaper}/edit`),
-        },
-        {
-          icon: DeleteOutlined,
-          title: 'Delete',
-          onClick: () => handleDeleteCreditPaper(creditPaper),
-        },
-      ];
-    },
-    [navigate, basePath, handleDeleteCreditPaper]
+    [handleDuplicateCreditPaper, navigate, basePath, handleDeleteCreditPaper]
   );
 
   return (
@@ -130,7 +147,7 @@ export const CreditPapersTable = () => {
             creditPapers.data.map((creditPaper) => (
               <TableRow
                 key={creditPaper.id}
-                onClick={() => handleClickRow(creditPaper.id, creditPaper.isDraft)}
+                onClick={() => handleClickRow(creditPaper)}
                 sx={{
                   '&:last-child': {
                     '& .MuiTableCell-root': {
@@ -142,19 +159,14 @@ export const CreditPapersTable = () => {
                 <TableCell>
                   <Stack direction="row" spacing={1}>
                     <Typography>{creditPaper.name}</Typography>
-
-                    {creditPaper.isDraft && <Chip size="small" variant="light" color="info" label="Draft" />}
+                    {!creditPaper.isDraft && <Chip label={'PDF'} color={'info'} variant={'light'} size="small" />}
                   </Stack>
                 </TableCell>
                 <TableCell>
                   <Typography>{format(creditPaper.updatedAt, DateFormat.DAY_MONTH_YEAR)}</Typography>
                 </TableCell>
                 <TableCell size={'small'}>
-                  <ActionsMenu
-                    actions={
-                      creditPaper.isDraft ? referenceActionsDraft(creditPaper.id) : referenceActions(creditPaper.id)
-                    }
-                  />
+                  <ActionsMenu actions={creditPaperActions(creditPaper)} />
                 </TableCell>
               </TableRow>
             ))

@@ -20,10 +20,6 @@ class Introduction extends Component
 
     public function render(): View|Closure|string
     {
-        if (! $this->shouldDisplayIntroduction($this->creditPaper)) {
-            return '';
-        }
-
         return view('components.credit-papers.introduction', [
             'introduction' => $this->creditPaper->report_data->introduction->text,
         ]);

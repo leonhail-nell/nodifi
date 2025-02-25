@@ -7,6 +7,7 @@ export * from './BugFeedbackButton';
 export * from './BugFeedbackDialog';
 export * from './Buttons';
 export * from './CalculatorTableContainer';
+export * from './ContentLoader';
 export * from './DeleteDialog';
 export * from './ErrorBoundary';
 export * from './ErrorDialog';

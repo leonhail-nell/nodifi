@@ -14,6 +14,7 @@ import businessEntities from './businessEntities.json';
 import businesses from './businesses.json';
 import calculator from './calculator.json';
 import connectors from './connectors.json';
+import creditPaper from './creditPaper.json';
 import creditPapers from './creditPapers.json';
 import currentUser from './currentUser.json';
 import customer from './customer.json';
@@ -26,6 +27,7 @@ import feasibilityPeople from './feasibilityPeople.json';
 import financialAnalysis from './financialAnalysis.json';
 import financialScorecardCalculator from './financialScorecardCalculator.json';
 import formulas from './formulas.json';
+import groupUsers from './groupUsers.json';
 import incomes from './incomes.json';
 import individualDetails from './individualDetails.json';
 import lenderFlow from './lenderFlow.json';
@@ -38,13 +40,14 @@ import preferencesAndPriorities from './preferencesAndPriorities.json';
 import primaryEntity from './primaryEntity.json';
 import privacyRecipients from './privacyRecipients.json';
 import quotes from './quotes.json';
-import recipients from './recipcients.json'
+import recipients from './recipcients.json';
 import references from './references.json';
 import referralHub from './referralHub.json';
 import referralHubAgreement from './referralHubAgreement.json';
 import referralHubAgreements from './referralHubAgreements.json';
 import referralHubs from './referralHubs.json';
 import roleTree from './roleTree.json';
+import scenarios from './scenarios.json';
 import securities from './securities.json';
 import servicing from './servicing.json';
 import simpleKYC from './simpleKYC.json';
@@ -70,6 +73,7 @@ export {
   businesses,
   calculator,
   connectors,
+  creditPaper,
   creditPapers,
   currentUser,
   customer,
@@ -82,6 +86,7 @@ export {
   financialAnalysis,
   financialScorecardCalculator,
   formulas,
+  groupUsers,
   incomes,
   individualDetails,
   lenderFlow,
@@ -101,6 +106,7 @@ export {
   referralHubAgreements,
   referralHubs,
   roleTree,
+  scenarios,
   securities,
   servicing,
   simpleKYC,

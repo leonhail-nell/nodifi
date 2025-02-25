@@ -16,7 +16,7 @@ class CreateCreditPaperController
         Application $application,
         CreateCreditPaper $createCreditPaper,
     ) {
-        return CreditPaperData::from($createCreditPaper(
+        return CreditPaperData::fromCreditPaper($createCreditPaper(
             application: $application,
             user: $request->user()
         ));

@@ -22,6 +22,7 @@ use Illuminate\Support\Collection;
 /**
  * @property-read string|null $name
  * @property-read string $description
+ * @property-read \DateTimeImmutable $created_at
  */
 class Calculator extends Model
 {
@@ -41,6 +42,8 @@ class Calculator extends Model
         'aggregate_children' => 'array',
         'input' => CalculatorInput::class,
         'data_source' => DataSource::class,
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public function amortisationSchedule(): HasMany

@@ -7,11 +7,17 @@
     <ul class="toc">
         <li><a href="#toc-contents">Contents</a></li>
 
+        @if($hasBrokerContactDetails)
+            <li><a href="#toc-broker-details">Broker Contact Details</a></li>
+        @endif
+
         @if($hasIntroduction)
             <li><a href="#toc-introduction">Purpose</a></li>
         @endif
 
-        <li><a href="#toc-client-overview">Client Overview</a></li>
+        @if($hasClientOverview)
+            <li><a href="#toc-client-overview">Client Overview</a></li>
+        @endif
 
         @if ($hasConsolidatedGroup)
             <li><a href="#toc-consolidated-group">{{ $consolidatedGroupName }}</a></li>
@@ -43,9 +49,11 @@
                 <a href="#toc-annexures">Annexures</a>
 
                 <ul>
-                    @foreach($calculators as $calculator)
-                        <li><a href="#toc-calculator-{{ $calculator->id }}">{{ $calculator->type }}</a></li>
-                    @endforeach
+                    @if($hasCalculators)
+                        @foreach($calculators as $calculator)
+                            <li><a href="#toc-calculator-{{ $calculator->id }}">{{ $calculator->type }} for {{ $calculator->name }}</a></li>
+                        @endforeach
+                    @endif
 
                     @if ($hasPeople)
                         <li><a href="#toc-people">People</a></li>

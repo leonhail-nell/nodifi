@@ -17,7 +17,7 @@ const StyleBox = styled(Box)<BoxProps & { color: string }>(({ theme, color }) =>
 export const ColorInputButton = forwardRef<HTMLInputElement, ColorInputButtonProps>(
   ({ value, onChange, ...props }: ColorInputButtonProps, ref) => {
     return (
-      <StyleBox color={value}>
+      <StyleBox color={value} sx={{ overflow: 'hidden' }}>
         <input
           ref={ref}
           value={value}
@@ -28,8 +28,11 @@ export const ColorInputButton = forwardRef<HTMLInputElement, ColorInputButtonPro
             backgroundColor: 'transparent',
             border: 'none',
             cursor: 'pointer',
-            width: '100%',
-            height: '100%',
+            // negative margins and oversized width and height for chrome color input bug
+            width: '120%',
+            height: '120%',
+            marginLeft: '-4px',
+            marginTop: '-4px',
           }}
           {...props}
         />

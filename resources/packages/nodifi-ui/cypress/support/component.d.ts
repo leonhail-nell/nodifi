@@ -26,9 +26,11 @@ declare global {
       autocomplete: (name: string, options: { label: string; value: string }[] | string[]) => Chainable;
       getByName: (name: string) => Chainable;
       getByData: (name: string) => Chainable;
+      getById: (name: string) => Chainable;
       containsExact: (name: string) => Chainable;
       clickByName: (name: string) => Chainable;
       clickByData: (name: string) => Chainable;
+      clickById: (name: string) => Chainable;
       clickButton: (name: string) => Chainable;
       mountRouterComponentWithContainer: ({ containerProps }: mountRouterComponentWithContainerType) => Chainable;
       waitForRipple: () => Chainable;

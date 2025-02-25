@@ -60,7 +60,7 @@
 
         @if ($displayExpenses)
             <div class="mb-4 avoid-break">
-                <div class="section-header no-page-break mb-4">
+                <div class="section-header mb-4">
                     <p>Details</p>
                     <h1>General Household Expenses</h1>
                 </div>
@@ -71,7 +71,7 @@
 
         @if ($displayReferences)
             <div class="avoid-break">
-                <div class="section-header no-page-break mb-4">
+                <div class="section-header mb-4">
                     <p>Details</p>
                     <h1>References</h1>
                 </div>

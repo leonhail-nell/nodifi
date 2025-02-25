@@ -88,6 +88,7 @@ class Group extends Model implements LodataReadonly
         'service_plan_name',
         'broker_type',
         'email',
+        'phone',
         'credit_license_source',
     ];
 
@@ -238,9 +239,10 @@ class Group extends Model implements LodataReadonly
 
     public function scopeWhereNameLike(Builder $query, string $name): void
     {
-        $query->where(fn ($query) => $query
-            ->where('name', 'like', '%'.$name.'%')
-            ->orWhere('slug', 'like', '%'.$name.'%')
+        $query->where(
+            fn ($query) => $query
+                ->where('name', 'like', '%'.$name.'%')
+                ->orWhere('slug', 'like', '%'.$name.'%')
         );
     }
 

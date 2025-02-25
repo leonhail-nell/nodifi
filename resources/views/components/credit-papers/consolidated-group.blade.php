@@ -10,12 +10,7 @@
         <x-credit-papers.financial-scorecard :scorecard="$scorecard" />
     @endif
 
-    {{-- TODO: This data does not yet exist on the Financial Scorecard data model. --}}
-    {{-- @if ($creditPaper->report_data->structure->annualisedDataComments) --}}
-    {{--     @include ('pdf.credit-paper.annualised-data-comments') --}}
-    {{-- @endif --}}
-
-    @if ($shouldDisplayAnalysis && $analysis)
-        <x-credit-papers.financial-analysis :financialAnalysis="$analysis" />
+    @if($shouldDisplayAnalysis)
+        <x-credit-papers.financial-analysis :consolidated-group="$consolidatedGroup" :financial-analysis="$analysis" />
     @endif
 </section><!-- /.consolidated-group -->

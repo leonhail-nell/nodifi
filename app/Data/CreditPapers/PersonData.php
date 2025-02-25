@@ -26,4 +26,15 @@ class PersonData extends Data
             id: $person->id,
         );
     }
+
+    public function shouldDisplayPerson(): bool
+    {
+        return $this->personalDetails
+            || $this->idInformation
+            || $this->creditInformation
+            || $this->addressHistory
+            || $this->assetsAndLiabilities
+            || $this->incomes
+            || $this->generalExpenses;
+    }
 }

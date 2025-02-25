@@ -37,6 +37,7 @@ export * from './CreateReferralWizard.schema';
 export * from './CreateReferringPartnerForm.schema';
 export * from './CreateSms.schema';
 export * from './CreditInformation.schema';
+export * from './CreditPaperContent.schema';
 export * from './CreditPaperWizard.schema';
 export * from './CustomerPrioritiesForm.schema';
 export * from './Dependants.schema';

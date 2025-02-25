@@ -1,9 +1,9 @@
-<section id="toc-calculator-{{ $calculatorId }}" class="property-development-funding-worksheet page-break">
+<section id="toc-calculator-{{ $calculatorId }}" class="property-development-funding-worksheet" style="margin-bottom: 2rem;">
     <div class="section-header section-header-tool">
         @if ($logoPath)
             <img class="width-auto" style="height: 40px; margin-bottom: 24px;" src="{{ $logoPath }}" />
         @endif
-        <h2>Property Development Funding Worksheet</h2>
+        <h1>Property Development Funding Worksheet</h1>
         <p>{{ $calculatorName }}</p>
     </div>
 
@@ -210,7 +210,7 @@
 
     <p class="h3">Other Inputs</p>
 
-    <dl class="row page-break">
+    <dl class="row">
         <div class="col-3 mb-3">
             <dt>Selling Costs</dt>
             <dd>{{ $input->sellingPercentage }}%</dd>

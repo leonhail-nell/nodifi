@@ -1,11 +1,12 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, PdfEmbed } from '@/components';
-import { EQUIFAX_PPSR_SEARCH_CERTIFICATE, EquifaxPPSRDetailsTabs } from '@/constants';
+import { DateFormat, EQUIFAX_PPSR_SEARCH_CERTIFICATE, EquifaxPPSRDetailsTabs } from '@/constants';
 import { PpsrAttachmentsType } from '@/types';
 import { pascalToSentence } from '@/utils';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
 import { Alert, AlertTitle, Stack, Tab, Typography } from '@mui/material';
+import { format } from 'date-fns';
 import { useMemo, useState } from 'react';
 
 export interface EquifaxPPSRDetailsProps {
@@ -88,7 +89,10 @@ export const EquifaxPPSRDetails = ({
         <TabPanel value={EquifaxPPSRDetailsTabs.certificate} sx={{ padding: 0 }}>
           {searchCertificate?.link ? (
             <Stack height={'600px'}>
-              <PdfEmbed file={searchCertificate?.link ?? ''} />
+              <PdfEmbed
+                file={searchCertificate?.link ?? ''}
+                filename={`equifax-apply-report${format(new Date(), DateFormat.YEAR_MONTH_DAY_SECOND)}.pdf`}
+              />
             </Stack>
           ) : (
             <Stack alignItems={'center'} py={2}>

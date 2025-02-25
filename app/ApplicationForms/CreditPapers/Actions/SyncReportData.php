@@ -10,6 +10,7 @@ use App\Models\Application\Business;
 use App\Models\Application\CreditPaper;
 use App\Models\Application\Person;
 use App\Nodifi\Support\PartTree\PartTree;
+use App\User;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\DataCollection;
 
@@ -27,19 +28,21 @@ class SyncReportData
             return $creditPaper;
         }
 
+        $creditPaper->load([
+            'application.group.users',
+            'application.businesses.calculators',
+            'application.people.calculators',
+            'application.commercialScenarios',
+            'application.loan.childParts',
+        ]);
+
         $roleTree = PartTree::make($creditPaper->application);
 
         $businesses = $roleTree->businesses();
 
         $people = $roleTree->people();
 
-        $creditPaper->load([
-            'application.businesses.calculators',
-            'application.people.calculators',
-            'application.commercialScenarios',
-        ]);
-
-        if (is_null($creditPaper->report_data)) {
+        if (is_null($creditPaper->getRawOriginal('report_data'))) {
             $creditPaper->report_data = CreditPaperReportData::fromCommercialEnquiry($creditPaper->application->commercialEnquiry);
         }
 
@@ -53,7 +56,13 @@ class SyncReportData
                 businessDetails: $this->syncBusinesses($creditPaper, $businesses),
                 personDetails: $this->syncPeople($creditPaper, $people),
                 businessFeasibilities: $this->syncBusinessFeasibilities($creditPaper, $businesses),
-                personFeasibilities: $this->syncPersonFeasibilities($creditPaper, $people)
+                personFeasibilities: $this->syncPersonFeasibilities($creditPaper, $people),
+                sections: $creditPaper->report_data->sections,
+                coverPage: $creditPaper->report_data->coverPage,
+                clientOverview: $creditPaper->report_data->clientOverview,
+                brokerContactDetails: $this->syncBrokerContactDetails($creditPaper),
+                consolidatedGroup: $creditPaper->report_data->consolidatedGroup,
+                businessStructureTree: $this->syncBusinessStructureTrees($creditPaper, $roleTree),
             ),
         ]);
 
@@ -80,14 +89,14 @@ class SyncReportData
         ));
     }
 
-    private function syncCalculators(?Data\FeasibilityData $FeasibilityData, Collection $calculators)
+    private function syncCalculators(?Data\FeasibilityData $feasibilityData, Collection $calculators)
     {
         return Data\CalculatorData::collection($calculators
             ->reject->isFinancialScorecard()
             ->values()
-            ->map(fn ($calculator) => $FeasibilityData
+            ->map(fn ($calculator) => $feasibilityData
                 ?->calculators
-                ->filter(fn ($b) => $b->id === $calculator->id)
+                ->filter(fn ($c) => $c->id === $calculator->id)
                 ->first() ?: Data\CalculatorData::from($calculator)
             ));
     }
@@ -139,6 +148,45 @@ class SyncReportData
                 ->application
                 ->commercialScenarios
                 ->find($creditPaper->report_data->proposedScenario->id)
+        );
+    }
+
+    private function syncBrokerContactDetails(CreditPaper $creditPaper): Data\BrokerContactDetailsData
+    {
+        $userIds = $creditPaper
+            ->application
+            ->group
+            ?->users
+            ->pluck('id')
+            ->all() ?: [];
+
+        return new Data\BrokerContactDetailsData(
+            group: $creditPaper->application->group?->id,
+            users: collect($creditPaper->report_data->brokerContactDetails?->users ?? [])
+                ->filter(fn (string $id) => in_array($id, $userIds))
+                ->values()
+                ->all(),
+        );
+    }
+
+    private function syncBusinessStructureTrees(
+        CreditPaper $creditPaper,
+        PartTree $tree,
+    ): Data\BusinessStructureTreeData {
+        $parts = collect()
+            ->pushWhen(filled($primary = $tree->primaryStructure()), $primary)
+            ->push(...$tree->specialPurposeVehicles());
+
+        $structures = collect($creditPaper->report_data->businessStructureTree?->structures?->toCollection() ?? []);
+
+        return new Data\BusinessStructureTreeData(
+            structures: Data\BusinessStructureTreeNodeData::collection($parts
+                ->map(fn ($part) => new Data\BusinessStructureTreeNodeData(
+                    id: $part->id,
+                    enabled: $structures->first(fn ($data) => $data->id === $part->id)?->enabled ?? true,
+                ))
+                ->all()
+            )
         );
     }
 }

@@ -4,6 +4,12 @@ export const getByName = (name: string) => {
   return cy.get(selector);
 };
 
+export const getById = (name: string) => {
+  const selector = `[id="${name}"]`;
+
+  return cy.get(selector);
+};
+
 export const getByData = (name: string) => {
   const selector = `[data-testid="${name}"]`;
 

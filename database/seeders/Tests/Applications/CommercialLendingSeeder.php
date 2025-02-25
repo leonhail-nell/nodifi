@@ -983,7 +983,8 @@ class CommercialLendingSeeder extends Seeder
                     ),
                     gst: $fixedCost,
                     capitalisedInterest: $fixedCost,
-                )),
+                )
+            ),
         ]));
 
         // Scorecard for consolidated group.

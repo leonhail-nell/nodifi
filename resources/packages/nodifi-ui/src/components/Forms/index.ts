@@ -4,6 +4,7 @@ export * from './AutocompleteField';
 export * from './CheckButtonField';
 export * from './CheckboxField';
 export * from './ColorInputField';
+export * from './ContainedCheckBox';
 export * from './CurrencyField';
 export * from './DatePickerField';
 export * from './FieldWrapper';

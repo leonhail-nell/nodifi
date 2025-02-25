@@ -8,25 +8,27 @@ use App\Models\Application\CreditPaper;
 use App\Nodifi\Support\PartTree\PartTree;
 use Closure;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 class ClientOverview extends Component
 {
     public function __construct(
-        private CreditPaper $creditPaper,
-        private PartTree $partTree,
+        private readonly CreditPaper $creditPaper,
+        private readonly PartTree $partTree,
     ) {}
 
     public function render(): View|Closure|string
     {
         return view('components.credit-papers.client-overview', [
-            'shouldDisplayBusinessBackground' => $this->creditPaper->report_data->businessBackground->enabled,
-            'businessBackground' => $this->creditPaper->report_data->businessBackground->text,
-            'shouldDisplayManagementExperience' => $this->creditPaper->report_data->managementExperience->enabled,
-            'managementExperience' => $this->creditPaper->report_data->managementExperience->text,
+            'shouldDisplayPrimaryBorrower' => $this->creditPaper->report_data->clientOverview?->showPrimaryBorrowerDetails ?? true,
             'primaryBorrower' => $this->partTree->primaryBorrower(),
-            'enquiry' => $this->creditPaper->application->commercialEnquiry,
             'keyContacts' => $this->partTree->keyContacts(),
+            'shouldDisplayBusinessBackground' => $this->creditPaper->report_data->businessBackground->enabled,
+            'businessBackground' => Str::of($this->creditPaper->report_data->businessBackground->text)->toHtmlString(),
+            'shouldDisplayManagementExperience' => $this->creditPaper->report_data->managementExperience->enabled,
+            'managementExperience' => Str::of($this->creditPaper->report_data->managementExperience->text)->toHtmlString(),
+            'enquiry' => $this->creditPaper->application->commercialEnquiry,
         ]);
     }
 }

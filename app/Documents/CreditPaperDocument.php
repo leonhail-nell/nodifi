@@ -15,8 +15,6 @@ use Str;
 
 class CreditPaperDocument implements CanGeneratePdf, Document
 {
-    const DEFAULT_COLOUR = '#327E73';
-
     private Application $application;
 
     public function __construct(
@@ -64,10 +62,10 @@ class CreditPaperDocument implements CanGeneratePdf, Document
         $partTree = PartTree::make($this->application);
 
         return [
-            'primaryColour' => $this->application->group->settings->theme->primaryColour ?? static::DEFAULT_COLOUR,
             'creditPaper' => $this->creditPaper,
             'formulas' => Formula::active()->get(),
             'partTree' => $partTree,
+            'sections' => $this->creditPaper->report_data->sections,
         ];
     }
 

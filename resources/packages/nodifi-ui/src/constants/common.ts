@@ -34,7 +34,7 @@ export const DateFormat = {
   MONTH_YEAR: 'MM/yyyy',
   YEAR_MONTH_DAY: 'yyyy-MM-dd',
   MONTH_YEAR_FOR_CARD: 'MM/yy',
-  YEAR_MONTH_DAY_SECOND: 'yymmddss',
+  YEAR_MONTH_DAY_SECOND: 'yyyyMMddss',
 };
 
 export const SortOrder = {

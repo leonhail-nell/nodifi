@@ -1,4 +1,4 @@
-<section id="toc-calculator-{{ $calculatorId }}" class="tool-bas-profit-calculator page-break">
+<section id="toc-calculator-{{ $calculatorId }}" class="tool-bas-profit-calculator" style="margin-bottom: 2rem;">
     <div class="section-header section-header-tool">
         @if ($logoPath)
             <img class="width-auto" style="height: 40px; margin-bottom: 24px;" src="{{ $logoPath }}" />

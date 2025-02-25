@@ -25,10 +25,10 @@ trait InteractsWithCreditPaperReports
             ->first();
     }
 
-    public function shouldDisplayEntityStructures(CreditPaper $creditPaper, PartTree $partTree): bool
+    public function shouldDisplayEntityStructures(PartTree $partTree, CreditPaper $creditPaper): bool
     {
-        return $creditPaper->report_data->structure->treeStructure
-            && $partTree->primaryStructure();
+        return (bool) $partTree->primaryStructure()
+            && $creditPaper->report_data->sections?->businessStructureTree?->enabled;
     }
 
     public function shouldDisplayConsolidatedGroup(CreditPaper $creditPaper): bool
@@ -36,10 +36,7 @@ trait InteractsWithCreditPaperReports
         return
             $creditPaper->application->loan?->hasConsolidatedGroup()
             && $this->consolidatedGroupScorecard($creditPaper)?->input
-            && (
-                $creditPaper->report_data->structure->scorecard
-                || $creditPaper->report_data->structure->financialAnalysis
-            );
+            && $creditPaper->report_data->sections?->consolidatedGroup?->enabled;
     }
 
     public function shouldDisplayIntroduction(CreditPaper $creditPaper): bool
@@ -49,7 +46,7 @@ trait InteractsWithCreditPaperReports
 
     protected function displayableCalculators(CreditPaper $creditPaper): Collection
     {
-        return $creditPaper->report_data->businessFeasibilities->toCollection()
+        return collect($creditPaper->report_data->businessFeasibilities->toCollection())
             ->concat($creditPaper->report_data->personFeasibilities)
             ->map(fn ($feasibility) => $feasibility->calculators->toCollection())
             ->flatten()
@@ -76,38 +73,41 @@ trait InteractsWithCreditPaperReports
 
     protected function shouldDisplayCalculators(CreditPaper $creditPaper): bool
     {
-        return $this->displayableCalculators($creditPaper)->isNotEmpty();
+        return $this->displayableCalculators($creditPaper)->isNotEmpty()
+            && $creditPaper->report_data->sections?->feasibility?->enabled;
     }
 
     protected function shouldDisplayPeople(CreditPaper $creditPaper): bool
     {
-        return $creditPaper
-            ->report_data
-            ->personDetails
-            ->toCollection()
+        return collect($creditPaper->report_data->personDetails->toCollection())
             ->filter(fn (PersonData $data) => $creditPaper->application->people->find($data->id) &&
                 ($data->personalDetails || $data->idInformation || $data->creditInformation || $data->addressHistory || $data->assetsAndLiabilities || $data->incomes || $data->generalExpenses))
-            ->isNotEmpty();
+            ->isNotEmpty() && $creditPaper->report_data->sections?->peopleDetails?->enabled;
     }
 
     protected function shouldDisplayBusinesses(CreditPaper $creditPaper): bool
     {
-        return $creditPaper
-            ->report_data
-            ->businessDetails
-            ->toCollection()
+        return collect($creditPaper->report_data->businessDetails->toCollection())
             ->filter->shouldDisplayBusiness()
-            ->filter(fn (BusinessData $data) => $creditPaper->application->businesses->find($data->id))
-            ->isNotEmpty();
+            ->filter(fn (BusinessData $data) => filled($creditPaper->application->businesses->find($data->id)))
+            ->isNotEmpty() && $creditPaper->report_data->sections?->businessDetails?->enabled;
     }
 
     protected function shouldDisplayProposedFacilities(CreditPaper $creditPaper): bool
     {
-        return $creditPaper->report_data->proposedScenario->includeScenario && $this->displayableScenario($creditPaper);
+        return $creditPaper->report_data->proposedScenario->includeScenario
+            && $this->displayableScenario($creditPaper)
+            && $creditPaper->report_data->sections?->proposedScenario?->enabled;
     }
 
     protected function shouldDisplayFormulasPage(CreditPaper $creditPaper): bool
     {
-        return $creditPaper->report_data->structure->includeFormulas;
+        return $creditPaper->report_data->sections?->formulas?->enabled ?? true;
+    }
+
+    protected function shouldDisplayAnnexures(CreditPaper $creditPaper): bool
+    {
+        return $this->creditPaper->report_data->sections?->peopleDetails?->enabled
+            || $this->creditPaper->report_data->sections?->feasibility?->enabled;
     }
 }

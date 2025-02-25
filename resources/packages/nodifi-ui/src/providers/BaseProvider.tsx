@@ -53,6 +53,7 @@ export const BaseProvider = ({ apiUrl, token, children, afx }: BaseProvidersInte
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <HttpClientProvider client={nodifiClient}>
         <QueryClientProvider client={queryClient}>
+          {/* <ReactQueryDevtools /> */}
           <ThemeProvider afx={afx}>
             <I18nextProvider i18n={i18next}>
               <NotificationsProvider>

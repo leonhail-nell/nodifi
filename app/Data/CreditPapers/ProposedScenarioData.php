@@ -14,6 +14,9 @@ class ProposedScenarioData extends Data
         public ?string $id = null,
         public bool $servicing = true,
         public bool $commentary = true,
+        public bool $entitySummary = true,
+        public bool $sourceAndFunds = true,
+        public bool $facilitiesDetailsBreakdown = true,
     ) {}
 
     public function forScenario(?CommercialScenario $scenario): self
@@ -22,7 +25,10 @@ class ProposedScenarioData extends Data
             id: $scenario?->id,
             includeScenario: $this->includeScenario,
             servicing: $this->servicing,
-            commentary: $this->commentary
+            commentary: $this->commentary,
+            entitySummary: $this->entitySummary,
+            sourceAndFunds: $this->sourceAndFunds,
+            facilitiesDetailsBreakdown: $this->facilitiesDetailsBreakdown,
         );
     }
 }

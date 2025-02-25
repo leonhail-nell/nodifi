@@ -28,6 +28,8 @@ import { useCopyableAddressHistories } from './useCopyableAddressHistories.mock'
 import { useCopyableAddresses } from './useCopyableAddresses.mock';
 import { useCreateApplication } from './useCreateApplication.mock';
 import { useCreateApplicationQuote } from './useCreateApplicationQuote.mock';
+import { useCreditPaper } from './useCreditPaper.mock';
+import { useCreditPaperGroupUsers } from './useCreditPaperGroupUsers.mock';
 import { useCreditPapers } from './useCreditPapers.mock';
 import { useCurrentUser } from './useCurrentUser.mock';
 import { useCustomer } from './useCustomer.mock';
@@ -71,6 +73,7 @@ import { useMonthlyLivingExpenses } from './useMonthlyLivingExpenses.mock';
 import { useNode } from './useNode.mock';
 import { usePaginatedBusinessesCalculator } from './usePaginatedBusinessesCalculator.mock';
 import { usePaginatedPeopleCalculator } from './usePaginatedPeopleCalculator.mock';
+import { usePaginatedScenarios } from './usePaginatedScenarios.mock';
 import { usePeople } from './usePeople.mock';
 import { usePerson } from './usePerson.mock';
 import { usePersonAddresses } from './usePersonAddresses.mock';
@@ -87,6 +90,7 @@ import { useSubmitCoPilotApplication } from './useSubmitCoPilotApplication.mock'
 import { useSuggestedTarget } from './useSuggestedTarget.mock';
 import { useTerminateAgreement } from './useTerminateAgreement.mock';
 import { useToggleApplicationLocked } from './useToggleApplicationLocked.mock';
+import { useUpdateCreditPaper } from './useUpdateCreditPaper.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUpdateFinancialAnalysis } from './useUpdateFinancialAnalysis.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
@@ -188,4 +192,14 @@ export const handlers = [
   ...useIncome,
   ...useDownloadBusinessStatementOfPosition,
   ...useDownloadPersonStatementOfPosition,
+  ...useCreditPaper,
+  ...useUpdateCreditPaper,
+  ...useCreditPaperGroupUsers,
+  ...usePaginatedScenarios,
+  ...useDownloadBusinessStatementOfPosition,
+  ...useDownloadPersonStatementOfPosition,
+  ...useCreditPaper,
+  ...useUpdateCreditPaper,
+  ...useCreditPaperGroupUsers,
+  ...usePaginatedScenarios,
 ];

@@ -1,7 +1,6 @@
 import { useCheckButtonGroupContext } from '@/components';
 import { palette } from '@/themes';
 import { Button, Checkbox, Stack, Typography } from '@mui/material';
-import { grey } from '@mui/material/colors';
 import { ComponentProps, useMemo } from 'react';
 
 export interface CheckButtonProps extends Omit<ComponentProps<typeof Button>, 'value'> {
@@ -25,7 +24,7 @@ export const CheckButton = ({ value, title, subtitle, flexGrow, ...rest }: Check
         justifyContent: 'flex-start',
         paddingY: 1.5,
         paddingX: 1.5,
-        borderColor: checked ? theme.palette.primary.main : grey[300],
+        borderColor: checked ? theme.palette.primary.main : theme.palette.grey[300],
         color: palette.light.text.primary,
         '& .MuiButton-startIcon': { flexShrink: 0, marginX: 0 },
         flexGrow,

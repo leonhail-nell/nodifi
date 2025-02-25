@@ -20,11 +20,7 @@ class AnnexuresTitle extends Component
 
     public function render(): View|Closure|string
     {
-        if (! (
-            $this->shouldDisplayCalculators($this->creditPaper)
-            || $this->shouldDisplayPeople($this->creditPaper)
-            || $this->shouldDisplayFormulasPage($this->creditPaper)
-        )) {
+        if (! $this->shouldDisplayAnnexures($this->creditPaper)) {
             return '';
         }
 

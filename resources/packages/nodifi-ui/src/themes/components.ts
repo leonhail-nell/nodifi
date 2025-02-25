@@ -7,6 +7,7 @@ import {
   FormHelperText,
   FormLabel,
   IconButton,
+  OutlinedInput,
   Select,
   Stack,
   Tab,
@@ -37,6 +38,7 @@ export const componentsOverride = (theme: Theme) => {
     Chip(theme),
     Stack(),
     TextField(theme),
-    AppBar()
+    AppBar(),
+    OutlinedInput(theme)
   );
 };

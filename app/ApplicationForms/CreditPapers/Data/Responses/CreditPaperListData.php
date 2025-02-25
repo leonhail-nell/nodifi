@@ -24,7 +24,7 @@ class CreditPaperListData extends Data
 
     public static function fromCreditPaper(CreditPaper $creditPaper): self
     {
-        return new static(
+        return new self(
             id: $creditPaper->id,
             name: $creditPaper->name ?: 'Credit Paper',
             isDraft: $creditPaper->isDraft(),

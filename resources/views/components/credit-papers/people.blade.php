@@ -11,6 +11,8 @@
 
         @continue(blank($person))
 
+        @continue(! $details->shouldDisplayPerson())
+
         <div class="row">
             <div class="col-12">
                 <h2 class="mt-4 mb-2">{{ $person->display_name ?: '-' }}</h1>
@@ -27,7 +29,5 @@
             :incomes="$details->incomes"
             :general-expenses="$details->generalExpenses"
         />
-
-        <div class="page-break"></div>
     @endforeach
 </section><!-- /.people-details -->

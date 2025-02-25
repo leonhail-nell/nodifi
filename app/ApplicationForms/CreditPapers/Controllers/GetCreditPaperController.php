@@ -16,6 +16,6 @@ class GetCreditPaperController
         CreditPaper $creditPaper,
         SyncReportData $syncReportData,
     ) {
-        return CreditPaperData::from($syncReportData($creditPaper));
+        return CreditPaperData::fromCreditPaper($syncReportData($creditPaper));
     }
 }

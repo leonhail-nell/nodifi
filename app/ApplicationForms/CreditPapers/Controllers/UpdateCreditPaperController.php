@@ -21,10 +21,10 @@ class UpdateCreditPaperController
     ) {
         $creditPaper->update([
             'name' => $request->input('name') ?: '',
-            'report_data' => CreditPaperReportData::from($request->input('reportData')),
+            'report_data' => CreditPaperReportData::fromUpdateCreditPaperRequest($request),
         ]);
 
-        return CreditPaperData::from(
+        return CreditPaperData::fromCreditPaper(
             $syncReportData($creditPaper)
         );
     }

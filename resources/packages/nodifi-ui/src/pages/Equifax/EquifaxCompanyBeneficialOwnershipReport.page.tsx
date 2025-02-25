@@ -11,7 +11,7 @@ import {
   PageTitleProps,
   PdfEmbed,
 } from '@/components';
-import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
+import { DateFormat, EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
 import { useEquifaxGetBeneficialOwnership } from '@/hooks';
 import { EquifaxEnumsStatus } from '@/types/enums';
 import { formatAcn } from '@/utils';
@@ -62,7 +62,14 @@ export const EquifaxCompanyBeneficialOwnershipReport = () => {
 
       {reportData?.status === EquifaxEnumsStatus.Complete && (
         <PageContent height={'100%'}>
-          {reportData.links?.pdf ? <PdfEmbed file={reportData.links.pdf} /> : <FileNotAvailable />}
+          {reportData.links?.pdf ? (
+            <PdfEmbed
+              file={reportData.links.pdf}
+              filename={`equifax-apply-report${format(new Date(), DateFormat.YEAR_MONTH_DAY_SECOND)}.pdf`}
+            />
+          ) : (
+            <FileNotAvailable />
+          )}
         </PageContent>
       )}
 

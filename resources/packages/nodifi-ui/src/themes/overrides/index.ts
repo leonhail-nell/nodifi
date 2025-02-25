@@ -6,6 +6,7 @@ export * from './CssBaseline';
 export * from './FormHelperText';
 export * from './FormLabel';
 export * from './IconButton';
+export * from './OutlinedInput';
 export * from './Select';
 export * from './Stack';
 export * from './Tab';

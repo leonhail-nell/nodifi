@@ -16,8 +16,8 @@ class ConsolidatedGroup extends Component
     use InteractsWithCreditPaperReports;
 
     public function __construct(
-        private CreditPaper $creditPaper,
-        private PartTree $partTree,
+        private readonly CreditPaper $creditPaper,
+        private readonly PartTree $partTree,
     ) {}
 
     public function render(): View|Closure|string
@@ -30,10 +30,11 @@ class ConsolidatedGroup extends Component
 
         return view('components.credit-papers.consolidated-group', [
             'name' => $this->partTree->consolidatedGroupName() ?: 'Consolidated Group',
-            'shouldDisplayScorecard' => $this->creditPaper->report_data->structure->scorecard,
+            'shouldDisplayScorecard' => $this->creditPaper->report_data->consolidatedGroup?->financialScorecard,
             'scorecard' => $scorecard->input,
+            'shouldDisplayAnalysis' => $this->creditPaper->report_data->consolidatedGroup?->areAnySectionsEnabled(),
             'analysis' => $scorecard->analysis,
-            'shouldDisplayAnalysis' => $this->creditPaper->report_data->structure->financialAnalysis,
+            'consolidatedGroup' => $this->creditPaper->report_data->consolidatedGroup,
         ]);
     }
 }

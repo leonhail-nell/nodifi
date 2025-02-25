@@ -64,6 +64,8 @@ class ProposedFacilities extends Component
 
         return view('components.credit-papers.proposed-facilities', [
             'scenario' => $this->displayableScenario($this->creditPaper),
+            'shouldShowEntitySummary' => $this->creditPaper->report_data->proposedScenario->entitySummary,
+            'shouldShowSourceAndUseOfFunds' => $this->creditPaper->report_data->proposedScenario->sourceAndFunds,
             'sourceAndUseOfFunds' => $scenario->sources_of_additional_funds,
             'sourceAndUseOfFundsTotal' => $scenario->total_additional_funds,
             'totalExistingAmountFinanced' => $scenario->total_existing_amount_financed,
@@ -71,6 +73,7 @@ class ProposedFacilities extends Component
             'totalProposedAmountFinanced' => $scenario->total_proposed_amount_financed,
             'totalProposedMonthlyRepayment' => $scenario->total_proposed_monthly_repayment,
             'totalFacilityCount' => $scenario->total_facility_count,
+            'shouldShowFacilityDetailedBreakdown' => $this->creditPaper->report_data->proposedScenario->facilitiesDetailsBreakdown,
             'facilities' => $facilities->map(DetailedFacilityBreakdown::fromFacility(...)),
             'scorecards' => $scorecards,
             'debtServicingRatios' => $debtServicingRatios,

@@ -9,11 +9,10 @@
 
     <div class="title">
         <span class="cover-title">
-            Finance<br>
-            Submission
+            {{ $title }}
         </span>
         <span class="cover-subtitle">
-            Prepared for {{ $name }}
+            {{ $subtitle }}
         </span>
     </div><!-- /.title -->
 </section><!-- /.cover -->

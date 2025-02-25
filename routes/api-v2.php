@@ -266,7 +266,9 @@ Route::middleware('auth:mycrm,api')->group(function () {
                     Route::get('{creditPaper:id}', CreditPapers\GetCreditPaperController::class)->name('show');
                     Route::patch('{creditPaper:id}', CreditPapers\UpdateCreditPaperController::class)->name('update');
                     Route::delete('{creditPaper:id}', CreditPapers\DeleteCreditPaperController::class)->name('destroy');
-                    Route::put('{creditPaper:id}', CreditPapers\CompleteCreditPaperController::class)->name('complete');
+                    Route::get('{creditPaper:id}/export', CreditPapers\ExportCreditPaperController::class)->name('export');
+                    Route::post('{creditPaper:id}/duplicate', CreditPapers\DuplicateCreditPaperController::class)->name('duplicate');
+                    Route::get('{creditPaper:id}/group-users', CreditPapers\GetCreditPaperGroupUsersController::class)->name('group-users');
                 });
 
                 Route::prefix('calculators')->name('calculators.')->group(function () {
