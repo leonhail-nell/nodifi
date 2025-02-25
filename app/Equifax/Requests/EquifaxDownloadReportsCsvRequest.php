@@ -11,16 +11,16 @@ class EquifaxDownloadReportsCsvRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'startDate' => [
+            'dateFrom' => [
                 'nullable',
                 'date_format:Y-m-d',
-                'before_or_equal:endDate',
+                'before_or_equal:dateTo',
                 'before_or_equal:today',
             ],
-            'endDate' => [
+            'dateTo' => [
                 'nullable',
                 'date_format:Y-m-d',
-                'after_or_equal:startDate',
+                'after_or_equal:dateFrom',
             ],
         ];
     }

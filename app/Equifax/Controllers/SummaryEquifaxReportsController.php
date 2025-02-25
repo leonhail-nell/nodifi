@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Equifax\Controllers;
 
 use App\Equifax\ReportSummary\Data\ReportSummaryData;
-use App\Equifax\Requests\ListEquifaxReportsRequest;
+use App\Equifax\Requests\EquifaxDownloadReportsCsvRequest;
 use App\Nodifi\Enum\RoleName;
 use Illuminate\Support\Facades\Gate;
 
 class SummaryEquifaxReportsController
 {
-    public function __invoke(ListEquifaxReportsRequest $request): ReportSummaryData
+    public function __invoke(EquifaxDownloadReportsCsvRequest $request): ReportSummaryData
     {
         Gate::allowIf(
             $request->user()?->hasRole(RoleName::GroupAppManager) ?: false,

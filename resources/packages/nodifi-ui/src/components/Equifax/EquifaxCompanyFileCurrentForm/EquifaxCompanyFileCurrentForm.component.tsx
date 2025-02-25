@@ -1,6 +1,6 @@
 import { FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField } from '@/components';
 import { EquifaxCompanyFileCurrentFormSchemaType } from '@/schemas';
-import { Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
 export const EquifaxCompanyFileCurrentForm = () => {
@@ -11,11 +11,14 @@ export const EquifaxCompanyFileCurrentForm = () => {
 
   return (
     <Stack spacing={2}>
-      <LayoutGrid spacing={2}>
+      <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
         <LayoutGridItem breakPoints={{ xs: 12 }}>
+          <Typography>Enter an Australian Company Number (ACN) to retrieve the company file current report.</Typography>
+        </LayoutGridItem>
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 6 }}>
           <FieldWrapper
             fieldId={'acn'}
-            label={'Australian Company Number'}
+            label={'ACN'}
             error={!!errors.acn}
             errorMessage={errors.acn?.message}
             renderField={(error) => (

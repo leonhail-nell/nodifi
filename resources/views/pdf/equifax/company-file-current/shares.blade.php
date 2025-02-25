@@ -17,7 +17,7 @@
 
     @foreach($members as $member)
       <tr>
-        <td>{{ ($member->type->name === 'Organisation' ? $member->organisation->memberName : $member->name) ?? '-' }}</td>
+        <td>{{ ($member->type->name === 'Organisation' ? $member->organisation->memberName : $member->name) ?: '-' }}</td>
         <td>{{ $member->class ?: '-' }}</td>
         <td>{{ $member->numberHeld ?: '-' }}</td>
         <td>{{ $member->beneficiallyOwned ?: '-' }}</td>

@@ -47,4 +47,3 @@
         <div class="one-line">{{ $details->governanceType ?: '-' }}</div>
     </div>
 </div>
-

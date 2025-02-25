@@ -1,4 +1,4 @@
-import { EquifaxReportIndexFilter, Motion, PageLoader, SearchField } from '@/components';
+import { EquifaxReportIndexFilter, EquifaxReportSummary, Motion, PageLoader, SearchField } from '@/components';
 import {
   DateFormat,
   EQUIFAX_DEFAULT_ROWS_PER_PAGE,
@@ -7,7 +7,7 @@ import {
   EquifaxReportTypeRouteMap,
   Modal,
 } from '@/constants';
-import { useEquifaxReports, useModal } from '@/hooks';
+import { useEquifaxReports, useEquifaxSummary, useModal } from '@/hooks';
 import { EquifaxFilters, EquifaxReportHistoryQuery } from '@/types';
 import { EquifaxEnumsReportType, EquifaxEnumsStatus, TypeOfEquifaxEnumsStatus } from '@/types/enums';
 import { isKeywordPresent } from '@/utils';
@@ -39,6 +39,7 @@ export const EquifaxReportIndex = () => {
     per_page: EQUIFAX_DEFAULT_ROWS_PER_PAGE,
   });
 
+  const { isSuccess: canUseSummary } = useEquifaxSummary();
   const { data, isFetched } = useEquifaxReports(reportHistoryQuery);
   const navigate = useNavigate();
   const [open] = useModal(Modal.EquifaxReportFilterPopover);
@@ -117,7 +118,13 @@ export const EquifaxReportIndex = () => {
   }, [filters]);
 
   return (
-    <Stack>
+    <Stack spacing={2}>
+      {canUseSummary && (
+        <Stack spacing={2} mt={2}>
+          <EquifaxReportSummary />
+          <Typography variant="h3">Full History</Typography>
+        </Stack>
+      )}
       <SearchField
         onSearch={(text) => setSearchTerm(text)}
         endInputAdornment={

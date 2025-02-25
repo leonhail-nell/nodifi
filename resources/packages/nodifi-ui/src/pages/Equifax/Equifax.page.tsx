@@ -71,7 +71,15 @@ export const EquifaxPage = () => {
         {canUseEquifax ? (
           <Stack>
             <TabContext value={tabValue}>
-              <TabList onChange={handleChangeTab} sx={{ borderBottom: 1, borderColor: 'divider' }}>
+              <TabList
+                onChange={handleChangeTab}
+                sx={{ borderBottom: 1, borderColor: 'divider' }}
+                TabIndicatorProps={{
+                  sx: (theme) => ({
+                    backgroundColor: theme.palette.primary.main,
+                  }),
+                }}
+              >
                 <Tab label="Available Reports" value={EquifaxTabs.AvailableReports} />
                 <Tab label="Report History" value={EquifaxTabs.ReportHistory} />
               </TabList>

@@ -1,38 +1,28 @@
-import { FieldWrapper, KeyValue, LayoutGrid, PageLoader } from '@/components';
-import { DateFormat } from '@/constants';
+import { FieldWrapper, KeyValue, LayoutGrid } from '@/components';
+import { DateFormat, EQUIFAX_END_DATE_OF_MONTH, EQUIFAX_FIRST_DATE_OF_MONTH } from '@/constants';
 import { useEquifaxDownloadReportsCsv, useEquifaxSummary } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { getServerError } from '@/utils';
-import { Button, Divider, Stack, Typography } from '@mui/material';
+import { Box, Button, Divider, Stack, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
-import { format, startOfMonth } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
+import { format } from 'date-fns';
+import { useCallback, useState } from 'react';
 
 export const EquifaxReportSummary = () => {
-  const { data, isFetching } = useEquifaxSummary();
   const { mutate: downloadCsv } = useEquifaxDownloadReportsCsv();
   const { addNotification } = useNotifications();
-
-  const currentDate = useMemo(() => new Date(), []);
-
-  const [startDate, setStartDate] = useState(format(startOfMonth(currentDate), DateFormat.YEAR_MONTH_DAY));
-  const [endDate, setEndDate] = useState(format(currentDate, DateFormat.YEAR_MONTH_DAY));
-
-  const firstDateOfMonth = useMemo(() => format(startOfMonth(currentDate), DateFormat.YEAR_MONTH_DAY), [currentDate]);
-  const currentDateOfMonth = useMemo(() => format(currentDate, DateFormat.YEAR_MONTH_DAY), [currentDate]);
+  const [dateFrom, setDateFrom] = useState(EQUIFAX_FIRST_DATE_OF_MONTH);
+  const [dateTo, setDateTo] = useState(EQUIFAX_END_DATE_OF_MONTH);
+  const { data, isFetching } = useEquifaxSummary({ dateFrom, dateTo });
 
   const handleExportCsv = useCallback(async () => {
     downloadCsv(
-      { startDate, endDate },
+      { dateFrom, dateTo },
       {
         onError: (data) => addNotification({ title: getServerError(data), severity: 'error' }),
       }
     );
-  }, [downloadCsv, addNotification, startDate, endDate]);
-
-  if (isFetching) {
-    return <PageLoader isLoading={isFetching} />;
-  }
+  }, [downloadCsv, addNotification, dateFrom, dateTo]);
 
   return (
     <Stack spacing={2}>
@@ -40,36 +30,35 @@ export const EquifaxReportSummary = () => {
         <Typography variant="h3">Summary</Typography>
         <Stack direction="row" justifyContent={'end'} alignItems="center" spacing={2}>
           <FieldWrapper
-            fieldId="startDate"
+            fieldId="dateFrom"
             label={''}
             disableHelperText
             renderField={() => (
               <DesktopDatePicker
                 format={DateFormat.DAY_MONTH_YEAR}
-                value={startDate}
+                value={dateFrom}
                 disableFuture
                 disableHighlightToday
-                maxDate={endDate ?? currentDateOfMonth}
+                maxDate={dateTo ?? EQUIFAX_END_DATE_OF_MONTH}
                 onChange={(date: string | null) => {
-                  setStartDate(date ? format(date, DateFormat.YEAR_MONTH_DAY) : firstDateOfMonth);
+                  setDateFrom(date ? format(date, DateFormat.YEAR_MONTH_DAY) : EQUIFAX_FIRST_DATE_OF_MONTH);
                 }}
               />
             )}
           />
           <Typography variant="label">to</Typography>
           <FieldWrapper
-            fieldId="endDate"
+            fieldId="dateTo"
             label={''}
             disableHelperText
             renderField={() => (
               <DesktopDatePicker
                 format={DateFormat.DAY_MONTH_YEAR}
-                value={endDate}
-                disableFuture
+                value={dateTo}
                 disableHighlightToday
-                minDate={startDate ?? firstDateOfMonth}
+                minDate={dateFrom ?? EQUIFAX_FIRST_DATE_OF_MONTH}
                 onChange={(date: string | null) => {
-                  setEndDate(date ? format(date, DateFormat.YEAR_MONTH_DAY) : currentDateOfMonth);
+                  setDateTo(date ? format(date, DateFormat.YEAR_MONTH_DAY) : EQUIFAX_END_DATE_OF_MONTH);
                 }}
               />
             )}
@@ -81,31 +70,40 @@ export const EquifaxReportSummary = () => {
         </Stack>
       </LayoutGrid>
 
-      <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, md: 4 }} py={2}>
-        <KeyValue
-          keyText={'Reports Completed'}
-          valueText={data?.completed}
-          showSkeleton
-          valueProps={{
-            variant: 'h4',
-          }}
-        />
-        <KeyValue
-          keyText={'Reports Failed'}
-          valueText={data?.failed || '0'}
-          showSkeleton
-          valueProps={{
-            variant: 'h4',
-          }}
-        />
-        <KeyValue
-          keyText={'Cost'}
-          valueText={data?.cost.currency}
-          showSkeleton
-          valueProps={{
-            variant: 'h4',
-          }}
-        />
+      <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, md: 4 }}>
+        <Box bgcolor={(theme) => theme.palette.grey[50]} p={3} borderRadius={2}>
+          <KeyValue
+            keyText={'Reports Completed'}
+            valueText={data?.completed || '0'}
+            showSkeleton
+            isLoading={isFetching}
+            valueProps={{
+              variant: 'h4',
+            }}
+          />
+        </Box>
+        <Box bgcolor={(theme) => theme.palette.grey[50]} p={3} borderRadius={2}>
+          <KeyValue
+            keyText={'Reports Failed'}
+            valueText={data?.failed || '0'}
+            showSkeleton
+            isLoading={isFetching}
+            valueProps={{
+              variant: 'h4',
+            }}
+          />
+        </Box>
+        <Box bgcolor={(theme) => theme.palette.grey[50]} p={3} borderRadius={2}>
+          <KeyValue
+            keyText={'Cost'}
+            valueText={data?.cost.currency || '$0.00'}
+            showSkeleton
+            isLoading={isFetching}
+            valueProps={{
+              variant: 'h4',
+            }}
+          />
+        </Box>
       </LayoutGrid>
 
       <Divider />

@@ -5,8 +5,8 @@ import { format } from 'date-fns';
 import { useDownload } from '../common';
 
 type EquifaxDownloadReportsCsvRequest = {
-  startDate: string;
-  endDate: string;
+  dateFrom: string;
+  dateTo: string;
 };
 
 export const useEquifaxDownloadReportsCsv = () => {
@@ -15,10 +15,10 @@ export const useEquifaxDownloadReportsCsv = () => {
 
   return useMutation({
     mutationKey: ['useEquifaxDownloadReportsCsv'],
-    mutationFn: async ({ startDate, endDate }: EquifaxDownloadReportsCsvRequest) => {
+    mutationFn: async ({ dateFrom, dateTo }: EquifaxDownloadReportsCsvRequest) => {
       const data = await client.get<Blob>(
         `/equifax/download-reports`,
-        { startDate, endDate },
+        { dateFrom, dateTo },
         {
           responseType: 'blob',
         }

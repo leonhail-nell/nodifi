@@ -1,4 +1,5 @@
 import { NavigationCardProps } from '@/components';
+import { DateFormat } from '@/constants';
 import { EquifaxReportTypeRouteMapType } from '@/types';
 import {
   EquifaxEnumsCollateralClass,
@@ -16,13 +17,18 @@ import {
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined';
 import FindInPage from '@mui/icons-material/FindInPage';
+import FolderOpenIcon from '@mui/icons-material/FolderOpen';
+import LanIcon from '@mui/icons-material/Lan';
 import Star from '@mui/icons-material/Star';
+import { endOfMonth, format, startOfMonth } from 'date-fns';
 
 export const EQUIFAX_FILTER_REPORT_DEFAULT_VALUE = 'All Reports';
 export const EQUIFAX_FILTER_USER_DEFAULT_VALUE = 'All Users';
 export const EQUIFAX_DEFAULT_ERROR_CODE = 400;
 export const EQUIFAX_DEFAULT_ROWS_PER_PAGE = 20;
 export const EQUIFAX_PPSR_SEARCH_CERTIFICATE = 'Search Certificate';
+export const EQUIFAX_FIRST_DATE_OF_MONTH = format(startOfMonth(new Date()), DateFormat.YEAR_MONTH_DAY);
+export const EQUIFAX_END_DATE_OF_MONTH = format(endOfMonth(new Date()), DateFormat.YEAR_MONTH_DAY);
 
 export const EquifaxReportTypeMap: NavigationCardProps[] = [
   {
@@ -55,7 +61,7 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
   {
     title: 'Company File (Current)',
     type: 'vertical',
-    icon: DirectionsCarOutlined,
+    icon: FolderOpenIcon,
     chip: {
       label: '$0',
     },
@@ -80,7 +86,7 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
   {
     title: 'Company Beneficial Ownership',
     type: 'vertical',
-    icon: FindInPage,
+    icon: LanIcon,
     route: 'beneficial-owner',
     chip: {
       label: '$0',

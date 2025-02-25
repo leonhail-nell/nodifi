@@ -55,7 +55,7 @@
 
     <div class="col-3 mt-2">
         <div class="strong one-line">External Administration Docs</div>
-        <div class="one-line">{{ $details?->hasExternalAdminDocuments ?: '-' }}</div>
+        <div class="one-line">{{ $details?->hasExternalAdminDocuments }}</div>
     </div>
 </div>
 

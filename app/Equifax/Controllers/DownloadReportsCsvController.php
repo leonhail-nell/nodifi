@@ -22,7 +22,8 @@ class DownloadReportsCsvController
         );
 
         $equifaxReports = $user->defaultGroup->equifaxReports()
-            ->whereBetween('created_at', [$request->input('startDate'), $request->input('endDate')])
+            ->whereBetween('created_at', [$request->input('dateFrom'), Date::parse($request->input('dateTo'))->endOfDay()])
+            ->orderBy('created_at', 'desc')
             ->get();
 
         return response()->streamDownload(function () use ($equifaxReports) {
@@ -48,13 +49,13 @@ class DownloadReportsCsvController
                     $report->description,
                     $report->status->value,
                     Date::parse($report->created_at)->format('m/d/Y \\a\\t h:i a'),
-                    Money::make($report->price)->toDollars(),
+                    Money::make($report->price)->toDecimal(),
                     ($report->user?->name ?? '').' - '.($report->user?->email ?? ''),
                 ]);
             }
 
             fclose($fh);
-        }, "equifax-reports-{$request->input('startDate')}-{$request->input('endDate')}.csv", [
+        }, "equifax-reports-{$request->input('dateFrom')}-{$request->input('dateTo')}.csv", [
             'Content-Type' => 'text/csv',
         ]);
     }

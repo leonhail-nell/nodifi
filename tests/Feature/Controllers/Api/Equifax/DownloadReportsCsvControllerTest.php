@@ -47,7 +47,7 @@ it('downloads csv correctly', function () {
             'status' => 'Pending',
             'user_id' => $this->user->id,
             'group_id' => $this->user->defaultGroup->id,
-            'created_at' => Date::now()->subDays(5),
+            'created_at' => Date::now()->subDays(4),
         ],
         [
             'equifax_id' => '2',
@@ -56,7 +56,7 @@ it('downloads csv correctly', function () {
             'status' => 'Complete',
             'user_id' => $this->user->id,
             'group_id' => $this->user->defaultGroup->id,
-            'created_at' => Date::now()->subDays(4),
+            'created_at' => Date::now()->subDays(5),
         ],
         [
             'equifax_id' => '3',
@@ -69,8 +69,8 @@ it('downloads csv correctly', function () {
 
     $response = getJson(
         uri: route('api.v2.equifax-reports.download-reports', [
-            'startDate' => '2024-02-01',
-            'endDate' => '2024-02-14',
+            'dateFrom' => '2024-02-01',
+            'dateTo' => '2024-02-14',
         ]),
         headers: $this->authenticateAs($this->user)
     )
@@ -85,8 +85,8 @@ it('downloads csv correctly', function () {
         ReportType::CompanyFileCurrent->value,
         'John Doe - 45 Lorem, Ipsum doler',
         'Pending',
-        Date::now()->subDays(5)->format('m/d/Y \a\t h:i a'),
-        '$0.00',
+        Date::now()->subDays(4)->format('m/d/Y \a\t h:i a'),
+        '0.00',
         $this->user->name.' - '.$this->user->email,
     ]);
 
@@ -94,8 +94,8 @@ it('downloads csv correctly', function () {
         ReportType::ScoreSeeker->value,
         'Jane Doe - 42 Lorem, Ipsum doler',
         'Complete',
-        Date::now()->subDays(4)->format('m/d/Y \a\t h:i a'),
-        '$0.00',
+        Date::now()->subDays(5)->format('m/d/Y \a\t h:i a'),
+        '0.00',
         $this->user->name.' - '.$this->user->email,
     ]);
 });
@@ -110,8 +110,8 @@ it('handles download without reports', function () {
 
     $response = getJson(
         uri: route('api.v2.equifax-reports.download-reports', [
-            'startDate' => '2024-02-01',
-            'endDate' => '2024-02-14',
+            'dateFrom' => '2024-02-01',
+            'dateTo' => '2024-02-14',
         ]),
         headers: $this->authenticateAs($this->user)
     )
