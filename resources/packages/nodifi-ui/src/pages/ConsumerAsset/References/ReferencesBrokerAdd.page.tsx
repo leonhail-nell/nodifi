@@ -9,6 +9,7 @@ import {
   ReferenceEditor,
   ReferencesTypeSelector,
 } from '@/components';
+import { ReferenceFormDefaults } from '@/constants';
 import { useAddReference } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
@@ -30,26 +31,10 @@ export const ReferencesBrokerAdd = () => {
 
   const methods = useForm<ReferenceEditorSchemaType>({
     resolver: zodResolver(referenceEditorFormSchema),
-    defaultValues: {
-      relationship: null,
-      businessName: '',
-      name: '',
-      phone: '',
-      email: '',
-      address: {
-        placeId: '',
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: '',
-      },
-    },
+    defaultValues: ReferenceFormDefaults,
     mode: 'onBlur',
   });
-  const { handleSubmit, setValue } = methods;
+  const { handleSubmit, setValue, reset } = methods;
 
   const pageTitle = useMemo(
     () => (referenceType ? `Add ${t(referenceType, { ns: 'kinds' })} Reference` : 'Add Reference'),
@@ -67,6 +52,15 @@ export const ReferencesBrokerAdd = () => {
     },
     [setValue]
   );
+
+  const handleBack = useCallback(() => {
+    if (referenceType) {
+      setReferenceType(undefined);
+      return reset(ReferenceFormDefaults);
+    }
+
+    navigate('../');
+  }, [navigate, referenceType, reset]);
 
   const handleSave = useCallback(() => {
     if (!application) return;
@@ -92,7 +86,7 @@ export const ReferencesBrokerAdd = () => {
   return (
     <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="References" to={'../'} />
+        <NavigationBack label="References" onClick={handleBack} />
 
         <PageTitle title={pageTitle} />
       </PageHeader>

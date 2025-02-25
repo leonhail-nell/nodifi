@@ -21,7 +21,7 @@ import {
   TypeOfNodifiEnumKindsPerson,
 } from '@/types/enums';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 type AddAssetsAndLiabilitiesProps = {
   household?: boolean;
@@ -37,6 +37,7 @@ export const AddAssetsAndLiabilities = ({
   household = false,
 }: AddAssetsAndLiabilitiesProps) => {
   const { application, node: nodeId, person } = useParams();
+  const navigate = useNavigate();
   const { data: node } = useNode(application, nodeId);
   const { data: dataApplicants } = usePeopleApplicants(application);
   const [showSelector, setShowSelector] = useState(true);
@@ -48,6 +49,16 @@ export const AddAssetsAndLiabilities = ({
     setShowSelector(!!item.children);
     setCurrentValue(item);
   }, []);
+
+  const handleBack = useCallback(() => {
+    if (currentValue && !showSelector) {
+      setShowSelector(true);
+      setCurrentValue(undefined);
+      return;
+    }
+
+    navigate(backButtonProps.to);
+  }, [backButtonProps.to, currentValue, navigate, showSelector]);
 
   const name = useMemo(() => node?.entity.name, [node?.entity.name]);
 
@@ -109,7 +120,7 @@ export const AddAssetsAndLiabilities = ({
   return (
     <PageContainer size={showSelector ? 'xs' : 'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={backButtonProps.to} label="Assets & Liabilities" />
+        <NavigationBack onClick={handleBack} label="Assets & Liabilities" />
 
         <PageTitle title={pageTitle} subtitle={subTitle} />
       </PageHeader>

@@ -288,4 +288,18 @@ describe('Income Step', () => {
       cy.contains('td', 'Self-Employed').should('exist');
     });
   });
+
+  it('can navigate back to type selector when adding income', () => {
+    cy.clickButton('Income');
+
+    cy.contains('PAYG Employment').click();
+
+    cy.clickButton('Back');
+
+    cy.contains('Add Income').should('exist');
+
+    cy.clickButton('Back');
+
+    cy.containsExact('Income').should('exist');
+  });
 });

@@ -8,10 +8,10 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
+import { AddEmploymentFormDefaults } from '@/constants';
 import { useApplicant, useCreateIncome, useIncomes } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { subDays } from 'date-fns';
 import { t } from 'i18next';
@@ -29,110 +29,10 @@ export const AddEmployment = () => {
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
-    defaultValues: {
-      kind: '',
-      situation: NodifiEnumValuesIncomeSituation.Previous,
-      individualIncomeDetails: {
-        incomeAmount: '',
-        incomePeriod: null,
-        noIncomeReason: null,
-        additionalComments: '',
-        otherBenefitDescription: '',
-      },
-      individualIncome: {
-        startDate: null,
-        endDate: null,
-        onProbation: null,
-        employmentStatus: null,
-        jobTitle: '',
-      },
-      individualIncomeBusinessDetails: {
-        businessName: '',
-        natureOfBusiness: '',
-        abn: '',
-        gstRegistered: null,
-        gstDateRegistered: null,
-        address: {
-          placeId: undefined,
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-      },
-      individualIncomeEmployerDetails: {
-        employerName: '',
-        abn: '',
-        natureOfBusiness: '',
-        address: {
-          placeId: undefined,
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-        contactPerson: {
-          name: '',
-          landline: '',
-          directMobile: '',
-        },
-        baseSalary: {
-          netStandardPay: '',
-          incomePeriod: null,
-          grossAnnualIncome: '',
-        },
-        additionalPackageElements: {
-          overtimePay: '',
-          bonus: '',
-          commission: '',
-          workAllowance: '',
-        },
-      },
-      individualIncomeBaseSalary: {
-        netStandardPay: '',
-        incomePeriod: null,
-        grossAnnualIncome: '',
-        netMonthlyAmount: '',
-      },
-      individualIncomeAdditionalPackage: {
-        overtimePay: '',
-        bonus: '',
-        commission: '',
-        workAllowance: '',
-      },
-      propertyAddress: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      individualIncomeRentalAssetDetails: {
-        assignedTo: [],
-        assetValue: '',
-        ownedOutright: null,
-        liabilityDetails: [],
-      },
-      incomeSplit: {
-        splitRentalIncome: null,
-        primaryPerson: {
-          amount: '',
-          percentage: '',
-        },
-      },
-    },
+    defaultValues: AddEmploymentFormDefaults,
     mode: 'onBlur',
   });
-  const { setValue, watch, handleSubmit } = methods;
+  const { setValue, watch, handleSubmit, getValues, reset } = methods;
 
   const earliestIncomeStartDate = useMemo(() => {
     if (!incomeData?.currentIncomes || incomeData.currentIncomes.length === 0) return;
@@ -147,6 +47,14 @@ export const AddEmployment = () => {
 
     return subDays(earliestStartDate, 1);
   }, [incomeData]);
+
+  const handleBack = useCallback(() => {
+    if (getValues('kind')) {
+      return reset(AddEmploymentFormDefaults);
+    }
+
+    navigate('../../');
+  }, [getValues, navigate, reset]);
 
   const handleSelect = useCallback(
     (selectedItem: { value: { kind: string } }) => {
@@ -190,7 +98,7 @@ export const AddEmployment = () => {
     <>
       <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
         <PageHeader>
-          <NavigationBack to={'../..'} />
+          <NavigationBack onClick={handleBack} />
 
           <PageTitle title={title} subtitle={data?.name} subtitleProps={{ textTransform: 'capitalize' }}></PageTitle>
         </PageHeader>

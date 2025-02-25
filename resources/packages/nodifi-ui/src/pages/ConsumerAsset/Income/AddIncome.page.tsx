@@ -8,6 +8,7 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
+import { AddIncomeFormDefaults } from '@/constants/income';
 import { useApplicant, useApplicants, useCreateIncome } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
@@ -28,110 +29,10 @@ export const AddIncome = () => {
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
-    defaultValues: {
-      kind: '',
-      situation: NodifiEnumValuesIncomeSituation.Current,
-      individualIncomeDetails: {
-        incomeAmount: '',
-        incomePeriod: null,
-        noIncomeReason: null,
-        additionalComments: '',
-        otherBenefitDescription: '',
-      },
-      individualIncome: {
-        startDate: null,
-        endDate: null,
-        onProbation: null,
-        employmentStatus: null,
-        jobTitle: '',
-      },
-      individualIncomeBusinessDetails: {
-        businessName: '',
-        natureOfBusiness: '',
-        abn: '',
-        gstRegistered: null,
-        gstDateRegistered: null,
-        address: {
-          placeId: undefined,
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-      },
-      individualIncomeEmployerDetails: {
-        employerName: '',
-        abn: '',
-        natureOfBusiness: '',
-        address: {
-          placeId: undefined,
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: undefined,
-        },
-        contactPerson: {
-          name: '',
-          landline: '',
-          directMobile: '',
-        },
-        baseSalary: {
-          netStandardPay: '',
-          incomePeriod: null,
-          grossAnnualIncome: '',
-        },
-        additionalPackageElements: {
-          overtimePay: '',
-          bonus: '',
-          commission: '',
-          workAllowance: '',
-        },
-      },
-      individualIncomeBaseSalary: {
-        netStandardPay: '',
-        incomePeriod: null,
-        grossAnnualIncome: '',
-        netMonthlyAmount: '',
-      },
-      individualIncomeAdditionalPackage: {
-        overtimePay: '',
-        bonus: '',
-        commission: '',
-        workAllowance: '',
-      },
-      propertyAddress: {
-        placeId: undefined,
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        state: '',
-        postcode: '',
-        fullAddress: undefined,
-      },
-      individualIncomeRentalAssetDetails: {
-        assignedTo: [person],
-        assetValue: '',
-        ownedOutright: null,
-        liabilityDetails: [],
-      },
-      incomeSplit: {
-        splitRentalIncome: null,
-        primaryPerson: {
-          amount: '',
-          percentage: '',
-        },
-      },
-    },
+    defaultValues: AddIncomeFormDefaults(person),
     mode: 'onBlur',
   });
-  const { setValue, watch, handleSubmit } = methods;
+  const { setValue, watch, handleSubmit, reset, getValues } = methods;
 
   const handleSelect = useCallback(
     (selectedItem: { value: { kind: string } }) => {
@@ -145,6 +46,14 @@ export const AddIncome = () => {
   const title = useMemo(() => {
     return kind ? `Add ${t(`kinds:${kind}`)} Income` : `Add Income`;
   }, [kind]);
+
+  const handleBack = useCallback(() => {
+    if (getValues('kind')) {
+      return reset(AddIncomeFormDefaults(person));
+    }
+
+    navigate('../');
+  }, [getValues, navigate, person, reset]);
 
   const handleSave = useCallback(() => {
     if (!application || !person) return;
@@ -179,7 +88,7 @@ export const AddIncome = () => {
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={'../'} />
+        <NavigationBack onClick={handleBack} />
 
         <PageTitle title={title} subtitle={data?.name} subtitleProps={{ textTransform: 'capitalize' }}></PageTitle>
       </PageHeader>

@@ -37,7 +37,6 @@ export const AddPAYGFormBaseSalaryDetails = () => {
           errorMessage={errors.individualIncomeBaseSalary?.incomePeriod?.message}
           renderField={(error) => (
             <Controller
-              shouldUnregister
               control={control}
               name={'individualIncomeBaseSalary.incomePeriod'}
               render={({ field: { ref, onChange, value, ...field } }) => (

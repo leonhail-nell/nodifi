@@ -309,13 +309,11 @@ describe('Individual application', () => {
 
           cy.contains(`Add ${child.label} Income`).should('exist');
           cy.clickButton('Back');
-          cy.clickButton('Income');
           cy.contains(incomeType.label).click();
         }
       } else {
         cy.contains(`Add ${incomeType.label} Income`).should('exist');
         cy.clickButton('Back');
-        cy.clickButton('Income');
       }
     }
 
@@ -555,7 +553,6 @@ describe('Individual application', () => {
       level,
       parentLabel = null,
       assertion,
-      startButton = 'Add',
       backButton = 'NavigationBackButton',
     }: {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -595,7 +592,6 @@ describe('Individual application', () => {
             paths.delete(parentLabel);
           }
         } else {
-          cy.clickButton(startButton);
           for (const path of paths) {
             cy.containsExact(path).click();
           }
@@ -689,7 +685,6 @@ describe('Individual application', () => {
 
       cy.contains(`Add ${referenceType.label} Reference`).should('exist');
       cy.clickByData('NavigationBackButton');
-      cy.clickButton('Reference');
 
       cy.getByData('type-selector').within(() => {
         cy.contains(referenceType.label).should('exist');

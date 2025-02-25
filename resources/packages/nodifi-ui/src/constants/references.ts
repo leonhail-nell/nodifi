@@ -15,6 +15,24 @@ export const ReferenceBaseTypeKinds = {
   Personal: NodifiEnumKindsReference.Personal,
 } as const;
 
+export const ReferenceFormDefaults = {
+  relationship: null,
+  businessName: '',
+  name: '',
+  phone: '',
+  email: '',
+  address: {
+    placeId: '',
+    streetNumber: '',
+    streetName: '',
+    streetType: '',
+    suburb: '',
+    state: '',
+    postcode: '',
+    fullAddress: '',
+  },
+};
+
 export const RelationshipOptions = {
   [NodifiEnumKindsReference.Accountant]: [
     {

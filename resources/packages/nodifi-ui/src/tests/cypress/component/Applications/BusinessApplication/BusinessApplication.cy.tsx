@@ -73,7 +73,6 @@ describe('Business application', () => {
 
       cy.contains(`Add ${referenceType.label} Reference`).should('exist');
       cy.clickByData('NavigationBackButton');
-      cy.clickButton('Reference');
 
       cy.getByData('type-selector').within(() => {
         cy.contains(referenceType.label).should('exist');

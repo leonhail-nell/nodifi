@@ -73,4 +73,28 @@ describe('Assets and Liabilities', () => {
     cy.clickButton('Generate SOP');
     cy.contains('Failed to download PDF').should('exist');
   });
+
+  it('can navigate back to type selector when adding asset', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Asset').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Cash in Bank').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Business Account').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Assets & Liabilities');
+
+    cy.getByData('type-selector').should('exist');
+  });
 });

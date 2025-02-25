@@ -58,7 +58,6 @@ export const IndividualIncomeDetails = ({ kind }: IndividualIncomeDetailsProps) 
               errorMessage={errors.individualIncomeDetails?.incomePeriod?.message}
               renderField={(error) => (
                 <Controller
-                  shouldUnregister
                   control={control}
                   name={'individualIncomeDetails.incomePeriod'}
                   render={({ field: { ref, onChange, value, ...field } }) => (
@@ -88,7 +87,6 @@ export const IndividualIncomeDetails = ({ kind }: IndividualIncomeDetailsProps) 
                 <Controller
                   control={control}
                   name={'individualIncomeDetails.noIncomeReason'}
-                  shouldUnregister
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       id={'noIncomeReason'}
@@ -126,7 +124,7 @@ export const IndividualIncomeDetails = ({ kind }: IndividualIncomeDetailsProps) 
               renderField={(error) => (
                 <TextField
                   id={'additionalComments'}
-                  {...register('individualIncomeDetails.additionalComments', { shouldUnregister: true })}
+                  {...register('individualIncomeDetails.additionalComments')}
                   rows={4}
                   multiline
                   error={error}
@@ -144,7 +142,7 @@ export const IndividualIncomeDetails = ({ kind }: IndividualIncomeDetailsProps) 
               renderField={(error) => (
                 <TextField
                   id={'otherBenefitDescription'}
-                  {...register('individualIncomeDetails.otherBenefitDescription', { shouldUnregister: true })}
+                  {...register('individualIncomeDetails.otherBenefitDescription')}
                   rows={4}
                   multiline
                   error={error}

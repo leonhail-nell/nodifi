@@ -1,4 +1,4 @@
-import { NodifiEnumValuesEmploymentJobStatus } from '@/types/enums';
+import { NodifiEnumValuesEmploymentJobStatus, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { t } from 'i18next';
 
 export const EmploymentJobStatusOptions = [
@@ -34,3 +34,207 @@ export const SelfEmployedEmploymentJobStatusOptions = [
     label: t(NodifiEnumValuesEmploymentJobStatus.SelfEmployedOther, { ns: 'kinds' }),
   },
 ];
+
+export const AddIncomeFormDefaults = (person?: string) => ({
+  kind: '',
+  situation: NodifiEnumValuesIncomeSituation.Current,
+  individualIncomeDetails: {
+    incomeAmount: '',
+    incomePeriod: null,
+    noIncomeReason: null,
+    additionalComments: '',
+    otherBenefitDescription: '',
+  },
+  individualIncome: {
+    startDate: null,
+    endDate: null,
+    onProbation: null,
+    employmentStatus: null,
+    jobTitle: '',
+  },
+  individualIncomeBusinessDetails: {
+    businessName: '',
+    natureOfBusiness: '',
+    abn: '',
+    gstRegistered: null,
+    gstDateRegistered: null,
+    address: {
+      placeId: undefined,
+      streetNumber: '',
+      streetName: '',
+      streetType: '',
+      suburb: '',
+      state: '',
+      postcode: '',
+      fullAddress: undefined,
+    },
+  },
+  individualIncomeEmployerDetails: {
+    employerName: '',
+    abn: '',
+    natureOfBusiness: '',
+    address: {
+      placeId: undefined,
+      streetNumber: '',
+      streetName: '',
+      streetType: '',
+      suburb: '',
+      state: '',
+      postcode: '',
+      fullAddress: undefined,
+    },
+    contactPerson: {
+      name: '',
+      landline: '',
+      directMobile: '',
+    },
+    baseSalary: {
+      netStandardPay: '',
+      incomePeriod: null,
+      grossAnnualIncome: '',
+    },
+    additionalPackageElements: {
+      overtimePay: '',
+      bonus: '',
+      commission: '',
+      workAllowance: '',
+    },
+  },
+  individualIncomeBaseSalary: {
+    netStandardPay: '',
+    incomePeriod: null,
+    grossAnnualIncome: '',
+    netMonthlyAmount: '',
+  },
+  individualIncomeAdditionalPackage: {
+    overtimePay: '',
+    bonus: '',
+    commission: '',
+    workAllowance: '',
+  },
+  propertyAddress: {
+    placeId: undefined,
+    streetNumber: '',
+    streetName: '',
+    streetType: '',
+    suburb: '',
+    state: '',
+    postcode: '',
+    fullAddress: undefined,
+  },
+  individualIncomeRentalAssetDetails: {
+    assignedTo: [person],
+    assetValue: '',
+    ownedOutright: null,
+    liabilityDetails: [],
+  },
+  incomeSplit: {
+    splitRentalIncome: null,
+    primaryPerson: {
+      amount: '',
+      percentage: '',
+    },
+  },
+});
+
+export const AddEmploymentFormDefaults = {
+  kind: '',
+  situation: NodifiEnumValuesIncomeSituation.Previous,
+  individualIncomeDetails: {
+    incomeAmount: '',
+    incomePeriod: null,
+    noIncomeReason: null,
+    additionalComments: '',
+    otherBenefitDescription: '',
+  },
+  individualIncome: {
+    startDate: null,
+    endDate: null,
+    onProbation: null,
+    employmentStatus: null,
+    jobTitle: '',
+  },
+  individualIncomeBusinessDetails: {
+    businessName: '',
+    natureOfBusiness: '',
+    abn: '',
+    gstRegistered: null,
+    gstDateRegistered: null,
+    address: {
+      placeId: undefined,
+      streetNumber: '',
+      streetName: '',
+      streetType: '',
+      suburb: '',
+      state: '',
+      postcode: '',
+      fullAddress: undefined,
+    },
+  },
+  individualIncomeEmployerDetails: {
+    employerName: '',
+    abn: '',
+    natureOfBusiness: '',
+    address: {
+      placeId: undefined,
+      streetNumber: '',
+      streetName: '',
+      streetType: '',
+      suburb: '',
+      state: '',
+      postcode: '',
+      fullAddress: undefined,
+    },
+    contactPerson: {
+      name: '',
+      landline: '',
+      directMobile: '',
+    },
+    baseSalary: {
+      netStandardPay: '',
+      incomePeriod: null,
+      grossAnnualIncome: '',
+    },
+    additionalPackageElements: {
+      overtimePay: '',
+      bonus: '',
+      commission: '',
+      workAllowance: '',
+    },
+  },
+  individualIncomeBaseSalary: {
+    netStandardPay: '',
+    incomePeriod: null,
+    grossAnnualIncome: '',
+    netMonthlyAmount: '',
+  },
+  individualIncomeAdditionalPackage: {
+    overtimePay: '',
+    bonus: '',
+    commission: '',
+    workAllowance: '',
+  },
+  propertyAddress: {
+    placeId: undefined,
+    streetNumber: '',
+    streetName: '',
+    streetType: '',
+    suburb: '',
+    state: '',
+    postcode: '',
+    fullAddress: undefined,
+  },
+  individualIncomeRentalAssetDetails: {
+    assignedTo: [],
+    assetValue: '',
+    ownedOutright: null,
+    liabilityDetails: [],
+  },
+  incomeSplit: {
+    splitRentalIncome: null,
+    primaryPerson: {
+      amount: '',
+      percentage: '',
+    },
+  },
+};

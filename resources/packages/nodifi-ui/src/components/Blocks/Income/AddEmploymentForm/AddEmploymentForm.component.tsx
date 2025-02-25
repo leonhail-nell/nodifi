@@ -81,7 +81,6 @@ export const AddEmploymentForm = ({ kind }: AddEmploymentFormProps) => {
                     <Controller
                       control={control}
                       name={'individualIncomeDetails.noIncomeReason'}
-                      shouldUnregister
                       render={({ field: { ref, onChange, value, ...field } }) => (
                         <Autocomplete
                           id={'noIncomeReason'}
@@ -119,7 +118,7 @@ export const AddEmploymentForm = ({ kind }: AddEmploymentFormProps) => {
                   renderField={(error) => (
                     <TextField
                       id={'additionalComments'}
-                      {...register('individualIncomeDetails.additionalComments', { shouldUnregister: true })}
+                      {...register('individualIncomeDetails.additionalComments')}
                       rows={4}
                       multiline
                       error={error}
@@ -137,7 +136,7 @@ export const AddEmploymentForm = ({ kind }: AddEmploymentFormProps) => {
                   renderField={(error) => (
                     <TextField
                       id={'otherBenefitDescription'}
-                      {...register('individualIncomeDetails.otherBenefitDescription', { shouldUnregister: true })}
+                      {...register('individualIncomeDetails.otherBenefitDescription')}
                       rows={4}
                       multiline
                       error={error}
