@@ -20,7 +20,7 @@ interface ThemeProps {
 }
 
 export const ThemeProvider = ({ children, afx }: ThemeProps) => {
-  const { data: currentTheme, isLoading } = useGetTheme(!afx);
+  const { data: currentTheme, isFetching } = useGetTheme(!afx);
 
   const mode: ThemeMode = 'light';
 
@@ -54,7 +54,7 @@ export const ThemeProvider = ({ children, afx }: ThemeProps) => {
 
   defaultTheme.components = componentsOverride(defaultTheme);
 
-  if (isLoading) {
+  if (isFetching) {
     return <CircularProgress sx={{ position: 'absolute', top: '50%', left: '50%' }} />;
   }
 
