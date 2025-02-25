@@ -177,11 +177,25 @@ final readonly class Input
         );
     }
 
+    /**
+     * This method is an instance method and used on an existing instance of Input.
+     *
+     * Because the constructor of Input calculates certain things such as interest rates it also
+     * divides input interest rate figures by 100 however if the below method is used then the
+     * calculation will occur twice.
+     *
+     * If the wholesale rate is 15% when Input is constructed it will divide this by 100 producing 0.15, if
+     * we then call `withLoanDetails` on that instance we get a new instance where the input of the wholesale
+     * rate is 0.15% which then in turn is then divided by 100 producing 0.0015% which is then used in all
+     * the dependent calculations producing unexpected results.
+     *
+     * To deal with this `annualInterestRate` is multipled by 100 to return it to its intended input rate.
+     */
     public function withLoanDetails(Loan $loan): self
     {
         return new self(
             type: $this->type,
-            annualInterestRate: $this->annualInterestRate->toFloat(),
+            annualInterestRate: $this->annualInterestRate->multipliedBy(100)->toFloat(),
             balloonPercentage: $this->balloonPercentage->toFloat(),
             brokeragePercentage: $this->brokeragePercentage->toFloat(),
             settlementDate: $this->settlementDate,

@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\FinancialMethod;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Tests\TestCase;
@@ -240,6 +242,21 @@ describe(Input::class, function () {
             47,
         ],
     ]);
+
+    it('correctly sets the annual interest rate when recreating from an existing input', function () {
+        $loan = Loan::factory()->make();
+
+        expect(new Input(
+            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            annualInterestRate: 15,
+            balloonPercentage: 10,
+            brokeragePercentage: 10,
+            balloonMethod: FinancialMethod::Percentage,
+            brokerageMethod: FinancialMethod::Percentage,
+            purchaseAmount: Money::make(123_530.00),
+        )->withLoanDetails($loan))
+            ->annualInterestRate->toFloat()->toBe(0.15);
+    });
 });
 
 function inputStructuredInput(
