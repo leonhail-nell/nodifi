@@ -412,6 +412,8 @@ Route::middleware('auth:mycrm,api')->group(function () {
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
                 Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
                 Route::get('files', Enablement\ApplicationFilesController::class)->name('files');
+                Route::get('payout-details', Enablement\GetPayoutDetailsController::class)->name('payout-details');
+                Route::patch('payout-details', Enablement\UpdatePayoutDetailsController::class)->name('payout-details.update');
 
                 Route::prefix('cpdd')->name('cpdd.')->group(function () {
                     Route::get('/', Enablement\Cpdd\GetCpddDetailsController::class)->name('index');

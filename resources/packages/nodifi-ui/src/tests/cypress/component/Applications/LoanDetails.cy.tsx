@@ -1,0 +1,86 @@
+import { application, loanDetails, roleTree } from '@cy/fixtures';
+import { HttpResponse, http } from 'msw';
+
+describe('Loan payout details ', () => {
+  it('hides payout details section and drawer', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          status: 'Draft',
+          stage: 'Active',
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
+        return HttpResponse.json(roleTree.get);
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/loan-details`, () => {
+        return HttpResponse.json({
+          ...loanDetails.get,
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/payout-details`, () => {
+        return HttpResponse.json({
+          payoutQuote: null,
+          actualPayoutAmount: null,
+          payoutExpiry: null,
+          actualPayoutDate: null,
+        });
+      }),
+    ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+
+    cy.contains('Payout Details').should('not.exist');
+    cy.contains('Loan Payout').should('not.exist');
+  });
+
+  it('shows payout details section and drawer', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          status: 'Closed - Won',
+          stage: 'Closed Won',
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
+        return HttpResponse.json(roleTree.get);
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/loan-details`, () => {
+        return HttpResponse.json({
+          ...loanDetails.get,
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/payout-details`, () => {
+        return HttpResponse.json({
+          payoutQuote: {
+            value: '1200.00',
+            currency: '$1,200.00',
+          },
+          actualPayoutAmount: {
+            value: '1200.00',
+            currency: '$1,200.00',
+          },
+          payoutExpiry: '2025-02-06',
+          actualPayoutDate: '2030-02-25',
+        });
+      }),
+    ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+
+    cy.contains('Payout Details').should('exist');
+    cy.clickButton('Loan Payout');
+    cy.contains('h3', 'Edit Payout Details').should('exist');
+
+    cy.getByName('quotedPayoutAmount').clear().type('3000');
+    cy.getByName('quotedPayoutExpiryDate').clear().type('01/01/2025');
+    cy.getByName('actualPayoutAmount').clear().type('4000');
+    cy.getByName('actualPayoutDate').clear().type('01/01/2030');
+
+    cy.clickButton('Save');
+
+    cy.contains('h3', 'Edit Payout Details').should('not.exist');
+  });
+});

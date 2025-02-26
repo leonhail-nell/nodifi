@@ -1,8 +1,17 @@
-import { EditLoanDetailsDrawer, FundingPositionTables, PageLoader, PrimaryLenderDetails } from '@/components';
+import {
+  EditLoanDetailsDrawer,
+  EditLoanPayoutDrawer,
+  FundingPositionTables,
+  LoanPayoutDetails,
+  PageLoader,
+  PrimaryLenderDetails,
+} from '@/components';
 import { Modal } from '@/constants';
 import { useApplication, useGetLoanSpecificDetails, useModal } from '@/hooks';
+import { NodifiEnumValuesApplicationStatus } from '@/types/enums';
 import Calculate from '@mui/icons-material/Calculate';
 import Edit from '@mui/icons-material/Edit';
+import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import { Button, Stack } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -13,6 +22,7 @@ export const LoanDetails = () => {
   const navigate = useNavigate();
 
   const [open] = useModal(Modal.EditLoanDetailsDrawer);
+  const [openLoanPayoutDrawer] = useModal(Modal.EditLoanPayoutDrawer);
 
   if (isLoading) {
     return <PageLoader isLoading />;
@@ -30,7 +40,11 @@ export const LoanDetails = () => {
         >
           Loan Details
         </Button>
-
+        {applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedWon && (
+          <Button variant={'light'} color={'info'} startIcon={<RequestQuoteIcon />} onClick={openLoanPayoutDrawer}>
+            Loan Payout
+          </Button>
+        )}
         <Button
           variant={'light'}
           color={'info'}
@@ -43,8 +57,10 @@ export const LoanDetails = () => {
       </Stack>
 
       <PrimaryLenderDetails />
+      {applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedWon && <LoanPayoutDetails />}
       <FundingPositionTables />
       <EditLoanDetailsDrawer />
+      <EditLoanPayoutDrawer />
     </Stack>
   );
 };

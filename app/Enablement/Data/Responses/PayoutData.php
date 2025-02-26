@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Data\Responses;
 
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
+use App\Enablement\Http\Requests\UpdatePayoutDetailsRequest;
 use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -38,6 +39,16 @@ class PayoutData extends Data
             payoutQuote: Money::makeWhen($request->input('payout.payoutQuote')),
             payoutExpiry: $request->date('payout.payoutQuoteExpiry'),
             actualPayoutDate: $request->date('payout.actualPayoutDate'),
+        );
+    }
+
+    public static function fromUpdatePayoutDetailsRequest(UpdatePayoutDetailsRequest $request): self
+    {
+        return new self(
+            actualPayoutAmount: Money::makeWhen($request->input('actualPayoutAmount')),
+            payoutQuote: Money::makeWhen($request->input('quotedPayoutAmount')),
+            payoutExpiry: $request->date('quotedPayoutExpiryDate'),
+            actualPayoutDate: $request->date('actualPayoutDate'),
         );
     }
 }

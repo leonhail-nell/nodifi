@@ -55,4 +55,5 @@ export const Modal = {
   CommercialScenarioFacilityDeleteDialog: 'commercial-scenario-facility-delete',
   FacilitySetupDrawer: 'facility-setup-drawer',
   IncomeExpenseAdjustmentDrawer: 'income-expense-adjustment-drawer',
+  EditLoanPayoutDrawer: 'edit-loan-payout-drawer',
 } as const;
