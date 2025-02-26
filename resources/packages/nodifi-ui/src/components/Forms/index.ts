@@ -6,6 +6,7 @@ export * from './CheckboxField';
 export * from './ColorInputField';
 export * from './ContainedCheckBox';
 export * from './CurrencyField';
+export * from './CurrencyFieldWithCheckbox';
 export * from './DatePickerField';
 export * from './FieldWrapper';
 export * from './FileInputField';

@@ -64,10 +64,14 @@ export const CurrencyField = <
           }}
           {...restField}
           inputRef={ref}
-          InputProps={{
-            startAdornment: <InputAdornment position="start">$</InputAdornment>,
-            inputProps: { style: { textAlign: 'right' } },
-            name,
+          slotProps={{
+            htmlInput: {
+              style: { textAlign: 'right' },
+            },
+            input: {
+              name,
+              startAdornment: <InputAdornment position="start">$</InputAdornment>,
+            },
           }}
           {...rest}
         />
