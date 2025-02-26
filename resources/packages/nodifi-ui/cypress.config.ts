@@ -8,7 +8,10 @@ export default defineConfig({
   component: {
     projectId: '9ub87d',
     specPattern: '**/*.cy.tsx',
+    viewportWidth: 1920,
+    viewportHeight: 1080,
     experimentalSingleTabRunMode: true,
+    experimentalModifyObstructiveThirdPartyCode: true,
     devServerPublicPathRoute: '',
     devServer: {
       framework: 'react',

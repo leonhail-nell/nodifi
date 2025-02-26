@@ -9,14 +9,14 @@ describe('Glass Guide', () => {
     cy.contains('Select Vehicle').should('exist');
   });
 
-  it('it can select vehicle', () => {
+  it('can select vehicle', () => {
     cy.get('#year').click();
     cy.contains('2022').click();
     cy.get('#year').should('have.value', '2022');
     cy.get('#manufacturer').click();
   });
 
-  it('changing year clears other dropdowns', () => {
+  it('can change year and clears other dropdowns', () => {
     cy.get('#year').click();
     cy.contains('2022').click();
     cy.get('#year').should('have.value', '2022');

@@ -1,5 +1,5 @@
 describe('BASCalculator', () => {
-  it('it can can calculate GST on Sales and Sales Net of GST', () => {
+  it('can can calculate GST on Sales and Sales Net of GST', () => {
     cy.navigateTo('/bas-calculator');
 
     cy.contains('h2', 'BAS Profit Calculator').should('exist');

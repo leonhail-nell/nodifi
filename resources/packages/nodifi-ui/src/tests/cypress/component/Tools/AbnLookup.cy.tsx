@@ -1,5 +1,5 @@
 describe('AbnLookupFeature', () => {
-  it('it can search for an ABN by business name', () => {
+  it('can search for an ABN by business name', () => {
     cy.navigateTo('/abr/search/abn');
 
     cy.getByData('searchField').should('have.value', '');

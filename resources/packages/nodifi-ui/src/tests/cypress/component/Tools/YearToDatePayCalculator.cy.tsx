@@ -1,12 +1,12 @@
 import { format, getYear, setDay, setMonth, setYear } from 'date-fns';
 
-describe('YTDPayCalculator', () => {
+describe('Year to data calculator', () => {
   const currentYear = getYear(new Date()) - 1;
   const payPeriodEnding = format(setYear(setMonth(setDay(new Date(), 30), 6), currentYear), 'dd/MM/yyyy');
 
   beforeEach(() => cy.navigateTo('/ytd-calculator'));
 
-  it('display ytd calculator page', () => {
+  it('displays year to date calculator page', () => {
     cy.contains('Year to Date Pay Calculator').should('exist');
     cy.contains(
       'This calculator allows you to calculate the gross or net income for an individual based on a single payslip.'

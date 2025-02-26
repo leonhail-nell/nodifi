@@ -7,7 +7,7 @@ import {
 import { application, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
-describe('Discovery', () => {
+describe('Financial analysis', () => {
   beforeEach(() => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {

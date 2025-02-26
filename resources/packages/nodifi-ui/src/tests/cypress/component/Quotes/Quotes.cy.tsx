@@ -7,7 +7,6 @@ describe('Quotes', () => {
     cy.contains('Quote').should('exist');
     cy.getByData('quotes-table').find('tbody').find('tr').should('have.length', 10);
     cy.contains('Named Quote').should('exist');
-    cy.scrollTo('bottom');
     cy.getByData('quotes-table').find('tbody').find('tr').should('have.length', 13);
     cy.contains('The Last Quote on Page Two').should('exist');
   });

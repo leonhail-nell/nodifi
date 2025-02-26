@@ -7,7 +7,7 @@ import {
 import { application, financialScorecardCalculator, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
-describe('FinancialScorecard', () => {
+describe('Financial scorecard', () => {
   beforeEach(() => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {

@@ -102,7 +102,7 @@ describe('Discovery', () => {
     cy.contains('Financial Data').should('exist');
   };
 
-  it('can renders the discovery step', () => {
+  it('can render the discovery step', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({
@@ -127,7 +127,7 @@ describe('Discovery', () => {
     cy.contains('h6', 'Primary Entity').should('exist');
   });
 
-  it('show consolidated group scorecard for automatic aggregation method', () => {
+  it('shows the consolidated group scorecard for automatic aggregation method', () => {
     addEntity(roleTree.get.structures.at(1)?.id);
     showConsolidatedGroupPage();
     showSummariseFinancialsDrawer();
@@ -137,7 +137,7 @@ describe('Discovery', () => {
     });
   });
 
-  it('save consolidated group scorecard for automatic aggregation method', () => {
+  it('saves the consolidated group scorecard for automatic aggregation method', () => {
     addEntity(roleTree.get.structures.at(1)?.id);
     showConsolidatedGroupPage();
     showSummariseFinancialsDrawer();
@@ -156,7 +156,7 @@ describe('Discovery', () => {
     });
   });
 
-  it('save consolidated group scorecard for manual aggregation method', () => {
+  it('saves the consolidated group scorecard for manual aggregation method', () => {
     addEntity(roleTree.get.structures.at(1)?.id);
     showConsolidatedGroupPage();
     showSummariseFinancialsDrawer();
@@ -202,7 +202,7 @@ describe('Discovery', () => {
     cy.getByName('dataSource').should('not.exist');
   });
 
-  it('show consolidated group scorecard manual select data source option', () => {
+  it('shows the consolidated group scorecard manual select data source option', () => {
     addEntity(roleTree.get.structures.at(1)?.id);
     showConsolidatedGroupPage();
     showSummariseFinancialsDrawer();
@@ -218,7 +218,7 @@ describe('Discovery', () => {
     cy.contains(`Sample Purpose ${roleTree.get.structures.at(2)?.id}`).should('exist');
   });
 
-  it('save consolidated group scorecard manual select data source option', () => {
+  it('saves the consolidated group scorecard manual select data source option', () => {
     addEntity(roleTree.get.structures.at(1)?.id);
     showConsolidatedGroupPage();
     showSummariseFinancialsDrawer();
@@ -275,7 +275,7 @@ describe('Discovery', () => {
     });
   });
 
-  it('automatically add spv to consolidated group scorecard after adding spv', () => {
+  it('automatically adds spv to consolidated group scorecard after adding spv', () => {
     addEntity(roleTree.get.structures.at(1)?.id);
     showConsolidatedGroupPage();
     showSummariseFinancialsDrawer();
@@ -316,7 +316,7 @@ describe('Discovery', () => {
     cy.contains('Please select one or more businesses').should('exist');
   });
 
-  it('can update spv purpose', () => {
+  it('can update the spv purpose', () => {
     addEntity(roleTree.get.structures.at(1)?.id);
 
     cy.clickByData('editSPVPurposeIcon');

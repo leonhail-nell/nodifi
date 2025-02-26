@@ -1,7 +1,7 @@
 describe('SimpleKYC', () => {
   beforeEach(() => cy.navigateTo('/simplekyc'));
 
-  it('Renders results table page', () => {
+  it('renders results table page', () => {
     cy.contains('Boachin Pty Ltd').should('exist');
     cy.get('[placeholder="Search"]').type('Boachin');
     cy.contains('AMERICAN EXPRESS INTERNATIONAL INC').should('not.exist');
@@ -10,7 +10,7 @@ describe('SimpleKYC', () => {
     cy.contains('Select Application Group').should('exist');
   });
 
-  it('Renders tree view page', () => {
+  it('renders tree view page', () => {
     cy.contains('Boachin Pty Ltd').should('exist');
     cy.get('[placeholder="Search"]').type('Boachin');
     cy.contains('AMERICAN EXPRESS INTERNATIONAL INC').should('not.exist');
@@ -20,7 +20,7 @@ describe('SimpleKYC', () => {
     cy.contains('Simple KYC Report').should('exist');
   });
 
-  it('Renders new report page and can search businesses', () => {
+  it('renders new report page and can search businesses', () => {
     cy.contains('Report').click();
     cy.contains('New Simple KYC Report').should('exist');
     cy.contains('No Results Found').should('exist');
