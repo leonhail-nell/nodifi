@@ -23,9 +23,14 @@ class BrokerDetails extends Component
             ? User::find($this->creditPaper->report_data->brokerContactDetails->users)->chunk(2)
             : [];
 
+        $group = Group::find($this->creditPaper->report_data->brokerContactDetails?->group);
+
+        $locality = $group?->formatAddressLocality() ? ', '.$group->formatAddressLocality() : '';
+
         return view('components.credit-papers.broker-details', [
             'brokers' => $brokers,
-            'group' => Group::find($this->creditPaper->report_data->brokerContactDetails?->group),
+            'group' => $group,
+            'groupAddress' => trim($group?->address.$locality),
         ]);
     }
 }

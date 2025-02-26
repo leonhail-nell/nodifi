@@ -364,6 +364,14 @@ jobs:
       - run: yarn workspace nodifi-inertia lint
   cypress:
     runs-on: ubuntu-latest-16-cores
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        containers:
+          - name: parallel-1
+          - name: parallel-2
+          - name: parallel-3
     needs: ["changed-files"]
     if: needs.changed-files.outputs.frontend-files == 'true' && github.event.pull_request.draft == false
     steps:
@@ -410,7 +418,10 @@ jobs:
           install: false
           component: true
           quiet: true
+          parallel: true
           record: true
+          publish-summary: true
+          group: "LMGAF Actions"
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

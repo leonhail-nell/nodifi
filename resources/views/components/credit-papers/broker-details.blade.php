@@ -28,7 +28,7 @@
             <p>
                 @if($group?->phone) {{ \App\Values\AustralianPhoneNumber::make($group->phone)->formatted() }} <br/> @endif
                 @if($group?->email) {{ $group->email }} <br/>@endif
-                @if($group?->address) {{ $group->address ?: '-' }} @endif
+                @if($groupAddress) {{ $groupAddress ?: '-' }} @endif
             </p>
             <p>
                 @if($group?->abn) ABN {{ \App\Values\Abn::make($group->abn)->formatted }} @endif

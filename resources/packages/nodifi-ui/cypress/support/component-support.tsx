@@ -1,18 +1,17 @@
 import { application } from '@cy/fixtures';
 import { Container, ContainerProps } from '@mui/material';
+import { memo } from 'react';
 import { RouteObject, RouterProvider } from 'react-router-dom';
 import { useRouter } from '../../src/hooks/common/useRouter';
 import { BaseProvider } from '../../src/providers/BaseProvider';
 import { applicationRoutes } from '../../src/routes/applicationRoutes.routes';
+import { assetFinanceExchange } from '../../src/routes/assetFinanceExchange.routes';
 import { brokerHubRoutes } from '../../src/routes/brokerHub.routes';
 import { equifaxRoutes } from '../../src/routes/equifax.routes';
 import { nodifiToolsRoutes } from '../../src/routes/nodifiTools.routes';
 import { quotesRoutes } from '../../src/routes/quotes.routes';
 import { simpleKYCRoutes } from '../../src/routes/simpleKYC.routes';
 import { systemManagementRoutes } from '../../src/routes/systemManagementRoutes.routes';
-import { assetFinanceExchange } from '../../src/routes/assetFinanceExchange.routes';
-
-
 
 export type mountRouterComponentWithContainerType = {
   routeObject?: () => RouteObject[];
@@ -21,8 +20,11 @@ export type mountRouterComponentWithContainerType = {
   isAfx?: boolean;
 };
 
-export const mountRouterComponentWithContainer = ({ containerProps, isAfx = false }: mountRouterComponentWithContainerType) => {
-  const Component = () => {
+export const mountRouterComponentWithContainer = ({
+  containerProps,
+  isAfx = false,
+}: mountRouterComponentWithContainerType) => {
+  const Component = memo(() => {
     const router = useRouter(
       [
         ...assetFinanceExchange(),
@@ -49,7 +51,7 @@ export const mountRouterComponentWithContainer = ({ containerProps, isAfx = fals
         <RouterProvider router={router} />
       </BaseProvider>
     );
-  };
+  });
 
   return cy.mount(
     <Container {...containerProps} disableGutters>
