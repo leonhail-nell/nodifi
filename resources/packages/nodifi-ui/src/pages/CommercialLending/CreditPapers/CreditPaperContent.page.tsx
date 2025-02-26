@@ -12,7 +12,6 @@ import {
   PageActions,
   PageContainer,
   PageContent,
-  PageFooter,
   PageHeader,
   PeopleDetailsForm,
   ProposedScenarioForm,
@@ -222,18 +221,15 @@ export const CreditPaperContent = (): ReactElement => {
           </FormProvider>
         </PageContent>
 
-        <PageFooter>
-          <PageActions
-            primaryAction={{
-              text: 'Save',
-              onClick: handleSave,
-              buttonProps: {
-                loading: isUpdatingCreditPaper,
-              },
-            }}
-            secondaryAction={{ text: 'Cancel', onClick: () => navigate('../') }}
-          />
-        </PageFooter>
+        <PageActions
+          primaryAction={{
+            text: 'Generate PDF',
+            onClick: () => navigate('../export'),
+            buttonProps: {
+              loading: isUpdatingCreditPaper,
+            },
+          }}
+        />
       </PageContainer>
     </>
   );

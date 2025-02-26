@@ -43,7 +43,8 @@ describe('Export Page', () => {
   it('can render the embed pdf page', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/commercial/credit-papers/${creditPaper.get.id}/export`);
 
-    cy.contains('Export').should('exist');
+    cy.contains('Content').should('exist');
+    cy.contains('Download PDF').should('exist');
 
     cy.getByData('pdf-embed').should('exist');
   });
