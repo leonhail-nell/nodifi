@@ -36,8 +36,8 @@ class LeadData extends Data
                 firstName: $request->input('first_name'),
                 lastName: $request->input('last_name'),
                 mobile: $request->input('mobile'),
-                email: $request->input('email'),
                 phone: $request->input('phone'),
+                email: $request->input('email'),
             ),
             purchase: new PurchaseData(
                 amount: Money::make($request->float('amount')),

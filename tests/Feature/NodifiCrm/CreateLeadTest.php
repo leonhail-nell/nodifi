@@ -106,6 +106,7 @@ it('pushes a lead into salesforce', function () {
         'person_1_first_name' => 'Lorenza',
         'person_1_last_name' => 'Ruecker',
         'person_1_mobile' => '0400000000',
+        'person_1_address_1_state' => null,
         'application_id' => $application->id,
     ]);
 
@@ -186,6 +187,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
         'person_1_first_name' => 'Lorenza',
         'person_1_last_name' => 'Ruecker',
         'person_1_mobile' => '0400000000',
+        'person_1_address_1_state' => null,
         'application_id' => $application->id,
         'purchase_1_purchase_price' => 50000,
     ]);
@@ -293,6 +295,7 @@ it('will use the lead purchase price if there is not loan amount on the loan res
         'person_1_mobile' => '0400000000',
         'purchase_1_purchase_price' => 32000,
         'form' => Form::afxTickFlick()->value,
+        'person_1_address_1_state' => null,
         'application_id' => $application->id,
     ]);
 
@@ -492,6 +495,7 @@ it('will set the state value from the introducer for both the Account & Contact 
         'purchase_1_purchase_price' => 32000,
         'form' => Form::afxTickFlick()->value,
         'application_id' => $application->id,
+        'person_1_address_1_state' => null,
     ]);
 
     assertDatabaseHas(Lead::class, [
@@ -624,6 +628,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
         'notes' => null,
         'form' => Form::afxTickFlick()->value,
         'application_id' => $application->id,
+        'person_1_address_1_state' => null,
     ]);
 
     assertDatabaseHas(Lead::class, [
@@ -856,6 +861,7 @@ it('will not throw an undefined error if introducer default group has no referra
         'person_1_mobile' => '0400000000',
         'purchase_1_purchase_price' => 32000,
         'form' => Form::afxTickFlick()->value,
+        'person_1_address_1_state' => null,
         'application_id' => $application->id,
     ]);
 

@@ -56,6 +56,8 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'BrokerGroupId__c' => $this->lead->application->group->id,
             'LoanType__c' => $this->lead->loan_type,
             'Email' => $this->lead->person_1_email,
+            'Company' => $this->lead->business_1_name,
+            'State' => $this->lead->person_1_address_1_state,
             'FinanceForBusinessUse__c' => $this->lead->finance_for_business_purposes ?: YesNo::No->value,
             'IndividualEmail__c' => $this->lead->person_1_email,
             'FirstName' => $this->lead->person_1_first_name,

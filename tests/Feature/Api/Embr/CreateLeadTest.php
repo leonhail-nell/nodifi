@@ -117,6 +117,7 @@ NOTES;
                 'IndividualEmail__c' => 'aceventura@petdetective.test',
                 'FirstName' => 'Ace',
                 'LastName' => 'Ventura',
+                'State' => 'South Australia',
                 'MobilePhone' => '0400000000',
                 'IndividualFirstName__c' => 'Ace',
                 'IndividualLastName__c' => 'Ventura',
