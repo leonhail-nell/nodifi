@@ -93,6 +93,11 @@ describe(GetCreditPaperGroupUsersController::class, function () {
                     'last_name' => 'zab',
                     'username' => 'zabbo.zab',
                 ]),
+                User::factory()->active()->create([
+                    'first_name' => '',
+                    'last_name' => '',
+                    'username' => 'cristo.crab',
+                ]),
             ]
         );
 
@@ -108,6 +113,7 @@ describe(GetCreditPaperGroupUsersController::class, function () {
                 expect($response->json())->sequence(
                     fn ($user) => $user->name === $users[1]->name,
                     fn ($user) => $user->name === $users[0]->name,
+                    fn ($user) => $user->name === $users[3]->name,
                     fn ($user) => $user->name === $users[2]->name,
                 );
             });
