@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Controllers;
 
+use App\Equifax\Enums\Status;
 use App\Equifax\Requests\EquifaxDownloadReportsCsvRequest;
 use App\Exceptions\UserException;
 use App\Nodifi\Money\Money;
@@ -23,6 +24,7 @@ class DownloadReportsCsvController
 
         $equifaxReports = $user->defaultGroup->equifaxReports()
             ->whereBetween('created_at', [$request->input('dateFrom'), Date::parse($request->input('dateTo'))->endOfDay()])
+            ->whereIn('status', [Status::Complete, Status::Failed])
             ->orderBy('created_at', 'desc')
             ->get();
 
@@ -49,7 +51,7 @@ class DownloadReportsCsvController
                     $report->description,
                     $report->status->value,
                     Date::parse($report->created_at)->format('m/d/Y \\a\\t h:i a'),
-                    Money::make($report->price)->toDecimal(),
+                    $report->status === Status::Complete ? Money::make($report->price)->toDecimal() : '',
                     ($report->user?->name ?? '').' - '.($report->user?->email ?? ''),
                 ]);
             }

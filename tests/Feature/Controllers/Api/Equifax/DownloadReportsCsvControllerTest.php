@@ -44,7 +44,7 @@ it('downloads csv correctly', function () {
             'equifax_id' => '1',
             'description' => 'John Doe - 45 Lorem, Ipsum doler',
             'report_type' => ReportType::CompanyFileCurrent,
-            'status' => 'Pending',
+            'status' => 'Failed',
             'user_id' => $this->user->id,
             'group_id' => $this->user->defaultGroup->id,
             'created_at' => Date::now()->subDays(4),
@@ -64,6 +64,7 @@ it('downloads csv correctly', function () {
             'user_id' => $this->user->id,
             'group_id' => $this->user->defaultGroup->id,
             'created_at' => Date::now()->subDays(30),
+            'status' => 'Pending',
         ],
     ]);
 
@@ -84,9 +85,9 @@ it('downloads csv correctly', function () {
     expect(str_getcsv($lines[1]))->toBe([
         ReportType::CompanyFileCurrent->value,
         'John Doe - 45 Lorem, Ipsum doler',
-        'Pending',
+        'Failed',
         Date::now()->subDays(4)->format('m/d/Y \a\t h:i a'),
-        '0.00',
+        '',
         $this->user->name.' - '.$this->user->email,
     ]);
 

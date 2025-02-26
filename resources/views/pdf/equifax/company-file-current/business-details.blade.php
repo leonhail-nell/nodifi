@@ -23,7 +23,7 @@
 
     <div class="col-3 mt-2">
         <div class="strong one-line">ABN Supplied</div>
-        <div class="one-line">{{ $details?->registrySummary->abnSuppliedDate ?: '-' }}</div>
+        <div class="one-line">{{ $details?->registrySummary->abnSuppliedDate?->format('d/m/Y') ?: '-' }}</div>
     </div>
 
     <div class="col-3 mt-2">

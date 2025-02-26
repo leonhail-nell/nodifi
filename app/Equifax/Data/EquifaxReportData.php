@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Equifax\Data;
 
 use App\Data\Data;
-use App\Equifax\CompanyFileCurrent\Data\Responses\CompanyFileCurrentData;
 use App\Equifax\Data\Responses\FailedEquifaxData;
 use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ReportType;
@@ -18,6 +17,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -37,6 +38,7 @@ class EquifaxReportData extends Data
         public array $formRequest,
         /** @var array<string, string> */
         public ?array $links,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
         public CarbonImmutable $createdAt,
         public ?EquifaxResponseData $success = null,
         public ?EquifaxResponseData $failure = null,
@@ -81,7 +83,6 @@ class EquifaxReportData extends Data
         return match ($equifax->report_type) {
             ReportType::ScoreSeeker => ScoreSeekerData::from($equifax),
             ReportType::PpsrSearch => PpsrDetailData::from($equifax),
-            ReportType::CompanyFileCurrent => CompanyFileCurrentData::fromCompanyFileCurrent($equifax->response),
             default => null
         };
     }

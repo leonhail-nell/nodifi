@@ -72,7 +72,7 @@ class CompanyFileCurrentData extends EquifaxResponseData
         $documents = Arr::get($company,
             'ns5:asic-organisation-extract.ns7:document-list.ns7:document') ?: [];
         $externalDocuments = Arr::get($company,
-            'ns5:asic-organisation-extract.ns7:external-administration-documents.ns7:external-administration-document-detail') ?: [];
+            'ns5:asic-organisation-extract.ns7:external-administration-documents.ns7:adminstration-document-detail') ?: [];
         $preAsicDocuments = Arr::get($company,
             'ns5:asic-organisation-extract.ns7:pre-asic-document-list.ns7:pre-asic-document') ?: [];
         $financialReports = Arr::get($company,
@@ -102,7 +102,7 @@ class CompanyFileCurrentData extends EquifaxResponseData
             shareHoldings: ShareHoldingData::collection(collect(self::toInnerArrayItem($shareHoldings))->map(
                 fn ($shareHolding) => ShareHoldingData::fromArray($shareHolding)
             )),
-            documents: DocumentData::collection(collect($documents)->map(
+            documents: DocumentData::collection(collect(self::toInnerArrayItem($documents))->map(
                 fn ($document) => DocumentData::fromArray($document)
             )),
             externalAdminDocuments: DocumentData::collection(collect(self::toInnerArrayItem($externalDocuments))->map(

@@ -19,7 +19,7 @@
  
     <div class="col-3 mt-2">
         <div class="strong one-line">Appointment Date</div>
-        <div class="one-line">{{ $individual->appointmentDate ?: '-' }}</div>
+        <div class="one-line">{{ $individual->appointmentDate?->format('d/m/Y') ?: '-' }}</div>
     </div>
 
     <div class="col-3 mt-2">

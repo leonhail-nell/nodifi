@@ -412,3 +412,27 @@ it('disallows searching for invalid report type', function () {
             expect(array_keys($response->json('errors')))->toContain('reportType');
         });
 });
+
+it('displays time in created at', function () {
+    Date::setTestNow('2024-04-01 08:00:00');
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $user->defaultGroup->settings->canUseEquifax = true;
+    $user->defaultGroup->save();
+
+    EquifaxReport::factory()->createMany([
+        [
+            'equifax_id' => '1',
+            'user_id' => $user->id,
+            'group_id' => $user->defaultGroup->id,
+            'created_at' => Date::now(),
+        ],
+    ]);
+
+    getJson(route('api.v2.equifax-reports.index'))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json('data')[0])
+                ->createdAt->toBe('2024-04-01 08:00:00');
+        });
+});

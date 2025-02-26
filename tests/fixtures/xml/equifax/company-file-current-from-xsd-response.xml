@@ -340,7 +340,7 @@
                         </ns7:document>
                     </ns7:document-list>
                     <ns7:external-administration-documents>
-                        <ns7:external-administration-document-detail document-number="326166131">
+                        <ns7:adminstration-document-detail document-number="326166131">
                             <ns7:received-date>
                                 <ns7:date>2022-10-14</ns7:date>
                             </ns7:received-date>
@@ -362,8 +362,8 @@
                                     <ns7:additional-description>APPLICATION FOR SAMPLE DATA</ns7:additional-description>
                                 </ns7:additional-document>
                             </ns7:additional-documents>
-                        </ns7:external-administration-document-detail>
-                        <ns7:external-administration-document-detail document-number="567865434">
+                        </ns7:adminstration-document-detail>
+                        <ns7:adminstration-document-detail document-number="567865434">
                             <ns7:received-date>
                                 <ns7:date>2022-10-13</ns7:date>
                             </ns7:received-date>
@@ -381,7 +381,7 @@
                                     <ns7:additional-description>APPLICATION FOR REGISTRATION AS A PROPRIETARY COMPANY</ns7:additional-description>
                                 </ns7:additional-document>
                             </ns7:additional-documents>
-                        </ns7:external-administration-document-detail>
+                        </ns7:adminstration-document-detail>
                     </ns7:external-administration-documents>
                     <ns7:pre-asic-document-list>
                         <ns7:pre-asic-document document-number="326166131">
