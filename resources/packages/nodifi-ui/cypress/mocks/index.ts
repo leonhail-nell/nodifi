@@ -60,6 +60,8 @@ import { useGetQuotes } from './useGetQuotes.mock';
 import { useGetReferralHubAgreement } from './useGetReferralHubAgreement.mock';
 import { useGetReferralHubAgreements } from './useGetReferralHubAgreements.mock';
 import { useGetReferralHubs } from './useGetReferralHubs.mock';
+import { useGetReferralStatistics } from './useGetReferralStatistics.mock';
+import { useGetReferrals } from './useGetReferrals.mock';
 import { useGetRoleTreeBusinesses } from './useGetRoleTreeBusinesses.mock';
 import { useGetSecurities } from './useGetSecurities.mock';
 import { useGetServicingDetails } from './useGetServicingDetails.mock';
@@ -202,4 +204,6 @@ export const handlers = [
   ...useUpdateCreditPaper,
   ...useCreditPaperGroupUsers,
   ...usePaginatedScenarios,
+  ...useGetReferralStatistics,
+  ...useGetReferrals,
 ];

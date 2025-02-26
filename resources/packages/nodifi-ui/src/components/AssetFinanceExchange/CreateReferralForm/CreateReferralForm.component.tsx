@@ -74,6 +74,35 @@ export const CreateReferralForm = () => {
           />
 
           <FieldWrapper
+            fieldId={'isForBusiness'}
+            label="Is this for more than 50% business use?"
+            error={!!errors?.createReferralForm?.isForBusiness}
+            errorMessage={errors?.createReferralForm?.isForBusiness?.message}
+            renderField={() => (
+              <ToggleButtonField
+                id={'isForBusiness'}
+                name={'createReferralForm.isForBusiness'}
+                control={control}
+                exclusive
+                onChange={(_, value) => {
+                  trigger('createReferralForm.isForBusiness');
+
+                  if (value) {
+                    setValue('createReferralForm.isNovatedLease', false);
+                  }
+
+                  if (!value && !ConsumerLoanPurposeOptions.find((option) => option.value === loanPurpose)) {
+                    setValue('createReferralForm.loanPurpose', '');
+                  }
+                }}
+              >
+                <ToggleButton value={true}>Yes</ToggleButton>
+                <ToggleButton value={false}>No</ToggleButton>
+              </ToggleButtonField>
+            )}
+          />
+
+          <FieldWrapper
             fieldId={'loanPurpose'}
             label={'What is the loan purpose?'}
             renderField={() => (
@@ -86,6 +115,7 @@ export const CreateReferralForm = () => {
                     options={loanPurposeOptions}
                     groupBy={(option) => option.category}
                     getOptionLabel={(option) => option.label}
+                    disabled={isForBusiness === undefined}
                     isOptionEqualToValue={(option, value) => option.value === value.value}
                     value={loanPurposeOptions.find((loan) => loan.value === value) ?? null}
                     onChange={(_, selected) => {
@@ -113,31 +143,6 @@ export const CreateReferralForm = () => {
                   />
                 )}
               />
-            )}
-          />
-
-          <FieldWrapper
-            fieldId={'isForBusiness'}
-            label="Is this for more than 50% business use?"
-            error={!!errors?.createReferralForm?.isForBusiness}
-            errorMessage={errors?.createReferralForm?.isForBusiness?.message}
-            renderField={() => (
-              <ToggleButtonField
-                id={'isForBusiness'}
-                name={'createReferralForm.isForBusiness'}
-                control={control}
-                exclusive
-                onChange={(_, value) => {
-                  trigger('createReferralForm.isForBusiness');
-
-                  if (value) {
-                    setValue('createReferralForm.isNovatedLease', false);
-                  }
-                }}
-              >
-                <ToggleButton value={true}>Yes</ToggleButton>
-                <ToggleButton value={false}>No</ToggleButton>
-              </ToggleButtonField>
             )}
           />
 

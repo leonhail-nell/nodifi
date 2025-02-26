@@ -1,0 +1,159 @@
+{
+    "initial" :{
+        "data": [
+            {
+                "id": "279570160425373696",
+                "applicationGuid": "74bd05ed-9275-49d7-8306-53dbc90da98d",
+                "submittedTo": {
+                    "id": "272198364165160960",
+                    "name": "LMG Asset Finance",
+                    "loanTypes": [
+                        "Consumer Asset",
+                        "Commercial Asset",
+                        "Business Funding",
+                        "Personal Loan",
+                        "Commercial Asset - Copilot"
+                    ]
+                },
+                "submittedBy": {
+                    "id": "1",
+                    "name": "APPS.071985",
+                    "email": "testing.admin@nodifi.com.au"
+                },
+                "client": {
+                    "firstName": "John",
+                    "lastName": "Doe",
+                    "mobile": "0431993299",
+                    "phone": "",
+                    "email": "no@borrower.com",
+                    "middleName": "",
+                    "fullName": "John Doe"
+                },
+                "employerName": "",
+                "notes": "Unsecured Business",
+                "security": "No",
+                "referralType": "Co-Pilot",
+                "isForBusiness": true,
+                "createdAt": "2025-02-10T11:12:00+00:00",
+                "proposedLoanAmount": {
+                    "value": "12345.00",
+                    "currency": "$12,345.00"
+                },
+                "status": "Draft",
+                "stage": "New"
+            },
+            {
+                "id": "279569609730859008",
+                "applicationGuid": "2f7ab9e5-73b2-4083-ac97-648c080c4a51",
+                "submittedTo": {
+                    "id": "272198364165160960",
+                    "name": "LMG Asset Finance",
+                    "loanTypes": [
+                        "Consumer Asset",
+                        "Commercial Asset",
+                        "Business Funding",
+                        "Personal Loan",
+                        "Commercial Asset - Copilot"
+                    ]
+                },
+                "submittedBy": {
+                    "id": "1",
+                    "name": "APPS.071985",
+                    "email": "testing.admin@nodifi.com.au"
+                },
+                "client": {
+                    "firstName": "Test",
+                    "lastName": "User",
+                    "mobile": "0413132323",
+                    "phone": "",
+                    "email": "individual@account.com",
+                    "middleName": "",
+                    "fullName": "Test User"
+                },
+                "employerName": "",
+                "notes": "Test Individual",
+                "security": "Light Trailer",
+                "referralType": "Tick n Flick",
+                "isForBusiness": false,
+                "createdAt": "2025-02-10T11:09:49+00:00",
+                "proposedLoanAmount": {
+                    "value": "12345.00",
+                    "currency": "$12,345.00"
+                },
+                "status": "Review",
+                "stage": "Application Review"
+            },
+            {
+                "id": "279568697050406912",
+                "applicationGuid": "0e54a30f-4313-4325-9b07-4c5444e62eb3",
+                "submittedTo": {
+                    "id": "272198364165160960",
+                    "name": "LMG Asset Finance",
+                    "loanTypes": [
+                        "Consumer Asset",
+                        "Commercial Asset",
+                        "Business Funding",
+                        "Personal Loan",
+                        "Commercial Asset - Copilot"
+                    ]
+                },
+                "submittedBy": {
+                    "id": "1",
+                    "name": "APPS.071985",
+                    "email": "testing.admin@nodifi.com.au"
+                },
+                "client": {
+                    "firstName": "Jane",
+                    "lastName": "Doe",
+                    "mobile": "0411111111",
+                    "phone": "",
+                    "email": "remove@person.com",
+                    "middleName": "",
+                    "fullName": "Jane Doe"
+                },
+                "employerName": "",
+                "notes": "Test without person",
+                "security": "Jetski",
+                "referralType": "Tick n Flick",
+                "isForBusiness": true,
+                "createdAt": "2025-02-10T11:06:11+00:00",
+                "proposedLoanAmount": {
+                    "value": "12345.00",
+                    "currency": "$12,345.00"
+                },
+                "status": "Closed Won",
+                "stage": "Closed Won"
+            }
+        ],
+        "links": [
+            {
+                "url": null,
+                "label": "&laquo; Previous",
+                "active": false
+            },
+            {
+                "url": "https:\/\/localhost\/api\/v2\/partner-portal\/referrals?page=1",
+                "label": "1",
+                "active": true
+            },
+            {
+                "url": null,
+                "label": "Next &raquo;",
+                "active": false
+            }
+        ],
+        "meta": {
+            "current_page": 1,
+            "first_page_url": "https:\/\/localhost\/api\/v2\/partner-portal\/referrals?page=1",
+            "from": 1,
+            "last_page": 1,
+            "last_page_url": "https:\/\/localhost\/api\/v2\/partner-portal\/referrals?page=1",
+            "next_page_url": null,
+            "path": "https:\/\/localhost\/api\/v2\/partner-portal\/referrals",
+            "per_page": 10,
+            "prev_page_url": null,
+            "to": 3,
+            "total": 3
+        }
+    }
+}

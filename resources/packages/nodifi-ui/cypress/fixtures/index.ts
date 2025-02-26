@@ -46,6 +46,8 @@ import referralHub from './referralHub.json';
 import referralHubAgreement from './referralHubAgreement.json';
 import referralHubAgreements from './referralHubAgreements.json';
 import referralHubs from './referralHubs.json';
+import referralStatistics from './referralStatistics.json';
+import referrals from './referrals.json';
 import roleTree from './roleTree.json';
 import scenarios from './scenarios.json';
 import securities from './securities.json';
@@ -105,6 +107,8 @@ export {
   referralHubAgreement,
   referralHubAgreements,
   referralHubs,
+  referralStatistics,
+  referrals,
   roleTree,
   scenarios,
   securities,

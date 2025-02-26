@@ -11,6 +11,7 @@ import {
   Typography,
 } from '@mui/material';
 import { format } from 'date-fns';
+import { t } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 
 export const DashboardTable = ({
@@ -44,8 +45,9 @@ export const DashboardTable = ({
               <TableCell width={150} align={'right'}>
                 Date Created
               </TableCell>
-              <TableCell>Submitted By</TableCell>
+              <TableCell width={150}>Submitted By</TableCell>
               <TableCell>Partner</TableCell>
+              <TableCell>Type</TableCell>
               <TableCell width={200}>Stage</TableCell>
             </StyledTableRow>
           </TableHead>
@@ -75,6 +77,9 @@ export const DashboardTable = ({
                   </TableCell>
                   <TableCell sx={{ textWrap: 'nowrap' }}>
                     <Typography>{referral.submittedTo.name}</Typography>
+                  </TableCell>
+                  <TableCell sx={{ textWrap: 'nowrap' }}>
+                    <Typography>{t(referral.referralType, { ns: 'referralTypeValue' })}</Typography>
                   </TableCell>
                   <TableCell>
                     <Chip

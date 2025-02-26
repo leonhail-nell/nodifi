@@ -2,6 +2,7 @@ import {
   EnablementQuotesEnumsClientRecommendationReason,
   EnumsApplicationsApplicationFormType,
   EnumsCommercialLendingFacilityType,
+  EnumsReferralType,
   NodifiEnumApplicantType,
   NodifiEnumKindsAsset,
   NodifiEnumKindsExpense,
@@ -314,5 +315,10 @@ export default {
     [EnumsCommercialLendingFacilityType.Existing]: 'Existing facility',
     [EnumsCommercialLendingFacilityType.ExistingToBeUpdated]: 'Existing facility to be updated',
     [EnumsCommercialLendingFacilityType.ExistingToBePaidOut]: 'Existing facility to be paid out',
+  },
+  referralTypeValue: {
+    [EnumsReferralType.CoPilot]: 'Co-Pilot',
+    [EnumsReferralType.Hybrid]: 'Referral',
+    [EnumsReferralType.TickFlick]: 'Referral',
   },
 } as const;

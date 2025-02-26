@@ -48,7 +48,7 @@ export const ReferralsTable = ({ referralHubs }: { referralHubs: App.ReferralHub
 
   return (
     <>
-      <Typography variant={'h3'}>Referrals</Typography>
+      <Typography variant={'h3'}>Deals</Typography>
       <Stack>
         <SearchField
           onSearch={(value) => setSearchTerm(value)}

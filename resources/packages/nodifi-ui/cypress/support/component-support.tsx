@@ -10,6 +10,7 @@ import { nodifiToolsRoutes } from '../../src/routes/nodifiTools.routes';
 import { quotesRoutes } from '../../src/routes/quotes.routes';
 import { simpleKYCRoutes } from '../../src/routes/simpleKYC.routes';
 import { systemManagementRoutes } from '../../src/routes/systemManagementRoutes.routes';
+import { assetFinanceExchange } from '../../src/routes/assetFinanceExchange.routes';
 
 
 
@@ -17,12 +18,14 @@ export type mountRouterComponentWithContainerType = {
   routeObject?: () => RouteObject[];
   initialRoute?: string;
   containerProps?: ContainerProps;
+  isAfx?: boolean;
 };
 
-export const mountRouterComponentWithContainer = ({ containerProps }: mountRouterComponentWithContainerType) => {
+export const mountRouterComponentWithContainer = ({ containerProps, isAfx = false }: mountRouterComponentWithContainerType) => {
   const Component = () => {
     const router = useRouter(
       [
+        ...assetFinanceExchange(),
         ...applicationRoutes(),
         ...brokerHubRoutes(),
         ...equifaxRoutes(),
@@ -42,7 +45,7 @@ export const mountRouterComponentWithContainer = ({ containerProps }: mountRoute
     }
 
     return (
-      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''} afx={isAfx}>
         <RouterProvider router={router} />
       </BaseProvider>
     );
