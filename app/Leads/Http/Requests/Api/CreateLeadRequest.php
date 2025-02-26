@@ -8,6 +8,7 @@ use App\Leads\Data\LeadData;
 use App\Leads\Enum\LeadSource;
 use App\Leads\Enum\State;
 use App\Rules\Abn;
+use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -66,9 +67,21 @@ class CreateLeadRequest extends FormRequest
              * @example 0412 345 678
              */
             'mobile' => [
-                'required',
                 'string',
                 new MobilePhone(),
+                'required_without:phone',
+            ],
+            /**
+             * Australian phone number of the client
+             *
+             * @var string
+             *
+             * @example 07 4657 1544
+             */
+            'phone' => [
+                'string',
+                new AustralianPhone(),
+                'required_without:mobile',
             ],
             /**
              * Business Name of the client

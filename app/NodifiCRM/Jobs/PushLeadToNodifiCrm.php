@@ -50,7 +50,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         $leadSource = $this->lead->form->toLeadSource();
         $loanAmount = $this->lead->application->loan?->amount ?? $this->lead->purchase_1_purchase_price;
 
-        $data = [
+        $data = array_filter([
             'NodifiLead__c' => $this->lead->id,
             'NodifiApplication__c' => $this->lead->application->id,
             'BrokerGroupId__c' => $this->lead->application->group->id,
@@ -61,6 +61,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'FirstName' => $this->lead->person_1_first_name,
             'LastName' => $this->lead->person_1_last_name,
             'MobilePhone' => $this->lead->person_1_mobile,
+            'Phone' => $this->lead->person_1_other_phone,
             'IndividualFirstName__c' => $this->lead->person_1_first_name,
             'IndividualLastName__c' => $this->lead->person_1_last_name,
             'IndividualMobilePhone__c' => $this->lead->person_1_mobile,
@@ -68,7 +69,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'PreferredLoanAmount__c' => $loanAmount,
             'NodifiApplicationExternalID__c' => $this->lead->application->id,
             'LeadSource' => $leadSource?->value,
-        ];
+        ]);
 
         $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->lead->application->owner->id)), 'records.0.Id');
 
