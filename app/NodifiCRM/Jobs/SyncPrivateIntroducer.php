@@ -38,7 +38,7 @@ class SyncPrivateIntroducer extends NodifiCrmJob implements ShouldQueue
             'RecordTypeId' => $accountRecordTypeId,
             'EntityType__c' => 'Company',
             'AgreementType__c' => 'Private - Unpaid',
-            'Type' => 'Other',
+            'Type' => 'Other Broker',
             'OwnerId' => $ownerId,
             'Name' => $this->introducer->businessName,
             'Email__c' => $this->introducer->email,
