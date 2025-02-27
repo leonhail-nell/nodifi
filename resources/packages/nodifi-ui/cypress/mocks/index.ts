@@ -71,6 +71,7 @@ import { useIncome } from './useIncome.mock';
 import { useIncomes } from './useIncomes.mock';
 import { useIndividualDetails } from './useIndividualDetails.mock';
 import { useLenders } from './useLenders.mock';
+import { useLoanPayoutDetails } from './useLoanPayoutDetails.mock';
 import { useMonthlyLivingExpenses } from './useMonthlyLivingExpenses.mock';
 import { useNode } from './useNode.mock';
 import { usePaginatedBusinessesCalculator } from './usePaginatedBusinessesCalculator.mock';
@@ -206,4 +207,5 @@ export const handlers = [
   ...usePaginatedScenarios,
   ...useGetReferralStatistics,
   ...useGetReferrals,
+  ...useLoanPayoutDetails,
 ];
