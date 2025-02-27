@@ -48,7 +48,7 @@ export const editIncomeFormSchema = z
 
     if (
       data.individualIncome.startDate &&
-      differenceInMonths(new Date(), data.individualIncome.startDate) <= 7 &&
+      differenceInMonths(new Date(), data.individualIncome.startDate) <= 6 &&
       data.individualIncome.onProbation === null &&
       data.kind === NodifiEnumKindsIncome.PAYGEmployment
     ) {
