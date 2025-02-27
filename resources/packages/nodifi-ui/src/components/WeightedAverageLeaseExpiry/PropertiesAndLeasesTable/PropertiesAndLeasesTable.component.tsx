@@ -139,6 +139,7 @@ export const PropertiesAndLeasesTable = ({ leaseTotals }: PropertiesAndLeasesTab
                         id={'remainingLease'}
                         name={`input.leases.${index}.remainingTerm`}
                         control={control}
+                        decimalScale={1}
                         error={error}
                         suffix={'years'}
                         maxValue={1000}

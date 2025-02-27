@@ -30,7 +30,7 @@ class LeaseTotal extends Data
         return new static(
             areaPercentage: $calculatedArea->toFloat(),
             annualRentPercentage: $leaseData->annualRent->percentageOf($totalRent)->toFloat(),
-            remainingTermMonths: BigDecimal::of($leaseData->remainingTerm)->multipliedBy(12)->toScale(2, RoundingMode::HALF_UP)->toFloat(),
+            remainingTermMonths: BigDecimal::of($leaseData->remainingTerm)->multipliedBy(12)->toScale(0, RoundingMode::CEILING)->toFloat(),
         );
     }
 }

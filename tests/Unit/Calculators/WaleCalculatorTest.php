@@ -20,7 +20,7 @@ it('calculates correct values', function () {
             address: '123 Fake Street',
             lettableArea: '100',
             annualRent: Money::make(100_000),
-            remainingTerm: '1.5',
+            remainingTerm: '4.7',
         ),
         new Lease(
             address: '23 Fake Street',
@@ -43,9 +43,9 @@ it('calculates correct values', function () {
         ->leaseTotals->toHaveCount(2)
         ->leaseTotals->first()->areaPercentage->toBe(33.33)
         ->leaseTotals->first()->annualRentPercentage->toBe(25.0)
-        ->leaseTotals->first()->remainingTermMonths->toBe(18.0)
-        ->waleTotal->totalYearsByArea->toBe(2.0)
-        ->waleTotal->totalYearsByIncome->toBe(2.07);
+        ->leaseTotals->first()->remainingTermMonths->toBe(57.0)
+        ->waleTotal->totalYearsByArea->toBe(3.06)
+        ->waleTotal->totalYearsByIncome->toBe(2.87);
 });
 
 it('handles if the totals sum to zero', function () {
