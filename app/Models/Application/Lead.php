@@ -93,7 +93,7 @@ class Lead extends Model implements FamResource
         'introducer_last_name',
         'introducer_email',
         'introducer_phone',
-        'introducer_busiess_name',
+        'introducer_business_name',
         'introducer_business_abn',
     ];
 
