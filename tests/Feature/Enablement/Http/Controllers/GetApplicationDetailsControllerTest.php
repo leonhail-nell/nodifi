@@ -193,4 +193,33 @@ describe(GetApplicationDetailsController::class, function () {
                 }
             );
     });
+
+    it('will sum multiple monthly values for all accommodation expenses', function () {
+        Passport::actingAs($this->actor);
+
+        $this->application->expenses()->saveMany([
+            Expense::factory()->renterAgent()->create(),
+            Expense::factory()->renterPrivate()->create(),
+            Expense::factory()->boarder()->create(),
+            Expense::factory()->employerProvided()->create(),
+            Expense::factory()->livingWithParents()->create(),
+        ]);
+
+        getJson(route('api.v2.applications.enablement.application-details', [
+            'application' => $this->application->guid,
+        ]))
+            ->assertOk()
+            ->tap(
+                function ($response) {
+                    expect($response->json())
+                        ->id->toBe($this->application->id)
+                        ->and($response->json('generalExpenses'))
+                        ->accommodationExpenses->renterAgent->value->toBe('3466.66')
+                        ->accommodationExpenses->renterPrivate->value->toBe('1950.00')
+                        ->accommodationExpenses->boarder->value->toBe('1800.00')
+                        ->accommodationExpenses->employerProvided->value->toBe('10694.66')
+                        ->accommodationExpenses->livingWithParents->value->toBe('1083.34');
+                }
+            );
+    });
 });

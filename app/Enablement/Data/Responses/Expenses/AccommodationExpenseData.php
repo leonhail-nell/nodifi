@@ -34,11 +34,21 @@ class AccommodationExpenseData extends Data
     public static function fromAccommodationExpenses(?Collection $accommodationExpenses): self
     {
         return new self(
-            renterAgent: Money::make($accommodationExpenses?->first->hasKind(Expense::renterAgent())?->monthly_amount),
-            renterPrivate: Money::make($accommodationExpenses?->first->hasKind(Expense::renterPrivate())?->monthly_amount),
-            boarder: Money::make($accommodationExpenses?->first->hasKind(Expense::boarder())?->monthly_amount),
-            employerProvided: Money::make($accommodationExpenses?->first->hasKind(Expense::employerProvided())?->monthly_amount),
-            livingWithParents: Money::make($accommodationExpenses?->first->hasKind(Expense::livingWithParents())?->monthly_amount),
+            renterAgent: Money::make(0)->add(
+                ...$accommodationExpenses?->filter->hasKind(Expense::renterAgent())?->pluck('monthly_amount') ?: []
+            ),
+            renterPrivate: Money::make(0)->add(
+                ...$accommodationExpenses?->filter->hasKind(Expense::renterPrivate())?->pluck('monthly_amount') ?: []
+            ),
+            boarder: Money::make(0)->add(
+                ...$accommodationExpenses?->filter->hasKind(Expense::boarder())?->pluck('monthly_amount') ?: []
+            ),
+            employerProvided: Money::make(0)->add(
+                ...$accommodationExpenses?->filter->hasKind(Expense::employerProvided())?->pluck('monthly_amount') ?: []
+            ),
+            livingWithParents: Money::make(0)->add(
+                ...$accommodationExpenses?->filter->hasKind(Expense::livingWithParents())?->pluck('monthly_amount') ?: []
+            ),
         );
     }
 }

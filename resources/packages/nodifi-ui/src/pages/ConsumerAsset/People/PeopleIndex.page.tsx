@@ -265,7 +265,11 @@ export const PeopleIndex = () => {
     }
   }, [addNotification, application, changePersonRole, personId]);
 
-  const hasCurrentAddress = !!addresses.data?.find((address) => address.type === 'Current');
+  const hasCurrentAddress = useMemo(() => {
+    return !!addresses.data?.find(
+      (address: App.ApplicationForms.People.Data.Responses.OccupancyData) => address.type === 'Current'
+    );
+  }, [addresses.data]);
 
   const earliestOccupancyStartDate = useMemo(() => {
     if (!addresses.data || addresses.data.length === 0) return;
