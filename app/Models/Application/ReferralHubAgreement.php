@@ -21,6 +21,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property-read \App\Models\Application\Group $group
  * @property-read \App\Models\Application\ReferralHubAgreementTerms $terms
  * @property-read string|null $document_url
+ * @property-read \Carbon\CarbonImmutable|null $terminated_at
+ * @property-read \Carbon\CarbonImmutable|null $executed_at
+ * @property-read \Carbon\CarbonImmutable|null $deleted_at
  */
 class ReferralHubAgreement extends Model
 {
@@ -42,6 +45,7 @@ class ReferralHubAgreement extends Model
         'terminated_by_id' => 'string',
         'executed_at' => 'datetime',
         'terminated_at' => 'datetime',
+        'deleted_at' => 'datetime',
     ];
 
     public function createdBy(): BelongsTo
@@ -116,6 +120,13 @@ class ReferralHubAgreement extends Model
     {
         return filled($this->executed_at)
             && filled($this->terminated_at)
+            && is_null($this->deleted_at);
+    }
+
+    public function isPending(): bool
+    {
+        return is_null($this->executed_at)
+            && is_null($this->terminated_at)
             && is_null($this->deleted_at);
     }
 

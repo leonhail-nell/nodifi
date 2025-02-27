@@ -53,8 +53,8 @@ describe(TerminateOwnedReferralHubAgreementController::class, function () {
         ))->assertUnauthorized();
     });
 
-    it('shows a validation error if the agreement is not active/executed', function () {
-        $this->agreement->update(['executed_at' => null]);
+    it('shows a validation error if the agreement is not active or pending', function () {
+        $this->agreement->update(['terminated_at' => now()]);
 
         putJson(
             uri: route(

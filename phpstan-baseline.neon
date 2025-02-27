@@ -16696,16 +16696,6 @@ parameters:
 			path: app/Models/Application/Reference.php
 
 		-
-			message: "#^Call to function is_null\\(\\) with Carbon\\\\CarbonImmutable will always evaluate to false\\.$#"
-			count: 2
-			path: app/Models/Application/ReferralHubAgreement.php
-
-		-
-			message: "#^Result of && is always false\\.$#"
-			count: 2
-			path: app/Models/Application/ReferralHubAgreement.php
-
-		-
 			message: "#^Match arm is unreachable because previous comparison is always true\\.$#"
 			count: 1
 			path: app/Models/Application/ReferralHubAgreementFee.php

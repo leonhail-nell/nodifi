@@ -1253,25 +1253,11 @@
                     "photo": ""
                 },
                 "createdAt": "2024-12-23",
-                "executedBy": {
-                    "name": "",
-                    "title": "",
-                    "email": "testing.admin@nodifi.com.au",
-                    "phone": "",
-                    "address": "",
-                    "photo": ""
-                },
-                "executedAt": "2024-12-23",
-                "terminatedBy": {
-                    "name": "",
-                    "title": "",
-                    "email": "testing.admin@nodifi.com.au",
-                    "phone": "",
-                    "address": "",
-                    "photo": ""
-                },
-                "terminatedAt": "2024-12-23",
-                "status": "Agreement Terminated",
+                "executedBy": null,
+                "executedAt": null,
+                "terminatedBy": null,
+                "terminatedAt": null,
+                "status": "Agreement Pending",
                 "documentPath": null,
                 "documentUrl": null,
                 "fees": [

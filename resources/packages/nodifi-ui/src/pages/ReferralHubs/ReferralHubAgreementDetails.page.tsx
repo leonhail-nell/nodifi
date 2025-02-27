@@ -177,7 +177,7 @@ export const ReferralHubAgreementDetails = () => {
           />
         </Stack>
 
-        {data?.agreement?.status === EnumsReferralHubsReferralHubAgreementStatus.AgreementActive ? (
+        {data?.agreement?.status !== EnumsReferralHubsReferralHubAgreementStatus.AgreementTerminated ? (
           <Stack justifyContent={'center'} alignItems={'end'}>
             <Button variant={'contained'} color={'error'} loading={terminating} onClick={setOpen}>
               Terminate Agreement

@@ -116,4 +116,34 @@ describe(TerminateOwnedReferralHubAgreement::class, function () {
 
         Mail::assertNotQueued(TerminateOwnedReferralHubAgreementMailable::class);
     });
+
+    it('terminates a pending agreement', function () {
+        Mail::fake();
+
+        $this->agreement->update([
+            'executed_at' => null,
+            'executed_by_id' => null,
+        ]);
+
+        app(TerminateOwnedReferralHubAgreement::class)->__invoke(
+            $this->hubAppManager,
+            $this->agreement->refresh()
+        );
+
+        expect($this->agreement->refresh())
+            ->terminated_at->not->toBeNull()
+            ->terminated_by_id->toEqual($this->hubAppManager->id);
+
+        Mail::assertQueued(
+            TerminateOwnedReferralHubAgreementMailable::class,
+            function (TerminateOwnedReferralHubAgreementMailable $mailable) {
+                expect($mailable)
+                    ->referralHub->id->toBe($this->hub->id)
+                    ->hasSubject('Referral Agreement Terminated | Asset Finance Exchange')
+                    ->and($mailable)->assertSeeInHtml('Referral Agreement Terminated');
+
+                return $mailable->hasTo($this->agreementUser->email, $this->agreementUser->name);
+            }
+        );
+    });
 });

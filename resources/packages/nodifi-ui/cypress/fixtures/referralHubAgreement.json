@@ -586,11 +586,333 @@
                 ]
             }
         },
+        "pendingAgreement": {
+            "canExecute": true,
+            "canSend": false,
+            "hub": {
+                "id": "261696397763256320",
+                "name": "LMG Asset Finance",
+                "logoPath": "\/assets\/img\/no-image.png",
+                "loanTypes": [
+                    "Consumer Asset",
+                    "Commercial Asset",
+                    "Business Funding",
+                    "Personal Loan"
+                ],
+                "description": "Et rem voluptas amet sit aut quis voluptate. Aperiam corporis sed ducimus ab et. Qui voluptates et impedit amet asperiores tenetur sequi.",
+                "available": true,
+                "supportsCoPilot": true,
+                "createdAt": "2024-12-23",
+                "agreementStatus": "Agreement Pending",
+                "fees": [
+                    {
+                        "loanType": "Personal Loan",
+                        "feeType": "flat-fee",
+                        "description": "$220 to $330",
+                        "fees": [
+                            {
+                                "minimumNaf": {
+                                    "value": "0.00",
+                                    "currency": "$0.00"
+                                },
+                                "feePaid": {
+                                    "value": "220.00",
+                                    "currency": "$220.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "24000.00",
+                                    "currency": "$24,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "24001.00",
+                                    "currency": "$24,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "330.00",
+                                    "currency": "$330.00"
+                                },
+                                "maximumNaf": null
+                            }
+                        ]
+                    },
+                    {
+                        "loanType": "Consumer Asset",
+                        "feeType": "flat-fee",
+                        "description": "$220 to $550",
+                        "fees": [
+                            {
+                                "minimumNaf": {
+                                    "value": "0.00",
+                                    "currency": "$0.00"
+                                },
+                                "feePaid": {
+                                    "value": "220.00",
+                                    "currency": "$220.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "24000.00",
+                                    "currency": "$24,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "24001.00",
+                                    "currency": "$24,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "330.00",
+                                    "currency": "$330.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "49000.00",
+                                    "currency": "$49,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "49001.00",
+                                    "currency": "$49,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "440.00",
+                                    "currency": "$440.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "99000.00",
+                                    "currency": "$99,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "99001.00",
+                                    "currency": "$99,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "550.00",
+                                    "currency": "$550.00"
+                                },
+                                "maximumNaf": null
+                            }
+                        ]
+                    },
+                    {
+                        "loanType": "Commercial Asset",
+                        "feeType": "flat-fee",
+                        "description": "$220 to $550",
+                        "fees": [
+                            {
+                                "minimumNaf": {
+                                    "value": "0.00",
+                                    "currency": "$0.00"
+                                },
+                                "feePaid": {
+                                    "value": "220.00",
+                                    "currency": "$220.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "24000.00",
+                                    "currency": "$24,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "24001.00",
+                                    "currency": "$24,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "330.00",
+                                    "currency": "$330.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "49000.00",
+                                    "currency": "$49,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "49001.00",
+                                    "currency": "$49,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "440.00",
+                                    "currency": "$440.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "99000.00",
+                                    "currency": "$99,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "99001.00",
+                                    "currency": "$99,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "550.00",
+                                    "currency": "$550.00"
+                                },
+                                "maximumNaf": null
+                            }
+                        ]
+                    },
+                    {
+                        "loanType": "Business Funding",
+                        "feeType": "flat-fee",
+                        "description": "$220 to $550",
+                        "fees": [
+                            {
+                                "minimumNaf": {
+                                    "value": "0.00",
+                                    "currency": "$0.00"
+                                },
+                                "feePaid": {
+                                    "value": "220.00",
+                                    "currency": "$220.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "24000.00",
+                                    "currency": "$24,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "24001.00",
+                                    "currency": "$24,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "330.00",
+                                    "currency": "$330.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "49000.00",
+                                    "currency": "$49,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "49001.00",
+                                    "currency": "$49,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "440.00",
+                                    "currency": "$440.00"
+                                },
+                                "maximumNaf": {
+                                    "value": "99000.00",
+                                    "currency": "$99,000.00"
+                                }
+                            },
+                            {
+                                "minimumNaf": {
+                                    "value": "99001.00",
+                                    "currency": "$99,001.00"
+                                },
+                                "feePaid": {
+                                    "value": "550.00",
+                                    "currency": "$550.00"
+                                },
+                                "maximumNaf": null
+                            }
+                        ]
+                    }
+                ],
+                "email": null,
+                "phone": null
+            },
+            "terms": {
+                "name": "Referral Agreement",
+                "content": "<h2>Recital<\/h2>\n            <ol class=\"type-A\">\n              <li>The Referrer operates a mortgage broking business.<\/li>\n              <li>\n                The Loan Writer either holds an ACL or is a Corporate Credit Representative and has the ability to\n                provide Credit Activities.\n              <\/li>\n              <li>\n                The Referrer has agreed to refer Clients to the Loan Writer and the Loan Writer has agreed to remunerate\n                the Referrer for the referral, on the following terms and conditions.\n              <\/li>\n              <li>\n                LMG has agreed to administer certain components of the referral arrangement between the Referrer and\n                Loan Writer on the following terms and conditions.\n              <\/li>\n            <\/ol>\n            <h2>Definitions<\/h2>\n            <p>In this Agreement, unless the contrary intention appears:<\/p>\n            <ul>\n              <li>\n                <strong>ACL<\/strong> means an Australian Credit Licence as referred to in section 29 of the National\n                Consumer Credit Protection Act 2009 (Cth).\n              <\/li>\n              <li>\n                <strong>Agreed Service<\/strong> means the services referred to in Item 3 of Schedule 1.\n              <\/li>\n              <li>\n                <strong>Agreement<\/strong> means this agreement (as amended from time to time) and includes the Recitals\n                and any Schedules and Annexures.\n              <\/li>\n              <li>\n                <strong>Business Day<\/strong> means a day on which banks are open for business in Brisbane, Queensland,\n                excluding a Saturday, Sunday or public holiday.\n              <\/li>\n              <li>\n                <strong>Client<\/strong> means a client of the Referrer\u2019s Business.\n              <\/li>\n              <li>\n                <strong>Client Information<\/strong> means any personal information about a Client that the Referrer may\n                provide to the Loan Writer in the course of, or in connection with, the referral of a Client to the Loan\n                Writer, including any information contained in messages exchanged on the Micro Hub.\n              <\/li>\n              <li>\n                <strong>Credit Assistance<\/strong> has the meaning given by section 8 of the National Consumer Credit\n                Protection Act 2009 (Cth).\n              <\/li>\n              <li>\n                <strong>GST<\/strong> means goods and services tax payable in relation to any supply in accordance with\n                the A New Tax System (Goods and Services) Act 1999 and Regulations as amended from time to time.\n              <\/li>\n              <li>\n                <strong>Micro Hub Agreement<\/strong> means the agreement entered into between LMG and the Loan Writer in\n                relation to the Micro Hub.\n              <\/li>\n              <li>\n                <strong>Micro Hub<\/strong> means the integrated loan and referral hub issued by LMG and\/or any Related\n                Body Corporate.\n              <\/li>\n              <li>\n                <strong>Referral Fee<\/strong> means the fee payable to the Referrer pursuant to and calculated in\n                accordance with clauses 5 and 6 of this Agreement.\n              <\/li>\n              <li>\n                <strong>Referral Service<\/strong> means the service referred to in clause 3.\n              <\/li>\n              <li>\n                <strong>Referred Client<\/strong> means a Client in respect of whom a Referral Request has been provided\n                to the Loan Writer.\n              <\/li>\n              <li>\n                <strong>Referrer\u2019s Business<\/strong> means the mortgage broking business carried on by the Referrer.\n              <\/li>\n              <li>\n                <strong>Related Body Corporate<\/strong> has the meaning given to that term in section 50 of the\n                Corporations Act 2001.\n              <\/li>\n            <\/ul>\n            <h2>Referral Service<\/h2>\n            <ol>\n              <li>\n                The Referrer agrees that it may refer Clients to the Loan Writer to obtain an Agreed Service from the\n                Loan Writer, and the referral must only consist of:\n                <ol class=\"type-a\">\n                  <li>Informing the Client that the Loan Writer is able to provide the Agreed Service;<\/li>\n                  <li>\n                    Obtaining the Client\u2019s consent to pass its name and contact details (\u201cClient Details\u201d) to the Loan\n                    Writer;\n                  <\/li>\n                  <li>\n                    Through the Micro Hub or in any other manner approved by LMG, passing on the Client Details to the\n                    Loan Writer within 5 Business Days; and\n                  <\/li>\n                  <li>\n                    Where required by the LMG Policies, disclosing to the Client that the Referrer receives a Referral\n                    Fee in respect of the Referral Service. Such disclosure must occur at the same time the Referral\n                    Service is provided and be in the same form as the Referral Service.\n                  <\/li>\n                <\/ol>\n              <\/li>\n            <\/ol>\n            <h2>Referral Fee<\/h2>\n            <ol start=\"2\">\n              <li>\n                In consideration for the referrals by the Referrer, the Loan Writer agrees to pay the Referrer a\n                Referral Fee (which is inclusive of GST) based on upfront fees and commission as set out in Item 4 of\n                Schedule 1 on receipt by the Loan Writer of a valid tax invoice from the Referrer (Tax Invoice). Tax\n                Invoices will be generated by the Referrer through the Micro Hub. It is the Referrer\u2019s responsibility to\n                generate Tax Invoices for all Referral Fees owing. The Referrer and Loan Writer agree that, absent\n                manifest error, the Tax Invoice will be correct with respect to Referral Fee due and payable by the Loan\n                Writer to the Referrer.\n              <\/li>\n              <li>\n                The Referral Fee may be varied by LMG with 30 days\u2019 prior written notice being provided to the Referrer\n                and Loan Writer. The variation will be effective from the date specified in the notice provided that the\n                variation will be ineffective to the extent that it operates to reduce any Referral Fee payable to the\n                Referrer prior to service of the notice.\n              <\/li>\n              <li>\n                Notwithstanding clauses 5 and 6 above, the Referrer acknowledges that the Loan Writer\u2019s obligations to\n                pay a Referral Fee for a referral is subject to the Loan Writer\u2019s entitlement to receive and the actual\n                receipt of the upfront fees or commission from the Referred Client or product issuer.\n              <\/li>\n              <li>\n                The Loan Writer acknowledges that LMG may hold funds on behalf of the Loan Writer pursuant to the Micro\n                Hub Agreement (Available Funds). During the Term, the Loan Writer irrevocably appoints LMG as its agent\n                to pay any Referral Fee owing to the Referrer under any Tax Invoice. The Loan Writer authorises LMG to\n                effect such payment immediately upon a Tax Invoice being generated by the Referrer, or at such other\n                time LMG considers appropriate in its absolute discretion. LMG will not be required to make such payment\n                if the sum of the payment exceeds the Available Funds. LMG will not be liable or responsible for failing\n                to make any payment to the Referrer, and to the extent any Tax Invoices remain outstanding, the Referrer\n                agrees that it only has recourse against the Loan Writer for any losses or claims incurred as a result.\n              <\/li>\n              <li>\n                If for any reason the Loan Writer is required to repay any of the fees or commissions referred to in\n                clause 5 to a product issuer (Clawed Back Commission), then the Referrer shall refund to the Loan Writer\n                the whole or part of any Referral Fees it has received from the Loan Writer in respect of the Clawed\n                Back Commission. Until the Clawed Back Commission is repaid or offset in accordance with clause 9, it\n                represents an amount due and payable by the Referrer to the Loan Writer.\n              <\/li>\n              <li>\n                The Loan Writer shall be entitled to offset any amount owed by the Referrer to the Loan Writer under\n                clause 8 against payment of any future Referral Fees to the Referrer. The Referrer and Loan Writer agree\n                that LMG is entitled to include any Clawed Back Commission as a deduction in any Tax Invoices generated\n                by the Micro Hub.\n              <\/li>\n              <li>\n                Apart from the Referral Fee, the Referrer is not entitled to any other commission, benefits or other\n                remuneration from the Loan Writer or LMG, or in relation to the Referral Service, and it must bear any\n                expenses incurred in complying with its obligations under this Agreement.\n              <\/li>\n              <li>\n                If LMG reasonably considers that there has been an error in a Tax Invoice generated by the Micro Hub, it\n                must inform the Referrer and Loan Writer and provide particulars of the error. The Referrer or Loan\n                Writer will be liable to the other for an amount which represents an overpayment or underpayment in\n                Referral Fees or Clawed Back Commissions (as the case may be), and the Referrer and Loan Writer agree\n                that LMG may adjust an amount in any Tax Invoice which is required to reflect the underpayment or\n                overpayment amount.\n              <\/li>\n            <\/ol>\n            <h2>Referral Fee<\/h2>\n            <ol start=\"10\">\n              <li>\n                The Referrer will observe, and ensures that its employees and agents observe, the provisions governing\n                its conduct as set out in this Agreement.\n              <\/li>\n              <li>\n                The Referrer:\n                <ul>\n                  <li>\n                    Agrees to comply with any policies and procedures implemented by LMG in relation to the Referral\n                    Service (LMG Policies);\n                  <\/li>\n                  <li>\n                    Agrees to maintain in force at all times during the Term professional indemnity insurance with an\n                    insurer for such minimum sum insured as approved by LMG;\n                  <\/li>\n                  <li>\n                    Must not bind, represent that it has authority to act on behalf of, or otherwise make any\n                    representations or warranties on behalf of, the Loan Writer or LMG; or\n                  <\/li>\n                  <li>Must not represent or hold itself out as an agent or employee of the Loan Writer or LMG.<\/li>\n                <\/ul>\n              <\/li>\n              <li>\n                The Referrer shall in respect of all matters contemplated by this Agreement:\n                <ul>\n                  <li>\n                    Comply with all relevant laws and regulations, and all circulars, regulatory guides, class orders\n                    and guidelines issued by the Australian Securities and Investments Commission; and\n                  <\/li>\n                  <li>\n                    Conduct the Referrer\u2019s Business and all referrals in a proper and efficient manner and observe\n                    accepted ethical standards.\n                  <\/li>\n                <\/ul>\n              <\/li>\n              <li>\n                The Referrer will observe, and ensures that its employees and agents observe, the provisions governing\n                its conduct as set out in this Agreement.\n              <\/li>\n            <\/ol>\n            <h2>Liability<\/h2>\n            <ol start=\"14\">\n              <li>\n                Notwithstanding any other term of this Agreement, and to the maximum extent permitted by law, LMG\u2019s\n                aggregate liability under or in connection with this Agreement will be limited to an amount which is no\n                greater than:\n                <ul>\n                  <li>$10,000; and<\/li>\n                  <li>\n                    The total amount of Referral Fees paid or owing to the Referrer in the 12 months preceding the date\n                    on which the claim giving rise to the liability arose.\n                  <\/li>\n                <\/ul>\n              <\/li>\n              <li>\n                No party will be liable for any indirect, incidental, special or consequential loss or damage, loss of\n                profits or anticipated profits, economic loss, loss of business opportunity or loss of data irrespective\n                of whether the party had been advised of or knew of the possibility of the loss or damage.\n              <\/li>\n            <\/ol>\n            <h2>Restraint<\/h2>\n            <ol start=\"16\">\n              <li>\n                The Loan Writer agrees to the Referrer that, it will not during the Restraint Periods, either directly\n                or indirectly, do or engage in any of the following, without the Referrer\u2019s prior written consent:\n                <ul>\n                  <li>\n                    Contact, approach, market to, canvass or solicit business from a Referred Client, other than where\n                    it solely relates to the provision of the Agreed Services; or\n                  <\/li>\n                <\/ul>\n              <\/li>\n              <li>\n                The agreement by the Loan Writer in clause 21 applies to it acting in any capacity including:\n                <ol class=\"type-a\">\n                  <li>Either alone or in partnership or association with another person;<\/li>\n                  <li>As principal, agent, representative, financier, director, officer or employee;<\/li>\n                  <li>As member, shareholder, debenture holder, note holder or holder of any other security; or<\/li>\n                  <li>As trustee of or as a consultant or adviser to any person.<\/li>\n                <\/ol>\n              <\/li>\n              <li>\n                Clause 22 and 23 have effect during the Restraint Period as comprising each of the separate provisions\n                which results from each combination of a capacity referred to in clause 22, a category of conduct\n                referred to in clause 21, a period referred to in clause 24. Each of these separate provisions operates\n                during the Restraint Period concurrently and independently. If any separate provision is unenforceable,\n                illegal or void that provision is severed and the other separate provisions remain in force during the\n                Restraint Period.\n              <\/li>\n              <li>\n                Restraint Period means:\n                <ol class=\"type-a\">\n                  <li>\n                    A period of 12 months after the date this Agreement is terminated in accordance with clause 25\n                    (Term);\n                  <\/li>\n                  <li>A period of 6 months after the end of the Term; and<\/li>\n                  <li>A period of 3 months after the end of the Term.<\/li>\n                <\/ol>\n              <\/li>\n            <\/ol>\n            <h2>Termination<\/h2>\n            <ol start=\"20\">\n              <li>\n                Termination\n                <ol>\n                  <li>\n                    <strong>Termination by LMG<\/strong>\n                    <p>This Agreement may be immediately terminated by LMG where:<\/p>\n                    <ol class=\"type-a\">\n                      <li>\n                        Either the Loan Writer or Broker are in breach of this Agreement (Defaulting Party) and, where\n                        such breach is capable of remedy, the Defaulting Party has failed to remedy the breach to the\n                        satisfaction of LMG within 14 days after receiving written notice of the breach from LMG;\n                      <\/li>\n                      <li>\n                        The Referrer ceases to hold any consents, authority or licence necessary for the Referrer to\n                        carry on the Referrer\u2019s Business;\n                      <\/li>\n                      <li>\n                        The Loan Writer ceases to hold any consents, licenses or authorisations necessary for the Loan\n                        Writer to provide the Agreed Services;\n                      <\/li>\n                      <li>\n                        The Micro Hub is discontinued or LMG provides notice that it intends to discontinue some or all\n                        of the Micro Hub;\n                      <\/li>\n                      <li>The Micro Hub Agreement is terminated or otherwise ceases; or<\/li>\n                      <li>The Referral Service is or becomes inconsistent with the law.<\/li>\n                    <\/ol>\n                  <\/li>\n                <\/ol>\n              <\/li>\n              <li>\n                <strong>Termination by either party<\/strong>\n                <p>\n                  This Agreement may be terminated without cause by any party giving the others at least 30 days\u2019 prior\n                  written notice to the other party.\n                <\/p>\n              <\/li>\n              <li>\n                <strong>No further claim<\/strong>\n                <p>\n                  If this Agreement is terminated under clause 20.1(b), 15.1(c) or under clause 20.1(a) (but only if the\n                  Referrer is the Defaulting Party) the Referrer has no further claim against the Loan Writer for any\n                  Referral Fee, except for Referral Fees in arrears as at the date of termination where the Client has\n                  actually become, or becomes, a Client of the Loan Writer. After the Term, the Loan Writer is\n                  responsible for paying any and all Referral Fees owing to the Referrer.\n                <\/p>\n              <\/li>\n              <li>\n                On termination of this Agreement:\n                <ol class=\"type-a\">\n                  <li>\n                    The Loan Writer shall account for all Referral Fees in arrears within 60 days following termination.\n                  <\/li>\n                  <li>\n                    The Referrer will return to the Loan Writer at its expense, all documentation and other information\n                    provided to it by the Loan Writer.\n                  <\/li>\n                <\/ol>\n              <\/li>\n            <\/ol>\n            <h2>General<\/h2>\n            <ol start=\"24\">\n              <li>\n                General\n                <ol>\n                  <li>\n                    Notices\n                    <p>\n                      A notice or other communication connected with this Agreement (Notice) has no legal effect unless\n                      it is in writing. In addition to any other method of service provided by law, the Notice may be:\n                    <\/p>\n                    <ol class=\"type-a\">\n                      <li>Sent by e-mail to the e-mail address of the addressee; or<\/li>\n                      <li>\n                        Sent by prepaid post or delivered to the address of the addressee set out in this Agreement or\n                        subsequently notified by the addressee to the other parties in writing.\n                      <\/li>\n                    <\/ol>\n                    <p>A Notice must be treated as given and received, if:<\/p>\n                    <ol class=\"type-a\">\n                      <li>\n                        Sent by post, on the 2nd Business Day (at the address to which it is posted) after posting;\n                      <\/li>\n                      <li>\n                        Sent by e-mail before 5pm on a Business Day at the place of receipt, on the day it is sent or\n                        notified and otherwise on the next Business Day at the place of receipt; or\n                      <\/li>\n                      <li>\n                        Otherwise delivered before 5pm on a Business Day at the place of delivery, upon delivery, and\n                        otherwise on the next Business Day at the place of delivery\n                      <\/li>\n                    <\/ol>\n                  <\/li>\n                  <li>\n                    Entire Agreement\n                    <p>\n                      This Agreement constitutes the entire agreement between the parties with respect to its subject\n                      matter, and contains all of the representations, warranties, covenants and agreements of such\n                      parties and there are no oral statements, representations, undertakings, covenants or agreements\n                      between the parties expressed or implied except as are herein contained.\n                    <\/p>\n                  <\/li>\n                  <li>\n                    Amendment\n                    <p>\n                      Subject to clause 5, any amendment to this Agreement must be in writing and signed by the parties.\n                    <\/p>\n                  <\/li>\n                  <li>\n                    Costs\n                    <p>\n                      Each party agrees to bear their own costs of and incidental to the preparation and execution of\n                      this Agreement.\n                    <\/p>\n                  <\/li>\n                  <li>\n                    Governing Law\n                    <p>\n                      This Agreement shall be governed by and construed in accordance with the laws of Queensland. Each\n                      party submits to the non-exclusive jurisdiction of courts exercising jurisdiction there.\n                    <\/p>\n                  <\/li>\n                  <li>\n                    Confidentiality\n                    <p>\n                      The terms of this Agreement and any information supplied under it (including without limitation\n                      the Client Information) are strictly confidential and the Referrer and Loan Writer must not\n                      disclose them to any third party to this agreement, other than as permitted herein, without the\n                      prior written consent of LMG, provided that the Referrer and Loan Writer may disclose information:\n                    <\/p>\n                    <ol class=\"type-a\">\n                      <li>\n                        To the extent that they are legally required to do so by any governmental agency or\n                        instrumentality acting within its powers or to comply with applicable law or regulation;\n                      <\/li>\n                      <li>To the extent required to comply with its obligations under this Agreement; or<\/li>\n                      <li>\n                        Which is in or becomes part of the public domain other than through breach of this Agreement\n                      <\/li>\n                    <\/ol>\n                  <\/li>\n                  <li>\n                    Severance\n                    <p>\n                      Wherever possible, each provision of this Agreement is to be interpreted in such a manner as to be\n                      effective and valid under the proper law of this Agreement. If any provision of this Agreement or\n                      the application thereof to any party or circumstance is prohibited by or is invalid by law, that\n                      provision is ineffective to the extent of such prohibition or invalidity only and the operation of\n                      the balance of this Agreement is not affected.\n                    <\/p>\n                  <\/li>\n                  <li>\n                    Relationship\n                    <p>\n                      The relationship created by this Agreement shall not be construed to create any legal relationship\n                      of employment, joint venture, agency or partnership. The Referrer is not, and will not become, a\n                      representative of the Loan Writer or LMG as a result of entering into this Agreement.\n                    <\/p>\n                  <\/li>\n                  <li>\n                    Assignment\n                    <p>\n                      The Loan Writer or Referrer cannot validly assign any right or benefit under this Agreement\n                      without the prior written consent of LMG.\n                    <\/p>\n                  <\/li>\n                <\/ol>\n              <\/li>\n            <\/ol>"
+            },
+            "agreement": {
+                "id": "261697102648958976",
+                "group": {
+                    "id": "1",
+                    "name": "Testing Group",
+                    "slug": "testing-group"
+                },
+                "createdBy": {
+                    "name": "",
+                    "title": "",
+                    "email": "testing.admin@nodifi.com.au",
+                    "phone": "",
+                    "address": "",
+                    "photo": ""
+                },
+                "createdAt": "2024-12-23",
+                "executedBy": null,
+                "executedAt": null,
+                "status": "Agreement Pending",
+                "terminatedBy":  null,
+                "terminatedAt": null,
+                "documentPath": null,
+                "documentUrl": null,
+                "fees": [
+                    {
+                        "loanType": "Personal Loan",
+                        "feeType": "percentage",
+                        "description": "2.0% up to $1,000",
+                        "fees": [
+                            {
+                                "amount": 2,
+                                "maximum": {
+                                    "value": "1000.00",
+                                    "currency": "$1,000.00"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "loanType": "Consumer Asset",
+                        "feeType": "percentage",
+                        "description": "2.0% up to $1,000",
+                        "fees": [
+                            {
+                                "amount": 2,
+                                "maximum": {
+                                    "value": "1000.00",
+                                    "currency": "$1,000.00"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "loanType": "Commercial Asset",
+                        "feeType": "percentage",
+                        "description": "2.0% up to $1,000",
+                        "fees": [
+                            {
+                                "amount": 2,
+                                "maximum": {
+                                    "value": "1000.00",
+                                    "currency": "$1,000.00"
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "loanType": "Business Funding",
+                        "feeType": "percentage",
+                        "description": "2.0% up to $1,000",
+                        "fees": [
+                            {
+                                "amount": 2,
+                                "maximum": {
+                                    "value": "1000.00",
+                                    "currency": "$1,000.00"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
         "terminatedAgreement": {
             "canExecute": true,
             "canSend": false,
             "hub": {
-                "id": "261646148755283968",
+                "id": "261686766668255232",
                 "name": "LMG Asset Finance",
                 "logoPath": "\/assets\/img\/no-image.png",
                 "loanTypes": [

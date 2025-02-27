@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
 
-class TerminateOwnedReferralHubAgreement
+final class TerminateOwnedReferralHubAgreement
 {
     public function __invoke(User $user, ReferralHubAgreement $referralHubAgreement, bool $sendTerminateMailable = true): void
     {
@@ -33,7 +33,7 @@ class TerminateOwnedReferralHubAgreement
         );
 
         throw_unless(
-            $referralHubAgreement->isActive(),
+            $referralHubAgreement->isActive() || $referralHubAgreement->isPending(),
             ReferralHubAgreementException::noAgreementExists()
         );
 

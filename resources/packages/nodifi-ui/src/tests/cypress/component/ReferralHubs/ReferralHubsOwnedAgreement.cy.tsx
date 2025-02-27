@@ -1,6 +1,6 @@
 import { EnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
-import { currentUser } from '@cy/fixtures';
-import { http, HttpResponse } from 'msw';
+import { currentUser, referralHubAgreement } from '@cy/fixtures';
+import { HttpResponse, http } from 'msw';
 
 describe('Referral Hub Owned Agreements', () => {
   it('shows a list of owned agreements for a hub owner', () => {
@@ -28,6 +28,7 @@ describe('Referral Hub Owned Agreements', () => {
     ]);
 
     cy.contains('Referral Agreements').should('exist');
+    cy.contains('span', 'Agreement Active').should('exist');
 
     cy.getByData('agreements-table').should('exist');
     cy.getByData('agreements-table')
@@ -64,5 +65,68 @@ describe('Referral Hub Owned Agreements', () => {
     cy.intercept('http://localhost/referral-hubs/owned/agreements');
 
     cy.contains('h4', "This page doesn't exist").should('exist');
+  });
+
+  it('can view and terminate a pending agreement', () => {
+    cy.navigateTo('/marketplace/owned');
+
+    cy.worker([
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json(currentUser.get.hubowner);
+      }),
+
+      http.get(`http://localhost/referral-hubs/owned/agreements/:id`, () => {
+        return HttpResponse.json(referralHubAgreement.get.pendingAgreement);
+      }),
+    ]);
+
+    cy.contains('Referral Agreements').should('exist');
+    cy.contains('span', 'Agreement Active').should('not.exist');
+
+    cy.getByData('agreements-table').should('exist');
+    cy.getByData('agreements-table')
+      .find('tbody')
+      .contains(EnumsReferralHubsReferralHubAgreementStatus.AgreementPending)
+      .click();
+
+    cy.contains('Manage Referral Agreement').should('exist');
+
+    cy.scrollTo('bottom');
+
+    cy.clickButton('Terminate Agreement');
+
+    cy.contains('Terminate Agreement?').should('exist');
+    cy.clickByData('primary-action');
+
+    cy.getByData('agreements-table').find('tbody').find('tr').should('have.length', 10);
+  });
+
+  it('can view a terminated agreement from the list of owned agreements', () => {
+    cy.navigateTo('/marketplace/owned');
+
+    cy.worker([
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json(currentUser.get.hubowner);
+      }),
+
+      http.get(`http://localhost/referral-hubs/owned/agreements/:id`, () => {
+        return HttpResponse.json(referralHubAgreement.get.terminatedAgreement);
+      }),
+    ]);
+
+    cy.contains('Referral Agreements').should('exist');
+    cy.contains('span', 'Agreement Terminated').should('exist');
+
+    cy.getByData('agreements-table').should('exist');
+    cy.getByData('agreements-table')
+      .find('tbody')
+      .contains(EnumsReferralHubsReferralHubAgreementStatus.AgreementTerminated)
+      .click();
+
+    cy.contains('Manage Referral Agreement').should('exist');
+
+    cy.scrollTo('bottom');
+
+    cy.contains('Terminate Agreement').should('not.exist');
   });
 });
