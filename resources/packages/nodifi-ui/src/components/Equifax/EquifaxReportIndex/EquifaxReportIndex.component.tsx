@@ -188,7 +188,7 @@ export const EquifaxReportIndex = () => {
                     />
                   </TableCell>
                   <TableCell onClick={() => handleRowClick(report)}>
-                    <Typography variant="small">{format(report.createdAt, DateFormat.DAY_MONTH_YEAR_TIME)}</Typography>
+                    <Typography variant="small">{format(report.createdAt, DateFormat.DAY_MONTH_YEAR)}</Typography>
                   </TableCell>
                   <TableCell align="right">
                     {report.status === EquifaxEnumsStatus.Complete &&
