@@ -298,7 +298,7 @@ export const AmortisationCalculator = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => (window.location.href = `/applications/${application}/loan-details`),
+          onClick: () => navigate(-1),
         }}
       />
     </PageContainer>
