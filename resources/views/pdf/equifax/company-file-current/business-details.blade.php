@@ -44,7 +44,7 @@
           {{ $details->registrySummary->businessAddress->street ?? '' }}
           {{ $details->registrySummary->businessAddress->locality ?? '' }}
           {{ $details->registrySummary->businessAddress->state ?? ''  }}
-          {{ $details->registrySummary->businessAddress->postcode ?: '-'  }}
+          {{ $details?->registrySummary?->businessAddress?->postcode ?: '-'  }}
         </div>
     </div>
 
@@ -70,7 +70,7 @@
           {{ $registeredOfficeAddress->street ?? '' }}
           {{ $registeredOfficeAddress->locality ?? '' }}
           {{ $registeredOfficeAddress->state->value ?? ''  }}
-          {{ $registeredOfficeAddress->postcode ?: '-'  }}  
+          {{ $registeredOfficeAddress?->postcode ?: '-'  }}  
         </div>
     </div>
 </div>
