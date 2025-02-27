@@ -23,10 +23,13 @@ class AddressData extends Data
 
     public static function fromArray(array $array, string $prefix = 'ns7'): self
     {
+        $unit = Arr::get($array, "{$prefix}:address.{$prefix}:address-line2") ?: Arr::get($array, "{$prefix}:address-line2", '');
+        $street = Arr::get($array, "{$prefix}:address.{$prefix}:street") ?: Arr::get($array, "{$prefix}:street", '');
+
         return new self(
             type: Arr::get($array, "{$prefix}:address-type._attributes.description", ''),
             startDate: Carbon::make(Arr::get($array, "{$prefix}:start-date.{$prefix}:date")),
-            street: Arr::get($array, "{$prefix}:address.{$prefix}:street") ?: Arr::get($array, "{$prefix}:street", ''),
+            street: filled($unit) ? sprintf('%s, %s', $unit, $street) : $street,
             locality: Arr::get($array, "{$prefix}:address.{$prefix}:locality") ?: Arr::get($array, "{$prefix}:locality", ''),
             state: State::tryFromNull(Arr::get($array, "{$prefix}:address.{$prefix}:state") ?: Arr::get($array, "{$prefix}:state")),
             postcode: Arr::get($array, "{$prefix}:address.{$prefix}:postcode") ?: Arr::get($array, "{$prefix}:postcode", ''),

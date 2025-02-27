@@ -35,3 +35,27 @@ it('maps address data correctly', function () {
         ->postcode->toBe('2194')
         ->careOfText->toBe('Gina Brown');
 });
+
+it('maps the unit number in address data correctly', function () {
+    $xml = $this->xmlFixture('equifax/company-file-current/600818737');
+    $result = XmlToArray::convert($xml)['soapenv:Envelope']['soap:Body'] ?? [];
+    $company = $result['ns5:company-file-current-response']['ns5:company-file'] ?? [];
+    $addresses = Arr::get(
+        $company,
+        'ns5:asic-organisation-extract.ns7:company-addresses.ns7:company-address'
+    );
+
+    expect(
+        $address = AddressData::collection(collect($addresses)->map(
+            fn ($addresses) => AddressData::fromArray($addresses)
+        ))
+    )
+        ->toHaveCount(2)
+        ->and($address->first())
+        ->type->toBe('Registered Office')
+        ->startDate->toDateString()->toBe('2022-10-12')
+        ->street->toBe('UNIT 1, 15 ARNOLD STREET')
+        ->locality->toBe('CRANBOURNE')
+        ->state->toBe(State::Victoria)
+        ->postcode->toBe('3977');
+});

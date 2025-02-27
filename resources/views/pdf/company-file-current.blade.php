@@ -16,6 +16,8 @@
 
     @include('pdf.equifax.company-file-current.company-details', ['details' => $companyFileCurrentData->company])
 
+    @include('pdf.equifax.company-file-current.organisation-details', ['details' => $companyFileCurrentData->organisation])
+
     @include('pdf.equifax.company-file-current.addresses', ['addresses' => $companyFileCurrentData->addresses])
 
     @include('pdf.equifax.company-file-current.company-officers', ['officers' => $companyFileCurrentData->officers])

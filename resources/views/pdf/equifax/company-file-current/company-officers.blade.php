@@ -3,9 +3,9 @@
   $individualOfficers = $officers->toCollection()->filter(fn($officer) => $officer->type->value === 'Individual');
 @endphp
 @if($individualOfficers->isNotEmpty())
-<h4 class="text-muted">Principal Executive Officer</h4>
 
 @foreach($individualOfficers as $individual)
+    <h4 class="text-muted">{{ $individual?->role ?: '-' }}</h4>
     <div class="row">
     <div class="col-3 mt-2">
         <div class="strong one-line">First Name</div>
@@ -72,9 +72,11 @@
 @endphp
 
 @if($organisations->isNotEmpty())
-<h4 class="text-muted">Principal Executive Officer</h4>
 
 @foreach($organisations as $organisation)
+
+<h4 class="text-muted">{{ $organisation?->role ?: '-' }}</h4>
+
 <div class="row">
     <div class="col-3 mt-2"> 
         <div class="strong one-line">Organisation Number</div>
