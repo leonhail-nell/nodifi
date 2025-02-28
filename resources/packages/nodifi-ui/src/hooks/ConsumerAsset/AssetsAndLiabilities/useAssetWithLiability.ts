@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
-import { NodifiEnumKindsPerson } from '@/types/enums';
+import { TypeOfNodifiEnumKindsBusiness, TypeOfNodifiEnumKindsPerson } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (
@@ -8,7 +8,10 @@ const transformResponse = (
 ): AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType => {
   return {
     assignedTo: data.assignedTo,
-    assignedToKind: NodifiEnumKindsPerson.Person,
+    assignedToKind: data.assignedToKind as Extract<
+      '4-1' | '5-1',
+      TypeOfNodifiEnumKindsPerson | TypeOfNodifiEnumKindsBusiness
+    >,
     kind: data.kind,
     value: data.value.value ?? '',
     description: data.description,
