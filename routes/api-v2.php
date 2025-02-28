@@ -523,7 +523,7 @@ Route::middleware('auth:mycrm,api')->group(function () {
             Route::post('apply', EquifaxApplyController::class)->name('apply');
             Route::post('ppsr', PpsrController::class)->name('ppsr');
             Route::post('beneficial-owner', BeneficialOwnerController::class)->name('beneficial-owner');
-            Route::post('company-file-current', CompanyFileCurrentController::class)->name('company-file-current')->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
+            Route::post('company-file-current', CompanyFileCurrentController::class)->name('company-file-current');
         });
 
         Route::prefix('group')->group(function () {

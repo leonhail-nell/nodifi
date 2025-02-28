@@ -62,6 +62,7 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
     title: 'Company File (Current)',
     type: 'vertical',
     icon: FolderOpenIcon,
+    route: 'company-file-current',
     chip: {
       label: '$0',
     },
