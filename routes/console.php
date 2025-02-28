@@ -26,3 +26,8 @@ Schedule::command('tenants:run "app:nodificrm:sync" --tenants=386db926-eb40-433a
 Schedule::command('tenants:run "app:nodificrm:sync" --tenants=386db926-eb40-433a-8b5f-9db690056e41 --argument groupId=925599625322942464 -vvv')
     ->environments(['production'])
     ->dailyAt('01:30')->timezone('Australia/Adelaide');
+
+// Equifax Monthly Billing Report
+Schedule::command('tenants:run "report:equifax-billing-report" --tenants=386db926-eb40-433a-8b5f-9db690056e41')
+    ->environments(['production'])
+    ->monthlyOn(1, '05:00')->timezone('Australia/Adelaide');

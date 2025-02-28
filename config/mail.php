@@ -99,5 +99,9 @@ return [
             'address' => explode(',', (string) env('MAIL_PLATFORM_ERRORS', 'platformsupport@nodifi.com.au')),
             'name' => 'Nodifi Platform Error',
         ],
+        'equifax_reporting' => [
+            'billing_to' => explode(',', env('REPORTING_EQUIFAX_DOCUMENT_RECIPIENTS') ?: ''),
+            'billing_cc' => explode(',', env('REPORTING_EQUIFAX_DOCUMENT_RECIPIENTS_CC') ?: ''),
+        ],
     ],
 ];
