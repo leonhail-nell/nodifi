@@ -110,30 +110,37 @@
     </thead>
     <tbody>
     @foreach($chargeDocuments as $document)
-      <tr>
-          <td>{{ $document->number ?: '-' }}</td>
-          <td>{{ $document->formCode ?: '-' }}</td>
-          <td>{{ $document->numberOfPages ?: '-' }}</td>
-          <td>{{ $document->lodgedDate?->format('d/m/Y') ?: '-' }}</td>
-          <td>{{ $document->processedDate?->format('d/m/Y') ?: '-' }}</td>
-      </tr>
-      @php
-        $additionalDocuments = $document->additionalDocuments->toCollection();
-      @endphp
-      @if( $additionalDocuments->isNotEmpty())
+        @if($document?->additionalDocuments->toCollection()->isNotEmpty())
           <tr>
-            <td style="border-bottom: none;"></td>
-            <td colspan="4" class="text-muted">Additional Documents</td>
+            <td style="border: none">{{ $document->number ?: '-' }}</td>
+            <td style="border: none">{{ $document->formCode ?: '-' }}</td>
+            <td style="border: none">{{ $document->numberOfPages ?: '-' }}</td>
+            <td style="border: none">{{ $document->lodgedDate?->format('d/m/Y') ?: '-' }}</td>
+            <td style="border: none">{{ $document->processedDate?->format('d/m/Y') ?: '-' }}</td>
           </tr>
-          @foreach($additionalDocuments as $additionalDocument)
           <tr>
-            <td style="border-bottom: none;"></td>
-            <td class="text-sm">{{ $additionalDocument->subFormCode ?: '-' }}</td>
-            <td class="text-sm" colspan="3">{{ $additionalDocument->description ?: '-' }}</td>
+              <td style="border: none"></td>
+              <td colspan="4" style="border: none">
+                <div class="text-muted">Additional Documents</div>
+              </td>
           </tr>
-          @endforeach
-      @endif
-    @endforeach
+            @foreach($document?->additionalDocuments as $additionalDocument)
+              <tr>
+                  <td @if(!$loop->last) style="border: none" @endif></td>
+                  <td class="text-sm">{{ $additionalDocument->subFormCode ?: '-' }}</td>
+                  <td class="text-sm" colspan="3">{{ $additionalDocument->description ?: '-'  }}</td>
+              </tr>
+            @endforeach
+          @else
+            <tr>
+                <td>{{ $document->number ?: '-' }}</td>
+                <td>{{ $document->formCode ?: '-' }}</td>
+                <td>{{ $document->numberOfPages ?: '-' }}</td>
+                <td>{{ $document->lodgedDate?->format('d/m/Y') ?: '-' }}</td>
+                <td>{{ $document->processedDate?->format('d/m/Y') ?: '-' }}</td>
+            </tr>
+          @endif
+      @endforeach
     </tbody>
 </table><!-- /.table -->
 @else
