@@ -92,7 +92,11 @@
         "reportingPeriod": null,
         "revenue": null,
         "depreciation": null,
-        "annualProfitBeforeTax": null
+        "annualProfitBeforeTax": null,
+        "netStandardPay": {
+          "value": "100400.00",
+          "currency": "$100,400.00"
+        }
       }
     ],
     "previousIncomes": []

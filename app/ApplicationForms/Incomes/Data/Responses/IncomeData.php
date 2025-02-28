@@ -63,6 +63,7 @@ class IncomeData extends Data
         public ?Money $revenue,
         public ?Money $depreciation,
         public ?Money $annualProfitBeforeTax,
+        public ?Money $netStandardPay,
     ) {}
 
     public static function fromIncomeAndPerson(Income $income, Person $person): self
@@ -122,6 +123,9 @@ class IncomeData extends Data
                 : null,
             annualProfitBeforeTax: filled($income->profit_before_tax_annual)
                 ? Money::make($income->profit_before_tax_annual)
+                : null,
+            netStandardPay: filled($income->net_standard_pay)
+                ? Money::make($income->net_standard_pay)
                 : null,
         );
     }

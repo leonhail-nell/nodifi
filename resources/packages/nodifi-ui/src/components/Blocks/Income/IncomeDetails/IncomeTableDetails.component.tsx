@@ -122,7 +122,7 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
             />
             <BaseSalaryWageDetailsRow
               kind={kind}
-              netStandardPay={row.monthlyAmount?.currency}
+              netStandardPay={row.netStandardPay?.currency}
               incomePeriod={row.period}
               grossAnnualIncome={row.grossAnnualIncome?.currency}
               netMonthlyAmount={row.monthlyAmount?.currency}
