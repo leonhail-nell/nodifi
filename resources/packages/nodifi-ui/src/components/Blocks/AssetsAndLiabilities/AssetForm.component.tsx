@@ -15,6 +15,7 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
     register,
     control,
     watch,
+    resetField,
     formState: { errors },
   } = useFormContext<AssetsAndLiabilitiesAssetFormSchemaType>();
 
@@ -81,7 +82,10 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       id={'financialInstitution'}
-                      onChange={(_, data) => onChange(data ?? null)}
+                      onChange={(_, data) => {
+                        onChange(data ?? null);
+                        resetField('otherInstitution', { defaultValue: '' });
+                      }}
                       value={value ?? null}
                       isOptionEqualToValue={(option, value) => option === value}
                       options={Object.values(NodifiEnumValuesFinancialInstitution)}
@@ -107,9 +111,7 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
                 fieldId={'otherInstitution'}
                 error={!!errors.otherInstitution}
                 errorMessage={errors.otherInstitution?.message}
-                renderField={() => (
-                  <TextField id={'otherInstitution'} {...register('otherInstitution', { shouldUnregister: true })} />
-                )}
+                renderField={() => <TextField id={'otherInstitution'} {...register('otherInstitution')} />}
               />
             )}
 
