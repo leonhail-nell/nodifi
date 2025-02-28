@@ -1,7 +1,13 @@
 import { PageActionsProps } from '@/components';
 import { AppBar, Button, Divider, Toolbar } from '@mui/material';
 
-export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ...rest }: PageActionsProps) => {
+export const PageActions = ({
+  primaryAction,
+  secondaryAction,
+  tertiaryAction,
+  quaternaryAction,
+  ...rest
+}: PageActionsProps) => {
   return (
     <AppBar
       position="sticky"
@@ -47,6 +53,21 @@ export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ..
           >
             {primaryAction?.text}
           </Button>
+        )}
+        {quaternaryAction && (
+          <>
+            <Divider orientation={'vertical'} variant={'middle'} sx={{ height: 38 }} flexItem />
+            <Button
+              key={'stepper-quaternary-action'}
+              variant={'contained'}
+              {...(quaternaryAction.icon && { startIcon: <quaternaryAction.icon /> })}
+              onClick={quaternaryAction.onClick}
+              {...quaternaryAction.buttonProps}
+              data-testid="quaternaryAction"
+            >
+              {quaternaryAction?.text}
+            </Button>
+          </>
         )}
       </Toolbar>
     </AppBar>

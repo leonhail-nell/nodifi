@@ -9,7 +9,7 @@ import {
   PageTitle,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useApplicant, useDeleteIncome, useIncome, useModal, useUpdateIncome } from '@/hooks';
+import { useApplicant, useApplicationType, useDeleteIncome, useIncome, useModal, useUpdateIncome } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
@@ -22,6 +22,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditEmployment = () => {
   const { application, person, income: incomeId } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { data: income, isSuccess, isFetching } = useIncome(application, person, incomeId, { useErrorBoundary: true });
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const { mutate: updateIncome, isLoading: updateIncomeIsLoading } = useUpdateIncome();
@@ -144,26 +145,35 @@ export const EditEmployment = () => {
     return kind ? `Edit ${t(`kinds:${kind}`)} History` : 'Edit Employment History';
   }, [kind]);
 
-  const handleSave = useCallback(() => {
-    if (!application || !person || !incomeId) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application || !person || !incomeId) return;
 
-    handleSubmit(
-      (data) => {
-        updateIncome(
-          { application, person, income: incomeId, data },
-          {
-            onSuccess: () => {
-              navigate('../..');
-            },
-            onError: () => {
-              addNotification({ title: 'Failed to add employment history', severity: 'error' });
-            },
-          }
-        );
-      },
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, handleSubmit, incomeId, navigate, person, updateIncome]);
+      handleSubmit(
+        (data) => {
+          updateIncome(
+            { application, person, income: incomeId, data },
+            {
+              onSuccess: () => {
+                addNotification({ title: 'Successfully income added', severity: 'success' });
+
+                if (resetForm) {
+                  navigate('../create');
+                } else {
+                  navigate('../');
+                }
+              },
+              onError: () => {
+                addNotification({ title: 'Failed to add employment history', severity: 'error' });
+              },
+            }
+          );
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [addNotification, application, handleSubmit, incomeId, navigate, person, updateIncome]
+  );
 
   const handleDeleteIncome = useCallback(() => {
     if (!application || !person || !incomeId) return;
@@ -209,7 +219,7 @@ export const EditEmployment = () => {
         <PageActions
           primaryAction={{
             text: 'Save',
-            onClick: handleSave,
+            onClick: () => handleSave({ resetForm: false }),
             buttonProps: { loading: updateIncomeIsLoading },
           }}
           secondaryAction={{
@@ -221,6 +231,13 @@ export const EditEmployment = () => {
             buttonProps: { variant: 'text', color: 'error', startIcon: <DeleteOutlined /> },
             onClick: open,
           }}
+          {...(!isCommercialLending && {
+            quaternaryAction: {
+              text: 'Save & New',
+              onClick: () => handleSave({ resetForm: true }),
+              buttonProps: { loading: updateIncomeIsLoading },
+            },
+          })}
         />
       </PageContainer>
     </>

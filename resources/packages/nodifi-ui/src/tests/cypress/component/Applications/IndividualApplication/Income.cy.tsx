@@ -1,6 +1,12 @@
 import { EmploymentJobStatusOptions, PeopleFrequencyOptions, stateOptions } from '@/constants';
-import { NodifiEnumValuesEmploymentJobStatus } from '@/types/enums';
-import { application, incomes, person } from '@cy/fixtures';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesEmploymentJobStatus,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
+import { application, financialScorecardCalculator, incomes, person, roleTree } from '@cy/fixtures';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 
@@ -112,6 +118,8 @@ describe('Income Step', () => {
 
     cy.clickByData('primaryAction');
 
+    cy.contains('Successfully income added').should('exist');
+
     cy.contains('h2', 'Income').should('exist');
 
     cy.contains('p', '2 years, 5 months').should('exist');
@@ -151,6 +159,124 @@ describe('Income Step', () => {
       cy.contains('p', 'Work Allowance').parent().contains('p', '$100.00').should('exist');
       cy.contains('p', 'On Probation').parent().contains('p', '-').should('exist');
     });
+  });
+
+  it('can add income and reset form for new entry', () => {
+    cy.clickButton('Income');
+
+    cy.contains('PAYG Employment').click();
+
+    cy.getByName('individualIncome.startDate')
+      .clear()
+      .type(format(sub(new Date(), { months: 5 }), 'dd/MM/yyyy'));
+
+    cy.getByName('individualIncome.onProbation').should('exist');
+
+    cy.clickByData('primaryAction');
+    cy.contains('On probation is required').should('exist');
+
+    cy.radioByName('individualIncome.onProbation', ['No']);
+    cy.contains('On probation is required').should('not.exist');
+
+    cy.radioByName('individualIncome.onProbation', ['Yes']);
+    cy.contains('On probation is required').should('not.exist');
+
+    cy.getByName('individualIncome.startDate')
+      .clear()
+      .type(format(sub(new Date(), { years: 2 }), 'dd/MM/yyyy'));
+    cy.getByName('individualIncome.onProbation').should('not.exist');
+
+    cy.autocomplete('individualIncome.employmentStatus', EmploymentJobStatusOptions);
+    cy.getByName('individualIncome.employmentStatus').should('have.value', EmploymentJobStatusOptions.at(-1)?.label);
+
+    cy.getByName('individualIncome.jobTitle').clear().type('Pumpkin Farmer');
+    cy.getByName('individualIncome.jobTitle').should('have.value', 'Pumpkin Farmer');
+
+    cy.getByName('individualIncomeEmployerDetails.employerName').clear().type('Pumpkin Farm');
+    cy.getByName('individualIncomeEmployerDetails.employerName').should('have.value', 'Pumpkin Farm');
+
+    cy.getByName('individualIncomeEmployerDetails.abn').clear().type('12345678901');
+    cy.getByName('individualIncomeEmployerDetails.abn').should('have.value', '12345678901');
+
+    cy.clickButton('Show Manual Address');
+
+    cy.getByData('manual-address-form').should('exist');
+
+    cy.getByName('individualIncomeEmployerDetails.address.streetNumber').clear().type('1');
+    cy.getByName('individualIncomeEmployerDetails.address.streetNumber').should('have.value', '1');
+    cy.getByName('individualIncomeEmployerDetails.address.streetName').clear().type('Pumpkin');
+    cy.getByName('individualIncomeEmployerDetails.address.streetName').should('have.value', 'Pumpkin');
+    cy.getByName('individualIncomeEmployerDetails.address.streetType').clear().type('Farm');
+    cy.getByName('individualIncomeEmployerDetails.address.streetType').should('have.value', 'Farm');
+    cy.getByName('individualIncomeEmployerDetails.address.suburb').clear().type('Pumpkinville');
+    cy.getByName('individualIncomeEmployerDetails.address.suburb').should('have.value', 'Pumpkinville');
+    cy.getByName('individualIncomeEmployerDetails.address.postcode').clear().type('1234');
+    cy.getByName('individualIncomeEmployerDetails.address.postcode').should('have.value', '1234');
+
+    cy.autocomplete('individualIncomeEmployerDetails.address.state', Object.values(stateOptions));
+    cy.getByName('individualIncomeEmployerDetails.address.state').should('have.value', stateOptions.at(-1)?.label);
+
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.name').clear().type('Pumpkin Pete');
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.name').should('have.value', 'Pumpkin Pete');
+
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.landline').clear().type('1234567890');
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.landline').should('have.value', '12 3456 7890');
+
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.directMobile').clear().type('0987654321');
+    cy.getByName('individualIncomeEmployerDetails.contactPerson.directMobile').should('have.value', '09 8765 4321');
+
+    cy.getByName('individualIncomeBaseSalary.netStandardPay').clear().type('100000');
+    cy.getByName('individualIncomeBaseSalary.netStandardPay').should('have.value', '100,000');
+
+    cy.autocomplete('individualIncomeBaseSalary.incomePeriod', PeopleFrequencyOptions);
+    cy.getByName('individualIncomeBaseSalary.incomePeriod').should('have.value', PeopleFrequencyOptions.at(-1)?.label);
+
+    cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').clear().type('120000');
+    cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').should('have.value', '120,000');
+
+    cy.getByName('individualIncomeAdditionalPackage.overtimePay').clear().type('100');
+    cy.getByName('individualIncomeAdditionalPackage.overtimePay').should('have.value', '100');
+
+    cy.getByName('individualIncomeAdditionalPackage.bonus').clear().type('100');
+    cy.getByName('individualIncomeAdditionalPackage.bonus').should('have.value', '100');
+
+    cy.getByName('individualIncomeAdditionalPackage.commission').clear().type('100');
+    cy.getByName('individualIncomeAdditionalPackage.commission').should('have.value', '100');
+
+    cy.getByName('individualIncomeAdditionalPackage.workAllowance').clear().type('100');
+    cy.getByName('individualIncomeAdditionalPackage.workAllowance').should('have.value', '100');
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.clickByData('quaternaryAction');
+
+    cy.contains('Successfully income added').should('exist');
+    cy.getByData('previous-income-table').should('not.exist');
+    cy.contains('Add Income').should('exist');
+  });
+
+  it('can update income and reset form for new entry', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.contains('PAYG Employment').click();
+    cy.getByName('individualIncomeBaseSalary.netStandardPay').clear().type('120000');
+    cy.getByName('individualIncomeBaseSalary.netStandardPay').should('have.value', '120,000');
+
+    cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').clear().type('100000');
+    cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').should('have.value', '100,000');
+
+    cy.clickByData('quaternaryAction');
+
+    cy.contains('Successfully income updated').should('exist');
+    cy.contains('Add Income').should('exist');
   });
 
   it('can add a previous PAYG employment income', () => {
@@ -216,6 +342,8 @@ describe('Income Step', () => {
     ]);
 
     cy.clickByData('primaryAction');
+
+    cy.contains('Successfully income added').should('exist');
 
     cy.getByData('previous-income-table').within(() => {
       cy.get('tbody').children().should('have.length', 2);
@@ -301,5 +429,58 @@ describe('Income Step', () => {
     cy.clickButton('Back');
 
     cy.containsExact('Income').should('exist');
+  });
+
+  it('hide save and new button for commercial lending application', () => {
+    const nodeId = roleTree.get.structures.at(0)?.children?.at(0)?.children.at(0)?.id;
+    const entityId = roleTree.get.structures.at(0)?.children?.at(0)?.children.at(0)?.entity.id;
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          applicationType: NodifiEnumValuesApplicationType.CommercialLending,
+          applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
+          isCommercial: true,
+          loan: {
+            ...application.get.loan,
+            loanType: NodifiEnumValuesLoanType.Unknown,
+          },
+        });
+      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/calculators/${financialScorecardCalculator.get.discoveryScorecard.id}`,
+        () => {
+          return HttpResponse.json(financialScorecardCalculator.get.discoveryScorecard);
+        }
+      ),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree/${nodeId}`, () => {
+        return HttpResponse.json(roleTree.get.structures.at(0)?.children?.at(0)?.children.at(0));
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${entityId}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${incomes.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.navigateTo(
+      `/v2/applications/${application.get.guid}/commercial/discovery/role-tree/${roleTree.get.structures.at(0)?.id}/${nodeId}/income/${incomes.get.id}`
+    );
+
+    cy.wait(500);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Income');
+    cy.contains('PAYG Employment').click();
+    cy.contains('Save & New').should('not.exist');
+
+    cy.clickButton('Cancel');
+    cy.contains('td', 'PAYG Employment').click();
+    cy.contains('Edit PAYG Employment').should('exist');
+    cy.contains('Save & New').should('not.exist');
   });
 });

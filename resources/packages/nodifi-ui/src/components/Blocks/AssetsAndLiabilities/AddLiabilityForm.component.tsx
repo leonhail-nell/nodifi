@@ -1,5 +1,5 @@
 import { LiabilityForm, PageActions } from '@/components';
-import { useCreateLiability } from '@/hooks';
+import { useApplicationType, useCreateLiability } from '@/hooks';
 import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '@/schemas';
@@ -17,9 +17,11 @@ export const AddLiabilityForm = ({
   assignedTo,
   assignedToKind,
   backButtonProps,
+  onSuccess,
 }: AddLiabilityFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { mutate: addLiability, isLoading: addLiabilityIsLoading } = useCreateLiability();
   const { addNotification } = useNotifications();
 
@@ -41,26 +43,38 @@ export const AddLiabilityForm = ({
     },
     mode: 'onBlur',
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, reset } = methods;
 
-  const handleSave = useCallback(() => {
-    if (!application) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application) return;
 
-    handleSubmit(
-      (data) =>
-        addLiability(
-          {
-            application,
-            data,
-          },
-          {
-            onSuccess: () => navigate(backButtonProps.to),
-            onError: () => addNotification({ title: 'Failed to create liability', severity: 'error' }),
-          }
-        ),
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addLiability, addNotification, application, backButtonProps.to, handleSubmit, navigate]);
+      handleSubmit(
+        (data) =>
+          addLiability(
+            {
+              application,
+              data,
+            },
+            {
+              onSuccess: () => {
+                if (resetForm) {
+                  reset();
+                  onSuccess?.();
+                } else {
+                  navigate(backButtonProps.to);
+                }
+
+                addNotification({ title: 'Successfully liability added', severity: 'success' });
+              },
+              onError: () => addNotification({ title: 'Failed to create liability', severity: 'error' }),
+            }
+          ),
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [addLiability, addNotification, application, backButtonProps.to, handleSubmit, navigate, reset, onSuccess]
+  );
 
   return (
     <Stack height={'100%'}>
@@ -71,7 +85,7 @@ export const AddLiabilityForm = ({
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
             loading: addLiabilityIsLoading,
           },
@@ -80,6 +94,13 @@ export const AddLiabilityForm = ({
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
+        {...(!isCommercialLending && {
+          quaternaryAction: {
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: addLiabilityIsLoading },
+          },
+        })}
       />
     </Stack>
   );

@@ -1,5 +1,5 @@
 import { PageActions, PropertyInvestmentForm } from '@/components';
-import { useCreateInvestmentProperty } from '@/hooks';
+import { useApplicationType, useCreateInvestmentProperty } from '@/hooks';
 import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import {
@@ -23,9 +23,11 @@ export const AddInvestmentForm = ({
   assignedToKind,
   applicants,
   backButtonProps,
+  onSuccess,
 }: AddInvestmentFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { mutate: createInvestmentProperty, isLoading: createInvestmentPropertyIsLoading } =
     useCreateInvestmentProperty();
   const { addNotification } = useNotifications();
@@ -64,31 +66,52 @@ export const AddInvestmentForm = ({
     },
     mode: 'onBlur',
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, reset } = methods;
 
-  const handleSave = useCallback(() => {
-    if (!application) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application) return;
 
-    handleSubmit(
-      (data) => {
-        createInvestmentProperty(
-          {
-            application,
-            data,
-          },
-          {
-            onSuccess: () => navigate(backButtonProps.to),
-            onError: () =>
-              addNotification({
-                title: 'Failed to add asset',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, backButtonProps.to, createInvestmentProperty, handleSubmit, navigate]);
+      handleSubmit(
+        (data) => {
+          createInvestmentProperty(
+            {
+              application,
+              data,
+            },
+            {
+              onSuccess: () => {
+                if (resetForm) {
+                  reset();
+                  onSuccess?.();
+                } else {
+                  navigate(backButtonProps.to);
+                }
+
+                addNotification({ title: 'Successfully asset added', severity: 'success' });
+              },
+              onError: () =>
+                addNotification({
+                  title: 'Failed to add asset',
+                  severity: 'error',
+                }),
+            }
+          );
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [
+      addNotification,
+      application,
+      backButtonProps.to,
+      createInvestmentProperty,
+      handleSubmit,
+      navigate,
+      reset,
+      onSuccess,
+    ]
+  );
 
   return (
     <Stack height={'100%'}>
@@ -99,7 +122,7 @@ export const AddInvestmentForm = ({
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
             loading: createInvestmentPropertyIsLoading,
           },
@@ -108,6 +131,13 @@ export const AddInvestmentForm = ({
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
+        {...(!isCommercialLending && {
+          quaternaryAction: {
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: createInvestmentPropertyIsLoading },
+          },
+        })}
       />
     </Stack>
   );

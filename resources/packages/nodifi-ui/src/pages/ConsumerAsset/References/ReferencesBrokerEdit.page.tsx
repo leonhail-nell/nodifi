@@ -71,26 +71,37 @@ export const ReferencesBrokerEdit = () => {
     );
   }, [addNotification, application, close, deleteReference, navigate, referenceId]);
 
-  const handleSave = useCallback(() => {
-    if (!application || !referenceId) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application || !referenceId) return;
 
-    methods.handleSubmit(
-      (data) => {
-        updateReference(
-          { application, reference: referenceId, data },
-          {
-            onSuccess: () => navigate('../'),
-            onError: () =>
-              addNotification({
-                title: 'Failed to update reference',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.log('Errors: ', errors)
-    )();
-  }, [application, referenceId, methods, updateReference, navigate, addNotification]);
+      methods.handleSubmit(
+        (data) => {
+          updateReference(
+            { application, reference: referenceId, data },
+            {
+              onSuccess: () => {
+                addNotification({ title: 'Successfully reference updated', severity: 'success' });
+
+                if (resetForm) {
+                  navigate('../create');
+                } else {
+                  navigate('../');
+                }
+              },
+              onError: () =>
+                addNotification({
+                  title: 'Failed to update reference',
+                  severity: 'error',
+                }),
+            }
+          );
+        },
+        (errors) => console.log('Errors: ', errors)
+      )();
+    },
+    [application, referenceId, methods, updateReference, navigate, addNotification]
+  );
 
   const pageTitle = useMemo(
     () => (reference?.kindId ? `Edit ${t(reference.kindId, { ns: 'kinds' })} Reference` : 'Edit Reference'),
@@ -127,7 +138,7 @@ export const ReferencesBrokerEdit = () => {
         <PageActions
           primaryAction={{
             text: 'Save',
-            onClick: handleSave,
+            onClick: () => handleSave({ resetForm: false }),
             buttonProps: {
               loading: updateReferenceIsLoading,
             },
@@ -144,6 +155,11 @@ export const ReferencesBrokerEdit = () => {
               color: 'error',
             },
             icon: Delete,
+          }}
+          quaternaryAction={{
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: updateReferenceIsLoading },
           }}
         />
       </PageContainer>

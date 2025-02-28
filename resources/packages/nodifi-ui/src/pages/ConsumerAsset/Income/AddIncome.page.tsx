@@ -9,7 +9,7 @@ import {
   PageTitle,
 } from '@/components';
 import { AddIncomeFormDefaults } from '@/constants/income';
-import { useApplicant, useApplicants, useCreateIncome } from '@/hooks';
+import { useApplicant, useApplicants, useApplicationType, useCreateIncome } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
@@ -21,6 +21,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export const AddIncome = () => {
   const { application, person } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
@@ -32,7 +33,7 @@ export const AddIncome = () => {
     defaultValues: AddIncomeFormDefaults(person),
     mode: 'onBlur',
   });
-  const { setValue, watch, handleSubmit, reset, getValues } = methods;
+  const { setValue, watch, handleSubmit, getValues, reset } = methods;
 
   const handleSelect = useCallback(
     (selectedItem: { value: { kind: string } }) => {
@@ -55,26 +56,35 @@ export const AddIncome = () => {
     navigate('../');
   }, [getValues, navigate, person, reset]);
 
-  const handleSave = useCallback(() => {
-    if (!application || !person) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application || !person) return;
 
-    handleSubmit(
-      (data) => {
-        createIncome(
-          { application, person, data },
-          {
-            onSuccess: () => {
-              navigate('../');
-            },
-            onError: () => {
-              addNotification({ title: 'Failed to add income', severity: 'error' });
-            },
-          }
-        );
-      },
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, createIncome, handleSubmit, navigate, person]);
+      handleSubmit(
+        (data) => {
+          createIncome(
+            { application, person, data },
+            {
+              onSuccess: () => {
+                addNotification({ title: 'Successfully income added', severity: 'success' });
+
+                if (resetForm) {
+                  reset();
+                } else {
+                  navigate('../');
+                }
+              },
+              onError: () => {
+                addNotification({ title: 'Failed to add income', severity: 'error' });
+              },
+            }
+          );
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [addNotification, application, createIncome, handleSubmit, navigate, person, reset]
+  );
 
   useEffect(() => {
     setValue(
@@ -107,13 +117,20 @@ export const AddIncome = () => {
         <PageActions
           primaryAction={{
             text: 'Save',
-            onClick: handleSave,
+            onClick: () => handleSave({ resetForm: false }),
             buttonProps: { loading: createIncomeIsLoading },
           }}
           secondaryAction={{
             text: 'Cancel',
             onClick: () => navigate('../'),
           }}
+          {...(!isCommercialLending && {
+            quaternaryAction: {
+              text: 'Save & New',
+              onClick: () => handleSave({ resetForm: true }),
+              buttonProps: { loading: createIncomeIsLoading },
+            },
+          })}
         />
       )}
     </PageContainer>

@@ -1,8 +1,261 @@
-import { application, assetsAndLiabilities, person } from '@cy/fixtures';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumApplicantType,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
+import { application, assetsAndLiabilities, financialScorecardCalculator, person, roleTree } from '@cy/fixtures';
+import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 
 describe('Assets and Liabilities', () => {
+  beforeEach(() => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+  });
+
   it('can add an asset', () => {
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Asset').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Cash in Bank').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Business Account').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.contains('h2', 'Add Record').should('exist');
+    cy.contains('Cash In Bank - Business Account').should('exist');
+    cy.contains('Asset Details').should('exist');
+
+    cy.getByName('value').clear().type('200000');
+    cy.autocomplete('financialInstitution', ['Bank Of South Australia']);
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.get);
+      }),
+      http.post(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities/assets`, () => {
+        return HttpResponse.json(assetsAndLiabilities.assets.post);
+      }),
+    ]);
+
+    cy.clickByData('primaryAction');
+    cy.contains('Successfully asset added').should('exist');
+
+    cy.contains('Cash in Bank').should('exist');
+    cy.contains('Cash in Bank').click();
+    cy.contains('$200,000.00').should('exist');
+    cy.contains('Bank Of South Australia').should('exist');
+  });
+
+  it('can add asset and liabilities', () => {
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Asset').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Vehicle - Other').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Boat').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.contains('h2', 'Add Record').should('exist');
+    cy.contains('Vehicle Other - Boat').should('exist');
+    cy.contains('Asset Details').should('exist');
+
+    cy.getByName('value').clear().type('34343');
+    cy.getByName('year').clear().type('2024');
+    cy.getByName('make').clear().type('test');
+    cy.getByName('model').clear().type('test');
+
+    cy.clickButton('Liability');
+    cy.getByName('liability.amountOwing').clear().type('2333');
+    cy.getByName('liability.amountFinanced').clear().type('233');
+    cy.autocomplete('liability.financialInstitution', ['Bank Of South Australia']);
+    cy.getByName('liability.toBePaidOut').within(() => {
+      cy.clickButton('No');
+    });
+    cy.getByName('liability.paymentAmount').clear().type('2333');
+    cy.autocomplete('liability.paymentFrequency', ['Monthly']);
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.get);
+      }),
+      http.post(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities/assets`, () => {
+        return HttpResponse.json(assetsAndLiabilities.assets.post);
+      }),
+    ]);
+
+    cy.clickByData('primaryAction');
+    cy.contains('Successfully asset added').should('exist');
+
+    cy.getByData('asset-liabilities-table').within(() => {
+      cy.contains('td', 'Vehicles').should('exist');
+      cy.contains('td', '$34,343.00').should('exist');
+      cy.contains('td', '$233.00').should('exist');
+      cy.contains('td', '$233.00').should('exist');
+      cy.contains('td', '$2,333.00').should('exist');
+      cy.contains('td', 'Vehicles').should('exist');
+
+      cy.contains('td', 'Vehicles').click();
+      cy.contains('p', 'Boat').should('exist');
+      cy.contains('span', '2024 test test').should('exist');
+      cy.contains('span', 'Bank Of South Australia').should('exist');
+    });
+  });
+
+  it('can add liability', () => {
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Unsecured Liability').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Other Liability').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('HECS-HELP').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.contains('h2', 'Add Record').should('exist');
+    cy.contains('HECS-HELP - Other Liability').should('exist');
+    cy.contains('Liability Details').should('exist');
+
+    cy.getByName('amountOwing').clear().type('2333');
+    cy.getByName('toBePaidOut').within(() => {
+      cy.clickButton('Yes');
+    });
+    cy.getByName('paymentAmount').clear().type('233');
+    cy.autocomplete('paymentFrequency', ['Monthly']);
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.get);
+      }),
+      http.post(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities/liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.liabilities.post);
+      }),
+    ]);
+
+    cy.clickByData('primaryAction');
+
+    cy.contains('Successfully liability added').should('exist');
+
+    cy.getByData('asset-liabilities-table').within(() => {
+      cy.contains('td', 'Other Liabilities').should('exist');
+      cy.contains('td', '$2,333.00').should('exist');
+      cy.contains('td', '$233.00').should('exist');
+
+      cy.contains('td', 'Other Liabilities').click();
+      cy.contains('p', 'HECS-HELP').should('exist');
+    });
+  });
+
+  it('can add property asset', () => {
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Asset').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Property - Investment').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.contains('h2', 'Add Record').should('exist');
+    cy.contains('Property Investment - Investment Property').should('exist');
+    cy.contains('Asset Details').should('exist');
+
+    cy.getByName('value').clear().type('34343');
+
+    cy.contains('Show Manual Address').click();
+    cy.getByName('address.streetNumber').clear().type('14');
+    cy.getByName('address.streetName').clear().type('Lightsview');
+    cy.getByName('address.streetType').clear().type('Avenue');
+    cy.getByName('address.suburb').clear().type('Lightsview');
+    cy.getByName('address.state').clear().type('South Australia');
+    cy.getByName('address.postcode').clear().type('5085');
+
+    cy.contains('Liability Details').should('exist');
+    cy.clickButton('Line Of Credit - Secured');
+    cy.getByName(`liabilities.${0}.amountOwing`).clear().type('2342');
+    cy.getByName(`liabilities.${0}.amountFinanced`).clear().type('233');
+    cy.autocomplete(`liabilities.${0}.financialInstitution`, ['AMP']);
+    cy.getByName(`liabilities.${0}.toBePaidOut`).within(() => {
+      cy.clickButton('Yes');
+    });
+    cy.getByName(`liabilities.${0}.paymentAmount`).clear().type('2333');
+    cy.autocomplete(`liabilities.${0}.paymentFrequency`, ['Monthly']);
+
+    cy.clickButton('Mortgage - Investment');
+    cy.getByName(`liabilities.${0}.amountOwing`).clear().type('12000');
+    cy.getByName(`liabilities.${0}.amountFinanced`).clear().type('1000');
+    cy.autocomplete(`liabilities.${0}.financialInstitution`, ['Afterpay']);
+    cy.getByName(`liabilities.${0}.toBePaidOut`).within(() => {
+      cy.clickButton('No');
+    });
+    cy.getByName(`liabilities.${0}.paymentAmount`).clear().type('100');
+    cy.autocomplete(`liabilities.${0}.paymentFrequency`, ['Weekly']);
+
+    cy.contains('Income Details').should('exist');
+    cy.clickButton('Rental Income');
+    cy.getByName('income.start')
+      .clear()
+      .type(format(sub(new Date(), { months: 5 }), 'dd/MM/yyyy'));
+    cy.getByName('income.amount').clear().type('1000');
+    cy.autocomplete('income.frequency', ['Monthly']);
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.get);
+      }),
+      http.post(
+        `http://localhost/applications/${application.get.guid}/forms/assets-liabilities/investment-properties`,
+        () => {
+          return HttpResponse.json(assetsAndLiabilities.assets.post);
+        }
+      ),
+    ]);
+
+    cy.clickByData('primaryAction');
+    cy.contains('Successfully asset added').should('exist');
+
+    cy.getByData('asset-liabilities-table').within(() => {
+      cy.contains('td', 'Property').should('exist');
+      cy.contains('td', '$34,343.00').should('exist');
+      cy.contains('td', '$1,233.00').should('exist');
+      cy.contains('td', '$14,342.00').should('exist');
+      cy.contains('td', '$2,766.33').should('exist');
+      cy.contains('td', 'Property').click();
+      cy.contains('Splits').should('exist');
+      cy.contains('p', 'AMP').should('exist');
+      cy.contains('p', 'Afterpay').should('exist');
+    });
+  });
+
+  it('can add asset and reset form for new entry', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
 
     cy.getByData('page-loader').should('not.exist');
@@ -33,16 +286,143 @@ describe('Assets and Liabilities', () => {
         return HttpResponse.json(assetsAndLiabilities.get);
       }),
       http.post(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities/assets`, () => {
-        return HttpResponse.json(assetsAndLiabilities.post);
+        return HttpResponse.json(assetsAndLiabilities.assets.post);
       }),
     ]);
 
-    cy.clickByData('primaryAction');
+    cy.clickByData('quaternaryAction');
+    cy.contains('Successfully asset added').should('exist');
 
-    cy.contains('Cash in Bank').should('exist');
-    cy.clickByData('ExpandMoreOutlinedIcon');
-    cy.contains('$200,000.00').should('exist');
-    cy.contains('Bank Of South Australia').should('exist');
+    cy.contains('Successfully asset added').should('exist');
+    cy.contains('Add Asset or Liability').should('exist');
+  });
+
+  it('can update asset and reset form for new entry', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.wait(500);
+
+    cy.worker([
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/assets-liabilities/assets/${assetsAndLiabilities.assets.get.id}`,
+        () => {
+          return HttpResponse.json(assetsAndLiabilities.assets.get);
+        }
+      ),
+    ]);
+
+    cy.getByData('asset-liabilities-table').within(() => {
+      cy.contains('td', 'Cash in Bank').should('exist');
+      cy.contains('td', 'Cash in Bank').click();
+      cy.contains('p', 'Business Account').should('exist');
+      cy.contains('p', 'Business Account').click();
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.contains('Cash In Bank - Business Account').should('exist');
+    cy.contains('Asset Details').should('exist');
+
+    cy.getByName('value').clear().type('130000');
+    cy.autocomplete('financialInstitution', ['AMP']);
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.get);
+      }),
+      http.patch(
+        `http://localhost/applications/${application.get.guid}/forms/assets-liabilities/assets/${assetsAndLiabilities.assets.patch.id}`,
+        () => {
+          return HttpResponse.json(assetsAndLiabilities.assets.patch);
+        }
+      ),
+    ]);
+
+    cy.clickByData('quaternaryAction');
+    cy.contains('Successfully asset updated').should('exist');
+
+    cy.contains('Add Asset or Liability').should('exist');
+  });
+
+  it('hide save and new button for commercial lending application', () => {
+    const nodeId = roleTree.get.structures.at(0)?.children?.at(0)?.children.at(0)?.id;
+    const entityId = roleTree.get.structures.at(0)?.children?.at(0)?.children.at(0)?.entity.id;
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          applicationType: NodifiEnumValuesApplicationType.CommercialLending,
+          applicantType: NodifiEnumApplicantType.Business,
+          applicationFormType: EnumsApplicationsApplicationFormType.Commercial,
+          isCommercial: true,
+          loan: {
+            ...application.get.loan,
+            loanType: NodifiEnumValuesLoanType.Unknown,
+          },
+        });
+      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/calculators/${financialScorecardCalculator.get.discoveryScorecard.id}`,
+        () => {
+          return HttpResponse.json(financialScorecardCalculator.get.discoveryScorecard);
+        }
+      ),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree/${nodeId}`, () => {
+        return HttpResponse.json(roleTree.get.structures.at(0)?.children?.at(0)?.children.at(0));
+      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/assets-liabilities/people/${entityId}`,
+        () => {
+          return HttpResponse.json(assetsAndLiabilities.get.primary);
+        }
+      ),
+    ]);
+
+    cy.navigateTo(
+      `/v2/applications/${application.get.guid}/commercial/discovery/role-tree/${roleTree.get.structures.at(0)?.id}/${nodeId}/assets-and-liabilities`
+    );
+
+    cy.wait(500);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Asset').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Cash in Bank').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Business Account').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+    cy.contains('Save & New').should('not.exist');
+
+    cy.clickButton('Cancel');
+
+    cy.worker([
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/assets-liabilities/assets/${assetsAndLiabilities.assets.get.id}`,
+        () => {
+          return HttpResponse.json(assetsAndLiabilities.assets.get);
+        }
+      ),
+    ]);
+
+    cy.getByData('asset-liabilities-table').within(() => {
+      cy.contains('td', 'Cash in Bank').should('exist');
+      cy.contains('td', 'Cash in Bank').click();
+      cy.contains('p', 'Business Account').should('exist');
+      cy.contains('p', 'Business Account').click();
+    });
+
+    cy.wait(500);
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.contains('Save & New').should('not.exist');
   });
 
   it('can see the generate statement of position button disabled when no individuals assets & liabilities', () => {

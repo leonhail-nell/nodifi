@@ -17,4 +17,5 @@ export interface PageActionsProps extends AppBarProps {
   primaryAction?: ActionProps & { buttonProps?: ButtonProps };
   secondaryAction?: ActionProps & { buttonProps?: ButtonProps };
   tertiaryAction?: ActionProps & { buttonProps?: ButtonProps };
+  quaternaryAction?: ActionProps & { buttonProps?: ButtonProps };
 }

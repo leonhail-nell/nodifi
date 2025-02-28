@@ -62,26 +62,38 @@ export const ReferencesBrokerAdd = () => {
     navigate('../');
   }, [navigate, referenceType, reset]);
 
-  const handleSave = useCallback(() => {
-    if (!application) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application) return;
 
-    handleSubmit(
-      (data) => {
-        addReference(
-          { application, data },
-          {
-            onSuccess: () => navigate('../'),
-            onError: () =>
-              addNotification({
-                title: 'Failed to add reference',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.log('Errors: ', errors)
-    )();
-  }, [addNotification, addReference, application, handleSubmit, navigate]);
+      handleSubmit(
+        (data) => {
+          addReference(
+            { application, data },
+            {
+              onSuccess: () => {
+                addNotification({ title: 'Successfully reference added', severity: 'success' });
+
+                if (resetForm) {
+                  reset();
+                  setReferenceType(undefined);
+                } else {
+                  navigate('../');
+                }
+              },
+              onError: () =>
+                addNotification({
+                  title: 'Failed to add reference',
+                  severity: 'error',
+                }),
+            }
+          );
+        },
+        (errors) => console.log('Errors: ', errors)
+      )();
+    },
+    [addNotification, addReference, application, handleSubmit, navigate, reset, setReferenceType]
+  );
 
   return (
     <PageContainer size="sm" disableGutters={false}>
@@ -105,7 +117,7 @@ export const ReferencesBrokerAdd = () => {
         <PageActions
           primaryAction={{
             text: 'Save',
-            onClick: handleSave,
+            onClick: () => handleSave({ resetForm: false }),
             buttonProps: {
               loading: addReferenceIsLoading,
             },
@@ -113,6 +125,11 @@ export const ReferencesBrokerAdd = () => {
           secondaryAction={{
             text: 'Cancel',
             onClick: () => navigate(`../`),
+          }}
+          quaternaryAction={{
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: addReferenceIsLoading },
           }}
         />
       )}

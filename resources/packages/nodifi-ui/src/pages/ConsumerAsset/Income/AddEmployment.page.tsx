@@ -9,7 +9,7 @@ import {
   PageTitle,
 } from '@/components';
 import { AddEmploymentFormDefaults } from '@/constants';
-import { useApplicant, useCreateIncome, useIncomes } from '@/hooks';
+import { useApplicant, useApplicationType, useCreateIncome, useIncomes } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -21,6 +21,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export const AddEmployment = () => {
   const { application, person } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const { data: incomeData } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
@@ -73,26 +74,35 @@ export const AddEmployment = () => {
     return kind ? `Add ${t(`kinds:${kind}`)} History` : 'Add Employment History';
   }, [kind]);
 
-  const handleSave = useCallback(() => {
-    if (!application || !person) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application || !person) return;
 
-    handleSubmit(
-      (data) => {
-        createIncome(
-          { application, person, data },
-          {
-            onSuccess: () => {
-              navigate('../..');
-            },
-            onError: () => {
-              addNotification({ title: 'Failed to add employment', severity: 'error' });
-            },
-          }
-        );
-      },
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, createIncome, handleSubmit, navigate, person]);
+      handleSubmit(
+        (data) => {
+          createIncome(
+            { application, person, data },
+            {
+              onSuccess: () => {
+                addNotification({ title: 'Successfully income added', severity: 'success' });
+
+                if (resetForm) {
+                  reset();
+                } else {
+                  navigate('../..');
+                }
+              },
+              onError: () => {
+                addNotification({ title: 'Failed to add employment', severity: 'error' });
+              },
+            }
+          );
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [addNotification, application, createIncome, handleSubmit, navigate, person, reset]
+  );
 
   return (
     <>
@@ -117,13 +127,20 @@ export const AddEmployment = () => {
           <PageActions
             primaryAction={{
               text: 'Save',
-              onClick: handleSave,
+              onClick: () => handleSave({ resetForm: false }),
               buttonProps: { loading: createIncomeIsLoading },
             }}
             secondaryAction={{
               text: 'Cancel',
               onClick: () => navigate('../..'),
             }}
+            {...(!isCommercialLending && {
+              quaternaryAction: {
+                text: 'Save & New',
+                onClick: () => handleSave({ resetForm: true }),
+                buttonProps: { loading: createIncomeIsLoading },
+              },
+            })}
           />
         )}
       </PageContainer>

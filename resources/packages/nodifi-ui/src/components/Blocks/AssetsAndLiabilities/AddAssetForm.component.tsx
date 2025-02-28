@@ -1,5 +1,5 @@
 import { AssetForm, PageActions } from '@/components';
-import { useCreateAsset } from '@/hooks';
+import { useApplicationType, useCreateAsset } from '@/hooks';
 import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '@/schemas';
@@ -11,9 +11,17 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 type AddAssetFormProps = { kind: string } & ComponentMapperFormProps;
 
-export const AddAssetForm = ({ kind, applicants, assignedToKind, backButtonProps, assignedTo }: AddAssetFormProps) => {
+export const AddAssetForm = ({
+  kind,
+  applicants,
+  assignedToKind,
+  backButtonProps,
+  assignedTo,
+  onSuccess,
+}: AddAssetFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { mutate: createAsset, isLoading: createAssetIsLoading } = useCreateAsset();
   const { addNotification } = useNotifications();
 
@@ -30,28 +38,39 @@ export const AddAssetForm = ({ kind, applicants, assignedToKind, backButtonProps
     },
     mode: 'onBlur',
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, reset } = methods;
 
-  const handleSave = useCallback(() => {
-    if (!application) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application) return;
 
-    handleSubmit(
-      (data) => {
-        createAsset(
-          { application, data },
-          {
-            onSuccess: () => navigate(backButtonProps.to),
-            onError: () =>
-              addNotification({
-                title: 'Failed to add asset',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, backButtonProps.to, createAsset, handleSubmit, navigate]);
+      handleSubmit(
+        (data) => {
+          createAsset(
+            { application, data },
+            {
+              onSuccess: () => {
+                if (resetForm) {
+                  reset();
+                  onSuccess?.();
+                } else {
+                  navigate(backButtonProps.to);
+                }
+                addNotification({ title: 'Successfully asset added', severity: 'success' });
+              },
+              onError: () =>
+                addNotification({
+                  title: 'Failed to add asset',
+                  severity: 'error',
+                }),
+            }
+          );
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [addNotification, application, backButtonProps.to, createAsset, handleSubmit, navigate, reset, onSuccess]
+  );
 
   return (
     <Stack height={'100%'}>
@@ -62,7 +81,7 @@ export const AddAssetForm = ({ kind, applicants, assignedToKind, backButtonProps
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
             loading: createAssetIsLoading,
           },
@@ -71,6 +90,13 @@ export const AddAssetForm = ({ kind, applicants, assignedToKind, backButtonProps
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
+        {...(!isCommercialLending && {
+          quaternaryAction: {
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: createAssetIsLoading },
+          },
+        })}
       />
     </Stack>
   );

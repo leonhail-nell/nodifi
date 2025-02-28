@@ -1,5 +1,5 @@
 import { AssetAndLiabilityForm, PageActions } from '@/components';
-import { useCreateAssetWithLiability } from '@/hooks';
+import { useApplicationType, useCreateAssetWithLiability } from '@/hooks';
 import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import {
@@ -24,9 +24,11 @@ export const AddAssetAndLiabilitiesForm = ({
   assignedToKind,
   liability,
   backButtonProps,
+  onSuccess,
 }: AddAssetAndLiabilityFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { mutate: createAssetWithLiability, isLoading: createAssetWithLiabilityIsLoading } =
     useCreateAssetWithLiability();
   const { addNotification } = useNotifications();
@@ -59,33 +61,54 @@ export const AddAssetAndLiabilitiesForm = ({
     },
     mode: 'onBlur',
   });
-  const { setValue, handleSubmit, watch } = methods;
+  const { setValue, handleSubmit, watch, reset } = methods;
 
   const liabilityWatcher = watch('liability');
 
-  const handleSave = useCallback(() => {
-    if (!application) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application) return;
 
-    handleSubmit(
-      (data) => {
-        createAssetWithLiability(
-          {
-            application,
-            data,
-          },
-          {
-            onSuccess: () => navigate(backButtonProps.to),
-            onError: () =>
-              addNotification({
-                title: 'Failed to add asset',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, backButtonProps.to, createAssetWithLiability, handleSubmit, navigate]);
+      handleSubmit(
+        (data) => {
+          createAssetWithLiability(
+            {
+              application,
+              data,
+            },
+            {
+              onSuccess: () => {
+                if (resetForm) {
+                  reset();
+                  onSuccess?.();
+                } else {
+                  navigate(backButtonProps.to);
+                }
+
+                addNotification({ title: 'Successfully asset added', severity: 'success' });
+              },
+              onError: () =>
+                addNotification({
+                  title: 'Failed to add asset',
+                  severity: 'error',
+                }),
+            }
+          );
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [
+      addNotification,
+      application,
+      backButtonProps.to,
+      createAssetWithLiability,
+      handleSubmit,
+      navigate,
+      reset,
+      onSuccess,
+    ]
+  );
 
   const handleRemoveLiability = useCallback(() => {
     setValue('liability', null);
@@ -126,7 +149,7 @@ export const AddAssetAndLiabilitiesForm = ({
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
             loading: createAssetWithLiabilityIsLoading,
           },
@@ -135,6 +158,13 @@ export const AddAssetAndLiabilitiesForm = ({
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
+        {...(!isCommercialLending && {
+          quaternaryAction: {
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: createAssetWithLiabilityIsLoading },
+          },
+        })}
       />
     </Stack>
   );

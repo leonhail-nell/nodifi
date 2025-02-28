@@ -1,5 +1,5 @@
 import { DeleteDialog, LiabilityForm, PageActions } from '@/components';
-import { useDeleteLiability, useLiability, useUpdateLiability } from '@/hooks';
+import { useApplicationType, useDeleteLiability, useLiability, useUpdateLiability } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -19,6 +19,7 @@ type EditLiabilityFormProps = {
 
 export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLiabilityFormProps) => {
   const { application, asset: liability } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { data, isSuccess } = useLiability(application, liability, { useErrorBoundary: true });
   const { mutate: updateLiability, isLoading: updateLiabilityIsLoading } = useUpdateLiability();
   const { mutate: deleteLiability, isLoading: deleteLiabilityIsLoading } = useDeleteLiability();
@@ -57,21 +58,32 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
     );
   }, [addNotification, application, backButtonProps.to, deleteLiability, liability, navigate]);
 
-  const handleSave = useCallback(() => {
-    if (!application || !liability) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application || !liability) return;
 
-    handleSubmit(
-      (data) =>
-        updateLiability(
-          { application, liability: liability, data },
-          {
-            onSuccess: () => navigate(backButtonProps.to),
-            onError: () => addNotification({ title: 'Failed to update liability', severity: 'error' }),
-          }
-        ),
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, backButtonProps.to, handleSubmit, liability, navigate, updateLiability]);
+      handleSubmit(
+        (data) =>
+          updateLiability(
+            { application, liability: liability, data },
+            {
+              onSuccess: () => {
+                addNotification({ title: 'Successfully liability updated', severity: 'success' });
+
+                if (resetForm) {
+                  navigate('../../../create');
+                } else {
+                  navigate(backButtonProps.to);
+                }
+              },
+              onError: () => addNotification({ title: 'Failed to update liability', severity: 'error' }),
+            }
+          ),
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [addNotification, application, backButtonProps.to, handleSubmit, liability, navigate, updateLiability]
+  );
 
   return (
     <Stack height={'100%'}>
@@ -92,7 +104,7 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
             loading: updateLiabilityIsLoading,
           },
@@ -109,6 +121,13 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
           },
           onClick: () => setOpen(true),
         }}
+        {...(!isCommercialLending && {
+          quaternaryAction: {
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: updateLiabilityIsLoading },
+          },
+        })}
       />
     </Stack>
   );

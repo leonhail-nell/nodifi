@@ -110,7 +110,7 @@ export const AssetsAndLiabilitiesTable = ({
         )}
       </Stack>
 
-      <TableContainer>
+      <TableContainer data-testid={'asset-liabilities-table'}>
         <Table sx={{ tableLayout: 'fixed' }}>
           <TableHead>
             <StyledTableRow noCursor>

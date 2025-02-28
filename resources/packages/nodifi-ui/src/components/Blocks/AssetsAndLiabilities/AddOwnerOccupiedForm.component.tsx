@@ -1,5 +1,5 @@
 import { MortgageOwnerOccupiedForm, PageActions } from '@/components';
-import { useCreateOwnerOccupiedProperty } from '@/hooks';
+import { useApplicationType, useCreateOwnerOccupiedProperty } from '@/hooks';
 import { ComponentMapperFormProps } from '@/pages';
 import { useNotifications } from '@/providers';
 import {
@@ -23,9 +23,11 @@ export const AddOwnerOccupiedForm = ({
   assignedToKind,
   applicants,
   backButtonProps,
+  onSuccess,
 }: AddOwnerOccupiedFormProps) => {
   const navigate = useNavigate();
   const { application } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { mutate: createOwnerOccupiedProperty, isLoading: createOwnerOccupiedPropertyIsLoading } =
     useCreateOwnerOccupiedProperty();
   const { addNotification } = useNotifications();
@@ -63,34 +65,55 @@ export const AddOwnerOccupiedForm = ({
     },
     mode: 'onBlur',
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, reset } = methods;
 
-  const handleSave = useCallback(() => {
-    if (!application) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application) return;
 
-    handleSubmit(
-      (data) => {
-        createOwnerOccupiedProperty(
-          {
-            application,
-            data: {
-              ...data,
-              liabilities: data.ownedOutright ? [] : data.liabilities,
+      handleSubmit(
+        (data) => {
+          createOwnerOccupiedProperty(
+            {
+              application,
+              data: {
+                ...data,
+                liabilities: data.ownedOutright ? [] : data.liabilities,
+              },
             },
-          },
-          {
-            onSuccess: () => navigate(backButtonProps.to),
-            onError: () =>
-              addNotification({
-                title: 'Failed to add asset',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, backButtonProps.to, createOwnerOccupiedProperty, handleSubmit, navigate]);
+            {
+              onSuccess: () => {
+                if (resetForm) {
+                  reset();
+                  onSuccess?.();
+                } else {
+                  navigate(backButtonProps.to);
+                }
+
+                addNotification({ title: 'Successfully asset added', severity: 'success' });
+              },
+              onError: () =>
+                addNotification({
+                  title: 'Failed to add asset',
+                  severity: 'error',
+                }),
+            }
+          );
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [
+      addNotification,
+      application,
+      backButtonProps.to,
+      createOwnerOccupiedProperty,
+      handleSubmit,
+      navigate,
+      reset,
+      onSuccess,
+    ]
+  );
 
   return (
     <Stack height={'100%'}>
@@ -101,7 +124,7 @@ export const AddOwnerOccupiedForm = ({
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
             loading: createOwnerOccupiedPropertyIsLoading,
           },
@@ -110,6 +133,13 @@ export const AddOwnerOccupiedForm = ({
           text: 'Cancel',
           onClick: () => navigate(backButtonProps.to),
         }}
+        {...(!isCommercialLending && {
+          quaternaryAction: {
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: createOwnerOccupiedPropertyIsLoading },
+          },
+        })}
       />
     </Stack>
   );

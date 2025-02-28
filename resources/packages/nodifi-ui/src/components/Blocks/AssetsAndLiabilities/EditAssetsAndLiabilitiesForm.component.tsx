@@ -1,5 +1,5 @@
 import { AssetAndLiabilityForm, DeleteDialog, PageActions } from '@/components';
-import { useAssetWithLiability, useDeleteAsset, useUpdateAssetWithLiability } from '@/hooks';
+import { useApplicationType, useAssetWithLiability, useDeleteAsset, useUpdateAssetWithLiability } from '@/hooks';
 import { useNotifications } from '@/providers';
 import {
   AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
@@ -26,6 +26,7 @@ export const EditAssetAndLiabilitiesForm = ({
 }: EditAssetAndLiabilitiesFormProps) => {
   const navigate = useNavigate();
   const { application, asset } = useParams();
+  const { isCommercial: isCommercialLending } = useApplicationType();
   const { data, isSuccess } = useAssetWithLiability(application, asset, { useErrorBoundary: true });
   const { mutate: updateAsset, isLoading: updateAssetIsLoading } = useUpdateAssetWithLiability();
   const { addNotification } = useNotifications();
@@ -87,26 +88,37 @@ export const EditAssetAndLiabilitiesForm = ({
     [setValue]
   );
 
-  const handleSave = useCallback(() => {
-    if (!application || !asset) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application || !asset) return;
 
-    handleSubmit(
-      (data) => {
-        updateAsset(
-          { application, asset, data },
-          {
-            onSuccess: () => navigate(backButtonProps.to),
-            onError: () =>
-              addNotification({
-                title: 'Failed to add asset',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.warn('Form errors:', errors)
-    )();
-  }, [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateAsset]);
+      handleSubmit(
+        (data) => {
+          updateAsset(
+            { application, asset, data },
+            {
+              onSuccess: () => {
+                addNotification({ title: 'Successfully asset updated', severity: 'success' });
+
+                if (resetForm) {
+                  navigate('../../../create');
+                } else {
+                  navigate(backButtonProps.to);
+                }
+              },
+              onError: () =>
+                addNotification({
+                  title: 'Failed to add asset',
+                  severity: 'error',
+                }),
+            }
+          );
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    },
+    [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateAsset]
+  );
 
   return (
     <Stack height={'100%'}>
@@ -133,7 +145,7 @@ export const EditAssetAndLiabilitiesForm = ({
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
             loading: updateAssetIsLoading,
           },
@@ -150,6 +162,13 @@ export const EditAssetAndLiabilitiesForm = ({
           },
           onClick: () => setOpen(true),
         }}
+        {...(!isCommercialLending && {
+          quaternaryAction: {
+            text: 'Save & New',
+            onClick: () => handleSave({ resetForm: true }),
+            buttonProps: { loading: updateAssetIsLoading },
+          },
+        })}
       />
     </Stack>
   );

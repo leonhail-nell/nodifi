@@ -28,6 +28,7 @@ import financialAnalysis from './financialAnalysis.json';
 import financialScorecardCalculator from './financialScorecardCalculator.json';
 import formulas from './formulas.json';
 import groupUsers from './groupUsers.json';
+import income from './income.json';
 import incomes from './incomes.json';
 import individualDetails from './individualDetails.json';
 import lenderFlow from './lenderFlow.json';
@@ -89,6 +90,7 @@ export {
   financialScorecardCalculator,
   formulas,
   groupUsers,
+  income,
   incomes,
   individualDetails,
   lenderFlow,
@@ -117,5 +119,6 @@ export {
   structure,
   suggestedTarget,
   theme,
-  ytdCalculator,
+  ytdCalculator
 };
+

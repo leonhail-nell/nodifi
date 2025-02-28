@@ -117,6 +117,11 @@ export const AddAssetsAndLiabilities = ({
     return [];
   }, [applicants, isCommercial, household, node?.entity.id, person]);
 
+  const handleOnSuccess = useCallback(() => {
+    setShowSelector(true);
+    setCurrentValue(undefined);
+  }, [setShowSelector, setCurrentValue]);
+
   return (
     <PageContainer size={showSelector ? 'xs' : 'lg'} disableGutters={false}>
       <PageHeader>
@@ -133,6 +138,7 @@ export const AddAssetsAndLiabilities = ({
             assignedTo={assignedTo}
             assignedToKind={assignedToKind}
             backButtonProps={backButtonProps}
+            onSuccess={handleOnSuccess}
           />
         ) : (
           <AssetsAndLiabilitiesTypeSelector onSelected={handleTypeSelected} noChildren={noChildren} />
@@ -150,15 +156,16 @@ export type ComponentMapperProps = {
   backButtonProps: {
     to: string;
   };
+  onSuccess?: () => void;
 };
 
 export type ComponentMapperFormProps = Pick<
   ComponentMapperProps,
-  'applicants' | 'assignedTo' | 'assignedToKind' | 'backButtonProps'
+  'applicants' | 'assignedTo' | 'assignedToKind' | 'backButtonProps' | 'onSuccess'
 >;
 
 export const ComponentMapper = memo(
-  ({ option, applicants, assignedToKind, backButtonProps, assignedTo }: ComponentMapperProps) => {
+  ({ option, applicants, assignedToKind, backButtonProps, assignedTo, onSuccess }: ComponentMapperProps) => {
     switch (option.type) {
       case 'AssetForm':
         return (
@@ -168,6 +175,7 @@ export const ComponentMapper = memo(
             assignedTo={assignedTo}
             assignedToKind={assignedToKind}
             backButtonProps={backButtonProps}
+            onSuccess={onSuccess}
           />
         );
       case 'LiabilityForm':
@@ -178,6 +186,7 @@ export const ComponentMapper = memo(
             assignedToKind={assignedToKind}
             assignedTo={assignedTo}
             backButtonProps={backButtonProps}
+            onSuccess={onSuccess}
           />
         );
       case 'AssetAndLiabilityForm':
@@ -189,6 +198,7 @@ export const ComponentMapper = memo(
             assignedTo={assignedTo}
             assignedToKind={assignedToKind}
             backButtonProps={backButtonProps}
+            onSuccess={onSuccess}
           />
         );
       case 'MortgageOwnerOccupiedForm':
@@ -199,6 +209,7 @@ export const ComponentMapper = memo(
             assignedTo={assignedTo}
             assignedToKind={assignedToKind}
             backButtonProps={backButtonProps}
+            onSuccess={onSuccess}
           />
         );
       case 'PropertyInvestmentForm':
@@ -209,6 +220,7 @@ export const ComponentMapper = memo(
             assignedTo={assignedTo}
             assignedToKind={assignedToKind}
             backButtonProps={backButtonProps}
+            onSuccess={onSuccess}
           />
         );
       default:

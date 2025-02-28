@@ -96,6 +96,7 @@ import { useToggleApplicationLocked } from './useToggleApplicationLocked.mock';
 import { useUpdateCreditPaper } from './useUpdateCreditPaper.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUpdateFinancialAnalysis } from './useUpdateFinancialAnalysis.mock';
+import { useUpdateIncome } from './useUpdateIncome.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
 import { useValidatePrivacyAndCreditGuide } from './useValidatePrivacyAndCreditGuide.mock';
 import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
@@ -111,6 +112,7 @@ export const handlers = [
   ...useCopyableAddresses,
   ...useCopyableAddressHistories,
   ...useIncomes,
+  ...useIncome,
   ...useBrokerHub,
   ...useGetFinancialScorecardCalculator,
   ...useEditFinancialScorecardCalculator,
@@ -187,6 +189,7 @@ export const handlers = [
   ...useCommercialScenariosSecurities,
   ...useCommercialScenariosEntities,
   ...useCommercialScenariosFacilites,
+  ...useUpdateIncome,
   ...useCommercialScenariosFacilityCalculatiuons,
   ...useCalculateDebtServicing,
   ...useFormulas,

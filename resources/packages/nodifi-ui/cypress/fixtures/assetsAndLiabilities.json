@@ -258,8 +258,7 @@
           "value": "0.00",
           "currency": "$0.00"
         },
-        "rows": [
-        ]
+        "rows": []
       },
       "otherInvestments": {
         "assetValue": {
@@ -388,41 +387,138 @@
       },
       "property": {
         "assetValue": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "34343.00",
+          "currency": "$34,343.00"
         },
         "borrowed": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "1233.00",
+          "currency": "$1,233.00"
         },
         "owing": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "14342.00",
+          "currency": "$14,342.00"
         },
         "monthlyExpense": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "2766.33",
+          "currency": "$2,766.33"
         },
-        "rows": []
+        "rows": [
+          {
+            "id": "281927076564779008",
+            "kind": "10-14",
+            "details1": "Investment Property",
+            "details2": "14 Lightsview Avenue, Lightsview, South Australia, 5085",
+            "details3": "AMP, Afterpay",
+            "owners": [
+              {
+                "id": "281918974441693184",
+                "name": "Person 281918974441693184"
+              }
+            ],
+            "splits": [
+              {
+                "lender": "AMP",
+                "borrowed": {
+                  "value": "233.00",
+                  "currency": "$233.00"
+                },
+                "owing": {
+                  "value": "2342.00",
+                  "currency": "$2,342.00"
+                },
+                "monthlyExpense": {
+                  "value": "2333.00",
+                  "currency": "$2,333.00"
+                },
+                "toBePaidOut": true
+              },
+              {
+                "lender": "Afterpay",
+                "borrowed": {
+                  "value": "1000.00",
+                  "currency": "$1,000.00"
+                },
+                "owing": {
+                  "value": "12000.00",
+                  "currency": "$12,000.00"
+                },
+                "monthlyExpense": {
+                  "value": "433.33",
+                  "currency": "$433.33"
+                },
+                "toBePaidOut": false
+              }
+            ],
+            "assetValue": {
+              "value": "34343.00",
+              "currency": "$34,343.00"
+            },
+            "borrowed": {
+              "value": "1233.00",
+              "currency": "$1,233.00"
+            },
+            "owing": {
+              "value": "14342.00",
+              "currency": "$14,342.00"
+            },
+            "monthlyExpense": {
+              "value": "2766.33",
+              "currency": "$2,766.33"
+            },
+            "toBePaidOut": true
+          }
+        ]
       },
       "vehicles": {
         "assetValue": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "34343.00",
+          "currency": "$34,343.00"
         },
         "borrowed": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "233.00",
+          "currency": "$233.00"
         },
         "owing": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "2333.00",
+          "currency": "$2,333.00"
         },
         "monthlyExpense": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "2333.00",
+          "currency": "$2,333.00"
         },
-        "rows": []
+        "rows": [
+          {
+            "id": "280921911738908672",
+            "kind": "10-35",
+            "details1": "Boat",
+            "details2": "2024 test test",
+            "details3": "Bank Of South Australia",
+            "owners": [
+              {
+                "id": "280502397987229696",
+                "name": "test test test"
+              }
+            ],
+            "splits": [],
+            "assetValue": {
+              "value": "34343.00",
+              "currency": "$34,343.00"
+            },
+            "borrowed": {
+              "value": "233.00",
+              "currency": "$233.00"
+            },
+            "owing": {
+              "value": "2333.00",
+              "currency": "$2,333.00"
+            },
+            "monthlyExpense": {
+              "value": "2333.00",
+              "currency": "$2,333.00"
+            },
+            "toBePaidOut": false
+          }
+        ]
       },
       "cashInBank": {
         "assetValue": {
@@ -542,14 +638,46 @@
           "currency": "$0.00"
         },
         "owing": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "2333.00",
+          "currency": "$2,333.00"
         },
         "monthlyExpense": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "233.00",
+          "currency": "$233.00"
         },
-        "rows": []
+        "rows": [
+          {
+            "id": "280932472088870912",
+            "kind": "13-23",
+            "details1": "HECS-HELP",
+            "details2": "",
+            "details3": "",
+            "owners": [
+              {
+                "id": "280502397987229696",
+                "name": "test test test"
+              }
+            ],
+            "splits": [],
+            "assetValue": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "borrowed": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "owing": {
+              "value": "2333.00",
+              "currency": "$2,333.00"
+            },
+            "monthlyExpense": {
+              "value": "233.00",
+              "currency": "$233.00"
+            },
+            "toBePaidOut": true
+          }
+        ]
       },
       "homeContents": {
         "assetValue": {
@@ -578,38 +706,119 @@
     "secondary": null,
     "household": null
   },
-  "post": {
-    "id": "254103977832562688",
-    "kind": "10-3",
-    "value": {
-      "value": "100000.00",
-      "currency": "$100,000.00"
+  "assets": {
+    "get": {
+      "id": "254103977832562688",
+      "kind": "10-3",
+      "value": {
+        "value": "100000.00",
+        "currency": "$100,000.00"
+      },
+      "financialInstitution": "Bank Of South Australia",
+      "otherInstitution": "",
+      "description": "",
+      "year": "",
+      "make": "",
+      "model": "",
+      "assignedTo": ["243858675221446656"],
+      "assignedToKind": "4-1",
+      "liability": null
     },
-    "financialInstitution": "Bank Of South Australia",
-    "otherInstitution": "",
-    "description": "",
-    "year": "",
-    "make": "",
-    "model": "",
-    "assignedTo": ["243858675221446656"],
-    "assignedToKind": "4-1",
-    "liability": null
+    "post": {
+      "id": "254103977832562688",
+      "kind": "10-3",
+      "value": {
+        "value": "100000.00",
+        "currency": "$100,000.00"
+      },
+      "financialInstitution": "Bank Of South Australia",
+      "otherInstitution": "",
+      "description": "",
+      "year": "",
+      "make": "",
+      "model": "",
+      "assignedTo": ["243858675221446656"],
+      "assignedToKind": "4-1",
+      "liability": null
+    },
+    "patch": {
+      "id": "254103977832562688",
+      "kind": "10-3",
+      "value": {
+        "value": "200000.00",
+        "currency": "$200,000.00"
+      },
+      "financialInstitution": "Bank Of South Australia",
+      "otherInstitution": "",
+      "description": "",
+      "year": "",
+      "make": "",
+      "model": "",
+      "assignedTo": ["243858675221446656"],
+      "assignedToKind": "4-1",
+      "liability": null
+    }
   },
-  "patch": {
-    "id": "254103977832562688",
-    "kind": "10-3",
-    "value": {
-      "value": "200000.00",
-      "currency": "$200,000.00"
+  "liabilities": {
+    "get": {
+      "kind": "13-23",
+      "description": "",
+      "amountOwing": {
+        "value": "322.00",
+        "currency": "$322.00"
+      },
+      "amountFinanced": null,
+      "creditLimit": null,
+      "financialInstitution": null,
+      "otherInstitution": "",
+      "toBePaidOut": false,
+      "paymentAmount": {
+        "value": "233.00",
+        "currency": "$233.00"
+      },
+      "paymentFrequency": "Daily",
+      "assignedTo": ["243858675221446656"],
+      "assignedToKind": "4-1"
     },
-    "financialInstitution": "Bank Of South Australia",
-    "otherInstitution": "",
-    "description": "",
-    "year": "",
-    "make": "",
-    "model": "",
-    "assignedTo": ["243858675221446656"],
-    "assignedToKind": "4-1",
-    "liability": null
+    "post": {
+      "kind": "13-23",
+      "description": "",
+      "amountOwing": {
+        "value": "322.00",
+        "currency": "$322.00"
+      },
+      "amountFinanced": null,
+      "creditLimit": null,
+      "financialInstitution": null,
+      "otherInstitution": "",
+      "toBePaidOut": false,
+      "paymentAmount": {
+        "value": "233.00",
+        "currency": "$233.00"
+      },
+      "paymentFrequency": "Daily",
+      "assignedTo": ["243858675221446656"],
+      "assignedToKind": "4-1"
+    },
+    "patch": {
+      "kind": "13-23",
+      "description": "",
+      "amountOwing": {
+        "value": "322.00",
+        "currency": "$322.00"
+      },
+      "amountFinanced": null,
+      "creditLimit": null,
+      "financialInstitution": null,
+      "otherInstitution": "",
+      "toBePaidOut": false,
+      "paymentAmount": {
+        "value": "233.00",
+        "currency": "$233.00"
+      },
+      "paymentFrequency": "Daily",
+      "assignedTo": ["243858675221446656"],
+      "assignedToKind": "4-1"
+    }
   }
 }
