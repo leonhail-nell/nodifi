@@ -1,4 +1,5 @@
 import {
+  CalculatorsFinancialScorecardsEnumsDataType,
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
@@ -1186,5 +1187,21 @@ describe('Financial scorecard', () => {
     cy.getByData(`period-ebitda-cell-1`).contains('$ 50').should('exist');
     cy.getByData(`period-ebitda-cell-2`).contains('$ 75').should('exist');
     cy.getByData(`period-ebitda-cell-3`).contains('$ 100').should('exist');
+  });
+
+  it('avoid resetting number of months when data type is change to interim', () => {
+    cy.getByName('input.periods.0.numberOfMonths').clear().type('3');
+    cy.getByName('input.periods.1.numberOfMonths').clear().type('2');
+    cy.getByName('input.periods.2.numberOfMonths').clear().type('1');
+    cy.getByName('input.periods.3.numberOfMonths').clear().type('4');
+    cy.autocomplete('input.periods.0.dataType', [CalculatorsFinancialScorecardsEnumsDataType.Interim]);
+    cy.autocomplete('input.periods.1.dataType', [CalculatorsFinancialScorecardsEnumsDataType.Interim]);
+    cy.autocomplete('input.periods.2.dataType', [CalculatorsFinancialScorecardsEnumsDataType.Interim]);
+    cy.autocomplete('input.periods.3.dataType', [CalculatorsFinancialScorecardsEnumsDataType.Interim]);
+    cy.contains('button', 'Annualise').should('exist');
+    cy.getByName('input.periods.0.numberOfMonths').should('have.value', '3');
+    cy.getByName('input.periods.1.numberOfMonths').should('have.value', '2');
+    cy.getByName('input.periods.2.numberOfMonths').should('have.value', '1');
+    cy.getByName('input.periods.3.numberOfMonths').should('have.value', '4');
   });
 });

@@ -214,10 +214,6 @@ export const FinancialScorecardTable = ({
                         <Autocomplete
                           id={`input.periods.${index}.dataType`}
                           onChange={(_, data) => {
-                            if (data === CalculatorsFinancialScorecardsEnumsDataType.Interim) {
-                              setValue(`input.periods.${index}.numberOfMonths`, '6');
-                            }
-
                             if (
                               data === CalculatorsFinancialScorecardsEnumsDataType.Annualised ||
                               data === CalculatorsFinancialScorecardsEnumsDataType.Finalised
