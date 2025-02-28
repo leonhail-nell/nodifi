@@ -28,6 +28,7 @@ import { useCopyableAddressHistories } from './useCopyableAddressHistories.mock'
 import { useCopyableAddresses } from './useCopyableAddresses.mock';
 import { useCreateApplication } from './useCreateApplication.mock';
 import { useCreateApplicationQuote } from './useCreateApplicationQuote.mock';
+import { useCreateCoPilotApplication } from './useCreateCoPilotApplication.mock';
 import { useCreditPaper } from './useCreditPaper.mock';
 import { useCreditPaperGroupUsers } from './useCreditPaperGroupUsers.mock';
 import { useCreditPapers } from './useCreditPapers.mock';
@@ -211,4 +212,5 @@ export const handlers = [
   ...useGetReferralStatistics,
   ...useGetReferrals,
   ...useLoanPayoutDetails,
+  ...useCreateCoPilotApplication,
 ];

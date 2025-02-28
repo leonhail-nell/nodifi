@@ -31,6 +31,7 @@ use App\Http\Controllers\Pages\BasCalculatorController;
 use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\CreateApplicationController;
+use App\Http\Controllers\Pages\CreateCoPilotController;
 use App\Http\Controllers\Pages\CreateCreditPaperController;
 use App\Http\Controllers\Pages\CreateReferralController;
 use App\Http\Controllers\Pages\CreditPaperController;
@@ -210,6 +211,7 @@ Route::middleware(
         Route::get('marketplace{path?}', MarketplaceController::class)->where('path', '.*')->name('marketplace');
 
         // Referrals
+        Route::get('create-copilot{path?}', CreateCoPilotController::class)->where('path', '.*')->name('create-copilot');
         Route::get('create-referral{path?}', CreateReferralController::class)->where('path', '.*')->name('create-referral');
 
         // Afx Dashbaord

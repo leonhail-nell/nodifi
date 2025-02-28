@@ -1,0 +1,42 @@
+{
+    "get": {
+        "coPilot": {
+            "id": "279570160425373696",
+            "applicationGuid": "6dac912f-9a5d-44f2-9a6b-e6c4d8832521",
+            "submittedTo": {
+                "id": "272198364165160960",
+                "name": "LMG Asset Finance",
+                "loanTypes": [
+                    "Consumer Asset",
+                    "Commercial Asset",
+                    "Business Funding",
+                    "Personal Loan",
+                    "Commercial Asset - Copilot"
+                ]
+            },
+            "submittedBy": {
+                "id": "1",
+                "name": "APPS.071985",
+                "email": "testing.admin@nodifi.com.au"
+            },
+            "client": {
+                "firstName": "John",
+                "lastName": "Doe",
+                "mobile": "0431993299",
+                "phone": "",
+                "email": "no@borrower.com",
+                "middleName": "",
+                "fullName": "John Doe"
+            },
+            "employerName": "",
+            "notes": "",
+            "security": "No",
+            "referralType": "Co-Pilot",
+            "isForBusiness": true,
+            "createdAt": "2025-02-10T11:12:00+00:00",
+            "proposedLoanAmount": "",
+            "status": "Draft",
+            "stage": "New"
+        }
+    }
+}

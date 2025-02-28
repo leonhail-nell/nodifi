@@ -1,3 +1,4 @@
+export * from './CreateCoPilot.page';
 export * from './CreateReferral.page';
 export * from './CreateReferralWizard.page';
 export * from './Dashboard.page';
