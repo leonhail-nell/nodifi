@@ -30,7 +30,7 @@ class EquifaxBillingReportMailable extends Mailable
     {
         return new Content(
             view: 'emails.templates.equifax.billing-report',
-            with: ['start' => 'January 2025'],
+            with: ['start' => $this->startDate->format('F Y')],
         );
     }
 

@@ -356,3 +356,36 @@ it('will send an email if class throws an error', function () {
             && ! $mail->hasAttachment('equifax_lmgaf_20250101_to_20250131.csv');
     });
 });
+
+it('will send a correct email content', function () {
+    Date::setTestNow('2025-03-01');
+
+    $fixture = <<<'EOF'
+        credit_check_id,family_id,client_name,username,broker_name,equifax_id,report_type,nodifi_tenant,price,date
+        1016497963009171458,,"Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",garett,"Garett Pouros - garett.pouros@nodifi.test",7200-3028-0039,Apply,"Nodifi Testing Tenant",2000,"2025-02-28 09:00:00"
+
+        EOF;
+
+    EquifaxReport::factory()->create([
+        'id' => '1016497963009171458',
+        'user_id' => $this->user->id,
+        'created_at' => '2025-02-28 09:00:00',
+        'status' => Status::Complete,
+        'equifax_id' => '7200-3028-0039',
+        'report_type' => ReportType::Apply,
+        'price' => Money::make(20),
+    ]);
+
+    $this->artisan('tenants:run "report:equifax-billing-report" --tenants='.tenant()->id);
+
+    Mail::assertSent(EquifaxBillingReportMailable::class, function (EquifaxBillingReportMailable $mail) use ($fixture) {
+        return $mail->hasSubject('Equifax Billing Report for February 2025')
+            && $mail->hasTo('lmg@test.com')
+            && $mail->hasCc('lmgcc@test.com')
+            && $mail->assertSeeInHtml('Please find attached a copy of the Equifax Billing Report for February 2025.')
+            && $mail->hasAttachment(
+                Attachment::fromData(fn () => str_replace(["\r"], '', $fixture), 'equifax_lmgaf_20250201_to_20250228.csv')
+                    ->withMime('text/csv')
+            );
+    });
+});
