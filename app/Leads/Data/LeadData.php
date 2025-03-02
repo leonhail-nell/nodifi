@@ -71,6 +71,7 @@ class LeadData extends Data
                 businessName: $request->input('introducer_business_name'),
                 businessAbn: $request->input('introducer_business_abn'),
             ),
+            forBusinessUse: $request->filled('business_name'),
             notes: $request->input('notes', ''),
             ownerId: (int) $request->user()?->id,
             externalId: $request->input('external_id'),

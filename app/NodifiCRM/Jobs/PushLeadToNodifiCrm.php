@@ -67,7 +67,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'IndividualFirstName__c' => $this->lead->person_1_first_name,
             'IndividualLastName__c' => $this->lead->person_1_last_name,
             'IndividualMobilePhone__c' => $this->lead->person_1_mobile,
-            'LeadType__c' => 'Individual',
+            'LeadType__c' => filled($this->lead->business_1_name) ? 'Organisation' : 'Individual',
             'PreferredLoanAmount__c' => $loanAmount,
             'NodifiApplicationExternalID__c' => $this->lead->application->id,
             'LeadSource' => $leadSource?->value,
@@ -87,7 +87,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         if ($privateIntroducer->shouldCreate()) {
             SyncPrivateIntroducer::dispatchSync($privateIntroducer, $this->lead->application->owner);
 
-            $data['IntroducerAccount__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $privateIntroducer->individualHash(), $ownerId)), 'records.0.Id');
+            $data['IntroducerAccount__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $privateIntroducer->businessHash(), $ownerId)), 'records.0.Id');
             $data['Introducer__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $privateIntroducer->individualHash(), $ownerId)), 'records.0.Id');
         }
 
