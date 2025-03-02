@@ -60,7 +60,7 @@ export const CreditPaperExport = (): ReactElement => {
   }
 
   return (
-    <PageContainer sx={{ width: '100%', height: '100%' }} disableGutters={true}>
+    <PageContainer sx={{ width: '100%', height: '100%' }} disableGutters={false}>
       <PageHeader>
         <NavigationBack to={'../edit'} label="Content" />
         <PageTitle title={creditPaperData?.name} {...(pageActions && { actions: pageActions })} />

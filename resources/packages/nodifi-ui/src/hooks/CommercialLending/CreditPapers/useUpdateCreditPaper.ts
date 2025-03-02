@@ -29,7 +29,10 @@ export const useUpdateCreditPaper = () => {
       data: CreditPaperContentSchemaType;
     }) => client.patch(`/applications/${application}/forms/credit-papers/${creditPaper}`, transformRequest(data)),
     onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'credit-papers'] });
+      // Using `resetQueries` here due to issues with the `export` endpoint being hit based on old configuration.
+      // After the PATCH above completes, this will invalidate the existing credit paper blob
+      // and then fetch it again which will be based on the new configuration.
+      queryClient.resetQueries({ queryKey: ['applications', application, 'forms', 'credit-papers'] });
     },
   });
 };
