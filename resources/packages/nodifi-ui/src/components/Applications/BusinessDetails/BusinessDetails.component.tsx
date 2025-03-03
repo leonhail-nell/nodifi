@@ -1,5 +1,7 @@
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
+import { DateFormat } from '@/constants';
 import { Stack } from '@mui/material';
+import { format } from 'date-fns';
 import { BusinessPartTable } from './BusinessPartTable.component';
 
 interface BusinessDetailsProps {
@@ -15,9 +17,15 @@ export const BusinessDetails = ({ children, details }: BusinessDetailsProps) => 
 
         {details.showAcnNumber && <KeyValue keyText={'ACN'} valueText={details.acn} />}
 
-        <KeyValue keyText={'ABN Registration Date'} valueText={details.abnRegistrationDate} />
+        <KeyValue
+          keyText={'ABN Registration Date'}
+          valueText={details.abnRegistrationDate ? format(details.abnRegistrationDate, DateFormat.DAY_MONTH_YEAR) : ''}
+        />
 
-        <KeyValue keyText={'GST Registration Date'} valueText={details.gstRegistrationDate} />
+        <KeyValue
+          keyText={'GST Registration Date'}
+          valueText={details.gstRegistrationDate ? format(details.gstRegistrationDate, DateFormat.DAY_MONTH_YEAR) : ''}
+        />
 
         <KeyValue keyText={'Nature of Business'} valueText={details.natureOfBusiness} />
 

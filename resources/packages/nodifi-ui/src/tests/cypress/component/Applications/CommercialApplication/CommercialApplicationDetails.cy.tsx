@@ -1,3 +1,4 @@
+import { DateFormat } from '@/constants';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
@@ -5,6 +6,7 @@ import {
   NodifiEnumValuesLoanType,
 } from '@/types/enums';
 import { application, businessEntities, structure } from '@cy/fixtures';
+import { format } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 
 describe('Commercial application details', () => {
@@ -43,10 +45,16 @@ describe('Commercial application details', () => {
         cy.contains('p', businessEntities.get.partnership.businessDetails.abn).should('exist');
 
         cy.contains('p', 'ABN Registration Date').should('exist');
-        cy.contains('p', businessEntities.get.partnership.businessDetails.abnRegistrationDate).should('exist');
+        cy.contains(
+          'p',
+          format(businessEntities.get.partnership.businessDetails.abnRegistrationDate, DateFormat.DAY_MONTH_YEAR)
+        ).should('exist');
 
         cy.contains('p', 'GST Registration Date').should('exist');
-        cy.contains('p', businessEntities.get.partnership.businessDetails.gstRegistrationDate).should('exist');
+        cy.contains(
+          'p',
+          format(businessEntities.get.partnership.businessDetails.gstRegistrationDate, DateFormat.DAY_MONTH_YEAR)
+        ).should('exist');
 
         cy.contains('p', 'Nature of Business').should('exist');
         cy.contains('p', '-').should('exist');
