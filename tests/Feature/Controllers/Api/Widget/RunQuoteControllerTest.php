@@ -53,6 +53,8 @@ class RunQuoteControllerTest extends WidgetController
 
         parent::setUp();
 
+        config(['features.quotes.fetch_from_lightning' => true]);
+
         $this->user = tap($this->resolveActor('admin'), fn ($user) => $user
             ->defaultGroup()
             ->associate(Group::factory()->create())

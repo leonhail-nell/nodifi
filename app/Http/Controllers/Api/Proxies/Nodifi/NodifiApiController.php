@@ -132,7 +132,7 @@ abstract class NodifiApiController extends Controller
             ->filter(fn ($lender, $key) => in_array($key, $hasRestrictedLenders));
     }
 
-    private function getAuthToken()
+    protected function getAuthToken()
     {
         $client = App::make(Client::class);
         $url = $this->nodifi_api_url.'/login';

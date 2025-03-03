@@ -24,6 +24,26 @@ return [
             ]) : [],
         ],
 
+        'quotes' => [
+            'driver' => 'mysql',
+            'url' => env('QUOTES_DATABASE_URL'),
+            'host' => env('QUOTES_DB_HOST', '127.0.0.1'),
+            'port' => env('QUOTES_DB_PORT', '3306'),
+            'database' => env('QUOTES_DB_DATABASE', 'forge'),
+            'username' => env('QUOTES_DB_USERNAME', 'forge'),
+            'password' => env('QUOTES_DB_PASSWORD', ''),
+            'unix_socket' => env('QUOTES_DB_SOCKET', ''),
+            'charset' => 'utf8',
+            'collation' => 'utf8_general_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
         'soql' => [
             'driver' => 'soql',
             'database' => null,

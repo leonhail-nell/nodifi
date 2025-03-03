@@ -138,9 +138,12 @@ jobs:
     needs: ["changed-files"]
     env:
       DB_DATABASE: test_central
+      QUOTES_DB_DATABASE: test_quotes
       DB_USERNAME: root
       DB_PASSWORD: root
       CENTRAL_DB_PASSWORD: root
+      QUOTES_DB_USERNAME: root
+      QUOTES_DB_PASSWORD: root
     if: needs.changed-files.outputs.backend-files == 'true' && github.ref != 'refs/heads/master' && github.event.pull_request.draft == false
     # Docs: https://docs.github.com/en/actions/using-containerized-services
     steps:
@@ -174,6 +177,7 @@ jobs:
         run: |
           sudo systemctl start mysql.service
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.DB_DATABASE}}' -h 127.0.0.1
+          mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.QUOTES_DB_DATABASE}}' -h 127.0.0.1
           mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'set global max_connections = 1000;' -h 127.0.0.1
       - name: Test with phpunit
         env:

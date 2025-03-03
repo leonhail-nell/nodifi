@@ -30,7 +30,7 @@ uses(
     TenantedTestCase::class,
     MocksGuzzle::class,
     MocksSnowflakes::class,
-)->group('Quotes');
+)->group('Services', 'Quotes');
 
 beforeEach(function () {
     $this->travelTo('2020-01-01');
@@ -82,6 +82,8 @@ it('lists quotes', function (): void {
 });
 
 it('can run quote', function (): void {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle(
         responses: [
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
@@ -162,6 +164,8 @@ it('can run quote', function (): void {
 });
 
 it('can store quote setting', function (): void {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle(
         responses: [
             new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
@@ -205,7 +209,8 @@ it('can store quote setting', function (): void {
                 'brokerageAmount' => 54000,
                 'brokerageMethod' => '%',
             ],
-            $this->authenticateAs($user))
+            $this->authenticateAs($user)
+        )
         ->assertCreated()
         ->assertJsonStructure([
             'id',
@@ -252,6 +257,8 @@ it('returns quote setting', function (): void {
 });
 
 it('returns template with fresh data', function (): void {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
@@ -283,6 +290,8 @@ it('returns 403 for quote setting', function (): void {
 });
 
 it('returns 403 when editing quote setting', function (): void {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
@@ -321,6 +330,8 @@ it('returns 403 when editing quote setting', function (): void {
 });
 
 it('can edit quote setting', function (): void {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
@@ -477,51 +488,12 @@ it('validates the creation of a quote', function ($payload, $fields) {
         ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, array_keys($response->json()['errors'])));
 })->with('modifyQuotesProvider');
 
-dataset('modifyQuotesProvider', function () {
-    yield 'all bad values' => [
-        fn () => [
-            'loanProduct' => 'Consumer Assets',
-            'assetType' => AssetType::MotorVehicle->value.'asdf',
-            'saleType' => SaleType::dealer()->value.'adsf',
-            'assetCondition' => Condition::new()->value.'asdf',
-            'purchasePrice' => -100,
-            'amountRequired' => -1,
-            'deposit' => 10000001,
-            'tradeInValue' => 10000001,
-            'payoutAmount' => 10000001,
-            'termRequested' => TermRequested::TERM_12_MONTHS->value.'asdf',
-            'balloonRequested' => -100,
-            'employmentStatus' => EmploymentJobStatus::fullTime()->value.'asdf',
-            'residentialStatus' => ResidentialSituation::boarder()->value.'asdf',
-            'previouslyBankrupt' => 'not a boolean',
-            'propertyOwner' => 'not a boolean',
-            'creditStatus' => CreditStatus::noInfringements()->value.'adsf',
-        ],
-        [
-            'loanProduct',
-            'assetType',
-            'saleType',
-            'assetCondition',
-            'purchasePrice',
-            'amountRequired',
-            'deposit',
-            'tradeInValue',
-            'payoutAmount',
-            'termRequested',
-            'balloonRequested',
-            'employmentStatus',
-            'residentialStatus',
-            'previouslyBankrupt',
-            'propertyOwner',
-            'creditStatus',
-        ],
-    ];
-});
-
 it('can determine whether the user is asset broker or not', function (
     ?int $assetBroker,
     string $expected,
 ): void {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
@@ -572,6 +544,8 @@ it('can determine whether the user is asset broker or not', function (
 })->with('assetBrokerProvider');
 
 it('returns a quote without a previous employment term', function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
@@ -596,6 +570,8 @@ it('returns a quote without a previous employment term', function () {
 });
 
 it('returns a quote with less than 3 years employment history', function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
@@ -620,6 +596,8 @@ it('returns a quote with less than 3 years employment history', function () {
 });
 
 it('returns a quote with 0 years employment history', function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-no-employment-history', false)),
@@ -643,6 +621,47 @@ it('returns a quote with 0 years employment history', function () {
         ->assertOk();
 
     expect(count($response->json('results')))->toBe(11);
+});
+
+dataset('modifyQuotesProvider', function () {
+    yield 'all bad values' => [
+        fn () => [
+            'loanProduct' => 'Consumer Assets',
+            'assetType' => AssetType::MotorVehicle->value.'asdf',
+            'saleType' => SaleType::dealer()->value.'adsf',
+            'assetCondition' => Condition::new()->value.'asdf',
+            'purchasePrice' => -100,
+            'amountRequired' => -1,
+            'deposit' => 10000001,
+            'tradeInValue' => 10000001,
+            'payoutAmount' => 10000001,
+            'termRequested' => TermRequested::TERM_12_MONTHS->value.'asdf',
+            'balloonRequested' => -100,
+            'employmentStatus' => EmploymentJobStatus::fullTime()->value.'asdf',
+            'residentialStatus' => ResidentialSituation::boarder()->value.'asdf',
+            'previouslyBankrupt' => 'not a boolean',
+            'propertyOwner' => 'not a boolean',
+            'creditStatus' => CreditStatus::noInfringements()->value.'adsf',
+        ],
+        [
+            'loanProduct',
+            'assetType',
+            'saleType',
+            'assetCondition',
+            'purchasePrice',
+            'amountRequired',
+            'deposit',
+            'tradeInValue',
+            'payoutAmount',
+            'termRequested',
+            'balloonRequested',
+            'employmentStatus',
+            'residentialStatus',
+            'previouslyBankrupt',
+            'propertyOwner',
+            'creditStatus',
+        ],
+    ];
 });
 
 dataset('assetBrokerProvider', function () {

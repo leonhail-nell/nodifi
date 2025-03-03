@@ -47,6 +47,10 @@ uses(
     MocksGuzzle::class,
 )->group('Calculators', 'AmortisationCalculator');
 
+beforeEach(function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+});
+
 it('creates a lender comparison', function () {
     Date::setTestNow('30-06-2024');
 

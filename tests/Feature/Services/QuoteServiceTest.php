@@ -13,9 +13,11 @@ uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
     MocksGuzzle::class,
-)->group('Services');
+)->group('Services', 'Quotes');
 
 it('can run the quote service', function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     Event::fake(TriggeredService::class);
 
     $this->mockGuzzle([
@@ -54,8 +56,12 @@ it('can run the quote service', function () {
 });
 
 it('doesnt return lenders not specified in list', function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     Event::fake(TriggeredService::class);
+
     $path = base_path('tests/fixtures/lightning-response-run-quote-consumer-individual.json');
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], json_encode(json_decode(file_get_contents($path)))),
@@ -79,8 +85,12 @@ it('doesnt return lenders not specified in list', function () {
 });
 
 it('returns specified lenders in list', function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     Event::fake(TriggeredService::class);
+
     $path = base_path('tests/fixtures/lightning-response-run-quote-consumer-individual.json');
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], json_encode(json_decode(file_get_contents($path)))),
@@ -104,8 +114,12 @@ it('returns specified lenders in list', function () {
 });
 
 it('returns all lenders when no restrictions', function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     Event::fake(TriggeredService::class);
+
     $path = base_path('tests/fixtures/lightning-response-run-quote-consumer-individual.json');
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], json_encode(json_decode(file_get_contents($path)))),

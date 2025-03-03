@@ -1,0 +1,187 @@
+<?php
+
+namespace App\Quotes\Institutions\Angle;
+
+class KnockOuts
+{
+    protected $ageEOT = false;
+
+    protected $commercialOnly = false;
+
+    protected $previousBankrupt = false;
+
+    protected $maxAssetPriceOrNaf = false;
+
+    protected $ltv = false;
+
+    protected $unacceptableAssets = false;
+
+    protected $assessVendorType = false;
+
+    protected $creditScore = false;
+
+    protected $assetCategoryOk = false;
+
+    protected $assesDepositNotAssetBacked = false;
+
+    protected $assesDepositABNNeed = false;
+
+    protected $assessCantDoUnderLowDoc = false;
+
+    protected $assessSecondaryAndTertiaryStartTerm = false;
+
+    protected $assessMotorVehicleCost = false;
+
+    protected $assessIncomeVerification = false;
+
+    public function proceed()
+    {
+        if ($this->ageEOT && $this->commercialOnly && $this->previousBankrupt && $this->maxAssetPriceOrNaf
+            && $this->ltv && $this->unacceptableAssets && $this->creditScore
+            && $this->assetCategoryOk && $this->assesDepositNotAssetBacked && $this->assesDepositABNNeed
+            && $this->assessCantDoUnderLowDoc
+            // && $this->assessSecondaryAndTertiaryStartTerm
+            && $this->assessMotorVehicleCost
+            && $this->assessVendorType
+            && $this->assessIncomeVerification) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function summary()
+    {
+        return [
+            'ageEOT' => $this->ageEOT ? 'Pass' : 'Fail',
+            'commercialOnly' => $this->commercialOnly ? 'Pass' : 'Fail',
+            'previousBankrupt' => $this->previousBankrupt ? 'Pass' : 'Fail',
+            'maxAssetPriceOrNaf' => $this->maxAssetPriceOrNaf ? 'Pass' : 'Fail',
+            'ltv' => $this->ltv ? 'Pass' : 'Fail',
+            'unacceptableAssets' => $this->unacceptableAssets ? 'Pass' : 'Fail',
+            'assessVendorType' => $this->assessVendorType ? 'Pass' : 'Fail',
+            'creditScore' => $this->creditScore ? 'Pass' : 'Fail',
+            'assetCategoryOk' => $this->assetCategoryOk ? 'Pass' : 'Fail',
+            'assesDepositNotAssetBacked' => $this->assesDepositNotAssetBacked ? 'Pass' : 'Fail',
+            'assesDepositABNNeed' => $this->assesDepositABNNeed ? 'Pass' : 'Fail',
+            'assessCantDoUnderLowDoc' => $this->assessCantDoUnderLowDoc ? 'Pass' : 'Fail',
+            // 'assessSecondaryAndTertiaryStartTerm'   =>   $this->assessSecondaryAndTertiaryStartTerm ? 'Pass' : 'Fail',
+            'assessMotorVehicleCost' => $this->assessMotorVehicleCost ? 'Pass' : 'Fail',
+            'assessIncomeVerification' => $this->assessIncomeVerification ? 'Pass' : 'Fail',
+        ];
+    }
+
+    public function assessAgeEot($adjustedAgeEot, $maxAgeEot)
+    {
+        $this->ageEOT = ($adjustedAgeEot > $maxAgeEot) ? false : true;
+    }
+
+    public function assessPreviousBankrupt($isPreviousBankrupt)
+    {
+        $this->previousBankrupt = ($isPreviousBankrupt == 'Yes') ? false : true;
+    }
+
+    public function assessCommercialOnly($loanProduct)
+    {
+        $this->commercialOnly = ($loanProduct == 'Commercial Asset') ? true : false;
+    }
+
+    public function assessMaxAssetPriceOrNaf($assetType, $amountRequired, $naf, $maxLend)
+    {
+        if ($assetType == 'Motor Vehicle') {
+            $this->maxAssetPriceOrNaf = ! ($amountRequired > $maxLend);
+        } else {
+            $this->maxAssetPriceOrNaf = ! ($naf > $maxLend);
+        }
+    }
+
+    public function assessLtv($retailGlassesValue, $assetType, $ltvApplicable, $maxAllowableLtv)
+    {
+        if (! ($retailGlassesValue < 1000)) {
+            if ($assetType == 'Motor Vehicle') {
+                $this->ltv = ! (($maxAllowableLtv + .01) <= $ltvApplicable);
+            }
+        } else {
+            $this->ltv = true;
+        }
+    }
+
+    public function assessUnacceptableAssets($assetCategory)
+    {
+        $this->unacceptableAssets = ($assetCategory);
+    }
+
+    public function assessCreditScore($incomeVerification, $creditScoreRange, $minAllowableCreditScore, $minAllowableCreditScoreSelfDec)
+    {
+        if ($incomeVerification == 'Self Declaration') {
+            $this->creditScore = ($creditScoreRange == 0 || $creditScoreRange >= $minAllowableCreditScoreSelfDec);
+        } else {
+            $this->creditScore = ($creditScoreRange == 0 || $creditScoreRange >= $minAllowableCreditScore);
+        }
+    }
+
+    public function assesAssetCategoryOk($assetCategory, $abnZeroTwo)
+    {
+        $assets = ['Tertiary', 'Secondary'];
+        $this->assetCategoryOk = (in_array($assetCategory, $assets) && $abnZeroTwo == 'Yes') ? false : true;
+    }
+
+    public function assesDepositNotAssetBacked($depositPercent, $residentialStatus, $propertyOwner)
+    {
+        if (! in_array($residentialStatus, ['Own Outright', 'Mortgage']) && $propertyOwner == 'No') {
+            $this->assesDepositNotAssetBacked = ($depositPercent >= 0.2) ? true : false;
+        } else {
+            $this->assesDepositNotAssetBacked = true;
+        }
+    }
+
+    public function assesDepositABNNeed($depositPercent, $abnRegisteredTerm)
+    {
+        $this->assesDepositABNNeed = ($abnRegisteredTerm < 2 && $depositPercent < 0.2) ? false : true;
+    }
+
+    public function assessCantDoUnderLowDoc($residentialStatus, $propertyOwner, $incomeVerification)
+    {
+        $this->assessCantDoUnderLowDoc = true;
+
+        if ($propertyOwner != 'Yes') {
+            if (in_array($residentialStatus, ['Boarder', 'Living With Parents']) && $incomeVerification == 'Self Declaration') {
+                $this->assessCantDoUnderLowDoc = false;
+            }
+        }
+    }
+
+    public function assessMotorVehicleCost($assetType, $vehiclePurchase)
+    {
+        $this->assessMotorVehicleCost = ! ($assetType == 'Motor Vehicle' && $vehiclePurchase > 150000);
+    }
+
+    public function assessVendorType($vendorType)
+    {
+        $this->assessVendorType = ($vendorType != 'Sale & Buy Back');
+    }
+
+    public function assessIncomeVerification($incomeVerification, $abn, $naf, $residenceDetailed)
+    {
+        $this->assessIncomeVerification = $this->incomeVerificationRules($incomeVerification, $abn, $naf, $residenceDetailed);
+    }
+
+    private function incomeVerificationRules($incomeVerification, $abn, $naf, $residenceDetailed)
+    {
+        switch ($incomeVerification) {
+            case 'Full Documentation':
+            case 'Lite Documentation':
+                return ! ($abn < .25);
+
+            case 'Self Declaration':
+                if ($abn < 2) {
+                    return false;
+                }
+
+                return ! ($residenceDetailed != 'Mortgage' && $naf > 100000);
+
+            default:
+                return true;
+        }
+    }
+}

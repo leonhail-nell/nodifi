@@ -58,4 +58,8 @@ return [
     'create_living_expense' => [
         'enabled' => env('FEATURE_CREATE_LIVING_EXPENSE_ENABLED', false),
     ],
+
+    'quotes' => [
+        'fetch_from_lightning' => env('FEATURE_QUOTES_FETCH_FROM_LIGHTNING', false),
+    ],
 ];

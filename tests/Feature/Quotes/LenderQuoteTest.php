@@ -94,6 +94,8 @@ class LenderQuoteTest extends TenantedTestCase
     #[Test]
     public function it_runs_a_quote(string $lender, string $response, array $assertions): void
     {
+        config(['features.quotes.fetch_from_lightning' => true]);
+
         Storage::fake();
 
         Saloon::fake([
@@ -190,6 +192,8 @@ class LenderQuoteTest extends TenantedTestCase
     #[Test]
     public function it_returns_complete_quotable_results(): void
     {
+        config(['features.quotes.fetch_from_lightning' => true]);
+
         Saloon::fake([
             MockResponse::make($this->fixture('plenti-response-consumer-individual'), 200),
             MockResponse::make($this->fixture('society-one-response-consumer-individual'), 200),
@@ -252,6 +256,8 @@ class LenderQuoteTest extends TenantedTestCase
     #[Test]
     public function its_not_quotable_when_the_result_is_no_offer_for_money_place(): void
     {
+        config(['features.quotes.fetch_from_lightning' => true]);
+
         Saloon::fake([
             MockResponse::make($this->fixture('money-place-response-no-offer'), 200),
         ]);
@@ -329,6 +335,8 @@ class LenderQuoteTest extends TenantedTestCase
     #[Test]
     public function its_not_quotable_when_applicant_is_unemployed_for_money_place(callable $kind): void
     {
+        config(['features.quotes.fetch_from_lightning' => true]);
+
         Saloon::fake([
             MockResponse::make($this->fixture('money-place-response-no-offer'), 200),
         ]);

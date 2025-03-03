@@ -54,6 +54,8 @@ class RunQuoteTest extends TenantedTestCase
     #[Test]
     public function it_runs_a_quote(): void
     {
+        config(['features.quotes.fetch_from_lightning' => true]);
+
         $result = App::make(RunWidgetQuote::class)->__invoke(
             MockCanRunQuotes::make([
                 'quote_user' => $this->resolveActor('admin'),

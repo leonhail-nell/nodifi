@@ -11,6 +11,8 @@
     "residential_status": "Boarder",
     "term_current_residential": "0",
     "employment_type": "Full Time",
+    "term_current_employment": "0",
+    "term_previous_employment": "0",
     "credit_history": "No Infringements",
     "property_owner": "No",
     "previous_bankrupt": "No",

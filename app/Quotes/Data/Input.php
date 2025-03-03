@@ -1,0 +1,150 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Quotes\Data;
+
+use App\Data\Data;
+use App\Enums\YesNo;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Str;
+
+class Input extends Data
+{
+    public function __construct(
+        public string $quoteType,
+        public string $loanProduct,
+        public float $amountRequired,
+        public int $termRequested,
+        public int $balloonRequested,
+        public string $paymentTerms,
+        public string $residentialStatus,
+        public string $employmentType,
+        public string $creditHistory,
+        public string $businessIncomeVerificationMethod,
+        public string $creditScoreRange,
+        public string $assetType,
+        public string $subAssetType,
+        public string $vendorType,
+        public string $vehicleCondition,
+        public int $vehicleYear,
+        public string $nvic,
+        public float $tradeLow,
+        public float $tradeValue,
+        public float $retailValue,
+        public float $dealerRetail,
+        public string $vehicleMake,
+        public string $vehicleModel,
+        public string $vehicleVariant,
+        public string $vehicleSeries,
+        public string $vehicleTransmission,
+        public string $vehicleFuelType,
+        public string $vehicleBodyType,
+        public string $vehicleGlassesDescription,
+        public string $vehicleDoors,
+        public float $vehicleGrossMass,
+        public float $vehicleRrp,
+        public string $guid,
+        public string $quoteId,
+        public int $page,
+        public float $requestedBrokerFee,
+        public float $requestedWritingRate,
+        public float $customerDiscountRate,
+        public float $brokerageAmount,
+        public int $termCurrentEmployment,
+        public YesNo $previousBankrupt,
+        public YesNo $propertyOwner,
+        public float $abnRegisteredTerm,
+        public float $gstRegisteredTerm,
+        public int $gapBetweenJobs,
+        public int $deposit,
+        public float $vehiclePurchasePrice,
+        public float $payoutAmount,
+        public float $tradeInAmount,
+        public int $termPreviousEmployment,
+        public int $termCurrentResidential,
+        public int $termPreviousResidential,
+        public ?int $clientAge,
+        public ?CarbonInterface $dateOfBirth,
+        public YesNo $useDefaults,
+        public YesNo $assetBroker,
+        public string $electricVehicle,
+    ) {}
+
+    public static function fromArray(array $input): self
+    {
+        $dob = null;
+
+        if (filled($input['date_of_birth'] ?? '')) {
+            $dob = Date::createFromFormat('d/m/Y', $input['date_of_birth']) ?: Date::createFromFormat('Y-m-d', $input['date_of_birth']);
+        }
+
+        return new self(
+            quoteType: $input['quote_type'] ?? '',
+            loanProduct: $input['loan_product'] ?? '',
+            amountRequired: (float) ($input['amount_required'] ?? 0),
+            termRequested: (int) ($input['term_requested'] ?? 0),
+            balloonRequested: (int) ($input['balloon_requested'] ?? 0),
+            paymentTerms: $input['payment_terms'] ?? '',
+            residentialStatus: $input['residential_status'] ?? '',
+            employmentType: $input['employment_type'] ?? '',
+            creditHistory: $input['credit_history'] ?? '',
+            businessIncomeVerificationMethod: $input['business_income_verification_method'] ?? '',
+            creditScoreRange: (string) ($input['credit_score_range'] ?? ''),
+            assetType: $input['asset_type'] ?? '',
+            subAssetType: $input['sub_asset_type'] ?? '',
+            vendorType: $input['vendor_type'] ?? '',
+            vehicleCondition: $input['vehicle_condition'] ?? '',
+            vehicleYear: (int) ($input['vehicle_year'] ?? 0),
+            nvic: $input['nvic'] ?? '',
+            tradeLow: (float) ($input['trade_low'] ?? 0),
+            tradeValue: (float) ($input['trade_value'] ?? 0),
+            retailValue: (float) ($input['retail_value'] ?? 0),
+            dealerRetail: (float) ($input['dealer_retail'] ?? 0),
+            vehicleMake: $input['vehicle_make'] ?? '',
+            vehicleModel: $input['vehicle_model'] ?? '',
+            vehicleVariant: $input['vehicle_variant'] ?? '',
+            vehicleSeries: $input['vehicle_series'] ?? '',
+            vehicleTransmission: $input['vehicle_transmission'] ?? '',
+            vehicleFuelType: $input['vehicle_fuel_type'] ?? '',
+            vehicleBodyType: $input['vehicle_body_type'] ?? '',
+            vehicleGlassesDescription: $input['vehicle_glasses_description'] ?? '',
+            vehicleDoors: $input['vehicle_doors'] ?? '',
+            vehicleGrossMass: (float) ($input['vehicle_gross_mass'] ?? 0),
+            vehicleRrp: (float) ($input['vehicle_rrp'] ?? 0),
+            guid: $input['guid'] ?? '',
+            quoteId: $input['quote_id'] ?? '',
+            page: (int) ($input['page'] ?? 0),
+            requestedBrokerFee: (float) ($input['requested_broker_fee'] ?? 0),
+            requestedWritingRate: (float) ($input['requested_writing_rate'] ?? ''),
+            customerDiscountRate: (float) ($input['customer_discount_rate'] ?? ''),
+            brokerageAmount: (float) ($input['brokerage_amount'] ?? 0),
+            termCurrentEmployment: (int) ($input['term_current_employment'] ?? 0),
+            previousBankrupt: YesNo::fromBooleanValue($input['previous_bankrupt'] ?? false) ?: YesNo::No,
+            propertyOwner: YesNo::fromBooleanValue($input['property_owner'] ?? false) ?: YesNo::No,
+            abnRegisteredTerm: (float) ($input['abn_registered_term'] ?? 0),
+            gstRegisteredTerm: (float) ($input['gst_registered_term'] ?? 0),
+            gapBetweenJobs: (int) ($input['gap_between_jobs'] ?? 0),
+            deposit: (int) ($input['deposit'] ?? 0),
+            vehiclePurchasePrice: (float) ($input['vehicle_purchase_price'] ?? 0),
+            payoutAmount: (float) ($input['payout_amount'] ?? 0),
+            tradeInAmount: (float) ($input['trade_in_amount'] ?? 0),
+            termPreviousEmployment: (int) ($input['term_previous_employment'] ?? 0),
+            termCurrentResidential: (int) ($input['term_current_residential'] ?? 0),
+            termPreviousResidential: (int) ($input['term_previous_residential'] ?? 0),
+            clientAge: isset($input['client_age']) ? (int) $input['client_age'] : null,
+            dateOfBirth: $dob ?: null,
+            useDefaults: YesNo::fromBooleanValue($input['use_defaults'] ?? false) ?: YesNo::No,
+            assetBroker: YesNo::fromBooleanValue($input['asset_broker'] ?? false) ?: YesNo::No,
+            electricVehicle: ($input['electric_vehicle'] ?? '') ?: 'No',
+        );
+    }
+
+    public function toArray(): array
+    {
+        return collect(parent::toArray())
+            ->mapWithKeys(fn ($value, $key) => [Str::of($key)->snake()->toString() => $value])
+            ->toArray();
+    }
+}

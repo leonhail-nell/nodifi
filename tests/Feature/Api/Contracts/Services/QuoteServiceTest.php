@@ -9,9 +9,11 @@ use Tests\TenantedTestCase;
 uses(
     TenantedTestCase::class,
     MocksGuzzle::class,
-)->group('Services');
+)->group('Services', 'Quotes');
 
 it('runs a quote', function () {
+    config(['features.quotes.fetch_from_lightning' => true]);
+
     $this->mockGuzzle([
         new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
         new Response(200, [], json_encode([

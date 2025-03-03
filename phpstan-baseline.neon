@@ -37416,6 +37416,571 @@ parameters:
 			path: app/Providers/ValidationServiceProvider.php
 
 		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Helpers/Common.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Helpers/Input.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Helpers/Quote.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Http/Controllers/QuoteController.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AFS.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AFS/KnockOuts.php
+
+		-
+			message: "#^Cannot access property \\$rate on stdClass\\|null\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AFS/Variables.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AFS/Variables.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 2
+			path: app/Quotes/Institutions/AMMF.php
+
+		-
+			message: "#^Cannot access property \\$logo_class on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AMMF.php
+
+		-
+			message: "#^Cannot access property \\$rate on object\\|null\\.$#"
+			count: 2
+			path: app/Quotes/Institutions/AMMF.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AMMF.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$base_rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/ANZEdge.php
+
+		-
+			message: "#^Cannot access property \\$id on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/ANZEdge.php
+
+		-
+			message: "#^Comparison operation \"\\=\\=\" between \\(array\\|float\\|int\\) and 0 results in an error\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/ANZEdge.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/ANZEdge.php
+
+		-
+			message: "#^Cannot access property \\$id on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/ANZOtherWheels.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/ANZOtherWheels.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AlexBank.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AlexBank/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AlexBank/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AlexBank/KnockOut.php
+
+		-
+			message: "#^Right side of && is always true\\.$#"
+			count: 4
+			path: app/Quotes/Institutions/AlexBank/KnockOut.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Angle.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Angle/Calculations.php
+
+		-
+			message: "#^Cannot access property \\$residual on object\\|null\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Angle/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Angle/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Angle/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AutopayCommercial.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 2
+			path: app/Quotes/Institutions/AutopayCommercial/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AutopayCommercial/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AutopayCommercial/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AutopayConsumer.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 2
+			path: app/Quotes/Institutions/AutopayConsumer/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AutopayConsumer/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/AutopayConsumer/KnockOuts.php
+
+		-
+			message: "#^Cannot access property \\$id on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Capital.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Capital.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Dynamoney.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 2
+			path: app/Quotes/Institutions/Dynamoney/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Dynamoney/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Dynamoney/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FinanceOneCommercial.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FinanceOneCommercial/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FinanceOneCommercial/Calculations.php
+
+		-
+			message: "#^Left side of && is always true\\.$#"
+			count: 2
+			path: app/Quotes/Institutions/FinanceOneCommercial/Calculations.php
+
+		-
+			message: "#^Result of \\|\\| is always true\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FinanceOneCommercial/Calculations.php
+
+		-
+			message: "#^Right side of && is always true\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FinanceOneCommercial/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FinanceOneCommercial/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FirstMac.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FirstMac/Calculations.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$residual\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FirstMac/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FirstMac/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FirstMac/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FirstMac/MaxComms.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FlexiCommercial.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 3
+			path: app/Quotes/Institutions/FlexiCommercial/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FlexiCommercial/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/FlexiCommercial/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Latitude.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Latitude/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Latitude/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Latitude/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Liberty.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/LibertyCommercial.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/LibertyCommercial/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/LibertyCommercial/KnockOuts.php
+
+		-
+			message: "#^Cannot access property \\$id on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Metro.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Metro.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/MetroConsumer.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/MetroConsumer/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/MetroConsumer/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/MetroConsumer/KnockOut.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Morris.php
+
+		-
+			message: "#^Access to an undefined property App\\\\Quotes\\\\Institutions\\\\Morris\\\\Calculations\\:\\:\\$earn_rate_index\\.$#"
+			count: 2
+			path: app/Quotes/Institutions/Morris/Calculations.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Morris/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Morris/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Morris/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/NowFinance.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/NowFinance/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/NowFinance/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/NowFinance/KnockOut.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Pepper.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Pepper/Calculations.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$residual\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Pepper/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Pepper/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Pepper/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/PepperConsumer.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Plenti.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/PlentiAutoMortgage.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/PlentiAutoMortgage/Calculations.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$residual\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/PlentiAutoMortgage/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/PlentiAutoMortgage/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/PlentiAutoMortgage/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Resimac.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$percentage\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Resimac/Calculations.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Resimac/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Resimac/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Resimac/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/SelfcoLeasing.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$max_lend\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/SelfcoLeasing/Calculations.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 2
+			path: app/Quotes/Institutions/SelfcoLeasing/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/SelfcoLeasing/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/SelfcoLeasing/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/Westpac.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/WisrAuto.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/WisrAuto/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/WisrAuto/KnockOuts.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/WisrPL.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$max_naf\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/WisrPL/Calculations.php
+
+		-
+			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/WisrPL/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/WisrPL/Calculations.php
+
+		-
+			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Quotes/Institutions/WisrPL/KnockOuts.php
+
+		-
 			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\ReferralHubAgreementTerms\\|null\\.$#"
 			count: 1
 			path: app/ReferralHubs/Actions/Agreement/CreatePendingReferralHubAgreement.php

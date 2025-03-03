@@ -22,6 +22,8 @@
 |
 */
 
+use PHPUnit\Framework\Assert;
+
 expect()->extend('toBeOne', function () {
     $this->toBe(1);
 
@@ -42,6 +44,23 @@ expect()->extend('toHaveDataStructureInCollection', function (string $dataClass)
 
 expect()->extend('toHavePaginatedDataCollection', function (string $dataClass) {
     $this->assertJsonStructure([$dataClass::structure()], $this->value->json('data'));
+
+    return $this;
+});
+
+expect()->extend('toOnlyHaveKeys', function (array|string $keys) {
+    if (is_string($keys)) {
+        $keys = [$keys];
+    }
+
+    Assert::assertEmpty(
+        $diff = array_diff_key($this->value, array_flip($keys)),
+        vsprintf('Failed asserting array only contains keys: %s. Found additional %s: %s', [
+            implode(', ', $keys),
+            count($diff) === 1 ? 'key' : 'keys',
+            implode(', ', array_keys($diff)),
+        ])
+    );
 
     return $this;
 });

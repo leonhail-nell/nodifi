@@ -10,7 +10,11 @@ use App\Lenders\Integrations\NowFinance\RunQuote as NowFinanceRunQuote;
 use App\Lenders\Integrations\Plenti\RunQuote as PlentiRunQuote;
 use App\Lenders\Integrations\SocietyOne\RunQuoteFactory;
 use App\Models\Application\LenderQuoteAlgorithm;
+use App\Quotes\Actions\RunQuote;
 use Exception;
+use Illuminate\Container\Attributes\Config;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
@@ -25,6 +29,36 @@ class QuoteController extends NodifiApiController
     protected $apiRouteNOD = 'quotes/run';
 
     protected $serviceName = 'quote';
+
+    public function __construct(
+        protected RunQuote $runQuote,
+        #[Config('features.quotes.fetch_from_lightning')] protected bool $fetchFromLightning,
+    ) {}
+
+    public function nodAPICall()
+    {
+        if ($this->fetchFromLightning) {
+            return parent::nodAPICall();
+        }
+
+        $response = [
+            'data' => [
+                'id' => '',
+                'type' => 'quotes',
+                'attributes' => [
+                    'output' => $this->runQuote->__invoke($this->post_params),
+                ],
+            ],
+        ];
+
+        Arr::set(
+            $response,
+            'data.attributes.output.lenders',
+            $this->filterRestrictedLenders($response['data']['attributes']['output']['lenders'])
+        );
+
+        return $response;
+    }
 
     public function runFullApp($application, $meta = [])
     {
@@ -231,6 +265,15 @@ class QuoteController extends NodifiApiController
             ],
             ['results' => $results]
         );
+    }
+
+    protected function getAuthToken()
+    {
+        // Only fetch a Lightning bearer token if we are actually going to fetch
+        // the quote result data from Lightning, otherwise nothing to do here.
+        if ($this->fetchFromLightning) {
+            return parent::getAuthToken();
+        }
     }
 
     private function handleSettings($application)
