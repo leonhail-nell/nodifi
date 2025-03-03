@@ -67,6 +67,7 @@
             <table class="table">
                 <thead>
                     <tr>
+                    <th style="width: 25%">Role</th>
                         <th style="width: 25%">Name</th>
                         <th style="width: 25%">Mobile</th>
                         <th style="width: 50%">Email</th>
@@ -75,6 +76,7 @@
                 <tbody>
                     @foreach($keyContacts as $keyContact)
                         <tr>
+                            <td>{{ $keyContact->commercial_role ?: '-' }}</td>
                             <td>{{ $keyContact->fullname() ?: 'Contact' }}</td>
                             <td>{{ $keyContact->mobile_phone ?: '-' }}</td>
                             <td>{{ $keyContact->email ?: '-' }}</td>
