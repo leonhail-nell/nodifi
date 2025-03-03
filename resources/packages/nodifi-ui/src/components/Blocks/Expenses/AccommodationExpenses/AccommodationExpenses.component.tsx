@@ -49,8 +49,12 @@ export const AccommodationExpenses = ({ onClickEditRow, expenses = [] }: Accommo
               </StyledTableRow>
             ))
           ) : (
-            <StyledTableRow noHover noCursor>
-              <TableCell colSpan={6}>No accommodation expenses found.</TableCell>
+            <StyledTableRow noHover noCursor noBorderBottom>
+              <TableCell colSpan={6}>
+                <Typography color="text.secondary">
+                  No accommodation expenses found, please add the current occupancy for the person first.
+                </Typography>
+              </TableCell>
             </StyledTableRow>
           )}
         </TableBody>

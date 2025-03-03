@@ -126,16 +126,11 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps 
       <PageContent isLoading={isMonthlyLivingExpensesLoading}>
         <FormProvider {...methods}>
           <Stack spacing={2}>
-            {!!accommodationExpenses?.length && (
-              <Stack spacing={2}>
-                <Typography variant="h4">Accommodation Expenses</Typography>
+            <Stack spacing={2}>
+              <Typography variant="h4">Accommodation Expenses</Typography>
 
-                <AccommodationExpenses
-                  expenses={accommodationExpenses}
-                  onClickEditRow={handleEditAccommodationExpense}
-                />
-              </Stack>
-            )}
+              <AccommodationExpenses expenses={accommodationExpenses} onClickEditRow={handleEditAccommodationExpense} />
+            </Stack>
 
             <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
               <Typography variant="h4">Monthly Household Living Expenses</Typography>

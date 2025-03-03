@@ -1,6 +1,7 @@
 import abnLookup from './abnLookup.json';
 import accessibleGroups from './accessibleGroups.json';
 import accessibleUsers from './accessibleUsers.json';
+import accommodation from './accommodation.json';
 import addresses from './addresses.json';
 import applicants from './applicants.json';
 import application from './application.json';
@@ -64,6 +65,7 @@ export {
   abnLookup,
   accessibleGroups,
   accessibleUsers,
+  accommodation,
   addresses,
   applicants,
   application,
@@ -111,8 +113,8 @@ export {
   referralHubAgreement,
   referralHubAgreements,
   referralHubs,
-  referralStatistics,
   referrals,
+  referralStatistics,
   roleTree,
   scenarios,
   securities,
