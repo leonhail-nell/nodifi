@@ -11,7 +11,7 @@ export const PageActions = ({
   return (
     <AppBar
       position="sticky"
-      sx={{ top: 'auto', bottom: 0, zIndex: 9999, boxShadow: '0px 5px 0px 5px white' }}
+      sx={{ top: 'auto', bottom: 0, zIndex: 999, boxShadow: '0px 5px 0px 5px white' }}
       color={rest?.color || 'default'}
       {...rest}
     >

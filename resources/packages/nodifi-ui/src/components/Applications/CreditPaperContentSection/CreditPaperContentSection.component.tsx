@@ -109,7 +109,7 @@ export const CreditPaperContentSection = ({
               onExpanded(!enabled);
             }}
             sx={{
-              zIndex: 9999,
+              zIndex: 666,
               pointerEvents: 'auto',
               '&:hover': {
                 backgroundColor: 'transparent',
