@@ -233,7 +233,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_first_name' => [
                 'string',
-                'required_with:introducer_first_name,introducer_last_name,introducer_business_name,introducer_email,introducer_phone',
+                'required_with:introducer_last_name,introducer_business_name,introducer_email,introducer_phone',
             ],
             /**
              * Introducer contact's last name
@@ -244,7 +244,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_last_name' => [
                 'string',
-                'required_with:introducer_first_name,introducer_last_name,introducer_business_name,introducer_email,introducer_phone',
+                'required_with:introducer_first_name,introducer_business_name,introducer_email,introducer_phone',
             ],
             /**
              * Introducer contact's email
@@ -255,7 +255,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_email' => [
                 'string',
-                'required_with:introducer_first_name,introducer_last_name,introducer_business_name,introducer_email,introducer_phone',
+                'required_with:introducer_first_name,introducer_last_name,introducer_business_name,introducer_phone',
             ],
             /**
              * Introducer contact's phone number
@@ -266,7 +266,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_phone' => [
                 new MobilePhone(),
-                'required_with:introducer_first_name,introducer_last_name,introducer_business_name,introducer_email,introducer_phone',
+                'required_with:introducer_first_name,introducer_last_name,introducer_business_name,introducer_email',
             ],
             /**
              * Introducer contact's business name
@@ -277,7 +277,7 @@ class CreateLeadRequest extends FormRequest
              */
             'introducer_business_name' => [
                 'string',
-                'required_with:introducer_first_name,introducer_last_name,introducer_business_name,introducer_email,introducer_phone',
+                'required_with:introducer_first_name,introducer_last_name,introducer_email,introducer_phone',
             ],
             /**
              * Introducers contact's ABN
