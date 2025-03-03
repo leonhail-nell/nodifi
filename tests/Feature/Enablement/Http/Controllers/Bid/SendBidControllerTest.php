@@ -15,6 +15,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use App\MyCRM\Requests\GetCreditLicenseRequest;
 use App\MyCRM\Requests\GetTopLendersRequest;
+use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Laravel\Passport\Passport;
 use Mockery\MockInterface;
@@ -458,6 +459,114 @@ describe(SendBidController::class, function () {
             ->assertValidationFields(
                 'broker.brokerGroup.fullAddress',
                 'broker.brokerGroup.abn',
+                'preferencesAndPriorities.preferences.preferredSettlement',
+                'preferencesAndPriorities.preferences.additionalPayments',
+                'primaryLender.lender.name',
+            );
+
+        Queue::assertNotPushed(SendBidDocumentToSign::class);
+    });
+
+    it('requires preferred balloon when not personal loan', function () {
+        Queue::fake();
+
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor = $this->resolveActor('user'))
+            ->create();
+
+        $application->loan->update([
+            'requested_balloon' => null,
+        ]);
+
+        $application->loan_writer->userSetting->update([
+            'can_use_document_data_via_mycrm' => false,
+        ]);
+
+        $bid = $application->bid()->save(
+            Bid::factory()->make()->forceFill([
+                'application_id' => $application->id,
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->make([
+                'lender_name' => 'Plenti',
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->alternative()->make([
+                'lender_name' => 'Macquarie',
+            ])
+        );
+
+        Passport::actingAs($actor);
+
+        postJson(route('api.v2.applications.enablement.bid.send', [
+            'application' => $application->guid,
+        ]))
+            ->assertUnprocessable()
+            ->assertValidationFields(
+                'broker.brokerGroup.creditAuthDetails',
+                'broker.brokerGroup.legalEntityName',
+                'preferencesAndPriorities.preferences.preferredSettlement',
+                'preferencesAndPriorities.preferences.additionalPayments',
+                'preferencesAndPriorities.preferences.preferredBalloon',
+                'primaryLender.lender.name',
+            );
+
+        Queue::assertNotPushed(SendBidDocumentToSign::class);
+    });
+
+    it('does not require preferred balloon when app loan type === personal loan', function () {
+        Queue::fake();
+
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor = $this->resolveActor('user'))
+            ->create();
+
+        $application->loan->save([
+            'loan_type' => LoanType::unsecured()->value,
+            'requested_balloon' => null,
+        ]);
+
+        $application->loan_writer->userSetting->update([
+            'can_use_document_data_via_mycrm' => false,
+        ]);
+
+        $bid = $application->bid()->save(
+            Bid::factory()->make()->forceFill([
+                'application_id' => $application->id,
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->make([
+                'lender_name' => 'Plenti',
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->alternative()->make([
+                'lender_name' => 'Macquarie',
+            ])
+        );
+
+        Passport::actingAs($actor);
+
+        postJson(route('api.v2.applications.enablement.bid.send', [
+            'application' => $application->guid,
+        ]))
+            ->assertUnprocessable()
+            ->assertValidationFields(
+                'broker.brokerGroup.creditAuthDetails',
+                'broker.brokerGroup.legalEntityName',
                 'preferencesAndPriorities.preferences.preferredSettlement',
                 'preferencesAndPriorities.preferences.additionalPayments',
                 'primaryLender.lender.name',

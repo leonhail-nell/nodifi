@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Enablement\Rules;
 
+use App\Nodifi\Enum\Values\AppLoanType;
+
 class Ruleset
 {
     public static function privacy(string $prefix = '')
@@ -216,7 +218,7 @@ class Ruleset
                 'required',
             ],
             'preferencesAndPriorities.preferences.preferredBalloon' => [
-                'required',
+                'required_unless:loan.appLoanType,'.AppLoanType::personalLoan()->value,
             ],
             'preferencesAndPriorities.preferences.preferredTerm' => [
                 'required',

@@ -27,6 +27,7 @@ class ValidateBidDocument
      */
     public function __invoke(Application $application): void
     {
+        /** @var \App\Models\Application\Loan $loan */
         $loan = $application->loan()->firstOrFail();
         $secondaryLender = $application->bid?->alternative_lender;
         $bid = $application->bid;
@@ -78,6 +79,7 @@ class ValidateBidDocument
                 'baseRate' => $loan->actual_base_rate,
             ],
             'loan' => [
+                'appLoanType' => $loan->getAppLoanType()->value,
                 'establishmentFee' => Money::make($loan->actual_bank_fees),
                 'riskFee' => Money::make($loan->actual_risk_fee),
                 'ppsrFee' => Money::make($loan->actual_ppsr_fee),
