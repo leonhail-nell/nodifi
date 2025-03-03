@@ -74,12 +74,6 @@ class Input extends Data
 
     public static function fromArray(array $input): self
     {
-        $dob = null;
-
-        if (filled($input['date_of_birth'] ?? '')) {
-            $dob = Date::createFromFormat('d/m/Y', $input['date_of_birth']) ?: Date::createFromFormat('Y-m-d', $input['date_of_birth']);
-        }
-
         return new self(
             quoteType: $input['quote_type'] ?? '',
             loanProduct: $input['loan_product'] ?? '',
@@ -134,11 +128,28 @@ class Input extends Data
             termCurrentResidential: (int) ($input['term_current_residential'] ?? 0),
             termPreviousResidential: (int) ($input['term_previous_residential'] ?? 0),
             clientAge: isset($input['client_age']) ? (int) $input['client_age'] : null,
-            dateOfBirth: $dob ?: null,
+            dateOfBirth: static::resolveDate($input['date_of_birth'] ?? ''),
             useDefaults: YesNo::fromBooleanValue($input['use_defaults'] ?? false) ?: YesNo::No,
             assetBroker: YesNo::fromBooleanValue($input['asset_broker'] ?? false) ?: YesNo::No,
             electricVehicle: ($input['electric_vehicle'] ?? '') ?: 'No',
         );
+    }
+
+    protected static function resolveDate(?string $date): ?CarbonInterface
+    {
+        if (blank($date)) {
+            return null;
+        }
+
+        if (($result = rescue(fn () => Date::createFromFormat('d/m/Y', $date))) instanceof CarbonInterface) {
+            return $result;
+        }
+
+        if (($result = rescue(fn () => Date::parse($date))) instanceof CarbonInterface) {
+            return $result;
+        }
+
+        return null;
     }
 
     public function toArray(): array

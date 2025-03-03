@@ -6,7 +6,6 @@ namespace App\Quotes\Data\Output;
 
 use App\Enums\YesNo;
 use App\Quotes\Data\Input;
-use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Attributes\MapOutputName;
 use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 
@@ -15,12 +14,6 @@ final class Inputs extends Input
 {
     public static function fromArray(array $input): static
     {
-        $dob = null;
-
-        if (filled($input['date_of_birth'] ?? '')) {
-            $dob = Date::createFromFormat('d/m/Y', $input['date_of_birth']) ?: Date::createFromFormat('Y-m-d', $input['date_of_birth']);
-        }
-
         return new self(
             quoteType: $input['quote_type'] ?? '',
             loanProduct: $input['loan_product'] ?? '',
@@ -75,7 +68,7 @@ final class Inputs extends Input
             termCurrentResidential: (int) ($input['term_current_residential'] ?? 0),
             termPreviousResidential: (int) ($input['term_previous_residential'] ?? 0),
             clientAge: isset($input['client_age']) ? (int) $input['client_age'] : null,
-            dateOfBirth: $dob ?: null,
+            dateOfBirth: self::resolveDate($input['date_of_birth'] ?? ''),
             useDefaults: YesNo::fromBooleanValue($input['use_defaults'] ?? false) ?: YesNo::No,
             assetBroker: YesNo::fromBooleanValue($input['asset_broker'] ?? false) ?: YesNo::No,
             electricVehicle: ($input['electric_vehicle'] ?? '') ?: 'No',
