@@ -63,7 +63,7 @@ dataset('accountNumberProvider', function () {
 
     yield 'Cash flow it' => ['Other', 'Cash flow it', 'Other'];
 
-    yield 'Commonwealth Bank' => ['Commonwealth Bank', null, 'Commonwealth Bank'];
+    yield 'Commonwealth Bank' => ['Commonwealth Bank', null, 'CBA'];
 
     yield 'Latitude' => ['Other', 'Latitude', 'Other'];
 

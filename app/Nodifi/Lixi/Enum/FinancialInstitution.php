@@ -1392,4 +1392,12 @@ class FinancialInstitution extends Enum
             'zurich' => 'Zurich',
         ];
     }
+
+    public function toNodifi(): ?string
+    {
+        return match ($this) {
+            self::commonwealthBank() => (string) \App\Nodifi\Enum\Values\FinancialInstitution::CBA()->value,
+            default => parent::toNodifi()
+        };
+    }
 }

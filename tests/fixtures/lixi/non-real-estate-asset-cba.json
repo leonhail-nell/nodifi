@@ -1,0 +1,30 @@
+{
+    "@ToBeSold": "No",
+    "@ToBeUsedAsSecurity": "No",
+    "@Type": "Financial Asset",
+    "@UniqueID": "FinancialInfo_7846749",
+    "EstimatedValue": {
+        "@EstimateBasis": "Applicant Estimate",
+        "@Value": 10000.0
+    },
+    "FinancialAsset": {
+        "@Description": "",
+        "@Type": "Savings Account",
+        "AccountNumber": {
+            "@AccountName": "Other",
+            "@AccountNumber": "987654321",
+            "@BSB": "666333",
+            "@FinancialInstitution": "Commonwealth Bank",
+            "@OtherFIName": "Commonwealth Bank"
+        }
+    },
+    "PercentOwned": {
+        "@Proportions": "Specified",
+        "Owner": [
+            {
+                "@Percent": 100.0,
+                "@x_Party": "Family_5163105"
+            }
+        ]
+    }
+}
