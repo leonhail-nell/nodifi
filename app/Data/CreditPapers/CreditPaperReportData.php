@@ -15,6 +15,7 @@ class CreditPaperReportData extends Data
     public function __construct(
         public TextData $introduction,
         public TextData $businessBackground,
+        public ?TextData $businessStrategy,
         public TextData $managementExperience,
         public StructureData $structure,
         public ProposedScenarioData $proposedScenario,
@@ -33,6 +34,7 @@ class CreditPaperReportData extends Data
         public ?ConsolidatedGroupData $consolidatedGroup = null,
         public ?BusinessStructureTreeData $businessStructureTree = null,
     ) {
+        $this->businessStrategy ??= new TextData();
         $this->sections ??= new SectionsData();
         $this->coverPage ??= new CoverPageData();
         $this->brokerContactDetails ??= new BrokerContactDetailsData();
@@ -50,6 +52,10 @@ class CreditPaperReportData extends Data
             ),
             businessBackground: new TextData(
                 text: $commercialEnquiry?->customer_background ?: '',
+                enabled: true,
+            ),
+            businessStrategy: new TextData(
+                text: $commercialEnquiry?->business_strategy ?: '',
                 enabled: true,
             ),
             managementExperience: new TextData(
@@ -149,6 +155,10 @@ class CreditPaperReportData extends Data
             businessBackground: new TextData(
                 text: $request->input('reportData.clientOverview.businessBackground') ?: '',
                 enabled: $request->input('reportData.clientOverview.showBusinessBackground'),
+            ),
+            businessStrategy: new TextData(
+                text: $request->input('reportData.clientOverview.businessStrategy') ?: '',
+                enabled: $request->input('reportData.clientOverview.showBusinessStrategy'),
             ),
             managementExperience: new TextData(
                 text: $request->input('reportData.clientOverview.managementExperience') ?: '',

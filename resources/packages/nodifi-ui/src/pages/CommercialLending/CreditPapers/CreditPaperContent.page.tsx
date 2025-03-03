@@ -81,8 +81,10 @@ export const CreditPaperContent = (): ReactElement => {
         expanded: true,
         showPrimaryBorrowerDetails: false,
         showBusinessBackground: false,
+        showBusinessStrategy: false,
         showManagementExperience: false,
         businessBackground: '',
+        businessStrategy: '',
         managementExperience: '',
       },
       consolidatedGroup: {

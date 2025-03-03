@@ -17,8 +17,10 @@ class ClientOverviewData extends Data
         public bool $expanded,
         public bool $showPrimaryBorrowerDetails,
         public bool $showBusinessBackground,
+        public ?bool $showBusinessStrategy,
         public bool $showManagementExperience,
         public string $businessBackground,
+        public string $businessStrategy,
         public string $managementExperience,
     ) {}
 
@@ -30,8 +32,10 @@ class ClientOverviewData extends Data
             pageBreak: $creditPaper->report_data->sections?->clientOverview?->pageBreak ?? true,
             showPrimaryBorrowerDetails: $creditPaper->report_data->clientOverview?->showPrimaryBorrowerDetails ?? true,
             showBusinessBackground: $creditPaper->report_data->businessBackground->enabled,
+            showBusinessStrategy: $creditPaper->report_data->businessStrategy?->enabled,
             showManagementExperience: $creditPaper->report_data->managementExperience->enabled,
             businessBackground: $creditPaper->report_data->businessBackground->text ?? '',
+            businessStrategy: $creditPaper->report_data->businessStrategy?->text ?? '',
             managementExperience: $creditPaper->report_data->managementExperience->text ?? '',
         );
     }

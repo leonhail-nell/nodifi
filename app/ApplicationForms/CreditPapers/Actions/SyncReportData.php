@@ -45,11 +45,11 @@ class SyncReportData
         if (is_null($creditPaper->getRawOriginal('report_data'))) {
             $creditPaper->report_data = CreditPaperReportData::fromCommercialEnquiry($creditPaper->application->commercialEnquiry);
         }
-
         $creditPaper->update([
             'report_data' => new CreditPaperReportData(
                 introduction: $creditPaper->report_data->introduction,
                 businessBackground: $creditPaper->report_data->businessBackground,
+                businessStrategy: $creditPaper->report_data->businessStrategy,
                 managementExperience: $creditPaper->report_data->managementExperience,
                 structure: $creditPaper->report_data->structure,
                 proposedScenario: $this->syncScenario($creditPaper),
@@ -71,21 +71,23 @@ class SyncReportData
 
     private function syncBusinesses(CreditPaper $creditPaper, Collection $businesses): DataCollection
     {
-        return Data\BusinessData::collection($businesses->map(fn ($business) => $creditPaper
-            ->report_data
-            ->businessDetails
-            ->filter(fn ($b) => $b->id === $business->id)
-            ->first() ?: Data\BusinessData::from($business)
+        return Data\BusinessData::collection($businesses->map(
+            fn ($business) => $creditPaper
+                ->report_data
+                ->businessDetails
+                ->filter(fn ($b) => $b->id === $business->id)
+                ->first() ?: Data\BusinessData::from($business)
         ));
     }
 
     private function syncPeople(CreditPaper $creditPaper, Collection $people): DataCollection
     {
-        return Data\PersonData::collection($people->map(fn ($person) => $creditPaper
-            ->report_data
-            ->personDetails
-            ->filter(fn ($b) => $b->id === $person->id)
-            ->first() ?: Data\PersonData::from($person)
+        return Data\PersonData::collection($people->map(
+            fn ($person) => $creditPaper
+                ->report_data
+                ->personDetails
+                ->filter(fn ($b) => $b->id === $person->id)
+                ->first() ?: Data\PersonData::from($person)
         ));
     }
 
@@ -94,50 +96,53 @@ class SyncReportData
         return Data\CalculatorData::collection($calculators
             ->reject->isFinancialScorecard()
             ->values()
-            ->map(fn ($calculator) => $feasibilityData
-                ?->calculators
-                ->filter(fn ($c) => $c->id === $calculator->id)
-                ->first() ?: Data\CalculatorData::from($calculator)
+            ->map(
+                fn ($calculator) => $feasibilityData
+                    ?->calculators
+                    ->filter(fn ($c) => $c->id === $calculator->id)
+                    ->first() ?: Data\CalculatorData::from($calculator)
             ));
     }
 
     private function syncBusinessFeasibilities(CreditPaper $creditPaper, Collection $businesses): DataCollection
     {
-        return Data\FeasibilityData::collection($businesses
-            ->map(function (Business $business) use ($creditPaper) {
-                $existingData = $creditPaper
-                    ->report_data
-                    ->businessFeasibilities
-                    ->filter(fn ($b) => $b->id === $business->id)
-                    ->first();
+        return Data\FeasibilityData::collection(
+            $businesses
+                ->map(function (Business $business) use ($creditPaper) {
+                    $existingData = $creditPaper
+                        ->report_data
+                        ->businessFeasibilities
+                        ->filter(fn ($b) => $b->id === $business->id)
+                        ->first();
 
-                return new Data\FeasibilityData(
-                    id: $business->id,
-                    calculators: $this->syncCalculators($existingData, $business->calculators)
-                );
-            })
-            ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
-            ->values()
+                    return new Data\FeasibilityData(
+                        id: $business->id,
+                        calculators: $this->syncCalculators($existingData, $business->calculators)
+                    );
+                })
+                ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
+                ->values()
         );
     }
 
     private function syncPersonFeasibilities(CreditPaper $creditPaper, Collection $people): DataCollection
     {
-        return Data\FeasibilityData::collection($people
-            ->map(function (Person $person) use ($creditPaper) {
-                $existingData = $creditPaper
-                    ->report_data
-                    ->personFeasibilities
-                    ->filter(fn ($b) => $b->id === $person->id)
-                    ->first();
+        return Data\FeasibilityData::collection(
+            $people
+                ->map(function (Person $person) use ($creditPaper) {
+                    $existingData = $creditPaper
+                        ->report_data
+                        ->personFeasibilities
+                        ->filter(fn ($b) => $b->id === $person->id)
+                        ->first();
 
-                return new Data\FeasibilityData(
-                    id: $person->id,
-                    calculators: $this->syncCalculators($existingData, $person->calculators)
-                );
-            })
-            ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
-            ->values()
+                    return new Data\FeasibilityData(
+                        id: $person->id,
+                        calculators: $this->syncCalculators($existingData, $person->calculators)
+                    );
+                })
+                ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
+                ->values()
         );
     }
 
@@ -180,12 +185,13 @@ class SyncReportData
         $structures = collect($creditPaper->report_data->businessStructureTree?->structures?->toCollection() ?? []);
 
         return new Data\BusinessStructureTreeData(
-            structures: Data\BusinessStructureTreeNodeData::collection($parts
-                ->map(fn ($part) => new Data\BusinessStructureTreeNodeData(
-                    id: $part->id,
-                    enabled: $structures->first(fn ($data) => $data->id === $part->id)?->enabled ?? true,
-                ))
-                ->all()
+            structures: Data\BusinessStructureTreeNodeData::collection(
+                $parts
+                    ->map(fn ($part) => new Data\BusinessStructureTreeNodeData(
+                        id: $part->id,
+                        enabled: $structures->first(fn ($data) => $data->id === $part->id)?->enabled ?? true,
+                    ))
+                    ->all()
             )
         );
     }

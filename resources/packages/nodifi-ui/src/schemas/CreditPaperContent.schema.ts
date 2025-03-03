@@ -55,8 +55,10 @@ export const creditPaperContentSchema = z.object({
     expanded: z.boolean(),
     showPrimaryBorrowerDetails: z.boolean(),
     showBusinessBackground: z.boolean(),
+    showBusinessStrategy: z.boolean().nullable(),
     showManagementExperience: z.boolean(),
     businessBackground: z.string(),
+    businessStrategy: z.string(),
     managementExperience: z.string(),
   }),
   consolidatedGroup: z.object({

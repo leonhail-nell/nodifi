@@ -127,6 +127,10 @@ class UpdateCreditPaperRequest extends FormRequest
                 'present',
                 'boolean',
             ],
+            'reportData.clientOverview.showBusinessStrategy' => [
+                'present',
+                'boolean',
+            ],
             'reportData.clientOverview.showManagementExperience' => [
                 'present',
                 'boolean',
@@ -136,6 +140,11 @@ class UpdateCreditPaperRequest extends FormRequest
                 'boolean',
             ],
             'reportData.clientOverview.businessBackground' => [
+                'present',
+                'string',
+                'nullable',
+            ],
+            'reportData.clientOverview.businessStrategy' => [
                 'present',
                 'string',
                 'nullable',

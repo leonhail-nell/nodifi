@@ -35,6 +35,10 @@ class CreditPaperFactory extends Factory
                     text: 'The business background.',
                     enabled: true,
                 ),
+                businessStrategy: new CreditPapers\TextData(
+                    text: 'The business strategy.',
+                    enabled: true,
+                ),
                 managementExperience: new CreditPapers\TextData(
                     text: 'The management experience.',
                     enabled: true,

@@ -71,10 +71,19 @@
     "text": "<p style=\"margin: 14px 0;\">Founded in 2018, by John and Jane who identified a gap in the property rental market and believed that property management should be done differently. Their idea was to set up a services offering where the property managers have skin in the game in providing their clients with highest levels of service rather than simply acting on an agency basis.&nbsp;</p><p style=\"margin: 14px 0;\">The key differentiator for the business is the provision of their comprehensive rent guarantee. Property Rentals Pty Ltd offer Australia’s most comprehensive rent guarantee, known as Rent Certainty. Their commitment is to pay the rent when a property is vacant, when a tenant falls into arrears and rental top up when they fall and pass-through rent increases.&nbsp;</p><p style=\"margin: 14px 0;\">They have also been first movers in the co-living space. Given that this is a growing industry in Australia due to the severe shortage of rental properties, the business is well positioned to capture a large share given the rental guarantee offer. They have a specific offering for rooming houses for investors (also known as Class 1B accommodation) and assist from site acquisition through to the final build and ongoing management.&nbsp;</p><p style=\"margin: 14px 0;\">Underpinning all of the above offerings, the business has invested heavily in the digitization of all internal and customer-facing processes allowing all key interactions to be digital. Finally, they have invested heavily in the people in their business. The team has been able to attract and retain people in all regions to manage the local area as a quasi business owner. They have a total of 32 FTE and an additional 10 casuals to manage surge demand. 75% of the employees are full time and have been with the business since the beginning and during COVID.</p>",
     "enabled": true
   },
+  "businessStrategy": {
+    "text": "<p style=\"margin: 14px 0;\">The best strat.</p>",
+    "enabled": true
+  },
   "personFeasibilities": [
     {
       "id": "909971129404841984",
-      "calculators": [{ "id": "909971129857826816", "enabled": true }]
+      "calculators": [
+        {
+          "id": "909971129857826816",
+          "enabled": true
+        }
+      ]
     }
   ],
   "managementExperience": {
@@ -84,23 +93,48 @@
   "businessFeasibilities": [
     {
       "id": "909971129404841984",
-      "calculators": [{ "id": "909971129857826816", "enabled": true }]
+      "calculators": [
+        {
+          "id": "909971129857826816",
+          "enabled": true
+        }
+      ]
     },
     {
       "id": "909972353265778688",
-      "calculators": [{ "id": "909972353693597696", "enabled": false }]
+      "calculators": [
+        {
+          "id": "909972353693597696",
+          "enabled": false
+        }
+      ]
     },
     {
       "id": "909974559132221440",
-      "calculators": [{ "id": "909974559560040448", "enabled": false }]
+      "calculators": [
+        {
+          "id": "909974559560040448",
+          "enabled": false
+        }
+      ]
     },
     {
       "id": "909972504398110720",
-      "calculators": [{ "id": "909972504771403776", "enabled": false }]
+      "calculators": [
+        {
+          "id": "909972504771403776",
+          "enabled": false
+        }
+      ]
     },
     {
       "id": "909972711543128064",
-      "calculators": [{ "id": "909972712054833152", "enabled": false }]
+      "calculators": [
+        {
+          "id": "909972712054833152",
+          "enabled": false
+        }
+      ]
     }
   ]
 }

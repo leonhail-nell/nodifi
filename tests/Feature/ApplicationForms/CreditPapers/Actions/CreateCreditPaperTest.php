@@ -27,6 +27,7 @@ describe(CreateCreditPaper::class, function () {
         expect($this->action->__invoke($this->application, $this->user)->report_data)
             ->introduction->text->toBe($commercialEnquiry->initial_requirements)
             ->businessBackground->text->toBe($commercialEnquiry->customer_background)
+            ->businessStrategy->text->toBe($commercialEnquiry->business_strategy)
             ->managementExperience->text->toBe($commercialEnquiry->management_experience);
     });
 
@@ -36,6 +37,7 @@ describe(CreateCreditPaper::class, function () {
         expect($this->action->__invoke($this->application, $this->user)->report_data)
             ->introduction->text->toBe('')
             ->businessBackground->text->toBe('')
+            ->businessStrategy->text->toBe('')
             ->managementExperience->text->toBe('');
     });
 });

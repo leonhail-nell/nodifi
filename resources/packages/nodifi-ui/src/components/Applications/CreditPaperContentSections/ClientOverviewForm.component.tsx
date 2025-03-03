@@ -18,6 +18,7 @@ export const ClientOverviewForm = () => {
   const clientOverviewSubHeading = [
     clientOverview.showPrimaryBorrowerDetails && 'Primary borrower details',
     clientOverview.showBusinessBackground && 'Business background',
+    clientOverview.showBusinessStrategy && 'Business strategy',
     clientOverview.showManagementExperience && 'Management experience',
   ]
     .filter(Boolean)
@@ -50,6 +51,13 @@ export const ClientOverviewForm = () => {
           />
 
           <ContainedCheckbox
+            label={'Show Business Strategy'}
+            control={control}
+            name={'clientOverview.showBusinessStrategy'}
+            checked={clientOverview.showBusinessStrategy || false}
+          />
+
+          <ContainedCheckbox
             label={'Show Management Experience'}
             control={control}
             name={'clientOverview.showManagementExperience'}
@@ -65,6 +73,28 @@ export const ClientOverviewForm = () => {
               <Controller
                 control={control}
                 name={'clientOverview.businessBackground'}
+                render={({ field }) => (
+                  <TextEditorField
+                    editable
+                    {...field}
+                    sx={(theme) => ({
+                      minHeight: theme.spacing(25),
+                    })}
+                  />
+                )}
+              />
+            )}
+          />
+        )}
+
+        {clientOverview.showBusinessStrategy && (
+          <FieldWrapper
+            fieldId={'clientOverview.businessStrategy'}
+            label={'Business Strategy'}
+            renderField={() => (
+              <Controller
+                control={control}
+                name={'clientOverview.businessStrategy'}
                 render={({ field }) => (
                   <TextEditorField
                     editable

@@ -95,6 +95,14 @@
         </div>
     @endif
 
+    @if ($shouldDisplayBusinessStrategy)
+        <div class="avoid-break mb-4">
+            <p class="h2">Business Strategy</p>
+
+            {{ $businessStrategy }}
+        </div>
+    @endif
+
     @if ($shouldDisplayManagementExperience)
         <div class="avoid-break mb-4">
             <p class="h2">Management Experience</p>

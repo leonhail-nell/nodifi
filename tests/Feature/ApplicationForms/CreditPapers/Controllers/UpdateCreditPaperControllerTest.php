@@ -91,8 +91,10 @@ it('updates a full payload of data', function () {
                     'pageBreak' => true,
                     'showBusinessBackground' => false,
                     'showManagementExperience' => true,
+                    'showBusinessStrategy' => false,
                     'showPrimaryBorrowerDetails' => false,
                     'businessBackground' => 'This is the business background!',
+                    'businessStrategy' => 'The business strategy.',
                     'managementExperience' => 'This is the management experence!',
                 ],
                 'consolidatedGroup' => [
@@ -298,7 +300,9 @@ it('updates a full payload of data', function () {
                     'showPrimaryBorrowerDetails' => false,
                     'showBusinessBackground' => false,
                     'showManagementExperience' => true,
+                    'showBusinessStrategy' => false,
                     'businessBackground' => 'This is the business background!',
+                    'businessStrategy' => 'The business strategy.',
                     'managementExperience' => 'This is the management experence!',
                 ])
                 ->consolidatedGroup->toEqual([
@@ -521,9 +525,11 @@ it('validates the payload', function () {
             'reportData.clientOverview.expanded',
             'reportData.clientOverview.pageBreak',
             'reportData.clientOverview.showBusinessBackground',
+            'reportData.clientOverview.showBusinessStrategy',
             'reportData.clientOverview.showManagementExperience',
             'reportData.clientOverview.showPrimaryBorrowerDetails',
             'reportData.clientOverview.businessBackground',
+            'reportData.clientOverview.businessStrategy',
             'reportData.clientOverview.managementExperience',
             'reportData.consolidatedGroup.enabled',
             'reportData.consolidatedGroup.expanded',

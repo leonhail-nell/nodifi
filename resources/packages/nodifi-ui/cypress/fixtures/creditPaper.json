@@ -38,8 +38,10 @@
       "expanded": true,
       "showPrimaryBorrowerDetails": true,
       "showBusinessBackground": true,
+      "showBUsinessStrategy": true,
       "showManagementExperience": true,
       "businessBackground": "",
+      "businessStrategy": "",
       "managementExperience": ""
     },
     "consolidatedGroup": {
@@ -187,8 +189,10 @@
       "expanded": true,
       "showPrimaryBorrowerDetails": true,
       "showBusinessBackground": true,
+      "showBusinessStrategy": true,
       "showManagementExperience": true,
       "businessBackground": "<p>Business Background Content</p>",
+      "businessStrategy": "<p>Business Strategy Content</p>",
       "managementExperience": "<p>Management Experience Content</p>"
     },
     "consolidatedGroup": {
@@ -336,8 +340,10 @@
       "expanded": true,
       "showPrimaryBorrowerDetails": true,
       "showBusinessBackground": true,
+      "showBusinessStrategy": true,
       "showManagementExperience": true,
       "businessBackground": "<p>Business Background Content</p>",
+      "businessStrategy": "<p>Business Strategy Content</p>",
       "managementExperience": "<p>Management Experience Content</p>"
     },
     "consolidatedGroup": {
