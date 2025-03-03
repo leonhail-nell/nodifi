@@ -463,8 +463,8 @@ class Calculations
     {
         return $this->getResidenceDetailed() === 'Mortgage'
             && $this->inputs['abn_registered_term'] >= 8
-            && $this->inputs['gst_registered_term'] >= 2
-            && $this->getRequestedAgeEOT() <= 3
+            && $this->inputs['gst_registered_term'] >= 4
+            && $this->constants['vehicle_age'] <= 3
             && $this->inputs['credit_score_range'] >= 600
             && $this->inputs['employment_type'] != 'Self Employed - Sole Trader';
     }
