@@ -20,7 +20,7 @@ it('generates digest timestamp', function () {
 it('generates packed values', function () {
     test()->travelTo('2023-06-28 14:45:00.123456');
 
-    $digest = new PasswordDigest('username', 'password');
+    $digest = new PasswordDigest('username', 'password', fn () => 'A1B2C3D4E5F6');
 
     expect(unpack('Z*', $digest->packed->nonce)[1])->toBe($digest->nonce);
     expect($digest->packed->timestamp)->toBe(pack('a*', '2023-06-28T14:45:00.123Z'));

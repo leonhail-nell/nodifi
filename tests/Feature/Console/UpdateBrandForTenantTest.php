@@ -24,27 +24,29 @@ class UpdateBrandForTenantTest extends TestCase
 
     protected Tenant $tenant;
 
+    protected array $theme;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         config([
             'tenancy.create_database' => false,
-            // 'tenancy.delete_database_after_tenant_deletion' => true,
+            'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
         $this->tenant = tenancy()->model()->create([
             'name' => 'Tenant Brand',
         ]);
 
-        // $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
+        $this->beforeapplicationdestroyed(fn () => $this->tenant->delete());
     }
 
     protected function tearDown(): void
     {
         config([
-            // 'tenancy.create_database' => false,
-            // 'tenancy.delete_database_after_tenant_deletion' => false,
+            'tenancy.create_database' => false,
+            'tenancy.delete_database_after_tenant_deletion' => false,
         ]);
 
         parent::tearDown();
@@ -115,9 +117,6 @@ class UpdateBrandForTenantTest extends TestCase
     #[Test]
     public function it_updates_a_tenant(): void
     {
-        $theme = $this->tenant->getInternal('theme');
-        $this->tenant->setInternal('theme', []);
-
         $this
             ->artisan('tenants:update-brand onlineloans #000000 #bbbbbb #ffffff')
             ->expectsQuestion('For which tenant do you need to update the brand?', $this->tenant->id)
@@ -129,17 +128,12 @@ class UpdateBrandForTenantTest extends TestCase
             $this->assertEquals('#bbbbbb', data_get($tenant, 'theme.secondary_colour'));
             $this->assertEquals('#ffffff', data_get($tenant, 'theme.tertiary_colour'));
         });
-
-        $this->tenant->setInternal('theme', $theme);
     }
 
     #[DataProvider('itErrorsWhenInvalidProvider')]
     #[Test]
     public function it_errors_when_invalid(string $logo, string $primary, string $secondary, string $tertiary): void
     {
-        $theme = $this->tenant->getInternal('theme');
-        $this->tenant->setInternal('theme', []);
-
         $this
             ->artisan(sprintf('tenants:update-brand %s %s %s %s', $logo, $primary, $secondary, $tertiary))
             ->expectsQuestion('For which tenant do you need to update the brand?', $this->tenant->id)
@@ -148,17 +142,12 @@ class UpdateBrandForTenantTest extends TestCase
         with($this->tenant->fresh(), function ($tenant) {
             $this->assertEquals(null, data_get($tenant, 'theme'));
         });
-
-        $this->tenant->setInternal('theme', $theme);
     }
 
     #[DataProvider('itErrorsWithInvalidArgsProvider')]
     #[Test]
     public function it_errors_with_invalid_args(string $logo, string $primary, string $secondary, string $tertiary): void
     {
-        $theme = $this->tenant->getInternal('theme');
-        $this->tenant->setInternal('theme', []);
-
         $this->expectException(RuntimeException::class);
 
         $this
@@ -168,7 +157,5 @@ class UpdateBrandForTenantTest extends TestCase
         with($this->tenant->fresh(), function ($tenant) {
             $this->assertEquals(null, data_get($tenant, 'theme'));
         });
-
-        $this->tenant->setInternal('theme', $theme);
     }
 }

@@ -46,8 +46,8 @@ describe(GetThemeController::class, function () {
         $user->defaultGroup->settings->theme = GroupThemeData::fromArray([]);
         $user->defaultGroup->save();
 
-        $theme = tenant()->getInternal('theme');
-        tenant()->setInternal('theme', []);
+        $theme = tenant()->theme;
+        tenant()->update(['theme' => null]);
 
         Passport::actingAs($user);
 
@@ -61,6 +61,6 @@ describe(GetThemeController::class, function () {
                 ->tertiaryColour->toEqual('#EA9B7B')
             );
 
-        tenant()->setInternal('theme', $theme);
+        tenant()->update(['theme' => $theme]);
     });
 });

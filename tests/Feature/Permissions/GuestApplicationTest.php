@@ -22,7 +22,7 @@ class GuestApplicationTest extends TenantedTestCase
         $this
             ->withResourceType('applications')
             ->doCreate($this->payload('create-application', [
-                'group' => Group::value('id'),
+                'group' => Group::firstWhere('name', 'Testing Group')->id,
             ]), [], $this->authenticateAsGuest())
             ->assertStatus(201);
 

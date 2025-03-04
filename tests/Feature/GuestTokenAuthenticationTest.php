@@ -20,7 +20,7 @@ it('allows a guest to create an application', function (): void {
     $this
         ->withResourceType('applications')
         ->doCreate($this->payload('create-application', [
-            'group' => (string) Group::value('id'),
+            'group' => (string) Group::firstWhere('name', 'Testing Group')->id,
         ]), [], $this->authenticateAsGuest())
         ->assertStatusCode(201);
 });
