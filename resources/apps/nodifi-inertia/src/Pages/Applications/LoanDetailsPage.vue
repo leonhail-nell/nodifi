@@ -2,7 +2,6 @@
 import {
   ApplicationActions,
   GridItem,
-  LoanDetailsForm,
   Logo,
   PageContainer,
   ReactWrapper,
@@ -26,7 +25,7 @@ import {
 } from '@/Types';
 import { Head, router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
-import { IndividualDetails } from 'nodifi-ui';
+import { IndividualDetails, EmbeddedLoanDetailsDrawer } from 'nodifi-ui';
 import Button from 'primevue/button';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
@@ -148,6 +147,10 @@ const LoanAmount = computed(() => ({
   [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.requiredLoanAmount?.currency,
   [NodifiEnumValuesAppLoanType.CommercialLending]: null,
 }));
+
+const onCloseLoanDetails = () => {
+  showDetailsForm.value = false;
+};
 </script>
 
 <template>
@@ -159,6 +162,20 @@ const LoanAmount = computed(() => ({
         <ApplicationActions :application="application" />
       </template>
     </Title>
+
+    <div v-if="showDetailsForm">
+      <ReactWrapper
+        :component="EmbeddedLoanDetailsDrawer"
+        class="max-h-0 overflow-hidden relative"
+        :token="token"
+        :data="{
+          application: application.guid,
+          isOpen: showDetailsForm,
+          onClose: onCloseLoanDetails,
+          onSave: () => router.reload(),
+        }"
+      />
+    </div>
 
     <ReactWrapper
       :component="IndividualDetails"
@@ -306,10 +323,4 @@ const LoanAmount = computed(() => ({
       </div>
     </div>
   </PageContainer>
-  <LoanDetailsForm
-    :loan="application.loan"
-    :application="application"
-    :visible="showDetailsForm"
-    @close="showDetailsForm = false"
-  />
 </template>
