@@ -320,12 +320,10 @@ class ANZOtherWheels
         }
 
         // Get result
-        $result = $this->getAnzOtherWheelsAllowableResidualsTable()
+        return $this->getAnzOtherWheelsAllowableResidualsTable()
             ->where('age', (string) $age)
             ->where('term', (string) $term)
-            ->first();
-
-        return $result->residual;
+            ->value('residual') ?: 0;
     }
 
     private function getActualTerm()
@@ -581,7 +579,7 @@ class ANZOtherWheels
 
     private function getLastIdOfBrokerageLoading()
     {
-        return $this->getAnzOtherWheelsBrokerageLoadingTable()->sortByDesc('id')->first()->id;
+        return $this->getAnzOtherWheelsBrokerageLoadingTable()->sortByDesc('id')->first()?->id;
     }
 
     private function getMaxRateToCustomer($i)
@@ -609,8 +607,7 @@ class ANZOtherWheels
     {
         $lenderAdd = (float) $this->getAnzOtherWheelsBrokerageLoadingTable()
             ->where('id', $i)
-            ->first()
-            ->lender_add;
+            ->value('lender_add') ?: 0;
         $nper = ((float) $this->base_rate + $lenderAdd);
 
         $maxEarnPayment = CommonHelper::pmt(
@@ -656,10 +653,9 @@ class ANZOtherWheels
 
     private function getMaxEarnIncGST($i)
     {
-        $brokerageLoading = (float) $this->getAnzOtherWheelsBrokerageLoadingTable()
+        $brokerageLoading = (float) ($this->getAnzOtherWheelsBrokerageLoadingTable()
             ->where('id', $i)
-            ->first()
-            ->rate / 100;
+            ->value('rate') ?: 0) / 100;
 
         $maxEarn = $this->naf * $brokerageLoading;
 
@@ -715,14 +711,12 @@ class ANZOtherWheels
         $age = $this->getAgeForBaseRate($category);
 
         // get rate
-        $rate = (float) $this->getAnzOtherWheelsBaseRatesTable()
+        return (float) $this->getAnzOtherWheelsBaseRatesTable()
             ->where('category', (string) $category)
             ->where('amount_financed_to', (string) $amount_financed_to)
             ->where('amount_financed_from', (string) $amount_financed_from)
             ->where('age', (string) $age)
-            ->first()->rate;
-
-        return $rate;
+            ->value('rate');
     }
 
     private function getAgeForBaseRate($category)
@@ -789,14 +783,12 @@ class ANZOtherWheels
         $age = $this->getAgeForBaseRate($category);
 
         // Get Rate
-        $rate = (float) $this->getAnzOtherWheelsBaseRatesTable()
+        return (float) $this->getAnzOtherWheelsBaseRatesTable()
             ->where('category', (string) $category)
             ->where('amount_financed_to', (string) $amount_financed_to)
             ->where('amount_financed_from', (string) $amount_financed_from)
             ->where('age', (string) $age)
-            ->first()->rate;
-
-        return $rate;
+            ->value('rate');
     }
 
     private function getSupportingDocs()
@@ -809,7 +801,7 @@ class ANZOtherWheels
         if ($this->input['loan_product'] == 'Consumer Asset') {
             return $this->getQuoteLenderVariableTable()
                 ->where('variable_name', 'Monthly Account Fee')
-                ->first()->value;
+                ->value('value') ?: 0;
         }
 
         return 0;

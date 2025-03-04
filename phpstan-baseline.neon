@@ -37461,16 +37461,6 @@ parameters:
 			path: app/Quotes/Institutions/AMMF.php
 
 		-
-			message: "#^Cannot access property \\$logo_class on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/AMMF.php
-
-		-
-			message: "#^Cannot access property \\$rate on object\\|null\\.$#"
-			count: 2
-			path: app/Quotes/Institutions/AMMF.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Quotes/Institutions/AMMF.php
@@ -37537,11 +37527,6 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/Angle/Calculations.php
-
-		-
-			message: "#^Cannot access property \\$residual on object\\|null\\.$#"
 			count: 1
 			path: app/Quotes/Institutions/Angle/Calculations.php
 

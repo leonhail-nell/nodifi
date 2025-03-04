@@ -188,7 +188,7 @@ class Capital
 
         $brokerageLoading = (float) $this->getCapitalBrokerageLoadingTable()
             ->where('id', $i)
-            ->first()->lender_rate;
+            ->value('lender_rate');
 
         return $this->getBaseRate() + ($brokerageLoading * 100);
     }
@@ -695,8 +695,7 @@ class Capital
     {
         $lenderAdd = (float) $this->getCapitalBrokerageLoadingTable()
             ->where('id', $i)
-            ->first()
-            ->lender_rate;
+            ->value('lender_rate');
         $nper = ($this->base_rate + ($lenderAdd * 100));
         $maxEarnPayment = CommonHelper::pmt(
             $nper / 12,
@@ -716,10 +715,9 @@ class Capital
 
     private function getMaxEarnNetOfGST($i)
     {
-        $brokerageLoading = (float) $this->getCapitalBrokerageLoadingTable()
+        $brokerageLoading = (float) ($this->getCapitalBrokerageLoadingTable()
             ->where('id', $i)
-            ->first()
-            ->earn_rate / 100;
+            ->value('earn_rate') ?: 0) / 100;
         $maxEarn = $this->naf * $brokerageLoading;
 
         return $maxEarn;
@@ -727,10 +725,9 @@ class Capital
 
     private function getMaxEarnIncGST($i)
     {
-        $brokerageLoading = (float) $this->getCapitalBrokerageLoadingTable()
+        $brokerageLoading = (float) ($this->getCapitalBrokerageLoadingTable()
             ->where('id', $i)
-            ->first()
-            ->earn_rate / 100;
+            ->value('earn_rate') ?: 0) / 100;
         $maxEarn = $this->naf * $brokerageLoading;
 
         return $maxEarn * 1.1;

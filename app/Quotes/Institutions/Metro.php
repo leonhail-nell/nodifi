@@ -409,12 +409,10 @@ class Metro
         }
 
         // Get result
-        $result = $this->getMetroAllowableResidualsTable()
+        return $this->getMetroAllowableResidualsTable()
             ->where('type', (string) $type)
             ->where('term', (string) $term)
-            ->first();
-
-        return $result->residual;
+            ->value('residual') ?: 0;
     }
 
     private function getActualTerm()

@@ -90,7 +90,7 @@ class AMMF
         // $this->input['requested_writing_rate'] = 6.50;
 
         $output['name'] = $this->name;
-        $output['logoClass'] = QuoteLender::where('name', $this->name)->first()->logo_class;
+        $output['logoClass'] = QuoteLender::where('name', $this->name)->value('logo_class');
         $output['supportingDocs'] = $this->getSupportingDocs($this->input);
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -897,7 +897,7 @@ class AMMF
             $criteria = $this->criteria_rate;
             $amount = $this->getLoanSizeColumn($input);
 
-            $card_base_rate = DB::connection('quotes')->table('ammf_base_rates')->where('asset_type', $asset_type)->where('criteria', $this->criteria_rate)->where('amount', $amount)->first()->rate;
+            $card_base_rate = DB::connection('quotes')->table('ammf_base_rates')->where('asset_type', $asset_type)->where('criteria', $this->criteria_rate)->where('amount', $amount)->value('rate') ?: 0;
 
             // $card_base_rate = 7.79;
 
@@ -941,7 +941,7 @@ class AMMF
             }
 
             $result['consumer_base_rate'] = $brate;
-            $result['card_base_rate'] = isset($card_base_rate) ? $card_base_rate + $this->getRateLoading($input) : 0;
+            $result['card_base_rate'] = $card_base_rate + $this->getRateLoading($input);
             $result['actual_rate'] = isset($ar) ? $ar : 0;
             $result['base_rate_per'] = $bper;
 
@@ -981,7 +981,7 @@ class AMMF
             $criteria = 'New';
             $amount = ($this->naf < 35000) ? 'Base Rate <= $34,999 NAF' : 'Base Rate > $35,000 NAF';
 
-            $card_base_rate = DB::connection('quotes')->table('ammf_base_rates')->where('asset_type', $asset_type)->where('criteria', $criteria)->where('amount', $amount)->first()->rate;
+            $card_base_rate = DB::connection('quotes')->table('ammf_base_rates')->where('asset_type', $asset_type)->where('criteria', $criteria)->where('amount', $amount)->value('rate') ?: 0;
 
             if ($input['vehicle_condition'] === 'Used') {
                 return $card_base_rate + 1;

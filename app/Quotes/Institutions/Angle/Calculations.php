@@ -139,12 +139,12 @@ class Calculations
         }
 
         if ($this->productCanHaveBalloon() == 'Yes') {
-            $result = DB::connection('quotes')->table('angle_allowable_residual')
+            $residual = DB::connection('quotes')->table('angle_allowable_residual')
                 ->where('type', 'All Assets')
                 ->where('age', (string) $term)
-                ->first();
+                ->value('residual') ?: 0;
 
-            return $result->residual / 100;
+            return $residual / 100;
         }
     }
 
