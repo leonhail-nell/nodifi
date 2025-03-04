@@ -829,8 +829,7 @@ class Liberty
                 ->where('category', $this->category)
                 ->where('row', $row)
                 ->where('risk_grade', $this->risk_grade)
-                ->first()
-                ->rate;
+                ->value('rate') ?: 0;
 
             return $base_rate + $this->rate_loadings;
         } else {
@@ -1029,13 +1028,10 @@ class Liberty
             $comms_column = 'Other';
         }
 
-        $commission_scaling = $this->getLibertyCommissionScalingTable()
+        return $this->getLibertyCommissionScalingTable()
             ->where('term', $comms_row)
             ->where('risk_grade', $comms_column)
-            ->first()
-            ->commission_scaling;
-
-        return $commission_scaling;
+            ->value('commission_scaling') ?: 0;
     }
 
     private function getCommissionRate($rate)
@@ -1400,14 +1396,11 @@ class Liberty
         $row = $this->getApplicableRowTerm($category);
         $risk_grade = $this->getApplicableColumn();
 
-        $rate = $this->getLibertyBaseRatesTable()
+        return $this->getLibertyBaseRatesTable()
             ->where('category', $category)
             ->where('row', $row)
             ->where('risk_grade', $risk_grade)
-            ->first()
-            ->rate;
-
-        return $rate;
+            ->value('rate') ?: 0;
     }
 
     private function getApplicableMaxCommission()
