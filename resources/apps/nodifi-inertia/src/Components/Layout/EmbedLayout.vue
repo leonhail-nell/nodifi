@@ -18,7 +18,7 @@ provide('updateApplicationLayoutSettings', {
 <template>
   <main class="flex h-full">
     <div
-      class="mx-0 flex min-h-full grow flex-col bg-white transition-all ease-in-out"
+      class="mx-0 flex w-full min-h-full grow flex-col bg-white transition-all ease-in-out"
       :class="applicationLayoutSettings.removePadding ? 'p-0' : 'p-6'"
     >
       <slot></slot>
