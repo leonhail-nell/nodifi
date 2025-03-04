@@ -23,6 +23,7 @@ final class ResetParallel extends Command
 
         $this->dropCentralTestDatabases();
         $this->dropTenantTestDatabases();
+        $this->dropQuotesTestDatabases();
         $this->recreateCentralTestDatabase();
 
         return Command::SUCCESS;
@@ -34,6 +35,19 @@ final class ResetParallel extends Command
 
         foreach ($databases as $database) {
             $name = $database->{'Database (test_central_test_%)'};
+
+            $this->info("Removing {$name}...");
+
+            DB::statement("DROP DATABASE IF EXISTS `{$name}`");
+        }
+    }
+
+    private function dropQuotesTestDatabases(): void
+    {
+        $databases = DB::select("SHOW DATABASES LIKE 'test_quotes_test_%'");
+
+        foreach ($databases as $database) {
+            $name = $database->{'Database (test_quotes_test_%)'};
 
             $this->info("Removing {$name}...");
 

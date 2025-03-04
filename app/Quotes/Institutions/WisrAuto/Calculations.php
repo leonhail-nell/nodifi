@@ -239,19 +239,19 @@ class Calculations
 
     public function getRateRow()
     {
-        $credit_score_rage = $this->input['credit_score_range'] ?? 0;
+        $credit_score_range = ($this->input['credit_score_range'] ?? 0) ?: 0;
 
-        if ($this->getRateChart() == 'Home Owner' && ($credit_score_rage >= 450 || $credit_score_rage == 0)) {
+        if ($this->getRateChart() == 'Home Owner' && ($credit_score_range >= 450 || $credit_score_range == 0)) {
             return '450';
-        } elseif ($credit_score_rage >= 835) {
+        } elseif ($credit_score_range >= 835) {
             return '835';
-        } elseif ($credit_score_rage >= 730) {
+        } elseif ($credit_score_range >= 730) {
             return '730';
-        } elseif ($credit_score_rage >= 640) {
+        } elseif ($credit_score_range >= 640) {
             return '640';
-        } elseif ($credit_score_rage == 0 || $credit_score_rage >= 540) {
+        } elseif ($credit_score_range == 0 || $credit_score_range >= 540) {
             return '540';
-        } elseif ($credit_score_rage >= 450) {
+        } elseif ($credit_score_range >= 450) {
             return '450';
         }
 

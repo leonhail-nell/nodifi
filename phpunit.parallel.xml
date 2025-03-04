@@ -37,6 +37,7 @@
         <server name="DB_USERNAME" value="root"/>
         <server name="DB_DATABASE" value="test_central"/>
         <server name="CENTRAL_DB_DATABASE" value="test_central"/>
+        <server name="QUOTES_DB_DATABASE" value="test_quotes"/>
         <server name="CENTRAL_DOMAIN" value="localhost"/>
         <server name="CENTRAL_DB_USERNAME" value="root"/>
         <server name="TENANT_DATABASE_PREFIX" value="test_"/>
@@ -44,4 +45,3 @@
         <server name="TELESCOPE_ENABLED" value="false"/>
     </php>
 </phpunit>
-

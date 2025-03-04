@@ -62,6 +62,15 @@ expect()->extend('toOnlyHaveKeys', function (array|string $keys) {
         ])
     );
 
+    Assert::assertEmpty(
+        $diff = array_diff_key(array_flip($keys), $this->value),
+        vsprintf('Failed asserting array only contains keys: %s. The following %s are missing: %s', [
+            implode(', ', $keys),
+            count($diff) === 1 ? 'key' : 'keys',
+            implode(', ', array_keys($diff)),
+        ])
+    );
+
     return $this;
 });
 

@@ -6,6 +6,7 @@ use App\Tenant;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\ParallelTesting;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\TenantDatabaseState;
@@ -16,11 +17,16 @@ class ParallelTestingProvider extends ServiceProvider
     public function boot(): void
     {
         // Migrate the central database connection, before the parallel process split occurs.
-        ParallelTesting::setUpProcess(function () {
+        ParallelTesting::setUpProcess(function (int $token) {
             Artisan::call('migrate');
+
+            // Ensure that a tokenised quotes database exists.
+            $quotesDatabase = "test_quotes_test_{$token}";
+            Schema::dropDatabaseIfExists($quotesDatabase);
+            Schema::createDatabase($quotesDatabase);
         });
 
-        // Migrate the tokenised central database.
+        // Migrate the tokenised databases.
         ParallelTesting::setUpTestDatabase(function (string $database, int $token) {
             Artisan::call('migrate');
         });
@@ -31,9 +37,14 @@ class ParallelTestingProvider extends ServiceProvider
             // changing the central database back to the configured value.
             DB::purge();
 
+            // Make sure we're pointing to the tokenised quotes database
+            DB::purge('quotes');
+
             config()->set('database.connections.central.database', "test_central_test_{$token}");
+            config()->set('database.connections.quotes.database', "test_quotes_test_{$token}");
 
             DB::reconnect();
+            DB::reconnect('quotes');
 
             // If this isn't a tenanted test case, don't do crazy things on the central table.
             if (! $testCase instanceof TenantedTestCase) {
