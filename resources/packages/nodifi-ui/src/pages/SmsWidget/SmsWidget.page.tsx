@@ -5,21 +5,19 @@ import { useNotifications } from '@/providers';
 import { CreateSmsSchemaType, createSmsSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack } from '@mui/material';
-import { useCallback, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { useCallback, useEffect, useState } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
 export const SmsWidgetPage = () => {
   const { application } = useParams();
   const [open, close, isOpen] = useModal(Modal.SmsTemplateDrawer);
   const [rowsPerPage, setRowsPerPage] = useState(50);
+  const [currentTemplateName, setCurrentTemplateName] = useState('');
   const { addNotification } = useNotifications();
-
   const { data: sms, hasNextPage } = usePaginatedSmsList(application, rowsPerPage, 1, { useErrorBoundary: true });
   const { data: recipients } = useGetAvailableRecipients(application);
-  const { data: templateCategories } = useGetSmsTemplates(application);
-
-  const sendSms = useSendSms(rowsPerPage, application);
+  const { mutate: sendSms, isLoading: isSendSmsLoading } = useSendSms(rowsPerPage, application);
 
   const methods = useForm<CreateSmsSchemaType>({
     resolver: zodResolver(createSmsSchema),
@@ -28,6 +26,7 @@ export const SmsWidgetPage = () => {
       recipientId: '',
       mobileNumber: '',
     },
+    mode: 'onChange',
     ...(sms
       ? {
           values: {
@@ -38,10 +37,15 @@ export const SmsWidgetPage = () => {
         }
       : null),
   });
-  const { handleSubmit, reset, setValue } = methods;
+
+  const { handleSubmit, reset, setValue, control } = methods;
+
+  const peopleId = useWatch({ control, name: 'recipientId' });
+
+  const { data: templateCategories } = useGetSmsTemplates(application, peopleId);
 
   const handleSendSmsMessage = useCallback(() => {
-    if (sendSms.isLoading) {
+    if (isSendSmsLoading) {
       addNotification({
         title: 'Please wait for the current SMS to be sent.',
         severity: 'warning',
@@ -51,7 +55,7 @@ export const SmsWidgetPage = () => {
 
     handleSubmit(
       (data) => {
-        sendSms.mutate({
+        sendSms({
           ...data,
           recipientName: recipients?.find((recipient) => recipient.id === data.recipientId)?.name,
           smsSender: sms?.smsSender ?? 'Nodifi',
@@ -64,7 +68,7 @@ export const SmsWidgetPage = () => {
           severity: 'error',
         })
     )();
-  }, [addNotification, handleSubmit, recipients, reset, sendSms, sms?.smsSender]);
+  }, [addNotification, handleSubmit, recipients, reset, sendSms, , isSendSmsLoading, sms?.smsSender]);
 
   const handleLoadNextPage = useCallback(() => {
     setRowsPerPage((prev) => prev + 50);
@@ -72,11 +76,21 @@ export const SmsWidgetPage = () => {
 
   const handleTemplateSelection = useCallback(
     (template: App.SMS.Data.Responses.Template) => {
+      setCurrentTemplateName(template.name);
       setValue('message', template.text);
       close();
     },
-    [close, setValue]
+    [close, setValue, setCurrentTemplateName]
   );
+
+  useEffect(() => {
+    const updatedTemplate = templateCategories
+      ?.flatMap((category) => category.templates)
+      .find((template) => template.name === currentTemplateName);
+
+    setCurrentTemplateName(updatedTemplate?.name || currentTemplateName);
+    setValue('message', updatedTemplate?.text || '');
+  }, [currentTemplateName, templateCategories, setValue, setCurrentTemplateName]);
 
   return (
     <FormProvider {...methods}>
