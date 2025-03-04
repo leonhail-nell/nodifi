@@ -9,6 +9,7 @@ use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Lottery;
 use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -94,6 +95,8 @@ class LenderQuoteTest extends TenantedTestCase
     #[Test]
     public function it_runs_a_quote(string $lender, string $response, array $assertions): void
     {
+        Lottery::alwaysWin();
+
         config(['features.quotes.fetch_from_lightning' => true]);
 
         Storage::fake();
@@ -182,6 +185,8 @@ class LenderQuoteTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertNotEmpty(Storage::files("traces/{$application->guid}"));
+
+        Lottery::determineResultsNormally();
     }
 
     public function assertLender(string $lender, object $lenders, string $key, $value)
@@ -192,6 +197,8 @@ class LenderQuoteTest extends TenantedTestCase
     #[Test]
     public function it_returns_complete_quotable_results(): void
     {
+        Lottery::alwaysWin();
+
         config(['features.quotes.fetch_from_lightning' => true]);
 
         Saloon::fake([
@@ -251,11 +258,15 @@ class LenderQuoteTest extends TenantedTestCase
                 $this->assertEquals(3, collect($lenders)->where('quotable', 'Yes')->count());
             })
             ->assertOk();
+
+        Lottery::determineResultsNormally();
     }
 
     #[Test]
     public function its_not_quotable_when_the_result_is_no_offer_for_money_place(): void
     {
+        Lottery::alwaysWin();
+
         config(['features.quotes.fetch_from_lightning' => true]);
 
         Saloon::fake([
@@ -329,12 +340,16 @@ class LenderQuoteTest extends TenantedTestCase
                 $this->assertSame('No', data_get($json, 'quotable'));
             })
             ->assertOk();
+
+        Lottery::determineResultsNormally();
     }
 
     #[DataProvider('incomeProvider')]
     #[Test]
     public function its_not_quotable_when_applicant_is_unemployed_for_money_place(callable $kind): void
     {
+        Lottery::alwaysWin();
+
         config(['features.quotes.fetch_from_lightning' => true]);
 
         Saloon::fake([
@@ -413,5 +428,7 @@ class LenderQuoteTest extends TenantedTestCase
                 $this->assertSame('No', data_get($json, 'quotable'));
             })
             ->assertOk();
+
+        Lottery::determineResultsNormally();
     }
 }

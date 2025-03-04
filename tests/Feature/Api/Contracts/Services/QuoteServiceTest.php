@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Support\Lottery;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
@@ -12,6 +13,8 @@ uses(
 )->group('Services', 'Quotes');
 
 it('runs a quote', function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle([
@@ -141,4 +144,6 @@ it('runs a quote', function () {
         ->postJson(route('run-quote'), [], $this->authenticateAs($this->resolveActor('admin')))
         ->assertOk()
         ->assertJsonSchema('schemas/services/quote.json');
+
+    Lottery::determineResultsNormally();
 });

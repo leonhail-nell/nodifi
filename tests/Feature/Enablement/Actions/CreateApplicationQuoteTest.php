@@ -37,6 +37,7 @@ use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Lottery;
 use Psr\Http\Message\RequestInterface;
 use RuntimeException;
 use Tests\Concerns\MocksGuzzle;
@@ -48,7 +49,11 @@ uses(
 )->group('Calculators', 'AmortisationCalculator');
 
 beforeEach(function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
+
+    $this->beforeApplicationDestroyed(fn () => Lottery::determineResultsNormally());
 });
 
 it('creates a lender comparison', function () {

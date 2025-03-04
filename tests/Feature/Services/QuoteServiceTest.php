@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Events\Services\TriggeredService;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Lottery;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
@@ -16,6 +17,8 @@ uses(
 )->group('Services', 'Quotes');
 
 it('can run the quote service', function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     Event::fake(TriggeredService::class);
@@ -53,9 +56,13 @@ it('can run the quote service', function () {
     Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
         return $event->eventName === 'run.quote';
     });
+
+    Lottery::determineResultsNormally();
 });
 
 it('doesnt return lenders not specified in list', function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     Event::fake(TriggeredService::class);
@@ -82,9 +89,13 @@ it('doesnt return lenders not specified in list', function () {
     Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
         return $event->eventName === 'run.quote';
     });
+
+    Lottery::determineResultsNormally();
 });
 
 it('returns specified lenders in list', function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     Event::fake(TriggeredService::class);
@@ -111,9 +122,13 @@ it('returns specified lenders in list', function () {
     Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
         return $event->eventName === 'run.quote';
     });
+
+    Lottery::determineResultsNormally();
 });
 
 it('returns all lenders when no restrictions', function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     Event::fake(TriggeredService::class);
@@ -136,4 +151,6 @@ it('returns all lenders when no restrictions', function () {
     Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
         return $event->eventName === 'run.quote';
     });
+
+    Lottery::determineResultsNormally();
 });

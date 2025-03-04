@@ -9,6 +9,7 @@ use App\Models\Application\QuoteSetting;
 use App\User;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Http\Response as HttpResponse;
+use Illuminate\Support\Lottery;
 use PHPUnit\Framework\Attributes;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\MocksGuzzle;
@@ -52,6 +53,10 @@ class RunQuoteControllerTest extends WidgetController
         $this->travelTo('2022-02-28');
 
         parent::setUp();
+
+        Lottery::alwaysWin();
+
+        $this->beforeApplicationDestroyed(fn () => Lottery::determineResultsNormally());
 
         config(['features.quotes.fetch_from_lightning' => true]);
 

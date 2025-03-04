@@ -16,6 +16,7 @@ use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Lottery;
 use Illuminate\Support\Str;
 use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\MocksGuzzle;
@@ -82,6 +83,8 @@ it('lists quotes', function (): void {
 });
 
 it('can run quote', function (): void {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle(
@@ -161,9 +164,13 @@ it('can run quote', function (): void {
                 ],
             ],
         ]);
+
+    Lottery::determineResultsNormally();
 });
 
 it('can store quote setting', function (): void {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle(
@@ -239,6 +246,8 @@ it('can store quote setting', function (): void {
             'createdAt',
             'updatedAt',
         ]);
+
+    Lottery::determineResultsNormally();
 });
 
 it('returns quote setting', function (): void {
@@ -257,6 +266,8 @@ it('returns quote setting', function (): void {
 });
 
 it('returns template with fresh data', function (): void {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle([
@@ -279,6 +290,8 @@ it('returns template with fresh data', function (): void {
 
     assertDatabaseCount(Quote::class, 1);
     expect(Quote::first()->results)->not->toBeNull();
+
+    Lottery::determineResultsNormally();
 });
 
 it('returns 403 for quote setting', function (): void {
@@ -290,6 +303,8 @@ it('returns 403 for quote setting', function (): void {
 });
 
 it('returns 403 when editing quote setting', function (): void {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle([
@@ -327,9 +342,13 @@ it('returns 403 when editing quote setting', function (): void {
         ->assertForbidden();
 
     $this->assertEquals("Gary's quote for a Jetski.", $quote->name);
+
+    Lottery::determineResultsNormally();
 });
 
 it('can edit quote setting', function (): void {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle([
@@ -376,6 +395,8 @@ it('can edit quote setting', function (): void {
         ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());
 
     $this->assertEquals('Basil Fawlty', $result->json()['name']);
+
+    Lottery::determineResultsNormally();
 });
 
 it('returns 403 when deleting quote setting', function (): void {
@@ -492,6 +513,8 @@ it('can determine whether the user is asset broker or not', function (
     ?int $assetBroker,
     string $expected,
 ): void {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle([
@@ -541,9 +564,13 @@ it('can determine whether the user is asset broker or not', function (
 
     expect($result->json()['name'])->toBe('Basil Fawlty');
     expect($quote->refresh()->asset_broker)->toBe($expected);
+
+    Lottery::determineResultsNormally();
 })->with('assetBrokerProvider');
 
 it('returns a quote without a previous employment term', function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle([
@@ -567,9 +594,13 @@ it('returns a quote without a previous employment term', function () {
     $this
         ->getJson(route('api.v2.quotes.show', $quote->id), $this->authenticateAs($user))
         ->assertOk();
+
+    Lottery::determineResultsNormally();
 });
 
 it('returns a quote with less than 3 years employment history', function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle([
@@ -593,9 +624,13 @@ it('returns a quote with less than 3 years employment history', function () {
     $this
         ->getJson(route('api.v2.quotes.show', $quote->id), $this->authenticateAs($user))
         ->assertOk();
+
+    Lottery::determineResultsNormally();
 });
 
 it('returns a quote with 0 years employment history', function () {
+    Lottery::alwaysWin();
+
     config(['features.quotes.fetch_from_lightning' => true]);
 
     $this->mockGuzzle([
@@ -621,6 +656,8 @@ it('returns a quote with 0 years employment history', function () {
         ->assertOk();
 
     expect(count($response->json('results')))->toBe(11);
+
+    Lottery::determineResultsNormally();
 });
 
 dataset('modifyQuotesProvider', function () {

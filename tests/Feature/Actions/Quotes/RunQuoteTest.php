@@ -29,6 +29,7 @@ use DateTimeInterface;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Lottery;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -54,6 +55,8 @@ class RunQuoteTest extends TenantedTestCase
     #[Test]
     public function it_runs_a_quote(): void
     {
+        Lottery::alwaysWin();
+
         config(['features.quotes.fetch_from_lightning' => true]);
 
         $result = App::make(RunWidgetQuote::class)->__invoke(
@@ -115,6 +118,8 @@ class RunQuoteTest extends TenantedTestCase
                 'comparison_rate',
             ]));
         });
+
+        Lottery::determineResultsNormally();
     }
 }
 

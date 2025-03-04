@@ -18,6 +18,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Lottery;
 use Illuminate\Support\Str;
 
 class QuoteController extends NodifiApiController
@@ -33,7 +34,17 @@ class QuoteController extends NodifiApiController
     public function __construct(
         protected RunQuote $runQuote,
         #[Config('features.quotes.fetch_from_lightning')] protected bool $fetchFromLightning,
-    ) {}
+    ) {
+        // Whilst we can globally flag whether or not quotes should be fetched from Lightning,
+        // we want to step out the cutover, to give us a more measured approach to watching
+        // for any errors that may appear as part of the merge with Nodifi. Lottery time!
+        if ($this->fetchFromLightning === true) {
+            $this->fetchFromLightning = Lottery::odds(
+                config('features.quotes.lottery.chances'),
+                config('features.quotes.lottery.out_of'),
+            )->choose();
+        }
+    }
 
     public function nodAPICall()
     {
