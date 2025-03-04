@@ -6,6 +6,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
 use App\Enums\CommercialLending\AnzsicCode;
+use App\Enums\TrustType;
 use App\Models\Application\Concerns\AttachesToPartTree;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Contracts\FamResource;
@@ -105,6 +106,7 @@ class Business extends Model implements FamResource
         'anzsic_code',
         'website',
         'notes',
+        'trust_type',
     ];
 
     /**
@@ -134,6 +136,7 @@ class Business extends Model implements FamResource
         'anzsic_code' => AnzsicCode::class,
         'website' => 'string',
         'notes' => 'string',
+        'trust_type' => TrustType::class,
     ];
 
     public static function foreignKeyName()

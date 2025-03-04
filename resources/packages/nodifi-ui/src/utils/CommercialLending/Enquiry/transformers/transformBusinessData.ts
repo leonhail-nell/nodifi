@@ -7,6 +7,7 @@ export const transformBusinessDataResponse = (
   return {
     id: data.id,
     entityType: data.entityType?.id ? (data.entityType.id as TypeOfNodifiEnumKindsBusiness) : null,
+    trustType: data.trustType,
     abn: data.abn,
     acn: data.acn,
     legalEntityName: data.legalEntityName,

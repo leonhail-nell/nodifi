@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Rules;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Enums\Kind;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Liability;
@@ -138,6 +139,11 @@ class Ruleset
                 'nullable',
                 'string',
                 'size:9',
+            ],
+            "{$prefix}trustType" => [
+                'nullable',
+                new Enum(TrustType::class),
+                'required_if:kindId,'.Kinds\Business::trust(),
             ],
             "{$prefix}legalEntityName" => [
                 'nullable',

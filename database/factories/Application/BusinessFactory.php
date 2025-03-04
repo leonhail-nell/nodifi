@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\TrustType;
 use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -115,6 +116,13 @@ class BusinessFactory extends Factory
                     'industry' => (string) IndustryType::financialAndInsuranceServices(),
                 ],
             ],
+        ]);
+    }
+
+    public function withTrustType(?TrustType $trustType = TrustType::TrustOther)
+    {
+        return $this->state(fn () => [
+            'trust_type' => $trustType,
         ]);
     }
 

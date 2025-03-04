@@ -81,7 +81,10 @@ export const AddPrimaryEntity = () => {
       {
         application,
         business: id,
-        data,
+        data: {
+          kindId: data.entityType,
+          ...data,
+        },
       },
       {
         onSuccess: handleSuccess,

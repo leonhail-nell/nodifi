@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\ApplicationForms\RoleTree\Controllers\AddBusinessToRoleTreeController;
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Calculators\Enums\CalculatorType;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds;
@@ -51,6 +52,7 @@ describe(AddBusinessToRoleTreeController::class, function () {
             data: [
                 'selectExisting' => false,
                 'kindId' => Kinds\Business::trust(),
+                'trustType' => TrustType::UnitTrust->value,
                 'partKindId' => Kinds\Part::director(),
             ],
             headers: $this->authenticateAsActor()
@@ -75,6 +77,7 @@ describe(AddBusinessToRoleTreeController::class, function () {
             data: [
                 'selectExisting' => false,
                 'kindId' => Kinds\Business::trust()->value,
+                'trustType' => TrustType::UnitTrust->value,
                 'partKindId' => Kinds\Part::partner()->value,
             ],
             headers: $this->authenticateAsActor()
@@ -149,6 +152,7 @@ describe(AddBusinessToRoleTreeController::class, function () {
             data: [
                 'selectExisting' => false,
                 'kindId' => Kinds\Business::trust()->value,
+                'trustType' => TrustType::DiscretionaryTrust->value,
                 'partKindId' => Kinds\Part::partner()->value,
             ],
             headers: $this->authenticateAsActor()
@@ -337,6 +341,7 @@ describe(AddBusinessToRoleTreeController::class, function () {
             data: [
                 'selectExisting' => false,
                 'kindId' => Kinds\Business::trust(),
+                'trustType' => TrustType::UnitTrust->value,
                 'partKindId' => Kinds\Part::partner(),
                 'abnRegistrationDate' => '2026-06-06',
                 'gstRegistrationDate' => '2026-06-06',
@@ -347,6 +352,33 @@ describe(AddBusinessToRoleTreeController::class, function () {
             ->assertValidationFields(
                 'abnRegistrationDate',
                 'gstRegistrationDate'
+            );
+    });
+
+    it('requires trust type when adding trust', function () {
+        Date::setTestNow('2026-06-05');
+
+        $applicantPart = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::applicant())
+            ->save();
+
+        postJson(
+            uri: route('api.v2.applications.forms.role-tree.nodes.store-business', [
+                'application' => $this->application->guid,
+                'part' => $applicantPart->id,
+            ]),
+            data: [
+                'selectExisting' => false,
+                'kindId' => Kinds\Business::trust(),
+                'partKindId' => Kinds\Part::partner(),
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields(
+                'trustType'
             );
     });
 });

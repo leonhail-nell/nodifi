@@ -7,6 +7,7 @@ namespace Tests\Feature\ApplicationForms\RoleTree\Controllers;
 use App\ApplicationForms\RoleTree\Controllers\AddSpvToRoleTreeController;
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Enums\CommercialLending\AnzsicDescription;
+use App\Enums\TrustType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds;
@@ -59,6 +60,7 @@ describe(AddSpvToRoleTreeController::class, function () {
             data: [
                 'selectExisting' => false,
                 'kindId' => Kinds\Business::trust()->value,
+                'trustType' => TrustType::TrustOther->value,
             ],
             headers: $this->authenticateAsActor()
         )

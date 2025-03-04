@@ -40,6 +40,7 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
       selectExisting: false,
       id: '',
       entityType: undefined,
+      trustType: null,
       abn: '',
       acn: '',
       legalEntityName: '',

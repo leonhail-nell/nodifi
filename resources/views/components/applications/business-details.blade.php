@@ -11,7 +11,13 @@
 
     <div class="row">
         <div class="col-12 mt-2">
-            <div class="strong one-line">Company</div>
+            <div class="strong one-line">
+                @if($business->kind->name === 'Trust')
+                    {{ $business->trust_type ?? 'Trust' }}
+                @else
+                    {{ $business->kind->name ?? 'Company' }}
+                @endif
+            </div>
             <span class="one-line text-muted">ABN: {{ $abn }}</span>
             <span class="strong one-line">&nbsp;</span>
             <span class="one-line text-muted">ACN: {{ $acn }}</span>

@@ -12,6 +12,7 @@ use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Data\Data;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\AnzsicDescription;
+use App\Enums\TrustType;
 use App\Nodifi\Enum\Kinds;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
@@ -28,6 +29,7 @@ class UpdateBusinessData extends Data
         public Optional|string|null $website,
         public Optional|string|null $notes,
         public AnzsicCode|Optional|null $anzsic_code,
+        public TrustType|Optional|null $trust_type,
         public CarbonImmutable|Optional|null $date_registered_abn,
         public CarbonImmutable|Optional|null $date_registered_gst,
     ) {}
@@ -52,6 +54,10 @@ class UpdateBusinessData extends Data
             'anzsic_code' => $request->optional(
                 'industry',
                 fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()
+            ),
+            'trust_type' => $request->optional(
+                'trustType',
+                fn ($value) => TrustType::tryFromNull($value)
             ),
             'website' => $request->optional('website'),
             'notes' => $request->optional('businessNotes'),
@@ -82,6 +88,10 @@ class UpdateBusinessData extends Data
                 'industry',
                 fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()
             ),
+            'trust_type' => $request->optional(
+                'trustType',
+                fn ($value) => TrustType::tryFromNull($value)
+            ),
             'website' => $request->optional('website'),
             'notes' => $request->optional('businessNotes'),
         ]);
@@ -102,6 +112,10 @@ class UpdateBusinessData extends Data
             'anzsic_code' => $request->optional(
                 'industry',
                 fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()
+            ),
+            'trust_type' => $request->optional(
+                'trustType',
+                fn ($value) => TrustType::tryFromNull($value)
             ),
             'date_registered_abn' => $request->optional(
                 'abnRegistrationDate',

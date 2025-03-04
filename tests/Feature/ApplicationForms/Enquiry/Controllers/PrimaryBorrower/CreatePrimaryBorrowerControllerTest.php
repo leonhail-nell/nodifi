@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)
@@ -136,5 +137,40 @@ describe('the update primary borrower controller endpoint', function () {
             ->financialScorecards()
             ->first()->input
         )->not->toBeNull();
+    });
+
+    it('returns validation error when kind is trust and no trust type specified', function () {
+        postJson(
+            route('api.v2.applications.forms.enquiry.business.store', [
+                'application' => $this->application->guid,
+            ]),
+            [
+                'selectExisting' => false,
+                'entityType' => BusinessKind::trust(),
+                'kindId' => BusinessKind::trust(),
+                'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
+                'abn' => '49109875756',
+                'acn' => '000250000',
+                'legalEntityName' => 'Gilly Industries',
+                'businessName' => 'Ruben Incorporated',
+                'website' => 'https://www.google.com',
+                'abnRegistrationDate' => '2019-06-25',
+                'gstRegistrationDate' => '2019-06-25',
+                'businessNotes' => 'Best Company in the world/universe',
+                'address' => [
+                    'streetNumber' => '262',
+                    'streetName' => 'Marion',
+                    'streetType' => 'Road',
+                    'suburb' => 'Netley',
+                    'postcode' => '5037',
+                    'state' => State::southAustralia(),
+                ],
+            ],
+            $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('trustType');
+
+        assertDatabaseCount('businesses', 0);
     });
 });

@@ -36,6 +36,7 @@ export const RoleTreeAddBusiness = ({ backButtonProps }: RoleTreeAddBusinessProp
     defaultValues: {
       id: '',
       entityType: undefined,
+      trustType: undefined,
       abn: '',
       acn: '',
       legalEntityName: '',

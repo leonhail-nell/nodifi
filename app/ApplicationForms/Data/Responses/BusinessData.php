@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Data\Responses;
 use App\Data\Data;
 use App\Data\KindData;
 use App\Enums\CommercialLending\AnzsicDescription;
+use App\Enums\TrustType;
 use App\Models\Application\Business;
 use DateTimeImmutable;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -17,6 +18,7 @@ class BusinessData extends Data
     public function __construct(
         public string $id,
         public ?KindData $entityType,
+        public ?TrustType $trustType,
         public ?AnzsicDescription $industry,
         public string $abn,
         public string $acn,
@@ -36,6 +38,7 @@ class BusinessData extends Data
         return new static(
             id: $business->id,
             entityType: KindData::tryFrom($business->kind),
+            trustType: $business->trust_type,
             industry: $business->anzsic_code?->toDescription(),
             abn: $business->abn_number ?: '',
             acn: $business->acn_number ?: '',

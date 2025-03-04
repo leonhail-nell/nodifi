@@ -7,6 +7,7 @@ use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\AnzsicDescription;
+use App\Enums\TrustType;
 use App\Enums\YesNo;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
@@ -208,6 +209,7 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
         $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
             'entityType' => BusinessKind::company()->value,
             'kindId' => Kinds\Business::trust()->value,
+            'trustType' => TrustType::UnitTrust->value,
         ]);
 
         $this->action->__invoke(
@@ -218,6 +220,7 @@ describe(CreateOrUpdatePrimaryBorrower::class, function () {
 
         expect($business->refresh()->isPrimaryBusiness())->toBeTrue();
         expect($business->refresh()->kind_id)->toBe(Kinds\Business::trust()->value);
+        expect($business->refresh()->trust_type->value)->toBe(TrustType::UnitTrust->value);
     });
 
     it('sets the loan kind when creating the primary borrower', function (

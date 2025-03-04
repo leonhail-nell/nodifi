@@ -5,7 +5,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 interface EditBusinessParams {
   application?: string;
   business?: string;
-  data: CommercialEntitySchemaType;
+  data: {
+    kindId: string;
+  } & CommercialEntitySchemaType;
 }
 
 export const useEditPrimaryEntity = () => {

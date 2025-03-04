@@ -16,7 +16,14 @@
         <h2 id="toc-business-details-{{ $business->id }}">{{ $business->display_name }}</h2>
 
         @if ($details->details)
-            <strong>{{ $business->kind->name }}</strong><br />
+            <strong>
+            @if($business->kind->name === 'Trust')
+                {{ $business->trust_type ?? 'Trust' }}
+            @else
+                {{ $business->kind->name ?? 'Company' }}
+            @endif
+            </strong>
+            <br />
 
             @if ($business->abn_number || $business->acn_number)
                 <p>
