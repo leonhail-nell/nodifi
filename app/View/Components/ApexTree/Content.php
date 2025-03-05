@@ -16,9 +16,11 @@ use InvalidArgumentException;
 readonly class Content
 {
     public function __construct(
-        public string $header,
-        public string $text,
-        public string $subheading = '',
+        public string $purpose = '',
+        public string $entityName = '',
+        public string $partKindName = '',
+        public string $entityKind = '',
+        public string $text = '',
         public string $colour = '#bdbdbd',
         public string $textColour = '#000000',
     ) {}
@@ -26,42 +28,52 @@ readonly class Content
     public static function fromNodeData(NodeData $nodeData): self
     {
         $entity = $nodeData->entity;
-        $kindName = match (true) {
-            $nodeData->kind->name === Kinds\Part::applicant()->label => 'Primary Borrower',
-            $nodeData->kind->name === Kinds\Part::specialPurposeVehicle()->label => $nodeData->meta->purpose ?: 'Other Entity',
+        $partKindName = match (true) {
+            $nodeData->kind->name === Kinds\Part::applicant()->label => 'Primary Entity',
+            $nodeData->kind->name === Kinds\Part::specialPurposeVehicle()->label => 'Entity',
             default => $nodeData->kind->name,
+        };
+        $purpose = match (true) {
+            $nodeData->kind->name === Kinds\Part::applicant()->label => 'Primary Entity',
+            default => 'Entity',
         };
 
         return match (true) {
-            $entity instanceof PersonEntityData => self::fromPerson($entity, $kindName),
-            $entity instanceof BusinessEntityData => self::fromBusiness($entity, $kindName),
+            $entity instanceof PersonEntityData => self::fromPerson($entity, $partKindName, $purpose),
+            $entity instanceof BusinessEntityData => self::fromBusiness($entity, $partKindName, $purpose),
             default => throw new InvalidArgumentException('Unhandled entity type')
         };
     }
 
     private static function fromPerson(
         PersonEntityData $person,
-        string $kindName = '',
+        string $partKindName = '',
+        string $purpose = '',
     ): self {
         return new self(
-            header: $person->name,
+            entityName: $person->name,
+            partKindName: $partKindName,
+            purpose: $purpose,
+            entityKind: $person->kind->name,
             text: sprintf('%s<br/>%s', $person->email, AustralianPhoneNumber::make($person->phone ?? '')->formatted()),
-            subheading: $kindName,
         );
     }
 
     private static function fromBusiness(
         BusinessEntityData $business,
-        string $kindName = '',
+        string $partKindName = '',
+        string $purpose = '',
     ): self {
         return new self(
-            header: $business->name,
+            entityName: $business->name,
+            partKindName: $partKindName,
+            purpose: $purpose,
+            entityKind: $business->kind->name,
             text: sprintf(
                 '%s<br/>%s',
                 $business->abn ? 'ABN: '.Abn::make($business->abn)->formatted : '',
                 $business->acn ? 'ACN: '.Acn::make($business->acn)->formatted : ''
             ),
-            subheading: sprintf('%s - %s', $business->kind->name, $kindName),
         );
     }
 
@@ -70,9 +82,11 @@ readonly class Content
         string $textColour,
     ): self {
         return new self(
-            header: $this->header,
+            purpose: $this->purpose,
+            entityName: $this->entityName,
+            partKindName: $this->partKindName,
+            entityKind: $this->entityKind,
             text: $this->text,
-            subheading: $this->subheading,
             colour: $colour,
             textColour: $textColour,
         );

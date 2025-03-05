@@ -8,18 +8,19 @@
         width: 800,
         direction: 'top',
         siblingSpacing: 30,
-        childrenSpacing: 20,
-        nodeWidth: 200,
-        nodeHeight: 100,
+        childrenSpacing: 55,
+        nodeWidth: 250,
+        nodeHeight: 145,
         borderWidth: 0,
         borderStyle: 'solid',
         borderRadius: 4,
         borderColor: 'transparent',
         contentKey: 'content',
         nodeTemplate: function(content) {
-            return `<div style="border: 2px solid ${content.colour};padding: 25px 10px 10px;border-radius: 4px; position: relative; min-height: 100px;">
-                        <div style="color: ${content.textColour}; background-color: ${content.colour}; border-top-radius: 4px; position: absolute;top: 0; left: 0; right: 0; padding: 2px; text-align: center; font-size: 10px;"><strong>${content.subheading}</strong></div>
-                        <h4 class="mt-0 mb-1" style="font-weight: 600;">${content.header}</h4>
+            return `<div style="border: 2px solid ${content.colour};padding: 25px 10px 10px;border-radius: 4px; position: relative; min-height: 100px; height: 100%;">
+                        <div style="color: ${content.textColour}; background-color: ${content.colour}; border-top-radius: 4px; position: absolute;top: 0; left: 0; right: 0; padding: 2px; text-align: center; font-size: 10px;"><strong>${content.partKindName}</strong></div>
+                        <h5 class="mt-0 mb-1" style="font-size: 12;font-weight: 600;display: -webkit-box;-webkit-box-orient: vertical;-webkit-line-clamp: 3;overflow: hidden;">${content.entityName}</h5>
+                        <p class="mt-0 mb-0 text-muted">${content.entityKind}</p>
                         <p class="mt-0 mb-0 text-muted">${content.text}</p>
                     </div>`
         }

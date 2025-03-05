@@ -32,7 +32,7 @@
         @endif
 
         @if ($config->structures->isNotEmpty())
-            <div class="section-header page-break">
+            <div class="section-header">
                 <p>Overview</p>
                 <h1>Business Structure</h1>
             </div>

@@ -36,15 +36,17 @@ describe('apextree content tests', function () {
         $content = Content::fromNodeData($nodeData);
 
         expect($content)
-            ->header->toBe('Smiths Scaffolding')
-            ->text->toBe('ABN: 12 345 678 910<br/>')
-            ->subheading->toBe('Business - Primary Borrower');
+            ->purpose->toBe('Primary Entity')
+            ->entityName->toBe('Smiths Scaffolding')
+            ->partKindName->toBe('Primary Entity')
+            ->entityKind->toBe('Business')
+            ->text->toBe('ABN: 12 345 678 910<br/>');
     });
 
     it('can process a person entity', function () {
         $nodeData = new NodeData(
             id: '0-0',
-            kind: new KindData(id: '1-0', name: 'Person'),
+            kind: new KindData(id: '3-5', name: 'Director'),
             entity: new PersonEntityData(
                 id: '2-0',
                 kind: new KindData(id: '2-1', name: 'Person'),
@@ -62,8 +64,10 @@ describe('apextree content tests', function () {
         $content = Content::fromNodeData($nodeData);
 
         expect($content)
-            ->header->toBe('John Smith')
-            ->text->toBe('email@example.com<br/>0400 000 000')
-            ->subheading->toBe('Person');
+            ->purpose->toBe('Entity')
+            ->entityName->toBe('John Smith')
+            ->partKindName->toBe('Director')
+            ->entityKind->toBe('Person')
+            ->text->toBe('email@example.com<br/>0400 000 000');
     });
 });

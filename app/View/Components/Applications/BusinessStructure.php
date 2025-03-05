@@ -28,7 +28,7 @@ class BusinessStructure extends Component
         return view('components.applications.business-structure', [
             'title' => $this->part->isApplicant()
                 ? 'Primary Borrower'
-                : $structure->content->header,
+                : $structure->content->partKindName,
             'structure' => $structure,
         ]);
     }
