@@ -35,7 +35,7 @@ readonly class Content
         };
         $purpose = match (true) {
             $nodeData->kind->name === Kinds\Part::applicant()->label => 'Primary Entity',
-            default => 'Entity',
+            default => $nodeData->meta->purpose ?: 'Entity',
         };
 
         return match (true) {
