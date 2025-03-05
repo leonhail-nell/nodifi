@@ -21,6 +21,7 @@ class GetTemplatesController
             'broker_phone' => $request->user()->phone,
             'broker_email' => $request->user()->email,
             'first_name' => $application->people->firstWhere('id', $request->validated('peopleId'))?->first_name ?: '{{NAME}}',
+            'review_link' => $request->user()?->defaultGroup?->review_link,
         ]))->map(fn ($templates, $name) => new TemplateCategory(
             id: uniqid('category_'),
             name: $name,

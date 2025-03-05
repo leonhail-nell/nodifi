@@ -45,15 +45,14 @@ describe(GetTemplatesController::class, function () {
         )
             ->assertOk()
             ->tap(function ($response) {
-                expect(collect($response->json())->pluck('name')->toArray())->toEqual(['Lead', 'Application', 'Supporting Documents', 'Bank Statements']);
-
-                expect($response->json()[0])
+                expect(collect($response->json())->pluck('name')->toArray())->toEqual(['Lead', 'Application', 'Supporting Documents', 'Bank Statements'])
+                    ->and($response->json()[0])
                     ->name->toBe('Lead')
                     ->templates->toHaveCount(5)
                     ->templates->{0}->text->toContain('This is testing.admin from Testing Group')
                     ->and($response->json()[1])
                     ->name->toBe('Application')
-                    ->templates->toHaveCount(18)
+                    ->templates->toHaveCount(20)
                     ->and($response->json()[2])
                     ->name->toBe('Supporting Documents')
                     ->templates->toHaveCount(4)

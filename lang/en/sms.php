@@ -30,7 +30,7 @@ return [
             'Expiring Approval - Call Back' => "Hi :first_name, \nWe have not heard back from you in regards to your approval. The approval is about to expire, can you please urgently call me back on :broker_phone to hold your approval open.\n:broker_name from :broker_group",
             'Asset Search 1' => "Hi :first_name, \nJust checking in after your loan approval. Have you found anything you like? Please let me know if you need any assistance at all.\n \n:broker_name from :broker_group \n:broker_phone",
             'Asset Search 2' => "Hi :first_name, \nJust following up to see how your asset search is going? Do you need any assistance at all? Please give me a call for assistance any time on :broker_phone .\n:broker_name from :broker_group",
-            'Tax Invoice Requested - Dealer' => "Hi :first_name, just letting you know I have requested your tax invoice from the dealership. As soon as I receive this, we can move to loan documents and settlement. I'll be in touch as soon as I receive it.",
+            'Tax Invoice Requested - Dealer' => "Hi :first_name, just letting you know I have requested your tax invoice from the supplier. As soon as I receive this, we can move to loan documents and settlement. I'll be in touch as soon as I receive it.",
             'Private Sale Documents Requested' => "Hi :first_name, just letting you know I have contacted the private vendor and have requested the information needed. As soon as I receive this, we can move to loan documents and settlement. I'll be in touch as soon as I receive it.",
             'Pre Loan Documents' => 'Hi :first_name, I am preparing your Loan Documents and will be in touch shortly to guide you through the final steps.',
             'Loan Documents Sent' => "Hi :first_name, \nA quick message to let you know that your loan documents are in your email inbox for signing. Please read the instructions carefully and reach out any time if there are any questions.\n \n:broker_name from :broker_group \n:broker_phone",
@@ -38,6 +38,9 @@ return [
             'Loan Documents - Follow Up 2' => "Hi :first_name, Im ready to have your loan settled! Can you please advise via return email to :broker_email when we can expect the signed loan documents? \nAlternatively, please feel free to call me on :broker_phone for any assistance.\n:broker_name from :broker_group",
             'Sent for Settlement' => "Hi :first_name, \nA quick message to advise your loan has been submitted to the lender for settlement. \nWe will be in contact with any updates.",
             'Settled - Call Back' => "Hi :first_name, \nCongratulations, your loan is now Settled! Please give me a call back when you are free to discuss the next steps. \n:broker_name from :broker_group \n:broker_phone",
+            'Settled - Call Back w/ Review' => "Hi :first_name, \nCongratulations, your loan is now Settled! If you could kindly leave a review on the link below that would be appreciated. :review_link Thank you again for your business.",
+            'Loan Documents Sent w/ Broker Acknowledgement' => 'Hi :first_name, Your loan documents have now been sent to you along with our Broker Acknowledgement form via SMS. Please read the instructions carefully and reach out any time if there are any questions. :broker_name from :broker_group"
+',
         ],
         'Supporting Documents' => [
             'Follow Up 1' => "Hi :first_name, just following up on the documents I requested for your loan approval. \nPlease let me know if you have any issues or questions. \n \n:broker_name from :broker_group \n:broker_phone",

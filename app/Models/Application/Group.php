@@ -96,6 +96,7 @@ class Group extends Model implements LodataReadonly
         'settings',
         'crm',
         'platform',
+        'review_link',
     ];
 
     /**

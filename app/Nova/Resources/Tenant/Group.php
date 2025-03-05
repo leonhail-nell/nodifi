@@ -112,6 +112,8 @@ class Group extends Resource
 
             Email::make('Email'),
 
+            URL::make('Review Link'),
+
             Panel::make('Settings', [
                 Select::make('Credit License Source')
                     ->options(array_flip(CreditLicenseSource::options()))
