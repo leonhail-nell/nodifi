@@ -125,7 +125,7 @@ it('gets data from mycrm and generates a credit proposal disclosure document', f
         ->financedAmount->toBe('$20,000.50')
         ->financeTerm->toBe(36)
         ->balloon->toBe('$100.00')
-        ->monthlyRepayment->toBe('$191,800.41')
+        ->monthlyRepayment->toBe(191800.41)
         ->originationFee->toBe('$452.20')
         ->establishmentFee->toBe('$400.25')
         ->riskFee->toBe('$245.24')

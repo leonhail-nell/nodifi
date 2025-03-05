@@ -134,7 +134,7 @@
 
             <tr>
                 <td class="font-bold"><p class="text-sm"><span class="font-bold">Monthly Repayment</span><br /><span class="text-light-gray text-xs">Including any account keeping fees</span></p></td>
-                <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $monthlyRepayment }}</p></td>
+                <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ \App\Nodifi\Money\Money::make($monthlyRepayment)->toDollars() }}</p></td>
             </tr>
         </table>
 

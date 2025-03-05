@@ -31,7 +31,7 @@
     "financedAmount": "$20,000.50",
     "financeTerm": 36,
     "balloon": "$100.00",
-    "monthlyRepayment": "$191,800.41",
+    "monthlyRepayment": 191800.41,
     "originationFee": "$452.20",
     "establishmentFee": "$400.25",
     "riskFee": "$245.24",

@@ -146,6 +146,8 @@ class Ruleset
             ],
             'monthlyRepayment' => [
                 'required',
+                'numeric',
+                'min:1',
             ],
             'originationFee' => [
                 'required',
@@ -261,6 +263,8 @@ class Ruleset
             ],
             'primaryLender.monthlyRepayment' => [
                 'required',
+                'numeric',
+                'min:1',
             ],
             'loan.originationFee' => [
                 'required',
@@ -285,6 +289,8 @@ class Ruleset
             ],
             'secondaryLender.monthlyRepayment' => [
                 'required',
+                'numeric',
+                'min:1',
             ],
             'recommendationReasons.cost' => [
                 'required',

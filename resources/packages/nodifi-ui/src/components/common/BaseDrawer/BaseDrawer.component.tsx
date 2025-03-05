@@ -46,6 +46,7 @@ export const BaseDrawer = ({
               <Button
                 key={'tertiary-action'}
                 variant={'light'}
+                data-testid={'tertiaryAction'}
                 {...(tertiaryAction.icon && { startIcon: <tertiaryAction.icon /> })}
                 onClick={tertiaryAction.onClick}
                 {...tertiaryAction.buttonProps}
@@ -58,6 +59,7 @@ export const BaseDrawer = ({
               <Button
                 key={'secondary-action'}
                 variant={'light'}
+                data-testid={'secondaryAction'}
                 {...(secondaryAction.icon && { startIcon: <secondaryAction.icon /> })}
                 onClick={secondaryAction.onClick}
                 {...secondaryAction.buttonProps}
@@ -69,6 +71,7 @@ export const BaseDrawer = ({
               <Button
                 key={'primary-action'}
                 variant={'contained'}
+                data-testid={'primaryAction'}
                 {...(primaryAction.icon && { startIcon: <primaryAction.icon /> })}
                 onClick={primaryAction.onClick}
                 {...primaryAction.buttonProps}

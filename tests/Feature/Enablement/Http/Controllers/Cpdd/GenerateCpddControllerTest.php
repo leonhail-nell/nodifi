@@ -88,6 +88,7 @@ describe(GenerateCpddController::class, function () {
         $application->loan->forceFill([
             'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
             'actual_term_months' => 12,
+            'actual_monthly_payments' => 1234,
         ])->save();
 
         postJson(
@@ -143,6 +144,7 @@ describe(GenerateCpddController::class, function () {
         $application->loan->forceFill([
             'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
             'actual_term_months' => 12,
+            'actual_monthly_payments' => 1234,
         ])->save();
 
         postJson(
@@ -250,6 +252,7 @@ describe(GenerateCpddController::class, function () {
                 'creditRepEmail',
                 'creditRepPhone',
                 'financeTerm',
+                'monthlyRepayment',
             );
     });
 
@@ -327,6 +330,7 @@ describe(GenerateCpddController::class, function () {
                 'creditRepEmail',
                 'creditRepPhone',
                 'financeTerm',
+                'monthlyRepayment',
             );
     });
 
@@ -377,6 +381,58 @@ describe(GenerateCpddController::class, function () {
             ->assertUnprocessable()
             ->assertValidationFields(
                 'financeTerm',
+                'monthlyRepayment',
+            );
+    });
+
+    it('cannot generate document when monthly payment is not set', function () {
+        $this->freezeTime();
+        Date::setTestNow('2023-11-01 09:30:11');
+
+        $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+
+        Passport::actingAs($actor = $this->resolveActor('user'));
+
+        $actor->userSetting()->update([
+            'bid' => 0,
+            'can_use_document_data_via_mycrm' => false,
+        ]);
+
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::No,
+            ])
+            ->withCpd()
+            ->consumerIndividual()
+            ->owned($actor)
+            ->create();
+
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
+
+        $application->loan->forceFill([
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
+            'actual_term_months' => 12,
+        ])->save();
+
+        postJson(
+            route('api.v2.applications.enablement.cpdd.generate-pdf', [
+                'application' => $application->guid,
+            ]),
+            [
+                'recommendationReason' => 'A really good reason',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'A really bad reason',
+                'payingReferralFees' => true,
+                'referralPartnerName' => 'A referral partner',
+                'referralFeeEstimate' => '100',
+                'referralFeeMethod' => ReferralHubFeeType::FlatFee->value,
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields(
+                'monthlyRepayment',
             );
     });
 });

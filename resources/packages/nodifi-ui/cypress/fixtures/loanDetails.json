@@ -4,97 +4,127 @@
     "isApplicationClosed": false,
     "isUnsecured": false,
     "lenderDetailsData": {
-      "lender": null,
+      "lender": {
+        "id": 28,
+        "name": "Affordable Car Loans",
+        "slug": "affordable-car-loans",
+        "businessName": "Affordable Car Loans Pty Ltd",
+        "address": {
+          "streetNumber": "",
+          "streetName": "",
+          "streetType": "",
+          "suburb": "",
+          "state": "",
+          "postcode": "",
+          "country": "",
+          "full": ""
+        }
+      },
       "otherLenderName": null,
       "requiredAmount": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "23456.00",
+        "currency": "$23,456.00"
       },
       "totalAmountFinanced": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "24556.00",
+        "currency": "$24,556.00"
       },
-      "monthlyRepayment": null,
-      "loanReference": null,
+      "monthlyRepayment": {
+        "value": "456.00",
+        "currency": "$456.00"
+      },
+      "loanReference": "2322",
       "financeForBusinessPurpose": true,
       "loanProduct": "Asset Finance",
       "loanType": "Commercial Asset",
-      "loanTerm": null,
+      "loanTerm": 12,
       "personalLoanReason": null,
       "balloon": {
         "value": "1111.00",
         "currency": "$1,111.00"
       },
-      "loanRate": 0,
-      "baseRate": 0,
-      "brokerageIncGst": null,
-      "paymentFrequency": null,
-      "paymentTerms": "In Arrears",
-      "monthlyAccountKeepingFee": null,
-      "totalCommission": {
-        "value": "0.00",
-        "currency": "$0.00"
+      "loanRate": 10,
+      "baseRate": 10,
+      "brokerageIncGst": {
+        "value": "233.00",
+        "currency": "$233.00"
       },
-      "lenderNotes": null
+      "paymentFrequency": "Weekly",
+      "paymentTerms": "In Arrears",
+      "monthlyAccountKeepingFee": {
+        "value": "1222.00",
+        "currency": "$1,222.00"
+      },
+      "totalCommission": {
+        "value": "673.00",
+        "currency": "$673.00"
+      },
+      "lenderNotes": "<p>This is test</p>"
     },
     "fundingInsuranceData": {
       "establishmentFee": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "220.00",
+        "currency": "$220.00"
       },
       "establishmentFeeFinanced": true,
       "ppsrFee": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "220.00",
+        "currency": "$220.00"
       },
       "ppsrFeeFinanced": true,
       "riskFee": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "220.00",
+        "currency": "$220.00"
       },
       "riskFeeFinanced": true,
       "originationFee": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "220.00",
+        "currency": "$220.00"
       },
       "originationFeeFinanced": true,
       "otherBankFees": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "220.00",
+        "currency": "$220.00"
       },
       "otherBankFeesFinanced": true,
       "lenderRebate": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "220.00",
+        "currency": "$220.00"
       },
       "totalBankFees": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "880.00",
+        "currency": "$880.00"
       },
       "totalFinancedFees": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "1100.00",
+        "currency": "$1,100.00"
       },
       "totalUpfrontFees": {
         "value": "0.00",
         "currency": "$0.00"
       },
       "nafBeforeInsurance": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "23456.00",
+        "currency": "$23,456.00"
       }
     },
     "payoutData": {
-      "payoutQuote": null,
-      "actualPayoutAmount": null,
-      "payoutExpiry": null,
-      "actualPayoutDate": null
+      "payoutQuote": {
+        "value": "2333.00",
+        "currency": "$2,333.00"
+      },
+      "actualPayoutAmount": {
+        "value": "2333.00",
+        "currency": "$2,333.00"
+      },
+      "payoutExpiry": "2001-02-02",
+      "actualPayoutDate": "2001-02-02"
     },
     "fundingRequirementsData": {
-      "saleType": null,
+      "saleType": "Dealer",
       "purchasePrice": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "23456.00",
+        "currency": "$23,456.00"
       },
       "deposit": {
         "value": "0.00",
@@ -109,8 +139,8 @@
         "currency": "$0.00"
       },
       "requiredLoanAmount": {
-        "value": "0.00",
-        "currency": "$0.00"
+        "value": "23456.00",
+        "currency": "$23,456.00"
       }
     }
   }

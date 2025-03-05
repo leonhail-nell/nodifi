@@ -49,6 +49,7 @@ import { useGetApplicationQuote } from './useGetApplicationQuote.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
 import { useGetBusinessesAttached } from './useGetBusinessesAttached.mock';
 import { useGetCalculator } from './useGetCalculator.mock';
+import { useGetCpddDetails } from './useGetCpddDetails.mock';
 import { useGetFinancialAnalysis } from './useGetFinancialAnalysis.mock';
 import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
@@ -195,6 +196,7 @@ export const handlers = [
   ...useCalculateDebtServicing,
   ...useFormulas,
   ...useGetCalculator,
+  ...useGetCpddDetails,
   ...useFinancialScorecard,
   ...useIncome,
   ...useDownloadBusinessStatementOfPosition,

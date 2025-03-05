@@ -73,7 +73,7 @@ class ValidateBidDocument
                     'name' => $loan->actualLender?->name,
                 ],
                 'requiredAmount' => Money::make($loan->actual_required_loan_amount),
-                'monthlyRepayment' => Money::makeWhen($loan->actual_monthly_payments),
+                'monthlyRepayment' => $loan->actual_monthly_payments ?? 0,
                 'loanTerm' => LoanTerm::tryFromNull($loan->actual_term_months),
                 'loanRate' => $loan->actual_customer_rate,
                 'baseRate' => $loan->actual_base_rate,
@@ -91,7 +91,7 @@ class ValidateBidDocument
                 ],
                 'loanTerm' => LoanTerm::tryFromNull((int) $secondaryLender?->loan_term),
                 'baseRate' => $secondaryLender?->base_rate,
-                'monthlyRepayment' => Money::makeWhen($secondaryLender?->monthly_payment),
+                'monthlyRepayment' => $secondaryLender?->monthly_payment ?? 0,
             ],
             'recommendationReasons' => [
                 'cost' => $bid?->recommendation_cost ?? '',

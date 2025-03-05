@@ -15,6 +15,7 @@ import businessEntities from './businessEntities.json';
 import businesses from './businesses.json';
 import calculator from './calculator.json';
 import connectors from './connectors.json';
+import cpdd from './cpdd.json';
 import creditPaper from './creditPaper.json';
 import creditPapers from './creditPapers.json';
 import currentUser from './currentUser.json';
@@ -79,6 +80,7 @@ export {
   businesses,
   calculator,
   connectors,
+  cpdd,
   creditPaper,
   creditPapers,
   currentUser,

@@ -69,7 +69,7 @@ class SalesforceCreditProposalDisclosureDocument extends CreditProposalDisclosur
             'financedAmount' => $amountFinanced->toDollars(),
             'financeTerm' => $this->application->loan?->actual_term_months,
             'balloon' => Money::make($this->application->loan?->actual_balloon ?: 0)->toDollars(),
-            'monthlyRepayment' => Money::make($this->application->loan?->actual_monthly_payments ?: 0)->toDollars(),
+            'monthlyRepayment' => $this->application->loan?->actual_monthly_payments ?? 0,
             'originationFee' => Money::make($this->application->loan?->actual_broker_fee ?: 0)->toDollars(),
             'establishmentFee' => $establishmentFee->toDollars(),
             'riskFee' => $riskFee->toDollars(),
