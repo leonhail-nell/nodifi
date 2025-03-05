@@ -23,10 +23,6 @@ describe('Change Application Type', () => {
     cy.getByName('isForBusinessUse').within(() => {
       cy.contains('No').should('have.attr', 'aria-pressed', 'true');
     });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Asset Finance').should('have.attr', 'aria-pressed', 'true');
-    });
   });
 
   it('loads individual not for business secured application with correct options selected', () => {
@@ -46,10 +42,6 @@ describe('Change Application Type', () => {
 
     cy.getByName('isForBusinessUse').within(() => {
       cy.contains('No').should('have.attr', 'aria-pressed', 'true');
-    });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Personal Loan').should('have.attr', 'aria-pressed', 'true');
     });
   });
 
@@ -71,10 +63,6 @@ describe('Change Application Type', () => {
     cy.getByName('isForBusinessUse').within(() => {
       cy.contains('Yes').should('have.attr', 'aria-pressed', 'true');
     });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Equipment Finance').should('have.attr', 'aria-pressed', 'true');
-    });
   });
 
   it('loads individual is for business unsecured application with correct options selected', () => {
@@ -94,10 +82,6 @@ describe('Change Application Type', () => {
 
     cy.getByName('isForBusinessUse').within(() => {
       cy.contains('Yes').should('have.attr', 'aria-pressed', 'true');
-    });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Business Funding').should('have.attr', 'aria-pressed', 'true');
     });
   });
 
@@ -127,10 +111,6 @@ describe('Change Application Type', () => {
     cy.getByData('applicationType-container').within(() => {
       cy.contains('Business').should('exist');
     });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Equipment Finance').should('have.attr', 'aria-pressed', 'true');
-    });
   });
 
   it('loads unsecured business application with correct options selected', () => {
@@ -159,13 +139,9 @@ describe('Change Application Type', () => {
     cy.getByData('applicationType-container').within(() => {
       cy.contains('Business').should('exist');
     });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Business Funding').should('have.attr', 'aria-pressed', 'true');
-    });
   });
 
-  it('can change individual not for business secured application to business secured application', () => {
+  it('can change individual not for business secured application to business application', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/enablement/application-type`, () => {
         return HttpResponse.json(applicationType.get.individual.notForBusiness.secured);
@@ -211,10 +187,6 @@ describe('Change Application Type', () => {
 
     cy.getByData('applicationType-container').within(() => {
       cy.contains('Business').should('exist');
-    });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Equipment Finance').should('have.attr', 'aria-pressed', 'true');
     });
   });
 
@@ -384,10 +356,6 @@ describe('Change Application Type', () => {
     cy.getByData('applicationType-container').within(() => {
       cy.contains('Individual').should('exist');
     });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Asset Finance').should('have.attr', 'aria-pressed', 'true');
-    });
   });
 
   it('can hide the commerical option and for business field on a co-pilot application', () => {
@@ -467,10 +435,6 @@ describe('Change Application Type', () => {
 
     cy.getByData('applicationType').within(() => {
       cy.contains('Individual').should('exist');
-    });
-
-    cy.getByName('loanType').within(() => {
-      cy.contains('Equipment Finance').should('have.attr', 'aria-pressed', 'true');
     });
   });
 });

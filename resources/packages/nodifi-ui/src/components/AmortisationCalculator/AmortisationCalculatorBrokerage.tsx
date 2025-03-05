@@ -1,5 +1,5 @@
 import { CurrencyField, FieldWrapper, PercentageField, ToggleButtonField } from '@/components';
-import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
+import { ProductType, TypeOfProductType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { EnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
@@ -9,7 +9,7 @@ import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form
 
 type AmortisationCalculatorBrokerageProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
-  type: TypeOfAmortisationCalculatorType;
+  type: TypeOfProductType;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
 };
 
@@ -64,7 +64,7 @@ export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: Amor
           />
         </Grid>
 
-        {itemExists([AmortisationCalculatorType.ChattelMortgageSSA], type) && (
+        {itemExists([ProductType.ChattelMortgageSSA], type) && (
           <Grid size={{ xs: 4 }}>
             <FieldWrapper
               fieldId={'itcApplies'}

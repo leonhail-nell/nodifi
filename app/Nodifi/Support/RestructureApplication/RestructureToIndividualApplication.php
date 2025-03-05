@@ -4,17 +4,15 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Support\RestructureApplication;
 
+use App\Enablement\Actions\SaveDefaultProductType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
-use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 final class RestructureToIndividualApplication
 {
-    private bool $isSecured;
-
     private bool $isCommercial;
 
     private ?Person $primaryApplicant;
@@ -26,7 +24,6 @@ final class RestructureToIndividualApplication
     public function __construct(
         private Application $application,
     ) {
-        $this->isSecured = $application->loan?->isSecured() ?: true;
         $this->isCommercial = $application->isCommercial();
         $this->primaryApplicant = $application->primaryApplicant();
         $this->secondPerson = $application->secondaryPerson();
@@ -52,20 +49,6 @@ final class RestructureToIndividualApplication
     public function consumer(bool $isConsumer = true): self
     {
         $this->isCommercial = ! $isConsumer;
-
-        return $this;
-    }
-
-    public function secured(bool $isSecured = true): self
-    {
-        $this->isSecured = $isSecured;
-
-        return $this;
-    }
-
-    public function unsecured(bool $isUnsecured = true): self
-    {
-        $this->isSecured = ! $isUnsecured;
 
         return $this;
     }
@@ -120,9 +103,6 @@ final class RestructureToIndividualApplication
             'kind_id' => $this->isCommercial
                 ? (string) Kinds\Loan::soleTrader()
                 : (string) Kinds\Loan::individual(),
-            'loan_type' => $this->isSecured
-                ? LoanType::assetFinance()->value
-                : LoanType::unsecured()->value,
             'finance_for_business_purposes' => YesNo::fromBooleanValue($this->isCommercial)?->value,
         ])->save();
 
@@ -157,6 +137,9 @@ final class RestructureToIndividualApplication
                 ->as($this->secondPersonRole ?: Kinds\Part::applicant())
                 ->save();
         }
+
+        // Update product type.
+        (new SaveDefaultProductType())->__invoke($this->application->refresh());
 
         return $this->application->refresh();
     }

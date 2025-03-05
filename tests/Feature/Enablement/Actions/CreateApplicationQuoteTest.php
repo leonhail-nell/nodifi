@@ -8,6 +8,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Enablement\Quotes\Actions\CreateApplicationQuote;
 use App\Enablement\Quotes\Enums\ApplicationQuoteType;
 use App\Enablement\Quotes\Exceptions\QuoteException;
+use App\Enums\Applications\ProductType as ApplicationsProductType;
 use App\Enums\ProductType;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeOtherEquipment;
@@ -292,6 +293,66 @@ it('creates an application quote from multiple securities', function () {
         ->trade_in_amount->toBeNull()
         ->trade_value->toBe(60.0)
         ->payout_amount->toBe(80.0);
+});
+
+it('sets the product type from the application when creating a loan calculator', function () {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->has(Calculator::factory()->amortisation())
+        ->create();
+
+    $application->loan->update([
+        'product_type' => ApplicationsProductType::PersonalLoan,
+    ]);
+
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application,
+        type: ApplicationQuoteType::LoanCalculator
+    );
+
+    expect($applicationQuote->loanCalculator->input->type)
+        ->toBe(ApplicationsProductType::PersonalLoan);
+});
+
+it('sets a default product type when the application product type is business funding when creating a loan calculator', function () {
+    $application = Application::factory()
+        ->owned()
+        ->commercialEntity()
+        ->has(Calculator::factory()->amortisation())
+        ->create();
+
+    $application->loan->update([
+        'product_type' => ApplicationsProductType::BusinessFunding,
+    ]);
+
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application,
+        type: ApplicationQuoteType::LoanCalculator
+    );
+
+    expect($applicationQuote->loanCalculator->input->type)
+        ->toBe(ApplicationsProductType::ChattelMortgageSSA);
+});
+
+it('sets a default product type when the application product type is not set when creating a loan calculator', function () {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->has(Calculator::factory()->amortisation())
+        ->create();
+
+    $application->loan->update([
+        'product_type' => null,
+    ]);
+
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application,
+        type: ApplicationQuoteType::LoanCalculator
+    );
+
+    expect($applicationQuote->loanCalculator->input->type)
+        ->toBe(ApplicationsProductType::ConsumerLoan);
 });
 
 dataset('applications', [

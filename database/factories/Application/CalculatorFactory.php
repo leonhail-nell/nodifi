@@ -17,8 +17,8 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
@@ -368,7 +368,7 @@ class CalculatorFactory extends Factory
             'type' => CalculatorType::AmortisationCalculator,
             'input' => new AmortisationFormData(
                 name: 'Amortisation Calculator',
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 estimatedSettlementDate: $estimatedSettlementDate ?: Date::today(),
                 purchaseAmountExGst: '59090.91',
                 isGstExempt: false,
@@ -405,7 +405,7 @@ class CalculatorFactory extends Factory
             'type' => CalculatorType::AmortisationCalculator,
             'input' => new AmortisationFormData(
                 name: 'Amortisation Calculator',
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 estimatedSettlementDate: Date::today(),
                 purchaseAmountExGst: '59090.91',
                 isGstExempt: false,

@@ -1,5 +1,5 @@
 import { AmortisationCalculatorAction, KeyValue, LayoutGrid } from '@/components';
-import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
+import { ProductType, TypeOfProductType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { itemExists } from '@/utils';
 import CreateOutlined from '@mui/icons-material/CreateOutlined';
@@ -9,7 +9,7 @@ import { useMemo } from 'react';
 import { Control } from 'react-hook-form';
 
 type AmortisationCalculatorSummaryProps = {
-  type: TypeOfAmortisationCalculatorType;
+  type: TypeOfProductType;
   control: Control<AmortisationCalculatorFormSchemaType>;
   effectiveRate: string;
   amountFinancedExBrokerage: string;
@@ -71,7 +71,7 @@ export const AmortisationCalculatorSummary = ({
 }: AmortisationCalculatorSummaryProps) => {
   const regularRepaymentLabel = useMemo(() => {
     switch (type) {
-      case AmortisationCalculatorType.RentalOperatingLease:
+      case ProductType.RentalOperatingLease:
         return 'Regular Repayment (Ex GST)';
       default:
         return 'Regular Repayment';
@@ -83,21 +83,17 @@ export const AmortisationCalculatorSummary = ({
       <Box width={'100%'}>
         {itemExists(
           [
-            AmortisationCalculatorType.ChattelMortgageSSA,
-            AmortisationCalculatorType.ConsumerLoan,
-            AmortisationCalculatorType.PersonalLoan,
-            AmortisationCalculatorType.RentalOperatingLease,
-            AmortisationCalculatorType.InsurancePremiumFunding,
+            ProductType.ChattelMortgageSSA,
+            ProductType.ConsumerLoan,
+            ProductType.PersonalLoan,
+            ProductType.RentalOperatingLease,
+            ProductType.InsurancePremiumFunding,
           ],
           type
         ) ? (
           <Grid container columnSpacing={2} rowSpacing={2}>
             {itemExists(
-              [
-                AmortisationCalculatorType.ChattelMortgageSSA,
-                AmortisationCalculatorType.RentalOperatingLease,
-                AmortisationCalculatorType.InsurancePremiumFunding,
-              ],
+              [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
               type
             ) && (
               <Grid size={{ xs: 4 }}>
@@ -106,11 +102,7 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [
-                AmortisationCalculatorType.ChattelMortgageSSA,
-                AmortisationCalculatorType.RentalOperatingLease,
-                AmortisationCalculatorType.InsurancePremiumFunding,
-              ],
+              [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
               type
             ) && (
               <Grid size={{ xs: 4 }}>
@@ -119,11 +111,7 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [
-                AmortisationCalculatorType.ChattelMortgageSSA,
-                AmortisationCalculatorType.RentalOperatingLease,
-                AmortisationCalculatorType.InsurancePremiumFunding,
-              ],
+              [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
               type
             ) && (
               <Grid size={{ xs: 4 }}>
@@ -131,7 +119,7 @@ export const AmortisationCalculatorSummary = ({
               </Grid>
             )}
 
-            {itemExists([AmortisationCalculatorType.ConsumerLoan, AmortisationCalculatorType.PersonalLoan], type) && (
+            {itemExists([ProductType.ConsumerLoan, ProductType.PersonalLoan], type) && (
               <Grid size={{ xs: 4 }}>
                 <KeyValue keyText={'Total Amount Financed'} valueText={totalAmountFinanced} />
               </Grid>
@@ -139,11 +127,11 @@ export const AmortisationCalculatorSummary = ({
 
             {itemExists(
               [
-                AmortisationCalculatorType.ChattelMortgageSSA,
-                AmortisationCalculatorType.ConsumerLoan,
-                AmortisationCalculatorType.PersonalLoan,
-                AmortisationCalculatorType.RentalOperatingLease,
-                AmortisationCalculatorType.InsurancePremiumFunding,
+                ProductType.ChattelMortgageSSA,
+                ProductType.ConsumerLoan,
+                ProductType.PersonalLoan,
+                ProductType.RentalOperatingLease,
+                ProductType.InsurancePremiumFunding,
               ],
               type
             ) && (
@@ -162,11 +150,11 @@ export const AmortisationCalculatorSummary = ({
 
             {itemExists(
               [
-                AmortisationCalculatorType.ChattelMortgageSSA,
-                AmortisationCalculatorType.ConsumerLoan,
-                AmortisationCalculatorType.PersonalLoan,
-                AmortisationCalculatorType.RentalOperatingLease,
-                AmortisationCalculatorType.InsurancePremiumFunding,
+                ProductType.ChattelMortgageSSA,
+                ProductType.ConsumerLoan,
+                ProductType.PersonalLoan,
+                ProductType.RentalOperatingLease,
+                ProductType.InsurancePremiumFunding,
               ],
               type
             ) && (
@@ -176,11 +164,7 @@ export const AmortisationCalculatorSummary = ({
             )}
 
             {itemExists(
-              [
-                AmortisationCalculatorType.ChattelMortgageSSA,
-                AmortisationCalculatorType.RentalOperatingLease,
-                AmortisationCalculatorType.InsurancePremiumFunding,
-              ],
+              [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
               type
             ) && (
               <Grid size={{ xs: 4 }}>

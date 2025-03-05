@@ -8,8 +8,8 @@ use App\Calculators\StructuredPayments\AmortisationCalculator;
 use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
@@ -66,7 +66,7 @@ describe('calculate amortisation rates', function () {
 
     it('accounts for financed fees when calculating effective rate', function () {
         $input = new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            type: ProductType::ChattelMortgageSSA,
             fundingAmount: Money::make(65_000),
             balloonMethod: FinancialMethod::Dollar,
             balloonAmount: Money::make(10_000),
@@ -281,7 +281,7 @@ describe('amortisation strategy resolution', function () {
 describe('novated lease schedules', function () {
     it('calculates figures for a payment in arrears', function () {
         $input = new Input(
-            type: AmortisationCalculatorType::LeaseNovatedLease,
+            type: ProductType::LeaseNovatedLease,
             costOfGoodsSubjectToGst: Money::make(76_700),
             balloonMethod: FinancialMethod::Dollar,
             balloonAmount: Money::make(10_000),
@@ -311,7 +311,7 @@ describe('novated lease schedules', function () {
 
     it('calculates figures for a payment in advance', function () {
         $input = new Input(
-            type: AmortisationCalculatorType::LeaseNovatedLease,
+            type: ProductType::LeaseNovatedLease,
             costOfGoodsSubjectToGst: Money::make(76_700),
             balloonMethod: FinancialMethod::Dollar,
             balloonAmount: Money::make(10_000),
@@ -350,7 +350,7 @@ describe('rental lease schedules', function () {
         float $repaymentTotalIncGst,
     ) {
         $input = new Input(
-            type: AmortisationCalculatorType::RentalOperatingLease,
+            type: ProductType::RentalOperatingLease,
             purchaseAmount: Money::make(110_000),
             purchaseAmountExGst: Money::make(100_000),
             isGstExempt: $gstExempt,
@@ -380,7 +380,7 @@ describe('rental lease schedules', function () {
         float $repaymentTotalIncGst,
     ) {
         $input = new Input(
-            type: AmortisationCalculatorType::RentalOperatingLease,
+            type: ProductType::RentalOperatingLease,
             purchaseAmount: Money::make(110_000),
             purchaseAmountExGst: Money::make(100_000),
             isGstExempt: $gstExempt,
@@ -415,7 +415,7 @@ function standardAmortisationInput(
     PaymentTerm $paymentTerm = new PaymentTerm('In Arrears'),
 ): Input {
     return new Input(
-        type: AmortisationCalculatorType::ChattelMortgageSSA,
+        type: ProductType::ChattelMortgageSSA,
         fundingAmount: Money::make(65_000),
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: Money::make(10_000),

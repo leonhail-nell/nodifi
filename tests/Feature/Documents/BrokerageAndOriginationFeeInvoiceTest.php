@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Documents;
 
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Documents\BrokerageAndOriginationFeeInvoice;
+use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
 use App\Enums\LenderSlug;
@@ -295,7 +295,7 @@ it('correctly maps finance type', function (): void {
     $application->save();
 
     postJson(route('api.v2.applications.structured-payments.populate-loan', $application), [
-        'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+        'type' => ProductType::ChattelMortgageSSA->value,
         'estimatedSettlementDate' => '2024-10-08',
         'purchaseAmount' => '65000.00',
         'paymentTerms' => PaymentTerm::inArrears()->value,

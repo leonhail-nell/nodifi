@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Enums\Applications;
 use App\Enums\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
@@ -47,7 +47,7 @@ it('returns application quotes attached to an application', function () {
             ],
             [
                 'name' => 'Amortisation Calculator',
-                'productType' => AmortisationCalculatorType::ChattelMortgageSSA->toLabel(),
+                'productType' => Applications\ProductType::ChattelMortgageSSA->toLabel(),
                 'loanAmount' => [
                     'value' => '65000.00',
                 ],
@@ -121,7 +121,7 @@ it('will filter out lender comparison quotes for business applications', functio
         ->assertJson([
             [
                 'name' => 'Amortisation Calculator',
-                'productType' => AmortisationCalculatorType::ChattelMortgageSSA->toLabel(),
+                'productType' => Applications\ProductType::ChattelMortgageSSA->toLabel(),
                 'loanAmount' => [
                     'value' => '65000.00',
                 ],
@@ -156,7 +156,7 @@ it('will filter out lender comparison quotes for personal loan applications', fu
         ->assertJson([
             [
                 'name' => 'Amortisation Calculator',
-                'productType' => AmortisationCalculatorType::ChattelMortgageSSA->toLabel(),
+                'productType' => Applications\ProductType::ChattelMortgageSSA->toLabel(),
                 'loanAmount' => [
                     'value' => '65000.00',
                 ],

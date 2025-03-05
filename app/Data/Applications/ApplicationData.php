@@ -8,6 +8,7 @@ use App\Data\Data;
 use App\Enablement\Enums\ComplianceDocumentType;
 use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\Applications\ApplicationFormType;
+use App\Enums\Applications\ProductType;
 use App\Enums\Crm;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
@@ -37,6 +38,7 @@ class ApplicationData extends Data
         public ?AppLoanType $type,
         public ?ApplicationType $applicationType,
         public ?ApplicantType $applicantType,
+        public ?ProductType $productType,
         public bool $isCommercial,
         public bool $isCoPilot,
         public ?ApplicationTarget $target,
@@ -86,6 +88,7 @@ class ApplicationData extends Data
             AppLoanType::tryFrom($application->appLoanType()),
             $application->type,
             $application->applicant_type,
+            $application->loan?->product_type ?: ProductType::defaultForApplication($application),
             $application->isCommercial(),
             $application->isCoPilot(),
             $application->target,
@@ -120,51 +123,51 @@ class ApplicationData extends Data
 
     public static function fromApplicationAndUser(Application $application, User $user): self
     {
-        $assets = $application->assets()->whereNotOrphaned()->get();
-        $liabilities = $application->liabilities()->whereNotOrphaned()->get();
-        $expenses = $application->expenses()->whereNotOrphaned()->get();
-        $incomes = $application->incomes()->whereNotOrphaned()->get()->reject->isPrevious();
+        return static::fromApplication($application)->withUserContext($application, $user);
+    }
 
+    private function withUserContext(Application $application, User $user): self
+    {
         return new self(
-            id: $application->id,
-            guid: $application->guid ?: '',
-            ownerUsername: $application->owner?->username ?: '',
-            ownerFirstName: $application->owner?->first_name ?: '',
-            ownerLastName: $application->owner?->last_name ?: '',
-            ownerName: $application->owner?->name ?: '',
-            name: $application->applicationName() ?: sprintf('Application #%s', $application->id),
-            type: AppLoanType::tryFrom($application->appLoanType()),
-            applicationType: $application->type,
-            applicantType: $application->applicant_type,
-            isCommercial: $application->isCommercial(),
-            isCoPilot: $application->isCoPilot(),
-            target: $application->target,
-            referralType: $application->getSalesforceReferralTypeAttribute(),
-            referralNumber: $application->getActiveAssisterSubmission()?->external_reference ?: '',
-            activeLender: $application->getActiveLenderSubmission()?->lender?->slug ?: '',
-            edited: (bool) ($application->edited),
-            locked: $application->isLocked(),
-            status: $application->status ?: ApplicationStatus::draft(),
-            stage: $application->stage ?: ApplicationStage::active(),
-            coPilotStatus: CoPilotStatus::fromApplicationStatus($application->status ?: ApplicationStatus::draft()),
-            complianceDocumentType: ComplianceDocumentType::fromApplication($application),
-            createdAt: $application->created_at,
-            updatedAt: $application->updated_at,
-            archivedAt: $application->archived_at,
-            submittedToAssisterAt: $application->submitted_to_assister_date,
-            submittedToLenderAt: $application->submitted_to_lender_date,
-            settledAt: $application->settlement_date,
-            totalAssetValue: Money::make($assets->sum('asset_value')),
-            totalBorrowed: Money::make($liabilities->sum('amount_financed')),
-            totalOwing: Money::make($liabilities->sum('amount_owing')),
-            totalMonthlyExpenses: Money::make(SumOfExpenses::make($expenses)->monthlyTotalExpenses()),
-            totalMonthlyIncome: Money::make($incomes->sum('net_monthly_amount')),
-            totalMonthlySurplus: Money::make($incomes->sum('net_monthly_amount'))
-                ->minus(SumOfExpenses::make($expenses)->monthlyTotalExpenses()),
-            notes: $application->notes ?: '',
-            actualEarlyPayoutDate: $application->actual_early_payout_date ?: null,
-            crm: $application->group?->crm,
-            applicationFormType: $application->application_form_type ?? ApplicationFormType::Individual,
+            id: $this->id,
+            guid: $this->guid,
+            ownerUsername: $this->ownerUsername,
+            ownerFirstName: $this->ownerFirstName,
+            ownerLastName: $this->ownerLastName,
+            ownerName: $this->ownerName,
+            name: $this->name,
+            type: $this->type,
+            applicationType: $this->applicationType,
+            applicantType: $this->applicantType,
+            productType: $this->productType,
+            isCommercial: $this->isCommercial,
+            isCoPilot: $this->isCoPilot,
+            target: $this->target,
+            referralType: $this->referralType,
+            referralNumber: $this->referralNumber,
+            activeLender: $this->activeLender,
+            edited: $this->edited,
+            locked: $this->locked,
+            status: $this->status,
+            stage: $this->stage,
+            coPilotStatus: $this->coPilotStatus,
+            complianceDocumentType: $this->complianceDocumentType,
+            createdAt: $this->createdAt,
+            updatedAt: $this->updatedAt,
+            archivedAt: $this->archivedAt,
+            submittedToAssisterAt: $this->submittedToAssisterAt,
+            submittedToLenderAt: $this->submittedToLenderAt,
+            settledAt: $this->settledAt,
+            totalAssetValue: $this->totalAssetValue,
+            totalBorrowed: $this->totalBorrowed,
+            totalOwing: $this->totalOwing,
+            totalMonthlyExpenses: $this->totalMonthlyExpenses,
+            totalMonthlyIncome: $this->totalMonthlyIncome,
+            totalMonthlySurplus: $this->totalMonthlySurplus,
+            notes: $this->notes,
+            actualEarlyPayoutDate: $this->actualEarlyPayoutDate,
+            crm: $this->crm,
+            applicationFormType: $this->applicationFormType,
             applicationUserContext: ApplicationUserContext::fromApplicationAndUser($application, $user),
         );
     }

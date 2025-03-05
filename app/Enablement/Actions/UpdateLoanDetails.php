@@ -4,92 +4,92 @@ declare(strict_types=1);
 
 namespace App\Enablement\Actions;
 
-use App\Enablement\Data\Responses\FundingInsuranceData;
-use App\Enablement\Data\Responses\PayoutData;
-use App\Enums\LoanTerm;
-use App\Models\Application\Lender;
+use App\Calculators\Events\ApplicationCalculatorWasUpdated;
+use App\Enablement\Data\UpdateLoanDetailsData;
+use App\Models\Application\Application;
 use App\Models\Application\Loan;
-use App\Nodifi\Enum\Values\Frequency;
-use App\Nodifi\Enum\Values\PaymentTerm;
-use App\Nodifi\Enum\Values\PersonalLoanReason;
-use App\Nodifi\Enum\Values\SaleType;
-use App\Nodifi\Money\Money;
+use Illuminate\Support\Facades\Event;
 
 class UpdateLoanDetails
 {
     public function __invoke(
-        Loan $loan,
-        ?Money $requiredLoanAmount,
-        ?Lender $lender,
-        ?string $otherLenderName,
-        ?string $loanReference,
-        ?LoanTerm $loanTerm,
-        ?Money $balloon,
-        ?float $loanRate,
-        ?float $baseRate,
-        ?Money $brokerage,
-        ?Frequency $paymentFrequency,
-        ?PaymentTerm $paymentTerms,
-        ?Money $monthlyRepayment,
-        ?Money $monthlyAccountFees,
-        ?SaleType $saleType,
-        ?FundingInsuranceData $fundingInsurance,
-        ?PayoutData $payout,
-        ?PersonalLoanReason $personalLoanReason,
-        ?string $lenderNotes,
+        Application $application,
+        UpdateLoanDetailsData $data,
     ): Loan {
+        $loan = $application->loan()->firstOrFail();
+
+        // We fill the product and loan type first as they are required to
+        // compute values in the rest of this action.
+        $loan->forceFill([
+            'product_type' => $data->productType,
+            'loan_type' => $data->productType->toLoanType(),
+        ]);
+
         $isSecured = $loan->isSecured();
         $isPersonalLoan = $loan->isConsumer() && $loan->isUnsecured();
 
         $loan->forceFill([
             'actual_required_loan_amount' => $isSecured
                 ? $loan->actual_required_loan_amount
-                : $requiredLoanAmount?->toDecimal(),
-            'actual_lender_id' => $lender?->id,
-            'other_lender_name' => ($lender?->isOtherLender() ?: false)
-                ? $otherLenderName
+                : $data->requiredLoanAmount?->toDecimal(),
+            'actual_lender_id' => $data->lender?->id,
+            'other_lender_name' => ($data->lender?->isOtherLender() ?: false)
+                ? $data->otherLender
                 : null,
-            'actual_lender_reference' => $loanReference,
-            'actual_term_months' => $loanTerm?->value,
+            'actual_lender_reference' => $data->loanReference,
+            'actual_term_months' => $data->term?->value,
             'actual_balloon' => $isSecured
-                ? $balloon?->toDecimal()
+                ? $data->balloon?->toDecimal()
                 : null,
-            'actual_customer_rate' => $loanRate,
-            'actual_base_rate' => $baseRate,
-            'actual_broker_commission_inc_gst' => $brokerage?->toDecimal(),
-            'actual_payment_frequency' => $paymentFrequency?->value,
+            'actual_customer_rate' => $data->loanRate,
+            'actual_base_rate' => $data->baseRate,
+            'actual_broker_commission_inc_gst' => $data->brokerage?->toDecimal(),
+            'actual_payment_frequency' => $data->paymentFrequency?->value,
             'actual_payment_terms' => $isSecured
-                ? $paymentTerms?->value
+                ? $data->paymentTerms?->value
                 : null,
-            'actual_monthly_payments' => $monthlyRepayment?->toDecimal(),
-            'actual_account_fee' => $monthlyAccountFees?->toDecimal(),
+            'actual_monthly_payments' => $data->monthlyRepayment?->toDecimal(),
+            'actual_account_fee' => $data->monthlyAccountFees?->toDecimal(),
             'sale_type' => $isSecured
-                ? $saleType?->value
+                ? $data->saleType?->value
                 : null,
-            'actual_broker_fee' => $fundingInsurance?->originationFee->toDecimal(),
-            'origination_fee_financed' => $fundingInsurance?->originationFeeFinanced ?: false,
-            'actual_lender_rebate' => $fundingInsurance?->lenderRebate->toDecimal(),
-            'actual_bank_fees' => $fundingInsurance?->establishmentFee->toDecimal(),
-            'bank_fees_financed' => $fundingInsurance?->establishmentFeeFinanced ?: false,
-            'actual_risk_fee' => $fundingInsurance?->riskFee->toDecimal(),
-            'risk_fee_financed' => $fundingInsurance?->riskFeeFinanced ?: false,
-            'actual_ppsr_fee' => $fundingInsurance?->ppsrFee->toDecimal(),
-            'ppsr_fee_financed' => $fundingInsurance?->ppsrFeeFinanced ?: false,
-            'actual_other_bank_fees' => $fundingInsurance?->otherBankFees->toDecimal(),
-            'other_bank_fees_financed' => $fundingInsurance?->otherBankFeesFinanced ?: false,
-            'payout_quote' => $payout?->payoutQuote?->toDecimal(),
-            'payout_expiry' => $payout?->payoutExpiry,
-            'actual_payout_amount' => $payout?->actualPayoutAmount?->toDecimal(),
+            'actual_broker_fee' => $data->originationFee?->toDecimal(),
+            'origination_fee_financed' => $data->originationFeeFinanced ?: false,
+            'actual_lender_rebate' => $data->lenderRebate?->toDecimal(),
+            'actual_bank_fees' => $data->establishmentFee?->toDecimal(),
+            'bank_fees_financed' => $data->establishmentFeeFinanced ?: false,
+            'actual_risk_fee' => $data->riskFee?->toDecimal(),
+            'risk_fee_financed' => $data->riskFeeFinanced ?: false,
+            'actual_ppsr_fee' => $data->ppsrFee?->toDecimal(),
+            'ppsr_fee_financed' => $data->ppsrFeeFinanced ?: false,
+            'actual_other_bank_fees' => $data->otherBankFees?->toDecimal(),
+            'other_bank_fees_financed' => $data->otherBankFeesFinanced ?: false,
+            'payout_quote' => $data->payoutQuote?->toDecimal(),
+            'payout_expiry' => $data->payoutExpiry,
+            'actual_payout_amount' => $data->actualPayoutAmount?->toDecimal(),
             'personal_loan_reason' => $isPersonalLoan
-                ? $personalLoanReason?->value
+                ? $data->personalLoanReason?->value
                 : null,
-            'submission_comments' => $lenderNotes,
+            'submission_comments' => $data->lenderNotes,
         ])->save();
 
         $loan->application?->update([
-            'actual_early_payout_date' => $payout?->actualPayoutDate,
+            'actual_early_payout_date' => $data->actualPayoutDate,
         ]);
 
-        return $loan->fresh();
+        $this->updateRelatedLoanCalculator($loan->refresh());
+
+        return $loan;
+    }
+
+    private function updateRelatedLoanCalculator(Loan $loan): void
+    {
+        $calculator = $loan->application?->calculators()->amortisationSchedule()->forLoan()->first();
+
+        if (is_null($calculator)) {
+            return;
+        }
+
+        Event::dispatch(new ApplicationCalculatorWasUpdated($calculator));
     }
 }

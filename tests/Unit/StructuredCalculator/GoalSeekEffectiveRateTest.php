@@ -6,9 +6,9 @@ use App\Calculators\StructuredPayments\AmortisationCalculator;
 use App\Calculators\StructuredPayments\BalancedAmortisationCalculator;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Calculators\StructuredPayments\GoalSeekEffectiveRate;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
@@ -25,7 +25,7 @@ describe(GoalSeekEffectiveRate::class, function () {
         // This is because I am far too lazy to hydrate a 60-payment calculator by hand.
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -54,7 +54,7 @@ describe(GoalSeekEffectiveRate::class, function () {
     it('calculates effective rate for schedule without balloon in advance', function () {
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -83,7 +83,7 @@ describe(GoalSeekEffectiveRate::class, function () {
     it('calculates effective rate for schedule with balloon in arrears', function () {
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -112,7 +112,7 @@ describe(GoalSeekEffectiveRate::class, function () {
     it('calculates effective rate for schedule with balloon in advance', function () {
         $calculator = new BalancedAmortisationCalculator(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,

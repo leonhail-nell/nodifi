@@ -37,11 +37,14 @@ final readonly class AmortisationReport
         public CarbonInterface $reportDate = new CarbonImmutable('now'),
     ) {
         throw_unless(
-            $calculator->type === CalculatorType::AmortisationCalculator,
+            $calculator->type === CalculatorType::AmortisationCalculator && filled($calculator->application?->loan),
             InvalidInputException::unsupportedCalculator($calculator)
         );
 
-        $this->calculator = AmortisationCalculator::fromInput($calculator->input->toInput());
+        $this->calculator = AmortisationCalculator::fromInput($calculator->input
+            ->withLoanDetails($calculator->application->loan)
+            ->toInput()
+        );
         $this->payment = $this->calculator->balancedPayment;
 
         $this->filterSchedule();

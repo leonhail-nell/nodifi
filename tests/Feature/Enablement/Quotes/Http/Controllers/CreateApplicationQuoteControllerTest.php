@@ -33,7 +33,7 @@ it('creates a lender comparison', function () {
 });
 
 it('creates a loan calculator', function () {
-    $application = Application::factory()->create([
+    $application = Application::factory()->commercialEntity()->create([
         'owner_user_id' => $actor = $this->resolveActor('user'),
     ]);
 

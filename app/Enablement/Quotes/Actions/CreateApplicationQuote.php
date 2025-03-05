@@ -7,9 +7,9 @@ namespace App\Enablement\Quotes\Actions;
 use App\ApplicationForms\Data\Models\UpdateQuoteSettingData;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Enablement\Quotes\Enums\ApplicationQuoteType;
 use App\Enablement\Quotes\Exceptions\QuoteException;
+use App\Enums\Applications\ProductType;
 use App\Enums\QuoteType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
@@ -71,7 +71,7 @@ final readonly class CreateApplicationQuote
             type: CalculatorType::AmortisationCalculator,
             application: $application,
             input: [
-                'type' => AmortisationCalculatorType::ConsumerLoan->value,
+                'type' => $this->defaultProductType($application)?->value ?: ProductType::ChattelMortgageSSA->value,
                 'input' => null,
             ],
         );
@@ -82,5 +82,17 @@ final readonly class CreateApplicationQuote
             'name' => '',
             'notes' => '',
         ]);
+    }
+
+    private function defaultProductType(Application $application): ?ProductType
+    {
+        if (
+            filled($application->loan?->product_type)
+            && $application->loan->product_type->supportsStructuredPayments()
+        ) {
+            return $application->loan->product_type;
+        }
+
+        return ProductType::defaultForApplication($application);
     }
 }

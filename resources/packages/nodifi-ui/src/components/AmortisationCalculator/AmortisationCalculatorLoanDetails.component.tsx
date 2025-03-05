@@ -1,10 +1,10 @@
 import { CurrencyField, FieldWrapper, MaskedNumberField, PercentageField, ToggleButtonField } from '@/components';
 import {
   AmortisationCalculatorPaymentFrequencyOptions,
-  AmortisationCalculatorType,
   PaymentFrequencyTermMap,
   PaymentTermsOptions,
-  TypeOfAmortisationCalculatorType,
+  ProductType,
+  TypeOfProductType,
 } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { EnumsFinancialMethod } from '@/types/enums';
@@ -16,7 +16,7 @@ import { Control, Controller, UseFormRegister, UseFormTrigger, useFormState, use
 
 type AmortisationCalculatorLoanDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
-  type: TypeOfAmortisationCalculatorType;
+  type: TypeOfProductType;
   register: UseFormRegister<AmortisationCalculatorFormSchemaType>;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
 };
@@ -31,15 +31,15 @@ export const AmortisationCalculatorLoanDetails = ({
   const balloonMethod = useWatch({ control, name: 'balloon.method' });
   const paymentFrequency = useWatch({ control, name: 'paymentFrequency' });
 
-  const wholesaleRateLabel = useCallback((type: TypeOfAmortisationCalculatorType) => {
+  const wholesaleRateLabel = useCallback((type: TypeOfProductType) => {
     switch (type) {
-      case AmortisationCalculatorType.ChattelMortgageSSA:
-      case AmortisationCalculatorType.LeaseNovatedLease:
-      case AmortisationCalculatorType.RentalOperatingLease:
-      case AmortisationCalculatorType.InsurancePremiumFunding:
+      case ProductType.ChattelMortgageSSA:
+      case ProductType.LeaseNovatedLease:
+      case ProductType.RentalOperatingLease:
+      case ProductType.InsurancePremiumFunding:
         return 'Wholesale Rate';
-      case AmortisationCalculatorType.ConsumerLoan:
-      case AmortisationCalculatorType.PersonalLoan:
+      case ProductType.ConsumerLoan:
+      case ProductType.PersonalLoan:
         return 'Customer Rate';
     }
   }, []);
@@ -47,10 +47,7 @@ export const AmortisationCalculatorLoanDetails = ({
   return (
     <Box width={'100%'}>
       <Grid container columnSpacing={2}>
-        {itemExists(
-          [AmortisationCalculatorType.PersonalLoan, AmortisationCalculatorType.InsurancePremiumFunding],
-          type
-        ) && (
+        {itemExists([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], type) && (
           <Grid size={{ xs: 4 }}>
             <FieldWrapper
               fieldId={'requiredAmount'}
@@ -72,12 +69,9 @@ export const AmortisationCalculatorLoanDetails = ({
           </Grid>
         )}
 
-        {itemExists(
-          [AmortisationCalculatorType.PersonalLoan, AmortisationCalculatorType.InsurancePremiumFunding],
-          type
-        ) && (
+        {itemExists([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], type) && (
           <Grid size={{ xs: 8 }}>
-            {itemExists([AmortisationCalculatorType.PersonalLoan], type) && (
+            {itemExists([ProductType.PersonalLoan], type) && (
               <FieldWrapper
                 fieldId={'loanReason'}
                 label={'Loan Reason'}
@@ -182,11 +176,11 @@ export const AmortisationCalculatorLoanDetails = ({
 
         {itemExists(
           [
-            AmortisationCalculatorType.ChattelMortgageSSA,
-            AmortisationCalculatorType.ConsumerLoan,
-            AmortisationCalculatorType.LeaseNovatedLease,
-            AmortisationCalculatorType.PersonalLoan,
-            AmortisationCalculatorType.RentalOperatingLease,
+            ProductType.ChattelMortgageSSA,
+            ProductType.ConsumerLoan,
+            ProductType.LeaseNovatedLease,
+            ProductType.PersonalLoan,
+            ProductType.RentalOperatingLease,
           ],
           type
         ) && (

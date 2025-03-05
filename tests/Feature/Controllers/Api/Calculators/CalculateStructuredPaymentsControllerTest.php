@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\Controllers\CalculateStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Data\Output;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -31,7 +31,7 @@ describe(CalculateStructuredPaymentsController::class, function () {
 
         postJson(route('api.v2.calculators.structured-payments', [
             'name' => 'My structured payments',
-            'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            'type' => ProductType::ChattelMortgageSSA->value,
             'estimatedSettlementDate' => '2024-07-30',
             'purchaseAmount' => 65_000,
             'paymentTerms' => PaymentTerm::inArrears()->value,
@@ -84,7 +84,7 @@ describe(CalculateStructuredPaymentsController::class, function () {
 
         postJson(route('api.v2.calculators.structured-payments', [
             'name' => 'My structured payments',
-            'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            'type' => ProductType::ChattelMortgageSSA->value,
             'estimatedSettlementDate' => '2024-07-30',
             'purchaseAmount' => 65_000,
             'paymentTerms' => PaymentTerm::inArrears()->value,
@@ -141,7 +141,7 @@ describe(CalculateStructuredPaymentsController::class, function () {
 
         postJson(route('api.v2.calculators.structured-payments', [
             'name' => 'Novated Lease',
-            'type' => AmortisationCalculatorType::LeaseNovatedLease->value,
+            'type' => ProductType::LeaseNovatedLease->value,
             'estimatedSettlementDate' => '2024-07-30',
             'purchaseAmount' => 150_000,
             'paymentTerms' => PaymentTerm::inArrears()->value,

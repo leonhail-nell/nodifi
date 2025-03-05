@@ -3,20 +3,21 @@
 declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\Data\Input;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
-use Tests\TestCase;
+use Tests\TenantedTestCase;
 
-uses(TestCase::class)->group('Calculators', 'AmortisationCalculator');
+uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
 
 describe(Input::class, function () {
     it('correctly calculates total financed amount', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            type: ProductType::ChattelMortgageSSA,
             annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
         ))
@@ -26,7 +27,7 @@ describe(Input::class, function () {
 
     it('accounts for deposit when calculating total financed amount', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            type: ProductType::ChattelMortgageSSA,
             annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
             depositAmount: Money::make(10_000),
@@ -37,7 +38,7 @@ describe(Input::class, function () {
 
     it('accounts for trade in when calculating total financed amount', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            type: ProductType::ChattelMortgageSSA,
             annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
             tradeInAmount: Money::make(9_000),
@@ -48,7 +49,7 @@ describe(Input::class, function () {
 
     it('accounts for payout when calculating total financed amount', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            type: ProductType::ChattelMortgageSSA,
             annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
             payoutAmount: Money::make(5_000),
@@ -59,7 +60,7 @@ describe(Input::class, function () {
 
     it('accounts for financed fees when calculating total financed amount', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            type: ProductType::ChattelMortgageSSA,
             annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
             financedFees: Money::make(250),
@@ -110,7 +111,7 @@ describe(Input::class, function () {
 
     it('can calculate novated lease inputs for a non-fuel efficient car where lct applies', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::LeaseNovatedLease,
+            type: ProductType::LeaseNovatedLease,
             annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(100_000),
             totalGstFreeAmount: Money::make(0),
@@ -128,7 +129,7 @@ describe(Input::class, function () {
 
     it('can calculate novated lease inputs for a non-fuel efficient car where lct does not apply', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::LeaseNovatedLease,
+            type: ProductType::LeaseNovatedLease,
             annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(80_000),
             totalGstFreeAmount: Money::make(0),
@@ -146,7 +147,7 @@ describe(Input::class, function () {
 
     it('can calculate novated lease inputs for a efficient car where lct applies', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::LeaseNovatedLease,
+            type: ProductType::LeaseNovatedLease,
             annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(90_000),
             totalGstFreeAmount: Money::make(0),
@@ -164,7 +165,7 @@ describe(Input::class, function () {
 
     it('can calculate novated lease inputs for a efficient car where lct does not apply', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::LeaseNovatedLease,
+            type: ProductType::LeaseNovatedLease,
             annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(75_000),
             totalGstFreeAmount: Money::make(0),
@@ -182,7 +183,7 @@ describe(Input::class, function () {
 
     it('correctly calculates claimable gst when it is below the maximum', function () {
         expect(new Input(
-            type: AmortisationCalculatorType::LeaseNovatedLease,
+            type: ProductType::LeaseNovatedLease,
             annualInterestRate: 8.54,
             costOfGoodsSubjectToGst: Money::make(54_000),
             totalGstFreeAmount: Money::make(0),
@@ -244,18 +245,49 @@ describe(Input::class, function () {
     ]);
 
     it('correctly sets the annual interest rate when recreating from an existing input', function () {
-        $loan = Loan::factory()->make();
+        $loan = Loan::factory()->make([
+            'product_type' => ProductType::ChattelMortgageSSA,
+        ]);
 
-        expect(new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+        expect((new Input(
+            type: ProductType::ChattelMortgageSSA,
             annualInterestRate: 15,
             balloonPercentage: 10,
             brokeragePercentage: 10,
             balloonMethod: FinancialMethod::Percentage,
             brokerageMethod: FinancialMethod::Percentage,
             purchaseAmount: Money::make(123_530.00),
-        )->withLoanDetails($loan))
+        ))->withLoanDetails($loan))
             ->annualInterestRate->toFloat()->toBe(0.15);
+    });
+
+    it('merges loan details with input data', function () {
+        $loan = loan::factory()->make([
+            'product_type' => ProductType::BusinessFunding,
+        ]);
+
+        expect((new Input(
+            type: ProductType::ChattelMortgageSSA,
+        ))->withLoanDetails($loan))
+            ->type->toBe(ProductType::BusinessFunding);
+    });
+
+    it('defaults to the default loan type when the loan product type is null', function () {
+        $application = Application::factory()->commercialEntity()->create();
+
+        expect((new Input(
+            type: ProductType::PersonalLoan,
+        ))->withLoanDetails($application->loan))
+            ->type->toBe(ProductType::ChattelMortgageSSA);
+    });
+
+    it('defaults to the calculator type when the loan product type is null and has no default', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        expect((new Input(
+            type: ProductType::PersonalLoan,
+        ))->withLoanDetails($application->loan))
+            ->type->toBe(ProductType::PersonalLoan);
     });
 });
 
@@ -266,7 +298,7 @@ function inputStructuredInput(
     int $periods = 60,
 ): Input {
     return new Input(
-        type: AmortisationCalculatorType::ChattelMortgageSSA,
+        type: ProductType::ChattelMortgageSSA,
         periods: $periods,
         fundingAmount: Money::make(65_000),
         balloonAmount: $balloonAmount,

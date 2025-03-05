@@ -1,6 +1,12 @@
-import { NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm, TypeOfNodifiEnumValuesFrequency } from '@/types/enums';
+import {
+  EnumsApplicationsProductType,
+  NodifiEnumValuesFrequency,
+  NodifiEnumValuesPaymentTerm,
+  TypeOfEnumsApplicationsProductType,
+  TypeOfNodifiEnumValuesFrequency,
+} from '@/types/enums';
 
-export const AmortisationCalculatorType = {
+export const ProductType = {
   ChattelMortgageSSA: 'chattel-mortgage-ssa',
   ConsumerLoan: 'consumer-loan',
   PersonalLoan: 'personal-loan',
@@ -9,23 +15,30 @@ export const AmortisationCalculatorType = {
   InsurancePremiumFunding: 'insurance-premium-funding',
 } as const;
 
-export type TypeOfAmortisationCalculatorType =
-  (typeof AmortisationCalculatorType)[keyof typeof AmortisationCalculatorType];
+export type TypeOfProductType = (typeof ProductType)[keyof typeof ProductType];
 
-export const AmortisationCalculatorProductOptions = [
+export const AmortisationCalculatorProductOptions: { label: string; value: TypeOfProductType }[] = [
   { label: 'Chattel Mortgage / SSA', value: 'chattel-mortgage-ssa' },
-  { label: 'Consumer Loan', value: 'consumer-loan' },
-  { label: 'Personal Loan', value: 'personal-loan' },
+  { label: 'Consumer Asset Finance', value: 'consumer-loan' },
+  { label: 'Consumer Personal Loan', value: 'personal-loan' },
   { label: 'Lease / Novated Lease', value: 'lease-novated-lease' },
   { label: 'Rental / Operating Lease', value: 'rental-operating-lease' },
   { label: 'Insurance Premium Funding', value: 'insurance-premium-funding' },
 ] as const;
 
-export const AmortisationCalculatorPaymentFrequencyOptions = (type: TypeOfAmortisationCalculatorType) => {
+export const fromApplicationProductType = (type: TypeOfEnumsApplicationsProductType): TypeOfProductType => {
+  if (type === EnumsApplicationsProductType.BusinessFunding) {
+    throw new Error('Amortisation Calculator does not support the `Business Funding` application product type.');
+  }
+
+  return type;
+};
+
+export const AmortisationCalculatorPaymentFrequencyOptions = (type: TypeOfProductType) => {
   switch (type) {
-    case AmortisationCalculatorType.ChattelMortgageSSA:
-    case AmortisationCalculatorType.LeaseNovatedLease:
-    case AmortisationCalculatorType.RentalOperatingLease:
+    case ProductType.ChattelMortgageSSA:
+    case ProductType.LeaseNovatedLease:
+    case ProductType.RentalOperatingLease:
       return [
         { label: 'Monthly', value: NodifiEnumValuesFrequency.Monthly },
         { label: 'Quarterly', value: NodifiEnumValuesFrequency.Quarterly },
@@ -33,7 +46,7 @@ export const AmortisationCalculatorPaymentFrequencyOptions = (type: TypeOfAmorti
         { label: 'Yearly', value: NodifiEnumValuesFrequency.Annual },
         { label: 'Structured', value: 'Structured' },
       ];
-    case AmortisationCalculatorType.InsurancePremiumFunding:
+    case ProductType.InsurancePremiumFunding:
       return [
         { label: 'Weekly', value: NodifiEnumValuesFrequency.Weekly },
         { label: 'Fortnightly', value: NodifiEnumValuesFrequency.Fortnightly },
@@ -43,8 +56,8 @@ export const AmortisationCalculatorPaymentFrequencyOptions = (type: TypeOfAmorti
         { label: 'Yearly', value: NodifiEnumValuesFrequency.Annual },
         { label: 'Structured', value: 'Structured' },
       ];
-    case AmortisationCalculatorType.ConsumerLoan:
-    case AmortisationCalculatorType.PersonalLoan:
+    case ProductType.ConsumerLoan:
+    case ProductType.PersonalLoan:
       return [
         { label: 'Weekly', value: NodifiEnumValuesFrequency.Weekly },
         { label: 'Fortnightly', value: NodifiEnumValuesFrequency.Fortnightly },

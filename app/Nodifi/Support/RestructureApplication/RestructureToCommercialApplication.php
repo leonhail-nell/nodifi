@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Support\RestructureApplication;
 
+use App\Enablement\Actions\SaveDefaultProductType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
@@ -48,9 +49,13 @@ final class RestructureToCommercialApplication
         // Update loan.
         $this->application->refresh()->loan?->forceFill([
             'kind_id' => Kinds\Loan::company(),
+            'product_type' => null,
             'loan_type' => LoanType::unknown()->value,
             'finance_for_business_purposes' => YesNo::Yes->value,
         ])->save();
+
+        // Update product type.
+        (new SaveDefaultProductType())->__invoke($this->application);
 
         return $this->application->refresh();
     }

@@ -1,3 +1,4 @@
+import { fromApplicationProductType } from '@/constants';
 import { useHttpClientContext } from '@/providers';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
@@ -10,6 +11,7 @@ const transformRequest = ({
 } => {
   return {
     ...input,
+    type: fromApplicationProductType(input.type),
     lender: input.lender?.slug ?? null,
     otherLenderName: input.otherLenderName ?? '',
     results: output,
@@ -26,7 +28,7 @@ export const useGetAmortisationCalculator = (application?: string, calculator?: 
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useGetAmortisationCalculator', application, calculator],
+    queryKey: ['calculators', application, 'structured-payments', calculator ?? 'for-loan'],
     queryFn: () =>
       client.get<GetAmortisationCalculatorResponse>(
         `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}`

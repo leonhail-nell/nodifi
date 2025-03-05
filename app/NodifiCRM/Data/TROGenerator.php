@@ -24,7 +24,10 @@ class TROGenerator
         $amortisationCalculator = $application->calculators->first->isAmortisationCalculator();
 
         try {
-            $amortisationReport = filled($amortisationCalculator)
+            $hasAmortisationReport = filled($amortisationCalculator)
+                && $application->loan?->product_type?->supportsStructuredPayments();
+
+            $amortisationReport = $hasAmortisationReport
                 ? new AmortisationReport($amortisationCalculator)
                 : null;
         } catch (Throwable $t) {

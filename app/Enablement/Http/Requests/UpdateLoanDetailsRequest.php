@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Requests;
 
+use App\Enums\Applications\ProductType;
 use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
@@ -22,6 +23,10 @@ class UpdateLoanDetailsRequest extends FormRequest
         $isNotPersonalLoan = ! ($this->application->loan->isConsumer() && $isUnsecured);
 
         return [
+            'productType' => [
+                'required',
+                Rule::in(ProductType::validForApplication($this->application)),
+            ],
             'requiredLoanAmount' => [
                 'nullable',
                 'numeric',

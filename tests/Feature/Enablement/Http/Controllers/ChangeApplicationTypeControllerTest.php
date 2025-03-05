@@ -39,26 +39,6 @@ it('changes the application type', function () {
     assertEquals(ApplicationType::commercialSoleTrader(), $application->refresh()->type);
 });
 
-it('only requires the business use and loan type parameter when needed', function () {
-    $application = Application::factory()->consumerIndividual()->create([
-        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
-    ]);
-
-    Passport::actingAs($actor);
-
-    patchJson(
-        uri: route('api.v2.applications.enablement.change-application-type', [
-            'application' => $application->guid,
-        ]),
-        data: [
-            'type' => ApplicationFormType::Business,
-            'loanType' => LoanType::unsecured(),
-        ],
-    )->assertNoContent();
-
-    assertEquals(ApplicationType::commercialCompany(), $application->refresh()->type);
-});
-
 it('requires a valid applicant type', function () {
     $application = Application::factory()->consumerIndividual()->create([
         'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
@@ -177,47 +157,6 @@ it('can change secondary applicant into non-borrowing spouse', function () {
         ->assertNoContent();
 
     assertTrue($secondary->refresh()->isNonBorrower());
-});
-
-it('requires loan type', function () {
-    $application = Application::factory()->consumerIndividual()->create([
-        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
-    ]);
-
-    Passport::actingAs($actor);
-
-    patchJson(
-        uri: route('api.v2.applications.enablement.change-application-type', [
-            'application' => $application->guid,
-        ]),
-        data: [
-            'type' => ApplicationFormType::Individual,
-            'isForBusinessUse' => true,
-        ],
-    )
-        ->assertUnprocessable()
-        ->assertValidationFields('loanType');
-});
-
-it('requires a valid loan type', function () {
-    $application = Application::factory()->consumerIndividual()->create([
-        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
-    ]);
-
-    Passport::actingAs($actor);
-
-    patchJson(
-        uri: route('api.v2.applications.enablement.change-application-type', [
-            'application' => $application->guid,
-        ]),
-        data: [
-            'type' => ApplicationFormType::Individual,
-            'isForBusinessUse' => true,
-            'loanType' => null,
-        ],
-    )
-        ->assertUnprocessable()
-        ->assertValidationFields('loanType');
 });
 
 it('creates a new primary applicant', function () {

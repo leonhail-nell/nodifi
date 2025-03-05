@@ -7,11 +7,12 @@ namespace App\Calculators\StructuredPayments\Data;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
 use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Data\LenderData;
 use App\Enablement\Quotes\Contracts\DetailsQuote;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Lender;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -23,7 +24,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
 {
     public function __construct(
         public string $name,
-        public AmortisationCalculatorType $type,
+        public ProductType $type,
         public CarbonInterface $estimatedSettlementDate,
         public string $purchaseAmountExGst,
         public bool $isGstExempt,
@@ -69,7 +70,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
                 ? LenderData::tryFrom(Lender::where('slug', $lenderSlug)->first())
                 : null,
             otherLenderName: $input['otherLenderName'] ?? '',
-            type: AmortisationCalculatorType::from($input['type'] ?? ''),
+            type: ProductType::from($input['type'] ?? ''),
             estimatedSettlementDate: rescue(
                 callback: fn () => Date::createFromFormat('d/m/Y', $estimatedSettlementDate),
                 rescue: fn () => Date::parse($estimatedSettlementDate),
@@ -164,6 +165,43 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             isFuelEfficient: $this->fuelEfficient,
             purchaseAmountExGst: Money::make($this->purchaseAmountExGst),
             isGstExempt: $this->isGstExempt,
+        );
+    }
+
+    public function withLoanDetails(Loan $loan): self
+    {
+        return new self(
+            name: $this->name,
+            type: $loan->product_type
+                ?: ProductType::defaultForApplication($loan->application()->firstOrFail())
+                ?: $this->type,
+            estimatedSettlementDate: $this->estimatedSettlementDate,
+            purchaseAmountExGst: $this->purchaseAmountExGst,
+            isGstExempt: $this->isGstExempt,
+            purchaseAmount: $this->purchaseAmount,
+            cashDeposit: $this->cashDeposit,
+            tradeInAmount: $this->tradeInAmount,
+            payoutAmount: $this->payoutAmount,
+            isCarLoan: $this->isCarLoan,
+            lctApplies: $this->lctApplies,
+            fuelEfficient: $this->fuelEfficient,
+            gstFreeAmount: $this->gstFreeAmount,
+            paymentTerms: $this->paymentTerms,
+            loanReason: $this->loanReason,
+            term: $this->term,
+            paymentFrequency: $this->paymentFrequency,
+            wholesaleRate: $this->wholesaleRate,
+            balloon: $this->balloon,
+            upfrontFees: $this->upfrontFees,
+            financedFees: $this->financedFees,
+            monthlyFee: $this->monthlyFee,
+            brokerage: $this->brokerage,
+            itcApplies: $this->itcApplies,
+            structuredPayments: $this->structuredPayments,
+            regularRepaymentAdjustment: $this->regularRepaymentAdjustment,
+            notes: $this->notes,
+            lender: $this->lender,
+            otherLenderName: $this->otherLenderName,
         );
     }
 }

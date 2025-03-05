@@ -1,6 +1,7 @@
 {
   "get": {
     "id": "259900883273805824",
+    "productType": "consumer-loan",
     "isApplicationClosed": false,
     "isUnsecured": false,
     "lenderDetailsData": {

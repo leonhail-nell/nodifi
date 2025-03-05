@@ -20,7 +20,8 @@ export const useChangeApplicationType = ({ onSuccess, onError }: UseChangeApplic
     mutationFn: ({ application, data }: useChangeApplicationTypeRequest) =>
       client.patch(`applications/${application}/enablement/change-application-type`, data),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['applications', application] });
+      queryClient.invalidateQueries({ queryKey: ['calculators', application] });
       onSuccess?.();
     },
     onError: () => onError?.(),

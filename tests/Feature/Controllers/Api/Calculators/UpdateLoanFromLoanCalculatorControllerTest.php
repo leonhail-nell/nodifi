@@ -5,8 +5,8 @@ declare(strict_types=1);
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Actions\UpdateLoanFromLoanCalculator;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Loan;
@@ -59,7 +59,7 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
             ->create();
 
         postJson(route('api.v2.applications.structured-payments.populate-loan', $application), [
-            'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            'type' => ProductType::ChattelMortgageSSA->value,
             'estimatedSettlementDate' => '2024-10-08',
             'purchaseAmount' => '65000.00',
             'paymentTerms' => PaymentTerm::inArrears()->value,
@@ -91,7 +91,7 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
         postJson(route('api.v2.applications.structured-payments.populate-loan', [
             'application' => $application,
         ]), [
-            'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            'type' => ProductType::ChattelMortgageSSA->value,
             'estimatedSettlementDate' => '2024-10-08',
             'purchaseAmount' => '65000.00',
             'paymentTerms' => PaymentTerm::inArrears()->value,
@@ -132,7 +132,7 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
             ->create();
 
         postJson(route('api.v2.applications.structured-payments.populate-loan', $application), [
-            'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            'type' => ProductType::ChattelMortgageSSA->value,
             'estimatedSettlementDate' => '2024-10-08',
             'purchaseAmount' => '65000.00',
             'paymentTerms' => PaymentTerm::inArrears()->value,
@@ -153,7 +153,7 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
             ->not->toBeNull()
             ->type->toBe(CalculatorType::AmortisationCalculator)
             ->input->toBeInstanceOf(AmortisationFormData::class)
-            ->input->type->toBe(AmortisationCalculatorType::ChattelMortgageSSA)
+            ->input->type->toBe(ProductType::ChattelMortgageSSA)
             ->input->estimatedSettlementDate->toEqual(Date::parse('2024-10-08'))
             ->input->purchaseAmount->toBe('65000.00')
             ->input->paymentTerms->toBe(PaymentTerm::inArrears())
@@ -190,7 +190,7 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
         postJson(route('api.v2.applications.structured-payments.populate-loan', [
             'application' => $application,
         ]), [
-            'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+            'type' => ProductType::ChattelMortgageSSA->value,
             'estimatedSettlementDate' => '2024-10-08',
             'purchaseAmount' => '65000.00',
             'paymentTerms' => PaymentTerm::inArrears()->value,
@@ -211,7 +211,7 @@ describe(UpdateLoanFromLoanCalculator::class, function () {
             ->not->toBeNull()
             ->type->toBe(CalculatorType::AmortisationCalculator)
             ->input->toBeInstanceOf(AmortisationFormData::class)
-            ->input->type->toBe(AmortisationCalculatorType::ChattelMortgageSSA)
+            ->input->type->toBe(ProductType::ChattelMortgageSSA)
             ->input->estimatedSettlementDate->toEqual(Date::parse('2024-10-08'))
             ->input->purchaseAmount->toBe('65000.00')
             ->input->paymentTerms->toBe(PaymentTerm::inArrears())

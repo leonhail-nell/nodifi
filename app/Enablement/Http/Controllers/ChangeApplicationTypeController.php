@@ -10,7 +10,6 @@ use App\Enums\Applications\ApplicationFormType;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
-use App\Nodifi\Enum\Values\LoanType;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 
@@ -27,7 +26,6 @@ class ChangeApplicationTypeController extends Controller
             application: $application,
             type: $request->enum('type', ApplicationFormType::class),
             isForBusinessUse: $request->boolean('isForBusinessUse'),
-            loanType: LoanType::from($request->input('loanType')),
             primaryPerson: $application->people()->find($request->input('primaryPerson')),
             secondaryPerson: $application->people()->find($request->input('secondaryPerson')),
             secondaryPersonRole: Kinds\Part::tryFrom($request->input('secondaryPersonRole')),

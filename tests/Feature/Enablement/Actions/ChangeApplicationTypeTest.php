@@ -9,7 +9,6 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part as KindsPart;
 use App\Nodifi\Enum\Values\ApplicationType;
-use App\Nodifi\Enum\Values\LoanType;
 use Tests\TenantedTestCase;
 
 use function PHPUnit\Framework\assertCount;
@@ -21,17 +20,13 @@ use function PHPUnit\Framework\assertTrue;
 
 uses(TenantedTestCase::class);
 
-it('does not change the application type and loan type if the application are already of that type', function () {
+it('does not change the application type if the application are already of that type', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    $application->loan->update([
-        'loan_type' => LoanType::unsecured(),
-    ]);
 
     app(ChangeApplicationType::class)->__invoke(
         application: $application,
         type: ApplicationFormType::Individual,
         isForBusinessUse: false,
-        loanType: LoanType::unsecured(),
         primaryPerson: $application->primaryApplicant(),
         secondaryPerson: null,
         secondaryPersonRole: null,
@@ -41,7 +36,6 @@ it('does not change the application type and loan type if the application are al
     assertEquals(Kinds\Loan::individual(), $application->loan->kind_id);
     assertNotNull($application->loan->personal_loan_reason);
     assertTrue($application->parts->isNotEmpty());
-    assertEquals(LoanType::unsecured(), $application->loan->loan_type);
 });
 
 it('changes the application type', function (
@@ -60,7 +54,6 @@ it('changes the application type', function (
         application: $application,
         type: $applicantType(),
         isForBusinessUse: $isForBusinessUse,
-        loanType: LoanType::assetFinance(),
         primaryPerson: $primaryPerson,
         secondaryPerson: null,
         secondaryPersonRole: null,
@@ -135,7 +128,6 @@ it('will attach a secondary person with a role of non borrowing spouse when chan
         application: $application,
         type: ApplicationFormType::Individual,
         isForBusinessUse: false,
-        loanType: LoanType::assetFinance(),
         primaryPerson: $application->primaryApplicant(),
         secondaryPerson: Person::make(['kind_id' => Kinds\Person::individual()]),
         secondaryPersonRole: KindsPart::nonBorrowingSpouse(),
@@ -152,7 +144,6 @@ it('will attach a secondary person with a role of applicant when changing the ap
         application: $application,
         type: ApplicationFormType::Individual,
         isForBusinessUse: false,
-        loanType: LoanType::assetFinance(),
         primaryPerson: $application->primaryApplicant(),
         secondaryPerson: Person::make(['kind_id' => Kinds\Person::individual()]),
         secondaryPersonRole: KindsPart::applicant(),
@@ -169,7 +160,6 @@ it('will create a new secondary person with a role of non borrowing spouse when 
         application: $application,
         type: ApplicationFormType::Individual,
         isForBusinessUse: false,
-        loanType: LoanType::assetFinance(),
         primaryPerson: $application->primaryApplicant(),
         secondaryPerson: null,
         secondaryPersonRole: KindsPart::nonBorrowingSpouse(),
@@ -186,7 +176,6 @@ it('will not create a secondary person when the application is for business use'
         application: $application,
         type: ApplicationFormType::Individual,
         isForBusinessUse: true,
-        loanType: LoanType::assetFinance(),
         primaryPerson: $application->primaryApplicant(),
         secondaryPerson: Person::make(['kind_id' => Kinds\Person::individual()]),
         secondaryPersonRole: KindsPart::nonBorrowingSpouse(),

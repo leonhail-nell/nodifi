@@ -1,4 +1,5 @@
 import {
+  EnumsApplicationsProductType,
   NodifiEnumValuesFrequency,
   NodifiEnumValuesPaymentTerm,
   NodifiEnumValuesPersonalLoanReason,
@@ -31,6 +32,7 @@ export const payoutFeesSchema = z.object({
 });
 
 export const editLoanSpecificDetailsSchema = z.object({
+  productType: z.nativeEnum(EnumsApplicationsProductType).nullable(),
   requiredLoanAmount: z.string(),
   lender: z.string().nullable(),
   otherLenderName: z.string(),

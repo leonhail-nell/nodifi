@@ -2,7 +2,6 @@ import { useHttpClientContext } from '@/providers';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { GetAmortisationCalculatorResponse } from './';
 
 type StoreAmortisationCalculatorRequest = {
   application: string;
@@ -31,27 +30,13 @@ export const useStoreAmortisationCalculator = () => {
         });
       }
 
+      queryClient.invalidateQueries({
+        queryKey: ['calculators', data.application, 'structured-payments', data.calculator ?? 'for-loan'],
+      });
+
       await queryClient.cancelQueries({
-        queryKey: ['useGetAmortisationCalculator', data.application, data.calculator],
+        queryKey: ['calculators', data.application, 'structured-payments', data.calculator ?? 'for-loan'],
       });
-
-      const cacheData = queryClient.getQueryData<GetAmortisationCalculatorResponse>([
-        'useGetAmortisationCalculator',
-        data.application,
-        data.calculator,
-      ]);
-
-      queryClient.setQueryData(['useGetAmortisationCalculator', data.application, data.calculator], {
-        ...cacheData,
-        input: {
-          ...data.input,
-          lender: {
-            slug: data.input.lender ?? null,
-          },
-        },
-      });
-
-      return { previous: cacheData, new: data };
     },
   });
 };

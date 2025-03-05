@@ -8,7 +8,7 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import { useApplication, useGetLoanSpecificDetails, useModal } from '@/hooks';
-import { NodifiEnumValuesApplicationStatus } from '@/types/enums';
+import { EnumsApplicationsProductType, NodifiEnumValuesApplicationStatus } from '@/types/enums';
 import Calculate from '@mui/icons-material/Calculate';
 import Edit from '@mui/icons-material/Edit';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
@@ -50,7 +50,10 @@ export const LoanDetails = () => {
           color={'info'}
           startIcon={<Calculate />}
           onClick={() => navigate('../loan-calculator')}
-          disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
+          disabled={
+            applicationData?.applicationUserContext?.isEditApplicationDisabled ||
+            applicationData?.productType === EnumsApplicationsProductType.BusinessFunding
+          }
         >
           Loan Calculator
         </Button>

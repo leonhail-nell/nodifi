@@ -2476,11 +2476,6 @@ parameters:
 			path: app/Calculators/StructuredPayments/Data/Input.php
 
 		-
-			message: "#^Parameter \\$type of class App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\Input constructor expects App\\\\Calculators\\\\StructuredPayments\\\\Enums\\\\AmortisationCalculatorType, App\\\\Calculators\\\\StructuredPayments\\\\Enums\\\\AmortisationCalculatorType\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input.php
-
-		-
 			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\Input\\:\\:\\$claimableGst \\(App\\\\Nodifi\\\\Money\\\\Money\\) does not accept Brick\\\\Money\\\\Money\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input.php
@@ -2604,16 +2599,6 @@ parameters:
 			message: "#^Property App\\\\Calculators\\\\StructuredPayments\\\\Data\\\\Output\\:\\:\\$totalRepayments \\(App\\\\Nodifi\\\\Money\\\\Money\\) does not accept Brick\\\\Money\\\\Money\\.$#"
 			count: 1
 			path: app/Calculators/StructuredPayments/Data/Output.php
-
-		-
-			message: "#^Method App\\\\Calculators\\\\StructuredPayments\\\\Exceptions\\\\InvalidInputException\\:\\:brokerageAmountOrPercentage\\(\\) should return static\\(App\\\\Calculators\\\\StructuredPayments\\\\Exceptions\\\\InvalidInputException\\) but returns App\\\\Calculators\\\\StructuredPayments\\\\Exceptions\\\\InvalidInputException\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Exceptions/InvalidInputException.php
-
-		-
-			message: "#^Method App\\\\Calculators\\\\StructuredPayments\\\\Exceptions\\\\InvalidInputException\\:\\:unsupportedCalculator\\(\\) should return static\\(App\\\\Calculators\\\\StructuredPayments\\\\Exceptions\\\\InvalidInputException\\) but returns App\\\\Calculators\\\\StructuredPayments\\\\Exceptions\\\\InvalidInputException\\.$#"
-			count: 1
-			path: app/Calculators/StructuredPayments/Exceptions/InvalidInputException.php
 
 		-
 			message: "#^Parameter \\#1 \\$content of function response expects array\\|Illuminate\\\\Contracts\\\\View\\\\View\\|string\\|null, App\\\\Calculators\\\\WALE\\\\Data\\\\Output given\\.$#"
@@ -3789,11 +3774,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$value of static method Illuminate\\\\Support\\\\Str\\:\\:title\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Method App\\\\Enablement\\\\Actions\\\\UpdateLoanDetails\\:\\:__invoke\\(\\) should return App\\\\Models\\\\Application\\\\Loan but returns App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Enablement/Actions/UpdateLoanDetails.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$displayName\\.$#"

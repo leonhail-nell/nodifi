@@ -7,7 +7,6 @@ namespace App\Enablement\Http\Requests;
 use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
-use App\Nodifi\Enum\Values\LoanType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,13 +25,6 @@ class ChangeApplicationTypeRequest extends FormRequest
                         ApplicationFormType::Individual->value,
                         ApplicationFormType::Business->value,
                     ]),
-                ]),
-            ],
-            'loanType' => [
-                'required',
-                Rule::in([
-                    LoanType::assetFinance()->value,
-                    LoanType::unsecured()->value,
                 ]),
             ],
             'isForBusinessUse' => [

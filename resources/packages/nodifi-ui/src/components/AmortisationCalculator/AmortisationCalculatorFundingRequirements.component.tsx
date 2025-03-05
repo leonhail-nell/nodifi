@@ -1,5 +1,5 @@
 import { CurrencyField, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
-import { AmortisationCalculatorType, TypeOfAmortisationCalculatorType } from '@/constants';
+import { ProductType, TypeOfProductType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { itemExists } from '@/utils';
 import { Divider, FormHelperText, Stack, ToggleButton, Typography } from '@mui/material';
@@ -9,7 +9,7 @@ import { Control, UseFormSetValue, UseFormTrigger, useFormState, useWatch } from
 
 export type AmortisationCalculatorFundingRequirementsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
-  type: TypeOfAmortisationCalculatorType;
+  type: TypeOfProductType;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
   setValue: UseFormSetValue<AmortisationCalculatorFormSchemaType>;
 };
@@ -44,16 +44,13 @@ export const AmortisationCalculatorFundingRequirements = ({
   }, [setValue]);
 
   const purchaseAmountLabel = useMemo(
-    () =>
-      type === AmortisationCalculatorType.LeaseNovatedLease
-        ? 'Cost of Goods (subject to GST)'
-        : 'Cost of Goods Inc GST',
+    () => (type === ProductType.LeaseNovatedLease ? 'Cost of Goods (subject to GST)' : 'Cost of Goods Inc GST'),
     [type]
   );
 
   return (
     <Stack divider={<Divider />} spacing={2}>
-      {itemExists([AmortisationCalculatorType.RentalOperatingLease], type) && (
+      {itemExists([ProductType.RentalOperatingLease], type) && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'purchaseAmount'} variant="body2">
             Cost of Goods Ex GST
@@ -75,7 +72,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([AmortisationCalculatorType.RentalOperatingLease], type) && (
+      {itemExists([ProductType.RentalOperatingLease], type) && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'cashDeposit'} variant="body2">
             Is GST Exempt
@@ -109,7 +106,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGridItem>
       </LayoutGrid>
 
-      {itemExists([AmortisationCalculatorType.LeaseNovatedLease], type) && (
+      {itemExists([ProductType.LeaseNovatedLease], type) && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'gstFreeAmount'} variant="body2">
             GST Free Amount
@@ -130,11 +127,7 @@ export const AmortisationCalculatorFundingRequirements = ({
       )}
 
       {itemExists(
-        [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.ConsumerLoan,
-          AmortisationCalculatorType.RentalOperatingLease,
-        ],
+        [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
         type
       ) && (
         <LayoutGrid columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
@@ -157,11 +150,7 @@ export const AmortisationCalculatorFundingRequirements = ({
       )}
 
       {itemExists(
-        [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.ConsumerLoan,
-          AmortisationCalculatorType.RentalOperatingLease,
-        ],
+        [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
         type
       ) && (
         <LayoutGrid columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
@@ -184,11 +173,7 @@ export const AmortisationCalculatorFundingRequirements = ({
       )}
 
       {itemExists(
-        [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.ConsumerLoan,
-          AmortisationCalculatorType.RentalOperatingLease,
-        ],
+        [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
         type
       ) && (
         <LayoutGrid columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
@@ -210,7 +195,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([AmortisationCalculatorType.LeaseNovatedLease], type) && (
+      {itemExists([ProductType.LeaseNovatedLease], type) && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'isCarLoan'} variant="body2">
             Is Car Loan?
@@ -225,7 +210,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([AmortisationCalculatorType.LeaseNovatedLease], type) && isCarLoan && (
+      {itemExists([ProductType.LeaseNovatedLease], type) && isCarLoan && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'lctApplies'} variant="body2">
             LCT Applies?
@@ -240,7 +225,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([AmortisationCalculatorType.LeaseNovatedLease], type) && lctApplies && (
+      {itemExists([ProductType.LeaseNovatedLease], type) && lctApplies && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'fuelEfficient'} variant="body2">
             Fuel Efficient?
@@ -256,11 +241,7 @@ export const AmortisationCalculatorFundingRequirements = ({
       )}
 
       {itemExists(
-        [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.ConsumerLoan,
-          AmortisationCalculatorType.RentalOperatingLease,
-        ],
+        [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
         type
       ) && (
         <Stack direction={'row-reverse'} justifyContent={'space-between'} alignItems={'center'}>

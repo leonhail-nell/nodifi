@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\View\Components\Calculators;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
@@ -32,7 +32,7 @@ class AmortisationScheduleSummary extends Component
                 : '-',
             'product' => $input->type->toLabel(),
             'amountFinanced' => $input->financedAmountExBrokerage->toDollars(),
-            'showBalloon' => $input->type !== AmortisationCalculatorType::InsurancePremiumFunding,
+            'showBalloon' => $input->type !== ProductType::InsurancePremiumFunding,
             'balloon' => $input->balloonAmount->toDollars(),
             'clientName' => $this->application->name ?? '-',
             'clientAddress' => $this->getApplicationAddress(),

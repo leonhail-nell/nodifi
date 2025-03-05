@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Data\Responses;
 
 use App\Data\Data;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Loan;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -15,6 +16,7 @@ final class LoanDetailsData extends Data
         public string $id,
         public bool $isApplicationClosed,
         public bool $isUnsecured,
+        public ?ProductType $productType,
         public LenderDetailsData $lenderDetailsData,
         public FundingInsuranceData $fundingInsuranceData,
         public PayoutData $payoutData,
@@ -29,6 +31,8 @@ final class LoanDetailsData extends Data
             id: $loan->id,
             isApplicationClosed: $loan->application?->isClosed() ?: false,
             isUnsecured: $isUnsecured,
+            productType: $loan->product_type
+                ?: ProductType::defaultForApplication($loan->application()->firstOrFail()),
             lenderDetailsData: LenderDetailsData::fromLoan($loan),
             fundingInsuranceData: FundingInsuranceData::fromLoan($loan),
             fundingRequirementsData: $isUnsecured

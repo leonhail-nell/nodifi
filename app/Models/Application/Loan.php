@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
+use App\Enums\Applications\ProductType;
 use App\Enums\YesNo;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
@@ -50,10 +51,15 @@ class Loan extends Model
     // base `route`
     public $baseRoute = 'loans';
 
+    public static $excludeFromSchemaAttributes = [
+        'product_type',
+    ];
+
     protected $touches = ['application'];
 
     protected $fillable = [
         'loan_type',
+        'product_type',
         'lead_purpose',
         'lead_loan_amount',
         'client_ideal_repayment',
@@ -142,6 +148,7 @@ class Loan extends Model
         'application_id' => 'string',
         'kind_id' => 'string',
         'loan_type' => 'string',
+        'product_type' => ProductType::class,
         'finance_for_business_purposes' => 'string',
         'lead_purpose' => 'string',
         'lead_loan_amount' => 'double',

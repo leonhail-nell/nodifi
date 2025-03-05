@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Data;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Calculators\StructuredPayments\Requests\CalculateStructuredPaymentsRequest;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -17,6 +17,7 @@ use Brick\Math\RoundingMode;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
+use RuntimeException;
 
 final readonly class Input
 {
@@ -76,7 +77,7 @@ final readonly class Input
      * @param  \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment>  $additionalPayments
      */
     public function __construct(
-        public AmortisationCalculatorType $type,
+        public ProductType $type,
 
         float $annualInterestRate = 0,
         float $balloonPercentage = 0,
@@ -145,7 +146,7 @@ final readonly class Input
     public static function fromCalculateStructuredPaymentsRequest(CalculateStructuredPaymentsRequest $request)
     {
         return new self(
-            type: $request->enum('type', AmortisationCalculatorType::class),
+            type: $request->enum('type', ProductType::class) ?: throw new RuntimeException('Unable to resolve `type` from request.'),
             annualInterestRate: $request->float('wholesaleRate'),
             balloonPercentage: $request->float('balloon.percentage'),
             brokeragePercentage: $request->float('brokerage.percentage'),
@@ -194,7 +195,9 @@ final readonly class Input
     public function withLoanDetails(Loan $loan): self
     {
         return new self(
-            type: $this->type,
+            type: $loan->product_type
+                ?: ProductType::defaultForApplication($loan->application()->firstOrFail())
+                ?: $this->type,
             annualInterestRate: $this->annualInterestRate->multipliedBy(100)->toFloat(),
             balloonPercentage: $this->balloonPercentage->toFloat(),
             brokeragePercentage: $this->brokeragePercentage->toFloat(),
@@ -273,10 +276,10 @@ final readonly class Input
     private function calculateFinancedAmount(): void
     {
         $this->financedAmountExBrokerage = match ($this->type) {
-            AmortisationCalculatorType::LeaseNovatedLease => $this->totalBalancePayable->minus(
+            ProductType::LeaseNovatedLease => $this->totalBalancePayable->minus(
                 $this->claimableGst
             ),
-            AmortisationCalculatorType::RentalOperatingLease => $this->purchaseAmountExGst
+            ProductType::RentalOperatingLease => $this->purchaseAmountExGst
                 ->add(
                     $this->payoutAmount,
                     $this->financedFees
@@ -322,7 +325,7 @@ final readonly class Input
 
     private function calculateLeaseInputs(): void
     {
-        if ($this->isCarLoan === false || $this->type !== AmortisationCalculatorType::LeaseNovatedLease) {
+        if ($this->isCarLoan === false || $this->type !== ProductType::LeaseNovatedLease) {
             $this->claimableGst = Money::make(0);
             $this->gstAmount = Money::make(0);
 
@@ -393,7 +396,7 @@ final readonly class Input
 
     private function calculateTotalBalancePayable(): void
     {
-        if ($this->type !== AmortisationCalculatorType::LeaseNovatedLease) {
+        if ($this->type !== ProductType::LeaseNovatedLease) {
             $this->totalBalancePayable = Money::make(0);
 
             return;

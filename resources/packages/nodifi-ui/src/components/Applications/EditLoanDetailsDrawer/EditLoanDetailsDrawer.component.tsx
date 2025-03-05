@@ -8,16 +8,34 @@ import {
   LenderLoanDetails,
   PayoutDetails,
 } from '@/components';
-import { Modal } from '@/constants';
-import { useGetLoanSpecificDetails, useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
+import { Modal, ProductTypeOptions, productTypeOptionsForApplication } from '@/constants';
+import { useApplication, useGetLoanSpecificDetails, useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
 import { EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CircularProgress, Divider, Stack } from '@mui/material';
-import { useCallback, useMemo } from 'react';
-import { useForm } from 'react-hook-form';
+import { Autocomplete, Box, CircularProgress, Divider, Stack, TextField, Typography } from '@mui/material';
+import { ReactNode, useCallback, useMemo } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+
+const LoanDetailsSection = ({ title, children }: { title: string; children: ReactNode }) => {
+  return (
+    <>
+      <Stack direction="row" spacing={2}>
+        <Box minWidth={300}>
+          <Typography paddingBottom={2} variant="h4">
+            {title}
+          </Typography>
+        </Box>
+
+        <Box flex={1}>{children}</Box>
+      </Stack>
+
+      <Divider />
+    </>
+  );
+};
 
 interface EditLoanDetailsDrawerProps {
   applicationGuid?: string;
@@ -31,6 +49,11 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     () => applicationGuidFromParams ?? applicationGuid,
     [applicationGuidFromParams, applicationGuid]
   );
+  const {
+    data: applicationData,
+    isSuccess: isApplicationSuccess,
+    isLoading: isApplicationLoading,
+  } = useApplication(application);
   const { data: lenders } = useLenders({ includeOther: true });
   const {
     data: loanDetails,
@@ -51,6 +74,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     resolver: zodResolver(editLoanSpecificDetailsSchema),
     mode: 'onBlur',
     defaultValues: {
+      productType: null,
       requiredLoanAmount: '',
       lender: '',
       otherLenderName: '',
@@ -89,6 +113,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     },
     ...(isSuccess && {
       values: {
+        productType: loanDetails.productType,
         requiredLoanAmount: loanDetails?.lenderDetailsData.requiredAmount?.value,
         lender: loanDetails?.lenderDetailsData.lender?.id.toString() ?? '',
         otherLenderName: loanDetails?.lenderDetailsData.otherLenderName ?? '',
@@ -191,63 +216,104 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
           loading: updatingLoanDetails,
         },
       }}
+      PaperProps={{
+        sx: {
+          overflow: 'hidden',
+          width: { xs: '100%', sm: '95%', md: '90%', lg: '90%', xl: '90%' },
+        },
+      }}
     >
-      {isLoading && <CircularProgress size={32} sx={{ position: 'sticky', top: '50%', left: '50%' }} />}
-      {isSuccess && (
+      {(isLoading || isApplicationLoading) && (
+        <CircularProgress size={32} sx={{ position: 'sticky', top: '50%', left: '50%' }} />
+      )}
+      {isSuccess && isApplicationSuccess && (
         <>
           <Stack spacing={2}>
-            <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }} alignItems={'center'}>
-              {loanDetails?.isUnsecured ? (
+            <LoanDetailsSection title="Product">
+              <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }} alignItems={'center'}>
                 <FieldWrapper
-                  fieldId={'requiredLoanAmount'}
-                  label={'Amount Required'}
-                  error={!!errors.requiredLoanAmount}
-                  errorMessage={errors.requiredLoanAmount?.message}
+                  fieldId={'productType'}
+                  label={'Product Type'}
                   renderField={(error, id) => (
-                    <CurrencyField
-                      id={id}
+                    <Controller
                       control={control}
-                      name={'requiredLoanAmount'}
-                      error={error}
-                      decimalScale={2}
-                      placeholder={'0.00'}
+                      name={'productType'}
+                      render={({ field: { ref, onChange, value, ...field } }) => (
+                        <Autocomplete
+                          id={id}
+                          disableClearable
+                          onChange={(_, data) => onChange(data?.value)}
+                          value={ProductTypeOptions.find((o) => o.value === value)}
+                          isOptionEqualToValue={(option, value) => option.value === value.value}
+                          options={productTypeOptionsForApplication(
+                            applicationData?.applicationFormType,
+                            applicationData?.isCommercial
+                          )}
+                          renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                        />
+                      )}
                     />
                   )}
                 />
-              ) : (
-                <KeyValue
-                  keyText={'Required Amount'}
-                  valueText={loanDetails?.lenderDetailsData.requiredAmount?.currency}
+              </LayoutGrid>
+            </LoanDetailsSection>
+
+            <LoanDetailsSection title="Loan Details">
+              <Stack spacing={2}>
+                <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }} alignItems={'center'}>
+                  {loanDetails?.isUnsecured ? (
+                    <FieldWrapper
+                      fieldId={'requiredLoanAmount'}
+                      label={'Amount Required'}
+                      error={!!errors.requiredLoanAmount}
+                      errorMessage={errors.requiredLoanAmount?.message}
+                      renderField={(error, id) => (
+                        <CurrencyField
+                          id={id}
+                          control={control}
+                          name={'requiredLoanAmount'}
+                          error={error}
+                          decimalScale={2}
+                          placeholder={'0.00'}
+                        />
+                      )}
+                    />
+                  ) : (
+                    <KeyValue
+                      keyText={'Required Amount'}
+                      valueText={loanDetails?.lenderDetailsData.requiredAmount?.currency}
+                    />
+                  )}
+                  <KeyValue
+                    keyText={'Total Amount Financed'}
+                    valueText={loanDetails?.lenderDetailsData.totalAmountFinanced?.currency}
+                  />
+                </LayoutGrid>
+
+                <Divider />
+
+                <LenderLoanDetails
+                  control={control}
+                  lenders={lenders}
+                  register={register}
+                  isSecured={!loanDetails?.isUnsecured}
+                  watch={watch}
                 />
-              )}
-              <KeyValue
-                keyText={'Total Amount Financed'}
-                valueText={loanDetails?.lenderDetailsData.totalAmountFinanced?.currency}
-              />
-            </LayoutGrid>
 
-            <Divider />
+                <FeesRequirements
+                  control={control}
+                  watch={watch}
+                  initialTotalUpfrontFees={Number(loanDetails?.fundingInsuranceData.totalUpfrontFees?.value)}
+                  initialTotalFinancedFees={Number(loanDetails?.fundingInsuranceData.totalFinancedFees?.value)}
+                  isSecured={!loanDetails?.isUnsecured}
+                  isPersonalLoan={
+                    loanDetails?.lenderDetailsData.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan
+                  }
+                />
 
-            <LenderLoanDetails
-              control={control}
-              lenders={lenders}
-              register={register}
-              isSecured={!loanDetails?.isUnsecured}
-              watch={watch}
-            />
-
-            <FeesRequirements
-              control={control}
-              watch={watch}
-              initialTotalUpfrontFees={Number(loanDetails?.fundingInsuranceData.totalUpfrontFees?.value)}
-              initialTotalFinancedFees={Number(loanDetails?.fundingInsuranceData.totalFinancedFees?.value)}
-              isSecured={!loanDetails?.isUnsecured}
-              isPersonalLoan={
-                loanDetails?.lenderDetailsData.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan
-              }
-            />
-
-            <PayoutDetails control={control} />
+                <PayoutDetails control={control} />
+              </Stack>
+            </LoanDetailsSection>
           </Stack>
         </>
       )}

@@ -15,12 +15,7 @@ import {
   LayoutGridItem,
   StyledTableRow,
 } from '@/components';
-import {
-  AmortisationCalculatorPaymentFrequencyDefault,
-  AmortisationCalculatorType,
-  Modal,
-  TypeOfAmortisationCalculatorType,
-} from '@/constants';
+import { AmortisationCalculatorPaymentFrequencyDefault, Modal, ProductType, TypeOfProductType } from '@/constants';
 import { StructuredPaymentPeriodsRequest, useLenders, useModal } from '@/hooks';
 import {
   AmortisationCalculatorFormSchemaType,
@@ -133,8 +128,8 @@ export const AmortisationCalculator = ({
   );
 
   const handleChangeType = useCallback(
-    (type: TypeOfAmortisationCalculatorType) => {
-      if (type === AmortisationCalculatorType.ChattelMortgageSSA) {
+    (type: TypeOfProductType) => {
+      if (type === ProductType.ChattelMortgageSSA) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('gstFreeAmount', '');
@@ -144,7 +139,7 @@ export const AmortisationCalculator = ({
         setValue('loanReason', '');
         setValue('structuredPayments', []);
         onSetStructuredPayments(undefined);
-      } else if (type === AmortisationCalculatorType.ConsumerLoan) {
+      } else if (type === ProductType.ConsumerLoan) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('gstFreeAmount', '');
@@ -158,7 +153,7 @@ export const AmortisationCalculator = ({
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
         onSetStructuredPayments(undefined);
-      } else if (type === AmortisationCalculatorType.PersonalLoan) {
+      } else if (type === ProductType.PersonalLoan) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('gstFreeAmount', '');
@@ -174,7 +169,7 @@ export const AmortisationCalculator = ({
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
         onSetStructuredPayments(undefined);
-      } else if (type === AmortisationCalculatorType.LeaseNovatedLease) {
+      } else if (type === ProductType.LeaseNovatedLease) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('cashDeposit', '');
@@ -184,7 +179,7 @@ export const AmortisationCalculator = ({
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
         onSetStructuredPayments(undefined);
-      } else if (type === AmortisationCalculatorType.RentalOperatingLease) {
+      } else if (type === ProductType.RentalOperatingLease) {
         setValue('gstFreeAmount', '');
         setValue('isCarLoan', false);
         setValue('lctApplies', false);
@@ -193,7 +188,7 @@ export const AmortisationCalculator = ({
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
         onSetStructuredPayments(undefined);
-      } else if (type === AmortisationCalculatorType.InsurancePremiumFunding) {
+      } else if (type === ProductType.InsurancePremiumFunding) {
         setValue('purchaseAmountExGst', '');
         setValue('isGstExempt', false);
         setValue('gstFreeAmount', '');
@@ -319,7 +314,7 @@ export const AmortisationCalculator = ({
           setValue('brokerage.percentage', ((Number(brokerage?.amount || 0) / amount) * 100).toFixed(2));
         }
 
-        if (calculatorType === AmortisationCalculatorType.RentalOperatingLease && name === 'purchaseAmountExGst') {
+        if (calculatorType === ProductType.RentalOperatingLease && name === 'purchaseAmountExGst') {
           if (purchaseAmountExGst === '') {
             setValue('purchaseAmount', '');
           } else {
@@ -327,7 +322,7 @@ export const AmortisationCalculator = ({
           }
         }
 
-        if (calculatorType === AmortisationCalculatorType.RentalOperatingLease && name === 'purchaseAmount') {
+        if (calculatorType === ProductType.RentalOperatingLease && name === 'purchaseAmount') {
           if (purchaseAmount === '') {
             setValue('purchaseAmountExGst', '');
           } else {
@@ -400,6 +395,11 @@ export const AmortisationCalculator = ({
             <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Product</Typography>
+                {!isQuoteCalculator && (
+                  <Typography variant="small">
+                    The Product Type is populated from this application's loan details.
+                  </Typography>
+                )}
               </Stack>
             </Grid>
 
@@ -412,6 +412,7 @@ export const AmortisationCalculator = ({
                 register={register}
                 watch={watch}
                 showLenderDropdown={isQuoteCalculator}
+                disableLoanFields={!isQuoteCalculator}
               />
             </Grid>
           </Grid>
@@ -419,10 +420,10 @@ export const AmortisationCalculator = ({
           {/* FUNDING REQUIREMENTS */}
           {itemExists(
             [
-              AmortisationCalculatorType.ChattelMortgageSSA,
-              AmortisationCalculatorType.ConsumerLoan,
-              AmortisationCalculatorType.LeaseNovatedLease,
-              AmortisationCalculatorType.RentalOperatingLease,
+              ProductType.ChattelMortgageSSA,
+              ProductType.ConsumerLoan,
+              ProductType.LeaseNovatedLease,
+              ProductType.RentalOperatingLease,
             ],
             type
           ) && (
@@ -473,10 +474,10 @@ export const AmortisationCalculator = ({
           {/* BROKERAGE */}
           {itemExists(
             [
-              AmortisationCalculatorType.ChattelMortgageSSA,
-              AmortisationCalculatorType.LeaseNovatedLease,
-              AmortisationCalculatorType.RentalOperatingLease,
-              AmortisationCalculatorType.InsurancePremiumFunding,
+              ProductType.ChattelMortgageSSA,
+              ProductType.LeaseNovatedLease,
+              ProductType.RentalOperatingLease,
+              ProductType.InsurancePremiumFunding,
             ],
             type
           ) && (
@@ -758,9 +759,7 @@ export const AmortisationCalculator = ({
       <AmortisationCalculatorRepaymentRoundingDialog
         type={type}
         regularRepayment={
-          type === AmortisationCalculatorType.LeaseNovatedLease
-            ? results?.repaymentExGst.value
-            : results?.regularPayment.value
+          type === ProductType.LeaseNovatedLease ? results?.repaymentExGst.value : results?.regularPayment.value
         }
         onClose={close}
         onSave={(regularPayment) => {

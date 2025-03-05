@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\Enums\CoPilotStatus;
+use App\Enums\Applications\ProductType;
 use App\Enums\ReferralType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\ApplicantType;
@@ -131,5 +132,65 @@ it('returns correct flags set when actor is the referrer for a locked applicatio
                 'isCoPilotReferredBy' => true,
                 'isEditApplicationDisabled' => true,
             ],
+        ]);
+});
+
+it('resolves the product type', function () {
+    $application = Application::factory()->commercialEntity()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $application->loan->update([
+        'product_type' => ProductType::InsurancePremiumFunding,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'productType' => ProductType::InsurancePremiumFunding->value,
+        ]);
+});
+
+it('resolves the product type when not set', function () {
+    $application = Application::factory()->commercialEntity()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $application->loan->update([
+        'product_type' => null,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'productType' => ProductType::ChattelMortgageSSA->value,
+        ]);
+});
+
+it('resolves the product type when not valid', function () {
+    $application = Application::factory()->withLoan()->commercialLending()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $application->loan->update([
+        'product_type' => null,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'productType' => null,
         ]);
 });

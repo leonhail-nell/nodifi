@@ -6,7 +6,7 @@ use App\Calculators\Data\CalculatorData;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Controllers\GetStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Calculator;
@@ -54,7 +54,7 @@ describe(GetStructuredPaymentsController::class, function () {
             'type' => CalculatorType::AmortisationCalculator,
             'input' => AmortisationFormData::fromArray([
                 'name' => 'Amortisation Test',
-                'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+                'type' => ProductType::ChattelMortgageSSA->value,
             ]),
         ]);
 
@@ -66,7 +66,7 @@ describe(GetStructuredPaymentsController::class, function () {
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('input', fn (AssertableJson $json) => $json
                     ->where('name', 'Amortisation Test')
-                    ->where('type', AmortisationCalculatorType::ChattelMortgageSSA->value)
+                    ->where('type', ProductType::ChattelMortgageSSA->value)
                     ->etc()
                 )
                 ->etc()
@@ -90,7 +90,7 @@ describe(GetStructuredPaymentsController::class, function () {
             'type' => CalculatorType::AmortisationCalculator,
             'input' => AmortisationFormData::fromArray([
                 'name' => 'Amortisation Test',
-                'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+                'type' => ProductType::ChattelMortgageSSA->value,
             ]),
         ]);
 
@@ -147,7 +147,7 @@ describe(GetStructuredPaymentsController::class, function () {
             'type' => CalculatorType::AmortisationCalculator,
             'input' => AmortisationFormData::fromArray([
                 'name' => 'Amortisation Test',
-                'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+                'type' => ProductType::ChattelMortgageSSA->value,
             ]),
         ]);
 

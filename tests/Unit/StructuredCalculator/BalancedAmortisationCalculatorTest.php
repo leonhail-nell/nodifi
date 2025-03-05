@@ -9,8 +9,8 @@ use App\Calculators\StructuredPayments\Amortise;
 use App\Calculators\StructuredPayments\BalancedAmortisationCalculator;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
@@ -369,7 +369,7 @@ function balancedAmortisationInput(
     Collection $additionalPayments = new Collection(),
 ): Input {
     return new Input(
-        type: AmortisationCalculatorType::ChattelMortgageSSA,
+        type: ProductType::ChattelMortgageSSA,
         fundingAmount: Money::make(65_000),
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: Money::make(10_000),

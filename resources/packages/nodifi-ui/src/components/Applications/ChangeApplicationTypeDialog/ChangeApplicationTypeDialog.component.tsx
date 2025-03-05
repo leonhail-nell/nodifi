@@ -3,11 +3,7 @@ import { Modal } from '@/constants';
 import { useChangeApplicationType, useGetApplicationType, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { ChangeApplicationTypeSchemaType, SetPeopleSchemaType, changeApplicationTypeSchema } from '@/schemas';
-import {
-  EnumsApplicationsApplicationFormType,
-  NodifiEnumValuesAppLoanType,
-  NodifiEnumValuesLoanType,
-} from '@/types/enums';
+import { EnumsApplicationsApplicationFormType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, MenuItem, Select, ToggleButton, Typography } from '@mui/material';
 import { t } from 'i18next';
@@ -47,7 +43,6 @@ export const ChangeApplicationTypeDialog = ({
     resolver: zodResolver(changeApplicationTypeSchema),
     defaultValues: {
       type: EnumsApplicationsApplicationFormType.Business,
-      loanType: NodifiEnumValuesLoanType.AssetFinance,
       isForBusinessUse: false,
     },
     mode: 'onChange',
@@ -55,7 +50,6 @@ export const ChangeApplicationTypeDialog = ({
       ? {
           values: {
             type: data.applicationFormType ?? EnumsApplicationsApplicationFormType.Business,
-            loanType: data.loanType,
             isForBusinessUse: data.isForBusinessUse,
           },
         }
@@ -82,13 +76,6 @@ export const ChangeApplicationTypeDialog = ({
         setValue('isForBusinessUse', true, {
           shouldValidate: true,
         });
-      }
-
-      if (
-        value === EnumsApplicationsApplicationFormType.Individual ||
-        value === EnumsApplicationsApplicationFormType.Business
-      ) {
-        setValue('loanType', NodifiEnumValuesLoanType.AssetFinance);
       }
     },
     [isCoPilot, setValue]
@@ -117,13 +104,14 @@ export const ChangeApplicationTypeDialog = ({
             application,
             data: {
               type: data.type,
-              loanType: data.loanType,
               isForBusinessUse: data.isForBusinessUse,
               ...(people ? people : {}),
             },
           },
           {
             onSuccess: (_d, { data: { type } }) => {
+              close();
+
               if (type === EnumsApplicationsApplicationFormType.Commercial) {
                 navigate(`./entities`);
                 return;
@@ -135,7 +123,7 @@ export const ChangeApplicationTypeDialog = ({
         );
       })();
     },
-    [handleSubmit, changeApplicationType, application, navigate]
+    [handleSubmit, changeApplicationType, application, navigate, close]
   );
 
   const handleUpdateApplicationType = useCallback(() => {
@@ -224,28 +212,6 @@ export const ChangeApplicationTypeDialog = ({
             >
               <ToggleButton value={true}>Yes</ToggleButton>
               <ToggleButton value={false}>No</ToggleButton>
-            </ToggleButtonField>
-          )}
-        />
-      )}
-      {typeValue !== EnumsApplicationsApplicationFormType.Commercial && (
-        <FieldWrapper
-          fieldId="loanType"
-          label="Loan Type"
-          error={!!errors.loanType}
-          errorMessage={errors.loanType?.message}
-          renderField={() => (
-            <ToggleButtonField id={'loanType'} name={'loanType'} control={control} exclusive>
-              <ToggleButton value={NodifiEnumValuesLoanType.AssetFinance}>
-                {isForBusinessUseValue
-                  ? t(NodifiEnumValuesAppLoanType.CommercialAsset, { ns: 'appLoanType' })
-                  : t(NodifiEnumValuesAppLoanType.ConsumerAsset, { ns: 'appLoanType' })}
-              </ToggleButton>
-              <ToggleButton value={NodifiEnumValuesLoanType.Unsecured}>
-                {isForBusinessUseValue
-                  ? t(NodifiEnumValuesAppLoanType.BusinessFunding, { ns: 'appLoanType' })
-                  : t(NodifiEnumValuesAppLoanType.PersonalLoan, { ns: 'appLoanType' })}
-              </ToggleButton>
             </ToggleButtonField>
           )}
         />

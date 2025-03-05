@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\UpdateLoanDetailsController;
+use App\Enums\Applications\ProductType;
 use App\Enums\LoanTerm;
 
 use App\Enums\YesNo;
@@ -26,6 +27,7 @@ uses(TenantedTestCase::class)
 
 beforeEach(function () {
     $this->data = [
+        'productType' => ProductType::ChattelMortgageSSA->value,
         'lender' => '1',
         'loanReference' => 'A-01234567',
         'loanTerm' => LoanTerm::TERM_48_MONTHS->value,
@@ -70,9 +72,8 @@ describe(UpdateLoanDetailsController::class, function () {
     });
 
     it('will update the loan resource successfully', function () {
-        $application = Application::factory()->withLoan([
+        $application = Application::factory()->commercialEntity()->withLoan([
             'finance_for_business_purposes' => YesNo::Yes->value,
-            'loan_type' => LoanType::assetFinance()->value,
         ])->create([
             'owner_user_id' => $this->resolveActor('user')->id,
         ]);
@@ -88,6 +89,7 @@ describe(UpdateLoanDetailsController::class, function () {
             ->tap(
                 fn (TestResponse $response) => expect($response->json())
                     ->id->toBe($application->loan->id)
+                    ->productType->toBe(ProductType::ChattelMortgageSSA->value)
                     ->isUnsecured->toBeFalse()
                     ->lenderDetailsData->loanReference->toBe('A-01234567')
                     ->lenderDetailsData->loanTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
@@ -114,17 +116,15 @@ describe(UpdateLoanDetailsController::class, function () {
     });
 
     it('will update loans record if application is commercial', function () {
-        $application = Application::factory()->create([
+        $application = Application::factory()->commercialEntity()->create([
             'owner_user_id' => $this->resolveActor('user')->id,
         ]);
 
-        $loan = $application->loan()->save(
-            Loan::factory()->commercial()->create([
-                'actual_balloon' => 2.30,
-                'actual_payment_terms' => null,
-                'sale_type' => null,
-            ])
-        );
+        $loan = tap($application->loan)->update([
+            'actual_balloon' => 2.30,
+            'actual_payment_terms' => null,
+            'sale_type' => null,
+        ]);
 
         patchJson(
             uri: route(
@@ -153,24 +153,26 @@ describe(UpdateLoanDetailsController::class, function () {
     });
 
     it('will update loans record only with suitable personal loan information', function () {
-        $application = Application::factory()->create([
+        $application = Application::factory()->consumerIndividual()->create([
             'owner_user_id' => $this->resolveActor('user')->id,
         ]);
 
-        $loan = $application->loan()->save(
-            Loan::factory()->unsecured()->consumer()->create([
-                'actual_balloon' => null,
-                'actual_payment_terms' => null,
-                'sale_type' => null,
-            ])
-        );
+        $loan = tap($application->loan)->update([
+            'loan_type' => LoanType::unsecured()->value,
+            'actual_balloon' => null,
+            'actual_payment_terms' => null,
+            'sale_type' => null,
+        ]);
 
         patchJson(
             uri: route(
                 name: 'api.v2.applications.enablement.loan-details.update',
                 parameters: ['application' => $application->guid]
             ),
-            data: $this->data,
+            data: [
+                ...$this->data,
+                'productType' => ProductType::PersonalLoan->value,
+            ],
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
             ->tap(
@@ -190,7 +192,7 @@ describe(UpdateLoanDetailsController::class, function () {
     });
 
     it('will prevent the user from updating fields if not applicable to an unsecured loan', function () {
-        $application = Application::factory()->create([
+        $application = Application::factory()->commercialEntity()->create([
             'owner_user_id' => $this->resolveActor('user')->id,
         ]);
 
@@ -208,6 +210,7 @@ describe(UpdateLoanDetailsController::class, function () {
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
+                'productType' => ProductType::BusinessFunding,
                 'balloon' => '23000',
                 'paymentTerms' => PaymentTerm::inArrears()->value,
                 'saleType' => SaleType::dealer()->value,
@@ -253,6 +256,7 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
+                'productType',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
                 'feeRequirements.otherBankFeesFinanced',
@@ -262,7 +266,7 @@ describe(UpdateLoanDetailsController::class, function () {
     });
 
     it('validates numeric fields from the request', function () {
-        $application = Application::factory()->withLoan()->create([
+        $application = Application::factory()->commercialEntity()->create([
             'owner_user_id' => $this->resolveActor('user')->id,
         ]);
 
@@ -331,6 +335,7 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
+                'productType',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
                 'feeRequirements.otherBankFeesFinanced',
@@ -356,6 +361,7 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
+                'productType',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
                 'feeRequirements.otherBankFeesFinanced',
@@ -364,13 +370,13 @@ describe(UpdateLoanDetailsController::class, function () {
             );
     });
 
-    it('will allows the user to update the actual loan amount if an unsecured loan', function () {
-        $application = Application::factory()->withLoan([
-            'finance_for_business_purposes' => YesNo::No->value,
-            'loan_type' => LoanType::unsecured()->value,
-            'actual_required_loan_amount' => 2000,
-        ])->create([
+    it('will allows the user to update the actual loan amount of an unsecured loan', function () {
+        $application = Application::factory()->consumerIndividual()->create([
             'owner_user_id' => $this->resolveActor('user')->id,
+        ]);
+        $application->loan->update([
+            'finance_for_business_purposes' => YesNo::No->value,
+            'actual_required_loan_amount' => 2000,
         ]);
 
         patchJson(
@@ -379,6 +385,7 @@ describe(UpdateLoanDetailsController::class, function () {
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
+                'productType' => ProductType::PersonalLoan->value,
                 'requiredLoanAmount' => '3000',
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
@@ -394,12 +401,15 @@ describe(UpdateLoanDetailsController::class, function () {
     });
 
     it('will prevent the user from updating the actual loan amount if a secured loan', function () {
-        $application = Application::factory()->withLoan([
+        $application = Application::factory()->consumerIndividual()->create([
+            'owner_user_id' => $this->resolveActor('user')->id,
+        ]);
+
+        $application->loan->update([
+            'product_type' => ProductType::ConsumerLoan,
             'finance_for_business_purposes' => YesNo::No->value,
             'loan_type' => LoanType::assetFinance()->value,
             'actual_required_loan_amount' => 2000,
-        ])->create([
-            'owner_user_id' => $this->resolveActor('user')->id,
         ]);
 
         patchJson(
@@ -408,6 +418,7 @@ describe(UpdateLoanDetailsController::class, function () {
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
+                'productType' => ProductType::ConsumerLoan->value,
                 'requiredLoanAmount' => '3000',
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),

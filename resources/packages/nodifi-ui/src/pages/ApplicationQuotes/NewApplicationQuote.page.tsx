@@ -82,8 +82,8 @@ export const NewApplicationQuote = () => {
                 </Typography>
                 <UnorderedList>
                   <UnorderedListItem>Chattel Mortgage / SSA</UnorderedListItem>
-                  <UnorderedListItem>Consumer Loan</UnorderedListItem>
-                  <UnorderedListItem>Personal Loan</UnorderedListItem>
+                  <UnorderedListItem>Consumer Asset Finance</UnorderedListItem>
+                  <UnorderedListItem>Consumer Personal Loan</UnorderedListItem>
                   <UnorderedListItem>Lease / Novated Lease</UnorderedListItem>
                   <UnorderedListItem>Rental / Operating Lease</UnorderedListItem>
                   <UnorderedListItem>Insurance Premium Funding</UnorderedListItem>
@@ -109,7 +109,6 @@ export const NewApplicationQuote = () => {
                     </Typography>
                     <UnorderedList>
                       <UnorderedListItem>Consumer Secured Loan</UnorderedListItem>
-                      <UnorderedListItem>Consumer Unsecured Loan</UnorderedListItem>
                       <UnorderedListItem>Commercial Secured Loan</UnorderedListItem>
                     </UnorderedList>
                   </>

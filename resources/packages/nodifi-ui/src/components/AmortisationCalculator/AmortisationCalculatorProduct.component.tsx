@@ -1,5 +1,5 @@
 import { DatePickerField, FieldWrapper } from '@/components';
-import { AmortisationCalculatorProductOptions, DateFormat, TypeOfAmortisationCalculatorType } from '@/constants';
+import { AmortisationCalculatorProductOptions, DateFormat, TypeOfProductType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { EnumsLenderSlug } from '@/types/enums';
 import { Autocomplete, Box, Stack, TextField } from '@mui/material';
@@ -11,8 +11,9 @@ export type AmortisationCalculatorDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   lenders?: App.Data.LenderData[];
   onLenderChange?: (value: string) => void;
-  onChangeType: (value: TypeOfAmortisationCalculatorType) => void;
+  onChangeType: (value: TypeOfProductType) => void;
   showLenderDropdown: boolean;
+  disableLoanFields: boolean;
   register: UseFormRegister<AmortisationCalculatorFormSchemaType>;
   watch: UseFormWatch<AmortisationCalculatorFormSchemaType>;
 };
@@ -23,6 +24,7 @@ export const AmortisationCalculatorProduct = ({
   onChangeType,
   onLenderChange,
   showLenderDropdown,
+  disableLoanFields,
   register,
   watch,
 }: AmortisationCalculatorDetailsProps) => {
@@ -99,6 +101,7 @@ export const AmortisationCalculatorProduct = ({
                         onChangeType(data?.value);
                         onChange(data?.value);
                       }}
+                      disabled={disableLoanFields}
                       disableClearable
                       value={
                         AmortisationCalculatorProductOptions.find((o) => o.value === value) ??

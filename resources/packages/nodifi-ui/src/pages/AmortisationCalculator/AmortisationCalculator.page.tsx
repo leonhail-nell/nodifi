@@ -8,10 +8,11 @@ import {
   PageTitle,
   SplitButton,
 } from '@/components';
-import { AmortisationCalculatorType } from '@/constants';
+import { ProductType, fromApplicationProductType } from '@/constants';
 import {
   StructuredPaymentPeriodsRequest,
   useAmortisationCalculator,
+  useApplication,
   useDownloadAmortisationCalculator,
   useDownloadRepaymentSchedule,
   useGetAmortisationCalculator,
@@ -21,12 +22,57 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
-import { CalculatorsEnumsCalculatorType, EnumsFinancialMethod } from '@/types/enums';
+import {
+  CalculatorsEnumsCalculatorType,
+  CalculatorsStructuredPaymentsEnumsPaymentFrequency,
+  EnumsFinancialMethod,
+  NodifiEnumValuesPaymentTerm,
+} from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Stack } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+
+const defaultFormValues = {
+  name: 'Loan Calculator',
+  type: ProductType.ChattelMortgageSSA,
+  estimatedSettlementDate: new Date(),
+  purchaseAmount: '',
+  cashDeposit: '',
+  tradeInAmount: '',
+  payoutAmount: '',
+  paymentTerms: NodifiEnumValuesPaymentTerm.InAdvance,
+  term: '60',
+  lender: null,
+  otherLenderName: '',
+  paymentFrequency: CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
+  wholesaleRate: '6.00',
+  fuelEfficient: false,
+  isCarLoan: false,
+  isGstExempt: false,
+  gstFreeAmount: '',
+  loanReason: '',
+  lctApplies: false,
+  purchaseAmountExGst: '',
+  balloon: {
+    method: EnumsFinancialMethod.Dollar,
+    amount: '',
+    percentage: '',
+  },
+  upfrontFees: '',
+  financedFees: '',
+  monthlyFee: '',
+  brokerage: {
+    method: EnumsFinancialMethod.Dollar,
+    amount: '',
+    percentage: '',
+  },
+  regularRepaymentAdjustment: '',
+  itcApplies: false,
+  structuredPayments: [],
+  notes: '',
+};
 
 export const AmortisationCalculator = () => {
   const { application } = useParams();
@@ -42,8 +88,10 @@ export const AmortisationCalculator = () => {
   const {
     data: storedCalculator,
     isSuccess: storedCalculatorIsSuccess,
+    isError: storedCalculatorIsError,
     isFetching: storedCalculatorIsFetching,
   } = useGetAmortisationCalculator(application);
+  const { data: applicationData, isSuccess: isApplicationSuccess } = useApplication(application);
   const [splitLoader, setSplitLoader] = useState(false);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
@@ -51,45 +99,14 @@ export const AmortisationCalculator = () => {
   const methods = useForm<AmortisationCalculatorFormSchemaType>({
     resolver: zodResolver(amortisationCalculatorFormSchema),
     mode: 'onBlur',
-    defaultValues: {
-      name: 'Loan Calculator',
-      type: AmortisationCalculatorType.ChattelMortgageSSA,
-      estimatedSettlementDate: new Date(),
-      purchaseAmount: '',
-      cashDeposit: '',
-      tradeInAmount: '',
-      payoutAmount: '',
-      paymentTerms: 'In Arrears',
-      term: '60',
-      lender: null,
-      otherLenderName: '',
-      paymentFrequency: 'Monthly',
-      wholesaleRate: '6.00',
-      fuelEfficient: false,
-      isCarLoan: false,
-      isGstExempt: false,
-      gstFreeAmount: '',
-      loanReason: '',
-      lctApplies: false,
-      purchaseAmountExGst: '',
-      balloon: {
-        method: EnumsFinancialMethod.Dollar,
-        amount: '',
-        percentage: '',
-      },
-      upfrontFees: '',
-      financedFees: '',
-      monthlyFee: '',
-      brokerage: {
-        method: EnumsFinancialMethod.Dollar,
-        amount: '',
-        percentage: '',
-      },
-      regularRepaymentAdjustment: '',
-      itcApplies: false,
-      structuredPayments: [],
-      notes: '',
-    },
+    defaultValues: defaultFormValues,
+    ...(storedCalculatorIsError &&
+      isApplicationSuccess && {
+        values: {
+          ...defaultFormValues,
+          type: fromApplicationProductType(applicationData.productType ?? ProductType.ChattelMortgageSSA),
+        },
+      }),
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),
   });
   const { setValue, reset, handleSubmit, getValues } = methods;

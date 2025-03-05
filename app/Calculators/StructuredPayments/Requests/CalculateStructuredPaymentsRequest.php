@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments\Requests;
 
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Rules\AcceptedEnum;
@@ -35,7 +35,7 @@ class CalculateStructuredPaymentsRequest extends FormRequest
             ],
             'type' => [
                 'required',
-                Rule::enum(AmortisationCalculatorType::class),
+                Rule::enum(ProductType::class),
             ],
             'estimatedSettlementDate' => [
                 'required',
@@ -192,12 +192,12 @@ class CalculateStructuredPaymentsRequest extends FormRequest
             return false;
         }
 
-        if (! in_array($this->enum('type', AmortisationCalculatorType::class), [
-            AmortisationCalculatorType::ChattelMortgageSSA,
-            AmortisationCalculatorType::ConsumerLoan,
-            AmortisationCalculatorType::PersonalLoan,
-            AmortisationCalculatorType::LeaseNovatedLease,
-            AmortisationCalculatorType::RentalOperatingLease,
+        if (! in_array($this->enum('type', ProductType::class), [
+            ProductType::ChattelMortgageSSA,
+            ProductType::ConsumerLoan,
+            ProductType::PersonalLoan,
+            ProductType::LeaseNovatedLease,
+            ProductType::RentalOperatingLease,
         ])) {
             return false;
         }
@@ -216,10 +216,10 @@ class CalculateStructuredPaymentsRequest extends FormRequest
             return false;
         }
 
-        if (! in_array($this->enum('type', AmortisationCalculatorType::class), [
-            AmortisationCalculatorType::ChattelMortgageSSA,
-            AmortisationCalculatorType::LeaseNovatedLease,
-            AmortisationCalculatorType::RentalOperatingLease,
+        if (! in_array($this->enum('type', ProductType::class), [
+            ProductType::ChattelMortgageSSA,
+            ProductType::LeaseNovatedLease,
+            ProductType::RentalOperatingLease,
         ])) {
             return false;
         }

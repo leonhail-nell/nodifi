@@ -7,7 +7,8 @@ namespace App\Calculators\StructuredPayments;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Calculators\StructuredPayments\Exceptions\InvalidInputException;
+use App\Enums\Applications\ProductType;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
@@ -60,6 +61,11 @@ class AmortisationCalculator
         public Money $balancedPayment = new Money(0),
         public Money $adjustedBalancedPayment = new Money(0),
     ) {
+        throw_unless(
+            $input->type->supportsStructuredPayments(),
+            InvalidInputException::unsupportedProductType($input->type),
+        );
+
         $this->aggregateAdditionalPayments();
         $this->calculateRepaymentPeriods();
         $this->calculateStandardPayment();
@@ -152,8 +158,8 @@ class AmortisationCalculator
     private function calculateLeaseFields(): void
     {
         if (! in_array($this->input->type, [
-            AmortisationCalculatorType::LeaseNovatedLease,
-            AmortisationCalculatorType::RentalOperatingLease,
+            ProductType::LeaseNovatedLease,
+            ProductType::RentalOperatingLease,
         ])) {
             $this->repaymentExGst = Money::make(0);
             $this->repaymentGstAmount = Money::make(0);
@@ -162,7 +168,7 @@ class AmortisationCalculator
             return;
         }
 
-        if ($this->input->type === AmortisationCalculatorType::LeaseNovatedLease) {
+        if ($this->input->type === ProductType::LeaseNovatedLease) {
             $this->repaymentExGst = $this->balancedPayment;
             $this->repaymentGstAmount = $this->balancedPayment->multipliedBy(Input::GST_MULTIPLIER);
             $this->repaymentTotalIncGst = $this->repaymentExGst->plus($this->repaymentGstAmount);
@@ -170,7 +176,7 @@ class AmortisationCalculator
             return;
         }
 
-        if ($this->input->type === AmortisationCalculatorType::RentalOperatingLease) {
+        if ($this->input->type === ProductType::RentalOperatingLease) {
             $this->repaymentExGst = $this->balancedPayment;
             $this->repaymentGstAmount = $this->input->isGstExempt
                 ? Money::make(0)

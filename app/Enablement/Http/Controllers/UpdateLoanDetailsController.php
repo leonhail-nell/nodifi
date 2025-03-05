@@ -5,18 +5,10 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Controllers;
 
 use App\Enablement\Actions\UpdateLoanDetails;
-use App\Enablement\Data\Responses\FundingInsuranceData;
 use App\Enablement\Data\Responses\LoanDetailsData;
-use App\Enablement\Data\Responses\PayoutData;
+use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
-use App\Enums\LoanTerm;
 use App\Models\Application\Application;
-use App\Models\Application\Lender;
-use App\Nodifi\Enum\Values\Frequency;
-use App\Nodifi\Enum\Values\PaymentTerm;
-use App\Nodifi\Enum\Values\PersonalLoanReason;
-use App\Nodifi\Enum\Values\SaleType;
-use App\Nodifi\Money\Money;
 
 class UpdateLoanDetailsController
 {
@@ -25,28 +17,9 @@ class UpdateLoanDetailsController
         Application $application,
         UpdateLoanDetails $updateLoanDetails,
     ): LoanDetailsData {
-        return LoanDetailsData::fromLoan(
-            $updateLoanDetails(
-                requiredLoanAmount: Money::makeWhen($request->input('requiredLoanAmount')),
-                loan: $application->loan()->firstOrFail(),
-                lender: Lender::find($request->integer('lender')),
-                otherLenderName: $request->input('otherLenderName'),
-                loanReference: $request->input('loanReference'),
-                loanTerm: LoanTerm::tryFrom($request->integer('loanTerm')),
-                balloon: Money::makeWhen($request->input('balloon')),
-                loanRate: $request->float('loanRate'),
-                baseRate: $request->float('baseRate'),
-                brokerage: Money::makeWhen($request->input('brokerage')),
-                paymentFrequency: Frequency::tryFromNull($request->input('paymentFrequency')),
-                paymentTerms: PaymentTerm::tryFrom($request->input('paymentTerms')),
-                monthlyRepayment: Money::makeWhen($request->input('monthlyRepayment')),
-                monthlyAccountFees: Money::makeWhen($request->input('monthlyAccountFees')),
-                saleType: SaleType::tryFrom($request->input('feeRequirements.saleType')),
-                fundingInsurance: FundingInsuranceData::fromUpdateLoanDetailsRequest($request),
-                payout: PayoutData::fromUpdateLoanDetailsRequest($request),
-                personalLoanReason: PersonalLoanReason::tryFromNull($request->input('feeRequirements.personalLoanReason')),
-                lenderNotes: $request->input('lenderNotes'),
-            )
-        );
+        return LoanDetailsData::fromLoan($updateLoanDetails->__invoke(
+            $application,
+            UpdateLoanDetailsData::fromUpdateLoanDetailsRequest($request),
+        ));
     }
 }

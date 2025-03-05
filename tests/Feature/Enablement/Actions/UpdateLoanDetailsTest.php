@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Actions\UpdateLoanDetails;
 use App\Enablement\Data\Responses\FundingInsuranceData;
 use App\Enablement\Data\Responses\PayoutData;
+use App\Enablement\Data\UpdateLoanDetailsData;
+use App\Enums\Applications\ProductType;
 use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
+use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
@@ -15,6 +20,7 @@ use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -51,28 +57,45 @@ beforeEach(function () {
 describe(UpdateLoanDetails::class, function () {
     it('updates loans resource successfully', function () {
         $loan = $this->action->__invoke(
-            requiredLoanAmount: Money::make('3000'),
-            loan: Loan::factory()->create(),
-            lender: $lender = Lender::factory()->create(),
-            otherLenderName: null,
-            loanReference: 'A-01234567',
-            loanTerm: LoanTerm::TERM_48_MONTHS,
-            balloon: Money::make('1000'),
-            baseRate: 2.50,
-            loanRate: 1.50,
-            brokerage: Money::make('500'),
-            paymentFrequency: Frequency::monthly(),
-            paymentTerms: PaymentTerm::inArrears(),
-            monthlyRepayment: Money::make('200'),
-            monthlyAccountFees: Money::make('500'),
-            saleType: SaleType::dealer(),
-            personalLoanReason: PersonalLoanReason::education(),
-            fundingInsurance: $this->fundingInsurance,
-            payout: $this->payout,
-            lenderNotes: 'This is a lender notes',
+            application: Loan::factory()->withApplication()->create()->application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ConsumerLoan,
+                requiredLoanAmount: Money::make('3000'),
+                lender: $lender = Lender::factory()->create(),
+                otherLender: null,
+                loanReference: 'A-01234567',
+                term: LoanTerm::TERM_48_MONTHS,
+                balloon: Money::make('1000'),
+                baseRate: 2.50,
+                loanRate: 1.50,
+                brokerage: Money::make('500'),
+                paymentFrequency: Frequency::monthly(),
+                paymentTerms: PaymentTerm::inArrears(),
+                monthlyRepayment: Money::make('200'),
+                monthlyAccountFees: Money::make('500'),
+                saleType: SaleType::dealer(),
+                personalLoanReason: PersonalLoanReason::education(),
+                establishmentFee: Money::make('2000'),
+                establishmentFeeFinanced: true,
+                ppsrFee: Money::make('0'),
+                ppsrFeeFinanced: false,
+                riskFee: Money::make('500'),
+                riskFeeFinanced: true,
+                originationFee: Money::make('1000'),
+                originationFeeFinanced: false,
+                otherBankFees: Money::make('100'),
+                otherBankFeesFinanced: true,
+                lenderRebate: Money::make('1000'),
+                payoutQuote: Money::make('1000'),
+                actualPayoutAmount: Money::make('1000'),
+                payoutExpiry: Date::parse('2023-01-01'),
+                actualPayoutDate: Date::parse('2023-01-01'),
+                lenderNotes: 'This is a lender notes',
+            )
         );
 
         expect($loan)
+            ->product_type->toBe(ProductType::ConsumerLoan)
             ->actual_lender_id->toBe($lender->id)
             ->other_lender_name->toBeNull()
             ->actual_lender_reference->toBe('A-01234567')
@@ -106,25 +129,41 @@ describe(UpdateLoanDetails::class, function () {
 
     it('will allows the user to update loan values if given parameter is null', function () {
         $loan = app(UpdateLoanDetails::class)->__invoke(
-            loan: Loan::factory()->unsecured()->consumer()->create(),
-            requiredLoanAmount: null,
-            lender: null,
-            otherLenderName: null,
-            loanReference: null,
-            loanTerm: null,
-            balloon: null,
-            baseRate: null,
-            loanRate: null,
-            brokerage: null,
-            paymentFrequency: null,
-            paymentTerms: null,
-            monthlyRepayment: null,
-            monthlyAccountFees: null,
-            saleType: null,
-            personalLoanReason: null,
-            fundingInsurance: null,
-            payout: null,
-            lenderNotes: null,
+            application: Loan::factory()->withApplication()->create()->application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ChattelMortgageSSA,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                term: null,
+                balloon: null,
+                baseRate: null,
+                loanRate: null,
+                brokerage: null,
+                paymentFrequency: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+            )
         );
 
         expect($loan)
@@ -159,25 +198,41 @@ describe(UpdateLoanDetails::class, function () {
 
     it('updates can set the other lender name when option selected', function (Lender $lender, ?string $expectedLenderName) {
         $loan = $this->action->__invoke(
-            requiredLoanAmount: Money::make('3000'),
-            loan: Loan::factory()->create(),
-            lender: $lender,
-            otherLenderName: 'Other Lender',
-            loanReference: 'A-01234567',
-            loanTerm: LoanTerm::TERM_48_MONTHS,
-            balloon: Money::make('1000'),
-            baseRate: 2.50,
-            loanRate: 1.50,
-            brokerage: Money::make('500'),
-            paymentFrequency: Frequency::monthly(),
-            paymentTerms: PaymentTerm::inArrears(),
-            monthlyRepayment: Money::make('200'),
-            monthlyAccountFees: Money::make('500'),
-            saleType: SaleType::dealer(),
-            personalLoanReason: PersonalLoanReason::education(),
-            fundingInsurance: $this->fundingInsurance,
-            payout: $this->payout,
-            lenderNotes: 'This is a lender notes',
+            application: Loan::factory()->withApplication()->create()->application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ChattelMortgageSSA,
+                requiredLoanAmount: null,
+                lender: $lender,
+                otherLender: 'Other Lender',
+                loanReference: null,
+                term: null,
+                balloon: null,
+                baseRate: null,
+                loanRate: null,
+                brokerage: null,
+                paymentFrequency: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+            )
         );
 
         expect($loan)
@@ -187,4 +242,109 @@ describe(UpdateLoanDetails::class, function () {
         'Other Lender set with name' => [fn () => Lender::where('slug', LenderSlug::Other)->first(), 'Other Lender'],
         'Other Lender not set with name' => [fn () => Lender::factory()->create(), null],
     ]);
+
+    it('updates the "for-loan" calculator when the loan details are updated', function () {
+        Event::fake();
+
+        $application = Application::factory()
+            ->withLoan()
+            ->has(Calculator::factory()->amortisation())
+            ->create();
+
+        $this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ChattelMortgageSSA,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                term: null,
+                balloon: null,
+                baseRate: null,
+                loanRate: null,
+                brokerage: null,
+                paymentFrequency: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+            )
+        );
+
+        Event::assertDispatched(ApplicationCalculatorWasUpdated::class, fn ($event) => expect($event)
+            ->calculator->id->toBe($application->calculators->first()->id)
+        );
+    });
+
+    it('updates fields conditionally based on the new product and loan types', function () {
+        $application = Application::factory()
+            ->withLoan([
+                'product_type' => ProductType::BusinessFunding,
+                'loan_type' => ProductType::BusinessFunding->toLoanType(),
+                'actual_required_loan_amount' => 123.45,
+            ])
+            ->create();
+
+        $this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ChattelMortgageSSA,
+                // This should not be set, as "Chattel Mortgage" loans'
+                // amounts are computed from purchases.
+                requiredLoanAmount: new Money(234.56),
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                term: null,
+                balloon: null,
+                baseRate: null,
+                loanRate: null,
+                brokerage: null,
+                paymentFrequency: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+            )
+        );
+
+        expect($application->refresh()->loan)
+            ->product_type->toBe(ProductType::ChattelMortgageSSA)
+            ->actual_required_loan_amount->toBe(123.45);
+    });
 });

@@ -1,0 +1,101 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enums\Applications;
+
+use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\LoanType;
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
+enum ProductType: string
+{
+    case ChattelMortgageSSA = 'chattel-mortgage-ssa';
+
+    case ConsumerLoan = 'consumer-loan';
+
+    case PersonalLoan = 'personal-loan';
+
+    case LeaseNovatedLease = 'lease-novated-lease';
+
+    case RentalOperatingLease = 'rental-operating-lease';
+
+    case InsurancePremiumFunding = 'insurance-premium-funding';
+
+    case BusinessFunding = 'business-funding';
+
+    public static function defaultForApplication(Application $application): ?self
+    {
+        return match ($application->application_form_type) {
+            ApplicationFormType::Business => self::ChattelMortgageSSA,
+            ApplicationFormType::Individual => $application->isCommercial()
+                ? self::ChattelMortgageSSA
+                : self::ConsumerLoan,
+            default => null,
+        };
+    }
+
+    /**
+     * @return \App\Enums\Applications\ProductType[]
+     */
+    public static function validForApplication(Application $application): array
+    {
+        return match ([$application->application_form_type, $application->isCommercial()]) {
+            [ApplicationFormType::Business, true],
+            [ApplicationFormType::Individual, true] => [
+                self::ChattelMortgageSSA,
+                self::RentalOperatingLease,
+                self::BusinessFunding,
+                self::InsurancePremiumFunding,
+            ],
+            [ApplicationFormType::Individual, false] => [
+                self::ConsumerLoan,
+                self::LeaseNovatedLease,
+                self::PersonalLoan,
+            ],
+            default => [],
+        };
+    }
+
+    public function supportsStructuredPayments(): bool
+    {
+        return in_array($this, [
+            self::ChattelMortgageSSA,
+            self::ConsumerLoan,
+            self::PersonalLoan,
+            self::LeaseNovatedLease,
+            self::RentalOperatingLease,
+            self::InsurancePremiumFunding,
+        ]);
+    }
+
+    public function toLabel(): string
+    {
+        return match ($this) {
+            self::ChattelMortgageSSA => 'Chattel Mortgage / SSA',
+            self::ConsumerLoan => 'Consumer Asset Finance',
+            self::PersonalLoan => 'Consumer Personal Loan',
+            self::LeaseNovatedLease => 'Lease / Novated Lease',
+            self::RentalOperatingLease => 'Rental / Operating Lease',
+            self::InsurancePremiumFunding => 'Insurance Premium Funding',
+            self::BusinessFunding => 'Business Funding',
+        };
+    }
+
+    public function toLoanType(): LoanType
+    {
+        return match ($this) {
+            self::ChattelMortgageSSA,
+            self::ConsumerLoan,
+            self::LeaseNovatedLease,
+            self::RentalOperatingLease => LoanType::assetFinance(),
+            self::PersonalLoan,
+            self::BusinessFunding,
+            self::InsurancePremiumFunding => LoanType::unsecured(),
+        };
+    }
+}

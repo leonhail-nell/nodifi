@@ -12,7 +12,7 @@ import {
   PageTitle,
   SplitButton,
 } from '@/components';
-import { AmortisationCalculatorType, Modal } from '@/constants';
+import { Modal, ProductType } from '@/constants';
 import {
   StructuredPaymentPeriodsRequest,
   useAmortisationCalculator,
@@ -76,7 +76,7 @@ export const EditLoanCalculator = () => {
       name: 'Loan Calculator',
       lender: null,
       otherLenderName: '',
-      type: AmortisationCalculatorType.ChattelMortgageSSA,
+      type: ProductType.ChattelMortgageSSA,
       estimatedSettlementDate: new Date(),
       purchaseAmount: '',
       cashDeposit: '',

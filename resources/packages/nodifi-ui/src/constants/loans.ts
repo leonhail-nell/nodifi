@@ -1,5 +1,11 @@
 import { LoanMapType } from '@/types';
-import { NodifiBrokerBibleEnumsApplicationType, NodifiBrokerBibleEnumsIndustry } from '@/types/enums';
+import {
+  NodifiBrokerBibleEnumsApplicationType,
+  NodifiBrokerBibleEnumsIndustry,
+  TypeOfEnumsApplicationsApplicationFormType,
+  TypeOfEnumsApplicationsProductType,
+} from '@/types/enums';
+import { validProductTypes } from '@/utils/Applications';
 import Business from '@mui/icons-material/Business';
 import CarRental from '@mui/icons-material/CarRental';
 import Note from '@mui/icons-material/Note';
@@ -78,4 +84,27 @@ export const ApplicantTypeMap: LoanMapType = {
     applicantType: ApplicantType.Commercial,
     icon: Work,
   },
+};
+
+export const ProductTypeOptions: { label: string; value: TypeOfEnumsApplicationsProductType }[] = [
+  { label: 'Chattel Mortgage / SSA', value: 'chattel-mortgage-ssa' },
+  { label: 'Consumer Asset Finance', value: 'consumer-loan' },
+  { label: 'Consumer Personal Loan', value: 'personal-loan' },
+  { label: 'Lease / Novated Lease', value: 'lease-novated-lease' },
+  { label: 'Rental / Operating Lease', value: 'rental-operating-lease' },
+  { label: 'Insurance Premium Funding', value: 'insurance-premium-funding' },
+  { label: 'Cashflow / Business Funding', value: 'business-funding' },
+] as const;
+
+export const productTypeOptionsForApplication = (
+  applicationFormType?: TypeOfEnumsApplicationsApplicationFormType,
+  isForBusinessPurposes?: boolean
+) => {
+  if (applicationFormType === undefined || isForBusinessPurposes === undefined) {
+    return [];
+  }
+
+  return ProductTypeOptions.filter((o) =>
+    (validProductTypes(applicationFormType, isForBusinessPurposes) as string[]).includes(o.value)
+  );
 };

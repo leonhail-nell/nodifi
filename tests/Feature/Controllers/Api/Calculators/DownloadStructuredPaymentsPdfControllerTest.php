@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsPdfController;
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Calculator;
@@ -56,7 +56,7 @@ describe(DownloadStructuredPaymentsPdfController::class, function () {
             'type' => CalculatorType::AmortisationCalculator,
             'input' => AmortisationFormData::fromArray([
                 'name' => 'Amortisation Test',
-                'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+                'type' => ProductType::ChattelMortgageSSA->value,
                 'wholesaleRate' => '8.54',
                 'purchaseAmount' => '65000.00',
             ]),
@@ -108,7 +108,7 @@ describe(DownloadStructuredPaymentsPdfController::class, function () {
             'type' => CalculatorType::AmortisationCalculator,
             'input' => AmortisationFormData::fromArray([
                 'name' => 'Amortisation Test',
-                'type' => AmortisationCalculatorType::ChattelMortgageSSA->value,
+                'type' => ProductType::ChattelMortgageSSA->value,
                 'wholesaleRate' => '8.54',
                 'purchaseAmount' => '65000.00',
             ]),

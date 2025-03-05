@@ -8,37 +8,28 @@ use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
-use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\RestructureApplication\RestructureApplication;
-use Illuminate\Auth\Access\AuthorizationException;
 
 final readonly class ChangeApplicationType
 {
     public function __invoke(
         Application $application,
-        LoanType $loanType,
         bool $isForBusinessUse,
         ?ApplicationFormType $type,
         ?Person $primaryPerson,
         ?Person $secondaryPerson,
         ?Part $secondaryPersonRole,
     ): Application {
-        throw_if(
-            $loanType->isNovatedLease() || $loanType->isPropertyFinance() || $loanType->isUnknown(),
-            new AuthorizationException(sprintf('Cannot change application type as loan type `%s` is unsupported.', $loanType->value)),
-        );
-
         return match ($type?->value) {
-            ApplicationFormType::Individual->value => $this->changeToIndividualApplication($application, $loanType, $isForBusinessUse, $primaryPerson, $secondaryPerson, $secondaryPersonRole),
-            ApplicationFormType::Business->value => $this->changeToBusinessApplication($application, $loanType),
-            ApplicationFormType::Commercial->value => $this->changeToCommercialApplication($application, $loanType),
+            ApplicationFormType::Individual->value => $this->changeToIndividualApplication($application, $isForBusinessUse, $primaryPerson, $secondaryPerson, $secondaryPersonRole),
+            ApplicationFormType::Business->value => $this->changeToBusinessApplication($application),
+            ApplicationFormType::Commercial->value => $this->changeToCommercialApplication($application),
             default => throw new \InvalidArgumentException('Unsupported application type.'),
         };
     }
 
     private function changeToIndividualApplication(
         Application $application,
-        LoanType $loanType,
         bool $isForBusinessUse,
         ?Person $primaryPerson,
         ?Person $secondaryPerson,
@@ -46,7 +37,6 @@ final readonly class ChangeApplicationType
     ): Application {
         $restructure = RestructureApplication::make($application)
             ->individual()
-            ->secured($loanType->isAssetFinance())
             ->commercial($isForBusinessUse)
             ->withPrimaryApplicant($primaryPerson ?: Person::create());
 
@@ -61,15 +51,14 @@ final readonly class ChangeApplicationType
         return $restructure->save();
     }
 
-    private function changeToBusinessApplication(Application $application, LoanType $loanType): Application
+    private function changeToBusinessApplication(Application $application): Application
     {
         return RestructureApplication::make($application)
             ->business()
-            ->secured($loanType->isAssetFinance())
             ->save();
     }
 
-    private function changeToCommercialApplication(Application $application, LoanType $loanType): Application
+    private function changeToCommercialApplication(Application $application): Application
     {
         return RestructureApplication::make($application)
             ->commercial()

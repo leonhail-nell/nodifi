@@ -1,4 +1,4 @@
-import { AmortisationCalculatorType } from '@/constants';
+import { ProductType } from '@/constants';
 import { EnumsFinancialMethod, NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm } from '@/types/enums';
 import { dateInUtc, itemExists } from '@/utils';
 import { z } from 'zod';
@@ -8,7 +8,7 @@ export const amortisationCalculatorFormSchema = z
     name: z.string(),
     lender: z.string().nullable(),
     otherLenderName: z.string(),
-    type: z.nativeEnum(AmortisationCalculatorType),
+    type: z.nativeEnum(ProductType),
     estimatedSettlementDate: z.date().transform(dateInUtc),
     purchaseAmountExGst: z.string(),
     isGstExempt: z.boolean(),
@@ -62,10 +62,10 @@ export const amortisationCalculatorFormSchema = z
     if (
       itemExists(
         [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.ConsumerLoan,
-          AmortisationCalculatorType.LeaseNovatedLease,
-          AmortisationCalculatorType.RentalOperatingLease,
+          ProductType.ChattelMortgageSSA,
+          ProductType.ConsumerLoan,
+          ProductType.LeaseNovatedLease,
+          ProductType.RentalOperatingLease,
         ],
         type
       ) &&
@@ -81,11 +81,11 @@ export const amortisationCalculatorFormSchema = z
     if (
       itemExists(
         [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.ConsumerLoan,
-          AmortisationCalculatorType.PersonalLoan,
-          AmortisationCalculatorType.LeaseNovatedLease,
-          AmortisationCalculatorType.RentalOperatingLease,
+          ProductType.ChattelMortgageSSA,
+          ProductType.ConsumerLoan,
+          ProductType.PersonalLoan,
+          ProductType.LeaseNovatedLease,
+          ProductType.RentalOperatingLease,
         ],
         type
       ) &&
@@ -102,11 +102,7 @@ export const amortisationCalculatorFormSchema = z
 
     if (
       itemExists(
-        [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.LeaseNovatedLease,
-          AmortisationCalculatorType.RentalOperatingLease,
-        ],
+        [ProductType.ChattelMortgageSSA, ProductType.LeaseNovatedLease, ProductType.RentalOperatingLease],
         type
       ) &&
       brokerage.method === EnumsFinancialMethod.Dollar &&
@@ -123,11 +119,11 @@ export const amortisationCalculatorFormSchema = z
     if (
       itemExists(
         [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.ConsumerLoan,
-          AmortisationCalculatorType.PersonalLoan,
-          AmortisationCalculatorType.LeaseNovatedLease,
-          AmortisationCalculatorType.RentalOperatingLease,
+          ProductType.ChattelMortgageSSA,
+          ProductType.ConsumerLoan,
+          ProductType.PersonalLoan,
+          ProductType.LeaseNovatedLease,
+          ProductType.RentalOperatingLease,
         ],
         type
       ) &&
@@ -143,11 +139,7 @@ export const amortisationCalculatorFormSchema = z
 
     if (
       itemExists(
-        [
-          AmortisationCalculatorType.ChattelMortgageSSA,
-          AmortisationCalculatorType.LeaseNovatedLease,
-          AmortisationCalculatorType.RentalOperatingLease,
-        ],
+        [ProductType.ChattelMortgageSSA, ProductType.LeaseNovatedLease, ProductType.RentalOperatingLease],
         type
       ) &&
       brokerage.method === EnumsFinancialMethod.Percentage &&

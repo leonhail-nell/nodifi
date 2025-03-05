@@ -5,8 +5,8 @@ declare(strict_types=1);
 use App\ApplicationForms\Data\Models\UpdateLoanData;
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
 use App\Calculators\StructuredPayments\Data\Input;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
@@ -20,7 +20,7 @@ uses(TenantedTestCase::class);
 describe(UpdateLoanData::class, function () {
     it('resolves the data object from loan calculator', function () {
         $input = new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            type: ProductType::ChattelMortgageSSA,
             periods: 60,
             fundingAmount: Money::make(65_000),
             balloonAmount: Money::make(10_000),
@@ -55,7 +55,7 @@ describe(UpdateLoanData::class, function () {
 
     it('updates loan details from loan calculator', function () {
         $input = new Input(
-            type: AmortisationCalculatorType::ChattelMortgageSSA,
+            type: ProductType::ChattelMortgageSSA,
             periods: 60,
             fundingAmount: Money::make(65_000),
             balloonAmount: Money::make(10_000),

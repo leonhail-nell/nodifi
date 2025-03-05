@@ -5,8 +5,8 @@ declare(strict_types=1);
 use App\Calculators\StructuredPayments\AmortisationCalculator;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
-use App\Calculators\StructuredPayments\Enums\AmortisationCalculatorType;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
@@ -21,7 +21,7 @@ describe('Final payment without structured payments', function () {
     it('handles without balloon in arrears', function () {
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -55,7 +55,7 @@ describe('Final payment without structured payments', function () {
     it('handles without balloon in advance', function () {
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -89,7 +89,7 @@ describe('Final payment without structured payments', function () {
     it('handles with balloon in arrears', function () {
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -122,7 +122,7 @@ describe('Final payment without structured payments', function () {
     it('handles with balloon in advance', function () {
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -158,7 +158,7 @@ describe('Final payment without structured payments', function () {
 
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 6.9,
                 brokeragePercentage: 0.00,
                 settlementDate: Date::today(),
@@ -199,7 +199,7 @@ describe('Final payment with structured payments', function () {
 
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -237,7 +237,7 @@ describe('Final payment with structured payments', function () {
 
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -274,7 +274,7 @@ describe('Final payment with structured payments', function () {
     it('handles with balloon in arrears', function () {
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
@@ -310,7 +310,7 @@ describe('Final payment with structured payments', function () {
     it('handles with balloon in advance', function () {
         $calculator = AmortisationCalculator::fromInput(
             new Input(
-                type: AmortisationCalculatorType::ChattelMortgageSSA,
+                type: ProductType::ChattelMortgageSSA,
                 annualInterestRate: 8.54,
                 balloonPercentage: 0.00,
                 brokeragePercentage: 0.00,
