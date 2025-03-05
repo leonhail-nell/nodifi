@@ -141,15 +141,13 @@ class Input extends Data
             return null;
         }
 
-        if (($result = rescue(fn () => Date::createFromFormat('d/m/Y', $date))) instanceof CarbonInterface) {
-            return $result;
-        }
+        $result = rescue(
+            callback: fn () => Date::createFromFormat('d/m/Y', $date),
+            rescue: fn () => rescue(fn () => Date::parse($date), report: false),
+            report: false,
+        );
 
-        if (($result = rescue(fn () => Date::parse($date))) instanceof CarbonInterface) {
-            return $result;
-        }
-
-        return null;
+        return $result instanceof CarbonInterface ? $result : null;
     }
 
     public function toArray(): array
