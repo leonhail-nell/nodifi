@@ -56,4 +56,5 @@ export const Modal = {
   FacilitySetupDrawer: 'facility-setup-drawer',
   IncomeExpenseAdjustmentDrawer: 'income-expense-adjustment-drawer',
   EditLoanPayoutDrawer: 'edit-loan-payout-drawer',
+  GenerateBrokerAcknowledgementDialog: 'generate-broker-acknowledgement-dialog',
 } as const;

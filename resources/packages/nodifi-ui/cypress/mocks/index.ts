@@ -1,3 +1,5 @@
+import { useGenerateBrokerAcknowledgement } from '@cy/mocks/useGenerateBrokerAcknowledgement.mock';
+import { useGetBrokerAcknowledgementRecipients } from '@cy/mocks/useGetBrokerAcknowledgementRecipients.mock';
 import { useAbnSearch } from './useAbnSearch.mock';
 import { useAccessibleGroups } from './useAccessibleGroups.mock';
 import { useAccessibleUsers } from './useAccessibleUsers.mock';
@@ -215,4 +217,6 @@ export const handlers = [
   ...useGetReferrals,
   ...useLoanPayoutDetails,
   ...useCreateCoPilotApplication,
+  ...useGetBrokerAcknowledgementRecipients,
+  ...useGenerateBrokerAcknowledgement,
 ];

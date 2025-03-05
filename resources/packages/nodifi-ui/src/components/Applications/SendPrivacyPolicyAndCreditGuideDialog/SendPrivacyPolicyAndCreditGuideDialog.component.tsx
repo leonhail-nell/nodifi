@@ -65,7 +65,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
    * This function primarily handles when all required fields are not set for a recipient.
    * It is done by checking which of the fields returned from the API are null.
    */
-  const recipientLabel = useCallback((recipient: App.Enablement.Data.Responses.PrivacyPolicyRecipientData) => {
+  const recipientLabel = useCallback((recipient: App.Enablement.Data.Responses.ContactInformationData) => {
     const fieldNamesWithNullValue = Object.entries(recipient)
       .filter((field) => !field[1])
       .map((field) => startCase(field[0]));
@@ -83,12 +83,9 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
     return `${recipient.name} - ${formatPhoneWithPattern(recipient.mobile)}`;
   }, []);
 
-  const isDropdownOptionDisabled = useCallback(
-    (recipient: App.Enablement.Data.Responses.PrivacyPolicyRecipientData) => {
-      return !recipient.mobile || !recipient.email || !recipient.firstName || !recipient.lastName;
-    },
-    []
-  );
+  const isDropdownOptionDisabled = useCallback((recipient: App.Enablement.Data.Responses.ContactInformationData) => {
+    return !recipient.mobile || !recipient.email || !recipient.firstName || !recipient.lastName;
+  }, []);
 
   const isSendButtonDisabled = useMemo(() => {
     return (

@@ -9,7 +9,7 @@ use App\Models\Application\Person;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class PrivacyPolicyRecipientData extends Data
+class ContactInformationData extends Data
 {
     public function __construct(
         public string $id,

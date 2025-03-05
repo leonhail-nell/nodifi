@@ -2,6 +2,7 @@ import {
   ChangeApplicationStatusDialog,
   ChangeApplicationTypeDialog,
   ConfigurePrintApplicationForBusinessApplicant,
+  GenerateBrokerAcknowledgementDialog,
   SendFactFindDialog,
   SendPrivacyPolicyAndCreditGuideDialog,
   SubmitCoPilotDialog,
@@ -38,6 +39,8 @@ export const ApplicationHeaderMenu = ({
   const [openChangeApplicationType, , isChangeApplicationTypeOpen] = useModal(Modal.ChangeApplicationTypeDialog);
   const [openFactFind] = useModal(Modal.SendFactFindDialog);
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
+  const [openBrokerAcknowledgement] = useModal(Modal.GenerateBrokerAcknowledgementDialog);
+
   const [openBugFeedbackDialog] = useModal(Modal.BugFeedbackDialog);
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openConfigurePrintApplicationPdfForBusinessApplicantDialog] = useModal(
@@ -105,6 +108,14 @@ export const ApplicationHeaderMenu = ({
     [openPrivacyPolicyAndCreditGuide, handleClose]
   );
 
+  const handleGenerateBrokerAcknowledgement = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openBrokerAcknowledgement();
+      handleClose(e);
+    },
+    [openBrokerAcknowledgement, handleClose]
+  );
+
   const handleGenerateCpdd = useCallback(
     (e: MouseEvent<HTMLElement>) => {
       navigate('./cpdd');
@@ -127,6 +138,11 @@ export const ApplicationHeaderMenu = ({
         {
           label: applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q',
           onClick: handleSendPrivacyAndCreditGuide,
+          icon: <DescriptionOutlined />,
+        },
+        {
+          label: 'Generate Broker Acknowledgement',
+          onClick: handleGenerateBrokerAcknowledgement,
           icon: <DescriptionOutlined />,
         },
         ...(applicationData?.crm !== EnumsCrm.MyCRM
@@ -162,6 +178,11 @@ export const ApplicationHeaderMenu = ({
         label: applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q',
         disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
         onClick: handleSendPrivacyAndCreditGuide,
+        icon: <DescriptionOutlined />,
+      },
+      {
+        label: 'Generate Broker Acknowledgement',
+        onClick: handleGenerateBrokerAcknowledgement,
         icon: <DescriptionOutlined />,
       },
       ...(isAccessible('enablementV2') &&
@@ -224,24 +245,25 @@ export const ApplicationHeaderMenu = ({
       },
     ];
   }, [
-    applicationData?.complianceDocumentType,
-    applicationData?.crm,
-    applicationData?.isCommercial,
-    applicationData?.applicationUserContext?.isCoPilotReferredBy,
-    applicationData?.applicationUserContext?.isEditApplicationDisabled,
-    applicationData?.loan?.financeForBusiness,
-    currentUser?.user?.defaultGroup?.canSubmitCoPilot,
-    handleChangeApplicationType,
-    handleGenerateCpdd,
-    handleNewPrintApplication,
-    handleOpenBugFeedbackDialog,
-    handleSendBid,
-    handleSendFactFind,
-    handleSendPrivacyAndCreditGuide,
-    handleSubmitCoPilotApplication,
-    isAccessible,
     isCommercial,
+    handleSendFactFind,
+    applicationData?.isCommercial,
+    applicationData?.applicationUserContext?.isEditApplicationDisabled,
+    applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    applicationData?.complianceDocumentType,
+    applicationData?.loan?.financeForBusiness,
+    applicationData?.crm,
+    handleSendPrivacyAndCreditGuide,
+    handleGenerateBrokerAcknowledgement,
+    isAccessible,
+    handleGenerateCpdd,
+    handleSendBid,
+    handleNewPrintApplication,
     isPrintingIndividualPdf,
+    handleChangeApplicationType,
+    currentUser?.user?.defaultGroup?.canSubmitCoPilot,
+    handleSubmitCoPilotApplication,
+    handleOpenBugFeedbackDialog,
   ]);
 
   return (
@@ -274,6 +296,7 @@ export const ApplicationHeaderMenu = ({
       <ChangeApplicationStatusDialog />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />
+      <GenerateBrokerAcknowledgementDialog application={application} />
       <SubmitCoPilotDialog application={application} />
       <ConfigurePrintApplicationForBusinessApplicant />
     </>

@@ -392,8 +392,13 @@ Route::middleware('auth:mycrm,api')->group(function () {
             Route::prefix('{application:guid}/enablement')->name('enablement.')->group(function () {
                 Route::get('application-details', Enablement\GetApplicationDetailsController::class)->name('application-details');
                 Route::get('application-type', Enablement\GetApplicationTypeController::class)->name('application-type');
-                Route::get('privacy-recipients', Enablement\GetPrivacyPolicyRecipientsController::class)->name('privacy-recipients');
+                Route::get('privacy-recipients', Enablement\GetRecipientsController::class)->name('privacy-recipients');
                 Route::get('privacy-credit-guide/{person:id}/validate', Enablement\ValidatePrivacyAndCreditGuideController::class)->name('privacy-credit-guide.validate');
+
+                Route::prefix('broker-acknowledgement/recipients')->name('broker-acknowledgement.recipients.')->group(function () {
+                    Route::get('/', Enablement\GetRecipientsController::class)->name('index');
+                    Route::post('{person:id}/generate', Enablement\GenerateBrokerAcknowledgementController::class)->name('generate');
+                });
 
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
                 Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');

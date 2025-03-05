@@ -74,11 +74,11 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
     return !isValid || isSendingFactFind;
   }, [isSendingFactFind, isValid]);
 
-  const filter = createFilterOptions<App.Enablement.Data.Responses.PrivacyPolicyRecipientData>();
+  const filter = createFilterOptions<App.Enablement.Data.Responses.ContactInformationData>();
   const filterOptions = useCallback(
     (
-      options: App.Enablement.Data.Responses.PrivacyPolicyRecipientData[],
-      params: FilterOptionsState<App.Enablement.Data.Responses.PrivacyPolicyRecipientData>
+      options: App.Enablement.Data.Responses.ContactInformationData[],
+      params: FilterOptionsState<App.Enablement.Data.Responses.ContactInformationData>
     ) => {
       const filtered = filter(options, params);
 
@@ -98,7 +98,7 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
   );
 
   const handleOptionLabel = useCallback(
-    (option: App.Enablement.Data.Responses.PrivacyPolicyRecipientData) => {
+    (option: App.Enablement.Data.Responses.ContactInformationData) => {
       if (option.id === 'other') {
         return hasWarning && option.email ? option.email : `Invite ${option.email}`;
       }

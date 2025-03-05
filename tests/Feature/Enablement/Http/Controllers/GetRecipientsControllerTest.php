@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Enablement\Data\Responses\PrivacyPolicyRecipientData;
-use App\Enablement\Http\Controllers\GetPrivacyPolicyRecipientsController;
+use App\Enablement\Data\Responses\ContactInformationData;
+use App\Enablement\Http\Controllers\GetRecipientsController;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use Illuminate\Testing\TestResponse;
@@ -14,7 +14,7 @@ use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
 
-describe(GetPrivacyPolicyRecipientsController::class, function () {
+describe(GetRecipientsController::class, function () {
     it('authorises the endpoint', function () {
         $application = Application::factory()->commercialIndividual()->create([
             'owner_user_id' => ($this->resolveActor('user'))->id,
@@ -38,7 +38,7 @@ describe(GetPrivacyPolicyRecipientsController::class, function () {
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(PrivacyPolicyRecipientData::class)
+                    ->toHaveDataStructureInCollection(ContactInformationData::class)
                     ->and($response->json())
                     ->toHaveCount(2);
             });
@@ -57,7 +57,7 @@ describe(GetPrivacyPolicyRecipientsController::class, function () {
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(PrivacyPolicyRecipientData::class)
+                    ->toHaveDataStructureInCollection(ContactInformationData::class)
                     ->and($response->json())
                     ->toHaveCount(3);
             });
@@ -78,7 +78,7 @@ describe(GetPrivacyPolicyRecipientsController::class, function () {
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(PrivacyPolicyRecipientData::class)
+                    ->toHaveDataStructureInCollection(ContactInformationData::class)
                     ->and($response->json())
                     ->toHaveCount(3);
             });

@@ -23,6 +23,7 @@ export * from './EditLoanPayoutDrawer';
 export * from './ExpensesTable';
 export * from './FeesRequirements';
 export * from './FundingPositionTables';
+export * from './GenerateBrokerAcknowledgementDialog';
 export * from './IndividualDetails';
 export * from './LenderLoanDetails';
 export * from './LoanPayoutDetails';
