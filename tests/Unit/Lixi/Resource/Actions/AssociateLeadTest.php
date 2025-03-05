@@ -6,6 +6,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Actions\AssociateLead;
 use App\Nodifi\Lixi\LixiPackage;
@@ -116,3 +117,16 @@ it('throws a validation exception when the lead details are missing', function (
 
     $this->invokeAction(AssociateLead::class, $traveler);
 })->throws(ValidationException::class);
+
+it('handles fallback of a trust applicant without trustee information', function () {
+    $traveler = LixiTraveler::make()
+        ->setApplication(Application::factory()->create())
+        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-20985-asset-finance-referral')))
+        ->setReferralHub(ReferralHub::factory()->create())
+        ->setReferralType(Form::myCrmCoPilot());
+
+    $this->invokeAction(AssociateLead::class, $traveler);
+
+    expect($traveler->getApplication())
+        ->lead->application_type->toEqual(ApplicationType::consumerIndividual());
+});

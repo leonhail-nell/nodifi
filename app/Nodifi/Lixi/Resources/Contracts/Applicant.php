@@ -30,7 +30,11 @@ interface Applicant
 
     public function isBusiness(): bool;
 
+    public function isPerson(): bool;
+
     public function isPrimaryApplicant(): bool;
 
     public function isSelfEmployed(): bool;
+
+    public function isTrust(): bool;
 }

@@ -84,6 +84,14 @@ it('identifies trust applicant contact home', function () {
     expect($applicant->contactHome())->toBeNull();
 });
 
-it('identifies as business applicant', function () {
-    expect((new TrustApplicant())->isBusiness())->toBeTrue();
+it('does not identify as business applicant', function () {
+    expect(new TrustApplicant())->isBusiness()->toBeFalse();
+});
+
+it('does not identify as person applicant', function () {
+    expect(new TrustApplicant())->isPerson()->toBeFalse();
+});
+
+it('identifies as trust applicant', function () {
+    expect(new TrustApplicant())->isTrust()->toBeTrue();
 });

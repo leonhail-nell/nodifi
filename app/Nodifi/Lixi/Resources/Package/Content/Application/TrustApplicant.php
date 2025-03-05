@@ -174,12 +174,22 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
 
     public function isBusiness(): bool
     {
-        return true;
+        return false;
+    }
+
+    public function isPerson(): bool
+    {
+        return false;
     }
 
     public function isSelfEmployed(): bool
     {
         return false;
+    }
+
+    public function isTrust(): bool
+    {
+        return true;
     }
 
     public function applicantType(): ApplicantType

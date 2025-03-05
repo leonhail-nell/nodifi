@@ -259,7 +259,17 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
         return true;
     }
 
+    public function isPerson(): bool
+    {
+        return false;
+    }
+
     public function isSelfEmployed(): bool
+    {
+        return false;
+    }
+
+    public function isTrust(): bool
     {
         return false;
     }

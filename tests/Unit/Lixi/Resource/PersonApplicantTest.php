@@ -189,6 +189,14 @@ it('identifies person applicant contact other', function () {
     expect($applicant->contactOther())->toBe('0887654321');
 });
 
-it('does not identify as business', function () {
-    expect((new PersonApplicant())->isBusiness())->toBeFalse();
+it('does not identify as business applicant', function () {
+    expect(new PersonApplicant())->isBusiness()->toBeFalse();
+});
+
+it('does not identify as trust applicant', function () {
+    expect(new PersonApplicant())->isTrust()->toBeFalse();
+});
+
+it('identifies as person applicant', function () {
+    expect(new PersonApplicant())->isPerson()->toBeTrue();
 });

@@ -18261,11 +18261,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateLead.php
 
 		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\AssociateLead\\:\\:leadApplicationType\\(\\) should return string but returns int\\|string\\.$#"
-			count: 2
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
 			message: "#^PHPDoc tag @var above assignment does not specify variable name\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateLead.php

@@ -120,5 +120,13 @@ it('identifies company applicant contact home', function () {
 });
 
 it('identifies as business applicant', function () {
-    expect((new CompanyApplicant())->isBusiness())->toBeTrue();
+    expect(new CompanyApplicant())->isBusiness()->toBeTrue();
+});
+
+it('does not identify as trust applicant', function () {
+    expect(new CompanyApplicant())->isTrust()->toBeFalse();
+});
+
+it('does not identify as person applicant', function () {
+    expect(new CompanyApplicant())->isPerson()->toBeFalse();
 });

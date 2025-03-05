@@ -11,10 +11,7 @@ use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
-use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -122,9 +119,9 @@ class AssociateLead extends LixiAction
     {
         return match (true) {
             $this->contactNameMissing() => true,
-            $this->applicant instanceof PersonApplicant => $this->individualContactDetailsMissing(),
-            $this->applicant instanceof CompanyApplicant => $this->companyContactDetailsMissing(),
-            $this->applicant instanceof TrustApplicant => $this->trustContactDetailsMissing(),
+            $this->applicant->isPerson() => $this->individualContactDetailsMissing(),
+            $this->applicant->isBusiness() => $this->companyContactDetailsMissing(),
+            $this->applicant->isTrust() => $this->trustContactDetailsMissing(),
             default => false
         };
     }
@@ -138,15 +135,11 @@ class AssociateLead extends LixiAction
 
     protected function leadApplicationType(): string
     {
-        if ($this->request->filled('loans.application_type')) {
-            return $this->request->input('loans.application_type');
-        }
-
-        if ($this->applicant->isBusiness()) {
-            return ApplicationType::commercialCompany()->value;
-        }
-
-        return ApplicationType::consumerIndividual()->value;
+        return (string) match (true) {
+            $this->request->filled('loans.application_type') => $this->request->input('loans.application_type'),
+            $this->applicant->isBusiness() => ApplicationType::commercialCompany()->value,
+            default => ApplicationType::consumerIndividual()->value,
+        };
     }
 
     protected function leadNotes(): string

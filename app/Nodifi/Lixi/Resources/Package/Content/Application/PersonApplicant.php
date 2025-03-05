@@ -324,9 +324,19 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
         return false;
     }
 
+    public function isPerson(): bool
+    {
+        return true;
+    }
+
     public function isSelfEmployed(): bool
     {
         return $this->primaryEmployment() instanceof SelfEmployed;
+    }
+
+    public function isTrust(): bool
+    {
+        return false;
     }
 
     public function primaryEmployment(): ForeignEmployed|NotEmployed|PAYG|SelfEmployed|null
