@@ -18,6 +18,9 @@ class GeneralExpenseData extends Data
     #[Computed]
     public Money $totalExpenses;
 
+    #[Computed]
+    public Money $totalExpensesExcludingAccommodation;
+
     public function __construct(
         public AccommodationExpenseData $accommodationExpenses,
         public PropertyExpenseData $propertyExpenses,
@@ -28,6 +31,14 @@ class GeneralExpenseData extends Data
         public OtherLivingExpenseData $otherLivingExpenses,
     ) {
         $this->totalExpenses = $accommodationExpenses->totalExpenses
+            ->add($propertyExpenses->totalExpenses)
+            ->add($utilityExpenses->totalExpenses)
+            ->add($insuranceExpenses->totalExpenses)
+            ->add($educationExpenses->totalExpenses)
+            ->add($vehicleExpenses->totalExpenses)
+            ->add($otherLivingExpenses->totalExpenses);
+
+        $this->totalExpensesExcludingAccommodation = $propertyExpenses->totalExpenses
             ->add($propertyExpenses->totalExpenses)
             ->add($utilityExpenses->totalExpenses)
             ->add($insuranceExpenses->totalExpenses)

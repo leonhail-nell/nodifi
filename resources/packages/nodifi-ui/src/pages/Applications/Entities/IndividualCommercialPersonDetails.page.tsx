@@ -15,7 +15,7 @@ import {
 } from '@/components';
 import { useApplication, useGetIndividualPersonDetails } from '@/hooks';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
-import { Stack, Typography } from '@mui/material';
+import { Divider, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -125,10 +125,24 @@ export const IndividualCommercialPersonDetails = ({
                 <SectionHeader title={'General Expenses'} onEdit={handleGeneralExpensesEdit} />
 
                 <Stack spacing={2}>
-                  <KeyValue
-                    keyText={'Total Monthly Expenses'}
-                    valueText={individualPersonData!.generalExpenses.totalExpenses.currency}
-                  />
+                  <Stack direction={'row'} spacing={4}>
+                    <KeyValue
+                      keyText={'General Expenses'}
+                      valueText={individualPersonData?.generalExpenses.totalExpensesExcludingAccommodation.currency}
+                    />
+
+                    <KeyValue
+                      keyText={'Rent / Board'}
+                      valueText={individualPersonData?.generalExpenses.accommodationExpenses.totalExpenses.currency}
+                    />
+
+                    <Divider orientation={'vertical'} flexItem />
+
+                    <KeyValue
+                      keyText={'Total Monthly Expenses'}
+                      valueText={individualPersonData?.generalExpenses.totalExpenses.currency}
+                    />
+                  </Stack>
 
                   <ExpensesTableOld generalExpenses={individualPersonData?.generalExpenses} />
                 </Stack>

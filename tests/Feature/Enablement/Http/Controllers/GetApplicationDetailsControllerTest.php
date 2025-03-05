@@ -222,4 +222,23 @@ describe(GetApplicationDetailsController::class, function () {
                 }
             );
     });
+
+    it('shows general expense. rent & board and total monthly expenses', function () {
+        Passport::actingAs($this->actor);
+
+        getJson(route('api.v2.applications.enablement.application-details', [
+            'application' => $this->application->guid,
+        ]))
+            ->assertOk()
+            ->tap(
+                function ($response) {
+                    expect($response->json())
+                        ->id->toBe($this->application->id)
+                        ->and($response->json('generalExpenses'))
+                        ->totalExpensesExcludingAccommodation->value->toBe('3812.46')
+                        ->accommodationExpenses->totalExpenses->value->toBe('9497.33')
+                        ->totalExpenses->value->toBe('12176.67');
+                }
+            );
+    });
 });

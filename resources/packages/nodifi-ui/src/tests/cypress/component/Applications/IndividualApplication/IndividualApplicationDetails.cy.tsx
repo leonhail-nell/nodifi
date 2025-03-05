@@ -80,6 +80,8 @@ describe('Individual application details', () => {
 
     cy.get('a').contains('Application').click();
     cy.contains('General Expenses').should('exist');
+    cy.contains('Rent / Board').should('exist');
+    cy.contains('Total Monthly Expenses').should('exist');
     cy.contains('Assets & Liabilities').should('exist');
     cy.contains('References').should('exist');
 

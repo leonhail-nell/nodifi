@@ -14,7 +14,7 @@ import {
 } from '@/components';
 import { useApplication, useApplicationDetails } from '@/hooks';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
-import { Stack, Typography } from '@mui/material';
+import { Divider, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -110,10 +110,24 @@ export const ApplicationDetails = () => {
               <Stack spacing={2} ref={(el) => (refs['generalExpenses'] = el)}>
                 <SectionHeader title={'General Expenses'} onEdit={handleExpensesEdit} />
 
-                <KeyValue
-                  keyText={'Total Monthly Expenses'}
-                  valueText={applicationDetailsData?.generalExpenses.totalExpenses.currency}
-                />
+                <Stack direction={'row'} spacing={4}>
+                  <KeyValue
+                    keyText={'General Expenses'}
+                    valueText={applicationDetailsData?.generalExpenses.totalExpensesExcludingAccommodation.currency}
+                  />
+
+                  <KeyValue
+                    keyText={'Rent / Board'}
+                    valueText={applicationDetailsData?.generalExpenses.accommodationExpenses.totalExpenses.currency}
+                  />
+
+                  <Divider orientation={'vertical'} flexItem />
+
+                  <KeyValue
+                    keyText={'Total Monthly Expenses'}
+                    valueText={applicationDetailsData?.generalExpenses.totalExpenses.currency}
+                  />
+                </Stack>
 
                 {applicationDetailsData?.generalExpenses && (
                   <ExpensesTableOld generalExpenses={applicationDetailsData.generalExpenses} />
