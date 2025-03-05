@@ -58,7 +58,7 @@ export const SendDocumentsDialog = ({ application, people, onSubmit }: SendDocum
       }}
       primaryAction={{
         text: 'Submit',
-        onClick: () => handleSubmit(onSubmit)(),
+        onClick: () => handleSubmit(onSubmit, (errors) => console.error('Form errors: ', errors))(),
         buttonProps: {
           variant: 'contained',
           color: 'primary',

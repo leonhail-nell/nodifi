@@ -87,7 +87,7 @@ export const EditBidDocument = () => {
           }
         );
       },
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [addNotification, application, handleSubmit, updateBidDetails]);
 
@@ -103,7 +103,7 @@ export const EditBidDocument = () => {
 
     handleSubmit(
       (data) => sendBid({ application, data }),
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [addNotification, application, handleSubmit, sendBid]);
 

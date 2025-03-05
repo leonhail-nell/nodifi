@@ -77,13 +77,16 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
       return;
     }
 
-    handleSubmit((data) => {
-      updateBusiness({
-        application,
-        business: node.data?.entity.id,
-        data,
-      });
-    })();
+    handleSubmit(
+      (data) => {
+        updateBusiness({
+          application,
+          business: node.data?.entity.id,
+          data,
+        });
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [isDirty, handleSubmit, updateBusiness, application, node.data?.entity.id]);
 
   const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(

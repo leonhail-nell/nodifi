@@ -31,7 +31,7 @@ export const ConfirmTwoFactorAuth = ({
   } = methods;
 
   const handleVerify = useCallback(() => {
-    handleSubmit(onVerify)();
+    handleSubmit(onVerify, (errors) => console.error('Form errors: ', errors))();
   }, [handleSubmit, onVerify]);
 
   return (

@@ -72,7 +72,7 @@ export const EditLoanPayoutDrawer = () => {
           }
         );
       },
-      (error) => console.log(error)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, handleClose, updatePayoutDetails, application, addNotification]);
 

@@ -29,23 +29,26 @@ export const EditSpvDialog = ({ title, purpose, actions, onClose, onDelete, ...r
   const revalidator = useRevalidator();
 
   const handleSave = () => {
-    handleSubmit((data) => {
-      updateSpv(
-        { application, spv: structure, purpose: data.purpose },
-        {
-          onSuccess: () => {
-            revalidator.revalidate();
-          },
-          onError: () => {
-            notifications.addNotification({
-              description: 'Error updating additional entity',
-              severity: 'error',
-            });
-          },
-        }
-      );
-      onClose();
-    })();
+    handleSubmit(
+      (data) => {
+        updateSpv(
+          { application, spv: structure, purpose: data.purpose },
+          {
+            onSuccess: () => {
+              revalidator.revalidate();
+            },
+            onError: () => {
+              notifications.addNotification({
+                description: 'Error updating additional entity',
+                severity: 'error',
+              });
+            },
+          }
+        );
+        onClose();
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   };
 
   return (

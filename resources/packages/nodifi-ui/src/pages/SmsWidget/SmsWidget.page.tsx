@@ -62,11 +62,13 @@ export const SmsWidgetPage = () => {
         });
         reset();
       },
-      (error) =>
+      (errors) => {
         addNotification({
-          title: error.recipientId?.message ?? error.message?.message,
+          title: errors.recipientId?.message ?? errors.message?.message,
           severity: 'error',
-        })
+        });
+        console.error('Form errors: ', errors);
+      }
     )();
   }, [addNotification, handleSubmit, recipients, reset, sendSms, , isSendSmsLoading, sms?.smsSender]);
 

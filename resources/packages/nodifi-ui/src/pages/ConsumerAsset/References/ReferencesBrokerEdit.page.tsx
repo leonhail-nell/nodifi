@@ -97,7 +97,7 @@ export const ReferencesBrokerEdit = () => {
             }
           );
         },
-        (errors) => console.log('Errors: ', errors)
+        (errors) => console.error('Form errors: ', errors)
       )();
     },
     [application, referenceId, methods, updateReference, navigate, addNotification]

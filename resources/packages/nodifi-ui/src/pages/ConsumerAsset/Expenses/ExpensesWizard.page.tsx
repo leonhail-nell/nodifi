@@ -209,7 +209,7 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
             onSuccess: handleNextStep,
           }
         ),
-      (errors) => console.warn('Form Errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [application, editMonthlyLivingExpenses, handleNextStep, handleSubmit, isDirty]);
 
@@ -219,7 +219,7 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
     if (isDirty) {
       handleSubmit(
         (data) => editMonthlyLivingExpenses({ application, data }),
-        (errors) => console.warn('Form Errors:', errors)
+        (errors) => console.error('Form errors: ', errors)
       )();
     }
   }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);

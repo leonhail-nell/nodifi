@@ -44,7 +44,7 @@ export const FacilitySetupDrawer = ({
         onSave?.(data.facilityType);
         handleCloseDrawer();
       },
-      (errors) => console.warn('Form Errors:', errors)
+      (errors) => console.error('Form Errors:', errors)
     )();
   }, [onSave, handleSubmit, handleCloseDrawer]);
 

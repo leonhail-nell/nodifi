@@ -193,7 +193,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
           }
         );
       },
-      (error) => console.log(error)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, handleClose, updateLoanDetails, application, addNotification, onSave]);
 

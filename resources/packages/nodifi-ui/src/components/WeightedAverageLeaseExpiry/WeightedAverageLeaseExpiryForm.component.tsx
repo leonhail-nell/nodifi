@@ -22,9 +22,12 @@ export const WeightedAverageLeaseExpiryForm = () => {
 
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit((values) => {
-        setFormState(values);
-      })();
+      handleSubmit(
+        (values) => {
+          setFormState(values);
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
     });
 
     return () => formWatch.unsubscribe();

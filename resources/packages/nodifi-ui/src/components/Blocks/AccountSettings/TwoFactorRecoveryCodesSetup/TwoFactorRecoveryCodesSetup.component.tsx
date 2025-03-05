@@ -63,7 +63,11 @@ export const TwoFactorRecoveryCodesSetup = ({
         )}
       </Box>
       <Stack direction={'row'} justifyContent={'flex-end'}>
-        <Button variant={'contained'} color={'primary'} onClick={() => handleSubmit(onSubmit)()}>
+        <Button
+          variant={'contained'}
+          color={'primary'}
+          onClick={() => handleSubmit(onSubmit, (errors) => console.error('Form errors: ', errors))()}
+        >
           Finish Setup
         </Button>
       </Stack>

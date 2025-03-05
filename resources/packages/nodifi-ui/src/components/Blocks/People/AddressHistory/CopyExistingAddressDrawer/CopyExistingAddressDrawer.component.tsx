@@ -53,22 +53,24 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
       });
     }
 
-    handleSubmit((data) =>
-      copyExistingAddress(
-        {
-          application,
-          people: personId,
-          data,
-        },
-        {
-          onSuccess: () => close(),
-          onError: () =>
-            addNotification({
-              title: 'Failed to copy existing address',
-              severity: 'error',
-            }),
-        }
-      )
+    handleSubmit(
+      (data) =>
+        copyExistingAddress(
+          {
+            application,
+            people: personId,
+            data,
+          },
+          {
+            onSuccess: () => close(),
+            onError: () =>
+              addNotification({
+                title: 'Failed to copy existing address',
+                severity: 'error',
+              }),
+          }
+        ),
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, copyExistingAddress, application, personId, close, addNotification]);
 

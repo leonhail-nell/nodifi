@@ -69,7 +69,7 @@ export const AddPersonConsumer = () => {
             onError: () => addNotification({ title: 'Failed to add person', severity: 'error' }),
           }
         ),
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [addNotification, addPersonConsumer, application, handleSubmit, navigate]);
 

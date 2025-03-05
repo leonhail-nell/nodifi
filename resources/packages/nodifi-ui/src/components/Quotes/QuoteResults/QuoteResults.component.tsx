@@ -66,7 +66,7 @@ export const QuoteResults = ({
   const debouncedHandleSubmit = useMemo(
     () =>
       debounce(() => {
-        handleSubmit(onChange)();
+        handleSubmit(onChange, (errors) => console.error('Form errors: ', errors))();
       }, 600),
     [handleSubmit, onChange]
   );
@@ -97,7 +97,7 @@ export const QuoteResults = ({
       setValue('templateDetails.description', ' ');
     }
 
-    handleSubmit(onProceedToApplication)();
+    handleSubmit(onProceedToApplication, (errors) => console.error('Form errors: ', errors))();
   }, [getValues, onProceedToApplication, handleSubmit, setValue]);
 
   const isBusinessQuote = quote?.type === 'business';
@@ -147,9 +147,7 @@ export const QuoteResults = ({
           closeEditLoanRequirements();
           closeEditApplicantSituation();
         },
-        (errors) => {
-          console.log(errors);
-        }
+        (errors) => console.error('Form errors: ', errors)
       )();
     },
     [onChange, handleSubmit, closeEditApplicantSituation, closeEditLoanRequirements, closeEditAssetInformation]

@@ -63,7 +63,11 @@ export const TwoFactorSetupQR = ({
         />
       </FormProvider>
       <Stack direction={'row'} justifyContent={'flex-end'}>
-        <Button variant={'contained'} loading={loading} onClick={() => handleSubmit(onChange)()}>
+        <Button
+          variant={'contained'}
+          loading={loading}
+          onClick={() => handleSubmit(onChange, (errors) => console.error('Form errors: ', errors))()}
+        >
           Verify Code
         </Button>
       </Stack>

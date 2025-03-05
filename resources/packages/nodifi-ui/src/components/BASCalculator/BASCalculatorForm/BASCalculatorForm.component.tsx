@@ -89,9 +89,12 @@ export const BASCalculatorForm = () => {
 
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit((data) => {
-        setFormState(data);
-      })();
+      handleSubmit(
+        (data) => {
+          setFormState(data);
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
 
       return () => formWatch.unsubscribe();
     });

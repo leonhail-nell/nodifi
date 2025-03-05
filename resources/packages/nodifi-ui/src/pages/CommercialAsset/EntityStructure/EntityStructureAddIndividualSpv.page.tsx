@@ -104,13 +104,16 @@ export const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStruc
   );
 
   const handleAdd = async () => {
-    handleSubmit((data) => {
-      if (data.selectExisting) {
-        addExistingPerson(data);
-      } else {
-        addNewPerson(data);
-      }
-    })();
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          addExistingPerson(data);
+        } else {
+          addNewPerson(data);
+        }
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   };
 
   return (

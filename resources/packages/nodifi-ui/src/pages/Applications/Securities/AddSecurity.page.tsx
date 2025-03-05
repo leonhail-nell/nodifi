@@ -122,7 +122,7 @@ export const AddSecurity = () => {
           }
         );
       },
-      (errors) => console.log('Errors: ', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [addNotification, addSecurity, application, navigate, handleSubmit]);
 

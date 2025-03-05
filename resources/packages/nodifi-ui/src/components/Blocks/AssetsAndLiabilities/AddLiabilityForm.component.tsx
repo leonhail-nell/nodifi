@@ -70,7 +70,7 @@ export const AddLiabilityForm = ({
               onError: () => addNotification({ title: 'Failed to create liability', severity: 'error' }),
             }
           ),
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors:', errors)
       )();
     },
     [addLiability, addNotification, application, backButtonProps.to, handleSubmit, navigate, reset, onSuccess]

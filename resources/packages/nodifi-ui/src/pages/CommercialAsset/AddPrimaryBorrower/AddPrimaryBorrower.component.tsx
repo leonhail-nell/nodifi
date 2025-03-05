@@ -98,13 +98,16 @@ export const AddPrimaryBorrower = () => {
   };
 
   const handleAdd = () => {
-    handleSubmit((data) => {
-      if (data.selectExisting) {
-        addExistingBusiness(data);
-      } else {
-        addNewPrimaryBorrower(data);
-      }
-    })();
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          addExistingBusiness(data);
+        } else {
+          addNewPrimaryBorrower(data);
+        }
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   };
 
   if (isFetching) {

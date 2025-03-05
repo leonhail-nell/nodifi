@@ -24,7 +24,7 @@ export const PasswordResetForm = ({ onReset }: { onReset: () => void }) => {
   } = methods;
 
   const handleReset = useCallback(() => {
-    handleSubmit(onReset)();
+    handleSubmit(onReset, (errors) => console.error('Form errors: ', errors))();
   }, [handleSubmit, onReset]);
 
   return (

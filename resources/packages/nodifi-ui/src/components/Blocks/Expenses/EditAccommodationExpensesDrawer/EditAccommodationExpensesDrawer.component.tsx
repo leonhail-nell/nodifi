@@ -68,7 +68,7 @@ export const EditAccommodationExpensesDrawer = ({
           }
         );
       },
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors:', errors)
     )();
   }, [application, expense?.id, handleSubmit, editAccommodationExpenses, close, addNotification]);
 

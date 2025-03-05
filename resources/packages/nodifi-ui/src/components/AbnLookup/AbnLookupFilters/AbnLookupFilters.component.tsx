@@ -48,7 +48,7 @@ export const AbnLookupFilters = ({ filters, onChange }: ActiveFilterProps): Reac
   const handleSubmitForm = useCallback(() => {
     handleSubmit(
       (data) => onChange(data),
-      (errors) => console.warn('Form errors: ', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, onChange]);
 

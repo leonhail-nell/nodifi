@@ -108,7 +108,7 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps 
         (data) => {
           editMonthlyLivingExpenses({ application, person: node?.entity.id, data });
         },
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors: ', errors)
       )();
     }
   }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty, node?.entity.id]);

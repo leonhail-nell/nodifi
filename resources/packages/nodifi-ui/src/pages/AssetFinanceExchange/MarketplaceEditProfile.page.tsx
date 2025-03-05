@@ -76,7 +76,7 @@ export const MarketplaceEditProfile = () => {
           }
         );
       },
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, updateReferralHub, addNotification]);
 

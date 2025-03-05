@@ -120,7 +120,7 @@ export const EditSecurity = () => {
           }
         );
       },
-      (errors) => console.log('Errors: ', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [addNotification, handleSubmit, navigate, updateSecurity, security, application]);
 

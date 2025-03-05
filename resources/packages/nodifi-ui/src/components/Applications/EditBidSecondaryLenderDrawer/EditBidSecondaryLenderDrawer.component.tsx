@@ -73,7 +73,7 @@ export const EditBidSecondaryLenderDrawer = () => {
           }
         );
       },
-      (error) => console.log(error)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, handleClose, updateSecondaryLender, application, addNotification]);
 

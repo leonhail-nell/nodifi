@@ -60,7 +60,12 @@ export const ChangePassword = ({
       </FormProvider>
       <Stack alignItems={'flex-end'}>
         <Box>
-          <Button variant={'contained'} color={'primary'} loading={loading} onClick={() => handleSubmit(onSubmit)()}>
+          <Button
+            variant={'contained'}
+            color={'primary'}
+            loading={loading}
+            onClick={() => handleSubmit(onSubmit, (errors) => console.error('Form errors: ', errors))()}
+          >
             Set New Password
           </Button>
         </Box>

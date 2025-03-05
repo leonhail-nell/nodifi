@@ -122,26 +122,29 @@ export const CreateReferralWizard = () => {
   );
 
   const handleSubmitWizard = useCallback(async () => {
-    handleSubmit((data) => {
-      const { isForBusiness } = data.createReferralForm;
-      const { referralType } = data.createReferralFormSummary;
+    handleSubmit(
+      (data) => {
+        const { isForBusiness } = data.createReferralForm;
+        const { referralType } = data.createReferralFormSummary;
 
-      if (isReferralTypeRequired(isForBusiness, referralType)) {
-        return;
-      }
-
-      createReferral.mutate(
-        { ...data.createReferralForm, ...data.createReferralFormSummary },
-        {
-          onSuccess: (data) => (window.location.href = `/dashboard/referrals/${data.applicationGuid}`),
-          onError: () =>
-            addNotification({
-              title: 'Failed to create referral',
-              severity: 'error',
-            }),
+        if (isReferralTypeRequired(isForBusiness, referralType)) {
+          return;
         }
-      );
-    })();
+
+        createReferral.mutate(
+          { ...data.createReferralForm, ...data.createReferralFormSummary },
+          {
+            onSuccess: (data) => (window.location.href = `/dashboard/referrals/${data.applicationGuid}`),
+            onError: () =>
+              addNotification({
+                title: 'Failed to create referral',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [addNotification, createReferral, handleSubmit, isReferralTypeRequired]);
 
   const stepper = useStepper<CreateReferralWizardStepper>({

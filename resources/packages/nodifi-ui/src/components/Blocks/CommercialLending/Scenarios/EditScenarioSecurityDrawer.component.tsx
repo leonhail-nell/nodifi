@@ -78,31 +78,34 @@ export const EditScenarioSecurityDrawer = ({ security, onCreate }: EditScenarioS
   );
 
   const handleCreateScenarioSecurity = useCallback(() => {
-    handleSubmit((data) => {
-      createScenarioSecurity(
-        {
-          application,
-          scenario,
-          data: {
-            description: data.description,
-            comments: data.comments,
-            businesses: ownerBusinesses(data.owners),
-            people: ownerPeople(data.owners),
+    handleSubmit(
+      (data) => {
+        createScenarioSecurity(
+          {
+            application,
+            scenario,
+            data: {
+              description: data.description,
+              comments: data.comments,
+              businesses: ownerBusinesses(data.owners),
+              people: ownerPeople(data.owners),
+            },
           },
-        },
-        {
-          onSuccess: (security) => {
-            handleCloseDrawer();
-            onCreate?.(security);
-          },
-          onError: () =>
-            addNotification({
-              title: 'Failed to create security',
-              severity: 'error',
-            }),
-        }
-      );
-    })();
+          {
+            onSuccess: (security) => {
+              handleCloseDrawer();
+              onCreate?.(security);
+            },
+            onError: () =>
+              addNotification({
+                title: 'Failed to create security',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [
     application,
     scenario,
@@ -116,31 +119,34 @@ export const EditScenarioSecurityDrawer = ({ security, onCreate }: EditScenarioS
   ]);
 
   const handleUpdateScenarioSecurity = useCallback(() => {
-    handleSubmit((data) => {
-      updateScenarioSecurity(
-        {
-          application,
-          scenario,
-          security: security?.id,
-          data: {
-            description: data.description,
-            comments: data.comments,
-            businesses: ownerBusinesses(data.owners),
-            people: ownerPeople(data.owners),
+    handleSubmit(
+      (data) => {
+        updateScenarioSecurity(
+          {
+            application,
+            scenario,
+            security: security?.id,
+            data: {
+              description: data.description,
+              comments: data.comments,
+              businesses: ownerBusinesses(data.owners),
+              people: ownerPeople(data.owners),
+            },
           },
-        },
-        {
-          onSuccess: () => {
-            handleCloseDrawer();
-          },
-          onError: () =>
-            addNotification({
-              title: 'Failed to update security',
-              severity: 'error',
-            }),
-        }
-      );
-    })();
+          {
+            onSuccess: () => {
+              handleCloseDrawer();
+            },
+            onError: () =>
+              addNotification({
+                title: 'Failed to update security',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [
     application,
     scenario,

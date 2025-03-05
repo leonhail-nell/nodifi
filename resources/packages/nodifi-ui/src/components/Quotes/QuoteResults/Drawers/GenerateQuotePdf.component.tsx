@@ -28,7 +28,7 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
   );
 
   const handleClickSave = useCallback(async () => {
-    await handleSubmit(handleSave)();
+    await handleSubmit(handleSave, (errors) => console.error('Form errors: ', errors))();
 
     closeGenerateQuotePdf();
   }, [handleSubmit, handleSave, closeGenerateQuotePdf]);

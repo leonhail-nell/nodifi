@@ -143,17 +143,20 @@ export const AddPrimaryEntity = () => {
   };
 
   const handleAdd = () => {
-    handleSubmit((data) => {
-      if (isExisting) {
-        return editExistingPrimaryEntity(data);
-      }
+    handleSubmit(
+      (data) => {
+        if (isExisting) {
+          return editExistingPrimaryEntity(data);
+        }
 
-      if (data.selectExisting) {
-        return addExistingPrimaryEntity(data);
-      }
+        if (data.selectExisting) {
+          return addExistingPrimaryEntity(data);
+        }
 
-      return addNewPrimaryEntity(data);
-    })();
+        return addNewPrimaryEntity(data);
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   };
 
   return (

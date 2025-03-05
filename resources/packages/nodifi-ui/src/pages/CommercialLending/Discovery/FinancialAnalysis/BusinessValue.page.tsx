@@ -182,26 +182,28 @@ export const BusinessValue = () => {
   const { control, handleSubmit, watch, setValue, setFocus } = useFormContext<EditFinancialAnalysisSchemaType>();
 
   const handleSave = useCallback(() => {
-    handleSubmit((data) =>
-      updateFinancialAnalysis(
-        {
-          application,
-          calculator,
-          data,
-        },
-        {
-          onSuccess: () =>
-            notification.addNotification({
-              title: 'Successfully Saved',
-              severity: 'success',
-            }),
-          onError: () =>
-            notification.addNotification({
-              title: 'Failed to update financial analysis',
-              severity: 'error',
-            }),
-        }
-      )
+    handleSubmit(
+      (data) =>
+        updateFinancialAnalysis(
+          {
+            application,
+            calculator,
+            data,
+          },
+          {
+            onSuccess: () =>
+              notification.addNotification({
+                title: 'Successfully Saved',
+                severity: 'success',
+              }),
+            onError: () =>
+              notification.addNotification({
+                title: 'Failed to update financial analysis',
+                severity: 'error',
+              }),
+          }
+        ),
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [application, calculator, handleSubmit, notification, updateFinancialAnalysis]);
 

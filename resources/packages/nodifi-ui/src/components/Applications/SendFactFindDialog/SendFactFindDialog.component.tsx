@@ -51,23 +51,26 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
   }, [close, hasWarning, recipients, reset]);
 
   const handleSendFactFind = useCallback(async () => {
-    handleSubmit((data) => {
-      sendFactFind(
-        {
-          application,
-          applicantForm: data,
-        },
-        {
-          onSuccess: () => {
-            addNotification({
-              title: 'Sent fact find successfully!',
-              severity: 'success',
-            });
-            handleFormReset();
+    handleSubmit(
+      (data) => {
+        sendFactFind(
+          {
+            application,
+            applicantForm: data,
           },
-        }
-      );
-    })();
+          {
+            onSuccess: () => {
+              addNotification({
+                title: 'Sent fact find successfully!',
+                severity: 'success',
+              });
+              handleFormReset();
+            },
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [addNotification, application, handleFormReset, handleSubmit, sendFactFind]);
 
   const isSendButtonDisabled = useCallback(() => {

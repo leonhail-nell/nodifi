@@ -66,7 +66,7 @@ export const CreateCreditPaper = () => {
   );
 
   const handleCreate = useCallback(() => {
-    handleSubmit(onCreate)();
+    handleSubmit(onCreate, (errors) => console.error('Form errors: ', errors))();
   }, [handleSubmit, onCreate]);
 
   const shouldSkip = useMemo(() => {

@@ -140,7 +140,7 @@ export const EditQuoteTemplate = ({
     }
 
     trigger();
-    handleSubmit(saveTemplate, (errors) => console.log(errors))();
+    handleSubmit(saveTemplate, (errors) => console.error('Form errors: ', errors))();
   };
 
   const handleDelete = useCallback(async () => {

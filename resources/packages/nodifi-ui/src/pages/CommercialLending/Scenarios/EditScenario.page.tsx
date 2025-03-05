@@ -96,19 +96,22 @@ export const EditScenario = () => {
   const { control, register, watch, handleSubmit, getValues } = methods;
 
   const handleSaveScenario = useCallback(() => {
-    handleSubmit((data) => {
-      updateScenario.mutate(
-        {
-          application,
-          scenario: scenarioId,
-          data,
-        },
-        {
-          onSuccess: () => navigate('../'),
-          onError: () => addNotification({ title: 'Failed to update scenario', severity: 'error' }),
-        }
-      );
-    })();
+    handleSubmit(
+      (data) => {
+        updateScenario.mutate(
+          {
+            application,
+            scenario: scenarioId,
+            data,
+          },
+          {
+            onSuccess: () => navigate('../'),
+            onError: () => addNotification({ title: 'Failed to update scenario', severity: 'error' }),
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [application, handleSubmit, navigate, addNotification, scenarioId, updateScenario]);
 
   const handleDeleteScenario = useCallback(() => {
@@ -153,12 +156,15 @@ export const EditScenario = () => {
 
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit((values) => {
-        setFormState({
-          debtServicingMethod: values?.debtServicingMethod ?? null,
-          debtServicingBusinesses: values?.debtServicingBusinesses ?? [],
-        });
-      })();
+      handleSubmit(
+        (values) => {
+          setFormState({
+            debtServicingMethod: values?.debtServicingMethod ?? null,
+            debtServicingBusinesses: values?.debtServicingBusinesses ?? [],
+          });
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
     });
 
     return () => formWatch.unsubscribe();

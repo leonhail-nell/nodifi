@@ -107,13 +107,16 @@ export const RoleTreeAddPerson = ({ backButtonProps }: RoleTreeAddPersonProps) =
   };
 
   const handleAdd = async () => {
-    handleSubmit((data) => {
-      if (data.selectExisting) {
-        addExistingPerson(data);
-      } else {
-        addNewPerson(data);
-      }
-    })();
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          addExistingPerson(data);
+        } else {
+          addNewPerson(data);
+        }
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   };
 
   const pageTitle =

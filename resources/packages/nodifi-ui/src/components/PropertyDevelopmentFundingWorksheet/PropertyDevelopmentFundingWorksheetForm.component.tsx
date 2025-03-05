@@ -26,9 +26,12 @@ export const PropertyDevelopmentFundingWorksheetForm = () => {
   const { data } = usePropertyDevelopmentFundingWorksheet(formState);
 
   const handleSubmitForm = useCallback(() => {
-    handleSubmit((values) => {
-      setFormState(values);
-    })();
+    handleSubmit(
+      (values) => {
+        setFormState(values);
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [handleSubmit]);
 
   useEffect(() => {

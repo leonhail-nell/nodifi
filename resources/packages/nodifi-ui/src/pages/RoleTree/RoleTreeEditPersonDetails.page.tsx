@@ -158,7 +158,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
           },
         });
       },
-      (errors) => console.error('form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   };
 

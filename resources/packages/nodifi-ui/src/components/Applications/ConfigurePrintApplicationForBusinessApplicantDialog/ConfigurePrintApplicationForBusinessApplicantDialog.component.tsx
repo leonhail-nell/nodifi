@@ -123,11 +123,14 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
   });
 
   const handleExportPdf = useCallback(async () => {
-    handleSubmit(async (data) => {
-      const { uri } = await printApplication(transformPrintApplicationForBusinessSchemaToRequest(data));
-      window.open(uri, '_blank');
-      close();
-    })();
+    handleSubmit(
+      async (data) => {
+        const { uri } = await printApplication(transformPrintApplicationForBusinessSchemaToRequest(data));
+        window.open(uri, '_blank');
+        close();
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [printApplication, close, handleSubmit]);
 
   const watchBusinesses = watch('businesses');

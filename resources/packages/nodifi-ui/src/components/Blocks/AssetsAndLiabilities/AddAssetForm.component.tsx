@@ -66,7 +66,7 @@ export const AddAssetForm = ({
             }
           );
         },
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors:', errors)
       )();
     },
     [addNotification, application, backButtonProps.to, createAsset, handleSubmit, navigate, reset, onSuccess]

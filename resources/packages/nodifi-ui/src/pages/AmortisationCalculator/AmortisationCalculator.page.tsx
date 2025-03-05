@@ -152,7 +152,7 @@ export const AmortisationCalculator = () => {
           { keepValues: false }
         );
       },
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, reset]);
 
@@ -232,7 +232,7 @@ export const AmortisationCalculator = () => {
           }
         );
       },
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [addNotification, application, handleSubmit, updateLoanDetails]);
 
@@ -248,7 +248,7 @@ export const AmortisationCalculator = () => {
           handleSave();
           reset(data, { keepValues: false });
         },
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors: ', errors)
       )();
     },
     [handleSave, handleSubmit, reset, setValue]

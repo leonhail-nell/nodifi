@@ -180,7 +180,7 @@ export const QuoteWizardPage = () => {
 
   const handleSubmitWizard = async () => {
     if (await stepper.current.isValid(isForBusiness)) {
-      await handleSubmit(handleRunQuote)();
+      await handleSubmit(handleRunQuote, (errors) => console.error('Form errors: ', errors))();
     }
   };
 

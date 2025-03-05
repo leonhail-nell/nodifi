@@ -57,29 +57,32 @@ export const ChangeApplicationStatusDialog = () => {
   );
 
   const handleSubmitApplicationStatus = useCallback(() => {
-    handleSubmit((data) => {
-      changeApplicationStatus.mutate(
-        {
-          application,
-          data: { status: data.status, stage: data.stage },
-        },
-        {
-          onSuccess: () => {
-            close();
-            addNotification({
-              title: 'Changes have been saved.',
-              severity: 'success',
-            });
+    handleSubmit(
+      (data) => {
+        changeApplicationStatus.mutate(
+          {
+            application,
+            data: { status: data.status, stage: data.stage },
           },
-          onError: () => {
-            addNotification({
-              title: 'Error changing application status',
-              severity: 'error',
-            });
-          },
-        }
-      );
-    })();
+          {
+            onSuccess: () => {
+              close();
+              addNotification({
+                title: 'Changes have been saved.',
+                severity: 'success',
+              });
+            },
+            onError: () => {
+              addNotification({
+                title: 'Error changing application status',
+                severity: 'error',
+              });
+            },
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [handleSubmit, application, addNotification, changeApplicationStatus, close]);
 
   return (

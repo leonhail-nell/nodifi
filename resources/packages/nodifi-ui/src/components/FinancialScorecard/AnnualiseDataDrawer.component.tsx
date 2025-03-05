@@ -111,7 +111,10 @@ export const AnnualiseDataDrawer = ({
   const debouncedHandleSubmit = useMemo(
     () =>
       debounce(() => {
-        handleSubmit((values) => setFormState?.(values))();
+        handleSubmit(
+          (values) => setFormState?.(values),
+          (errors) => console.error('Form errors: ', errors)
+        )();
       }, 200),
     [handleSubmit, setFormState]
   );

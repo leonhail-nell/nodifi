@@ -77,7 +77,13 @@ export const ReferencesConsumerEdit = () => {
       </PageContent>
 
       <PageActions
-        primaryAction={{ text: 'Save', onClick: methods.handleSubmit((data) => console.log(data)) }}
+        primaryAction={{
+          text: 'Save',
+          onClick: methods.handleSubmit(
+            (data) => console.log(data),
+            (errors) => console.error('Form errors: ', errors)
+          ),
+        }}
         secondaryAction={{ text: 'Cancel', onClick: handleNavigateBack }}
         tertiaryAction={{
           text: 'Delete',

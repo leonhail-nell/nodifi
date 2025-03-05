@@ -79,7 +79,7 @@ export const EditAssetForm = ({ kind, applicants, backButtonProps }: EditAssetFo
             }
           );
         },
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors:', errors)
       )();
     },
     [addNotification, application, asset, backButtonProps.to, handleSubmit, navigate, updateAsset]

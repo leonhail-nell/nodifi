@@ -62,7 +62,10 @@ export const EnquiryIndex = () => {
   const [open] = useModal(Modal.ExistingEntitiesDrawer);
 
   const handleOnNavigate = useCallback(() => {
-    handleSubmit((enquiry: EnquiryFormSchemaType) => updateEnquiry.mutate({ application, data: enquiry }))();
+    handleSubmit(
+      (enquiry: EnquiryFormSchemaType) => updateEnquiry.mutate({ application, data: enquiry }),
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [handleSubmit, updateEnquiry, application]);
 
   return (

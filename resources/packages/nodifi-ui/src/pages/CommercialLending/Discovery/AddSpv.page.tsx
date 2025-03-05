@@ -108,13 +108,16 @@ export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
   };
 
   const handleAdd = () => {
-    handleSubmit((data) => {
-      if (data.selectExisting) {
-        addExistingSpv(data);
-      } else {
-        addSpv(data);
-      }
-    })();
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          addExistingSpv(data);
+        } else {
+          addSpv(data);
+        }
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   };
 
   return (

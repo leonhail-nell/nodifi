@@ -89,7 +89,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
             onClickDownload(payload);
           }
         },
-        (error) => console.log(error)
+        (errors) => console.error('Form errors: ', errors)
       )();
     },
     [handleSubmit, onClickPreview, onClickDownload]

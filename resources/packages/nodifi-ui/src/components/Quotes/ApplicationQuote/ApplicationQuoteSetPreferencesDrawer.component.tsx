@@ -117,7 +117,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
         )
       );
     },
-    (errors) => console.warn(errors)
+    (errors) => console.error('Form errors: ', errors)
   );
 
   const bidSecondaryPreferenceMethods = useForm<BidSecondaryPreferenceSchemaType>({
@@ -168,7 +168,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
         )
       );
     },
-    (errors) => console.warn(errors)
+    (errors) => console.error('Form errors: ', errors)
   );
 
   const cpddPreferenceMethods = useForm<CpddPreferenceSchemaType>({
@@ -221,7 +221,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
         )
       );
     },
-    (errors) => console.warn(errors)
+    (errors) => console.error('Form errors: ', errors)
   );
 
   const handleSave = useCallback(() => {

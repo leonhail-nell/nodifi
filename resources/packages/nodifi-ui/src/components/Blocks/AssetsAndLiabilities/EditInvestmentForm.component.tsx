@@ -98,7 +98,7 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
             }
           );
         },
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors:', errors)
       )();
     },
     [application, asset, handleSubmit, updateInvestmentProperty, navigate, backButtonProps.to, addNotification]

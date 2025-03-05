@@ -169,7 +169,7 @@ export const EditEmployment = () => {
             }
           );
         },
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors: ', errors)
       )();
     },
     [addNotification, application, handleSubmit, incomeId, navigate, person, updateIncome]

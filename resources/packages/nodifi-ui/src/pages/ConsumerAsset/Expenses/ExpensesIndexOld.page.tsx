@@ -85,7 +85,7 @@ export const ExpensesIndexOld = ({ backButtonProps, nextButtonProps }: ExpensesI
         (data) => {
           editMonthlyLivingExpenses({ application, data });
         },
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors: ', errors)
       )();
     }
   }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);

@@ -70,7 +70,7 @@ export const EditBusinessIncome = () => {
           data,
         });
       },
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [application, createOrUpdateBusinessIncome, handleSubmit, isDirty, node.data?.entity.id]);
 

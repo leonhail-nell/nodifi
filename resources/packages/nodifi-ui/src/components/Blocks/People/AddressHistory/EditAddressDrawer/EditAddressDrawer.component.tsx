@@ -128,17 +128,19 @@ export const EditAddressDrawer = ({
       });
     }
 
-    handleSubmit((data) =>
-      addAddressMutation(
-        {
-          application,
-          people: personId,
-          data,
-        },
-        {
-          onSuccess: handleSuccessfulMutation,
-        }
-      )
+    handleSubmit(
+      (data) =>
+        addAddressMutation(
+          {
+            application,
+            people: personId,
+            data,
+          },
+          {
+            onSuccess: handleSuccessfulMutation,
+          }
+        ),
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [application, personId, handleSubmit, addNotification, addAddressMutation, handleSuccessfulMutation]);
 
@@ -150,18 +152,20 @@ export const EditAddressDrawer = ({
       });
     }
 
-    handleSubmit((data) =>
-      updateAddressMutation(
-        {
-          application,
-          people: personId,
-          occupancy: addressId,
-          data,
-        },
-        {
-          onSuccess: handleSuccessfulMutation,
-        }
-      )
+    handleSubmit(
+      (data) =>
+        updateAddressMutation(
+          {
+            application,
+            people: personId,
+            occupancy: addressId,
+            data,
+          },
+          {
+            onSuccess: handleSuccessfulMutation,
+          }
+        ),
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [
     application,

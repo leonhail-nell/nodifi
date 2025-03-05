@@ -36,20 +36,23 @@ export const EditConsolidatedGroupNameDialog = ({
   const notifications = useNotifications();
 
   const handleSave = () => {
-    handleSubmit((data) => {
-      updateRoleTree(
-        { application, consolidatedGroupName: data.name },
-        {
-          onError: () => {
-            notifications.addNotification({
-              description: 'Error updating consolidated group name',
-              severity: 'error',
-            });
-          },
-        }
-      );
-      onClose();
-    })();
+    handleSubmit(
+      (data) => {
+        updateRoleTree(
+          { application, consolidatedGroupName: data.name },
+          {
+            onError: () => {
+              notifications.addNotification({
+                description: 'Error updating consolidated group name',
+                severity: 'error',
+              });
+            },
+          }
+        );
+        onClose();
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   };
 
   return (

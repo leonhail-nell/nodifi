@@ -213,16 +213,19 @@ export const PeopleIndex = () => {
       });
     }
 
-    handleSubmit((data) => {
-      updatePerson({
-        application,
-        person: personId,
-        data: {
-          ...data,
-          idInformation: getIdInformation(data),
-        },
-      });
-    })();
+    handleSubmit(
+      (data) => {
+        updatePerson({
+          application,
+          person: personId,
+          data: {
+            ...data,
+            idInformation: getIdInformation(data),
+          },
+        });
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [addNotification, application, getIdInformation, handleSubmit, isDirty, personId, updatePerson]);
 
   const handleChangeToApplicant = useCallback(() => {

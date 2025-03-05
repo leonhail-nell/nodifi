@@ -30,7 +30,7 @@ export const LoginForm = ({
   } = methods;
 
   const handleLogin = useCallback(() => {
-    handleSubmit(onLogin)();
+    handleSubmit(onLogin, (errors) => console.warn('Form errors: ', errors))();
   }, [handleSubmit, onLogin]);
 
   return (

@@ -96,7 +96,11 @@ export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }:
         >
           Reset
         </Button>
-        <Button variant={'contained'} loading={saving} onClick={() => handleSubmit(onSave)()}>
+        <Button
+          variant={'contained'}
+          loading={saving}
+          onClick={() => handleSubmit(onSave, (errors) => console.error('Form errors: ', errors))()}
+        >
           Save Colours
         </Button>
       </Stack>

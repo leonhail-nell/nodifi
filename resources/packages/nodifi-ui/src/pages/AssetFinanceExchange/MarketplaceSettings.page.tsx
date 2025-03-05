@@ -78,7 +78,7 @@ export const MarketplaceSettings = () => {
           }
         );
       },
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, updateReferralSettings, addNotification]);
 

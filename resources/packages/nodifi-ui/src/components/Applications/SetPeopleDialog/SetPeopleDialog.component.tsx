@@ -74,7 +74,7 @@ export const SetPeopleDialog = ({ onSubmit, isForBusinessUse }: SetPeopleDialogP
           secondaryPersonRole: data.secondaryPersonRole,
         });
       },
-      (error) => console.warn('Form Error: ', error)
+      (error) => console.error('Form Error: ', error)
     )();
 
     close();

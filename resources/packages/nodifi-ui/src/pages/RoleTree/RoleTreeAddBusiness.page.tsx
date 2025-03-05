@@ -113,13 +113,16 @@ export const RoleTreeAddBusiness = ({ backButtonProps }: RoleTreeAddBusinessProp
   };
 
   const handleAdd = () => {
-    handleSubmit((data) => {
-      if (data.selectExisting) {
-        addExistingBusiness(data);
-      } else {
-        addNewBusiness(data);
-      }
-    })();
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          addExistingBusiness(data);
+        } else {
+          addNewBusiness(data);
+        }
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   };
 
   const pageTitle =

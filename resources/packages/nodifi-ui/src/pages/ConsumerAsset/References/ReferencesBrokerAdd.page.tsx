@@ -89,7 +89,7 @@ export const ReferencesBrokerAdd = () => {
             }
           );
         },
-        (errors) => console.log('Errors: ', errors)
+        (errors) => console.error('Form errors: ', errors)
       )();
     },
     [addNotification, addReference, application, handleSubmit, navigate, reset, setReferenceType]

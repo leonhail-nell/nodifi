@@ -22,7 +22,7 @@ export const ForgotPasswordForm = ({ onNext }: { onNext: (data: ForgotPasswordFo
   } = methods;
 
   const handleNext = useCallback(() => {
-    handleSubmit(onNext)();
+    handleSubmit(onNext, (errors) => console.error('Form errors: ', errors))();
   }, [handleSubmit, onNext]);
 
   return (

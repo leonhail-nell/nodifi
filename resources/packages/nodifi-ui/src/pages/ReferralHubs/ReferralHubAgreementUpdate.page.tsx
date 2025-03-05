@@ -87,7 +87,7 @@ export const ReferralHubAgreementUpdate = () => {
           }
         );
       },
-      (errors) => console.warn('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [addNotification, handleSubmit, updateReferralHubAgreement, id, setClose, navigate]);
 

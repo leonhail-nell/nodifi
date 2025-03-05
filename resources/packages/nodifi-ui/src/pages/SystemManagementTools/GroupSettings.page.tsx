@@ -73,12 +73,15 @@ export const GroupSettingsPage = () => {
 
   const handleLogoUpload = useCallback(
     (file: File) => {
-      handleSubmit(() => {
-        uploadGroupLogo(file, {
-          onSuccess: () => addNotification({ title: 'Logo successfully uploaded', severity: 'success' }),
-          onError: () => addNotification({ title: 'Failed to upload logo', severity: 'error' }),
-        });
-      })();
+      handleSubmit(
+        () => {
+          uploadGroupLogo(file, {
+            onSuccess: () => addNotification({ title: 'Logo successfully uploaded', severity: 'success' }),
+            onError: () => addNotification({ title: 'Failed to upload logo', severity: 'error' }),
+          });
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
     },
     [addNotification, handleSubmit, uploadGroupLogo]
   );

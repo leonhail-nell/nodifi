@@ -79,7 +79,7 @@ export const EditLiabilityForm = ({ kind, applicants, backButtonProps }: EditLia
               onError: () => addNotification({ title: 'Failed to update liability', severity: 'error' }),
             }
           ),
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors:', errors)
       )();
     },
     [addNotification, application, backButtonProps.to, handleSubmit, liability, navigate, updateLiability]

@@ -96,7 +96,7 @@ export const EquifaxNewPPSRReportPage = () => {
           <PageActions
             primaryAction={{
               text: 'Run Report',
-              onClick: () => handleSubmit(handleRunReport)(),
+              onClick: () => handleSubmit(handleRunReport, (errors) => console.error('Form errors: ', errors))(),
             }}
           />
         </>

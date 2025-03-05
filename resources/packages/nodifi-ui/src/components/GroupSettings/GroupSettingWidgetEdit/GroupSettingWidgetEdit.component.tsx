@@ -48,7 +48,7 @@ export const GroupSettingWidgetEdit = ({
   const handleChangeOwner = useCallback(
     (value: string) => {
       setValue('owner', value);
-      handleSubmit(onSubmit)();
+      handleSubmit(onSubmit, (errors) => console.error('Form errors: ', errors))();
     },
     [setValue, handleSubmit, onSubmit]
   );
@@ -105,7 +105,11 @@ export const GroupSettingWidgetEdit = ({
           </LayoutGrid>
           <Stack alignItems={'flex-end'} marginTop={1}>
             <Box>
-              <Button variant={'contained'} color={'primary'} onClick={() => handleSubmit(onSubmit)()}>
+              <Button
+                variant={'contained'}
+                color={'primary'}
+                onClick={() => handleSubmit(onSubmit, (errors) => console.error('Form errors: ', errors))()}
+              >
                 Save Widget
               </Button>
             </Box>

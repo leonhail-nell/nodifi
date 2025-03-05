@@ -98,30 +98,33 @@ export const ChangeApplicationTypeDialog = ({
 
   const handleSubmitApplicationType = useCallback(
     (people?: SetPeopleSchemaType) => {
-      handleSubmit((data) => {
-        changeApplicationType(
-          {
-            application,
-            data: {
-              type: data.type,
-              isForBusinessUse: data.isForBusinessUse,
-              ...(people ? people : {}),
+      handleSubmit(
+        (data) => {
+          changeApplicationType(
+            {
+              application,
+              data: {
+                type: data.type,
+                isForBusinessUse: data.isForBusinessUse,
+                ...(people ? people : {}),
+              },
             },
-          },
-          {
-            onSuccess: (_d, { data: { type } }) => {
-              close();
+            {
+              onSuccess: (_d, { data: { type } }) => {
+                close();
 
-              if (type === EnumsApplicationsApplicationFormType.Commercial) {
-                navigate(`./entities`);
-                return;
-              }
+                if (type === EnumsApplicationsApplicationFormType.Commercial) {
+                  navigate(`./entities`);
+                  return;
+                }
 
-              navigate('./loan-details');
-            },
-          }
-        );
-      })();
+                navigate('./loan-details');
+              },
+            }
+          );
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
     },
     [handleSubmit, changeApplicationType, application, navigate, close]
   );

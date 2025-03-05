@@ -82,15 +82,18 @@ export const AddKeyContact = () => {
   const handleBack = useCallback(() => navigate('../../../enquiry', { relative: 'path' }), [navigate]);
 
   const handleSave = useCallback(() => {
-    handleSubmit((keyContact: AddPersonSchemaType) => {
-      if (keyContact.selectExisting) {
-        addExistingKeyContact(keyContact);
-      } else {
-        addNewKeyContact(keyContact);
-      }
+    handleSubmit(
+      (keyContact: AddPersonSchemaType) => {
+        if (keyContact.selectExisting) {
+          addExistingKeyContact(keyContact);
+        } else {
+          addNewKeyContact(keyContact);
+        }
 
-      handleBack();
-    })();
+        handleBack();
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [addNewKeyContact, addExistingKeyContact, handleSubmit, handleBack]);
 
   return (

@@ -79,7 +79,7 @@ export const EditCpdDocument = () => {
           }
         );
       },
-      (errors) => console.error('Form errors:', errors)
+      (errors) => console.error('Form errors: ', errors)
     )();
   }, [handleSubmit, updateCpdd, application, addNotification]);
 

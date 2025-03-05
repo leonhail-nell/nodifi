@@ -232,7 +232,7 @@ export const AmortisationCalculator = ({
 
         structuredPaymentsReset();
       },
-      (errors) => console.warn('form errors:', errors)
+      (errors) => console.error('form errors:', errors)
     )();
   }, [append, structuredPaymentPeriods, structuredPaymentsHandleSubmit, structuredPaymentsReset]);
 

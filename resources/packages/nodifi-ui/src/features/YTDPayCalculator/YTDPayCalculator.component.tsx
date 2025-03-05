@@ -59,7 +59,7 @@ export const YTDPayCalculator = (): ReactElement => {
   );
 
   const handleCalculate = useCallback(() => {
-    handleSubmit(onSubmit)();
+    handleSubmit(onSubmit, (errors) => console.error('Form errors: ', errors))();
   }, [handleSubmit, onSubmit]);
 
   return (

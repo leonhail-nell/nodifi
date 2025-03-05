@@ -100,16 +100,19 @@ export const EditKeyContact = () => {
       });
     }
 
-    handleSubmit((data: AddPersonSchemaType) => {
-      editKeyContact(
-        { application, ...data },
-        {
-          onSuccess: () => {
-            handleBack();
-          },
-        }
-      );
-    })();
+    handleSubmit(
+      (data: AddPersonSchemaType) => {
+        editKeyContact(
+          { application, ...data },
+          {
+            onSuccess: () => {
+              handleBack();
+            },
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
   }, [application, handleSubmit, addNotification, editKeyContact, handleBack]);
 
   if (isLoading) {

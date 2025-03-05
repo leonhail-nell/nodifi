@@ -85,11 +85,14 @@ export const IntegrationSettingsDrawer = ({ connectorType }: IntegrationSettings
   );
 
   const handleSave = useCallback(() => {
-    handleSubmit((data) => {
-      if (!isEmpty(data.credentials)) {
-        handleSaveIntegration(data);
-      }
-    })();
+    handleSubmit(
+      (data) => {
+        if (!isEmpty(data.credentials)) {
+          handleSaveIntegration(data);
+        }
+      },
+      (errors) => console.warn('Form errors: ', errors)
+    )();
   }, [handleSubmit, handleSaveIntegration]);
 
   const handleDelete = useCallback(() => {

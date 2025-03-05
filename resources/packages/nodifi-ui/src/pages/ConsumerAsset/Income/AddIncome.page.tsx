@@ -80,7 +80,7 @@ export const AddIncome = () => {
             }
           );
         },
-        (errors) => console.warn('Form errors:', errors)
+        (errors) => console.error('Form errors: ', errors)
       )();
     },
     [addNotification, application, createIncome, handleSubmit, navigate, person, reset]
