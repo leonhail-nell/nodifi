@@ -64,18 +64,11 @@ class UpdateLoanDetails
             'ppsr_fee_financed' => $data->ppsrFeeFinanced ?: false,
             'actual_other_bank_fees' => $data->otherBankFees?->toDecimal(),
             'other_bank_fees_financed' => $data->otherBankFeesFinanced ?: false,
-            'payout_quote' => $data->payoutQuote?->toDecimal(),
-            'payout_expiry' => $data->payoutExpiry,
-            'actual_payout_amount' => $data->actualPayoutAmount?->toDecimal(),
             'personal_loan_reason' => $isPersonalLoan
                 ? $data->personalLoanReason?->value
                 : null,
             'submission_comments' => $data->lenderNotes,
         ])->save();
-
-        $loan->application?->update([
-            'actual_early_payout_date' => $data->actualPayoutDate,
-        ]);
 
         $this->updateRelatedLoanCalculator($loan->refresh());
 

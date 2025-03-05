@@ -19,7 +19,6 @@ final class LoanDetailsData extends Data
         public ?ProductType $productType,
         public LenderDetailsData $lenderDetailsData,
         public FundingInsuranceData $fundingInsuranceData,
-        public PayoutData $payoutData,
         public ?FundingRequirementsData $fundingRequirementsData,
     ) {}
 
@@ -38,7 +37,6 @@ final class LoanDetailsData extends Data
             fundingRequirementsData: $isUnsecured
                 ? null
                 : FundingRequirementsData::fromLoan($loan),
-            payoutData: PayoutData::fromLoan($loan),
         );
     }
 }

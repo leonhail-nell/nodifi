@@ -109,18 +109,6 @@
         "currency": "$23,456.00"
       }
     },
-    "payoutData": {
-      "payoutQuote": {
-        "value": "2333.00",
-        "currency": "$2,333.00"
-      },
-      "actualPayoutAmount": {
-        "value": "2333.00",
-        "currency": "$2,333.00"
-      },
-      "payoutExpiry": "2001-02-02",
-      "actualPayoutDate": "2001-02-02"
-    },
     "fundingRequirementsData": {
       "saleType": "Dealer",
       "purchasePrice": {

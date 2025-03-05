@@ -155,20 +155,6 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'required',
                 'boolean',
             ],
-            'payout.payoutQuote' => [
-                'nullable',
-                'numeric',
-                'min:0',
-            ],
-            'payout.payoutQuoteExpiry' => [
-                'nullable',
-                'date',
-            ],
-            'payout.actualPayoutAmount' => [
-                'nullable',
-                'numeric',
-                'min:0',
-            ],
         ];
     }
 }

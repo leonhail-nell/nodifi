@@ -48,7 +48,6 @@ export const editLoanSpecificDetailsSchema = z.object({
   monthlyRepayment: z.string(),
   lenderNotes: z.string(),
   feeRequirements: feeRequirementsSchema,
-  payout: payoutFeesSchema,
 });
 
 export type EditLoanSpecificDetailsSchemaType = z.infer<typeof editLoanSpecificDetailsSchema>;

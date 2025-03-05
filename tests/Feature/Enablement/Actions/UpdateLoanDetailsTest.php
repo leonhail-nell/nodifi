@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Actions\UpdateLoanDetails;
 use App\Enablement\Data\Responses\FundingInsuranceData;
-use App\Enablement\Data\Responses\PayoutData;
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enums\Applications\ProductType;
 use App\Enums\LenderSlug;
@@ -44,13 +43,6 @@ beforeEach(function () {
         totalUpfrontFees: null,
         lenderRebate: Money::make('1000'),
         nafBeforeInsurance: null
-    );
-
-    $this->payout = new PayoutData(
-        payoutQuote: Money::make('1000'),
-        actualPayoutAmount: Money::make('1000'),
-        payoutExpiry: Date::parse('2023-01-01'),
-        actualPayoutDate: Date::parse('2023-01-01'),
     );
 });
 
@@ -121,9 +113,6 @@ describe(UpdateLoanDetails::class, function () {
             ->ppsr_fee_financed->toBeFalse()
             ->actual_other_bank_fees->toBe(100.0)
             ->other_bank_fees_financed->toBeTrue()
-            ->payout_quote->toBe(1000.0)
-            ->payout_expiry->toDateTimeString()->toBe('2023-01-01 00:00:00')
-            ->actual_payout_amount->toBe(1000.0)
             ->submission_comments->toBe('This is a lender notes');
     });
 
@@ -187,13 +176,7 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_risk_fee->toBeNull()
             ->actual_ppsr_fee->toBeNull()
             ->actual_other_bank_fees->toBeNull()
-            ->payout_quote->toBeNull()
-            ->payout_expiry->toBeNull()
-            ->actual_payout_amount->toBeNull()
             ->submission_comments->toBeNull();
-
-        expect($loan->application)
-            ->actual_early_payout_date->toBeNull();
     });
 
     it('updates can set the other lender name when option selected', function (Lender $lender, ?string $expectedLenderName) {

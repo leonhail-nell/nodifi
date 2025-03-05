@@ -1,18 +1,11 @@
-import {
-  CurrencyField,
-  DatePickerField,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  TextEditorField,
-} from '@/components';
+import { CurrencyField, DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
-import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
+import { EditLoanPayoutSchemaType } from '@/schemas';
 import { Stack, Typography } from '@mui/material';
-import { Control, Controller, useFormState } from 'react-hook-form';
+import { Control, useFormState } from 'react-hook-form';
 
 type PayoutDetailsProps = {
-  control: Control<EditLoanSpecificDetailsSchemaType>;
+  control: Control<EditLoanPayoutSchemaType>;
 };
 
 export const PayoutDetails = ({ control }: PayoutDetailsProps) => {
@@ -26,13 +19,13 @@ export const PayoutDetails = ({ control }: PayoutDetailsProps) => {
         <FieldWrapper
           fieldId={'payoutQuote'}
           label={'Payout Quote'}
-          error={!!errors.payout?.payoutQuote}
-          errorMessage={errors.payout?.payoutQuote?.message}
+          error={!!errors.quotedPayoutAmount}
+          errorMessage={errors.quotedPayoutAmount?.message}
           renderField={(error, id) => (
             <CurrencyField
               id={id}
               control={control}
-              name={'payout.payoutQuote'}
+              name={'quotedPayoutAmount'}
               error={error}
               decimalScale={2}
               placeholder={'0.00'}
@@ -41,15 +34,15 @@ export const PayoutDetails = ({ control }: PayoutDetailsProps) => {
         />
 
         <FieldWrapper
-          fieldId={'payoutQuoteExpiry'}
+          fieldId={'quotedPayoutExpiryDate'}
           label={'Payout Expiry'}
-          error={!!errors.payout?.payoutQuote}
-          errorMessage={errors.payout?.payoutQuote?.message}
+          error={!!errors.quotedPayoutExpiryDate}
+          errorMessage={errors.quotedPayoutExpiryDate?.message}
           renderField={(error, id) => (
             <DatePickerField
               id={id}
               control={control}
-              name={'payout.payoutQuoteExpiry'}
+              name={'quotedPayoutExpiryDate'}
               format={DateFormat.DAY_MONTH_YEAR}
               error={error}
             />
@@ -59,13 +52,13 @@ export const PayoutDetails = ({ control }: PayoutDetailsProps) => {
         <FieldWrapper
           fieldId={'actualPayoutAmount'}
           label={'Actual Payout Amount'}
-          error={!!errors.payout?.actualPayoutAmount}
-          errorMessage={errors.payout?.actualPayoutAmount?.message}
+          error={!!errors.actualPayoutAmount}
+          errorMessage={errors.actualPayoutAmount?.message}
           renderField={(error, id) => (
             <CurrencyField
               id={id}
               control={control}
-              name={'payout.actualPayoutAmount'}
+              name={'actualPayoutAmount'}
               error={error}
               decimalScale={2}
               placeholder={'0.00'}
@@ -74,48 +67,20 @@ export const PayoutDetails = ({ control }: PayoutDetailsProps) => {
         />
 
         <FieldWrapper
-          fieldId={'actualPayoutAmount'}
+          fieldId={'actualPayoutDate'}
           label={'Actual Payout Date'}
-          error={!!errors.payout?.actualPayoutDate}
-          errorMessage={errors.payout?.actualPayoutDate?.message}
+          error={!!errors.actualPayoutDate}
+          errorMessage={errors.actualPayoutDate?.message}
           renderField={(error, id) => (
             <DatePickerField
               id={id}
               control={control}
-              name={'payout.actualPayoutDate'}
+              name={'actualPayoutDate'}
               format={DateFormat.DAY_MONTH_YEAR}
               error={error}
             />
           )}
         />
-
-        <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <FieldWrapper
-            fieldId={'lenderNotes'}
-            label={'Lender Notes'}
-            error={!!errors.lenderNotes}
-            errorMessage={errors.lenderNotes?.message}
-            renderField={(error) => (
-              <Controller
-                control={control}
-                name={'lenderNotes'}
-                render={({ field: { onChange, onBlur, ref, ...field } }) => (
-                  <TextEditorField
-                    {...field}
-                    ref={ref}
-                    error={error}
-                    editable={true}
-                    onChange={onChange}
-                    onBlur={onBlur}
-                    sx={(theme) => ({
-                      minHeight: theme.spacing(25),
-                    })}
-                  />
-                )}
-              />
-            )}
-          />
-        </LayoutGridItem>
       </LayoutGrid>
     </Stack>
   );

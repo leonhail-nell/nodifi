@@ -55,11 +55,6 @@ beforeEach(function () {
             'otherBankFees' => 2500,
             'otherBankFeesFinanced' => false,
         ],
-        'payout' => [
-            'payoutQuote' => 1456,
-            'payoutQuoteExpiry' => '2024-02-01',
-            'actualPayoutAmount' => 800.50,
-        ],
     ];
 });
 
@@ -294,10 +289,6 @@ describe(UpdateLoanDetailsController::class, function () {
                     'ppsrFeeFinanced' => true,
                     'otherBankFeesFinanced' => true,
                 ],
-                'payout' => [
-                    'payoutQuote' => -123.50,
-                    'actualPayoutAmount' => -123.50,
-                ],
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
@@ -313,8 +304,6 @@ describe(UpdateLoanDetailsController::class, function () {
                 'feeRequirements.otherBankFees',
                 'feeRequirements.ppsrFee',
                 'feeRequirements.riskFee',
-                'payout.actualPayoutAmount',
-                'payout.payoutQuote',
             );
     });
 

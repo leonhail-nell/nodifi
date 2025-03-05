@@ -6,7 +6,7 @@ import {
   KeyValue,
   LayoutGrid,
   LenderLoanDetails,
-  PayoutDetails,
+  TextEditorField,
 } from '@/components';
 import { Modal, ProductTypeOptions, productTypeOptionsForApplication } from '@/constants';
 import { useApplication, useGetLoanSpecificDetails, useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
@@ -104,12 +104,6 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         otherBankFees: '',
         otherBankFeesFinanced: false,
       },
-      payout: {
-        payoutQuote: '',
-        payoutQuoteExpiry: null,
-        actualPayoutAmount: '',
-        actualPayoutDate: null,
-      },
     },
     ...(isSuccess && {
       values: {
@@ -144,16 +138,6 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
           ppsrFeeFinanced: loanDetails?.fundingInsuranceData.ppsrFeeFinanced,
           otherBankFees: loanDetails?.fundingInsuranceData.otherBankFees?.value ?? '',
           otherBankFeesFinanced: loanDetails?.fundingInsuranceData.otherBankFeesFinanced,
-        },
-        payout: {
-          payoutQuote: loanDetails?.payoutData.payoutQuote?.value ?? '',
-          payoutQuoteExpiry: loanDetails?.payoutData.payoutExpiry
-            ? new Date(loanDetails?.payoutData.payoutExpiry)
-            : null,
-          actualPayoutAmount: loanDetails?.payoutData.actualPayoutAmount?.value ?? '',
-          actualPayoutDate: loanDetails?.payoutData.actualPayoutDate
-            ? new Date(loanDetails?.payoutData.actualPayoutDate)
-            : null,
         },
       },
     }),
@@ -311,7 +295,31 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
                   }
                 />
 
-                <PayoutDetails control={control} />
+                <FieldWrapper
+                  fieldId={'lenderNotes'}
+                  label={'Lender Notes'}
+                  error={!!errors.lenderNotes}
+                  errorMessage={errors.lenderNotes?.message}
+                  renderField={(error) => (
+                    <Controller
+                      control={control}
+                      name={'lenderNotes'}
+                      render={({ field: { onChange, onBlur, ref, ...field } }) => (
+                        <TextEditorField
+                          {...field}
+                          ref={ref}
+                          error={error}
+                          editable={true}
+                          onChange={onChange}
+                          onBlur={onBlur}
+                          sx={(theme) => ({
+                            minHeight: theme.spacing(25),
+                          })}
+                        />
+                      )}
+                    />
+                  )}
+                />
               </Stack>
             </LoanDetailsSection>
           </Stack>
