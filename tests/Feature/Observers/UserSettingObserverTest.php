@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Observers;
 
+use App\Enums\Platform;
 use App\Jobs\CreateDefaultAgreementsForGroup;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
@@ -36,7 +37,7 @@ beforeEach(function () {
         'suburb' => 'Adelaide',
         'state' => 'SA',
         'postcode' => '5000',
-    ])->create([
+    ])->createQuietly([
         'first_name' => 'Stewart',
         'last_name' => 'Malik',
         'username' => 'stewart.malik',
@@ -68,4 +69,35 @@ describe(UserSettingObserver::class, function () {
 
         Queue::assertNotPushed(CreateDefaultAgreementsForGroup::class);
     });
+
+    it('will not fire the job to create default agreements if user uses direct AFX', function () {
+        Queue::fake();
+
+        $this->user->defaultGroup->forceFill([
+            'platform' => Platform::Afx->value,
+        ])->save();
+
+        $this->user->userSetting->update([
+            'can_execute_referral_hub_agreement' => true,
+        ]);
+
+        Queue::assertNotPushed(CreateDefaultAgreementsForGroup::class);
+    });
+
+    it('will fire the job to create default agreements if user has a valid platform value', function (?string $platform) {
+        Queue::fake();
+
+        $this->user->defaultGroup->forceFill([
+            'platform' => $platform,
+        ])->save();
+
+        $this->user->userSetting->update([
+            'can_execute_referral_hub_agreement' => true,
+        ]);
+
+        Queue::assertPushed(CreateDefaultAgreementsForGroup::class);
+    })->with([
+        'Nodifi Platform Set' => Platform::Nodifi->value,
+        'No Platform Set' => null,
+    ]);
 });

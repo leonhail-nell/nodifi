@@ -5,4 +5,5 @@ export * from './Dashboard.page';
 export * from './Login.page';
 export * from './MarketplaceEditProfile.page';
 export * from './MarketplaceSettings.page';
+export * from './NoReferralPartners.page';
 export * from './ViewReferral.page';

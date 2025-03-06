@@ -1,3 +1,6 @@
+import { referralHubs } from '@cy/fixtures';
+import { http, HttpResponse } from 'msw';
+
 describe('Asset Finance Exchange - Create Referral', () => {
   beforeEach(() => {
     cy.mountRouterComponentWithContainer({
@@ -59,5 +62,21 @@ describe('Asset Finance Exchange - Create Referral', () => {
     cy.getByName('createReferralForm.isForBusiness').clickButton('No');
     cy.getByName('createReferralForm.isNovatedLease').within(() => cy.clickButton('Yes'));
     cy.getByName('createReferralForm.employerName').type('Employer Name').should('have.value', 'Employer Name');
+  });
+
+  it('will redirect the user to see no referral partners page if no agreements in place', () => {
+    cy.worker([
+      http.get(`http://localhost/referral-hubs`, () => {
+        return HttpResponse.json(referralHubs.get.nohubs);
+      }),
+    ]);
+
+    cy.contains('h2', 'No referral partners found.').should('exist');
+    cy.contains(
+      'There are no partners with an active referral agreement, please view the marketplace and create an agreement before creating a referral.'
+    ).should('exist');
+
+    cy.clickButton('Marketplace');
+    cy.url().should('include', '/marketplace');
   });
 });

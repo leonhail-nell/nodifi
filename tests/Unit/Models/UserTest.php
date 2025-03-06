@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\Group;
+use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
@@ -190,6 +191,36 @@ it('can be retrieved when inactive', function () {
 
     expect(User::find($user->id)?->id)->toBe($user->id);
 });
+
+it('can identify a user can submit a direct referral', function (
+    ReferralHubAgreement $agreement,
+    bool $expected,
+) {
+    expect($agreement->executedBy->canCreateDirectReferral())->toBe($expected);
+})->with([
+    'Active User with an Active Agreement' => [
+        fn () => ReferralHubAgreement::factory()->create([
+            'executed_by_id' => ($user = User::factory()->withDefaultGroup()->active()->create())->id,
+            'group_id' => $user->defaultGroup->id,
+        ]), true],
+    'Inactive User with an Active Agreement' => [
+        fn () => ReferralHubAgreement::factory()->create([
+            'executed_by_id' => ($user = User::factory()->withDefaultGroup()->inactive()->create())->id,
+            'group_id' => $user->defaultGroup->id,
+        ]), false],
+    'Active User without an Active Agreement' => [
+        fn () => ReferralHubAgreement::factory()->create([
+            'executed_by_id' => ($user = User::factory()->withDefaultGroup()->active()->create())->id,
+            'group_id' => $user->defaultGroup->id,
+            'terminated_at' => now(),
+        ]),  false],
+    'Inactive User without an Active Agreement' => [
+        fn () => ReferralHubAgreement::factory()->create([
+            'executed_by_id' => ($user = User::factory()->withDefaultGroup()->inactive()->create())->id,
+            'group_id' => $user->defaultGroup->id,
+            'terminated_at' => now(),
+        ]),  false],
+]);
 
 it('can identify if a user can submit a co-pilot', function (
     User $user,

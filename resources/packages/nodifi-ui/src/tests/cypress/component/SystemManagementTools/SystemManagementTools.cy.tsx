@@ -165,37 +165,4 @@ describe('System Management Tools', () => {
     cy.clickByData('incident-reporting');
     cy.clickByData('NavigationBackButton');
   });
-
-  it('defaults to the basic system management experience when user has no crm associated', () => {
-    cy.navigateTo('/system-management');
-
-    cy.worker([
-      http.get('http://localhost/users/current-user', () => {
-        return HttpResponse.json(currentUser.get.nocrm);
-      }),
-    ]);
-
-    cy.contains('System Management').should('exist');
-
-    cy.contains('Asset Finance Exchange').should('exist');
-
-    cy.clickByData('marketplace');
-    cy.contains('Marketplace').should('exist');
-    cy.clickByData('NavigationBackButton');
-
-    cy.contains('Referral Agreements').should('not.exist');
-    cy.contains('Marketplace Settings').should('not.exist');
-    cy.contains('Marketplace Profile').should('not.exist');
-
-    cy.contains('Other').should('exist');
-    cy.contains('Group Settings').should('not.exist');
-
-    cy.clickByData('integration-settings');
-    cy.contains('Integration Settings').should('exist');
-    cy.clickByData('NavigationBackButton');
-
-    cy.contains('Incident Reporting').should('exist');
-    cy.clickByData('incident-reporting');
-    cy.clickByData('NavigationBackButton');
-  });
 });

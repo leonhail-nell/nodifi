@@ -1,5 +1,5 @@
 {
-    "get": {
+    "initial": {
         "data": [
             {
                 "id": "1",
@@ -316,6 +316,41 @@
             "prev_page_url": null,
             "to": 4,
             "total": 4
+        }
+    },
+    "get": {
+        "nohubs": {
+            "data": [],
+            "links": [
+                {
+                    "url": null,
+                    "label": "&laquo; Previous",
+                    "active": false
+                },
+                {
+                    "url": "https:\/\/localhost\/api\/v2\/referral-hubs?page=1",
+                    "label": "1",
+                    "active": true
+                },
+                {
+                    "url": null,
+                    "label": "Next &raquo;",
+                    "active": false
+                }
+            ],
+            "meta": {
+                "current_page": 1,
+                "first_page_url": "https:\/\/localhost\/api\/v2\/referral-hubs?page=1",
+                "from": 1,
+                "last_page": 1,
+                "last_page_url": "https:\/\/localhost\/api\/v2\/referral-hubs?page=1",
+                "next_page_url": null,
+                "path": "https:\/\/localhost\/api\/v2\/referral-hubs",
+                "per_page": 15,
+                "prev_page_url": null,
+                "to": 0,
+                "total": 0
+            }
         }
     }
 }

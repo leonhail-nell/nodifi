@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers;
 
+use App\Enums\Platform;
 use App\Jobs\CreateDefaultAgreementsForGroup;
 use App\Models\Application\UserSetting;
 use App\Nodifi\Enum\RoleName;
@@ -83,6 +84,7 @@ class UserSettingObserver
     {
         return $userSetting->isDirty('can_execute_referral_hub_agreement')
             && filled($userSetting->owner?->defaultGroup)
+            && $userSetting->owner->defaultGroup->platform !== Platform::Afx
             && $userSetting->owner->canExecuteReferralHubAgreement();
     }
 }

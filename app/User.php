@@ -491,6 +491,13 @@ class User extends Authenticatable implements LodataReadonly
             && ($this->active ?: false);
     }
 
+    public function canCreateDirectReferral(): bool
+    {
+        return ($this->active ?: false)
+            && filled($this->defaultGroup)
+            && $this->defaultGroup->agreements()->active()->exists();
+    }
+
     public function isTwoFactorEnabled(): bool
     {
         return filled($this->two_factor_secret);
