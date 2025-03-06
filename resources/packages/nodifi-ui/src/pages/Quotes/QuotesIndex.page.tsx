@@ -1,7 +1,8 @@
-import { DeleteQuoteDialog, PageContainer, PageHeader, PageTitle, SearchField } from '@/components';
+import { DeleteQuoteDialog, NavigationBack, PageContainer, PageHeader, PageTitle, SearchField } from '@/components';
 import { DateFormat } from '@/constants';
 import { useCurrentUser, useDeleteQuote, useGetQuotes } from '@/hooks';
 import { useIntersectionObserver } from '@/hooks/common/useIntersectionObserver';
+import { EnumsCrm } from '@/types/enums';
 import Add from '@mui/icons-material/Add';
 import DeleteForever from '@mui/icons-material/DeleteForever';
 import {
@@ -27,6 +28,7 @@ export const QuotesIndex = () => {
   const [open, setOpen] = useState(false);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
   const { data: currentUser } = useCurrentUser();
+
   const quotes = useGetQuotes({
     filter,
     user: currentUser?.user?.id,
@@ -76,6 +78,12 @@ export const QuotesIndex = () => {
   return (
     <PageContainer>
       <PageHeader>
+        <NavigationBack
+          label="Tools"
+          buttonProps={{ onClick: () => navigate('/tools') }}
+          hide={currentUser?.user?.defaultGroup?.crm !== EnumsCrm.MyCRM}
+        />
+
         <PageTitle title="Quote Estimates" actions={pageActions} />
       </PageHeader>
 

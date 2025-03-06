@@ -10,7 +10,7 @@ import {
   YTDPayCalculator,
 } from '@/features';
 import { MyCRMToolsPage } from '@/pages';
-import { equifaxRoutes } from '@/routes';
+import { equifaxRoutes, quotesRoutes } from '@/routes';
 import { RouteObject } from 'react-router-dom';
 
 export const nodifiToolsRoutes = (): RouteObject[] => [
@@ -53,6 +53,7 @@ export const nodifiToolsRoutes = (): RouteObject[] => [
         path: `bas-calculator`,
         element: <BASCalculator />,
       },
+      ...quotesRoutes(),
       ...equifaxRoutes(),
     ],
   },

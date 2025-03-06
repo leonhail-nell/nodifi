@@ -2,6 +2,7 @@ describe('MyCRM Tools', () => {
   it('renders all nodifi tools navigation cards', () => {
     cy.navigateTo('/tools');
 
+    cy.getByData('quoteTool').should('exist');
     cy.getByData('glassGuide').should('exist');
     cy.getByData('abnLookup').should('exist');
     cy.getByData('servicingCalculator').should('exist');

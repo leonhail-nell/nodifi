@@ -1,3 +1,6 @@
+import { currentUser } from '@cy/fixtures';
+import { http, HttpResponse } from 'msw';
+
 describe('Quotes', () => {
   beforeEach(() => cy.navigateTo('/quotes'));
 
@@ -33,5 +36,28 @@ describe('Quotes', () => {
     cy.navigateTo('/quotes/create/template');
     cy.clickButton('Back');
     cy.contains('Quote Wizard').should('exist');
+  });
+
+  it('navigates correctly for mycrm users', () => {
+    cy.worker([
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json(currentUser.get.mycrm);
+      }),
+    ]);
+
+    cy.navigateTo('/tools');
+
+    cy.contains('Tools').should('exist');
+    cy.contains('Quote Tool').should('exist');
+
+    cy.clickByData('quoteTool');
+
+    cy.contains('Quote Estimates').should('exist');
+    cy.contains('Tools').should('exist');
+
+    cy.clickButton('Tools');
+
+    cy.contains('Tools').should('exist');
+    cy.contains('Quote Tool').should('exist');
   });
 });
