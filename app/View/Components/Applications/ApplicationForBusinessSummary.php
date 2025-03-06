@@ -35,7 +35,7 @@ class ApplicationForBusinessSummary extends Component
             'applicantAcn' => filled($primaryApplicant?->acn_number)
                 ? Acn::make($primaryApplicant->acn_number)->formatted
                 : '',
-
+            'productType' => $loan?->product_type?->toLabel() ?? '-',
             'lender' => $loan->lender_name ?? '-',
             'loanReference' => $loan->actual_lender_reference ?? '-',
             'financeForBusinessPurposes' => $loan->finance_for_business_purposes ?? '-',

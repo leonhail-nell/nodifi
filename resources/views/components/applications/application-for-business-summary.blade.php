@@ -25,6 +25,11 @@
 
 <div class="row">
     <div class="col-3 mt-2">
+        <div class="strong">Product Type</div>
+        <div>{{ $productType }}</div>
+    </div>
+
+    <div class="col-3 mt-2">
         <div class="strong">Lender</div>
         <div>{{ $lender }}</div>
     </div>
@@ -34,7 +39,7 @@
         <div>{{ $loanReference }}</div>
     </div>
 
-    <div class="col-6 mt-2">
+    <div class="col-3 mt-2">
         <div class="strong one-line">Finance For Business Purposes</div>
         <div>{{ $financeForBusinessPurposes }}</div>
     </div>
