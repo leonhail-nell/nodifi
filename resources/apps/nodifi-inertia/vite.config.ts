@@ -44,9 +44,9 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: resolve(__dirname, 'src/app.ts'),
         output: {
-          entryFileNames: `[name].js`,
-          chunkFileNames: `[name].js`,
-          assetFileNames: `[name].[ext]`,
+          entryFileNames: `[name].[hash].js`,
+          chunkFileNames: `[name].[hash].js`,
+          assetFileNames: `[name].[hash].[ext]`,
           manualChunks: {
             nodifiui: ['nodifi-ui'],
           },
