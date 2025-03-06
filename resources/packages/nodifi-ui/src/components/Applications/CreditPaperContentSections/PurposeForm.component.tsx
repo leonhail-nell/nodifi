@@ -1,4 +1,4 @@
-import { CheckboxField, CreditPaperContentSection, FieldWrapper, TextEditorField } from '@/components';
+import { CheckboxField, ContentSection, FieldWrapper, TextEditorField } from '@/components';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import { FormControlLabel } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -9,7 +9,7 @@ export const PurposeForm = () => {
   const purpose = watch('purpose');
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Purpose'}
       pageBreak={purpose.pageBreak}
       enabled={purpose.enabled}
@@ -43,6 +43,6 @@ export const PurposeForm = () => {
         data-testid={'purpose.pageBreak'}
         control={<CheckboxField control={control} name={'purpose.pageBreak'} />}
       />
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

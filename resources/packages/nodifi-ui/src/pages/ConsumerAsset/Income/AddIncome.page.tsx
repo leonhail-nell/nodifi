@@ -1,5 +1,7 @@
 import {
+  ContentSection,
   IncomeFormMapper,
+  IncomeSummaryTable,
   IncomeTypeSelector,
   NavigationBack,
   PageActions,
@@ -9,13 +11,14 @@ import {
   PageTitle,
 } from '@/components';
 import { AddIncomeFormDefaults } from '@/constants/income';
-import { useApplicant, useApplicants, useApplicationType, useCreateIncome } from '@/hooks';
+import { useApplicant, useApplicants, useApplicationType, useCreateIncome, useIncomes } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Box } from '@mui/material';
 import { t } from 'i18next';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -23,10 +26,12 @@ export const AddIncome = () => {
   const { application, person } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
+  const { data: applicantIncomes } = useIncomes(application, person);
   const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
+  const [expanded, setExpanded] = useState(true);
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
@@ -107,9 +112,19 @@ export const AddIncome = () => {
         {!kind ? (
           <IncomeTypeSelector onSelected={handleSelect} />
         ) : (
-          <FormProvider {...methods}>
-            <IncomeFormMapper kind={kind} applicants={applicants} />
-          </FormProvider>
+          <>
+            <Box marginBottom={2}>
+              <ContentSection heading="Income Summary" expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
+                <IncomeSummaryTable
+                  incomes={[...(applicantIncomes?.currentIncomes ?? []), ...(applicantIncomes?.previousIncomes ?? [])]}
+                />
+              </ContentSection>
+            </Box>
+
+            <FormProvider {...methods}>
+              <IncomeFormMapper kind={kind} applicants={applicants} />
+            </FormProvider>
+          </>
         )}
       </PageContent>
 

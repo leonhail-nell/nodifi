@@ -1,14 +1,14 @@
-import { CreditPaperContentSection } from '@/components';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import { Box, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
+import { ContentSection } from '../ContentSection';
 
 export const FormulasForm = () => {
   const { watch, setValue } = useFormContext<CreditPaperContentSchemaType>();
   const formulas = watch('formulas');
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Formulas'}
       enabled={formulas.enabled}
       expanded={formulas.expanded}
@@ -19,6 +19,6 @@ export const FormulasForm = () => {
       <Box sx={{ mb: 2 }}>
         <Typography color={'textSecondary'}>No configuration options.</Typography>
       </Box>
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

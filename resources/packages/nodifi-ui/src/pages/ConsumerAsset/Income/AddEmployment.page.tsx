@@ -1,5 +1,7 @@
 import {
+  ContentSection,
   EmploymentHistoryFormMapper,
+  IncomeSummaryTable,
   IncomeTypeSelector,
   NavigationBack,
   PageActions,
@@ -13,9 +15,10 @@ import { useApplicant, useApplicationType, useCreateIncome, useIncomes } from '@
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Box } from '@mui/material';
 import { subDays } from 'date-fns';
 import { t } from 'i18next';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -27,6 +30,7 @@ export const AddEmployment = () => {
   const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
+  const [expanded, setExpanded] = useState(true);
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
@@ -117,9 +121,19 @@ export const AddEmployment = () => {
           {!kind ? (
             <IncomeTypeSelector onSelected={handleSelect} />
           ) : (
-            <FormProvider {...methods}>
-              <EmploymentHistoryFormMapper kind={kind} />
-            </FormProvider>
+            <>
+              <Box marginBottom={2}>
+                <ContentSection heading="Income Summary" expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
+                  <IncomeSummaryTable
+                    incomes={[...(incomeData?.currentIncomes ?? []), ...(incomeData?.previousIncomes ?? [])]}
+                  />
+                </ContentSection>
+              </Box>
+
+              <FormProvider {...methods}>
+                <EmploymentHistoryFormMapper kind={kind} />
+              </FormProvider>
+            </>
           )}
         </PageContent>
 

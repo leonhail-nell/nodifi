@@ -483,4 +483,30 @@ describe('Income Step', () => {
     cy.contains('Edit PAYG Employment').should('exist');
     cy.contains('Save & New').should('not.exist');
   });
+
+  it('renders income summary table with and without records', () => {
+    cy.clickButton('Income');
+
+    cy.contains('No Income').click();
+
+    cy.contains('Income Summary').should('exist');
+
+    cy.contains('No income records found').should('exist');
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${incomes.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.clickByData('primaryAction');
+
+    cy.clickButton('Employment');
+
+    cy.contains('Child Support').click();
+
+    cy.contains('Income Summary').should('exist');
+
+    cy.contains('PAYG Employment').should('exist');
+  });
 });

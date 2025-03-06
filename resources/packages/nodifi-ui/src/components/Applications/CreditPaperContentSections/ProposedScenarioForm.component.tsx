@@ -1,4 +1,4 @@
-import { CheckboxField, ContainedCheckbox, CreditPaperContentSection, FieldWrapper, LayoutGrid } from '@/components';
+import { CheckboxField, ContainedCheckbox, ContentSection, FieldWrapper, LayoutGrid } from '@/components';
 import { usePaginatedScenarios } from '@/hooks';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import { Autocomplete, FormControlLabel, Stack, TextField } from '@mui/material';
@@ -26,8 +26,8 @@ export const ProposedScenarioForm = () => {
   }, [setValue, scenarioOptions, proposedScenario.scenario]);
 
   return (
-    <CreditPaperContentSection
-      heading={'Propsed Scenario'}
+    <ContentSection
+      heading={'Proposed Scenario'}
       subHeading={scenarios?.data?.find((scenario) => scenario.id === proposedScenario.scenario)?.name}
       pageBreak={proposedScenario.pageBreak}
       enabled={proposedScenario.enabled}
@@ -112,6 +112,6 @@ export const ProposedScenarioForm = () => {
           control={<CheckboxField control={control} name={'proposedScenario.pageBreak'} />}
         />
       </Stack>
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

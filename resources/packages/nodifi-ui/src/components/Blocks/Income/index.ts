@@ -8,6 +8,7 @@ export * from './IncomeCard';
 export * from './IncomeDetails';
 export * from './IncomeFormMapper';
 export * from './IncomeSummary';
+export * from './IncomeSummaryTable';
 export * from './IncomeTable';
 export * from './IncomeTypeSelector';
 export * from './IndividualIncomeDetails';

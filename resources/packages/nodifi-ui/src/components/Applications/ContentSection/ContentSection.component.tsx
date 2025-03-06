@@ -13,14 +13,14 @@ import {
 } from '@mui/material';
 import { ReactElement, ReactNode } from 'react';
 
-interface CreditPaperConfigurationPanelProps extends AccordionProps {
+interface ContentSectionPanelProps extends AccordionProps {
   heading: string;
   subHeading?: string;
   pageBreak?: boolean;
-  enabled: boolean;
+  enabled?: boolean;
   expanded: boolean;
   children: NonNullable<ReactNode>;
-  onEnabled: (enabled: boolean) => void;
+  onEnabled?: (enabled: boolean) => void;
   onExpanded: (expanded: boolean) => void;
 }
 
@@ -43,7 +43,7 @@ const StyledAccordion = styled(Accordion)(({ theme }) => ({
   },
 }));
 
-export const CreditPaperContentSection = ({
+export const ContentSection = ({
   heading,
   subHeading,
   enabled,
@@ -53,17 +53,18 @@ export const CreditPaperContentSection = ({
   pageBreak = false,
   children,
   ...rest
-}: CreditPaperConfigurationPanelProps): ReactElement => {
+}: ContentSectionPanelProps): ReactElement => {
+  const computedEnabled = !!onEnabled ? enabled : true;
   return (
     <StyledAccordion
       onChange={(_, isExpanded) => {
-        if (enabled) {
+        if (computedEnabled) {
           onExpanded(isExpanded);
         }
       }}
       expanded={expanded}
       defaultExpanded
-      className={!enabled ? 'Mui-disabled' : ''}
+      className={!computedEnabled ? 'Mui-disabled' : ''}
       sx={{
         ...(pageBreak && {
           '&:after': {
@@ -82,7 +83,7 @@ export const CreditPaperContentSection = ({
     >
       <AccordionSummary
         expandIcon={<ExpandMore />}
-        className={!enabled ? 'Mui-disabled' : ''}
+        className={!computedEnabled ? 'Mui-disabled' : ''}
         sx={{
           my: 0,
           minHeight: '56px !important',
@@ -96,28 +97,30 @@ export const CreditPaperContentSection = ({
           </Box>
 
           <Box sx={{ px: 4, flexGrow: 1 }}>
-            <Typography sx={{ color: 'grey' }}>{!enabled ? 'Hidden' : subHeading}</Typography>
+            <Typography sx={{ color: 'grey' }}>{!computedEnabled ? 'Hidden' : subHeading}</Typography>
           </Box>
 
-          <IconButton
-            data-testid={'credit-paper-content-section-visibility'}
-            component={'span'}
-            disableRipple
-            onClick={(e) => {
-              e.stopPropagation();
-              onEnabled(!enabled);
-              onExpanded(!enabled);
-            }}
-            sx={{
-              zIndex: 666,
-              pointerEvents: 'auto',
-              '&:hover': {
-                backgroundColor: 'transparent',
-              },
-            }}
-          >
-            <VisibilityOff color={enabled ? 'disabled' : 'info'} />
-          </IconButton>
+          {!!onEnabled && (
+            <IconButton
+              data-testid={'credit-paper-content-section-visibility'}
+              component={'span'}
+              disableRipple
+              onClick={(e) => {
+                e.stopPropagation();
+                onEnabled(!computedEnabled);
+                onExpanded(!computedEnabled);
+              }}
+              sx={{
+                zIndex: 666,
+                pointerEvents: 'auto',
+                '&:hover': {
+                  backgroundColor: 'transparent',
+                },
+              }}
+            >
+              <VisibilityOff color={computedEnabled ? 'disabled' : 'info'} />
+            </IconButton>
+          )}
         </Stack>
       </AccordionSummary>
 

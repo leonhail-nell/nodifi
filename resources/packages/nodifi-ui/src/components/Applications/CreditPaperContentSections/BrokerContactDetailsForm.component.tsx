@@ -1,4 +1,4 @@
-import { CheckboxField, CreditPaperContentSection, FieldWrapper, LayoutGrid } from '@/components';
+import { CheckboxField, ContentSection, FieldWrapper, LayoutGrid } from '@/components';
 import { useCreditPaperGroupUsers } from '@/hooks';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import { formatAbnAcn } from '@/utils';
@@ -68,7 +68,7 @@ export const BrokerContactDetailsForm = ({
   );
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Broker Contact Details'}
       subHeading={brokerContactDetailsSubHeading}
       pageBreak={brokerContactDetailsWatch.pageBreak}
@@ -146,6 +146,6 @@ export const BrokerContactDetailsForm = ({
           control={<CheckboxField control={control} name={'brokerContactDetails.pageBreak'} />}
         />
       </LayoutGrid>
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

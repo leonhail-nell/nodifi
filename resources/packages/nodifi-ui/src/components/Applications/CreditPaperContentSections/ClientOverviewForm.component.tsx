@@ -1,7 +1,7 @@
 import {
   CheckboxField,
   ContainedCheckbox,
-  CreditPaperContentSection,
+  ContentSection,
   FieldWrapper,
   LayoutGrid,
   TextEditorField,
@@ -25,7 +25,7 @@ export const ClientOverviewForm = () => {
     .join(' • ');
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Client Overview'}
       subHeading={clientOverviewSubHeading}
       pageBreak={clientOverview.pageBreak}
@@ -138,6 +138,6 @@ export const ClientOverviewForm = () => {
           control={<CheckboxField control={control} name={'clientOverview.pageBreak'} />}
         />
       </Stack>
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

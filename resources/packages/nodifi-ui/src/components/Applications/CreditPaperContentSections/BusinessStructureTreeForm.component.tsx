@@ -1,4 +1,4 @@
-import { CheckboxField, ContainedCheckbox, CreditPaperContentSection } from '@/components';
+import { CheckboxField, ContainedCheckbox, ContentSection } from '@/components';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import { Button, FormControlLabel, Stack } from '@mui/material';
 import { useCallback } from 'react';
@@ -28,7 +28,7 @@ export const BusinessStructureTreeForm = () => {
   }, [setValue, optionsSelected, structures]);
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Business Structure Tree'}
       subHeading={businessStructureTreeSubHeading}
       pageBreak={businessStructureTree.pageBreak}
@@ -61,6 +61,6 @@ export const BusinessStructureTreeForm = () => {
           control={<CheckboxField control={control} name={'businessStructureTree.pageBreak'} />}
         />
       </Stack>
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

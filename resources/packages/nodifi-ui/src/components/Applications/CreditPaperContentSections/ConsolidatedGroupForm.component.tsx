@@ -1,4 +1,4 @@
-import { CheckboxField, ContainedCheckbox, CreditPaperContentSection, LayoutGrid } from '@/components';
+import { CheckboxField, ContainedCheckbox, ContentSection, LayoutGrid } from '@/components';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import { Button, FormControlLabel, Stack } from '@mui/material';
 import { useCallback } from 'react';
@@ -41,7 +41,7 @@ export const ConsolidatedGroupForm = () => {
   }, [setValue, optionsSelected]);
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Consolidated Group'}
       subHeading={consolidatedGroupSubHeading}
       pageBreak={consolidatedGroup.pageBreak}
@@ -113,6 +113,6 @@ export const ConsolidatedGroupForm = () => {
           control={<CheckboxField control={control} name={'consolidatedGroup.pageBreak'} />}
         />
       </Stack>
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

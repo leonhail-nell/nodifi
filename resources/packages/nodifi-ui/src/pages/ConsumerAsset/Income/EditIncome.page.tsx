@@ -1,6 +1,8 @@
 import {
+  ContentSection,
   DeleteDialog,
   IncomeFormMapper,
+  IncomeSummaryTable,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -23,8 +25,9 @@ import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import { Box } from '@mui/material';
 import { t } from 'i18next';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -39,6 +42,7 @@ export const EditIncome = () => {
   const navigate = useNavigate();
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
   const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
+  const [expanded, setExpanded] = useState(true);
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
@@ -212,6 +216,14 @@ export const EditIncome = () => {
       </PageHeader>
 
       <PageContent isLoading={isFetching}>
+        <Box marginBottom={2}>
+          <ContentSection heading="Income Summary" expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
+            <IncomeSummaryTable
+              incomes={[...(applicantIncomes?.currentIncomes ?? []), ...(applicantIncomes?.previousIncomes ?? [])]}
+            />
+          </ContentSection>
+        </Box>
+
         <FormProvider {...methods}>
           <IncomeFormMapper kind={kind} applicants={applicants} />
         </FormProvider>

@@ -1,4 +1,4 @@
-import { ColorInputField, CreditPaperContentSection, FieldWrapper, LayoutGrid } from '@/components';
+import { ColorInputField, ContentSection, FieldWrapper, LayoutGrid } from '@/components';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import RestoreOutlined from '@mui/icons-material/RestoreOutlined';
 import { IconButton, InputAdornment, OutlinedInput, Tooltip } from '@mui/material';
@@ -24,7 +24,7 @@ export const CoverPageForm = ({
   }, [coverPage.title, coverPage.subtitle]);
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Cover Page'}
       subHeading={coverPageSubHeading}
       enabled={coverPage.enabled}
@@ -118,6 +118,6 @@ export const CoverPageForm = ({
           )}
         />
       </LayoutGrid>
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

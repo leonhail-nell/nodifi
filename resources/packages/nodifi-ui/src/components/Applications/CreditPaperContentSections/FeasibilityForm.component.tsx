@@ -1,4 +1,4 @@
-import { CheckboxField, CreditPaperContentSection } from '@/components';
+import { CheckboxField, ContentSection } from '@/components';
 import { DateFormat } from '@/constants';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import {
@@ -51,7 +51,7 @@ export const FeasibilityForm = () => {
   }, [setValue, optionsSelected, businesses, people]);
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Feasibility'}
       pageBreak={feasibility.pageBreak}
       enabled={feasibility.enabled}
@@ -176,6 +176,6 @@ export const FeasibilityForm = () => {
           control={<CheckboxField control={control} name={'feasibility.pageBreak'} />}
         />
       </Stack>
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

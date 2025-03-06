@@ -1,4 +1,4 @@
-import { CheckboxField, CreditPaperContentSection } from '@/components';
+import { CheckboxField, ContentSection } from '@/components';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import { Button, FormControlLabel, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -52,7 +52,7 @@ export const PeopleDetailsForm = () => {
   }, [setValue, optionsSelected, people]);
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'People Details'}
       subHeading={peopleDetailsSubHeading}
       pageBreak={peopleDetails.pageBreak}
@@ -130,6 +130,6 @@ export const PeopleDetailsForm = () => {
         data-testid={'businessDetails.pageBreak'}
         control={<CheckboxField control={control} name={'peopleDetails.pageBreak'} />}
       />
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };

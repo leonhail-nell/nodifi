@@ -1,6 +1,8 @@
 import {
+  ContentSection,
   DeleteDialog,
   EmploymentHistoryFormMapper,
+  IncomeSummaryTable,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -9,14 +11,23 @@ import {
   PageTitle,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useApplicant, useApplicationType, useDeleteIncome, useIncome, useModal, useUpdateIncome } from '@/hooks';
+import {
+  useApplicant,
+  useApplicationType,
+  useDeleteIncome,
+  useIncome,
+  useIncomes,
+  useModal,
+  useUpdateIncome,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import { Box } from '@mui/material';
 import { t } from 'i18next';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -24,12 +35,14 @@ export const EditEmployment = () => {
   const { application, person, income: incomeId } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data: income, isSuccess, isFetching } = useIncome(application, person, incomeId, { useErrorBoundary: true });
+  const { data: incomes } = useIncomes(application, person);
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const { mutate: updateIncome, isLoading: updateIncomeIsLoading } = useUpdateIncome();
   const { mutate: deleteIncome } = useDeleteIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
+  const [expanded, setExpanded] = useState(true);
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
@@ -202,6 +215,12 @@ export const EditEmployment = () => {
         </PageHeader>
 
         <PageContent isLoading={isFetching}>
+          <Box marginBottom={2}>
+            <ContentSection heading="Income Summary" expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
+              <IncomeSummaryTable incomes={[...(incomes?.currentIncomes ?? []), ...(incomes?.previousIncomes ?? [])]} />
+            </ContentSection>
+          </Box>
+
           <FormProvider {...methods}>
             <EmploymentHistoryFormMapper kind={kind} />
           </FormProvider>

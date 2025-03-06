@@ -1,4 +1,4 @@
-import { CheckboxField, CreditPaperContentSection } from '@/components';
+import { CheckboxField, ContentSection } from '@/components';
 import { CreditPaperContentSchemaType } from '@/schemas';
 import { FormControlLabel } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
@@ -9,7 +9,7 @@ export const TableOfContentsForm = () => {
   const tableOfContents = watch('tableOfContents');
 
   return (
-    <CreditPaperContentSection
+    <ContentSection
       heading={'Table of Contents'}
       pageBreak={tableOfContents.pageBreak}
       enabled={tableOfContents.enabled}
@@ -23,6 +23,6 @@ export const TableOfContentsForm = () => {
         data-testid={'tableOfContents.pageBreak'}
         control={<CheckboxField control={control} name={'tableOfContents.pageBreak'} />}
       />
-    </CreditPaperContentSection>
+    </ContentSection>
   );
 };
