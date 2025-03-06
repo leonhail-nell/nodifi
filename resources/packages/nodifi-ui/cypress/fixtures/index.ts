@@ -14,6 +14,7 @@ import business from './business.json';
 import businessEntities from './businessEntities.json';
 import businesses from './businesses.json';
 import calculator from './calculator.json';
+import calculatorApplicants from './calculatorApplicants.json';
 import connectors from './connectors.json';
 import cpdd from './cpdd.json';
 import creditPaper from './creditPaper.json';
@@ -43,7 +44,7 @@ import preferencesAndPriorities from './preferencesAndPriorities.json';
 import primaryEntity from './primaryEntity.json';
 import privacyRecipients from './privacyRecipients.json';
 import quotes from './quotes.json';
-import recipients from './recipcients.json';
+import recipients from './recipients.json';
 import references from './references.json';
 import referral from './referral.json';
 import referralHub from './referralHub.json';
@@ -57,6 +58,7 @@ import scenarios from './scenarios.json';
 import securities from './securities.json';
 import servicing from './servicing.json';
 import simpleKYC from './simpleKYC.json';
+import statementOfPosition from './statementOfPosition.json';
 import structure from './structure.json';
 import suggestedTarget from './suggestedTarget.json';
 import theme from './theme.json';
@@ -79,6 +81,7 @@ export {
   businessEntities,
   businesses,
   calculator,
+  calculatorApplicants,
   connectors,
   cpdd,
   creditPaper,
@@ -122,6 +125,7 @@ export {
   securities,
   servicing,
   simpleKYC,
+  statementOfPosition,
   structure,
   suggestedTarget,
   theme,

@@ -5,9 +5,11 @@ declare(strict_types=1);
 use App\Enums\Crm;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
 use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\Group;
+use App\Models\Application\Liability;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -353,6 +355,36 @@ it('resolves a display name', function (array $attributes, string $displayName) 
         'displayName' => 'My Business',
     ],
 ]);
+
+it('identifies whether a business has assets or liabilities', function () {
+    expect(
+        Business::factory()
+            ->has(Asset::factory())
+            ->create()
+            ->hasAssetsOrLiabilities()
+    )->toBeTrue();
+
+    expect(
+        Business::factory()
+            ->has(Liability::factory())
+            ->create()
+            ->hasAssetsOrLiabilities()
+    )->toBeTrue();
+
+    expect(
+        Business::factory()
+            ->has(Asset::factory())
+            ->has(Liability::factory())
+            ->create()
+            ->hasAssetsOrLiabilities()
+    )->toBeTrue();
+
+    expect(
+        Business::factory()
+            ->create()
+            ->hasAssetsOrLiabilities()
+    )->toBeFalse();
+});
 
 dataset('abnProvider', function () {
     yield 'No spaces' => ['89105230019'];

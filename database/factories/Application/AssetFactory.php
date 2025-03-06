@@ -66,6 +66,14 @@ class AssetFactory extends Factory
         ]);
     }
 
+    public function businessAccount()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) AssetKind::businessAccount(),
+            'asset_value' => 54321,
+        ]);
+    }
+
     public function ownerOccupied()
     {
         return $this->state(fn () => [

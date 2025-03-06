@@ -51,6 +51,7 @@ import { useGetApplicationQuote } from './useGetApplicationQuote.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
 import { useGetBusinessesAttached } from './useGetBusinessesAttached.mock';
 import { useGetCalculator } from './useGetCalculator.mock';
+import { useGetCalculatorApplicants } from './useGetCalculatorApplicants.mock';
 import { useGetCpddDetails } from './useGetCpddDetails.mock';
 import { useGetFinancialAnalysis } from './useGetFinancialAnalysis.mock';
 import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator.mock';
@@ -92,6 +93,8 @@ import { useSendFactFind } from './useSendFactFind.mock';
 import { useSendPrivacyAndCreditGuide } from './useSendPrivacyAndCreditGuide.mock';
 import { useServiceabilityCalculator } from './useServiceabilityCalculator.mock';
 import { useSimpleKYC } from './useSimpleKYC.mock';
+import { useStatementOfPosition } from './useStatementOfPosition.mock';
+import { useStatementOfPositionPrefillPersonAssetsLiabilities } from './useStatementOfPositionPrefillPersonAssetsLiabilities.mock';
 import { useStructure } from './useStructure.mock';
 import { useSubmitCoPilotApplication } from './useSubmitCoPilotApplication.mock';
 import { useSuggestedTarget } from './useSuggestedTarget.mock';
@@ -219,4 +222,7 @@ export const handlers = [
   ...useCreateCoPilotApplication,
   ...useGetBrokerAcknowledgementRecipients,
   ...useGenerateBrokerAcknowledgement,
+  ...useGetCalculatorApplicants,
+  ...useStatementOfPosition,
+  ...useStatementOfPositionPrefillPersonAssetsLiabilities,
 ];

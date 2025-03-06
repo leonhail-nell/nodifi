@@ -6,7 +6,9 @@ use App\Calculators\Controllers\CalculatorApplicantsController;
 use App\Calculators\Data\CalculatorApplicantsData;
 use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
 use App\Models\Application\Business;
+use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -24,13 +26,13 @@ beforeEach(function () {
 
     // Primary borrower.
     AddApplicationPart::make($this->application)
-        ->add($this->applicant = Business::factory()->companyPartner()->create())
+        ->add($this->applicant = Business::factory()->has(Asset::factory())->companyPartner()->create())
         ->toLoan()
         ->asPrimaryApplicant()
         ->save();
 
     AddApplicationPart::make($this->application)
-        ->add($partnerTrust1 = Business::factory()->trust()->create())
+        ->add($partnerTrust1 = Business::factory()->has(Liability::factory())->trust()->create())
         ->to($this->applicant)
         ->as(Kinds\Part::partner())
         ->save();
@@ -152,4 +154,22 @@ describe(CalculatorApplicantsController::class, function () {
             6,
         ],
     ]);
+
+    it('provides whether an applicant has assets or liabilities associated to them', function () {
+        Passport::actingAs(test()->application->owner);
+
+        getJson(
+            uri: route('api.v2.applications.calculators.possible-applicants', [test()->application, CalculatorType::StatementOfPosition])
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response): void {
+                expect($response)
+                    ->toHaveDataStructure(CalculatorApplicantsData::class)
+                    ->and($response->json())
+                    ->availableApplicants->toHaveCount(11)
+                    ->availableApplicants->{0}->hasAssetsOrLiabilities->toBeTrue()
+                    ->availableApplicants->{1}->hasAssetsOrLiabilities->toBeTrue()
+                    ->availableApplicants->{2}->hasAssetsOrLiabilities->toBeFalse();
+            });
+    });
 });

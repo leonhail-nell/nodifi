@@ -3,6 +3,7 @@ export * from './BusinessInvestmentsTable';
 export * from './CashInBankTable';
 export * from './InvestmentsAndSuperannuationTable';
 export * from './OtherAssetsTable';
+export * from './PrefillAssetsLiabilitiesDialog';
 export * from './PropertyTable';
 export * from './StatementOfPosition.types';
 export * from './StatementOfPositionForm.component';

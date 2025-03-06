@@ -228,4 +228,28 @@ class Input extends CalculatorInput
                 )])
             )->all();
     }
+
+    public function merge(Input $input): self
+    {
+        return new self(
+            description: $input->description,
+            cash: $this->filterEmptyRows($this->cash->merge($input->cash)),
+            property: $this->filterEmptyRows($this->property->merge($input->property)),
+            business: $this->filterEmptyRows($this->business->merge($input->business)),
+            investment: $this->filterEmptyRows($this->investment->merge($input->investment)),
+            vehicle: $this->filterEmptyRows($this->vehicle->merge($input->vehicle)),
+            other: $this->filterEmptyRows($this->other->merge($input->other)),
+        );
+    }
+
+    private function filterEmptyRows(DataCollection $collection): DataCollection
+    {
+        if (count($collection) < 2) {
+            return $collection;
+        }
+
+        return $collection
+            ->filter(fn (AssetLiability $assetLiability): bool => ! $assetLiability->isEmptyRow())
+            ->values();
+    }
 }

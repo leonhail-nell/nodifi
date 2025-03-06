@@ -38,6 +38,7 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\CalculatePr
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\DownloadPropertyDevelopmentFundingWorksheetController;
 use App\Calculators\StatementsOfPosition\Controllers\CalculateStatementOfPositionController;
 use App\Calculators\StatementsOfPosition\Controllers\DownloadStatementOfPositionController;
+use App\Calculators\StatementsOfPosition\Controllers\PrefillPersonAssetsLiabilitiesController;
 use App\Calculators\StructuredPayments\Controllers\CalculateStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Controllers\CreateOrUpdateStructuredPaymentsController;
 use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsCsvController;
@@ -320,6 +321,9 @@ Route::middleware('auth:mycrm,api')->group(function () {
                     Route::get('/', GetFeasibilityController::class)->name('index');
                     Route::get('businesses', GetBusinessCalculatorController::class)->name('businesses');
                     Route::get('people', GetPeopleCalculatorController::class)->name('people');
+
+                    Route::patch('statement-of-position/people/{person:id}/prefill-input', PrefillPersonAssetsLiabilitiesController::class)
+                        ->name('statement-of-position.people.prefill-input');
                 });
 
                 Route::prefix('incomes')->name('incomes.')->group(function () {

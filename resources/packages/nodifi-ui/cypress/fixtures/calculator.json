@@ -2102,5 +2102,114 @@
                 }
             }
         }
+        ,
+        "statementOfPosition": {
+            "id": "242235554422323232",
+            "type": "Statement Of Position",
+            "createdAt": "2025-02-18",
+            "description": "Test Description",
+            "aggregationMethod": null,
+            "dataSource": null,
+            "isAggregable": false,
+            "input": {
+                "description": "Test Description",
+                "cash": [
+                    {
+                        "asset": {
+                            "amount": {
+                                "value": "2333.00",
+                                "currency": "$2,333.00"
+                            },
+                            "description": "Cash Savings"
+                        },
+                        "liability": {
+                            "amount": {
+                                "value": "4233.00",
+                                "currency": "$4,233.00"
+                            },
+                            "description": "Credit Card Debt"
+                        }
+                    }
+                ],
+                "property": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": {
+                                "value": "42233.00",
+                                "currency": "$42,233.00"
+                            },
+                            "description": "Another Unrelated Mortgage"
+                        }
+                    }
+                ],
+                "business": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": null,
+                            "description": null
+                        }
+                    }
+                ],
+                "investment": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": null,
+                            "description": null
+                        }
+                    }
+                ],
+                "vehicle": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": null,
+                            "description": null
+                        }
+                    }
+                ],
+                "other": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": null,
+                            "description": null
+                        }
+                    }
+                ]
+            },
+            "output": null,
+            "isForConsolidatedGroup": false,
+            "aggregateChildren": [],
+            "analysis": null,
+            "parties": [
+                {
+                    "id": "282659214744068096",
+                    "kind": {
+                        "id": "5-1",
+                        "name": "Business"
+                    },
+                    "name": "My Business",
+                    "hasAssetsOrLiabilities": false
+                }
+            ]
+        }
     }
 }

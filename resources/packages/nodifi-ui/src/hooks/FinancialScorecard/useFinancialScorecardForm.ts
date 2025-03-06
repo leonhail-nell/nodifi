@@ -81,7 +81,9 @@ export const useFinancialScorecardForm = () => {
             input: {
               selectedBusiness:
                 data?.parties?.at(0) ??
-                (data?.isAggregable ? { id: '', kind: { id: '', name: '' }, name: 'Consolidated Group' } : undefined),
+                (data?.isAggregable
+                  ? { id: '', kind: { id: '', name: '' }, name: 'Consolidated Group', hasAssetsOrLiabilities: false }
+                  : undefined),
               businessId: data?.parties?.at(0)?.id || data?.id,
               businessName: data?.parties?.at(0)?.name || '',
               collectedIncomeExpenseAdjustments: data.input.collectedIncomeExpenseAdjustments.map((adjustment) => ({

@@ -1926,11 +1926,6 @@ parameters:
 			path: app/Calculators/Data/FinancialAnalysisData.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
-			path: app/Calculators/Data/PartyData.php
-
-		-
 			message: "#^Parameter \\#1 \\$content of function response expects array\\|Illuminate\\\\Contracts\\\\View\\\\View\\|string\\|null, App\\\\Calculators\\\\FinancialScorecards\\\\Data\\\\Period given\\.$#"
 			count: 1
 			path: app/Calculators/FinancialScorecards/Controllers/AnnualiseFinancialPeriodController.php

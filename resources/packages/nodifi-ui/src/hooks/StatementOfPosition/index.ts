@@ -5,3 +5,4 @@ export * from './useStatementOfPosition';
 export * from './useStatementOfPositionExport';
 export * from './useStatementOfPositionForm';
 export * from './useStatementOfPositionFormExport';
+export * from './useStatementOfPositionPrefillPersonAssetsLiabilities';

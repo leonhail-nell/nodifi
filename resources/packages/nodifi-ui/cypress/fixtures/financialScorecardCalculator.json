@@ -2788,7 +2788,8 @@
             "id": "5-1",
             "name": "Business"
           },
-          "name": "Steve test co"
+          "name": "Steve test co",
+          "hasAssetsOrLiabilities": false
         }
       ],
       "description": ""

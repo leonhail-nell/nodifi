@@ -7,4 +7,5 @@ export const partySchema = z.object({
     name: z.string(),
   }),
   name: z.string(),
+  hasAssetsOrLiabilities: z.boolean(),
 });

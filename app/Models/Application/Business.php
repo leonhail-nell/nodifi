@@ -387,6 +387,11 @@ class Business extends Model implements FamResource
         return $this->incomes()->where('kind_id', Kinds\Income::businessIncome())->first();
     }
 
+    public function hasAssetsOrLiabilities(): bool
+    {
+        return $this->assets->isNotEmpty() || $this->liabilities->isNotEmpty();
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(

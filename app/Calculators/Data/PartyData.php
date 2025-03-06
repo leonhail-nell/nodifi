@@ -18,23 +18,26 @@ class PartyData extends Data
         public string $id,
         public KindData $kind,
         public string $name,
+        public bool $hasAssetsOrLiabilities,
     ) {}
 
-    public static function fromBusiness(Business $business): static
+    public static function fromBusiness(Business $business): self
     {
-        return new static(
+        return new self(
             id: $business->id,
             kind: new KindData(Kind::Business->value, Kind::Business->name),
             name: $business->display_name,
+            hasAssetsOrLiabilities: $business->hasAssetsOrLiabilities(),
         );
     }
 
-    public static function fromPerson(Person $person): static
+    public static function fromPerson(Person $person): self
     {
-        return new static(
+        return new self(
             id: $person->id,
             kind: new KindData(Kind::Person->value, Kind::Person->name),
             name: $person->name ?: 'Person',
+            hasAssetsOrLiabilities: $person->hasAssetsOrLiabilities(),
         );
     }
 }

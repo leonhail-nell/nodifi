@@ -10,17 +10,6 @@ export const transformStatementOfPositionCalculator = (
     input: BaseCalculatorInput & App.Calculators.StatementsOfPosition.Data.Input;
   }
 ): StatementOfPositionCalculatorFormSchemaType => {
-  const statementOfPositionMap = (item: App.Calculators.StatementsOfPosition.Data.AssetLiability) => ({
-    asset: {
-      description: item?.asset?.description || '',
-      amount: item?.asset?.amount?.currency || '',
-    },
-    liability: {
-      description: item?.liability?.description || '',
-      amount: item?.liability?.amount?.currency || '',
-    },
-  });
-
   return {
     type: CalculatorsEnumsCalculatorType.StatementOfPosition,
     parties: data.parties || [],
@@ -37,6 +26,17 @@ export const transformStatementOfPositionCalculator = (
     },
   };
 };
+
+export const statementOfPositionMap = (item: App.Calculators.StatementsOfPosition.Data.AssetLiability) => ({
+  asset: {
+    description: item?.asset?.description || '',
+    amount: item?.asset?.amount?.currency || '',
+  },
+  liability: {
+    description: item?.liability?.description || '',
+    amount: item?.liability?.amount?.currency || '',
+  },
+});
 
 export const useGetStatementOfPositionCalculator = (application?: string, calculator?: string) => {
   const { client } = useHttpClientContext();

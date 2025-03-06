@@ -1,0 +1,182 @@
+{
+    "input": {
+        "get": {
+            "mergedInput": {
+                "description": "Test Description",
+                "cash": [
+                    {
+                        "asset": {
+                            "amount": {
+                                "value": "2333.00",
+                                "currency": "$2,333.00"
+                            },
+                            "description": "Cash Savings"
+                        },
+                        "liability": {
+                            "amount": {
+                                "value": "4233.00",
+                                "currency": "$4,233.00"
+                            },
+                            "description": "Credit Card Debt"
+                        }
+                    }
+                ],
+                "property": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": {
+                                "value": "42233.00",
+                                "currency": "$42,233.00"
+                            },
+                            "description": "Another Unrelated Mortgage"
+                        }
+                    },
+                    {
+                        "asset": {
+                            "amount": {
+                                "value": "1500000.00",
+                                "currency": "$1,500,000.00"
+                            },
+                            "description": "Owner Occupied"
+                        },
+                        "liability": {
+                            "amount": {
+                                "value": "400000.00",
+                                "currency": "$400,000.00"
+                            },
+                            "description": "Mortgage - Owner Occupied (CBA)"
+                        }
+                    }
+                ],
+                "business": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": null,
+                            "description": null
+                        }
+                    }
+                ],
+                "investment": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": null,
+                            "description": null
+                        }
+                    }
+                ],
+                "vehicle": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": null,
+                            "description": null
+                        }
+                    }
+                ],
+                "other": [
+                    {
+                        "asset": {
+                            "amount": null,
+                            "description": null
+                        },
+                        "liability": {
+                            "amount": null,
+                            "description": null
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "output": {
+        "initial": { 
+            "assetsAmount": {
+                "value": "1502333.00",
+                "currency": "$1,502,333.00"
+            },
+            "liabilitiesAmount": {
+                "value": "446466.00",
+                "currency": "$446,466.00"
+            },
+            "netPosition": {
+                "value": "1055867.00",
+                "currency": "$1,055,867.00"
+            },
+            "cash": {
+                "assetTotal": {
+                    "value": "2333.00",
+                    "currency": "$2,333.00"
+                },
+                "liabilityTotal": {
+                    "value": "4233.00",
+                    "currency": "$4,233.00"
+                }
+            },
+            "property": {
+                "assetTotal": {
+                    "value": "1500000.00",
+                    "currency": "$1,500,000.00"
+                },
+                "liabilityTotal": {
+                    "value": "442233.00",
+                    "currency": "$442,233.00"
+                }
+            },
+            "investment": {
+                "assetTotal": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                },
+                "liabilityTotal": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                }
+            },
+            "vehicle": {
+                "assetTotal": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                },
+                "liabilityTotal": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                }
+            },
+            "business": {
+                "assetTotal": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                },
+                "liabilityTotal": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                }
+            },
+            "other": {
+                "assetTotal": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                },
+                "liabilityTotal": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                }
+            }
+        }   
+    }
+}
