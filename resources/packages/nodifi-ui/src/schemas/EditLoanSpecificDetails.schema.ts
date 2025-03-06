@@ -22,6 +22,8 @@ export const feeRequirementsSchema = z.object({
   ppsrFeeFinanced: z.boolean(),
   otherBankFees: z.string(),
   otherBankFeesFinanced: z.boolean(),
+  totalFinancedFees: z.string(),
+  totalUpfrontFees: z.string(),
 });
 
 export const payoutFeesSchema = z.object({

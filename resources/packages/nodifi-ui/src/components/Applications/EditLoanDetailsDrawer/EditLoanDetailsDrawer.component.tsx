@@ -12,21 +12,28 @@ import { Modal, ProductTypeOptions, productTypeOptionsForApplication } from '@/c
 import { useApplication, useGetLoanSpecificDetails, useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
-import { EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { EnumsApplicationsProductType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Box, CircularProgress, Divider, Stack, TextField, Typography } from '@mui/material';
 import { ReactNode, useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
-const LoanDetailsSection = ({ title, children }: { title: string; children: ReactNode }) => {
+const LoanDetailsSection = ({
+  title,
+  children,
+  subtitle,
+}: {
+  title: string;
+  children: ReactNode;
+  subtitle?: string;
+}) => {
   return (
     <>
-      <Stack direction="row" spacing={2}>
+      <Stack direction={{ xs: 'column', xl: 'row' }} spacing={2}>
         <Box minWidth={300}>
-          <Typography paddingBottom={2} variant="h4">
-            {title}
-          </Typography>
+          <Typography variant="h4">{title}</Typography>
+          {subtitle && <Typography variant={'small'}>{subtitle}</Typography>}
         </Box>
 
         <Box flex={1}>{children}</Box>
@@ -70,6 +77,8 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     register,
     reset,
     watch,
+    setValue,
+    resetField,
   } = useForm<EditLoanSpecificDetailsSchemaType>({
     resolver: zodResolver(editLoanSpecificDetailsSchema),
     mode: 'onBlur',
@@ -103,6 +112,8 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         ppsrFeeFinanced: false,
         otherBankFees: '',
         otherBankFeesFinanced: false,
+        totalFinancedFees: '',
+        totalUpfrontFees: '',
       },
     },
     ...(isSuccess && {
@@ -138,6 +149,8 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
           ppsrFeeFinanced: loanDetails?.fundingInsuranceData.ppsrFeeFinanced,
           otherBankFees: loanDetails?.fundingInsuranceData.otherBankFees?.value ?? '',
           otherBankFeesFinanced: loanDetails?.fundingInsuranceData.otherBankFeesFinanced,
+          totalFinancedFees: loanDetails?.fundingInsuranceData.totalFinancedFees?.value ?? '',
+          totalUpfrontFees: loanDetails?.fundingInsuranceData.totalUpfrontFees?.value ?? '',
         },
       },
     }),
@@ -181,6 +194,15 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     )();
   }, [handleSubmit, handleClose, updateLoanDetails, application, addNotification, onSave]);
 
+  const productType = watch('productType');
+  const showAmountRequired = useMemo(
+    () =>
+      productType === EnumsApplicationsProductType.PersonalLoan ||
+      productType === EnumsApplicationsProductType.BusinessFunding ||
+      productType === EnumsApplicationsProductType.InsurancePremiumFunding,
+    [productType]
+  );
+
   return (
     <BaseDrawer
       open={isOpen}
@@ -214,7 +236,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         <>
           <Stack spacing={2}>
             <LoanDetailsSection title="Product">
-              <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }} alignItems={'center'}>
+              <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }} alignItems={'center'}>
                 <FieldWrapper
                   fieldId={'productType'}
                   label={'Product Type'}
@@ -244,8 +266,8 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
 
             <LoanDetailsSection title="Loan Details">
               <Stack spacing={2}>
-                <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }} alignItems={'center'}>
-                  {loanDetails?.isUnsecured ? (
+                <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }} alignItems={'center'}>
+                  {showAmountRequired ? (
                     <FieldWrapper
                       fieldId={'requiredLoanAmount'}
                       label={'Amount Required'}
@@ -276,28 +298,22 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
 
                 <Divider />
 
-                <LenderLoanDetails
-                  control={control}
-                  lenders={lenders}
-                  register={register}
-                  isSecured={!loanDetails?.isUnsecured}
-                  watch={watch}
-                />
+                <LenderLoanDetails control={control} lenders={lenders} register={register} watch={watch} />
+              </Stack>
+            </LoanDetailsSection>
 
-                <FeesRequirements
-                  control={control}
-                  watch={watch}
-                  initialTotalUpfrontFees={Number(loanDetails?.fundingInsuranceData.totalUpfrontFees?.value)}
-                  initialTotalFinancedFees={Number(loanDetails?.fundingInsuranceData.totalFinancedFees?.value)}
-                  isSecured={!loanDetails?.isUnsecured}
-                  isPersonalLoan={
-                    loanDetails?.lenderDetailsData.loanType === EnumsReferralHubsReferralHubLoanType.PersonalLoan
-                  }
-                />
+            <LoanDetailsSection title="Fees and Requirements" subtitle="All fees are inclusive of GST">
+              <Stack spacing={2}>
+                <LayoutGrid columns={12} alignItems={'center'}>
+                  <FeesRequirements control={control} watch={watch} setValue={setValue} resetField={resetField} />
+                </LayoutGrid>
+              </Stack>
+            </LoanDetailsSection>
 
+            <LoanDetailsSection title="Lender Submission Notes">
+              <Stack spacing={2}>
                 <FieldWrapper
                   fieldId={'lenderNotes'}
-                  label={'Lender Notes'}
                   error={!!errors.lenderNotes}
                   errorMessage={errors.lenderNotes?.message}
                   renderField={(error) => (
