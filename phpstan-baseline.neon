@@ -3356,21 +3356,6 @@ parameters:
 			path: app/Data/Quotes/ResultData.php
 
 		-
-			message: "#^Cannot access property \\$default_group_id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Data/Referral/ReferralData.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\User\\|null\\.$#"
-			count: 2
-			path: app/Data/Referral/ReferralData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
-			path: app/Data/Referral/ReferralData.php
-
-		-
 			message: "#^Parameter \\#2 \\$guid of class App\\\\Data\\\\Scenarios\\\\ScenarioData constructor expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Data/Scenarios/ScenarioData.php
@@ -38037,11 +38022,6 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\ReferralHub\\:\\:\\$created_at\\.$#"
-			count: 2
-			path: app/ReferralHubs/Data/ReferralHubData.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\ReferralHub\\:\\:\\$logo_path\\.$#"
 			count: 2
 			path: app/ReferralHubs/Data/ReferralHubData.php
 

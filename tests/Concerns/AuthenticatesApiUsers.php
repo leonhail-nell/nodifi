@@ -52,6 +52,21 @@ trait AuthenticatesApiUsers
     }
 
     /**
+     * Generate a user personal access token with relevant scopes and return the relevant authorisation header.
+     *
+     * @return array<string, string>
+     */
+    public function authenticateAsPat(User $user, ?string $name = 'Personal Access Token', Scope ...$scopes): array
+    {
+        $token = $user->createToken(
+            $name,
+            collect($scopes)?->map?->value->toArray() ?: []
+        )->accessToken;
+
+        return ['Authorization' => "Bearer {$token}"];
+    }
+
+    /**
      * Generate a password grant token and return relevant authorisation header.
      *
      * @return array<string, string>

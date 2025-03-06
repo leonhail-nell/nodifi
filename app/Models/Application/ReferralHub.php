@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read \App\Models\Application\Group $group
+ * @property-read string $logo_path
  */
 class ReferralHub extends Model
 {
@@ -145,7 +146,7 @@ class ReferralHub extends Model
     protected function logoPath(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->group->logoPath()
+            get: fn (): string => $this->group->logoPath()
         );
     }
 }

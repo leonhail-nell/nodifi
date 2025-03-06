@@ -12,6 +12,7 @@
 */
 
 use App\Csp\AutomaticPolicy;
+use App\Enums\ClientApi\Scope;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
@@ -48,6 +49,10 @@ use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
+use App\Models\Application\Application;
+use App\ReferralHubs\Http\Controllers\CreateReferralController;
+use App\ReferralHubs\Http\Controllers\GetAvailableHubsController;
+use App\ReferralHubs\Http\Controllers\GetReferralStatusController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
 use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
@@ -68,6 +73,24 @@ Route::middleware([
         Route::post('/initialize', InitializeController::class)->name('initialize');
         Route::post('/run-quote', RunQuoteController::class)->name('run-quote');
         Route::post('/submit', SubmitController::class)->name('submit');
+    });
+});
+
+// Client credentials routes.
+Route::middleware('client')->prefix('client')->name('client.')->group(function () {
+    Route::prefix('referrals')->name('referrals.')->middleware(['auth:api', 'client:'.Scope::SubmitReferral->value])->group(function () {
+        Route::post('/', CreateReferralController::class)
+            ->name('create');
+
+        Route::get('/hubs', GetAvailableHubsController::class)
+            ->name('hubs');
+
+        Route::bind('referral', function ($referral) {
+            return Application::where('guid', $referral)->firstOrFail();
+        });
+
+        Route::get('{referral:guid}/status', GetReferralStatusController::class)
+            ->name('status');
     });
 });
 

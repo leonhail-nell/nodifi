@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Data\Referral;
 
-use App\Data\Data;
+use App\Enums\ReferralHubs\ReferralLoanType;
 use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Http\Requests\Pages\CreateTickFlickRequest;
+use App\Leads\Enum\State;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -15,8 +16,10 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
+use App\ReferralHubs\Http\Requests as ReferralHubsRequests;
+use App\User;
 
-class ReferralData extends Data
+final readonly class ReferralData
 {
     public function __construct(
         public string $groupId,
@@ -30,9 +33,11 @@ class ReferralData extends Data
         public string $clientMobile,
         public string $notes,
         public bool $isForBusinessPurposes,
+        public ?string $clientState = '',
         public ?string $clientOtherPhone = null,
         public ?bool $clientPermissionGiven = false,
         public ?string $employerName = '',
+        public ?string $externalId = null,
         public ?string $referredToId = null,
         public ?string $referredById = null,
         public ?Purchase $purchase = null,
@@ -41,11 +46,10 @@ class ReferralData extends Data
 
     public static function fromCreateTickFlickRequest(CreateTickFlickRequest $request): self
     {
-        $lmgafReferralHub = ReferralHub::triggerAssisterSubmission()
-            ->supportsCoPilot()
+        $lmgafReferralHub = ReferralHub::supportsCoPilot()
             ->first();
 
-        return new static(
+        return new self(
             referredToId: $lmgafReferralHub?->id,
             referredById: $request->user()?->id,
             groupId: $request->input('group_id'),
@@ -65,6 +69,8 @@ class ReferralData extends Data
 
     public static function fromCreateReferralRequest(CreateReferralRequest $request, ReferralHub $referralHub): self
     {
+        /** @var \App\User */
+        $currentUser = $request->user();
         $isForBusiness = $request->boolean('isForBusiness');
         $isAssetFinance = $request->filled('loanPurpose');
 
@@ -73,11 +79,10 @@ class ReferralData extends Data
             $isAssetFinance => LoanType::assetFinance(),
             default => LoanType::unsecured(),
         };
-        $currentUser = $request->user();
 
-        return new static(
+        return new self(
             groupId: $referralHub->trigger_assister_submission
-                ? $currentUser->default_group_id
+                ? $currentUser->defaultGroup()->firstOrFail()->id
                 : $referralHub->group->id,
             ownerId: $referralHub->trigger_assister_submission
                 ? $currentUser->id
@@ -103,6 +108,40 @@ class ReferralData extends Data
             purchase: $isAssetFinance
                 ? Purchase::from($request->input('loanPurpose'))
                 : null,
+        );
+    }
+
+    public static function fromHubCreateReferralRequest(ReferralHubsRequests\CreateReferralRequest $request, User $referrer): self
+    {
+        $referralHub = ReferralHub::whereKey($request->input('referral_hub_id'))->firstOrFail();
+        $referralType = $request->enum('referral_loan_type', ReferralLoanType::class) ?: ReferralLoanType::CommercialAsset;
+        $isForBusiness = $referralType->toReferralHubLoanType()->isFinanceForBusiness();
+
+        return new self(
+            groupId: $referralHub->trigger_assister_submission
+                ? $referrer->defaultGroup()->firstOrFail()->id
+                : $referralHub->group->id,
+            ownerId: $referralHub->trigger_assister_submission
+                ? $referrer->id
+                : $referralHub->group->groupAppManagers()->firstOrFail()->id,
+            referredToId: $referralHub->id,
+            referredById: $referrer->id,
+            applicationType: $isForBusiness
+                ? ApplicationType::commercialCompany()
+                : ApplicationType::consumerIndividual(),
+            loanType: $referralType->toReferralHubLoanType()->toLoanType(),
+            formType: Form::afxTickFlick(),
+            clientFirstName: $request->input('first_name'),
+            clientLastName: $request->input('last_name'),
+            clientEmail: $request->input('email'),
+            clientMobile: $request->input('mobile'),
+            clientOtherPhone: $request->input('other_phone'),
+            clientState: $request->enum('state', State::class)?->value,
+            clientPermissionGiven: $request->boolean('client_permission_given'),
+            notes: $request->input('notes') ?: '',
+            externalId: $request->input('external_id'),
+            isForBusinessPurposes: $isForBusiness,
+            loanAmount: Money::makeWhen($request->input('amount'))
         );
     }
 }

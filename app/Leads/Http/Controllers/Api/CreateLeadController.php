@@ -8,8 +8,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\CreateLeadResponse;
 use App\Leads\Actions\CreateLead;
 use App\Leads\Http\Requests\Api\CreateLeadRequest;
+use Dedoc\Scramble\Attributes\Group;
 use Illuminate\Http as Http;
 
+#[Group('Leads API')]
 class CreateLeadController extends Controller
 {
     public function __invoke(CreateLeadRequest $leadRequest, CreateLead $createLead): CreateLeadResponse

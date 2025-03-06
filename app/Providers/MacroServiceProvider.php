@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Nodifi\Money\Money;
+use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
+use RuntimeException;
 use Spatie\LaravelData\Optional;
 use Tests\TestCase;
 
@@ -89,6 +91,16 @@ class MacroServiceProvider extends ServiceProvider
         Request::macro('money', function (string $key): Money {
             /** @var \Illuminate\Http\Request $this */
             return Money::make($this->input($key));
+        });
+
+        Request::macro('authenticatedUser', function (): User {
+            /** @var \Illuminate\Http\Request $this */
+            throw_unless(
+                filled($user = $this->user()),
+                new RuntimeException('Request is missing an authenticated user.')
+            );
+
+            return $user;
         });
     }
 

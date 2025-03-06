@@ -116,7 +116,10 @@ class AppServiceProvider extends ServiceProvider
 
         Scramble::configure()
             ->routes(function ($route) {
-                return Str::startsWith($route->uri, 'api/v2/client/leads');
+                return Str::startsWith($route->uri, [
+                    'api/v2/client/leads',
+                    'api/client/referrals',
+                ]);
             })
             ->withDocumentTransformers(function (OpenApi $openApi) {
                 $openApi->secure(
@@ -143,6 +146,7 @@ class AppServiceProvider extends ServiceProvider
         Passport::tokensCan([
             Scope::ReadTeamMembers->value => 'Read broker team members in a group.',
             Scope::SubmitLeads->value => 'Submit application Lead records.',
+            Scope::SubmitReferral->value => 'Submit a referral through the Asset Finance Exchange.',
         ]);
 
         Auth::extend('mycrm', fn () => new MyCrmGuard(request()->bearerToken() ?? ''));

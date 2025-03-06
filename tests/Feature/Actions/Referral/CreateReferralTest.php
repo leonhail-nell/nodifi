@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 use App\Actions\Referral\CreateReferral;
 use App\Data\Referral\ReferralData;
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Lead\Created as LeadCreated;
 use App\Http\Requests\Pages\CreateTickFlickRequest;
+use App\Leads\Enum\State;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
@@ -16,6 +18,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
+use App\ReferralHubs\Http\Requests as ReferralHubRequests;
 use App\User;
 use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
@@ -346,4 +349,68 @@ describe(CreateReferral::class, function () {
         'For business with no loan purpose' => [YesNo::Yes, null, 'Unsecured', fn () => ApplicationType::commercialCompany()],
         'Not for business with no loan purpose' => [YesNo::No,  null, 'Unsecured', fn () => ApplicationType::consumerIndividual()],
     ]);
+
+    it('will handle the submission of a request which can update the state and external id on the lead', function (): void {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        $referralHub = ReferralHub::factory()
+            ->create();
+
+        $hubGAM = User::factory()
+            ->groupAppManager()
+            ->hasAttached($referralHub->group)
+            ->create([
+                'default_group_id' => $referralHub->group_id,
+            ]);
+
+        $payload = ReferralData::fromHubCreateReferralRequest(
+            ReferralHubRequests\CreateReferralRequest::create('/', 'POST', [
+                'referral_hub_id' => $referralHub->id,
+                'referral_loan_type' => ReferralHubLoanType::CommercialAsset->value,
+                'first_name' => 'John',
+                'last_name' => 'Doe',
+                'email' => 'john@doe.com',
+                'mobile' => '0412345678',
+                'external_id' => 'my-external-id',
+                'state' => State::NSW->value,
+                'amount' => 10000,
+                'notes' => 'This is a test note',
+            ])->setUserResolver(fn () => $this->actor),
+            $this->actor
+        );
+
+        $this->action->__invoke($payload);
+
+        $application = Application::with('leads')->first();
+        $lead = $application->leads->first();
+
+        expect($application)
+            ->group->id->toBe($referralHub->group_id)
+            ->owner->id->toBe($hubGAM->id)
+            ->referredBy->id->toBe($this->actor->id)
+            ->referredTo->id->toBe($referralHub->id);
+
+        expect($lead)
+            ->application_id->toBe($application->id)
+            ->form->toBe(Form::afxTickFlick())
+            ->form_version->toBe(1)
+            ->finance_for_business_purposes->toBe(YesNo::Yes->value)
+            ->loan_type->toBe(LoanType::assetFinance()->value)
+            ->person_1_first_name->toBe('John')
+            ->person_1_last_name->toBe('Doe')
+            ->person_1_email->toBe('john@doe.com')
+            ->person_1_mobile->toBe('0412345678')
+            ->person_1_address_1_state->toBe(State::NSW->value)
+            ->purchase_1_purchase_price->toBe(10_000.0)
+            ->notes->toBe('This is a test note')
+            ->external_id->toBe('my-external-id')
+            ->employer_name->toBe('')
+            ->client_permission_given->toBe(false);
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    });
 });
