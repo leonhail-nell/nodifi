@@ -34177,7 +34177,7 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$items of method Illuminate\\\\Support\\\\Collection\\<int,mixed\\>\\:\\:merge\\(\\) expects Illuminate\\\\Contracts\\\\Support\\\\Arrayable\\<int, mixed\\>\\|iterable\\<int, mixed\\>, array\\{kind_id\\: int\\|string, payment_frequency\\: int\\|string, payment_amount\\: mixed\\} given\\.$#"
-			count: 2
+			count: 1
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Household/ExpenseDetails.php
 
 		-
@@ -34186,22 +34186,7 @@ parameters:
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Household/ExpenseDetails/LivingExpense.php
 
 		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Household\\\\ExpenseDetails\\\\LivingExpense\\:\\:ownership\\(\\) should return Illuminate\\\\Support\\\\Collection\\<string, string\\> but returns Illuminate\\\\Support\\\\Collection\\<string, float\\|int\\|null\\>\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Household/ExpenseDetails/LivingExpense.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Household\\\\ExpenseDetails\\\\OtherCommitment\\:\\:ownership\\(\\) should return Illuminate\\\\Support\\\\Collection\\<string, string\\> but returns Illuminate\\\\Support\\\\Collection\\<string, float\\|int\\|null\\>\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Household/ExpenseDetails/OtherCommitment.php
-
-		-
 			message: "#^Cannot call method isMortgage\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Enum\\\\SecurityPriority\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Liability.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\Liability\\:\\:baseOwnership\\(\\) should return Illuminate\\\\Support\\\\Collection\\<string, string\\> but returns Illuminate\\\\Support\\\\Collection\\<string, float\\|int\\|null\\>\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Liability.php
 
@@ -34246,24 +34231,9 @@ parameters:
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/NonRealEstateAsset.php
 
 		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\NonRealEstateAsset\\:\\:baseOwnership\\(\\) should return Illuminate\\\\Support\\\\Collection\\<string, string\\> but returns Illuminate\\\\Support\\\\Collection\\<string, float\\|int\\|null\\>\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/NonRealEstateAsset.php
-
-		-
 			message: "#^Parameter \\#1 \\$haystack of static method Illuminate\\\\Support\\\\Str\\:\\:endsWith\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/NonRealEstateAsset/MotorVehicle.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\OtherExpense\\:\\:ownership\\(\\) should return Illuminate\\\\Support\\\\Collection\\<string, string\\> but returns Illuminate\\\\Support\\\\Collection\\<string, float\\|int\\|null\\>\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/OtherExpense.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\OtherIncome\\:\\:ownership\\(\\) should return Illuminate\\\\Support\\\\Collection\\<string, string\\> but returns Illuminate\\\\Support\\\\Collection\\<string, float\\|int\\|null\\>\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/OtherIncome.php
 
 		-
 			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\PersonApplicant\\:\\:applicantType\\(\\) should return App\\\\Nodifi\\\\Lixi\\\\Enum\\\\ApplicantType but returns App\\\\Nodifi\\\\Lixi\\\\Enum\\\\ApplicantType\\|null\\.$#"
@@ -34359,11 +34329,6 @@ parameters:
 			message: "#^Cannot call method isOther\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Enum\\\\DocumentType\\|null\\.$#"
 			count: 2
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/PersonApplicant/ProofOfIdentity.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\RealEstateAsset\\:\\:baseOwnership\\(\\) should return Illuminate\\\\Support\\\\Collection\\<string, string\\> but returns Illuminate\\\\Support\\\\Collection\\<string, float\\|int\\|null\\>\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/RealEstateAsset.php
 
 		-
 			message: "#^Cannot call method name\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Types\\\\PersonName\\|null\\.$#"

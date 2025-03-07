@@ -1,0 +1,1852 @@
+{
+  "Package": {
+    "@ProductionData": "Yes",
+    "@UniqueID": "Engagement-20992-CommercialFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-20992-CommercialFinance",
+        "Address": [
+          {
+            "@AustralianPostCode": "5606",
+            "@AustralianState": "SA",
+            "@City": "Port Lincoln",
+            "@Country": "AU",
+            "@Suburb": "Port Lincoln",
+            "@Type": "Standard",
+            "@UniqueID": "Address_11015687",
+            "Standard": {
+              "@StreetName": "Testing",
+              "@StreetNumber": "123",
+              "@StreetType": "Avenue"
+            }
+          },
+          {
+            "@AustralianPostCode": "2914",
+            "@AustralianState": "ACT",
+            "@City": "Forde",
+            "@Country": "AU",
+            "@Suburb": "Forde",
+            "@Type": "Standard",
+            "@UniqueID": "Address_14299466",
+            "Standard": {
+              "@StreetName": "Testing",
+              "@StreetNumber": "234",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "2914",
+            "@AustralianState": "ACT",
+            "@City": "Forde",
+            "@Country": "AU",
+            "@Suburb": "Forde",
+            "@Type": "Standard",
+            "@UniqueID": "Address_14299466",
+            "Standard": {
+              "@StreetName": "Testing",
+              "@StreetNumber": "345",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "5606",
+            "@AustralianState": "SA",
+            "@City": "Port Lincoln",
+            "@Country": "AU",
+            "@Suburb": "Port Lincoln",
+            "@Type": "Standard",
+            "@UniqueID": "Address_14149350",
+            "Standard": {
+              "@StreetNumber": "9999"
+            }
+          },
+          {
+            "@AustralianPostCode": "5063",
+            "@AustralianState": "SA",
+            "@City": "Eastwood",
+            "@Country": "AU",
+            "@Suburb": "Eastwood",
+            "@Type": "Standard",
+            "@UniqueID": "Address_11801668",
+            "Standard": {
+              "@StreetNumber": "45",
+              "@Unit": "6"
+            }
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "CompanyApplicant": [
+          {
+            "@ApplicantType": "Borrower",
+            "@BusinessName": "Nelson, Murdock, Page",
+            "@BusinessStructure": "Company",
+            "@CRMReferenceNumber": "400131",
+            "@LicenceNumber": "",
+            "@NumberOfDirectors": 2,
+            "@NumberOfPartners": 0,
+            "@NumberOfShareholders": 0,
+            "@PrimaryApplicant": "No",
+            "@UniqueID": "Family_400131",
+            "Business": {
+              "ConcentrationRisk": {
+                "@CustomerOrSupplierConcentration": "No"
+              },
+              "Diversification": {},
+              "ImportExport": {},
+              "PropertyInvestment": {}
+            },
+            "Contact": {
+              "@PreferredContact": "Office Phone",
+              "OfficePhone": {
+                "@Number": ""
+              }
+            },
+            "DeclaredIncome": {},
+            "Director": [
+              {
+                "@x_Director": "Family_10682751"
+              },
+              {
+                "@x_Director": "Family_4623810"
+              }
+            ]
+          }
+        ],
+        "CompanyFinancials": [
+          {
+            "@UniqueID": "Family_400131",
+            "BalanceSheet": {
+              "@NetAssets": 0,
+              "Assets": {
+                "@Cash": 0,
+                "@Intangibles": 0,
+                "@TangibleAssets": 0,
+                "@TotalAssets": 0,
+                "@TotalCurrentAssets": 0
+              },
+              "Liabilities": {
+                "@TotalCurrentLiabilities": 0,
+                "@TotalLiabilities": 0
+              }
+            },
+            "ProfitAndLoss": {
+              "@TotalExpenses": 0
+            }
+          }
+        ],
+        "Household": [
+          {
+            "@NumberOfAdults": 2,
+            "@NumberOfDependants": 3,
+            "@UniqueID": "Family_3898430",
+            "Dependant": [
+              {
+                "@Age": 18,
+                "@DateOfBirth": "2007-01-31",
+                "@Name": "First",
+                "@UniqueID": "Person_9142709"
+              },
+              {
+                "@Age": 16,
+                "@DateOfBirth": "2008-09-08",
+                "@Name": "Middle",
+                "@UniqueID": "Person_9142713"
+              },
+              {
+                "@Age": 12,
+                "@DateOfBirth": "2012-12-31",
+                "@Name": "Youngest",
+                "@UniqueID": "Person_9142715"
+              }
+            ],
+            "ExpenseDetails": {
+              "LivingExpense": [
+                {
+                  "@Amount": 200,
+                  "@Category": "Medical and health",
+                  "@Description": "Doctors  /  Category -:General Living & Entertainment Expenses",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_12633506",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 300,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Basic Household and Property  /  Category -:General Living & Entertainment Expenses",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_12633511",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 1500,
+                  "@Category": "Groceries",
+                  "@Description": "Groceries  /  Category -:General Living & Entertainment Expenses",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_12633515",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 120,
+                  "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                  "@Description": "Communications  /  Category -:General Living & Entertainment Expenses",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_12633517",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 80,
+                  "@Category": "Investment Property Running Costs",
+                  "@Description": "Building Insurance",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25619805",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 70,
+                  "@Category": "General Basic Insurances",
+                  "@Description": "Vehicle Insurance",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25619807",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 310,
+                  "@Category": "Health Insurance",
+                  "@Description": "Health Insurance",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25619813",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 300,
+                  "@Category": "Transport",
+                  "@Description": "Petrol",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25619834",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 95,
+                  "@Category": "Transport",
+                  "@Description": "Registration",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25619847",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 100,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Water & Sewer",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25619877",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 100,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Home Repairs",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25620159",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 200,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Council Rates",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25620368",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 1000,
+                  "@Category": "Private Schooling and Tuition",
+                  "@Description": "Private School Costs",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_25621586",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 850,
+                  "@Category": "Clothing and personal care",
+                  "@Description": "Personal Care and Clothes",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_35264981",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 80,
+                  "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                  "@Description": "Internet, Pay TV & Media Streaming Subscriptions",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_35265008",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 150,
+                  "@Category": "Investment Property Running Costs",
+                  "@Description": "Council Rates",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_35265037",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 100,
+                  "@Category": "Investment Property Running Costs",
+                  "@Description": "Building Insurance",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_35265043",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 1200,
+                  "@Category": "Recreation and entertainment",
+                  "@Description": "Entertainment / Travel",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_35265081",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623810"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_4623806"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@NumberOfAdults": 2,
+            "@NumberOfDependants": 2,
+            "@UniqueID": "Family_8547552",
+            "Dependant": [
+              {
+                "@Age": 13,
+                "@DateOfBirth": "2011-08-23",
+                "@Name": "Oldest",
+                "@UniqueID": "Person_10713528"
+              },
+              {
+                "@Age": 11,
+                "@DateOfBirth": "2013-08-14",
+                "@Name": "Youngest",
+                "@UniqueID": "Person_10713529"
+              }
+            ],
+            "ExpenseDetails": {
+              "LivingExpense": [
+                {
+                  "@Amount": 1600,
+                  "@Category": "Groceries",
+                  "@Description": "Groceries",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36276855",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 20,
+                  "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                  "@Description": "Internet, Pay TV & Media Streaming Subscriptions",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36276856",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 100,
+                  "@Category": "Medical and health",
+                  "@Description": "Medical & Health",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36276857",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 530,
+                  "@Category": "Other",
+                  "@Description": "Insurance (Debits Only) - Monthly",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36276860",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 875,
+                  "@Category": "Private Schooling and Tuition",
+                  "@Description": "Private School Costs",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36276863",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 950,
+                  "@Category": "Recreation and entertainment",
+                  "@Description": "Recreation",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36414809",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 680,
+                  "@Category": "Clothing and personal care",
+                  "@Description": "Personal Care",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36414831",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 130,
+                  "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                  "@Description": "Home/Mobile Phone",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36414842",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 105,
+                  "@Category": "Transport",
+                  "@Description": "Registration",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36414951",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 165,
+                  "@Category": "Transport",
+                  "@Description": "Vehicle Maintenance",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36415011",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 315,
+                  "@Category": "Transport",
+                  "@Description": "Petrol",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36415040",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 20,
+                  "@Category": "Transport",
+                  "@Description": "Tolls/Parking etc",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36415044",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 125,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Home Repairs",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36415158",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 175,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Electricity & Gas",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36415161",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 165,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Council Rates",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36415176",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 120,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Water & Sewer",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "FinancialInfo_36415184",
+                  "PercentResponsible": {
+                    "@Proportions": "Specified",
+                    "Owner": [
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10713526"
+                      },
+                      {
+                        "@Percent": 50,
+                        "@x_Party": "Family_10682751"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "Liability": [
+          {
+            "@AnnualInterestRate": 0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 255.6,
+            "@CreditCardType": "Other Credit Card",
+            "@CreditLimit": 8000,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 255.6,
+            "@Type": "Credit Card",
+            "@UniqueID": "FinancialLiability_26376821",
+            "AccountNumber": {
+              "@AccountName": "First Family Liability",
+              "@AccountNumber": "123456",
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "National Australia Bank"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 0,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 215051.55,
+            "@CreditLimit": 215051.55,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 215051.55,
+            "@Type": "Loan as Guarantor",
+            "@UniqueID": "FinancialLiability_48458780",
+            "AccountNumber": {
+              "@AccountName": "Freehold Cash",
+              "@AccountNumber": "234567",
+              "@BSB": "065508",
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Commercial"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 2039.83,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 1156548.02,
+            "@CreditLimit": 1156548.02,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 1156548.02,
+            "@Type": "Loan as Guarantor",
+            "@UniqueID": "FinancialLiability_52525089",
+            "AccountNumber": {
+              "@AccountName": "Guaranteed Loan",
+              "@AccountNumber": "345678",
+              "@BSB": "065000",
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Commercial"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 10719.58,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 859048.35,
+            "@CreditLimit": 859048.35,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 859048.35,
+            "@Type": "Loan as Guarantor",
+            "@UniqueID": "FinancialLiability_48458707",
+            "AccountNumber": {
+              "@AccountName": "Guaranteed Loan",
+              "@AccountNumber": "456789",
+              "@BSB": "065508",
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Commercial"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 10254.91,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 260499.23,
+            "@CreditLimit": 260499.23,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 260499.23,
+            "@Type": "Loan as Guarantor",
+            "@UniqueID": "FinancialLiability_52525350",
+            "AccountNumber": {
+              "@AccountName": "Guaranteed Loan",
+              "@AccountNumber": "567890",
+              "@BSB": "065508",
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Commercial"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 3420.11,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 320623.03,
+            "@CreditLimit": 320623.03,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 320623.03,
+            "@Type": "Loan as Guarantor",
+            "@UniqueID": "FinancialLiability_48458736",
+            "AccountNumber": {
+              "@AccountName": "Guaranteed Loan",
+              "@AccountNumber": "678901",
+              "@BSB": "065508",
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Commercial"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 3015.62,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 0,
+            "@ClearingFromThisLoan": "No",
+            "@ClearingFromThisLoanAmount": 0,
+            "@CreditCardType": "MasterCard",
+            "@CreditLimit": 4500,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 0,
+            "@Type": "Credit Card",
+            "@UniqueID": "FinancialLiability_71569794",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Latitude"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10682751"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 171,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 6.04,
+            "@ClearingFromThisLoanAmount": 472339.2,
+            "@CreditLimit": 632433.62,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 472339.2,
+            "@Type": "Mortgage Loan",
+            "@UniqueID": "FinancialLiability_71711318",
+            "AccountNumber": {
+              "@AccountName": "Mortgage",
+              "@AccountNumber": "789012",
+              "@BSB": "062370",
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Bank"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "OriginalTerm": {
+              "@PaymentType": "Principal and Interest",
+              "@PaymentTypeUnits": "Years",
+              "@TotalTermDuration": 24
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_10682751"
+                },
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_10713526"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 1500,
+                "@RepaymentFrequency": "Fortnightly",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "Security": [
+              {
+                "@Priority": "First Mortgage",
+                "@x_Security": "FinancialInfo_17120783"
+              }
+            ]
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@LoanType": "Term Loan",
+            "@LVR": 0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [
+                {
+                  "@Frequency": "Monthly"
+                }
+              ]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "NonRealEstateAsset": [
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Motor Vehicle and Transport",
+            "@UniqueID": "FinancialInfo_6793708",
+            "EstimatedValue": {
+              "@Value": 52000
+            },
+            "MotorVehicle": {
+              "@Age": 2,
+              "@Description": "Asset Name-: Car",
+              "@Make": "Nissan",
+              "@Type": "Car",
+              "@Year": "2023"
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Motor Vehicle and Transport",
+            "@UniqueID": "FinancialInfo_6806898",
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 2500
+            },
+            "MotorVehicle": {
+              "@Description": "Asset Name-: Car",
+              "@Type": "Car"
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Financial Asset",
+            "@UniqueID": "FinancialInfo_6792388",
+            "EstimatedValue": {
+              "@Value": 1280
+            },
+            "FinancialAsset": {
+              "@Description": "Everyday Offset",
+              "@Type": "Savings Account",
+              "AccountNumber": {
+                "@AccountName": "Savings Account",
+                "@AccountNumber": "789123",
+                "@BSB": "065034",
+                "@FinancialInstitution": "Commonwealth Bank",
+                "@OtherFIName": "Commonwealth Bank"
+              }
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Financial Asset",
+            "@UniqueID": "FinancialInfo_6732003",
+            "EstimatedValue": {
+              "@Value": 303.33
+            },
+            "FinancialAsset": {
+              "@Description": "Personal Account",
+              "@Type": "Savings Account",
+              "AccountNumber": {
+                "@AccountName": "Savings Account",
+                "@AccountNumber": "8901234",
+                "@BSB": "083004",
+                "@FinancialInstitution": "Other",
+                "@OtherFIName": "National Australia Bank"
+              }
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Financial Asset",
+            "@UniqueID": "FinancialInfo_6740163",
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 220000
+            },
+            "FinancialAsset": {
+              "@Description": "Asset Name-: Aus Super",
+              "@Type": "Superannuation",
+              "AccountNumber": {
+                "@FinancialInstitution": "Other"
+              }
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Financial Asset",
+            "@UniqueID": "FinancialInfo_14115077",
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 979032
+            },
+            "FinancialAsset": {
+              "@Description": "Owned Business",
+              "@Type": "Other",
+              "AccountNumber": {
+                "@FinancialInstitution": "Other",
+                "@OtherFIName": ""
+              }
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Financial Asset",
+            "@UniqueID": "FinancialInfo_17120503",
+            "EstimatedValue": {
+              "@Value": 170.95
+            },
+            "FinancialAsset": {
+              "@Description": "CBA Offset",
+              "@Type": "Savings Account",
+              "AccountNumber": {
+                "@AccountName": "First Director",
+                "@AccountNumber": "9012345",
+                "@BSB": "066001",
+                "@FinancialInstitution": "Commonwealth Bank",
+                "@OtherFIName": "Commonwealth Bank"
+              }
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10682751"
+                }
+              ]
+            }
+          },
+          {
+            "@ToBeSold": "No",
+            "@ToBeUsedAsSecurity": "No",
+            "@Type": "Financial Asset",
+            "@UniqueID": "FinancialInfo_17120504",
+            "EstimatedValue": {
+              "@Value": 69456.21
+            },
+            "FinancialAsset": {
+              "@Description": "CBA Offset",
+              "@Type": "Savings Account",
+              "AccountNumber": {
+                "@AccountName": "First Director",
+                "@AccountNumber": "012345",
+                "@BSB": "066131",
+                "@FinancialInstitution": "Commonwealth Bank",
+                "@OtherFIName": "Commonwealth Bank"
+              }
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10682751"
+                }
+              ]
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "99999",
+          "@IsBridgingFinance": "No"
+        },
+        "PersonApplicant": [
+          {
+            "@ApplicantType": "Guarantor",
+            "@Citizenship": "AU",
+            "@CRMReferenceNumber": "4623810",
+            "@DateOfBirth": "1975-09-18",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Male",
+            "@HasPreviousName": "No",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Married",
+            "@MonthsInCurrentProfession": 6,
+            "@MothersMaidenName": "",
+            "@PrimaryApplicant": "No",
+            "@PrincipalForeignResidence": "AU",
+            "@ResidencyStatus": "Permanently in Australia",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_4623810",
+            "@x_Household": "Family_3898430",
+            "@YearsInCurrentProfession": 4,
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@StartDate": "2017-08-01",
+                "@x_ResidentialAddress": "Address_11015687",
+                "Duration": {
+                  "@Length": 91,
+                  "@Units": "Months"
+                }
+              },
+              "EmailAddress": [
+                {
+                  "@Email": "second.director@nodifi.test",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0498765432"
+              }
+            },
+            "Employment": [
+              {
+                "SelfEmployed": {
+                  "@Basis": "Full Time",
+                  "@Occupation": "Retail Pharmacist",
+                  "@StartDate": "2020-08-19",
+                  "@Status": "Primary",
+                  "@UniqueID": "Employment_2579864",
+                  "@x_Employer": "EmployerCompany_2579864",
+                  "Business": {
+                    "@Industry": "Some Pharmacy",
+                    "@StartDate": "2020-08-19"
+                  },
+                  "BusinessIncomeRecent": {
+                    "@ProfitBeforeTax": 149845,
+                    "@StartDate": "2020-08-19"
+                  },
+                  "Duration": {
+                    "@Length": 54,
+                    "@Units": "Months"
+                  }
+                }
+              },
+              {
+                "PAYG": {
+                  "@Basis": "Full Time",
+                  "@EndDate": "2020-08-19",
+                  "@OnProbation": "No",
+                  "@StartDate": "2002-10-01",
+                  "@Status": "Previous",
+                  "@UniqueID": "Employment_2589347",
+                  "@x_Employer": "EmployerCompany_2589347",
+                  "Duration": {
+                    "@Length": 214,
+                    "@Units": "Months"
+                  },
+                  "Income": {
+                    "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                    "@GrossSalaryAmount": 100000,
+                    "@GrossSalaryFrequency": "Yearly",
+                    "@WorkAllowanceAmountConditionOfEmployment": "No"
+                  }
+                }
+              }
+            ],
+            "PersonName": {
+              "@FirstName": "Second",
+              "@KnownAs": "",
+              "@MiddleNames": "",
+              "@NameTitle": "Mr",
+              "@Surname": "Director"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "No",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "No",
+              "@PrivacyActConsentSigned": "No"
+            },
+            "ProofOfIdentity": [
+              {
+                "@CardNumber": "D01234567",
+                "@CertifiedCopy": "No",
+                "@CountryOfIssue": "AU",
+                "@DocumentNumber": "DW1234",
+                "@DocumentType": "Other",
+                "@ExpiryDate": "2033-06-21",
+                "@IssuingOrganisation": "South Australia",
+                "@MiddleNameOnDocument": "",
+                "@NameOnDocument": "Second Director",
+                "@Original": "No",
+                "@OtherDescription": "Drivers Licence Australia",
+                "@PlaceOfIssue": "SA"
+              },
+              {
+                "@CertifiedCopy": "No",
+                "@CountryOfIssue": "AU",
+                "@DateOfIssue": "2020-01-02",
+                "@DocumentNumber": "PB2345678",
+                "@DocumentType": "Australian Passport",
+                "@ExpiryDate": "2030-01-02",
+                "@IssuingOrganisation": "Australia",
+                "@MiddleNameOnDocument": "",
+                "@NameOnDocument": "Second Director",
+                "@Original": "No",
+                "@PlaceOfIssue": "Australiia"
+              }
+            ],
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          },
+          {
+            "@ApplicantType": "Guarantor",
+            "@Citizenship": "AU",
+            "@CRMReferenceNumber": "10682751",
+            "@DateOfBirth": "1976-08-16",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Male",
+            "@HasPreviousName": "No",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Married",
+            "@MonthsInCurrentProfession": 8,
+            "@PrimaryApplicant": "No",
+            "@PrincipalForeignResidence": "AU",
+            "@ResidencyStatus": "Permanently in Australia",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_10682751",
+            "@x_Household": "Family_8547552",
+            "@YearsInCurrentProfession": 1,
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@StartDate": "2019-06-01",
+                "@x_MailingAddress": "Address_14299466",
+                "@x_ResidentialAddress": "Address_14299466",
+                "Duration": {
+                  "@Length": 69,
+                  "@Units": "Months"
+                }
+              },
+              "EmailAddress": [
+                {
+                  "@Email": "first.director@nodifi.test",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0487654321"
+              }
+            },
+            "Employment": [
+              {
+                "PAYG": {
+                  "@Basis": "Full Time",
+                  "@Occupation": "Retail Pharmacist",
+                  "@OnProbation": "No",
+                  "@PositionTitle": "Retail Pharmacist",
+                  "@StartDate": "2023-07-01",
+                  "@Status": "Primary",
+                  "@UniqueID": "Employment_6067321",
+                  "@x_Employer": "EmployerCompany_6067321",
+                  "Duration": {
+                    "@Length": 20,
+                    "@Units": "Months"
+                  },
+                  "Income": {
+                    "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                    "@GrossSalaryAmount": 183446,
+                    "@GrossSalaryFrequency": "Yearly",
+                    "@WorkAllowanceAmountConditionOfEmployment": "No"
+                  }
+                }
+              }
+            ],
+            "PersonName": {
+              "@FirstName": "First",
+              "@KnownAs": "",
+              "@MiddleNames": "",
+              "@NameTitle": "Mr",
+              "@Surname": "Director"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "Yes",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "ProofOfIdentity": [
+              {
+                "@CardNumber": "A00987654",
+                "@CertifiedCopy": "No",
+                "@CountryOfIssue": "AU",
+                "@DocumentNumber": "01928374",
+                "@DocumentType": "Other",
+                "@ExpiryDate": "2026-08-16",
+                "@IssuingOrganisation": "Access Canberra",
+                "@MiddleNameOnDocument": "",
+                "@NameOnDocument": "First Director",
+                "@Original": "No",
+                "@OtherDescription": "Drivers Licence Australia",
+                "@PlaceOfIssue": "ACT"
+              }
+            ],
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          }
+        ],
+        "RealEstateAsset": [
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "@PrimaryUsage": "Residential",
+            "@ToBeUsedAsSecurity": "No",
+            "@Transaction": "Owns",
+            "@UniqueID": "FinancialInfo_6750270",
+            "@x_Address": "Address_14149350",
+            "ContractDetails": {},
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 550000
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_4623810"
+                }
+              ]
+            },
+            "PropertyType": {
+              "@PropertyTypeName": "Fully Detached House"
+            },
+            "Residential": {
+              "@Type": "Fully Detached House"
+            },
+            "Zoning": {
+              "@Type": "Residential"
+            }
+          },
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "@PrimaryUsage": "Residential",
+            "@ToBeUsedAsSecurity": "No",
+            "@Transaction": "Owns",
+            "@UniqueID": "FinancialInfo_17120783",
+            "@x_Address": "Address_14299466",
+            "ContractDetails": {},
+            "Encumbrance": [
+              {
+                "@EncumbranceType": "Mortgage",
+                "@Priority": "First Mortgage",
+                "@UniqueID": "FinancialLiability_11653990"
+              }
+            ],
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 1148000
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 50,
+                  "@x_Party": "Family_10682751"
+                }
+              ]
+            },
+            "PropertyType": {
+              "@PropertyTypeName": "Fully Detached House"
+            },
+            "Residential": {
+              "@Type": "Fully Detached House"
+            },
+            "Zoning": {
+              "@Type": "Residential"
+            }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "99086490833",
+            "@CompanyName": "PLAN Australia",
+            "@LicenceNumber": "391237",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_6",
+            "Contact": {
+              "@Email": "broker.advice@loanmarketgroup.test",
+              "@x_Address": "Address_807535",
+              "OfficePhone": {
+                "@Number": "03 9320 1082 or 1800 763 486 (free call)"
+              }
+            }
+          },
+          "Company": {
+            "@ABN": "34304524299",
+            "@CompanyName": "NJR Financial Solutions Pty Ltd atf NJ Roberts Family Trust",
+            "@LicenceNumber": "391237"
+          },
+          "LoanWriter": {
+            "@FirstName": "Loan",
+            "@NameTitle": "Ms",
+            "@Surname": "Writer",
+            "@UniqueID": "Family_3854685",
+            "Contact": {
+              "@Email": "loan.writer@nodifi.test",
+              "@x_Address": "Address_11801668",
+              "Fax": {
+                "@Number": ""
+              },
+              "Mobile": {
+                "@Number": "04765432109"
+              },
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Publisher": {},
+    "Recipient": [
+      {}
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.81"
+    }
+  }
+}

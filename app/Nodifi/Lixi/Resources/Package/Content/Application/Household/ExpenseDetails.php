@@ -56,16 +56,25 @@ class ExpenseDetails extends LixiDataTransferObject
     public function monthlyLivingExpenses(): Collection
     {
         return collect($this->livingExpense)
-            ->groupBy(fn (LivingExpense $expense) => $expense->ownership()->keys()->implode(','))
-            ->map(fn (Collection $expenses) => $expenses
-                ->groupBy(fn (LivingExpense $expense) => $expense->category?->toNodifi() ?: '')
-                ->map->bcsum(fn (LivingExpense $expense) => $expense->toMonthly())
-                ->merge([
-                    'kind_id' => Expense::livingExpenses()->value,
-                    'payment_frequency' => Frequency::monthly()->value,
-                    'payment_amount' => $expenses->bcsum(fn (LivingExpense $expense) => $expense->toMonthly()),
+            ->map(fn (LivingExpense $livingExpense) => $livingExpense->ownership()->map(
+                fn (float $percentage, string $owner) => [
+                    'owner' => $owner,
+                    'amount' => bcmul((string) $livingExpense->toMonthly(), bcdiv((string) $percentage, '100', 2), 2),
+                    'category' => $livingExpense->category?->toNodifi() ?: '',
                 ])
-            );
+            )
+            ->flatten(1)
+            ->groupBy(fn (array $expense) => $expense['owner'])
+            ->mapWithKeys(fn (Collection $expenses, string $owner) => [
+                $owner => $expenses->groupBy('category')->transform(
+                    fn (Collection $expenses) => $expenses->bcsum('amount')
+                ),
+            ])
+            ->map(fn (Collection $expenses) => $expenses->merge([
+                'kind_id' => Expense::livingExpenses()->value,
+                'payment_frequency' => Frequency::monthly()->value,
+                'payment_amount' => $expenses->sum(),
+            ]));
     }
 
     /**

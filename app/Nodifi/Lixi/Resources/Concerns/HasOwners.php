@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 trait HasOwners
 {
     /**
-     * @return \Illuminate\Support\Collection<string, string>
+     * @return \Illuminate\Support\Collection<string, float>
      */
     public function ownership(?iterable $owners = null): Collection
     {
@@ -22,8 +22,11 @@ trait HasOwners
             }
         }
 
-        return collect($owners ?: [])->mapWithKeys(fn (Owner $owner) => [
-            $owner->x_Party => $owner->percent,
+        return collect($owners ?: [new Owner([
+            '@x_Party' => 'Application',
+            '@Percent' => 100,
+        ])])->mapWithKeys(fn (Owner $owner) => [
+            $owner->x_Party => (float) $owner->percent,
         ]);
     }
 }

@@ -49,3 +49,52 @@ it('correctly handles no expenses', function () {
         'accommodation_expenses' => [],
     ]);
 });
+
+it('correctly aggregates owned and unowned living expenses', function () {
+    $expenseDetails = new ExpenseDetails([
+        '@LivingExpense' => [
+            [
+                '@Category' => 'Groceries',
+                '@Description' => 'Weekly groceries',
+                '@Frequency' => 'Weekly',
+                '@Amount' => 350.0,
+            ],
+            [
+                '@Category' => 'Telephone, internet, pay TV and media streaming subscriptions',
+                '@Description' => 'Internet',
+                '@Frequency' => 'Monthly',
+                '@Amount' => 109.0,
+            ],
+            [
+                '@Category' => 'Childcare',
+                '@Description' => 'Childcare',
+                '@Frequency' => 'Weekly',
+                '@Amount' => 250.0,
+                '@PercentResponsible' => [
+                    '@Owner' => [
+                        [
+                            '@Percent' => 100,
+                            '@x_Party' => '10293837',
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ]);
+
+    expect($expenseDetails->toNodifi()['living_expenses'])->toMatchArray([
+        'Application' => [
+            'living_food_and_clothing' => 1_516.67,
+            'living_tv_and_communications' => 109.0,
+            'kind_id' => '11-16',
+            'payment_frequency' => 'Monthly',
+            'payment_amount' => 1_625.67,
+        ],
+        '10293837' => [
+            'living_child_care_fees' => 1_083.33,
+            'kind_id' => '11-16',
+            'payment_frequency' => 'Monthly',
+            'payment_amount' => 1_083.33,
+        ],
+    ]);
+});

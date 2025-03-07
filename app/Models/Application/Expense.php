@@ -307,6 +307,11 @@ class Expense extends Model
             ->whereHas('people', fn ($query) => $query->where('id', $person->id));
     }
 
+    public function scopeLiving(Builder $query): void
+    {
+        $query->where('kind_id', ExpenseEnum::livingExpenses()->value);
+    }
+
     public function isOwnOutright(): bool
     {
         return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::ownOutright()) ?: false;

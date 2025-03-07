@@ -9,7 +9,7 @@ use Illuminate\Support\Collection;
 interface IdentifiesOwnership
 {
     /**
-     * @return \Illuminate\Support\Collection<string, string>
+     * @return \Illuminate\Support\Collection<string, float>
      */
     public function ownership(?iterable $owners = null): Collection;
 }
