@@ -53,7 +53,7 @@ describe(GetAvailableHubsController::class, function () {
 
         getJson(route('client.referrals.hubs'), $this->authenticateAsPat($this->resolveActor('user'), scopes: Scope::SubmitReferral))
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())->toBeEmpty());
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toBeEmpty());
     });
 
     it('returns all available hubs which the user has an active agreement with', function () {
@@ -97,9 +97,9 @@ describe(GetAvailableHubsController::class, function () {
 
         getJson(route('client.referrals.hubs'), $this->authenticateAsPat($this->resolveActor('user'), scopes: Scope::SubmitReferral))
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
                 ->toHaveCount(4)
-                ->and($response->json())->each(
+                ->and($response->json('data'))->each(
                     fn ($hub) => expect($hub)->id->not->toBe($inactive->id)
                 )
             );
@@ -142,9 +142,9 @@ describe(GetAvailableHubsController::class, function () {
             'loan_type' => ReferralHubLoanType::CommercialAsset->value,
         ]), $this->authenticateAsPat($this->resolveActor('user'), scopes: Scope::SubmitReferral))
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
                 ->toHaveCount(1)
-                ->and($response->json())->{0}->id->toBe($supportedTypes->id)
+                ->and($response->json('data'))->{0}->id->toBe($supportedTypes->id)
             );
     });
 
@@ -186,9 +186,9 @@ describe(GetAvailableHubsController::class, function () {
             'state' => State::VIC->value,
         ]), $this->authenticateAsPat($this->resolveActor('user'), scopes: Scope::SubmitReferral))
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
                 ->toHaveCount(1)
-                ->and($response->json())->{0}->id->toBe($supportedState->id)
+                ->and($response->json('data'))->{0}->id->toBe($supportedState->id)
             );
     });
 });

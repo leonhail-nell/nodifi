@@ -27,14 +27,13 @@ final class GetAvailableHubsController extends Controller
             UserException::hasNoDefaultGroup($user)
         );
 
-        return collect(
+        return GetHubsResponse::collection(
             $getReferralHubs(
                 user: $user,
                 loanType: $request->enum('loan_type', ReferralLoanType::class)?->toReferralHubLoanType(),
                 state: AuState::tryFromNull($request->input('state')),
                 hasAgreement: true,
             )->items()
-        )->map(GetHubsResponse::make(...))
-            ->values();
+        );
     }
 }
