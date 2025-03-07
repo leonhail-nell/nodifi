@@ -56,7 +56,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: [
             'oauth/*',
             'salesforce/*',
-            'webhooks',
+            'webhooks/*',
         ]);
 
         $middleware->append([
