@@ -52,7 +52,7 @@ it('shows the relevant amount borrowed depending on the liability type', functio
     'Fuel Card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::fuelCard(), 'amount_financed' => 500, 'credit_limit' => 1000])],
     'Overdraft' => [fn () => Liability::make(['kind_id' => Kinds\Liability::overdraft(),  'amount_financed' => 5000, 'credit_limit' => 1000])],
     'Store card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::storeCard(), 'amount_financed' => 500, 'credit_limit' => 1000])],
-    'Line of credit' => [fn () => Liability::make(['kind_id' => Kinds\Liability::lineOfCreditUnsecured(), 'amount_financed' => 1000, 'credit_limit' => 500])],
+    'Line of credit' => [fn () => Liability::make(['kind_id' => Kinds\Liability::lineOfCreditUnsecured(), 'amount_financed' => 500, 'credit_limit' => 1000])],
     'Null' => [fn () => Liability::make(['kind_id' => null,  'amount_financed' => 1000, 'credit_limit' => 500])],
 ]);
 

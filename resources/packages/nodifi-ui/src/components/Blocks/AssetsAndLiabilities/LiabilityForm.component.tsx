@@ -91,6 +91,7 @@ export const LiabilityForm = ({ applicants, kind }: LiabilityFormProps) => {
               NodifiEnumKindsLiability.LineOfCreditSecured,
               NodifiEnumKindsLiability.Overdraft,
               NodifiEnumKindsLiability.StoreCard,
+              NodifiEnumKindsLiability.LineOfCreditUnsecured,
             ],
             kind
           ) && (

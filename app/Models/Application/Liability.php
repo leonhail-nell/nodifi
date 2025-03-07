@@ -281,6 +281,7 @@ class Liability extends Model
                     Kinds\Liability::fuelCard()->value,
                     Kinds\Liability::storeCard()->value,
                     Kinds\Liability::overdraft()->value,
+                    Kinds\Liability::lineOfCreditUnsecured()->value,
                 ]) => Money::make($this->credit_limit),
                 default => Money::make($this->amount_financed),
             }

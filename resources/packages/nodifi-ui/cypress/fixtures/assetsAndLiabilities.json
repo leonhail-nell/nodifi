@@ -369,20 +369,20 @@
       "name": "Person 243858675221446656",
       "totals": {
         "assetValue": {
-          "value": "200000.00",
-          "currency": "$200,000.00"
+          "value": "268686.00",
+          "currency": "$268,686.00"
         },
         "borrowed": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "1466.00",
+          "currency": "$1,466.00"
         },
         "owing": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "19007.00",
+          "currency": "$19,007.00"
         },
         "monthlyExpense": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "5565.30",
+          "currency": "$5,565.30"
         }
       },
       "property": {
@@ -600,14 +600,41 @@
           "currency": "$0.00"
         },
         "owing": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "2332.00",
+          "currency": "$2,332.00"
         },
         "monthlyExpense": {
-          "value": "0.00",
-          "currency": "$0.00"
+          "value": "233.00",
+          "currency": "$233.00"
         },
-        "rows": []
+        "rows": [
+          {
+            "id": "284842043103285248",
+            "kind": "13-5",
+            "details1": "Line of Credit - Unsecured",
+            "details2": "",
+            "details3": "AMP",
+            "owners": [],
+            "splits": [],
+            "assetValue": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "borrowed": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "owing": {
+              "value": "2332.00",
+              "currency": "$2,332.00"
+            },
+            "monthlyExpense": {
+              "value": "233.00",
+              "currency": "$233.00"
+            },
+            "toBePaidOut": false
+          }
+        ]
       },
       "otherLoans": {
         "assetValue": {
@@ -759,28 +786,8 @@
       "liability": null
     }
   },
-  "liabilities": {
+  "liability": {
     "get": {
-      "kind": "13-23",
-      "description": "",
-      "amountOwing": {
-        "value": "322.00",
-        "currency": "$322.00"
-      },
-      "amountFinanced": null,
-      "creditLimit": null,
-      "financialInstitution": null,
-      "otherInstitution": "",
-      "toBePaidOut": false,
-      "paymentAmount": {
-        "value": "233.00",
-        "currency": "$233.00"
-      },
-      "paymentFrequency": "Daily",
-      "assignedTo": ["243858675221446656"],
-      "assignedToKind": "4-1"
-    },
-    "post": {
       "kind": "13-23",
       "description": "",
       "amountOwing": {
@@ -819,6 +826,27 @@
       "paymentFrequency": "Daily",
       "assignedTo": ["243858675221446656"],
       "assignedToKind": "4-1"
+    },
+    "post": {
+      "kind": "13-23",
+      "description": "",
+      "amountOwing": {
+        "value": "322.00",
+        "currency": "$322.00"
+      },
+      "amountFinanced": null,
+      "creditLimit": null,
+      "financialInstitution": null,
+      "otherInstitution": "",
+      "toBePaidOut": false,
+      "paymentAmount": {
+        "value": "233.00",
+        "currency": "$233.00"
+      },
+      "paymentFrequency": "Daily",
+      "assignedTo": ["243858675221446656"],
+      "assignedToKind": "4-1"
     }
-  }
+  },
+  "liabilities": []
 }

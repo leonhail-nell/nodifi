@@ -151,7 +151,7 @@ describe('Assets and Liabilities', () => {
         return HttpResponse.json(assetsAndLiabilities.get);
       }),
       http.post(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities/liabilities`, () => {
-        return HttpResponse.json(assetsAndLiabilities.liabilities.post);
+        return HttpResponse.json(assetsAndLiabilities.liability.post);
       }),
     ]);
 
@@ -166,6 +166,104 @@ describe('Assets and Liabilities', () => {
 
       cy.contains('td', 'Other Liabilities').click();
       cy.contains('p', 'HECS-HELP').should('exist');
+    });
+  });
+
+  it('can add unsecured liability', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Unsecured Liability').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Other Liability').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('HECS-HELP').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.contains('h2', 'Add Record').should('exist');
+    cy.contains('HECS-HELP - Other Liability').should('exist');
+    cy.contains('Liability Details').should('exist');
+
+    cy.getByName('amountOwing').clear().type('2333');
+    cy.getByName('toBePaidOut').within(() => {
+      cy.clickButton('Yes');
+    });
+    cy.getByName('paymentAmount').clear().type('233');
+    cy.autocomplete('paymentFrequency', ['Monthly']);
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.get);
+      }),
+      http.post(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities/liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.liability.post);
+      }),
+    ]);
+
+    cy.clickByData('primaryAction');
+
+    cy.getByData('asset-liabilities-table').within(() => {
+      cy.contains('td', 'Other Liabilities').should('exist');
+      cy.contains('td', '$2,333.00').should('exist');
+      cy.contains('td', '$233.00').should('exist');
+
+      cy.contains('td', 'Other Liabilities').click();
+      cy.contains('p', 'HECS-HELP').should('exist');
+    });
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Unsecured Liability').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Cards & Credit').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Line of Credit - Unsecured').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.contains('h2', 'Add Record').should('exist');
+    cy.contains('Cards & Credit - Unsecured Line of Credit').should('exist');
+    cy.contains('Liability Details').should('exist');
+
+    cy.getByName('amountOwing').clear().type('2332');
+    cy.getByName('creditLimit').clear().type('6000');
+    cy.autocomplete('financialInstitution', ['AMP']);
+    cy.getByName('toBePaidOut').within(() => {
+      cy.clickButton('No');
+    });
+    cy.getByName('paymentAmount').clear().type('233');
+    cy.autocomplete('paymentFrequency', ['Monthly']);
+
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.get);
+      }),
+      http.post(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities/liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.liability.post);
+      }),
+    ]);
+
+    cy.clickByData('primaryAction');
+
+    cy.getByData('asset-liabilities-table').within(() => {
+      cy.contains('td', 'Cards & Credit').should('exist');
+      cy.contains('td', '$2,332.00').should('exist');
+      cy.contains('td', '$233.00').should('exist');
+
+      cy.contains('td', 'Cards & Credit').click();
+      cy.contains('p', 'Line of Credit - Unsecured').should('exist');
     });
   });
 
@@ -476,5 +574,17 @@ describe('Assets and Liabilities', () => {
     cy.clickButton('Assets & Liabilities');
 
     cy.getByData('type-selector').should('exist');
+  });
+
+  it('display correct totals for assets and liabilities', () => {
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.wait(500);
+
+    cy.contains('td', 'Total').should('exist');
+    cy.contains('td', '$268,686.00').should('exist');
+    cy.contains('td', '$1,466.00').should('exist');
+    cy.contains('td', '$19,007.00').should('exist');
+    cy.contains('td', '$5,565.30').should('exist');
   });
 });

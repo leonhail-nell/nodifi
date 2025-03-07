@@ -138,7 +138,7 @@ export default {
     [NodifiEnumKindsAsset.LightTrailer]: 'Light Trailer',
     [NodifiEnumKindsAsset.HorseFloat]: 'Horse Float',
     [NodifiEnumKindsLiability.Liability]: 'Liability',
-    [NodifiEnumKindsLiability.CardsCredit]: 'Credit Cards',
+    [NodifiEnumKindsLiability.CardsCredit]: 'Cards & Credit',
     [NodifiEnumKindsLiability.CreditCard]: 'Credit Card',
     [NodifiEnumKindsLiability.FuelCard]: 'Fuel Card',
     [NodifiEnumKindsLiability.LineOfCreditUnsecured]: 'Unsecured Line of Credit',
