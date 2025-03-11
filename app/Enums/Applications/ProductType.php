@@ -51,10 +51,10 @@ enum ProductType: string
                 self::RentalOperatingLease,
                 self::BusinessFunding,
                 self::InsurancePremiumFunding,
+                self::LeaseNovatedLease,
             ],
             [ApplicationFormType::Individual, false] => [
                 self::ConsumerLoan,
-                self::LeaseNovatedLease,
                 self::PersonalLoan,
             ],
             default => [],

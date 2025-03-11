@@ -413,4 +413,46 @@ describe(CreateReferral::class, function () {
         Event::assertDispatched(ApplicationCreated::class);
         Event::assertDispatched(LeadCreated::class);
     });
+
+    it('saves novated leases as commercial loans', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        $referralHub = ReferralHub::factory()
+            ->create();
+
+        User::factory()
+            ->groupAppManager()
+            ->hasAttached($referralHub->group)
+            ->create([
+                'default_group_id' => $referralHub->group_id,
+            ]);
+
+        $payload = ReferralData::fromCreateReferralRequest(
+            CreateReferralRequest::create('/', 'POST', [
+                'referralHubId' => $referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 25_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'isNovatedLease' => true,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'employerName' => null,
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+            ])->setUserResolver(fn () => $this->actor),
+            $referralHub
+        );
+
+        $this->action->__invoke($payload);
+
+        $application = Application::with('leads')->first();
+        $lead = $application->leads->first();
+
+        expect($lead->finance_for_business_purposes)->toBe(YesNo::Yes->value);
+    });
 });

@@ -11,6 +11,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Attributes\WithTransformer;
@@ -40,13 +41,19 @@ class ReferralData extends Data
 
     public static function fromApplication(Application $application): self
     {
+        $isNovatedLease = LoanType::tryFromNull($application->lead?->loan_type)?->isNovatedLease() ?: false;
+
+        $isForBusiness = YesNo::tryFromNull($application->lead?->finance_for_business_purposes
+            ?? $application->loan?->finance_for_business_purposes)?->toBoolean()
+            ?: false;
+
         return new static(
             id: $application->id,
             applicationGuid: $application->guid,
             submittedTo: ReferralHubData::fromReferralHub($application->referredTo),
             submittedBy: ReferrerData::fromUser($application->referredBy),
             referralType: $application->referral_type,
-            isForBusiness: YesNo::tryFromNull($application->lead?->finance_for_business_purposes ?? $application->loan?->finance_for_business_purposes)?->toBoolean() ?: false,
+            isForBusiness: $isForBusiness && ! $isNovatedLease,
             proposedLoanAmount: Money::makeWhen($application->lead?->purchase_1_purchase_price),
             employerName: $application->lead?->employer_name ?: '',
             security: Kind::find($application->lead?->purchase_1_kind)?->name ?: 'No',

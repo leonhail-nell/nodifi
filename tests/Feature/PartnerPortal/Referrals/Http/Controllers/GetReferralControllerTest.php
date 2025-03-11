@@ -3,10 +3,12 @@
 declare(strict_types=1);
 
 use App\Enums\ReferralType;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
@@ -221,5 +223,23 @@ describe(GetReferralController::class, function () {
             $this->authenticateAs($this->actor)
         )
             ->assertNotFound();
+    });
+
+    it('displays novated leases as consumer loans as these are not commercial from an AFX user perspective', function () {
+        $this->application->lead->update([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'loan_type' => LoanType::novatedLease()->value,
+        ]);
+
+        getJson(
+            route('api.v2.partner-portal.referrals.show', [
+                'application' => $this->application->guid,
+            ]),
+            $this->authenticateAs($this->actor)
+        )
+            ->assertOk()
+            ->assertJson([
+                'isForBusiness' => false,
+            ]);
     });
 });

@@ -71,7 +71,6 @@ it('resolves valid product types for an application', function () {
 
     expect(ProductType::validForApplication($individual))->toEqual([
         ProductType::ConsumerLoan,
-        ProductType::LeaseNovatedLease,
         ProductType::PersonalLoan,
     ]);
     expect(ProductType::validForApplication($individualCommercial))->toEqual([
@@ -79,12 +78,14 @@ it('resolves valid product types for an application', function () {
         ProductType::RentalOperatingLease,
         ProductType::BusinessFunding,
         ProductType::InsurancePremiumFunding,
+        ProductType::LeaseNovatedLease,
     ]);
     expect(ProductType::validForApplication($business))->toEqual([
         ProductType::ChattelMortgageSSA,
         ProductType::RentalOperatingLease,
         ProductType::BusinessFunding,
         ProductType::InsurancePremiumFunding,
+        ProductType::LeaseNovatedLease,
     ]);
     expect(ProductType::validForApplication($commercial))->toEqual([]);
     expect(ProductType::validForApplication($noStructure))->toEqual([]);

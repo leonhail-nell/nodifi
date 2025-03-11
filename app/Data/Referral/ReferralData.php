@@ -71,7 +71,7 @@ final readonly class ReferralData
     {
         /** @var \App\User */
         $currentUser = $request->user();
-        $isForBusiness = $request->boolean('isForBusiness');
+        $isForBusiness = $request->boolean('isForBusiness') || $request->boolean('isNovatedLease');
         $isAssetFinance = $request->filled('loanPurpose');
 
         $loanType = match (true) {

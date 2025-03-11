@@ -14,11 +14,7 @@ export function validProductTypes(
   }
 
   if (applicationFormType === EnumsApplicationsApplicationFormType.Individual && !isForBusinessPurposes) {
-    return [
-      EnumsApplicationsProductType.ConsumerLoan,
-      EnumsApplicationsProductType.LeaseNovatedLease,
-      EnumsApplicationsProductType.PersonalLoan,
-    ];
+    return [EnumsApplicationsProductType.ConsumerLoan, EnumsApplicationsProductType.PersonalLoan];
   }
 
   return [
@@ -26,5 +22,6 @@ export function validProductTypes(
     EnumsApplicationsProductType.RentalOperatingLease,
     EnumsApplicationsProductType.BusinessFunding,
     EnumsApplicationsProductType.InsurancePremiumFunding,
+    EnumsApplicationsProductType.LeaseNovatedLease,
   ];
 }
