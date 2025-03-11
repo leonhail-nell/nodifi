@@ -37,7 +37,7 @@ it('maps address data correctly', function () {
 });
 
 it('maps the unit number in address data correctly', function () {
-    $xml = $this->xmlFixture('equifax/company-file-current/600818737');
+    $xml = $this->xmlFixture('equifax/company-file-current/alloy-orange-beach-ride-response');
     $result = XmlToArray::convert($xml)['soapenv:Envelope']['soap:Body'] ?? [];
     $company = $result['ns5:company-file-current-response']['ns5:company-file'] ?? [];
     $addresses = Arr::get(

@@ -35,3 +35,17 @@ it('maps company data correctly', function () {
         ->postcode->toBe('2194')
         ->careOfText->toBeEmpty();
 });
+
+it('maps registry summary general message correctly', function () {
+    $xml = $this->xmlFixture('equifax/company-file-current/lad-germany-sandbar-wide-response');
+    $result = XmlToArray::convert($xml)['soapenv:Envelope']['soap:Body'] ?? [];
+    $company = $result['ns5:company-file-current-response']['ns5:company-file'] ?? [];
+
+    expect(
+        RegistrySummaryData::fromArray(
+            Arr::get($company, 'ns5:australian-business-registry-summary')
+        )
+    )
+        ->toBeInstanceOf(RegistrySummaryData::class)
+        ->generalMessage->toBe('Entity not found on the Australian Business Registry');
+});

@@ -36,6 +36,6 @@
 
     @include('pdf.equifax.company-file-current.annual-returns', ['annualReturns' => $companyFileCurrentData->annualReturns])
 
-    @include('pdf.equifax.company-file-current.financial-reports', ['financialReports' => $companyFileCurrentData->financialReports])
+    @include('pdf.equifax.company-file-current.financial-reports', ['financialReports' => $companyFileCurrentData->financialReports, 'registrySummary' => $companyFileCurrentData->registrySummary ])
 </body>
 </html>

@@ -25,4 +25,8 @@
     </tbody>
 </table><!-- /.table -->
 
+<div class="mt-2">
+    <div>{{ $registrySummary->generalMessage ?? '' }}</div>
+</div>
+
 

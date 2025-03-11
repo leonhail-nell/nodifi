@@ -12,6 +12,7 @@ import { EquifaxTabs, LenderResultsLogo, Modal, NodifiIntegrations } from '@/con
 import { useEmbed, useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EquifaxThemeProvider } from '@/themes';
+import { palette as equifaxPalette } from '@/themes/equifax/palette';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
 import TabPanel from '@mui/lab/TabPanel';
@@ -75,8 +76,8 @@ export const EquifaxPage = () => {
                 onChange={handleChangeTab}
                 sx={{ borderBottom: 1, borderColor: 'divider' }}
                 TabIndicatorProps={{
-                  sx: (theme) => ({
-                    backgroundColor: theme.palette.primary.main,
+                  sx: () => ({
+                    backgroundColor: equifaxPalette.light.primary.main,
                   }),
                 }}
               >
