@@ -141,7 +141,7 @@ class LendersBaseData
                 'street_name' => 'Collins',
                 'street_type' => 'Street',
                 'suburb' => 'Melbourne',
-                'state' => 'New South Wales',
+                'state' => 'Victoria',
                 'postcode' => '3000',
                 'country' => 'Australia',
             ],
