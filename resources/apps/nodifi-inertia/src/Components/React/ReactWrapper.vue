@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useSharedData } from '@/Composables';
-import { RenderWrapper, UnmountWrapper, type ReactWrapperRoot, type ReactWrapperType } from 'nodifi-ui';
+import { RenderWrapper, UnmountWrapper, type ReactWrapperRoot, type ReactWrapperType } from '@nodifi/ui';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = withDefaults(

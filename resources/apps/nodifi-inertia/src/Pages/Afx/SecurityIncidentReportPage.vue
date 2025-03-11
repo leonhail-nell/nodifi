@@ -1,17 +1,20 @@
 <script setup lang="ts">
-import { Logo, PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
-import ReactWrapper from '@/Components/React/ReactWrapper.vue';
-import { PlainLayout } from '@/Layouts';
-import { SecurityIncidentReport } from 'nodifi-ui';
+  import { Logo, PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
+  import ReactWrapper from '@/Components/React/ReactWrapper.vue';
+  import { PlainLayout } from '@/Layouts';
+  import { SecurityIncidentReport } from '@nodifi/ui';
 
-defineOptions({ layout: PlainLayout });
+  defineOptions({ layout: PlainLayout });
 </script>
 
 <template>
   <Head title="Security Incident Report" />
 
   <div class="flex h-full overflow-hidden">
-    <Sidebar :show-navigation="false" :open="true" />
+    <Sidebar
+      :show-navigation="false"
+      :open="true"
+    />
 
     <div class="relative flex h-full grow flex-col overflow-auto">
       <PageContent>
@@ -20,7 +23,10 @@ defineOptions({ layout: PlainLayout });
             <div class="h-190 w-190 z-10 p-8">
               <Logo logo="asset-finance-exchange-dark" />
             </div>
-            <div class="z-0" style="margin-top: -100px">
+            <div
+              class="z-0"
+              style="margin-top: -100px"
+            >
               <ReactWrapper :component="SecurityIncidentReport" />
             </div>
           </div>

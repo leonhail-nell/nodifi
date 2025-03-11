@@ -1,52 +1,55 @@
 <script setup lang="ts">
-import { ApplicationActions, ColumnItem, GridItem, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
-import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages, EnablementIndividualApplicationType, PurchaseDetails, PurchaseRows } from '@/Constants';
-import { PurchaseConfiguration } from '@/Constants/Applications/purchase';
-import { formatDate } from '@/Services/string';
-import { type KeyOfPurchaseConfiguration } from '@/Types';
-import { Head } from '@inertiajs/vue3';
-import { IndividualDetails } from 'nodifi-ui';
-import Chip from 'primevue/chip';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
-import { ref } from 'vue';
+  import { ApplicationActions, ColumnItem, GridItem, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
+  import { useApplicationTabs } from '@/Composables';
+  import { ApplicationPages, EnablementIndividualApplicationType, PurchaseDetails, PurchaseRows } from '@/Constants';
+  import { PurchaseConfiguration } from '@/Constants/Applications/purchase';
+  import { formatDate } from '@/Services/string';
+  import { type KeyOfPurchaseConfiguration } from '@/Types';
+  import { Head } from '@inertiajs/vue3';
+  import { IndividualDetails } from '@nodifi/ui';
+  import Chip from 'primevue/chip';
+  import Column from 'primevue/column';
+  import DataTable from 'primevue/datatable';
+  import { ref } from 'vue';
 
-const props = defineProps<{
-  token: string;
-  purchases: App.Data.Applications.PurchaseData[];
-  application: App.Data.Applications.ApplicationData & {
-    people: Array<App.Data.Applications.PersonData>;
+  const props = defineProps<{
+    token: string;
+    purchases: App.Data.Applications.PurchaseData[];
+    application: App.Data.Applications.ApplicationData & {
+      people: Array<App.Data.Applications.PersonData>;
+    };
+  }>();
+
+  const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
+  const expandedRows = ref([]);
+
+  const showRowItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
+    const configObj = PurchaseConfiguration[kind];
+    const config: string[] = configObj?.rows || [];
+
+    return config.includes(item);
   };
-}>();
 
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
-const expandedRows = ref([]);
+  const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
+    const configObj = PurchaseConfiguration[kind];
+    const config: string[] = (configObj?.details as string[]) || [];
 
-const showRowItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
-  const configObj = PurchaseConfiguration[kind];
-  const config: string[] = configObj?.rows || [];
+    return config.includes(item);
+  };
 
-  return config.includes(item);
-};
-
-const showDetailItem = (kind: KeyOfPurchaseConfiguration, item: string) => {
-  const configObj = PurchaseConfiguration[kind];
-  const config: string[] = (configObj?.details as string[]) || [];
-
-  return config.includes(item);
-};
-
-function securityDescription(data: App.Data.Applications.PurchaseData) {
-  return data.description;
-}
+  function securityDescription(data: App.Data.Applications.PurchaseData) {
+    return data.description;
+  }
 </script>
 
 <template>
   <Head :title="ApplicationPages.Purchases" />
 
   <PageContainer>
-    <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
+    <Title
+      :page="ApplicationPages.MyApp"
+      :sub-page="application.name"
+    >
       <template #actions>
         <ApplicationActions :application="application" />
       </template>
@@ -67,28 +70,44 @@ function securityDescription(data: App.Data.Applications.PurchaseData) {
       }"
     />
 
-    <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+    <Tabs
+      :tabs="applicationTabs"
+      :selected="selectedTab.label"
+    />
 
-    <DataTable v-model:expanded-rows="expandedRows" :value="purchases" data-key="id">
+    <DataTable
+      v-model:expanded-rows="expandedRows"
+      :value="purchases"
+      data-key="id"
+    >
       <template #empty>
         <div class="flex justify-center">
           <Chip label="No purchases found" />
         </div>
       </template>
       <Column expander />
-      <Column header="Type" style="min-width: 200px">
+      <Column
+        header="Type"
+        style="min-width: 200px"
+      >
         <template #body="{ data }">
           <ColumnItem :value="data.kind?.name" />
         </template>
       </Column>
       <Column header="Condition">
         <template #body="{ data }">
-          <ColumnItem v-if="showRowItem(data.kind?.id, PurchaseRows.Condition)" :value="data.condition" />
+          <ColumnItem
+            v-if="showRowItem(data.kind?.id, PurchaseRows.Condition)"
+            :value="data.condition"
+          />
         </template>
       </Column>
       <Column header="Description">
         <template #body="{ data }">
-          <ColumnItem v-if="showRowItem(data.kind?.id, PurchaseRows.Description)" :value="securityDescription(data)" />
+          <ColumnItem
+            v-if="showRowItem(data.kind?.id, PurchaseRows.Description)"
+            :value="securityDescription(data)"
+          />
         </template>
       </Column>
       <Column>
@@ -96,7 +115,10 @@ function securityDescription(data: App.Data.Applications.PurchaseData) {
           <p class="w-full !text-right text-base font-bold text-current">Purchase Price</p>
         </template>
         <template #body="{ data }">
-          <ColumnItem :value="data.purchasePrice.currency" class="text-right" />
+          <ColumnItem
+            :value="data.purchasePrice.currency"
+            class="text-right"
+          />
         </template>
       </Column>
       <Column>
@@ -104,7 +126,10 @@ function securityDescription(data: App.Data.Applications.PurchaseData) {
           <p class="w-full !text-right text-base font-bold text-current">Required Loan Amount</p>
         </template>
         <template #body="{ data }">
-          <ColumnItem :value="data.requiredLoanAmount.currency" class="text-right" />
+          <ColumnItem
+            :value="data.requiredLoanAmount.currency"
+            class="text-right"
+          />
         </template>
       </Column>
       <template #expansion="purchase">
@@ -112,7 +137,10 @@ function securityDescription(data: App.Data.Applications.PurchaseData) {
           <h2 class="text-2xl font-bold">Security Details</h2>
 
           <div class="mb-10 mt-4 grid grid-cols-4 gap-6">
-            <GridItem title="Type" :value="purchase.data.kind?.name" />
+            <GridItem
+              title="Type"
+              :value="purchase.data.kind?.name"
+            />
             <GridItem
               v-if="showDetailItem(purchase.data.kind?.id, PurchaseDetails.Condition)"
               title="Condition"

@@ -1,4 +1,3 @@
-import '@cypress/code-coverage/support';
 import '../../src/globals.css';
 import './commands';
 

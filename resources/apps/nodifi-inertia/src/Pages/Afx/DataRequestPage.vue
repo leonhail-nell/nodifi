@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { Logo, PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
-import ReactWrapper from '@/Components/React/ReactWrapper.vue';
-import { PlainLayout } from '@/Layouts';
-import { DataRequest } from 'nodifi-ui';
+  import { Logo, PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
+  import ReactWrapper from '@/Components/React/ReactWrapper.vue';
+  import { PlainLayout } from '@/Layouts';
+  import { DataRequest } from '@nodifi/ui';
 
-defineOptions({ layout: PlainLayout });
+  defineOptions({ layout: PlainLayout });
 </script>
 
 <template>
@@ -20,7 +20,10 @@ defineOptions({ layout: PlainLayout });
             <div class="h-190 w-190 z-10 p-8">
               <Logo logo="asset-finance-exchange-dark" />
             </div>
-            <div class="z-0" style="margin-top: -100px">
+            <div
+              class="z-0"
+              style="margin-top: -100px"
+            >
               <ReactWrapper :component="DataRequest" />
             </div>
           </div>

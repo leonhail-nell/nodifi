@@ -48,7 +48,7 @@ export default defineConfig(({ mode }) => {
           chunkFileNames: `[name].[hash].js`,
           assetFileNames: `[name].[hash].[ext]`,
           manualChunks: {
-            nodifiui: ['nodifi-ui'],
+            nodifiui: ['@nodifi/ui'],
           },
         },
       },

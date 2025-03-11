@@ -1,17 +1,21 @@
 <script setup lang="ts">
-import { EmbedLayout, ReactWrapper } from '@/Components';
-import { Head } from '@inertiajs/vue3';
-import { SystemManagementTools } from 'nodifi-ui';
+  import { EmbedLayout, ReactWrapper } from '@/Components';
+  import { Head } from '@inertiajs/vue3';
+  import { SystemManagementTools } from '@nodifi/ui';
 
-defineOptions({ layout: EmbedLayout });
+  defineOptions({ layout: EmbedLayout });
 
-defineProps<{
-  nodifiCloudAccessToken: string;
-}>();
+  defineProps<{
+    nodifiCloudAccessToken: string;
+  }>();
 </script>
 
 <template>
   <Head title="System Management Tools" />
 
-  <ReactWrapper :token="nodifiCloudAccessToken" :component="SystemManagementTools" :router="true" />
+  <ReactWrapper
+    :token="nodifiCloudAccessToken"
+    :component="SystemManagementTools"
+    :router="true"
+  />
 </template>

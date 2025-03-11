@@ -40,15 +40,15 @@ COPY --from=php_types_build /var/www/html/resources/apps/nodifi-inertia/src/Type
 COPY --from=php_types_build /var/www/html/resources/packages/nodifi-ui/src/types/generated.d.ts /var/www/html/resources/packages/nodifi-ui/src/types/enums.ts /app/resources/packages/nodifi-ui/src/types/
 COPY --from=php_types_build /var/www/html/resources/apps/nodifi-inertia/routes.json /app/resources/apps/nodifi-inertia/routes.json
 
+RUN npm i -g bun@1.2.4
+
 RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
-    yarn && \
-    yarn pdf && \
-    yarn workspace nodifi-ui build && \
-    yarn workspace nodifi-ui build-federation && \
-    yarn workspace nodifi-ui build-files && \
-    yarn workspace nodifi-inertia widget:build && \
-    yarn workspace nodifi-inertia build && \
-    yarn cache clean
+    bun install && \
+    bun pdf && \
+    bun --filter @nodifi/ui build && \
+    bun --filter @nodifi/ui build:federation && \
+    bun --filter @nodifi/inertia build && \
+    bun --filter @nodifi/inertia widget:build
 
 # This stage installs everything to run nodifi-data in production
 # including puppeteer and PHP extensions.
@@ -95,7 +95,7 @@ RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_
     fi
 
 COPY --chown=www-data:www-data --from=node_build /app/public/assets/css /var/www/html/public/assets/css
-COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-ui/build /var/www/html/nodifi-ui/build
+COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-ui/dist /var/www/html/nodifi-ui/dist
 COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-ui/modules /var/www/html/public/nodifi-modules
 COPY --chown=www-data:www-data --from=node_build /app/public/build /var/www/html/public/build
 COPY --chown=www-data:www-data --from=node_build /app/public/widget /var/www/html/public/widget

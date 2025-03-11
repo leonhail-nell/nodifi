@@ -2,11 +2,7 @@
   "compilerOptions": {
     "target": "ESNext",
     "useDefineForClassFields": true,
-    "lib": [
-      "ESNext",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "node",
     "skipLibCheck": true,
@@ -23,36 +19,23 @@
     "noImplicitOverride": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "types": [
-      "react"
-    ],
+    "types": ["react"],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@cy/*": [
-        "./cypress/*"
-      ]
+      "@/*": ["./src/*"],
+      "@cy/*": ["./cypress/*"]
     },
     "baseUrl": ".",
     "rootDir": "./"
   },
-  "typeRoots": [
-    "./node_modules/@types",
-    "./src/types"
-  ],
+  "typeRoots": ["./node_modules/@types", "./src/types"],
   "include": [
     "src/**/*.ts",
-    "src/**/*.d.ts",
     "src/**/*.tsx",
     "./vitest.setup.ts",
     "cypress/**/*.d.ts",
     "src/types/box-ui-elements.d.ts"
   ],
-  "exclude": [
-    "node_modules",
-    "./src/**/*.test.tsx"
-  ],
+  "exclude": ["node_modules", "./src/**/*.test.tsx"],
   "references": [
     {
       "path": "./tsconfig.node.json"

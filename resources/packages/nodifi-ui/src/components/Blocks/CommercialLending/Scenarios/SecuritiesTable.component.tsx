@@ -1,5 +1,5 @@
 import { StyledTableRow } from '@/components';
-import { Add } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
 import { LoadingButton } from '@mui/lab';
 import {
   Chip,

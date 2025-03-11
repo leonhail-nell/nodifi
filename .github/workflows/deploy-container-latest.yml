@@ -122,21 +122,11 @@ jobs:
       - run: |
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 22
+      - uses: oven-sh/setup-bun@v2
       - run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
-          npm install -g yarn
-          yarn
-      - run: |
-          yarn pdf
-          yarn generate
-          yarn workspace nodifi-ui build
-          yarn workspace nodifi-ui build-federation
-          yarn workspace nodifi-ui build-files
-          yarn workspace nodifi-inertia widget:build
-          yarn workspace nodifi-inertia build
+          bun install
+          bun run build
         env:
           VITE_S3_URL: ${{ vars.S3_URL }}
           VITE_APP_VERSION: ${{ needs.generate-release-name.outputs.release }}

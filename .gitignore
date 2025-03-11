@@ -66,3 +66,6 @@ _ide_helper_models.php
 _ide_helper.php
 .phpunit.cache
 vite.config.ts.timestamp-*
+/.turbo
+resources/**/.turbo
+resources/**/dist

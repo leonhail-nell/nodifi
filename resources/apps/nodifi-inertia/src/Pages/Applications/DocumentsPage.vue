@@ -1,92 +1,95 @@
 <script setup lang="ts">
-import { ApplicationActions, BoxFiles, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
-import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages, DocumentsSubTabs, EnablementIndividualApplicationType } from '@/Constants';
-import { EnumsDocument, type TypeOfEnumsDocument, type ValuesOfDocumentsSubTabs } from '@/Types';
-import { Head, router } from '@inertiajs/vue3';
-import { route } from 'momentum-trail';
-import { IndividualDetails, ListDocuments } from 'nodifi-ui';
-import { ref } from 'vue';
+  import { ApplicationActions, BoxFiles, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
+  import { useApplicationTabs } from '@/Composables';
+  import { ApplicationPages, DocumentsSubTabs, EnablementIndividualApplicationType } from '@/Constants';
+  import { EnumsDocument, type TypeOfEnumsDocument, type ValuesOfDocumentsSubTabs } from '@/Types';
+  import { Head, router } from '@inertiajs/vue3';
+  import { route } from 'momentum-trail';
+  import { IndividualDetails, ListDocuments } from '@nodifi/ui';
+  import { ref } from 'vue';
 
-const props = defineProps<{
-  token: string;
-  application: App.Data.Applications.ApplicationData & {
-    people: Array<App.Data.Applications.PersonData>;
-  };
-  boxToken: string;
-  boxFolder: string;
-  boxReady: boolean;
-}>();
+  const props = defineProps<{
+    token: string;
+    application: App.Data.Applications.ApplicationData & {
+      people: Array<App.Data.Applications.PersonData>;
+    };
+    boxToken: string;
+    boxFolder: string;
+    boxReady: boolean;
+  }>();
 
-const selectedDocumentsPageTab = ref<ValuesOfDocumentsSubTabs>(DocumentsSubTabs.Files);
-const documentsPageTabs = [...getTab(DocumentsSubTabs.Files), ...getTab(DocumentsSubTabs.Generate)];
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
+  const selectedDocumentsPageTab = ref<ValuesOfDocumentsSubTabs>(DocumentsSubTabs.Files);
+  const documentsPageTabs = [...getTab(DocumentsSubTabs.Files), ...getTab(DocumentsSubTabs.Generate)];
+  const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 
-const DocumentsSections = new Map([
-  [
-    DocumentsSubTabs.Files,
-    {
-      component: BoxFiles,
-      props: {
-        boxToken: props.boxToken,
-        boxFolder: props.boxFolder,
-        boxReady: props.boxReady,
-        application: props.application,
-      },
-    },
-  ],
-  [
-    DocumentsSubTabs.Generate,
-    {
-      component: ReactWrapper,
-      props: {
-        token: props.token,
-        component: ListDocuments,
-        data: {
-          applicationGuid: props.application.guid,
-          onDocumentClick: handleDocumentClick,
+  const DocumentsSections = new Map([
+    [
+      DocumentsSubTabs.Files,
+      {
+        component: BoxFiles,
+        props: {
+          boxToken: props.boxToken,
+          boxFolder: props.boxFolder,
+          boxReady: props.boxReady,
+          application: props.application,
         },
       },
-    },
-  ],
-]);
-
-function handleDocumentClick(document: TypeOfEnumsDocument) {
-  switch (document) {
-    case EnumsDocument.TaxInvoiceRequest:
-      router.visit(
-        route('inertia.applications.tax-invoice-request', {
-          application: props.application.guid,
-        })
-      );
-      break;
-    case EnumsDocument.BrokerageAndOriginationFeeInvoice:
-      router.visit(
-        route('inertia.applications.brokerage-and-origination-invoice', {
-          application: props.application.guid,
-        })
-      );
-      break;
-  }
-}
-
-function getTab(label: ValuesOfDocumentsSubTabs) {
-  return [
-    {
-      label,
-      callback: () => {
-        selectedDocumentsPageTab.value = label;
+    ],
+    [
+      DocumentsSubTabs.Generate,
+      {
+        component: ReactWrapper,
+        props: {
+          token: props.token,
+          component: ListDocuments,
+          data: {
+            applicationGuid: props.application.guid,
+            onDocumentClick: handleDocumentClick,
+          },
+        },
       },
-    },
-  ];
-}
+    ],
+  ]);
+
+  function handleDocumentClick(document: TypeOfEnumsDocument) {
+    switch (document) {
+      case EnumsDocument.TaxInvoiceRequest:
+        router.visit(
+          route('inertia.applications.tax-invoice-request', {
+            application: props.application.guid,
+          })
+        );
+        break;
+      case EnumsDocument.BrokerageAndOriginationFeeInvoice:
+        router.visit(
+          route('inertia.applications.brokerage-and-origination-invoice', {
+            application: props.application.guid,
+          })
+        );
+        break;
+    }
+  }
+
+  function getTab(label: ValuesOfDocumentsSubTabs) {
+    return [
+      {
+        label,
+        callback: () => {
+          selectedDocumentsPageTab.value = label;
+        },
+      },
+    ];
+  }
 </script>
 
 <template>
   <Head :title="ApplicationPages.Documents" />
 
   <PageContainer>
-    <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
+    <Title
+      :page="ApplicationPages.MyApp"
+      :sub-page="application.name"
+    >
       <template #actions>
         <ApplicationActions :application="application" />
       </template>
@@ -107,11 +110,17 @@ function getTab(label: ValuesOfDocumentsSubTabs) {
       }"
     />
 
-    <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+    <Tabs
+      :tabs="applicationTabs"
+      :selected="selectedTab.label"
+    />
 
     <div class="flex justify-start">
       <div class="mt-4 w-full">
-        <Tabs :tabs="documentsPageTabs" :selected="selectedDocumentsPageTab" />
+        <Tabs
+          :tabs="documentsPageTabs"
+          :selected="selectedDocumentsPageTab"
+        />
         <component
           :is="DocumentsSections.get(selectedDocumentsPageTab)?.component"
           v-bind="DocumentsSections.get(selectedDocumentsPageTab)?.props"

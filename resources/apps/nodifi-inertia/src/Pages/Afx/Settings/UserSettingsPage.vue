@@ -1,34 +1,34 @@
 <script setup lang="ts">
-import { PageContainer, ReactWrapper } from '@/Components';
-import { Title } from '@/Components/Afx';
-import { useSharedData } from '@/Composables';
-import { UserCircleIcon } from '@heroicons/vue/24/outline';
-import { Head, useForm } from '@inertiajs/vue3';
-import { route } from 'momentum-trail';
-import { AccountDetails } from 'nodifi-ui';
-import Button from 'primevue/button';
+  import { PageContainer, ReactWrapper } from '@/Components';
+  import { Title } from '@/Components/Afx';
+  import { useSharedData } from '@/Composables';
+  import { UserCircleIcon } from '@heroicons/vue/24/outline';
+  import { Head, useForm } from '@inertiajs/vue3';
+  import { route } from 'momentum-trail';
+  import { AccountDetails } from '@nodifi/ui';
+  import Button from 'primevue/button';
 
-withDefaults(
-  defineProps<{
-    token: string;
-    status2FA?: boolean;
-  }>(),
-  {
-    status2FA: false,
+  withDefaults(
+    defineProps<{
+      token: string;
+      status2FA?: boolean;
+    }>(),
+    {
+      status2FA: false,
+    }
+  );
+
+  const { user } = useSharedData();
+
+  const authenticationForm = useForm({});
+
+  function onSetup2FA() {
+    return authenticationForm.get(route('inertia.settings.user.two-factor-authentication.index'));
   }
-);
 
-const { user } = useSharedData();
-
-const authenticationForm = useForm({});
-
-function onSetup2FA() {
-  return authenticationForm.get(route('inertia.settings.user.two-factor-authentication.index'));
-}
-
-function onDisable2FA() {
-  return authenticationForm.delete(route('inertia.settings.user.two-factor-authentication.delete'));
-}
+  function onDisable2FA() {
+    return authenticationForm.delete(route('inertia.settings.user.two-factor-authentication.delete'));
+  }
 </script>
 
 <template>
@@ -36,9 +36,17 @@ function onDisable2FA() {
 
   <PageContainer>
     <div class="p-6">
-      <Title page="My Account" :icon="UserCircleIcon" />
+      <Title
+        page="My Account"
+        :icon="UserCircleIcon"
+      />
 
-      <ReactWrapper :token="token" :component="AccountDetails" :full-page="false" :data="{ user }" />
+      <ReactWrapper
+        :token="token"
+        :component="AccountDetails"
+        :full-page="false"
+        :data="{ user }"
+      />
 
       <div class="divide-y divide-white/5">
         <div class="mx-auto grid grid-cols-1 gap-2 md:grid-cols-3">

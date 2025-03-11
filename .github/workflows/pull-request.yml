@@ -281,23 +281,16 @@ jobs:
             node_modules
             resources/apps/nodifi-inertia/node_modules
             resources/packages/nodifi-ui/node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
         run: |
           cp .env.example .env
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 22
-      - run: npm install -g yarn
-      - run: yarn
-      - run: yarn generate
-      - run: yarn workspace nodifi-ui build
-      - run: yarn workspace nodifi-inertia build
-      - run: yarn workspace nodifi-ui typecheck
-      - run: yarn workspace nodifi-inertia typecheck
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun typecheck
   vitest:
     runs-on: ubuntu-latest
     needs: ["changed-files"]
@@ -332,18 +325,17 @@ jobs:
           cp .env.example .env
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 22
-      - run: yarn
-      - run: yarn generate
+      - uses: oven-sh/setup-bun@v2
+      - run: |
+          bun install
+          bun run generate
       # https://github.com/laravel/vite-plugin/issues/164
       - name: Run Vitest
         env:
           LARAVEL_BYPASS_ENV_CHECK: 1
         run: |
-          yarn workspace nodifi-inertia test
-          yarn workspace nodifi-ui test
+          bun --filter @nodifi/inertia test
+          bun --filter @nodifi/ui test
   lint:
     runs-on: ubuntu-latest
     needs: ["changed-files"]
@@ -362,10 +354,9 @@ jobs:
             resources/packages/nodifi-ui/node_modules
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
-      - run: npm install -g yarn
-      - run: yarn
-      - run: yarn workspace nodifi-ui lint
-      - run: yarn workspace nodifi-inertia lint
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install
+      - run: bun lint
   cypress:
     runs-on: ubuntu-latest-16-cores
     timeout-minutes: 60
@@ -402,19 +393,17 @@ jobs:
             node_modules
             resources/apps/nodifi-inertia/node_modules
             resources/packages/nodifi-ui/node_modules
-          key: ${{ runner.os }}-cypress-node-modules-${{ hashFiles('**/yarn.lock') }}
+          key: ${{ runner.os }}-cypress-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-cypress-node-modules-
       - name: Install dependencies
         run: |
           cp .env.example .env
           composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
           composer install --no-progress --prefer-dist --optimize-autoloader
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 22
-      - run: npm install -g yarn
-      - run: yarn
-      - run: yarn generate
+      - uses: oven-sh/setup-bun@v2
+      - run: |
+          bun install
+          bun run generate
       - name: Cypress run
         uses: cypress-io/github-action@v6
         with:
@@ -427,8 +416,8 @@ jobs:
           publish-summary: true
           group: "LMGAF Actions"
         env:
-          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
   docker-lint:
     runs-on: ubuntu-latest
     steps:

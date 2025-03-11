@@ -1,17 +1,20 @@
 <script setup lang="ts">
-import { ReactWrapper } from '@/Components';
-import { Head } from '@inertiajs/vue3';
-import { Application } from 'nodifi-ui';
-import 'nodifi-ui/build/nodifi-ui.css';
+  import { ReactWrapper } from '@/Components';
+  import { Head } from '@inertiajs/vue3';
+  import { Application } from '@nodifi/ui';
+  import '@nodifi/ui/dist/ui.css';
 
-defineProps<{
-  token: string;
-}>();
+  defineProps<{
+    token: string;
+  }>();
 </script>
 
 <template>
-
   <Head title="Enablement" />
 
-  <ReactWrapper :token="token" :component="Application" :router="true" />
+  <ReactWrapper
+    :token="token"
+    :component="Application"
+    :router="true"
+  />
 </template>

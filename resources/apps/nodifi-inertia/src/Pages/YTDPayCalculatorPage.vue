@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import ReactWrapper from '@/Components/React/ReactWrapper.vue';
-import { Head } from '@inertiajs/vue3';
-import { YTDPayCalculator } from 'nodifi-ui';
+  import ReactWrapper from '@/Components/React/ReactWrapper.vue';
+  import { Head } from '@inertiajs/vue3';
+  import { YTDPayCalculator } from '@nodifi/ui';
 
-defineProps<{
-  nodifiCloudAccessToken: string;
-}>();
+  defineProps<{
+    nodifiCloudAccessToken: string;
+  }>();
 </script>
 
 <template>
   <Head title="Year to Date Pay Calculator" />
 
-  <ReactWrapper :token="nodifiCloudAccessToken" :component="YTDPayCalculator" />
+  <ReactWrapper
+    :token="nodifiCloudAccessToken"
+    :component="YTDPayCalculator"
+  />
 </template>

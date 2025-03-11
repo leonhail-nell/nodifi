@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { ReactWrapper } from '@/Components';
-import { PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
-import { PlainLayout } from '@/Layouts';
-import { Head } from '@inertiajs/vue3';
-import { AssetFinanceExchange } from 'nodifi-ui';
+  import { ReactWrapper } from '@/Components';
+  import { PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
+  import { PlainLayout } from '@/Layouts';
+  import { Head } from '@inertiajs/vue3';
+  import { AssetFinanceExchange } from '@nodifi/ui';
 
-defineProps<{
-  nodifiCloudAccessToken: string;
-}>();
+  defineProps<{
+    nodifiCloudAccessToken: string;
+  }>();
 
-defineOptions({ layout: PlainLayout });
+  defineOptions({ layout: PlainLayout });
 </script>
 
 <template>
@@ -20,7 +20,11 @@ defineOptions({ layout: PlainLayout });
 
     <div class="relative flex h-full grow flex-col p-10">
       <PageContent>
-        <ReactWrapper :token="nodifiCloudAccessToken" :component="AssetFinanceExchange" :router="true" />
+        <ReactWrapper
+          :token="nodifiCloudAccessToken"
+          :component="AssetFinanceExchange"
+          :router="true"
+        />
       </PageContent>
 
       <PageFooterTerms />

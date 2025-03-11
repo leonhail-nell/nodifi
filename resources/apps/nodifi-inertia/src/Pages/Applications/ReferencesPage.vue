@@ -1,29 +1,32 @@
 <script setup lang="ts">
-import { ApplicationActions, ColumnItem, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
-import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
-import { Head } from '@inertiajs/vue3';
-import { IndividualDetails } from 'nodifi-ui';
-import Chip from 'primevue/chip';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+  import { ApplicationActions, ColumnItem, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
+  import { useApplicationTabs } from '@/Composables';
+  import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
+  import { Head } from '@inertiajs/vue3';
+  import { IndividualDetails } from '@nodifi/ui';
+  import Chip from 'primevue/chip';
+  import Column from 'primevue/column';
+  import DataTable from 'primevue/datatable';
 
-const props = defineProps<{
-  token: string;
-  application: App.Data.Applications.ApplicationData & {
-    references: App.Data.Applications.ReferenceData[];
-    people: Array<App.Data.Applications.PersonData>;
-  };
-}>();
+  const props = defineProps<{
+    token: string;
+    application: App.Data.Applications.ApplicationData & {
+      references: App.Data.Applications.ReferenceData[];
+      people: Array<App.Data.Applications.PersonData>;
+    };
+  }>();
 
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
+  const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 </script>
 
 <template>
   <Head :title="ApplicationPages.References" />
 
   <PageContainer>
-    <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
+    <Title
+      :page="ApplicationPages.MyApp"
+      :sub-page="application.name"
+    >
       <template #actions>
         <ApplicationActions :application="application" />
       </template>
@@ -44,7 +47,10 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
       }"
     />
 
-    <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+    <Tabs
+      :tabs="applicationTabs"
+      :selected="selectedTab.label"
+    />
 
     <DataTable :value="application.references">
       <template #empty>
@@ -79,8 +85,14 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
         }"
       >
         <template #body="{ data }">
-          <ColumnItem :value="data.phone" class="text-right" />
-          <ColumnItem :value="data.email" class="text-right" />
+          <ColumnItem
+            :value="data.phone"
+            class="text-right"
+          />
+          <ColumnItem
+            :value="data.email"
+            class="text-right"
+          />
         </template>
       </Column>
     </DataTable>

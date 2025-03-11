@@ -12,7 +12,8 @@ import {
 } from '@/components';
 import { useDeleteScenarioEntity, useScenarioEntity } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { Add, DeleteOutlined } from '@mui/icons-material';
+import Add from '@mui/icons-material/Add';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

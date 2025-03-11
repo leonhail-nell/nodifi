@@ -1,32 +1,35 @@
 <script setup lang="ts">
-import { ApplicationActions, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
-import { useApplicationTabs } from '@/Composables';
-import { ApplicationPages, EnablementIndividualApplicationType, ExpenseCategory } from '@/Constants';
-import { type KeyOfExpenseCategory } from '@/Types';
-import { Head } from '@inertiajs/vue3';
-import { IndividualDetails } from 'nodifi-ui';
-import Column from 'primevue/column';
-import ColumnGroup from 'primevue/columngroup';
-import DataTable from 'primevue/datatable';
-import Row from 'primevue/row';
+  import { ApplicationActions, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
+  import { useApplicationTabs } from '@/Composables';
+  import { ApplicationPages, EnablementIndividualApplicationType, ExpenseCategory } from '@/Constants';
+  import { type KeyOfExpenseCategory } from '@/Types';
+  import { Head } from '@inertiajs/vue3';
+  import { IndividualDetails } from '@nodifi/ui';
+  import Column from 'primevue/column';
+  import ColumnGroup from 'primevue/columngroup';
+  import DataTable from 'primevue/datatable';
+  import Row from 'primevue/row';
 
-const props = defineProps<{
-  token: string;
-  application: App.Data.Applications.ApplicationData & {
-    expenses: App.Data.Applications.ExpenseData[];
-    totalExpenses: App.Data.Applications.TotalExpensesData;
-    people: Array<App.Data.Applications.PersonData>;
-  };
-}>();
+  const props = defineProps<{
+    token: string;
+    application: App.Data.Applications.ApplicationData & {
+      expenses: App.Data.Applications.ExpenseData[];
+      totalExpenses: App.Data.Applications.TotalExpensesData;
+      people: Array<App.Data.Applications.PersonData>;
+    };
+  }>();
 
-const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
+  const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 </script>
 
 <template>
   <Head :title="ApplicationPages.GeneralExpenses" />
 
   <PageContainer>
-    <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
+    <Title
+      :page="ApplicationPages.MyApp"
+      :sub-page="application.name"
+    >
       <template #actions>
         <ApplicationActions :application="application" />
       </template>
@@ -47,10 +50,16 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
       }"
     />
 
-    <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
+    <Tabs
+      :tabs="applicationTabs"
+      :selected="selectedTab.label"
+    />
 
     <DataTable :value="Object.keys(ExpenseCategory)">
-      <Column header="General Household Expenses" class="w-10/12">
+      <Column
+        header="General Household Expenses"
+        class="w-10/12"
+      >
         <template #body="{ data }">
           <p>{{ ExpenseCategory[data as KeyOfExpenseCategory] }}</p>
         </template>

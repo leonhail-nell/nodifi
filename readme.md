@@ -66,33 +66,39 @@ If you find you are missing completion of model properties, facade methods, etc.
 
 #### Frontend
 
+You will need to download Bun runtime to install dependencies and run the application.
+
+- [`Bun Installation`](https://bun.sh/docs/installation)
+
+##### Build
+
 1. Install dependencies
-   `yarn`
+   `bun install`
 
-2. Generate routes, type definitions, and constants
-   `yarn generate`
+2. Build Applications and Packages
+   `bun run build`
 
-2. Build packages
-   `yarn build:nodifi-ui`
+##### Local Dev
 
-3. Using Herd or Valet link the nodifi-data directory to a domain
-   `https://herd.laravel.com/docs/macos/getting-started/sites#creating-your-first-site`
-   `https://laravel.com/docs/11.x/valet#the-link-command`
+1. Using Herd or Valet link the nodifi-data directory to a domain
 
-4. Start dev server and watch packages
-   `yarn app:nodifi`
+    - [`Herd Getting Started`](https://herd.laravel.com/docs/macos/getting-started/sites#creating-your-first-site)
+    - [`Valet Link`](https://laravel.com/docs/13.x/valet#the-link-command)
+
+2. Start dev server and watch packages
+   `bun run dev`
 
 #### Workspaces
 
-You can use workspaces to install new dependencies to each frontend project and yarn will organise and handle where these dependancies get installed.
+You can use workspaces to install new dependencies to each frontend project and yarn will organise and handle where these dependencies get installed.
 
-1. Install new dependency from root directory
-   `yarn workspace nodifi-ui add @mui/material`
-   `yarn workspace nodifi-data add tailwindcss`
+1. Install new dependency
+   `cd resources/packages/nodifi-ui && bun add @mui/material`
+   `cd resources/apps/nodifi-inertia && bun add tailwindcss`
 
 2. Run certain scripts using workspaces
-   `yarn workspace react-ui build`
-   `yarn workspace nodifi-data build`
+   `bun --filter @nodifi/ui run build`
+   `bun --filter @nodifi/inertia run build`
 
 ### Testing
 
@@ -100,23 +106,24 @@ You can use workspaces to install new dependencies to each frontend project and 
 
 1. Create .env.testing from 1Password
    `op item get .env.testing --fields label=notesPlain >> .env.testing`
+
 2. You can run the full test suite using parallel testing
    `composer test`
+
 3. You can run specific tests for your feature passing standard PHPUnit arguments
    `composer test tests\Feature\MyTest.php`
 
 #### Frontend testing
 
 1. Component testing with Cypress
-   `yarn workspace nodifi-ui cypress:component`
+   `bun --filter @nodifi/ui run cypress:component`
 
 2. Component testing with GUI
    `cd resources/packages/nodifi-ui`
    `npx cypress open`
 
 3. Unit test with Vitest
-   `yarn workspace nodifi-ui test`
-   `yarn workspace nodifi-inertia test`
+   `bun test:vitest`
 
 ### External Services (Docker)
 

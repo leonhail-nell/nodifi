@@ -2,29 +2,14 @@
 import react from '@vitejs/plugin-react-swc';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
-import dts from 'vite-plugin-dts';
-import istanbul from 'vite-plugin-istanbul';
 import stripTestIdPlugin from './plugins/vite-strip-testid-plugin';
 
 export default defineConfig({
-  plugins: [
-    react(),
-    dts({
-      rollupTypes: true,
-      tsconfigPath: './tsconfig.json',
-    }),
-    stripTestIdPlugin(),
-    istanbul({
-      include: 'src/*',
-      exclude: ['node_modules', 'cypress/'],
-      extension: ['.tsx'],
-      requireEnv: true,
-    }),
-  ],
+  plugins: [react(), stripTestIdPlugin()],
   envDir: '../../../',
   build: {
     target: 'esnext',
-    outDir: 'build',
+    outDir: 'dist',
     emptyOutDir: false,
     sourcemap: process.env.NODE_ENV === 'development',
     lib: {
@@ -38,8 +23,6 @@ export default defineConfig({
         chunkFileNames: `[name].js`,
         assetFileNames: `[name].[ext]`,
       },
-      treeshake: 'smallest',
-      cache: true,
       external: [
         'react',
         'react-dom',
