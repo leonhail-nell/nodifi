@@ -17056,16 +17056,6 @@ parameters:
 			path: app/MyCRM/Data/CreditLicense.php
 
 		-
-			message: "#^Cannot access property \\$kind_id on App\\\\Models\\\\Application\\\\Business\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateEntityAssetFinanceEngagement.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Business\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateEntityAssetFinanceEngagement.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/MyCRM/Requests/CreateEntityAssetFinanceEngagement.php

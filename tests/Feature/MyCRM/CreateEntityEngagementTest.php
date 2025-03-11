@@ -276,4 +276,25 @@ describe('Create entity applicant engagement', function () {
 
         expect($application->fresh())->source_external_reference->toBeNull();
     });
+
+    it('handles an application being created without a company applicant', function () {
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->create([
+            'id' => '882774021928599552',
+            'guid' => 'a7058e15-674b-439f-ad34-c675c622fd6a',
+        ]);
+
+        CalculationEngine::calculateValuesInApplication($application);
+
+        expect(CreateEntityAssetFinanceEngagement::fromApplication($application)->defaultBody())
+            ->toMatchArray([
+                'Title' => ' - ',
+                'NodifiApplicationId' => '882774021928599552',
+                'NodifiApplicationGuid' => 'a7058e15-674b-439f-ad34-c675c622fd6a',
+                'Entity' => [
+                    'Name' => '',
+                    'PartyType' => 'Unknown',
+                ],
+            ]);
+    });
 });
