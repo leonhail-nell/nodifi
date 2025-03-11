@@ -1,5 +1,5 @@
 import { BaseDrawer, DeleteDialog, FieldWrapper } from '@/components';
-import { Modal } from '@/constants';
+import { BaseDrawerSizes, Modal } from '@/constants';
 import {
   useAvailableSecuritiesOwners,
   useCreateScenarioSecurity,
@@ -205,7 +205,7 @@ export const EditScenarioSecurityDrawer = ({ security, onCreate }: EditScenarioS
             }
           : undefined
       }
-      size={'lg'}
+      size={BaseDrawerSizes.lg}
     >
       <Stack spacing={2}>
         <FormProvider {...methods}>

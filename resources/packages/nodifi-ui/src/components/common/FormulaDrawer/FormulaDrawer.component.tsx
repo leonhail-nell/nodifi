@@ -1,5 +1,5 @@
 import { BaseDrawer } from '@/components';
-import { Modal } from '@/constants';
+import { BaseDrawerSizes, Modal } from '@/constants';
 import { useFormulas, useModal } from '@/hooks';
 import { isKeywordPresent } from '@/utils';
 import SearchIcon from '@mui/icons-material/Search';
@@ -41,7 +41,7 @@ export const FormulaDrawer = () => {
         },
       }}
       disableContentPadding
-      size={'lg'}
+      size={BaseDrawerSizes.lg}
       PaperProps={{ sx: { p: 0 } }}
     >
       <Stack>

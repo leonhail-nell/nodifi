@@ -1,5 +1,5 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
-import { Modal } from '@/constants';
+import { BaseDrawerSizes, Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { BASCalculatorQuarterOption } from '@/types';
 import { generateQuarters } from '@/utils';
@@ -68,7 +68,7 @@ export const BASCalculatorDrawer = ({ onSave }: BASCalculatorDrawerProps) => {
         text: 'Save',
         onClick: handleSave,
       }}
-      size={'sm'}
+      size={BaseDrawerSizes.sm}
     >
       <Stack spacing={2}>
         <Typography>Please select up to four consecutive quarters to run the BAS Profit Calculator against.</Typography>

@@ -4,7 +4,7 @@ import {
   AbnHistoricalEntityTable,
   BaseDrawer,
 } from '@/components';
-import { AbnTabItems, Modal } from '@/constants';
+import { AbnTabItems, BaseDrawerSizes, Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { Box, Stack, Tab, Tabs } from '@mui/material';
 import { useCallback, useState } from 'react';
@@ -44,7 +44,7 @@ export const AbnLookupBusinessDetailsDrawer = ({
           variant: 'contained',
         },
       }}
-      size={'lg'}
+      size={BaseDrawerSizes.lg}
     >
       <Tabs value={tab} onChange={(_, value) => setTab(value)} sx={{ borderBottom: 1, borderColor: 'divider' }}>
         {AbnTabItems.map((tab) => (

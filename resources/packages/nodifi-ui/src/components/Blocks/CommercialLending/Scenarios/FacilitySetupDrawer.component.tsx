@@ -1,5 +1,5 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
-import { Modal } from '@/constants';
+import { BaseDrawerSizes, Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { FacilitySetupSchemaType, facilitySetupSchema } from '@/schemas';
 import { EnumsCommercialLendingFacilityType, TypeOfEnumsCommercialLendingFacilityType } from '@/types/enums';
@@ -68,7 +68,7 @@ export const FacilitySetupDrawer = ({
           variant: 'light',
         },
       }}
-      size={'lg'}
+      size={BaseDrawerSizes.lg}
     >
       <Stack>
         <FieldWrapper

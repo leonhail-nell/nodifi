@@ -30,7 +30,9 @@ function createData(
   amountFinanced: string,
   bankSetupFee: string,
   originationFee: string,
-  customerRate: string
+  customerRate: string,
+  riskFee: string,
+  ppsrFee: string
 ): QuoteResultsTableData {
   return {
     lender,
@@ -48,6 +50,8 @@ function createData(
     bankSetupFee,
     originationFee,
     customerRate,
+    riskFee,
+    ppsrFee,
   };
 }
 
@@ -115,7 +119,9 @@ export function QuoteResultsTable({
           row?.amountFinanced?.currency || '$0.00',
           row?.bankSetupFee?.currency || '$0.00',
           row?.originationFee?.currency || '$0.00',
-          row.customerRate
+          row.customerRate,
+          row?.riskFee?.currency || '$0.00',
+          row?.ppsrFee?.currency || '$0.00'
         );
       }) ?? []
     );
@@ -150,7 +156,7 @@ export function QuoteResultsTable({
   return (
     <Box sx={{ width: '100%' }}>
       <TableContainer sx={{ maxHeight, minWidth: 700 }}>
-        <Table aria-labelledby="tableTitle" stickyHeader>
+        <Table aria-labelledby="tableTitle" stickyHeader data-testid={'quote-results-table'}>
           <QuotesResultsTableHeader
             selectable={selectable}
             order={order}

@@ -13,6 +13,7 @@ import {
   PageTitle,
   QuoteResults,
   QuoteResultsTableData,
+  SelectedApplicationQuote,
 } from '@/components';
 import { BrokerageMethods, Modal } from '@/constants';
 import {
@@ -68,6 +69,7 @@ export const EditLenderComparison = () => {
     error: statelessQuoteError,
   } = useRunQuote(formState);
   const [lender, setLender] = useState<TypeOfEnumsLenderSlug | null>(null);
+  const [selectedQuote, setQuote] = useState<SelectedApplicationQuote | null>(null);
   const [openUpdateLoanDetailsDrawer] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
 
   useEffect(() => {
@@ -136,6 +138,7 @@ export const EditLenderComparison = () => {
   const { register, watch } = methods;
 
   const quoteName = watch('templateDetails.name');
+  const paymentTerms = watch('loanRequirements.paymentTerms');
 
   const handleDelete = useCallback(() => {
     if (application === undefined || id === undefined) {
@@ -306,6 +309,10 @@ export const EditLenderComparison = () => {
       }
 
       setLender(row.lender);
+      setQuote({
+        ...row,
+        paymentTerms: paymentTerms,
+      });
 
       if (application?.isCommercial) {
         openUpdateLoanDetailsDrawer();
@@ -321,6 +328,7 @@ export const EditLenderComparison = () => {
       application?.isCommercial,
       openPreferencesModal,
       openUpdateLoanDetailsDrawer,
+      paymentTerms,
     ]
   );
 
@@ -420,6 +428,7 @@ export const EditLenderComparison = () => {
 
       <ApplicationQuoteSetPreferencesDrawer
         lender={lender}
+        selectedQuote={selectedQuote}
         preferenceFor={
           application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
         }

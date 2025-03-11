@@ -2,8 +2,10 @@ import {
   ApplicationQuoteBidPrimaryPreferenceForm,
   ApplicationQuoteBidSecondaryPreferenceForm,
   ApplicationQuoteCpddPreferenceForm,
+  ApplicationQuoteDetails,
   BaseDrawer,
   FieldWrapper,
+  SelectedApplicationQuote,
 } from '@/components';
 import { LenderLogosFromSlug, Modal } from '@/constants';
 import { useModal, useSaveBidPreference, useSaveBidSecondaryPreference, useSaveCpddPreference } from '@/hooks';
@@ -31,6 +33,7 @@ type ApplicationQuotePreferenceFor = 'bid' | 'cpdd';
 interface ApplicationQuoteSetPreferencesDrawerProps {
   preferenceFor: ApplicationQuotePreferenceFor;
   lender: TypeOfEnumsLenderSlug | null;
+  selectedQuote?: SelectedApplicationQuote | null;
   otherLenderName?: string;
   preferenceType?: ApplicationQuotePreferenceType;
   onSave?: (onSuccess: () => void) => void;
@@ -39,6 +42,7 @@ interface ApplicationQuoteSetPreferencesDrawerProps {
 export const ApplicationQuoteSetPreferencesDrawer = ({
   preferenceType,
   lender,
+  selectedQuote,
   otherLenderName,
   preferenceFor,
   onSave,
@@ -256,52 +260,65 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
           variant: 'light',
         },
       }}
+      size={{ xs: '100%', md: '90%', lg: '70%', xl: '60%' }}
     >
-      <Stack spacing={3}>
-        {lender && (
-          <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-            <Box component={'img'} maxWidth={256} height={32} src={LenderLogosFromSlug[lender]} />
-          </Stack>
-        )}
+      <Stack
+        justifyContent={'space-evenly'}
+        spacing={3}
+        sx={{
+          flexDirection: {
+            '@': 'column',
+            '@750': 'row',
+          },
+        }}
+      >
+        <Stack spacing={3}>
+          {lender && (
+            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+              <Box component={'img'} maxWidth={256} height={32} src={LenderLogosFromSlug[lender]} />
+            </Stack>
+          )}
 
-        {!preferenceType && preferenceFor === 'bid' && (
-          <FieldWrapper
-            fieldId={''}
-            label="Preference"
-            helpText={
-              preference === 'primary'
-                ? 'The current primary preference will be replaced.'
-                : 'The current secondary preference will be replaced.'
-            }
-            renderField={() => (
-              <ToggleButtonGroup
-                exclusive
-                fullWidth
-                onChange={(_, value) => setSelectedPreference(value)}
-                value={preference}
-              >
-                <ToggleButton value={'primary'}>Primary</ToggleButton>
-                <ToggleButton value={'secondary'}>Secondary</ToggleButton>
-              </ToggleButtonGroup>
-            )}
-          />
-        )}
+          {!preferenceType && preferenceFor === 'bid' && (
+            <FieldWrapper
+              fieldId={''}
+              label="Preference"
+              helpText={
+                preference === 'primary'
+                  ? 'The current primary preference will be replaced.'
+                  : 'The current secondary preference will be replaced.'
+              }
+              renderField={() => (
+                <ToggleButtonGroup
+                  exclusive
+                  fullWidth
+                  onChange={(_, value) => setSelectedPreference(value)}
+                  value={preference}
+                >
+                  <ToggleButton value={'primary'}>Primary</ToggleButton>
+                  <ToggleButton value={'secondary'}>Secondary</ToggleButton>
+                </ToggleButtonGroup>
+              )}
+            />
+          )}
 
-        {preferenceFor === 'bid' && preference === 'primary' && (
-          <FormProvider {...bidPreferenceMethods}>
-            <ApplicationQuoteBidPrimaryPreferenceForm />
-          </FormProvider>
-        )}
-        {preferenceFor === 'bid' && preference === 'secondary' && (
-          <FormProvider {...bidSecondaryPreferenceMethods}>
-            <ApplicationQuoteBidSecondaryPreferenceForm />
-          </FormProvider>
-        )}
-        {preferenceFor === 'cpdd' && (
-          <FormProvider {...cpddPreferenceMethods}>
-            <ApplicationQuoteCpddPreferenceForm />
-          </FormProvider>
-        )}
+          {preferenceFor === 'bid' && preference === 'primary' && (
+            <FormProvider {...bidPreferenceMethods}>
+              <ApplicationQuoteBidPrimaryPreferenceForm />
+            </FormProvider>
+          )}
+          {preferenceFor === 'bid' && preference === 'secondary' && (
+            <FormProvider {...bidSecondaryPreferenceMethods}>
+              <ApplicationQuoteBidSecondaryPreferenceForm />
+            </FormProvider>
+          )}
+          {preferenceFor === 'cpdd' && (
+            <FormProvider {...cpddPreferenceMethods}>
+              <ApplicationQuoteCpddPreferenceForm />
+            </FormProvider>
+          )}
+        </Stack>
+        {selectedQuote && <ApplicationQuoteDetails quoteDetails={selectedQuote} />}
       </Stack>
     </BaseDrawer>
   );

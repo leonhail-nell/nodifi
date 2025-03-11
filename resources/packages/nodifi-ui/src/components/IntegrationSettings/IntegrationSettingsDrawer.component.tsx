@@ -1,5 +1,5 @@
 import { BaseDrawer, DeleteDialog, IntegrationSettings, PageLoader } from '@/components';
-import { Modal } from '@/constants';
+import { BaseDrawerSizes, Modal } from '@/constants';
 import { useDeleteIntegration, useGetIntegration, useModal, useSaveIntegration } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { IntegrationSettingSchemaType, integrationSettingSchema } from '@/schemas';
@@ -136,7 +136,7 @@ export const IntegrationSettingsDrawer = ({ connectorType }: IntegrationSettings
             }
           : undefined
       }
-      size={'lg'}
+      size={BaseDrawerSizes.lg}
     >
       {isLoading && <PageLoader isLoading={true} />}
       <FormProvider {...methods}>{integration && <IntegrationSettings integration={integration} />}</FormProvider>

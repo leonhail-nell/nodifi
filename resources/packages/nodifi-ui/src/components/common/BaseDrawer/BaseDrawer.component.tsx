@@ -1,4 +1,3 @@
-import { BaseDrawerSizes } from '@/constants';
 import { Box, Button, Drawer, Stack } from '@mui/material';
 import { BaseDrawerProps } from './BaseDrawer.types';
 import { BaseDrawerHeader } from './BaseDrawerHeader.component';
@@ -25,14 +24,21 @@ export const BaseDrawer = ({
       PaperProps={{
         sx: {
           overflow: 'hidden',
-          width: size ? BaseDrawerSizes[size] : { xs: '100%', sm: '95%', md: '80%', lg: '50%', xl: '50%' },
+          width: size ?? { xs: '100%', sm: '95%', md: '80%', lg: '50%', xl: '50%' },
         },
       }}
       {...rest}
     >
       <Stack height={'100%'} direction={'column'}>
         <BaseDrawerHeader title={title} onClose={onClose} />
-        <Box flex={1} overflow={'auto'} paddingX={disableContentPadding ? 0 : 3}>
+        <Box
+          flex={1}
+          overflow={'auto'}
+          paddingX={disableContentPadding ? 0 : 3}
+          sx={{
+            containerType: 'inline-size',
+          }}
+        >
           {children}
         </Box>
         {hasAction && (

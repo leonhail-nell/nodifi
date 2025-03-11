@@ -25,7 +25,11 @@ export interface QuoteResultsTableData {
   bankSetupFee: string;
   originationFee: string;
   customerRate: string;
+  riskFee: string;
+  ppsrFee: string;
 }
+
+export type SelectedApplicationQuote = QuoteResultsTableData & { paymentTerms?: string };
 
 export interface QuoteResultsTableProps {
   maxHeight?: string | number;

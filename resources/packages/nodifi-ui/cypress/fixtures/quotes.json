@@ -389,6 +389,14 @@
           "commission": {
             "value": "0.00",
             "currency": "$0.00"
+          },
+          "riskFee": {
+            "value": "500.00",
+            "currency": "$500.00"
+          },
+          "ppsrFee": {
+            "value": "500.00",
+            "currency": "$500.00"
           }
         },
         {

@@ -1,5 +1,5 @@
 import { BaseDrawer } from '@/components';
-import { LenderResultsLogo, Modal } from '@/constants';
+import { BaseDrawerSizes, LenderResultsLogo, Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { EquifaxBaseProps } from '@/types';
 import { Box, Checkbox, FormControlLabel, Stack, Typography } from '@mui/material';
@@ -32,7 +32,7 @@ export const EquifaxEnableIntegrationDrawer = ({
         text: 'Enable Integration',
         onClick: () => onSave(enabled),
       }}
-      size={'sm'}
+      size={BaseDrawerSizes.sm}
     >
       <Stack spacing={2}>
         <Box component={'img'} src={LenderResultsLogo.equifax} alt="Equifax" maxHeight={32} alignSelf={'start'} />
