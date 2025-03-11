@@ -46,7 +46,8 @@ class Debt extends FlexibleDataTransferObject
         $jointMortgage = false;
         $kind = LeadRelatedDataHelpers::getMostParentKindName('Liability', $liability->kind->id);
         $type = DebtType::fromNodifi($kind);
-        $sumClaimedMonthlyRepayment = $liability->expenses->sum('payment_amount');
+        $sumClaimedMonthlyRepayment = $liability->isShared() ? Money::make($liability->expenses->sum('payment_amount'))->dividedBy(2)
+            : $liability->expenses->sum('payment_amount');
         $frequency = $liability->expenses->pluck('payment_frequency')->first();
 
         if ($type->isMortgage() && $liability->people->count() > 1) {

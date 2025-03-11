@@ -56,6 +56,41 @@ it('correctly sets financial institution', function (string $liabilityKind, stri
     expect($debt->financialInstitution)->toBe($expectedFinancialInsitution);
 })->with('debtTypeProvider');
 
+it('split the repayment amount if liability is shared', function () {
+    $liability = $this->application->getPrimaryPerson()->liabilities()->save(
+        Liability::factory()->mortgageInvestment()->create()
+    );
+
+    $liability->expenses()->save(
+        Expense::factory()->mortgageInvestment()->create([
+            'payment_frequency' => (string) Frequency::monthly(),
+            'payment_amount' => 20000,
+        ])
+    );
+
+    $liability->people()->attach($this->application->people->last());
+    $liability->save();
+
+    expect(Debt::fromModel($liability))
+        ->repaymentAmount->toDecimal()->toBe('10000.00');
+});
+
+it('will not split the repayment amount if liability is attached to one applicant', function () {
+    $liability = $this->application->getPrimaryPerson()->liabilities()->save(
+        Liability::factory()->mortgageInvestment()->create()
+    );
+
+    $liability->expenses()->save(
+        Expense::factory()->mortgageInvestment()->create([
+            'payment_frequency' => (string) Frequency::monthly(),
+            'payment_amount' => 20000,
+        ])
+    );
+
+    expect(Debt::fromModel($liability))
+        ->repaymentAmount->toDecimal()->toBe('20000.00');
+});
+
 dataset('frequencyProvider', function () {
     return [
         'Weekly' => ['weekly'],

@@ -34,7 +34,7 @@
             "financialInstitution": "Resimac",
             "jointMortgage": false,
             "limit": 12345,
-            "repaymentAmount": 2000,
+            "repaymentAmount": 1000,
             "repaymentFrequency": "Weekly",
             "type": "Mortgage"
         }
