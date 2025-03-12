@@ -9,7 +9,10 @@ return [
         'invite_applicant' => "Hi :firstName,\nPlease click the link below to start your application.\n:url\nRegards,\n:sender",
     ],
 
-    'privacy' => "Hi :name,\nThe link below will take you to our privacy consent, credit guide and quote form to sign securely. Please sign both sections to accept the terms. Please reach out to your broker directly if you have any questions.\n:url",
+    'privacy' => [
+      'consumer' => "Hi :name,\nThe link below will take you to our privacy consent, credit guide and quote form to sign securely. Please sign both sections to accept the terms. If you have any questions, you can reach out to your broker directly.\n:url",
+      'commercial' => "Hi :name,\nThe link below will take you to our privacy consent form to sign securely. Please sign the document to accept the terms. If you have any questions, you can reach out to your broker directly.\n:url",
+    ],
 
     'templates' => [
         'Lead' => [
