@@ -32,7 +32,10 @@ class SyncTRODataToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         }
 
         try {
-            Log::info("Upserting TRO object for {$this->application->id}.");
+            Log::info('Syncing TRO to NodifiCrm', [
+                'application_id' => $this->application->id,
+                'loan_id' => $this->application->loan->id,
+            ]);
 
             $salesforce->sobjects("TRO_Nodifi_Loan_and_Application__c/Source_Application_ID__c/{$this->application->id}", [
                 'method' => 'PATCH',

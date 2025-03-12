@@ -38,6 +38,11 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
+        Log::info('Syncing Application to NodifiCrm', [
+            'application_id' => $this->application->id,
+            'loan_id' => $this->application->loan?->id,
+        ]);
+
         $salesforce->sobjects("Opportunity/{$opportunityId}", [
             'method' => 'PATCH',
             'body' => OpportunityData::fromApplication($this->application)->toArray(),
