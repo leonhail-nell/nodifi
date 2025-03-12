@@ -5,7 +5,7 @@
     </div>
 
     <div class="mb-5">
-        <h1 class="mb-0">{{ $scenario->name }}</h1>
+        <h2 class="mb-0">{{ $scenario->name }}</h2>
         {!! $scenario->description !!}
     </div>
 
@@ -50,7 +50,7 @@
     @endif
 
     @if($shouldShowSourceAndUseOfFunds)
-        <p class="h1">Source and Use of Additional Funds</p>
+        <p class="h2">Source and Use of Additional Funds</p>
 
         <table class="table table-sm mb-5">
             <tr>
