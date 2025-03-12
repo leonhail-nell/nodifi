@@ -10,6 +10,11 @@ use App\User;
 
 class GroupPolicy
 {
+    public function viewAny(User $user): bool
+    {
+        return $user->hasRole([RoleName::Admin, RoleName::TenantAppManager]);
+    }
+
     public function view(User $user, Group $group): bool
     {
         return Group::query()

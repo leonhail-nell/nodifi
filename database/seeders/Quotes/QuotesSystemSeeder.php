@@ -38,12 +38,15 @@ class QuotesSystemSeeder extends Seeder
         $this->call(FlexiCommercialBaseRateTableSeeder::class);
         $this->call(GrowBaseRateTableSeeder::class);
         $this->call(LatitudeBaseRateTableSeeder::class);
+        $this->call(LatitudeAprTableSeeder::class);
         $this->call(LibertyCommercialBaseRateTableSeeder::class);
         $this->call(LibertyCommercialMaxNafFeeTableSeeder::class);
         $this->call(LibertyVariablesTableSeeder::class);
         $this->call(MetroAllowableResidualsTableSeeder::class);
         $this->call(MetroBaseRatesTableSeeder::class);
         $this->call(MetroBrokerageLoadingTableSeeder::class);
+        $this->call(MetroConsumerRatesTableSeeder::class);
+        $this->call(MorrisBaseRatesTableSeeder::class);
         $this->call(NowFinanceBaseRatesTableSeeder::class);
         $this->call(PepperAllowableResidualsTableSeeder::class);
         $this->call(PepperBaseRatesTableSeeder::class);
@@ -60,6 +63,7 @@ class QuotesSystemSeeder extends Seeder
         $this->call(WestpacBaseRatesTableSeeder::class);
         $this->call(WestpacResidualAmountTableSeeder::class);
         $this->call(WisrAutoRatesTableSeeder::class);
+        $this->call(WisrPlBaseRatesTableSeeder::class);
         $this->call(QuoteLendersTableSeeder::class);
     }
 }

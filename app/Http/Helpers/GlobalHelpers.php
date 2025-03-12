@@ -80,7 +80,7 @@ if (! function_exists('getNodifiCloudUrl')) {
     {
         $protocol = config('app.nodifi_cloud_protocol');
         $cloudDomain = getNodifiCloudDomain();
-        $path = ltrim($path, '/');
+        $path = ltrim($path ?: '', '/');
 
         // We trim trailing characters in the event we have no path, no query params, or neither.
         return rtrim("{$protocol}://{$cloudDomain}/{$path}?".http_build_query($queryParams), '?/');

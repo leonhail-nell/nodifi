@@ -5686,11 +5686,6 @@ parameters:
 			path: app/Http/Helpers/GlobalHelpers.php
 
 		-
-			message: "#^Parameter \\#1 \\$string of function ltrim expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Http/Helpers/GlobalHelpers.php
-
-		-
 			message: "#^Parameter \\#1 \\$string of function parse_str expects string, string\\|false\\|null given\\.$#"
 			count: 1
 			path: app/Http/Helpers/GlobalHelpers.php

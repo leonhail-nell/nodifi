@@ -16,6 +16,10 @@ abstract class Resource extends NovaResource
      */
     public static $tableStyle = 'tight';
 
+    public static $sortField = 'id';
+
+    public static $sortDirection = 'desc';
+
     /**
      * Build an "index" query for the given resource.
      *
@@ -24,7 +28,11 @@ abstract class Resource extends NovaResource
      */
     public static function indexQuery(NovaRequest $request, $query)
     {
-        return $query;
+        return $query->unless($request->filled('orderBy'), function ($query) {
+            $query->getQuery()->orders = [];
+
+            $query->orderBy(static::$sortField, static::$sortDirection);
+        });
     }
 
     /**

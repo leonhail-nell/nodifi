@@ -51,8 +51,12 @@ class ApplicationPolicy
         return $application->accessibleToUser($user);
     }
 
-    public function create(User $user, User $owner, Group $group): bool
+    public function create(User $user, ?User $owner = null, ?Group $group = null): bool
     {
+        if (is_null($owner) || is_null($group)) {
+            return false;
+        }
+
         if ($user->hasRole([
             RoleName::GroupAppManager,
             RoleName::GroupAppSupport,

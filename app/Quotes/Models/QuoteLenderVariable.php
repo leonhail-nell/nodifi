@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class QuoteLenderVariable extends Model
 {
-    protected $connection = 'quotes';
-
     protected $guarded = [];
 
     public function quoteLender()

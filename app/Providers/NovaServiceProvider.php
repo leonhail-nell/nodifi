@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Http\Middleware\RedirectTenantNovaLoginToAppLogin;
+use App\Nodifi\Enum\RoleName;
 use App\Nova\Dashboards\Main;
 use App\Nova\Resources\Central\Lender;
 use App\Nova\Resources\Central\LenderContact;
@@ -15,7 +16,9 @@ use App\Nova\Resources\Tenant\ReferralHub;
 use App\Nova\Resources\Tenant\ReferralHubAgreement;
 use App\Nova\Resources\Tenant\ReferralHubAgreementTerms;
 use App\Nova\User;
+use App\Quotes\Nova\Resources\Rates;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Kaiserkiwi\NovaQueueManagement\Resources\FailedJob;
 use Kaiserkiwi\NovaQueueManagement\Resources\Job;
@@ -77,6 +80,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
             ];
 
             $base = [
+                MenuSection::make('Lender Rates', $this->quoteLenderMenuItems())
+                    ->icon('cash')
+                    ->collapsedByDefault(),
+
                 MenuSection::make('Documentation', [
                     MenuItem::make('Developer')->path('https://nodifi.cloud/docs/1.0/setup')->external()->openInNewTab(),
                     MenuItem::make('API')->path('https://app.nodifi.cloud/api/docs/v1/')->external()->openInNewTab(),
@@ -117,7 +124,14 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function routes(): void
     {
         Nova::routes()
-            ->withAuthenticationRoutes([InitializeTenancyByDomain::class, RedirectTenantNovaLoginToAppLogin::class, PreventAccessFromTenantDomains::class, 'universal', 'web', 'nova'])
+            ->withAuthenticationRoutes([
+                InitializeTenancyByDomain::class,
+                RedirectTenantNovaLoginToAppLogin::class,
+                PreventAccessFromTenantDomains::class,
+                'universal',
+                'web',
+                'nova',
+            ])
             ->register();
     }
 
@@ -150,8 +164,52 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
             default => app_path('Nova/Resources/Central'),
         });
 
+        Nova::resourcesIn(app_path('Quotes/Nova/Resources/Rates'));
+
         Nova::resources([
             User::class,
         ]);
+    }
+
+    /**
+     * @return \Laravel\Nova\Menu\MenuItem[]
+     */
+    private function quoteLenderMenuItems(): array
+    {
+        if (! Auth::user()?->hasRole([RoleName::Admin, RoleName::TenantAppManager])) {
+            return [];
+        }
+
+        return [
+            MenuItem::resource(Rates\AfsBaseRate::class)->name('AFS'),
+            MenuItem::resource(Rates\AlexBankBaseRate::class)->name('Alex Bank'),
+            MenuItem::resource(Rates\AmmfBaseRate::class)->name('AMMF'),
+            MenuItem::resource(Rates\AngleBaseRate::class)->name('Angle'),
+            MenuItem::resource(Rates\AnzEdgeBaseRate::class)->name('ANZ Edge'),
+            MenuItem::resource(Rates\AnzOtherWheelsBaseRate::class)->name('ANZ Other Wheels'),
+            MenuItem::resource(Rates\AutopayBaseRate::class)->name('Autopay'),
+            MenuItem::resource(Rates\CapitalBaseRate::class)->name('Capital'),
+            MenuItem::resource(Rates\FinanceOneBaseRate::class)->name('Finance One Commercial'),
+            MenuItem::resource(Rates\FirstMacBaseRate::class)->name('First Mac'),
+            MenuItem::resource(Rates\FlexiCommercialBaseRate::class)->name('Flexi Commercial'),
+            MenuItem::resource(Rates\DynamoneyBaseRate::class)->name('Dynamoney'),
+            MenuItem::resource(Rates\LatitudeApr::class)->name('Latitude (APR)'),
+            MenuItem::resource(Rates\LatitudeBaseRate::class)->name('Latitude (Base Rate)'),
+            MenuItem::resource(Rates\LibertyBaseRate::class)->name('Liberty'),
+            MenuItem::resource(Rates\LibertyCommercialBaseRate::class)->name('Liberty Commercial'),
+            MenuItem::resource(Rates\MetroBaseRate::class)->name('Metro'),
+            MenuItem::resource(Rates\MetroConsumerBaseRate::class)->name('Metro Consumer'),
+            MenuItem::resource(Rates\MorrisBaseRate::class)->name('Morris'),
+            MenuItem::resource(Rates\NowFinanceBaseRate::class)->name('Now Finance'),
+            MenuItem::resource(Rates\PepperBaseRate::class)->name('Pepper'),
+            MenuItem::resource(Rates\PepperConsumerBaseRate::class)->name('Pepper Consumer'),
+            MenuItem::resource(Rates\PlentiBaseRate::class)->name('Plenti'),
+            MenuItem::resource(Rates\PlentiAutoMortgageBaseRate::class)->name('Plenti Auto Mortgage'),
+            MenuItem::resource(Rates\ResimacBaseRate::class)->name('Resimac'),
+            MenuItem::resource(Rates\SelfcoBaseRate::class)->name('Selfco Leasing'),
+            MenuItem::resource(Rates\WestpacBaseRate::class)->name('Westpac'),
+            MenuItem::resource(Rates\WisrAutoBaseRate::class)->name('Wisr Auto'),
+            MenuItem::resource(Rates\WisrPlBaseRate::class)->name('Wisr PL'),
+        ];
     }
 }
