@@ -11,6 +11,7 @@ use App\Equifax\Exceptions\CompanyFileCurrentException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 use Vyuldashev\XmlToArray\XmlToArray;
@@ -55,6 +56,8 @@ class CompanyFileCurrentData extends EquifaxResponseData
 
         #[DataCollectionOf(ChargeData::class)]
         public DataCollection $charges,
+
+        public Collection $generalMessages,
     ) {}
 
     public static function fromCompanyFileCurrent(string $xml): self
@@ -81,6 +84,8 @@ class CompanyFileCurrentData extends EquifaxResponseData
             'ns5:asic-organisation-extract.ns7:annual-returns.ns7:annual-return') ?: [];
         $charges = Arr::get($company,
             'ns5:asic-organisation-extract.ns7:charges.ns7:charge') ?: [];
+        $generalMessages = Arr::get($company,
+            'cfc:general-messages.cfc:general-message') ?: [];
 
         return new self(
             equifaxId: Arr::get($result, 'soapenv:Header.wsa:MessageID'),
@@ -120,6 +125,9 @@ class CompanyFileCurrentData extends EquifaxResponseData
             charges: ChargeData::collection(collect(self::toInnerArrayItem($charges))->map(
                 fn ($charge) => ChargeData::fromArray($charge)
             )),
+            generalMessages: collect(self::toInnerArrayItem($generalMessages))->map(
+                fn ($generalMessage) => trim(Arr::get($generalMessage, 'cfc:message-string', ''))
+            ),
         );
     }
 

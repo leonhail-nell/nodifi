@@ -25,8 +25,8 @@
     </tbody>
 </table><!-- /.table -->
 
+@foreach($generalMessages as $message)
 <div class="mt-2">
-    <div>{{ $registrySummary->generalMessage ?? '' }}</div>
+    <div>{{ $message }}</div>
 </div>
-
-
+@endforeach
