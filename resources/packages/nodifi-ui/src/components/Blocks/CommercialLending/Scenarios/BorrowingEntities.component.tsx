@@ -56,13 +56,13 @@ export const BorrowingEntities = ({
             <TableRow sx={{ cursor: 'auto', '& th': { verticalAlign: 'bottom' } }}>
               <TableCell width={'32%'}>Business</TableCell>
               <TableCell width={'14%'} align={'right'}>
-                Existing Lending
+                Existing Position
               </TableCell>
               <TableCell width={'13%'} align={'right'}>
                 Existing Monthly Repayment
               </TableCell>
               <TableCell width={'14%'} align={'right'}>
-                Proposed Lending
+                Proposed Position
               </TableCell>
               <TableCell width={'15%'} align={'right'}>
                 Proposed Monthly Repayment

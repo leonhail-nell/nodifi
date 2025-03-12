@@ -1,20 +1,23 @@
 <section id="toc-proposed-facilities" class="proposed-facilities avoid-break">
     <div class="section-header">
         <p>Lending</p>
-        <h1>Proposed Facilities</h1>
+        <h1 class="mb-2">Proposed Scenario</h1>
     </div>
 
-    {!! $scenario->description !!}
+    <div class="mb-5">
+        <h1 class="mb-0">{{ $scenario->name }}</h1>
+        {!! $scenario->description !!}
+    </div>
 
     @if($shouldShowEntitySummary)
-        <p class="h2">Borrowing Entities</p>
+        <p class="h1">Borrowing Entities</p>
 
         <table class="table table-sm">
             <tr>
                 <th style="width: 25px">Business</th>
-                <th style="width: 15%" class="text-right">Existing Lending</th>
+                <th style="width: 15%" class="text-right">Existing Position</th>
                 <th style="width: 20%" class="text-right">Existing Monthly Repayment</th>
-                <th style="width: 15%" class="text-right">Proposed Lending</th>
+                <th style="width: 15%" class="text-right">Proposed Position</th>
                 <th style="width: 20%" class="text-right">Proposed Monthly Repayment</th>
                 <th style="width: 5%" class="text-right">Facilities</th>
             </tr>
@@ -47,9 +50,9 @@
     @endif
 
     @if($shouldShowSourceAndUseOfFunds)
-        <p class="h3">Source and use of Funds</p>
+        <p class="h1">Source and Use of Additional Funds</p>
 
-        <table class="table table-sm">
+        <table class="table table-sm mb-5">
             <tr>
                 <th style="width: 25%">Business</th>
                 <th style="width: 17%">Product Type</th>
@@ -265,7 +268,7 @@
         <p class="h2">Commentary</p>
 
         @if ($scenario->security_comments)
-            <div class="mb-4 avoid-break">
+            <div class="mb-5 avoid-break">
                 <p class="h3">Security Comments</p>
 
                 {!! $scenario->security_comments !!}
@@ -273,7 +276,7 @@
         @endif
 
         @if ($scenario->proposed_credit_conditions)
-            <div class="mb-4 avoid-break">
+            <div class="mb-5 avoid-break">
                 <p class="h3">Credit Conditions Proposed</p>
 
                 {!! $scenario->proposed_credit_conditions !!}
@@ -281,7 +284,7 @@
         @endif
 
         @if ($scenario->proposed_pricing)
-            <div class="mb-4 avoid-break">
+            <div class="mb-5 avoid-break">
                 <p class="h3">Pricing Proposed</p>
 
                 {!! $scenario->proposed_pricing !!}
@@ -289,7 +292,7 @@
         @endif
 
         @if ($scenario->recommendations)
-            <div class="mb-4 avoid-break">
+            <div class="mb-5 avoid-break">
                 <p class="h3">Recommendation</p>
 
                 {!! $scenario->recommendations !!}
@@ -298,7 +301,7 @@
     @endif
 
     @if($shouldShowFacilityDetailedBreakdown)
-        <h2>Facilities Detailed Breakdown</h2>
+        <h2 class="new-page">Facilities Detailed Breakdown</h2>
 
         @foreach($facilities as $facility)
             <p class="h3 mb-0">{{ $facility->key }}. {{ $facility->businessName }}</p>

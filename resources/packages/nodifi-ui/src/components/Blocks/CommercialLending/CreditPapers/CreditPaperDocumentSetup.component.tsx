@@ -43,7 +43,7 @@ export const CreditPaperDocumentSetup = () => {
         )}
 
         <FormControlLabel
-          label={<Typography variant={'h6'}>Business Background</Typography>}
+          label={<Typography variant={'h6'}>Customer Background</Typography>}
           control={<CheckboxField control={control} name={'documentSetup.businessBackground.enabled'} />}
         />
         {businessBackground && (

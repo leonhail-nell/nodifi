@@ -268,7 +268,7 @@ export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntit
 
       <FieldWrapper
         fieldId={'businessNotes'}
-        label={'Business Notes'}
+        label={'Business Notes and Background'}
         error={!!errors.businessNotes}
         errorMessage={errors.businessNotes?.message}
         renderField={(error) => (

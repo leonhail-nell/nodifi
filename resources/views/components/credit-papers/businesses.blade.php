@@ -72,7 +72,7 @@
 
                 @if ($business->notes)
                     <div class="col-12 mb-3">
-                        <dt>Business Notes</dt>
+                        <dt>Business Notes and Background</dt>
                         <dd>
                             {{ Str::of($business->notes)->toHtmlString() }}
                         </dd>
@@ -92,5 +92,7 @@
                 <x-credit-papers.financial-analysis :financialAnalysis="$scorecard->analysis" />
             @endif
         @endif
+        <div class="page-break">
+        </div>
     @endforeach
 </section><!-- /.business-data -->

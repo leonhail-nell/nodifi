@@ -88,15 +88,15 @@
     @endif
 
     @if ($shouldDisplayBusinessBackground)
-        <div class="avoid-break mb-4">
-            <p class="h2">Business Background</p>
+        <div class="avoid-break mb-6">
+            <p class="h2">Customer Background</p>
 
             {{ $businessBackground }}
         </div>
     @endif
 
     @if ($shouldDisplayBusinessStrategy)
-        <div class="avoid-break mb-4">
+        <div class="avoid-break mb-6">
             <p class="h2">Business Strategy</p>
 
             {{ $businessStrategy }}
@@ -104,7 +104,7 @@
     @endif
 
     @if ($shouldDisplayManagementExperience)
-        <div class="avoid-break mb-4">
+        <div class="avoid-break mb-6">
             <p class="h2">Management Experience</p>
 
             {{ $managementExperience }}

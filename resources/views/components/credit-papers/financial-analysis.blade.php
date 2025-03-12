@@ -400,7 +400,7 @@
     @endif
 
     @if($shouldShowBusinessValue)
-        <div class="mb-4">
+        <div class="mb-5">
             <p class="h3">Business Value</p>
 
             <table class="table">

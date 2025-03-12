@@ -1,5 +1,5 @@
 <!-- START person-details -->
-<div class="">
+<div class="page-break">
     @if ($personalDetails)
         <div class="row">
             <div class="col-3 mt-2">

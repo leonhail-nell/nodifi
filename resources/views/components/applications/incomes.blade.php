@@ -1,4 +1,4 @@
-<div class="avoid-break page-break">
+<div class="avoid-break">
     <div>
         <h3 class="mb-3 mt-0">Current Income</h3>
 

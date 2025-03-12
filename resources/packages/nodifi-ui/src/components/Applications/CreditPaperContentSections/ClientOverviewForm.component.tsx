@@ -17,7 +17,7 @@ export const ClientOverviewForm = () => {
 
   const clientOverviewSubHeading = [
     clientOverview.showPrimaryBorrowerDetails && 'Primary borrower details',
-    clientOverview.showBusinessBackground && 'Business background',
+    clientOverview.showBusinessBackground && 'Customer background',
     clientOverview.showBusinessStrategy && 'Business strategy',
     clientOverview.showManagementExperience && 'Management experience',
   ]
@@ -44,7 +44,7 @@ export const ClientOverviewForm = () => {
           />
 
           <ContainedCheckbox
-            label={'Show Business Background'}
+            label={'Show Customer Background'}
             control={control}
             name={'clientOverview.showBusinessBackground'}
             checked={clientOverview.showBusinessBackground}
@@ -68,7 +68,7 @@ export const ClientOverviewForm = () => {
         {clientOverview.showBusinessBackground && (
           <FieldWrapper
             fieldId={'clientOverview.businessBackground'}
-            label={'Business Background'}
+            label={'Customer Background'}
             renderField={() => (
               <Controller
                 control={control}
