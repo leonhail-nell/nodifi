@@ -96,3 +96,45 @@ it('gets data from mycrm and generates a bid document', function () {
         ->logo_url->toBeNull()
         ->document_name->toBe('Game Plan');
 });
+
+it('gets logo path from mycrm and generates a bid document', function () {
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+    ]);
+
+    $group = Group::factory()->create([
+        'name' => 'Some Broker Group',
+        'address' => '123 Fake Street, Adelaide SA 5000',
+        'abn' => '12345678910',
+    ]);
+
+    $group->settings->theme->logoPath = '/some/path/to/logo.png';
+    $group->save();
+
+    $application = Application::factory()->create([
+        'owner_user_id' => User::factory()->create([
+            'email' => 'some-credit-rep@nodifi.test',
+            'phone' => '0404000000',
+            'first_name' => 'Some',
+            'last_name' => 'Credit Rep',
+            'mycrm_id' => '123456',
+            'default_group_id' => $group->id,
+        ]),
+        'group_id' => $group->id,
+    ]);
+
+    $application->people()->saveMany([
+        Person::factory()->applicant()->consumerIndividual()->primaryPerson()->create(),
+        Person::factory()->applicant()->consumerIndividual()->secondaryPerson()->create(),
+    ]);
+
+    $bid = BidLender::factory()->create()->bid;
+    $application->bid()->save($bid);
+
+    $bid = app(BuildBestInterestDutyDocument::class)->__invoke($application)->data();
+
+    expect($bid['broker'])
+        ->logo_url->toEndWith('/some/path/to/logo.png')
+        ->document_name->toBe('Game Plan');
+});

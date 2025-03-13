@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Documents\Actions;
 
 use App\Documents\BestInterestDutyDocument;
+use App\Documents\Concerns\RendersImages;
 use App\Documents\DataTransferObjects\BestInterestDuty\Account;
 use App\Documents\DataTransferObjects\BestInterestDuty\Broker;
 use App\Documents\DataTransferObjects\BestInterestDuty\FullTransparencyPartOne;
@@ -17,6 +18,8 @@ use RuntimeException;
 
 final readonly class BuildBestInterestDutyDocument
 {
+    use RendersImages;
+
     public function __invoke(Application $application): BestInterestDutyDocument
     {
         throw_if(
@@ -73,7 +76,7 @@ final readonly class BuildBestInterestDutyDocument
                 legalEntityName: $application->group->legal_name ?: $application->group->name,
                 brandingColour: $application->group?->settings->theme->primaryColour ?: config('tenants.app.bid.primary_color'),
                 documentName: config('tenants.app.bid.document_name') ?? null,
-                logoUrl: $application->group?->settings->theme->logoPath ?: config('tenants.app.bid.logo_url'),
+                logoUrl: $this->applicationLogoUrl($application) ?: config('tenants.app.bid.logo_url'),
                 licensee: new Licensee(
                     name: $creditLicense->name,
                     fullAddress: $creditLicense->address,
