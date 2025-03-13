@@ -101,6 +101,7 @@ use App\Http\Controllers\LenderResourceFilesController;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Leads\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Leads\Http\Controllers\Api\CreateLeadController;
+use App\PartnerPortal\Referrals\Http\Controllers\CreateCoPilotController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
@@ -605,6 +606,8 @@ Route::middleware('auth:mycrm,api')->group(function () {
     Route::prefix('partner-portal')->name('partner-portal.')->group(function () {
         Route::prefix('/referrals')->name('referrals.')->group(function () {
             Route::post('/', CreateReferralController::class)->name('store');
+            Route::post('/co-pilot', CreateCoPilotController::class)->name('co-pilot.store');
+
             Route::get('/', ListReferralsController::class)->name('index');
             Route::get('/total', GetTotalReferralsController::class)->name('total');
             Route::get('/{application:guid}', GetReferralController::class)->name('show');

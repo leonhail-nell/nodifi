@@ -4,19 +4,28 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications\Templates;
 
-use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
-use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use RuntimeException;
 
-class CreateCommercialSoleTraderApplication extends BaseCreateApplication
+final class CreateCommercialSoleTraderApplication extends BaseCreateApplication
 {
-    public function __invoke(CreateApplicationTemplateRequest $request): Application
+    public function __invoke(string $groupId, string $ownerId, ProductType $productType = ProductType::ChattelMortgageSSA): Application
     {
-        $application = $this->createEmptyApplication($request->group_id, $request->owner_user_id);
+        throw_unless(
+            $productType->isForBusinessPurposes(),
+            new RuntimeException('Unsupported product type for commercial sole trader application.')
+        );
 
-        $this->attachLoan($application, Kinds\Loan::soleTrader(), true, LoanType::assetFinance());
+        $application = $this->createEmptyApplication($groupId, $ownerId);
+
+        $this->attachLoanWithProductType(
+            $application,
+            Kinds\Loan::soleTrader(),
+            $productType
+        );
 
         AddApplicationPart::make($application)
             ->add($this->attachPerson($application, Kinds\Person::individual()))

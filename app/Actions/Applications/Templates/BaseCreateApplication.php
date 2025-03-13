@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications\Templates;
 
+use App\Enums\Applications\ProductType;
 use App\Enums\YesNo;
 use App\Events\Application\Created;
 use App\Models\Application as Models;
@@ -58,6 +59,19 @@ abstract class BaseCreateApplication
             'kind_id' => (string) $kind,
             'finance_for_business_purposes' => YesNo::fromBooleanValue($forBusinessPurposes),
             'loan_type' => (string) $loanType,
+        ])) ?: null;
+    }
+
+    protected function attachLoanWithProductType(
+        Models\Application $application,
+        Kinds\Loan $kind,
+        ProductType $productType,
+    ): ?Loan {
+        return $application->loan()->save(Loan::make()->forceFill([
+            'kind_id' => (string) $kind,
+            'finance_for_business_purposes' => YesNo::fromBooleanValue($productType->isForBusinessPurposes()),
+            'product_type' => $productType,
+            'loan_type' => $productType->toLoanType()->value,
         ])) ?: null;
     }
 

@@ -98,4 +98,17 @@ enum ProductType: string
             self::InsurancePremiumFunding => LoanType::unsecured(),
         };
     }
+
+    public function isForBusinessPurposes(): bool
+    {
+        return match ($this) {
+            self::ChattelMortgageSSA,
+            self::RentalOperatingLease,
+            self::BusinessFunding,
+            self::InsurancePremiumFunding,
+            self::LeaseNovatedLease => true,
+            self::ConsumerLoan,
+            self::PersonalLoan => false,
+        };
+    }
 }

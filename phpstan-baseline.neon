@@ -37011,16 +37011,6 @@ parameters:
 			path: app/PartnerPortal/Referrals/Data/Responses/ClientData.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Data/Responses/ClientData.php
-
-		-
-			message: "#^Parameter \\#1 \\$lead of static method App\\\\PartnerPortal\\\\Referrals\\\\Data\\\\Responses\\\\ClientData\\:\\:fromLead\\(\\) expects App\\\\Models\\\\Application\\\\Lead, App\\\\Models\\\\Application\\\\Lead\\|null given\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Data/Responses/ReferralData.php
-
-		-
 			message: "#^Parameter \\#1 \\$referralHub of static method App\\\\PartnerPortal\\\\Referrals\\\\Data\\\\Responses\\\\ReferralHubData\\:\\:fromReferralHub\\(\\) expects App\\\\Models\\\\Application\\\\ReferralHub, App\\\\Models\\\\Application\\\\ReferralHub\\|null given\\.$#"
 			count: 1
 			path: app/PartnerPortal/Referrals/Data/Responses/ReferralData.php

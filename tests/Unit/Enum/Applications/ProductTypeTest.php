@@ -90,3 +90,39 @@ it('resolves valid product types for an application', function () {
     expect(ProductType::validForApplication($commercial))->toEqual([]);
     expect(ProductType::validForApplication($noStructure))->toEqual([]);
 });
+
+it('returns whether a product type is for business purposes', function (
+    ProductType $productType,
+    bool $isForBusinessPurposes,
+) {
+    expect($productType)->isForBusinessPurposes()->toBe($isForBusinessPurposes);
+})->with([
+    'Chattel Mortgage' => [
+        ProductType::ChattelMortgageSSA,
+        true,
+    ],
+    'Consumer Loan' => [
+        ProductType::ConsumerLoan,
+        false,
+    ],
+    'Personal Loan' => [
+        ProductType::PersonalLoan,
+        false,
+    ],
+    '(Novated) Lease' => [
+        ProductType::LeaseNovatedLease,
+        true,
+    ],
+    'Rental Operating Lease' => [
+        ProductType::RentalOperatingLease,
+        true,
+    ],
+    'Business Funding' => [
+        ProductType::BusinessFunding,
+        true,
+    ],
+    'Insurance Premium Funding' => [
+        ProductType::InsurancePremiumFunding,
+        true,
+    ],
+]);

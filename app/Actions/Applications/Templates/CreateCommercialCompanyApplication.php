@@ -4,18 +4,28 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications\Templates;
 
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
-use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use RuntimeException;
 
-class CreateCommercialCompanyApplication extends BaseCreateApplication
+final class CreateCommercialCompanyApplication extends BaseCreateApplication
 {
-    public function __invoke(string $groupId, string $ownerId, bool $triggerCreated = true): Application
+    public function __invoke(string $groupId, string $ownerId, bool $triggerCreated = true, ProductType $productType = ProductType::ChattelMortgageSSA): Application
     {
+        throw_unless(
+            $productType->isForBusinessPurposes(),
+            new RuntimeException('Unsupported product type for commercial company application.')
+        );
+
         $application = $this->createEmptyApplication($groupId, $ownerId);
 
-        $this->attachLoan($application, Kinds\Loan::company(), true, LoanType::assetFinance());
+        $this->attachLoanWithProductType(
+            $application,
+            Kinds\Loan::company(),
+            $productType
+        );
 
         AddApplicationPart::make($application)
             ->add($this->attachBusiness($application, Kinds\Business::company()))

@@ -43,7 +43,7 @@ class CreateApplicationTemplate
             ApplicationType::commercialCompany() => $this->createCommercialCompanyApplication->__invoke($request->input('group_id'), $request->input('owner_user_id')),
             ApplicationType::commercialPartnership() => $this->createCommercialPartnershipApplication->__invoke($request),
             ApplicationType::commercialPAYGChattelMortgage() => $this->createCommercialPaygChattelMortgageApplication->__invoke($request),
-            ApplicationType::commercialSoleTrader() => $this->createCommercialSoleTraderApplication->__invoke($request),
+            ApplicationType::commercialSoleTrader() => $this->createCommercialSoleTraderApplication->__invoke($request->input('group_id'), $request->input('owner_user_id')),
             ApplicationType::commercialTrustCompanyTrustee() => $this->createCommercialTrustCompanyTrusteeApplication->__invoke($request),
             ApplicationType::commercialTrustIndividualTrustee() => $this->createCommercialTrustIndividualTrusteeApplication->__invoke($request),
             ApplicationType::commercialLending() => $this->createCommercialLendingApplication->__invoke($request),
