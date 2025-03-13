@@ -56,6 +56,7 @@ class AssociateLead extends LixiAction
             'loan_type' => $this->getLoanType($loanType)->value,
             'form' => (string) $this->getReferralType(),
             'form_version' => 1,
+            'expanded' => 1,
             'finance_for_business_purposes' => $this->isFinanceForBusinessPurposes($loanType) ? 'Yes' : 'No',
             'person_1_first_name' => $this->applicant->contactFirstName(),
             'person_1_last_name' => $this->applicant->contactLastName(),

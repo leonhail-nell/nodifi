@@ -130,3 +130,15 @@ it('handles fallback of a trust applicant without trustee information', function
     expect($traveler->getApplication())
         ->lead->application_type->toEqual(ApplicationType::consumerIndividual());
 });
+
+it('marks lead as already expanded to prevent duplicate loan creation', function () {
+    $traveler = LixiTraveler::make()
+        ->setApplication(Application::factory()->create())
+        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+        ->setReferralType(Form::tickNFlick());
+
+    $this->invokeAction(AssociateLead::class, $traveler);
+
+    expect($traveler->getApplication())
+        ->lead->expanded->toBe(1);
+});
