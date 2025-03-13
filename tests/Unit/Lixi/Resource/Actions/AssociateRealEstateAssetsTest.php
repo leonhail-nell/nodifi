@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateAssets;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -76,4 +77,27 @@ it('does not associate a real estate asset with no kind', function () {
         'description_other' => 'Owns',
     ])
         ->doesntExist())->toBeTrue();
+});
+
+it('associates all linked liabilities for a real estate asset', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->create()
+    )->setLixiPackage(new LixiPackage($this->fixture('lixi/package/engagement-21693-asset-finance')));
+
+    $traveler->setFamResource(
+        'Family_10736352',
+        ($mortgagee = $application->people()->create())->getKey()
+    );
+
+    $this->invokeAction(AssociateRealEstateAssets::class, $traveler);
+
+    $realEstate = $mortgagee
+        ->assets()
+        ->with('liabilities.expenses')
+        ->where('kind_id', Kinds\Asset::ownerOccupied())->get();
+
+    expect($realEstate)->toHaveCount(2);
+
+    expect($realEstate->firstWhere('asset_value', 545000))->liabilities->toHaveCount(1);
+    expect($realEstate->firstWhere('asset_value', 500000))->liabilities->toHaveCount(3);
 });

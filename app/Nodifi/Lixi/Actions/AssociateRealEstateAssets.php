@@ -13,6 +13,7 @@ use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability as LixiLiability;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Liability\Security;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RealEstateAsset;
+use Illuminate\Support\Collection;
 
 class AssociateRealEstateAssets extends LixiAction
 {
@@ -27,13 +28,13 @@ class AssociateRealEstateAssets extends LixiAction
             ->reject(fn (RealEstateAsset $r) => blank($r->primaryPurpose?->assetKind()))
             ->each(function (RealEstateAsset $realEstateAsset) {
                 $asset = $this->createAssetResource($realEstateAsset);
-                $lixiLiability = $this->liabilityFor($realEstateAsset);
+                $lixiLiabilities = $this->liabilityFor($realEstateAsset);
 
                 $ownership = $realEstateAsset->ownership();
 
                 $this->associateOwnership($ownership, $asset);
 
-                if ($lixiLiability) {
+                $lixiLiabilities->each(function (LixiLiability $lixiLiability) use ($asset, $realEstateAsset, $ownership) {
                     $liability = $this->createLiabilityResource($realEstateAsset, $lixiLiability);
                     $expense = $this->createExpenseResource($realEstateAsset, $lixiLiability);
 
@@ -44,7 +45,7 @@ class AssociateRealEstateAssets extends LixiAction
 
                     $this->associateOwnership($ownership, $expense);
                     $this->associateOwnership($ownership, $liability);
-                }
+                });
             });
     }
 
@@ -82,14 +83,16 @@ class AssociateRealEstateAssets extends LixiAction
         ]);
     }
 
-    private function liabilityFor(RealEstateAsset $realEstateAsset): ?LixiLiability
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\Nodifi\Lixi\Resources\Package\Content\Application\Liability>
+     */
+    private function liabilityFor(RealEstateAsset $realEstateAsset): Collection
     {
         return collect($this->getPackage()->application()->liability ?? [])
             ->filter(function (LixiLiability $liability) use ($realEstateAsset) {
                 return collect($liability->security ?? [])
                     ->filter(fn (Security $security) => $security->x_Security === $realEstateAsset->uniqueID)
                     ->isNotEmpty();
-            })
-            ->first();
+            });
     }
 }

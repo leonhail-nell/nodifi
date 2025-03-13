@@ -1,0 +1,542 @@
+{
+  "Package": {
+    "@ProductionData": "Yes",
+    "@UniqueID": "Engagement-21693-AssetFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-21693-AssetFinance",
+        "Address": [
+          {
+            "@AustralianPostCode": "3000",
+            "@AustralianState": "VIC",
+            "@City": "Melbourne",
+            "@Country": "AU",
+            "@Latitude": -37.8165999,
+            "@Longitude": 144.9541524,
+            "@Suburb": "Melbourne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_10922184",
+            "Standard": {
+              "@StreetName": "Bourke",
+              "@StreetNumber": "668",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3000",
+            "@AustralianState": "VIC",
+            "@City": "Melbourne",
+            "@Country": "AU",
+            "@Latitude": -37.8165999,
+            "@Longitude": 144.9541524,
+            "@Suburb": "Melbourne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_10922184",
+            "Standard": {
+              "@StreetName": "Bourke",
+              "@StreetNumber": "668",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3000",
+            "@AustralianState": "VIC",
+            "@City": "Melbourne",
+            "@Country": "AU",
+            "@Latitude": -37.8145106,
+            "@Longitude": 144.9705687,
+            "@Suburb": "Melbourne",
+            "@Type": "Standard",
+            "@UniqueID": "Address_3452920",
+            "Standard": {
+              "@StreetName": "Collins",
+              "@StreetNumber": "101",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3000",
+            "@AustralianState": "VIC",
+            "@City": "Melbourne",
+            "@Country": "AU",
+            "@Latitude": -37.8152065,
+            "@Longitude": 144.963937,
+            "@Suburb": "Melbourne",
+            "@UniqueID": "Address_3385910"
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "Household": [
+          {
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "@UniqueID": "Family_8579012",
+            "ExpenseDetails": {}
+          }
+        ],
+        "Liability": [
+          {
+            "@AnnualInterestRate": 6.04,
+            "@ClearingFromThisLoanAmount": 78000,
+            "@CreditLimit": 80000,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 78000,
+            "@Type": "Mortgage Loan",
+            "@UniqueID": "FinancialLiability_72176132",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Macquarie"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "OriginalTerm": {
+              "@PaymentType": "Principal and Interest",
+              "@PaymentTypeUnits": "Years",
+              "@TotalTermDuration": 28
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10736352"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 494.64,
+                "@RepaymentFrequency": "Monthly",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "Security": [
+              {
+                "@Priority": "First Mortgage",
+                "@x_Security": "FinancialInfo_17214590"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 6.14,
+            "@ClearingFromThisLoanAmount": 151000,
+            "@CreditLimit": 151000,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 151000,
+            "@Type": "Mortgage Loan",
+            "@UniqueID": "FinancialLiability_72176023",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Bank"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "OriginalTerm": {
+              "@PaymentType": "Principal and Interest",
+              "@PaymentTypeUnits": "Years",
+              "@TotalTermDuration": 24
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10736352"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 465,
+                "@RepaymentFrequency": "Fortnightly",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "Security": [
+              {
+                "@Priority": "First Mortgage",
+                "@x_Security": "FinancialInfo_17214512"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 6.78,
+            "@ClearingFromThisLoanAmount": 51000,
+            "@CreditLimit": 56000,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 51000,
+            "@Type": "Mortgage Loan",
+            "@UniqueID": "FinancialLiability_72176025",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Bank"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "OriginalTerm": {
+              "@PaymentType": "Principal and Interest",
+              "@PaymentTypeUnits": "Years",
+              "@TotalTermDuration": 24
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10736352"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 170,
+                "@RepaymentFrequency": "Fortnightly",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "Security": [
+              {
+                "@Priority": "First Mortgage",
+                "@x_Security": "FinancialInfo_17214512"
+              }
+            ]
+          },
+          {
+            "@AnnualInterestRate": 6.78,
+            "@ClearingFromThisLoanAmount": 16000,
+            "@CreditLimit": 29000,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 16000,
+            "@Type": "Mortgage Loan",
+            "@UniqueID": "FinancialLiability_72176027",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Bank"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "OriginalTerm": {
+              "@PaymentType": "Principal and Interest",
+              "@PaymentTypeUnits": "Years",
+              "@TotalTermDuration": 25
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10736352"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 40,
+                "@RepaymentFrequency": "Weekly",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "Security": [
+              {
+                "@Priority": "First Mortgage",
+                "@x_Security": "FinancialInfo_17214512"
+              }
+            ]
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@AmountRequested": 0,
+            "@LoanType": "Term Loan",
+            "@LVR": 0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [
+                {
+                  "@Frequency": "Monthly"
+                }
+              ]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "21693",
+          "@IsBridgingFinance": "No"
+        },
+        "PersonApplicant": [
+          {
+            "@ApplicantType": "Borrower",
+            "@CRMReferenceNumber": "10736352",
+            "@DateOfBirth": "1970-01-01",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Female",
+            "@HasPreviousName": "No",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Single",
+            "@PrimaryApplicant": "Yes",
+            "@ResidencyStatus": "Non Resident",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_10736352",
+            "@x_Household": "Family_8579012",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@x_MailingAddress": "Address_10922184",
+                "@x_ResidentialAddress": "Address_10922184",
+                "Duration": {
+                  "@Length": 0,
+                  "@Units": "Months"
+                }
+              },
+              "EmailAddress": [
+                {
+                  "@Email": "stella@qmail.com",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0444444444"
+              }
+            },
+            "PersonName": {
+              "@FirstName": "Stella",
+              "@KnownAs": "Stella",
+              "@MiddleNames": "",
+              "@NameTitle": "Mrs",
+              "@Surname": "Smithh"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "Yes",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          }
+        ],
+        "RealEstateAsset": [
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "@PrimaryUsage": "Residential",
+            "@ToBeUsedAsSecurity": "No",
+            "@Transaction": "Owns",
+            "@UniqueID": "FinancialInfo_17214590",
+            "@x_Address": "Address_3452920",
+            "ContractDetails": {},
+            "Encumbrance": [
+              {
+                "@EncumbranceType": "Mortgage",
+                "@Priority": "First Mortgage",
+                "@UniqueID": "FinancialLiability_11745957"
+              }
+            ],
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 545000
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10736352"
+                }
+              ]
+            },
+            "PropertyType": {
+              "@PropertyTypeName": "Fully Detached House"
+            },
+            "Residential": {
+              "@Type": "Fully Detached House"
+            },
+            "Zoning": {
+              "@Type": "Residential"
+            }
+          },
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "@PrimaryUsage": "Residential",
+            "@ToBeUsedAsSecurity": "No",
+            "@Transaction": "Owns",
+            "@UniqueID": "FinancialInfo_17214512",
+            "@x_Address": "Address_10922184",
+            "ContractDetails": {},
+            "Encumbrance": [
+              {
+                "@EncumbranceType": "Mortgage",
+                "@Priority": "First Mortgage",
+                "@UniqueID": "FinancialLiability_11745933"
+              },
+              {
+                "@EncumbranceType": "Mortgage",
+                "@Priority": "First Mortgage",
+                "@UniqueID": "FinancialLiability_11745934"
+              },
+              {
+                "@EncumbranceType": "Mortgage",
+                "@Priority": "First Mortgage",
+                "@UniqueID": "FinancialLiability_11745935"
+              }
+            ],
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 500000
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "Family_10736352"
+                }
+              ]
+            },
+            "PropertyType": {
+              "@PropertyTypeName": "Fully Detached House"
+            },
+            "Residential": {
+              "@Type": "Fully Detached House"
+            },
+            "Zoning": {
+              "@Type": "Residential"
+            }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "517192",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "customerservice@loanmarket.com.au",
+              "@x_Address": "Address_807535",
+              "OfficePhone": {
+                "@Number": "1800 763 486 (free call)"
+              }
+            }
+          },
+          "Company": {
+            "@ABN": "22222222222",
+            "@CompanyName": "Ultimo Finance Pty Ltd",
+            "@LicenceNumber": "517192"
+          },
+          "LoanWriter": {
+            "@FirstName": "Tony",
+            "@Surname": "Ultimo",
+            "@UniqueID": "Family_8110044",
+            "Contact": {
+              "@Email": "developer@nodifi.com.au",
+              "@x_Address": "Address_3385910",
+              "Fax": {
+                "@Number": ""
+              },
+              "Mobile": {
+                "@Number": "0000000000"
+              },
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Publisher": {},
+    "Recipient": [
+      {}
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.81"
+    }
+  }
+}
