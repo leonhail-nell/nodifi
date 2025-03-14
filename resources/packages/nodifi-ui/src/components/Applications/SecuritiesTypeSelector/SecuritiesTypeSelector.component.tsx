@@ -26,6 +26,14 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
           },
         },
         {
+          id: NodifiEnumKindsPurchase.BoatTrailered,
+          label: t(`kinds:${NodifiEnumKindsPurchase.BoatTrailered}`),
+          value: {
+            kind: NodifiEnumKindsPurchase.BoatTrailered,
+            parentKind: NodifiEnumKindsPurchase.LeisureGoods,
+          },
+        },
+        {
           id: NodifiEnumKindsPurchase.Jetski,
           label: t(`kinds:${NodifiEnumKindsPurchase.Jetski}`),
           value: {

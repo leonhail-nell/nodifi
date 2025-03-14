@@ -165,6 +165,7 @@ export default {
     [NodifiEnumKindsPurchase.MotorVehicle]: 'Motor Vehicle',
     [NodifiEnumKindsPurchase.LeisureGoods]: 'Leisure Goods',
     [NodifiEnumKindsPurchase.BoatMoared]: 'Moored Boat',
+    [NodifiEnumKindsPurchase.BoatTrailered]: 'Trailered Boat',
     [NodifiEnumKindsPurchase.Jetski]: 'Jetski',
     [NodifiEnumKindsPurchase.CamperTrailer]: 'Camper Trailer',
     [NodifiEnumKindsPurchase.HorseFloat]: 'Horse Float',
