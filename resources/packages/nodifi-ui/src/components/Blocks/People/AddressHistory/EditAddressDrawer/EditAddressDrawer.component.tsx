@@ -24,6 +24,36 @@ interface EditAddressDrawerProps {
   hasCurrentAddress?: boolean;
 }
 
+const EditAddressDrawerFormDefaults = {
+  type: null,
+  situation: null,
+  address: {
+    streetNumber: '',
+    streetName: '',
+    streetType: '',
+    suburb: '',
+    postcode: '',
+    state: '',
+    fullAddress: '',
+    placeId: '',
+  },
+  startDate: null,
+  endDate: null,
+  expenseDetails: {
+    paymentAmount: '',
+    paymentFrequency: null,
+  },
+  assetDetails: {
+    assetValue: '',
+  },
+  liabilityDetails: {
+    financialInstitution: null,
+    otherInstitution: '',
+    amountOwing: '',
+    amountFinanced: '',
+  },
+};
+
 export const EditAddressDrawer = ({
   onClose,
   personId,
@@ -41,35 +71,7 @@ export const EditAddressDrawer = ({
 
   const methods = useForm<EditAddressDrawerSchemaType>({
     resolver: zodResolver(editAddressDrawerSchema),
-    defaultValues: {
-      type: null,
-      situation: null,
-      address: {
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        postcode: '',
-        state: '',
-        fullAddress: '',
-        placeId: '',
-      },
-      startDate: null,
-      endDate: null,
-      expenseDetails: {
-        paymentAmount: '',
-        paymentFrequency: null,
-      },
-      assetDetails: {
-        assetValue: '',
-      },
-      liabilityDetails: {
-        financialInstitution: null,
-        otherInstitution: '',
-        amountOwing: '',
-        amountFinanced: '',
-      },
-    },
+    defaultValues: EditAddressDrawerFormDefaults,
     ...(address.isSuccess && { values: address.data }),
     mode: 'onChange',
   });
@@ -116,7 +118,7 @@ export const EditAddressDrawer = ({
   );
 
   const handleSuccessfulMutation = useCallback(() => {
-    reset();
+    reset(EditAddressDrawerFormDefaults);
     close();
   }, [close, reset]);
 
@@ -187,7 +189,7 @@ export const EditAddressDrawer = ({
 
   const handleCancel = () => {
     onClose?.();
-    reset();
+    reset(EditAddressDrawerFormDefaults);
     close();
   };
 
@@ -199,6 +201,8 @@ export const EditAddressDrawer = ({
 
     if (hasCurrentAddress && prefilledEndDate) {
       setValue('endDate', prefilledEndDate);
+    } else {
+      setValue('endDate', null);
     }
   }, [hasCurrentAddress, prefilledEndDate, setValue]);
 

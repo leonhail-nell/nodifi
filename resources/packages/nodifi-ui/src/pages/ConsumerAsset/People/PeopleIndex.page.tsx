@@ -26,7 +26,7 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '@/schemas';
-import { NodifiEnumKindsPart } from '@/types/enums';
+import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
@@ -269,8 +269,9 @@ export const PeopleIndex = () => {
   }, [addNotification, application, changePersonRole, personId]);
 
   const hasCurrentAddress = useMemo(() => {
-    return !!addresses.data?.find(
-      (address: App.ApplicationForms.People.Data.Responses.OccupancyData) => address.type === 'Current'
+    return addresses.data?.some(
+      (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
+        address.type === NodifiEnumValuesOccupancySituation.Current
     );
   }, [addresses.data]);
 
@@ -337,7 +338,7 @@ export const PeopleIndex = () => {
           <EditAddressDrawer
             personId={personId}
             addressId={editAddressId}
-            hasCurrentAddress={!!hasCurrentAddress}
+            hasCurrentAddress={hasCurrentAddress}
             onClose={() => setEditAddressId(undefined)}
           />
           <EditAddressDrawer

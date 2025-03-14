@@ -1,4 +1,5 @@
 import { addressFieldFormSchema } from '@/schemas';
+import { NodifiEnumValuesOccupancySituation } from '@/types/enums';
 import { dateInUtc, removeNonNumeric } from '@/utils';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
@@ -25,8 +26,8 @@ export const editAddressDrawerSchema = z
       amountFinanced: z.string().transform(removeNonNumeric),
     }),
   })
-  .superRefine(({ startDate, endDate }, ctx) => {
-    if (startDate && endDate && isBefore(endDate, startDate)) {
+  .superRefine(({ startDate, endDate, type }, ctx) => {
+    if (type === NodifiEnumValuesOccupancySituation.Previous && startDate && endDate && isBefore(endDate, startDate)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: t('date.after', { ns: 'fields', date: 'Start date' }),
