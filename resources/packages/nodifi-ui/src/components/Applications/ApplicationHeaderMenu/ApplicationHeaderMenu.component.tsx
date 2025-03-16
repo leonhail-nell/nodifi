@@ -220,7 +220,7 @@ export const ApplicationHeaderMenu = ({
         icon: <SwapHoriz />,
         disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
       },
-      ...(!!applicationData?.applicationUserContext?.isCoPilotReferredBy ||
+      ...(!applicationData?.applicationUserContext?.isCoPilotReferredBy &&
       !!currentUser?.user?.defaultGroup?.canSubmitCoPilot
         ? [
             {

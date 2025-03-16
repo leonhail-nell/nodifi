@@ -5,7 +5,7 @@ import {
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
 } from '@/types/enums';
-import { application, roleTree } from '@cy/fixtures';
+import { application, currentUser, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Business application details', () => {
@@ -57,6 +57,18 @@ describe('Business application details', () => {
 
   it('show the business application functionality for a co-pilot application with submit availability', () => {
     cy.worker([
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json({
+          ...currentUser.initial,
+          user: {
+            ...currentUser.initial.user,
+            defaultGroup: {
+              ...currentUser.initial.user.defaultGroup,
+              canSubmitCoPilot: true,
+            },
+          },
+        });
+      }),
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({
           ...application.get,
@@ -91,13 +103,14 @@ describe('Business application details', () => {
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
     cy.contains('h6', NodifiEnumValuesApplicationStatus.Draft).should('exist');
     cy.contains('button', 'Submit To Lender').should('not.exist');
-
-    cy.clickButton('More').letItCook();
-
-    cy.contains('Submit CoPilot Application').should('exist').click();
-
-    cy.contains('h6', 'Submit Co-Pilot').should('exist');
     cy.clickButton('Submit Co-Pilot');
+
+    cy.get('[role="dialog"]')
+      .should('exist')
+      .within(() => {
+        cy.contains('h6', 'Submit Co-Pilot').should('exist');
+        cy.clickButton('Submit Co-Pilot');
+      });
 
     cy.get('span').contains('Entities').click();
     cy.contains('Primary Entity').should('exist');
@@ -268,6 +281,18 @@ describe('Business application details', () => {
 
   it('show the validation errors when trying to submit a co-pilot application', () => {
     cy.worker([
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json({
+          ...currentUser.initial,
+          user: {
+            ...currentUser.initial.user,
+            defaultGroup: {
+              ...currentUser.initial.user.defaultGroup,
+              canSubmitCoPilot: true,
+            },
+          },
+        });
+      }),
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
         return HttpResponse.json({
           ...application.get,
@@ -312,13 +337,14 @@ describe('Business application details', () => {
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
     cy.contains('h6', NodifiEnumValuesApplicationStatus.Draft).should('exist');
     cy.contains('button', 'Submit To Lender').should('not.exist');
+    cy.contains('Submit Co-Pilot').should('exist').click();
 
-    cy.clickButton('More').letItCook();
-
-    cy.contains('Submit CoPilot Application').should('exist').click();
-
-    cy.contains('h6', 'Submit Co-Pilot').should('exist');
-    cy.clickButton('Submit Co-Pilot');
+    cy.get('[role="dialog"]')
+      .should('exist')
+      .within(() => {
+        cy.contains('h6', 'Submit Co-Pilot').should('exist');
+        cy.clickButton('Submit Co-Pilot');
+      });
 
     cy.contains('p', 'Failed to submit.').should('exist');
     cy.contains('li', 'Primary Business Legal Name').should('exist');

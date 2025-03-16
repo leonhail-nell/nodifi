@@ -2,7 +2,15 @@ import { ApplicationHeaderMenu, ApplicationStatusStage, ApplicationType, PageTit
 import { BugFeedbackDialog } from '@/components/common/BugFeedbackDialog/BugFeedbackDialog.component';
 import { Modal } from '@/constants';
 import { LendersWithoutFlow } from '@/constants/lenders';
-import { useApplication, useFeatureAccess, useGetLenderFlow, useModal, useRoleTree, useSubmitToLender } from '@/hooks';
+import {
+  useApplication,
+  useFeatureAccess,
+  useGetLenderFlow,
+  useModal,
+  useRoleTree,
+  useSubmitCoPilotApplication,
+  useSubmitToLender,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EnumsApplicationsApplicationFormType } from '@/types/enums';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
@@ -18,15 +26,17 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const { data: applicationData } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
+  const { isLoading: isSubmittingCoPilot } = useSubmitCoPilotApplication();
   const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
   const { data: lenderFlow, isFetching: isLenderFlowFetching } = useGetLenderFlow(
     application,
     !applicationData?.applicationUserContext?.isCoPilotReferredBy
   );
-  const { isAccessible } = useFeatureAccess();
+  const { isAccessible, currentUser } = useFeatureAccess();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
+  const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
 
   const handleOpenMenu = useCallback((e: MouseEvent<HTMLElement>) => {
@@ -49,6 +59,25 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     applicationData?.applicationFormType,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
     isAccessible,
+  ]);
+
+  const showCoPilotButton = useMemo(() => {
+    return (
+      applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
+      applicationData?.applicationUserContext?.isCoPilotReferredBy
+    );
+  }, [applicationData?.applicationFormType, applicationData?.applicationUserContext?.isCoPilotReferredBy]);
+
+  const coPilotDisabled = useMemo(() => {
+    return (
+      isSubmittingCoPilot ||
+      !currentUser?.user?.defaultGroup?.canSubmitCoPilot ||
+      applicationData?.applicationUserContext?.isEditApplicationDisabled
+    );
+  }, [
+    applicationData?.applicationUserContext?.isEditApplicationDisabled,
+    currentUser?.user?.defaultGroup?.canSubmitCoPilot,
+    isSubmittingCoPilot,
   ]);
 
   const shouldNotRedirectToLenderFlow = useMemo(() => {
@@ -124,6 +153,17 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
             },
           ]
         : []),
+      ...(showCoPilotButton
+        ? [
+            {
+              label: 'Submit Co-Pilot',
+              onClick: openSubmitCoPilotDialog,
+              disabled: coPilotDisabled,
+              loading: isSubmittingCoPilot,
+              tooltip: coPilotDisabled ? 'You do not have permission to submit a Co-Pilot' : undefined,
+            },
+          ]
+        : []),
       {
         label: 'Edit Application',
         disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
@@ -136,15 +176,19 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       },
     ],
     [
-      applicationData?.applicationUserContext?.isEditApplicationDisabled,
-      handleSubmitToLender,
-      handleOpenMenu,
-      handleEditApplication,
       showSubmitToLenderButton,
+      handleSubmitToLender,
       isLenderFlowFetching,
       isSubmittingToLender,
       lenderFlow?.flow,
       lenderFlow?.message,
+      showCoPilotButton,
+      openSubmitCoPilotDialog,
+      coPilotDisabled,
+      isSubmittingCoPilot,
+      applicationData?.applicationUserContext?.isEditApplicationDisabled,
+      handleEditApplication,
+      handleOpenMenu,
     ]
   );
 
