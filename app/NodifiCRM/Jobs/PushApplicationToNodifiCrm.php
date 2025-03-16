@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\NodifiCRM\Jobs;
 
 use App\Models\Application\Application;
+use App\Models\Application\Assister;
+use App\Nodifi\Enum\Values\Assister as AssisterEnum;
 use App\NodifiCRM\Data\CoPilot;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
@@ -12,7 +14,7 @@ use Omniphx\Forrest\Client;
 use Omniphx\Forrest\Exceptions\SalesforceException;
 use RuntimeException;
 
-class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
+final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
     public $queue = 'nodificrm';
 
@@ -33,9 +35,8 @@ class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        // Only push an opportunity to NodifiCRM if it is a completed CoPilot form
-        if (! ($this->application->lead?->form?->isAfxCoPilot() || $this->application->lead?->form?->isMyCrmCoPilot())) {
-            return;
+        if (is_null($assisterId = Assister::firstWhere('slug', AssisterEnum::nodifiReferralHub()->value)?->id)) {
+            throw new RuntimeException('Assister for nodifi referral hub must exist to push co-pilot application.');
         }
 
         if (is_null($this->application->referredBy) || is_null($this->application->owner)) {
@@ -68,7 +69,9 @@ class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             if (data_get($response, 'success') === true) {
                 Log::info('Opportunity pushed to NodifiCRM', ['response' => $response]);
 
-                SyncApplicationEntities::dispatchSync($this->application, data_get($response, 'id'));
+                $this->createAssisterSubmission($opportunityId = data_get($response, 'id'), $assisterId);
+
+                SyncApplicationEntities::dispatch($this->application, $opportunityId);
 
                 return;
             }
@@ -83,5 +86,20 @@ class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
             throw $salesforceException;
         }
+    }
+
+    private function createAssisterSubmission(string $opportunityId, string $assisterId): void
+    {
+        if (filled($this->application->getActiveAssisterSubmission())) {
+            Log::info('Active assister submission already exists for this co-pilot application', ['application' => $this->application->id]);
+
+            return;
+        }
+
+        $this->application->assisterSubmissions()->forceCreate([
+            'active' => true,
+            'external_reference' => $opportunityId,
+            'assister_id' => $assisterId,
+        ]);
     }
 }

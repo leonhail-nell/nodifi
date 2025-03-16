@@ -13,6 +13,8 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Services\AssisterSubmitService;
 use App\Nodifi\Services\InitDataService;
+use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncReferredByApplication;
 use App\User;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -34,15 +36,64 @@ final readonly class SubmitCoPilot
         $this->updateReferralDetails($application, $referrer);
 
         if ($application->assisterSubmissions()->where('active', true)->exists()) {
-            $application->update([
-                'status' => ApplicationStatus::review(),
-                'stage' => ApplicationStage::applicationReview(),
-                'locked' => true,
-            ]);
-
             return $application->refresh();
         }
 
+        if ($application->referredBy?->defaultGroup?->usesNodifiCrm()) {
+            SyncReferredByApplication::dispatchSync($application);
+        }
+
+        match (true) {
+            $application->referredTo?->trigger_assister_submission ?: false => $this->handleLevinPush($application),
+            default => $this->handleNodifiCRMPush($application),
+        };
+
+        return $application->refresh();
+    }
+
+    private function checkApplicationMeetsMinimumRequirements(Application $application): void
+    {
+        Validator::make([
+            'applicantType' => $application->applicant_type,
+            'primaryApplicant' => $application->primaryApplicant(),
+            'primaryBusinessLegalName' => $application->primaryBusiness()?->business_legal_name,
+            'missingResidentialSituationOnOccupancy' => $application->occupancies->filter->isCurrent()->pluck('residential_situation')->contains(null),
+            'missingIncomeOnBusinessOrApplicant' => $application->incomes->isEmpty(),
+        ], Ruleset::coPilotApplication(), [
+            'applicantType' => 'Primary Entity or Applicant',
+            'primaryApplicant.first_name' => 'Applicant first name',
+            'primaryApplicant.last_name' => 'Applicant last name',
+            'primaryApplicant.email' => 'Applicant email',
+            'primaryApplicant.mobile_phone' => 'Applicant mobile number',
+            'primaryBusinessLegalName' => 'Primary business legal name',
+            'missingResidentialSituationOnOccupancy' => 'Address and residential situation for all individuals',
+            'missingIncomeOnBusinessOrApplicant' => 'Income for an applicant or business',
+        ])->validate();
+    }
+
+    private function updateReferralDetails(Application $application, User $referrer): void
+    {
+        $application->update([
+            'status' => ApplicationStatus::review(),
+            'stage' => ApplicationStage::applicationReview(),
+            'locked' => true,
+        ]);
+
+        if (filled($application->referred_by_id) && filled($application->referred_to_id)) {
+            return;
+        }
+
+        $lmgafReferralHub = ReferralHub::supportsCoPilot()
+            ->firstOrFail();
+
+        $application->forceFill([
+            'referred_by_id' => $referrer->id,
+            'referred_to_id' => $lmgafReferralHub->id,
+        ])->save();
+    }
+
+    private function handleLevinPush(Application $application): void
+    {
         InitDataService::$routeName = 'init-data';
         (new InitDataService([
             'data' => [
@@ -71,44 +122,23 @@ final readonly class SubmitCoPilot
                 'flow' => $flowSlug,
             ],
         ], false))->run();
-
-        return $application->refresh();
     }
 
-    private function checkApplicationMeetsMinimumRequirements(Application $application): void
+    private function handleNodifiCRMPush(Application $application): void
     {
-        Validator::make([
-            'applicantType' => $application->applicant_type,
-            'primaryApplicant' => $application->primaryApplicant(),
-            'primaryBusinessLegalName' => $application->primaryBusiness()?->business_legal_name,
-            'missingResidentialSituationOnOccupancy' => $application->occupancies->filter->isCurrent()->pluck('residential_situation')->contains(null),
-            'missingIncomeOnBusinessOrApplicant' => $application->incomes->isEmpty(),
-        ], Ruleset::coPilotApplication(), [
-            'applicantType' => 'Primary Entity or Applicant',
-            'primaryApplicant.first_name' => 'Applicant first name',
-            'primaryApplicant.last_name' => 'Applicant last name',
-            'primaryApplicant.email' => 'Applicant email',
-            'primaryApplicant.mobile_phone' => 'Applicant mobile number',
-            'primaryBusinessLegalName' => 'Primary business legal name',
-            'missingResidentialSituationOnOccupancy' => 'Address and residential situation for all individuals',
-            'missingIncomeOnBusinessOrApplicant' => 'Income for an applicant or business',
-        ])->validate();
-    }
+        $hubGroup = $application->referredTo?->group;
 
-    private function updateReferralDetails(Application $application, User $referrer): void
-    {
-        if (filled($application->referred_by_id) && filled($application->referred_to_id)) {
-            return;
-        }
-
-        $lmgafReferralHub = ReferralHub::triggerAssisterSubmission()
-            ->supportsCoPilot()
-            ->firstOrFail();
+        throw_unless(
+            filled($hubGroup) && filled($ownerId = $hubGroup->groupAppManagers()->first()?->id),
+            new RuntimeException('Referral Hub does not have a Group App Manager.')
+        );
 
         $application->forceFill([
-            'referred_by_id' => $referrer->id,
-            'referred_to_id' => $lmgafReferralHub->id,
+            'group_id' => $hubGroup->id,
+            'owner_user_id' => $ownerId,
         ])->save();
+
+        PushApplicationToNodifiCrm::dispatch($application->refresh());
     }
 
     private function slugFromCoPilotApplication(Application $application): string

@@ -6,6 +6,7 @@ namespace App\NodifiCRM\Data;
 
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 
@@ -21,7 +22,6 @@ final readonly class CoPilot implements Arrayable
         private ?string $lender,
         private ?float $amount,
         private ?float $netAmountFinanced,
-        private ?string $stageName,
         private ?int $loanTerm,
         private ?float $balloonAmount,
         private ?string $brokerGroupId,
@@ -42,7 +42,6 @@ final readonly class CoPilot implements Arrayable
             lender: $application->loan?->actualLender?->name,
             amount: $application->loan?->total_commissions?->toFloat(),
             netAmountFinanced: $application->loan?->actual_total_amount_financed,
-            stageName: (string) $application->status?->value,
             loanTerm: $application->loan?->actual_term_months,
             balloonAmount: $application->loan?->actual_balloon,
             brokerGroupId: $application->group_id,
@@ -65,7 +64,7 @@ final readonly class CoPilot implements Arrayable
             'Lender__c' => $this->lender,
             'Amount' => $this->amount,
             'NetAmountFinanced__c' => $this->netAmountFinanced,
-            'StageName' => $this->stageName,
+            'StageName' => ApplicationStatus::draft()->value,
             'LoanTerm__c' => $this->loanTerm,
             'BalloonAmount__c' => $this->balloonAmount,
             'BrokerGroupID__c' => $this->brokerGroupId,

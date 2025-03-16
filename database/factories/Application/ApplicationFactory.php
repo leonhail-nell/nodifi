@@ -1785,10 +1785,10 @@ class ApplicationFactory extends Factory
         });
     }
 
-    public function coPilotApplication()
+    public function coPilotApplication(?ReferralHub $hub = null)
     {
         return $this->referred()
-            ->for(ReferralHub::factory()->supportsCoPilots()->create(['trigger_assister_submission' => true]), 'referredTo')
+            ->for($hub ?: ReferralHub::factory()->supportsCoPilots()->create(['trigger_assister_submission' => true]), 'referredTo')
             ->commercialEntity()
             ->withCompanyLead([
                 'form' => Form::afxCoPilot()->value,

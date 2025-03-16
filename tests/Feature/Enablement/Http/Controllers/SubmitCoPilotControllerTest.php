@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\SubmitCoPilotController;
+use App\Enums\Crm;
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
@@ -18,8 +19,11 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Services\MappingService;
+use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncReferredByApplication;
 use App\User;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\MocksGuzzle;
@@ -34,7 +38,10 @@ uses(TenantedTestCase::class, MocksGuzzle::class);
 describe(SubmitCoPilotController::class, function () {
     beforeEach(function () {
         $this->referralHub = ReferralHub::factory()
-            ->create();
+            ->supportsCoPilots()
+            ->create([
+                'trigger_assister_submission' => true,
+            ]);
 
         $this->referralHubOwner = User::factory()
             ->groupAppManager()
@@ -225,14 +232,14 @@ describe(SubmitCoPilotController::class, function () {
             ->assertValidationFields('application');
     });
 
-    it('will submit a valid co-pilot referral', function () {
+    it('will submit a valid co-pilot referral to an assister lender hub', function () {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         Event::fake(TriggeredService::class);
 
         $application = Application::factory()
-            ->coPilotApplication()
+            ->coPilotApplication($this->referralHub)
             ->create([
                 'owner_user_id' => ($user = $this->resolveActor('user'))->id,
             ]);
@@ -314,5 +321,86 @@ describe(SubmitCoPilotController::class, function () {
             ->locked->toEqual(1);
 
         Event::assertNotDispatched(TriggeredService::class);
+    });
+
+    it('will successfully send to NodifiCRM and realign group/ownership on the application to suit the standard opp ownership change', function () {
+        Queue::fake(PushApplicationToNodifiCrm::class);
+
+        $hub = ReferralHub::supportsCoPilot()
+            ->first();
+
+        $hub->update([
+            'trigger_assister_submission' => false,
+        ]);
+
+        $hubOwner = User::factory()
+            ->groupAppManager()
+            ->hasAttached($hub->group)
+            ->create([
+                'default_group_id' => $hub->group_id,
+            ]);
+
+        $application = Application::factory()
+            ->commercialEntity()
+            ->create([
+                'owner_user_id' => ($user = $this->resolveActor('user'))->id,
+            ]);
+
+        $user->defaultGroup->settings->canSubmitCoPilot = true;
+        $user->defaultGroup->save();
+        Passport::actingAs($user->refresh());
+
+        postJson(route('api.v2.applications.enablement.submit-copilot', [
+            'application' => $application->guid,
+        ]))
+            ->assertCreated()
+            ->tap(fn () => expect($application->refresh())
+                ->group_id->toEqual($hub->group_id)
+                ->owner_user_id->toEqual($hubOwner->id));
+
+        Queue::assertPushed(PushApplicationToNodifiCrm::class);
+    });
+
+    it('will successfully send to NodifiCRM and update the an existing opportunity if the referrer uses NodifiCRM', function () {
+        Queue::fake([
+            PushApplicationToNodifiCrm::class,
+            SyncReferredByApplication::class,
+        ]);
+
+        $hub = ReferralHub::supportsCoPilot()
+            ->first();
+
+        $hub->update([
+            'trigger_assister_submission' => false,
+        ]);
+
+        $hubOwner = User::factory()
+            ->groupAppManager()
+            ->hasAttached($hub->group)
+            ->create([
+                'default_group_id' => $hub->group_id,
+            ]);
+
+        $application = Application::factory()
+            ->commercialEntity()
+            ->create([
+                'owner_user_id' => ($user = $this->resolveActor('user'))->id,
+            ]);
+
+        $user->defaultGroup->crm = Crm::NodifiCRM;
+        $user->defaultGroup->settings->canSubmitCoPilot = true;
+        $user->defaultGroup->save();
+        Passport::actingAs($user->refresh());
+
+        postJson(route('api.v2.applications.enablement.submit-copilot', [
+            'application' => $application->guid,
+        ]))
+            ->assertCreated()
+            ->tap(fn () => expect($application->refresh())
+                ->group_id->toEqual($hub->group_id)
+                ->owner_user_id->toEqual($hubOwner->id));
+
+        Queue::assertPushed(SyncReferredByApplication::class);
+        Queue::assertPushed(PushApplicationToNodifiCrm::class);
     });
 });

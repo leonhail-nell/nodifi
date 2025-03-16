@@ -4,39 +4,39 @@ declare(strict_types=1);
 
 namespace App\NodifiCRM\Data;
 
-use App\Data\Data;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Support\SplitCalculator;
+use Illuminate\Contracts\Support\Arrayable;
 
-class OpportunityData extends Data
+final readonly class OpportunityData implements Arrayable
 {
     public function __construct(
-        public readonly ?string $Lender__c,
-        public readonly ?string $Amount,
-        public readonly ?float $NetAmountFinanced__c,
-        public readonly ?string $StageName,
-        public readonly ?string $SubStage__c,
-        public readonly ?string $SettlementDate__c,
-        public readonly ?int $LoanTerm__c,
-        public readonly ?float $BalloonAmount__c,
-        public readonly ?string $ApprovalDate__c,
-        public readonly ?float $PartnerSplit__c,
+        public ?string $lender,
+        public ?float $amount,
+        public ?float $amountFinanced,
+        public ?string $status,
+        public ?string $stage,
+        public ?string $settledDate,
+        public ?int $loanTerm,
+        public ?float $balloon,
+        public ?string $approvalDate,
+        public ?float $partnerSplit,
     ) {}
 
     public static function fromApplication(Application $application): self
     {
         return new self(
-            Lender__c: $application->loan?->actualLender?->name,
-            Amount : $application->loan?->total_commissions->toDecimal(),
-            NetAmountFinanced__c : $application->loan?->actual_total_amount_financed,
-            StageName : (string) $application->status?->value,
-            SubStage__c : (string) self::mapStageToSubStage($application->stage)?->value,
-            SettlementDate__c: $application->settlement_date?->format('Y-m-d'),
-            LoanTerm__c : $application->loan?->actual_term_months,
-            BalloonAmount__c : $application->loan?->actual_balloon,
-            ApprovalDate__c : $application->approval_date?->format('Y-m-d'),
-            PartnerSplit__c : filled($application->loan)
+            lender: $application->loan?->actualLender?->name,
+            amount: $application->loan?->total_commissions->toFloat(),
+            amountFinanced: $application->loan?->actual_total_amount_financed,
+            status: (string) $application->status?->value,
+            stage: (string) self::mapStageToSubStage($application->stage)?->value,
+            settledDate: $application->settlement_date?->format('Y-m-d'),
+            loanTerm: $application->loan?->actual_term_months,
+            balloon: $application->loan?->actual_balloon,
+            approvalDate: $application->approval_date?->format('Y-m-d'),
+            partnerSplit: filled($application->loan)
                 ? SplitCalculator::fromLoan($application->loan)->toFloat()
                 : null,
         );
@@ -48,5 +48,21 @@ class OpportunityData extends Data
             ApplicationStage::won() => ApplicationStage::closedWon(),
             default => $status,
         };
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'Lender__c' => $this->lender,
+            'Amount' => $this->amount,
+            'NetAmountFinanced__c' => $this->amountFinanced,
+            'StageName' => $this->status,
+            'SubStage__c' => $this->stage,
+            'SettlementDate__c' => $this->settledDate,
+            'LoanTerm__c' => $this->loanTerm,
+            'BalloonAmount__c' => $this->balloon,
+            'ApprovalDate__c' => $this->approvalDate,
+            'PartnerSplit__c' => $this->partnerSplit,
+        ];
     }
 }

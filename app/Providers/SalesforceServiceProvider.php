@@ -13,6 +13,7 @@ use App\NodifiCRM\Jobs\SyncApplicationEntities;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
 use App\NodifiCRM\Jobs\SyncPrivateIntroducer;
+use App\NodifiCRM\Jobs\SyncReferredByApplication;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PspSyncIntroducer;
@@ -75,6 +76,7 @@ class SalesforceServiceProvider extends ServiceProvider
             SyncApplicationsToNodifiCRM::class => 'forrest.nodificrm',
             SyncApplicationEntities::class => 'forrest.nodificrm',
             SyncPrivateIntroducer::class => 'forrest.nodificrm',
+            SyncReferredByApplication::class => 'forrest.nodificrm',
         ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)
