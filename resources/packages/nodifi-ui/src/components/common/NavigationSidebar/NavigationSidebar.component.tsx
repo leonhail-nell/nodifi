@@ -82,7 +82,6 @@ const ApplicationList = () => {
         </NavLink>
       ))}
       <Stack spacing={1}>
-        <Typography variant={'body2'}>Pilot</Typography>
         <BugFeedbackButton onClick={open} />
 
         <BugFeedbackDialog />

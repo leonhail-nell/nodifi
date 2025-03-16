@@ -44,13 +44,8 @@ export const BugFeedbackDialog = () => {
       'Session Id': sessionId ?? '',
     });
 
-    switch (applicationData?.applicationType) {
-      case NodifiEnumValuesApplicationType.CommercialLending:
-        return 'https://forms.clickup.com/36826178/f/133v22-198496/2DSKWXORBFP636S0AY';
-      default:
-        return `https://forms.clickup.com/36826178/f/133v22-377676/4PVO4LHKMFMJ7921IX?${params.toString()}`;
-    }
-  }, [application, applicationData?.applicationType, data?.user, sessionId]);
+    return `https://forms.clickup.com/36826178/f/133v22-377676/4PVO4LHKMFMJ7921IX?${params.toString()}`;
+  }, [application, data?.user, sessionId]);
 
   const openInNewTab = useCallback(
     (url?: string) => {
