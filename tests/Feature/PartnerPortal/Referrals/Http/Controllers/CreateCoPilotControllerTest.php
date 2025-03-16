@@ -41,8 +41,10 @@ describe(CreateCoPilotController::class, function () {
         postJson(
             route('api.v2.partner-portal.referrals.co-pilot.store'),
             [
-                'applicationType' => ApplicantType::person()->value,
+                'applicantType' => ApplicantType::person()->value,
                 'productType' => ProductType::ChattelMortgageSSA->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
             ],
             $this->authenticateAs($this->actor)
         )
@@ -56,6 +58,8 @@ describe(CreateCoPilotController::class, function () {
                 ->status->toBe(ApplicationStatus::draft()->value)
                 ->referralType->toBe(ReferralType::CoPilot->value)
                 ->isForBusiness->toBeTrue()
+                ->client->firstName->toBe('John')
+                ->client->lastName->toBe('Doe')
             );
     });
 
@@ -63,8 +67,9 @@ describe(CreateCoPilotController::class, function () {
         postJson(
             route('api.v2.partner-portal.referrals.co-pilot.store'),
             [
-                'applicationType' => ApplicantType::business()->value,
+                'applicantType' => ApplicantType::business()->value,
                 'productType' => ProductType::ChattelMortgageSSA->value,
+                'legalEntityName' => 'Test Company',
             ],
             $this->authenticateAs($this->actor)
         )
@@ -78,6 +83,7 @@ describe(CreateCoPilotController::class, function () {
                 ->status->toBe(ApplicationStatus::draft()->value)
                 ->referralType->toBe(ReferralType::CoPilot->value)
                 ->isForBusiness->toBeTrue()
+                ->client->fullName->toBe('Test Company')
             );
     });
 
@@ -85,15 +91,49 @@ describe(CreateCoPilotController::class, function () {
         postJson(
             route('api.v2.partner-portal.referrals.co-pilot.store'),
             [
-                'applicationType' => 'invalid',
+                'applicantType' => 'invalid',
                 'productType' => ProductType::InsurancePremiumFunding->value,
             ],
             $this->authenticateAs($this->actor)
         )
             ->assertUnprocessable()
             ->assertJsonValidationErrors([
-                'applicationType',
+                'applicantType',
                 'productType',
+            ]);
+    });
+
+    it('will show validation errors for corporate entity if missing legal entity name', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.co-pilot.store'),
+            [
+                'applicantType' => ApplicantType::business()->value,
+                'productType' => ProductType::ChattelMortgageSSA->value,
+                'legalEntityName' => '',
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'legalEntityName',
+            ]);
+    });
+
+    it('will show validation errors for sole trader if missing first and last name', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.co-pilot.store'),
+            [
+                'applicantType' => ApplicantType::person()->value,
+                'productType' => ProductType::ChattelMortgageSSA->value,
+                'firstName' => '',
+                'lastName' => '',
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'firstName',
+                'lastName',
             ]);
     });
 });

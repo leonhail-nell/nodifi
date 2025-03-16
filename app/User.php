@@ -481,8 +481,11 @@ class User extends Authenticatable implements LodataReadonly
 
     public function canSubmitCoPilot(): bool
     {
-        return ($this->defaultGroup?->settings->canSubmitCoPilot ?: false)
-            && ($this->active ?: false);
+        $canSubmitCoPilot = $this->defaultGroup?->settings->canSubmitCoPilot ?? false;
+        $isAfxUser = filled($this->defaultGroup) && $this->isAfxUser();
+
+        return ($this->active ?: false)
+        && ($canSubmitCoPilot || $isAfxUser);
     }
 
     public function canExecuteReferralHubAgreement(): bool

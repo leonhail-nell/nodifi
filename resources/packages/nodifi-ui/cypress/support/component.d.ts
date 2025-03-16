@@ -32,7 +32,8 @@ declare global {
       clickByData: (name: string) => Chainable;
       clickById: (name: string) => Chainable;
       clickButton: (name: string) => Chainable;
-      mountRouterComponentWithContainer: ({ containerProps, isAfx }: mountRouterComponentWithContainerType) => Chainable;
+      mountRouterComponentWithContainer: ({ containerProps }: mountRouterComponentWithContainerType) => Chainable;
+      mountRouterComponentForAfx: ({ containerProps }: mountRouterComponentWithContainerType) => Chainable;
       waitForRipple: () => Chainable;
       waitForSelected: () => Chainable;
       letItCook: (timeout?: number) => Chainable;

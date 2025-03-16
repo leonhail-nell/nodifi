@@ -3,14 +3,13 @@ import { http, HttpResponse } from 'msw';
 
 describe('Asset Finance Exchange - Create Referral', () => {
   beforeEach(() => {
-    cy.mountRouterComponentWithContainer({
+    cy.mountRouterComponentForAfx({
       containerProps: {
         sx: {
           maxWidth: '100vw !important',
           height: '100vh',
         },
       },
-      isAfx: true,
     });
 
     cy.navigateTo(`/create-referral`);

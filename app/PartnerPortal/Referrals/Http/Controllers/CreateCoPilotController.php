@@ -9,7 +9,6 @@ use App\Nodifi\Enum\ApplicantType;
 use App\PartnerPortal\Referrals\Actions\CreateCoPilot;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Requests\CreateCoPilotRequest;
-use RuntimeException;
 
 final readonly class CreateCoPilotController
 {
@@ -17,16 +16,14 @@ final readonly class CreateCoPilotController
         CreateCoPilotRequest $request,
         CreateCoPilot $createCoPilot,
     ) {
-        throw_unless(
-            filled($currentUser = $request->user()),
-            new RuntimeException('User not found')
-        );
-
         return ReferralData::fromApplication(
             $createCoPilot->__invoke(
-                ApplicantType::from($request->validated('applicationType')),
+                ApplicantType::from($request->validated('applicantType')),
                 ProductType::from($request->validated('productType')),
-                $currentUser,
+                $request->authenticatedUser(),
+                $request->input('firstName'),
+                $request->input('lastName'),
+                $request->input('legalEntityName'),
             )
         );
     }

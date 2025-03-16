@@ -228,10 +228,12 @@ it('can identify if a user can submit a co-pilot', function (
 ) {
     expect($user->canSubmitCoPilot())->toBe($expected);
 })->with([
-    'Active User with Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => true]])->create(), true],
-    'Inactive User with Group Setting set' => [fn () => User::factory()->inactive()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => true]])->create(), false],
-    'Active User without Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => false]])->create(), false],
-    'Inactive User without Group Setting set' => [fn () => User::factory()->inactive()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => false]])->create(), false],
+    'Active User with Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['platform' => Platform::Nodifi, 'settings' => ['canSubmitCoPilot' => true]])->create(), true],
+    'Inactive User with Group Setting set' => [fn () => User::factory()->inactive()->withDefaultGroup(['platform' => Platform::Nodifi, 'settings' => ['canSubmitCoPilot' => true]])->create(), false],
+    'Active User without Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['platform' => Platform::Nodifi, 'settings' => ['canSubmitCoPilot' => false]])->create(), false],
+    'Inactive User without Group Setting set' => [fn () => User::factory()->inactive()->withDefaultGroup(['platform' => Platform::Nodifi, 'settings' => ['canSubmitCoPilot' => false]])->create(), false],
+    'Active AFX User without Group Setting set' => [fn () => User::factory()->active()->withDefaultGroup(['platform' => Platform::Afx, 'settings' => ['canSubmitCoPilot' => false]])->create(), true],
+    'Active User without Group Setting set and platform' => [fn () => User::factory()->active()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => false]])->create(), true],
     'Active User without Default Group' => [fn () => User::factory()->active()->create(), false],
 ]);
 

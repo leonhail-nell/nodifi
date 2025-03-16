@@ -14,7 +14,7 @@ final class CreateCoPilotRequest extends FormRequest
     public function rules()
     {
         return [
-            'applicationType' => [
+            'applicantType' => [
                 'required',
                 Rule::in([
                     ApplicantType::person()->value,
@@ -27,6 +27,24 @@ final class CreateCoPilotRequest extends FormRequest
                     ProductType::ChattelMortgageSSA->value,
                     ProductType::BusinessFunding->value,
                 ]),
+            ],
+            'firstName' => [
+                'requiredIf:applicantType,'.ApplicantType::person()->value,
+                'string',
+                'nullable',
+                'max:255',
+            ],
+            'lastName' => [
+                'requiredIf:applicantType,'.ApplicantType::person()->value,
+                'string',
+                'nullable',
+                'max:255',
+            ],
+            'legalEntityName' => [
+                'requiredIf:applicantType,'.ApplicantType::business()->value,
+                'string',
+                'nullable',
+                'max:255',
             ],
         ];
     }

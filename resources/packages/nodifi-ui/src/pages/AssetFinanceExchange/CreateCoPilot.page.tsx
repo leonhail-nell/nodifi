@@ -1,4 +1,5 @@
 import { CreateCoPilotForm, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '@/components';
+import { ApplicationLayoutEvent } from '@/constants';
 import { useCreateCoPilotApplication } from '@/hooks';
 import { useNotifications } from '@/providers';
 import {
@@ -15,24 +16,30 @@ import { useNavigate } from 'react-router-dom';
 export const CreateCoPilot = () => {
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
-  const createCoPilot = useCreateCoPilotApplication();
+  const { mutate: createCoPilot, isLoading } = useCreateCoPilotApplication();
 
   const methods = useForm<CreateCoPilotApplicationSchemaType>({
     defaultValues: {
       applicantType: undefined,
-      loanType: undefined,
+      productType: undefined,
+      firstName: '',
+      lastName: '',
+      legalEntityName: '',
     },
     resolver: zodResolver(createCoPilotApplicationSchema),
     mode: 'onBlur',
   });
 
-  const { control, handleSubmit } = methods;
+  const { control, handleSubmit, register } = methods;
 
   const handleCreateCoPilot = useCallback(() => {
     handleSubmit(
       (data) => {
-        createCoPilot.mutate(data, {
-          onSuccess: (data) => navigate(`/v2/applications/${data.applicationGuid}`),
+        createCoPilot(data, {
+          onSuccess: (data) => {
+            dispatchEvent(new Event(ApplicationLayoutEvent.HideNavigation));
+            navigate(`/v2/applications/${data.applicationGuid}`);
+          },
           onError: () =>
             addNotification({
               title: 'Failed to create co-pilot application',
@@ -51,7 +58,7 @@ export const CreateCoPilot = () => {
         <Typography color={'text.secondary'}>Setup a new co-pilot application for business use only.</Typography>
       </PageHeader>
       <PageContent spacing={1}>
-        <CreateCoPilotForm control={control} onCreate={handleCreateCoPilot} />
+        <CreateCoPilotForm control={control} onCreate={handleCreateCoPilot} isLoading={isLoading} register={register} />
       </PageContent>
     </PageContainer>
   );

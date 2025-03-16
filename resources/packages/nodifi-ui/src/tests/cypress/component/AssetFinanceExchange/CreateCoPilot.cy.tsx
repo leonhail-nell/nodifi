@@ -9,14 +9,13 @@ import { HttpResponse, http } from 'msw';
 
 describe('Asset Finance Exchange - Create Co-Pilot', () => {
   beforeEach(() => {
-    cy.mountRouterComponentWithContainer({
+    cy.mountRouterComponentForAfx({
       containerProps: {
         sx: {
           maxWidth: '100vw !important',
           height: '100vh',
         },
       },
-      isAfx: true,
     });
 
     cy.navigateTo(`/create-copilot`);
@@ -51,7 +50,9 @@ describe('Asset Finance Exchange - Create Co-Pilot', () => {
       cy.contains('Corporate Entity').should('exist').click();
     });
 
-    cy.getByName('loanType').within(() => {
+    cy.getByName('legalEntityName').should('exist').type('Test Legal Entity Name');
+
+    cy.getByName('productType').within(() => {
       cy.contains('Secured').should('exist');
       cy.contains('Unsecured').should('exist').click();
     });
@@ -67,7 +68,7 @@ describe('Asset Finance Exchange - Create Co-Pilot', () => {
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
   });
 
-  it('shows validation errors if no option is selected on the create co-pilot form', () => {
+  it('shows validation errors if no option is selected on the create co-pilot form and enforces names for both applicant types', () => {
     cy.contains('h2', 'New Co-Pilot Application').should('exist');
 
     cy.getByName('applicantType').within(() => {
@@ -75,7 +76,7 @@ describe('Asset Finance Exchange - Create Co-Pilot', () => {
       cy.contains('Corporate Entity').should('exist');
     });
 
-    cy.getByName('loanType').within(() => {
+    cy.getByName('productType').within(() => {
       cy.contains('Secured').should('exist');
       cy.contains('Unsecured').should('exist');
     });
@@ -84,5 +85,30 @@ describe('Asset Finance Exchange - Create Co-Pilot', () => {
 
     cy.contains('h2', 'New Co-Pilot Application').should('exist');
     cy.contains('Required').should('exist');
+
+    cy.getByName('applicantType').within(() => {
+      cy.contains('Individual Sole Trader').should('exist').click();
+    });
+
+    cy.getByName('productType').within(() => {
+      cy.contains('Secured').should('exist').click();
+    });
+
+    cy.getByName('firstName').should('exist');
+    cy.getByName('lastName').should('exist');
+
+    cy.clickButton('Create Application');
+    cy.contains('First Name is required').should('exist');
+    cy.contains('Last Name is required').should('exist');
+
+    cy.getByName('applicantType').within(() => {
+      cy.contains('Corporate Entity').should('exist').click();
+    });
+
+    cy.getByName('legalEntityName').should('exist');
+
+    cy.clickButton('Create Application');
+
+    cy.contains('Legal Entity Name is required').should('exist');
   });
 });

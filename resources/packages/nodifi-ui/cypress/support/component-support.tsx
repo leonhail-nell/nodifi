@@ -12,23 +12,22 @@ import { nodifiToolsRoutes } from '../../src/routes/nodifiTools.routes';
 import { quotesRoutes } from '../../src/routes/quotes.routes';
 import { simpleKYCRoutes } from '../../src/routes/simpleKYC.routes';
 import { systemManagementRoutes } from '../../src/routes/systemManagementRoutes.routes';
+import { referralHubsRoutes } from '../../src/routes/referralHubs.routes';
 
 export type mountRouterComponentWithContainerType = {
   routeObject?: () => RouteObject[];
   initialRoute?: string;
   containerProps?: ContainerProps;
-  isAfx?: boolean;
 };
 
 export const mountRouterComponentWithContainer = ({
   containerProps,
-  isAfx = false,
 }: mountRouterComponentWithContainerType) => {
   const Component = memo(() => {
     const router = useRouter(
       [
-        ...assetFinanceExchange(),
         ...applicationRoutes(),
+        ...referralHubsRoutes(),
         ...brokerHubRoutes(),
         ...equifaxRoutes(),
         ...nodifiToolsRoutes(),
@@ -47,7 +46,39 @@ export const mountRouterComponentWithContainer = ({
     }
 
     return (
-      <BaseProvider apiUrl={'http://localhost/'} token={''} afx={isAfx}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  });
+
+  return cy.mount(
+    <Container {...containerProps} disableGutters>
+      <Component />
+    </Container>
+  );
+};
+
+export const mountRouterComponentForAfx = ({
+  containerProps,
+}: mountRouterComponentWithContainerType) => {
+  const Component = memo(() => {
+    const router = useRouter(
+      [
+        ...assetFinanceExchange(),
+      ],
+      [`/v2/applications/${application.get.guid}`],
+      true
+    );
+
+    if (window.Cypress) {
+      window.routerHistory = {
+        navigate: router.navigate.bind(router), // Bind `navigate` to the router instance
+      };
+    }
+
+    return (
+      <BaseProvider apiUrl={'http://localhost/'} token={''} afx={true}>
         <RouterProvider router={router} />
       </BaseProvider>
     );

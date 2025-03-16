@@ -1,16 +1,19 @@
 import { FieldWrapper, ToggleButtonField } from '@/components/Forms';
 import { CreateCoPilotApplicationSchemaType } from '@/schemas/CreateCoPilotApplication.schema';
-import { EnumsApplicationsApplicationFormType, NodifiEnumValuesLoanType } from '@/types/enums';
-import { Box, Button, Divider, Stack, ToggleButton } from '@mui/material';
-import { Control, useFormState } from 'react-hook-form';
+import { EnumsApplicationsProductType, NodifiEnumApplicantType } from '@/types/enums';
+import { Box, Button, Divider, Stack, TextField, ToggleButton } from '@mui/material';
+import { Control, UseFormRegister, useFormState, useWatch } from 'react-hook-form';
 
 interface CreateCoPilotFormProps {
   control: Control<CreateCoPilotApplicationSchemaType>;
+  isLoading: boolean;
   onCreate: () => void;
+  register: UseFormRegister<CreateCoPilotApplicationSchemaType>;
 }
 
-export const CreateCoPilotForm = ({ control, onCreate }: CreateCoPilotFormProps) => {
+export const CreateCoPilotForm = ({ control, isLoading, onCreate, register }: CreateCoPilotFormProps) => {
   const { errors } = useFormState({ control });
+  const applicantType = useWatch({ control, name: 'applicantType' });
 
   return (
     <Stack spacing={2}>
@@ -19,23 +22,53 @@ export const CreateCoPilotForm = ({ control, onCreate }: CreateCoPilotFormProps)
         label={'Applicant Type'}
         error={!!errors?.applicantType}
         errorMessage={errors?.applicantType?.message}
-        renderField={() => (
-          <ToggleButtonField id={'applicantType'} name={'applicantType'} control={control} exclusive>
-            <ToggleButton value={EnumsApplicationsApplicationFormType.Individual}>Individual Sole Trader</ToggleButton>
-            <ToggleButton value={EnumsApplicationsApplicationFormType.Business}>Corporate Entity</ToggleButton>
+        renderField={(_, id) => (
+          <ToggleButtonField id={id} name={'applicantType'} control={control} exclusive>
+            <ToggleButton value={NodifiEnumApplicantType.Person}>Individual Sole Trader</ToggleButton>
+            <ToggleButton value={NodifiEnumApplicantType.Business}>Corporate Entity</ToggleButton>
           </ToggleButtonField>
         )}
       />
 
+      {applicantType === NodifiEnumApplicantType.Person && (
+        <>
+          <FieldWrapper
+            fieldId={'firstName'}
+            label={'First Name'}
+            error={!!errors.firstName}
+            errorMessage={errors.firstName?.message}
+            renderField={(error, id) => <TextField id={id} {...register('firstName')} error={error} />}
+          />
+
+          <FieldWrapper
+            fieldId={'lastName'}
+            label={'Last Name'}
+            error={!!errors.lastName}
+            errorMessage={errors.lastName?.message}
+            renderField={(error, id) => <TextField id={id} {...register('lastName')} error={error} />}
+          />
+        </>
+      )}
+
+      {applicantType === NodifiEnumApplicantType.Business && (
+        <FieldWrapper
+          fieldId={'legalEntityName'}
+          label={'Legal Entity Name'}
+          error={!!errors.legalEntityName}
+          errorMessage={errors.legalEntityName?.message}
+          renderField={(error, id) => <TextField id={id} {...register('legalEntityName')} error={error} />}
+        />
+      )}
+
       <FieldWrapper
-        fieldId={'loanType'}
+        fieldId={'productType'}
         label={'Loan Type'}
-        error={!!errors?.loanType}
-        errorMessage={errors?.loanType?.message}
-        renderField={() => (
-          <ToggleButtonField id={'loanType'} name={'loanType'} control={control} exclusive>
-            <ToggleButton value={NodifiEnumValuesLoanType.AssetFinance}>Secured</ToggleButton>
-            <ToggleButton value={NodifiEnumValuesLoanType.Unsecured}>Unsecured</ToggleButton>
+        error={!!errors?.productType}
+        errorMessage={errors?.productType?.message}
+        renderField={(_, id) => (
+          <ToggleButtonField id={id} name={'productType'} control={control} exclusive>
+            <ToggleButton value={EnumsApplicationsProductType.ChattelMortgageSSA}>Secured</ToggleButton>
+            <ToggleButton value={EnumsApplicationsProductType.BusinessFunding}>Unsecured</ToggleButton>
           </ToggleButtonField>
         )}
       />
@@ -43,7 +76,7 @@ export const CreateCoPilotForm = ({ control, onCreate }: CreateCoPilotFormProps)
       <Divider />
 
       <Box display={'flex'} justifyContent={'flex-end'}>
-        <Button variant={'contained'} onClick={onCreate}>
+        <Button variant={'contained'} onClick={onCreate} loading={isLoading}>
           Create Application
         </Button>
       </Box>

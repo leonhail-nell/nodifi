@@ -1,13 +1,12 @@
 describe('Asset Finance Exchange - Dashboard', () => {
   beforeEach(() => {
-    cy.mountRouterComponentWithContainer({
+    cy.mountRouterComponentForAfx({
       containerProps: {
         sx: {
           maxWidth: '100vw !important',
           height: '100vh',
         },
       },
-      isAfx: true,
     });
     cy.navigateTo(`/dashboard`);
   });

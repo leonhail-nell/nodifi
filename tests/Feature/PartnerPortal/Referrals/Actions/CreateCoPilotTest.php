@@ -26,6 +26,28 @@ describe(CreateCoPilot::class, function () {
         $this->action->__invoke(ApplicantType::person(), ProductType::BusinessFunding, User::factory()->withDefaultGroup()->create());
     })->throws(\RuntimeException::class, 'At least one hub must support CoPilot applications.');
 
+    it('will throw an exception if trying to create a sole trader application without a last name', function () {
+        ReferralHub::factory()
+            ->for(User::factory()->withDefaultGroup()->groupAppManager()->create()->defaultGroup)
+            ->supportsCoPilots()
+            ->create([
+                'trigger_assister_submission' => true,
+            ]);
+
+        $this->action->__invoke(ApplicantType::person(), ProductType::BusinessFunding, User::factory()->withDefaultGroup()->create(), 'John', null);
+    })->throws(\RuntimeException::class, 'Unsupported applicant name or type provided.');
+
+    it('will throw an exception if trying to create a corporate entity application without a legal entity name', function () {
+        ReferralHub::factory()
+            ->for(User::factory()->withDefaultGroup()->groupAppManager()->create()->defaultGroup)
+            ->supportsCoPilots()
+            ->create([
+                'trigger_assister_submission' => true,
+            ]);
+
+        $this->action->__invoke(ApplicantType::business(), ProductType::BusinessFunding, User::factory()->withDefaultGroup()->create(), legalEntityName: null);
+    })->throws(\RuntimeException::class, 'Unsupported applicant name or type provided.');
+
     it('will successfully create the correct application structure for a corporate entity co-pilot application to a LEVIN hub.', function (ProductType $productType) {
         $referralHub = ReferralHub::factory()
             ->for(User::factory()->withDefaultGroup()->groupAppManager()->create()->defaultGroup)
@@ -37,7 +59,8 @@ describe(CreateCoPilot::class, function () {
         $application = $this->action->__invoke(
             ApplicantType::business(),
             $productType,
-            $referrer = User::factory()->withDefaultGroup()->create()
+            $referrer = User::factory()->withDefaultGroup()->create(),
+            legalEntityName: 'Test Company'
         );
 
         expect($application)
@@ -50,6 +73,9 @@ describe(CreateCoPilot::class, function () {
             ->isCommercial()->toBeTrue()
             ->isSecured()->toBe($productType->toLoanType()->isAssetFinance())
             ->isUnsecured()->toBe($productType->toLoanType()->isUnsecured());
+
+        expect($application->primaryBusiness())
+            ->business_legal_name->toBe('Test Company');
     })->with('productTypeProvider');
 
     it('will successfully create the correct application structure for a sole trader co-pilot application to a LEVIN hub.', function (ProductType $productType) {
@@ -63,7 +89,9 @@ describe(CreateCoPilot::class, function () {
         $application = $this->action->__invoke(
             ApplicantType::person(),
             $productType,
-            $referrer = User::factory()->withDefaultGroup()->create()
+            $referrer = User::factory()->withDefaultGroup()->create(),
+            firstName: 'John',
+            lastName: 'Doe'
         );
 
         expect($application)
@@ -77,6 +105,10 @@ describe(CreateCoPilot::class, function () {
             ->isCommercial()->toBeTrue()
             ->isSecured()->toBe($productType->toLoanType()->isAssetFinance())
             ->isUnsecured()->toBe($productType->toLoanType()->isUnsecured());
+
+        expect($application->primaryApplicant())
+            ->first_name->toBe('John')
+            ->last_name->toBe('Doe');
     })->with('productTypeProvider');
 
     it('will successfully create the correct application structure for a corporate entity co-pilot application to a NodifiCRM hub.', function (ProductType $productType) {
@@ -88,7 +120,8 @@ describe(CreateCoPilot::class, function () {
         $application = $this->action->__invoke(
             ApplicantType::business(),
             $productType,
-            $referrer = User::factory()->withDefaultGroup()->create()
+            $referrer = User::factory()->withDefaultGroup()->create(),
+            legalEntityName: 'Test Company'
         );
 
         expect($application)
@@ -101,6 +134,9 @@ describe(CreateCoPilot::class, function () {
             ->isCommercial()->toBeTrue()
             ->isSecured()->toBe($productType->toLoanType()->isAssetFinance())
             ->isUnsecured()->toBe($productType->toLoanType()->isUnsecured());
+
+        expect($application->primaryBusiness())
+            ->business_legal_name->toBe('Test Company');
     })->with('productTypeProvider');
 
     it('will successfully create the correct application structure for a sole trader co-pilot application to a NodifiCRM hub.', function (ProductType $productType) {
@@ -112,7 +148,9 @@ describe(CreateCoPilot::class, function () {
         $application = $this->action->__invoke(
             ApplicantType::person(),
             $productType,
-            $referrer = User::factory()->withDefaultGroup()->create()
+            $referrer = User::factory()->withDefaultGroup()->create(),
+            firstName: 'John',
+            lastName: 'Doe'
         );
 
         expect($application)
@@ -126,6 +164,10 @@ describe(CreateCoPilot::class, function () {
             ->isCommercial()->toBeTrue()
             ->isSecured()->toBe($productType->toLoanType()->isAssetFinance())
             ->isUnsecured()->toBe($productType->toLoanType()->isUnsecured());
+
+        expect($application->primaryApplicant())
+            ->first_name->toBe('John')
+            ->last_name->toBe('Doe');
     })->with('productTypeProvider');
 });
 

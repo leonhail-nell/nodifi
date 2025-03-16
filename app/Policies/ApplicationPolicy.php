@@ -81,7 +81,7 @@ class ApplicationPolicy
             return true;
         }
 
-        if ($user->id === $application->owner_user_id) {
+        if ($user->id === $application->owner_user_id || $application->isCoPilotReferredBy($user)) {
             return true;
         }
 

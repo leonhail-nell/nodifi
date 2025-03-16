@@ -16,6 +16,7 @@ export * from './loginRoutes.routes';
 export * from './newReferralRoutes.routes';
 export * from './nodifiTools.routes';
 export * from './quotes.routes';
+export * from './referralHubs.routes';
 export * from './scenarios.routes';
 export * from './simpleKYC.routes';
 export * from './systemManagementRoutes.routes';

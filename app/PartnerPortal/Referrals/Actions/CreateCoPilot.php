@@ -21,8 +21,14 @@ final readonly class CreateCoPilot
         private CreateCommercialSoleTraderApplication $createSoleTraderCoPilot,
     ) {}
 
-    public function __invoke(ApplicantType $applicantType, ProductType $productType, User $referrer): Application
-    {
+    public function __invoke(
+        ApplicantType $applicantType,
+        ProductType $productType,
+        User $referrer,
+        ?string $firstName = null,
+        ?string $lastName = null,
+        ?string $legalEntityName = null,
+    ): Application {
         throw_unless(
             filled($referrer->defaultGroup),
             UserException::hasNoDefaultGroup($referrer)
@@ -41,18 +47,29 @@ final readonly class CreateCoPilot
             new RuntimeException('Referral hub requires at least one group app manager.')
         );
 
-        $group_id = $lmgafReferralHub->group_id;
-        $owner_user_id = $gam->id;
+        $groupId = (string) $lmgafReferralHub->group_id;
+        $ownerId = $gam->id;
 
         if ($lmgafReferralHub->trigger_assister_submission) {
-            $group_id = $referrer->default_group_id;
-            $owner_user_id = $referrer->id;
+            $groupId = (string) $referrer->default_group_id;
+            $ownerId = $referrer->id;
         }
 
-        $application = match ($applicantType->value) {
-            ApplicantType::person()->value => $this->createSoleTraderCoPilot->__invoke((string) $group_id, $owner_user_id, $productType),
-            ApplicantType::business()->value => $this->createCorporateEntityCoPilot->__invoke((string) $group_id, $owner_user_id, productType: $productType),
-            default => throw new RuntimeException('Unsupported applicant type.'),
+        $application = match (true) {
+            $applicantType->isPerson() && filled($firstName) && filled($lastName) => $this->createSoleTrader(
+                $productType,
+                $groupId,
+                $ownerId,
+                $firstName,
+                $lastName
+            ),
+            $applicantType->isBusiness() && filled($legalEntityName) => $this->createCorporateEntity(
+                $productType,
+                $groupId,
+                $ownerId,
+                $legalEntityName
+            ),
+            default => throw new RuntimeException('Unsupported applicant name or type provided.'),
         };
 
         $application->forceFill([
@@ -61,5 +78,28 @@ final readonly class CreateCoPilot
         ])->save();
 
         return $application->refresh();
+    }
+
+    private function createSoleTrader(ProductType $productType, string $groupId, string $ownerId, string $firstName, string $lastName): Application
+    {
+        $application = $this->createSoleTraderCoPilot->__invoke($groupId, $ownerId, $productType);
+
+        $application->primaryApplicant()?->update([
+            'first_name' => $firstName,
+            'last_name' => $lastName,
+        ]);
+
+        return $application;
+    }
+
+    private function createCorporateEntity(ProductType $productType, string $groupId, string $ownerId, string $legalEntityName): Application
+    {
+        $application = $this->createCorporateEntityCoPilot->__invoke($groupId, $ownerId, productType: $productType);
+
+        $application->primaryBusiness()?->update([
+            'business_legal_name' => $legalEntityName,
+        ]);
+
+        return $application;
     }
 }
