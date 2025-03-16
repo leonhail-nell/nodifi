@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope" xmlns:vh="http://vedaxml.com/soap/header/v-header-v1-8.xsd" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soapenv:Header>
+        <wsa:MessageID>241018-2CCE5-964D5</wsa:MessageID>
+        <wsa:RelatesTo>AU2211030120</wsa:RelatesTo>
+        <wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From>
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/company-file-current-v1</wsa:Address>
+        </wsa:From>
+        <wsa:Action>http://vedaxml.com/cfc/GetCompanyFileCurrentResult</wsa:Action>
+    </soapenv:Header>
+    <soap:Body xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+        <ns5:company-file-current-response xmlns:cfc="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns5="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns6="http://vedaxml.com/vxml2/abr/abr-data-v1.xsd" xmlns:ns7="http://vedaxml.com/vxml2/asic/asic-extract-v1.xsd" version="1.0.0">
+            <ns5:company-file>
+                <ns5:last-asic-search-date>2024-05-24</ns5:last-asic-search-date>
+                <ns5:credit-data>
+                    <ns5:adverse-present>true</ns5:adverse-present>
+                </ns5:credit-data>
+                <ns5:australian-business-registry-summary>
+                    <ns6:ABN>34600819038</ns6:ABN>
+                    <ns6:ABN-supplied-date>20221022</ns6:ABN-supplied-date>
+                    <ns6:legal-name>BOTTLE GREEN ISLET MOCKINGBIRD PTY LTD</ns6:legal-name>
+                    <ns6:ABN-status>ACT</ns6:ABN-status>
+                    <ns6:ABN-status-from-date>20221013</ns6:ABN-status-from-date>
+                    <ns6:entity-type-indicator>PRV</ns6:entity-type-indicator>
+                    <ns6:business-address>
+                        <ns6:state>NSW</ns6:state>
+                        <ns6:postcode>2250</ns6:postcode>
+                    </ns6:business-address>
+                </ns5:australian-business-registry-summary>
+                <ns5:asic-organisation-extract>
+                    <ns7:company-details>
+                        <ns7:organisation-name>***TEST DATABASE*** BOTTLE GREEN ISLET MOCKINGBIRD PTY LTD</ns7:organisation-name>
+                        <ns7:organisation-number>600819038</ns7:organisation-number>
+                        <ns7:state-of-registration description="New South Wales">NSW</ns7:state-of-registration>
+                        <ns7:place-of-registration/>
+                        <ns7:registration-date>
+                            <ns7:date>2022-10-13</ns7:date>
+                        </ns7:registration-date>
+                        <ns7:organisation-number-heading description="ACN">1</ns7:organisation-number-heading>
+                        <ns7:australian-business-number>34600819038</ns7:australian-business-number>
+                        <ns7:review-date>
+                            <ns7:date>2023-10-13</ns7:date>
+                        </ns7:review-date>
+                    </ns7:company-details>
+                    <ns7:organisation-details>
+                        <ns7:organisation-detail detail-type="current">
+                            <ns7:start-date>
+                                <ns7:date>2023-04-28</ns7:date>
+                            </ns7:start-date>
+                            <ns7:organisation-name>BOTTLE GREEN ISLET MOCKINGBIRD PTY LTD</ns7:organisation-name>
+                            <ns7:name-start-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:name-start-date>
+                            <ns7:organisation-status description="Deregistered">DRGD</ns7:organisation-status>
+                            <ns7:organisation-type description="Australian Proprietary Company">APTY</ns7:organisation-type>
+                            <ns7:organisation-class description="Limited By Shares">LMSH</ns7:organisation-class>
+                            <ns7:organisation-subclass description="Proprietary Company">PROP</ns7:organisation-subclass>
+                            <ns7:disclosing-entity-indicator>N</ns7:disclosing-entity-indicator>
+                            <ns7:deregistered-date>
+                                <ns7:date>2023-04-28</ns7:date>
+                            </ns7:deregistered-date>
+                            <ns7:deregistered-reason description="SECTION 601AA">S601AA</ns7:deregistered-reason>
+                        </ns7:organisation-detail>
+                    </ns7:organisation-details>
+                    <ns7:document-list>
+                        <ns7:document document-number="202210138">
+                            <ns7:received-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:received-date>
+                            <ns7:form-code>6010</ns7:form-code>
+                            <ns7:processed-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:processed-date>
+                            <ns7:number-of-pages>0</ns7:number-of-pages>
+                            <ns7:effective-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:effective-date>
+                            <ns7:additional-documents>
+                                <ns7:additional-document>
+                                    <ns7:sub-form-code>6010</ns7:sub-form-code>
+                                    <ns7:additional-description>APPLICATION FOR VOLUNTARY DEREGISTRATION OF A COMPANY</ns7:additional-description>
+                                </ns7:additional-document>
+                            </ns7:additional-documents>
+                        </ns7:document>
+                        <ns7:document document-number="202210133">
+                            <ns7:received-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:received-date>
+                            <ns7:form-code>201</ns7:form-code>
+                            <ns7:processed-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:processed-date>
+                            <ns7:number-of-pages>0</ns7:number-of-pages>
+                            <ns7:effective-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:effective-date>
+                            <ns7:additional-documents>
+                                <ns7:additional-document>
+                                    <ns7:sub-form-code>201C</ns7:sub-form-code>
+                                    <ns7:additional-description>APPLICATION FOR REGISTRATION AS A PROPRIETARY COMPANY</ns7:additional-description>
+                                </ns7:additional-document>
+                            </ns7:additional-documents>
+                        </ns7:document>
+                    </ns7:document-list>
+                </ns5:asic-organisation-extract>
+                <cfc:general-messages>
+                    <cfc:general-message>
+                        <cfc:message-code>999</cfc:message-code>
+                        <cfc:message-string>
+					COMPANY DETAILS WERE EXTRACTED FROM ASIC'S SYSTEM ON 24/05/2024 AT 13:48</cfc:message-string>
+                    </cfc:general-message>
+                </cfc:general-messages>
+            </ns5:company-file>
+        </ns5:company-file-current-response>
+    </soap:Body>
+</soapenv:Envelope>

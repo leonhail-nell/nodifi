@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope" xmlns:vh="http://vedaxml.com/soap/header/v-header-v1-8.xsd" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soapenv:Header>
+        <wsa:MessageID>241018-DA4BE-B8344</wsa:MessageID>
+        <wsa:RelatesTo>AU2211030120</wsa:RelatesTo>
+        <wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From>
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/company-file-current-v1</wsa:Address>
+        </wsa:From>
+        <wsa:Action>http://vedaxml.com/cfc/GetCompanyFileCurrentResult</wsa:Action>
+    </soapenv:Header>
+    <soap:Body xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+        <ns5:company-file-current-response xmlns:cfc="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns5="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns6="http://vedaxml.com/vxml2/abr/abr-data-v1.xsd" xmlns:ns7="http://vedaxml.com/vxml2/asic/asic-extract-v1.xsd" version="1.0.0">
+            <ns5:company-file>
+                <ns5:last-asic-search-date>2024-04-05</ns5:last-asic-search-date>
+                <ns5:credit-data>
+                    <ns5:adverse-present>false</ns5:adverse-present>
+                </ns5:credit-data>
+                <ns5:australian-business-registry-summary>
+                    <ns6:general-messages>
+                        <ns6:general-message>
+                            <ns6:message-code>102</ns6:message-code>
+                            <ns6:message-string>Entity not found on the Australian Business Registry</ns6:message-string>
+                        </ns6:general-message>
+                    </ns6:general-messages>
+                </ns5:australian-business-registry-summary>
+                <ns5:asic-organisation-extract>
+                    <ns7:company-details>
+                        <ns7:organisation-name>***TEST DATABASE*** INFOBROKER TEST RACN RELATIONAL EXTRACT TRUST</ns7:organisation-name>
+                        <ns7:organisation-number>050361987</ns7:organisation-number>
+                        <ns7:state-of-registration description="South Australia">SA</ns7:state-of-registration>
+                        <ns7:place-of-registration/>
+                        <ns7:registration-date>
+                            <ns7:date>1998-01-01</ns7:date>
+                        </ns7:registration-date>
+                        <ns7:organisation-number-heading description="ARBN">2</ns7:organisation-number-heading>
+                        <ns7:review-date>
+                            <ns7:unknown>true</ns7:unknown>
+                        </ns7:review-date>
+                    </ns7:company-details>
+                    <ns7:organisation-details>
+                        <ns7:organisation-detail detail-type="current" document-number="002265456">
+                            <ns7:start-date>
+                                <ns7:date>1998-01-01</ns7:date>
+                            </ns7:start-date>
+                            <ns7:organisation-name>INFOBROKER TEST RACN RELATIONAL EXTRACT TRUST</ns7:organisation-name>
+                            <ns7:name-start-date>
+                                <ns7:date>1998-01-01</ns7:date>
+                            </ns7:name-start-date>
+                            <ns7:organisation-status description="Registered">REGD</ns7:organisation-status>
+                            <ns7:organisation-type description="Registered Australian Body">RACN</ns7:organisation-type>
+                            <ns7:organisation-class description="Does Not Have An Equivalent Australian Liability">NONE</ns7:organisation-class>
+                            <ns7:organisation-subclass description="Registrable Australian Corp - Non Association">RACO</ns7:organisation-subclass>
+                            <ns7:disclosing-entity-indicator>N</ns7:disclosing-entity-indicator>
+                        </ns7:organisation-detail>
+                    </ns7:organisation-details>
+                    <ns7:company-addresses>
+                        <ns7:company-address detail-type="current" document-number="5E0021400">
+                            <ns7:address-type description="Registered Office in Australia">RP</ns7:address-type>
+                            <ns7:start-date>
+                                <ns7:date>1998-06-17</ns7:date>
+                            </ns7:start-date>
+                            <ns7:address>
+                                <ns7:street>21 DESERT FALLS CRESCENT</ns7:street>
+                                <ns7:locality>PARKWOOD</ns7:locality>
+                                <ns7:state>QLD</ns7:state>
+                                <ns7:postcode>4214</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-address>
+                    </ns7:company-addresses>
+                    <ns7:company-officers>
+                        <ns7:company-officer detail-type="current" document-number="002265456">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>1998-01-01</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>COICHECISYN</ns7:family-name>
+                                    <ns7:first-given-name>JAKK</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1971-05-08</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:state-and-or-country>QLD</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>29 OSPREY STREET</ns7:street>
+                                <ns7:locality>CALOUNDRA</ns7:locality>
+                                <ns7:state>QLD</ns7:state>
+                                <ns7:postcode>4551</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="002265456">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>1998-01-01</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>MCMILLANSYN</ns7:family-name>
+                                    <ns7:first-given-name>WHETU</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1972-08-27</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:state-and-or-country>QLD</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>21 DESERT FALLS CRESCENT</ns7:street>
+                                <ns7:locality>PARKWOOD</ns7:locality>
+                                <ns7:state>QLD</ns7:state>
+                                <ns7:postcode>4214</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                    </ns7:company-officers>
+                    <ns7:share-holdings>
+                        <ns7:share-holding detail-type="current" document-number="202210134">
+                            <ns7:share-holding>
+                                <ns7:class-code>ORD1</ns7:class-code>
+                                <ns7:number-held>1</ns7:number-held>
+                                <ns7:beneficially-owned>Y</ns7:beneficially-owned>
+                                <ns7:fully-paid>Y</ns7:fully-paid>
+                            </ns7:share-holding>
+                            <ns7:members>
+                                <ns7:member>
+                                    <ns7:joint-holder>N</ns7:joint-holder>
+                                    <ns7:organisation>
+                                        <ns7:organisation-number>600819047</ns7:organisation-number>
+                                        <ns7:organisation-number-heading description="ACN">1</ns7:organisation-number-heading>
+                                        <ns7:member-name>BUK TUNISIA SINKHOLE WIDE PTY LTD</ns7:member-name>
+                                        <ns7:australian-business-number>36600819047</ns7:australian-business-number>
+                                    </ns7:organisation>
+                                    <ns7:address>
+                                        <ns7:street>59 PEARSON STREET</ns7:street>
+                                        <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                        <ns7:state>VIC</ns7:state>
+                                        <ns7:postcode>3055</ns7:postcode>
+                                    </ns7:address>
+                                </ns7:member>
+                            </ns7:members>
+                        </ns7:share-holding>
+                    </ns7:share-holdings>
+                </ns5:asic-organisation-extract>
+                <cfc:general-messages>
+                    <cfc:general-message>
+                        <cfc:message-code>999</cfc:message-code>
+                        <cfc:message-string>
+					COMPANY DETAILS WERE EXTRACTED FROM ASIC'S SYSTEM ON 05/04/2024 AT 23:36</cfc:message-string>
+                    </cfc:general-message>
+                </cfc:general-messages>
+            </ns5:company-file>
+        </ns5:company-file-current-response>
+    </soap:Body>
+</soapenv:Envelope>

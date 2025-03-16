@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope" xmlns:vh="http://vedaxml.com/soap/header/v-header-v1-8.xsd" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soapenv:Header>
+        <wsa:MessageID>241018-AB6BD-4D338</wsa:MessageID>
+        <wsa:RelatesTo>AU2211030120</wsa:RelatesTo>
+        <wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From>
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/company-file-current-v1</wsa:Address>
+        </wsa:From>
+        <wsa:Action>http://vedaxml.com/cfc/GetCompanyFileCurrentResult</wsa:Action>
+    </soapenv:Header>
+    <soap:Body xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+        <ns5:company-file-current-response xmlns:cfc="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns5="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns6="http://vedaxml.com/vxml2/abr/abr-data-v1.xsd" xmlns:ns7="http://vedaxml.com/vxml2/asic/asic-extract-v1.xsd" version="1.0.0">
+            <ns5:company-file>
+                <ns5:last-asic-search-date>2024-10-16</ns5:last-asic-search-date>
+                <ns5:credit-data>
+                    <ns5:adverse-present>false</ns5:adverse-present>
+                </ns5:credit-data>
+                <ns5:australian-business-registry-summary>
+                    <ns6:ABN>36600819047</ns6:ABN>
+                    <ns6:ABN-supplied-date>20221028</ns6:ABN-supplied-date>
+                    <ns6:legal-name>BUK TUNISIA SINKHOLE WIDE PTY LTD</ns6:legal-name>
+                    <ns6:ABN-status>ACT</ns6:ABN-status>
+                    <ns6:ABN-status-from-date>20221019</ns6:ABN-status-from-date>
+                    <ns6:entity-type-indicator>PRV</ns6:entity-type-indicator>
+                    <ns6:business-address>
+                        <ns6:state>VIC</ns6:state>
+                        <ns6:postcode>3055</ns6:postcode>
+                    </ns6:business-address>
+                </ns5:australian-business-registry-summary>
+                <ns5:asic-organisation-extract>
+                    <ns7:company-details>
+                        <ns7:organisation-name>***TEST DATABASE*** BUK TUNISIA SINKHOLE WIDE PTY LTD</ns7:organisation-name>
+                        <ns7:organisation-number>600819047</ns7:organisation-number>
+                        <ns7:state-of-registration description="Victoria">VIC</ns7:state-of-registration>
+                        <ns7:place-of-registration/>
+                        <ns7:registration-date>
+                            <ns7:date>2018-07-22</ns7:date>
+                        </ns7:registration-date>
+                        <ns7:organisation-number-heading description="ACN">1</ns7:organisation-number-heading>
+                        <ns7:australian-business-number>36600819047</ns7:australian-business-number>
+                        <ns7:review-date>
+                            <ns7:date>2023-07-22</ns7:date>
+                        </ns7:review-date>
+                    </ns7:company-details>
+                    <ns7:organisation-details>
+                        <ns7:organisation-detail detail-type="current" document-number="202210134">
+                            <ns7:start-date>
+                                <ns7:date>2018-07-22</ns7:date>
+                            </ns7:start-date>
+                            <ns7:organisation-name>BUK TUNISIA SINKHOLE WIDE PTY LTD</ns7:organisation-name>
+                            <ns7:name-start-date>
+                                <ns7:date>2018-07-22</ns7:date>
+                            </ns7:name-start-date>
+                            <ns7:organisation-status description="Registered">REGD</ns7:organisation-status>
+                            <ns7:organisation-type description="Australian Proprietary Company">APTY</ns7:organisation-type>
+                            <ns7:organisation-class description="Limited By Shares">LMSH</ns7:organisation-class>
+                            <ns7:organisation-subclass description="Proprietary Company">PROP</ns7:organisation-subclass>
+                            <ns7:disclosing-entity-indicator>N</ns7:disclosing-entity-indicator>
+                        </ns7:organisation-detail>
+                    </ns7:organisation-details>
+                    <ns7:company-addresses>
+                        <ns7:company-address detail-type="current" document-number="202210134">
+                            <ns7:address-type description="Registered Office">RG</ns7:address-type>
+                            <ns7:start-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:start-date>
+                            <ns7:address>
+                                <ns7:street>59 PEARSON STREET</ns7:street>
+                                <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3055</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-address>
+                        <ns7:company-address detail-type="current" document-number="202210134">
+                            <ns7:address-type description="Principal Place of Business">PA</ns7:address-type>
+                            <ns7:start-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:start-date>
+                            <ns7:address>
+                                <ns7:street>59 PEARSON STREET</ns7:street>
+                                <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3055</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-address>
+                    </ns7:company-addresses>
+                    <ns7:company-officers>
+                        <ns7:company-officer detail-type="current" document-number="202210134">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>SATTARSYN</ns7:family-name>
+                                    <ns7:first-given-name>ANTONY</ns7:first-given-name>
+                                    <ns7:second-given-name>REBECCA</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1983-03-14</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                    <ns7:state-and-or-country>VIC</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>59 PEARSON STREET</ns7:street>
+                                <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3055</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="202210134">
+                            <ns7:role description="Secretary">SR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>SATTARSYN</ns7:family-name>
+                                    <ns7:first-given-name>ANTONY</ns7:first-given-name>
+                                    <ns7:second-given-name>REBECCA</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1983-03-14</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                    <ns7:state-and-or-country>VIC</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>59 PEARSON STREET</ns7:street>
+                                <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3055</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                    </ns7:company-officers>
+                    <ns7:share-structure>
+                        <ns7:share-capital detail-type="current" document-number="202210134">
+                            <ns7:class-code>ORD1</ns7:class-code>
+                            <ns7:class-title>ORDINARY</ns7:class-title>
+                            <ns7:shares-issued>1</ns7:shares-issued>
+                            <ns7:total-amount-paid>1.00</ns7:total-amount-paid>
+                            <ns7:total-amount-due>0.00</ns7:total-amount-due>
+                        </ns7:share-capital>
+                    </ns7:share-structure>
+                    <ns7:share-holdings>
+                        <ns7:share-holding detail-type="current" document-number="202210134">
+                            <ns7:share-holding>
+                                <ns7:class-code>ORD1</ns7:class-code>
+                                <ns7:number-held>1</ns7:number-held>
+                                <ns7:beneficially-owned>Y</ns7:beneficially-owned>
+                                <ns7:fully-paid>Y</ns7:fully-paid>
+                            </ns7:share-holding>
+                            <ns7:members>
+                                <ns7:member>
+                                    <ns7:joint-holder>N</ns7:joint-holder>
+                                    <ns7:individual>
+                                        <ns7:name>
+                                            <ns7:family-name>SATTARSYN</ns7:family-name>
+                                            <ns7:first-given-name>ANTONY</ns7:first-given-name>
+                                            <ns7:second-given-name>REBECCA</ns7:second-given-name>
+                                        </ns7:name>
+                                    </ns7:individual>
+                                    <ns7:address>
+                                        <ns7:street>59 PEARSON STREET</ns7:street>
+                                        <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                        <ns7:state>VIC</ns7:state>
+                                        <ns7:postcode>3055</ns7:postcode>
+                                    </ns7:address>
+                                </ns7:member>
+                            </ns7:members>
+                        </ns7:share-holding>
+                        <ns7:share-holding detail-type="current" document-number="202210134">
+                            <ns7:share-holding>
+                                <ns7:class-code>ORD1</ns7:class-code>
+                                <ns7:number-held>1</ns7:number-held>
+                                <ns7:beneficially-owned>Y</ns7:beneficially-owned>
+                                <ns7:fully-paid>Y</ns7:fully-paid>
+                            </ns7:share-holding>
+                            <ns7:members>
+                                <ns7:member>
+                                    <ns7:joint-holder>N</ns7:joint-holder>
+                                    <ns7:organisation>
+                                        <ns7:organisation-number>050361987</ns7:organisation-number>
+                                        <ns7:organisation-number-heading description="ARBN">2</ns7:organisation-number-heading>
+                                        <ns7:member-name>INFOBROKER TEST RACN RELATIONAL EXTRACT TRUST</ns7:member-name>
+                                    </ns7:organisation>
+                                    <ns7:address>
+                                        <ns7:street>59 PEARSON STREET</ns7:street>
+                                        <ns7:locality>BRUNSWICK WEST</ns7:locality>
+                                        <ns7:state>VIC</ns7:state>
+                                        <ns7:postcode>3055</ns7:postcode>
+                                    </ns7:address>
+                                </ns7:member>
+                            </ns7:members>
+                        </ns7:share-holding>
+                    </ns7:share-holdings>
+                </ns5:asic-organisation-extract>
+                <cfc:general-messages>
+                    <cfc:general-message>
+                        <cfc:message-code>999</cfc:message-code>
+                        <cfc:message-string>
+					COMPANY DETAILS WERE EXTRACTED FROM ASIC'S SYSTEM ON 16/10/2024 AT 16:38</cfc:message-string>
+                    </cfc:general-message>
+                </cfc:general-messages>
+            </ns5:company-file>
+        </ns5:company-file-current-response>
+    </soap:Body>
+</soapenv:Envelope>

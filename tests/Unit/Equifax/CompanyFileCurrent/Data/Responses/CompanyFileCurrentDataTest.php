@@ -67,3 +67,51 @@ it('returns multiple general messages', function () {
         ->and($dto[1])
         ->toBe('This company is registered as a charity with the Australian Charities and Not-for-Profits Commission (ACNC). For further information on the charity, including the address for service, details of responsible persons (for example company directors)and financial reports, search the Charities register at www.acnc.gov.au.');
 });
+
+it('ensures it maps the company file current data correctly', function (
+    string $fixture,
+) {
+    $xml = $this->xmlFixture("equifax/company-file-current/{$fixture}");
+
+    expect(CompanyFileCurrentData::fromCompanyFileCurrent($xml))
+        ->toBeInstanceOf(CompanyFileCurrentData::class);
+})->with([
+    'Alloy Orange Beach Ridge Chartreuse Traditional Bolean Birch Ltd' => 'alloy-orange-beach-ride-response',
+    'Arsenic Channel Vampire Squid Pty Ltd' => 'arsenic-response',
+    'Bakram Pulverizing-And-Sifting Operator Ltd.' => 'bakram-pulverizing-response',
+    'Ball Blue Butte Coffee Bur Oak Pty Ltd' => 'ball-blue-butte-coffee-response',
+    'Bfc Laos Lava Lake Wide Pty Ltd' => 'bfc-laos-lava-lake-response',
+    'Bhawandeep Brine Supervisor Ltd.' => 'bhawandeep-brine-supervisor-response',
+    'Bottle Green Islet Mockingbird Pty Ltd' => 'bottle-green-islet-response',
+    'Buk Tunisia Sinkhole Wide Pty Ltd' => 'buk-tunisia-sinkhole-response',
+    'Celadon Blue Harbor Electric Blue Lemon Ltd' => 'celadon-blue-harbor-electric-response',
+    'Charm Pink Nunatak Midnight Green Eagle Green Brown Daisy Ltd' => 'charm-pink-nunatak-response',
+    'Chrome Yellow Lava Field Penguin Trust' => 'chrome-yellow-lava-field-response',
+    'Cosmic Latte River Island Dark Slate Gray Silky Dogwood Pty Ltd' => 'cosmic-latte-river-response',
+    'Dark Lavender Peninsula Electric Indigo Poison Ivy Pty Ltd' => 'dark-lavender-peninsula-response',
+    'Deep Carrot Orange Rift Valley Bedbug Pty Ltd' => 'deep-carrot-orange-response',
+    'Dietlinde Whipped-Topping Finisher Pty. Ltd.' => 'dietlinde-whipped-topping-response',
+    'Earth Yellow Pond Mango Tango Grape Pty Ltd' => 'earth-yellow-pond-response',
+    'Edrain School Child-Care Attendant Pty. Ltd.' => 'edrain-school-child-response',
+    'Evd Australia Dell Wide Pty Ltd' => 'evd-australia-dell-response',
+    'Fcz Guadeloupe Gully Wide Pty Ltd' => 'fcz-guadeloupe-gully-response',
+    'Forest Green Web Crevasse Boa Ltd' => 'forest-green-web-response',
+    'Foz Turkmenistan Pond Wide Pty Ltd' => 'foz-turkmenistan-pond-response',
+    'Ginger Cove Bass Pty Ltd' => 'ginger-cove-bass-response',
+    'Gup Bindery-Machine Feeder-Offbearer Pty. Ltd.' => 'gup-bindery-machine-response',
+    'Lad Germany Sandbar Wide Pty Ltd' => 'lad-germany-sandbar-wide-response',
+    'Lime Web X11 Green Sea Coquelicot Corn Sow Thistle Pty Ltd' => 'lime-web-x11-response',
+    'Medium Tuscan Red Guyot Hot Pink Honey Mesquite Ltd' => 'medium-tuscan-red-response',
+    'Mureed Forge-Shop-Machine Repairer Pty. Ltd.' => 'mureed-forge-shop-response',
+    'Pale Aqua Oceanic Ltd' => 'pale-aqua-oceanic-response',
+    'Pastel Purple Guyot Leech Ltd' => 'pastel-purple-response',
+    'Payne S Grey Current Sky Magenta Devils Nose Pty Ltd' => 'payne-s-grey-response',
+    'Peru Beach Ridge Pastel Gray Blunt Leaved Milkweed Pty Ltd' => 'peru-beach-ridge-response',
+    'Railesh Chief Catalyst Operator Pty. Ltd.' => 'railesh-chief-catalyst-response',
+    'Saddle Brown Lava Dome Crane Fly Pty Ltd' => 'saddle-brown-lava-response',
+    'Taupe Gray Oxbow Lake Water Buffalo Ltd' => 'taupe-gray-oxbow-response',
+    'Topa Mixing-Tank Operator Ltd.' => 'topa-mixing-tank-response',
+    'Raine & Horne Pty. Limited' => 'raine-horne-pty-response',
+    'Golden West Network Pty. Limited' => 'golden-west-network-response',
+    'Commonwealth Fleet Lease Pty. Limited' => 'commonwealth-fleet-lease-response',
+]);

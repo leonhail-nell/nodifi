@@ -17,7 +17,7 @@ class RegistrySummaryData extends Data
         public string $abnStatus,
         public ?Carbon $abnStatusFromDate,
         public string $entityTypeIndicator,
-        public ?AddressData $businessAddress,
+        public AddressData $businessAddress,
     ) {}
 
     public static function fromArray(array $array): self

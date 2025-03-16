@@ -35,3 +35,24 @@ it('maps company data correctly', function () {
         ->postcode->toBe('2194')
         ->careOfText->toBeEmpty();
 });
+
+it('always returns address data if no address', function () {
+    $xml = $this->xmlFixture('equifax/company-file-current-from-xsd-response');
+    $result = XmlToArray::convert($xml)['soapenv:Envelope']['soap:Body'] ?? [];
+    $company = $result['ns5:company-file-current-response']['ns5:company-file'] ?? [];
+
+    $company['ns5:australian-business-registry-summary']['ns6:business-address'] = [];
+
+    expect(
+        $registSummary = RegistrySummaryData::fromArray(
+            Arr::get($company, 'ns5:australian-business-registry-summary')
+        )
+    )->toBeInstanceOf(RegistrySummaryData::class)
+        ->abn->toBe('600819609')
+        ->and($registSummary->businessAddress)
+        ->toBeInstanceOf(AddressData::class)
+        ->street->toBeEmpty()
+        ->locality->toBeEmpty()
+        ->state->toBeNull()
+        ->postcode->toBeEmpty();
+});

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope" xmlns:vh="http://vedaxml.com/soap/header/v-header-v1-8.xsd" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soapenv:Header>
+        <wsa:MessageID>241018-7A636-7C28B</wsa:MessageID>
+        <wsa:RelatesTo>AU2211030120</wsa:RelatesTo>
+        <wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From>
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/company-file-current-v1</wsa:Address>
+        </wsa:From>
+        <wsa:Action>http://vedaxml.com/cfc/GetCompanyFileCurrentResult</wsa:Action>
+    </soapenv:Header>
+    <soap:Body xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+        <ns5:company-file-current-response xmlns:cfc="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns5="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns6="http://vedaxml.com/vxml2/abr/abr-data-v1.xsd" xmlns:ns7="http://vedaxml.com/vxml2/asic/asic-extract-v1.xsd" version="1.0.0">
+            <ns5:company-file>
+                <ns5:last-asic-search-date>2024-06-26</ns5:last-asic-search-date>
+                <ns5:credit-data>
+                    <ns5:adverse-present>true</ns5:adverse-present>
+                </ns5:credit-data>
+                <ns5:australian-business-registry-summary>
+                    <ns6:general-messages>
+                        <ns6:general-message>
+                            <ns6:message-code>102</ns6:message-code>
+                            <ns6:message-string>Entity not found on the Australian Business Registry</ns6:message-string>
+                        </ns6:general-message>
+                    </ns6:general-messages>
+                </ns5:australian-business-registry-summary>
+                <ns5:asic-organisation-extract>
+                    <ns7:company-details>
+                        <ns7:organisation-name>***TEST DATABASE*** PAYNE S GREY CURRENT SKY MAGENTA DEVILS NOSE PTY LTD</ns7:organisation-name>
+                        <ns7:organisation-number>050241159</ns7:organisation-number>
+                        <ns7:previous-state-number>050153350</ns7:previous-state-number>
+                        <ns7:place-of-registration/>
+                        <ns7:registration-date>
+                            <ns7:date>1994-11-24</ns7:date>
+                        </ns7:registration-date>
+                        <ns7:organisation-number-heading description="ARBN">2</ns7:organisation-number-heading>
+                        <ns7:review-date>
+                            <ns7:unknown>true</ns7:unknown>
+                        </ns7:review-date>
+                    </ns7:company-details>
+                    <ns7:organisation-details>
+                        <ns7:organisation-detail detail-type="current">
+                            <ns7:start-date>
+                                <ns7:date>2021-05-25</ns7:date>
+                            </ns7:start-date>
+                            <ns7:organisation-name>PAYNE S GREY CURRENT SKY MAGENTA DEVILS NOSE PTY LTD</ns7:organisation-name>
+                            <ns7:name-start-date>
+                                <ns7:date>2011-05-12</ns7:date>
+                            </ns7:name-start-date>
+                            <ns7:organisation-status description="** Under External Administration And/Or Controller Appointed **">EXAD</ns7:organisation-status>
+                            <ns7:organisation-type description="Foreign Company (Overseas)">FNOS</ns7:organisation-type>
+                            <ns7:organisation-class description="Limited By Shares">LMSH</ns7:organisation-class>
+                            <ns7:organisation-subclass description="Unlisted Public Company">ULST</ns7:organisation-subclass>
+                            <ns7:disclosing-entity-indicator>N</ns7:disclosing-entity-indicator>
+                        </ns7:organisation-detail>
+                    </ns7:organisation-details>
+                    <ns7:company-addresses>
+                        <ns7:company-address detail-type="current" document-number="456734352">
+                            <ns7:address-type description="Registered Office">RG</ns7:address-type>
+                            <ns7:start-date>
+                                <ns7:date>1994-11-24</ns7:date>
+                            </ns7:start-date>
+                            <ns7:address>
+                                <ns7:street>62 WARWICK ROAD</ns7:street>
+                                <ns7:locality>MERRYLANDS</ns7:locality>
+                                <ns7:state>NSW</ns7:state>
+                                <ns7:postcode>2160</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-address>
+                    </ns7:company-addresses>
+                    <ns7:company-officers>
+                        <ns7:company-officer detail-type="current" document-number="456734352">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>1994-11-24</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>KOSMALASYN</ns7:family-name>
+                                    <ns7:first-given-name>STEFAN</ns7:first-given-name>
+                                    <ns7:second-given-name>HONGJI</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>2002-08-18</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:state-and-or-country>NSW</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>62 WARWICK ROAD</ns7:street>
+                                <ns7:locality>MERRYLANDS</ns7:locality>
+                                <ns7:state>NSW</ns7:state>
+                                <ns7:postcode>2160</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="456734352">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>1994-11-24</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>SWINFIELDSYN</ns7:family-name>
+                                    <ns7:first-given-name>REINA</ns7:first-given-name>
+                                    <ns7:second-given-name>ELLE</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>2003-06-10</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:state-and-or-country>VIC</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:address-line2>UNIT 2</ns7:address-line2>
+                                <ns7:street>745 HIGH STREET ROAD</ns7:street>
+                                <ns7:locality>GLEN WAVERLEY</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3150</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="456734352">
+                            <ns7:role description="Secretary">SR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>1994-11-24</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>KOSMALASYN</ns7:family-name>
+                                    <ns7:first-given-name>STEFAN</ns7:first-given-name>
+                                    <ns7:second-given-name>HONGJI</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>2002-08-18</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:state-and-or-country>NSW</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>62 WARWICK ROAD</ns7:street>
+                                <ns7:locality>MERRYLANDS</ns7:locality>
+                                <ns7:state>NSW</ns7:state>
+                                <ns7:postcode>2160</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="7EAB05618">
+                            <ns7:role description="Appointed Liquidator (Court Winding Up)">CQ</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2021-05-25</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>KOSMALASYN</ns7:family-name>
+                                    <ns7:first-given-name>STEFAN</ns7:first-given-name>
+                                    <ns7:second-given-name>HONGJI</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:unknown>true</ns7:unknown>
+                                    </ns7:birth-date>
+                                    <ns7:state-and-or-country/>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>62 WARWICK ROAD</ns7:street>
+                                <ns7:locality>MERRYLANDS</ns7:locality>
+                                <ns7:state>NSW</ns7:state>
+                                <ns7:postcode>2160</ns7:postcode>
+                            </ns7:address>
+                            <ns7:court-details>
+                                <ns7:court-type description="Federal">F</ns7:court-type>
+                                <ns7:court-state description="Australian Capital Territory">ACT</ns7:court-state>
+                                <ns7:application-number>1265</ns7:application-number>
+                                <ns7:application-year>2021</ns7:application-year>
+                            </ns7:court-details>
+                        </ns7:company-officer>
+                    </ns7:company-officers>
+                    <ns7:external-administration-documents>
+                        <ns7:adminstration-document-detail document-number="7EAB05618">
+                            <ns7:received-date>
+                                <ns7:date>2021-12-13</ns7:date>
+                            </ns7:received-date>
+                            <ns7:form-code>506</ns7:form-code>
+                            <ns7:processed-date>
+                                <ns7:date>2021-12-13</ns7:date>
+                            </ns7:processed-date>
+                            <ns7:number-of-pages>8</ns7:number-of-pages>
+                            <ns7:effective-date>
+                                <ns7:date>2021-12-13</ns7:date>
+                            </ns7:effective-date>
+                            <ns7:additional-documents>
+                                <ns7:additional-document>
+                                    <ns7:sub-form-code>506L</ns7:sub-form-code>
+                                    <ns7:additional-description>NOTIFICATION OF CHANGE OF ADDRESS OF NOTIFICATION OF CHANGE OF ADDRESS OF AN EXTERNAL ADMINISTRATOR OR CONTROLLER OR SCHEME ADMINISTRATOR</ns7:additional-description>
+                                </ns7:additional-document>
+                            </ns7:additional-documents>
+                        </ns7:adminstration-document-detail>
+                        <ns7:adminstration-document-detail document-number="7EAB05308">
+                            <ns7:received-date>
+                                <ns7:date>2021-05-26</ns7:date>
+                            </ns7:received-date>
+                            <ns7:form-code>505</ns7:form-code>
+                            <ns7:processed-date>
+                                <ns7:date>2021-05-26</ns7:date>
+                            </ns7:processed-date>
+                            <ns7:number-of-pages>2</ns7:number-of-pages>
+                            <ns7:effective-date>
+                                <ns7:date>2021-05-25</ns7:date>
+                            </ns7:effective-date>
+                            <ns7:additional-documents>
+                                <ns7:additional-document>
+                                    <ns7:sub-form-code>505G</ns7:sub-form-code>
+                                    <ns7:additional-description>NOTICE BY EXTERNAL ADMINISTRATOR/CONTROLLER-APPOINT/CEASE APPOINTMENT OF LIQUIDATOR BY THE COURT</ns7:additional-description>
+                                </ns7:additional-document>
+                            </ns7:additional-documents>
+                        </ns7:adminstration-document-detail>
+                    </ns7:external-administration-documents>
+                </ns5:asic-organisation-extract>
+                <cfc:general-messages>
+                    <cfc:general-message>
+                        <cfc:message-code>999</cfc:message-code>
+                        <cfc:message-string>
+					COMPANY DETAILS WERE EXTRACTED FROM ASIC'S SYSTEM ON 26/06/2024 AT 17:51</cfc:message-string>
+                    </cfc:general-message>
+                </cfc:general-messages>
+            </ns5:company-file>
+        </ns5:company-file-current-response>
+    </soap:Body>
+</soapenv:Envelope>

@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope" xmlns:vh="http://vedaxml.com/soap/header/v-header-v1-8.xsd" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soapenv:Header>
+        <wsa:MessageID>241018-FD8B5-6A97B</wsa:MessageID>
+        <wsa:RelatesTo>AU2211030120</wsa:RelatesTo>
+        <wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From>
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/company-file-current-v1</wsa:Address>
+        </wsa:From>
+        <wsa:Action>http://vedaxml.com/cfc/GetCompanyFileCurrentResult</wsa:Action>
+    </soapenv:Header>
+    <soap:Body xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+        <ns5:company-file-current-response xmlns:cfc="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns5="http://vedaxml.com/vxml2/company-file-current-v1.xsd" xmlns:ns6="http://vedaxml.com/vxml2/abr/abr-data-v1.xsd" xmlns:ns7="http://vedaxml.com/vxml2/asic/asic-extract-v1.xsd" version="1.0.0">
+            <ns5:company-file>
+                <ns5:last-asic-search-date>2024-10-14</ns5:last-asic-search-date>
+                <ns5:credit-data>
+                    <ns5:adverse-present>false</ns5:adverse-present>
+                </ns5:credit-data>
+                <ns5:australian-business-registry-summary>
+                    <ns6:general-messages>
+                        <ns6:general-message>
+                            <ns6:message-code>102</ns6:message-code>
+                            <ns6:message-string>Entity not found on the Australian Business Registry</ns6:message-string>
+                        </ns6:general-message>
+                    </ns6:general-messages>
+                </ns5:australian-business-registry-summary>
+                <ns5:asic-organisation-extract>
+                    <ns7:company-details>
+                        <ns7:organisation-name>***TEST DATABASE*** MUREED FORGE-SHOP-MACHINE REPAIRER PTY. LTD.</ns7:organisation-name>
+                        <ns7:organisation-number>600819565</ns7:organisation-number>
+                        <ns7:state-of-registration description="Victoria">VIC</ns7:state-of-registration>
+                        <ns7:place-of-registration/>
+                        <ns7:registration-date>
+                            <ns7:date>2022-10-13</ns7:date>
+                        </ns7:registration-date>
+                        <ns7:organisation-number-heading description="ACN">1</ns7:organisation-number-heading>
+                        <ns7:review-date>
+                            <ns7:date>2023-10-13</ns7:date>
+                        </ns7:review-date>
+                    </ns7:company-details>
+                    <ns7:organisation-details>
+                        <ns7:organisation-detail detail-type="current" document-number="387657654">
+                            <ns7:start-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:start-date>
+                            <ns7:organisation-name>MUREED FORGE-SHOP-MACHINE REPAIRER PTY. LTD.</ns7:organisation-name>
+                            <ns7:name-start-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:name-start-date>
+                            <ns7:organisation-status description="Registered">REGD</ns7:organisation-status>
+                            <ns7:organisation-type description="Australian Proprietary Company">APTY</ns7:organisation-type>
+                            <ns7:organisation-class description="Limited By Shares">LMSH</ns7:organisation-class>
+                            <ns7:organisation-subclass description="Proprietary Company">PROP</ns7:organisation-subclass>
+                            <ns7:disclosing-entity-indicator>N</ns7:disclosing-entity-indicator>
+                        </ns7:organisation-detail>
+                    </ns7:organisation-details>
+                    <ns7:company-addresses>
+                        <ns7:company-address detail-type="current" document-number="387657654">
+                            <ns7:address-type description="Registered Office">RG</ns7:address-type>
+                            <ns7:start-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:start-date>
+                            <ns7:address>
+                                <ns7:street>79 LANSDOWNE STREET</ns7:street>
+                                <ns7:locality>PENSHURST</ns7:locality>
+                                <ns7:state>NSW</ns7:state>
+                                <ns7:postcode>2222</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-address>
+                        <ns7:company-address detail-type="current" document-number="387657654">
+                            <ns7:address-type description="Principal Place of Business">PA</ns7:address-type>
+                            <ns7:start-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:start-date>
+                            <ns7:address>
+                                <ns7:street>79 LANSDOWNE STREET</ns7:street>
+                                <ns7:locality>PENSHURST</ns7:locality>
+                                <ns7:state>NSW</ns7:state>
+                                <ns7:postcode>2222</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-address>
+                    </ns7:company-addresses>
+                    <ns7:company-officers>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>NAMOKSYN</ns7:family-name>
+                                    <ns7:first-given-name>CELESTE</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>2001-06-01</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>LALOR</ns7:locality>
+                                    <ns7:state-and-or-country>VIC</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>12 CUTLER COURT</ns7:street>
+                                <ns7:locality>LALOR</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3075</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>BARBAROSYN</ns7:family-name>
+                                    <ns7:first-given-name>GREGORY</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>2002-01-05</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>SUNBURY</ns7:locality>
+                                    <ns7:state-and-or-country>VIC</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>10 THE SKYLINE</ns7:street>
+                                <ns7:locality>SUNBURY</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3429</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>MCDONALDSYN</ns7:family-name>
+                                    <ns7:first-given-name>ARUNAJALUM</ns7:first-given-name>
+                                    <ns7:second-given-name>TIFFANY</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1963-04-21</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>WULGURU</ns7:locality>
+                                    <ns7:state-and-or-country>QLD</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>40 GLOUCESTER CRESCENT</ns7:street>
+                                <ns7:locality>WULGURU</ns7:locality>
+                                <ns7:state>QLD</ns7:state>
+                                <ns7:postcode>4811</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>STRAHORNSYN</ns7:family-name>
+                                    <ns7:first-given-name>FRANCIS</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1975-07-11</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>BAMAGA</ns7:locality>
+                                    <ns7:state-and-or-country>QLD</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>2 SUNNINGDALE COURT</ns7:street>
+                                <ns7:locality>MARRARA</ns7:locality>
+                                <ns7:state>NT</ns7:state>
+                                <ns7:postcode>0812</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>KOSWARASYN</ns7:family-name>
+                                    <ns7:first-given-name>JAI</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1966-12-04</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>KINGSTON</ns7:locality>
+                                    <ns7:state-and-or-country>TAS</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>17 WILLOW AVENUE</ns7:street>
+                                <ns7:locality>KINGSTON</ns7:locality>
+                                <ns7:state>TAS</ns7:state>
+                                <ns7:postcode>7050</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>GRIFFITHSYN</ns7:family-name>
+                                    <ns7:first-given-name>INGE</ns7:first-given-name>
+                                    <ns7:second-given-name>LUCIA</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1964-04-29</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>BAMAGA</ns7:locality>
+                                    <ns7:state-and-or-country>QLD</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>79 LANSDOWNE STREET</ns7:street>
+                                <ns7:locality>PENSHURST</ns7:locality>
+                                <ns7:state>NSW</ns7:state>
+                                <ns7:postcode>2222</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>AITCHISONSYN</ns7:family-name>
+                                    <ns7:first-given-name>JERRY</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1976-08-19</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>WEIPA</ns7:locality>
+                                    <ns7:state-and-or-country>QLD</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:address-line2>UNIT 8</ns7:address-line2>
+                                <ns7:street>94 BEACH ROAD</ns7:street>
+                                <ns7:locality>MENTONE</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3194</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Director">DR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>MAPESSYN</ns7:family-name>
+                                    <ns7:first-given-name>GRAEME</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1985-08-30</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>BENALLA</ns7:locality>
+                                    <ns7:state-and-or-country>VIC</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>8 AFTON AVENUE</ns7:street>
+                                <ns7:locality>BENALLA</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3672</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Secretary">SR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>NAMOKSYN</ns7:family-name>
+                                    <ns7:first-given-name>CELESTE</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>2001-06-01</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>LALOR</ns7:locality>
+                                    <ns7:state-and-or-country>VIC</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>12 CUTLER COURT</ns7:street>
+                                <ns7:locality>LALOR</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3075</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Secretary">SR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>BARBAROSYN</ns7:family-name>
+                                    <ns7:first-given-name>GREGORY</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>2002-01-05</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>SUNBURY</ns7:locality>
+                                    <ns7:state-and-or-country>VIC</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>10 THE SKYLINE</ns7:street>
+                                <ns7:locality>SUNBURY</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3429</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Secretary">SR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>GRIFFITHSYN</ns7:family-name>
+                                    <ns7:first-given-name>INGE</ns7:first-given-name>
+                                    <ns7:second-given-name>LUCIA</ns7:second-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1964-04-29</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>BAMAGA</ns7:locality>
+                                    <ns7:state-and-or-country>QLD</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>79 LANSDOWNE STREET</ns7:street>
+                                <ns7:locality>PENSHURST</ns7:locality>
+                                <ns7:state>NSW</ns7:state>
+                                <ns7:postcode>2222</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Secretary">SR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>AITCHISONSYN</ns7:family-name>
+                                    <ns7:first-given-name>JERRY</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1976-08-19</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>WEIPA</ns7:locality>
+                                    <ns7:state-and-or-country>QLD</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:address-line2>UNIT 8</ns7:address-line2>
+                                <ns7:street>94 BEACH ROAD</ns7:street>
+                                <ns7:locality>MENTONE</ns7:locality>
+                                <ns7:state>VIC</ns7:state>
+                                <ns7:postcode>3194</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                        <ns7:company-officer detail-type="current" document-number="387657654">
+                            <ns7:role description="Secretary">SR</ns7:role>
+                            <ns7:appointment-date>
+                                <ns7:date>2022-10-13</ns7:date>
+                            </ns7:appointment-date>
+                            <ns7:individual>
+                                <ns7:name>
+                                    <ns7:family-name>KOSWARASYN</ns7:family-name>
+                                    <ns7:first-given-name>JAI</ns7:first-given-name>
+                                </ns7:name>
+                                <ns7:birth-details>
+                                    <ns7:birth-date>
+                                        <ns7:date>1966-12-04</ns7:date>
+                                    </ns7:birth-date>
+                                    <ns7:locality>KINGSTON</ns7:locality>
+                                    <ns7:state-and-or-country>TAS</ns7:state-and-or-country>
+                                </ns7:birth-details>
+                            </ns7:individual>
+                            <ns7:address>
+                                <ns7:street>17 WILLOW AVENUE</ns7:street>
+                                <ns7:locality>KINGSTON</ns7:locality>
+                                <ns7:state>TAS</ns7:state>
+                                <ns7:postcode>7050</ns7:postcode>
+                            </ns7:address>
+                        </ns7:company-officer>
+                    </ns7:company-officers>
+                    <ns7:share-structure>
+                        <ns7:share-capital detail-type="current" document-number="387657654">
+                            <ns7:class-code>BAN</ns7:class-code>
+                            <ns7:class-title>BANANA</ns7:class-title>
+                            <ns7:shares-issued>5</ns7:shares-issued>
+                            <ns7:total-amount-paid>5.00</ns7:total-amount-paid>
+                            <ns7:total-amount-due>0.00</ns7:total-amount-due>
+                        </ns7:share-capital>
+                    </ns7:share-structure>
+                    <ns7:share-holdings>
+                        <ns7:share-holding detail-type="current" document-number="387657654">
+                            <ns7:share-holding>
+                                <ns7:class-code>BAN</ns7:class-code>
+                                <ns7:number-held>3</ns7:number-held>
+                                <ns7:beneficially-owned>Y</ns7:beneficially-owned>
+                                <ns7:fully-paid>Y</ns7:fully-paid>
+                            </ns7:share-holding>
+                            <ns7:members>
+                                <ns7:member>
+                                    <ns7:joint-holder>N</ns7:joint-holder>
+                                    <ns7:individual>
+                                        <ns7:name>
+                                            <ns7:family-name>AITCHISONSYN</ns7:family-name>
+                                            <ns7:first-given-name>JERRY</ns7:first-given-name>
+                                        </ns7:name>
+                                    </ns7:individual>
+                                    <ns7:address>
+                                        <ns7:address-line2>UNIT 8</ns7:address-line2>
+                                        <ns7:street>94 BEACH ROAD</ns7:street>
+                                        <ns7:locality>MENTONE</ns7:locality>
+                                        <ns7:state>VIC</ns7:state>
+                                        <ns7:postcode>3194</ns7:postcode>
+                                    </ns7:address>
+                                </ns7:member>
+                            </ns7:members>
+                        </ns7:share-holding>
+                    </ns7:share-holdings>
+                </ns5:asic-organisation-extract>
+                <cfc:general-messages>
+                    <cfc:general-message>
+                        <cfc:message-code>999</cfc:message-code>
+                        <cfc:message-string>
+					COMPANY DETAILS WERE EXTRACTED FROM ASIC'S SYSTEM ON 14/10/2024 AT 14:42</cfc:message-string>
+                    </cfc:general-message>
+                </cfc:general-messages>
+            </ns5:company-file>
+        </ns5:company-file-current-response>
+    </soap:Body>
+</soapenv:Envelope>

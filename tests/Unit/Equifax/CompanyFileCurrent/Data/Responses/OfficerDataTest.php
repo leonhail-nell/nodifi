@@ -16,17 +16,19 @@ use Vyuldashev\XmlToArray\XmlToArray;
 uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-CompanyFileCurrent');
 
-it('maps officer data correctly', function () {
+beforeEach(function () {
     $xml = $this->xmlFixture('equifax/company-file-current-from-xsd-response');
     $result = XmlToArray::convert($xml)['soapenv:Envelope']['soap:Body'];
     $company = $result['ns5:company-file-current-response']['ns5:company-file'];
-    $officers = Arr::get(
+    $this->officers = Arr::get(
         $company,
         'ns5:asic-organisation-extract.ns7:company-officers.ns7:company-officer',
         []
     );
+});
 
-    expect($officers = OfficerData::collection(collect($officers)->map(
+it('maps officer data correctly', function () {
+    expect($officers = OfficerData::collection(collect($this->officers)->map(
         fn ($officer) => OfficerData::fromArray($officer)
     )))->toBeInstanceOf(DataCollection::class)
         ->toHaveCount(5)
@@ -71,4 +73,20 @@ it('maps officer data correctly', function () {
         ->numberHeading->toBe('Org')
         ->officerName->toBe('Onic Inc')
         ->australianBusinessNumber->toBe('90786452');
+});
+
+it('always returns address data if officer has no address', function () {
+    $this->officers[0]['ns7:address'] = [];
+
+    expect($dto = OfficerData::fromArray($this->officers[0]))
+        ->toBeInstanceOf(OfficerData::class)
+        ->type->toBe(OfficerType::Individual)
+        ->and($dto->address)
+        ->toBeInstanceOf(AddressData::class)
+        ->type->toBeEmpty()
+        ->startDate->toBeNull()
+        ->street->toBeEmpty()
+        ->locality->toBeEmpty()
+        ->state->toBeEmpty()
+        ->postcode->toBeEmpty();
 });
