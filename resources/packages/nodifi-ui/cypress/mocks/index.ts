@@ -62,6 +62,7 @@ import { useGetOwnedReferralHub } from './useGetOwnedReferralHub.mock';
 import { useGetOwnedReferralHubAgreement } from './useGetOwnedReferralHubAgreement.mock';
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
 import { useGetQuotes } from './useGetQuotes.mock';
+import { useGetReferral } from './useGetReferral.mock';
 import { useGetReferralHubAgreement } from './useGetReferralHubAgreement.mock';
 import { useGetReferralHubAgreements } from './useGetReferralHubAgreements.mock';
 import { useGetReferralHubs } from './useGetReferralHubs.mock';
@@ -225,4 +226,5 @@ export const handlers = [
   ...useGetCalculatorApplicants,
   ...useStatementOfPosition,
   ...useStatementOfPositionPrefillPersonAssetsLiabilities,
+  ...useGetReferral,
 ];

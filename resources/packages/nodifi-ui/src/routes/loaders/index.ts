@@ -15,4 +15,5 @@ export * from './IndividualApplicationLoader.loader';
 export * from './IndividualNodeLoader.loader';
 export * from './NodeLoader.loader';
 export * from './PeopleLoader.loader';
+export * from './ReferralLoader.loader';
 export * from './ScenariosLoader.loader';

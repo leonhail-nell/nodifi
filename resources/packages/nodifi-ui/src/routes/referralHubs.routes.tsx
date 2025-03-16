@@ -10,8 +10,8 @@ import {
   ReferralHubAvailability,
   ReferralHubsMarketplace,
   ReferralHubsOwnedAgreements,
-  ViewReferral,
 } from '@/pages';
+import { ReferralLoader } from '@/routes';
 import { Navigate, RouteObject } from 'react-router-dom';
 
 export const referralHubsRoutes = (): RouteObject[] => [
@@ -70,7 +70,7 @@ export const referralHubsRoutes = (): RouteObject[] => [
           },
           {
             path: 'referrals/:referralId',
-            element: <ViewReferral />,
+            element: <ReferralLoader />,
           },
           {
             path: 'availability',
