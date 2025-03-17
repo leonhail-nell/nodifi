@@ -6,6 +6,8 @@ namespace App\Enablement\Actions;
 
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
+use App\Models\Application\Loan;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 
 final readonly class SaveDefaultProductType
@@ -27,6 +29,28 @@ final readonly class SaveDefaultProductType
             'loan_type' => $productType?->toLoanType()->value ?: LoanType::unknown()->value,
         ]);
 
+        $this->resetPaymentTermIfInvalid($loan);
+
         return $application->load('loan');
+    }
+
+    private function resetPaymentTermIfInvalid(Loan $loan): self
+    {
+        if (is_null($loan->product_type) || is_null($loan->actual_payment_frequency)) {
+            return $this;
+        }
+
+        if (! in_array(
+            Frequency::tryFromNull($loan->actual_payment_frequency),
+            $loan->product_type->supportedPaymentFrequencies(),
+        )) {
+            $loan->update([
+                'actual_payment_frequency' => Frequency::monthly()->value,
+                'actual_term_months' => null,
+                'actual_term_payments' => null,
+            ]);
+        }
+
+        return $this;
     }
 }

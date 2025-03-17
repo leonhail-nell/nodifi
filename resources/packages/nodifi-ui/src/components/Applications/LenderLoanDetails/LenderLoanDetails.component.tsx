@@ -1,5 +1,5 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
-import { PaymentTermOptions, frequencyOptions, loanReasonOptions, termOptions } from '@/constants';
+import { PaymentTermOptions, loanReasonOptions } from '@/constants';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
 import { EnumsApplicationsProductType } from '@/types/enums';
 import { Autocomplete, Stack, TextField } from '@mui/material';
@@ -75,31 +75,6 @@ export const LenderLoanDetails = ({ control, lenders, register, watch }: LenderL
           renderField={(error) => <TextField id={'loanReference'} error={error} {...register('loanReference')} />}
         />
 
-        <FieldWrapper
-          fieldId={'loanTerm'}
-          label={'Loan Term'}
-          error={!!errors.loanTerm}
-          errorMessage={errors.loanTerm?.message}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'loanTerm'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  onChange={(_, data) => {
-                    onChange(data?.value ?? null);
-                  }}
-                  value={termOptions.find((o) => o.value === value) ?? null}
-                  isOptionEqualToValue={(option, value) => option.value === value?.value}
-                  options={termOptions}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
-            />
-          )}
-        />
-
         {showBalloon && (
           <FieldWrapper
             fieldId={'balloon'}
@@ -148,31 +123,6 @@ export const LenderLoanDetails = ({ control, lenders, register, watch }: LenderL
               error={error}
               decimalScale={2}
               placeholder={'0.00'}
-            />
-          )}
-        />
-
-        <FieldWrapper
-          fieldId={'paymentFrequency'}
-          label={'Payment Frequency'}
-          error={!!errors.paymentFrequency}
-          errorMessage={errors.paymentFrequency?.message}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'paymentFrequency'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  onChange={(_, data) => {
-                    onChange(data?.value ?? null);
-                  }}
-                  value={frequencyOptions.find((option) => option.value === value) ?? null}
-                  isOptionEqualToValue={(option, value) => option.value === value?.value}
-                  options={frequencyOptions}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
             />
           )}
         />

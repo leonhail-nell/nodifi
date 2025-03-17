@@ -278,7 +278,7 @@ it('maps loan details', function (): void {
     );
 
     expect(removeEnvironmentData($brokerageForCustomerDocument->data()))
-        ->loanTerm->toBe(84)
+        ->loanTerm->toBe('84 Months')
         ->lenderReference->toBe('ref#143')
         ->wholeSaleRate->toBe(1.43)
         ->amountFinanced->toBe(73450.0);

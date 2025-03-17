@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Enablement\Data\Responses;
 
 use App\Data\LenderData;
-use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\AppLoanType;
@@ -30,13 +29,13 @@ class LenderDetailsData extends Data
         public bool $financeForBusinessPurpose,
         public ?LoanType $loanProduct,
         public ?AppLoanType $loanType,
-        public ?LoanTerm $loanTerm,
+        public int $paymentTerm,
         public ?PersonalLoanReason $personalLoanReason,
         public ?Money $balloon,
         public ?float $loanRate,
         public ?float $baseRate,
         public ?Money $brokerageIncGst,
-        public ?Frequency $paymentFrequency,
+        public Frequency $paymentFrequency,
         public ?PaymentTerm $paymentTerms,
         public ?Money $monthlyAccountKeepingFee,
         public ?Money $totalCommission,
@@ -61,14 +60,14 @@ class LenderDetailsData extends Data
             personalLoanReason: ! $isCommercial && $loan->isUnsecured()
                 ? PersonalLoanReason::tryFromNull($loan->personal_loan_reason)
                 : null,
-            loanTerm: LoanTerm::tryFromNull($loan->actual_term_months),
+            paymentTerm: $loan->actual_term_payments,
             balloon: $isSecured
                 ? Money::makeWhen($loan->actual_balloon)
                 : null,
             loanRate: $loan->actual_customer_rate,
             baseRate: $loan->actual_base_rate,
             brokerageIncGst: Money::makeWhen($loan->actual_broker_commission_inc_gst),
-            paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency),
+            paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency) ?: Frequency::monthly(),
             paymentTerms: $isSecured
                 ? PaymentTerm::tryFrom($loan->actual_payment_terms)
                 : null,

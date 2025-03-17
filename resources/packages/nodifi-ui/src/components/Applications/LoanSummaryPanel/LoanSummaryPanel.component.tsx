@@ -1,9 +1,10 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo, StyledCard } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
-import { NodifiEnumValuesAppLoanType } from '@/types/enums';
+import { NodifiEnumValuesAppLoanType, NodifiEnumValuesFrequency } from '@/types/enums';
 import { booleanToYesNoString, itemExists } from '@/utils';
 import Edit from '@mui/icons-material/Edit';
 import { Button, Divider, Stack, Typography } from '@mui/material';
+import { t } from 'i18next';
 import { useMemo } from 'react';
 
 type LoanSummaryPanelProps = {
@@ -59,7 +60,11 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, fundingInsurance, bidS
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Loan Term'}
-            valueText={lenderDetails?.loanTerm}
+            valueText={
+              lenderDetails?.paymentTerm
+                ? `${lenderDetails?.paymentTerm} ${t(lenderDetails?.paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySuffix' })}`
+                : null
+            }
           />
 
           {itemExists(
@@ -119,7 +124,9 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, fundingInsurance, bidS
             alignItems={'center'}
             justifyContent={'space-between'}
             keyText={'Payment Frequency'}
-            valueText={lenderDetails?.paymentFrequency}
+            valueText={
+              lenderDetails?.paymentFrequency ? t(lenderDetails.paymentFrequency, { ns: 'frequencyLabel' }) : null
+            }
           />
 
           {/* TODO: no mapping on DTO yet */}

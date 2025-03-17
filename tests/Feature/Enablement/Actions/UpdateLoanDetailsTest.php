@@ -56,7 +56,7 @@ describe(UpdateLoanDetails::class, function () {
                 lender: $lender = Lender::factory()->create(),
                 otherLender: null,
                 loanReference: 'A-01234567',
-                term: LoanTerm::TERM_48_MONTHS,
+                paymentTerm: LoanTerm::TERM_48_MONTHS->value,
                 balloon: Money::make('1000'),
                 baseRate: 2.50,
                 loanRate: 1.50,
@@ -83,6 +83,7 @@ describe(UpdateLoanDetails::class, function () {
                 payoutExpiry: Date::parse('2023-01-01'),
                 actualPayoutDate: Date::parse('2023-01-01'),
                 lenderNotes: 'This is a lender notes',
+                settlementDate: Date::parse('2020-01-01'),
             )
         );
 
@@ -125,12 +126,10 @@ describe(UpdateLoanDetails::class, function () {
                 lender: null,
                 otherLender: null,
                 loanReference: null,
-                term: null,
                 balloon: null,
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
-                paymentFrequency: null,
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -152,6 +151,10 @@ describe(UpdateLoanDetails::class, function () {
                 actualPayoutAmount: null,
                 payoutExpiry: null,
                 actualPayoutDate: null,
+                settlementDate: null,
+                // We don't allow these parameters to be null.
+                paymentTerm: LoanTerm::TERM_24_MONTHS->value,
+                paymentFrequency: Frequency::monthly(),
             )
         );
 
@@ -159,12 +162,10 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_lender_id->toBeNull()
             ->other_lender_name->toBeNull()
             ->actual_lender_reference->toBeNull()
-            ->actual_term_months->toBeNull()
             ->actual_balloon->toBeNull()
             ->actual_customer_rate->toBeNull()
             ->actual_base_rate->toBeNull()
             ->actual_broker_commission_inc_gst->toBeNull()
-            ->actual_payment_frequency->toBeNull()
             ->actual_payment_terms->toBeNull()
             ->actual_monthly_payments->toBeNull()
             ->actual_account_fee->toBeNull()
@@ -188,12 +189,12 @@ describe(UpdateLoanDetails::class, function () {
                 lender: $lender,
                 otherLender: 'Other Lender',
                 loanReference: null,
-                term: null,
+                paymentTerm: LoanTerm::TERM_24_MONTHS->value,
                 balloon: null,
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
-                paymentFrequency: null,
+                paymentFrequency: Frequency::monthly(),
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -215,6 +216,7 @@ describe(UpdateLoanDetails::class, function () {
                 actualPayoutAmount: null,
                 payoutExpiry: null,
                 actualPayoutDate: null,
+                settlementDate: null,
             )
         );
 
@@ -242,12 +244,12 @@ describe(UpdateLoanDetails::class, function () {
                 lender: null,
                 otherLender: null,
                 loanReference: null,
-                term: null,
+                paymentTerm: LoanTerm::TERM_24_MONTHS->value,
                 balloon: null,
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
-                paymentFrequency: null,
+                paymentFrequency: Frequency::monthly(),
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -269,6 +271,7 @@ describe(UpdateLoanDetails::class, function () {
                 actualPayoutAmount: null,
                 payoutExpiry: null,
                 actualPayoutDate: null,
+                settlementDate: null,
             )
         );
 
@@ -296,12 +299,12 @@ describe(UpdateLoanDetails::class, function () {
                 lender: null,
                 otherLender: null,
                 loanReference: null,
-                term: null,
+                paymentTerm: LoanTerm::TERM_36_MONTHS->value,
                 balloon: null,
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
-                paymentFrequency: null,
+                paymentFrequency: Frequency::monthly(),
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -323,11 +326,100 @@ describe(UpdateLoanDetails::class, function () {
                 actualPayoutAmount: null,
                 payoutExpiry: null,
                 actualPayoutDate: null,
+                settlementDate: null,
             )
         );
 
         expect($application->refresh()->loan)
             ->product_type->toBe(ProductType::ChattelMortgageSSA)
             ->actual_required_loan_amount->toBe(123.45);
+    });
+
+    it('updates the payment term when the frequency creates partial months', function () {
+        $application = Application::factory()
+            ->withLoan()
+            ->create();
+
+        $this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ChattelMortgageSSA,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: null,
+                baseRate: null,
+                loanRate: null,
+                brokerage: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+                settlementDate: null,
+                paymentTerm: 15, // 6.9 months.
+                paymentFrequency: Frequency::fortnightly(),
+            )
+        );
+
+        $this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ChattelMortgageSSA,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: null,
+                baseRate: null,
+                loanRate: null,
+                brokerage: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+                settlementDate: null,
+                paymentTerm: 14, // 6.5 months.
+                paymentFrequency: Frequency::fortnightly(),
+            )
+        );
+
+        expect($application->refresh()->loan)
+            ->actual_term_months->toBe(7)
+            ->actual_term_payments->toBe(14);
     });
 });

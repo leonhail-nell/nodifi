@@ -423,6 +423,106 @@ it('does not implode the universe when it divides by zero for the brokerage net 
     expect($loan->brokerage_net_percentage->__toString())->toBe('0.00');
 });
 
+it('can convert between term in months and term in payments', function (
+    ?int $termMonths,
+    ?int $termPayments,
+    ?Frequency $frequency,
+    ?int $expectedTermMonths,
+    int $expectedTermPayments,
+    float $expectedTermPartialMonths,
+) {
+    $loan = Loan::factory()->create([
+        'actual_payment_frequency' => $frequency?->value,
+        'actual_term_months' => $termMonths,
+        'actual_term_payments' => $termPayments,
+    ]);
+
+    expect($loan->actual_term_payments)->toBe($expectedTermPayments);
+    expect($loan->actual_term_months)->toBe($expectedTermMonths);
+    expect($loan->actual_term_partial_months)->toBe($expectedTermPartialMonths);
+})->with([
+    'All values set' => [
+        7, // termMonths
+        14, // termPayments
+        fn () => Frequency::fortnightly(), // frequency
+        7, // expectedTermMonths
+        14, // expectedTermPayments
+        6.5, // expetcedTermPartialMonths
+    ],
+    'null payment frequency' => [
+        7, // termMonths
+        14, // termPayments
+        null, // frequency
+        7, // expectedTermMonths
+        14, // expectedTermPayments
+        14.0, // expetcedTermPartialMonths
+    ],
+    'null term in months' => [
+        null, // termMonths
+        14, // termPayments
+        fn () => Frequency::fortnightly(), // frequency
+        null, // expectedTermMonths
+        14, // expectedTermPayments
+        6.5, // expetcedTermPartialMonths
+    ],
+    'null term in payments' => [
+        7, // termMonths
+        null, // termPayments
+        fn () => Frequency::fortnightly(), // frequency
+        7, // expectedTermMonths
+        15, // expectedTermPayments
+        6.9, // expetcedTermPartialMonths
+    ],
+    'all nulls' => [
+        null, // termMonths
+        null, // termPayments
+        fn () => Frequency::fortnightly(), // frequency
+        null, // expectedTermMonths
+        130, // expectedTermPayments
+        60.0, // expetcedTermPartialMonths
+    ],
+    'small value' => [
+        1, // termMonths
+        1, // termPayments
+        fn () => Frequency::daily(), // frequency
+        1, // expectedTermMonths
+        1, // expectedTermPayments
+        0.0, // expetcedTermPartialMonths
+    ],
+    'small null value' => [
+        1, // termMonths
+        null, // termPayments
+        fn () => Frequency::daily(), // frequency
+        1, // expectedTermMonths
+        30, // expectedTermPayments
+        1.0, // expetcedTermPartialMonths
+    ],
+    'large value' => [
+        360, // termMonths
+        30, // termPayments
+        fn () => Frequency::annual(), // frequency
+        360, // expectedTermMonths
+        30, // expectedTermPayments
+        360.0, // expetcedTermPartialMonths
+    ],
+    'large value with decimal' => [
+        340, // termMonths
+        28, // termPayments
+        fn () => Frequency::annual(), // frequency
+        340, // expectedTermMonths
+        28, // expectedTermPayments
+        336.0, // expetcedTermPartialMonths
+    ],
+    'large null value' => [
+        360, // termMonths
+        null, // termPayments
+        fn () => Frequency::annual(), // frequency
+        360, // expectedTermMonths
+        30, // expectedTermPayments
+        360.0, // expetcedTermPartialMonths
+    ],
+]);
+
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];
 

@@ -17,6 +17,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -26,11 +27,13 @@ uses(TenantedTestCase::class)
     ->group('Enablement');
 
 beforeEach(function () {
+    Date::setTestNow('2026-03-04');
+
     $this->data = [
         'productType' => ProductType::ChattelMortgageSSA->value,
         'lender' => '1',
         'loanReference' => 'A-01234567',
-        'loanTerm' => LoanTerm::TERM_48_MONTHS->value,
+        'paymentTerm' => LoanTerm::TERM_48_MONTHS->value,
         'balloon' => 1000,
         'loanRate' => 2.50,
         'baseRate' => 1.75,
@@ -40,6 +43,7 @@ beforeEach(function () {
         'monthlyRepayment' => 1768.50,
         'monthlyAccountFees' => 3000,
         'lenderNotes' => 'This is a lender notes',
+        'settlementDate' => '2027-01-01',
         'feeRequirements' => [
             'saleType' => SaleType::dealer()->value,
             'personalLoanReason' => PersonalLoanReason::education()->value,
@@ -86,8 +90,9 @@ describe(UpdateLoanDetailsController::class, function () {
                     ->id->toBe($application->loan->id)
                     ->productType->toBe(ProductType::ChattelMortgageSSA->value)
                     ->isUnsecured->toBeFalse()
+                    ->settlementDate->toBe('2027-01-01')
                     ->lenderDetailsData->loanReference->toBe('A-01234567')
-                    ->lenderDetailsData->loanTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
+                    ->lenderDetailsData->paymentTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
                     ->lenderDetailsData->balloon->value->toBe('1000.00')
                     ->lenderDetailsData->loanRate->toBe(2.5)
                     ->lenderDetailsData->brokerageIncGst->value->toBe('2000.00')
@@ -324,6 +329,8 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
+                'paymentTerm',
+                'paymentFrequency',
                 'productType',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
@@ -350,6 +357,8 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
+                'paymentTerm',
+                'paymentFrequency',
                 'productType',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',

@@ -8,6 +8,7 @@ use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\MyCRM\Data\CreditLicense;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -83,7 +84,10 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
 
             'financier' => $this->application->loan?->actualLender?->name ?? Str::title($this->application->creditProposalDisclosure?->lender_name),
             'financedAmount' => $amountFinanced->toDollars(),
-            'financeTerm' => $this->application->loan?->actual_term_months,
+            'financeTerm' => vsprintf('%s %s', [
+                $this->application->loan?->actual_term_payments ?: '-',
+                Frequency::from($this->application->loan?->actual_payment_frequency ?: Frequency::monthly()->value)->suffix(),
+            ]),
             'balloon' => Money::make($this->application->loan?->actual_balloon ?: 0)->toDollars(),
             'monthlyRepayment' => $this->application->loan?->actual_monthly_payments ?? 0,
             'originationFee' => $originationFee->toDollars(),

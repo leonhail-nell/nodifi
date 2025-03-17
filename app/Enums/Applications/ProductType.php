@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enums\Applications;
 
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -109,6 +110,38 @@ enum ProductType: string
             self::LeaseNovatedLease => true,
             self::ConsumerLoan,
             self::PersonalLoan => false,
+        };
+    }
+
+    /**
+     * @return \App\Nodifi\Enum\Values\Frequency[]
+     */
+    public function supportedPaymentFrequencies(): array
+    {
+        return match ($this) {
+            self::ChattelMortgageSSA,
+            self::LeaseNovatedLease,
+            self::RentalOperatingLease => [
+                Frequency::monthly(),
+                Frequency::quarterly(),
+                Frequency::halfYearly(),
+                Frequency::annual(),
+                Frequency::structured(),
+            ],
+            self::InsurancePremiumFunding => [
+                Frequency::weekly(),
+                Frequency::fortnightly(),
+                Frequency::monthly(),
+                Frequency::quarterly(),
+                Frequency::halfYearly(),
+                Frequency::annual(),
+                Frequency::structured(),
+            ],
+            default => [
+                Frequency::weekly(),
+                Frequency::fortnightly(),
+                Frequency::monthly(),
+            ],
         };
     }
 }

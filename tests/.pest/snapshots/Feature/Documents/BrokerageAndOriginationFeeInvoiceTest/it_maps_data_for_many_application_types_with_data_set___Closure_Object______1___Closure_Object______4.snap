@@ -19,7 +19,7 @@
     "clientName": "John Smiths Construction",
     "clientAddress": "2\/262 Marion Road, Netley, South Australia, 5037",
     "financeType": null,
-    "loanTerm": 60,
+    "loanTerm": "60 Months",
     "lenderReference": null,
     "wholeSaleRate": null,
     "amountFinanced": 73450

@@ -6,7 +6,6 @@ namespace App\Enablement\Data;
 
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
-use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -29,16 +28,17 @@ final readonly class UpdateLoanDetailsData
 
         // Payments.
         public ?Money $requiredLoanAmount,
-        public ?LoanTerm $term,
+        public int $paymentTerm,
         public ?Money $balloon,
         public ?float $baseRate,
         public ?float $loanRate,
         public ?Money $brokerage,
-        public ?Frequency $paymentFrequency,
+        public Frequency $paymentFrequency,
         public ?PaymentTerm $paymentTerms,
         public ?Money $monthlyRepayment,
         public ?Money $monthlyAccountFees,
         public ?SaleType $saleType,
+        public ?CarbonInterface $settlementDate,
 
         // Fees.
         public ?Money $establishmentFee,
@@ -71,16 +71,17 @@ final readonly class UpdateLoanDetailsData
             personalLoanReason: PersonalLoanReason::tryFromNull($request->input('feeRequirements.personalLoanReason')),
 
             requiredLoanAmount: Money::makeWhen($request->input('requiredLoanAmount')),
-            term: LoanTerm::tryFrom($request->integer('loanTerm')),
             balloon: Money::makeWhen($request->input('balloon')),
+            paymentTerm: $request->integer('paymentTerm'),
             loanRate: $request->float('loanRate'),
             baseRate: $request->float('baseRate'),
             brokerage: Money::makeWhen($request->input('brokerage')),
-            paymentFrequency: Frequency::tryFromNull($request->input('paymentFrequency')),
+            paymentFrequency: Frequency::from($request->input('paymentFrequency')),
             paymentTerms: PaymentTerm::tryFrom($request->input('paymentTerms')),
             monthlyRepayment: Money::makeWhen($request->input('monthlyRepayment')),
             monthlyAccountFees: Money::makeWhen($request->input('monthlyAccountFees')),
             saleType: SaleType::tryFrom($request->input('feeRequirements.saleType')),
+            settlementDate: $request->date('settlementDate'),
 
             establishmentFee: Money::make($request->input('feeRequirements.establishmentFee')),
             establishmentFeeFinanced: $request->boolean('feeRequirements.establishmentFeeFinanced'),

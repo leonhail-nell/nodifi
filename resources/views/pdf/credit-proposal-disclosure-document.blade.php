@@ -124,7 +124,7 @@
 
             <tr>
                 <td class="font-bold"><p class="text-sm font-bold">Finance Term</p></td>
-                <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $financeTerm }} months</p></td>
+                <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $financeTerm }}</p></td>
             </tr>
 
             <tr>

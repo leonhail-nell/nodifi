@@ -19,7 +19,7 @@
     "clientName": "",
     "clientAddress": null,
     "financeType": null,
-    "loanTerm": null,
+    "loanTerm": "- Months",
     "lenderReference": null,
     "wholeSaleRate": null,
     "amountFinanced": null

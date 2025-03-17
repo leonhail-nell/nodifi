@@ -19,7 +19,7 @@
     "clientName": "John Test Doe",
     "clientAddress": "1A\/262 Marion Road, Netley, South Australia, Australia, 5000",
     "financeType": null,
-    "loanTerm": 60,
+    "loanTerm": "60 Months",
     "lenderReference": null,
     "wholeSaleRate": null,
     "amountFinanced": 100450

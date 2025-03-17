@@ -8,6 +8,7 @@ use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
+use App\Nodifi\Support\NormalisePaymentTerm;
 use Illuminate\Support\Facades\Event;
 
 class UpdateLoanDetails
@@ -37,14 +38,18 @@ class UpdateLoanDetails
                 ? $data->otherLender
                 : null,
             'actual_lender_reference' => $data->loanReference,
-            'actual_term_months' => $data->term?->value,
+            'actual_term_months' => NormalisePaymentTerm::fromPayments(
+                $data->paymentFrequency,
+                $data->paymentTerm,
+            )->numberOfMonthsInclusive(),
+            'actual_term_payments' => $data->paymentTerm,
             'actual_balloon' => $isSecured
                 ? $data->balloon?->toDecimal()
                 : null,
             'actual_customer_rate' => $data->loanRate,
             'actual_base_rate' => $data->baseRate,
             'actual_broker_commission_inc_gst' => $data->brokerage?->toDecimal(),
-            'actual_payment_frequency' => $data->paymentFrequency?->value,
+            'actual_payment_frequency' => $data->paymentFrequency->value,
             'actual_payment_terms' => $isSecured
                 ? $data->paymentTerms?->value
                 : null,
@@ -69,6 +74,10 @@ class UpdateLoanDetails
                 : null,
             'submission_comments' => $data->lenderNotes,
         ])->save();
+
+        $loan->application?->update([
+            'settlement_date' => $data->settlementDate,
+        ]);
 
         $this->updateRelatedLoanCalculator($loan->refresh());
 

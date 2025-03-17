@@ -1,9 +1,10 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
 import { useGetLoanSpecificDetails } from '@/hooks';
-import { EnumsLenderSlug, EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { EnumsLenderSlug, EnumsReferralHubsReferralHubLoanType, NodifiEnumValuesFrequency } from '@/types/enums';
 import { booleanToYesNoString } from '@/utils';
 import { Divider, Stack, Typography } from '@mui/material';
+import { t } from 'i18next';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -72,7 +73,14 @@ export const PrimaryLenderDetails = () => {
           <KeyValue keyText={'Personal Loan Reason'} valueText={loanDetails?.lenderDetailsData.personalLoanReason} />
         )}
 
-        <KeyValue keyText={'Loan Term'} valueText={loanDetails?.lenderDetailsData.loanTerm} />
+        <KeyValue
+          keyText={'Loan Term'}
+          valueText={
+            loanDetails?.lenderDetailsData?.paymentTerm
+              ? `${loanDetails?.lenderDetailsData?.paymentTerm} ${t(loanDetails?.lenderDetailsData?.paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySuffix' })}`
+              : null
+          }
+        />
 
         {!loanDetails?.isUnsecured && (
           <KeyValue keyText={'Balloon'} valueText={loanDetails?.lenderDetailsData.balloon?.currency} />
@@ -88,7 +96,14 @@ export const PrimaryLenderDetails = () => {
         />
         <KeyValue keyText={'Brokerage Inc GST'} valueText={loanDetails?.lenderDetailsData.brokerageIncGst?.currency} />
 
-        <KeyValue keyText={'Payment Frequency'} valueText={loanDetails?.lenderDetailsData.paymentFrequency} />
+        <KeyValue
+          keyText={'Payment Frequency'}
+          valueText={
+            loanDetails?.lenderDetailsData?.paymentFrequency
+              ? t(loanDetails?.lenderDetailsData.paymentFrequency, { ns: 'frequencyLabel' })
+              : null
+          }
+        />
 
         {!loanDetails?.isUnsecured && (
           <KeyValue keyText={'Payment Terms'} valueText={loanDetails?.lenderDetailsData.paymentTerms} />

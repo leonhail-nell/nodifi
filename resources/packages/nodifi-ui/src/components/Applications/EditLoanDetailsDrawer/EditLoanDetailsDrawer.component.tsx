@@ -6,13 +6,19 @@ import {
   KeyValue,
   LayoutGrid,
   LenderLoanDetails,
+  LoanTermForm,
   TextEditorField,
 } from '@/components';
-import { Modal, ProductTypeOptions, productTypeOptionsForApplication } from '@/constants';
+import { LoanPaymentFrequencyOptions, Modal, ProductTypeOptions, productTypeOptionsForApplication } from '@/constants';
 import { useApplication, useGetLoanSpecificDetails, useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
-import { EnumsApplicationsProductType } from '@/types/enums';
+import {
+  CalculatorsStructuredPaymentsEnumsPaymentFrequency,
+  EnumsApplicationsProductType,
+  NodifiEnumValuesFrequency,
+  TypeOfEnumsApplicationsProductType,
+} from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Box, CircularProgress, Divider, Stack, TextField, Typography } from '@mui/material';
 import { ReactNode, useCallback, useMemo } from 'react';
@@ -88,16 +94,18 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       lender: '',
       otherLenderName: '',
       loanReference: '',
-      loanTerm: null,
       balloon: '',
       loanRate: '',
       baseRate: '',
       brokerage: '',
-      paymentFrequency: null,
       paymentTerms: null,
       monthlyAccountFees: '',
       monthlyRepayment: '',
       lenderNotes: '',
+      paymentFrequency: CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
+      paymentTerm: '',
+      settlementDate: null,
+      maturityDate: null,
       feeRequirements: {
         saleType: null,
         personalLoanReason: null,
@@ -123,18 +131,19 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         lender: loanDetails?.lenderDetailsData.lender?.id.toString() ?? '',
         otherLenderName: loanDetails?.lenderDetailsData.otherLenderName ?? '',
         loanReference: loanDetails?.lenderDetailsData.loanReference ?? '',
-        loanTerm: loanDetails?.lenderDetailsData?.loanTerm
-          ? String(loanDetails?.lenderDetailsData.loanTerm)
-          : loanDetails?.lenderDetailsData.loanTerm,
         balloon: loanDetails?.lenderDetailsData.balloon?.value ?? '',
         loanRate: loanDetails?.lenderDetailsData.loanRate?.toString() ?? '',
         baseRate: loanDetails?.lenderDetailsData.baseRate?.toString() ?? '',
         brokerage: loanDetails?.lenderDetailsData.brokerageIncGst?.value ?? '',
-        paymentFrequency: loanDetails?.lenderDetailsData.paymentFrequency,
         paymentTerms: loanDetails?.lenderDetailsData.paymentTerms,
         monthlyAccountFees: loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
         monthlyRepayment: loanDetails?.lenderDetailsData.monthlyRepayment?.value ?? '',
         lenderNotes: loanDetails?.lenderDetailsData.lenderNotes ?? '',
+        paymentFrequency:
+          loanDetails.lenderDetailsData.paymentFrequency ?? CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
+        paymentTerm: String(loanDetails.lenderDetailsData.paymentTerm ?? ''),
+        settlementDate: loanDetails.settlementDate ? new Date(loanDetails.settlementDate) : null,
+        maturityDate: null,
         feeRequirements: {
           saleType: loanDetails?.fundingRequirementsData?.saleType ?? null,
           personalLoanReason: loanDetails?.lenderDetailsData.personalLoanReason ?? null,
@@ -155,6 +164,10 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       },
     }),
   });
+
+  const productType = watch('productType');
+  const paymentFrequency = watch('paymentFrequency');
+
   const [, close, isOpen] = useModal(Modal.EditLoanDetailsDrawer);
 
   const handleClose = useCallback(() => {
@@ -194,13 +207,27 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     )();
   }, [handleSubmit, handleClose, updateLoanDetails, application, addNotification, onSave]);
 
-  const productType = watch('productType');
   const showAmountRequired = useMemo(
     () =>
       productType === EnumsApplicationsProductType.PersonalLoan ||
       productType === EnumsApplicationsProductType.BusinessFunding ||
       productType === EnumsApplicationsProductType.InsurancePremiumFunding,
     [productType]
+  );
+
+  const updateFrequencyFromType = useCallback(
+    (type: TypeOfEnumsApplicationsProductType) => {
+      const isFrequencyInvalid =
+        type &&
+        !LoanPaymentFrequencyOptions(type)
+          .map((o) => o.value)
+          .includes(paymentFrequency);
+
+      if (isFrequencyInvalid) {
+        setValue('paymentFrequency', LoanPaymentFrequencyOptions(type)[0]?.value ?? NodifiEnumValuesFrequency.Monthly);
+      }
+    },
+    [paymentFrequency, setValue]
   );
 
   return (
@@ -248,7 +275,10 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
                         <Autocomplete
                           id={id}
                           disableClearable
-                          onChange={(_, data) => onChange(data?.value)}
+                          onChange={(_, data) => {
+                            updateFrequencyFromType(data?.value);
+                            onChange(data?.value);
+                          }}
                           value={ProductTypeOptions.find((o) => o.value === value)}
                           isOptionEqualToValue={(option, value) => option.value === value.value}
                           options={productTypeOptionsForApplication(
@@ -262,6 +292,10 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
                   )}
                 />
               </LayoutGrid>
+            </LoanDetailsSection>
+
+            <LoanDetailsSection title="Term">
+              <LoanTermForm control={control} isClosed={applicationData.closed} />
             </LoanDetailsSection>
 
             <LoanDetailsSection title="Loan Details">

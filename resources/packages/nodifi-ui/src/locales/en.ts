@@ -14,6 +14,7 @@ import {
   NodifiEnumValuesAppLoanType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesEmploymentJobStatus,
+  NodifiEnumValuesFrequency,
 } from '@/types/enums';
 
 import translation from 'zod-i18n-map/locales/en/zod.json';
@@ -321,5 +322,25 @@ export default {
     [EnumsReferralType.CoPilot]: 'Co-Pilot',
     [EnumsReferralType.Hybrid]: 'Referral',
     [EnumsReferralType.TickFlick]: 'Referral',
+  },
+  frequencySuffix: {
+    [NodifiEnumValuesFrequency.Daily]: 'Days',
+    [NodifiEnumValuesFrequency.Weekly]: 'Weeks',
+    [NodifiEnumValuesFrequency.Fortnightly]: 'Fortnights',
+    [NodifiEnumValuesFrequency.Monthly]: 'Months',
+    [NodifiEnumValuesFrequency.Quarterly]: 'Quarters',
+    [NodifiEnumValuesFrequency.HalfYearly]: 'Half-years',
+    [NodifiEnumValuesFrequency.Annual]: 'Years',
+    [NodifiEnumValuesFrequency.Structured]: 'Months',
+  },
+  frequencyLabel: {
+    [NodifiEnumValuesFrequency.Daily]: 'Daily',
+    [NodifiEnumValuesFrequency.Weekly]: 'Weekly',
+    [NodifiEnumValuesFrequency.Fortnightly]: 'Fortnightly',
+    [NodifiEnumValuesFrequency.Monthly]: 'Monthly',
+    [NodifiEnumValuesFrequency.Quarterly]: 'Quarterly',
+    [NodifiEnumValuesFrequency.HalfYearly]: 'Half-yearly',
+    [NodifiEnumValuesFrequency.Annual]: 'Yearly',
+    [NodifiEnumValuesFrequency.Structured]: 'Monthly',
   },
 } as const;

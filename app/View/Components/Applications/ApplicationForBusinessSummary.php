@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\View\Components\Applications;
 
-use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Values\Abn;
 use App\Values\Acn;
@@ -39,9 +39,10 @@ class ApplicationForBusinessSummary extends Component
             'lender' => $loan->lender_name ?? '-',
             'loanReference' => $loan->actual_lender_reference ?? '-',
             'financeForBusinessPurposes' => $loan->finance_for_business_purposes ?? '-',
-            'loanTerm' => LoanTerm::tryFromNull($loan?->actual_term_months)
-                ? LoanTerm::tryFromNull($loan?->actual_term_months)->value.' Months'
-                : '-',
+            'loanTerm' => vsprintf('%s %s', [
+                $loan?->actual_term_payments ?: '-',
+                Frequency::from($loan?->actual_payment_frequency ?: Frequency::monthly()->value)->suffix(),
+            ]),
             'balloon' => $loan?->isSecured()
                 ? Money::make($loan->actual_balloon)->toDollars()
                 : '-',

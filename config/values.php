@@ -335,6 +335,7 @@ return [
         'Quarterly',
         'Half-Yearly',
         'Annual',
+        'Structured',
     ],
     'limited_frequencies' => [
         'Weekly',

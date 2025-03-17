@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Enums\Applications\ProductType;
+use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
@@ -14,6 +15,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use App\Nodifi\Support\NormalisePaymentTerm;
 use App\Observers\Application\LoanObserver;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
@@ -34,6 +36,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $total_upfront_fees
  * @property-read string $lender_name
  * @property-read \Brick\Math\BigDecimal $brokerage_net_percentage
+ * @property-read float $actual_term_partial_months
  * @property string $consolidated_group_name
  */
 #[ObservedBy(LoanObserver::class)]
@@ -53,6 +56,7 @@ class Loan extends Model
 
     public static $excludeFromSchemaAttributes = [
         'product_type',
+        'actual_term_payments',
     ];
 
     protected $touches = ['application'];
@@ -107,6 +111,7 @@ class Loan extends Model
         'actual_payment_terms',
         'actual_monthly_payments',
         'actual_term_months',
+        'actual_term_payments',
         'actual_payment_frequency',
         'actual_required_loan_amount',
         'requested_balloon',
@@ -192,6 +197,7 @@ class Loan extends Model
         'actual_required_loan_amount' => 'double',
         'actual_payment_frequency' => 'string',
         'actual_term_months' => 'integer',
+        'actual_term_payments' => 'integer',
         'actual_monthly_payments' => 'double',
         'actual_payment_terms' => 'string',
         'actual_balloon' => 'double',
@@ -540,5 +546,27 @@ class Loan extends Model
                     ->toScale(2, RoundingMode::HALF_UP);
             }
         );
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<float, never>
+     */
+    protected function actualTermPartialMonths(): Attribute
+    {
+        return Attribute::get(fn () => NormalisePaymentTerm::fromPayments(
+            Frequency::tryFromNull($this->actual_payment_frequency) ?: Frequency::monthly(),
+            $this->actual_term_payments ?: LoanTerm::TERM_60_MONTHS->value,
+        )->numberOfMonths());
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<int, int|null>
+     */
+    protected function actualTermPayments(): Attribute
+    {
+        return Attribute::get(fn ($value) => filled($value) ? $value : (int) round(NormalisePaymentTerm::fromMonths(
+            Frequency::tryFromNull($this->actual_payment_frequency) ?: Frequency::monthly(),
+            $this->actual_term_months ?: LoanTerm::TERM_60_MONTHS->value,
+        )->numberOfPayments()));
     }
 }

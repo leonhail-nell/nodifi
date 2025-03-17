@@ -19,6 +19,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self quarterly()
  * @method static self halfYearly()
  * @method static self annual()
+ * @method static self structured()
  * @method static bool isDaily(int|string $value = null)
  * @method static bool isWeekly(int|string $value = null)
  * @method static bool isFortnightly(int|string $value = null)
@@ -26,6 +27,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isQuarterly(int|string $value = null)
  * @method static bool isHalfYearly(int|string $value = null)
  * @method static bool isAnnual(int|string $value = null)
+ * @method static bool isStructured(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
@@ -33,12 +35,6 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
 {
     use MakeWhenFilled;
     use TriesFromNull;
-
-    /**
-     * This is a special additional member we want to make available for the
-     * amortisation calculator but don't want to otherwise expose as enum.
-     */
-    public const STRUCUTURED = 'Structured';
 
     public function annualMultiplier(): int
     {
@@ -49,6 +45,7 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
             'Monthly' => 12,
             'Quarterly' => 4,
             'Half-Yearly' => 2,
+            'Structured' => 12,
         ][$this->value] ?? 1;
     }
 
@@ -70,6 +67,7 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
             $this->isQuarterly() => 'quarters',
             $this->isHalfYearly() => 'months',
             $this->isAnnual() => 'years',
+            $this->isStructured() => 'months',
         };
 
         return match (true) {
@@ -79,6 +77,21 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
             $this->isHalfYearly() => sprintf('%d months', $periods * 6),
             is_null($periods) => "1 {$unit}",
             default => "{$periods} {$unit}",
+        };
+    }
+
+    public function suffix(): string
+    {
+        return match (true) {
+            $this->isDaily() => 'Days',
+            $this->isWeekly() => 'Weeks',
+            $this->isFortnightly() => 'Fortnights',
+            $this->isMonthly() => 'Months',
+            $this->isQuarterly() => 'Quarters',
+            $this->isHalfYearly() => 'Half-years',
+            $this->isAnnual() => 'Years',
+            $this->isStructured() => 'Months',
+            default => '',
         };
     }
 
@@ -92,6 +105,7 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
             $this->isQuarterly() => CarbonInterval::months(3),
             $this->isHalfYearly() => CarbonInterval::months(6),
             $this->isAnnual() => CarbonInterval::year(),
+            $this->isStructured() => CarbonInterval::month(),
         };
     }
 }

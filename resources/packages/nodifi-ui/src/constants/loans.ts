@@ -1,9 +1,12 @@
 import { LoanMapType } from '@/types';
 import {
+  EnumsApplicationsProductType,
   NodifiBrokerBibleEnumsApplicationType,
   NodifiBrokerBibleEnumsIndustry,
+  NodifiEnumValuesFrequency,
   TypeOfEnumsApplicationsApplicationFormType,
   TypeOfEnumsApplicationsProductType,
+  TypeOfNodifiEnumValuesFrequency,
 } from '@/types/enums';
 import { validProductTypes } from '@/utils/Applications';
 import Business from '@mui/icons-material/Business';
@@ -107,4 +110,39 @@ export const productTypeOptionsForApplication = (
   return ProductTypeOptions.filter((o) =>
     (validProductTypes(applicationFormType, isForBusinessPurposes) as string[]).includes(o.value)
   );
+};
+
+export const LoanPaymentFrequencyOptions = (
+  type: TypeOfEnumsApplicationsProductType
+): { label: string; value: TypeOfNodifiEnumValuesFrequency }[] => {
+  switch (type) {
+    case EnumsApplicationsProductType.ChattelMortgageSSA:
+    case EnumsApplicationsProductType.LeaseNovatedLease:
+    case EnumsApplicationsProductType.RentalOperatingLease:
+      return [
+        { label: 'Monthly', value: NodifiEnumValuesFrequency.Monthly },
+        { label: 'Quarterly', value: NodifiEnumValuesFrequency.Quarterly },
+        { label: 'Half Yearly', value: NodifiEnumValuesFrequency.HalfYearly },
+        { label: 'Yearly', value: NodifiEnumValuesFrequency.Annual },
+        { label: 'Structured', value: NodifiEnumValuesFrequency.Structured },
+      ];
+    case EnumsApplicationsProductType.InsurancePremiumFunding:
+      return [
+        { label: 'Weekly', value: NodifiEnumValuesFrequency.Weekly },
+        { label: 'Fortnightly', value: NodifiEnumValuesFrequency.Fortnightly },
+        { label: 'Monthly', value: NodifiEnumValuesFrequency.Monthly },
+        { label: 'Quarterly', value: NodifiEnumValuesFrequency.Quarterly },
+        { label: 'Half Yearly', value: NodifiEnumValuesFrequency.HalfYearly },
+        { label: 'Yearly', value: NodifiEnumValuesFrequency.Annual },
+        { label: 'Structured', value: NodifiEnumValuesFrequency.Structured },
+      ];
+    case EnumsApplicationsProductType.ConsumerLoan:
+    case EnumsApplicationsProductType.PersonalLoan:
+    case EnumsApplicationsProductType.BusinessFunding:
+      return [
+        { label: 'Weekly', value: NodifiEnumValuesFrequency.Weekly },
+        { label: 'Fortnightly', value: NodifiEnumValuesFrequency.Fortnightly },
+        { label: 'Monthly', value: NodifiEnumValuesFrequency.Monthly },
+      ];
+  }
 };

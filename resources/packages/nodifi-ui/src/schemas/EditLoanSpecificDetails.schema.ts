@@ -39,17 +39,21 @@ export const editLoanSpecificDetailsSchema = z.object({
   lender: z.string().nullable(),
   otherLenderName: z.string(),
   loanReference: z.string(),
-  loanTerm: z.string().nullable(),
   balloon: z.string(),
   loanRate: z.string(),
   baseRate: z.string(),
   brokerage: z.string(),
-  paymentFrequency: z.nativeEnum(NodifiEnumValuesFrequency).nullable(),
   paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm).nullable(),
   monthlyAccountFees: z.string(),
   monthlyRepayment: z.string(),
   lenderNotes: z.string(),
   feeRequirements: feeRequirementsSchema,
+  paymentFrequency: z.nativeEnum(NodifiEnumValuesFrequency),
+  paymentTerm: z.string().refine((val) => Number(val) > 0, {
+    message: 'The term must be above zero.',
+  }),
+  settlementDate: z.date().nullable(),
+  maturityDate: z.date().nullable(),
 });
 
 export type EditLoanSpecificDetailsSchemaType = z.infer<typeof editLoanSpecificDetailsSchema>;

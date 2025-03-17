@@ -15,6 +15,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Nodifi\Money\Money;
 use Brick\Math\RoundingMode;
@@ -86,7 +87,10 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'clientName' => $this->clientName(),
             'clientAddress' => $this->primaryApplicant?->current_address?->fullAddress(),
             'financeType' => $this->application->calculators()->amortisationSchedule()->forLoan()->first()?->input?->type?->toLabel(),
-            'loanTerm' => $this->application->loan?->actual_term_months,
+            'loanTerm' => vsprintf('%s %s', [
+                $this->application->loan?->actual_term_payments ?: '-',
+                Frequency::from($this->application->loan?->actual_payment_frequency ?: Frequency::monthly()->value)->suffix(),
+            ]),
             'lenderReference' => $this->application->loan?->actual_lender_reference,
             'wholeSaleRate' => $this->application->loan?->actual_base_rate,
             'amountFinanced' => $this->application->loan?->actual_total_amount_financed,

@@ -29,7 +29,7 @@
     ],
     "financier": "Westpac",
     "financedAmount": "$20,000.50",
-    "financeTerm": 36,
+    "financeTerm": "36 Months",
     "balloon": "$100.00",
     "monthlyRepayment": 191800.41,
     "originationFee": "$452.20",

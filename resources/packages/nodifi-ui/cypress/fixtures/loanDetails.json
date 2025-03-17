@@ -38,7 +38,7 @@
       "financeForBusinessPurpose": true,
       "loanProduct": "Asset Finance",
       "loanType": "Commercial Asset",
-      "loanTerm": 12,
+      "paymentTerm": 12,
       "personalLoanReason": null,
       "balloon": {
         "value": "1111.00",

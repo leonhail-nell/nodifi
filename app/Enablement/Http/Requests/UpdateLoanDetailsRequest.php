@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Requests;
 
 use App\Enums\Applications\ProductType;
-use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -47,10 +46,6 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'string',
                 'max:255',
             ],
-            'loanTerm' => [
-                'nullable',
-                Rule::enum(LoanTerm::class),
-            ],
             'balloon' => [
                 Rule::excludeIf($isUnsecured),
                 'nullable',
@@ -73,8 +68,13 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'min:0',
             ],
             'paymentFrequency' => [
-                'nullable',
+                'required',
                 new AcceptedEnum(Frequency::class),
+            ],
+            'paymentTerm' => [
+                'required',
+                'integer',
+                'min:1',
             ],
             'paymentTerms' => [
                 Rule::excludeIf($isUnsecured),

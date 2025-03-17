@@ -251,7 +251,6 @@ describe(GenerateCpddController::class, function () {
                 'creditRepCrn',
                 'creditRepEmail',
                 'creditRepPhone',
-                'financeTerm',
                 'monthlyRepayment',
             );
     });
@@ -329,7 +328,6 @@ describe(GenerateCpddController::class, function () {
                 'creditRepCrn',
                 'creditRepEmail',
                 'creditRepPhone',
-                'financeTerm',
                 'monthlyRepayment',
             );
     });
@@ -380,7 +378,6 @@ describe(GenerateCpddController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
-                'financeTerm',
                 'monthlyRepayment',
             );
     });
