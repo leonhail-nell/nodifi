@@ -101,6 +101,14 @@ class LeadExpandService extends Service
             'lead' => $lead->id,
         ]);
 
+        if ($lead->expanded === 1) {
+            Log::info('Lead `{lead}` has has already been expanded', [
+                'lead' => $lead->id,
+            ]);
+
+            return;
+        }
+
         $applicationType = $this->getApplicationType($lead);
 
         $this->ensureSufficientLeadData($applicationType, $lead);

@@ -3,9 +3,11 @@
 declare(strict_types=1);
 
 use App\Events\Lead\Expand;
+use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Kind;
 use App\Models\Application\Lead;
+use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -102,7 +104,7 @@ test('should have related resources when expanded', function (string $applicatio
         ->assertOk();
 
     tap($lead->fresh(), function (Lead $lead) use ($isCommercial) {
-        expect($lead->application->loan()->exists())->toBeTrue();
+        expect($lead->application->loan()->count())->toBe(1);
         expect($lead->application->people()->exists())->toBeTrue();
 
         if ($isCommercial) {
@@ -494,6 +496,20 @@ test('should be able to accept capitalized payg in commercial payg chattel mortg
             ],
         ], $this->authenticateAs($this->resolveActor('admin')))
         ->assertOk();
+});
+
+it('does not expand an already expanded lead', function () {
+    $lead = Lead::factory()
+        ->for(Application::factory()->has(Loan::factory()))
+        ->expanded()
+        ->create();
+
+    app(LeadExpandService::class, [
+        'data' => $lead->application,
+        'isQueryService' => false,
+    ])->expandTo($lead);
+
+    expect($lead->application->loan()->count())->toBe(1);
 });
 
 dataset('resourceTypeProvider', function () {

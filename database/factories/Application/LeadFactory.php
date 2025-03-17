@@ -23,7 +23,6 @@ class LeadFactory extends Factory
             'loan_type' => 'Asset Finance',
             'form' => (string) Form::startQuote(),
             'form_version' => 1,
-            'expanded' => 1,
             'finance_for_business_purposes' => null,
             'financials_available' => null,
             'person_1_first_name' => $this->faker->firstName(),
@@ -48,6 +47,13 @@ class LeadFactory extends Factory
     {
         return $this->state(fn () => [
             'application_id' => Application::factory(),
+        ]);
+    }
+
+    public function expanded()
+    {
+        return $this->state([
+            'expanded' => 1,
         ]);
     }
 

@@ -7,6 +7,7 @@ namespace Tests\Feature\Controllers\Api\Widget;
 use App\Enums\Widget\Target;
 use App\Enums\YesNo;
 use App\Events\Application\Invited;
+use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
 use App\Mail\SendMail;
 use App\Models\Application\Application;

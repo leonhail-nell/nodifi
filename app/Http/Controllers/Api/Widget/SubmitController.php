@@ -34,7 +34,6 @@ class SubmitController extends Controller
             'loan_type' => LoanType::assetFinance()->value,
             'form' => Form::nodifiCx()->value,
             'finance_for_business_purposes' => $application->loan->finance_for_business_purposes,
-            'expanded' => 1,
             'person_1_first_name' => $request->first_name,
             'person_1_last_name' => $request->last_name,
             'person_1_email' => $request->email,
