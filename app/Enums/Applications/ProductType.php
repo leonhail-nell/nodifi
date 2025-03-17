@@ -144,4 +144,9 @@ enum ProductType: string
             ],
         };
     }
+
+    public function isSecured(): bool
+    {
+        return $this->toLoanType() === LoanType::assetFinance();
+    }
 }

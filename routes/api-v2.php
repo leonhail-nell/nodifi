@@ -412,6 +412,7 @@ Route::middleware('auth:mycrm,api')->group(function () {
                 Route::post('invite-applicant', Enablement\InviteApplicantController::class)->name('invite-applicant');
                 Route::get('loan-details', Enablement\GetLoanDetailsController::class)->name('loan-details');
                 Route::patch('loan-details', Enablement\UpdateLoanDetailsController::class)->name('loan-details.update');
+                Route::post('loan-details/calculate', Enablement\CalculateLoanDetailsController::class)->name('loan-details.calculate');
                 Route::get('servicing-details', Enablement\GetServicingDetailsController::class)->name('servicing-details');
                 Route::get('print-business-application', Enablement\GetPrintBusinessApplicationController::class)->name('print-business-application.show');
                 Route::post('print-business-application', Enablement\PrintBusinessApplicationController::class)->name('print-business-application.store');
