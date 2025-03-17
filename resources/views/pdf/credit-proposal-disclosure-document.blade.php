@@ -168,6 +168,11 @@
                         </tr>
 
                         <tr>
+                            <td><p class="text-sm font-bold">Other Bank Fees</p></td>
+                            <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $otherBankFees }}</p></td>
+                        </tr>
+
+                        <tr>
                             <td><p class="text-sm font-bold">Total Bank Fees</p></td>
                             <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $totalBankFees }}</p></td>
                         </tr>

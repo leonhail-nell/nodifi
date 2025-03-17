@@ -492,21 +492,26 @@ trait BidPDF
         $bid = $application->bid;
         $bidLender = $bid->primary_lender;
 
-        $setup_risk_fees = $bidLender->risk_fee + $bidLender->establishment_fee;
-        $ppsr_fee = $bidLender->ppsr_fee;
-        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
-        $credit_available_after = number_format($bidLender->required_loan_amount, 2);
-        $monthly_afk = $bidLender->monthly_account_fee;
-        $origination_fee = $bidLender->origination_fee;
-        $brokerage_commission = $bidLender->brokerage_commission;
+        $originationFeeFinanced = (bool) $application->loan?->origination_fee_financed;
+        $requiredLoanAmount = Money::make($bidLender->required_loan_amount ?: 0);
+        $originationFee = Money::make($bidLender->origination_fee ?: 0);
+        $riskFee = Money::make($bidLender->risk_fee ?: 0);
+        $establishmentFee = Money::make($bidLender->establishment_fee ?: 0);
+        $ppsrFee = Money::make($bidLender->ppsr_fee ?: 0);
+        $otherBankFees = Money::make($application->loan?->actual_other_bank_fees ?: 0);
+        $creditAvailableAfter = $originationFeeFinanced ? $requiredLoanAmount->add($originationFee) : $requiredLoanAmount;
+        $monthlyAfk = Money::make($bidLender->monthly_account_fee ?: 0);
+        $brokerageCommission = Money::make($bidLender->brokerage_commission ?: 0);
 
-        $return_data['Setup and Risk Fees'] = '$ '.number_format($setup_risk_fees, 2);
-        $return_data['PPSR Fee'] = '$ '.number_format($ppsr_fee, 2);
-        $return_data['Total Bank Fees'] = '$ '.number_format($total_bank_fees, 2);
-        $return_data['Credit available after all fees'] = '$ '.$credit_available_after;
-        $return_data['Monthly AKF'] = '$ '.number_format($monthly_afk, 2);
-        $return_data['Origination Fee'] = '$ '.number_format($origination_fee, 2);
-        $return_data['Brokerage Commission Estimate'] = '$ '.number_format($brokerage_commission, 2);
+        $return_data['Setup and Risk Fees'] = $riskFee->add($establishmentFee)->toDollars();
+        $return_data['PPSR Fee'] = $ppsrFee->toDollars();
+        $return_data['Other Bank Fees'] = $otherBankFees->toDollars();
+        $return_data['Total Bank Fees'] = $riskFee->add($ppsrFee, $establishmentFee, $otherBankFees)->toDollars();
+        $return_data['Credit available after all fees'] = $creditAvailableAfter->toDollars();
+        $return_data['Monthly AKF'] = $monthlyAfk->toDollars();
+        $return_data['Origination Fee'] = $originationFee->toDollars();
+        $return_data['Origination Fee Financed'] = $originationFeeFinanced;
+        $return_data['Brokerage Commission Estimate'] = $brokerageCommission->toDollars();
         $return_data['Partner Name'] = $bid->referral_partner_name;
         $return_data['Referral Fee Estimate'] = $bid->formatted_referral_fee;
 
@@ -521,15 +526,28 @@ trait BidPDF
         $purchases = $application->purchases()->first();
         $bidLender = $bid->primary_lender;
 
-        $required_loan_amount = number_format($bidLender->required_loan_amount, 2);
-        $total_bank_fees = ($bidLender->risk_fee + $bidLender->ppsr_fee + $bidLender->establishment_fee);
-        $origination_fee = $bidLender->origination_fee;
-        $total_amount_fee = ($bidLender->required_loan_amount + $total_bank_fees + $origination_fee);
+        $otherBankFeesFinanced = (bool) $application->loan?->other_bank_fees_financed;
+        $riskFeeFinanced = (bool) $application->loan?->risk_fee_financed;
+        $ppsrFeeFinanced = (bool) $application->loan?->ppsr_fee_financed;
+        $establishmentFeeFinanced = (bool) $application->loan?->bank_fees_financed;
+        $originationFeeFinanced = (bool) $application->loan?->origination_fee_financed;
 
-        $return_data['Required Loan Amount'] = '$ '.$required_loan_amount;
-        $return_data['Total Bank Fees'] = '$ '.number_format($total_bank_fees, 2);
-        $return_data['Origination Fee'] = '$ '.number_format($origination_fee, 2);
-        $return_data['Total Amount Financed'] = '$ '.number_format($total_amount_fee, 2);
+        $requiredLoanAmount = Money::make($bidLender->required_loan_amount ?: 0);
+        $riskFee = $riskFeeFinanced ? Money::make($bidLender->risk_fee ?: 0) : Money::make(0);
+        $ppsrFee = $ppsrFeeFinanced ? Money::make($bidLender->ppsr_fee ?: 0) : Money::make(0);
+        $establishmentFee = $establishmentFeeFinanced ? Money::make($bidLender->establishment_fee ?: 0) : Money::make(0);
+        $otherBankFees = $otherBankFeesFinanced ? Money::make($application->loan?->actual_other_bank_fees ?: 0) : Money::make(0);
+        $originationFee = $originationFeeFinanced ? Money::make($bidLender->origination_fee ?: 0) : Money::make(0);
+        $requiredLoanAmount = Money::make($bidLender->required_loan_amount ?: 0);
+
+        $totalBankFees = $riskFee->add($ppsrFee, $establishmentFee, $otherBankFees);
+        $totalAmountFee = $requiredLoanAmount->add($totalBankFees, $originationFee);
+
+        $return_data['Required Loan Amount'] = $requiredLoanAmount->toDollars();
+        $return_data['Total Bank Fees'] = $totalBankFees->toDollars();
+        $return_data['Origination Fee'] = $originationFee->toDollars();
+        $return_data['Origination Fee Financed'] = $originationFeeFinanced;
+        $return_data['Total Amount Financed'] = $totalAmountFee->toDollars();
         $return_data['Preferred Supplier Type'] = $loan->sale_type;
         $return_data['Vehicle Preference Type'] = $bid->asset_preference_type;
 

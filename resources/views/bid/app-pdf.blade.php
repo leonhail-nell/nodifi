@@ -831,6 +831,14 @@ $base_color = $pdfData['broker']['branding_color'];
                                     {{ $pdfData['full_transparency_p2']['PPSR Fee'] }}
                                 </td>
                             </tr>
+                            <tr>
+                                <td>
+                                    Other Bank Fees
+                                </td>
+                                <td>
+                                    {{ $pdfData['full_transparency_p2']['Other Bank Fees'] }}
+                                </td>
+                            </tr>
                             @endif
                             <tr>
                                 <td>
@@ -875,8 +883,8 @@ $base_color = $pdfData['broker']['branding_color'];
             <tr>
                 <td class="box light-gray">
                     <div class="inner">
-                        <h6 class="text-gray">Payments to your mortgage broker (payable by you, disbursed from the loan
-                            proceeds)</h6>
+                        <h6 class="text-gray">Payments to your mortgage broker {{ $pdfData['full_transparency_p2']['Origination Fee Financed'] ? '(payable by you, disbursed from the loan
+                            proceeds)' : '(payable by you)'}}</h6>
                         <table class="tbl-basic">
                             <tr>
                                 <td>
@@ -1090,16 +1098,22 @@ $base_color = $pdfData['broker']['branding_color'];
 
         <?php
         $summary = [
-            "body" => [
-                "Required loan amount" => $pdfData['how_we_calculated']['Required Loan Amount'],
-                "Bank Fees" => $pdfData['how_we_calculated']['Total Bank Fees'],
-                "Origination Fee" => $pdfData['how_we_calculated']['Origination Fee'],
-                "Total amount financed" => $pdfData['how_we_calculated']['Total Amount Financed'],
-            ],
+           "body" => array_merge(
+                [
+                    "Required loan amount" => $pdfData['how_we_calculated']['Required Loan Amount'],
+                    "Bank Fees" => $pdfData['how_we_calculated']['Total Bank Fees'],
+                ], 
+                $pdfData['how_we_calculated']['Origination Fee Financed'] 
+                    ? ["Origination Fee" => $pdfData['how_we_calculated']['Origination Fee']] 
+                    : [],
+                [
+                    "Total amount financed" => $pdfData['how_we_calculated']['Total Amount Financed']
+                ]
+            ),
+            
             "body2" => [
                 "Preferred supplier type" => $pdfData['how_we_calculated']['Preferred Supplier Type'],
                 "Have found the asset?" => $pdfData['how_we_calculated']['Have found the asset?'],
-                // "Vehicle type preference" => $pdfData['how_we_calculated']['Vehicle Preference Type'],
             ]
         ];
         ?>

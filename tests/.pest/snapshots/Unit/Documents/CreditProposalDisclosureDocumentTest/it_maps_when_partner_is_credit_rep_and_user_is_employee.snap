@@ -36,8 +36,9 @@
     "establishmentFee": "$400.25",
     "riskFee": "$245.24",
     "ppsrFee": "$123.45",
+    "otherBankFees": "$0.00",
     "totalBankFees": "$768.94",
-    "creditAvailable": "$19,231.56",
+    "creditAvailable": "$20,000.50",
     "referralPayment": null,
     "referralPartner": "N\/A",
     "feeEstimate": "$0.00"

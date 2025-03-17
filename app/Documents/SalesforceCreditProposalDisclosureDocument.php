@@ -33,9 +33,17 @@ class SalesforceCreditProposalDisclosureDocument extends CreditProposalDisclosur
             ->values();
 
         $amountFinanced = Money::make($this->application->loan?->actual_total_amount_financed ?: 0);
+        $requiredLoanAmount = Money::make($this->application->loan?->actual_required_loan_amount ?: 0);
         $establishmentFee = Money::make($this->application->loan?->actual_bank_fees ?: 0);
         $riskFee = Money::make($this->application->loan?->actual_risk_fee ?: 0);
         $ppsrFee = Money::make($this->application->loan?->actual_ppsr_fee ?: 0);
+        $otherBankFees = Money::make($this->application->loan?->actual_other_bank_fees ?: 0);
+        $totalBankFees = Money::make($this->application->loan?->total_bank_fees ?: 0);
+        $originationFee = Money::make($this->application->loan?->actual_broker_fee ?: 0);
+        $originationFeeFinanced = (bool) $this->application->loan?->origination_fee_financed;
+        $creditAvailable = $originationFeeFinanced
+            ? $requiredLoanAmount->add($originationFee)
+            : $requiredLoanAmount;
 
         return [
             'currentDate' => Date::now()->format('Y-m-d'),
@@ -70,12 +78,13 @@ class SalesforceCreditProposalDisclosureDocument extends CreditProposalDisclosur
             'financeTerm' => $this->application->loan?->actual_term_months,
             'balloon' => Money::make($this->application->loan?->actual_balloon ?: 0)->toDollars(),
             'monthlyRepayment' => $this->application->loan?->actual_monthly_payments ?? 0,
-            'originationFee' => Money::make($this->application->loan?->actual_broker_fee ?: 0)->toDollars(),
+            'originationFee' => $originationFee->toDollars(),
             'establishmentFee' => $establishmentFee->toDollars(),
             'riskFee' => $riskFee->toDollars(),
             'ppsrFee' => $ppsrFee->toDollars(),
-            'totalBankFees' => $establishmentFee->add($riskFee, $ppsrFee)->toDollars(),
-            'creditAvailable' => $amountFinanced->minus($establishmentFee->add($riskFee)->add($ppsrFee))->toDollars(),
+            'otherBankFees' => $otherBankFees->toDollars(),
+            'totalBankFees' => $totalBankFees->toDollars(),
+            'creditAvailable' => $creditAvailable->toDollars(),
 
             'referralPayment' => $this->application->creditProposalDisclosure?->referral_payment,
             'referralPartner' => $this->application->creditProposalDisclosure?->referral_partner_name ?: 'N/A',
