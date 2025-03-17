@@ -87,11 +87,9 @@ class AMMF
 
     public function getOutput()
     {
-        // $this->input['requested_writing_rate'] = 6.50;
-
         $output['name'] = $this->name;
         $output['logoClass'] = QuoteLender::where('name', $this->name)->value('logo_class');
-        $output['supportingDocs'] = $this->getSupportingDocs($this->input);
+        $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
         $isConsumerUnsecured = InputHelper::isQuotableForPersonalLoan($this->input['loan_product']);
@@ -105,28 +103,21 @@ class AMMF
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
 
-        $this->naf = $this->getNAF($this->input);
-        $this->criteria_rate = $this->getCriteriaRate($this->input); // program
-        $this->table_rate = $this->getTableRate($this->input);
+        $this->naf = $this->getNAF();
+        $this->criteria_rate = $this->getCriteriaRate();
+        $this->table_rate = $this->getTableRate();
 
-        $input = $this->getCommisionPercentage($this->input);
-
-        // $this->actual_rate = $input['actual_rate'];
-
-        // $card_commission = $this->getCardedCommission($input);
-        // $max_card_commission = $this->getCardedCommission($input, 'max');
+        $this->input = $this->getCommisionPercentage();
 
         // Quotable?
-        // dd($this->getKnockOuts($input), $input);
         $output['quotable'] = 'No';
 
-        if (! in_array('Fail', $this->getKnockOuts($input))) {
+        if (! in_array('Fail', $this->getKnockOuts())) {
             $output['quotable'] = 'Yes';
-            $this->calculateVariables($input);
+            $this->calculateVariables();
         } else {
             return $output;
         }
@@ -184,22 +175,18 @@ class AMMF
             'setup_risk_fee' => $this->total_actual_lender_fees - self::PPSR,
         ];
 
-        // dd($request->route('guid'));
-        //    dd($output);
-
         return $output;
     }
 
-    public function getKnockOuts($input)
+    public function getKnockOuts()
     {
-        $knockOuts['Term'] = $this->getTermKnockOutStatus($input);
-        $knockOuts['Credit History'] = $this->getCreditHistoryKnockOutStatus($input);
-        $knockOuts['Employment'] = $this->getEmploymentKnockOutStatus($input);
+        $knockOuts['Term'] = $this->getTermKnockOutStatus();
+        $knockOuts['Credit History'] = $this->getCreditHistoryKnockOutStatus();
+        $knockOuts['Employment'] = $this->getEmploymentKnockOutStatus();
         $knockOuts['Loan Size'] = $this->getLoanSizeKnockOutStatus(); // Min Loan Size $1500
         $knockOuts['Ex Bankrupt'] = $this->getBankruptKnockOutStatus();
-        $knockOuts['Asset Type'] = $this->getAssetTypeKnockOutStatus($input);
-        $knockOuts['Sale Type'] = $this->getSaleTypeKnockOutStatus($input);
-        // $knockOuts['BMT'] = $this->getBMTKnockOutStatus($input);
+        $knockOuts['Asset Type'] = $this->getAssetTypeKnockOutStatus();
+        $knockOuts['Sale Type'] = $this->getSaleTypeKnockOutStatus();
         $knockOuts['Self Declaration Rule'] = ($this->input['loan_product'] == 'Consumer Asset')
             ? 'Pass'
             : (($this->isSelfDec() || $this->input['business_income_verification_method'] == 'Lite Documentation') ? $this->getLowDocRules() : 'Pass');
@@ -220,7 +207,7 @@ class AMMF
             $rules += 1;
         }
 
-        if ($this->naf > 50000) { // Loan amount under $50,000
+        if ($this->naf > 50000) { // Loan amount above $50,000
             $rules += 1;
         }
 
@@ -262,27 +249,40 @@ class AMMF
         return CommonHelper::rate(60, $this->getComparisonRatePMT(), 30000, 0, 0) * 12;
     }
 
-    private function calculateVariables($input)  // calculate and save these variables instead of calling the function everytime on the fly
+    public function getCriteriaRate(): string
     {
-        $this->base_rate = $this->getBaseRate($input);
-        $this->maximum_rate = $this->getMaximumRate($input);
-        $this->requested_writing_rate = $this->getRequestedRate($input);
-        $this->writing_rate = $this->getWritingRate($input);
-        $this->actual_term = $this->getActualTerm($input);
+        if ($this->input['loan_product'] == 'Commercial Asset') {
+            return 'Standard';
+        }
 
-        $this->customer_rate = $this->getCustomerRate($input);
+        return match (true) {
+            empty($this->input['credit_score_range']) => 'Standard',
+            $this->input['credit_score_range'] < 500 => 'Limited',
+            $this->input['credit_score_range'] < 675 => 'Standard',
+            $this->input['credit_score_range'] < 800 => 'Prime',
+            default => 'Prime Plus'
+        };
+    }
 
-        $this->actual_comm_ex_gst = $this->getActualCommissionExGST($input);
+    private function calculateVariables()  // calculate and save these variables instead of calling the function everytime on the fly
+    {
+        $this->base_rate = $this->getBaseRate();
+        $this->maximum_rate = $this->getMaximumRate();
+        $this->requested_writing_rate = $this->getRequestedRate();
+        $this->writing_rate = $this->getWritingRate();
+        $this->actual_term = $this->getActualTerm();
 
-        $this->max_comm_ex_gst = $this->getMaxCommissionExGST($input);
+        $this->customer_rate = $this->getCustomerRate();
 
-        // dd($this->getActualCommissionExGST($input), $this->getMaxCommissionExGST($input));
+        $this->actual_comm_ex_gst = $this->getActualCommissionExGST();
 
-        $this->residual_amount = $this->getResidualAmount($input);
+        $this->max_comm_ex_gst = $this->getMaxCommissionExGST();
+
+        $this->residual_amount = $this->getResidualAmount();
 
         $this->applicable_commission_scale = $this->getApplicableCommissionScale();
-        $this->actual_broker_fee = $this->getActualBrokerFee($input);
-        $this->total_actual_lender_fees = $this->getTotalActualFees($input);
+        $this->actual_broker_fee = $this->getActualBrokerFee();
+        $this->total_actual_lender_fees = $this->getTotalActualFees();
     }
 
     private function getActualCustomerRate()
@@ -295,26 +295,25 @@ class AMMF
             ? $this->writing_rate : $this->getCalculationTable()['rate_in_comms'];
     }
 
-    private function getActualCommissionExGST($input)
+    private function getActualCommissionExGST()
     {
-        if ($input['loan_product'] == 'Consumer Asset') {
-            return $this->getCardedCommission($input) * $this->getCommissionMultiplier($input);
+        if ($this->input['loan_product'] == 'Consumer Asset') {
+            return $this->getCardedCommission() * $this->getCommissionMultiplier();
         }
 
         return 0;
-        // dd($this->getCardedCommission($input), $this->getCommissionMultiplier($input));
     }
 
-    private function getMaxCommissionExGST($input)
+    private function getMaxCommissionExGST()
     {
-        return $this->getCardedCommission($input, 'max') * $this->getCommissionMultiplier($input);
+        return $this->getCardedCommission('max') * $this->getCommissionMultiplier();
     }
 
-    private function getLoanSizeColumn($input)
+    private function getLoanSizeColumn()
     {
-        if ($input['amount_required'] < 35000) {
+        if ($this->input['amount_required'] < 35000) {
             return 'Under $35,000';
-        } elseif ($input['amount_required'] < 500000) {
+        } elseif ($this->input['amount_required'] < 500000) {
             return 'Over $35,000';
         } else {
             return '$500,000 to $999,999';
@@ -333,8 +332,6 @@ class AMMF
             $this->hidden_part2 = CommonHelper::pmt($this->base_rate / 12, $commission_term_calc, $this->naf, $this->residual_amount, CommonHelper::getPaymentTermsType($this->input['payment_terms']));
         }
 
-        // var_dump($this->base_rate);
-        // var_dump((CommonHelper::PMT($rate / 12, $commission_term_calc, $this->naf, $this->residual_amount) - $this->hidden_part2)*$this->actual_term);
         return (CommonHelper::pmt($rate / 12, $commission_term_calc, $this->naf, $this->residual_amount, CommonHelper::getPaymentTermsType($this->input['payment_terms'])) - $this->hidden_part2) * $this->actual_term;
     }
 
@@ -410,8 +407,6 @@ class AMMF
         $fv = $this->residual_amount;
         $fee = self::MONTHLY_ACCOUNT_FEE;
 
-        // dd($rate, $nper, $pv, $fv, CommonHelper::getPaymentTermsType($this->input['payment_terms']), $fee);
-
         return CommonHelper::pmt($rate / 12, $nper, $pv, $fv, CommonHelper::getPaymentTermsType($this->input['payment_terms'])) + $fee;
     }
 
@@ -426,41 +421,35 @@ class AMMF
         }
     }
 
-    private function getResidualAmount($input)
+    private function getResidualAmount()
     {
         $residualAmount = min(
-            (float) $input['balloon_requested'], (float) $this->getMaxAllowableResidual($input)
+            (float) $this->input['balloon_requested'], (float) $this->getMaxAllowableResidual()
         );
 
         return $residualAmount;
     }
 
-    private function getMaxAllowableResidual($input)
+    private function getMaxAllowableResidual()
     {
-        // if ($this->criteria_rate === 'Standard' || $input['amount_required'] < 12000)
-        // {
-        //     return 0;
-        // }
-        // return $input['amount_required'] * 0.4;
         $type = $this->getAssetType();
 
-        // $term = $this->getTermColumn();
-        return $this->getNAFBeforeFees($input) * (($this->getResidualAllowedPercentage($type, $this->actual_term, $input)) / 100);
+        return $this->getNAFBeforeFees() * (($this->getResidualAllowedPercentage($type, $this->actual_term)) / 100);
     }
 
-    private function getActualTerm($input)
+    private function getActualTerm()
     {
-        return $this->getAdjustedAcceptableAGETerm($input);
+        return $this->getAdjustedAcceptableAGETerm();
     }
 
-    private function getSaleTypeKnockOutStatus($input)
+    private function getSaleTypeKnockOutStatus()
     {
-        if ($input['vendor_type'] === 'Dealer') {
+        if ($this->input['vendor_type'] === 'Dealer') {
             return 'Pass';
         }
 
-        if ($input['vendor_type'] === 'Private Sale') {
-            if ($input['sub_asset_type'] === 'Boat - Trailered' || $input['sub_asset_type'] === 'Boat - Moared') {
+        if ($this->input['vendor_type'] === 'Private Sale') {
+            if ($this->input['sub_asset_type'] === 'Boat - Trailered' || $this->input['sub_asset_type'] === 'Boat - Moared') {
                 return 'Pass';
             }
         }
@@ -468,31 +457,31 @@ class AMMF
         return 'Fail';
     }
 
-    private function getTermKnockOutStatus($input)
+    private function getTermKnockOutStatus()
     {
-        if ($this->getActualTerm($input) >= 24) {
+        if ($this->getActualTerm() >= 24) {
             return 'Pass';
         }
 
         return 'Fail';
     }
 
-    private function getCreditHistoryKnockOutStatus($input)
+    private function getCreditHistoryKnockOutStatus()
     {
-        if ($input['credit_history'] === 'Unpaid Infringements') {
+        if ($this->input['credit_history'] === 'Unpaid Infringements') {
             return 'Fail';
         }
 
         return 'Pass';
     }
 
-    private function getEmploymentKnockOutStatus($input)
+    private function getEmploymentKnockOutStatus()
     {
         if (
-            $input['employment_type'] == '' ||
-            $input['employment_type'] == 'Self Employed - Sole Trader' ||
-            $input['employment_type'] == 'Self Employed - Company' ||
-            ! InputHelper::checkInputValue($input, 'term_current_employment')
+            $this->input['employment_type'] == '' ||
+            $this->input['employment_type'] == 'Self Employed - Sole Trader' ||
+            $this->input['employment_type'] == 'Self Employed - Company' ||
+            ! InputHelper::checkInputValue($this->input, 'term_current_employment')
         ) {
             return 'Pass';
         }
@@ -502,23 +491,23 @@ class AMMF
             'Casual' => 6,
         ];
 
-        return $this->getEmploymentRequirementsStatus($input, $threshold[$input['employment_type']]);
+        return $this->getEmploymentRequirementsStatus($threshold[$this->input['employment_type']]);
     }
 
     private function getLoanSizeKnockOutStatus()
     {
-        if ($this->getNAFBeforeFees($this->input) < 1500) {
+        if ($this->getNAFBeforeFees() < 1500) {
             return 'Fail';
         }
 
         return 'Pass';
     }
 
-    private function getAssetTypeKnockOutStatus($input)
+    private function getAssetTypeKnockOutStatus()
     {
         // =IF(Inputs!C4="LeisureGoods",IF(OR(Inputs!C5="Caravan",Inputs!C5="Camper Trailer",Inputs!C5="Motorhome"),"Fail","Pass"),"Fail")
-        if ($input['asset_type'] === 'Leisure Goods') {
-            if ($input['sub_asset_type'] === 'Caravan' || $input['sub_asset_type'] === 'Camper Trailer' || $input['sub_asset_type'] === 'Motorhome') {
+        if ($this->input['asset_type'] === 'Leisure Goods') {
+            if ($this->input['sub_asset_type'] === 'Caravan' || $this->input['sub_asset_type'] === 'Camper Trailer' || $this->input['sub_asset_type'] === 'Motorhome') {
                 return 'Fail';
             }
 
@@ -537,179 +526,14 @@ class AMMF
         return 'Pass';
     }
 
-    private function getCustomerRate($input)
+    private function getCustomerRate()
     {
         // =IF(Inputs!C3="Commercial Asset",H22,C38)
-        if ($input['loan_product'] == 'Commercial Asset') {
+        if ($this->input['loan_product'] == 'Commercial Asset') {
             return (float) $this->writing_rate;
         }
 
         return (float) $this->actual_rate;
-    }
-
-    private function getCriteriaRate($input)
-    {
-        if ($input['loan_product'] == 'Commercial Asset') {
-            $input['credit_score_range'] = 0;
-        }
-        // comprehensive credit score range
-        $arr = ['Unsure', '750 Plus', '600 - 749', '525 - 599', '0 - 524'];
-
-        if (in_array($input['credit_score_range'], $arr)) {
-            switch ($input['credit_score_range']) {
-                case '750 Plus':
-                    $input['credit_score_range'] = 750;
-
-                    break;
-
-                case '600 - 749':
-                    $input['credit_score_range'] = 600;
-
-                    break;
-
-                case '525 - 599':
-                    $input['credit_score_range'] = 525;
-
-                    break;
-
-                case '0 - 524':
-                    $input['credit_score_range'] = 0;
-
-                    break;
-
-                default:
-                    $input['credit_score_range'] = 0;
-
-                    break;
-            }
-        }
-
-        // dd($input['credit_score_range']);
-
-        $criteria_sum = $this->getCriteriaSum($input);
-
-        if ($input['credit_score_range'] < 1) {
-            $consumer_program = 'Prime';
-        } elseif ($input['credit_score_range'] < 400) {
-            $consumer_program = 'Limited';
-        } elseif ($input['credit_score_range'] < 600) {
-            $consumer_program = 'Standard';
-        } elseif ($input['credit_score_range'] < 800) {
-            $consumer_program = 'Prime';
-        } else {
-            $consumer_program = 'Prime Plus';
-        }
-
-        // get final consumer program
-        // =IF(AND(Q25="Limited",O68>=2),"Standard",IF(AND(Q25="Standard",O68>=3),"Prime",IF(AND(Q25="Prime",O68>=4),"Prime Plus",Q25)))
-
-        if ($consumer_program == 'Limited' && $criteria_sum >= 2) {
-            return 'Standard';
-        } elseif ($consumer_program == 'Standard' && $criteria_sum >= 3) {
-            return 'Prime';
-        } elseif ($consumer_program == 'Prime' && $criteria_sum >= 4) {
-            return 'Prime Plus';
-        } else {
-            return $consumer_program;
-        }
-
-        /* if ($criteria_sum >= 4)
-         {
-             return 'Prime Plus';
-         }
-         if ($criteria_sum === 3)
-         {
-             return 'Prime';
-         }
-         return 'Standard'; */
-    }
-
-    private function getCriteriaSum($input)
-    {
-        $criteria = $this->getCriteriaArray($input);
-        $sum = 0;
-
-        foreach ($criteria as $c) {
-            if ($c === 1) {
-                $sum++;
-            }
-        }
-
-        return $sum;
-    }
-
-    private function getCriteriaArray($input)
-    {
-        $criteria = [];
-        $criteria['deposit'] = $this->getDepositCriteria($input);
-        $criteria['employment'] = $this->getEmpolymentCriteria($input);
-        $criteria['years_residency'] = $this->getYearsResidency($input);
-        $criteria['home_owner'] = $this->getHomeOwnerCriteria($input);
-        // $criteria['credit_history'] = $this->getCreditHistoryCriteria($input);
-        // $criteria['previous_ymf'] = $this->getPreviousYMFCriteria($input);
-
-        return $criteria;
-    }
-
-    private function getYearsResidency($input)
-    {
-        if (! isset($input['term_current_residential'])) {
-            $input['term_current_residential'] = 0;
-        }
-
-        if ($input['term_current_residential'] < 1 || $input['term_current_residential'] >= 36) {
-            return 1;
-        }
-
-        return 0;
-    }
-
-    private function getDepositCriteria($input)
-    {
-        if (empty($input['deposit']) && empty($input['payout_amount']) && empty($input['trade_in_amount'])) {
-            return 0;
-        }
-        $vehicle_purchase_price = (float) ($input['vehicle_purchase_price']);
-        $deposit = (float) ($input['deposit']);
-        $payout_amount = (float) ($input['payout_amount']);
-        $trade_in_amount = (float) ($input['trade_in_amount']);
-
-        if (($vehicle_purchase_price * 0.20) < ($deposit + $trade_in_amount - $payout_amount)) {
-            return 1;
-        } else {
-            return 0;
-        }
-    }
-
-    private function getHomeOwnerCriteria($input)
-    {
-        if (in_array($input['residential_status'], ['Mortgage', 'Own Outright']) || $input['property_owner'] == 'Yes') {
-            return 1;
-        }
-
-        return 0;
-    }
-
-    private function getEmpolymentCriteria($input)
-    {
-        $continuityEmploymentTerm = $this->getContinuityEmploymentTerm($input);
-
-        return ($continuityEmploymentTerm == 0 || $continuityEmploymentTerm > 36) ? 1 : 0;
-    }
-
-    private function getContinuityEmploymentTerm($input)
-    {
-        $termCurrentEmployment = $input['term_current_employment'] ?? 0;
-
-        if ($termCurrentEmployment < 36) {
-            if (isset($input['term_previous_employment']) && isset($input['gap_between_jobs'])) {
-                $gap = ($input['gap_between_jobs'] < 5) ? $input['term_previous_employment'] : 0;
-
-                return (int) $termCurrentEmployment + (int) $gap;
-            }
-        }
-
-        return $termCurrentEmployment;
     }
 
     private function getMaxAgeAtEOT()
@@ -724,7 +548,7 @@ class AMMF
         return (in_array($this->input['residential_status'], ['Own Outright', 'Mortgage']) || $this->input['property_owner'] == 'Yes') ? 'Yes' : 'No';
     }
 
-    private function getAdjustedAcceptableAGETerm($input)
+    private function getAdjustedAcceptableAGETerm()
     {
         $maxAgeAtEOT = $this->getMaxAgeAtEOT();
         $requestedAgeAtEOT = InputHelper::getRequestedAgeAtEOT($this->input);
@@ -753,11 +577,11 @@ class AMMF
         return min(max(0, $condition1), $condition2);
     }
 
-    private function getEmploymentRequirementsStatus($input, int $threshold)
+    private function getEmploymentRequirementsStatus(int $threshold)
     {
-        if ($input['term_current_employment'] < $threshold) {
-            $term_entered = (int) ($input['term_current_employment'] +
-                (($input['gap_between_jobs'] < 5) ? $input['term_previous_employment'] : 0));
+        if ($this->input['term_current_employment'] < $threshold) {
+            $term_entered = (int) ($this->input['term_current_employment'] +
+                (($this->input['gap_between_jobs'] < 5) ? $this->input['term_previous_employment'] : 0));
 
             if ($term_entered > ($threshold - 1)) {
                 return 'Pass';
@@ -769,52 +593,41 @@ class AMMF
         return 'Pass';
     }
 
-    private function getNAF($input)
+    private function getNAF()
     {
-        // dd($this->input['amount_required'], $this->getActualBrokerFee($input), $this->getTotalActualFees($input));
         return $this->input['amount_required'] +
-                $this->getActualBrokerFee($input) +
-                $this->getTotalActualFees($input);
+                $this->getActualBrokerFee() +
+                $this->getTotalActualFees();
     }
 
-    private function getNAFBeforeFees($input)
+    private function getNAFBeforeFees()
     {
-        return $input['amount_required'];
+        return $this->input['amount_required'];
     }
 
-    private function getMaximumBrokerFee($input)
+    private function getMaximumBrokerFee()
     {
-        /* if ($input['sub_asset_type'] === 'Boat - Trailered')
-         {
-             return 990;
-         }
-         return 720; */
-
-        // if ($input['amount_required'] < 35000) {
-        // 	return 720;
-        // }
-
         return 990;
     }
 
-    private function getActualBrokerFee($input)
+    private function getActualBrokerFee()
     {
-        $requested_broker_fee = (float) ($input['requested_broker_fee']);
+        $requested_broker_fee = (float) ($this->input['requested_broker_fee']);
 
-        return min($requested_broker_fee, $this->getMaximumBrokerFee($input));
+        return min($requested_broker_fee, $this->getMaximumBrokerFee());
     }
 
-    private function getLenderEstablishmentFee($input)
+    private function getLenderEstablishmentFee()
     {
         return self::ESTABLISHMENT_FEE;
     }
 
-    private function getTotalActualFees($input)
+    private function getTotalActualFees()
     {
-        return $this->getLenderEstablishmentFee($input) + self::PPSR;
+        return $this->getLenderEstablishmentFee() + self::PPSR;
     }
 
-    private function getTable1Rate($input)
+    private function getTable1Rate()
     {
         $asset_type = 'Table1';
         $vendor_type = $this->input['vendor_type'];
@@ -829,7 +642,7 @@ class AMMF
         }
     }
 
-    private function getTable2Rate($input)
+    private function getTable2Rate()
     {
         $asset_type = 'Table2';
         $vendor_type = $this->input['vendor_type'];
@@ -844,7 +657,7 @@ class AMMF
         }
     }
 
-    private function getRateLoading($input)
+    private function getRateLoading()
     {
         /* if ($input['vehicle_condition'] === 'Used')
         {
@@ -855,21 +668,19 @@ class AMMF
 
         } */
 
-        return $this->getPrivateorUserd($input);
+        return $this->getPrivateorUsed();
     }
 
-    private function getCardedCommission($input, $max = null)
+    private function getCardedCommission($max = null)
     {
         if ($max) {
             return (5.0 / 100) * $this->naf;
         }
 
-        // dd($input['amount_required'], $this->naf, $input['base_rate_per']);
-        // dd($input['base_rate_per'] / 100 , $this->naf);
-        return ($input['base_rate_per'] / 100) * $this->naf;
+        return ($this->input['base_rate_per'] / 100) * $this->naf;
     }
 
-    private function getCommissionMultiplier($input)
+    private function getCommissionMultiplier()
     {
         $rates = [0.4, 0.7, 0.8, 1, 1, 1];
         $months = [24, 36, 48, 60, 72, 84];
@@ -878,9 +689,6 @@ class AMMF
         $count = count($rates) - 1;
 
         while ($x <= $count) {
-            // echo "<pre>";
-            // echo $this->actual_term .' <= '. $months[$x];
-            // echo "</pre>";
             if ($this->actual_term <= $months[$x]) {
                 return $rates[$x];
             }
@@ -889,19 +697,18 @@ class AMMF
         }
     }
 
-    private function getCommisionPercentage($input) // get Consumer Base Rate and Actual Rate
+    private function getCommisionPercentage() // get Consumer Base Rate and Actual Rate
     {
+        $input = $this->input;
+
         if ($input['loan_product'] == 'Consumer Asset') {
             // get carded rate
             $asset_type = 'Consumer Marine & Motorcycle';
-            $criteria = $this->criteria_rate;
-            $amount = $this->getLoanSizeColumn($input);
+            $amount = $this->getLoanSizeColumn();
 
             $card_base_rate = DB::connection('quotes')->table('ammf_base_rates')->where('asset_type', $asset_type)->where('criteria', $this->criteria_rate)->where('amount', $amount)->value('rate') ?: 0;
 
-            // $card_base_rate = 7.79;
-
-            $brate = $card_base_rate + $this->getRateLoading($input);
+            $brate = $card_base_rate + $this->getRateLoading();
             $requested_rate = ($brate - (float) ($input['customer_discount_rate']));
 
             $i = 0;
@@ -914,7 +721,6 @@ class AMMF
             while ($i <= 9) {
                 if (round($requested_rate, 2) >= round($brate, 2) && $stop != 1) {
                     $ar = $brate; // actual rate
-                    // $bper = $per; //base rate percentage
                     $bper = $per - (0.5 * $i);
                     $stop = 1;
                 }
@@ -926,14 +732,7 @@ class AMMF
                 }
 
                 // percentage
-
                 if ($i < 9) {
-                    $per1 = $per * $x;
-
-                    // echo '<pre>';
-                    // echo $x . '=> '. $per1 .'=>'. $i;
-                    // echo '</pre>';
-
                     $x = $x - 0.1;
                 }
 
@@ -941,63 +740,61 @@ class AMMF
             }
 
             $result['consumer_base_rate'] = $brate;
-            $result['card_base_rate'] = $card_base_rate + $this->getRateLoading($input);
+            $result['card_base_rate'] = $card_base_rate + $this->getRateLoading();
             $result['actual_rate'] = isset($ar) ? $ar : 0;
             $result['base_rate_per'] = $bper;
 
             $this->actual_rate = $result['actual_rate'];
 
-            $input = array_merge($input, $result);
+            $input = array_merge($this->input, $result);
         }
 
         return $input;
     }
 
-    private function getPrivateorUserd($input)
+    private function getPrivateorUsed()
     {
         // =IF(OR(Inputs!C13="Private Sale",Inputs!C14="Used"),0.5%,0%)
-        if ($input['vehicle_condition'] === 'Used' || $input['vehicle_condition'] === 'Private Sale') {
+        if ($this->input['vehicle_condition'] === 'Used' || $this->input['vehicle_condition'] === 'Private Sale') {
             return 0.5;
         }
 
         return 0;
     }
 
-    private function getTableRate($input)
+    private function getTableRate()
     {
-        if (($input['sub_asset_type'] === 'Boat - Trailered' || $input['sub_asset_type'] === 'Boat - Moared') && $this->naf >= 35000) {
-            $rate = $this->getTable1Rate($input);
+        if (($this->input['sub_asset_type'] === 'Boat - Trailered' || $this->input['sub_asset_type'] === 'Boat - Moared') && $this->naf >= 35000) {
+            $rate = $this->getTable1Rate();
         } else {
-            $rate = $this->getTable2Rate($input);
+            $rate = $this->getTable2Rate();
         }
 
         return $rate;
     }
 
-    private function getBaseRate($input)
+    private function getBaseRate()
     {
-        if ($input['loan_product'] == 'Commercial Asset') {
+        if ($this->input['loan_product'] == 'Commercial Asset') {
             $asset_type = 'Commercial Rate Plan';
             $criteria = 'New';
             $amount = ($this->naf < 35000) ? 'Base Rate <= $34,999 NAF' : 'Base Rate > $35,000 NAF';
 
             $card_base_rate = DB::connection('quotes')->table('ammf_base_rates')->where('asset_type', $asset_type)->where('criteria', $criteria)->where('amount', $amount)->value('rate') ?: 0;
 
-            if ($input['vehicle_condition'] === 'Used') {
+            if ($this->input['vehicle_condition'] === 'Used') {
                 return $card_base_rate + 1;
             }
 
             return $card_base_rate;
-        } elseif ($input['loan_product'] == 'Consumer Asset') {
-            return $input['consumer_base_rate'];
+        } elseif ($this->input['loan_product'] == 'Consumer Asset') {
+            return $this->input['consumer_base_rate'];
         } else {
             return 0;
         }
-
-        // return $this->table_rate + $this->getRateLoading($input);
     }
 
-    private function getWritingRate($input)
+    private function getWritingRate()
     {
         if ($this->requested_writing_rate > $this->maximum_rate) {
             return $this->maximum_rate;
@@ -1010,34 +807,34 @@ class AMMF
         return $this->requested_writing_rate;
     }
 
-    private function getMaximumRate($input)
+    private function getMaximumRate()
     {
-        if ($input['loan_product'] == 'Commercial Asset') {
+        if ($this->input['loan_product'] == 'Commercial Asset') {
             return (float) $this->base_rate + 7; // Add 7%
         }
 
-        return (float) $input['card_base_rate'];
+        return (float) $this->input['card_base_rate'];
     }
 
-    private function getRequestedRate($input)
+    private function getRequestedRate()
     {
-        if ($input['loan_product'] == 'Commercial Asset') {
-            return (float) ($input['requested_writing_rate']);
+        if ($this->input['loan_product'] == 'Commercial Asset') {
+            return (float) ($this->input['requested_writing_rate']);
         } else {
             return ($this->input['asset_broker'] == 'Yes')
-                ? ($this->maximum_rate - (float) ($input['customer_discount_rate']))
+                ? ($this->maximum_rate - (float) ($this->input['customer_discount_rate']))
                 : $this->maximum_rate - 2;
         }
     }
 
-    private function getSupportingDocs($input)
+    private function getSupportingDocs()
     {
         return ['Please check with lender.'];
     }
 
-    private function getResidualAllowedPercentage($type, $term, $input)
+    private function getResidualAllowedPercentage($type, $term)
     {
-        if ($this->getProductCanHaveBalloon($input) == 'Yes') {
+        if ($this->getProductCanHaveBalloon() == 'Yes') {
             $result = $this->getAMMFAllowableResidualsTable()
                 ->where('type', (string) $type)
                 ->where('term', (string) $term)
@@ -1060,9 +857,9 @@ class AMMF
         }
     }
 
-    private function getProductCanHaveBalloon($input)
+    private function getProductCanHaveBalloon()
     {
-        if ($this->criteria_rate === 'Standard' || $input['amount_required'] < 12000 || $this->actual_term > 60 ||
+        if ($this->criteria_rate === 'Standard' || $this->input['amount_required'] < 12000 || $this->actual_term > 60 ||
             $this->getTermColumn() == 99) {
             return 'No';
         } else {
@@ -1093,11 +890,11 @@ class AMMF
     private function getCalculationTable()
     {
         $variables = [];
-        $baseRate = $this->getBaseRate($this->input);
+        $baseRate = $this->getBaseRate();
         $oversRate = $this->getOversRate();
         $hiddenMaxVersion = $this->getHidden($this->maximum_rate) * 100;
-        $naf = $this->getNaf($this->input);
-        $residualAmount = $this->getResidualAmount($this->input);
+        $naf = $this->getNaf();
+        $residualAmount = $this->getResidualAmount();
 
         $variables['max_comms'] = ($hiddenMaxVersion * ($oversRate * 100)) * $this->applicable_commission_scale;
 

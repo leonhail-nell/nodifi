@@ -11,4 +11,6 @@ class Model extends BaseModel
     public $timestamps = false;
 
     protected $connection = 'quotes';
+
+    protected $guarded = [];
 }

@@ -6,8 +6,6 @@ namespace App\Quotes\Models;
 
 class QuoteLender extends Model
 {
-    protected $guarded = [];
-
     public function quoteLenderVariable()
     {
         return $this->hasMany(QuoteLenderVariable::class);
