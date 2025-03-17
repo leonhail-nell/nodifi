@@ -226,4 +226,33 @@ describe('it can process subscriptions from mycrm', function () {
             ->theme->primaryColour->toBe('#02bbb9')
             ->theme->logoPath->toBe("groups/{$group->id}/logos/One_Ledger_400px_03-19-16-08208.jpg");
     });
+
+    it('ensures a mycrm group defaults to support co-pilots submission', function () {
+        $data = test()->fixture('mycrm/subscription/package');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+
+        expect($group = Group::firstWhere('mycrm_id', '27523'))
+            ->not()->toBeNull()
+            ->mycrm_id->toBe('27523')
+            ->name->toBe('One Ledger Finance Pty Ltd')
+            ->abn->toBe('55660252451')
+            ->enterprise_id->toBeNull()
+            ->crm->toBe(Crm::MyCRM)
+            ->suburb->toBe('Port Melbourne')
+            ->state->toBe(AuState::VIC)
+            ->address->toBe('100 Collins Street')
+            ->postcode->toBe('3207')
+            ->service_plan_name->toBe('Member')
+            ->service_plan_code->toBe('MEMB.001')
+            ->broker_type->value->toBe(BrokerType::MortgageBroker->value);
+
+        expect($group->settings)
+            ->not()->toBeNull()
+            ->theme->primaryColour->toBe('#02bbb9')
+            ->theme->logoPath->toBe("groups/{$group->id}/logos/One_Ledger_400px_03-19-16-08208.jpg")
+            ->canSubmitCoPilot->toBeTrue();
+    });
 });

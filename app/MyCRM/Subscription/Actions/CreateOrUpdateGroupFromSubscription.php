@@ -40,6 +40,7 @@ final readonly class CreateOrUpdateGroupFromSubscription
 
         $group->settings->shouldCreateEngagement = in_array($subscription->business->servicePlanCode, self::SHOULD_CREATE_ENGAGEMENT, true);
         $group->settings->theme->primaryColour = $subscription->business->brandingColor;
+        $group->settings->canSubmitCoPilot = true;
 
         return $group;
     }
