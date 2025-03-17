@@ -55,7 +55,7 @@ final readonly class BrokerAcknowledgement implements CanGeneratePdf, Document
                 ->pluck('formatted_description')
                 ->filter(fn ($description) => filled($description))
                 ->implode(', ') ?: '-',
-            'brokerName' => $this->person->application->group->name ?: '-',
+            'brokerName' => $this->person->application->loan_writer?->name ?: '-',
             'brokerAbn' => $this->person->application->group->abn ?: '-',
         ];
     }

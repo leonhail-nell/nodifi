@@ -57,6 +57,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $credit_guide_and_quote_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $fact_find_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus $broker_acknowledgement_status
  * @property-read string|null $external_link
  */
 #[
@@ -423,6 +424,16 @@ class Person extends Model implements FamResource, Nameable
     public function calculators(): MorphToMany
     {
         return $this->morphToMany(Calculator::class, 'calculatable');
+    }
+
+    public function brokerAcknowledgement(): HasOne
+    {
+        return $this->hasOne(BrokerAcknowledgement::class)->latest();
+    }
+
+    public function brokerAcknowledgements(): HasMany
+    {
+        return $this->hasMany(BrokerAcknowledgement::class);
     }
 
     public function scopeOrphaned(Builder $query)
@@ -974,6 +985,19 @@ class Person extends Model implements FamResource, Nameable
         return Attribute::make(
             get: function () {
                 return $this->application->users->pluck('email')->contains($this->email) ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
+            }
+        );
+    }
+
+    protected function brokerAcknowledgementStatus(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match (true) {
+                $this->brokerAcknowledgement?->isVoid() => IndividualDetailsStatus::Void,
+                $this->brokerAcknowledgement?->isExpiring() => IndividualDetailsStatus::Expired,
+                $this->brokerAcknowledgement?->isSigned() => IndividualDetailsStatus::Signed,
+                $this->brokerAcknowledgement?->isSent() => IndividualDetailsStatus::Sent,
+                default => IndividualDetailsStatus::NotSent
             }
         );
     }

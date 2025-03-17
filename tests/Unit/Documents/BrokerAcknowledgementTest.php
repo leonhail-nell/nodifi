@@ -19,8 +19,10 @@ describe(BrokerAcknowledgement::class, function () {
     it('formats data correctly', function () {
         Date::setTestNow('2025-03-05 00:00:00');
 
+        $actor = $this->resolveActor('user');
+
         /** @var Application $application */
-        $application = tap(Application::factory()->create([
+        $application = tap(Application::factory()->owned($actor)->create([
             'id' => '123456',
             'group_id' => Group::factory([
                 'name' => 'Bobs Finance House Pty Ltd',
@@ -50,7 +52,7 @@ describe(BrokerAcknowledgement::class, function () {
             ->toLender->toBe('Westpac')
             ->applicantName->toBe('Jane Smith')
             ->descriptionOfGoods->toBe('2019 TESLA MODEL S TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC, 2021 TESLA MODEL Y LONG RANGE MY23 5D WAGON NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC')
-            ->brokerName->toBe('Bobs Finance House Pty Ltd')
+            ->brokerName->toBe($application->loan_writer->name)
             ->brokerAbn->toBe('22233445566');
     });
 });

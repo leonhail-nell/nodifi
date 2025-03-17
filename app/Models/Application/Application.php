@@ -377,6 +377,11 @@ class Application extends Model
         return $this->hasMany(PrivacyDisclosure::class);
     }
 
+    public function brokerAcknowledgements(): HasMany
+    {
+        return $this->hasMany(BrokerAcknowledgement::class);
+    }
+
     /**
      * Return purchases attached.
      */

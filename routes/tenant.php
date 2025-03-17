@@ -12,6 +12,7 @@ use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Auth\ConfirmTwoFactorAndLogInController;
 use App\Http\Controllers\Auth\SetupTwoFactorAuthenticationController;
+use App\Http\Controllers\BrokerAcknowledgementController;
 use App\Http\Controllers\Pages\AbnLookupController;
 use App\Http\Controllers\Pages\AmortisationCalculatorController;
 use App\Http\Controllers\Pages\ApplicationController;
@@ -96,6 +97,7 @@ Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->
 Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm-setup');
 
 Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
+Route::get('broker-acknowledgement/{hashId}', BrokerAcknowledgementController::class)->name('broker-acknowledgement');
 
 // This is for the old SF org and will be removed
 Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Box\Jobs;
 
+use App\Jobs\MarkBrokerAcknowledgementAsSigned;
 use App\Jobs\MarkPrivacyAsSigned;
 use Spatie\WebhookClient\Jobs\ProcessWebhookJob as SpatieProcessWebhookJob;
 
@@ -18,5 +19,6 @@ class ProcessBoxSignWebhook extends SpatieProcessWebhookJob
         }
 
         MarkPrivacyAsSigned::dispatch($signRequestId);
+        MarkBrokerAcknowledgementAsSigned::dispatch($signRequestId);
     }
 }

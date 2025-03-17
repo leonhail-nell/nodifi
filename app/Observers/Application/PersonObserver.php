@@ -19,5 +19,9 @@ class PersonObserver
         if ($person->privacyDisclosure?->willBeVoid($changed)) {
             $person->privacyDisclosure->void();
         }
+
+        if ($person->brokerAcknowledgement?->willBeVoid($changed)) {
+            $person->brokerAcknowledgement->void();
+        }
     }
 }

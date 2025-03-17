@@ -73,6 +73,14 @@ export const IndividualDetails = ({ application, applicantType }: IndividualDeta
                 label={`BID: ${person.bidStatus}`}
               />
             )}
+
+            {person.brokerAcknowledgementStatus && (
+              <Chip
+                size="small"
+                variant={IndividualDetailsStatusVariant[person.brokerAcknowledgementStatus]}
+                label={`Broker Acknowledgement: ${person.brokerAcknowledgementStatus}`}
+              />
+            )}
           </Stack>
         </Stack>
       ))}

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Box;
 
 use App\Box\Jobs\ProcessBoxSignWebhook;
+use App\Models\Application\BrokerAcknowledgement;
 use App\Models\Application\PrivacyDisclosure;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
@@ -48,6 +49,22 @@ it('updates the privacy disclosure once signed', function () {
     ])->assertOk();
 
     $this->assertEquals(Date::now(), $privacyDisclosure->refresh()->signed_at);
+});
+
+it('updates the broker acknowledgement once signed', function () {
+    $this->freezeSecond();
+
+    $brokerAcknowledgement = BrokerAcknowledgement::factory()->current()->create([
+        'document_id' => '9a1b0563-0877-4874-a0ac-8eace7660e29',
+    ]);
+
+    $body = $this->fixture('box/webhook-sign-completed', false);
+
+    $this->post(route('webhook-client-box-sign'), json_decode($body, true), [
+        'box-delivery-timestamp' => '2020-01-01',
+        'box-signature-primary' => signBoxWebhookContent(),
+    ])->assertOk();
+    $this->assertEquals(Date::now(), $brokerAcknowledgement->refresh()->signed_at);
 });
 
 function signBoxWebhookContent(string $content = '', string $timestamp = '2020-01-01'): string
