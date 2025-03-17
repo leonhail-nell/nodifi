@@ -14,6 +14,7 @@ use App\Enums\Applications\ProductType;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
@@ -87,7 +88,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             fuelEfficient: (bool) ($input['fuelEfficient'] ?? ''),
             gstFreeAmount: $input['gstFreeAmount'] ?? '0.00',
             paymentTerms: PaymentTerm::tryFrom($input['paymentTerms'] ?? '') ?: PaymentTerm::inArrears(),
-            loanReason: $input['loanReason'] ?? '',
+            loanReason: (string) PersonalLoanReason::tryFrom($input['loanReason'] ?? null) ?: '',
             term: $input['term'] ?? '60',
             paymentFrequency: PaymentFrequency::tryFrom($input['paymentFrequency'] ?? '') ?: PaymentFrequency::Monthly,
             wholesaleRate: $input['wholesaleRate'] ?? '5.00',
@@ -187,7 +188,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             fuelEfficient: $this->fuelEfficient,
             gstFreeAmount: $this->gstFreeAmount,
             paymentTerms: $this->paymentTerms,
-            loanReason: $this->loanReason,
+            loanReason: (string) PersonalLoanReason::tryFrom($loan->personal_loan_reason) ?: '',
             term: $this->term,
             paymentFrequency: $this->paymentFrequency,
             wholesaleRate: $this->wholesaleRate,

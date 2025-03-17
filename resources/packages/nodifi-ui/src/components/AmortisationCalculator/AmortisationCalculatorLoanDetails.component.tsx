@@ -5,6 +5,7 @@ import {
   PaymentTermsOptions,
   ProductType,
   TypeOfProductType,
+  loanReasonOptions,
 } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { EnumsFinancialMethod } from '@/types/enums';
@@ -12,20 +13,20 @@ import { itemExists } from '@/utils';
 import { Autocomplete, Box, InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { useCallback } from 'react';
-import { Control, Controller, UseFormRegister, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
+import { Control, Controller, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 
 type AmortisationCalculatorLoanDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   type: TypeOfProductType;
-  register: UseFormRegister<AmortisationCalculatorFormSchemaType>;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
+  disablePersonalLoan: boolean;
 };
 
 export const AmortisationCalculatorLoanDetails = ({
   control,
   type,
   trigger,
-  register,
+  disablePersonalLoan = false,
 }: AmortisationCalculatorLoanDetailsProps) => {
   const { errors } = useFormState({ control });
   const balloonMethod = useWatch({ control, name: 'balloon.method' });
@@ -69,17 +70,33 @@ export const AmortisationCalculatorLoanDetails = ({
           </Grid>
         )}
 
-        {itemExists([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], type) && (
+        {itemExists([ProductType.PersonalLoan], type) && (
           <Grid size={{ xs: 8 }}>
-            {itemExists([ProductType.PersonalLoan], type) && (
-              <FieldWrapper
-                fieldId={'loanReason'}
-                label={'Loan Reason'}
-                error={!!errors.loanReason}
-                errorMessage={errors.loanReason?.message}
-                renderField={(error, id) => <TextField id={id} error={error} {...register('loanReason')} />}
-              />
-            )}
+            <FieldWrapper
+              fieldId={'loanReason'}
+              label={'Personal Loan Reason'}
+              error={!!errors.loanReason}
+              errorMessage={errors.loanReason?.message}
+              renderField={(error, id) => (
+                <Controller
+                  control={control}
+                  name={'loanReason'}
+                  render={({ field: { ref, onChange, value, ...field } }) => (
+                    <Autocomplete
+                      id={id}
+                      onChange={(_, data) => {
+                        onChange(data?.value ?? null);
+                      }}
+                      value={loanReasonOptions?.find((option) => option.value === value) ?? null}
+                      isOptionEqualToValue={(option, value) => option.value === value?.value}
+                      options={loanReasonOptions}
+                      renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                      disabled={disablePersonalLoan}
+                    />
+                  )}
+                />
+              )}
+            />
           </Grid>
         )}
 

@@ -105,6 +105,7 @@ export const AmortisationCalculator = () => {
         values: {
           ...defaultFormValues,
           type: fromApplicationProductType(applicationData.productType ?? ProductType.ChattelMortgageSSA),
+          loanReason: applicationData.loan?.personalLoanReason ?? '',
         },
       }),
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),

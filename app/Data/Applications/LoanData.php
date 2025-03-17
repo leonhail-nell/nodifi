@@ -12,6 +12,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
 use DateTimeImmutable;
@@ -50,7 +51,7 @@ class LoanData extends Data
         public MoneyData $riskFee,
         public MoneyData $ppsrFee,
         public MoneyData $totalBankFees,
-        public string $personalLoanReason,
+        public ?PersonalLoanReason $personalLoanReason,
         public MoneyData $payoutQuote,
         public ?DateTimeImmutable $payoutExpiry,
         public MoneyData $actualPayoutAmount,
@@ -104,7 +105,7 @@ class LoanData extends Data
             MoneyData::from($loan->actual_risk_fee),
             MoneyData::from($loan->actual_ppsr_fee),
             MoneyData::from($totalBankFees),
-            $loan->personal_loan_reason ?: '',
+            PersonalLoanReason::tryFrom($loan->personal_loan_reason),
             MoneyData::from($loan->payout_quote),
             $loan->payout_expiry ?: null,
             MoneyData::from($loan->actual_payout_amount),

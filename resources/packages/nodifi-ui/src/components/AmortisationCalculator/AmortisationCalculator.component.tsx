@@ -450,11 +450,21 @@ export const AmortisationCalculator = ({
             <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Loan Details</Typography>
+                {!isQuoteCalculator && type === ProductType.PersonalLoan && (
+                  <Typography variant="small">
+                    The Personal Loan Reason is populated from this application's loan details.
+                  </Typography>
+                )}
               </Stack>
             </Grid>
 
             <Grid size={{ xs: 12, md: 9 }}>
-              <AmortisationCalculatorLoanDetails control={control} type={type} register={register} trigger={trigger} />
+              <AmortisationCalculatorLoanDetails
+                control={control}
+                type={type}
+                trigger={trigger}
+                disablePersonalLoan={!isQuoteCalculator}
+              />
             </Grid>
           </Grid>
 
