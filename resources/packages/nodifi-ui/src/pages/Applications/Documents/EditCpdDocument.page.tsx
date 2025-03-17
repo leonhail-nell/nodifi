@@ -111,7 +111,7 @@ export const EditCpdDocument = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Deal Enablement" to={'../loan-details'} />
+        <NavigationBack label="Application Summary" to={'../loan-details'} />
 
         <PageTitle title={'CPD Document'} />
       </PageHeader>

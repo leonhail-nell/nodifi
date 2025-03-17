@@ -267,7 +267,7 @@ export const AmortisationCalculator = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack onClick={() => navigate(-1)} label={'Deal Enablement'} />
+        <NavigationBack onClick={() => navigate(-1)} label={'Application Summary'} />
 
         <PageTitle
           title={'Loan Calculator'}

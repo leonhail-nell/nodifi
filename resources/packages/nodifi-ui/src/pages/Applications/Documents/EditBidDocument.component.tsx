@@ -114,7 +114,7 @@ export const EditBidDocument = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Deal Enablement" to={'../loan-details'} />
+        <NavigationBack label="Application Summary" to={'../loan-details'} />
 
         <PageTitle title={'BID Document'} />
       </PageHeader>

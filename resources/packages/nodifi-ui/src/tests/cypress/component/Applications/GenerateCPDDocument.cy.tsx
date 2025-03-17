@@ -11,6 +11,7 @@ describe('Generate CPD Document', () => {
   });
 
   it('can render cpd document', () => {
+    cy.contains('Application Summary').should('exist');
     cy.contains('CPD Document').should('exist');
     cy.contains('Primary Lender').should('exist');
     cy.contains('Client Preferences and Priorities').should('exist');
