@@ -34,7 +34,7 @@ export const GenerateBrokerAcknowledgementDialog = ({ application }: { applicati
         },
         onError: () => {
           addNotification({
-            title: 'Failed to generate broker acknowledgement.',
+            title: 'Failed to send broker acknowledgement.',
             severity: 'error',
           });
           setSelectedPerson(null);
@@ -76,12 +76,12 @@ export const GenerateBrokerAcknowledgementDialog = ({ application }: { applicati
 
   return (
     <BaseDialog
-      title="Generate Broker Acknowledgement"
+      title="Send Broker Acknowledgement"
       titleProps={{
         variant: 'h6',
       }}
       primaryAction={{
-        text: 'Generate',
+        text: 'Send',
         onClick: handleGenerateBrokerAcknowledgement,
         buttonProps: {
           variant: 'text',
@@ -125,7 +125,7 @@ export const GenerateBrokerAcknowledgementDialog = ({ application }: { applicati
       {generateBrokerAcknowledgementError && (
         <Alert severity={'error'}>
           <Typography variant={'body2'} fontWeight={400}>
-            Failed to generate document.
+            Failed to send document.
           </Typography>
         </Alert>
       )}

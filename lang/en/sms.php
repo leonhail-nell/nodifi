@@ -14,7 +14,7 @@ return [
         'commercial' => "Hi :name,\nThe link below will take you to our privacy consent form to sign securely. Please sign the document to accept the terms. If you have any questions, you can reach out to your broker directly.\n:url",
     ],
 
-    'broker_acknowledgement' => "Hi :name,\nThe link below will take you to broker acknowledgement form to sign securely. If you have any questions, you can reach out to your broker directly.\n:url",
+    'broker_acknowledgement' => "Hi :name,\nThe link below will take you to our Broker Acknowledgement document to sign securely. If you have any questions, you can reach out to your broker directly.\n:url",
 
     'templates' => [
         'Lead' => [

@@ -62,12 +62,18 @@
         </div>
 
         <div class="row text-lg" style="margin-top: 8em">
-            <div class="col-5" style="border-bottom: 1px solid #CCCCCC;">
-                Client <p style="width: 100%; height: 100%; color: white">[[s|1]]</p>
+            <div class="col-5" style="border-bottom: 1px solid #CCCCCC; ">
+                Client 
+                <p style="width: 100%; height: 100%; color: white">
+                  <div style="font-size: 36px; line-height: 36px; color: white;">[[s|1]]</div>
+                </p>
             </div>
             <div class="col-2"></div>
             <div class="col-5" style="border-bottom: 1px solid #CCCCCC;">
-                Date <p style="width: 100%; height: 100%; color: white">[[d|1]]</p>
+                Date 
+                <p style="width: 100%; height: 100%; color: white">
+                <div style="font-size: 18px; color: white; width: 100%; height: 30px">[[d|1]]</div>
+              </p>
             </div>
         </div>
     </body>

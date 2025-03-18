@@ -141,7 +141,7 @@ export const ApplicationHeaderMenu = ({
           icon: <DescriptionOutlined />,
         },
         {
-          label: 'Generate Broker Acknowledgement',
+          label: 'Send Broker Acknowledgement',
           onClick: handleGenerateBrokerAcknowledgement,
           icon: <DescriptionOutlined />,
         },
@@ -181,7 +181,7 @@ export const ApplicationHeaderMenu = ({
         icon: <DescriptionOutlined />,
       },
       {
-        label: 'Generate Broker Acknowledgement',
+        label: 'Send Broker Acknowledgement',
         onClick: handleGenerateBrokerAcknowledgement,
         icon: <DescriptionOutlined />,
       },

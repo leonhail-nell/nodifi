@@ -1,4 +1,3 @@
-import { useDownload } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
@@ -10,24 +9,14 @@ type GenerateBrokerAcknowledgementRequest = {
 export const useGenerateBrokerAcknowledgement = () => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
-  const { download } = useDownload();
 
   return useMutation({
     mutationFn: ({ application, person }: GenerateBrokerAcknowledgementRequest) =>
-      client.post<Blob>(
-        `applications/${application}/enablement/broker-acknowledgement/recipients/${person}/generate`,
-        undefined,
-        {
-          responseType: 'blob',
-        }
+      client.post<App.Enablement.Data.Responses.BrokerAcknowledgementData>(
+        `applications/${application}/enablement/broker-acknowledgement/recipients/${person}/generate`
       ),
-    onSuccess: (data, { application }) => {
+    onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
-
-      download({
-        data,
-        filename: `test`,
-      });
     },
   });
 };
