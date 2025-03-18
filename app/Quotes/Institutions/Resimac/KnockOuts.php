@@ -28,6 +28,8 @@ class KnockOuts extends Calculations
 
     protected $customKnockout = false;
 
+    protected $primeMoverPropertyOwner = false;
+
     public function __construct($input, $constant)
     {
         parent::__construct($input, $constant);
@@ -38,7 +40,7 @@ class KnockOuts extends Calculations
         if (
             $this->term && $this->loan_usage && $this->loan_minimum && $this->max_loan
             && $this->deposit && $this->credit_history && $this->asset_knock_out
-            && $this->credit_score && $this->ltv && $this->customKnockout
+            && $this->credit_score && $this->ltv && $this->customKnockout && $this->primeMoverPropertyOwner
         ) {
             return true;
         }
@@ -59,6 +61,7 @@ class KnockOuts extends Calculations
             'asset_knock_out' => $this->asset_knock_out ? 'Pass' : 'Fail',
             'credit_score' => $this->credit_score ? 'Pass' : 'Fail',
             'ltv' => $this->ltv ? 'Pass' : 'Fail',
+            'primeMoverPropertyOwner' => $this->primeMoverPropertyOwner ? 'Pass' : 'Fail',
         ];
     }
 
@@ -125,5 +128,14 @@ class KnockOuts extends Calculations
     public function assessCustomKnockout()
     {
         $this->customKnockout = ($this->input['credit_score_range'] == 0 || $this->input['credit_score_range'] >= $this->getActuaCreditScore());
+    }
+
+    public function assessPrimeMoverPropertyOwner()
+    {
+        if ($this->input['sub_asset_type'] === 'Prime Mover') {
+            $this->primeMoverPropertyOwner = ($this->isPropertyOwner() === 'Yes');
+        } else {
+            $this->primeMoverPropertyOwner = true;
+        }
     }
 }

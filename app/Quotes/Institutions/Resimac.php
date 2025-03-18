@@ -28,7 +28,7 @@ class Resimac
 
     const MAX_ALLOWABLE_RESIDUAL = 0;
 
-    const MAX_RATE_LOADING = 3;
+    const MAX_RATE_LOADING = 4;
 
     protected $name = 'Resimac';
 
@@ -96,6 +96,7 @@ class Resimac
         $knockouts->assesCreditHistoryandBankruptcy();
         $knockouts->assesAssetKnockOut();
         $knockouts->assessCreditScore();
+        $knockouts->assessPrimeMoverPropertyOwner();
 
         if ($knockouts->proceed()) {
             $actual_base_rate = $variables->getActualBaseRate();

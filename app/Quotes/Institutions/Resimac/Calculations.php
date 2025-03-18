@@ -4,6 +4,7 @@ namespace App\Quotes\Institutions\Resimac;
 
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Models\Rates\ResimacBaseRate;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
@@ -771,7 +772,7 @@ class Calculations
         $rate_loadings['Private Sale'] = 0;
 
         if ($this->input['vendor_type'] == 'Private Sale') {
-            $rate_loadings['Private Sale'] = 1;
+            $rate_loadings['Private Sale'] = 2;
         }
 
         $rate_loadings['Premium Plus'] = 0;
@@ -831,45 +832,26 @@ class Calculations
 
     private function getLoanSizeRow()
     {
-        /*if ($this->naf > 100000) {
-            return '$100k - $250k';
-        }elseif ($this->naf > 50000) {
-            return '$50k - $100k';
-        }else{
-            return '$5k - $50k';
-        }*/
-
         return '$5 - $250k';
     }
 
     private function getApplicableRate()
     {
-        $applicable_rate = 0;
-        $loan_size = $this->getLoanSizeRow();
         $chart = array_sum($this->getRateChartSelection());
 
-        if ($chart == 4 && $this->vehicle_age > 3) {
-            $category = 'Motor Vehicle Over 3 Years';
-        } elseif ($chart == 4) {
-            $category = 'Motor Vehicle';
-        } elseif ($chart == 1) {
-            $category = 'Primary Assets';
-        } elseif ($chart == 2) {
-            $category = 'Secondary Assets';
-        } else {
-            $category = 'N/A';
-        }
+        $category = match (true) {
+            $chart == 4 && $this->vehicle_age > 3 => 'Motor Vehicle Over 3 Years',
+            $chart == 4 => 'Motor Vehicle',
+            $chart == 1 && $this->vehicle_age > 3 => 'Primary Assets Over 3 Years',
+            $chart == 1 => 'Primary Assets',
+            $chart == 2 => 'Secondary Assets',
+            default => 'N/A'
+        };
 
-        $result = DB::connection('quotes')->table('resimac_base_rates')
-            ->where('category', $category)
-            ->where('loan_size', $loan_size)
-            ->first();
-
-        if ($result) {
-            $applicable_rate = $result->rate;
-        }
-
-        return $applicable_rate;
+        return ResimacBaseRate::where([
+            'category' => $category,
+            'loan_size' => $this->getLoanSizeRow(),
+        ])->value('rate') ?: 0;
     }
 
     private function maxBrokerage()

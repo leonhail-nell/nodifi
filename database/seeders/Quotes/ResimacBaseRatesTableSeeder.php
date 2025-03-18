@@ -14,7 +14,7 @@ class ResimacBaseRatesTableSeeder extends Seeder
             [
                 'category' => 'Motor Vehicle',
                 'loan_size' => '$5 - $250k',
-                'rate' => 7.44,
+                'rate' => 7.48,
             ],
             [
                 'category' => 'Motor Vehicle Over 3 Years',
@@ -24,17 +24,22 @@ class ResimacBaseRatesTableSeeder extends Seeder
             [
                 'category' => 'Primary Assets',
                 'loan_size' => '$5 - $250k',
-                'rate' => 7.99,
+                'rate' => 8.49,
+            ],
+            [
+                'category' => 'Primary Assets Over 3 Years',
+                'loan_size' => '$5 - $250k',
+                'rate' => 9.24,
             ],
             [
                 'category' => 'Secondary Assets',
                 'loan_size' => '$5 - $250k',
-                'rate' => 11.59,
+                'rate' => 11.89,
             ],
             [
                 'category' => 'Tertiary Assets',
                 'loan_size' => '$5k - $125k',
-                'rate' => 13.39,
+                'rate' => 13.59,
             ],
         ]);
     }
