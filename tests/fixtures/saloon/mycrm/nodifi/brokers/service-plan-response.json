@@ -1,0 +1,11 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "content-type": "application\/json; charset=utf-8",
+        "date": "Tue, 18 Feb 2025 01:40:28 GMT",
+        "server": "istio-envoy",
+        "x-envoy-upstream-service-time": "71",
+        "transfer-encoding": "chunked"
+    },
+    "data": "{\"orgs\":[{\"orgId\":6212,\"servicePlanName\":\"Partner\",\"servicePlanInternalCode\":\"PTNR.001\"}]}"
+}

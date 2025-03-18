@@ -12,9 +12,11 @@ use App\User;
 use DateTime;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TenantedTestCase;
 
+#[Group('MyCRM')]
 class ApplicationTransformTest extends TenantedTestCase
 {
     #[Test]

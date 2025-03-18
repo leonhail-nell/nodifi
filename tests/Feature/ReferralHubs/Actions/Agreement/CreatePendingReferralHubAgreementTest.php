@@ -8,7 +8,7 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\Nodifi\Money\Money;
 use App\ReferralHubs\Actions\Agreement\CreatePendingReferralHubAgreement;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
@@ -17,15 +17,15 @@ use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
 use App\User;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
     ]);
 
     $group = Group::factory()->withBrokerDetails()->create();

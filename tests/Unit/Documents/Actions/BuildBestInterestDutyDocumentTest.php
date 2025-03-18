@@ -9,17 +9,17 @@ use App\Models\Application\Application;
 use App\Models\Application\BidLender;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\User;
 use Illuminate\Support\Facades\Date;
 use RuntimeException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('MyCRM');
 
 beforeEach(function () {
     Date::setTestNow('2024-01-10');
@@ -38,8 +38,8 @@ it('throws if bid is missing on the application', function () {
 
 it('gets data from mycrm and generates a bid document', function () {
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
     ]);
 
     $group = Group::factory()->create([
@@ -99,8 +99,8 @@ it('gets data from mycrm and generates a bid document', function () {
 
 it('gets logo path from mycrm and generates a bid document', function () {
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
     ]);
 
     $group = Group::factory()->create([

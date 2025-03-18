@@ -7,7 +7,7 @@ namespace App\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
-use App\MyCRM\Data\CreditLicense;
+use App\MyCRM\Data\Brokers\BrokerLicenseData;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
@@ -18,7 +18,7 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
     public function __construct(
         Person $applicant,
         private Application $application,
-        private CreditLicense $creditLicense,
+        private BrokerLicenseData $creditLicense,
     ) {
         parent::__construct($applicant);
     }

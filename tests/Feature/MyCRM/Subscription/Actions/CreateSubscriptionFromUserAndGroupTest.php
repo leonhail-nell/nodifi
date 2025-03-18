@@ -10,7 +10,7 @@ use App\MyCRM\Subscription\Data\Subscription;
 use App\User;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('MyCRM');
 
 describe(CreateSubscriptionFromUserAndGroup::class, function () {
     it('throws if no default group', function () {

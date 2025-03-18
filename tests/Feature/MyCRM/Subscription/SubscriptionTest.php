@@ -22,7 +22,11 @@ use Tests\Concerns\HasPayloads;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, HasPayloads::class, MocksGuzzle::class);
+uses(
+    TenantedTestCase::class,
+    HasPayloads::class,
+    MocksGuzzle::class
+)->group('MyCRM');
 
 beforeEach(function () {
     Config::set('features.provision_users_via_nodifi.enabled', true);

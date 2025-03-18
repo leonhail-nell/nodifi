@@ -5,15 +5,13 @@ declare(strict_types=1);
 namespace App\MyCRM\Subscription\Actions;
 
 use App\Exceptions\UserException;
-use App\MyCRM\Subscription\Data\Address;
-use App\MyCRM\Subscription\Data\Business;
-use App\MyCRM\Subscription\Data\Subscription;
-use App\MyCRM\Subscription\Data\User;
+use App\MyCRM\Subscription\Data;
 use App\Nodifi\Enum\RoleName;
+use App\User;
 
 final readonly class CreateSubscriptionFromUserAndGroup
 {
-    public function __invoke(\App\User $user): Subscription
+    public function __invoke(User $user): Data\Subscription
     {
         throw_if(
             is_null($user->defaultGroup),
@@ -22,8 +20,8 @@ final readonly class CreateSubscriptionFromUserAndGroup
 
         $group = $user->defaultGroup;
 
-        return new Subscription(
-            business: new Business(
+        return new Data\Subscription(
+            business: new Data\Business(
                 partnerRt: 'Nodifi Organisation',
                 inboundPartnerId: $group->id,
                 abn: $group->abn,
@@ -40,7 +38,7 @@ final readonly class CreateSubscriptionFromUserAndGroup
                 phone: $group->phone,
                 email: $group->email
             ),
-            user: new User(
+            user: new Data\User(
                 firstName: $user->first_name,
                 lastName: $user->last_name,
                 email: $user->email,
@@ -52,7 +50,7 @@ final readonly class CreateSubscriptionFromUserAndGroup
                 contractorAbn: $user->contractor_abn,
                 brokerManager: $user->broker_manager,
             ),
-            address: new Address(
+            address: new Data\Address(
                 suburb: $group->suburb,
                 state: $group->state?->full(),
                 postCode: $group->postcode,

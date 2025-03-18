@@ -6,7 +6,10 @@ use App\MyCRM\Subscription\Data\Subscription;
 use Tests\Concerns\HasPayloads;
 use Tests\TestCase;
 
-uses(TestCase::class, HasPayloads::class);
+uses(
+    TestCase::class,
+    HasPayloads::class
+)->group('MyCRM');
 
 describe(Subscription::class, function () {
     it('can deserialize subscription payload', function (string $fixture) {

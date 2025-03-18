@@ -1,9 +1,9 @@
 {
-    "Title": "Commercial - Company - Collier Mills",
-    "NodifiApplicationId": "882774021928599552",
-    "NodifiApplicationGuid": "a7058e15-674b-439f-ad34-c675c622fd6a",
-    "Entity": {
-        "Name": "Collier Mills",
-        "PartyType": "Company"
+    "title": "Commercial - Company - Collier Mills",
+    "nodifiApplicationId": 882774021928599552,
+    "nodifiApplicationGuid": "a7058e15-674b-439f-ad34-c675c622fd6a",
+    "entity": {
+        "name": "Collier Mills",
+        "partyType": "Company"
     }
 }

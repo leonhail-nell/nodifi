@@ -1,0 +1,32 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Date": "Tue, 18 Feb 2025 01:40:29 GMT",
+        "Server": "nginx",
+        "Content-Type": "application\/json",
+        "x-okta-request-id": "Z7PlDQ__LCq95ZVKYlETfAAADDQ",
+        "x-xss-protection": "0",
+        "p3p": "CP=\"HONK\"",
+        "content-security-policy-report-only": "default-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; connect-src 'self' whitefamilybusinesses.oktapreview.com whitefamilybusinesses-admin.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com *.mixpanel.com *.mapbox.com *.mtls.oktapreview.com whitefamilybusinesses.kerberos.oktapreview.com https:\/\/oinmanager.okta.com data: *.ingest.sentry.io data.pendo.io pendo-static-5634101834153984.storage.googleapis.com pendo-static-5391521872216064.storage.googleapis.com; script-src 'unsafe-inline' 'unsafe-eval' 'self' 'report-sample' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; style-src 'unsafe-inline' 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; frame-src 'self' whitefamilybusinesses.oktapreview.com whitefamilybusinesses-admin.oktapreview.com sit-auth.mycrm.finance login.okta.com *.vidyard.com; img-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com *.tiles.mapbox.com *.mapbox.com *.vidyard.com data: data.pendo.io pendo-static-5634101834153984.storage.googleapis.com pendo-static-5391521872216064.storage.googleapis.com blob:; font-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance data: *.oktacdn.com fonts.gstatic.com; frame-ancestors 'self'; report-uri https:\/\/oktacsp.report-uri.com\/r\/t\/csp\/reportOnly; report-to csp",
+        "x-rate-limit-limit": "1000",
+        "x-rate-limit-remaining": "999",
+        "x-rate-limit-reset": "1739842889",
+        "cache-control": "no-cache, no-store",
+        "pragma": "no-cache",
+        "expires": "0",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "accept-ch": "Sec-CH-UA-Platform-Version",
+        "x-content-type-options": "nosniff",
+        "Strict-Transport-Security": "max-age=315360000; includeSubDomains",
+        "X-Robots-Tag": "noindex,nofollow",
+        "set-cookie": [
+            "sid=\"\";Version=1;Path=\/;Max-Age=0",
+            "xids=\"\";Version=1;Path=\/;Max-Age=0",
+            "autolaunch_triggered=\"\"; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=\/",
+            "activate_ca_modal_triggered=\"\"; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=\/",
+            "JSESSIONID=AF6E031DB33EA110C10E0EBB0B6C3F64; Path=\/; Secure; HttpOnly"
+        ],
+        "Transfer-Encoding": "chunked"
+    },
+    "data": "{\"token_type\":\"Bearer\",\"expires_in\":3600,\"access_token\":\"REDACTED\",\"scope\":\"nodifi.integrations.api\"}"
+}

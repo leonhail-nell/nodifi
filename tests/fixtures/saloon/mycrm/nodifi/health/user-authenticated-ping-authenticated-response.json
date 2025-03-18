@@ -1,0 +1,11 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "content-type": "application\/json; charset=utf-8",
+        "date": "Tue, 18 Feb 2025 22:44:21 GMT",
+        "server": "istio-envoy",
+        "x-envoy-upstream-service-time": "2",
+        "transfer-encoding": "chunked"
+    },
+    "data": "{\"onBehalfOfUserId\":1003296,\"success\":true}"
+}

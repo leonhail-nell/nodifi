@@ -9,13 +9,13 @@ use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementFee;
 use App\Models\Application\ReferralHubAgreementTerms;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Saloon;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\withoutExceptionHandling;
@@ -27,8 +27,8 @@ uses(
 describe(GenerateLevinAgreements::class, function () {
     beforeEach(function (): void {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
         ReferralHubAgreementTerms::factory()->create([

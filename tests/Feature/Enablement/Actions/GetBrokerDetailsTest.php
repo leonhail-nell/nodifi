@@ -5,16 +5,16 @@ declare(strict_types=1);
 use App\Enablement\Actions\GetBrokerDetails;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
-use App\MyCRM\Requests\GetTopLendersRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\User;
 use Illuminate\Testing\Assert;
 use Laravel\Passport\Passport;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -58,9 +58,9 @@ describe(GetBrokerDetails::class, function () {
 
     it('gets brokers data from myCRM', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-            GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
         /** @var \App\User $user */

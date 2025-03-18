@@ -126,7 +126,7 @@ class BidPDFController extends Controller
     {
         if (is_null(self::$bestInterestDutyDocument)) {
             // New-ed up because of the way this method `generatePDF` is called
-            self::$bestInterestDutyDocument = (new BuildBestInterestDutyDocument())($application)->data();
+            self::$bestInterestDutyDocument = app(BuildBestInterestDutyDocument::class)($application)->data();
         }
 
         return match ($data) {

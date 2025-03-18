@@ -7,14 +7,14 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\Models\Application\ReferralHubFee;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\ReferralHubs\Http\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\User;
 use Illuminate\Testing\TestResponse;
 
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -23,8 +23,8 @@ uses(TenantedTestCase::class);
 
 beforeEach(function () {
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
     ]);
 
     $group = Group::factory()->withBrokerDetails()->create();

@@ -11,7 +11,7 @@ use App\Enablement\Data\LicenseeData;
 use App\Features\DocumentDataViaMyCRM;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\MyCrm;
 use App\Nodifi\Salesforce\SalesforceException;
 use Exception;
 use Feature;
@@ -19,6 +19,8 @@ use RuntimeException;
 
 class GetBrokerDetails
 {
+    public function __construct(protected MyCrm $mycrm) {}
+
     public function __invoke(Application $application): BrokerDetailsData
     {
         return Feature::for($application->loan_writer)->active(DocumentDataViaMyCRM::class)
@@ -86,7 +88,6 @@ class GetBrokerDetails
     private function getFromNodifi(Application $application): BrokerDetailsData
     {
         $owner = $application->loan_writer;
-
         $brokerId = $application->owner?->mycrm_id;
 
         throw_if(
@@ -94,9 +95,7 @@ class GetBrokerDetails
             new RuntimeException("Broker ID does not exist for application {$application->id}"),
         );
 
-        $creditLicense = MyCRMConnector::onBehalfOfUser($brokerId)
-            ->creditLicense()
-            ->get((int) $brokerId);
+        $creditLicense = $this->mycrm->onBehalfOfUser((int) $brokerId)->brokers()->license((int) $brokerId);
 
         return new BrokerDetailsData(
             name: $owner?->name,

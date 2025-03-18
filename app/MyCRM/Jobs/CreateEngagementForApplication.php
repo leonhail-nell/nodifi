@@ -7,14 +7,15 @@ namespace App\MyCRM\Jobs;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\Data\Engagements\CreateEngagementWithEntityData;
+use App\MyCRM\Data\Engagements\CreateEngagementWithPersonData;
+use App\MyCRM\MyCrm;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
-use Omniphx\Forrest\Client;
 use RuntimeException;
 
 class CreateEngagementForApplication implements ShouldQueue
@@ -27,7 +28,7 @@ class CreateEngagementForApplication implements ShouldQueue
         public Lead $lead,
     ) {}
 
-    public function handle(Client $salesforce)
+    public function handle()
     {
         if (! $this->lead->application) {
             return;
@@ -65,21 +66,25 @@ class CreateEngagementForApplication implements ShouldQueue
      */
     private function createAssetFinanceEngagement(): string
     {
-        $connector = MyCRMConnector::onBehalfOfUser($this->application->owner?->mycrm_id ?: '');
+        $engagements = app(MyCrm::class)->onBehalfOfUser((int) $this->application->owner?->mycrm_id)->engagements();
 
         $response = match (true) {
-            ($this->application->isConsumer() || $this->application->isCommercialIndividual()) => $connector->engagement()->createIndividual($this->application),
-            $this->application->isCommercial() => $connector->engagement()->createEntity($this->application),
+            ($this->application->isConsumer() || $this->application->isCommercialIndividual()) => $engagements->createWithPerson(
+                CreateEngagementWithPersonData::fromApplication($this->application)
+            ),
+            $this->application->isCommercial() => $engagements->createWithEntity(
+                CreateEngagementWithEntityData::fromApplication($this->application)
+            ),
             default => throw new RuntimeException("Unable to determine asset finance engagement type for {$this->application->guid}")
         };
 
         throw_if(
-            $response->failed(),
+            $response->getResponse()->failed(),
             new RuntimeException('Unable to create asset finance engagement.'),
         );
 
         throw_if(
-            is_null($id = $response->json('engagementId')),
+            ($id = $response->engagementId) === 0,
             new RuntimeException('Unable to identify engagement ID from response.')
         );
 

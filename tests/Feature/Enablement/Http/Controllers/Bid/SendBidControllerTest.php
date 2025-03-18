@@ -13,16 +13,16 @@ use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
-use App\MyCRM\Requests\GetTopLendersRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Laravel\Passport\Passport;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseHas;
@@ -201,9 +201,9 @@ describe(SendBidController::class, function () {
         Queue::fake();
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-            GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
         $this->resolveActor('user')->update([
@@ -414,9 +414,9 @@ describe(SendBidController::class, function () {
         Queue::fake();
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-            GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
         $user = User::factory()->active()->create([

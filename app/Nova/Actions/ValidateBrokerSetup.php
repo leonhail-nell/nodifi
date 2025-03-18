@@ -8,7 +8,8 @@ use App\Enablement\Actions\GetCreditGuideData;
 use App\Enablement\Data\PrivacyData;
 use App\Enablement\Rules\Ruleset;
 use App\Models\Application\Person;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\MyCrm;
+use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Support\Collection;
@@ -26,7 +27,10 @@ class ValidateBrokerSetup extends Action
 
     public $withoutActionEvents = true;
 
-    public function __construct(private GetCreditGuideData $getCreditGuideData) {}
+    public function __construct(
+        private GetCreditGuideData $getCreditGuideData,
+        private MyCrm $mycrm,
+    ) {}
 
     /**
      * Perform the action on the given models.
@@ -46,8 +50,8 @@ class ValidateBrokerSetup extends Action
                     return new MessageBag(['No default group.']);
                 }
 
-                $connector = MyCRMConnector::onBehalfOfUser($myCrmId = $model->mycrm_id);
-                $myCrmData = $connector->creditLicense()->get((int) $myCrmId);
+                $connector = $this->mycrm->onBehalfOfUser($myCrmId = (int) $model->mycrm_id);
+                $myCrmData = $connector->brokers()->license($myCrmId);
 
                 $nodifiData = PrivacyData::fromGroupAndPerson($model->defaultGroup, new Person(['email' => 'joe@bloggs.com.au', 'mobile_phone' => '0400000000']))->toArray();
                 $rules = Ruleset::privacy();
@@ -55,7 +59,7 @@ class ValidateBrokerSetup extends Action
                 $data = [...$nodifiData, ...$this->getCreditGuideData->__invoke($model)->toArray()];
                 $rules = [...$rules, ...Ruleset::creditGuide()];
                 $validator = Validator::make($data, $rules);
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 $error = $e->getMessage();
             }
 

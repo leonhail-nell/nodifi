@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Documents;
 
+use App\Documents\Actions;
 use App\Enums\LenderSlug;
 use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
@@ -11,8 +12,8 @@ use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
-use App\MyCRM\Requests\GetTopLendersRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\User;
 use Illuminate\Support\Facades\Date;
 use Laravel\Pennant\Feature;
@@ -20,10 +21,10 @@ use RuntimeException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('MyCRM');
 
 beforeEach(function () {
     Date::setTestNow('2024-01-10');
@@ -41,16 +42,16 @@ it('throws if mycrm_id is missing for the owner of the application', function ()
         CreditProposalDisclosure::factory()->void()->create(),
     ]);
 
-    (new \App\Documents\Actions\CreditProposalDisclosure())($application->creditProposalDisclosure);
+    app(Actions\CreditProposalDisclosure::class)($application->creditProposalDisclosure);
 })->throws(RuntimeException::class);
 
 it('gets data from mycrm and generates a credit proposal disclosure document', function () {
     Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-        GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
     ]);
 
     $application = Application::factory()->create([
@@ -98,7 +99,7 @@ it('gets data from mycrm and generates a credit proposal disclosure document', f
         CreditProposalDisclosure::factory()->void()->create(),
     ]);
 
-    $cpdd = (new \App\Documents\Actions\CreditProposalDisclosure())($application->creditProposalDisclosure)->data();
+    $cpdd = app(Actions\CreditProposalDisclosure::class)($application->creditProposalDisclosure)->data();
 
     expect($cpdd)
         ->currentDate->toBe('2024-01-10')
@@ -142,9 +143,9 @@ it('add origination fee on finance amount if origination fee financed', function
     Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-        GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetBrokerLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
     ]);
 
     $application = Application::factory()->create([
@@ -192,7 +193,7 @@ it('add origination fee on finance amount if origination fee financed', function
         CreditProposalDisclosure::factory()->void()->create(),
     ]);
 
-    $cpdd = (new \App\Documents\Actions\CreditProposalDisclosure())($application->creditProposalDisclosure)->data();
+    $cpdd = app(Actions\CreditProposalDisclosure::class)($application->creditProposalDisclosure)->data();
 
     expect($cpdd)
         ->currentDate->toBe('2024-01-10')

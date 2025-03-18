@@ -6,13 +6,13 @@ use App\Enablement\Http\Controllers\ValidatePrivacyAndCreditGuideController;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
-use App\MyCRM\Requests\GetTopLendersRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\User;
 use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -104,8 +104,8 @@ describe(ValidatePrivacyAndCreditGuideController::class, function () {
         Config::set('features.document_data_via_mycrm.enabled', true);
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::make([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::make([
                 'creditLicenseNumber' => '475676',
                 'name' => 'Entourage Finance Pty Ltd',
                 'companyNumber' => '605295234',
@@ -123,7 +123,7 @@ describe(ValidatePrivacyAndCreditGuideController::class, function () {
                 'orgCreditRepresentativeNumber' => '123',
                 'isOrgCreditRepresentative' => true,
             ]),
-            GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
         $group = tap(Group::factory()->create([
@@ -163,8 +163,8 @@ describe(ValidatePrivacyAndCreditGuideController::class, function () {
         Config::set('features.document_data_via_mycrm.enabled', true);
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::make([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::make([
                 'creditLicenseNumber' => '475676',
                 'name' => 'Entourage Finance Pty Ltd',
                 'companyNumber' => '605295234',
@@ -180,7 +180,7 @@ describe(ValidatePrivacyAndCreditGuideController::class, function () {
                 'orgCreditRepresentativeNumber' => '',
                 'isOrgCreditRepresentative' => true,
             ]),
-            GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
         $group = tap(Group::factory()->create([
@@ -228,8 +228,8 @@ describe(ValidatePrivacyAndCreditGuideController::class, function () {
         ]);
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::make([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::make([
                 'creditLicenseNumber' => '475676',
                 'name' => 'Entourage Finance Pty Ltd',
                 'companyNumber' => '605295234',
@@ -247,7 +247,7 @@ describe(ValidatePrivacyAndCreditGuideController::class, function () {
                 'orgCreditRepresentativeNumber' => '123',
                 'isOrgCreditRepresentative' => true,
             ]),
-            GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
         $group = tap(Group::factory()->create([

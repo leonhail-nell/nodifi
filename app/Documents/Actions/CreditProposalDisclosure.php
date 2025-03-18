@@ -12,12 +12,14 @@ use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\CreditProposalDisclosure as CPD;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\MyCrm;
 use Feature;
 use RuntimeException;
 
 class CreditProposalDisclosure
 {
+    public function __construct(protected MyCrm $mycrm) {}
+
     public function __invoke(CPD $cpd): CreditProposalDisclosureDocument
     {
         return Feature::for($cpd->application?->loan_writer)->active(DocumentDataViaMyCRM::class)
@@ -49,9 +51,10 @@ class CreditProposalDisclosure
             new RuntimeException("Unable to generate a CPDD without a `mycrm_id`, missing on user {$owner->id}"),
         );
 
-        $creditLicense = MyCRMConnector::onBehalfOfUser($owner->mycrm_id)
-            ->creditLicense()
-            ->get((int) $owner->mycrm_id);
+        $creditLicense = $this->mycrm
+            ->onBehalfOfUser((int) $owner->mycrm_id)
+            ->brokers()
+            ->license((int) $owner->mycrm_id);
 
         return new MyCRMCreditProposalDisclosureDocument(
             applicant: $cpd->application->primaryApplicant(),

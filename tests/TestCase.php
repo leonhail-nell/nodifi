@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use App\MyCRM\MyCrm;
 use App\Nodifi\Facades\NodifiData;
 use App\User;
 use Faker\Generator;
@@ -9,6 +10,7 @@ use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\ParallelTesting;
+use Saloon\Http\Faking\MockClient;
 use Saloon\MockConfig;
 use Tests\Concerns\CreatesApplication;
 use Tests\Concerns\PreventSaloonRequests;
@@ -70,6 +72,20 @@ abstract class TestCase extends BaseTestCase
     public function isParallelTesting(): bool
     {
         return ParallelTesting::token() !== false;
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $mock
+     */
+    protected function mycrmClient(array $mock = [], ?int $userId = null): MyCrm
+    {
+        $client = app(MyCrm::class)->withMockClient(new MockClient($mock));
+
+        if (! is_null($userId)) {
+            $client->onBehalfOfUser($userId);
+        }
+
+        return $client;
     }
 
     protected function withoutEvents(): self

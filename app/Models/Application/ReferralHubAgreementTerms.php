@@ -34,7 +34,7 @@ class ReferralHubAgreementTerms extends Model
     {
         return Blade::render(
             $this->content,
-            (new GetDataForReferralHubAgreementTerms())->__invoke($broker, $referrer)
+            app(GetDataForReferralHubAgreementTerms::class)->__invoke($broker, $referrer)
         );
     }
 

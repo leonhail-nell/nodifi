@@ -8,7 +8,7 @@ use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\User;
 use Feature;
 use Laravel\Passport\Passport;
@@ -17,7 +17,7 @@ use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\Concerns\MocksForrest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
@@ -79,8 +79,8 @@ it('handles checking for a valid credit license in mycrm', function () {
     Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
     ]);
 
     $this
@@ -94,8 +94,8 @@ it('throws when the mycrm api returns an error', function () {
     Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::make(
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::make(
             status: 500
         ),
     ]);

@@ -3481,11 +3481,6 @@ parameters:
 			path: app/Documents/Actions/BuildBestInterestDutyDocument.php
 
 		-
-			message: "#^Parameter \\#1 \\$userId of static method App\\\\MyCRM\\\\Connector\\\\MyCRMConnector\\:\\:onBehalfOfUser\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/BuildBestInterestDutyDocument.php
-
-		-
 			message: "#^Parameter \\$brokerName of class App\\\\Documents\\\\DataTransferObjects\\\\BestInterestDuty\\\\YourBroker constructor expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/BuildBestInterestDutyDocument.php
@@ -3512,11 +3507,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$application of static method App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:forApplication\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
-			message: "#^Parameter \\#1 \\$userId of static method App\\\\MyCRM\\\\Connector\\\\MyCRMConnector\\:\\:onBehalfOfUser\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/CreditGuideAndQuote.php
 
@@ -17046,49 +17036,9 @@ parameters:
 			path: app/Models/Salesforce/Relationship.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
+			message: "#^Method App\\\\MyCRM\\\\Data\\:\\:normalise\\(\\) should return array\\<string, mixed\\> but returns array\\|ArrayObject\\|bool\\|float\\|int\\|string\\|null\\.$#"
 			count: 1
-			path: app/MyCRM/Data/CreditLicense.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateEntityAssetFinanceEngagement.php
-
-		-
-			message: "#^Cannot access property \\$application_type on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
-
-		-
-			message: "#^Cannot access property \\$loan_type on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
-
-		-
-			message: "#^Cannot access property \\$person_1_email on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
-
-		-
-			message: "#^Cannot access property \\$person_1_first_name on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
-
-		-
-			message: "#^Cannot access property \\$person_1_last_name on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
-
-		-
-			message: "#^Cannot access property \\$person_1_mobile on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/MyCRM/Requests/CreateIndividualAssetFinanceEngagement.php
+			path: app/MyCRM/Data.php
 
 		-
 			message: "#^Cannot access property \\$bid on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"

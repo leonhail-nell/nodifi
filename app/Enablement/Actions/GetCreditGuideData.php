@@ -5,12 +5,11 @@ declare(strict_types=1);
 namespace App\Enablement\Actions;
 
 use App\Enablement\Data\CreditGuideData;
-use App\MyCRM\Connector\MyCRMConnector;
-use App\MyCRM\Data\CreditLicense;
+use App\MyCRM\Data\Brokers\BrokerLicenseData;
+use App\MyCRM\MyCrm;
 use App\User;
 use Date;
 use Illuminate\Http\Response;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
@@ -26,6 +25,8 @@ class GetCreditGuideData
         'address' => 'Licensee Address',
     ];
 
+    public function __construct(protected MyCrm $mycrm) {}
+
     public function __invoke(User $loanWriter): CreditGuideData
     {
         abort_if(
@@ -34,10 +35,10 @@ class GetCreditGuideData
             'Loan writer does not have a MyCRM ID'
         );
 
-        $connector = MyCRMConnector::onBehalfOfUser($myCrmId = $loanWriter->mycrm_id);
-        $creditLicense = $connector->creditLicense()->get((int) $myCrmId);
+        $connector = $this->mycrm->onBehalfOfUser($myCrmId = (int) $loanWriter->mycrm_id);
+        $creditLicense = $connector->brokers()->license($myCrmId);
 
-        $licenseTopLendersResponse = $connector->topLenders()->get((int) $myCrmId);
+        $licenseTopLendersResponse = $connector->brokers()->topLenders($myCrmId);
         $licenseTopLenders = $licenseTopLendersResponse->licenseeInfo->topLenderList;
 
         $this->validate($creditLicense, $licenseTopLenders, $loanWriter);
@@ -58,12 +59,12 @@ class GetCreditGuideData
             licenseeAcl: $creditLicense->creditLicenseNumber,
             licenseePhone: $creditLicense->phone,
             licenseeAddress: $creditLicense->address,
-            licenseeLender1: $licenseTopLenders[0]?->lenderName,
-            licenseeLender2: $licenseTopLenders[1]?->lenderName,
-            licenseeLender3: $licenseTopLenders[2]?->lenderName,
-            licenseeLender4: $licenseTopLenders[3]?->lenderName,
-            licenseeLender5: $licenseTopLenders[4]?->lenderName,
-            licenseeLender6: $licenseTopLenders[5]?->lenderName,
+            licenseeLender1: ($licenseTopLenders[0]->name ?? '') ?: null,
+            licenseeLender2: ($licenseTopLenders[1]->name ?? '') ?: null,
+            licenseeLender3: ($licenseTopLenders[2]->name ?? '') ?: null,
+            licenseeLender4: ($licenseTopLenders[3]->name ?? '') ?: null,
+            licenseeLender5: ($licenseTopLenders[4]->name ?? '') ?: null,
+            licenseeLender6: ($licenseTopLenders[5]->name ?? '') ?: null,
             creditRepName: $group->name,
             creditRepAbn: $group->abn,
             creditRepCrn: $creditLicense->orgCreditRepresentativeNumber,
@@ -84,8 +85,9 @@ class GetCreditGuideData
         );
     }
 
-    private function validate(CreditLicense $creditLicense, Collection $topSixLenders, User $loanWriter): void
+    private function validate(BrokerLicenseData $creditLicense, array $topSixLenders, User $loanWriter): void
     {
+        $topSixLenders = collect($topSixLenders);
         $missingFields = collect(self::REQUIRED_LICENSEE_FIELDS)
             ->filter(fn ($value, $key) => empty($creditLicense->$key));
 
@@ -100,12 +102,12 @@ class GetCreditGuideData
                     'address' => $creditLicense->address,
                     'idrPhone' => $creditLicense->idrPhone,
                     'idrEmail' => $creditLicense->idrEmail,
-                    'licenseeLender1' => $topSixLenders[0]?->lenderName ?? null,
-                    'licenseeLender2' => $topSixLenders[1]?->lenderName ?? null,
-                    'licenseeLender3' => $topSixLenders[2]?->lenderName ?? null,
-                    'licenseeLender4' => $topSixLenders[3]?->lenderName ?? null,
-                    'licenseeLender5' => $topSixLenders[4]?->lenderName ?? null,
-                    'licenseeLender6' => $topSixLenders[5]?->lenderName ?? null,
+                    'licenseeLender1' => $topSixLenders[0]?->name ?? null,
+                    'licenseeLender2' => $topSixLenders[1]?->name ?? null,
+                    'licenseeLender3' => $topSixLenders[2]?->name ?? null,
+                    'licenseeLender4' => $topSixLenders[3]?->name ?? null,
+                    'licenseeLender5' => $topSixLenders[4]?->name ?? null,
+                    'licenseeLender6' => $topSixLenders[5]?->name ?? null,
                 ],
             ]);
 

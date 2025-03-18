@@ -10,8 +10,8 @@ use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
-use App\MyCRM\Requests\GetTopLendersRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\User;
 use Illuminate\Support\Facades\Date;
 use Laravel\Pennant\Feature;
@@ -19,7 +19,7 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksForrest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
@@ -38,7 +38,7 @@ it('maps a partner that is a credit representative', function () {
     $user->userSetting->update(['can_use_document_data_via_mycrm' => false]);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
+    $creditGuideAndQuote = app(CreditGuideAndQuote::class)($application->primaryApplicant())->data();
 
     unset($creditGuideAndQuote['logoPath']);
 
@@ -52,7 +52,7 @@ it('maps an introducer that is a credit rep of a licensee', function () {
     $user->userSetting->update(['can_use_document_data_via_mycrm' => false]);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
+    $creditGuideAndQuote = app(CreditGuideAndQuote::class)($application->primaryApplicant())->data();
 
     unset($creditGuideAndQuote['logoPath']);
 
@@ -66,7 +66,7 @@ it('maps an introducer that is an employee of a credit licensee', function () {
     $user->userSetting->update(['can_use_document_data_via_mycrm' => false]);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
+    $creditGuideAndQuote = app(CreditGuideAndQuote::class)($application->primaryApplicant())->data();
 
     unset($creditGuideAndQuote['logoPath']);
 
@@ -77,9 +77,9 @@ it('gets data from mycrm and generates a credit guide and quote', function () {
     Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-        GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
     ]);
 
     $group = Group::factory()->withTopSixLenders()->create([
@@ -106,7 +106,7 @@ it('gets data from mycrm and generates a credit guide and quote', function () {
         'group_id' => $group->id,
     ]);
 
-    $creditGuideAndQuote = (new CreditGuideAndQuote())($application->primaryApplicant())->data();
+    $creditGuideAndQuote = app(CreditGuideAndQuote::class)($application->primaryApplicant())->data();
 
     unset($creditGuideAndQuote['logoPath']);
 
@@ -117,9 +117,9 @@ it('throws if top six lenders not set on user', function () {
     Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-        GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
     ]);
 
     $user = User::factory()->create([
@@ -150,9 +150,9 @@ it('throws if not all top six lenders are set', function () {
     Feature::define(DocumentDataViaMyCRM::class, true);
 
     Saloon::fake([
-        GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-        GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-        GetTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
     ]);
 
     $user = User::factory()->create([

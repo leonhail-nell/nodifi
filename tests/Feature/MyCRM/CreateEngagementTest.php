@@ -3,13 +3,13 @@
 use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
-use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
+use App\MyCRM\Requests\Engagements\CreateEngagementWithPersonRequest;
 use App\User;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Saloon;
 use Tests\Concerns\MocksForrest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
@@ -20,8 +20,8 @@ uses(
 describe('Create engagement for application', function () {
     it('handles failure creating asset finance engagement', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            CreateIndividualAssetFinanceEngagement::class => new MockResponse(status: 400),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            CreateEngagementWithPersonRequest::class => new MockResponse(status: 400),
         ]);
 
         $application = Models\Application::factory()->owned(
@@ -38,15 +38,15 @@ describe('Create engagement for application', function () {
 
         CreateEngagementForApplication::dispatch($application->lead);
 
-        Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
+        Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 
         expect($application->fresh())->source_external_reference->toBeNull();
     })->throws(RuntimeException::class);
 
     it('handles empty engagement id', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            CreateIndividualAssetFinanceEngagement::class => new MockResponse([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            CreateEngagementWithPersonRequest::class => new MockResponse([
                 'engagementId' => null,
             ]),
         ]);
@@ -65,7 +65,7 @@ describe('Create engagement for application', function () {
 
         CreateEngagementForApplication::dispatch($application->lead);
 
-        Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
+        Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 
         expect($application->fresh())->source_external_reference->toBeNull();
     })->throws(RuntimeException::class);
@@ -119,8 +119,8 @@ describe('Create engagement for application', function () {
 
     it('does not create engagement if mycrm id is not set', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            CreateIndividualAssetFinanceEngagement::class => new MockResponse([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            CreateEngagementWithPersonRequest::class => new MockResponse([
                 'engagementId' => null,
             ]),
         ]);
@@ -139,7 +139,7 @@ describe('Create engagement for application', function () {
 
         CreateEngagementForApplication::dispatch($application->lead);
 
-        Saloon::assertNotSent(CreateIndividualAssetFinanceEngagement::class);
+        Saloon::assertNotSent(CreateEngagementWithPersonRequest::class);
 
         expect($application->fresh())->source_external_reference->toBeNull();
     });

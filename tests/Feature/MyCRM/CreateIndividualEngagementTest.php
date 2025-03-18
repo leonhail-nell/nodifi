@@ -3,9 +3,10 @@
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\Data\Engagements\CreateEngagementWithPersonData;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
-use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
+use App\MyCRM\MyCrm;
+use App\MyCRM\Requests\Engagements\CreateEngagementWithPersonRequest;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
@@ -13,7 +14,7 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Saloon;
 use Tests\Concerns\MocksForrest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
@@ -29,20 +30,29 @@ describe('Create individual applicant engagement', function () {
             'guid' => 'ec91cdc0-c63a-4aed-82e0-66e0468fcfc9',
         ]);
 
-        expect(CreateIndividualAssetFinanceEngagement::fromApplication($application)->defaultBody())
+        expect(CreateEngagementWithPersonData::fromApplication($application)->toArray())
             ->toMatchArray([
-                'Title' => 'Consumer - Individual - Asset Finance',
-                'NodifiApplicationId' => '880331743933931520',
-                'NodifiApplicationGuid' => 'ec91cdc0-c63a-4aed-82e0-66e0468fcfc9',
-                'ContactGroup' => [
-                    'Persons' => [
+                'title' => 'Consumer - Individual - Asset Finance',
+                'nodifiApplicationId' => '880331743933931520',
+                'nodifiApplicationGuid' => 'ec91cdc0-c63a-4aed-82e0-66e0468fcfc9',
+                'contactGroup' => [
+                    'persons' => [
                         [
-                            'Email' => 'leo.mcgarry@westwing.test',
-                            'Gender' => 'Unknown',
-                            'Firstname' => 'Leopold',
-                            'LastName' => 'McGarry',
-                            'MobilePhone' => '0400123456',
-                            'Title' => '',
+                            'email' => 'leo.mcgarry@westwing.test',
+                            'firstName' => 'Leopold',
+                            'middleName' => '',
+                            'lastName' => 'McGarry',
+                            'mobilePhone' => '0400123456',
+                            'preferredName' => '',
+                            'dateOfBirth' => '',
+                            'title' => '',
+                            'gender' => 'Unknown',
+                            'consentOptions' => [
+                                'consentMarketing' => false,
+                                'electronicMessaging' => false,
+                                'privacyActSigned' => false,
+                                'thirdPartyDisclosure' => false,
+                            ],
                         ],
                     ],
                 ],
@@ -51,8 +61,8 @@ describe('Create individual applicant engagement', function () {
 
     it('creates an individual engagement in mycrm', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            CreateIndividualAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
         ]);
 
         ($application = Models\Application::factory()->owned(
@@ -61,16 +71,16 @@ describe('Create individual applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        $response = MyCRMConnector::onBehalfOfUser('2435409')
-            ->engagement()
-            ->createIndividual($application);
+        $response = app(MyCrm::class)->onBehalfOfUser(2435409)
+            ->engagements()
+            ->createWithPerson(CreateEngagementWithPersonData::fromApplication($application));
 
-        expect($response)->ok()->toBeTrue();
+        expect($response)->getResponse()->ok()->toBeTrue();
 
-        expect($response->json())
+        expect($response)
             ->engagementId->toBe(3706)
-            ->contactGroup->familyId->toBe(7809825)
-            ->contactGroup->persons->{0}->clientId->toBe(9613827);
+            ->contact->familyId->toBe(7809825)
+            ->contact->people->{0}->id->toBe(9613827);
     });
 
     it('dispatches correct request for an individual application', function () {
@@ -81,9 +91,15 @@ describe('Create individual applicant engagement', function () {
         ]);
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            CreateIndividualAssetFinanceEngagement::class => new MockResponse([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            CreateEngagementWithPersonRequest::class => new MockResponse([
                 'engagementId' => '1234',
+                'contactGroup' => [
+                    'familyId' => '2345',
+                    'persons' => [
+                        ['clientId' => '3456'],
+                    ],
+                ],
             ]),
         ]);
 
@@ -98,7 +114,7 @@ describe('Create individual applicant engagement', function () {
 
         CreateEngagementForApplication::dispatch($application->lead);
 
-        Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
+        Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 
         expect($application->fresh())->source_external_reference->toBe('Engagement-1234-AssetFinance');
     });
@@ -110,30 +126,39 @@ describe('Create individual applicant engagement', function () {
             'guid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
         ]);
 
-        expect(CreateIndividualAssetFinanceEngagement::fromApplication($application)->defaultBody())
+        expect(CreateEngagementWithPersonData::fromApplication($application)->toArray())
             ->toMatchArray([
-                'Title' => 'Commercial - Sole Trader - Asset Finance',
-                'NodifiApplicationId' => '950197358750326784',
-                'NodifiApplicationGuid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
-                'ContactGroup' => [
-                    'Persons' => [
+                'title' => 'Commercial - Sole Trader - Asset Finance',
+                'nodifiApplicationId' => '950197358750326784',
+                'nodifiApplicationGuid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
+                'contactGroup' => [
+                    'persons' => [
                         [
-                            'Email' => 'johnsmith@emailaddress.com',
-                            'Gender' => 'Unknown',
-                            'Firstname' => 'Jane',
-                            'LastName' => 'Smith',
-                            'MobilePhone' => '0413688492',
-                            'Title' => '',
+                            'email' => 'johnsmith@emailaddress.com',
+                            'gender' => 'Unknown',
+                            'firstName' => 'Jane',
+                            'middleName' => '',
+                            'lastName' => 'Smith',
+                            'mobilePhone' => '0413688492',
+                            'preferredName' => '',
+                            'title' => '',
+                            'dateOfBirth' => '',
+                            'consentOptions' => [
+                                'consentMarketing' => false,
+                                'electronicMessaging' => false,
+                                'privacyActSigned' => false,
+                                'thirdPartyDisclosure' => false,
+                            ],
                         ],
                     ],
                 ],
             ]);
     });
 
-    it('creates an individual engagement (sole trader) in mycrm', function () {
+    it('creates an individual engagement for sole trader in mycrm', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            CreateIndividualAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
         ]);
 
         ($application = Models\Application::factory()->owned(
@@ -142,16 +167,16 @@ describe('Create individual applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        $response = MyCRMConnector::onBehalfOfUser('2435409')
-            ->engagement()
-            ->createIndividual($application);
+        $response = app(MyCrm::class)->onBehalfOfUser('2435409')
+            ->engagements()
+            ->createWithPerson(CreateEngagementWithPersonData::fromApplication($application));
 
-        expect($response)->ok()->toBeTrue();
+        expect($response)->getResponse()->ok()->toBeTrue();
 
-        expect($response->json())
+        expect($response)
             ->engagementId->toBe(3706)
-            ->contactGroup->familyId->toBe(7809825)
-            ->contactGroup->persons->{0}->clientId->toBe(9613827);
+            ->contact->familyId->toBe(7809825)
+            ->contact->people->{0}->id->toBe(9613827);
     });
 
     it('transforms a PAYG chattel mortgage application to create engagement request', function () {
@@ -161,30 +186,40 @@ describe('Create individual applicant engagement', function () {
             'guid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
         ]);
 
-        expect(CreateIndividualAssetFinanceEngagement::fromApplication($application)->defaultBody())
+        expect(CreateEngagementWithPersonData::fromApplication($application)->toArray())
             ->toMatchArray([
-                'Title' => 'Commercial - PAYG Chattel Mortgage - Asset Finance',
-                'NodifiApplicationId' => '217478947179565056',
-                'NodifiApplicationGuid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
-                'ContactGroup' => [
-                    'Persons' => [
+                'title' => 'Commercial - PAYG Chattel Mortgage - Asset Finance',
+                'nodifiApplicationId' => '217478947179565056',
+                'nodifiApplicationGuid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
+                'contactGroup' => [
+                    'persons' => [
                         [
-                            'Email' => 'mickeymousehere@disneytest.com',
-                            'Gender' => 'Unknown',
-                            'Firstname' => 'Mickey',
-                            'LastName' => 'Mouse',
-                            'MobilePhone' => '0412345678',
-                            'Title' => '',
+                            'email' => 'mickeymousehere@disneytest.com',
+                            'gender' => 'Unknown',
+                            'firstName' => 'Mickey',
+                            'middleName' => '',
+                            'lastName' => 'Mouse',
+                            'mobilePhone' => '0412345678',
+                            'title' => '',
+                            'preferredName' => '',
+                            'title' => '',
+                            'dateOfBirth' => '',
+                            'consentOptions' => [
+                                'consentMarketing' => false,
+                                'electronicMessaging' => false,
+                                'privacyActSigned' => false,
+                                'thirdPartyDisclosure' => false,
+                            ],
                         ],
                     ],
                 ],
             ]);
     });
 
-    it('creates an individual engagement (PAYG chattel mortgage) in mycrm', function () {
+    it('creates an individual engagement for PAYG chattel mortgage in mycrm', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            CreateIndividualAssetFinanceEngagement::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
         ]);
 
         ($application = Models\Application::factory()->owned(
@@ -193,15 +228,15 @@ describe('Create individual applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        $response = MyCRMConnector::onBehalfOfUser('2435409')
-            ->engagement()
-            ->createIndividual($application);
+        $response = app(MyCrm::class)->onBehalfOfUser('2435409')
+            ->engagements()
+            ->createWithPerson(CreateEngagementWithPersonData::fromApplication($application));
 
-        expect($response)->ok()->toBeTrue();
+        expect($response)->getResponse()->ok()->toBeTrue();
 
-        expect($response->json())
+        expect($response)
             ->engagementId->toBe(3706)
-            ->contactGroup->familyId->toBe(7809825)
-            ->contactGroup->persons->{0}->clientId->toBe(9613827);
+            ->contact->familyId->toBe(7809825)
+            ->contact->people->{0}->id->toBe(9613827);
     });
 });

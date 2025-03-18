@@ -8,13 +8,13 @@ use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use Illuminate\Foundation\Testing\WithFaker;
 use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\Concerns\MocksForrest;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseCount;
@@ -184,8 +184,8 @@ describe(GenerateCpddController::class, function () {
         Date::setTestNow('2023-11-01 09:30:11');
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::make([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::make([
                 'creditLicenseNumber' => '475676',
                 'name' => 'Entourage Finance Pty Ltd',
                 'companyNumber' => '605295234',
@@ -261,8 +261,8 @@ describe(GenerateCpddController::class, function () {
         Date::setTestNow('2023-11-01 09:30:11');
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::make([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::make([
                 'creditLicenseNumber' => '475676',
                 'name' => 'Entourage Finance Pty Ltd',
                 'companyNumber' => '605295234',

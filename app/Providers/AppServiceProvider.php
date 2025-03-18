@@ -6,6 +6,7 @@ use App\Auth\MyCrmGuard;
 use App\Enums\ClientApi\Scope;
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
+use App\MyCRM\MyCrm;
 use App\Nodifi\NodifiData;
 use App\Nodifi\SMS\SendSMS;
 use App\Observers\TokenObserver;
@@ -54,6 +55,15 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
         $this->app->singleton('sms.sender', fn () => new SendSMS());
+
+        $this->app->bind(MyCrm::class, function ($app) {
+            return new MyCrm(
+                baseUrl: $app['config']['services.mycrm.nodifi.url'],
+                tokenEndpoint: $app['config']['services.mycrm.auth.url'],
+                clientId: $app['config']['services.mycrm.nodifi.client_id'],
+                clientSecret: $app['config']['services.mycrm.nodifi.client_secret'],
+            );
+        });
 
         if (! $this->app->environment('production', 'staging', 'review')) {
             $this->app->register(DuskServiceProvider::class);

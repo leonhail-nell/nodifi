@@ -13,12 +13,14 @@ use App\Documents\DataTransferObjects\BestInterestDuty\Licensee;
 use App\Documents\DataTransferObjects\BestInterestDuty\YourBroker;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\MyCrm;
 use RuntimeException;
 
 final readonly class BuildBestInterestDutyDocument
 {
     use RendersImages;
+
+    public function __construct(protected MyCrm $mycrm) {}
 
     public function __invoke(Application $application): BestInterestDutyDocument
     {
@@ -29,12 +31,10 @@ final readonly class BuildBestInterestDutyDocument
 
         $owner = $application->loan_writer;
         $bidFilename = $application->bid->bid_filename;
-        $brokerId = $application->owner->mycrm_id;
+        $brokerId = (int) $application->owner->mycrm_id;
         $bidLender = $application->bid->primary_lender;
 
-        $creditLicense = MyCRMConnector::onBehalfOfUser($brokerId)
-            ->creditLicense()
-            ->get((int) $brokerId);
+        $creditLicense = $this->mycrm->onBehalfOfUser($brokerId)->brokers()->license($brokerId);
 
         $clientName = $application
             ->people()

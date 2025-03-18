@@ -10,12 +10,14 @@ use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Person;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\MyCrm;
 use Feature;
 use RuntimeException;
 
 class CreditGuideAndQuote
 {
+    public function __construct(protected MyCrm $mycrm) {}
+
     public function __invoke(Person $person): Documents\CreditGuideAndQuote
     {
         throw_if(
@@ -54,12 +56,12 @@ class CreditGuideAndQuote
 
     protected function createWithDataFromMyCRM(Person $person): Documents\CreditGuideAndQuote
     {
-        $userId = $person->application?->loan_writer->mycrm_id;
+        $userId = (int) $person->application?->loan_writer->mycrm_id;
 
-        $connector = MyCRMConnector::onBehalfOfUser($userId);
+        $connector = $this->mycrm->onBehalfOfUser($userId);
 
-        $creditLicense = $connector->creditLicense()->get((int) $userId);
-        $topLenders = $connector->topLenders()->get((int) $userId);
+        $creditLicense = $connector->brokers()->license($userId);
+        $topLenders = $connector->brokers()->topLenders($userId);
 
         return new Documents\MyCRMCreditGuideAndQuote(
             application: $person->application,

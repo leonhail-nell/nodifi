@@ -6,14 +6,14 @@ use App\Enums\CreditLicenseSource;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubFee;
-use App\MyCRM\Requests\GetCreditLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\ReferralHubs\Actions\Agreement\GetDataForReferralHubAgreementTerms;
 use App\User;
 use Illuminate\Validation\ValidationException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -45,8 +45,8 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
 
     it('will call mycrm for the credit license information', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
         // Swallow the Exception because we only care about testing the Saloon connector
@@ -55,13 +55,13 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
         } catch (Exception) {
         }
 
-        Saloon::assertSent(GetCreditLicenseRequest::class);
+        Saloon::assertSent(GetBrokerLicenseRequest::class);
     });
 
     it('will throw if data is missing', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
         $this->hub->group->update([
@@ -75,8 +75,8 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
         Date::setTestNow('2024-12-01');
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
         expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer))
@@ -100,8 +100,8 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
         Date::setTestNow('2024-12-01');
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license_afx_agreements'),
         ]);
 
         $this->referrer->update([
@@ -133,8 +133,8 @@ describe(GetDataForReferralHubAgreementTerms::class, function () {
         Date::setTestNow('2024-12-01');
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
-            GetCreditLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
         ]);
 
         expect(app(GetDataForReferralHubAgreementTerms::class)->__invoke($this->hub, $this->referrer))

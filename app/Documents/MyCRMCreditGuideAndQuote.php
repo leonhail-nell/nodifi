@@ -9,8 +9,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
 use App\Models\Application\Person;
-use App\MyCRM\Data\CreditLicense;
-use App\MyCRM\Data\TopLenders;
+use App\MyCRM\Data\Brokers\BrokerLicenseData;
+use App\MyCRM\Data\Brokers\TopLenderData;
 use App\User;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
@@ -20,8 +20,8 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
     public function __construct(
         private Application $application,
         private Person|Business $applicant,
-        private CreditLicense $creditLicense,
-        private TopLenders $topLenders,
+        private BrokerLicenseData $creditLicense,
+        private TopLenderData $topLenders,
     ) {
         parent::__construct($application, $applicant);
 
@@ -54,12 +54,12 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
             'licenseeAcl' => $this->creditLicense->creditLicenseNumber,
             'licenseePhone' => $this->creditLicense->phone,
             'licenseeAddress' => $this->creditLicense->address,
-            'licenseeLender1' => $licenseeLenders[0]?->lenderName ?? null,
-            'licenseeLender2' => $licenseeLenders[1]?->lenderName ?? null,
-            'licenseeLender3' => $licenseeLenders[2]?->lenderName ?? null,
-            'licenseeLender4' => $licenseeLenders[3]?->lenderName ?? null,
-            'licenseeLender5' => $licenseeLenders[4]?->lenderName ?? null,
-            'licenseeLender6' => $licenseeLenders[5]?->lenderName ?? null,
+            'licenseeLender1' => ($licenseeLenders[0]->name ?? '') ?: null,
+            'licenseeLender2' => ($licenseeLenders[1]->name ?? '') ?: null,
+            'licenseeLender3' => ($licenseeLenders[2]->name ?? '') ?: null,
+            'licenseeLender4' => ($licenseeLenders[3]->name ?? '') ?: null,
+            'licenseeLender5' => ($licenseeLenders[4]->name ?? '') ?: null,
+            'licenseeLender6' => ($licenseeLenders[5]->name ?? '') ?: null,
             'creditRepName' => $creditRep->name,
             'creditRepAbn' => $creditRep->abn,
             'creditRepCrn' => $this->creditLicense->orgCreditRepresentativeNumber,

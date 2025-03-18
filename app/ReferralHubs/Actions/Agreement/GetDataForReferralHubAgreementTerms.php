@@ -7,7 +7,7 @@ namespace App\ReferralHubs\Actions\Agreement;
 use App\Enums\BrokerType;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\MyCrm;
 use App\ReferralHubs\Rules\Ruleset;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
@@ -16,6 +16,8 @@ use RuntimeException;
 
 class GetDataForReferralHubAgreementTerms
 {
+    public function __construct(protected MyCrm $mycrm) {}
+
     /**
      * @throws \RuntimeException
      */
@@ -29,9 +31,9 @@ class GetDataForReferralHubAgreementTerms
 
         $creditLicense = $broker->group->requiresCreditLicenseChecks()
             ? Cache::remember('credit-license-'.$primaryBroker->mycrm_id, 300, function () use ($primaryBroker) {
-                return MyCRMConnector::onBehalfOfUser($primaryBroker->mycrm_id)
-                    ->creditLicense()
-                    ->get((int) $primaryBroker->mycrm_id);
+                return $this->mycrm->onBehalfOfUser((int) $primaryBroker->mycrm_id)
+                    ->brokers()
+                    ->license((int) $primaryBroker->mycrm_id);
             })
             : null;
 

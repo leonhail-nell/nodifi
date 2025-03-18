@@ -9,7 +9,7 @@ use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
-use App\MyCRM\Connector\MyCRMConnector;
+use App\MyCRM\MyCrm;
 use Exception;
 use Feature;
 use Illuminate\Http\Response;
@@ -19,6 +19,8 @@ use Throwable;
 
 class ValidCreditLicenseController extends Controller
 {
+    public function __construct(protected MyCrm $mycrm) {}
+
     public function __invoke(
         Application $application,
         ValidateCreditLicenceDataInSalesforce $validateSf,
@@ -67,8 +69,6 @@ class ValidCreditLicenseController extends Controller
         );
 
         // If Saloon doesn't throw, we know this is successful, and we have a valid credit license.
-        MyCRMConnector::onBehalfOfUser($owner->mycrm_id)
-            ->creditLicense()
-            ->get((int) $owner->mycrm_id);
+        $this->mycrm->onBehalfOfUser((int) $owner->mycrm_id)->brokers()->license((int) $owner->mycrm_id);
     }
 }
