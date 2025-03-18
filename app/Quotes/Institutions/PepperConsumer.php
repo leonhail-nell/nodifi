@@ -5,6 +5,7 @@ namespace App\Quotes\Institutions;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Models\QuoteLender;
+use App\Quotes\Models\Rates\PepperConsumerBaseRate;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
@@ -15,6 +16,13 @@ class PepperConsumer
     const PPSR = 6.00;
 
     const MONTHLY_ACCOUNT_FEE = 8.90;
+
+    const OVERS_RATES = [
+        'A' => .90,
+        'B' => .85,
+        'C' => .80,
+        'Non Asset Broker' => .34,
+    ];
 
     public static $minimum_broker_fee = 0;
 
@@ -76,8 +84,13 @@ class PepperConsumer
     {
         $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
         $this->input['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? $this->input['customer_discount_rate'] : 0;
+        $this->asset_category = $this->getAssetCategory();
 
         $this->model = QuoteLender::where('name', $this->name)->first();
+
+        $this->retail_value = $this->getRetailValue();
+        $this->rates = $this->getRates();
+        $this->row = $this->getRow();
 
         if (! Cache::has('PepperConsumerBaseRatesTable')) {
             Cache::put(
@@ -113,8 +126,6 @@ class PepperConsumer
 
     public function getOutput()
     {
-        $input = $this->input; // TODO: refactor - remove the need for this.
-
         $output['name'] = $this->name;
         $output['logoClass'] = $this->model->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
@@ -136,18 +147,13 @@ class PepperConsumer
             return $output;
         }
 
-        $this->retail_value = $this->getRetailValue();
-        $this->asset_category = $this->getAssetCategory();
-        $this->rates = $this->getRates();
-        $this->row = $this->getRow();
-
         $this->max_age_eot = $this->getMaxAgeEot();
         $this->max_allowable_naf = $this->getMaxAllowableNAF();
         $this->max_allowable_ltv = $this->getMaxAllowableLTV();
         $this->actual_broker_fee = $this->getActualBrokerFee();
         $this->total_actual_lender_fees = $this->getTotalActualLenderFees();
         $this->naf = $this->getNAF();
-        $this->vehicle_age = InputHelper::getVehicleAge($input);
+        $this->vehicle_age = InputHelper::getVehicleAge($this->input);
         $this->requested_age_at_eot = InputHelper::getRequestedAgeAtEOT($this->input);
         $this->actual_term = $this->getActualTerm();
         $this->commission_term_calc = $this->getCommissionTermCalc();
@@ -217,7 +223,6 @@ class PepperConsumer
             'setup_risk_fee' => $this->total_actual_lender_fees - self::PPSR,
         ];
 
-        // dd($output);
         return $output;
     }
 
@@ -244,6 +249,147 @@ class PepperConsumer
         return CommonHelper::rate(60, $this->getComparisonRatePMT(), 30000, 0, 0) * 12;
     }
 
+    public function getBidBrokerCategory(): string
+    {
+        return match ($this->asset_category) {
+            1 => 'Motor Vehicles (BID Broker)',
+            3 => 'Caravans (BID Broker)',
+            default => 'Marine and Motorbikes (BID Broker)'
+        };
+    }
+
+    public function isAssetBroker(): bool
+    {
+        return $this->input['asset_broker'] === 'Yes';
+    }
+
+    public function getBidCommission(): float
+    {
+        if ($this->commission_term_calc === 0) {
+            return 0;
+        }
+
+        return ($this->calculateCommissionDifference() * $this->commission_term_calc) * $this->getOversRate();
+    }
+
+    public function getCommission(float $rate): float
+    {
+        return CommonHelper::pmt($rate / 12, $this->commission_term_calc, $this->naf, 0, CommonHelper::getPaymentTermsType($this->input['payment_terms']));
+    }
+
+    public function getBaseRateBidBroker(string $category): float
+    {
+        $rate = PepperConsumerBaseRate::where([
+            'category' => $category,
+            'tier' => $this->row,
+            'age' => $this->column,
+        ])->value('rate');
+
+        return $rate;
+    }
+
+    public function getOversRate(): float
+    {
+        if (! $this->isAssetBroker()) {
+            return self::OVERS_RATES['Non Asset Broker'];
+        }
+
+        return match ($this->row) {
+            'A' => self::OVERS_RATES['A'],
+            'B' => self::OVERS_RATES['B'],
+            default => self::OVERS_RATES['C'],
+        };
+    }
+
+    public function getAssetCategory(): int
+    {
+        return match (true) {
+            $this->input['asset_type'] === 'Motor Vehicle' => 1,
+            $this->input['sub_asset_type'] === 'Motorbike - Road Registered' => 2,
+            $this->input['sub_asset_type'] === 'Caravan' || $this->input['sub_asset_type'] === 'Camper Trailer' || $this->input['sub_asset_type'] === 'Motorhome' => 3,
+            $this->input['sub_asset_type'] === 'Boat - Trailered' || $this->input['sub_asset_type'] === 'Jetski' => 4,
+            $this->input['sub_asset_type'] === 'Trail Bike - Unregistered' => 5,
+            default => 0
+        };
+    }
+
+    public function getRates()
+    {
+        $rate = [];
+
+        // Residential Detailed
+        $rate['Residence Detailed'] = match (true) {
+            in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) => 'Mortgage',
+            $this->input['property_owner'] == 'Yes' => 'Mortgage',
+            $this->isPrivate() => 'Renter',
+            default => 'Boarder',
+        };
+
+        $deposit = (float) ($this->input['deposit']);
+        $vehicle_purchase_price = (float) ($this->input['vehicle_purchase_price']);
+
+        $rate['Deposit Percentage'] = 0;
+
+        if (! empty($deposit) && $deposit > 0 && $vehicle_purchase_price != 0) {
+            $rate['Deposit Percentage'] = $deposit / $vehicle_purchase_price;
+        }
+
+        // Employment Type
+        $rate['Employment'] = match ($this->input['employment_type']) {
+            'Casual' => 'C',
+            'Part Time' => 'B',
+            'Full Time' => 'A',
+            'Self Employed - Sole Trader' => 'A',
+            'Self Employed - Company' => 'A',
+            default => 'A',
+        };
+
+        // Residence Detailed
+        $rate['Residential'] = match ($rate['Residence Detailed']) {
+            'Mortgage' => 'A',
+            'Renter' => 'B',
+            'Boarder' => 'C',
+        };
+
+        // Before Infringements
+        $rate['Before Infringements'] = match (true) {
+            $rate['Employment'] == 'C' && $rate['Residential'] == 'A' => 2,
+            $rate['Residential'] == 'C' || $rate['Employment'] == 'C' => 1,
+            $rate['Residence Detailed'] == 'Renter' => 2,
+            default => 3,
+        };
+
+        // Infringements
+        $rate['Infringements'] = match ($this->input['credit_history']) {
+            'No Infringements' => 0,
+            'Paid Infringements' => 1,
+            default => 2,
+        };
+
+        // Result (Before infringements - infringements)
+        $rate['Result (Before infringements - infringements)'] = max(
+            $rate['Before Infringements'] - $rate['Infringements'],
+            1,
+        );
+
+        // Motor Vehicle and Caravans Risk Grade
+        $rate['Motor Vehicle and Caravans Risk Grade'] = match (true) {
+            $rate['Result (Before infringements - infringements)'] == 3 => 'A',
+            $rate['Result (Before infringements - infringements)'] == 2 => 'B',
+            $this->asset_category === 3 => 'N/A',
+            default => 'C',
+        };
+
+        // Risk Grade
+        $rate['Risk Grade'] = match (true) {
+            $rate['Result (Before infringements - infringements)'] == 3 => 'A',
+            $rate['Result (Before infringements - infringements)'] == 2 => 'B',
+            default => 'C',
+        };
+
+        return $rate;
+    }
+
     private function calculateVariables()  // calculate and save these variables instead of calling the function everytime on the fly
     {
         $this->column = $this->getColumn();
@@ -257,7 +403,7 @@ class PepperConsumer
 
     private function getBaseRate()
     {
-        return $this->maximum_rate - 2;
+        return ($this->isAssetBroker()) ? $this->maximum_rate - 2 : $this->maximum_rate;
     }
 
     private function getRetailValue()
@@ -265,18 +411,24 @@ class PepperConsumer
         return $this->input['vehicle_condition'] == 'New' ? ($this->input['dealer_retail'] ?: 0) : ($this->input['retail_value'] ?: 0);
     }
 
-    private function getMaximumRate()
+    private function getMaximumRate(): float
     {
-        // 5.64  =IF(P38=1,G29,IF(P38=3,G31,G30))+D31
         $rate_loading = $this->getRateLoadings();
 
-        if ($this->asset_category == 1) {
-            return $this->getBaseMotors() + $rate_loading;
-        } elseif ($this->asset_category == 3) {
-            return $this->getBaseCaravans() + $rate_loading;
+        if ($this->isAssetBroker()) {
+            return match ($this->asset_category) {
+                1 => $this->getBaseMotors() + $rate_loading,
+                3 => $this->getBaseCaravans() + $rate_loading,
+                default => $this->getBaseMarineandBikes() + $rate_loading
+            };
         }
 
-        return $this->getBaseMarineandBikes() + $rate_loading;
+        return $this->getBaseRateBidBroker($this->getBidBrokerCategory());
+    }
+
+    private function calculateCommissionDifference(): float
+    {
+        return $this->getCommission($this->base_rate) - $this->getCommission(($this->base_rate - 2));
     }
 
     private function getRateLoadings()
@@ -291,7 +443,7 @@ class PepperConsumer
 
         $rateLoadings['Motorbike discount'] = 0;
 
-        if ($this->getRow() == 'A' && $this->getColumn() == 'New' && $this->input['sub_asset_type'] == 'Motorbike - Road Registered') {
+        if (! ($this->isAssetBroker()) && $this->row === 'A' && $this->getColumn() === 'New' && $this->input['sub_asset_type'] === 'Motorbike - Road Registered') {
             $rateLoadings['Motorbike discount'] = -2.7;
         }
 
@@ -457,25 +609,6 @@ class PepperConsumer
         return 'Fail';
     }
 
-    private function getAssetCategory()
-    {
-        $asset[] = 0;
-
-        if ($this->input['asset_type'] == 'Motor Vehicle') {
-            $asset[] = 1;
-        } elseif ($this->input['sub_asset_type'] == 'Motorbike - Road Registered') {
-            $asset[] = 2;
-        } elseif ($this->input['sub_asset_type'] == 'Caravan' || $this->input['sub_asset_type'] == 'Camper Trailer' || $this->input['sub_asset_type'] == 'Motorhome') {
-            $asset[] = 3;
-        } elseif ($this->input['sub_asset_type'] == 'Boat - Trailered' || $this->input['sub_asset_type'] == 'Jetski') {
-            $asset[] = 4;
-        } elseif ($this->input['sub_asset_type'] == 'Trail Bike - Unregistered') {
-            $asset[] = 5;
-        }
-
-        return max($asset);
-    }
-
     private function getMaxAllowableNAF()
     {
         $vendorType = ($this->input['vendor_type'] == 'Dealer') ? 'Dealer' : 'Private';
@@ -492,25 +625,14 @@ class PepperConsumer
 
     private function getRowLookup()
     {
-        switch ($this->asset_category) {
-            case 1:
-                return 'Motor Vehicles';
-
-            case 2:
-                return 'Motor Bikes';
-
-            case 3:
-                return 'Caravans';
-
-            case 4:
-                return 'Marines';
-
-            case 5:
-                return 'Off road Bikes';
-
-            default:
-                return 'N/A';
-        }
+        return match ($this->asset_category) {
+            1 => 'Motor Vehicles',
+            2 => 'Motor Bikes',
+            3 => 'Caravans',
+            4 => 'Marines',
+            5 => 'Off road Bikes',
+            default => 'N/A',
+        };
     }
 
     private function vendorTypeTable()
@@ -566,7 +688,7 @@ class PepperConsumer
 
     private function getRow()
     {
-        return $this->getRates()['Risk Grade'];
+        return $this->rates['Risk Grade'];
     }
 
     private function isPrivate()
@@ -576,136 +698,6 @@ class PepperConsumer
         }
 
         return false;
-    }
-
-    private function getRates()
-    {
-        $rate = [];
-
-        // Residential Detailed
-        if (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes') {
-            $rate['Residence Detailed'] = 'Mortgage';
-        } elseif ($this->isPrivate()) {
-            $rate['Residence Detailed'] = 'Renter';
-        } else {
-            $rate['Residence Detailed'] = 'Boarder';
-        }
-
-        $deposit = (float) ($this->input['deposit']);
-        $vehicle_purchase_price = (float) ($this->input['vehicle_purchase_price']);
-
-        if (! empty($deposit)) {
-            // echo floatval($this->input['deposit']) . " > " . floatval($this->input['vehicle_purchase_price']);
-
-            if ($deposit > 0 && $vehicle_purchase_price != 0) {
-                $rate['Deposit Percentage'] = $deposit / $vehicle_purchase_price;
-            } else {
-                $rate['Deposit Percentage'] = 0;
-            }
-        } else {
-            $rate['Deposit Percentage'] = 0;
-        }
-
-        // Employment Type
-        switch ($this->input['employment_type']) {
-            case 'Casual':
-                $rate['Employment'] = 'C';
-
-                break;
-
-            case 'Part Time':
-                $rate['Employment'] = 'B';
-
-                break;
-
-            case 'Full Time':
-                $rate['Employment'] = 'A';
-
-                break;
-
-            case 'Self Employed - Sole Trader':
-                $rate['Employment'] = 'A';
-
-                break;
-
-            case 'Self Employed - Company':
-                $rate['Employment'] = 'A';
-
-                break;
-
-            default:
-                $rate['Employment'] = 'A';
-
-                break;
-        }
-
-        // Residence Detailed
-        switch ($rate['Residence Detailed']) {
-            case 'Mortgage':
-                $rate['Residential'] = 'A';
-
-                break;
-
-            case 'Renter':
-                $rate['Residential'] = 'B';
-
-                break;
-
-            case 'Boarder':
-                $rate['Residential'] = 'C';
-
-                break;
-
-            default:
-                $rate['Residential'] = 'Error in Residence';
-
-                break;
-        }
-
-        // Before Infringements
-        if ($rate['Employment'] == 'C' && $rate['Residential'] == 'A') {
-            $rate['Before Infringements'] = 2;
-        } elseif ($rate['Residential'] == 'C' || $rate['Employment'] == 'C') {
-            $rate['Before Infringements'] = 1;
-        } elseif ($rate['Residence Detailed'] == 'Renter') {
-            $rate['Before Infringements'] = 2;
-        } else {
-            $rate['Before Infringements'] = 3;
-        }
-
-        // Infringements
-        if ($this->input['credit_history'] == 'No Infringements') {
-            $rate['Infringements'] = 0;
-        } elseif ($this->input['credit_history'] == 'Paid Infringements') {
-            $rate['Infringements'] = 1;
-        } else {
-            $rate['Infringements'] = 2;
-        }
-
-        // Result (Before infringements - infringements)
-        $rate['Result (Before infringements - infringements)'] = max($rate['Before Infringements'] - $rate['Infringements'], 1);
-
-        // Motor Vehicle and Caravans Risk Grade
-        if ($rate['Result (Before infringements - infringements)'] == 3) {
-            $rate['Motor Vehicle and Caravans Risk Grade'] = 'A';
-        } elseif ($rate['Result (Before infringements - infringements)'] == 2) {
-            $rate['Motor Vehicle and Caravans Risk Grade'] = 'B';
-        } elseif ($this->asset_category == 3) {
-            $rate['Motor Vehicle and Caravans Risk Grade'] = 'N/A';
-        } else {
-            $rate['Motor Vehicle and Caravans Risk Grade'] = 'C';
-        }
-
-        // Risk Grade
-        if ($rate['Result (Before infringements - infringements)'] == 3) {
-            $rate['Risk Grade'] = 'A';
-        } elseif ($rate['Result (Before infringements - infringements)'] == 2) {
-            $rate['Risk Grade'] = 'B';
-        } else {
-            $rate['Risk Grade'] = 'C';
-        }
-
-        return $rate;
     }
 
     private function getMaxLoanKnockOutStatus()
@@ -745,7 +737,7 @@ class PepperConsumer
 
     private function getTierCMarineKnockOutStatus()
     {
-        if ($this->asset_category == 4 && $this->getRow() == 'C') {
+        if ($this->asset_category == 4 && $this->row == 'C') {
             return 'Fail';
         }
 
@@ -765,7 +757,7 @@ class PepperConsumer
 
     private function getTierCOffRoadBikesKnockOutStatus()
     {
-        if ($this->asset_category == 5 && $this->getRow() == 'C') {
+        if ($this->asset_category == 5 && $this->row == 'C') {
             return 'Fail';
         }
 
@@ -822,20 +814,6 @@ class PepperConsumer
         return (float) $lf + (float) (self::PPSR);
     }
 
-    private function getOversRate()
-    {
-        switch ($this->row) {
-            case 'A':
-                return '.90';
-
-            case 'B':
-                return '.85';
-
-            default:
-                return '.80';
-        }
-    }
-
     private function getApplicableCommissionScale()
     {
         /* switch ($this->actual_term)
@@ -855,25 +833,18 @@ class PepperConsumer
 
     private function getCommissionIncGST($rate)
     {
-        $result = 0;
-
-        if ($this->input['asset_broker'] == 'Yes') {
-            if ($this->actual_term === 0) {
-                $result = 0;
-            }
-
-            $hidden_value = $this->getHidden($rate);
-
-            if ($rate < $this->base_rate) {
-                $result = $hidden_value;
-            } else {
-                $result = $hidden_value * $this->getOversRate();
-            }
-
-            return $result * 1.1 * $this->applicable_commission_scale;
+        if (! $this->isAssetBroker()) {
+            return $this->getBidCommission() * 1.1 * $this->applicable_commission_scale;
         }
 
-        return $result;
+        if ($this->actual_term === 0) {
+            return 0;
+        }
+
+        $hidden_value = $this->getHidden($rate);
+        $result = ($rate < $this->base_rate) ? $hidden_value : $hidden_value * $this->getOversRate();
+
+        return $result * 1.1 * $this->applicable_commission_scale;
     }
 
     private function getCommissionTermCalc()
