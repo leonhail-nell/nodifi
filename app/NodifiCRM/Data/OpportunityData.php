@@ -6,7 +6,6 @@ namespace App\NodifiCRM\Data;
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Support\SplitCalculator;
 use Illuminate\Contracts\Support\Arrayable;
 
 final readonly class OpportunityData implements Arrayable
@@ -21,7 +20,6 @@ final readonly class OpportunityData implements Arrayable
         public ?int $loanTerm,
         public ?float $balloon,
         public ?string $approvalDate,
-        public ?float $partnerSplit,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -36,9 +34,6 @@ final readonly class OpportunityData implements Arrayable
             loanTerm: $application->loan?->actual_term_months,
             balloon: $application->loan?->actual_balloon,
             approvalDate: $application->approval_date?->format('Y-m-d'),
-            partnerSplit: filled($application->loan)
-                ? SplitCalculator::fromLoan($application->loan)->toFloat()
-                : null,
         );
     }
 
@@ -62,7 +57,6 @@ final readonly class OpportunityData implements Arrayable
             'LoanTerm__c' => $this->loanTerm,
             'BalloonAmount__c' => $this->balloon,
             'ApprovalDate__c' => $this->approvalDate,
-            'PartnerSplit__c' => $this->partnerSplit,
         ];
     }
 }
