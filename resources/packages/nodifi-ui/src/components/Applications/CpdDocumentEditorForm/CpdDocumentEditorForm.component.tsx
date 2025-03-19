@@ -88,7 +88,18 @@ export const CpdDocumentEditorForm = ({
             error={!!errors?.recommendationReason}
             errorMessage={errors?.recommendationReason?.message}
             renderField={(error, id) => (
-              <TextField id={id} rows={4} multiline {...register('recommendationReason')} error={error} />
+              <TextField
+                id={id}
+                rows={4}
+                multiline
+                {...register('recommendationReason')}
+                error={error}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: -1,
+                  },
+                }}
+              />
             )}
           />
 
@@ -135,7 +146,17 @@ export const CpdDocumentEditorForm = ({
                 error={!!errors.whyCustomerDoesNotMeetTargetMarket}
                 errorMessage={errors.whyCustomerDoesNotMeetTargetMarket?.message}
                 renderField={(error) => (
-                  <TextField multiline rows={3} {...register(`whyCustomerDoesNotMeetTargetMarket`)} error={error} />
+                  <TextField
+                    multiline
+                    rows={3}
+                    {...register(`whyCustomerDoesNotMeetTargetMarket`)}
+                    error={error}
+                    slotProps={{
+                      htmlInput: {
+                        maxLength: -1,
+                      },
+                    }}
+                  />
                 )}
               />
             </LayoutGridItem>
@@ -194,6 +215,11 @@ export const CpdDocumentEditorForm = ({
                     multiline
                     {...register('changingCircumstancesDetails', { shouldUnregister: true })}
                     error={error}
+                    slotProps={{
+                      htmlInput: {
+                        maxLength: -1,
+                      },
+                    }}
                   />
                 )}
               />

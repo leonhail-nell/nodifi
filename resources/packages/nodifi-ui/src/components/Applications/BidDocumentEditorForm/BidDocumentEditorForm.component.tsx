@@ -95,7 +95,19 @@ export const BidDocumentEditorForm = ({
             error={!!errors?.cost}
             errorMessage={errors?.cost?.message}
             renderField={(error, id) => (
-              <TextField id={id} disabled={bidSent} rows={4} multiline {...register('cost')} error={error} />
+              <TextField
+                id={id}
+                disabled={bidSent}
+                rows={4}
+                multiline
+                {...register('cost')}
+                error={error}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: -1,
+                  },
+                }}
+              />
             )}
           />
 
@@ -112,6 +124,11 @@ export const BidDocumentEditorForm = ({
                 multiline
                 {...register('customerStatedPriorities')}
                 error={error}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: -1,
+                  },
+                }}
               />
             )}
           />
@@ -129,6 +146,11 @@ export const BidDocumentEditorForm = ({
                 multiline
                 {...register('customerStatedNeedsAndObjectives')}
                 error={error}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: -1,
+                  },
+                }}
               />
             )}
           />
@@ -146,6 +168,11 @@ export const BidDocumentEditorForm = ({
                 multiline
                 {...register('customerPersonalCircumstances')}
                 error={error}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: -1,
+                  },
+                }}
               />
             )}
           />
@@ -163,6 +190,11 @@ export const BidDocumentEditorForm = ({
                 multiline
                 {...register('otherRationaleOrComments')}
                 error={error}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: -1,
+                  },
+                }}
               />
             )}
           />

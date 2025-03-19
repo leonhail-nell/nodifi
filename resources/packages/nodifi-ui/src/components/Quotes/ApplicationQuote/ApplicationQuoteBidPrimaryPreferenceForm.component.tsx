@@ -29,7 +29,19 @@ export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
         label="Cost"
         error={!!errors.cost}
         errorMessage={errors.cost?.message}
-        renderField={(error) => <TextField multiline rows={3} {...register(`cost`)} error={error} />}
+        renderField={(error) => (
+          <TextField
+            multiline
+            rows={3}
+            {...register(`cost`)}
+            error={error}
+            slotProps={{
+              htmlInput: {
+                maxLength: -1,
+              },
+            }}
+          />
+        )}
       />
 
       <FieldWrapper
@@ -38,7 +50,17 @@ export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
         error={!!errors.customerStatedPriorities}
         errorMessage={errors?.customerStatedPriorities?.message}
         renderField={(error) => (
-          <TextField multiline rows={3} {...register(`customerStatedPriorities`)} error={error} />
+          <TextField
+            multiline
+            rows={3}
+            {...register(`customerStatedPriorities`)}
+            error={error}
+            slotProps={{
+              htmlInput: {
+                maxLength: -1,
+              },
+            }}
+          />
         )}
       />
 
@@ -48,7 +70,17 @@ export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
         error={!!errors.customerStatedNeedsAndObjectives}
         errorMessage={errors.customerStatedNeedsAndObjectives?.message}
         renderField={(error) => (
-          <TextField multiline rows={3} {...register(`customerStatedNeedsAndObjectives`)} error={error} />
+          <TextField
+            multiline
+            rows={3}
+            {...register(`customerStatedNeedsAndObjectives`)}
+            error={error}
+            slotProps={{
+              htmlInput: {
+                maxLength: -1,
+              },
+            }}
+          />
         )}
       />
 
@@ -58,7 +90,17 @@ export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
         error={!!errors.customerPersonalCircumstances}
         errorMessage={errors.customerPersonalCircumstances?.message}
         renderField={(error) => (
-          <TextField multiline rows={3} {...register(`customerPersonalCircumstances`)} error={error} />
+          <TextField
+            multiline
+            rows={3}
+            {...register(`customerPersonalCircumstances`)}
+            error={error}
+            slotProps={{
+              htmlInput: {
+                maxLength: -1,
+              },
+            }}
+          />
         )}
       />
 
@@ -68,7 +110,17 @@ export const ApplicationQuoteBidPrimaryPreferenceForm = () => {
         error={!!errors.otherRationaleOrComments}
         errorMessage={errors.otherRationaleOrComments?.message}
         renderField={(error) => (
-          <TextField multiline rows={3} {...register(`otherRationaleOrComments`)} error={error} />
+          <TextField
+            multiline
+            rows={3}
+            {...register(`otherRationaleOrComments`)}
+            error={error}
+            slotProps={{
+              htmlInput: {
+                maxLength: -1,
+              },
+            }}
+          />
         )}
       />
 
