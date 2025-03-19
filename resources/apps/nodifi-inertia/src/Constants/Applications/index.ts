@@ -50,7 +50,7 @@ export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof Rou
   Purchases: 'inertia.applications.purchases',
   References: 'inertia.applications.references',
   Servicing: 'inertia.applications.services',
-  LoanDetails: 'inertia.applications.loan-details',
+  LoanDetails: 'inertia.applications.v2.show',
   Status: 'inertia.applications.statusstage',
   EditLoanDetails: 'inertia.applications.loanspecificdetails',
   LoanCalculator: 'inertia.applications.loan-calculator',
