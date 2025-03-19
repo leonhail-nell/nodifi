@@ -369,8 +369,6 @@ class ANZOtherWheels
         $result['GST must beover 12 month'] = $this->getGSTStreamline();
         $result['Neg Equity must be below 20%'] = $this->getNegEquityStreamline();
 
-        // dd($result);
-
         return (in_array('Fail', $result)) ? 'Fail' : 'Pass';
     }
 
@@ -439,13 +437,19 @@ class ANZOtherWheels
 
     private function getNegEquityStreamline()
     {
+        // Negative equity only applies when purchasing something and trading a car
+        // with finance. This isn't something you do unless buying from a dealer.
+        if ($this->input['vendor_type'] !== 'Dealer') {
+            return 'Pass';
+        }
+
         if ($this->input['payout_amount'] > 0) {
             $negEquity = ($this->input['payout_amount'] - $this->input['trade_in_amount'] - $this->input['deposit']) / $this->input['vehicle_purchase_price'];
 
             return ($negEquity > 0.2) ? 'Fail' : 'Pass';
-        } else {
-            return 'Pass';
         }
+
+        return 'Pass';
     }
 
     private function getLoanProductKnockOutStatus()
