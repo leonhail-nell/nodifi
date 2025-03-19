@@ -9,7 +9,6 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\MyCRM\MyCrm;
 use App\ReferralHubs\Rules\Ruleset;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Validator;
 use RuntimeException;
@@ -30,11 +29,9 @@ class GetDataForReferralHubAgreementTerms
         );
 
         $creditLicense = $broker->group->requiresCreditLicenseChecks()
-            ? Cache::remember('credit-license-'.$primaryBroker->mycrm_id, 300, function () use ($primaryBroker) {
-                return $this->mycrm->onBehalfOfUser((int) $primaryBroker->mycrm_id)
-                    ->brokers()
-                    ->license((int) $primaryBroker->mycrm_id);
-            })
+            ? $this->mycrm->onBehalfOfUser((int) $primaryBroker->mycrm_id)
+                ->brokers()
+                ->license((int) $primaryBroker->mycrm_id)
             : null;
 
         $data = [
