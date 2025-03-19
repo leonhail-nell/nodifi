@@ -61,9 +61,5 @@ return [
 
     'quotes' => [
         'fetch_from_lightning' => env('FEATURE_QUOTES_FETCH_FROM_LIGHTNING', false),
-        'lottery' => [
-            'chances' => env('FEATURE_QUOTES_FETCH_FROM_LIGHTNING_LOTTERY_CHANCES', 19),
-            'out_of' => env('FEATURE_QUOTES_FETCH_FROM_LIGHTNING_LOTTERY_OUT_OF', 20),
-        ],
     ],
 ];
