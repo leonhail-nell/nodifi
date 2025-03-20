@@ -26,7 +26,19 @@ export const ApplicationQuoteCpddPreferenceForm = () => {
         label="Recommendation Reason"
         error={!!errors.recommendationReason}
         errorMessage={errors.recommendationReason?.message}
-        renderField={(error) => <TextField multiline rows={3} {...register(`recommendationReason`)} error={error} />}
+        renderField={(error) => (
+          <TextField
+            multiline
+            rows={3}
+            {...register(`recommendationReason`)}
+            error={error}
+            slotProps={{
+              htmlInput: {
+                maxLength: -1,
+              },
+            }}
+          />
+        )}
       />
 
       <Box>

@@ -436,6 +436,11 @@ export const BidDocumentEditorForm = ({
                 disabled={bidSent}
                 {...register('secondaryLenderReason')}
                 error={error}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: -1,
+                  },
+                }}
               />
             )}
           />
