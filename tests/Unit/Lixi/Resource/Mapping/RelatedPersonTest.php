@@ -23,6 +23,7 @@ describe(RelatedPerson::class, function () {
 
     it('can map a related person to nodifi', function () {
         $person = new RelatedPerson([
+            'DateOfBirth' => '1991-01-02',
             'Contact' => [
                 '@Email' => 'related.person@nodifi.test',
                 'Mobile' => [
@@ -41,6 +42,7 @@ describe(RelatedPerson::class, function () {
             'first_name' => 'Related',
             'middle_name' => null,
             'last_name' => 'Person',
+            'date_of_birth' => '1991-01-02',
             'mobile_phone' => '0498765432',
             'other_phone' => null,
             'email' => 'related.person@nodifi.test',

@@ -61,6 +61,7 @@ class RelatedPerson extends LixiDataTransferObject
             'first_name' => $this->personName?->firstName,
             'middle_name' => $this->personName?->middleNames,
             'last_name' => $this->personName?->surname,
+            'date_of_birth' => $this->dateOfBirth?->toDateString(),
             'mobile_phone' => Str::of($this->contact?->mobile?->number ?: '')
                 ->toMobileNumber(replaceCountryPrefix: true)
                 ->toString(),
