@@ -40,7 +40,7 @@ export function useApplicationTabs(application: Partial<App.Data.Applications.Ap
     {
       icon: InboxIcon,
       label: ApplicationPages.LoanDetails,
-      route: route(ApplicationInertia.LoanDetails, application.guid),
+      route: route('inertia.applications.loan-details', application.guid),
     },
     ...(application.isCommercial
       ? [
