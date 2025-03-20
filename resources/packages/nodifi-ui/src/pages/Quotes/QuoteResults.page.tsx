@@ -131,25 +131,6 @@ export const QuoteResultsPage = () => {
     [setFormState, setSaved, navigate, createQuote]
   );
 
-  const handleProceedToApplication = useCallback(
-    async (quote: QuoteFormSchemaType) => {
-      if (saved) {
-        if (quote) {
-          navigate(`../applications/startapp/${quote.id}`);
-          navigate(0);
-        }
-      } else {
-        const quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(quote));
-
-        if (quoteSetting) {
-          navigate(`../applications/startapp/${quoteSetting.id}`);
-          navigate(0);
-        }
-      }
-    },
-    [createQuote, navigate, saved]
-  );
-
   return (
     <PageContainer>
       <FormProvider {...methods}>
@@ -160,7 +141,6 @@ export const QuoteResultsPage = () => {
             results={runQuote.data?.results || quote.data?.results}
             isLoading={saved ? quote.isLoading || editQuote.isLoading : runQuote.isFetching}
             isForBusiness={quote.data.type === 'business'}
-            onProceedToApplication={handleProceedToApplication}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}
             saveAsQuoteDrawerProps={{ onSave: handleSaveAs }}

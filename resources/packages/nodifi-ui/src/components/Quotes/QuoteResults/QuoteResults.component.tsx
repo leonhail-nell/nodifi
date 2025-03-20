@@ -19,7 +19,7 @@ import {
   SaveAsQuoteDrawer,
   SaveQuoteDrawer,
 } from '@/components';
-import { DateFormat, Modal } from '@/constants';
+import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { QuoteFormSchemaType } from '@/schemas';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
@@ -28,7 +28,6 @@ import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import SaveAsOutlined from '@mui/icons-material/SaveAsOutlined';
 import SaveOutlined from '@mui/icons-material/SaveOutlined';
 import { Box, Button, Stack, Typography, debounce } from '@mui/material';
-import { format } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EventType, useFormContext } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -38,7 +37,6 @@ export const QuoteResults = ({
   saveQuoteDrawerProps,
   saveAsQuoteDrawerProps,
   generateQuotePdfDrawerProps,
-  onProceedToApplication,
   results,
   onChange,
   onClickResult,
@@ -51,7 +49,6 @@ export const QuoteResults = ({
     watch,
     handleSubmit,
     getValues,
-    setValue,
   } = methods;
   const [clickedLender, setClickedLender] = useState<(QuoteResultsTableData & { paymentTerms?: string }) | undefined>();
   const [openEditAssetInformation, closeEditAssetInformation] = useModal(Modal.QuoteResultsEditAssetInformation);
@@ -87,19 +84,6 @@ export const QuoteResults = ({
     return () => subscription.unsubscribe();
   }, [watch, debouncedHandleSubmit, isDirty]);
 
-  const handleProceedToApplication = useCallback(() => {
-    if (!onProceedToApplication) return;
-
-    if (!getValues('templateDetails.name')) {
-      setValue('templateDetails.name', `Quote - ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`);
-    }
-    if (!getValues('templateDetails.description')) {
-      setValue('templateDetails.description', ' ');
-    }
-
-    handleSubmit(onProceedToApplication, (errors) => console.error('Form errors: ', errors))();
-  }, [getValues, onProceedToApplication, handleSubmit, setValue]);
-
   const isBusinessQuote = quote?.type === 'business';
 
   const pageActions = useMemo(() => {
@@ -130,13 +114,8 @@ export const QuoteResults = ({
       });
     }
 
-    actions.push({
-      label: 'Create Application',
-      onClick: () => handleProceedToApplication(),
-    });
-
     return actions;
-  }, [handleProceedToApplication, quote?.template, quote?.id, openGenerateQuotePdf, openSaveQuote, openSaveAsQuote]);
+  }, [quote?.template, quote?.id, openGenerateQuotePdf, openSaveQuote, openSaveAsQuote]);
 
   const onDrawerChange = useCallback(
     (quote: QuoteFormSchemaType) => {

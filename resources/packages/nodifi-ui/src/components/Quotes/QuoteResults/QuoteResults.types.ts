@@ -65,7 +65,6 @@ export interface QuoteResultsProps {
   saveQuoteDrawerProps: Pick<SaveQuoteDrawerProps, 'onSave'>;
   saveAsQuoteDrawerProps: Pick<SaveAsQuoteDrawerProps, 'onSave'>;
   generateQuotePdfDrawerProps: Pick<GenerateQuotePdfDrawerProps, 'onSave'>;
-  onProceedToApplication?: (quote: QuoteFormSchemaType) => void;
   quote?: QuoteFormSchemaType;
   results?: App.Data.Quotes.ResultData[];
   isLoading?: boolean;

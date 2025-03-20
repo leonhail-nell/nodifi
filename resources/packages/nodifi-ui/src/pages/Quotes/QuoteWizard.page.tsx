@@ -255,16 +255,6 @@ export const QuoteWizardPage = () => {
     [createQuote, navigate]
   );
 
-  const handleProceedToApplication = useCallback(
-    async (quote: QuoteFormSchemaType) => {
-      const quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(quote));
-
-      navigate(`../applications/startapp/${quoteSetting.id}`);
-      navigate(0);
-    },
-    [createQuote, navigate]
-  );
-
   return (
     <FormProvider {...methods}>
       {!stepper.isCurrent(QuoteWizardSteps.quoteResults) ? (
@@ -335,7 +325,6 @@ export const QuoteWizardPage = () => {
             onChange={handleRun}
             isWizard
             isForBusiness={isForBusiness}
-            onProceedToApplication={handleProceedToApplication}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}
             saveAsQuoteDrawerProps={{ onSave: () => undefined }}
