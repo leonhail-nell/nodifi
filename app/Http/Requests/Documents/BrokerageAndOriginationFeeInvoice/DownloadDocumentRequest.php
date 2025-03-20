@@ -66,12 +66,12 @@ class DownloadDocumentRequest extends FormRequest
             ],
             'accountBsb' => [
                 'required',
-                'numeric',
+                'string',
                 'min:0',
             ],
             'accountNumber' => [
                 'required',
-                'numeric',
+                'string',
                 'min:0',
             ],
         ];
