@@ -14,7 +14,9 @@ class GetCreditPaperGroupUsersController
         Application $application,
         CreditPaper $creditPaper,
     ) {
-        return collect(BrokerContactDetailsUserData::collection($creditPaper->application->group?->users)->toCollection())
+        return collect(BrokerContactDetailsUserData::collection(
+            $creditPaper->application->group?->users->filter->active
+        )->toCollection())
             ->sortBy('name')
             ->values()
             ->all();
