@@ -83,7 +83,7 @@ it('correctly identifies the financial institution', function () {
     ]);
 
     Assert::assertArraySubset([
-        'financial_institution' => 'Westpac Bank',
+        'financial_institution' => 'Westpac',
         'other_institution' => null,
     ], $asset->toNodifi());
 });

@@ -32,7 +32,7 @@ it('correctly maps a financial asset with known institution', function () {
     $asset = new FinancialAsset($fixture);
 
     expect($asset->toNodifi())->toBe([
-        'financial_institution' => 'Westpac Bank',
+        'financial_institution' => 'Westpac',
         'other_institution' => null,
         'bank_account_name' => 'Savings',
         'bank_account_number' => '987654321',

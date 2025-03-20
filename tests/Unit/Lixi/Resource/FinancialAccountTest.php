@@ -87,7 +87,7 @@ dataset('accountNumberProvider', function () {
 
     yield 'Spotcap' => ['Other', 'Spotcap', 'Other'];
 
-    yield 'Westpac Bank' => ['Westpac Bank', null, 'Westpac Bank'];
+    yield 'Westpac Bank' => ['Westpac Bank', null, 'Westpac'];
 
     yield 'Wisr' => ['Other', 'Wisr', 'Other'];
 });

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Enum;
 
+use App\Nodifi\Enum\Values as Nodifi;
 use App\Nodifi\Lixi\Enum;
 
 /**
@@ -1396,7 +1397,8 @@ class FinancialInstitution extends Enum
     public function toNodifi(): ?string
     {
         return match ($this) {
-            self::commonwealthBank() => (string) \App\Nodifi\Enum\Values\FinancialInstitution::CBA()->value,
+            self::westpacBank() => (string) Nodifi\FinancialInstitution::westpac()->value,
+            self::commonwealthBank() => (string) Nodifi\FinancialInstitution::CBA()->value,
             default => parent::toNodifi()
         };
     }
