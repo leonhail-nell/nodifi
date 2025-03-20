@@ -20,6 +20,7 @@ import {
   applicantSituationFormCommercialSchema,
   applicantSituationFormSchema,
   assetInformationFormSchema,
+  loanRequirementsCommercialFormSchema,
   loanRequirementsFormSchema,
   quoteCustomisationFormSchema,
   quoteFormSchema,
@@ -109,8 +110,12 @@ export const QuoteWizardPage = () => {
     return success;
   };
 
-  const validateLoanRequirementStep = () => {
+  const validateLoanRequirementStep = (isForBusiness?: boolean) => {
     trigger('loanRequirements');
+    if (isForBusiness) {
+      const { success } = loanRequirementsCommercialFormSchema.safeParse(getValues('loanRequirements'));
+      return success;
+    }
     const { success } = loanRequirementsFormSchema.safeParse(getValues('loanRequirements'));
     return success;
   };
@@ -151,7 +156,7 @@ export const QuoteWizardPage = () => {
     loanRequirements: {
       name: 'Loan Requirements',
       description: 'Please enter the parameters for the loan. ',
-      isValid: () => validateLoanRequirementStep(),
+      isValid: (isForBusiness) => validateLoanRequirementStep(isForBusiness),
     },
     applicantSituation: {
       name: 'Applicant Situation',
