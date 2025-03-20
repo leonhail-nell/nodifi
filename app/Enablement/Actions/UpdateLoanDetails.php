@@ -6,8 +6,10 @@ namespace App\Enablement\Actions;
 
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Data\UpdateLoanDetailsData;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentTerm;
 use Illuminate\Support\Facades\Event;
 
@@ -31,7 +33,7 @@ class UpdateLoanDetails
 
         $loan->forceFill([
             'actual_required_loan_amount' => $isSecured
-                ? $loan->actual_required_loan_amount
+                ? $loan->application?->purchases()->sum('required_loan_amount')
                 : $data->requiredLoanAmount?->toDecimal(),
             'actual_lender_id' => $data->lender?->id,
             'other_lender_name' => ($data->lender?->isOtherLender() ?: false)
@@ -73,6 +75,11 @@ class UpdateLoanDetails
                 ? $data->personalLoanReason?->value
                 : null,
             'submission_comments' => $data->lenderNotes,
+            'is_gst_exempt' => $this->isGstExempt($loan, $data),
+            'gst_free_amount' => $this->gstFreeAmount($loan, $data),
+            'is_car_loan' => $this->isCarLoan($loan, $data),
+            'lct_applies' => $this->lctApplies($loan, $data),
+            'is_fuel_efficient' => $this->isFuelEfficient($loan, $data),
         ])->save();
 
         $loan->application?->update([
@@ -93,5 +100,45 @@ class UpdateLoanDetails
         }
 
         Event::dispatch(new ApplicationCalculatorWasUpdated($calculator));
+    }
+
+    private function isGstExempt(Loan $loan, UpdateLoanDetailsData $data): bool
+    {
+        return $loan->product_type === ProductType::RentalOperatingLease
+            ? $data->isGstExempt
+            : false;
+    }
+
+    private function gstFreeAmount(Loan $loan, UpdateLoanDetailsData $data): Money
+    {
+        if (in_array($loan->product_type, [
+            ProductType::RentalOperatingLease,
+            ProductType::LeaseNovatedLease,
+        ])) {
+            return $data->gstFreeAmount;
+        }
+
+        return new Money(0);
+    }
+
+    private function isCarLoan(Loan $loan, UpdateLoanDetailsData $data): bool
+    {
+        return $loan->product_type === ProductType::LeaseNovatedLease
+            ? $data->isCarLoan
+            : false;
+    }
+
+    private function lctApplies(Loan $loan, UpdateLoanDetailsData $data): bool
+    {
+        return $loan->product_type === ProductType::LeaseNovatedLease && $data->isCarLoan
+            ? $data->lctApplies
+            : false;
+    }
+
+    private function isFuelEfficient(Loan $loan, UpdateLoanDetailsData $data): bool
+    {
+        return $loan->product_type === ProductType::LeaseNovatedLease && $data->isCarLoan
+            ? $data->isFuelEfficient
+            : false;
     }
 }

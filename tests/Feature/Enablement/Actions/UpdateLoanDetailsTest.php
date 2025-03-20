@@ -13,6 +13,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -84,6 +85,11 @@ describe(UpdateLoanDetails::class, function () {
                 actualPayoutDate: Date::parse('2023-01-01'),
                 lenderNotes: 'This is a lender notes',
                 settlementDate: Date::parse('2020-01-01'),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
             )
         );
 
@@ -155,6 +161,11 @@ describe(UpdateLoanDetails::class, function () {
                 // We don't allow these parameters to be null.
                 paymentTerm: LoanTerm::TERM_24_MONTHS->value,
                 paymentFrequency: Frequency::monthly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
             )
         );
 
@@ -217,6 +228,11 @@ describe(UpdateLoanDetails::class, function () {
                 payoutExpiry: null,
                 actualPayoutDate: null,
                 settlementDate: null,
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
             )
         );
 
@@ -272,6 +288,11 @@ describe(UpdateLoanDetails::class, function () {
                 payoutExpiry: null,
                 actualPayoutDate: null,
                 settlementDate: null,
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
             )
         );
 
@@ -285,9 +306,15 @@ describe(UpdateLoanDetails::class, function () {
             ->withLoan([
                 'product_type' => ProductType::BusinessFunding,
                 'loan_type' => ProductType::BusinessFunding->toLoanType(),
-                'actual_required_loan_amount' => 123.45,
             ])
             ->create();
+
+        $application->purchases()->save(Purchase::factory()->create([
+            'purchase_price' => 123.45,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ]));
 
         $this->action->__invoke(
             application: $application,
@@ -327,6 +354,11 @@ describe(UpdateLoanDetails::class, function () {
                 payoutExpiry: null,
                 actualPayoutDate: null,
                 settlementDate: null,
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
             )
         );
 
@@ -376,6 +408,11 @@ describe(UpdateLoanDetails::class, function () {
                 settlementDate: null,
                 paymentTerm: 15, // 6.9 months.
                 paymentFrequency: Frequency::fortnightly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
             )
         );
 
@@ -415,6 +452,11 @@ describe(UpdateLoanDetails::class, function () {
                 settlementDate: null,
                 paymentTerm: 14, // 6.5 months.
                 paymentFrequency: Frequency::fortnightly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
             )
         );
 
@@ -422,4 +464,194 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_term_months->toBe(7)
             ->actual_term_payments->toBe(14);
     });
+
+    it('saves the funding field depending on product type', function (
+        ProductType $productType,
+        bool $isGstExempt,
+        Money $gstFreeAmount,
+        bool $isCarLoan,
+        bool $lctApplies,
+        bool $isFuelEfficient,
+        bool $expectedIsGstExempt,
+        Money $expectedGstFreeAmount,
+        bool $expectedIsCarLoan,
+        bool $expectedLctApplies,
+        bool $expectedIsFuelEfficient,
+    ) {
+        $application = Application::factory()
+            ->withLoan([
+                'product_type' => $productType,
+                'loan_type' => $productType->toLoanType(),
+            ])
+            ->create();
+
+        expect($this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: $productType,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: null,
+                baseRate: null,
+                loanRate: null,
+                brokerage: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+                settlementDate: null,
+                paymentTerm: 14, // 6.5 months.
+                paymentFrequency: Frequency::fortnightly(),
+
+                // Tested fields.
+                isGstExempt: $isGstExempt,
+                gstFreeAmount: $gstFreeAmount,
+                isCarLoan: $isCarLoan,
+                lctApplies: $lctApplies,
+                isFuelEfficient: $isFuelEfficient,
+            )
+        ))
+            ->is_gst_exempt->toBe($expectedIsGstExempt)
+            ->gst_free_amount->toFloat()->toBe($expectedGstFreeAmount->toFloat())
+            ->is_car_loan->toBe($expectedIsCarLoan)
+            ->lct_applies->toBe($expectedLctApplies)
+            ->is_fuel_efficient->toBe($expectedIsFuelEfficient);
+    })->with([
+        'Chattel Mortgage' => [
+            ProductType::ChattelMortgageSSA, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            true, // isCarLoan
+            true, // lctApplies
+            true, // isFuelEfficient
+            false, // expectedIsGstExempt
+            new Money(0), // expectedGstFreeAmount
+            false, // expectedIsCarLoan
+            false, // expectedLctApplies
+            false, // expectedIsFuelEfficient
+        ],
+        'Consumer Loan' => [
+            ProductType::ConsumerLoan, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            true, // isCarLoan
+            true, // lctApplies
+            true, // isFuelEfficient
+            false, // expectedIsGstExempt
+            new Money(0), // expectedGstFreeAmount
+            false, // expectedIsCarLoan
+            false, // expectedLctApplies
+            false, // expectedIsFuelEfficient
+        ],
+        'Personal Loan' => [
+            ProductType::PersonalLoan, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            true, // isCarLoan
+            true, // lctApplies
+            true, // isFuelEfficient
+            false, // expectedIsGstExempt
+            new Money(0), // expectedGstFreeAmount
+            false, // expectedIsCarLoan
+            false, // expectedLctApplies
+            false, // expectedIsFuelEfficient
+        ],
+        'Insurance Premium Funding' => [
+            ProductType::InsurancePremiumFunding, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            true, // isCarLoan
+            true, // lctApplies
+            true, // isFuelEfficient
+            false, // expectedIsGstExempt
+            new Money(0), // expectedGstFreeAmount
+            false, // expectedIsCarLoan
+            false, // expectedLctApplies
+            false, // expectedIsFuelEfficient
+        ],
+        'Business Funding' => [
+            ProductType::BusinessFunding, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            true, // isCarLoan
+            true, // lctApplies
+            true, // isFuelEfficient
+            false, // expectedIsGstExempt
+            new Money(0), // expectedGstFreeAmount
+            false, // expectedIsCarLoan
+            false, // expectedLctApplies
+            false, // expectedIsFuelEfficient
+        ],
+        'Novated Lease' => [
+            ProductType::LeaseNovatedLease, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            true, // isCarLoan
+            true, // lctApplies
+            true, // isFuelEfficient
+            false, // expectedIsGstExempt
+            new Money(123.45), // expectedGstFreeAmount
+            true, // expectedIsCarLoan
+            true, // expectedLctApplies
+            true, // expectedIsFuelEfficient
+        ],
+        'Rental Lease' => [
+            ProductType::RentalOperatingLease, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            true, // isCarLoan
+            true, // lctApplies
+            true, // isFuelEfficient
+            true, // expectedIsGstExempt
+            new Money(123.45), // expectedGstFreeAmount
+            false, // expectedIsCarLoan
+            false, // expectedLctApplies
+            false, // expectedIsFuelEfficient
+        ],
+        'Novated Lease that is not a car loan' => [
+            ProductType::LeaseNovatedLease, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            false, // isCarLoan
+            true, // lctApplies
+            true, // isFuelEfficient
+            false, // expectedIsGstExempt
+            new Money(123.45), // expectedGstFreeAmount
+            false, // expectedIsCarLoan
+            false, // expectedLctApplies
+            false, // expectedIsFuelEfficient
+        ],
+        'Novated Lease when LCT does not apply' => [
+            ProductType::LeaseNovatedLease, // productType
+            true, // isGstExempt
+            new Money(123.45), // gstFreeAmount
+            true, // isCarLoan
+            false, // lctApplies
+            true, // isFuelEfficient
+            false, // expectedIsGstExempt
+            new Money(123.45), // expectedGstFreeAmount
+            true, // expectedIsCarLoan
+            false, // expectedLctApplies
+            true, // expectedIsFuelEfficient
+        ],
+    ]);
 });

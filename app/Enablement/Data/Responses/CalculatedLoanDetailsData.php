@@ -7,6 +7,7 @@ namespace App\Enablement\Data\Responses;
 use App\Data\Data;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enablement\Support\LoanDetails;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -16,6 +17,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class CalculatedLoanDetailsData extends Data
 {
     public function __construct(
+        public readonly ProductType $productType,
         public readonly Money $amountRequired,
         public readonly Money $amountFinanced,
         public readonly Money $totalFinancedFees,
@@ -28,6 +30,7 @@ final class CalculatedLoanDetailsData extends Data
         $details = LoanDetails::fromUpdateLoanDetailsRequest($request, $application);
 
         return new self(
+            productType: $details->productType,
             amountRequired: $details->amountRequired(),
             amountFinanced: $details->amountFinanced(),
             totalFinancedFees: $details->totalFinancedFees(),

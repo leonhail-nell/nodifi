@@ -146,3 +146,8 @@ export const LoanPaymentFrequencyOptions = (
       ];
   }
 };
+
+export const isRequiredAmountEnabled = (productType?: TypeOfEnumsApplicationsProductType | null) =>
+  productType === EnumsApplicationsProductType.PersonalLoan ||
+  productType === EnumsApplicationsProductType.BusinessFunding ||
+  productType === EnumsApplicationsProductType.InsurancePremiumFunding;

@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Casts;
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Enums\Applications\ProductType;
 use App\Enums\LoanTerm;
@@ -57,6 +58,11 @@ class Loan extends Model
     public static $excludeFromSchemaAttributes = [
         'product_type',
         'actual_term_payments',
+        'is_gst_exempt',
+        'gst_free_amount',
+        'is_car_loan',
+        'lct_applies',
+        'is_fuel_efficient',
     ];
 
     protected $touches = ['application'];
@@ -143,6 +149,11 @@ class Loan extends Model
         'other_bank_fees_financed',
         'bank_fees_financed',
         'actual_lender_rebate',
+        'is_gst_exempt',
+        'gst_free_amount',
+        'is_car_loan',
+        'lct_applies',
+        'is_fuel_efficient',
     ];
 
     /**
@@ -236,6 +247,11 @@ class Loan extends Model
         'other_bank_fees_financed' => 'boolean',
         'bank_fees_financed' => 'boolean',
         'actual_lender_rebate' => 'double',
+        'is_gst_exempt' => 'boolean',
+        'gst_free_amount' => Casts\Money::class,
+        'is_car_loan' => 'boolean',
+        'lct_applies' => 'boolean',
+        'is_fuel_efficient' => 'boolean',
     ];
 
     public static function foreignKeyName()

@@ -39,6 +39,11 @@ final readonly class UpdateLoanDetailsData
         public ?Money $monthlyAccountFees,
         public ?SaleType $saleType,
         public ?CarbonInterface $settlementDate,
+        public bool $isGstExempt,
+        public Money $gstFreeAmount,
+        public bool $isCarLoan,
+        public bool $lctApplies,
+        public bool $isFuelEfficient,
 
         // Fees.
         public ?Money $establishmentFee,
@@ -82,6 +87,11 @@ final readonly class UpdateLoanDetailsData
             monthlyAccountFees: Money::makeWhen($request->input('monthlyAccountFees')),
             saleType: SaleType::tryFrom($request->input('feeRequirements.saleType')),
             settlementDate: $request->date('settlementDate'),
+            isGstExempt: $request->boolean('isGstExempt'),
+            gstFreeAmount: $request->money('gstFreeAmount'),
+            isCarLoan: $request->boolean('isCarLoan'),
+            lctApplies: $request->boolean('lctApplies'),
+            isFuelEfficient: $request->boolean('isFuelEfficient'),
 
             establishmentFee: Money::make($request->input('feeRequirements.establishmentFee')),
             establishmentFeeFinanced: $request->boolean('feeRequirements.establishmentFeeFinanced'),

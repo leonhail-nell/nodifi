@@ -36,6 +36,12 @@ export const payoutFeesSchema = z.object({
 export const editLoanSpecificDetailsSchema = z.object({
   productType: z.nativeEnum(EnumsApplicationsProductType).nullable(),
   requiredLoanAmount: z.string(),
+  totalAmountFinanced: z.string(),
+  isGstExempt: z.boolean(),
+  gstFreeAmount: z.string(),
+  isCarLoan: z.boolean(),
+  lctApplies: z.boolean(),
+  isFuelEfficient: z.boolean(),
   lender: z.string().nullable(),
   otherLenderName: z.string(),
   loanReference: z.string(),

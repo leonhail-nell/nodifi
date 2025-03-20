@@ -5,15 +5,12 @@ declare(strict_types=1);
 use App\Enablement\Http\Controllers\UpdateLoanDetailsController;
 use App\Enums\Applications\ProductType;
 use App\Enums\LoanTerm;
-
 use App\Enums\YesNo;
 use App\Models\Application\Application;
-
 use App\Models\Application\Loan;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\Frequency;
-
 use App\Nodifi\Enum\Values\LoanType;
-
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
@@ -44,6 +41,11 @@ beforeEach(function () {
         'monthlyAccountFees' => 3000,
         'lenderNotes' => 'This is a lender notes',
         'settlementDate' => '2027-01-01',
+        'isGstExempt' => false,
+        'gstFreeAmount' => '0',
+        'isCarLoan' => false,
+        'lctApplies' => false,
+        'isFuelEfficient' => false,
         'feeRequirements' => [
             'saleType' => SaleType::dealer()->value,
             'personalLoanReason' => PersonalLoanReason::education()->value,
@@ -332,6 +334,10 @@ describe(UpdateLoanDetailsController::class, function () {
                 'paymentTerm',
                 'paymentFrequency',
                 'productType',
+                'isGstExempt',
+                'isCarLoan',
+                'lctApplies',
+                'isFuelEfficient',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
                 'feeRequirements.otherBankFeesFinanced',
@@ -360,6 +366,10 @@ describe(UpdateLoanDetailsController::class, function () {
                 'paymentTerm',
                 'paymentFrequency',
                 'productType',
+                'isGstExempt',
+                'isCarLoan',
+                'lctApplies',
+                'isFuelEfficient',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
                 'feeRequirements.otherBankFeesFinanced',
@@ -407,8 +417,16 @@ describe(UpdateLoanDetailsController::class, function () {
             'product_type' => ProductType::ConsumerLoan,
             'finance_for_business_purposes' => YesNo::No->value,
             'loan_type' => LoanType::assetFinance()->value,
-            'actual_required_loan_amount' => 2000,
         ]);
+
+        $application->purchases()->delete();
+
+        $application->purchases()->save(Purchase::factory()->create([
+            'purchase_price' => 2000,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ]));
 
         patchJson(
             uri: route(

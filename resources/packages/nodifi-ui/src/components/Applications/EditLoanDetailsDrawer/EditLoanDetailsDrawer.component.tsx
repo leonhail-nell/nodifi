@@ -1,16 +1,22 @@
 import {
   BaseDrawer,
-  CurrencyField,
   FeesRequirements,
   FieldWrapper,
-  KeyValue,
   LayoutGrid,
   LenderLoanDetails,
+  LoanFundingForm,
   LoanTermForm,
   TextEditorField,
 } from '@/components';
 import { LoanPaymentFrequencyOptions, Modal, ProductTypeOptions, productTypeOptionsForApplication } from '@/constants';
-import { useApplication, useGetLoanSpecificDetails, useLenders, useModal, useUpdateLoanSpecificDetails } from '@/hooks';
+import {
+  useApplication,
+  useCalculatedLoanFields,
+  useGetLoanSpecificDetails,
+  useLenders,
+  useModal,
+  useUpdateLoanSpecificDetails,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
 import {
@@ -84,6 +90,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     reset,
     watch,
     setValue,
+    getValues,
     resetField,
   } = useForm<EditLoanSpecificDetailsSchemaType>({
     resolver: zodResolver(editLoanSpecificDetailsSchema),
@@ -91,6 +98,12 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     defaultValues: {
       productType: null,
       requiredLoanAmount: '',
+      totalAmountFinanced: '',
+      isGstExempt: false,
+      gstFreeAmount: '',
+      isCarLoan: false,
+      lctApplies: false,
+      isFuelEfficient: false,
       lender: '',
       otherLenderName: '',
       loanReference: '',
@@ -128,6 +141,12 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       values: {
         productType: loanDetails.productType,
         requiredLoanAmount: loanDetails?.lenderDetailsData.requiredAmount?.value,
+        totalAmountFinanced: loanDetails.lenderDetailsData.totalAmountFinanced.value,
+        isGstExempt: loanDetails.isGstExempt,
+        gstFreeAmount: loanDetails.gstFreeAmount.value,
+        isCarLoan: loanDetails.isCarLoan,
+        lctApplies: loanDetails.lctApplies,
+        isFuelEfficient: loanDetails.isFuelEfficient,
         lender: loanDetails?.lenderDetailsData.lender?.id.toString() ?? '',
         otherLenderName: loanDetails?.lenderDetailsData.otherLenderName ?? '',
         loanReference: loanDetails?.lenderDetailsData.loanReference ?? '',
@@ -164,9 +183,6 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       },
     }),
   });
-
-  const productType = watch('productType');
-  const paymentFrequency = watch('paymentFrequency');
 
   const [, close, isOpen] = useModal(Modal.EditLoanDetailsDrawer);
 
@@ -207,28 +223,71 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     )();
   }, [handleSubmit, handleClose, updateLoanDetails, application, addNotification, onSave]);
 
-  const showAmountRequired = useMemo(
-    () =>
-      productType === EnumsApplicationsProductType.PersonalLoan ||
-      productType === EnumsApplicationsProductType.BusinessFunding ||
-      productType === EnumsApplicationsProductType.InsurancePremiumFunding,
-    [productType]
-  );
+  const handleProductTypeChanged = useCallback(
+    (productType?: TypeOfEnumsApplicationsProductType) => {
+      const frequency = getValues('paymentFrequency');
 
-  const updateFrequencyFromType = useCallback(
-    (type: TypeOfEnumsApplicationsProductType) => {
-      const isFrequencyInvalid =
-        type &&
-        !LoanPaymentFrequencyOptions(type)
-          .map((o) => o.value)
-          .includes(paymentFrequency);
+      if (productType && !LoanPaymentFrequencyOptions(productType).find((o) => o.value === frequency)) {
+        setValue(
+          'paymentFrequency',
+          LoanPaymentFrequencyOptions(productType)[0]?.value ?? NodifiEnumValuesFrequency.Monthly
+        );
+      }
 
-      if (isFrequencyInvalid) {
-        setValue('paymentFrequency', LoanPaymentFrequencyOptions(type)[0]?.value ?? NodifiEnumValuesFrequency.Monthly);
+      if (productType === EnumsApplicationsProductType.ChattelMortgageSSA) {
+        setValue('gstFreeAmount', '');
+        setValue('isGstExempt', false);
+        setValue('isCarLoan', false);
+        setValue('lctApplies', false);
+        setValue('isFuelEfficient', false);
+      }
+
+      if (productType === EnumsApplicationsProductType.ConsumerLoan) {
+        setValue('gstFreeAmount', '');
+        setValue('isGstExempt', false);
+        setValue('isCarLoan', false);
+        setValue('lctApplies', false);
+        setValue('isFuelEfficient', false);
+      }
+
+      if (productType === EnumsApplicationsProductType.PersonalLoan) {
+        setValue('gstFreeAmount', '');
+        setValue('isGstExempt', false);
+        setValue('isCarLoan', false);
+        setValue('lctApplies', false);
+        setValue('isFuelEfficient', false);
+      }
+
+      if (productType === EnumsApplicationsProductType.LeaseNovatedLease) {
+        setValue('isGstExempt', false);
+      }
+
+      if (productType === EnumsApplicationsProductType.RentalOperatingLease) {
+        setValue('isCarLoan', false);
+        setValue('lctApplies', false);
+        setValue('isFuelEfficient', false);
+      }
+
+      if (productType === EnumsApplicationsProductType.InsurancePremiumFunding) {
+        setValue('gstFreeAmount', '');
+        setValue('isGstExempt', false);
+        setValue('isCarLoan', false);
+        setValue('lctApplies', false);
+        setValue('isFuelEfficient', false);
+      }
+
+      if (productType === EnumsApplicationsProductType.BusinessFunding) {
+        setValue('gstFreeAmount', '');
+        setValue('isGstExempt', false);
+        setValue('isCarLoan', false);
+        setValue('lctApplies', false);
+        setValue('isFuelEfficient', false);
       }
     },
-    [paymentFrequency, setValue]
+    [setValue, getValues]
   );
+
+  useCalculatedLoanFields(application, setValue, watch, handleSubmit);
 
   return (
     <BaseDrawer
@@ -276,7 +335,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
                           id={id}
                           disableClearable
                           onChange={(_, data) => {
-                            updateFrequencyFromType(data?.value);
+                            handleProductTypeChanged(data?.value);
                             onChange(data?.value);
                           }}
                           value={ProductTypeOptions.find((o) => o.value === value)}
@@ -299,41 +358,11 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
             </LoanDetailsSection>
 
             <LoanDetailsSection title="Loan Details">
-              <Stack spacing={2}>
-                <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }} alignItems={'center'}>
-                  {showAmountRequired ? (
-                    <FieldWrapper
-                      fieldId={'requiredLoanAmount'}
-                      label={'Amount Required'}
-                      error={!!errors.requiredLoanAmount}
-                      errorMessage={errors.requiredLoanAmount?.message}
-                      renderField={(error, id) => (
-                        <CurrencyField
-                          id={id}
-                          control={control}
-                          name={'requiredLoanAmount'}
-                          error={error}
-                          decimalScale={2}
-                          placeholder={'0.00'}
-                        />
-                      )}
-                    />
-                  ) : (
-                    <KeyValue
-                      keyText={'Required Amount'}
-                      valueText={loanDetails?.lenderDetailsData.requiredAmount?.currency}
-                    />
-                  )}
-                  <KeyValue
-                    keyText={'Total Amount Financed'}
-                    valueText={loanDetails?.lenderDetailsData.totalAmountFinanced?.currency}
-                  />
-                </LayoutGrid>
+              <LenderLoanDetails control={control} lenders={lenders} register={register} watch={watch} />
+            </LoanDetailsSection>
 
-                <Divider />
-
-                <LenderLoanDetails control={control} lenders={lenders} register={register} watch={watch} />
-              </Stack>
+            <LoanDetailsSection title="Funding">
+              <LoanFundingForm control={control} watch={watch} setValue={setValue} />
             </LoanDetailsSection>
 
             <LoanDetailsSection title="Fees and Requirements" subtitle="All fees are inclusive of GST">

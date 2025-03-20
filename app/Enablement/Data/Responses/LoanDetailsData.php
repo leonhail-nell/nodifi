@@ -7,6 +7,7 @@ namespace App\Enablement\Data\Responses;
 use App\Data\Data;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Loan;
+use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -17,6 +18,11 @@ final class LoanDetailsData extends Data
         public string $id,
         public bool $isApplicationClosed,
         public bool $isUnsecured,
+        public bool $isGstExempt,
+        public Money $gstFreeAmount,
+        public bool $isCarLoan,
+        public bool $lctApplies,
+        public bool $isFuelEfficient,
         public ?ProductType $productType,
         public ?CarbonInterface $settlementDate,
         public LenderDetailsData $lenderDetailsData,
@@ -35,6 +41,11 @@ final class LoanDetailsData extends Data
             isUnsecured: $isUnsecured,
             productType: $loan->product_type ?: ProductType::defaultForApplication($application),
             settlementDate: $application->settlement_date,
+            isGstExempt: $loan->is_gst_exempt,
+            gstFreeAmount: Money::make($loan->gst_free_amount),
+            isCarLoan: $loan->is_car_loan,
+            lctApplies: $loan->lct_applies,
+            isFuelEfficient: $loan->is_fuel_efficient,
             lenderDetailsData: LenderDetailsData::fromLoan($loan),
             fundingInsuranceData: FundingInsuranceData::fromLoan($loan),
             fundingRequirementsData: $isUnsecured

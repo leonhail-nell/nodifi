@@ -4,6 +4,14 @@
     "productType": "consumer-loan",
     "isApplicationClosed": false,
     "isUnsecured": false,
+    "isGstExempt": false,
+    "gstFreeAmount": {
+      "value": "1234.00",
+      "currency": "$1,234.00"
+    },
+    "isCarLoan": true,
+    "lctApplies": true,
+    "isFuelEfficient": false,
     "lenderDetailsData": {
       "lender": {
         "id": 28,

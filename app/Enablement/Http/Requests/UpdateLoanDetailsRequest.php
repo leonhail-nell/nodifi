@@ -95,6 +95,27 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'nullable',
                 'string',
             ],
+            'isGstExempt' => [
+                'required',
+                'boolean',
+            ],
+            'gstFreeAmount' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'isCarLoan' => [
+                'required',
+                'boolean',
+            ],
+            'lctApplies' => [
+                'required',
+                'boolean',
+            ],
+            'isFuelEfficient' => [
+                'required',
+                'boolean',
+            ],
             'feeRequirements.personalLoanReason' => [
                 Rule::excludeIf($isNotPersonalLoan),
                 'nullable',

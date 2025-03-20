@@ -33,6 +33,11 @@ beforeEach(function () {
         'lenderNotes' => 'This is a lender notes',
         'settlementDate' => '2027-01-01',
         'requiredLoanAmount' => 32_000.12,
+        'isGstExempt' => false,
+        'gstFreeAmount' => '0',
+        'isCarLoan' => false,
+        'lctApplies' => false,
+        'isFuelEfficient' => false,
         'feeRequirements' => [
             'saleType' => SaleType::dealer()->value,
             'personalLoanReason' => PersonalLoanReason::education()->value,
@@ -67,6 +72,7 @@ it('returns the correct data structure for a loan', function () {
     )
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
+            ->productType->toBe(ProductType::BusinessFunding->value)
             ->amountRequired->value->toBe('32000.12')
             ->amountFinanced->value->toBe('36500.12')
             ->totalFinancedFees->value->toBe('4500.00')

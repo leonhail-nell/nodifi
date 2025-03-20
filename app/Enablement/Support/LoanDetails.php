@@ -36,7 +36,7 @@ final readonly class LoanDetails
     {
         return new self(
             productType: ProductType::from($request->input('productType')),
-            costOfPurchases: new Money($application->loan?->actual_required_loan_amount),
+            costOfPurchases: new Money($application->purchases()->sum('required_loan_amount')),
             requestedLoanAmount: new Money($request->input('requiredLoanAmount')),
             ppsrFeeFinanced: $request->boolean('feeRequirements.ppsrFeeFinanced'),
             riskFeeFinanced: $request->boolean('feeRequirements.riskFeeFinanced'),
