@@ -123,7 +123,7 @@ export const TaxInvoiceRequestCopy = ({ replyTo, customer, lender, invoiceTo }: 
                 </Typography>
               </ListItem>
               <ListItem disablePadding sx={{ display: 'list-item' }}>
-                <Typography variant="body1">Your dealer licence number</Typography>
+                <Typography variant="body1">Your dealer license number</Typography>
               </ListItem>
             </List>
           </StyledCard>

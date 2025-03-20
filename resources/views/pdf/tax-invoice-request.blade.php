@@ -138,7 +138,7 @@
                                 <div class="checkbox"></div>
                             </td>
                             <td>
-                                <p>Your dealer licence number</p>
+                                <p>Your dealer license number</p>
                             </td>
                         </tr>
                     </table>
