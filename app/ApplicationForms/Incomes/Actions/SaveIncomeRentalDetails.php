@@ -7,7 +7,6 @@ namespace App\ApplicationForms\Incomes\Actions;
 use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormTraveller;
 use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData;
 use App\Enums\YesNo;
-use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -17,19 +16,20 @@ class SaveIncomeRentalDetails extends SaveIncomeAction
 {
     public function __invoke(IncomeFormTraveller $traveller): IncomeFormTraveller
     {
-        if ($this->doesntRequireRentalDetails($traveller->income)) {
-            return $traveller;
-        }
-
-        return match ($traveller->data->individualIncomeRentalAssetDetails->ownedOutright) {
-            true => $this->saveOwnedOutright($traveller),
+        return match (true) {
+            $traveller->income->kind_id !== (string) Kinds\Income::rentalIncome()->value => $traveller,
+            $traveller->income->isPrevious() => $this->savePreviousAddress($traveller),
+            $traveller->data->individualIncomeRentalAssetDetails->ownedOutright ?: false => $this->saveOwnedOutright($traveller),
             default => $this->saveWithLiability($traveller)
         };
     }
 
-    private function doesntRequireRentalDetails(Income $income): bool
+    private function savePreviousAddress(IncomeFormTraveller $traveller): IncomeFormTraveller
     {
-        return $income->isPrevious() || $income->kind_id !== (string) Kinds\Income::rentalIncome()->value;
+        $this->deleteAssetLiabilitiesExpenses($traveller)
+            ->saveAddress($traveller);
+
+        return $traveller->refresh();
     }
 
     private function saveOwnedOutright(IncomeFormTraveller $traveller): IncomeFormTraveller
@@ -153,6 +153,17 @@ class SaveIncomeRentalDetails extends SaveIncomeAction
     {
         FinancialObject::from($traveller->income->refresh())
             ->assetOwnership()->setOwnedOutright();
+
+        return $this;
+    }
+
+    private function deleteAssetLiabilitiesExpenses(IncomeFormTraveller $traveller): self
+    {
+        $financialObject = FinancialObject::from($traveller->income->refresh());
+
+        $financialObject->asset?->delete();
+        $financialObject->liabilities->each->delete();
+        $financialObject->expenses->each->delete();
 
         return $this;
     }

@@ -1,7 +1,6 @@
 import { ApplicationErrorBoundary, ErrorBoundary } from '@/components';
 import {
   AddAssetsAndLiabilities,
-  AddEmployment,
   AddIncome,
   AddPrimaryBorrower,
   AddSpv,
@@ -9,7 +8,6 @@ import {
   CommercialAssetExpensesIndex,
   CommercialAssetIncomesIndex,
   EditAssetsAndLiabilities,
-  EditEmployment,
   EditIncome,
   EntityStructureAddIndividualSpv,
   EntityStructureEditDetails,
@@ -117,11 +115,11 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                                   children: [
                                     {
                                       path: 'create',
-                                      element: <AddEmployment />,
+                                      element: <AddIncome />,
                                     },
                                     {
                                       path: ':income',
-                                      element: <EditEmployment />,
+                                      element: <EditIncome />,
                                     },
                                   ],
                                 },

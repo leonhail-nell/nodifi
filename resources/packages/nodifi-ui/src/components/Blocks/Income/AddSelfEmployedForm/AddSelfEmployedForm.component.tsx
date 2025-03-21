@@ -5,25 +5,57 @@ import {
   FieldWrapper,
   LayoutGrid,
 } from '@/components';
-import { DateFormat, SelfEmployedEmploymentJobStatusOptions } from '@/constants';
-import { IndividualIncomeDetailsFormSchemaType, IndividualIncomeOverviewFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { DateFormat, IncomeSituationOptions, SelfEmployedEmploymentJobStatusOptions } from '@/constants';
+import { EditIncomeFormSchemaType } from '@/schemas';
+import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Autocomplete, Stack, TextField } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 
-type AddSelfEmployedFormProps = {
-  situation: TypeOfNodifiEnumValuesIncomeSituation;
-};
-
-export const AddSelfEmployedForm = ({ situation }: AddSelfEmployedFormProps) => {
+export const AddSelfEmployedForm = () => {
   const {
     formState: { errors },
     control,
-  } = useFormContext<IndividualIncomeOverviewFormSchemaType & IndividualIncomeDetailsFormSchemaType>();
+    setValue,
+    watch,
+  } = useFormContext<EditIncomeFormSchemaType>();
+  const incomeSituation = watch('situation');
 
   return (
     <Stack spacing={2}>
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+        f
+        <FieldWrapper
+          fieldId={'situation'}
+          label={'Income Situation'}
+          error={!!errors.situation}
+          errorMessage={errors.situation?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'situation'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  onChange={(_, data) => {
+                    if (data?.value !== NodifiEnumValuesIncomeSituation.Previous) {
+                      setValue('individualIncome.endDate', null);
+                    }
+
+                    if (data?.value !== NodifiEnumValuesIncomeSituation.Current) {
+                      setValue('individualIncomeBusinessDetails.gstRegistered', null);
+                    }
+
+                    onChange(data?.value ?? null);
+                  }}
+                  value={IncomeSituationOptions.find((o) => o.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={IncomeSituationOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
         <FieldWrapper
           fieldId={'startDate'}
           label={'Start Date'}
@@ -40,8 +72,7 @@ export const AddSelfEmployedForm = ({ situation }: AddSelfEmployedFormProps) => 
             />
           )}
         />
-
-        {situation === NodifiEnumValuesIncomeSituation.Previous && (
+        {incomeSituation === NodifiEnumValuesIncomeSituation.Previous && (
           <FieldWrapper
             fieldId={'endDate'}
             label={'End Date'}
@@ -88,9 +119,9 @@ export const AddSelfEmployedForm = ({ situation }: AddSelfEmployedFormProps) => 
         />
       </LayoutGrid>
 
-      <AddSelfEmployedFormBusinessDetails situation={situation} />
+      <AddSelfEmployedFormBusinessDetails situation={incomeSituation} />
 
-      {situation !== NodifiEnumValuesIncomeSituation.Previous && <AddSelfEmployedFormBaseSalaryDetails />}
+      {incomeSituation !== NodifiEnumValuesIncomeSituation.Previous && <AddSelfEmployedFormBaseSalaryDetails />}
     </Stack>
   );
 };

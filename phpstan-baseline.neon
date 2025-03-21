@@ -1266,16 +1266,6 @@ parameters:
 			path: app/ApplicationForms/Incomes/Actions/SaveIncomeRentalDetails.php
 
 		-
-			message: "#^Cannot call method people\\(\\) on App\\\\Models\\\\Application\\\\Income\\|false\\.$#"
-			count: 1
-			path: app/ApplicationForms/Incomes/Controllers/CreateIncomeController.php
-
-		-
-			message: "#^Parameter \\#1 \\$income of method App\\\\ApplicationForms\\\\Incomes\\\\Requests\\\\SaveIncomeRequest\\:\\:asTraveller\\(\\) expects App\\\\Models\\\\Application\\\\Income, App\\\\Models\\\\Application\\\\Income\\|false given\\.$#"
-			count: 1
-			path: app/ApplicationForms/Incomes/Controllers/CreateIncomeController.php
-
-		-
 			message: "#^Parameter \\#1 \\$value of static method Spatie\\\\Enum\\\\Enum\\:\\:from\\(\\) expects int\\|string, string\\|null given\\.$#"
 			count: 1
 			path: app/ApplicationForms/Incomes/Data/Forms/IncomeForm/IncomeFormData.php

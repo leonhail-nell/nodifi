@@ -1,31 +1,51 @@
 import { DatePickerField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/components';
-import { DateFormat, EmploymentJobStatusOptions } from '@/constants';
-import { IndividualIncomeOverviewFormSchemaType } from '@/schemas';
+import { DateFormat, EmploymentJobStatusOptions, IncomeSituationOptions } from '@/constants';
+import { EditIncomeFormSchemaType } from '@/schemas';
 import { NodifiEnumKindsIncome } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';
 import { differenceInMonths } from 'date-fns';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Control, Controller, UseFormRegister, useFormState, useWatch } from 'react-hook-form';
 
 type IndividualIncomeOverviewProps = {
   kind: string;
+  control: Control<EditIncomeFormSchemaType>;
+  register: UseFormRegister<EditIncomeFormSchemaType>;
 };
 
-export const IndividualIncomeOverview = ({ kind }: IndividualIncomeOverviewProps) => {
-  const {
-    formState: { errors },
-    register,
-    control,
-    watch,
-  } = useFormContext<IndividualIncomeOverviewFormSchemaType>();
-
-  const startDate = watch('individualIncome.startDate');
-
+export const IndividualIncomeOverview = ({ kind, control, register }: IndividualIncomeOverviewProps) => {
+  const { errors } = useFormState({ control });
+  const startDate = useWatch({ control, name: 'individualIncome.startDate' });
   const isStartDateWithin6Months = startDate && differenceInMonths(new Date(), startDate) <= 6;
 
   return (
     <>
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+        <FieldWrapper
+          fieldId={'situation'}
+          label={'Income Situation'}
+          error={!!errors.situation}
+          errorMessage={errors.situation?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'situation'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  onChange={(_, data) => {
+                    onChange(data?.value ?? null);
+                  }}
+                  value={IncomeSituationOptions.find((o) => o.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={IncomeSituationOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
+
         <FieldWrapper
           fieldId={'startDate'}
           label={'Start Date'}

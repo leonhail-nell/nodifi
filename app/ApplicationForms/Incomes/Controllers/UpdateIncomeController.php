@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Incomes\Controllers;
 
+use App\ApplicationForms\Incomes\Actions\CreateOrUpdatePersonIncome;
 use App\ApplicationForms\Incomes\Actions\SaveIncomeAdditionalPackage;
 use App\ApplicationForms\Incomes\Actions\SaveIncomeBaseSalary;
 use App\ApplicationForms\Incomes\Actions\SaveIncomeBusinessDetails;
@@ -16,6 +17,8 @@ use App\ApplicationForms\Incomes\Requests\SaveIncomeRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use Illuminate\Support\Facades\Pipeline;
 
 class UpdateIncomeController
@@ -25,11 +28,14 @@ class UpdateIncomeController
         Application $application,
         Person $person,
         Income $income,
+        CreateOrUpdatePersonIncome $createOrUpdateIncome,
     ) {
-        $income->forceFill([
-            'kind_id' => $request->input('kind'),
-            'income_situation' => $request->input('situation'),
-        ]);
+        $createOrUpdateIncome->__invoke(
+            $person,
+            Kinds\Income::from($request->input('kind')),
+            IncomeSituation::from($request->input('situation')),
+            $income
+        );
 
         return Pipeline::send($request->asTraveller($income))
             ->via('handle')

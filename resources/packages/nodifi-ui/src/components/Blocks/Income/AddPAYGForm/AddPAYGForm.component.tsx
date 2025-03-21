@@ -7,32 +7,59 @@ import {
   LayoutGrid,
   ToggleButtonField,
 } from '@/components';
-import { DateFormat, EmploymentJobStatusOptions } from '@/constants';
-import { IndividualIncomeDetailsFormSchemaType, IndividualIncomeOverviewFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { DateFormat, EmploymentJobStatusOptions, IncomeSituationOptions } from '@/constants';
+import { EditIncomeFormSchemaType } from '@/schemas';
+import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Autocomplete, Stack, TextField, ToggleButton } from '@mui/material';
 import { differenceInMonths } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
 
-type AddPAYGFormProps = {
-  situation: TypeOfNodifiEnumValuesIncomeSituation;
-};
-
-export const AddPAYGForm = ({ situation }: AddPAYGFormProps) => {
+export const AddPAYGForm = () => {
   const {
     formState: { errors },
     control,
     register,
+    setValue,
     watch,
-  } = useFormContext<IndividualIncomeOverviewFormSchemaType & IndividualIncomeDetailsFormSchemaType>();
+  } = useFormContext<EditIncomeFormSchemaType>();
 
   const startDate = watch('individualIncome.startDate');
+  const situation = watch('situation');
 
   const isStartDateWithin6Months = startDate && differenceInMonths(new Date(), startDate) <= 6;
 
   return (
     <Stack spacing={2}>
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+        <FieldWrapper
+          fieldId={'situation'}
+          label={'Income Situation'}
+          error={!!errors.situation}
+          errorMessage={errors.situation?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'situation'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  onChange={(_, data) => {
+                    if (data?.value !== NodifiEnumValuesIncomeSituation.Previous) {
+                      setValue('individualIncome.endDate', null);
+                    }
+
+                    onChange(data?.value ?? null);
+                  }}
+                  value={IncomeSituationOptions.find((o) => o.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={IncomeSituationOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
+
         <FieldWrapper
           fieldId={'startDate'}
           label={'Start Date'}

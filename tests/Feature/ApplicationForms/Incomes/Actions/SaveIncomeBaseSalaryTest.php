@@ -148,3 +148,57 @@ it('calculates the net monthly amount if not provided', function () {
     expect($traveller->income)
         ->net_monthly_amount->toBe(4333.33);
 });
+
+it('will remove any persisted income values if set to previous for payg employment', function () {
+    $data = IncomeFormData::fromIncome(Income::factory()->make([
+        'kind_id' => Kinds\Income::PAYGEmployment()->value,
+        'net_standard_pay' => 123.45,
+        'income_period' => (string) Frequency::daily(),
+        'gross_annual_income' => 12345.67,
+        'net_monthly_amount' => 1234.56,
+    ]));
+
+    $traveller = (new SaveIncomeBaseSalary())->__invoke(new IncomeFormTraveller(
+        Income::factory()->previous()->create([
+            'kind_id' => Kinds\Income::PAYGEmployment()->value,
+            'net_standard_pay' => 123.45,
+            'income_period' => (string) Frequency::daily(),
+            'gross_annual_income' => 12345.67,
+            'net_monthly_amount' => 1234.56,
+        ]),
+        $data
+    ));
+
+    expect($traveller->income)
+        ->net_standard_pay->toBeNull()
+        ->income_period->toBeNull()
+        ->gross_annual_income->toBeNull()
+        ->net_monthly_amount->toBeNull();
+});
+
+it('will remove any persisted income values if set to previous for self employed employment', function () {
+    $data = IncomeFormData::fromIncome(Income::factory()->make([
+        'kind_id' => Kinds\Income::selfEmployed()->value,
+        'revenue' => 123.45,
+        'income_period' => (string) Frequency::daily(),
+        'gross_annual_income' => 12345.67,
+        'net_monthly_amount' => 1234.56,
+    ]));
+
+    $traveller = (new SaveIncomeBaseSalary())->__invoke(new IncomeFormTraveller(
+        Income::factory()->previous()->create([
+            'kind_id' => Kinds\Income::selfEmployed()->value,
+            'revenue' => 123.45,
+            'income_period' => (string) Frequency::daily(),
+            'gross_annual_income' => 12345.67,
+            'net_monthly_amount' => 1234.56,
+        ]),
+        $data
+    ));
+
+    expect($traveller->income)
+        ->revenue->toBeNull()
+        ->income_period->toBeNull()
+        ->gross_annual_income->toBeNull()
+        ->net_monthly_amount->toBeNull();
+});

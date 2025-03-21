@@ -3,7 +3,6 @@ export * from './AddIncomeForm';
 export * from './AddPAYGForm';
 export * from './AddRentalIncomeForm';
 export * from './AddSelfEmployedForm';
-export * from './EmploymentHistoryFormMapper';
 export * from './IncomeCard';
 export * from './IncomeDetails';
 export * from './IncomeFormMapper';

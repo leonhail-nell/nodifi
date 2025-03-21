@@ -1,7 +1,7 @@
 import { AddressField, DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
-import { DateFormat } from '@/constants';
-import { IndividualIncomeDetailsFormSchemaType, IndividualIncomeOverviewFormSchemaType } from '@/schemas';
-import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome } from '@/types/enums';
+import { DateFormat, IncomeSituationOptions } from '@/constants';
+import { EditIncomeFormSchemaType } from '@/schemas';
+import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -15,11 +15,41 @@ export const AddEmploymentForm = ({ kind }: AddEmploymentFormProps) => {
     formState: { errors },
     control,
     register,
-  } = useFormContext<IndividualIncomeOverviewFormSchemaType & IndividualIncomeDetailsFormSchemaType>();
+    setValue,
+  } = useFormContext<EditIncomeFormSchemaType>();
 
   return (
     <Stack spacing={2}>
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+        <FieldWrapper
+          fieldId={'situation'}
+          label={'Income Situation'}
+          error={!!errors.situation}
+          errorMessage={errors.situation?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'situation'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  onChange={(_, data) => {
+                    if (data?.value !== NodifiEnumValuesIncomeSituation.Previous) {
+                      setValue('individualIncome.endDate', null);
+                    }
+
+                    onChange(data?.value ?? null);
+                  }}
+                  value={IncomeSituationOptions.find((o) => o.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={IncomeSituationOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
+
         <FieldWrapper
           fieldId={'startDate'}
           label={'Start Date'}

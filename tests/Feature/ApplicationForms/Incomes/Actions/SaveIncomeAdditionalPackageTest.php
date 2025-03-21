@@ -37,3 +37,30 @@ it('saves the additional package data for current payg income', function () {
         ->commission_monthly_net->toBe(333.33)
         ->work_allowance_net_monthly->toBe(444.44);
 });
+
+it('resets the additional package data for current payg income if situation changes to previous', function () {
+    $data = IncomeFormData::fromIncome(Income::factory()->make([
+        'kind_id' => Kinds\Income::otherIncome()->value,
+        'overtime_pay_monthly_net' => 111.11,
+        'bonus_monthly_net' => 222.22,
+        'commission_monthly_net' => 333.33,
+        'work_allowance_net_monthly' => 444.44,
+    ]));
+
+    $traveller = (new SaveIncomeAdditionalPackage())->__invoke(new IncomeFormTraveller(
+        Income::factory()->previous()->create([
+            'kind_id' => Kinds\Income::PAYGEmployment()->value,
+            'overtime_pay_monthly_net' => 111.11,
+            'bonus_monthly_net' => 222.22,
+            'commission_monthly_net' => 333.33,
+            'work_allowance_net_monthly' => 444.44,
+        ]),
+        $data
+    ));
+
+    expect($traveller->income)
+        ->overtime_pay_monthly_net->toBeNull()
+        ->bonus_monthly_net->toBeNull()
+        ->commission_monthly_net->toBeNull()
+        ->work_allowance_net_monthly->toBeNull();
+});

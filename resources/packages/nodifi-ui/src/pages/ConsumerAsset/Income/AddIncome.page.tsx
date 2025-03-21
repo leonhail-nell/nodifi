@@ -10,56 +10,113 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { AddIncomeFormDefaults } from '@/constants/income';
+import { AddEmploymentFormDefaults, AddIncomeFormDefaults } from '@/constants';
 import { useApplicant, useApplicants, useApplicationType, useCreateIncome, useIncomes } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Box } from '@mui/material';
+import { Alert, Box } from '@mui/material';
+import { subDays } from 'date-fns';
 import { t } from 'i18next';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { useMatch, useNavigate, useParams } from 'react-router-dom';
 
 export const AddIncome = () => {
+  const isIndividualIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
+  const isBusinessIncomeHistory = useMatch(
+    '/v2/applications/:application/business/entity-structure/role-tree/:structure/:node/income/:income/employment/*'
+  );
+  const isCommercialIncomeHistory = useMatch(
+    '/v2/applications/:application/commercial/discovery/role-tree/:structure/:node/income/:income/employment/*'
+  );
+
+  const isEmploymentHistory = useMemo(
+    () => isIndividualIncomeHistory || isBusinessIncomeHistory || isCommercialIncomeHistory,
+    [isIndividualIncomeHistory, isBusinessIncomeHistory, isCommercialIncomeHistory]
+  );
+
   const { application, person } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
-  const { data: applicantIncomes } = useIncomes(application, person);
+  const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
   const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
-  const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
   const [expanded, setExpanded] = useState(true);
+  const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
+
+  const shouldDefaultToSecondary = useMemo(
+    () =>
+      data?.currentIncomes &&
+      data?.currentIncomes.filter(
+        (data: App.ApplicationForms.Incomes.Data.Responses.IncomeData) =>
+          data.situation === NodifiEnumValuesIncomeSituation.Current
+      ).length > 0,
+    [data?.currentIncomes]
+  );
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
-    defaultValues: AddIncomeFormDefaults(person),
+    defaultValues: isEmploymentHistory
+      ? AddEmploymentFormDefaults
+      : AddIncomeFormDefaults(person, shouldDefaultToSecondary),
     mode: 'onBlur',
   });
-  const { setValue, watch, handleSubmit, getValues, reset } = methods;
+  const { control, setValue, handleSubmit, getValues, reset } = methods;
+
+  const kind = useWatch({ control, name: 'kind' });
+  const situation = useWatch({ control, name: 'situation' });
+  const isPreviousIncome = useMemo(() => situation === NodifiEnumValuesIncomeSituation.Previous, [situation]);
+
+  const earliestIncomeStartDate = useMemo(() => {
+    if (!isPreviousIncome || !applicantIncomes?.currentIncomes || applicantIncomes.currentIncomes.length === 0) return;
+
+    const earliestStartDate = [...applicantIncomes.currentIncomes, ...applicantIncomes.previousIncomes]?.reduce(
+      (latest, current) => {
+        const currentStartDate = new Date(current.startDate ?? '');
+        return currentStartDate < latest ? currentStartDate : latest;
+      },
+      new Date()
+    );
+
+    return subDays(earliestStartDate, 1);
+  }, [applicantIncomes?.currentIncomes, applicantIncomes?.previousIncomes, isPreviousIncome]);
 
   const handleSelect = useCallback(
     (selectedItem: { value: { kind: string } }) => {
       setValue('kind', selectedItem.value.kind);
+
+      if (earliestIncomeStartDate) {
+        setValue('individualIncome.endDate', earliestIncomeStartDate);
+      }
     },
-    [setValue]
+    [earliestIncomeStartDate, setValue]
   );
 
-  const kind = watch('kind');
+  const navigationRoute = useCallback(
+    (route: string = '') => {
+      return isEmploymentHistory ? `../../${route}` : `../${route}`;
+    },
+    [isEmploymentHistory]
+  );
 
   const title = useMemo(() => {
+    if (isEmploymentHistory) {
+      return kind ? `Add ${t(`kinds:${kind}`)} History` : 'Add Employment History';
+    }
+
     return kind ? `Add ${t(`kinds:${kind}`)} Income` : `Add Income`;
-  }, [kind]);
+  }, [isEmploymentHistory, kind]);
 
   const handleBack = useCallback(() => {
     if (getValues('kind')) {
-      return reset(AddIncomeFormDefaults(person));
+      return reset(isEmploymentHistory ? AddEmploymentFormDefaults : AddIncomeFormDefaults(person));
     }
 
-    navigate('../');
-  }, [getValues, navigate, person, reset]);
+    navigate(navigationRoute());
+  }, [getValues, isEmploymentHistory, navigate, navigationRoute, person, reset]);
 
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
@@ -76,7 +133,7 @@ export const AddIncome = () => {
                 if (resetForm) {
                   reset();
                 } else {
-                  navigate('../');
+                  navigate(navigationRoute());
                 }
               },
               onError: () => {
@@ -88,17 +145,8 @@ export const AddIncome = () => {
         (errors) => console.error('Form errors: ', errors)
       )();
     },
-    [addNotification, application, createIncome, handleSubmit, navigate, person, reset]
+    [addNotification, application, createIncome, handleSubmit, navigate, navigationRoute, person, reset]
   );
-
-  useEffect(() => {
-    setValue(
-      'situation',
-      data?.currentIncomes && data?.currentIncomes.length <= 0
-        ? NodifiEnumValuesIncomeSituation.Current
-        : NodifiEnumValuesIncomeSituation.Secondary
-    );
-  }, [data?.currentIncomes, setValue]);
 
   return (
     <PageContainer size={kind ? 'lg' : 'sm'} disableGutters={false}>
@@ -114,7 +162,7 @@ export const AddIncome = () => {
         ) : (
           <>
             <Box marginBottom={2}>
-              <ContentSection heading="Income Summary" expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
+              <ContentSection heading={'Income Summary'} expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
                 <IncomeSummaryTable
                   incomes={[...(applicantIncomes?.currentIncomes ?? []), ...(applicantIncomes?.previousIncomes ?? [])]}
                 />
@@ -122,7 +170,12 @@ export const AddIncome = () => {
             </Box>
 
             <FormProvider {...methods}>
-              <IncomeFormMapper kind={kind} applicants={applicants} />
+              {shouldDefaultToSecondary && situation === NodifiEnumValuesIncomeSituation.Current && (
+                <Alert severity={'warning'} sx={{ width: '100%' }}>
+                  This will remove any existing primary income already set.
+                </Alert>
+              )}
+              <IncomeFormMapper kind={kind} applicants={applicants} isPreviousIncome={isPreviousIncome} />
             </FormProvider>
           </>
         )}
@@ -137,7 +190,7 @@ export const AddIncome = () => {
           }}
           secondaryAction={{
             text: 'Cancel',
-            onClick: () => navigate('../'),
+            onClick: () => navigate(navigationRoute()),
           }}
           {...(!isCommercialLending && {
             quaternaryAction: {

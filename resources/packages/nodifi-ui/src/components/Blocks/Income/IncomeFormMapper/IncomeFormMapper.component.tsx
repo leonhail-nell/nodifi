@@ -1,27 +1,31 @@
-import { AddIncomeForm, AddPAYGForm, AddRentalIncomeForm, AddSelfEmployedForm } from '@/components';
-import { EditIncomeFormSchemaType } from '@/schemas';
+import { AddEmploymentForm, AddIncomeForm, AddPAYGForm, AddRentalIncomeForm, AddSelfEmployedForm } from '@/components';
 import { NodifiEnumKindsIncome } from '@/types/enums';
-import { useFormContext } from 'react-hook-form';
 
 export const IncomeFormMapper = ({
   kind,
   applicants = [],
+  isPreviousIncome = false,
 }: {
   kind: string;
   applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  isPreviousIncome?: boolean;
 }) => {
-  const { getValues } = useFormContext<EditIncomeFormSchemaType>();
-
-  const situation = getValues('situation');
+  if (
+    isPreviousIncome &&
+    kind !== NodifiEnumKindsIncome.PAYGEmployment &&
+    kind !== NodifiEnumKindsIncome.SelfEmployed
+  ) {
+    return <AddEmploymentForm kind={kind} />;
+  }
 
   switch (kind) {
     case NodifiEnumKindsIncome.SelfEmployed:
-      return <AddSelfEmployedForm situation={situation} />;
+      return <AddSelfEmployedForm />;
     case NodifiEnumKindsIncome.PAYGEmployment:
-      return <AddPAYGForm situation={situation} />;
+      return <AddPAYGForm />;
     case NodifiEnumKindsIncome.RentalIncome:
       return <AddRentalIncomeForm kind={kind} applicants={applicants} />;
     default:
-      return <AddIncomeForm kind={kind} applicants={applicants} />;
+      return <AddIncomeForm kind={kind} />;
   }
 };

@@ -509,4 +509,30 @@ describe('Income Step', () => {
 
     cy.contains('PAYG Employment').should('exist');
   });
+
+  it('can update a primary income and to a previous income and hides the appropriate fields', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.contains('PAYG Employment').click();
+
+    cy.clickByName('situation');
+    cy.contains('Previous Employment').click();
+
+    cy.contains('Edit PAYG Employment').should('exist');
+
+    cy.getByName('individualIncomeBaseSalary.netStandardPay').should('not.exist');
+    cy.getByName('individualIncomeBaseSalary.grossAnnualIncome').should('not.exist');
+    cy.contains('Contact Person').should('not.exist');
+    cy.contains('Base Salary / Wage Details').should('not.exist');
+    cy.contains('Additional Package Elements').should('not.exist');
+
+    cy.clickByData('quaternaryAction');
+
+    cy.contains('Successfully income updated').should('exist');
+    cy.contains('Add Income').should('exist');
+  });
 });

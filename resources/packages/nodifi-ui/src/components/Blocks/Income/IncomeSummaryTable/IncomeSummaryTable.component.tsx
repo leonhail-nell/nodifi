@@ -1,5 +1,6 @@
 import { StyledTableRow } from '@/components';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import { t } from 'i18next';
 
 type IncomeSummaryTableProps = {
   incomes?: App.ApplicationForms.Incomes.Data.Responses.IncomeData[];
@@ -11,7 +12,7 @@ export const IncomeSummaryTable = ({ incomes = [] }: IncomeSummaryTableProps) =>
       <Table sx={{ '& tr:last-child td': { borderBottom: 'none' } }}>
         <TableHead>
           <TableRow>
-            <TableCell width={150}>Income Situation</TableCell>
+            <TableCell width={200}>Income Situation</TableCell>
             <TableCell width={150}>Start Date</TableCell>
             <TableCell width={150}>End Date</TableCell>
             <TableCell>Income Type</TableCell>
@@ -21,7 +22,7 @@ export const IncomeSummaryTable = ({ incomes = [] }: IncomeSummaryTableProps) =>
           {!!incomes.length ? (
             incomes.map((income) => (
               <StyledTableRow noHover noCursor key={income.id}>
-                <TableCell>{income.situation}</TableCell>
+                <TableCell>{income.situation && t(income.situation, { ns: 'incomeSituationTypes' })}</TableCell>
                 <TableCell>{income.startDate || '-'}</TableCell>
                 <TableCell>{income.endDate || '-'}</TableCell>
                 <TableCell>{income.kind?.name}</TableCell>

@@ -35,9 +35,24 @@ export const SelfEmployedEmploymentJobStatusOptions = [
   },
 ];
 
-export const AddIncomeFormDefaults = (person?: string) => ({
+export const IncomeSituationOptions = [
+  {
+    value: NodifiEnumValuesIncomeSituation.Current,
+    label: t(NodifiEnumValuesIncomeSituation.Current, { ns: 'incomeSituationTypes' }),
+  },
+  {
+    value: NodifiEnumValuesIncomeSituation.Secondary,
+    label: t(NodifiEnumValuesIncomeSituation.Secondary, { ns: 'incomeSituationTypes' }),
+  },
+  {
+    value: NodifiEnumValuesIncomeSituation.Previous,
+    label: t(NodifiEnumValuesIncomeSituation.Previous, { ns: 'incomeSituationTypes' }),
+  },
+];
+export const AddIncomeFormDefaults = (person?: string, defaultToSecondary?: boolean) => ({
   kind: '',
-  situation: NodifiEnumValuesIncomeSituation.Current,
+  situation:
+    (defaultToSecondary ?? false) ? NodifiEnumValuesIncomeSituation.Secondary : NodifiEnumValuesIncomeSituation.Current,
   individualIncomeDetails: {
     incomeAmount: '',
     incomePeriod: null,

@@ -15,6 +15,7 @@ import {
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesEmploymentJobStatus,
   NodifiEnumValuesFrequency,
+  NodifiEnumValuesIncomeSituation,
 } from '@/types/enums';
 
 import translation from 'zod-i18n-map/locales/en/zod.json';
@@ -342,5 +343,10 @@ export default {
     [NodifiEnumValuesFrequency.HalfYearly]: 'Half-yearly',
     [NodifiEnumValuesFrequency.Annual]: 'Yearly',
     [NodifiEnumValuesFrequency.Structured]: 'Monthly',
+  },
+  incomeSituationTypes: {
+    [NodifiEnumValuesIncomeSituation.Current]: 'Primary Income',
+    [NodifiEnumValuesIncomeSituation.Secondary]: 'Secondary Income',
+    [NodifiEnumValuesIncomeSituation.Previous]: 'Previous Employment',
   },
 } as const;

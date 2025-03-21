@@ -1,13 +1,11 @@
 import { ApplicationErrorBoundary } from '@/components';
 import {
   AddAssetsAndLiabilities,
-  AddEmployment,
   AddIncome,
   AddPersonConsumer,
   AssetsAndLiabilitiesIndex,
   AssetsAndLiabilitiesLayout,
   EditAssetsAndLiabilities,
-  EditEmployment,
   EditIncome,
   ExpensesIndexOld,
   IncomeIndex,
@@ -98,11 +96,11 @@ export const individualApplicationRoutes = (): RouteObject[] => {
                   children: [
                     {
                       path: 'create',
-                      element: <AddEmployment />,
+                      element: <AddIncome />,
                     },
                     {
                       path: ':income',
-                      element: <EditEmployment />,
+                      element: <EditIncome />,
                     },
                   ],
                 },

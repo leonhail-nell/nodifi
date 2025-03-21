@@ -1,7 +1,6 @@
 import { ConsolidatedGroupOverview, ErrorBoundary } from '@/components';
 import {
   AddAssetsAndLiabilities,
-  AddEmployment,
   AddIncome,
   AddSpv,
   AssetsAndLiabilitiesOverview,
@@ -10,7 +9,6 @@ import {
   CommercialAssetExpensesIndex,
   CommercialAssetIncomesIndex,
   EditAssetsAndLiabilities,
-  EditEmployment,
   EditIncome,
   FinancialAnalysisLayout,
   FinancialData,
@@ -140,11 +138,11 @@ export const discoveryRoutes = (): RouteObject[] => {
                               children: [
                                 {
                                   path: 'create',
-                                  element: <AddEmployment />,
+                                  element: <AddIncome />,
                                 },
                                 {
                                   path: ':income',
-                                  element: <EditEmployment />,
+                                  element: <EditIncome />,
                                 },
                               ],
                             },

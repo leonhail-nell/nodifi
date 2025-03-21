@@ -12,6 +12,7 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import {
+  useApplicant,
   useApplicants,
   useApplicationType,
   useDeleteIncome,
@@ -25,14 +26,24 @@ import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { Box } from '@mui/material';
+import { Alert, Box, Stack } from '@mui/material';
 import { t } from 'i18next';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useMatch, useNavigate, useParams } from 'react-router-dom';
 
 export const EditIncome = () => {
+  const isIndividualIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
+  const isBusinessIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
+  const isCommercialIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');
+
+  const isEmploymentHistory = useMemo(
+    () => isIndividualIncomeHistory || isBusinessIncomeHistory || isCommercialIncomeHistory,
+    [isIndividualIncomeHistory, isBusinessIncomeHistory, isCommercialIncomeHistory]
+  );
+
   const { application, person, income: incomeId } = useParams();
+  const { data } = useApplicant(application, person, { useErrorBoundary: true });
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data: income, isSuccess, isFetching } = useIncome(application, person, incomeId, { useErrorBoundary: true });
   const { data: applicantIncomes } = useIncomes(application, person, { useErrorBoundary: true });
@@ -154,11 +165,30 @@ export const EditIncome = () => {
 
   const kind = watch('kind');
   const situation = watch('situation');
+  const isPreviousIncome = useMemo(() => situation === NodifiEnumValuesIncomeSituation.Previous, [situation]);
+
+  const navigationRoute = useCallback(
+    (route: string = '') => {
+      return isEmploymentHistory ? `../../${route}` : `../${route}`;
+    },
+    [isEmploymentHistory]
+  );
 
   const title = useMemo(() => {
     const kindName = t(`kinds:${kind}`);
-    return situation === NodifiEnumValuesIncomeSituation.Current ? `Edit ${kindName}` : `Edit ${kindName} History`;
+    return situation === NodifiEnumValuesIncomeSituation.Previous ? `Edit ${kindName} History` : `Edit ${kindName}`;
   }, [kind, situation]);
+
+  const showDuplicatePrimaryWarning = useMemo(
+    () =>
+      situation === NodifiEnumValuesIncomeSituation.Current &&
+      data?.currentIncomes &&
+      data?.currentIncomes.filter(
+        (data: App.ApplicationForms.Incomes.Data.Responses.IncomeData) =>
+          incomeId !== data.id && data.situation === NodifiEnumValuesIncomeSituation.Current
+      ).length > 0,
+    [data?.currentIncomes, incomeId, situation]
+  );
 
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
@@ -173,9 +203,9 @@ export const EditIncome = () => {
                 addNotification({ title: 'Successfully income updated', severity: 'success' });
 
                 if (resetForm) {
-                  navigate('../create');
+                  navigate(navigationRoute('create'));
                 } else {
-                  navigate('../');
+                  navigate(navigationRoute());
                 }
               },
               onError: () => {
@@ -187,7 +217,7 @@ export const EditIncome = () => {
         (errors) => console.error('Form errors: ', errors)
       )();
     },
-    [application, person, incomeId, handleSubmit, updateIncome, navigate, addNotification]
+    [application, person, incomeId, handleSubmit, updateIncome, addNotification, navigate, navigationRoute]
   );
 
   const handleDeleteIncome = useCallback(() => {
@@ -198,19 +228,19 @@ export const EditIncome = () => {
       {
         onSuccess: () => {
           close();
-          navigate('../');
+          navigate(navigationRoute());
         },
         onError: () => {
           addNotification({ title: 'Failed to delete income', severity: 'error' });
         },
       }
     );
-  }, [addNotification, application, close, deleteIncome, incomeId, navigate, person]);
+  }, [addNotification, application, close, deleteIncome, incomeId, navigate, navigationRoute, person]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={'../'} />
+        <NavigationBack to={navigationRoute()} />
 
         <PageTitle title={title} subtitle={applicantIncomes?.name} subtitleProps={{ textTransform: 'capitalize' }} />
       </PageHeader>
@@ -225,7 +255,14 @@ export const EditIncome = () => {
         </Box>
 
         <FormProvider {...methods}>
-          <IncomeFormMapper kind={kind} applicants={applicants} />
+          <Stack spacing={2}>
+            {showDuplicatePrimaryWarning && (
+              <Alert severity={'warning'} sx={{ width: '100%' }}>
+                This will remove any existing primary income already set.
+              </Alert>
+            )}
+            <IncomeFormMapper kind={kind} applicants={applicants} isPreviousIncome={isPreviousIncome} />
+          </Stack>
         </FormProvider>
       </PageContent>
 
@@ -246,7 +283,7 @@ export const EditIncome = () => {
             loading: updateIncomeIsLoading,
           },
         }}
-        secondaryAction={{ text: 'Cancel', onClick: () => navigate('../') }}
+        secondaryAction={{ text: 'Cancel', onClick: () => navigate(navigationRoute()) }}
         tertiaryAction={{
           text: 'Delete',
           buttonProps: { variant: 'text', color: 'error', startIcon: <DeleteOutlined /> },

@@ -67,7 +67,6 @@ export const AddSelfEmployedFormBusinessDetails = ({ situation }: AddSelfEmploye
                   id={'gstRegistered'}
                   name={'individualIncomeBusinessDetails.gstRegistered'}
                   control={control}
-                  shouldUnregister
                   exclusive
                   clearable
                 >

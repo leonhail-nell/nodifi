@@ -426,3 +426,94 @@ it('detaches people from the financial object', function () {
         ->toHaveCount(1)
         ->get(0)->id->toBe($person2->id);
 });
+
+it('will still save an address if for a previous income type', function () {
+    $incomeToUpdate = Income::factory()
+        ->previous()
+        ->for(Application::factory()->consumerNonBorrowingSpouse())
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    $data = IncomeFormData::fromIncome($incomeData = Income::factory()
+        ->for(Address::factory()->business())
+        ->create([
+            'kind_id' => Kinds\Income::otherIncome()->value,
+        ]));
+
+    $data->individualIncomeRentalAssetDetails = new IndividualIncomeRentalAssetDetailsData(
+        assignedTo: [
+            $incomeToUpdate->application->people->get(0)->id,
+        ],
+        assetValue: null,
+        ownedOutright: false,
+        liabilityDetails: []
+    );
+
+    (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
+        $incomeToUpdate->refresh(),
+        $data
+    ));
+
+    expect($incomeToUpdate->address->refresh())
+        ->street_number->toBe($incomeData->address->street_number)
+        ->street_name->toBe($incomeData->address->street_name)
+        ->street_type->toBe($incomeData->address->street_type)
+        ->suburb->toBe($incomeData->address->suburb)
+        ->state->toBe($incomeData->address->state)
+        ->postcode->toBe($incomeData->address->postcode);
+});
+
+it('will reset existing asset and liabilities created if changed to a previous income type', function () {
+    $incomeToUpdate = Income::factory()
+        ->previous()
+        ->for(Application::factory()->consumerNonBorrowingSpouse())
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    FinancialObject::from($incomeToUpdate)
+        ->addAsset(Asset::factory()->create([
+            'asset_value' => 123.45,
+        ]))
+        ->addExpense(
+            Expense::factory()->create(),
+            Liability::factory()->create()
+        )->attachParties([
+            $person = $incomeToUpdate->application->people->get(0),
+        ]);
+
+    expect($incomeToUpdate->refresh())
+        ->assets->count()->toBe(1)
+        ->assets->first()->asset_value->toBe(123.45)
+        ->assets->first()->liabilities->count()->toBe(1);
+
+    $data = IncomeFormData::fromIncome($incomeData = Income::factory()
+        ->for(Address::factory()->business())
+        ->create([
+            'kind_id' => Kinds\Income::otherIncome()->value,
+        ]));
+
+    $data->individualIncomeRentalAssetDetails = new IndividualIncomeRentalAssetDetailsData(
+        assignedTo: [
+            $person->id,
+        ],
+        assetValue: null,
+        ownedOutright: false,
+        liabilityDetails: []
+    );
+
+    (new SaveIncomeRentalDetails())->__invoke(new IncomeFormTraveller(
+        $incomeToUpdate,
+        $data
+    ));
+
+    expect($incomeToUpdate->refresh())
+        ->assets->count()->toBe(0)
+        ->address->addressLine1->toBe($incomeData->address->addressLine1);
+
+    expect(FinancialObject::from($incomeToUpdate))
+        ->asset->toBeNull()
+        ->liabilities->toBeEmpty()
+        ->expenses->toBeEmpty();
+});

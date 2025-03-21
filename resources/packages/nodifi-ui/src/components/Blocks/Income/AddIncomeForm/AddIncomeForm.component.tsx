@@ -1,17 +1,21 @@
 import { IndividualIncomeDetails, IndividualIncomeOverview } from '@/components';
-import { NodifiEnumKindsIncome } from '@/types/enums';
+import { EditIncomeFormSchemaType } from '@/schemas';
+import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Stack } from '@mui/material';
+import { useFormContext, useWatch } from 'react-hook-form';
 
 type AddIncomeFormProps = {
   kind: string;
-  applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
 };
 
 export const AddIncomeForm = ({ kind }: AddIncomeFormProps) => {
+  const { control, register } = useFormContext<EditIncomeFormSchemaType>();
+  const situation = useWatch({ control, name: 'situation' });
+
   return (
     <Stack spacing={2}>
-      <IndividualIncomeOverview kind={kind} />
+      <IndividualIncomeOverview kind={kind} control={control} register={register} />
 
       {itemExists(
         [
@@ -39,7 +43,10 @@ export const AddIncomeForm = ({ kind }: AddIncomeFormProps) => {
           NodifiEnumKindsIncome.DisabilitySupportPension,
         ],
         kind
-      ) && <IndividualIncomeDetails kind={kind} />}
+      ) &&
+        situation !== NodifiEnumValuesIncomeSituation.Previous && (
+          <IndividualIncomeDetails kind={kind} control={control} register={register} />
+        )}
     </Stack>
   );
 };

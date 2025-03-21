@@ -1,20 +1,18 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
-import { IndividualIncomeDetailsFormSchemaType } from '@/schemas';
+import { EditIncomeFormSchemaType } from '@/schemas';
 import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome, NodifiEnumValuesFrequency } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Control, Controller, UseFormRegister, useFormState } from 'react-hook-form';
 
 type IndividualIncomeDetailsProps = {
   kind: string;
+  control: Control<EditIncomeFormSchemaType>;
+  register: UseFormRegister<EditIncomeFormSchemaType>;
 };
 
-export const IndividualIncomeDetails = ({ kind }: IndividualIncomeDetailsProps) => {
-  const {
-    formState: { errors },
-    register,
-    control,
-  } = useFormContext<IndividualIncomeDetailsFormSchemaType>();
+export const IndividualIncomeDetails = ({ kind, control, register }: IndividualIncomeDetailsProps) => {
+  const { errors } = useFormState({ control });
 
   return (
     <Stack spacing={2}>

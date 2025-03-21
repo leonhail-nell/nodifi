@@ -11,17 +11,18 @@ import {
   LayoutGrid,
   ToggleButtonField,
 } from '@/components';
-import { DateFormat, MAX_LIABILITIES } from '@/constants';
+import { DateFormat, IncomeSituationOptions, MAX_LIABILITIES } from '@/constants';
+import { EditIncomeFormSchemaType } from '@/schemas';
+
 import {
-  IndividualIncomeDetailsFormSchemaType,
-  IndividualIncomeOverviewFormSchemaType,
-  IndividualIncomeRentalAssetDetailsFormSchemaType,
-} from '@/schemas';
-import { NodifiEnumKindsLiability, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
+  NodifiEnumKindsLiability,
+  NodifiEnumValuesIncomeSituation,
+  TypeOfNodifiEnumKindsLiability,
+} from '@/types/enums';
 import Add from '@mui/icons-material/Add';
-import { Button, Stack, ToggleButton, Typography } from '@mui/material';
+import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
-import { useFieldArray, useFormContext } from 'react-hook-form';
+import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 
 type AddRentalIncomeFormProps = {
   kind: string;
@@ -32,11 +33,11 @@ export const AddRentalIncomeForm = ({ applicants, kind }: AddRentalIncomeFormPro
   const {
     formState: { errors },
     control,
-  } = useFormContext<
-    IndividualIncomeRentalAssetDetailsFormSchemaType &
-      IndividualIncomeOverviewFormSchemaType &
-      IndividualIncomeDetailsFormSchemaType
-  >();
+    register,
+    watch,
+  } = useFormContext<EditIncomeFormSchemaType>();
+
+  const situation = watch('situation');
 
   const {
     fields: liabilities,
@@ -84,6 +85,31 @@ export const AddRentalIncomeForm = ({ applicants, kind }: AddRentalIncomeFormPro
     <Stack spacing={2}>
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
         <FieldWrapper
+          fieldId={'situation'}
+          label={'Income Situation'}
+          error={!!errors.situation}
+          errorMessage={errors.situation?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'situation'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  onChange={(_, data) => {
+                    onChange(data?.value ?? null);
+                  }}
+                  value={IncomeSituationOptions.find((o) => o.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={IncomeSituationOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
+
+        <FieldWrapper
           fieldId={'startDate'}
           label={'Start Date'}
           error={!!errors.individualIncome?.startDate}
@@ -107,7 +133,9 @@ export const AddRentalIncomeForm = ({ applicants, kind }: AddRentalIncomeFormPro
         <AddressField name={'propertyAddress'} fieldId={'address'} label={'Address'} />
       </Stack>
 
-      <IndividualIncomeDetails kind={kind} />
+      {situation === NodifiEnumValuesIncomeSituation.Previous && (
+        <IndividualIncomeDetails kind={kind} control={control} register={register} />
+      )}
 
       {twoApplicants && (
         <AddRentalIncomeFormSplitIncome

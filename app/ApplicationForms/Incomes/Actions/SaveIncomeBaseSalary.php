@@ -11,14 +11,34 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\IncomeAmounts\IncomeAmounts;
 
-class SaveIncomeBaseSalary extends SaveIncomeAction
+final class SaveIncomeBaseSalary extends SaveIncomeAction
 {
     public function __invoke(IncomeFormTraveller $traveller): IncomeFormTraveller
     {
-        if ($this->doesntRequireBaseSalary($traveller->income)) {
-            return $traveller;
-        }
+        return match (true) {
+            ! in_array($traveller->income->kind_id, [
+                (string) Kinds\Income::PAYGEmployment(),
+                (string) Kinds\Income::selfEmployed(),
+            ]) => $traveller,
+            $traveller->income->isPrevious() => $this->resetBaseSalary($traveller),
+            default => $this->saveBaseSalary($traveller),
+        };
+    }
 
+    private function resetBaseSalary(IncomeFormTraveller $traveller): IncomeFormTraveller
+    {
+        $traveller->income->update([
+            IncomeAmounts::make($traveller->income)->column() => null,
+            'income_period' => null,
+            'gross_annual_income' => null,
+            'net_monthly_amount' => null,
+        ]);
+
+        return $traveller;
+    }
+
+    private function saveBaseSalary(IncomeFormTraveller $traveller): IncomeFormTraveller
+    {
         $traveller->income->update([
             IncomeAmounts::make($traveller->income)->column() => $traveller->data->individualIncomeBaseSalary->resolveAmount()?->toFloat(),
             'income_period' => $traveller->data->individualIncomeBaseSalary->resolvePeriod(),
@@ -27,14 +47,6 @@ class SaveIncomeBaseSalary extends SaveIncomeAction
         ]);
 
         return $traveller;
-    }
-
-    private function doesntRequireBaseSalary(Income $income): bool
-    {
-        return $income->isPrevious() || ! in_array($income->kind_id, [
-            (string) Kinds\Income::PAYGEmployment(),
-            (string) Kinds\Income::selfEmployed(),
-        ]);
     }
 
     private function calculateNetMonthlyAmount(Income $income, IncomeFormData $data): ?float
