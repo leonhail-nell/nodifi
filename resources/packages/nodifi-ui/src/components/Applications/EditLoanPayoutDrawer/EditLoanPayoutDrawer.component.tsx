@@ -1,5 +1,5 @@
 import { BaseDrawer, CurrencyField, DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
-import { DateFormat, Modal } from '@/constants';
+import { BaseDrawerSizes, DateFormat, Modal } from '@/constants';
 import { useGetPayoutDetails, useModal, useUpdatePayoutDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditLoanPayoutSchemaType, editLoanPayoutSchema } from '@/schemas';
@@ -79,7 +79,7 @@ export const EditLoanPayoutDrawer = () => {
   return (
     <BaseDrawer
       open={isOpen}
-      size="lg"
+      size={BaseDrawerSizes.lg}
       title={'Edit Payout Details'}
       onClose={() => handleClose()}
       secondaryAction={{
