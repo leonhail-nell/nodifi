@@ -104,7 +104,7 @@
                                 <li>Verify your personal information with the document issuer or official record holder via third party systems for the purpose of confirming your identity.</li>
                             </ul>
                         </li>
-                                
+
                         <li>
                             Use electronic communications such that:
                             <ul class="list">
@@ -169,7 +169,7 @@
         <h2 style="font-size: 12px; margin-bottom: 8px;">Consent</h2>
 
         <p class="text-sm" style="margin-bottom: 8px;">By signing this consent you confirm that you:</p>
-        
+
         <ul class="text-sm list" style="margin-bottom: 16px;">
             <li>Are authorised to provide the personal details presented;</li>
             <li>Understand and accept the terms of this Privacy Disclosure Statement and Consent.</li>
@@ -203,14 +203,9 @@
 
         <table>
             <tr>
-                @php
-                    $allLenders = \App\Models\Application\Lender::forPrivacy()->get();
-                    $chunkedLenders = $allLenders->chunk($allLenders->count() / 2)
-                @endphp
-
-                @foreach($chunkedLenders as $lenders)
+                @foreach($lenders->chunk(2) as $row)
                     <td style="width: 50%; padding-right: 16px;">
-                        @foreach($lenders as $lender)
+                        @foreach($row as $lender)
                             <div style="margin-bottom: 8px;">
                                 <div class="text-sm color-gray">{{ $lender->name }}</div>
                                 <div class="text-sm color-light-gray">{{ $lender->website_url }}</div>

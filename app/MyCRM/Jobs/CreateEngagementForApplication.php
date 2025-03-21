@@ -40,6 +40,10 @@ class CreateEngagementForApplication implements ShouldQueue
             return;
         }
 
+        if (! $this->application->loan?->actualLender?->isOnPanel()) {
+            return;
+        }
+
         if ($this->application->group->settings->shouldCreateEngagement !== true) {
             return;
         }

@@ -18,6 +18,7 @@ use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
 use App\Documents\PrivacyDisclosure as DocumentsPrivacyDisclosure;
 use App\Documents\SalesforceCreditGuideAndQuote;
 use App\Models\Application\Application;
+use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
@@ -340,5 +341,28 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             $this->assertNull($privacyDisclosure->signed_at);
             $this->assertFalse($privacyDisclosure->isSigned());
         });
+    }
+
+    #[Test]
+    public function it_uses_the_broker_groups_lender_list_on_the_privacy_consent(): void
+    {
+        $application = Application::factory()->owned()->create();
+
+        $application->loan()->save(
+            Loan::factory()->commercialEntity()->make()
+        );
+
+        $person = $application->people()->save(
+            Person::factory()->make()
+        );
+
+        $lender1 = Lender::factory()->create();
+        $lender2 = Lender::factory()->create();
+        $application->group->lenders()->sync([$lender1->id => ['show_on_privacy' => true], $lender2->id => ['show_on_privacy' => false]]);
+
+        $document = new \App\Documents\PrivacyDisclosure($application, $person, 'Entity Name', 'ABN', 'Address', 'Phone');
+
+        expect($document->data()['lenders'])->toHaveCount(1)
+            ->and($document->data()['lenders'][0])->id->toBe($lender1->id);
     }
 }

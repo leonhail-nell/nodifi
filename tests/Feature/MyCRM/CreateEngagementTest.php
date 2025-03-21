@@ -160,4 +160,26 @@ describe('Create engagement for application', function () {
 
         Saloon::assertNothingSent();
     });
+
+    it('does not create an engagement if the broker is using a lender not on panel', function () {
+        Saloon::fake([]);
+        $application = Models\Application::factory()->owned(
+            User::factory()->create([
+                'mycrm_id' => '123456',
+            ])
+        )->withLoan()->withPrimaryIndividualApplicant()->withIndividualLead()->create();
+
+        $application->loan->actualLender()->associate(Models\Lender::factory()->offPanel()->create())->save();
+
+        /** @var \App\Models\Application\Group */
+        $application->group()->associate(
+            Group::factory()->nodifiCrm()->canOwnApplications()->shouldCreateEngagements()->create()
+        )->save();
+
+        $application = $application->refresh();
+
+        CreateEngagementForApplication::dispatch($application->lead);
+
+        Saloon::assertNothingSent();
+    });
 });

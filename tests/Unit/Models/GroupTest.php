@@ -6,6 +6,7 @@ namespace Tests\Unit\Models;
 
 use App\Enums\AuState;
 use App\Models\Application\Group;
+use App\Models\Application\Lender;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
@@ -239,4 +240,10 @@ it('will return collection of states from associated users', function () {
             AuState::VIC,
             AuState::QLD,
         ]);
+});
+
+it('gets on panel lenders associated when a group is created', function () {
+    $group = Group::factory()->create();
+
+    expect($group->lenders)->toHaveCount(Lender::onPanel()->count());
 });

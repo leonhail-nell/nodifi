@@ -349,4 +349,14 @@ class Group extends Model implements LodataReadonly
     {
         return $this->credit_license_source !== CreditLicenseSource::Other;
     }
+
+    public function lenders(): BelongsToMany
+    {
+        return $this->belongsToMany(Lender::class);
+    }
+
+    public function lendersForPrivacy(): BelongsToMany
+    {
+        return $this->lenders()->wherePivot('show_on_privacy', true);
+    }
 }

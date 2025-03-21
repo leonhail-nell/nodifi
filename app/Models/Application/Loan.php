@@ -154,6 +154,7 @@ class Loan extends Model
         'is_car_loan',
         'lct_applies',
         'is_fuel_efficient',
+        'actual_lender_id',
     ];
 
     /**

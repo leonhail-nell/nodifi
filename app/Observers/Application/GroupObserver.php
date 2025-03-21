@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Lenders\Actions\CreateOnPanelLendersForGroup;
 use App\Models\Application\Group;
 
 class GroupObserver
@@ -13,5 +14,10 @@ class GroupObserver
         if (blank($group->slug)) {
             $group->slug = $group->id;
         }
+    }
+
+    public function created(Group $group): void
+    {
+        app(CreateOnPanelLendersForGroup::class)->__invoke((string) $group->id);
     }
 }

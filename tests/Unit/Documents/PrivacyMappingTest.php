@@ -48,6 +48,7 @@ it('maps partner that is a credit licensee', function () {
     $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
     unset($privacy['logoPath']);
+    unset($privacy['lenders']);
 
     expect($privacy)->toEqualCanonicalizing([
         'currentDate' => '15-06-2017',
@@ -72,6 +73,7 @@ it('maps an introducer that is a credit rep of a license', function () {
     $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
     unset($privacy['logoPath']);
+    unset($privacy['lenders']);
 
     expect($privacy)->toEqualCanonicalizing([
         'currentDate' => '15-06-2017',
@@ -96,6 +98,7 @@ it('maps an introducer that is an employee of a credit license', function () {
     $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
     unset($privacy['logoPath']);
+    unset($privacy['lenders']);
 
     expect($privacy)->toEqualCanonicalizing([
         'currentDate' => '15-06-2017',
@@ -139,6 +142,7 @@ it('gets data from mycrm to generate a privacy disclosure', function () {
     $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
     unset($privacy['logoPath']);
+    unset($privacy['lenders']);
 
     expect($privacy)->toEqualCanonicalizing([
         'currentDate' => '15-06-2017',

@@ -108,9 +108,12 @@ describe('Create individual applicant engagement', function () {
                 'username' => 'test.broker',
                 'mycrm_id' => 'partner-reference',
             ])
-        )->withIndividualLead()->create())->group()->associate(
+        )->withLoan()->withIndividualLead()->create())->group()->associate(
             Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
+
+        $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
+        $application->loan->refresh();
 
         CreateEngagementForApplication::dispatch($application->lead);
 

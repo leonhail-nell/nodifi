@@ -12,6 +12,7 @@ use App\Nova\Resources\Central\Tenant;
 use App\Nova\Resources\Tenant\Application;
 use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
+use App\Nova\Resources\Tenant\Lender as TenantLender;
 use App\Nova\Resources\Tenant\ReferralHub;
 use App\Nova\Resources\Tenant\ReferralHubAgreement;
 use App\Nova\Resources\Tenant\ReferralHubAgreementTerms;
@@ -67,6 +68,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::resource(User::class)->icon('user'),
                 MenuSection::resource(Group::class)->icon('user-group'),
                 MenuSection::resource(Application::class)->icon('clipboard-list'),
+                MenuSection::resource(TenantLender::class)->icon('money'),
 
                 MenuSection::make('Referral Hubs', [
                     MenuItem::resource(ReferralHub::class)->name('Hubs'),

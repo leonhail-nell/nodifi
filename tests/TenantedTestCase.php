@@ -7,6 +7,7 @@ use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Tenant;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\Lenders\LenderGroupSeeder;
 use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
 use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -87,6 +88,7 @@ abstract class TenantedTestCase extends TestCase
         foreach ([
             DatabaseSeeder::class,
             TestingSeeder::class,
+            LenderGroupSeeder::class,
         ] as $seeder) {
             $this->artisan('tenants:seed', [
                 '--tenants' => [$tenant->id ?? tenant()->id],

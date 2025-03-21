@@ -194,6 +194,10 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
 
+        $application = $application->refresh();
+
+        $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
+
         CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertSent(CreateEngagementWithEntityRequest::class);
@@ -226,6 +230,9 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
 
+        $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
+        $application->loan->refresh();
+
         CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertSent(CreateEngagementWithEntityRequest::class);
@@ -257,6 +264,9 @@ describe('Create entity applicant engagement', function () {
         )->withPartnershipLead()->withPartnershipApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
+
+        $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
+        $application->loan->refresh();
 
         CreateEngagementForApplication::dispatch($application->lead);
 

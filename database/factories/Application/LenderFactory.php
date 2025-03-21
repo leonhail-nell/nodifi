@@ -49,4 +49,18 @@ class LenderFactory extends Factory
             ]),
         ]);
     }
+
+    public function onPanel()
+    {
+        return $this->state(fn () => [
+            'on_panel' => true,
+        ]);
+    }
+
+    public function offPanel()
+    {
+        return $this->state(fn () => [
+            'on_panel' => false,
+        ]);
+    }
 }

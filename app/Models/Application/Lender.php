@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -36,12 +37,17 @@ class Lender extends Model implements LodataReadonly
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lender_id';
 
+    public static $excludeFromSchemaAttributes = [
+        'on_panel',
+    ];
+
     protected $fillable = [
         'name',
         'slug',
         'logo',
         'features',
         'active',
+        'on_panel',
     ];
 
     protected $table = 'lenders';
@@ -57,6 +63,7 @@ class Lender extends Model implements LodataReadonly
         'logo' => 'string',
         'features' => 'integer',
         'active' => 'boolean',
+        'on_panel' => 'boolean',
     ];
 
     public static function fromQuoteAlgorithmSlug(string $slug): ?self
@@ -121,6 +128,21 @@ class Lender extends Model implements LodataReadonly
     public function isOtherLender(): bool
     {
         return $this->slug === LenderSlug::Other->value;
+    }
+
+    public function groups(): BelongsToMany
+    {
+        return $this->belongsToMany(Group::class);
+    }
+
+    public function scopeOnPanel(Builder $query): void
+    {
+        $query->where('on_panel', true);
+    }
+
+    public function isOnPanel(): bool
+    {
+        return $this->on_panel == true;
     }
 
     protected function features(): Attribute
