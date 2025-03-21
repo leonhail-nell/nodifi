@@ -10,6 +10,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -95,4 +96,52 @@ it('resolves the liabilitys paid out status', function () {
         ->assertOk()
         ->assertJsonPath('primary.vehicles.rows.0.toBePaidOut', false)
         ->assertJsonPath('primary.vehicles.rows.1.toBePaidOut', true);
+});
+
+it('resolves the orphaned liabilities with assets that have liabilities without duplication', function () {
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    AddApplicationPart::make($application)
+        ->add($primary = Person::factory()->create())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    FinancialObject::empty()
+        ->addAsset(Asset::factory()->vehicleMotor()->create())
+        ->addLiability(
+            liability: Liability::factory()->carLoan()->create()
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    FinancialObject::empty()
+        ->addAsset(Asset::factory()->vehicleMotor()->create())
+        ->addLiability(
+            liability: Liability::factory()->carLoan()->create()
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    FinancialObject::empty()
+        ->addLiability(
+            liability: Liability::factory()->carLoan()->create()
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.forms.assets-liabilities.index', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json('primary.vehicles.rows'))
+            ->toHaveCount(3)
+            ->{0}->kind->toBe(Kinds\Asset::motorVehicle()->value)
+            ->{1}->kind->toBe(Kinds\Asset::motorVehicle()->value)
+            ->{2}->kind->toBe(Kinds\Liability::carLoan()->value)
+        );
 });

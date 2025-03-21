@@ -65,7 +65,7 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
   }, [addNotification, application, asset, backButtonProps.to, deleteAsset, navigate]);
 
   const handleSave = useCallback(
-    ({ resetForm }: { resetForm: boolean }) => {
+    ({ resetForm = false }: { resetForm?: boolean } = {}) => {
       if (!application || !asset) return;
 
       handleSubmit(
@@ -122,7 +122,7 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: () => handleSave({ resetForm: true }),
+          onClick: () => handleSave(),
           buttonProps: {
             loading: updateOwnerOccupiedPropertyIsLoading,
           },

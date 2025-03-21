@@ -160,6 +160,9 @@ export const AssetsAndLiabilitiesTableRow = ({
                 NodifiEnumKindsAsset.Crane,
                 NodifiEnumKindsAsset.AgriculturalMachinery,
                 NodifiEnumKindsAsset.YellowGoods,
+                NodifiEnumKindsLiability.NovatedLease,
+                NodifiEnumKindsLiability.CarLoan,
+                NodifiEnumKindsLiability.OtherAssetLoan,
               ],
               row.kind || ''
             ) && row.borrowed.currency}
@@ -213,6 +216,9 @@ export const AssetsAndLiabilitiesTableRow = ({
                 NodifiEnumKindsAsset.Crane,
                 NodifiEnumKindsAsset.AgriculturalMachinery,
                 NodifiEnumKindsAsset.YellowGoods,
+                NodifiEnumKindsLiability.NovatedLease,
+                NodifiEnumKindsLiability.CarLoan,
+                NodifiEnumKindsLiability.OtherAssetLoan,
               ],
               row.kind || ''
             ) && row.owing.currency}
@@ -266,6 +272,9 @@ export const AssetsAndLiabilitiesTableRow = ({
                 NodifiEnumKindsAsset.Crane,
                 NodifiEnumKindsAsset.AgriculturalMachinery,
                 NodifiEnumKindsAsset.YellowGoods,
+                NodifiEnumKindsLiability.NovatedLease,
+                NodifiEnumKindsLiability.CarLoan,
+                NodifiEnumKindsLiability.OtherAssetLoan,
               ],
               row.kind || ''
             ) && row.monthlyExpense.currency}

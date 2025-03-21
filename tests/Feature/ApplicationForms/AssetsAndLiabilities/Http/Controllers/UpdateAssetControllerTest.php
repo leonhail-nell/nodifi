@@ -400,6 +400,16 @@ it('updates an asset without changing an existing liability', function () {
                 $person1 = Person::factory()->for($application)->create()->id,
                 $person2 = Person::factory()->for($application)->create()->id,
             ],
+            'liability' => [
+                'kind' => (string) Kinds\Liability::otherAssetLoan(),
+                'description' => 'My bus has a loan.',
+                'amountOwing' => '100.00',
+                'amountFinanced' => '120.12',
+                'creditLimit' => '2001.12',
+                'financialInstitution' => (string) FinancialInstitution::CBA(),
+                'otherInstitution' => 'Bank of James',
+                'toBePaidOut' => true,
+            ],
         ]
     )
         ->assertOk()
@@ -434,5 +444,75 @@ it('updates an asset without changing an existing liability', function () {
                     $person1,
                     $person2,
                 ]);
+        });
+});
+
+it('updates an asset and removes the liability if required', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $asset = $application->assets()->save(Asset::factory()->create([
+        'kind_id' => (string) Kinds\Asset::cashInBank(),
+        'asset_value' => 123.45,
+        'financial_institution' => (string) FinancialInstitution::CBA(),
+        'other_institution' => 'Bank of Haydn',
+        'asset_description' => 'There is some cash in this bank.',
+    ]));
+
+    $asset->people()->saveMany([
+        Person::factory()->create(),
+        Person::factory()->create(),
+    ]);
+
+    $asset->liabilities()->save(Liability::factory()->create([
+        'kind_id' => (string) Kinds\Liability::otherAssetLoan(),
+        'description_other' => 'My bus has a loan.',
+        'amount_owing' => '100.00',
+        'amount_financed' => '120.12',
+        'credit_limit' => '2001.12',
+        'financial_institution' => (string) FinancialInstitution::CBA(),
+        'other_institution' => 'Bank of James',
+        'to_be_paid_out' => YesNo::Yes->value,
+    ]));
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.assets.update', [
+            'application' => $application->guid,
+            'asset' => $asset->id,
+        ]),
+        data: [
+            'kind' => (string) Kinds\Asset::bus(),
+            'assignedToKind' => Kind::Person->value,
+            'value' => 678.90,
+            'financialInstitution' => (string) FinancialInstitution::other(),
+            'otherInstitution' => 'Bank of Morgo',
+            'description' => 'Foo bar baz',
+            'assignedTo' => [
+                $person1 = Person::factory()->for($application)->create()->id,
+                $person2 = Person::factory()->for($application)->create()->id,
+            ],
+            'liability' => null,
+        ]
+    )
+        ->assertOk()
+        ->tap(function (TestResponse $response) use ($person1, $person2, $asset) {
+            expect($response)->toHaveDataStructure(AssetFormData::class);
+            expect($asset->refresh()->liabilities)->toHaveCount(0);
+
+            expect($response->json())
+                ->kind->toBe((string) Kinds\Asset::bus())
+                ->value->value->toBe('678.90')
+                ->financialInstitution->toBe((string) FinancialInstitution::other())
+                ->otherInstitution->toBe('Bank of Morgo')
+                ->description->toBe('Foo bar baz')
+                ->assignedTo->toEqualCanonicalizing([
+                    $person1,
+                    $person2,
+                ]);
+
+            expect($response->json('liability'))->toBeNull();
         });
 });

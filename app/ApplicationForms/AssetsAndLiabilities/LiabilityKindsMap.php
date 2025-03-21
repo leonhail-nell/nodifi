@@ -8,6 +8,15 @@ use App\Nodifi\Enum\Kinds;
 
 class LiabilityKindsMap
 {
+    public static function vehicles(): array
+    {
+        return [
+            Kinds\Liability::carLoan(),
+            Kinds\Liability::novatedLease(),
+            Kinds\Liability::otherAssetLoan(),
+        ];
+    }
+
     public static function cardsAndCredit(): array
     {
         return [

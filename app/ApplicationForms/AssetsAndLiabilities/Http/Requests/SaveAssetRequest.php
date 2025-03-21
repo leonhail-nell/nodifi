@@ -54,11 +54,15 @@ class SaveAssetRequest extends FormRequest
             );
         }
 
-        return $saveAsset(
+        $asset = $saveAsset(
             application: $this->route('application'),
             asset: $this->route('asset'),
             parties: $this->parties($this->input('assignedToKind'), $this->input('assignedTo')),
             assetData: UpdateAssetData::fromSaveAssetRequest($this),
         );
+        $asset->liabilities()->delete();
+        $asset->expenses()->delete();
+
+        return $asset->refresh();
     }
 }

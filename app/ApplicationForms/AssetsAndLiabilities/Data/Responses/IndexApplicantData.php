@@ -51,7 +51,7 @@ class IndexApplicantData extends Data
             id: 'household',
             totals: IndexTotalsData::fromHousehold($primaryPerson, $secondaryPerson),
             property: self::group($assets, AssetKindsMap::property()),
-            vehicles: self::group($assets, AssetKindsMap::vehicles()),
+            vehicles: self::group($assets->concat($liabilities), array_merge(AssetKindsMap::vehicles(), LiabilityKindsMap::vehicles())),
             cashInBank: self::group($assets, AssetKindsMap::cashInBank()),
             otherInvestments: self::group($assets, AssetKindsMap::otherInvestmentsStockAndEquipment()),
             cardsAndCredit: self::group($liabilities, LiabilityKindsMap::cardsAndCredit()),
@@ -67,13 +67,19 @@ class IndexApplicantData extends Data
             return null;
         }
 
+        /**
+         * @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Asset|\App\Models\Application\Liability> $assetsLiabilities
+         */
+        $assetsLiabilities = $person->assets
+            ->concat($person->liabilities);
+
         return new self(
             name: $person->display_name,
             id: $person->id,
             kind: KindData::tryFrom($person->parentParts->first()?->kind),
             totals: IndexTotalsData::fromPerson($person),
             property: self::group($person->assets, AssetKindsMap::property()),
-            vehicles: self::group($person->assets, AssetKindsMap::vehicles()),
+            vehicles: self::group($assetsLiabilities, array_merge(AssetKindsMap::vehicles(), LiabilityKindsMap::vehicles())),
             cashInBank: self::group($person->assets, AssetKindsMap::cashInBank()),
             otherInvestments: self::group($person->assets, AssetKindsMap::otherInvestmentsStockAndEquipment()),
             cardsAndCredit: self::group($person->liabilities, LiabilityKindsMap::cardsAndCredit()),
@@ -85,13 +91,19 @@ class IndexApplicantData extends Data
 
     public static function fromBusiness(Business $business): self
     {
+        /**
+         * @var \Illuminate\Support\Collection<array-key, \App\Models\Application\Asset|\App\Models\Application\Liability> $assetsLiabilities
+         */
+        $assetsLiabilities = $business->assets
+            ->concat($business->liabilities);
+
         return new self(
             name: $business->display_name,
             id: $business->id,
             kind: KindData::tryFrom($business->parentParts->first()?->kind),
             totals: IndexTotalsData::fromBusiness($business),
             property: self::group($business->assets, AssetKindsMap::property()),
-            vehicles: self::group($business->assets, AssetKindsMap::vehicles()),
+            vehicles: self::group($assetsLiabilities, array_merge(AssetKindsMap::vehicles(), LiabilityKindsMap::vehicles())),
             cashInBank: self::group($business->assets, AssetKindsMap::cashInBank()),
             otherInvestments: self::group($business->assets, AssetKindsMap::otherInvestmentsStockAndEquipment()),
             cardsAndCredit: self::group($business->liabilities, LiabilityKindsMap::cardsAndCredit()),
