@@ -62,4 +62,8 @@ return [
     'quotes' => [
         'fetch_from_lightning' => env('FEATURE_QUOTES_FETCH_FROM_LIGHTNING', false),
     ],
+
+    'new_submit_via_api' => [
+        'enabled' => env('FEATURE_NEW_SUBMIT_VIA_API_ENABLED'),
+    ],
 ];

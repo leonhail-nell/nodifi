@@ -27,6 +27,7 @@ it('returns_the_user', function () {
                 'equifax' => false,
                 'integrations' => false,
                 'internalUserFeatures' => true,
+                'newSubmitViaApi' => false,
             ],
         ]);
 });
