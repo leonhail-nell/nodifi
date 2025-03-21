@@ -7,9 +7,8 @@ import {
   StyledTableRow,
   ToggleButtonField,
 } from '@/components';
-import { DateFormat } from '@/constants';
+import { DateFormat, incomeFrequencyOptions } from '@/constants';
 import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesFrequency } from '@/types/enums';
 import {
   Autocomplete,
   Button,
@@ -166,7 +165,7 @@ export const PropertyInvestmentIncomeDetailsForm = ({
                   }}
                   value={value ?? null}
                   isOptionEqualToValue={(option, value) => option === value}
-                  options={Object.values(NodifiEnumValuesFrequency)}
+                  options={incomeFrequencyOptions.map((o) => o.value)}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}

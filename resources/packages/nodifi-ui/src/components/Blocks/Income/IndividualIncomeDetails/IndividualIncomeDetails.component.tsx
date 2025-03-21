@@ -1,6 +1,7 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
+import { incomeFrequencyOptions } from '@/constants';
 import { EditIncomeFormSchemaType } from '@/schemas';
-import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome, NodifiEnumValuesFrequency } from '@/types/enums';
+import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { Control, Controller, UseFormRegister, useFormState } from 'react-hook-form';
@@ -66,7 +67,7 @@ export const IndividualIncomeDetails = ({ kind, control, register }: IndividualI
                       }}
                       value={value ?? null}
                       isOptionEqualToValue={(option, value) => option === value}
-                      options={Object.values(NodifiEnumValuesFrequency)}
+                      options={incomeFrequencyOptions.map((o) => o.value)}
                       renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     />
                   )}

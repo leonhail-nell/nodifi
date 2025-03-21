@@ -1,6 +1,6 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
+import { incomeFrequencyOptions } from '@/constants';
 import { IndividualIncomeBaseSalaryFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesFrequency } from '@/types/enums';
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -47,7 +47,7 @@ export const AddPAYGFormBaseSalaryDetails = () => {
                   }}
                   value={value ?? null}
                   isOptionEqualToValue={(option, value) => option === value}
-                  options={Object.values(NodifiEnumValuesFrequency)}
+                  options={incomeFrequencyOptions.map((o) => o.value)}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}

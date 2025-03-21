@@ -317,7 +317,12 @@ class Ruleset
             ],
             "{$prefix}paymentFrequency" => [
                 'nullable',
-                new AcceptedEnum(Frequency::class),
+                Rule::in([
+                    Frequency::weekly(),
+                    Frequency::fortnightly(),
+                    Frequency::monthly(),
+                    Frequency::annual(),
+                ]),
             ],
         ];
     }

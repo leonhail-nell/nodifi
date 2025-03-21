@@ -8,7 +8,6 @@ use App\ApplicationForms\Rules\Ruleset;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
-use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -44,7 +43,12 @@ class SaveInvestmentPropertyRequest extends FormRequest
             ],
             'income.frequency' => [
                 'nullable',
-                new AcceptedEnum(Frequency::class),
+                Rule::in([
+                    Frequency::weekly(),
+                    Frequency::fortnightly(),
+                    Frequency::monthly(),
+                    Frequency::annual(),
+                ]),
             ],
             'income.amount' => [
                 'nullable',

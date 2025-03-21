@@ -6,12 +6,9 @@ import {
   LayoutGrid,
   ToggleButtonField,
 } from '@/components';
+import { expensesFrequencyOptions } from '@/constants';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType } from '@/schemas';
-import {
-  NodifiEnumKindsLiability,
-  NodifiEnumValuesFinancialInstitution,
-  NodifiEnumValuesFrequency,
-} from '@/types/enums';
+import { NodifiEnumKindsLiability, NodifiEnumValuesFinancialInstitution } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -211,7 +208,7 @@ export const LiabilityForm = ({ applicants, kind }: LiabilityFormProps) => {
                     }}
                     value={value ?? null}
                     isOptionEqualToValue={(option, value) => option === value}
-                    options={Object.values(NodifiEnumValuesFrequency)}
+                    options={expensesFrequencyOptions.map((o) => o.value)}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                   />
                 )}

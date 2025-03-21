@@ -1,10 +1,7 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/components';
+import { incomeFrequencyOptions } from '@/constants';
 import { IndividualIncomeRentalAssetDetailsFormSchemaType } from '@/schemas';
-import {
-  NodifiEnumValuesFinancialInstitution,
-  NodifiEnumValuesFrequency,
-  TypeOfNodifiEnumKindsLiability,
-} from '@/types/enums';
+import { NodifiEnumValuesFinancialInstitution, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -173,7 +170,7 @@ export const AddRentalIncomeFormLiabilityDetails = ({
                   }}
                   value={value ?? null}
                   isOptionEqualToValue={(option, value) => option === value}
-                  options={Object.values(NodifiEnumValuesFrequency)}
+                  options={incomeFrequencyOptions.map((o) => o.value)}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}

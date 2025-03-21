@@ -76,7 +76,12 @@ class SaveIncomeRequest extends FormRequest
             'individualIncomeDetails.incomePeriod' => [
                 'present',
                 'nullable',
-                new AcceptedEnum(Frequency::class),
+                Rule::in([
+                    Frequency::weekly(),
+                    Frequency::fortnightly(),
+                    Frequency::monthly(),
+                    Frequency::annual(),
+                ]),
             ],
             'individualIncomeDetails.noIncomeReason' => [
                 'present',
@@ -101,7 +106,12 @@ class SaveIncomeRequest extends FormRequest
             'individualIncomeBaseSalary.incomePeriod' => [
                 'present',
                 'nullable',
-                new AcceptedEnum(Frequency::class),
+                Rule::in([
+                    Frequency::weekly(),
+                    Frequency::fortnightly(),
+                    Frequency::monthly(),
+                    Frequency::annual(),
+                ]),
             ],
             'individualIncomeBaseSalary.grossAnnualIncome' => [
                 'present',
@@ -366,7 +376,12 @@ class SaveIncomeRequest extends FormRequest
             'individualIncomeRentalAssetDetails.liabilityDetails.*.paymentFrequency' => [
                 'present',
                 'nullable',
-                new AcceptedEnum(Frequency::class),
+                Rule::in([
+                    Frequency::weekly(),
+                    Frequency::fortnightly(),
+                    Frequency::monthly(),
+                    Frequency::annual(),
+                ]),
             ],
         ];
     }

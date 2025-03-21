@@ -1,4 +1,8 @@
-import { NodifiEnumValuesEmploymentJobStatus, NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import {
+  NodifiEnumValuesEmploymentJobStatus,
+  NodifiEnumValuesFrequency,
+  NodifiEnumValuesIncomeSituation,
+} from '@/types/enums';
 import { t } from 'i18next';
 
 export const EmploymentJobStatusOptions = [
@@ -253,3 +257,22 @@ export const AddEmploymentFormDefaults = {
     },
   },
 };
+
+export const incomeFrequencyOptions = [
+  {
+    value: NodifiEnumValuesFrequency.Weekly,
+    label: NodifiEnumValuesFrequency.Weekly,
+  },
+  {
+    value: NodifiEnumValuesFrequency.Fortnightly,
+    label: NodifiEnumValuesFrequency.Fortnightly,
+  },
+  {
+    value: NodifiEnumValuesFrequency.Monthly,
+    label: NodifiEnumValuesFrequency.Monthly,
+  },
+  {
+    value: NodifiEnumValuesFrequency.Annual,
+    label: NodifiEnumValuesFrequency.Annual,
+  },
+] as const;
