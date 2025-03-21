@@ -203,7 +203,7 @@
 
         <table>
             <tr>
-                @foreach($lenders->chunk(2) as $row)
+                @foreach($lenders->chunk($lenders->count() / 2) as $row)
                     <td style="width: 50%; padding-right: 16px;">
                         @foreach($row as $lender)
                             <div style="margin-bottom: 8px;">
