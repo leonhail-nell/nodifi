@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Support\Stringable;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Passport\Passport;
 use Laravel\Passport\Token;
@@ -103,9 +104,13 @@ class AppServiceProvider extends ServiceProvider
             if ($env == 'Production' || $env == 'Dev') {
                 $body = json_decode($event->job->getRawBody());
 
+                $class = Str::of($body->displayName ?? '')
+                    ->whenContains('\\', fn (Stringable $string) => $string->afterLast('\\')->prepend(' - '))
+                    ->toString();
+
                 $emailData = [
                     'to' => config('mail.to.platform_errors.address'),
-                    'subject' => $env.' - Queue Failing',
+                    'subject' => "{$env} - Queue Failing{$class}",
                     'body' => [
                         'job_id' => $event->job->uuid() ?: $event->job->getJobId(),
                         'job_name' => $body->displayName ?? 'No Display Name',
