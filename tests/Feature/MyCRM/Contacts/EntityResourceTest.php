@@ -5,12 +5,17 @@ declare(strict_types=1);
 use App\MyCRM\Data\AddressData;
 use App\MyCRM\Data\Contacts\ContactResultData;
 use App\MyCRM\Data\Contacts\ContactSearchData;
+use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
 use App\MyCRM\Data\Contacts\Entities\EntityContactData;
 use App\MyCRM\Enums\AddressType;
 use App\MyCRM\Enums\ContactType;
 use App\MyCRM\Enums\EntityType;
+use App\MyCRM\Enums\LivingArrangementType;
+use App\MyCRM\Enums\StateShortName;
 use App\MyCRM\Requests\Contacts\ContactEntitySearchRequest;
-use App\MyCRM\Requests\Contacts\Entities\GetContactEntityRequest;
+use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
+use App\MyCRM\Requests\Contacts\GetContactEntityRequest;
+use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\MyCrmFixture;
@@ -19,19 +24,56 @@ use Tests\TestCase;
 uses(TestCase::class)->group('MyCRM');
 
 describe('Entity resource', function () {
+    it('can create an entity contact', function () {
+        $client = test()->mycrmClient([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/create-entity-auth'),
+            CreateEntityContactRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/create-entity-response'),
+        ], userId: 1128015);
+
+        expect($client->entities()->create(new CreateEntityData(
+            type: EntityType::Trust,
+            businessNumber: '56756881314',
+            companyNumber: '756881314',
+            name: 'The Trustee for Loan Market Group Asset Finance Unit Trust',
+            companyName: 'LMG Asset Finance',
+            industryCode: null,
+            email: 'lmgaf@nodifi.test',
+            phoneNumber: '1800275564',
+            notes: 'These are some notes',
+            allocatedAdviserId: 1128015,
+            addresses: [
+                new AddressData(
+                    streetNumber: '151',
+                    streetName: 'Pirie',
+                    streetType: 'Street',
+                    subLocality: 'Adelaide',
+                    stateShortName: StateShortName::SA,
+                    postalCode: '5000',
+                    addressType: AddressType::CurrentAddress,
+                    useAsPostalAddress: false,
+                    startDate: Date::parse('2024-08-01'),
+                    endDate: null,
+                    livingArrangementType: LivingArrangementType::Renting,
+                ),
+            ],
+        )))
+            ->id->toBe(401513)
+            ->type->toBe(ContactType::Entity);
+    });
+
     it('can search for entity contacts', function () {
         $client = test()->mycrmClient([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/search-entity-auth'),
             ContactEntitySearchRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/search-entity-response'),
         ], userId: 1128015);
 
-        expect($client->entities()->search(keyword: 'XXXX'))
+        expect($client->entities()->search(keyword: 'Trustee for Loan Market'))
             ->toBeInstanceOf(ContactSearchData::class)
-            ->totalCount->toBe(152)
-            ->results->{0}->toBeInstanceOf(ContactResultData::class)
-            ->results->{0}->id->toBe(169793)
-            ->results->{0}->name->toBe('xXXx')
-            ->results->{0}->type->toBe(ContactType::Entity);
+            ->totalCount->toBe(5)
+            ->results->{4}->toBeInstanceOf(ContactResultData::class)
+            ->results->{4}->id->toBe(401513)
+            ->results->{4}->name->toBe('The Trustee for Loan Market Group Asset Finance Unit Trust')
+            ->results->{4}->type->toBe(ContactType::Entity);
     });
 
     it('can fetch a single entity contact', function () {
@@ -40,26 +82,30 @@ describe('Entity resource', function () {
             GetContactEntityRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/get-business-response'),
         ], userId: 1128015);
 
-        expect($client->entities()->get(390634))
+        expect($client->entities()->get(401513))
             ->toBeInstanceOf(EntityContactData::class)
-            ->id->toBe(390634)
-            ->type->toBe(EntityType::Company)
-            ->businessNumber->toBe('48 654 978 239')
-            ->companyNumber->toBe('654 978 239')
-            ->name->toBe('NXXXXXXXXXXXXXXXXXXXXXXXXXXy')
-            ->companyName->toBe('Nick Test Company')
+            ->id->toBe(401513)
+            ->type->toBe(EntityType::Trust)
+            ->businessNumber->toBe('56756881314')
+            ->companyNumber->toBe('756881314')
+            ->name->toBe('The Trustee for Loan Market Group Asset Finance Unit Trust')
+            ->companyName->toBe('') // MyCRM doesn't set a company name for trust entities
             ->industryCode->toBe('')
-            ->addresses->toHaveCount(2)
-            ->addresses->toContainOnlyInstancesOf(AddressData::class)
-            ->addresses->{0}->streetNumber->toBe('78')
-            ->addresses->{0}->streetName->toBe('Lancaster')
-            ->addresses->{0}->streetType->toBe('Street')
-            ->addresses->{0}->subLocality->toBe('')
-            ->addresses->{0}->stateShortName->toBe('NSW')
-            ->addresses->{0}->postalCode->toBe('2148')
-            ->addresses->{0}->addressType->toBe(AddressType::CurrentAddress)
-            ->dateIncorporated->toDateString()->toBe('2024-09-30')
+            ->dateIncorporated->toBeNull()
             ->businessStartDate->toBeNull()
-            ->notes->toBe('');
+            ->notes->toBe('These are some notes')
+            ->addresses->toHaveCount(1)
+            ->addresses->toContainOnlyInstancesOf(AddressData::class)
+            ->addresses->{0}->streetNumber->toBe('151')
+            ->addresses->{0}->streetName->toBe('Pirie')
+            ->addresses->{0}->streetType->toBe('Street')
+            ->addresses->{0}->subLocality->toBe('Adelaide')
+            ->addresses->{0}->stateShortName->toBe(StateShortName::SA)
+            ->addresses->{0}->postalCode->toBe('5000')
+            ->addresses->{0}->addressType->toBe(AddressType::CurrentAddress)
+            ->addresses->{0}->useAsPostalAddress->toBeFalse()
+            ->addresses->{0}->startDate->toBeNull()
+            ->addresses->{0}->endDate->toBeNull()
+            ->addresses->{0}->livingArrangementType->toBeNull();
     });
 });

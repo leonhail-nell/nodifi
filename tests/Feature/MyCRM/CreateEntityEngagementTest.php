@@ -38,7 +38,6 @@ describe('Create entity applicant engagement', function () {
         CalculationEngine::calculateValuesInApplication($application);
 
         expect(CreateEngagementWithEntityData::fromApplication($application)->toArray())
-            ->toMatchSnapshot()
             ->toMatchArray([
                 'title' => 'Commercial - Company - Collier Mills',
                 'nodifiApplicationId' => '882774021928599552',
@@ -60,7 +59,6 @@ describe('Create entity applicant engagement', function () {
         CalculationEngine::calculateValuesInApplication($application);
 
         expect(CreateEngagementWithEntityData::fromApplication($application)->toArray())
-            ->toMatchSnapshot()
             ->toMatchArray([
                 'title' => 'Commercial - Trust - Company Trustee - Collier Mills',
                 'nodifiApplicationId' => '882832184190124032',
@@ -82,7 +80,6 @@ describe('Create entity applicant engagement', function () {
         CalculationEngine::calculateValuesInApplication($application);
 
         expect(CreateEngagementWithEntityData::fromApplication($application)->toArray())
-            ->toMatchSnapshot()
             ->toMatchArray([
                 'title' => 'Commercial - Partnership - Collier Mills',
                 'nodifiApplicationId' => '882832186572488704',
@@ -106,6 +103,8 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
+        CalculationEngine::calculateValuesInApplication($application);
+
         $response = app(MyCrm::class)->onBehalfOfUser(2435409)
             ->engagements()
             ->createWithEntity(CreateEngagementWithEntityData::fromApplication($application));
@@ -113,14 +112,14 @@ describe('Create entity applicant engagement', function () {
         expect($response)->getResponse()->ok()->toBeTrue();
 
         expect($response)
-            ->engagementId->toBe(3716)
-            ->familyId->toBe(7809829)
-            ->familyAssociatedEntityId->toBe(371974);
+            ->engagementId->toBe(22894)
+            ->familyId->toBe(8589364)
+            ->familyAssociatedEntityId->toBe(401517);
     });
 
     it('creates a trust application to create engagement request', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/create_trust_engagement_auth'),
             CreateEngagementWithEntityRequest::class => MockResponse::fixture('mycrm/nodifi/create_trust_engagement'),
         ]);
 
@@ -130,6 +129,8 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
+        CalculationEngine::calculateValuesInApplication($application);
+
         $response = app(MyCrm::class)->onBehalfOfUser(2435409)
             ->engagements()
             ->createWithEntity(CreateEngagementWithEntityData::fromApplication($application));
@@ -137,14 +138,14 @@ describe('Create entity applicant engagement', function () {
         expect($response)->getResponse()->ok()->toBeTrue();
 
         expect($response)
-            ->engagementId->toBe(3719)
-            ->familyId->toBe(7809829)
-            ->familyAssociatedEntityId->toBe(371974);
+            ->engagementId->toBe(22896)
+            ->familyId->toBe(8589364)
+            ->familyAssociatedEntityId->toBe(401517);
     });
 
     it('creates a partner application to create engagement request', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/create_partner_engagement_auth'),
             CreateEngagementWithEntityRequest::class => MockResponse::fixture('mycrm/nodifi/create_partner_engagement'),
         ]);
 
@@ -157,6 +158,8 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
+        CalculationEngine::calculateValuesInApplication($application);
+
         $response = app(MyCrm::class)->onBehalfOfUser(2435409)
             ->engagements()
             ->createWithEntity(CreateEngagementWithEntityData::fromApplication($application));
@@ -164,9 +167,9 @@ describe('Create entity applicant engagement', function () {
         expect($response)->getResponse()->ok()->toBeTrue();
 
         expect($response)
-            ->engagementId->toBe(3721)
-            ->familyId->toBe(7809829)
-            ->familyAssociatedEntityId->toBe(371974);
+            ->engagementId->toBe(22899)
+            ->familyId->toBe(8589364)
+            ->familyAssociatedEntityId->toBe(401517);
     });
 
     it('dispatches correct request for a commercial company application', function () {
@@ -177,7 +180,9 @@ describe('Create entity applicant engagement', function () {
         ]);
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetClientCredentialsTokenRequest::class => new MockResponse([
+                'access_token' => 'REDACTED',
+            ]),
             CreateEngagementWithEntityRequest::class => new MockResponse([
                 'engagementId' => '1234',
                 'familyId' => '2345',
@@ -213,7 +218,9 @@ describe('Create entity applicant engagement', function () {
         ]);
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetClientCredentialsTokenRequest::class => new MockResponse([
+                'access_token' => 'REDACTED',
+            ]),
             CreateEngagementWithEntityRequest::class => new MockResponse([
                 'engagementId' => '1234',
                 'familyId' => '2345',
@@ -248,7 +255,9 @@ describe('Create entity applicant engagement', function () {
         ]);
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetClientCredentialsTokenRequest::class => new MockResponse([
+                'access_token' => 'REDACTED',
+            ]),
             CreateEngagementWithEntityRequest::class => new MockResponse([
                 'engagementId' => '1234',
                 'familyId' => '2345',

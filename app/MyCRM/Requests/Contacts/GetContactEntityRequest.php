@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\MyCRM\Requests\Contacts\Entities;
-
-use App\MyCRM\Requests\Contacts\GetContactRequest;
+namespace App\MyCRM\Requests\Contacts;
 
 class GetContactEntityRequest extends GetContactRequest
 {

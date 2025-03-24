@@ -2,20 +2,14 @@
 
 declare(strict_types=1);
 
-use App\MyCRM\Data\Contacts\ContactGroupData;
-use App\MyCRM\Data\Contacts\CreatedClientData;
-use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
-use App\MyCRM\Data\Contacts\People\CreatePersonData;
 use App\MyCRM\Data\Engagements as Data;
+use App\MyCRM\Data\Engagements\Contacts\CreateEntityData;
 use App\MyCRM\Data\Engagements\CreateEngagementWithEntityData;
-use App\MyCRM\Data\Engagements\CreateEngagementWithPersonData;
 use App\MyCRM\Data\Engagements\EngagementWithEntityCreatedData;
-use App\MyCRM\Data\Engagements\EngagementWithPersonCreatedData;
 use App\MyCRM\Enums\DealStatus;
 use App\MyCRM\Enums\PartyType;
 use App\MyCRM\Requests\Engagements as Requests;
 use App\MyCRM\Requests\Engagements\CreateEngagementWithEntityRequest;
-use App\MyCRM\Requests\Engagements\CreateEngagementWithPersonRequest;
 use Carbon\CarbonImmutable;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -42,15 +36,15 @@ describe('Engagements resource', function () {
     it('can create an engagement with a person contact', function () {
         $client = test()->mycrmClient([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/engagements/create-with-person-contact-auth'),
-            CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/engagements/create-with-person-contact-response'),
+            Requests\CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/engagements/create-with-person-contact-response'),
         ], userId: 1128015);
 
-        expect($client->engagements()->createWithPerson(new CreateEngagementWithPersonData(
+        expect($client->engagements()->createWithPerson(new Data\CreateEngagementWithPersonData(
             title: 'The Test Entity',
             applicationId: 983602748710109184,
             applicationGuid: 'e586b11e-0b5d-4f66-8987-72d8c54a66ae',
             people: [
-                new CreatePersonData(
+                new Data\Contacts\CreatePersonData(
                     email: 'test.test@loanmarketgroup.com',
                     firstName: 'Test',
                     middleName: 'Emerson',
@@ -66,12 +60,12 @@ describe('Engagements resource', function () {
                 ),
             ],
         )))
-            ->toBeInstanceOf(EngagementWithPersonCreatedData::class)
+            ->toBeInstanceOf(Data\EngagementWithPersonCreatedData::class)
             ->engagementId->toBe(19833)
-            ->contact->toBeInstanceOf(ContactGroupData::class)
+            ->contact->toBeInstanceOf(Data\Contacts\ContactGroupData::class)
             ->contact->familyId->toBe(8545937)
             ->contact->people->toHaveCount(1)
-            ->contact->people->{0}->toBeInstanceOf(CreatedClientData::class)
+            ->contact->people->{0}->toBeInstanceOf(Data\Contacts\CreatedClientData::class)
             ->contact->people->{0}->id->toBe(10678972);
     });
 

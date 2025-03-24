@@ -44,9 +44,9 @@ describe('Create individual applicant engagement', function () {
                             'lastName' => 'McGarry',
                             'mobilePhone' => '0400123456',
                             'preferredName' => '',
-                            'dateOfBirth' => '',
+                            'dateOfBirth' => null,
                             'title' => '',
-                            'gender' => 'Unknown',
+                            'gender' => 'Male',
                             'consentOptions' => [
                                 'consentMarketing' => false,
                                 'electronicMessaging' => false,
@@ -61,7 +61,7 @@ describe('Create individual applicant engagement', function () {
 
     it('creates an individual engagement in mycrm', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/create_individual_engagement_auth'),
             CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
         ]);
 
@@ -78,9 +78,9 @@ describe('Create individual applicant engagement', function () {
         expect($response)->getResponse()->ok()->toBeTrue();
 
         expect($response)
-            ->engagementId->toBe(3706)
-            ->contact->familyId->toBe(7809825)
-            ->contact->people->{0}->id->toBe(9613827);
+            ->engagementId->toBe(22901)
+            ->contact->familyId->toBe(8589369)
+            ->contact->people->{0}->id->toBe(10754193);
     });
 
     it('dispatches correct request for an individual application', function () {
@@ -91,7 +91,9 @@ describe('Create individual applicant engagement', function () {
         ]);
 
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetClientCredentialsTokenRequest::class => new MockResponse([
+                'access_token' => 'REDACTED',
+            ]),
             CreateEngagementWithPersonRequest::class => new MockResponse([
                 'engagementId' => '1234',
                 'contactGroup' => [
@@ -138,14 +140,14 @@ describe('Create individual applicant engagement', function () {
                     'persons' => [
                         [
                             'email' => 'johnsmith@emailaddress.com',
-                            'gender' => 'Unknown',
+                            'gender' => 'Male',
                             'firstName' => 'Jane',
                             'middleName' => '',
                             'lastName' => 'Smith',
                             'mobilePhone' => '0413688492',
                             'preferredName' => '',
                             'title' => '',
-                            'dateOfBirth' => '',
+                            'dateOfBirth' => null,
                             'consentOptions' => [
                                 'consentMarketing' => false,
                                 'electronicMessaging' => false,
@@ -160,8 +162,8 @@ describe('Create individual applicant engagement', function () {
 
     it('creates an individual engagement for sole trader in mycrm', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
-            CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/create_individual_engagement_sole_trader_auth'),
+            CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement_sole_trader'),
         ]);
 
         ($application = Models\Application::factory()->owned(
@@ -177,9 +179,9 @@ describe('Create individual applicant engagement', function () {
         expect($response)->getResponse()->ok()->toBeTrue();
 
         expect($response)
-            ->engagementId->toBe(3706)
-            ->contact->familyId->toBe(7809825)
-            ->contact->people->{0}->id->toBe(9613827);
+            ->engagementId->toBe(22902)
+            ->contact->familyId->toBe(8589370)
+            ->contact->people->{0}->id->toBe(10754194);
     });
 
     it('transforms a PAYG chattel mortgage application to create engagement request', function () {
@@ -198,7 +200,7 @@ describe('Create individual applicant engagement', function () {
                     'persons' => [
                         [
                             'email' => 'mickeymousehere@disneytest.com',
-                            'gender' => 'Unknown',
+                            'gender' => 'Male',
                             'firstName' => 'Mickey',
                             'middleName' => '',
                             'lastName' => 'Mouse',
@@ -206,7 +208,7 @@ describe('Create individual applicant engagement', function () {
                             'title' => '',
                             'preferredName' => '',
                             'title' => '',
-                            'dateOfBirth' => '',
+                            'dateOfBirth' => null,
                             'consentOptions' => [
                                 'consentMarketing' => false,
                                 'electronicMessaging' => false,
@@ -221,8 +223,8 @@ describe('Create individual applicant engagement', function () {
 
     it('creates an individual engagement for PAYG chattel mortgage in mycrm', function () {
         Saloon::fake([
-            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
-            CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement'),
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/create_individual_engagement_payg_chattel_mortgage_auth'),
+            CreateEngagementWithPersonRequest::class => MockResponse::fixture('mycrm/nodifi/create_individual_engagement_payg_chattel_mortgage'),
         ]);
 
         ($application = Models\Application::factory()->owned(
@@ -238,8 +240,8 @@ describe('Create individual applicant engagement', function () {
         expect($response)->getResponse()->ok()->toBeTrue();
 
         expect($response)
-            ->engagementId->toBe(3706)
-            ->contact->familyId->toBe(7809825)
-            ->contact->people->{0}->id->toBe(9613827);
+            ->engagementId->toBe(22904)
+            ->contact->familyId->toBe(8589372)
+            ->contact->people->{0}->id->toBe(10754195);
     });
 });

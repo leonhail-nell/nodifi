@@ -1,11 +1,11 @@
 {
-    "statusCode": 200,
-    "headers": {
-        "content-type": "application\/json; charset=utf-8",
-        "date": "Tue, 18 Feb 2025 06:25:42 GMT",
-        "server": "istio-envoy",
-        "x-envoy-upstream-service-time": "549",
-        "transfer-encoding": "chunked"
-    },
-    "data": "{\"entityId\":390634,\"type\":\"Company\",\"businessNumber\":\"48 654 978 239\",\"companyNumber\":\"654 978 239\",\"name\":\"NXXXXXXXXXXXXXXXXXXXXXXXXXXy\",\"companyName\":\"Nick Test Company\",\"industryCode\":\"\",\"addresses\":[{\"streetNumber\":\"78\",\"streetName\":\"Lancaster\",\"streetType\":\"Street\",\"subLocality\":\"\",\"stateShortName\":\"NSW\",\"postalCode\":\"2148\",\"addressType\":\"CurrentAddress\"},{\"streetNumber\":\"\",\"streetName\":\"JunYuanXinTingYuan, JingTianBei, FuTian District\",\"streetType\":\"\",\"subLocality\":\"\",\"stateShortName\":\"\",\"postalCode\":\"\",\"addressType\":\"CurrentAddress\"}],\"dateIncorporated\":\"2024-09-30\",\"businessStartDate\":null,\"notes\":\"\"}"
+  "statusCode": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 21 Mar 2025 02:50:29 GMT",
+    "server": "istio-envoy",
+    "x-envoy-upstream-service-time": "85",
+    "transfer-encoding": "chunked"
+  },
+  "data": "{\"entityId\":401513,\"type\":\"Trust\",\"businessNumber\":\"56756881314\",\"companyNumber\":\"756881314\",\"name\":\"The Trustee for Loan Market Group Asset Finance Unit Trust\",\"companyName\":\"\",\"industryCode\":\"\",\"addresses\":[{\"streetNumber\":\"151\",\"streetName\":\"Pirie\",\"streetType\":\"Street\",\"subLocality\":\"Adelaide\",\"stateShortName\":\"SA\",\"postalCode\":\"5000\",\"addressType\":\"CurrentAddress\"}],\"businessStartDate\":null,\"notes\":\"These are some notes\"}"
 }

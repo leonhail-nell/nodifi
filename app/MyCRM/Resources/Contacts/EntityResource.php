@@ -4,13 +4,21 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Resources\Contacts;
 
+use App\MyCRM\Data\Contacts\ContactCreatedData;
 use App\MyCRM\Data\Contacts\ContactSearchData;
 use App\MyCRM\Data\Contacts\Entities as Data;
 use App\MyCRM\Enums\ContactType;
-use App\MyCRM\Requests\Contacts\Entities as Requests;
+use App\MyCRM\Requests\Contacts as Requests;
 
 class EntityResource extends ContactResource
 {
+    public function create(Data\CreateEntityData $data): ContactCreatedData
+    {
+        return ContactCreatedData::fromResponse(
+            $this->send(new Requests\CreateEntityContactRequest($data))
+        );
+    }
+
     public function get(int $id): Data\EntityContactData
     {
         return Data\EntityContactData::fromResponse(

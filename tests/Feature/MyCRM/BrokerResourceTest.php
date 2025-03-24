@@ -64,7 +64,7 @@ describe('Broker resource', function () {
             ->licenseeInfo->topLenderList->toHaveCount(6)
             ->licenseeInfo->topLenderList->toContainOnlyInstancesOf(LenderListData::class)
             ->licenseeInfo->topLenderList->{0}->name->toBe('Bank of Melbourne')
-            ->licenseeInfo->topLenderList->{0}->percentage->toBe(20.49);
+            ->licenseeInfo->topLenderList->{0}->percentage->toBe(20.6);
     });
 
     it('can fetch bulk service plan details for a broker', function () {

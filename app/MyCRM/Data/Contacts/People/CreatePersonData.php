@@ -5,29 +5,45 @@ declare(strict_types=1);
 namespace App\MyCRM\Data\Contacts\People;
 
 use App\MyCRM\Data;
+use App\MyCRM\Data\AddressData;
 use App\MyCRM\Enums\Gender;
-use DateTime;
-use Symfony\Component\Serializer\Attribute\SerializedPath;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
+use Symfony\Component\Serializer\Attribute\Context;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
 final class CreatePersonData extends Data
 {
+    /**
+     * @param  \App\MyCRM\Data\AddressData[]  $addresses
+     */
     public function __construct(
         public string $email,
+        public int $allocatedAdviserId,
+        public ?Gender $gender,
+        public string $mobilePhone,
         public string $firstName,
         public string $middleName,
         public string $lastName,
-        public string $mobilePhone,
-        public string $preferredName,
-        public DateTime|string $dateOfBirth,
+        #[Context([DateTimeNormalizer::FORMAT_KEY => 'Y-m-d'])]
+        public ?CarbonInterface $dateOfBirth,
         public string $title,
-        public Gender $gender = Gender::Unknown,
-        #[SerializedPath('[consentOptions][consentMarketing]')]
-        public bool $consentMarketing = false,
-        #[SerializedPath('[consentOptions][electronicMessaging]')]
-        public bool $electronicMessaging = false,
-        #[SerializedPath('[consentOptions][privacyActSigned]')]
-        public bool $privacyActSigned = false,
-        #[SerializedPath('[consentOptions][thirdPartyDisclosure]')]
-        public bool $thirdPartyDisclosure = false,
+        public array $addresses,
     ) {}
+
+    public static function fromArray(array $parameters): static
+    {
+        return new self(
+            email: $parameters['email'] ?? '',
+            allocatedAdviserId: $parameters['allocatedAdviserId'] ?? 0,
+            gender: Gender::tryFrom($parameters['gender'] ?? ''),
+            mobilePhone: $parameters['mobilePhone'] ?? '',
+            firstName: $parameters['firstName'] ?? '',
+            middleName: $parameters['middleName'] ?? '',
+            lastName: $parameters['lastName'] ?? '',
+            dateOfBirth: ($date = $parameters['dateOfBirth'] ?? '') ? Date::parse($date) : null,
+            title: $parameters['title'] ?? '',
+            addresses: array_map(AddressData::fromArray(...), $parameters['addresses'] ?? []),
+        );
+    }
 }

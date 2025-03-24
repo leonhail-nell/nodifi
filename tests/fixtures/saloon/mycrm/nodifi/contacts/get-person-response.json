@@ -1,11 +1,11 @@
 {
-    "statusCode": 200,
-    "headers": {
-        "content-type": "application\/json; charset=utf-8",
-        "date": "Tue, 18 Feb 2025 06:15:19 GMT",
-        "server": "istio-envoy",
-        "x-envoy-upstream-service-time": "1968",
-        "transfer-encoding": "chunked"
-    },
-    "data": "{\"personId\":10412457,\"firstName\":\"NickTest\",\"middleName\":\"\",\"lastName\":\"SXXXXXXXXXr\",\"phoneNumber\":\"+610555555555\",\"email\":\"\",\"addresses\":[]}"
+  "statusCode": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8",
+    "date": "Fri, 21 Mar 2025 03:28:45 GMT",
+    "server": "istio-envoy",
+    "x-envoy-upstream-service-time": "283",
+    "transfer-encoding": "chunked"
+  },
+  "data": "{\"personId\":10754184,\"firstName\":\"Person\",\"middleName\":\"Testing\",\"lastName\":\"Things\",\"phoneNumber\":\"0498765432\",\"email\":\"person.contact@nodifi.test\",\"addresses\":[{\"streetNumber\":\"123\",\"streetName\":\"Testing\",\"streetType\":\"Street\",\"subLocality\":\"Adelaide\",\"stateShortName\":\"SA\",\"postalCode\":\"5000\",\"addressType\":\"CurrentAddress\"},{\"streetNumber\":\"123\",\"streetName\":\"Testing\",\"streetType\":\"Street\",\"subLocality\":\"\",\"stateShortName\":\"SA\",\"postalCode\":\"5000\",\"addressType\":\"PostalAddress\"}],\"businessPhone\":\"\",\"homePhone\":\"\",\"gender\":\"Male\",\"maritalStatus\":\"Unspecified\",\"numberOfDependents\":0,\"countryOfCitizenship\":\"\",\"identification\":{\"driverLicense\":null,\"medicare\":null,\"passport\":null,\"proofOfAgeCard\":null},\"creditCheck\":null}"
 }

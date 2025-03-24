@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Resources\Contacts;
 
+use App\MyCRM\Data\Contacts\ContactCreatedData;
 use App\MyCRM\Data\Contacts\ContactSearchData;
 use App\MyCRM\Data\Contacts\People as Data;
 use App\MyCRM\Enums\ContactType;
@@ -11,6 +12,13 @@ use App\MyCRM\Requests\Contacts as Requests;
 
 class PersonResource extends ContactResource
 {
+    public function create(Data\CreatePersonData $data): ContactCreatedData
+    {
+        return ContactCreatedData::fromResponse(
+            $this->send(new Requests\CreatePersonContactRequest($data))
+        );
+    }
+
     public function get(int $id): Data\PersonContactData
     {
         return Data\PersonContactData::fromResponse(

@@ -7,7 +7,7 @@ namespace App\MyCRM\Data\Engagements;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\MyCRM\Data;
-use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
+use App\MyCRM\Data\Engagements\Contacts\CreateEntityData;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
 final class CreateEngagementWithEntityData extends Data

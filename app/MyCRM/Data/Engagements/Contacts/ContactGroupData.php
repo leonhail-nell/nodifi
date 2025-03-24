@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\MyCRM\Data\Contacts;
+namespace App\MyCRM\Data\Engagements\Contacts;
 
 use App\MyCRM\Data;
 
 final class ContactGroupData extends Data
 {
     /**
-     * @param  \App\MyCRM\Data\Contacts\CreatedClientData[]  $people
+     * @param  \App\MyCRM\Data\Engagements\Contacts\CreatedClientData[]  $people
      */
     public function __construct(
         public int $familyId,

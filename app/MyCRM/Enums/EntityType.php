@@ -10,5 +10,7 @@ enum EntityType: string
 
     case Partnership = 'Partnership';
 
+    case SoleTrader = 'SoleTrader';
+
     case Trust = 'Trust';
 }

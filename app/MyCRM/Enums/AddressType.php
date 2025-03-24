@@ -8,11 +8,11 @@ enum AddressType: string
 {
     case CurrentAddress = 'CurrentAddress';
 
-    case PostalAddress = 'PostalAddress';
+    case Other = 'Other';
 
     case PostSettlementAddress = 'PostSettlementAddress';
 
-    case PreviousAddress = 'PreviousAddress';
+    case PostalAddress = 'PostalAddress';
 
-    case Other = 'Other';
+    case PreviousAddress = 'PreviousAddress';
 }

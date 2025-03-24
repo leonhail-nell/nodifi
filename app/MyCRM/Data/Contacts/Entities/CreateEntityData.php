@@ -4,24 +4,25 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Data\Contacts\Entities;
 
-use App\Models\Application\Business;
 use App\MyCRM\Data;
-use App\MyCRM\Enums\PartyType;
-use App\Nodifi\Enum\Kinds;
-use Symfony\Component\Serializer\Attribute\SerializedName;
+use App\MyCRM\Enums\EntityType;
 
 final class CreateEntityData extends Data
 {
+    /**
+     * @param  \App\MyCRM\Data\AddressData[]  $addresses
+     */
     public function __construct(
-        public string $name,
-        #[SerializedName('partyType')] public PartyType $type = PartyType::Unknown,
+        public EntityType $type,
+        public ?string $businessNumber,
+        public ?string $companyNumber,
+        public ?string $name,
+        public ?string $companyName,
+        public ?string $industryCode,
+        public ?string $email,
+        public ?string $phoneNumber,
+        public ?string $notes,
+        public int $allocatedAdviserId,
+        public array $addresses,
     ) {}
-
-    public static function fromBusiness(Business $business): static
-    {
-        return new self(
-            name: $business->name ?: '',
-            type: Kinds\Business::tryFrom($business->kind_id)?->toMyCRM() ?: PartyType::Unknown,
-        );
-    }
 }

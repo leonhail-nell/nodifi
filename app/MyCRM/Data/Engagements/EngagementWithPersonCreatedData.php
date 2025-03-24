@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\MyCRM\Data\Engagements;
 
 use App\MyCRM\Data;
-use App\MyCRM\Data\Contacts\ContactGroupData;
+use App\MyCRM\Data\Engagements\Contacts\ContactGroupData;
 
 final class EngagementWithPersonCreatedData extends Data
 {
