@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 use App\Enablement\Actions\ChangeApplicationType;
 use App\Enums\Applications\ApplicationFormType;
+use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Kinds\Part as KindsPart;
+
 use App\Nodifi\Enum\Values\ApplicationType;
 use Tests\TenantedTestCase;
 
@@ -182,4 +185,89 @@ it('will not create a secondary person when the application is for business use'
     );
 
     assertEmpty($application->secondaryPerson());
+});
+
+it('will void current privacy for people', function () {
+    $application = Application::factory()->commercialIndividual()->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        $privacyDisclosure = PrivacyDisclosure::factory()->current()->create()
+    );
+
+    $application->privacyDisclosures()->save($privacyDisclosure);
+
+    app(ChangeApplicationType::class)->__invoke(
+        application: $application,
+        type: ApplicationFormType::Individual,
+        isForBusinessUse: false,
+        primaryPerson: $application->primaryApplicant(),
+        secondaryPerson: null,
+        secondaryPersonRole: null,
+    );
+
+    tap($privacyDisclosure->refresh(), function (PrivacyDisclosure $privacyDisclosure) use ($application) {
+        expect($privacyDisclosure->status)->toBe(PrivacyDisclosureStatus::Void);
+        expect($application->primaryApplicant()->privacyDisclosure)->toBeEmpty();
+    });
+});
+
+it('will void multiple current privacy for people', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        $pdPrimaryPerson = PrivacyDisclosure::factory()->current()->create()
+    );
+
+    $application->secondaryPerson()->privacyDisclosures()->save(
+        $pdSecondaryPerson = PrivacyDisclosure::factory()->current()->create()
+    );
+
+    $application->privacyDisclosures()->saveMany([
+        $pdPrimaryPerson, $pdSecondaryPerson,
+    ]);
+
+    app(ChangeApplicationType::class)->__invoke(
+        application: $application,
+        type: ApplicationFormType::Individual,
+        isForBusinessUse: false,
+        primaryPerson: $application->primaryApplicant(),
+        secondaryPerson: Person::make(['kind_id' => Kinds\Person::individual()]),
+        secondaryPersonRole: KindsPart::nonBorrowingSpouse(),
+    );
+
+    tap($pdPrimaryPerson->refresh(), function (PrivacyDisclosure $privacyDisclosure) use ($application) {
+        expect($privacyDisclosure->status)->toBe(PrivacyDisclosureStatus::Void);
+        expect($application->primaryApplicant()->privacyDisclosure)->toBeEmpty();
+    });
+
+    tap($pdSecondaryPerson->refresh(), function (PrivacyDisclosure $privacyDisclosure) use ($application) {
+        expect($privacyDisclosure->status)->toBe(PrivacyDisclosureStatus::Void);
+        expect($application->secondaryPerson()->privacyDisclosure)->toBeEmpty();
+    });
+});
+
+it('will still void primary applicant current privacy disclosure when other people dont have one', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $application->primaryApplicant()->privacyDisclosures()->save(
+        $pdPrimaryPerson = PrivacyDisclosure::factory()->current()->create()
+    );
+
+    $application->privacyDisclosures()->save($pdPrimaryPerson);
+
+    app(ChangeApplicationType::class)->__invoke(
+        application: $application,
+        type: ApplicationFormType::Individual,
+        isForBusinessUse: false,
+        primaryPerson: $application->primaryApplicant(),
+        secondaryPerson: Person::make(['kind_id' => Kinds\Person::individual()]),
+        secondaryPersonRole: KindsPart::nonBorrowingSpouse(),
+    );
+
+    tap($pdPrimaryPerson->refresh(), function (PrivacyDisclosure $privacyDisclosure) use ($application) {
+        expect($privacyDisclosure->status)->toBe(PrivacyDisclosureStatus::Void);
+        expect($application->primaryApplicant()->privacyDisclosure)->toBeEmpty();
+    });
+
+    expect($application->secondaryPerson()->privacyDisclosure)->toBeEmpty();
 });

@@ -10,9 +10,12 @@ use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\RestructureApplication\Concerns\VoidCurrentPrivacy;
 
 final class RestructureToIndividualApplication
 {
+    use VoidCurrentPrivacy;
+
     private bool $isCommercial;
 
     private ?Person $primaryApplicant;
@@ -140,6 +143,9 @@ final class RestructureToIndividualApplication
 
         // Update product type.
         (new SaveDefaultProductType())->__invoke($this->application->refresh());
+
+        // Void Privacies
+        $this->voidCurrentPrivacyForPeople();
 
         return $this->application->refresh();
     }

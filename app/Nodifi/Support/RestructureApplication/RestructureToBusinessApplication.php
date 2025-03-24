@@ -8,9 +8,12 @@ use App\Enablement\Actions\SaveDefaultProductType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\RestructureApplication\Concerns\VoidCurrentPrivacy;
 
 final class RestructureToBusinessApplication
 {
+    use VoidCurrentPrivacy;
+
     public function __construct(
         private Application $application,
     ) {}
@@ -52,6 +55,9 @@ final class RestructureToBusinessApplication
 
         // Update product type.
         (new SaveDefaultProductType())->__invoke($this->application);
+
+        // Void Privacies
+        $this->voidCurrentPrivacyForPeople();
 
         return $this->application->refresh();
     }
