@@ -35,7 +35,7 @@ use Illuminate\Support\Str;
     LodataString(name: 'supplier_name', source: 'supplier_name'),
     LodataString(name: 'supplier_reference', source: 'supplier_reference'),
     LodataEnum(name: 'type', enum: LodataEnumsType::class),
-    LodataDouble(name: 'expected_value_ex_gst', source: 'expected_value_ex_gst', computed: true),
+    LodataDouble(name: 'expected_value_ex_gst', source: 'expected_value_ex_gst'),
     LodataDouble(name: 'gst', source: 'gst', computed: true),
     LodataDouble(name: 'expected_total_inc_gst', source: 'expected_total_inc_gst', computed: true),
     LodataDateTimeOffset(name: 'date_settled', source: 'date_settled', computed: true),

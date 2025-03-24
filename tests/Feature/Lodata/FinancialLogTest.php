@@ -5,8 +5,13 @@ declare(strict_types=1);
 namespace Tests\Feature\Lodata;
 
 use App\Lodata\Models\FinancialLog as OdataFinancialLog;
+use App\Models\Application\Application;
 use App\Models\Application\Kind;
+use App\Nodifi\Enum\Kinds\FinancialLog;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\patchJson;
+use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);
 
@@ -65,4 +70,107 @@ it('correctly sets expected total inc gst', function (): void {
             'expected_value_ex_gst' => 10000.0,
         ])->expected_total_inc_gst
     )->toBe(11000.0);
+});
+
+it('correctly sets expected_value_ex_gst using POST method', function (
+    mixed $expectedValueExGst,
+    mixed $expectedGst,
+): void {
+    $application = Application::factory()->owned($user = $this->resolveActor('user'))->create();
+    $this->actingAs($user);
+
+    $reponse = postJson('/odata/FinancialLogs', [
+        'application_id' => $application->id,
+        'kind_id' => FinancialLog::brokerage(),
+        'expected_value_ex_gst' => $expectedValueExGst,
+    ])->assertCreated();
+
+    ob_start();
+    $reponse->sendContent();
+    $content = ob_get_clean();
+
+    expect(json_decode($content))
+        ->expected_value_ex_gst->toBe($expectedGst);
+})->with([
+    'integer' => [450, 450],
+    'float' => [123.25, 123.25],
+    'zero float' => [0.50, .5],
+    'zero' => [0, 0],
+    'null' => [null, null],
+]);
+
+it('correctly sets gst using POST method', function (
+    mixed $expectedValueExGst,
+    mixed $expectedGst,
+): void {
+    $application = Application::factory()->owned($user = $this->resolveActor('user'))->create();
+    $this->actingAs($user);
+
+    $reponse = postJson('/odata/FinancialLogs', [
+        'application_id' => $application->id,
+        'kind_id' => FinancialLog::brokerage(),
+        'expected_value_ex_gst' => $expectedValueExGst,
+    ])->assertCreated();
+
+    ob_start();
+    $reponse->sendContent();
+    $content = ob_get_clean();
+
+    expect(json_decode($content))
+        ->gst->toBe($expectedGst);
+})->with([
+    'integer' => [450, 45],
+    'float' => [123.25, 12.32],
+    'zero float' => [0.50, 0.05],
+    'zero' => [0, 0],
+    'null' => [null, 0],
+]);
+
+it('correctly sets expected total inc gst using POST method', function (
+    mixed $expectedValueExGst,
+    mixed $expectedGst,
+): void {
+    $application = Application::factory()->owned($user = $this->resolveActor('user'))->create();
+    $this->actingAs($user);
+
+    $reponse = postJson('/odata/FinancialLogs', [
+        'application_id' => $application->id,
+        'kind_id' => FinancialLog::brokerage(),
+        'expected_value_ex_gst' => $expectedValueExGst,
+    ])->assertCreated();
+
+    ob_start();
+    $reponse->sendContent();
+    $content = ob_get_clean();
+
+    expect(json_decode($content))
+        ->expected_total_inc_gst->toBe($expectedGst);
+})->with([
+    'integer' => [450, 495],
+    'float' => [123.25, 135.57],
+    'zero float' => [0.50, 0.55],
+    'zero' => [0, 0],
+    'null' => [null, 0],
+]);
+
+it('correctly updates expected_value_ex_gst using PATCH method', function (): void {
+    $application = Application::factory()->owned($user = $this->resolveActor('user'))->create();
+    $this->actingAs($user);
+
+    postJson('/odata/FinancialLogs', [
+        'application_id' => $application->id,
+        'kind_id' => FinancialLog::brokerage(),
+        'expected_value_ex_gst' => 450,
+    ])->assertCreated();
+
+    $reponse = patchJson("/odata/FinancialLogs/{$application->financialLogs->first()->id}", [
+        'expected_value_ex_gst' => 150.23,
+    ])->assertOk();
+
+    ob_start();
+    $reponse->sendContent();
+    $financialLog = json_decode(ob_get_clean());
+
+    expect($financialLog)
+        ->expected_value_ex_gst->toBe(150.23);
 });
