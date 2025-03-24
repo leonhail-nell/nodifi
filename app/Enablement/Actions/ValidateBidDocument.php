@@ -46,19 +46,19 @@ class ValidateBidDocument
             'broker' => $this->getBrokerDetails->__invoke($application)->toArray(),
             'preferencesAndPriorities' => [
                 'preferences' => [
-                    'preferredLoanAmount' => filled($loan->requested_required_loan_amount)
-                        ? Money::make($loan->requested_required_loan_amount)
+                    'preferredLoanAmount' => filled($loan->actual_required_loan_amount)
+                        ? Money::make($loan->actual_required_loan_amount)
                         : null,
-                    'preferredBalloon' => filled($loan->requested_balloon)
-                        ? Money::make($loan->requested_balloon)
+                    'preferredBalloon' => filled($loan->actual_balloon)
+                        ? Money::make($loan->actual_balloon)
                         : null,
                     'personalLoanReason' => PersonalLoanReason::tryFromNull($loan->personal_loan_reason),
-                    'preferredTerm' => LoanTerm::tryFromNull($loan->requested_term_months),
+                    'preferredTerm' => LoanTerm::tryFromNull($loan->actual_term_months),
                     'preferredSettlement' => Settlement::tryFromNull($bid?->client_settlement),
                     'preferredPayment' => filled($loan->budgeted_payment_amount)
                         ? Money::make($loan->budgeted_payment_amount)
                         : null,
-                    'preferredFrequency' => Frequency::tryFromNull($loan->requested_payment_frequency),
+                    'preferredFrequency' => Frequency::tryFromNull($loan->actual_payment_frequency),
                     'additionalPayments' => YesNo::tryFromNull($bid?->client_additional_payments)?->toBoolean(),
                     'preferredLender' => $bid?->client_lender_preference ?: '',
                     'lenderReason' => $bid?->why_this_lender ?: '',
