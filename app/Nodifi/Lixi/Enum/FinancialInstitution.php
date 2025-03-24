@@ -1397,8 +1397,9 @@ class FinancialInstitution extends Enum
     public function toNodifi(): ?string
     {
         return match ($this) {
-            self::westpacBank() => (string) Nodifi\FinancialInstitution::westpac()->value,
+            self::ANZBank() => (string) Nodifi\FinancialInstitution::ANZ()->value,
             self::commonwealthBank() => (string) Nodifi\FinancialInstitution::CBA()->value,
+            self::westpacBank() => (string) Nodifi\FinancialInstitution::westpac()->value,
             default => parent::toNodifi()
         };
     }

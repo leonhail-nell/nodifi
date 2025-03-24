@@ -59,7 +59,7 @@ it('handles bank account not set', function () {
 });
 
 dataset('accountNumberProvider', function () {
-    yield 'ANZ' => ['ANZ Bank', null, 'ANZ Bank'];
+    yield 'ANZ' => ['ANZ Bank', null, 'ANZ'];
 
     yield 'Cash flow it' => ['Other', 'Cash flow it', 'Other'];
 
