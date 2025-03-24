@@ -10,5 +10,7 @@ enum Gender: string
 
     case Male = 'Male';
 
+    case Undisclosed = 'Undisclosed';
+
     case Unknown = 'Unknown';
 }

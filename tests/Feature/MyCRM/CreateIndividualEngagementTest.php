@@ -43,10 +43,10 @@ describe('Create individual applicant engagement', function () {
                             'middleName' => '',
                             'lastName' => 'McGarry',
                             'mobilePhone' => '0400123456',
-                            'preferredName' => '',
+                            'preferredName' => null,
                             'dateOfBirth' => null,
-                            'title' => '',
-                            'gender' => 'Male',
+                            'title' => null,
+                            'gender' => 'Unknown',
                             'consentOptions' => [
                                 'consentMarketing' => false,
                                 'electronicMessaging' => false,
@@ -140,13 +140,13 @@ describe('Create individual applicant engagement', function () {
                     'persons' => [
                         [
                             'email' => 'johnsmith@emailaddress.com',
-                            'gender' => 'Male',
+                            'gender' => 'Unknown',
                             'firstName' => 'Jane',
                             'middleName' => '',
                             'lastName' => 'Smith',
                             'mobilePhone' => '0413688492',
-                            'preferredName' => '',
-                            'title' => '',
+                            'preferredName' => null,
+                            'title' => null,
                             'dateOfBirth' => null,
                             'consentOptions' => [
                                 'consentMarketing' => false,
@@ -200,14 +200,13 @@ describe('Create individual applicant engagement', function () {
                     'persons' => [
                         [
                             'email' => 'mickeymousehere@disneytest.com',
-                            'gender' => 'Male',
+                            'gender' => 'Unknown',
                             'firstName' => 'Mickey',
                             'middleName' => '',
                             'lastName' => 'Mouse',
                             'mobilePhone' => '0412345678',
-                            'title' => '',
-                            'preferredName' => '',
-                            'title' => '',
+                            'title' => null,
+                            'preferredName' => null,
                             'dateOfBirth' => null,
                             'consentOptions' => [
                                 'consentMarketing' => false,

@@ -7,7 +7,6 @@ namespace App\MyCRM\Data\Engagements;
 use App\Models\Application\Application;
 use App\MyCRM\Data;
 use App\MyCRM\Data\Engagements\Contacts\CreatePersonData;
-use App\MyCRM\Enums\Gender;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Serializer\Attribute\SerializedPath;
 
@@ -36,13 +35,9 @@ final class CreateEngagementWithPersonData extends Data
                 new CreatePersonData(
                     email: $application->lead?->person_1_email ?: '',
                     firstName: $application->lead?->person_1_first_name ?: '',
-                    middleName: '',
+                    middleName: $application->lead?->person_1_middle_name ?: '',
                     lastName: $application->lead?->person_1_last_name ?: '',
                     mobilePhone: $application->lead?->person_1_mobile ?: '',
-                    preferredName: '',
-                    dateOfBirth: null,
-                    title: '',
-                    gender: Gender::Male,
                 ),
             ]
         );

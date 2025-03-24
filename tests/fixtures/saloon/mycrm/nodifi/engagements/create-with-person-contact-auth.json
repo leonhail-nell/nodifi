@@ -1,16 +1,16 @@
 {
     "statusCode": 200,
     "headers": {
-        "Date": "Tue, 18 Feb 2025 22:13:17 GMT",
+        "Date": "Mon, 24 Mar 2025 01:27:09 GMT",
         "Server": "nginx",
         "Content-Type": "application\/json",
-        "x-okta-request-id": "Z7UF_bjf001iaOucJ5o-KwAADYY",
+        "x-okta-request-id": "Z-C07ZySGv_S9_b5Jp_7WwAABjk",
         "x-xss-protection": "0",
         "p3p": "CP=\"HONK\"",
-        "content-security-policy-report-only": "default-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; connect-src 'self' whitefamilybusinesses.oktapreview.com whitefamilybusinesses-admin.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com *.mixpanel.com *.mapbox.com *.mtls.oktapreview.com whitefamilybusinesses.kerberos.oktapreview.com https:\/\/oinmanager.okta.com data: *.ingest.sentry.io data.pendo.io pendo-static-5634101834153984.storage.googleapis.com pendo-static-5391521872216064.storage.googleapis.com; script-src 'unsafe-inline' 'unsafe-eval' 'self' 'report-sample' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; style-src 'unsafe-inline' 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; frame-src 'self' whitefamilybusinesses.oktapreview.com whitefamilybusinesses-admin.oktapreview.com sit-auth.mycrm.finance login.okta.com *.vidyard.com; img-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com *.tiles.mapbox.com *.mapbox.com *.vidyard.com data: data.pendo.io pendo-static-5634101834153984.storage.googleapis.com pendo-static-5391521872216064.storage.googleapis.com blob:; font-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance data: *.oktacdn.com fonts.gstatic.com; frame-ancestors 'self'",
+        "content-security-policy-report-only": "default-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; connect-src 'self' whitefamilybusinesses.oktapreview.com whitefamilybusinesses-admin.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com *.mixpanel.com *.mapbox.com *.mtls.oktapreview.com whitefamilybusinesses.kerberos.oktapreview.com whitefamilybusinesses.mtls.oktapreview.com https:\/\/oinmanager.okta.com data: *.ingest.sentry.io data.pendo.io pendo-static-5634101834153984.storage.googleapis.com pendo-static-5391521872216064.storage.googleapis.com; script-src 'unsafe-inline' 'unsafe-eval' 'self' 'report-sample' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; style-src 'unsafe-inline' 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com; frame-src 'self' whitefamilybusinesses.oktapreview.com whitefamilybusinesses-admin.oktapreview.com sit-auth.mycrm.finance login.okta.com *.vidyard.com; img-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance *.oktacdn.com *.tiles.mapbox.com *.mapbox.com *.vidyard.com data: data.pendo.io pendo-static-5634101834153984.storage.googleapis.com pendo-static-5391521872216064.storage.googleapis.com blob:; font-src 'self' whitefamilybusinesses.oktapreview.com sit-auth.mycrm.finance data: *.oktacdn.com fonts.gstatic.com; frame-ancestors 'self'",
         "x-rate-limit-limit": "1000",
         "x-rate-limit-remaining": "999",
-        "x-rate-limit-reset": "1739916857",
+        "x-rate-limit-reset": "1742779689",
         "cache-control": "no-cache, no-store",
         "pragma": "no-cache",
         "expires": "0",
@@ -24,7 +24,7 @@
             "xids=\"\";Version=1;Path=\/;Max-Age=0",
             "autolaunch_triggered=\"\"; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=\/",
             "activate_ca_modal_triggered=\"\"; Expires=Thu, 01 Jan 1970 00:00:10 GMT; Path=\/",
-            "JSESSIONID=60956C8D8A518B5012B3E0C217FB33E1; Path=\/; Secure; HttpOnly"
+            "JSESSIONID=AFD974CC136637028896ED04E191D84E; Path=\/; Secure; HttpOnly"
         ],
         "Transfer-Encoding": "chunked"
     },
