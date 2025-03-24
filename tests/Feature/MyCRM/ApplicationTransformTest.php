@@ -64,6 +64,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertNull($data['referrer-commission']);
         $this->assertEquals(sprintf('nodifitestingtenant-%s', $loan->application->id), $response['data']['referral-id']);
         $this->assertEquals($user->name, $response['data']['referral-agent']);
+        $this->assertEquals($application->updated_at->toDateString(), $response['data']['updated-at']);
     }
 
     #[Test]
@@ -160,7 +161,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals($purchase->required_loan_amount, $response['data']['purchases'][0]['required-loan-amount']);
         $this->assertEquals($application->calculation->app_loan_type, $response['data']['loan-type']);
         $this->assertEquals($application->calculation->application_type, $response['data']['application-type']);
-        $this->assertEquals('2023-01-01T00:00:00.000000Z', $response['data']['submitted-date']);
+        $this->assertEquals('2023-01-01', $response['data']['submitted-date']);
     }
 
     #[Test]
@@ -414,9 +415,7 @@ class ApplicationTransformTest extends TenantedTestCase
                     'required-loan-amount' => 100_000,
                 ]],
             ],
-        ]);
-
-        $response->assertOk();
+        ])->assertOk();
 
         $application->refresh();
 

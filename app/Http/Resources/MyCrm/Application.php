@@ -24,9 +24,9 @@ class Application extends JsonResource
             'loan-type' => $this->calculation?->app_loan_type,
             'brokerage' => $this->loan->actual_broker_commission_inc_gst,
             'status' => $this->status,
-            'submitted-date' => $this->target?->isAssister() ? $this->submitted_to_assister_date : $this->submitted_to_lender_date,
-            'approval-date' => $this->approval_date,
-            'settlement-date' => $this->settlement_date,
+            'submitted-date' => ($this->target?->isAssister() ? $this->submitted_to_assister_date : $this->submitted_to_lender_date)?->toDateString(),
+            'approval-date' => $this->approval_date?->toDateString(),
+            'settlement-date' => $this->settlement_date?->toDateString(),
             'closed-reason' => $this->closed_reason,
             'purpose' => $this->loan->lead_purpose,
             'security-type' => $this->securityType(),
@@ -62,7 +62,7 @@ class Application extends JsonResource
                 'required-loan-amount' => $p->required_loan_amount,
                 'security-type' => $p->securityType(),
             ]),
-            'updated-at' => max($this->updated_at, $this->loan->updated_at, $this->purchases->max('updated_at')),
+            'updated-at' => (max($this->updated_at, $this->loan->updated_at, $this->purchases->max('updated_at')))?->toDateString(),
         ];
     }
 }
