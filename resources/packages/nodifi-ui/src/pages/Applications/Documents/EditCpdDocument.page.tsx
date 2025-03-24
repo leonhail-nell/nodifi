@@ -33,7 +33,6 @@ export const EditCpdDocument = () => {
   const methods = useForm<EditCpdDocumentSchemaType>({
     resolver: zodResolver(editCpdDocumentSchema),
     defaultValues: {
-      recommendationReason: '',
       meetsTargetMarketDetermination: undefined,
       whyCustomerDoesNotMeetTargetMarket: '',
       payingReferralFees: undefined,
@@ -45,7 +44,6 @@ export const EditCpdDocument = () => {
     },
     ...(isSuccess && {
       values: {
-        recommendationReason: cpddDetails.recommendationReason,
         meetsTargetMarketDetermination: cpddDetails.meetsTargetMarket,
         whyCustomerDoesNotMeetTargetMarket: cpddDetails.whyDoesNotMeetTargetMarket,
         payingReferralFees: cpddDetails.payingReferralFees,

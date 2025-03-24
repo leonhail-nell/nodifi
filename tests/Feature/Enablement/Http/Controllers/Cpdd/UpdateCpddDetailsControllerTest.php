@@ -70,7 +70,6 @@ describe(UpdateCpddDetailsController::class, function () {
                 'application' => $application->guid,
             ]),
             [
-                'recommendationReason' => 'A really good reason',
                 'meetsTargetMarketDetermination' => false,
                 'whyCustomerDoesNotMeetTargetMarket' => 'Is a dodgy customer',
                 'payingReferralFees' => true,
@@ -86,7 +85,6 @@ describe(UpdateCpddDetailsController::class, function () {
         assertDatabaseHas('credit_proposal_disclosures', [
             'application_id' => $application->id,
             'tmd_client_fit' => false,
-            'tmd_client_recommendation_reason' => 'A really good reason',
             'tmd_client_recommendation_reason_other' => 'Is a dodgy customer',
             'referral_payment' => 1,
             'referral_partner_name' => 'Example Partner',
@@ -127,7 +125,6 @@ describe(UpdateCpddDetailsController::class, function () {
                 'application' => $application->guid,
             ]),
             [
-                'recommendationReason' => 'A really good reason',
                 'meetsTargetMarketDetermination' => true,
                 'whyCustomerDoesNotMeetTargetMarket' => 'this should not be set',
                 'payingReferralFees' => true,
@@ -141,7 +138,6 @@ describe(UpdateCpddDetailsController::class, function () {
         assertDatabaseHas('credit_proposal_disclosures', [
             'application_id' => $application->id,
             'tmd_client_fit' => true,
-            'tmd_client_recommendation_reason' => 'A really good reason',
             'tmd_client_recommendation_reason_other' => null,
             'referral_payment' => 1,
             'referral_fee_estimate' => 100.00,
@@ -182,7 +178,6 @@ describe(UpdateCpddDetailsController::class, function () {
                 'application' => $application->guid,
             ]),
             [
-                'recommendationReason' => 'A really good reason',
                 'meetsTargetMarketDetermination' => true,
                 'whyCustomerDoesNotMeetTargetMarket' => null,
                 'payingReferralFees' => $payFees,
@@ -196,7 +191,6 @@ describe(UpdateCpddDetailsController::class, function () {
         assertDatabaseHas('credit_proposal_disclosures', [
             'application_id' => $application->id,
             'tmd_client_fit' => true,
-            'tmd_client_recommendation_reason' => 'A really good reason',
             'tmd_client_recommendation_reason_other' => null,
             'referral_payment' => $payFees,
             'referral_partner_name' => $partnerName,

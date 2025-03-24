@@ -96,7 +96,6 @@ describe(GenerateCpddController::class, function () {
                 'application' => $application->guid,
             ]),
             [
-                'recommendationReason' => 'A really good reason',
                 'meetsTargetMarketDetermination' => false,
                 'whyCustomerDoesNotMeetTargetMarket' => 'A really bad reason',
             ]
@@ -107,7 +106,6 @@ describe(GenerateCpddController::class, function () {
 
         assertDatabaseHas('credit_proposal_disclosures', [
             'application_id' => $application->id,
-            'why_this_lender' => 'A really good reason',
             'tmd_client_fit' => 0,
             'tmd_client_recommendation_reason_other' => 'A really bad reason',
         ]);
@@ -152,7 +150,6 @@ describe(GenerateCpddController::class, function () {
                 'application' => $application->guid,
             ]),
             [
-                'recommendationReason' => 'A really good reason',
                 'meetsTargetMarketDetermination' => false,
                 'whyCustomerDoesNotMeetTargetMarket' => 'A really bad reason',
                 'payingReferralFees' => true,
@@ -167,7 +164,6 @@ describe(GenerateCpddController::class, function () {
 
         assertDatabaseHas('credit_proposal_disclosures', [
             'application_id' => $application->id,
-            'why_this_lender' => 'A really good reason',
             'tmd_client_fit' => 0,
             'tmd_client_recommendation_reason_other' => 'A really bad reason',
             'referral_payment' => 1,

@@ -30,7 +30,6 @@ class GenerateCpddController
         $creditProposalDisclosure = CreditProposalDisclosure::updateOrCreate(
             ['application_id' => $application->id],
             [
-                'why_this_lender' => $request->input('recommendationReason'),
                 'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
                 'tmd_client_recommendation_reason_other' => $request->validated('whyCustomerDoesNotMeetTargetMarket'),
                 'referral_payment' => $request->boolean('payingReferralFees'),

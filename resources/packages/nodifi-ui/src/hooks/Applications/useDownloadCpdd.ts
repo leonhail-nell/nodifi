@@ -1,6 +1,7 @@
 import { DateFormat } from '@/constants';
 import { useHttpClientContext } from '@/providers';
 import { ValidationErrorResponse } from '@/types';
+import { TypeOfEnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { format } from 'date-fns';
@@ -9,7 +10,14 @@ import { useDownload } from '../common';
 interface UseDownloadCpddRequest {
   application?: string;
   data: {
-    recommendationReason?: string;
+    meetsTargetMarketDetermination: boolean | null;
+    whyCustomerDoesNotMeetTargetMarket?: string;
+    payingReferralFees: boolean | null;
+    referralPartnerName?: string;
+    referralFeeMethod?: TypeOfEnumsReferralHubsReferralHubFeeType;
+    referralFeeEstimate?: string;
+    hasChangingCircumstances: boolean | null;
+    changingCircumstancesDetails?: string;
   };
 }
 

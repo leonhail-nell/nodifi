@@ -4,7 +4,6 @@ import z from 'zod';
 
 export const editCpdDocumentSchema = z
   .object({
-    recommendationReason: z.string().min(1, t('string.required', { ns: 'fields' })),
     meetsTargetMarketDetermination: z.boolean().nullable(),
     whyCustomerDoesNotMeetTargetMarket: z.string().optional(),
     payingReferralFees: z.boolean().nullable(),

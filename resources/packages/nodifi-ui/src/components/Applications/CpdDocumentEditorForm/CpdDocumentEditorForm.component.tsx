@@ -82,27 +82,6 @@ export const CpdDocumentEditorForm = ({
         )}
 
         <LayoutGrid breakPoints={{ xs: 12, sm: 6 }} rowSpacing={1} columnSpacing={2}>
-          <FieldWrapper
-            fieldId={'recommendationReason'}
-            label={'Recommendation Reason'}
-            error={!!errors?.recommendationReason}
-            errorMessage={errors?.recommendationReason?.message}
-            renderField={(error, id) => (
-              <TextField
-                id={id}
-                rows={4}
-                multiline
-                {...register('recommendationReason')}
-                error={error}
-                slotProps={{
-                  htmlInput: {
-                    maxLength: -1,
-                  },
-                }}
-              />
-            )}
-          />
-
           <LayoutGridItem breakPoints={{ xs: 12 }}>
             <Box>
               <Grid container spacing={2} alignItems={'center'} justifyContent={'space-between'}>

@@ -1,10 +1,18 @@
 import { useHttpClientContext } from '@/providers';
+import { TypeOfEnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type useUpdateCpddDetailsRequest = {
   application?: string;
   data: {
-    recommendationReason: string;
+    meetsTargetMarketDetermination: boolean | null;
+    whyCustomerDoesNotMeetTargetMarket?: string;
+    payingReferralFees: boolean | null;
+    referralPartnerName?: string;
+    referralFeeMethod?: TypeOfEnumsReferralHubsReferralHubFeeType;
+    referralFeeEstimate?: string;
+    hasChangingCircumstances: boolean | null;
+    changingCircumstancesDetails?: string;
   };
 };
 

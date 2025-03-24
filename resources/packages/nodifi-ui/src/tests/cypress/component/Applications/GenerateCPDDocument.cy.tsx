@@ -89,7 +89,6 @@ describe('Generate CPD Document', () => {
 
   it('can update cpd document', () => {
     cy.contains('Client Preferences and Priorities').should('exist');
-    cy.getByName('recommendationReason').clear().type('Test recommendation');
     cy.getByName('meetsTargetMarketDetermination').within(() => {
       cy.contains('Yes').should('have.attr', 'aria-pressed', 'true');
     });
@@ -122,7 +121,6 @@ describe('Generate CPD Document', () => {
     const pdfBlob = new Blob(['Mock PDF Content'], { type: 'application/pdf' });
 
     cy.contains('Client Preferences and Priorities').should('exist');
-    cy.getByName('recommendationReason').clear().type('Test recommendation');
     cy.getByName('meetsTargetMarketDetermination').within(() => {
       cy.contains('Yes').should('have.attr', 'aria-pressed', 'true');
     });

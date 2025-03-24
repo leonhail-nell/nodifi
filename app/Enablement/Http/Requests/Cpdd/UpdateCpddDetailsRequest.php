@@ -13,10 +13,6 @@ class UpdateCpddDetailsRequest extends FormRequest
     public function rules()
     {
         return [
-            'recommendationReason' => [
-                'nullable',
-                'string',
-            ],
             'meetsTargetMarketDetermination' => [
                 'nullable',
                 'boolean',
