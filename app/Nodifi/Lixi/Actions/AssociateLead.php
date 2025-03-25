@@ -12,6 +12,8 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment;
+use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -68,7 +70,7 @@ class AssociateLead extends LixiAction
                 $this->getPackage()->application()->loanDetails
             )->sum('amountRequested') ?: null,
             'notes' => $this->leadNotes() ?: null,
-        ]), fn (Lead $lead) => Created::dispatch($lead));
+        ]), fn (Lead $lead) => $this->handleLeadCreation($lead));
     }
 
     protected function leadDetailsMissing(): bool
@@ -195,5 +197,17 @@ class AssociateLead extends LixiAction
             && $this->contactMobileMissing()
             && $this->phoneMissing($this->applicant->contactOffice())
             && $this->phoneMissing($this->applicant->contactOther());
+    }
+
+    private function handleLeadCreation(Lead $lead): void
+    {
+        Created::dispatch($lead);
+
+        if (filled($lead->application) && $lead->application->group?->usesNodifiCrm() && $lead->form?->isMyCrmTickFlick()) {
+            defer(fn () => match ($this->traveler->getReferralHub()?->supports_co_pilot) {
+                true => PushApplicationToNodifiCrm::dispatch($lead->application),
+                default => PushLeadToNodifiCrm::dispatch($lead),
+            });
+        }
     }
 }

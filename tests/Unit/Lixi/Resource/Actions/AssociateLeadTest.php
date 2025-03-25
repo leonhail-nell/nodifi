@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -11,6 +12,9 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Actions\AssociateLead;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\InvokesActions;
@@ -141,4 +145,105 @@ it('marks lead as already expanded to prevent duplicate loan creation', function
 
     expect($traveler->getApplication())
         ->lead->expanded->toBe(1);
+});
+
+it('will trigger a job to send to NodifiCRM as an opportunity when sent to our LMGAF Referral Hub', function () {
+    $this->withoutDefer();
+    Queue::fake([
+        PushApplicationToNodifiCrm::class,
+        PushLeadToNodifiCrm::class,
+    ]);
+
+    $lmgaf = ReferralHub::factory()
+        ->for(Group::factory()->nodifiCrm())
+        ->withReferralAgreementExecutor()
+        ->create([
+            'name' => 'LMGAF',
+            'supports_co_pilot' => true,
+        ]);
+
+    $traveler = LixiTraveler::make()
+        ->setApplication(Application::factory()->for($lmgaf->group)->referred()->for($lmgaf, 'referredTo')->create())
+        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+        ->setReferralType(Form::myCrmTickFlick())
+        ->setReferralHub($lmgaf);
+
+    $this->invokeAction(AssociateLead::class, $traveler);
+
+    expect($traveler->getApplication())
+        ->referred_to_id->toBe($lmgaf->id)
+        ->group->id->toBe($lmgaf->group_id);
+
+    Queue::assertNotPushed(PushLeadToNodifiCrm::class);
+    Queue::assertPushed(PushApplicationToNodifiCrm::class, 1);
+});
+
+it('will trigger a job to send to NodifiCRM as a lead when sent another Referral Hub using MyCRM', function () {
+    $this->withoutDefer();
+    Queue::fake([
+        PushApplicationToNodifiCrm::class,
+        PushLeadToNodifiCrm::class,
+    ]);
+
+    ReferralHub::factory()
+        ->for(Group::factory()->nodifiCrm())
+        ->withReferralAgreementExecutor()
+        ->create([
+            'name' => 'LMGAF',
+            'supports_co_pilot' => true,
+        ]);
+
+    $otherHub = ReferralHub::factory()
+        ->for(Group::factory()->nodifiCrm())
+        ->withReferralAgreementExecutor()
+        ->create([
+            'name' => 'Other Hub',
+            'supports_co_pilot' => false,
+        ]);
+
+    $traveler = LixiTraveler::make()
+        ->setApplication(Application::factory()->for($otherHub->group)->referred()->for($otherHub, 'referredTo')->create())
+        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+        ->setReferralType(Form::myCrmTickFlick())
+        ->setReferralHub($otherHub);
+
+    $this->invokeAction(AssociateLead::class, $traveler);
+
+    expect($traveler->getApplication())
+        ->referred_to_id->toBe($otherHub->id)
+        ->group->id->toBe($otherHub->group_id);
+
+    Queue::assertPushed(PushLeadToNodifiCrm::class, 1);
+    Queue::assertNotPushed(PushApplicationToNodifiCrm::class);
+});
+
+it('will not trigger the job to send to NodifiCRM if form type is a co-pilot from MyCRM', function () {
+    $this->withoutDefer();
+    Queue::fake([
+        PushApplicationToNodifiCrm::class,
+        PushLeadToNodifiCrm::class,
+    ]);
+
+    $lmgaf = ReferralHub::factory()
+        ->for(Group::factory()->nodifiCrm())
+        ->withReferralAgreementExecutor()
+        ->create([
+            'name' => 'LMGAF',
+            'supports_co_pilot' => true,
+        ]);
+
+    $traveler = LixiTraveler::make()
+        ->setApplication(Application::factory()->for($lmgaf->group)->referred()->for($lmgaf, 'referredTo')->create())
+        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+        ->setReferralType(Form::myCrmCoPilot())
+        ->setReferralHub($lmgaf);
+
+    $this->invokeAction(AssociateLead::class, $traveler);
+
+    expect($traveler->getApplication())
+        ->referred_to_id->toBe($lmgaf->id)
+        ->group->id->toBe($lmgaf->group_id);
+
+    Queue::assertNotPushed(PushLeadToNodifiCrm::class);
+    Queue::assertNotPushed(PushApplicationToNodifiCrm::class);
 });

@@ -48,6 +48,7 @@ class LeadObserver
     private function routeLeadToCrm(Lead $lead): void
     {
         defer(fn () => match (true) {
+            $lead->form?->isMyCrmTickFlick() || $lead->form?->isMyCrmCoPilot() => null,
             $lead->application?->group?->usesNodifiCrm() => PushLeadToNodifiCrm::dispatch($lead),
             $lead->application?->group?->usesPsp() => PushLeadToPSP::dispatch($lead),
             default => null,
