@@ -223,7 +223,7 @@ return [
         // https://developers.google.com/maps/documentation/places/web-service/
         'api_key' => env('GOOGLE_MAPS_API_KEY'),
         'autocomplete_url' => env('GOOGLE_PLACES_AUTOCOMPLETE_BASE_URL', 'https://maps.googleapis.com/maps/api/place'),
-        'country_scopes' => 'country:au|country:nz',
+        'country_scopes' => 'country:au',
         'data_ttl' => env('GOOGLE_PLACES_DATA_TTL', 86400), // seconds
         'field_scopes' => 'id,addressComponents,formattedAddress',
         'places_url' => env('GOOGLE_PLACES_BASE_URL', 'https://places.googleapis.com/v1/places'),
