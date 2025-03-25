@@ -7,7 +7,9 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
+use App\Models\Model;
 use App\Nodifi\CalculationEngine;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use DateTime;
 use Illuminate\Support\Facades\Storage;
@@ -402,12 +404,12 @@ class ApplicationTransformTest extends TenantedTestCase
                 'kind_id' => '9-38',
             ]);
 
-        $response = $this->putJson(route('mycrm.application.update', $application), [
+        $this->putJson(route('mycrm.application.update', $application), [
             'data' => [
                 'submitted-date' => '2022-01-01',
                 'approval-date' => '2022-01-01',
                 'settlement-date' => '2022-01-01',
-                'closed-reason' => 'Won',
+                'closed-reason' => 'Lost to Cash',
                 'purchases' => [[
                     'id' => $purchase->id,
                     'description' => 'test',
@@ -422,7 +424,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertSame('2022-01-01', $application->approval_date->format('Y-m-d'));
         $this->assertSame('2022-01-01', $application->settlement_date->format('Y-m-d'));
         $this->assertSame('2022-01-01', $application->submitted_to_lender_date->format('Y-m-d'));
-        $this->assertSame('Won', $application->closed_reason);
+        $this->assertSame('Lost to Cash', $application->closed_reason);
         $this->assertCount(1, $application->purchases);
         $this->assertSame('test', $application->purchases[0]->description);
         $this->assertSame(100_000.00, $application->purchases[0]->purchase_price);
@@ -505,5 +507,84 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $this->assertEquals('first-mac', $application->loan->actualLender->slug);
         $this->assertEquals('first-mac', $response->json('data.lender'));
+    }
+
+    #[Test]
+    public function it_allows_unsetting_application_fields(): void
+    {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                'approval_date' => '2025-03-25',
+                'settlement_date' => '2025-03-26',
+                'submitted_to_lender_date' => '2025-03-24',
+                'closed_reason' => 'Doing some testing',
+            ]);
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'approval-date' => null,
+                'settlement-date' => null,
+                'submitted-date' => null,
+                'closed-reason' => null,
+            ],
+        ])->assertOk();
+
+        $application->refresh();
+
+        $this->assertNull($application->approval_date);
+        $this->assertNull($application->settlement_date);
+        $this->assertNull($application->submitted_to_lender_date);
+        $this->assertNull($application->closed_reason);
+    }
+
+    #[Test]
+    public function it_allows_unsetting_loan_fields(): void
+    {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->has(Loan::factory([
+                'actual_lender_id' => Lender::factory()->create()->id,
+                'actual_lender_reference' => 'chaching!',
+            ])->consumerIndividual())
+            ->create();
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'lender' => null,
+                'lender-reference' => null,
+                'purpose' => 'testing',
+            ],
+        ])->assertOk();
+
+        $application->refresh();
+
+        $this->assertNull($application->loan->actual_lender_id);
+        $this->assertNull($application->loan->actual_lender_reference);
+    }
+
+    #[Test]
+    public function it_does_not_allow_unsetting_application_status(): void
+    {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Model::withoutEvents(fn () => Application::factory()
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                'status' => ApplicationStatus::review()->value,
+            ]));
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'status' => null,
+            ],
+        ])->assertJsonValidationErrors('data');
+
+        $application->refresh();
+
+        $this->assertEquals(ApplicationStatus::review()->value, $application->status);
     }
 }

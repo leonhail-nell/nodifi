@@ -57,13 +57,13 @@ class MyCrmApplicationController
 
         $application->load(['loan', 'purchases']);
 
-        $application->update(collect([
+        $application->update([
             'approval_date' => $request->json('data.approval-date'),
             'settlement_date' => $request->json('data.settlement-date'),
             'submitted_to_lender_date' => $request->json('data.submitted-date'),
             'closed_reason' => $request->json('data.closed-reason'),
             'status' => $request->json('data.status'),
-        ])->filter()->all());
+        ]);
 
         $application->loan->forceFill(collect([
             'actual_broker_commission_inc_gst' => $request->json('data.brokerage'),
@@ -73,14 +73,15 @@ class MyCrmApplicationController
             'actual_writing_rate' => $request->json('data.writing-rate'),
             'actual_repament_terms' => $request->json('data.repayment-terms'),
             'lead_purpose' => $request->json('data.purpose'),
-            'actual_lender_reference' => $request->json('data.lender-reference'),
             'actual_total_amount_financed' => $request->json('data.loan-amount'),
             'actual_monthly_payments' => $request->json('data.repayment-amount'),
             'actual_payment_frequency' => $request->json('data.repayment-frequency'),
             'actual_repayment_terms' => $request->json('data.loan-term'),
             'actual_partner_split' => $request->json('data.referrer-comission'),
+        ])->filter()->merge([
             'actual_lender_id' => Lender::firstWhere('slug', $request->json('data.lender'))?->id,
-        ])->filter()->all())->save();
+            'actual_lender_reference' => $request->json('data.lender-reference'),
+        ])->all())->save();
 
         collect($request->json('data.purchases'))
             ->map(fn (array $purchase) => $application->purchases()->save(
