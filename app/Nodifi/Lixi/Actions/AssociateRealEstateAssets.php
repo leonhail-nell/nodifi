@@ -39,12 +39,14 @@ class AssociateRealEstateAssets extends LixiAction
                     $expense = $this->createExpenseResource($realEstateAsset, $lixiLiability);
 
                     $asset->liabilities()->attach($liability);
-                    $asset->expenses()->attach($expense);
-
-                    $expense->liabilities()->attach($liability);
-
-                    $this->associateOwnership($ownership, $expense);
                     $this->associateOwnership($ownership, $liability);
+
+                    if (filled($expense)) {
+                        $asset->expenses()->attach($expense);
+                        $expense->liabilities()->attach($liability);
+                        $asset->address?->expenses()->save($expense);
+                        $this->associateOwnership($ownership, $expense);
+                    }
                 });
             });
     }

@@ -18271,17 +18271,7 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateRealEstateAssets.php
 
 		-
-			message: "#^Cannot call method liabilities\\(\\) on App\\\\Models\\\\Application\\\\Expense\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateRealEstateAssets.php
-
-		-
 			message: "#^Cannot call method liabilityKind\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Enum\\\\PrimaryPurposeRealEstateAsset\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateRealEstateAssets.php
-
-		-
-			message: "#^Parameter \\#2 \\$record of method App\\\\Nodifi\\\\Lixi\\\\Actions\\\\AssociateRealEstateAssets\\:\\:associateOwnership\\(\\) expects Illuminate\\\\Database\\\\Eloquent\\\\Model, App\\\\Models\\\\Application\\\\Expense\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateRealEstateAssets.php
 
