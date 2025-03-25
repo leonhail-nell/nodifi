@@ -55,7 +55,8 @@ describe('apextree content tests', function () {
                 phone: '0400000000',
                 email: 'email@example.com',
                 privacyStatus: IndividualDetailsStatus::NotSent,
-                factFindStatus: IndividualDetailsStatus::NotSent
+                factFindStatus: IndividualDetailsStatus::NotSent,
+                brokerAcknowledgementStatus: IndividualDetailsStatus::NotSent
             ),
             children: new DataCollection(NodeData::class, []),
             meta: new MetaData(purpose: '', consolidatedGroupName: '', applicationType: null)

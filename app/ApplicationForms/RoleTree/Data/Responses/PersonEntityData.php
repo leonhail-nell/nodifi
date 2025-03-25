@@ -22,6 +22,7 @@ class PersonEntityData extends Data
         public string $email,
         public IndividualDetailsStatus $privacyStatus,
         public IndividualDetailsStatus $factFindStatus,
+        public IndividualDetailsStatus $brokerAcknowledgementStatus,
     ) {}
 
     public static function fromPerson(Person $person): self
@@ -35,6 +36,7 @@ class PersonEntityData extends Data
             email: $person->email ?: '',
             privacyStatus: $person->privacy_disclosure_status,
             factFindStatus: $person->fact_find_status,
+            brokerAcknowledgementStatus: $person->broker_acknowledgement_status,
         );
     }
 }

@@ -99,11 +99,13 @@ export const NodeCardDetails = ({
   details,
   privacyStatus,
   factFindStatus,
+  brokerAcknowledgementStatus,
   showPrivacyFactFindStatus,
 }: {
   details?: string[];
   privacyStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
   factFindStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
+  brokerAcknowledgementStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
   showPrivacyFactFindStatus: boolean;
 }) => {
   const getIconColorByStatus = (status: TypeOfEnablementEnumsIndividualDetailsStatus) => {
@@ -181,6 +183,31 @@ export const NodeCardDetails = ({
               </Typography>
             </Stack>
           )}
+          {brokerAcknowledgementStatus && (
+            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+              <Stack direction={'row'} alignItems={'center'} spacing={1}>
+                <IconButton
+                  disableRipple
+                  component={'div'}
+                  sx={(theme) => ({
+                    padding: '3px',
+                    backgroundColor: theme.palette[getIconColorByStatus(brokerAcknowledgementStatus)].lighter,
+                  })}
+                >
+                  <BallotOutlined
+                    sx={(theme) => ({ width: theme.spacing(1.5), height: theme.spacing(1.5) })}
+                    color={getIconColorByStatus(brokerAcknowledgementStatus)}
+                  />
+                </IconButton>
+                <Typography fontSize={10} fontWeight={600} color={'textSecondary'}>
+                  Broker Acknowledgement
+                </Typography>
+              </Stack>
+              <Typography fontSize={10} variant={'small'}>
+                {brokerAcknowledgementStatus}
+              </Typography>
+            </Stack>
+          )}
         </Stack>
       )}
     </Stack>
@@ -226,7 +253,8 @@ export const Node = ({
   roleTreeNode = false,
   data,
 }: Node) => {
-  const { entityName, kindId, kindName, partKindName, privacyStatus, factFindStatus } = data;
+  const { entityName, kindId, kindName, partKindName, privacyStatus, factFindStatus, brokerAcknowledgementStatus } =
+    data;
 
   const getNodeDetails = (data: NodeData) => {
     const { kindId, email, mobileNumber, abn, acn } = data;
@@ -278,6 +306,7 @@ export const Node = ({
                 details={getNodeDetails(data)}
                 factFindStatus={factFindStatus}
                 privacyStatus={privacyStatus}
+                brokerAcknowledgementStatus={brokerAcknowledgementStatus}
                 showPrivacyFactFindStatus={showPrivacyFactFindStatus}
               />
 

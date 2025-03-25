@@ -13,6 +13,7 @@ export type NodeData = {
   email?: string;
   privacyStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
   factFindStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
+  brokerAcknowledgementStatus?: TypeOfEnablementEnumsIndividualDetailsStatus;
   meta?: App.Data.PartMetaData;
 };
 

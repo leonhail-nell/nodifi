@@ -24,6 +24,12 @@
                             <th><strong>Re:</strong></th>
                             <td>Specific Security Agreement (SSA)</td>
                         </tr>
+                        @if($borrower)
+                        <tr>
+                            <th><strong>Borrower:</strong></th>
+                            <td>{{ $borrower }}</td>
+                        </tr>
+                        @endif
                         <tr>
                             <th><strong>Client:</strong></th>
                             <td>{{ $applicantName }}</td>

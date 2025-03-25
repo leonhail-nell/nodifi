@@ -47,6 +47,7 @@ final readonly class BrokerAcknowledgement implements CanGeneratePdf, Document
             'logoPath' => $this->applicationLogoUrl($this->person->application),
             'generatedAt' => $this->generatedAt->format('Y/m/d'),
             'toLender' => $this->person->application->loan?->lender_name ?: '-',
+            'borrower' => $this->person->application->primaryBusiness()?->name,
             'applicantName' => $this->person->name,
             'descriptionOfGoods' => $this
                 ->person

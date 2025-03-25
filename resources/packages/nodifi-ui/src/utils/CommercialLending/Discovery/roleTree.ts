@@ -87,6 +87,8 @@ export function getRoleTreeNodes(
         email: 'email' in structure.entity ? structure.entity.email : undefined,
         privacyStatus: 'privacyStatus' in structure.entity ? structure.entity.privacyStatus : undefined,
         factFindStatus: 'factFindStatus' in structure.entity ? structure.entity.factFindStatus : undefined,
+        brokerAcknowledgementStatus:
+          'brokerAcknowledgementStatus' in structure.entity ? structure.entity.brokerAcknowledgementStatus : undefined,
       },
       draggable: false,
     },
