@@ -32,26 +32,34 @@ final readonly class CreateOrUpdateUserFromSubscription
     {
         $user = $subscription->user;
 
-        return tap(User::updateOrCreate(['mycrm_id' => $subscription->user->partnerRefNumber], [
+        $u = User::firstOrNew(['mycrm_id' => $subscription->user->partnerRefNumber]);
+
+        $u->fill(collect([
             'first_name' => $user->firstName,
             'last_name' => $user->lastName,
             'email' => $user->email,
             'phone' => $user->phone,
-            'username' => $user->email,
             'contractor_abn' => $user->contractorAbn,
             'preferred_name' => $user->preferredName,
             'broker_manager' => $user->brokerManager,
             'birthday' => $user->birthDate,
             'active' => 1,
-        ]), fn (User $user) => $user->defaultGroup()->associate($group));
+        ])->mergeUnless(filled($u->id), [
+            'username' => $user->email,
+        ])->toArray())
+            ->save();
+
+        $u->defaultGroup()->associate($group);
+
+        return $u;
     }
 
     private function ensureUserHasNecessaryRoles(User $user, Group $group, Subscription $subscription): void
     {
-        $roles = array_keys(array_filter([
+        $roles = $user->roles->pluck('name')->merge(array_keys(array_filter([
             RoleName::Registered->value => true,
             RoleName::GroupAppManager->value => ($subscription->user->groupManager || $subscription->user->support),
-        ]));
+        ])))->unique();
 
         $roleIds = Role::whereIn('name', $roles)->pluck('id');
 

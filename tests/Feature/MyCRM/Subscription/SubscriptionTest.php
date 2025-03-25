@@ -13,6 +13,7 @@ use App\MyCRM\Subscription\Actions\CreateOrUpdateGroupFromSubscription;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
 use App\MyCRM\Subscription\Data\Subscription;
 use App\Nodifi\Enum\RoleName;
+use App\Role;
 use App\User;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Config;
@@ -258,5 +259,42 @@ describe('it can process subscriptions from mycrm', function () {
             ->theme->primaryColour->toBe('#02bbb9')
             ->theme->logoPath->toBe("groups/{$group->id}/logos/One_Ledger_400px_03-19-16-08208.jpg")
             ->canSubmitCoPilot->toBeTrue();
+    });
+
+    it('resubscriptions only adds role, never remove', function () {
+        $group = Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        $data = test()->fixture('mycrm/subscription/package');
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect($user = User::firstWhere('mycrm_id', '7018590'))
+            ->hasRole(RoleName::GroupAppManager)->toBeTrue()
+            ->hasRole(RoleName::TenantAppManager)->toBeFalsy()
+            ->userSetting->introducer_support->toBeTruthy();
+
+        $user->roles()->save(Role::firstWhere('name', RoleName::TenantAppManager));
+        $user->refresh();
+
+        expect($user->hasRole(RoleName::TenantAppManager))->toBeTruthy();
+
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect($user->hasRole(RoleName::TenantAppManager))->toBeTruthy();
+    });
+
+    it('does not update the username on resubscription', function () {
+        $group = Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        $data = test()->fixture('mycrm/subscription/package');
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect($user = User::firstWhere('mycrm_id', '7018590'))
+            ->username->toBe('aXXe@oXXXXXXXXXXXX.Xu');
+
+        $user->update(['username' => 'APPS.1234']);
+
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect($user->username)->toBe('APPS.1234');
     });
 });

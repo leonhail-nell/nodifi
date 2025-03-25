@@ -83,6 +83,11 @@ class CollectionServiceProvider extends ServiceProvider
             return $this->when($value, fn (Collection $collection) => $collection->merge($items));
         });
 
+        Collection::macro('mergeUnless', function ($value, $items): Collection {
+            /** @var \Illuminate\Support\Collection $this */
+            return $this->unless($value, fn (Collection $collection) => $collection->merge($items));
+        });
+
         Collection::macro('pushWhen', function ($value, $items): Collection {
             /** @var \Illuminate\Support\Collection $this */
             return $this->when($value, fn (Collection $collection) => $collection->push($items));
