@@ -126,6 +126,13 @@ export const PrimaryLenderDetails = () => {
           />
         )}
 
+        {showBusinessRates && (
+          <KeyValue
+            keyText={'Customer Rate'}
+            valueText={loanDetails?.lenderDetailsData.loanRate ? `${loanDetails?.lenderDetailsData.loanRate} %` : null}
+          />
+        )}
+
         <KeyValue keyText={'Brokerage Inc GST'} valueText={loanDetails?.lenderDetailsData.brokerageIncGst?.currency} />
 
         <KeyValue

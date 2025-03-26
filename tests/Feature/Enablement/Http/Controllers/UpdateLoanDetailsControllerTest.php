@@ -96,7 +96,7 @@ describe(UpdateLoanDetailsController::class, function () {
                     ->lenderDetailsData->loanReference->toBe('A-01234567')
                     ->lenderDetailsData->paymentTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
                     ->lenderDetailsData->balloon->value->toBe('1000.00')
-                    ->lenderDetailsData->loanRate->toBeNull()
+                    ->lenderDetailsData->loanRate->toBe(2.50)
                     ->lenderDetailsData->baseRate->toBe(1.75)
                     ->lenderDetailsData->brokerageIncGst->value->toBe('2000.00')
                     ->lenderDetailsData->paymentFrequency->toBe(Frequency::monthly()->value)

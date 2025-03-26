@@ -147,6 +147,16 @@ export const LenderLoanDetails = ({ control, lenders, register, watch }: LenderL
           />
         )}
 
+        {showBusinessRates && (
+          <FieldWrapper
+            fieldId={'loanRate'}
+            label={'Customer Rate'}
+            error={!!errors.loanRate}
+            errorMessage={errors.loanRate?.message}
+            renderField={(error, id) => <PercentageField id={id} control={control} name={'loanRate'} error={error} />}
+          />
+        )}
+
         <FieldWrapper
           fieldId={'brokerageIncGST'}
           label={'Brokerage Inc GST'}

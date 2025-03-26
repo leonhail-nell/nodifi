@@ -655,7 +655,7 @@ describe(UpdateLoanDetails::class, function () {
         ],
     ]);
 
-    it('does not set a customer rate for business loans', function () {
+    it('sets a customer rate for business loans', function () {
         $application = Application::factory()
             ->withLoan()
             ->create();
@@ -703,7 +703,7 @@ describe(UpdateLoanDetails::class, function () {
                 isFuelEfficient: false,
             )
         ))
-            ->actual_customer_rate->toBeNull()
+            ->actual_customer_rate->toBe(22.2)
             ->actual_base_rate->toBe(11.1);
     });
 });

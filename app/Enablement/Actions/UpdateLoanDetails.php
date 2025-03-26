@@ -93,14 +93,7 @@ class UpdateLoanDetails
 
     private function customerRate(UpdateLoanDetailsData $data): ?float
     {
-        if (in_array($data->productType, [
-            ProductType::ConsumerLoan,
-            ProductType::PersonalLoan,
-        ])) {
-            return $data->loanRate;
-        }
-
-        return null;
+        return $data->loanRate;
     }
 
     private function updateRelatedLoanCalculator(Loan $loan): void
