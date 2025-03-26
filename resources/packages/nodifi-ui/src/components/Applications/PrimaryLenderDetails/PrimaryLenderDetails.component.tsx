@@ -1,7 +1,12 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
 import { useGetLoanSpecificDetails } from '@/hooks';
-import { EnumsLenderSlug, EnumsReferralHubsReferralHubLoanType, NodifiEnumValuesFrequency } from '@/types/enums';
+import {
+  EnumsApplicationsProductType,
+  EnumsLenderSlug,
+  EnumsReferralHubsReferralHubLoanType,
+  NodifiEnumValuesFrequency,
+} from '@/types/enums';
 import { booleanToYesNoString } from '@/utils';
 import { Divider, Stack, Typography } from '@mui/material';
 import { t } from 'i18next';
@@ -17,6 +22,20 @@ export const PrimaryLenderDetails = () => {
       loanDetails?.lenderDetailsData.lender?.slug === EnumsLenderSlug.Other &&
       loanDetails?.lenderDetailsData.otherLenderName,
     [loanDetails?.lenderDetailsData.lender?.slug, loanDetails?.lenderDetailsData.otherLenderName]
+  );
+
+  const showIndividualRates = useMemo(
+    () =>
+      loanDetails?.productType === EnumsApplicationsProductType.ConsumerLoan ||
+      loanDetails?.productType === EnumsApplicationsProductType.PersonalLoan,
+    [loanDetails]
+  );
+
+  const showBusinessRates = useMemo(
+    () =>
+      loanDetails?.productType !== EnumsApplicationsProductType.ConsumerLoan &&
+      loanDetails?.productType !== EnumsApplicationsProductType.PersonalLoan,
+    [loanDetails]
   );
 
   return (
@@ -86,14 +105,27 @@ export const PrimaryLenderDetails = () => {
           <KeyValue keyText={'Balloon'} valueText={loanDetails?.lenderDetailsData.balloon?.currency} />
         )}
 
-        <KeyValue
-          keyText={'Loan Rate'}
-          valueText={loanDetails?.lenderDetailsData.loanRate ? `${loanDetails?.lenderDetailsData.loanRate} %` : null}
-        />
-        <KeyValue
-          keyText={'Base Rate'}
-          valueText={loanDetails?.lenderDetailsData.baseRate ? `${loanDetails?.lenderDetailsData.baseRate} %` : null}
-        />
+        {showIndividualRates && (
+          <KeyValue
+            keyText={'Customer Rate'}
+            valueText={loanDetails?.lenderDetailsData.loanRate ? `${loanDetails?.lenderDetailsData.loanRate} %` : null}
+          />
+        )}
+
+        {showIndividualRates && (
+          <KeyValue
+            keyText={'Base Rate'}
+            valueText={loanDetails?.lenderDetailsData.baseRate ? `${loanDetails?.lenderDetailsData.baseRate} %` : null}
+          />
+        )}
+
+        {showBusinessRates && (
+          <KeyValue
+            keyText={'Wholesale Rate'}
+            valueText={loanDetails?.lenderDetailsData.baseRate ? `${loanDetails?.lenderDetailsData.baseRate} %` : null}
+          />
+        )}
+
         <KeyValue keyText={'Brokerage Inc GST'} valueText={loanDetails?.lenderDetailsData.brokerageIncGst?.currency} />
 
         <KeyValue

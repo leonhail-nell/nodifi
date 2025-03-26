@@ -48,7 +48,7 @@ class UpdateLoanDetails
             'actual_balloon' => $isSecured
                 ? $data->balloon?->toDecimal()
                 : null,
-            'actual_customer_rate' => $data->loanRate,
+            'actual_customer_rate' => $this->customerRate($data),
             'actual_base_rate' => $data->baseRate,
             'actual_broker_commission_inc_gst' => $data->brokerage?->toDecimal(),
             'actual_payment_frequency' => $data->paymentFrequency->value,
@@ -89,6 +89,18 @@ class UpdateLoanDetails
         $this->updateRelatedLoanCalculator($loan->refresh());
 
         return $loan;
+    }
+
+    private function customerRate(UpdateLoanDetailsData $data): ?float
+    {
+        if (in_array($data->productType, [
+            ProductType::ConsumerLoan,
+            ProductType::PersonalLoan,
+        ])) {
+            return $data->loanRate;
+        }
+
+        return null;
     }
 
     private function updateRelatedLoanCalculator(Loan $loan): void

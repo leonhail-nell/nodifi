@@ -12,11 +12,11 @@ import {
   StyledCard,
 } from '@/components';
 import { HTTP_STATUS, Modal } from '@/constants';
-import { useGetBidDetails, useModal, useSendBid } from '@/hooks';
+import { useApplication, useGetBidDetails, useModal, useSendBid } from '@/hooks';
 import { useUpdateBidDetails } from '@/hooks/Applications/useUpdateBidDetails';
 import { useNotifications } from '@/providers';
 import { BidDocumentEditorFormSchemaType, bidDocumentEditorFormSchema } from '@/schemas';
-import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
+import { EnumsApplicationsApplicationFormType, EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
@@ -29,6 +29,9 @@ import { useParams } from 'react-router-dom';
 export const EditBidDocument = () => {
   const { application } = useParams();
   const { data: bidDetails, isSuccess } = useGetBidDetails(application);
+  const { data: applicationData } = useApplication(application, {
+    useErrorBoundary: true,
+  });
   const { mutate: updateBidDetails, isLoading: isUpdateBidDetailsLoading } = useUpdateBidDetails();
   const { mutate: sendBid, isLoading: isSendBidLoading, isError: isSendBidError, error: sendBidError } = useSendBid();
   const { addNotification } = useNotifications();
@@ -123,6 +126,9 @@ export const EditBidDocument = () => {
         <Stack direction={'row'} height={'auto'} spacing={2}>
           <Stack spacing={2}>
             <LoanSummaryPanel
+              applicationFormType={
+                applicationData?.applicationFormType ?? EnumsApplicationsApplicationFormType.Individual
+              }
               lenderDetails={bidDetails?.primaryLender}
               fundingInsurance={bidDetails?.fundingInsurance}
               onEdit={openLoanDetailsDrawer}

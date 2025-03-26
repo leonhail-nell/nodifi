@@ -1,6 +1,11 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo, StyledCard } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
-import { NodifiEnumValuesAppLoanType, NodifiEnumValuesFrequency } from '@/types/enums';
+import {
+  EnumsApplicationsApplicationFormType,
+  NodifiEnumValuesAppLoanType,
+  NodifiEnumValuesFrequency,
+  TypeOfEnumsApplicationsApplicationFormType,
+} from '@/types/enums';
 import { booleanToYesNoString, itemExists } from '@/utils';
 import Edit from '@mui/icons-material/Edit';
 import { Button, Divider, Stack, Typography } from '@mui/material';
@@ -8,13 +13,20 @@ import { t } from 'i18next';
 import { useMemo } from 'react';
 
 type LoanSummaryPanelProps = {
+  applicationFormType: TypeOfEnumsApplicationsApplicationFormType;
   onEdit?: () => void;
   lenderDetails?: App.Enablement.Data.Responses.LenderDetailsData;
   fundingInsurance?: App.Enablement.Data.Responses.FundingInsuranceData;
   bidSent?: boolean;
 };
 
-export const LoanSummaryPanel = ({ onEdit, lenderDetails, fundingInsurance, bidSent }: LoanSummaryPanelProps) => {
+export const LoanSummaryPanel = ({
+  applicationFormType,
+  onEdit,
+  lenderDetails,
+  fundingInsurance,
+  bidSent,
+}: LoanSummaryPanelProps) => {
   const lenderLogo = useMemo(() => LenderLogosFromSlug[lenderDetails?.lender?.slug ?? ''], [lenderDetails]);
 
   return (
@@ -103,21 +115,35 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, fundingInsurance, bidS
             />
           )}
 
-          <KeyValue
-            direction={'row'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            keyText={'Base Rate'}
-            valueText={lenderDetails?.baseRate}
-          />
+          {applicationFormType === EnumsApplicationsApplicationFormType.Individual && (
+            <KeyValue
+              direction={'row'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              keyText={'Base Rate'}
+              valueText={lenderDetails?.baseRate ? `${lenderDetails.baseRate}%` : '-'}
+            />
+          )}
 
-          <KeyValue
-            direction={'row'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            keyText={'Loan Rate'}
-            valueText={lenderDetails?.loanRate}
-          />
+          {applicationFormType === EnumsApplicationsApplicationFormType.Individual && (
+            <KeyValue
+              direction={'row'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              keyText={'Customer Rate'}
+              valueText={lenderDetails?.loanRate ? `${lenderDetails.loanRate}%` : '-'}
+            />
+          )}
+
+          {applicationFormType === EnumsApplicationsApplicationFormType.Business && (
+            <KeyValue
+              direction={'row'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              keyText={'Wholesale Rate'}
+              valueText={lenderDetails?.baseRate ? `${lenderDetails.baseRate}%` : '-'}
+            />
+          )}
 
           <KeyValue
             direction={'row'}
@@ -129,7 +155,6 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, fundingInsurance, bidS
             }
           />
 
-          {/* TODO: no mapping on DTO yet */}
           <KeyValue
             direction={'row'}
             alignItems={'center'}

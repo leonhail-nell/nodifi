@@ -654,4 +654,56 @@ describe(UpdateLoanDetails::class, function () {
             true, // expectedIsFuelEfficient
         ],
     ]);
+
+    it('does not set a customer rate for business loans', function () {
+        $application = Application::factory()
+            ->withLoan()
+            ->create();
+
+        expect($this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ChattelMortgageSSA,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: null,
+                baseRate: 11.1,
+                loanRate: 22.2,
+                brokerage: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+                settlementDate: null,
+                paymentTerm: 60,
+                paymentFrequency: Frequency::monthly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
+            )
+        ))
+            ->actual_customer_rate->toBeNull()
+            ->actual_base_rate->toBe(11.1);
+    });
 });

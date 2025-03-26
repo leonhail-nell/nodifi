@@ -10,10 +10,10 @@ import {
   StyledCard,
 } from '@/components';
 import { HTTP_STATUS, Modal } from '@/constants';
-import { useDownloadCpdd, useGetCpddDetails, useModal, useUpdateCpddDetails } from '@/hooks';
+import { useApplication, useDownloadCpdd, useGetCpddDetails, useModal, useUpdateCpddDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '@/schemas';
-import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
+import { EnumsApplicationsApplicationFormType, EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import { Alert, Button, Divider, List, ListItem, Stack, Typography } from '@mui/material';
@@ -26,6 +26,9 @@ export const EditCpdDocument = () => {
   const { application } = useParams();
   const { addNotification } = useNotifications();
   const { data: cpddDetails, isSuccess, isLoading } = useGetCpddDetails(application);
+  const { data: applicationData } = useApplication(application, {
+    useErrorBoundary: true,
+  });
   const { mutate: downloadPdf, isLoading: downloadPdfIsLoading, error: downloadCpddError } = useDownloadCpdd();
   const { mutate: updateCpdd, isLoading: cpddUpdating } = useUpdateCpddDetails();
   const [open] = useModal(Modal.EditLoanDetailsDrawer);
@@ -117,6 +120,9 @@ export const EditCpdDocument = () => {
       <PageContent isLoading={isLoading}>
         <Stack direction={'row'} height={'auto'} spacing={2}>
           <LoanSummaryPanel
+            applicationFormType={
+              applicationData?.applicationFormType ?? EnumsApplicationsApplicationFormType.Individual
+            }
             lenderDetails={cpddDetails?.primaryLender}
             fundingInsurance={cpddDetails?.fundingInsurance}
             onEdit={open}
