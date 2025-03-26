@@ -140,11 +140,15 @@ export const ApplicationHeaderMenu = ({
           onClick: handleSendPrivacyAndCreditGuide,
           icon: <DescriptionOutlined />,
         },
-        {
-          label: 'Send Broker Acknowledgement',
-          onClick: handleGenerateBrokerAcknowledgement,
-          icon: <DescriptionOutlined />,
-        },
+        ...(currentUser?.user?.defaultGroup?.showBrokerAcknowledgement
+          ? [
+              {
+                label: 'Send Broker Acknowledgement',
+                onClick: handleGenerateBrokerAcknowledgement,
+                icon: <DescriptionOutlined />,
+              },
+            ]
+          : []),
         ...(applicationData?.crm !== EnumsCrm.MyCRM
           ? [
               {
@@ -181,11 +185,15 @@ export const ApplicationHeaderMenu = ({
         onClick: handleSendPrivacyAndCreditGuide,
         icon: <DescriptionOutlined />,
       },
-      {
-        label: 'Send Broker Acknowledgement',
-        onClick: handleGenerateBrokerAcknowledgement,
-        icon: <DescriptionOutlined />,
-      },
+      ...(currentUser?.user?.defaultGroup?.showBrokerAcknowledgement && applicationData?.isCommercial
+        ? [
+            {
+              label: 'Send Broker Acknowledgement',
+              onClick: handleGenerateBrokerAcknowledgement,
+              icon: <DescriptionOutlined />,
+            },
+          ]
+        : []),
       ...(isAccessible('enablementV2') &&
       applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd
         ? [
@@ -265,6 +273,7 @@ export const ApplicationHeaderMenu = ({
     currentUser?.user?.defaultGroup?.canSubmitCoPilot,
     handleSubmitCoPilotApplication,
     handleOpenBugFeedbackDialog,
+    currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
   ]);
 
   return (

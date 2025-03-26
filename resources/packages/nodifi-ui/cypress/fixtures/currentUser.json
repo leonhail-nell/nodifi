@@ -103,6 +103,7 @@
         "isHubOwner": false,
         "canUseEquifax": false,
         "canSubmitCoPilot": false,
+        "showBrokerAcknowledgement": false,
         "accountName": "The TRUST Company (PTAL) Limited",
         "bsbNumber": "032-002",
         "accountNumber": "00000000"
@@ -290,7 +291,7 @@
       "name": "Testing Admin",
       "username": "testing.admin",
       "email": "testing.admin@nodifi.com.au"
-    }, 
+    },
     "nodificrm": {
       "user": {
         "id": "a958421a-75ec-4622-b652-e7ba82715576",

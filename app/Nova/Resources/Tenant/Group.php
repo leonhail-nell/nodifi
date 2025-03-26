@@ -139,6 +139,14 @@ class Group extends Resource
                 )
                     ->fillUsing($this->storeCanSubmitCoPilot()),
 
+                Boolean::make(
+                    name: 'Show Broker Acknowledgement?',
+                    resolveCallback: function (?string $value, Models\Group $group, string $attribute) {
+                        return $group->settings->showBrokerAcknowledgement;
+                    }
+                )
+                    ->fillUsing($this->storeShowBrokerAcknowledgement()),
+
                 ...collect(range(0, 5))
                     ->map(function (int $index) {
                         return Text::make(name: sprintf('Top Lender %d', $index + 1), resolveCallback: $this->getTopLenderByIndex($index))
@@ -230,6 +238,13 @@ class Group extends Resource
     {
         return function (CreateResourceRequest|UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
             $group->settings->canSubmitCoPilot = $request->boolean($attribute);
+        };
+    }
+
+    private function storeShowBrokerAcknowledgement(): callable
+    {
+        return function (CreateResourceRequest|UpdateResourceRequest $request, Models\Group $group, string $attribute, string $requestAttribute) {
+            $group->settings->showBrokerAcknowledgement = $request->boolean($attribute);
         };
     }
 }

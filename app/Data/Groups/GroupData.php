@@ -39,6 +39,7 @@ class GroupData extends Data
         public readonly bool $canSubmitCoPilot,
         public readonly bool $isHubOwner,
         public readonly bool $canUseEquifax,
+        public readonly bool $showBrokerAcknowledgement,
         public readonly ?string $accountName = '',
         public readonly ?string $bsbNumber = '',
         public readonly ?string $accountNumber = '',
@@ -66,6 +67,7 @@ class GroupData extends Data
             $group->settings->canSubmitCoPilot,
             filled($group->referralHub),
             $group->settings->canUseEquifax,
+            $group->settings->showBrokerAcknowledgement,
             $group->account_name,
             $group->bsb_number,
             $group->account_number

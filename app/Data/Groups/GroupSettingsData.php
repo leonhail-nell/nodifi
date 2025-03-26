@@ -19,6 +19,7 @@ class GroupSettingsData extends Data implements Castable
         public bool $shouldCreateEngagement,
         public bool $canSubmitCoPilot,
         public bool $canUseEquifax,
+        public bool $showBrokerAcknowledgement,
     ) {}
 
     public static function fromArray(array $parameters): GroupSettingsData
@@ -30,6 +31,7 @@ class GroupSettingsData extends Data implements Castable
             $parameters['shouldCreateEngagement'] ?? false,
             $parameters['canSubmitCoPilot'] ?? false,
             $parameters['canUseEquifax'] ?? false,
+            $parameters['showBrokerAcknowledgement'] ?? false,
         );
     }
 

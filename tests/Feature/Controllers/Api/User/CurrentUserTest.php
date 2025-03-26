@@ -76,6 +76,7 @@ it('returns broker group banking details', function () {
                 'isHubOwner' => false,
                 'canSubmitCoPilot' => false,
                 'canUseEquifax' => false,
+                'showBrokerAcknowledgement' => false,
                 'accountName' => 'Testy Trust Account',
                 'bsbNumber' => '123456',
                 'accountNumber' => '11111111',

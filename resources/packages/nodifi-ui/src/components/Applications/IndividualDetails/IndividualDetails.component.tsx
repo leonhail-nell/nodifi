@@ -1,5 +1,5 @@
 import { IndividualDetailsStatusVariant } from '@/constants';
-import { useIndividualDetails } from '@/hooks';
+import { useApplication, useFeatureAccess, useIndividualDetails } from '@/hooks';
 import { NodifiEnumApplicantType, TypeOfNodifiEnumApplicantType } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import MailOutline from '@mui/icons-material/MailOutline';
@@ -13,6 +13,8 @@ export interface IndividualDetailsProps {
 
 export const IndividualDetails = ({ application, applicantType }: IndividualDetailsProps) => {
   const { data: applicantsData } = useIndividualDetails(application, applicantType === NodifiEnumApplicantType.Person);
+  const { data: applicationData } = useApplication(application);
+  const { currentUser } = useFeatureAccess();
 
   if (applicantType === NodifiEnumApplicantType.Business) {
     return <></>;
@@ -74,13 +76,15 @@ export const IndividualDetails = ({ application, applicantType }: IndividualDeta
               />
             )}
 
-            {person.brokerAcknowledgementStatus && (
-              <Chip
-                size="small"
-                variant={IndividualDetailsStatusVariant[person.brokerAcknowledgementStatus]}
-                label={`Broker Acknowledgement: ${person.brokerAcknowledgementStatus}`}
-              />
-            )}
+            {currentUser?.user?.defaultGroup?.showBrokerAcknowledgement &&
+              applicationData?.isCommercial &&
+              person.brokerAcknowledgementStatus && (
+                <Chip
+                  size="small"
+                  variant={IndividualDetailsStatusVariant[person.brokerAcknowledgementStatus]}
+                  label={`Broker Acknowledgement: ${person.brokerAcknowledgementStatus}`}
+                />
+              )}
           </Stack>
         </Stack>
       ))}

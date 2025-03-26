@@ -1,7 +1,30 @@
-import { application } from '@cy/fixtures';
+import { application, currentUser } from '@cy/fixtures';
+import { HttpResponse, http } from 'msw';
 
 describe('Send Broker Acknowledgement', () => {
   it('can send broker acknowledgement', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          applicationType: 'Commercial - Sole Trader',
+          isCommercial: true,
+        });
+      }),
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json({
+          ...currentUser.initial,
+          user: {
+            ...currentUser.initial.user,
+            defaultGroup: {
+              ...currentUser.initial.user.defaultGroup,
+              showBrokerAcknowledgement: true,
+            },
+          },
+        });
+      }),
+    ]);
+
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
 
     cy.clickButton('More');
