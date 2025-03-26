@@ -16,20 +16,18 @@ import {
   EnumsReferralHubsReferralHubAgreementStatus,
   EnumsReferralHubsReferralHubLoanType,
   TypeOfEnumsReferralHubsReferralHubLoanType,
-  TypeOfEnumsReferralType,
 } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
 import Send from '@mui/icons-material/Send';
-import { t } from 'i18next';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 export const CreateReferralWizard = () => {
-  const createReferral = useCreateReferral();
+  const { mutate: createReferral, isLoading } = useCreateReferral();
   const { addNotification } = useNotifications();
   const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
   const { items: referralHubs } = useGetReferralHubs({ perPage: 6, loanType });
@@ -53,7 +51,6 @@ export const CreateReferralWizard = () => {
       },
       createReferralFormSummary: {
         referralHubId: '',
-        referralType: null,
       },
     },
     resolver: zodResolver(createReferralWizardSchema),
@@ -75,10 +72,10 @@ export const CreateReferralWizard = () => {
     [Key in CreateReferralWizardStepsType]: Step;
   };
 
-  const { handleSubmit, trigger, watch, setError } = methods;
+  const { handleSubmit, trigger, watch } = methods;
 
   const { isForBusiness, isNovatedLease, loanPurpose } = watch('createReferralForm');
-  const { referralHubId, referralType } = watch('createReferralFormSummary');
+  const { referralHubId } = watch('createReferralFormSummary');
 
   const selectedReferralHub = useMemo(
     () => referralHubs.find((referralHub) => referralHub.id === referralHubId),
@@ -103,35 +100,10 @@ export const CreateReferralWizard = () => {
     [referralHubs]
   );
 
-  const isReferralTypeRequired = useCallback(
-    (isForBusiness: boolean, referralType: TypeOfEnumsReferralType | null) => {
-      if (isForBusiness && selectedReferralHub?.supportsCoPilot && !referralType) {
-        setError(
-          'createReferralFormSummary.referralType',
-          {
-            message: t('common.required', { ns: 'fields', field: 'A Referral Type' }),
-          },
-          { shouldFocus: true }
-        );
-        return true;
-      }
-
-      return false;
-    },
-    [selectedReferralHub?.supportsCoPilot, setError]
-  );
-
   const handleSubmitWizard = useCallback(async () => {
     handleSubmit(
       (data) => {
-        const { isForBusiness } = data.createReferralForm;
-        const { referralType } = data.createReferralFormSummary;
-
-        if (isReferralTypeRequired(isForBusiness, referralType)) {
-          return;
-        }
-
-        createReferral.mutate(
+        createReferral(
           { ...data.createReferralForm, ...data.createReferralFormSummary },
           {
             onSuccess: (data) => (window.location.href = `/dashboard/referrals/${data.applicationGuid}`),
@@ -145,7 +117,7 @@ export const CreateReferralWizard = () => {
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [addNotification, createReferral, handleSubmit, isReferralTypeRequired]);
+  }, [addNotification, createReferral, handleSubmit]);
 
   const stepper = useStepper<CreateReferralWizardStepper>({
     createReferralForm: {
@@ -189,11 +161,8 @@ export const CreateReferralWizard = () => {
   }, [handleSubmitWizard, stepper, trigger, updateLoanType]);
 
   const disableSubmitButton = useMemo(() => {
-    return (
-      stepper.isLast &&
-      (!selectedReferralHub || (selectedReferralHub?.supportsCoPilot && isForBusiness && !referralType))
-    );
-  }, [isForBusiness, referralType, selectedReferralHub, stepper.isLast]);
+    return stepper.isLast && !selectedReferralHub;
+  }, [selectedReferralHub, stepper.isLast]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -201,7 +170,7 @@ export const CreateReferralWizard = () => {
         {isContext(NodifiIntegrations.salesforce) && (
           <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
         )}
-        <PageTitleWithIcon title={'New Referral'} icon={ForwardToInbox} />
+        <PageTitleWithIcon title={'New Tick n Flick Referral'} icon={ForwardToInbox} />
       </PageHeader>
 
       <PageContent>
@@ -223,7 +192,7 @@ export const CreateReferralWizard = () => {
           onClick: handleNextStep,
           buttonProps: {
             disabled: disableSubmitButton,
-            loading: false,
+            loading: isLoading,
             endIcon: stepper.isFirst && <ChevronRight />,
             startIcon: stepper.isLast && <Send />,
           },

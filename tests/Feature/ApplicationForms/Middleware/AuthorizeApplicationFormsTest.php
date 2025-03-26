@@ -6,12 +6,14 @@ use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
+use App\Models\Application\ReferralHub;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\json;
+use function Pest\Laravel\postJson;
 use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class)
@@ -288,15 +290,6 @@ describe(AuthorizeApplicationForms::class, function () {
             'referredBy' => 'user',
             'status' => 204,
         ],
-        'Post invite applicant' => [
-            'method' => Request::METHOD_POST,
-            'route' => '/api/v2/applications/test-guid/enablement/invite-applicant',
-            'payload' => [
-                'email' => 'test@a.com',
-            ],
-            'referredBy' => 'user',
-            'status' => 204,
-        ],
         'Put create or update structured payments' => [
             'method' => Request::METHOD_PUT,
             'route' => '/api/v2/calculators/test-guid/structured-payments/1',
@@ -308,4 +301,46 @@ describe(AuthorizeApplicationForms::class, function () {
             'status' => 200,
         ],
     ]);
+
+    it('allow the referrer of a closed co-pilot application to print when a business application', function () {
+        $referrer = $this->resolveActor('user');
+
+        Application::factory()->coPilotApplication()->create([
+            'owner_user_id' => $referrer->id,
+            'referred_to_id' => ReferralHub::factory()->supportsCoPilots()->create()->id,
+            'referred_by_id' => $referrer->id,
+            'locked' => 1,
+            'guid' => 'test-guid',
+        ]);
+
+        postJson(
+            uri: '/api/v2/applications/test-guid/enablement/print-business-application',
+            headers: $this->authenticateAs($this->resolveActor('user'))
+        )
+            ->assertCreated();
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
+
+    it('allow the referrer of a closed co-pilot application to print when an individual application', function () {
+        $referrer = $this->resolveActor('user');
+
+        Application::factory()->commercialSoleTrader()->create([
+            'owner_user_id' => $referrer->id,
+            'referred_to_id' => ReferralHub::factory()->supportsCoPilots()->create()->id,
+            'referred_by_id' => $referrer->id,
+            'locked' => 1,
+            'guid' => 'test-guid',
+        ]);
+
+        postJson(
+            uri: '/api/v2/applications/test-guid/enablement/print-individual-application',
+            headers: $this->authenticateAs($this->resolveActor('user'))
+        )
+            ->assertCreated();
+    })->skip(
+        conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+    );
 });

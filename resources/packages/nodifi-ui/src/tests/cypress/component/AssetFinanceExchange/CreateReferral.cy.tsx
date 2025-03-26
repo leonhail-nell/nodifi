@@ -16,7 +16,7 @@ describe('Asset Finance Exchange - Create Referral', () => {
   });
 
   it('shows the create referral form and shows validation errors when form incomplete form on next', () => {
-    cy.contains('h2', 'New Referral').should('exist');
+    cy.contains('h2', 'New Tick n Flick Referral').should('exist');
     cy.contains('h4', 'Lending Requirements').should('exist');
 
     cy.getByName('createReferralForm.loanPurpose').get('input').should('be.disabled');
@@ -33,7 +33,7 @@ describe('Asset Finance Exchange - Create Referral', () => {
   });
 
   it('will reset the loan purpose to unsecured if set to something not shared between commercial and consumer options', () => {
-    cy.contains('h2', 'New Referral').should('exist');
+    cy.contains('h2', 'New Tick n Flick Referral').should('exist');
     cy.contains('h4', 'Lending Requirements').should('exist');
 
     cy.getByName('createReferralForm.loanAmount').type('10000').should('have.value', '10,000');
@@ -48,7 +48,7 @@ describe('Asset Finance Exchange - Create Referral', () => {
   });
 
   it('will show the employee name and novated lease option when loan purpose and is for business set correctly', () => {
-    cy.contains('h2', 'New Referral').should('exist');
+    cy.contains('h2', 'New Tick n Flick Referral').should('exist');
     cy.contains('h4', 'Lending Requirements').should('exist');
 
     cy.getByName('createReferralForm.loanAmount').type('10000').should('have.value', '10,000');

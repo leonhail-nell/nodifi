@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\PartnerPortal\Referrals\Http\Requests;
 
-use App\Enums\ReferralType;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
@@ -12,7 +11,6 @@ use App\Rules\MobilePhone;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Enum;
 
 class CreateReferralRequest extends FormRequest
 {
@@ -43,14 +41,6 @@ class CreateReferralRequest extends FormRequest
             'loanPurpose' => [
                 'nullable',
                 Rule::in($this->acceptedLoanPurpose($isForBusiness)),
-            ],
-            'referralType' => [
-                'nullable',
-                new Enum(ReferralType::class),
-                Rule::requiredIf(
-                    fn () => $isForBusiness
-                        && $referralHub?->supports_co_pilot
-                ),
             ],
             'isNovatedLease' => [
                 'boolean',

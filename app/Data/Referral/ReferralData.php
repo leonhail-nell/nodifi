@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Data\Referral;
 
 use App\Enums\ReferralHubs\ReferralLoanType;
-use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Http\Requests\Pages\CreateTickFlickRequest;
 use App\Leads\Enum\State;
@@ -95,9 +94,7 @@ final readonly class ReferralData
                 ? ApplicationType::commercialCompany()
                 : ApplicationType::consumerIndividual(),
             loanType: $loanType,
-            formType: $request->enum('referralType', ReferralType::class) === ReferralType::CoPilot
-                ? Form::afxCoPilot()
-                : Form::afxTickFlick(),
+            formType: Form::afxTickFlick(),
             notes: $request->input('submissionNotes', ''),
             clientFirstName: $request->input('firstName'),
             clientLastName: $request->input('lastName'),

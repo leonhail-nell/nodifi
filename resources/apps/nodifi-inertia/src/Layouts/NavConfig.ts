@@ -9,6 +9,7 @@ import {
   CheckBadgeIcon,
   ClipboardIcon,
   CubeTransparentIcon,
+  DocumentPlusIcon,
   DocumentTextIcon,
   FolderIcon,
   HomeIcon,
@@ -33,43 +34,25 @@ function afxNavigation(): NavItemType[] {
       id: '0',
       href: route('inertia.create-referral'),
       linkElement: Link,
-      label: 'New Referral',
+      label: 'New Tick n Flick Referral',
       icon: PlusCircleIcon,
     },
     {
       id: '1',
-      href: route('inertia.dashboard'),
+      href: route('inertia.create-copilot'),
       linkElement: Link,
-      label: 'Dashboard',
-      icon: RectangleGroupIcon,
+      label: 'New Co-Pilot Application',
+      icon: DocumentPlusIcon,
     },
-    {
-      id: '2',
-      href: route('inertia.marketplace'),
-      linkElement: Link,
-      label: 'Marketplace',
-      icon: CubeTransparentIcon,
-    },
-    {
-      id: '3',
-      href: route('inertia.settings.user'),
-      linkElement: Link,
-      label: 'My Account',
-      icon: UserCircleIcon,
-    },
+    { id: '2', href: route('inertia.dashboard'), linkElement: Link, label: 'Dashboard', icon: RectangleGroupIcon },
+    { id: '2', href: route('inertia.marketplace'), linkElement: Link, label: 'Marketplace', icon: CubeTransparentIcon },
+    { id: '3', href: route('inertia.settings.user'), linkElement: Link, label: 'My Account', icon: UserCircleIcon },
   ];
 }
 
 function navConfig(user: App.Data.UserData): NavItemType[] {
   return [
-    {
-      id: '0',
-      href: route('inertia.home'),
-      linkElement: Link,
-      label: 'Home',
-      children: [],
-      icon: HomeIcon,
-    },
+    { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
     {
       id: '1',
       href: '#',
@@ -91,13 +74,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           label: 'Application',
           icon: PencilSquareIcon,
         },
-        {
-          id: '1-2',
-          href: '/credit-paper/create',
-          linkElement: Link,
-          label: 'Credit Paper',
-          icon: ClipboardIcon,
-        },
+        { id: '1-2', href: '/credit-paper/create', linkElement: Link, label: 'Credit Paper', icon: ClipboardIcon },
         {
           id: '1-3',
           href: route('inertia.tickflick.index'),
@@ -131,13 +108,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: DocumentTextIcon,
           visible: features.selectScenario(user),
         },
-        {
-          id: '2-1',
-          href: route('inertia.applications.drafts'),
-          linkElement: Link,
-          label: 'Drafts',
-          icon: PencilIcon,
-        },
+        { id: '2-1', href: route('inertia.applications.drafts'), linkElement: Link, label: 'Drafts', icon: PencilIcon },
         {
           id: '2-2',
           href: route('inertia.applications.submissions'),
@@ -152,13 +123,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           label: 'Settled',
           icon: CheckBadgeIcon,
         },
-        {
-          id: '2-4',
-          href: route('inertia.applications.lost'),
-          linkElement: Link,
-          label: 'Lost',
-          icon: XCircleIcon,
-        },
+        { id: '2-4', href: route('inertia.applications.lost'), linkElement: Link, label: 'Lost', icon: XCircleIcon },
         {
           id: '2-5',
           href: route('inertia.applications.archived'),
@@ -185,39 +150,15 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       icon: ClipboardIcon,
       visible: features.selectCreditPapers(user),
     },
-    {
-      id: '5',
-      href: route('inertia.contacts'),
-      linkElement: Link,
-      label: 'Contacts',
-      icon: UsersIcon,
-    },
+    { id: '5', href: route('inertia.contacts'), linkElement: Link, label: 'Contacts', icon: UsersIcon },
   ];
 }
 
 function toolConfig(): NavItemType[] {
   return [
-    {
-      id: 't-0',
-      href: route('inertia.glass-guide'),
-      linkElement: Link,
-      label: "Glass's Guide",
-      icon: NewspaperIcon,
-    },
-    {
-      id: 't-1',
-      href: route('inertia.abn-lookup'),
-      linkElement: Link,
-      label: 'ABN Lookup',
-      icon: MagnifyingGlassIcon,
-    },
-    {
-      id: 't-2',
-      href: '/broker-hub',
-      linkElement: Link,
-      label: 'Broker Hub',
-      icon: AcademicCapIcon,
-    },
+    { id: 't-0', href: route('inertia.glass-guide'), linkElement: Link, label: "Glass's Guide", icon: NewspaperIcon },
+    { id: 't-1', href: route('inertia.abn-lookup'), linkElement: Link, label: 'ABN Lookup', icon: MagnifyingGlassIcon },
+    { id: 't-2', href: '/broker-hub', linkElement: Link, label: 'Broker Hub', icon: AcademicCapIcon },
     {
       id: 't-3',
       href: route('inertia.servicing-calculator.index'),
@@ -260,13 +201,7 @@ function toolConfig(): NavItemType[] {
       label: 'Weighted Average Lease Expiry',
       icon: CalculatorIcon,
     },
-    {
-      id: 't-9',
-      href: '/simplekyc',
-      linkElement: Link,
-      label: 'SimpleKYC',
-      icon: BookOpenIcon,
-    },
+    { id: 't-9', href: '/simplekyc', linkElement: Link, label: 'SimpleKYC', icon: BookOpenIcon },
   ];
 }
 

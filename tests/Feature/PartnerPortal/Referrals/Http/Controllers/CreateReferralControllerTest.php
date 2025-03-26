@@ -167,59 +167,6 @@ describe(CreateReferralController::class, function () {
         Event::assertDispatched(LeadCreated::class);
     });
 
-    it('allows the user to submit a co-pilot referral', function () {
-        Event::fake([
-            ApplicationCreated::class,
-            LeadCreated::class,
-        ]);
-
-        $principal = User::factory()
-            ->referralAgreementExecutor()
-            ->groupAppManager()
-            ->withDefaultGroup()
-            ->create();
-
-        $supportsCoPilot = ReferralHub::factory()
-            ->for($principal->defaultGroup)
-            ->create([
-                'supports_co_pilot' => true,
-            ]);
-
-        postJson(
-            route('api.v2.partner-portal.referrals.store'),
-            [
-                'referralHubId' => $supportsCoPilot->id,
-                'isForBusiness' => true,
-                'loanAmount' => 12_000,
-                'loanPurpose' => null,
-                'referralType' => ReferralType::CoPilot->value,
-                'firstName' => 'John',
-                'lastName' => 'Doe',
-                'mobileNumber' => '0412345678',
-                'email' => 'john@doe.com',
-                'hasClientsConsent' => true,
-            ],
-            $this->authenticateAs($this->actor)
-        )
-            ->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(ReferralData::class)
-                ->and($response->json())
-                ->submittedTo->id->toBe($supportsCoPilot->id)
-                ->submittedBy->id->toBe($this->actor->id)
-                ->client->mobile->toBe('0412345678')
-                ->client->fullName->toBe('John Doe')
-                ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
-                ->status->toBe(ApplicationStatus::draft()->value)
-                ->referralType->toBe(ReferralType::CoPilot->value)
-                ->security->toBe('No')
-                ->isForBusiness->toBeTrue()
-            );
-
-        Event::assertDispatched(ApplicationCreated::class);
-        Event::assertDispatched(LeadCreated::class);
-    });
-
     it('will handle a request when the employer name is null', function () {
         Event::fake([
             ApplicationCreated::class,
@@ -417,29 +364,6 @@ describe(CreateReferralController::class, function () {
             ->assertValidationFields(
                 'referralHubId',
                 'loanPurpose',
-            );
-    });
-
-    it('rejects a co-pilot referral if the selected hub does not support it', function () {
-        postJson(
-            route('api.v2.partner-portal.referrals.store'),
-            [
-                'referralHubId' => $this->referralHub->id,
-                'isForBusiness' => true,
-                'loanAmount' => 12_000,
-                'loanPurpose' => null,
-                'referralType' => ReferralType::CoPilot->value,
-                'firstName' => 'John',
-                'lastName' => 'Doe',
-                'mobileNumber' => '0412345678',
-                'email' => 'john@doe.com',
-                'hasClientsConsent' => true,
-            ],
-            $this->authenticateAs($this->actor)
-        )
-            ->assertUnprocessable()
-            ->assertValidationFields(
-                'referralType',
             );
     });
 

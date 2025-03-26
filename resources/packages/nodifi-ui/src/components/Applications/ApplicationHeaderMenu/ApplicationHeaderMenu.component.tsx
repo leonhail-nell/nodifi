@@ -170,6 +170,7 @@ export const ApplicationHeaderMenu = ({
 
     return [
       {
+        disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
         label: 'Send Fact Find',
         onClick: handleSendFactFind,
         icon: <DescriptionOutlined />,
@@ -211,7 +212,7 @@ export const ApplicationHeaderMenu = ({
         label: 'Print Application',
         onClick: handleNewPrintApplication,
         icon: isPrintingIndividualPdf ? <CircularProgress size={24} sx={{ ml: 0.2 }} /> : <PrintOutlined />,
-        disabled: isPrintingIndividualPdf || applicationData?.applicationUserContext?.isEditApplicationDisabled,
+        disabled: isPrintingIndividualPdf,
         divider: true,
       },
       {

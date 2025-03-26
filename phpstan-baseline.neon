@@ -36971,11 +36971,6 @@ parameters:
 			path: app/PartnerPortal/Referrals/Http/Controllers/CreateReferralController.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\ReferralHub\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\ReferralHub\\>\\:\\:\\$supports_co_pilot\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Controllers/CreateReferralController.php
-
-		-
 			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/PartnerPortal/Referrals/Http/Controllers/CreateReferralController.php
@@ -37019,11 +37014,6 @@ parameters:
 			message: "#^Parameter \\$user of callable App\\\\PartnerPortal\\\\Referrals\\\\Actions\\\\ListReferrals expects App\\\\User, App\\\\User\\|null given\\.$#"
 			count: 1
 			path: app/PartnerPortal/Referrals/Http/Controllers/ListReferralsController.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\ReferralHub\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\ReferralHub\\>\\:\\:\\$supports_co_pilot\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Requests/CreateReferralRequest.php
 
 		-
 			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"

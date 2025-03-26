@@ -403,4 +403,54 @@ describe(SubmitCoPilotController::class, function () {
         Queue::assertPushed(SyncReferredByApplication::class);
         Queue::assertPushed(PushApplicationToNodifiCrm::class);
     });
+
+    it('allows submission of a co-pilot application if created via the original lead process', function () {
+        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        Event::fake(TriggeredService::class);
+
+        $application = Application::factory()
+            ->coPilotApplication()
+            ->create([
+                'owner_user_id' => ($user = $this->resolveActor('user'))->id,
+            ]);
+
+        $user->defaultGroup->settings->canSubmitCoPilot = true;
+        $user->defaultGroup->save();
+        Passport::actingAs($user->refresh());
+
+        $flow = Flow::factory()->create([
+            'slug' => config('nodifi-api-service-init-data.flow_group.b2b-commercial-asset.default'),
+        ]);
+        $status = $application->flowStatuses()->create();
+        $status->flow()->associate($flow)->save();
+
+        $layout = Layout::factory()->create();
+        collect(['First', 'Second', 'Third', 'Fourth', 'Fifth'])
+            ->map(fn (string $name, int $key): Step => Step::make([
+                'name' => $name,
+                'index' => $key + 1,
+            ]))
+            ->each(function (Step $step) use ($layout, $flow) {
+                $step->flow()->associate($flow);
+                $step->layout()->associate($layout);
+                $step->save();
+            });
+        $flow->update([
+            'config' => Flow::configuration($flow->id),
+        ]);
+
+        postJson(route('api.v2.applications.enablement.submit-copilot', [
+            'application' => $application->guid,
+        ]))->assertCreated();
+
+        expect($application->refresh())
+            ->assisterSubmissions()->active()->count()->toEqual(1)
+            ->status->toEqual(ApplicationStatus::review())
+            ->stage->toEqual(ApplicationStage::applicationReview())
+            ->locked->toEqual(1);
+
+        Event::assertDispatched(TriggeredService::class);
+    });
 });

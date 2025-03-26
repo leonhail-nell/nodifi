@@ -29,6 +29,10 @@ export const NavigationProvider = () => {
     throw new Error('Applicant Type is required.');
   }
 
+  if (application?.applicationUserContext?.isEditApplicationDisabled) {
+    return <Navigate to={`/v2/applications/${applicationGuid}`} replace />;
+  }
+
   if (applicationIsSuccess && !pathname.includes(application.applicationFormType)) {
     return <Navigate to={`/v2/applications/${applicationGuid}/${application.applicationFormType}`} replace />;
   }

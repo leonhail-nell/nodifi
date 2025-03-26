@@ -16,7 +16,8 @@ class AuthorizeApplicationForms
     const LOCKED_ROUTES_WHITELIST = [
         'api.v2.applications.enablement.quotes.store',
         'api.v2.applications.enablement.quotes.destroy',
-        'api.v2.applications.enablement.invite-applicant',
+        'api.v2.applications.enablement.print-business-application.store',
+        'api.v2.applications.enablement.print-individual-application.store',
         'api.v2.calculators.structured-payments.calculator.create-or-update',
     ];
 

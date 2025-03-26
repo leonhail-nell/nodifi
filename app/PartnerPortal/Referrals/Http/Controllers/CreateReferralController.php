@@ -6,15 +6,13 @@ namespace App\PartnerPortal\Referrals\Http\Controllers;
 
 use App\Actions\Referral\CreateReferral;
 use App\Data\Referral\ReferralData as Referral;
-use App\Enums\ReferralType;
 use App\Http\Controllers\Controller;
 use App\Models\Application\ReferralHub;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
-use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
-class CreateReferralController extends Controller
+final class CreateReferralController extends Controller
 {
     public function __invoke(
         CreateReferralRequest $request,
@@ -28,11 +26,6 @@ class CreateReferralController extends Controller
         throw_if(
             is_null($referralHub?->group) || $referralHub->group->groupAppManagers()->isEmpty(),
             new RuntimeException('Referral hub does not have any group app managers.')
-        );
-
-        throw_if(
-            ! $referralHub->supports_co_pilot && $request->enum('referralType', ReferralType::class) === ReferralType::CoPilot,
-            ValidationException::withMessages(['referralType' => 'You may not submit co-pilot referrals to this referral hub.'])
         );
 
         return ReferralData::fromApplication(

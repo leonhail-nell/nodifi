@@ -485,3 +485,31 @@ describe(ListReferrals::class, function () {
             ->lastPage()->toBe(1);
     });
 });
+
+it('will also return any new co-pilot applications which no longer have a lead attached to them', function () {
+    $soleTraderCoPilot = Application::factory()
+        ->for($this->actor, 'referredBy')
+        ->for(ReferralHub::factory()->supportsCoPilots()->create(), 'referredTo')
+        ->commercialSoleTrader()
+        ->create();
+
+    $companyCoPilot = Application::factory()
+        ->for($this->actor, 'referredBy')
+        ->for(ReferralHub::factory()->supportsCoPilots()->create(), 'referredTo')
+        ->commercialEntity()
+        ->create();
+
+    $referrals = $this->action->__invoke(
+        user: $this->actor,
+        page: 1,
+        perPage: 10,
+    );
+
+    expect($companyCoPilot->lead)->toBeNull();
+    expect($soleTraderCoPilot->lead)->toBeNull();
+
+    expect($referrals)
+        ->total()->toBe(52)
+        ->currentPage()->toBe(1)
+        ->lastPage()->toBe(6);
+});

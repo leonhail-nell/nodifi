@@ -1,4 +1,5 @@
 import { PageLoader } from '@/components';
+import { ApplicationLayoutEvent } from '@/constants';
 import { useGetReferral } from '@/hooks';
 import { ViewReferral } from '@/pages';
 import { EnumsReferralType } from '@/types/enums';
@@ -12,9 +13,10 @@ export const ReferralLoader = () => {
     return <PageLoader isLoading />;
   }
 
-  return referral?.referralType === EnumsReferralType.CoPilot ? (
-    <Navigate to={`/v2/applications/${id}/loan-details`} />
-  ) : (
-    <ViewReferral referral={referral} />
-  );
+  if (referral?.referralType === EnumsReferralType.CoPilot) {
+    dispatchEvent(new Event(ApplicationLayoutEvent.HideNavigation));
+    return <Navigate to={`/v2/applications/${id}/loan-details`} />;
+  }
+
+  return <ViewReferral referral={referral} />;
 };

@@ -9,7 +9,7 @@
 </script>
 
 <template>
-  <Head title="New Referral" />
+  <Head title="New Tick n Flick Referral" />
 
   <ReactWrapper
     :token="nodifiCloudAccessToken"

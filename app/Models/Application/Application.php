@@ -1142,7 +1142,6 @@ class Application extends Model
     public function scopeReferrals(Builder $query, User $user): void
     {
         $query
-            ->whereHas('leads')
             ->whereNotNull('referred_to_id')
             ->whereNotNull('referred_by_id')
             ->where(function ($query) use ($user) {
