@@ -128,6 +128,9 @@ class UpdateLoanData extends Data
             'risk_fee_financed' => true,
             'ppsr_fee_financed' => true,
             'other_bank_fees_financed' => true,
+            'actual_risk_fee' => $result->riskFee->toFloat(),
+            'actual_ppsr_fee' => $result->ppsrFee->toFloat(),
+            'actual_payment_terms' => $quoteSetting->payment_terms,
         ]);
     }
 }

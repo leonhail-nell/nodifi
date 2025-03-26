@@ -67,7 +67,7 @@ final class UpdateBidLenderData extends Data
             'risk_fee' => $result->riskFee->toDecimal(),
             'ppsr_fee' => $result->ppsrFee->toDecimal(),
             'monthly_account_fee' => $result->monthlyAccountFee->toDecimal(),
-            'payment_terms' => null,
+            'payment_terms' => $quoteSetting->payment_terms,
             'base_rate' => (float) $result->interestRate,
             'customer_rate' => (float) $result->customerRate,
             'brokerage_commission' => $result->commission->toDecimal(),

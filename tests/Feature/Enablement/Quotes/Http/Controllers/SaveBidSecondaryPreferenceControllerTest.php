@@ -168,6 +168,10 @@ it('sets the secondary bid lender actuals based on selected lender comparison da
 
     Passport::actingAs($actor);
 
+    $application->applicationQuotes->first()->lenderComparison->update([
+        'payment_terms' => PaymentTerm::inArrears()->value,
+    ]);
+
     postJson(
         uri: route('api.v2.applications.enablement.quotes.bid-secondary-preference.store', [
             'application' => $application->guid,
@@ -194,7 +198,7 @@ it('sets the secondary bid lender actuals based on selected lender comparison da
         ->risk_fee->toBe('499.00')
         ->ppsr_fee->toBe('0.00')
         ->monthly_account_fee->toBe('9.90')
-        ->payment_terms->toBeNull()
+        ->payment_terms->toBe(PaymentTerm::inArrears()->value)
         ->base_rate->toBe('7.69')
         ->customer_rate->toBe('9.69')
         ->brokerage_commission->toBe('1524.95')

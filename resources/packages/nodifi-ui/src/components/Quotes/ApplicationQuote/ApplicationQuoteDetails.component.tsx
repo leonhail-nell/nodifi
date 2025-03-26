@@ -49,7 +49,7 @@ export const ApplicationQuoteDetails = ({ quoteDetails }: { quoteDetails: Select
           <QuoteDetailsRow fieldName={'Monthly Account Keeping (AKF)'} value={monthlyAccountFee} />
           <QuoteDetailsRow fieldName={'Monthly Payment (inc AKF)'} value={monthlyPayment} />
           <QuoteDetailsRow fieldName={'Origination Fee'} value={originationFee} />
-          <QuoteDetailsRow fieldName={'Bank Fees'} value={bankSetupFee} />
+          <QuoteDetailsRow fieldName={'Establishment Fee'} value={bankSetupFee} />
           <QuoteDetailsRow fieldName={'Total Commission'} value={totalCommission} />
           <QuoteDetailsRow fieldName={'Risk Fee'} value={riskFee} />
           <QuoteDetailsRow fieldName={'PSSR Fee'} value={ppsrFee} noBorderBottom />

@@ -30,7 +30,10 @@ describe('Lender Comparison', () => {
       .siblings()
       .should('have.text', selectedQuote?.amountFinanced.currency);
 
-    cy.contains('td', 'Bank Fees').should('exist').siblings().should('have.text', selectedQuote?.bankSetupFee.currency);
+    cy.contains('td', 'Establishment Fee')
+      .should('exist')
+      .siblings()
+      .should('have.text', selectedQuote?.bankSetupFee.currency);
 
     cy.contains('td', 'Total Commission')
       .should('exist')
