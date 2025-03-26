@@ -151,6 +151,10 @@ class Group extends Resource
 
             HasMany::make('Users'),
 
+            HasMany::make('Lenders')
+                ->hideWhenCreating()
+                ->hideWhenUpdating(),
+
             HasMany::make('ReferralHubAgreements', 'agreements', ReferralHubAgreement::class)
                 ->hideWhenCreating()
                 ->hideWhenUpdating(),

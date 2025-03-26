@@ -85,10 +85,6 @@ class Lender extends Resource
                 ->default(false)
                 ->readonly(),
 
-            Boolean::make('Show on Privacy')
-                ->filterable()
-                ->default(false),
-
             BelongsToMany::make('Group', 'groups')
                 ->nullable(),
 

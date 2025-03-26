@@ -202,18 +202,16 @@
         <h2 style="font-size: 12px; margin-bottom: 12px;">Schedule of Credit and Insurance Providers</h2>
 
         <table>
-            <tr>
-                @foreach($lenders->chunk($lenders->count() / 2) as $row)
-                    <td style="width: 50%; padding-right: 16px;">
-                        @foreach($row as $lender)
-                            <div style="margin-bottom: 8px;">
-                                <div class="text-sm color-gray">{{ $lender->name }}</div>
-                                <div class="text-sm color-light-gray">{{ $lender->website_url }}</div>
-                            </div>
-                        @endforeach
-                    </td>
+            @foreach($lenders->chunk(2) as $row)
+                <tr>
+                @foreach($row as $lender)
+                        <td style="width: 50%; padding-right: 16px; padding-bottom: 8px">
+                            <div class="text-sm color-gray">{{ $lender->name }}</div>
+                            <div class="text-sm color-light-gray">{{ $lender->website_url }}</div>
+                        </td>
                 @endforeach
-            </tr>
+                </tr>
+                @endforeach
         </table>
     </div>
 @endsection

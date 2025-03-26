@@ -68,7 +68,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::resource(User::class)->icon('user'),
                 MenuSection::resource(Group::class)->icon('user-group'),
                 MenuSection::resource(Application::class)->icon('clipboard-list'),
-                MenuSection::resource(TenantLender::class)->icon('money'),
+                MenuSection::resource(TenantLender::class)->icon('currency-dollar'),
 
                 MenuSection::make('Referral Hubs', [
                     MenuItem::resource(ReferralHub::class)->name('Hubs'),
