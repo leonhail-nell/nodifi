@@ -18,6 +18,11 @@ class UpdateSecondaryLenderRequest extends FormRequest
         $isUnsecured = $this->application->loan->isUnsecured();
 
         return [
+            'requiredLoanAmount' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
             'lender' => [
                 'nullable',
                 Rule::exists(Lender::class, 'id'),
@@ -28,6 +33,11 @@ class UpdateSecondaryLenderRequest extends FormRequest
             ],
             'balloon' => [
                 Rule::excludeIf($isUnsecured),
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'customerRate' => [
                 'nullable',
                 'numeric',
                 'min:0',

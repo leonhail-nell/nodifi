@@ -247,3 +247,21 @@ it('gets on panel lenders associated when a group is created', function () {
 
     expect($group->lenders)->toHaveCount(Lender::onPanel()->count());
 });
+
+it('creates a formatted full address from the relevant group fields', function (string $expected, ?string $address, ?string $suburb, ?AuState $state, ?string $postcode) {
+    $group = Group::factory()->create([
+        'address' => $address,
+        'suburb' => $suburb,
+        'state' => $state,
+        'postcode' => $postcode,
+    ]);
+
+    expect($group->full_address)->toBe($expected);
+})->with([
+    'all fields' => ['123 Fake Street, Sydney, New South Wales 2000', '123 Fake Street', 'Sydney', AuState::NSW, '2000'],
+    'missing state' => ['123 Fake Street, Sydney, 2000', '123 Fake Street', 'Sydney', null, '2000'],
+    'missing suburb' => ['123 Fake Street, New South Wales 2000', '123 Fake Street', null, AuState::NSW, '2000'],
+    'missing address' => ['Sydney, New South Wales 2000', null, 'Sydney', AuState::NSW, '2000'],
+    'missing postcode' => ['123 Fake Street, Sydney, New South Wales', '123 Fake Street', 'Sydney', AuState::NSW, null],
+    'missing all' => ['', null, null, null, null],
+]);

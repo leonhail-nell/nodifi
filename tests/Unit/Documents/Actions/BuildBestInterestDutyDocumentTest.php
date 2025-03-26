@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Documents;
 
 use App\Documents\Actions\BuildBestInterestDutyDocument;
+use App\Enums\AuState;
 use App\Models\Application\Application;
 use App\Models\Application\BidLender;
 use App\Models\Application\Group;
@@ -44,7 +45,10 @@ it('gets data from mycrm and generates a bid document', function () {
 
     $group = Group::factory()->create([
         'name' => 'Some Broker Group',
-        'address' => '123 Fake Street, Adelaide SA 5000',
+        'address' => '123 Fake Street',
+        'suburb' => 'Adelaide',
+        'state' => AuState::SA->value,
+        'postcode' => '5000',
         'abn' => '12345678910',
     ]);
 
@@ -80,7 +84,7 @@ it('gets data from mycrm and generates a bid document', function () {
         ->and($bid['broker']['account'])
         ->name->toBe('Some Credit Rep')
         ->partner_name->toBe('Some Broker Group')
-        ->full_address->toBe('123 Fake Street, Adelaide SA 5000')
+        ->full_address->toBe('123 Fake Street, Adelaide, South Australia 5000')
         ->credit_auth_details->toBe('Australian Credit License Number: 475676')
         ->abn->toBe('12345678910')
         ->and($bid['broker']['licensee'])

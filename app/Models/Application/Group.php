@@ -22,6 +22,7 @@ use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -33,6 +34,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
+ * @property-read string $full_address
  * @property \App\Data\Groups\GroupSettingsData $settings
  */
 #[
@@ -358,5 +360,18 @@ class Group extends Model implements LodataReadonly
     public function lendersForPrivacy(): BelongsToMany
     {
         return $this->lenders()->wherePivot('show_on_privacy', true);
+    }
+
+    protected function fullAddress(): Attribute
+    {
+        return Attribute::get(
+            fn () => Str::of(collect([
+                $this->address ?? null,
+                $this->suburb ?? null,
+                "{$this->state?->full()} {$this->postcode}",
+            ])->filter()->join(', '))
+                ->squish()
+                ->value()
+        );
     }
 }

@@ -3436,11 +3436,6 @@ parameters:
 			path: app/Documents/Actions/BuildBestInterestDutyDocument.php
 
 		-
-			message: "#^Cannot access property \\$address on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/BuildBestInterestDutyDocument.php
-
-		-
 			message: "#^Cannot access property \\$legal_name on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 1
 			path: app/Documents/Actions/BuildBestInterestDutyDocument.php

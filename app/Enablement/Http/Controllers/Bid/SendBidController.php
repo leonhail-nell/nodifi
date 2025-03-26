@@ -51,7 +51,7 @@ class SendBidController
                 ]),
             );
 
-            (new GenerateBidPdfService($application, false))->run();
+            (new GenerateBidPdfService($application->refresh(), false))->run();
 
             SendBidDocumentToSign::dispatch($application);
         });

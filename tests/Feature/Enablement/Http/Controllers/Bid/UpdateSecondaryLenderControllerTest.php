@@ -137,9 +137,11 @@ describe(UpdateSecondaryLenderController::class, function () {
         patchJson(route('api.v2.applications.enablement.bid.secondary-lender.update', [
             'application' => $application->guid,
         ]), [
+            'requiredLoanAmount' => '20000',
             'lender' => Lender::firstWhere('slug', LenderSlug::Plenti->value)->id,
             'loanTerm' => LoanTerm::TERM_12_MONTHS->value,
             'balloon' => '700',
+            'customerRate' => '2.5',
             'baseRate' => '5.5',
             'brokerage' => '1000',
             'paymentTerms' => PaymentTerm::inAdvance()->value,
@@ -159,9 +161,11 @@ describe(UpdateSecondaryLenderController::class, function () {
         assertDatabaseCount('bids', 1);
         assertDatabaseHas('bid_lenders', [
             'bid_id' => $application->bid->id,
+            'required_loan_amount' => '20000.00',
             'lender_name' => Lender::firstWhere('name', LenderSlug::Plenti->value)->name,
             'loan_term' => (string) LoanTerm::TERM_12_MONTHS->value,
             'balloon_amount' => '700.00',
+            'customer_rate' => '2.50',
             'base_rate' => '5.50',
             'brokerage_commission' => '1000.00',
             'payment_terms' => PaymentTerm::inAdvance()->value,

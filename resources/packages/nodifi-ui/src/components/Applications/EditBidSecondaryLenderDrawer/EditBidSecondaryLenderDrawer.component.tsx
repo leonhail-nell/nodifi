@@ -25,9 +25,11 @@ export const EditBidSecondaryLenderDrawer = () => {
     resolver: zodResolver(editBidSecondaryLenderFormSchema),
     mode: 'onBlur',
     defaultValues: {
+      requiredLoanAmount: '',
       lender: null,
       loanTerm: null,
       balloon: '',
+      customerRate: '',
       baseRate: '',
       brokerage: '',
       paymentTerms: null,
@@ -101,6 +103,23 @@ export const EditBidSecondaryLenderDrawer = () => {
         <Stack spacing={2}>
           <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, xl: 4 }}>
             <FieldWrapper
+              fieldId={'requiredLoanAmount'}
+              label={'Required Amount'}
+              error={!!errors.requiredLoanAmount}
+              errorMessage={errors.requiredLoanAmount?.message}
+              renderField={(error, id) => (
+                <CurrencyField
+                  id={id}
+                  control={control}
+                  name={'requiredLoanAmount'}
+                  error={error}
+                  decimalScale={2}
+                  placeholder={'0.00'}
+                />
+              )}
+            />
+
+            <FieldWrapper
               fieldId={'lender'}
               label={'Lender'}
               error={!!errors.lender}
@@ -169,6 +188,16 @@ export const EditBidSecondaryLenderDrawer = () => {
                 )}
               />
             )}
+
+            <FieldWrapper
+              fieldId={'customerRate'}
+              label={'Customer Rate'}
+              error={!!errors.customerRate}
+              errorMessage={errors.customerRate?.message}
+              renderField={(error, id) => (
+                <PercentageField id={id} control={control} name={'customerRate'} error={error} />
+              )}
+            />
 
             <FieldWrapper
               fieldId={'baseRate'}

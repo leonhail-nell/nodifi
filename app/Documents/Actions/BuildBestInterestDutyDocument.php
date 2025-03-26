@@ -68,7 +68,9 @@ final readonly class BuildBestInterestDutyDocument
                 account: new Account(
                     name: $owner->name,
                     partnerName: $application->group->name,
-                    fullAddress: $application->group->address ?: 'N/A',
+                    fullAddress: filled($application->group) && $application->group->full_address !== ''
+                        ? $application->group->full_address
+                        : 'N/A',
                     creditAuthDetails: $creditLicense->formatDetails(),
                     abn: $application->group->abn ?: 'N/A',
                 ),

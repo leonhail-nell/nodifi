@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Enums\BidLenderType;
+use App\Enums\YesNo;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
 use App\Models\Application\Application;
@@ -678,7 +679,7 @@ trait BidPDF
         return [
             'Purchase & Payout Amount' => '$ '.number_format(($purchase->purchase_price + $purchase->payout_amount), 2),
             'Deposit & Trade in Amount' => '$ '.number_format(($purchase->cash_deposit + $purchase->trade_in_amount), 2),
-            'Have found the asset?' => $purchase->vendor_known,
+            'Have found the asset?' => YesNo::fromBooleanValue($purchase->isVendorKnown())?->value,
         ];
     }
 

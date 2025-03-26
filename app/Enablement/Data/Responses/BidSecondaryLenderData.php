@@ -17,9 +17,11 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class BidSecondaryLenderData extends Data
 {
     public function __construct(
+        public ?Money $requiredLoanAmount,
         public ?LenderData $lender,
         public ?LoanTerm $loanTerm,
         public ?Money $balloon,
+        public ?string $customerRate,
         public ?string $baseRate,
         public ?Money $brokerageIncGst,
         public ?PaymentTerm $paymentTerms,
@@ -34,9 +36,11 @@ final class BidSecondaryLenderData extends Data
     public static function fromBidLender(?BidLender $bidLender): self
     {
         return new self(
+            requiredLoanAmount: Money::makeWhen($bidLender?->required_loan_amount),
             lender: LenderData::tryFrom(Lender::firstWhere('name', $bidLender?->lender_name)),
             loanTerm: LoanTerm::tryFromNull((int) $bidLender?->loan_term),
             balloon: Money::makeWhen($bidLender?->balloon_amount),
+            customerRate: $bidLender?->customer_rate,
             baseRate: $bidLender?->base_rate,
             brokerageIncGst: Money::makeWhen($bidLender?->brokerage_commission),
             paymentTerms: PaymentTerm::tryFromNull($bidLender?->payment_terms),

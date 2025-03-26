@@ -104,9 +104,11 @@ final class UpdateBidLenderData extends Data
     {
         return static::defaultOptional([
             'lender_type' => BidLenderType::Alternative->value,
+            'required_loan_amount' => $request->input('requiredLoanAmount'),
             'lender_name' => Lender::find($request->integer('lender'))?->name,
             'loan_term' => $request->input('loanTerm'),
             'balloon_amount' => $request->input('balloon'),
+            'customer_rate' => $request->input('customerRate'),
             'base_rate' => $request->input('baseRate'),
             'brokerage_commission' => $request->input('brokerage'),
             'payment_terms' => $request->input('paymentTerms'),

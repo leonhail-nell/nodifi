@@ -59,7 +59,7 @@ export const LoanSummaryPanel = ({
 
           <KeyValue keyText={'Total Financed'} valueText={lenderDetails?.totalAmountFinanced.currency} />
 
-          <KeyValue keyText={'Monthly Fee'} valueText={lenderDetails?.requiredAmount.currency} />
+          <KeyValue keyText={'Monthly Fee'} valueText={lenderDetails?.monthlyAccountKeepingFee?.currency} />
 
           <KeyValue keyText={'Monthly Payment'} valueText={lenderDetails?.monthlyRepayment?.currency} />
         </LayoutGrid>

@@ -6,9 +6,11 @@ const transformResponse = (
   data: App.Enablement.Data.Responses.BidSecondaryLenderData
 ): EditBidSecondaryLenderFormSchemaType => {
   return {
+    requiredLoanAmount: data?.requiredLoanAmount?.value ?? '',
     lender: data?.lender?.id.toString() || null,
     loanTerm: data?.loanTerm ? String(data.loanTerm) : null,
     balloon: data?.balloon?.value ?? '',
+    customerRate: data?.customerRate ?? '',
     baseRate: data?.baseRate ?? '',
     brokerage: data?.brokerageIncGst?.value ?? '',
     paymentTerms: data?.paymentTerms ?? null,
