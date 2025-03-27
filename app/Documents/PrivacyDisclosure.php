@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Storage;
 
 class PrivacyDisclosure implements CanGeneratePdf, Document
 {
     use DefaultPdfGenerator;
+    use RendersImages;
 
     public function __construct(
         private Application $application,
@@ -38,9 +39,7 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
     public function data(): array
     {
         return [
-            'logoPath' => $this->application->group?->settings->theme->logoPath
-                ? Storage::path($this->application->group->settings->theme->logoPath)
-                : resource_path('/img/logos/lmgaf.png'),
+            'logoPath' => $this->applicationLogoUrl($this->application),
             'currentDate' => Date::now()->format('d-m-Y'),
             'partnerLegalEntityName' => $this->partnerLegalEntityName,
             'partnerAbn' => $this->partnerAbn,

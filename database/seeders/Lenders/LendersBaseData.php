@@ -735,6 +735,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::MoneyMe->value,
             'logo' => 'lender-logo-moneyme',
             'business_name' => 'MoneyMe Financial Group Pty Ltd',
+            'website_url' => 'https://www.moneyme.com.au',
             'active' => true,
             'on_panel' => true,
         ],

@@ -202,7 +202,7 @@
         <h2 style="font-size: 12px; margin-bottom: 12px;">Schedule of Credit and Insurance Providers</h2>
 
         <table>
-            @foreach($lenders->chunk(2) as $row)
+            @foreach($lenders->chunk(3) as $row)
                 <tr>
                 @foreach($row as $lender)
                         <td style="width: 50%; padding-right: 16px; padding-bottom: 8px">

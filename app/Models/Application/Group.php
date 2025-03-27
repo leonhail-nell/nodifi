@@ -359,7 +359,7 @@ class Group extends Model implements LodataReadonly
 
     public function lendersForPrivacy(): BelongsToMany
     {
-        return $this->lenders()->wherePivot('show_on_privacy', true);
+        return $this->lenders()->wherePivot('show_on_privacy', true)->orderBy('name');
     }
 
     protected function fullAddress(): Attribute
