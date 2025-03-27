@@ -69,7 +69,7 @@ describe(GetLoanDetailsController::class, function () {
                     ->isUnsecured->toBeTrue()
                     ->lenderDetailsData->not->toBeEmpty()
                     ->lenderDetailsData->otherLenderName->toBe('Other Lender')
-                    ->lenderDetailsData->balloon->toBeNull()
+                    ->lenderDetailsData->balloon->amount->value->toBe('1000.00')
                     ->lenderDetailsData->paymentTerms->toBeNull()
                     ->lenderDetailsData->personalLoanReason->toBe(PersonalLoanReason::homeImprovements()->value)
                     ->fundingInsuranceData->not->toBeEmpty()
@@ -101,7 +101,7 @@ describe(GetLoanDetailsController::class, function () {
                     ->id->toBe($application->loan->id)
                     ->isUnsecured->toBeFalse()
                     ->lenderDetailsData->not->toBeEmpty()
-                    ->lenderDetailsData->balloon->value->toBe('1000.00')
+                    ->lenderDetailsData->balloon->amount->value->toBe('1000.00')
                     ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
                     ->fundingInsuranceData->not->toBeEmpty()
                     ->fundingRequirementsData->not->toBeEmpty()
@@ -135,7 +135,7 @@ describe(GetLoanDetailsController::class, function () {
                     ->id->toBe($application->loan->id)
                     ->isUnsecured->toBeFalse()
                     ->lenderDetailsData->not->toBeEmpty()
-                    ->lenderDetailsData->balloon->value->toBe('1000.00')
+                    ->lenderDetailsData->balloon->amount->value->toBe('1000.00')
                     ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
                     ->fundingInsuranceData->not->toBeEmpty()
                     ->fundingRequirementsData->not->toBeEmpty()
@@ -159,13 +159,14 @@ describe(GetLoanDetailsController::class, function () {
 
         getJson(route('api.v2.applications.enablement.loan-details', [
             'application' => $application->guid,
-        ]))->assertOk()
+        ]))
+            ->assertOk()
             ->tap(function (TestResponse $response) use ($application) {
                 expect($response->json())
                     ->id->toBe($application->loan->id)
                     ->isUnsecured->toBeTrue()
                     ->lenderDetailsData->not->toBeEmpty()
-                    ->lenderDetailsData->balloon->value->toBeNull()
+                    ->lenderDetailsData->balloon->amount->value->toBe('1000.00')
                     ->lenderDetailsData->paymentTerms->toBeNull()
                     ->lenderDetailsData->personalLoanReason->toBeNull()
                     ->fundingInsuranceData->not->toBeEmpty()

@@ -1,4 +1,5 @@
 import {
+  BalloonForm,
   BaseDrawer,
   FeesRequirements,
   FieldWrapper,
@@ -22,6 +23,7 @@ import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from
 import {
   CalculatorsStructuredPaymentsEnumsPaymentFrequency,
   EnumsApplicationsProductType,
+  EnumsFinancialMethod,
   NodifiEnumValuesFrequency,
   TypeOfEnumsApplicationsProductType,
 } from '@/types/enums';
@@ -107,7 +109,11 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       lender: '',
       otherLenderName: '',
       loanReference: '',
-      balloon: '',
+      balloon: {
+        method: EnumsFinancialMethod.Dollar,
+        amount: '',
+        percentage: '',
+      },
       loanRate: '',
       baseRate: '',
       brokerage: '',
@@ -150,7 +156,11 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         lender: loanDetails?.lenderDetailsData.lender?.id.toString() ?? '',
         otherLenderName: loanDetails?.lenderDetailsData.otherLenderName ?? '',
         loanReference: loanDetails?.lenderDetailsData.loanReference ?? '',
-        balloon: loanDetails?.lenderDetailsData.balloon?.value ?? '',
+        balloon: {
+          method: loanDetails?.lenderDetailsData.balloon?.method ?? EnumsFinancialMethod.Dollar,
+          amount: loanDetails?.lenderDetailsData.balloon?.amount.value ?? '',
+          percentage: loanDetails?.lenderDetailsData.balloon?.percentage.toString() ?? '',
+        },
         loanRate: loanDetails?.lenderDetailsData.loanRate?.toString() ?? '',
         baseRate: loanDetails?.lenderDetailsData.baseRate?.toString() ?? '',
         brokerage: loanDetails?.lenderDetailsData.brokerageIncGst?.value ?? '',
@@ -251,6 +261,9 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       }
 
       if (productType === EnumsApplicationsProductType.PersonalLoan) {
+        setValue('balloon.method', EnumsFinancialMethod.Dollar);
+        setValue('balloon.amount', '');
+        setValue('balloon.percentage', '');
         setValue('gstFreeAmount', '');
         setValue('isGstExempt', false);
         setValue('isCarLoan', false);
@@ -277,6 +290,9 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       }
 
       if (productType === EnumsApplicationsProductType.BusinessFunding) {
+        setValue('balloon.method', EnumsFinancialMethod.Dollar);
+        setValue('balloon.amount', '');
+        setValue('balloon.percentage', '');
         setValue('gstFreeAmount', '');
         setValue('isGstExempt', false);
         setValue('isCarLoan', false);
@@ -285,6 +301,15 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       }
     },
     [setValue, getValues]
+  );
+
+  const productType = watch('productType');
+
+  const showBalloon = useMemo(
+    () =>
+      productType !== EnumsApplicationsProductType.PersonalLoan &&
+      productType !== EnumsApplicationsProductType.BusinessFunding,
+    [productType]
   );
 
   useCalculatedLoanFields(application, setValue, watch, handleSubmit);
@@ -353,10 +378,6 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
               </LayoutGrid>
             </LoanDetailsSection>
 
-            <LoanDetailsSection title="Term">
-              <LoanTermForm control={control} isClosed={applicationData.closed} />
-            </LoanDetailsSection>
-
             <LoanDetailsSection title="Loan Details">
               <LenderLoanDetails control={control} lenders={lenders} register={register} watch={watch} />
             </LoanDetailsSection>
@@ -364,6 +385,16 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
             <LoanDetailsSection title="Funding">
               <LoanFundingForm control={control} watch={watch} setValue={setValue} />
             </LoanDetailsSection>
+
+            <LoanDetailsSection title="Term">
+              <LoanTermForm control={control} isClosed={applicationData.closed} />
+            </LoanDetailsSection>
+
+            {showBalloon && (
+              <LoanDetailsSection title="Balloon">
+                <BalloonForm control={control} />
+              </LoanDetailsSection>
+            )}
 
             <LoanDetailsSection title="Fees and Requirements" subtitle="All fees are inclusive of GST">
               <Stack spacing={2}>

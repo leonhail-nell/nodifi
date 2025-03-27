@@ -25,13 +25,6 @@ export const LenderLoanDetails = ({ control, lenders, register, watch }: LenderL
     [productType]
   );
 
-  const showBalloon = useMemo(
-    () =>
-      productType !== EnumsApplicationsProductType.PersonalLoan &&
-      productType !== EnumsApplicationsProductType.BusinessFunding,
-    [productType]
-  );
-
   const showIndividualRates = useMemo(
     () =>
       productType === EnumsApplicationsProductType.ConsumerLoan ||
@@ -98,25 +91,6 @@ export const LenderLoanDetails = ({ control, lenders, register, watch }: LenderL
           renderField={(error) => <TextField id={'loanReference'} error={error} {...register('loanReference')} />}
         />
 
-        {showBalloon && (
-          <FieldWrapper
-            fieldId={'balloon'}
-            label={'Balloon'}
-            error={!!errors.balloon}
-            errorMessage={errors.balloon?.message}
-            renderField={(error, id) => (
-              <CurrencyField
-                id={id}
-                control={control}
-                name={'balloon'}
-                error={error}
-                decimalScale={2}
-                placeholder={'0.00'}
-              />
-            )}
-          />
-        )}
-
         {showIndividualRates && (
           <FieldWrapper
             fieldId={'loanRate'}
@@ -126,6 +100,14 @@ export const LenderLoanDetails = ({ control, lenders, register, watch }: LenderL
             renderField={(error, id) => <PercentageField id={id} control={control} name={'loanRate'} error={error} />}
           />
         )}
+
+        <FieldWrapper
+          fieldId={'loanRate'}
+          label={'Loan Rate'}
+          error={!!errors.loanRate}
+          errorMessage={errors.loanRate?.message}
+          renderField={(error, id) => <PercentageField id={id} control={control} name={'loanRate'} error={error} />}
+        />
 
         {showIndividualRates && (
           <FieldWrapper

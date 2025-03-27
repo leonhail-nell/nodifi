@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Calculators\StructuredPayments\Data\FixedPayment;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
 use Brick\Math\BigDecimal;
 use Tests\TestCase;
 
@@ -55,4 +55,17 @@ describe(FixedPayment::class, function () {
             0.0525,
         ],
     ]);
+
+    it('returns the percentage as a "units-per-hundred" representation', function () {
+        expect(FixedPayment::amount(new Money(1_00), new Money(1_000)))
+            ->asPercent()
+            ->toFloat()
+            ->toBe(10.0);
+    });
+
+    it('allows values with an "Infinite" percentage', function () {
+        expect(FixedPayment::amount(new Money(1_00), new Money(0)))
+            ->amount->toFloat()->toBe(1_00.0)
+            ->asPercent()->toFloat()->toBe(0.0);
+    });
 });

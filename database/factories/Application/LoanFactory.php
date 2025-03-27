@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\FinancialMethod;
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
@@ -74,6 +75,7 @@ class LoanFactory extends Factory
             'ppsr_fee_financed' => true,
             'other_bank_fees_financed' => true,
             'bank_fees_financed' => true,
+            'balloon_method' => FinancialMethod::Dollar->value,
         ];
     }
 
@@ -557,6 +559,7 @@ class LoanFactory extends Factory
                     'ppsr_fee_financed',
                     'bank_fees_financed',
                     'other_bank_fees_financed',
+                    'balloon_method',
                 ],
                     true)
                 ) {

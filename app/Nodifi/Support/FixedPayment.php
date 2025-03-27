@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Calculators\StructuredPayments\Data;
+namespace App\Nodifi\Support;
 
-use App\Calculators\StructuredPayments\AmortisationCalculator;
+use App\Calculators\Constants;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
@@ -24,31 +24,22 @@ final readonly class FixedPayment
         Money $amount,
         Money $ofAmount,
         BigDecimal $percentage,
-    ): static {
+    ): self {
         return match ($method) {
             FinancialMethod::Dollar => self::amount($amount, $ofAmount),
             FinancialMethod::Percentage => self::percentage($percentage, $ofAmount),
         };
     }
 
-    public static function amount(Money $amount, Money $ofAmount): static
+    public static function amount(Money $amount, Money $ofAmount): self
     {
-        if ($ofAmount->isZero()) {
-            return new static(
-                ofAmount: Money::make(0),
-                amount: Money::make(0),
-                percentage: BigDecimal::of(0),
-                method: FinancialMethod::Dollar,
-            );
-        }
-
-        $percentage = BigDecimal::of(
+        $percentage = $ofAmount->isZero() ? BigDecimal::zero() : BigDecimal::of(
             $amount
                 ->toRational()
                 ->dividedBy($ofAmount->getAmount(), RoundingMode::HALF_EVEN)
                 ->getAmount()
                 ->toFloat()
-        )->toScale(AmortisationCalculator::SCALE, RoundingMode::HALF_EVEN);
+        )->toScale(Constants::DEFAULT_SCALE, RoundingMode::HALF_EVEN);
 
         return new self(
             ofAmount: $ofAmount,
@@ -58,11 +49,11 @@ final readonly class FixedPayment
         );
     }
 
-    public static function percentage(BigDecimal $percentage, Money $ofAmount): static
+    public static function percentage(BigDecimal $percentage, Money $ofAmount): self
     {
         $percentage = $percentage->dividedBy(
             that: 100,
-            scale: AmortisationCalculator::PRECISION,
+            scale: Constants::DEFAULT_PRECISION,
             roundingMode: RoundingMode::HALF_EVEN
         );
 
@@ -72,5 +63,12 @@ final readonly class FixedPayment
             percentage: $percentage,
             method: FinancialMethod::Percentage,
         );
+    }
+
+    public function asPercent(): BigDecimal
+    {
+        return $this->percentage
+            ->multipliedBy(100)
+            ->toScale(2, RoundingMode::HALF_UP);
     }
 }

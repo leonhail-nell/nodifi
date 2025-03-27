@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\UpdateLoanDetailsController;
 use App\Enums\Applications\ProductType;
+use App\Enums\FinancialMethod;
 use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
@@ -31,7 +32,12 @@ beforeEach(function () {
         'lender' => '1',
         'loanReference' => 'A-01234567',
         'paymentTerm' => LoanTerm::TERM_48_MONTHS->value,
-        'balloon' => 1000,
+        'requiredLoanAmount' => 1_000_000,
+        'balloon' => [
+            'amount' => 1_000,
+            'percentage' => 12.34,
+            'method' => FinancialMethod::Dollar->value,
+        ],
         'loanRate' => 2.50,
         'baseRate' => 1.75,
         'brokerage' => 2000,
@@ -86,7 +92,8 @@ describe(UpdateLoanDetailsController::class, function () {
             ),
             data: $this->data,
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertOk()
+        )
+            ->assertOk()
             ->tap(
                 fn (TestResponse $response) => expect($response->json())
                     ->id->toBe($application->loan->id)
@@ -95,7 +102,7 @@ describe(UpdateLoanDetailsController::class, function () {
                     ->settlementDate->toBe('2027-01-01')
                     ->lenderDetailsData->loanReference->toBe('A-01234567')
                     ->lenderDetailsData->paymentTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
-                    ->lenderDetailsData->balloon->value->toBe('1000.00')
+                    ->lenderDetailsData->balloon->amount->value->toBe('1000.00')
                     ->lenderDetailsData->loanRate->toBe(2.50)
                     ->lenderDetailsData->baseRate->toBe(1.75)
                     ->lenderDetailsData->brokerageIncGst->value->toBe('2000.00')
@@ -135,7 +142,11 @@ describe(UpdateLoanDetailsController::class, function () {
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
-                'balloon' => 900,
+                'balloon' => [
+                    'amount' => 900,
+                    'percentage' => 12.34,
+                    'method' => FinancialMethod::Dollar,
+                ],
                 'paymentTerms' => PaymentTerm::inArrears()->value,
                 'saleType' => SaleType::dealer()->value,
             ]),
@@ -144,7 +155,7 @@ describe(UpdateLoanDetailsController::class, function () {
             ->tap(
                 fn (TestResponse $response) => expect($body = $response->json())
                     ->id->toBe($application->loan->id)
-                    ->lenderDetailsData->balloon->value->toBe('900.00')
+                    ->lenderDetailsData->balloon->amount->value->toBe('900.00')
                     ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
                     ->fundingRequirementsData->saleType->toBe(SaleType::dealer()->value)
             );
@@ -181,7 +192,7 @@ describe(UpdateLoanDetailsController::class, function () {
             ->tap(
                 fn (TestResponse $response) => expect($body = $response->json())
                     ->id->toBe($application->loan->id)
-                    ->lenderDetailsData->balloon->value->toBeNull()
+                    ->lenderDetailsData->balloon->amount->value->toBe('0.00')
                     ->lenderDetailsData->paymentTerms->toBeNull()
                     ->lenderDetailsData->personalLoanReason->toBe(PersonalLoanReason::education()->value)
                     ->fundingRequirementsData->saleTypes->toBeNull()
@@ -214,16 +225,20 @@ describe(UpdateLoanDetailsController::class, function () {
             ),
             data: array_merge($this->data, [
                 'productType' => ProductType::BusinessFunding,
-                'balloon' => '23000',
+                'balloon' => [
+                    'amount' => '23000',
+                    'method' => FinancialMethod::Dollar->value,
+                ],
                 'paymentTerms' => PaymentTerm::inArrears()->value,
                 'saleType' => SaleType::dealer()->value,
             ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertOk()
+        )
+            ->assertOk()
             ->tap(
                 fn (TestResponse $response) => expect($response->json())
                     ->id->toBe($application->loan->id)
-                    ->lenderDetailsData->balloon->toBeNull()
+                    ->lenderDetailsData->balloon->amount->value->toBe('0.00')
                     ->lenderDetailsData->paymentTerms->toBeNull()
                     ->fundingRequirementsData->saleType->toBeNull()
             );
@@ -279,7 +294,6 @@ describe(UpdateLoanDetailsController::class, function () {
                 parameters: ['application' => $application->guid]
             ),
             data: array_merge($this->data, [
-                'balloon' => -123.50,
                 'loanRate' => 'this is loan rate',
                 'brokerage' => -123.50,
                 'monthlyRepayment' => false,
@@ -301,7 +315,6 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
-                'balloon',
                 'brokerage',
                 'loanRate',
                 'monthlyAccountFees',

@@ -31,7 +31,7 @@ class LenderDetailsData extends Data
         public ?AppLoanType $loanType,
         public int $paymentTerm,
         public ?PersonalLoanReason $personalLoanReason,
-        public ?Money $balloon,
+        public ?FixedPayment $balloon,
         public ?float $loanRate,
         public ?float $baseRate,
         public ?Money $brokerageIncGst,
@@ -61,9 +61,7 @@ class LenderDetailsData extends Data
                 ? PersonalLoanReason::tryFromNull($loan->personal_loan_reason)
                 : null,
             paymentTerm: $loan->actual_term_payments,
-            balloon: $isSecured
-                ? Money::makeWhen($loan->actual_balloon)
-                : null,
+            balloon: FixedPayment::fromFixedPayment($loan->balloon),
             loanRate: $loan->actual_customer_rate,
             baseRate: $loan->actual_base_rate,
             brokerageIncGst: Money::makeWhen($loan->actual_broker_commission_inc_gst),

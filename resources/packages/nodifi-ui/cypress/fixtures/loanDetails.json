@@ -49,8 +49,12 @@
       "paymentTerm": 12,
       "personalLoanReason": null,
       "balloon": {
-        "value": "1111.00",
-        "currency": "$1,111.00"
+        "amount": {
+          "value": "1111.00",
+          "currency": "$1,111.00"
+        },
+        "method": "$",
+        "percentage": 0
       },
       "loanRate": 10,
       "baseRate": 10,

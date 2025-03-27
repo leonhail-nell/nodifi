@@ -7,6 +7,7 @@ namespace App\Enablement\Actions;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enums\Applications\ProductType;
+use App\Enums\FinancialMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
@@ -45,9 +46,9 @@ class UpdateLoanDetails
                 $data->paymentTerm,
             )->numberOfMonthsInclusive(),
             'actual_term_payments' => $data->paymentTerm,
-            'actual_balloon' => $isSecured
-                ? $data->balloon?->toDecimal()
-                : null,
+            'actual_balloon' => $this->balloonAmount($data),
+            'balloon_percentage' => $this->balloonPercentage($data),
+            'balloon_method' => $this->balloonMethod($data),
             'actual_customer_rate' => $this->customerRate($data),
             'actual_base_rate' => $data->baseRate,
             'actual_broker_commission_inc_gst' => $data->brokerage?->toDecimal(),
@@ -94,6 +95,36 @@ class UpdateLoanDetails
     private function customerRate(UpdateLoanDetailsData $data): ?float
     {
         return $data->loanRate;
+    }
+
+    private function balloonAmount(UpdateLoanDetailsData $data): ?float
+    {
+        return ! in_array($data->productType, [
+            ProductType::PersonalLoan,
+            ProductType::BusinessFunding,
+        ])
+            ? ($data->balloon->amount->toFloat() ?: null)
+            : null;
+    }
+
+    private function balloonMethod(UpdateLoanDetailsData $data): FinancialMethod
+    {
+        return ! in_array($data->productType, [
+            ProductType::PersonalLoan,
+            ProductType::BusinessFunding,
+        ])
+            ? $data->balloon->method
+            : FinancialMethod::Dollar;
+    }
+
+    private function balloonPercentage(UpdateLoanDetailsData $data): ?float
+    {
+        return ! in_array($data->productType, [
+            ProductType::PersonalLoan,
+            ProductType::BusinessFunding,
+        ])
+            ? ($data->balloon->asPercent()->toFloat() ?: null)
+            : null;
     }
 
     private function updateRelatedLoanCalculator(Loan $loan): void

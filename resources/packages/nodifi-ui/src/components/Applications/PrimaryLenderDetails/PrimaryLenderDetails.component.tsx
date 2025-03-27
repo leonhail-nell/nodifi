@@ -3,6 +3,7 @@ import { LenderLogosFromSlug } from '@/constants';
 import { useGetLoanSpecificDetails } from '@/hooks';
 import {
   EnumsApplicationsProductType,
+  EnumsFinancialMethod,
   EnumsLenderSlug,
   EnumsReferralHubsReferralHubLoanType,
   NodifiEnumValuesFrequency,
@@ -36,6 +37,21 @@ export const PrimaryLenderDetails = () => {
       loanDetails?.productType !== EnumsApplicationsProductType.ConsumerLoan &&
       loanDetails?.productType !== EnumsApplicationsProductType.PersonalLoan,
     [loanDetails]
+  );
+
+  const showBalloon = useMemo(
+    () =>
+      loanDetails?.productType !== EnumsApplicationsProductType.PersonalLoan &&
+      loanDetails?.productType !== EnumsApplicationsProductType.BusinessFunding,
+    [loanDetails]
+  );
+
+  const balloonText = useMemo(
+    () =>
+      loanDetails?.lenderDetailsData.balloon?.method === EnumsFinancialMethod.Percentage
+        ? `${loanDetails?.lenderDetailsData.balloon?.percentage}%`
+        : loanDetails?.lenderDetailsData.balloon?.amount.currency,
+    [loanDetails?.lenderDetailsData.balloon]
   );
 
   return (
@@ -101,9 +117,7 @@ export const PrimaryLenderDetails = () => {
           }
         />
 
-        {!loanDetails?.isUnsecured && (
-          <KeyValue keyText={'Balloon'} valueText={loanDetails?.lenderDetailsData.balloon?.currency} />
-        )}
+        {showBalloon && <KeyValue keyText={'Balloon'} valueText={balloonText} />}
 
         {showIndividualRates && (
           <KeyValue

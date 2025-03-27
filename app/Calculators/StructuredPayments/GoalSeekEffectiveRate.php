@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments;
 
+use App\Calculators\Constants;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Illuminate\Log\Logger;
@@ -66,7 +67,7 @@ final class GoalSeekEffectiveRate
                 actualPaymentAmount: $amortisation->actualPaymentAmount,
                 annualEffectiveRate: $effectiveRate->toFloat(),
             ))->schedule,
-            $effectiveRate->toScale(scale: AmortisationCalculator::SCALE, roundingMode: RoundingMode::HALF_EVEN),
+            $effectiveRate->toScale(scale: Constants::DEFAULT_SCALE, roundingMode: RoundingMode::HALF_EVEN),
         ];
     }
 }

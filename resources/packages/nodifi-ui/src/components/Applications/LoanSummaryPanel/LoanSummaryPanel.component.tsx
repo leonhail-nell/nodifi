@@ -2,6 +2,7 @@ import { KeyValue, LayoutGrid, LayoutGridItem, Logo, StyledCard } from '@/compon
 import { LenderLogosFromSlug } from '@/constants';
 import {
   EnumsApplicationsApplicationFormType,
+  EnumsFinancialMethod,
   NodifiEnumValuesAppLoanType,
   NodifiEnumValuesFrequency,
   TypeOfEnumsApplicationsApplicationFormType,
@@ -28,6 +29,14 @@ export const LoanSummaryPanel = ({
   bidSent,
 }: LoanSummaryPanelProps) => {
   const lenderLogo = useMemo(() => LenderLogosFromSlug[lenderDetails?.lender?.slug ?? ''], [lenderDetails]);
+
+  const balloonText = useMemo(
+    () =>
+      lenderDetails?.balloon?.method === EnumsFinancialMethod.Percentage
+        ? `${lenderDetails?.balloon?.percentage}%`
+        : lenderDetails?.balloon?.amount.currency,
+    [lenderDetails]
+  );
 
   return (
     <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50], maxWidth: 350, minWidth: 300 })}>
@@ -111,7 +120,7 @@ export const LoanSummaryPanel = ({
               alignItems={'center'}
               justifyContent={'space-between'}
               keyText={'Balloon'}
-              valueText={lenderDetails?.balloon?.currency}
+              valueText={balloonText}
             />
           )}
 

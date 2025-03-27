@@ -6,9 +6,12 @@ namespace App\Enablement\Support;
 
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
+use App\Enums\FinancialMethod;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
+use Brick\Math\BigDecimal;
 use Carbon\CarbonInterface;
 
 final readonly class LoanDetails
@@ -30,6 +33,9 @@ final readonly class LoanDetails
         public Frequency $paymentFrequency,
         public int $paymentTerm,
         public ?CarbonInterface $settlementDate,
+        public FinancialMethod $balloonMethod,
+        public Money $balloonAmount,
+        public float $balloonPercentage,
     ) {}
 
     public static function fromUpdateLoanDetailsRequest(UpdateLoanDetailsRequest $request, Application $application): self
@@ -51,6 +57,9 @@ final readonly class LoanDetails
             paymentFrequency: Frequency::from($request->input('paymentFrequency')),
             paymentTerm: $request->integer('paymentTerm'),
             settlementDate: $request->date('settlementDate'),
+            balloonMethod: FinancialMethod::tryFromNull($request->input('balloon.method')) ?: FinancialMethod::Dollar,
+            balloonAmount: new Money($request->input('balloon.amount') ?: 0),
+            balloonPercentage: $request->float('balloon.percentage'),
         );
     }
 
@@ -97,6 +106,16 @@ final readonly class LoanDetails
     {
         return $this->settlementDate?->startOfDay()->add(
             $this->paymentFrequency->interval()->times($this->paymentTerm),
+        );
+    }
+
+    public function balloon(): FixedPayment
+    {
+        return FixedPayment::forMethod(
+            method: $this->balloonMethod,
+            amount: $this->balloonAmount,
+            ofAmount: $this->requestedLoanAmount,
+            percentage: BigDecimal::of($this->balloonPercentage ?: 0)
         );
     }
 }

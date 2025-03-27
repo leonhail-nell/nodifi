@@ -1,6 +1,7 @@
 import { isRequiredAmountEnabled } from '@/constants';
 import { useDebounce, useLoanDetailsCalculation } from '@/hooks';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
+import { EnumsApplicationsProductType, EnumsFinancialMethod } from '@/types/enums';
 import { useEffect, useState } from 'react';
 import { UseFormHandleSubmit, UseFormSetValue, UseFormWatch } from 'react-hook-form';
 
@@ -34,6 +35,9 @@ export const useCalculatedLoanFields = (
         'feeRequirements.establishmentFeeFinanced',
         'feeRequirements.otherBankFees',
         'feeRequirements.otherBankFeesFinance',
+        'balloon.method',
+        'balloon.amount',
+        'balloon.percentage',
       ].includes(name);
 
       if (productTypeHasChanged || totalAmountFinancedRequiredUpdating) {
@@ -50,6 +54,17 @@ export const useCalculatedLoanFields = (
     }
 
     setValue('totalAmountFinanced', data.amountFinanced.value);
+
+    if (
+      data.productType !== EnumsApplicationsProductType.PersonalLoan &&
+      data.productType !== EnumsApplicationsProductType.BusinessFunding
+    ) {
+      if (data.balloon.method === EnumsFinancialMethod.Dollar) {
+        setValue('balloon.percentage', data.balloon.percentage.toString());
+      } else {
+        setValue('balloon.amount', data.balloon.amount.value);
+      }
+    }
 
     if (!isRequiredAmountEnabled(data.productType ?? undefined)) {
       setValue('requiredLoanAmount', data.amountRequired.value);

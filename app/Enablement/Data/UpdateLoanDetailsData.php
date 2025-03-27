@@ -6,12 +6,15 @@ namespace App\Enablement\Data;
 
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
+use App\Enums\FinancialMethod;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
+use Brick\Math\BigDecimal;
 use Carbon\CarbonInterface;
 use RuntimeException;
 
@@ -29,7 +32,7 @@ final readonly class UpdateLoanDetailsData
         // Payments.
         public ?Money $requiredLoanAmount,
         public int $paymentTerm,
-        public ?Money $balloon,
+        public FixedPayment $balloon,
         public ?float $baseRate,
         public ?float $loanRate,
         public ?Money $brokerage,
@@ -76,7 +79,12 @@ final readonly class UpdateLoanDetailsData
             personalLoanReason: PersonalLoanReason::tryFromNull($request->input('feeRequirements.personalLoanReason')),
 
             requiredLoanAmount: Money::makeWhen($request->input('requiredLoanAmount')),
-            balloon: Money::makeWhen($request->input('balloon')),
+            balloon: FixedPayment::forMethod(
+                FinancialMethod::tryFromNull($request->input('balloon.method')) ?: FinancialMethod::Dollar,
+                $request->money('balloon.amount'),
+                $request->money('requiredLoanAmount'),
+                BigDecimal::of($request->input('balloon.percentage') ?: 0),
+            ),
             paymentTerm: $request->integer('paymentTerm'),
             loanRate: $request->float('loanRate'),
             baseRate: $request->float('baseRate'),

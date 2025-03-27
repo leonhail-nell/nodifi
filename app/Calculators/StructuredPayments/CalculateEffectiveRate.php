@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments;
 
+use App\Calculators\Constants;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -88,20 +89,20 @@ class CalculateEffectiveRate
 
         $effectiveRatePerMonth = $effectiveRate->dividedBy(
             that: 12,
-            scale: AmortisationCalculator::SCALE,
+            scale: Constants::DEFAULT_SCALE,
             roundingMode: RoundingMode::HALF_EVEN,
         );
 
         return match ($this->paymentFrequency) {
             PaymentFrequency::Fortnightly, PaymentFrequency::Weekly => $effectiveRate->dividedBy(
                 that: $this->paymentFrequency->annualMultiplier(),
-                scale: AmortisationCalculator::SCALE,
+                scale: Constants::DEFAULT_SCALE,
                 roundingMode: RoundingMode::HALF_EVEN,
             ),
             default => BigDecimal::of(pow(
                 BigDecimal::one()->plus($effectiveRatePerMonth->toFloat())->toFloat(),
                 BigDecimal::of(12)->dividedBy($this->paymentFrequency->annualMultiplier())->toFloat(),
-            ))->minus(1)->toScale(scale: AmortisationCalculator::SCALE, roundingMode: RoundingMode::HALF_EVEN)
+            ))->minus(1)->toScale(scale: Constants::DEFAULT_SCALE, roundingMode: RoundingMode::HALF_EVEN)
         };
     }
 }

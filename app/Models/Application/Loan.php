@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Casts;
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Enums\Applications\ProductType;
+use App\Enums\FinancialMethod;
 use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Model;
@@ -15,6 +16,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Nodifi\Support\NormalisePaymentTerm;
 use App\Observers\Application\LoanObserver;
@@ -39,6 +41,7 @@ use Illuminate\Support\Str;
  * @property-read \Brick\Math\BigDecimal $brokerage_net_percentage
  * @property-read float $actual_term_partial_months
  * @property string $consolidated_group_name
+ * @property-read FixedPayment $balloon
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
@@ -63,6 +66,8 @@ class Loan extends Model
         'is_car_loan',
         'lct_applies',
         'is_fuel_efficient',
+        'balloon_method',
+        'balloon_percentage',
     ];
 
     protected $touches = ['application'];
@@ -213,6 +218,8 @@ class Loan extends Model
         'actual_monthly_payments' => 'double',
         'actual_payment_terms' => 'string',
         'actual_balloon' => 'double',
+        'balloon_method' => FinancialMethod::class,
+        'balloon_percentage' => 'double',
         'actual_base_rate' => 'double',
         'actual_customer_rate' => 'double',
         'actual_broker_commission_inc_gst' => 'double',
@@ -444,6 +451,19 @@ class Loan extends Model
             $isForBusiness => AppLoanType::commercialAsset(),
             default => AppLoanType::consumerAsset(),
         };
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Support\FixedPayment, never>
+     */
+    public function balloon(): Attribute
+    {
+        return Attribute::get(fn () => FixedPayment::forMethod(
+            method: $this->balloon_method,
+            amount: Money::make($this->actual_balloon),
+            ofAmount: Money::make($this->actual_required_loan_amount),
+            percentage: BigDecimal::of($this->balloon_percentage ?: 0)
+        ));
     }
 
     protected function totalNaf(): Attribute

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Requests;
 
 use App\Enums\Applications\ProductType;
+use App\Enums\FinancialMethod;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -47,7 +48,19 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'max:255',
             ],
             'balloon' => [
-                Rule::excludeIf($isUnsecured),
+                'nullable',
+                'array:method,amount,percentage',
+            ],
+            'balloon.method' => [
+                'nullable',
+                Rule::enum(FinancialMethod::class),
+            ],
+            'balloon.amount' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'balloon.percentage' => [
                 'nullable',
                 'numeric',
                 'min:0',

@@ -6,11 +6,11 @@ namespace App\Calculators\StructuredPayments;
 
 use App\Calculators\StructuredPayments\Amortisation\Balanced;
 use App\Calculators\StructuredPayments\Amortisation\Standard;
-use App\Calculators\StructuredPayments\Data\FixedPayment;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Money\RationalMoney;
+use App\Nodifi\Support\FixedPayment;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;

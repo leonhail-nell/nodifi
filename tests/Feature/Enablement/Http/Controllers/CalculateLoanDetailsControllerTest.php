@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\Applications\ProductType;
+use App\Enums\FinancialMethod;
 use App\Enums\LoanTerm;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Frequency;
@@ -22,7 +23,11 @@ beforeEach(function () {
         'lender' => '1',
         'loanReference' => 'A-01234567',
         'paymentTerm' => LoanTerm::TERM_48_MONTHS->value,
-        'balloon' => 1000,
+        'balloon' => [
+            'amount' => 1000,
+            'percentage' => 10.0,
+            'method' => FinancialMethod::Percentage,
+        ],
         'loanRate' => 2.50,
         'baseRate' => 1.75,
         'brokerage' => 2000,
@@ -77,6 +82,9 @@ it('returns the correct data structure for a loan', function () {
             ->amountFinanced->value->toBe('36500.12')
             ->totalFinancedFees->value->toBe('4500.00')
             ->totalUpfrontFees->value->toBe('4300.00')
-            ->maturityDate->toBe('2031-01-01'),
+            ->maturityDate->toBe('2031-01-01')
+            ->balloon->method->toBe(FinancialMethod::Percentage->value)
+            ->balloon->amount->value->toBe('3200.01')
+            ->balloon->percentage->toBe(10),
         );
 });

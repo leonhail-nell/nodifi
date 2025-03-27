@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments\Data;
 
-use App\Calculators\StructuredPayments\AmortisationCalculator;
+use App\Calculators\Constants;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Calculators\StructuredPayments\Requests\CalculateStructuredPaymentsRequest;
 use App\Enums\Applications\ProductType;
@@ -12,6 +12,7 @@ use App\Enums\FinancialMethod;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonImmutable;
@@ -300,26 +301,26 @@ final readonly class Input
     {
         $this->annualInterestRate = BigDecimal::of($annualInterestRate)->dividedBy(
             that: 100,
-            scale: AmortisationCalculator::PRECISION,
+            scale: Constants::DEFAULT_PRECISION,
             roundingMode: RoundingMode::HALF_EVEN,
         );
 
         $interestRatePerMonth = BigDecimal::of($this->annualInterestRate)->dividedBy(
             that: 12,
-            scale: AmortisationCalculator::PRECISION,
+            scale: Constants::DEFAULT_PRECISION,
             roundingMode: RoundingMode::HALF_EVEN,
         );
 
         $this->interestRatePerPeriod = match ($this->paymentFrequency) {
             PaymentFrequency::Fortnightly, PaymentFrequency::Weekly => $this->annualInterestRate->dividedBy(
                 that: $this->paymentFrequency->annualMultiplier(),
-                scale: AmortisationCalculator::PRECISION,
+                scale: Constants::DEFAULT_PRECISION,
                 roundingMode: RoundingMode::HALF_EVEN,
             ),
             default => BigDecimal::of(pow(
                 BigDecimal::one()->plus($interestRatePerMonth->toFloat())->toFloat(),
                 BigDecimal::of(12)->dividedBy($this->paymentFrequency->annualMultiplier())->toFloat(),
-            ))->minus(1)->toScale(scale: AmortisationCalculator::SCALE, roundingMode: RoundingMode::HALF_EVEN)
+            ))->minus(1)->toScale(scale: Constants::DEFAULT_SCALE, roundingMode: RoundingMode::HALF_EVEN)
         };
     }
 

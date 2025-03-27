@@ -7,6 +7,7 @@ use App\Enablement\Actions\UpdateLoanDetails;
 use App\Enablement\Data\Responses\FundingInsuranceData;
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enums\Applications\ProductType;
+use App\Enums\FinancialMethod;
 use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
 use App\Models\Application\Application;
@@ -19,6 +20,8 @@ use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
+use Brick\Math\BigDecimal;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
@@ -58,7 +61,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherLender: null,
                 loanReference: 'A-01234567',
                 paymentTerm: LoanTerm::TERM_48_MONTHS->value,
-                balloon: Money::make('1000'),
+                balloon: FixedPayment::amount(new Money('1000'), new Money('3000')),
                 baseRate: 2.50,
                 loanRate: 1.50,
                 brokerage: Money::make('500'),
@@ -100,6 +103,8 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_lender_reference->toBe('A-01234567')
             ->actual_term_months->toBe(LoanTerm::TERM_48_MONTHS->value)
             ->actual_balloon->toBe(1000.0)
+            ->balloon_method->toBe(FinancialMethod::Dollar)
+            ->balloon_percentage->toBe(33.33)
             ->actual_customer_rate->toBe(1.50)
             ->actual_base_rate->toBe(2.50)
             ->actual_broker_commission_inc_gst->toBe(500.0)
@@ -132,7 +137,7 @@ describe(UpdateLoanDetails::class, function () {
                 lender: null,
                 otherLender: null,
                 loanReference: null,
-                balloon: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
@@ -201,7 +206,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherLender: 'Other Lender',
                 loanReference: null,
                 paymentTerm: LoanTerm::TERM_24_MONTHS->value,
-                balloon: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
@@ -261,7 +266,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherLender: null,
                 loanReference: null,
                 paymentTerm: LoanTerm::TERM_24_MONTHS->value,
-                balloon: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
@@ -327,7 +332,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherLender: null,
                 loanReference: null,
                 paymentTerm: LoanTerm::TERM_36_MONTHS->value,
-                balloon: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
@@ -380,7 +385,7 @@ describe(UpdateLoanDetails::class, function () {
                 lender: null,
                 otherLender: null,
                 loanReference: null,
-                balloon: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
@@ -424,7 +429,7 @@ describe(UpdateLoanDetails::class, function () {
                 lender: null,
                 otherLender: null,
                 loanReference: null,
-                balloon: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
@@ -493,7 +498,7 @@ describe(UpdateLoanDetails::class, function () {
                 lender: null,
                 otherLender: null,
                 loanReference: null,
-                balloon: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
                 brokerage: null,
@@ -668,7 +673,7 @@ describe(UpdateLoanDetails::class, function () {
                 lender: null,
                 otherLender: null,
                 loanReference: null,
-                balloon: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: 11.1,
                 loanRate: 22.2,
                 brokerage: null,
@@ -706,4 +711,92 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_customer_rate->toBe(22.2)
             ->actual_base_rate->toBe(11.1);
     });
+
+    it('sets valid balloon values', function (
+        ProductType $productType,
+        FixedPayment $balloon,
+        ?float $expectedAmount,
+        ?float $expectedPercentage,
+        FinancialMethod $expectedMethod,
+    ) {
+        $application = Application::factory()
+            ->withLoan()
+            ->create();
+
+        expect($this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: $productType,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: $balloon,
+                baseRate: null,
+                loanRate: null,
+                brokerage: null,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                payoutQuote: null,
+                actualPayoutAmount: null,
+                payoutExpiry: null,
+                actualPayoutDate: null,
+                settlementDate: null,
+                paymentTerm: 60,
+                paymentFrequency: Frequency::monthly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
+            )
+        ))
+            ->balloon_method->toBe($expectedMethod)
+            ->actual_balloon->toBe($expectedAmount)
+            ->balloon_percentage->toBe($expectedPercentage);
+    })->with([
+        'Amount' => [
+            ProductType::ChattelMortgageSSA, // productType
+            FixedPayment::amount(new Money(12.56), new Money(1_000)), // fixedPayment
+            12.56, // expectedAmount
+            1.26, // expectedPercentage
+            FinancialMethod::Dollar, // expectedMethod
+        ],
+        'Percentage' => [
+            ProductType::ChattelMortgageSSA, // productType
+            FixedPayment::percentage(BigDecimal::of(12.56), new Money(1_000)), // fixedPayment
+            125.6, // expectedAmount
+            12.56, // expectedPercentage
+            FinancialMethod::Percentage, // expectedMethod
+        ],
+        'Zeroes' => [
+            ProductType::ChattelMortgageSSA, // productType
+            FixedPayment::percentage(BigDecimal::of(0), new Money(0)), // fixedPayment
+            null, // expectedAmount
+            null, // expectedPercentage
+            FinancialMethod::Percentage, // expectedMethod
+        ],
+        'Unsecured Loan' => [
+            ProductType::PersonalLoan, // productType
+            FixedPayment::percentage(BigDecimal::of(12.56), new Money(1_000)), // fixedPayment
+            null, // expectedAmount
+            null, // expectedPercentage
+            FinancialMethod::Dollar, // expectedMethod
+        ],
+    ]);
 });

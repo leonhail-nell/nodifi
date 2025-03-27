@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\FinancialMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Lender;
@@ -520,6 +521,50 @@ it('can convert between term in months and term in payments', function (
         360, // expectedTermMonths
         30, // expectedTermPayments
         360.0, // expetcedTermPartialMonths
+    ],
+]);
+
+it('returns valid balloons', function (
+    ?float $amount,
+    ?float $percentage,
+    FinancialMethod $method,
+    ?float $expectedAmount,
+    ?float $expectedPercentage,
+    FinancialMethod $expectedMethod,
+) {
+    expect(Loan::factory()->create([
+        'actual_required_loan_amount' => 1_000,
+        'actual_balloon' => $amount,
+        'balloon_percentage' => $percentage,
+        'balloon_method' => $method,
+    ])->balloon)
+        ->amount->toFloat()->toBe($expectedAmount)
+        ->asPercent()->toFloat()->toBe($expectedPercentage)
+        ->method->toBe($expectedMethod);
+})->with([
+    'Valid amount' => [
+        1_00, // amount
+        123.4, // percentage,
+        FinancialMethod::Dollar, // method
+        1_00, // expectedAmount
+        10.0, // expectedPercentage,
+        FinancialMethod::Dollar, // expetcedMethod
+    ],
+    'Valid percentage' => [
+        1_000_123, // amount
+        12.5, // percentage,
+        FinancialMethod::Percentage, // method
+        125, // expectedAmount
+        12.5, // expectedPercentage,
+        FinancialMethod::Percentage, // expetcedMethod
+    ],
+    'nulls' => [
+        null, // amount
+        null, // percentage,
+        FinancialMethod::Percentage, // method
+        0, // expectedAmount
+        0, // expectedPercentage,
+        FinancialMethod::Percentage, // expetcedMethod
     ],
 ]);
 

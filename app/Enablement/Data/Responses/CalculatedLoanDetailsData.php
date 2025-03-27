@@ -23,6 +23,7 @@ final class CalculatedLoanDetailsData extends Data
         public readonly Money $totalFinancedFees,
         public readonly Money $totalUpfrontFees,
         public readonly ?CarbonInterface $maturityDate,
+        public readonly FixedPayment $balloon,
     ) {}
 
     public static function fromRequest(UpdateLoanDetailsRequest $request, Application $application): self
@@ -36,6 +37,7 @@ final class CalculatedLoanDetailsData extends Data
             totalFinancedFees: $details->totalFinancedFees(),
             totalUpfrontFees: $details->totalUpfrontFees(),
             maturityDate: $details->maturityDate(),
+            balloon: FixedPayment::fromFixedPayment($details->balloon()),
         );
     }
 }

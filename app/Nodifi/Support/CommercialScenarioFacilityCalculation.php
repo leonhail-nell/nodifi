@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Support;
 
-use App\Calculators\StructuredPayments\AmortisationCalculator;
+use App\Calculators\Constants;
 use App\Enums\CommercialLending\RepaymentType;
 use App\Models\Application\CommercialScenarioFacility;
 use App\Nodifi\Money\Money;
@@ -173,14 +173,14 @@ final readonly class CommercialScenarioFacilityCalculation
         // Calculate a monthly interest rate from an annual one
         $finalRate = $isAnnual ? $bufferedRate : $bufferedRate->dividedBy(
             that: 12,
-            scale: AmortisationCalculator::PRECISION,
+            scale: Constants::DEFAULT_PRECISION,
             roundingMode: RoundingMode::HALF_EVEN,
         );
 
         // Fractionalise the interest rate, e.g. turns 5% into 0.05
         return $finalRate->dividedBy(
             that: 100,
-            scale: AmortisationCalculator::PRECISION,
+            scale: Constants::DEFAULT_PRECISION,
             roundingMode: RoundingMode::HALF_EVEN,
         )->toFloat();
     }

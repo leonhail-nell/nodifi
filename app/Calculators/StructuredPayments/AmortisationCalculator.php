@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments;
 
+use App\Calculators\Constants;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
@@ -19,10 +20,6 @@ use MathPHP\Finance;
 
 class AmortisationCalculator
 {
-    public const int PRECISION = 7;
-
-    public const int SCALE = 7;
-
     public Money $actualPaymentAmount;
 
     /** @var \Illuminate\Support\Collection<int, \App\Calculators\StructuredPayments\Data\AdditionalPayment> */
@@ -152,7 +149,7 @@ class AmortisationCalculator
 
         $this->effectiveRate = $this->effectiveRatePerPeriod
             ->multipliedBy($this->input->paymentFrequency->annualMultiplier())
-            ->toScale(self::SCALE, RoundingMode::HALF_EVEN);
+            ->toScale(Constants::DEFAULT_SCALE, RoundingMode::HALF_EVEN);
     }
 
     private function calculateLeaseFields(): void
