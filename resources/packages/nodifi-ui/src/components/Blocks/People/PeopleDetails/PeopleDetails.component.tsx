@@ -28,7 +28,16 @@ export const PeopleDetails = () => {
           error={!!errors.personalDetails?.firstName}
           errorMessage={errors.personalDetails?.firstName?.message}
           renderField={(error) => (
-            <TextField id={'firstname'} error={error} {...register('personalDetails.firstName')} />
+            <TextField
+              slotProps={{
+                htmlInput: {
+                  autocomplete: 'off',
+                },
+              }}
+              id={'firstname'}
+              error={error}
+              {...register('personalDetails.firstName')}
+            />
           )}
         />
 
@@ -38,7 +47,16 @@ export const PeopleDetails = () => {
           error={!!errors.personalDetails?.middleName}
           errorMessage={errors.personalDetails?.middleName?.message}
           renderField={(error) => (
-            <TextField id={'middleName'} error={error} {...register('personalDetails.middleName')} />
+            <TextField
+              slotProps={{
+                htmlInput: {
+                  autocomplete: 'off',
+                },
+              }}
+              id={'middleName'}
+              error={error}
+              {...register('personalDetails.middleName')}
+            />
           )}
         />
 
@@ -47,7 +65,18 @@ export const PeopleDetails = () => {
           label={'Last Name'}
           error={!!errors.personalDetails?.lastName}
           errorMessage={errors.personalDetails?.lastName?.message}
-          renderField={(error) => <TextField id={'lastname'} error={error} {...register('personalDetails.lastName')} />}
+          renderField={(error) => (
+            <TextField
+              slotProps={{
+                htmlInput: {
+                  autocomplete: 'off',
+                },
+              }}
+              id={'lastname'}
+              error={error}
+              {...register('personalDetails.lastName')}
+            />
+          )}
         />
 
         <FieldWrapper
@@ -87,7 +116,17 @@ export const PeopleDetails = () => {
           error={!!errors.personalDetails?.phone}
           errorMessage={errors.personalDetails?.phone?.message}
           renderField={(error, id) => (
-            <MaskedPhoneField id={id} name={'personalDetails.phone'} control={control} error={error} />
+            <MaskedPhoneField
+              slotProps={{
+                htmlInput: {
+                  autocomplete: 'off',
+                },
+              }}
+              id={id}
+              name={'personalDetails.phone'}
+              control={control}
+              error={error}
+            />
           )}
         />
 
@@ -97,7 +136,17 @@ export const PeopleDetails = () => {
           error={!!errors.personalDetails?.otherPhone}
           errorMessage={errors.personalDetails?.otherPhone?.message}
           renderField={(error, id) => (
-            <MaskedPhoneField id={id} name={'personalDetails.otherPhone'} control={control} error={error} />
+            <MaskedPhoneField
+              slotProps={{
+                htmlInput: {
+                  autocomplete: 'off',
+                },
+              }}
+              id={id}
+              name={'personalDetails.otherPhone'}
+              control={control}
+              error={error}
+            />
           )}
         />
 
@@ -107,7 +156,18 @@ export const PeopleDetails = () => {
             label={'Email'}
             error={!!errors.personalDetails?.email}
             errorMessage={errors.personalDetails?.email?.message}
-            renderField={(error) => <TextField id={'email'} error={error} {...register('personalDetails.email')} />}
+            renderField={(error) => (
+              <TextField
+                slotProps={{
+                  htmlInput: {
+                    autocomplete: 'off',
+                  },
+                }}
+                id={'email'}
+                error={error}
+                {...register('personalDetails.email')}
+              />
+            )}
           />
         </LayoutGridItem>
 
