@@ -535,4 +535,35 @@ describe('Income Step', () => {
     cy.contains('Successfully income updated').should('exist');
     cy.contains('Add Income').should('exist');
   });
+
+  it('will show rental income on the page when not a previous rental income', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
+        return HttpResponse.json(incomes.get);
+      }),
+    ]);
+
+    cy.clickButton('Income');
+
+    cy.contains('Investment Income').click();
+    cy.contains('Rental Income').click();
+
+    cy.contains('Details').should('exist');
+    cy.contains('Income Amount').should('exist').type('1000');
+    cy.contains('Income Period').should('exist').type('Monthly');
+
+    cy.clickByName('situation');
+    cy.contains('Secondary Income').click();
+
+    cy.contains('Details').should('exist');
+    cy.contains('Income Amount').should('exist');
+    cy.contains('Income Period').should('exist');
+
+    cy.clickByName('situation');
+    cy.contains('Previous Employment').click();
+
+    cy.contains('Details').should('not.exist');
+    cy.contains('Income Amount').should('not.exist');
+    cy.contains('Income Period').should('not.exist');
+  });
 });

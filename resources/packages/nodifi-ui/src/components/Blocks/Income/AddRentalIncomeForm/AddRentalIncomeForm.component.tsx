@@ -133,7 +133,7 @@ export const AddRentalIncomeForm = ({ applicants, kind }: AddRentalIncomeFormPro
         <AddressField name={'propertyAddress'} fieldId={'address'} label={'Address'} />
       </Stack>
 
-      {situation === NodifiEnumValuesIncomeSituation.Previous && (
+      {situation !== NodifiEnumValuesIncomeSituation.Previous && (
         <IndividualIncomeDetails kind={kind} control={control} register={register} />
       )}
 
