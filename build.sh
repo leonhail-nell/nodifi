@@ -23,17 +23,26 @@ if [ "$num_tenants" -lt 1 ]; then
 
     php artisan tinker --execute='$tenant = Tenant::create(['\''name'\'' => '\'${REVIEW_TENANT_NAME}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_TENANT_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_AFX_DOMAIN}\'']);'
 
-    echo "# Migrate and seed #"
+    echo "# Migrate and Seed Tenant #"
 
     php artisan tenants:migrate
     php artisan tenants:seed
-    php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"
-    php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubSeeder"
-    php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubAgreementTermsSeeder"
-    php artisan tenants:seed --class="Database\Seeders\Tenant\App\FormulaSeeder"
-else
-    echo "Tenant already created"
+    php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"  
+
+    echo "# Create Quotes DB #"
+
+    mysql -u root -p${QUOTES_ROOT_PASSWORD} --host=${QUOTES_DB_HOST} -e "CREATE DATABASE ${QUOTES_DB_DATABASE};"
 fi
+
+echo "# Migrate and seed tenants #"
+
+php artisan tenants:migrate
+php artisan tenants:seed
+php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubSeeder"
+php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubAgreementTermsSeeder"
+php artisan tenants:seed --class="Database\Seeders\Tenant\App\FormulaSeeder"
+php artisan migrate --database="quotes" --path="database/migrations/quotes"
+php artisan db:seed --class="Database\Seeders\Quotes\QuotesSystemSeeder" --database="quotes"
 
 echo "# Fix permissions for Apache #"
 

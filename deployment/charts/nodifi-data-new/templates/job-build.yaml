@@ -30,6 +30,12 @@ spec:
               value: mysql
             - name: CENTRAL_DB_HOST
               value: mysql
+            - name: QUOTES_DB_HOST
+              value: mysql
+            - name: QUOTES_DB_DATABASE
+              value: dat_quotes
+            - name: QUOTES_ROOT_PASSWORD
+              value: root
             - name: REVIEW_TENANT_NAME
               value: {{ .Values.release }}
             - name: REVIEW_TENANT_DOMAIN

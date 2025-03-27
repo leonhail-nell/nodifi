@@ -57,6 +57,8 @@ spec:
               value: mysql
             - name: CENTRAL_DB_HOST
               value: mysql
+            - name: QUOTES_DB_HOST
+              value: mysql
             - name: MAIL_HOST
               value: mailpit
             - name: MAIL_PORT
