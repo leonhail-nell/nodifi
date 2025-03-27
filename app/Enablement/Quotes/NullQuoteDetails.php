@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Quotes;
 
 use App\Enablement\Quotes\Contracts\DetailsQuote;
+use App\Nodifi\Enum\Values\Frequency;
 
 class NullQuoteDetails implements DetailsQuote
 {
@@ -29,6 +30,11 @@ class NullQuoteDetails implements DetailsQuote
     }
 
     public function loanTerm(): ?int
+    {
+        return null;
+    }
+
+    public function loanFrequency(): ?Frequency
     {
         return null;
     }

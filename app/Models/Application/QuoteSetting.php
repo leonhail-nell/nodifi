@@ -8,6 +8,7 @@ use App\Enums\Quote\BrokerageMethod;
 use App\Enums\QuoteType;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
+use App\Nodifi\Enum\Values\Frequency;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
@@ -222,6 +223,11 @@ class QuoteSetting extends Model implements DetailsQuote
     public function loanTerm(): ?int
     {
         return $this->term_requested ? (int) $this->term_requested : null;
+    }
+
+    public function loanFrequency(): ?Frequency
+    {
+        return Frequency::monthly();
     }
 
     /*

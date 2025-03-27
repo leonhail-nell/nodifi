@@ -6,6 +6,7 @@ namespace App\Enablement\Quotes\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\ApplicationQuote;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -33,7 +34,10 @@ final class ApplicationQuoteIndexData extends Data
             loanAmount: Money::make($applicationQuote->details->loanAmount()),
             balloon: Money::make($applicationQuote->details->balloonAmount()),
             term: $applicationQuote->details->loanTerm()
-                ? sprintf('%s Months', $applicationQuote->details->loanTerm())
+                ? vsprintf('%s %s', [
+                    $applicationQuote->details->loanTerm(),
+                    ($applicationQuote->details->loanFrequency() ?: Frequency::monthly())->suffix(),
+                ])
                 : '',
             createdAt: $applicationQuote->created_at?->format('d/m/Y') ?: '',
         );

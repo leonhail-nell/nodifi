@@ -13,6 +13,7 @@ use App\Enablement\Quotes\Contracts\DetailsQuote;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
@@ -127,6 +128,11 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
     public function loanTerm(): ?int
     {
         return filled($term = $this->term) ? (int) $this->term : null;
+    }
+
+    public function loanFrequency(): ?Frequency
+    {
+        return filled($term = $this->paymentFrequency) ? $this->paymentFrequency->toFrequencyValue() : null;
     }
 
     public function lenderName(): ?string

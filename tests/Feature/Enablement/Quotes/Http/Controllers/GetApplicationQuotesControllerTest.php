@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\Applications;
 use App\Enums\ProductType;
 use App\Models\Application\Application;
@@ -165,6 +166,34 @@ it('will filter out lender comparison quotes for personal loan applications', fu
                 ],
                 'term' => '60 Months',
                 'createdAt' => '01/01/2022',
+            ],
+        ]);
+});
+
+it('handles non-monthly frequencies', function () {
+    Date::setTestNow('01-01-2022');
+
+    $application = Application::factory()
+        ->has(ApplicationQuote::factory()->loanCalculator())
+        ->create([
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ]);
+
+    $application->calculators->first()->update([
+        'input->data->paymentFrequency' => PaymentFrequency::Fortnightly->value,
+    ]);
+
+    Passport::actingAs($actor);
+
+    $application->refresh();
+
+    getJson(route('api.v2.applications.enablement.quotes.index', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            [
+                'term' => '60 Fortnights',
             ],
         ]);
 });
