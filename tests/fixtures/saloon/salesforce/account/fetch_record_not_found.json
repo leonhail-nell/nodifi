@@ -1,0 +1,19 @@
+{
+    "statusCode": 404,
+    "headers": {
+        "Date": "Wed, 26 Mar 2025 05:01:47 GMT",
+        "Set-Cookie": [
+            "CookieConsentPolicy=0:1; path=\/; expires=Thu, 26-Mar-2026 05:01:47 GMT; Max-Age=31536000; secure",
+            "LSKey-c$CookieConsentPolicy=0:1; path=\/; expires=Thu, 26-Mar-2026 05:01:47 GMT; Max-Age=31536000; secure",
+            "BrowserId=a1BLxAn_EfCSVlnekZ6Zsg; domain=.salesforce.com; path=\/; expires=Thu, 26-Mar-2026 05:01:47 GMT; Max-Age=31536000; secure; SameSite=None"
+        ],
+        "X-Content-Type-Options": "nosniff",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+        "X-Robots-Tag": "none",
+        "Cache-Control": "no-cache,must-revalidate,max-age=0,no-store,private",
+        "Sforce-Limit-Info": "api-usage=327\/5000000",
+        "Content-Type": "application\/json;charset=UTF-8",
+        "Transfer-Encoding": "chunked"
+    },
+    "data": "[{\"errorCode\":\"NOT_FOUND\",\"message\":\"The requested resource does not exist\"}]"
+}

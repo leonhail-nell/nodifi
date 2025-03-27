@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Salesforce\Actions;
+
+use App\Salesforce\Data\ContactData;
+use App\Salesforce\Enums\SalesforceObject;
+use Illuminate\Support\Arr;
+
+final class GetContactFromSalesforceAction extends SalesforceAction
+{
+    protected SalesforceObject $object = SalesforceObject::Contact;
+
+    public function __invoke(string $id, array $fields = []): ContactData
+    {
+        $response = $this->executeQueryRaw(
+            $this->buildQuery($id, $fields ?: $this->defaultFields())
+        );
+
+        $this->ensureOneRecordExists($response);
+
+        return ContactData::fromArray($response['records'][0]);
+    }
+
+    protected function buildQuery(string $id, array $fields): string
+    {
+        $fields = Arr::except($fields, ['Id']);
+
+        return vsprintf("SELECT Id, %s, (SELECT Campaign.Name from Contact.CampaignMembers) FROM Contact WHERE Id = '%s'", [
+            implode(', ', $fields),
+            $id,
+        ]);
+    }
+
+    /**
+     * @return string[]
+     */
+    protected function defaultFields(): array
+    {
+        return [
+            'MyCRMID__c',
+            'Email',
+            'Phone',
+            'FirstName',
+            'MiddleName',
+            'LastName',
+            'Birthdate',
+            'Title',
+        ];
+    }
+}

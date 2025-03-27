@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Salesforce\Actions;
+
+use App\Salesforce\Data\AccountData;
+use App\Salesforce\Enums\SalesforceObject;
+
+class GetAccountFromSalesforceAction extends SalesforceAction
+{
+    protected SalesforceObject $object = SalesforceObject::Account;
+
+    public function __invoke(string $id, array $fields = []): AccountData
+    {
+        return AccountData::fromArray(
+            $this->getObject($id, $fields)
+        );
+    }
+
+    /**
+     * @return string[]
+     */
+    protected function defaultFields(): array
+    {
+        return [
+            'MyCRM_ID__c',
+            'Email__c',
+            'EntityType__c',
+            'Phone',
+            'AccountName__c',
+            'BusinessName__c',
+            'BusinessAddress__c',
+        ];
+    }
+}

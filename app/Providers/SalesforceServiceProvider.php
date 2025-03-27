@@ -17,8 +17,12 @@ use App\NodifiCRM\Jobs\SyncReferredByApplication;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PspSyncIntroducer;
+use App\Salesforce\Enums\CacheKey;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\ServiceProvider;
+use myoutdeskllc\SalesforcePhp\Connectors\SalesforceApiConnector;
+use myoutdeskllc\SalesforcePhp\SalesforceApi;
 use Omniphx\Forrest\Client;
 
 class SalesforceServiceProvider extends ServiceProvider
@@ -58,6 +62,24 @@ class SalesforceServiceProvider extends ServiceProvider
         });
 
         $this->contextuallyBindForrest();
+
+        $this->app->singleton(SalesforceApi::class, function (Application $app) {
+            $salesforce = new SalesforceApi($app['config']->get('services.salesforce.url'));
+
+            if ($token = $app['cache']->get(CacheKey::NodifiCrmAccessToken->value)) {
+                $salesforce->setConnector(new SalesforceApiConnector());
+                $salesforce->restoreAccessToken($token);
+            } else {
+                $app['cache']->put(CacheKey::NodifiCrmAccessToken->value, $salesforce->login(
+                    username: $app['config']->get('services.salesforce.username'),
+                    password: $app['config']->get('services.salesforce.password'),
+                    consumerKey: $app['config']->get('services.salesforce.client_id'),
+                    consumerSecret: $app['config']->get('services.salesforce.client_secret'),
+                ), Date::now()->addMinutes(55));
+            }
+
+            return $salesforce;
+        });
     }
 
     private function contextuallyBindForrest(): void

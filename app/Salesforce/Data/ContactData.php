@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Salesforce\Data;
+
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
+
+final readonly class ContactData
+{
+    /**
+     * @param  \App\Salesforce\Data\CampaignData[]  $campaigns
+     */
+    public function __construct(
+        public string $id,
+        public ?string $mycrmId,
+        public ?string $email,
+        public ?string $phone,
+        public ?string $firstName,
+        public ?string $middleName,
+        public ?string $lastName,
+        public ?CarbonInterface $birthdate,
+        public ?string $title,
+        public array $campaigns,
+    ) {}
+
+    public static function fromArray(array $parameters): static
+    {
+        return new self(
+            id: $parameters['Id'] ?? '',
+            mycrmId: $parameters['MyCRMID__c'] ?? null,
+            email: $parameters['Email'] ?? null,
+            phone: $parameters['Phone'] ?? null,
+            firstName: $parameters['FirstName'] ?? null,
+            middleName: $parameters['MiddleName'] ?? null,
+            lastName: $parameters['LastName'] ?? null,
+            birthdate: ($date = $parameters['Birthdate'] ?? '') ? Date::parse($date) : null,
+            title: $parameters['Title'] ?? null,
+            campaigns: array_map(CampaignData::fromArray(...), $parameters['CampaignMembers']['records'] ?? []),
+        );
+    }
+}

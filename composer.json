@@ -65,6 +65,7 @@
     "maatwebsite/laravel-nova-excel": "^1.3.11",
     "markrogoyski/math-php": "^2.11",
     "markwalet/nova-modal-response": "^0.3.1",
+    "myoutdeskllc/salesforce-php": "dev-feature/saloon-v3",
     "nyholm/psr7": "^1.8.2",
     "omniphx/forrest": "^2.19.1",
     "outl1ne/nova-inline-text-field": "^2.0",

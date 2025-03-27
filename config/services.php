@@ -79,8 +79,11 @@ return [
     ],
 
     'salesforce' => [
-        'client_id' => env('SALESFORCE_NODIFICRM_API_CLIENT_ID'),
-        'client_secret' => env('SALESFORCE_NODIFICRM_API_CLIENT_SECRET'),
+        'url' => env('SALESFORCE_NODIFICRM_URL', 'https://test.salesforce.com'),
+        'client_id' => env('SALESFORCE_NODIFICRM_API_CLIENT_ID') ?: '',
+        'client_secret' => env('SALESFORCE_NODIFICRM_API_CLIENT_SECRET') ?: '',
+        'username' => env('SALESFORCE_NODIFICRM_USERNAME') ?: '',
+        'password' => env('SALESFORCE_NODIFICRM_PASSWORD') ?: '',
         'redirect' => env('SALESFORCE_NODIFICRM_CALLBACK_URL'),
     ],
 

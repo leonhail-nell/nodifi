@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Salesforce\Data;
+
+final readonly class AccountData
+{
+    public function __construct(
+        public string $id,
+        public ?string $mycrmId,
+        public ?string $email,
+        public ?string $entityType,
+        public ?string $phone,
+        public ?string $name,
+        public ?string $companyName,
+    ) {}
+
+    public static function fromArray(array $parameters): static
+    {
+        return new self(
+            id: $parameters['Id'] ?? null,
+            mycrmId: $parameters['MyCRM_ID__c'] ?? null,
+            email: $parameters['Email__c'] ?? null,
+            entityType: $parameters['EntityType__c'] ?? null,
+            phone: $parameters['Phone'] ?? null,
+            name: $parameters['AccountName__c'] ?? null,
+            companyName: $parameters['BusinessName__c'] ?? null,
+        );
+    }
+}
