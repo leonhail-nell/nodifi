@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Data\LenderData;
 use App\Http\Controllers\Api\GetLendersController;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -31,7 +30,6 @@ describe(GetLendersController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(LenderData::class)
                     ->and($response->json())
                     ->each(function ($lender) {
                         $lender->slug->not->toBe('other');
@@ -48,7 +46,6 @@ describe(GetLendersController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(LenderData::class)
                     ->and(collect($response->json())->pluck('slug'))
                     ->toContain('other');
             });

@@ -29,7 +29,7 @@ class LenderData extends Data
             $lender->name,
             $lender->slug,
             $lender->business_name ?: '',
-            $lender->address ? AddressData::from($lender->address) : null
+            $lender->address ? AddressData::from($lender->address) : null,
         );
     }
 }

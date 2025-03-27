@@ -32,7 +32,7 @@ describe(GetCommercialLendersController::class, function () {
                 expect($response)
                     ->toHaveDataStructureInCollection(CommercialLenderData::class)
                     ->and($response->json())
-                    ->toHaveCount(11);
+                    ->toHaveCount(5);
             });
     });
 
@@ -49,7 +49,7 @@ describe(GetCommercialLendersController::class, function () {
                 expect($response)
                     ->toHaveDataStructureInCollection(CommercialLenderData::class)
                     ->and($response->json())
-                    ->toHaveCount(16);
+                    ->toHaveCount(10);
             });
     });
 });

@@ -14,13 +14,13 @@ class LenderSeeder extends Seeder
         foreach (LendersBaseData::DATA as $data) {
             $lender = Lender::updateOrCreate([
                 'slug' => $data['slug'],
-            ], collect($data)
+            ], collect(array_filter($data))
                 ->except('address')
                 ->merge([
                     // Feature flags are passed as an array of enum members, but we need
                     // to store that as the calculated bitmask; reduce the array here.
                     'features' => array_reduce(
-                        $data['features'],
+                        $data['features'] ?? [],
                         fn (int $carry, LenderFeature $flag) => $carry | $flag->value,
                         0,
                     ),

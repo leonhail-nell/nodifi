@@ -11,7 +11,7 @@ class LenderQuoteAlgorithmSeeder extends Seeder
     public function run(): void
     {
         foreach (LenderQuoteAlgorithmBaseData::DATA as $data) {
-            if (! $lender = Lender::slug($data['lender_slug'])) {
+            if (! $lender = Lender::firstWhere('slug', $data['lender_slug'])) {
                 continue;
             }
 
