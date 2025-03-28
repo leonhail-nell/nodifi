@@ -50,7 +50,8 @@ export const editIncomeFormSchema = z
       data.individualIncome.startDate &&
       differenceInMonths(new Date(), data.individualIncome.startDate) <= 6 &&
       data.individualIncome.onProbation === null &&
-      data.kind === NodifiEnumKindsIncome.PAYGEmployment
+      data.kind === NodifiEnumKindsIncome.PAYGEmployment &&
+      data.situation !== NodifiEnumValuesIncomeSituation.Previous
     ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
