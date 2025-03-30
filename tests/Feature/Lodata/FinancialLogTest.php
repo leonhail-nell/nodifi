@@ -8,6 +8,7 @@ use App\Lodata\Models\FinancialLog as OdataFinancialLog;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
 use App\Nodifi\Enum\Kinds\FinancialLog;
+use Carbon\CarbonInterface;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
@@ -70,6 +71,26 @@ it('correctly sets expected total inc gst', function (): void {
             'expected_value_ex_gst' => 10000.0,
         ])->expected_total_inc_gst
     )->toBe(11000.0);
+});
+
+it('correctly passes settlement date through', function (): void {
+    $application = Application::factory()->create(['settlement_date' => '2022-01-01']);
+
+    expect(
+        OdataFinancialLog::make([
+            'application_id' => $application->id,
+        ])->date_settled
+    )->toBeInstanceOf(CarbonInterface::class);
+});
+
+it('correctly passes settlement date through if null', function (): void {
+    $application = Application::factory()->create(['settlement_date' => null]);
+
+    expect(
+        OdataFinancialLog::make([
+            'application_id' => $application->id,
+        ])->date_settled
+    )->toBeNull();
 });
 
 it('correctly sets expected_value_ex_gst using POST method', function (

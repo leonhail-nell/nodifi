@@ -9,7 +9,6 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
-use Carbon\Carbon;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -122,7 +121,7 @@ class FinancialLog extends Model implements FamResource
     protected function dateSettled(): Attribute
     {
         return Attribute::make(
-            get: fn () => Carbon::parse($this->application->settlement_date)
+            get: fn () => $this->application->settlement_date
         );
     }
 
