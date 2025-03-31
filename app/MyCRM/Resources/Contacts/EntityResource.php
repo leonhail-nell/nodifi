@@ -37,4 +37,14 @@ class EntityResource extends ContactResource
     {
         return $this->contactSearch(ContactType::Entity, $keyword);
     }
+
+    /**
+     * @param  string[]  $categories
+     */
+    public function segmentation(int $id, array $categories): bool
+    {
+        return $this->send(
+            new Requests\UpdateEntitySegmentationRequest($id, $categories)
+        )->successful();
+    }
 }

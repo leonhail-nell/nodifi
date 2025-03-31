@@ -37,4 +37,14 @@ class PersonResource extends ContactResource
     {
         return $this->contactSearch(ContactType::Person, $keyword);
     }
+
+    /**
+     * @param  string[]  $categories
+     */
+    public function segmentation(int $id, array $categories): bool
+    {
+        return $this->send(
+            new Requests\UpdatePersonSegmentationRequest($id, $categories)
+        )->successful();
+    }
 }

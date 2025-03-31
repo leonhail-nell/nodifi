@@ -17,6 +17,7 @@ use App\MyCRM\Requests\Contacts\ContactPersonSearchRequest;
 use App\MyCRM\Requests\Contacts\CreatePersonContactRequest;
 use App\MyCRM\Requests\Contacts\GetContactPersonRequest;
 use App\MyCRM\Requests\Contacts\UpdatePersonContactRequest;
+use App\MyCRM\Requests\Contacts\UpdatePersonSegmentationRequest;
 use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -119,5 +120,17 @@ describe('Person resource', function () {
             privacyActSigned: true,
             thirdPartyDisclosure: true,
         )))->toBeTrue();
+    });
+
+    it('can update segmentation records for a person contact', function () {
+        $client = test()->mycrmClient([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/update-person-segmentation-auth'),
+            UpdatePersonSegmentationRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/update-person-segmentation-response'),
+        ], userId: 1128015);
+
+        expect($client->people()->segmentation(10769936, [
+            'test segment 1',
+            'test segment 2',
+        ]))->toBeTrue();
     });
 });

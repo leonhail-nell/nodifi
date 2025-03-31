@@ -13,10 +13,7 @@ use App\MyCRM\Enums\ContactType;
 use App\MyCRM\Enums\EntityType;
 use App\MyCRM\Enums\LivingArrangementType;
 use App\MyCRM\Enums\StateShortName;
-use App\MyCRM\Requests\Contacts\ContactEntitySearchRequest;
-use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
-use App\MyCRM\Requests\Contacts\GetContactEntityRequest;
-use App\MyCRM\Requests\Contacts\UpdateEntityContactRequest;
+use App\MyCRM\Requests\Contacts as Requests;
 use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -29,7 +26,7 @@ describe('Entity resource', function () {
     it('can create an entity contact', function () {
         $client = test()->mycrmClient([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/create-entity-auth'),
-            CreateEntityContactRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/create-entity-response'),
+            Requests\CreateEntityContactRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/create-entity-response'),
         ], userId: 1128015);
 
         expect($client->entities()->create(new CreateEntityData(
@@ -66,7 +63,7 @@ describe('Entity resource', function () {
     it('can search for entity contacts', function () {
         $client = test()->mycrmClient([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/search-entity-auth'),
-            ContactEntitySearchRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/search-entity-response'),
+            Requests\ContactEntitySearchRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/search-entity-response'),
         ], userId: 1128015);
 
         expect($client->entities()->search(keyword: 'Trustee for Loan Market'))
@@ -81,7 +78,7 @@ describe('Entity resource', function () {
     it('can fetch a single entity contact', function () {
         $client = test()->mycrmClient([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/get-business-auth'),
-            GetContactEntityRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/get-business-response'),
+            Requests\GetContactEntityRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/get-business-response'),
         ], userId: 1128015);
 
         expect($client->entities()->get(402150))
@@ -114,7 +111,7 @@ describe('Entity resource', function () {
     it('can update an existing entity contact', function () {
         $client = test()->mycrmClient([
             GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/update-business-auth'),
-            UpdateEntityContactRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/update-business-response'),
+            Requests\UpdateEntityContactRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/update-business-response'),
         ], userId: 1128015);
 
         expect($client->entities()->update(402150, new UpdateEntityData(
@@ -127,5 +124,17 @@ describe('Entity resource', function () {
             phoneNumber: '0498765432',
             notes: 'some updated notes',
         )))->toBeTrue();
+    });
+
+    it('can update segmentation records for an entity contact', function () {
+        $client = test()->mycrmClient([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/update-business-segmentation-auth'),
+            Requests\UpdateEntitySegmentationRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/update-business-segmentation-response'),
+        ], userId: 1128015);
+
+        expect($client->entities()->segmentation(402150, [
+            'test segment 1',
+            'test segment 2',
+        ]))->toBeTrue();
     });
 });
