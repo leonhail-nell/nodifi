@@ -7,6 +7,7 @@ use App\MyCRM\Data\Contacts\ContactResultData;
 use App\MyCRM\Data\Contacts\ContactSearchData;
 use App\MyCRM\Data\Contacts\Entities\CreateEntityData;
 use App\MyCRM\Data\Contacts\Entities\EntityContactData;
+use App\MyCRM\Data\Contacts\Entities\UpdateEntityData;
 use App\MyCRM\Enums\AddressType;
 use App\MyCRM\Enums\ContactType;
 use App\MyCRM\Enums\EntityType;
@@ -15,6 +16,7 @@ use App\MyCRM\Enums\StateShortName;
 use App\MyCRM\Requests\Contacts\ContactEntitySearchRequest;
 use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
 use App\MyCRM\Requests\Contacts\GetContactEntityRequest;
+use App\MyCRM\Requests\Contacts\UpdateEntityContactRequest;
 use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -57,7 +59,7 @@ describe('Entity resource', function () {
                 ),
             ],
         )))
-            ->id->toBe(401513)
+            ->id->toBe(402150)
             ->type->toBe(ContactType::Entity);
     });
 
@@ -69,11 +71,11 @@ describe('Entity resource', function () {
 
         expect($client->entities()->search(keyword: 'Trustee for Loan Market'))
             ->toBeInstanceOf(ContactSearchData::class)
-            ->totalCount->toBe(5)
-            ->results->{4}->toBeInstanceOf(ContactResultData::class)
-            ->results->{4}->id->toBe(401513)
-            ->results->{4}->name->toBe('The Trustee for Loan Market Group Asset Finance Unit Trust')
-            ->results->{4}->type->toBe(ContactType::Entity);
+            ->totalCount->toBe(1)
+            ->results->{0}->toBeInstanceOf(ContactResultData::class)
+            ->results->{0}->id->toBe(402150)
+            ->results->{0}->name->toBe('The Trustee for Loan Market Group Asset Finance Unit Trust')
+            ->results->{0}->type->toBe(ContactType::Entity);
     });
 
     it('can fetch a single entity contact', function () {
@@ -82,9 +84,9 @@ describe('Entity resource', function () {
             GetContactEntityRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/get-business-response'),
         ], userId: 1128015);
 
-        expect($client->entities()->get(401513))
+        expect($client->entities()->get(402150))
             ->toBeInstanceOf(EntityContactData::class)
-            ->id->toBe(401513)
+            ->id->toBe(402150)
             ->type->toBe(EntityType::Trust)
             ->businessNumber->toBe('56756881314')
             ->companyNumber->toBe('756881314')
@@ -107,5 +109,23 @@ describe('Entity resource', function () {
             ->addresses->{0}->startDate->toBeNull()
             ->addresses->{0}->endDate->toBeNull()
             ->addresses->{0}->livingArrangementType->toBeNull();
+    });
+
+    it('can update an existing entity contact', function () {
+        $client = test()->mycrmClient([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/contacts/update-business-auth'),
+            UpdateEntityContactRequest::class => MockResponse::fixture('mycrm/nodifi/contacts/update-business-response'),
+        ], userId: 1128015);
+
+        expect($client->entities()->update(402150, new UpdateEntityData(
+            businessNumber: '12345678901',
+            companyNumber: '345678901',
+            name: 'A Testing Unit of Trust',
+            companyName: 'Probably not used',
+            industryCode: '',
+            email: 'updated@nodifi.test',
+            phoneNumber: '0498765432',
+            notes: 'some updated notes',
+        )))->toBeTrue();
     });
 });

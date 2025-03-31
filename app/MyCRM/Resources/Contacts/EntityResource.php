@@ -19,6 +19,13 @@ class EntityResource extends ContactResource
         );
     }
 
+    public function update(int $id, Data\UpdateEntityData $data): bool
+    {
+        return $this->send(
+            new Requests\UpdateEntityContactRequest($id, $data)
+        )->successful();
+    }
+
     public function get(int $id): Data\EntityContactData
     {
         return Data\EntityContactData::fromResponse(

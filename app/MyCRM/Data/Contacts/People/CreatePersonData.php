@@ -10,6 +10,7 @@ use App\MyCRM\Enums\Gender;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Symfony\Component\Serializer\Attribute\Context;
+use Symfony\Component\Serializer\Attribute\SerializedPath;
 use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
 
 final class CreatePersonData extends Data
@@ -29,6 +30,14 @@ final class CreatePersonData extends Data
         public ?CarbonInterface $dateOfBirth,
         public string $title,
         public array $addresses,
+        #[SerializedPath('[consentOptions][consentMarketing]')]
+        public bool $consentMarketing = false,
+        #[SerializedPath('[consentOptions][electronicMessaging]')]
+        public bool $electronicMessaging = false,
+        #[SerializedPath('[consentOptions][privacyActSigned]')]
+        public bool $privacyActSigned = false,
+        #[SerializedPath('[consentOptions][thirdPartyDisclosure]')]
+        public bool $thirdPartyDisclosure = false,
     ) {}
 
     public static function fromArray(array $parameters): static

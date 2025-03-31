@@ -19,6 +19,13 @@ class PersonResource extends ContactResource
         );
     }
 
+    public function update(int $id, Data\UpdatePersonData $data): bool
+    {
+        return $this->send(
+            new Requests\UpdatePersonContactRequest($id, $data)
+        )->successful();
+    }
+
     public function get(int $id): Data\PersonContactData
     {
         return Data\PersonContactData::fromResponse(
