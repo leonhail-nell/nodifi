@@ -9,17 +9,17 @@ use Stringable;
 final readonly class VoidReason implements Stringable
 {
     private function __construct(
-        public ?string $loanField = null,
-        public mixed $loanFieldValue = null,
+        public ?string $fieldName = null,
+        public mixed $fieldValue = null,
         public mixed $documentFieldValue = null,
         public ?string $message = null,
     ) {}
 
-    public static function loanComparison(string $loanField, mixed $loanFieldValue, mixed $documentFieldValue): self
+    public static function fieldDifference(string $fieldName, mixed $fieldValue, mixed $documentFieldValue): self
     {
         return new self(
-            loanField: $loanField,
-            loanFieldValue: $loanFieldValue,
+            fieldName: $fieldName,
+            fieldValue: $fieldValue,
             documentFieldValue: $documentFieldValue,
         );
     }
@@ -34,6 +34,6 @@ final readonly class VoidReason implements Stringable
     public function __toString(): string
     {
         return $this->message
-            ?: sprintf('The `%s` field is `%s` on the loan but `%s` on the document.', $this->loanField, $this->loanFieldValue, $this->documentFieldValue);
+            ?: sprintf('The `%s` field is now `%s` but `%s` on the document.', $this->fieldName, $this->fieldValue, $this->documentFieldValue);
     }
 }

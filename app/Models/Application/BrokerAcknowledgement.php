@@ -38,6 +38,8 @@ class BrokerAcknowledgement extends Model
         'id' => 'string',
         'application_id' => 'string',
         'person_id' => 'string',
+        'lender' => 'string',
+        'business_name' => 'string',
         'document_id' => 'string',
         'status' => BrokerAcknowledgementStatus::class,
         'sent_at' => 'datetime',
@@ -112,6 +114,8 @@ class BrokerAcknowledgement extends Model
             'last_name',
             'phone',
             'email',
+            'lender',
+            'business_name',
         ]);
     }
 

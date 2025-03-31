@@ -16,6 +16,7 @@ use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\PartTree\PartTree;
+use App\Observers\Application\BusinessObserver;
 use App\Values\Abn;
 use App\Values\Acn;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
@@ -25,6 +26,7 @@ use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -66,6 +68,8 @@ use Illuminate\Support\Str;
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
+
+#[ObservedBy(BusinessObserver::class)]
 class Business extends Model implements FamResource
 {
     use AttachesToPartTree;

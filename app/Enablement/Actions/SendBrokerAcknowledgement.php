@@ -46,11 +46,16 @@ class SendBrokerAcknowledgement
 
     private function latestBrokerAcknowledgement(Person $person): BrokerAcknowledgement
     {
+        $loan = $person->application?->loan;
+        $primaryBusiness = $person->application?->primaryBusiness();
+
         if (filled($person->brokerAcknowledgement) && ! $person->brokerAcknowledgement->willBeVoid([
             'first_name' => $person->first_name,
             'last_name' => $person->last_name,
             'email' => $person->email,
             'phone' => $person->mobile_phone,
+            'lender' => $loan?->actualLender?->name,
+            'business_name' => $primaryBusiness?->name,
         ])) {
             return $person->brokerAcknowledgement;
         }
@@ -63,6 +68,8 @@ class SendBrokerAcknowledgement
             'last_name' => $person->last_name,
             'email' => $person->email,
             'phone' => $person->mobile_phone,
+            'lender' => $loan?->actualLender?->name,
+            'business_name' => $primaryBusiness?->name,
         ]);
     }
 }

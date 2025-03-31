@@ -13,6 +13,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class BrokerAcknowledgementData extends Data
 {
     public function __construct(
+        public ?string $lender,
+        public ?string $businessName,
         public string $name,
         public string $email,
         public string $mobile,
@@ -25,6 +27,8 @@ class BrokerAcknowledgementData extends Data
     public static function fromBrokerAcknowledgement(BrokerAcknowledgement $brokerAcknowledgement): self
     {
         return new self(
+            lender: $brokerAcknowledgement->lender,
+            businessName: $brokerAcknowledgement->business_name,
             name: $brokerAcknowledgement->name ?: '',
             email: $brokerAcknowledgement->email ?: '',
             mobile: $brokerAcknowledgement->phone ?: '',

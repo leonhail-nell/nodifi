@@ -50,7 +50,7 @@ describe(BestInterestDutyDocumentVoider::class, function () {
 
         expect(BestInterestDutyDocumentVoider::forApplication($app)->reasons())
             ->toHaveCount(2)
-            ->first()->__toString()->toBe('The `Term (months)` field is `72` on the loan but `60` on the document.');
+            ->first()->__toString()->toBe('The `Term (months)` field is now `72` but `60` on the document.');
     });
 
     it('will create a new bid doc and new alternative bid lender', function () {

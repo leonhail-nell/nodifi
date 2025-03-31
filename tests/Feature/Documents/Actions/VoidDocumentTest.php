@@ -36,6 +36,46 @@ describe(VoidDocument::class, function () {
         expect($app->bid()->count())->toBe(2)
             ->and($app->bidLenders()->count())->toBe(3);
     });
+
+    it('voids broker acknowledgement if the lender has changed', function () {
+        $app = createApplicationWithBrokerAcknowledgements();
+
+        $app->loan->updateQuietly([
+            'actual_lender_id' => 1,
+        ]);
+
+        app(VoidDocument::class)->__invoke($app);
+
+        expect($app->brokerAcknowledgements->filter(fn ($acknowledgement) => $acknowledgement->isCurrent()))->count()->toBe(0);
+    });
+
+    it('voids broker acknowledgement if business name has changed', function () {
+        $app = createApplicationWithBrokerAcknowledgements();
+
+        $business = $app->businesses->first();
+
+        $business->update([
+            'business_legal_name' => 'Terra',
+        ]);
+
+        app(VoidDocument::class)->__invoke($app);
+
+        expect($app->brokerAcknowledgements->filter(fn ($acknowledgement) => $acknowledgement->isCurrent()))->count()->toBe(0);
+    });
+
+    it('does not void broker acknowledgement if observed fields have not changed', function () {
+        $app = createApplicationWithBrokerAcknowledgements();
+
+        $person = $app->people->first();
+
+        $person->update([
+            'marital_status' => 'Widow',
+        ]);
+
+        app(VoidDocument::class)->__invoke($app);
+
+        expect($person->brokerAcknowledgement->isCurrent())->toBe(true);
+    });
 });
 
 function createApplicationForBid(): Application
@@ -83,4 +123,29 @@ function createApplicationForBid(): Application
     ]));
 
     return $app;
+}
+
+function createApplicationWithBrokerAcknowledgements(?string $status = null): Application
+{
+    $application = Application::factory()->commercialEntity()->create();
+
+    $application->loan->update([
+        'actual_lender_id' => 11,
+    ]);
+
+    $person = $application->people->first();
+    $business = $application->businesses->first();
+
+    $person->brokerAcknowledgements()->create([
+        'application_id' => $application->id,
+        'first_name' => $person->first_name,
+        'last_name' => $person->last_name,
+        'email' => $person->email,
+        'phone' => $person->mobile_phone,
+        'status' => $status ?? 'Current',
+        'lender' => 'Plenti',
+        'business_name' => $business->business_legal_name,
+    ]);
+
+    return $application;
 }
