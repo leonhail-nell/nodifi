@@ -255,8 +255,8 @@
 
             <td class="vertical-align-middle">
                 @if ($displayOwners)
-                    @foreach($asset->people as $assetPerson)
-                        {{ $assetPerson->display_name ?: '-' }}<br />
+                    @foreach($liability->people as $liabilityPerson)
+                        {{ $liabilityPerson->display_name ?: '-' }}<br />
                     @endforeach
                 @endif
             </td>
