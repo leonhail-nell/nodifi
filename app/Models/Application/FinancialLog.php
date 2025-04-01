@@ -107,14 +107,14 @@ class FinancialLog extends Model implements FamResource
     protected function gst(): Attribute
     {
         return Attribute::make(
-            get: fn () => Money::make($this->expected_value_ex_gst)->multipliedBy(0.1)->toFloat()
+            get: fn () => Money::make($this->expected_total_inc_gst)->minus(Money::make($this->expected_value_ex_gst))->toFloat()
         );
     }
 
     protected function expectedTotalIncGst(): Attribute
     {
         return Attribute::make(
-            get: fn () => Money::make($this->expected_value_ex_gst)->add(Money::make($this->gst))->toFloat()
+            get: fn () => Money::make($this->expected_value_ex_gst)->multipliedBy(1.1)->toFloat()
         );
     }
 

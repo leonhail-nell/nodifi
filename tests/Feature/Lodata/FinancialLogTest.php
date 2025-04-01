@@ -57,21 +57,29 @@ it('correctly sets kind name', function (string $kindId, string $expectedKind) {
     ],
 ]);
 
-it('correctly sets gst', function (): void {
+it('correctly sets gst', function ($amount, $gst): void {
     expect(
         OdataFinancialLog::make([
-            'expected_value_ex_gst' => 10000.0,
+            'expected_value_ex_gst' => $amount,
         ])->gst
-    )->toBe(1000.0);
-});
+    )->toBe($gst);
+})->with([
+    '10000' => [10000, 1000.0],
+    '4545.45' => [4545.45, 454.55],
+    '7999.99' => [7999.99, 800.0],
+]);
 
-it('correctly sets expected total inc gst', function (): void {
+it('correctly sets expected total inc gst', function ($amount, $gst): void {
     expect(
         OdataFinancialLog::make([
-            'expected_value_ex_gst' => 10000.0,
+            'expected_value_ex_gst' => $amount,
         ])->expected_total_inc_gst
-    )->toBe(11000.0);
-});
+    )->toBe($gst);
+})->with([
+    '10000' => [10000, 11000.0],
+    '4545.45' => [4545.45, 5000.0],
+    '7999.99' => [7999.99, 8799.99],
+]);
 
 it('correctly passes settlement date through', function (): void {
     $application = Application::factory()->create(['settlement_date' => '2022-01-01']);
@@ -141,7 +149,7 @@ it('correctly sets gst using POST method', function (
         ->gst->toBe($expectedGst);
 })->with([
     'integer' => [450, 45],
-    'float' => [123.25, 12.32],
+    'float' => [123.25, 12.33],
     'zero float' => [0.50, 0.05],
     'zero' => [0, 0],
     'null' => [null, 0],
@@ -168,7 +176,7 @@ it('correctly sets expected total inc gst using POST method', function (
         ->expected_total_inc_gst->toBe($expectedGst);
 })->with([
     'integer' => [450, 495],
-    'float' => [123.25, 135.57],
+    'float' => [123.25, 135.58],
     'zero float' => [0.50, 0.55],
     'zero' => [0, 0],
     'null' => [null, 0],
