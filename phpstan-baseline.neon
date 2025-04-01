@@ -9331,11 +9331,6 @@ parameters:
 			path: app/Lenders/Integrations/FinanceOne/Enum/WaterCraftType.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/FinanceOne/Exceptions/DocumentSubmissionException.php
-
-		-
 			message: "#^Cannot access property \\$application_type on App\\\\Models\\\\Application\\\\Calculation\\|null\\.$#"
 			count: 2
 			path: app/Lenders/Integrations/FinanceOne/Requests/Commercial/SubmitApplicationRequest.php
@@ -11927,13 +11922,8 @@ parameters:
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
-			path: app/Lenders/Integrations/MoneyPlace/Exceptions/EstimateOfferException.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
-			path: app/Lenders/Integrations/MoneyPlace/Exceptions/QuoteSubmissionException.php
+			path: app/Lenders/Integrations/MoneyPlace/Exceptions/EstimateOfferException.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"

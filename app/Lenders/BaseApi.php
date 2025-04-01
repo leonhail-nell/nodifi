@@ -101,7 +101,9 @@ abstract class BaseApi
 
     protected function failed(string $reason, array $context = []): void
     {
-        $externalData = $this->lenderSubmission?->external_data ?? [];
+        $externalData = $this->lenderSubmission?->external_data ?? array_merge([
+            'reason' => $reason,
+        ], $context);
 
         if ($this->lender->slug === LenderSlug::SocietyOne->value) {
             $externalData['message'] = 'Applicant does not meet lending criteria, please find an alternate lender';

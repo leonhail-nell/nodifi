@@ -5,21 +5,20 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Wisr\Exceptions;
 
 use App\Lenders\Integrations\Wisr\Exceptions\Concerns\HasResponseExceptions;
-use RuntimeException;
 use Saloon\Http\Response;
 
-class LoanApplicationException extends RuntimeException
+class LoanApplicationException extends WisrSubmissionException
 {
     use HasResponseExceptions;
 
     public static function missingWisrApplicationId(): self
     {
-        return new self('Unable to draft a loan application. `wisrApplicationId` is blank.');
+        return new self(['Unable to draft a loan application. `wisrApplicationId` is blank.']);
     }
 
     public static function missingWisrOfferId(): self
     {
-        return new self('Unable to draft a loan application. `wisrOfferId` is blank.');
+        return new self(['Unable to draft a loan application. `wisrOfferId` is blank.']);
     }
 
     public static function submissionFailed(?Response $response): self

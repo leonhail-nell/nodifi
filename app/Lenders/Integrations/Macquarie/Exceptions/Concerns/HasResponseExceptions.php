@@ -4,17 +4,14 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Macquarie\Exceptions\Concerns;
 
-use App\Lenders\Exceptions\Concerns\HasNoResponse;
 use Saloon\Http\Response;
 
 trait HasResponseExceptions
 {
-    use HasNoResponse;
-
     protected static function fromResponse(string $message, ?Response $response): self
     {
         if (is_null($response)) {
-            return static::noResponse($message);
+            return new self("{$message}. No response received.");
         }
 
         return new static(vsprintf('%s: `%s` - %s[%s]', [

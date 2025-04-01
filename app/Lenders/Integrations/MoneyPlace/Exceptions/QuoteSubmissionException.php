@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\Exceptions;
 
 use App\Lenders\Integrations\MoneyPlace\Exceptions\Concerns\HasResponseExceptions;
-use Exception;
 use Saloon\Http\Response;
 
-class QuoteSubmissionException extends Exception
+class QuoteSubmissionException extends MoneyPlaceException
 {
     use HasResponseExceptions;
 

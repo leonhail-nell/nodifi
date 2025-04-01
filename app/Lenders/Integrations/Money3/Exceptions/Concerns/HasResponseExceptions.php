@@ -11,17 +11,19 @@ trait HasResponseExceptions
 {
     use HasNoResponse;
 
-    protected static function fromResponse(string $message, ?Response $response): static
+    protected static function fromResponse(string $message, ?Response $response): self
     {
         if (is_null($response)) {
             return static::noResponse($message);
         }
 
-        return new static(vsprintf('%s: `%s` - %s[%s]', [
-            $message,
-            $response->status(),
-            $response->json('status') !== $response->status() ? sprintf('%s ', $response->json('status') ?: 'Status not provided') : '',
-            $response->json('description') ?: $response->json('title') ?: $response->json('errors') ?: 'Additional context not available',
-        ]));
+        return new self([
+            'message' => vsprintf('%s: `%s` - %s', [
+                $message,
+                $response->status(),
+                $response->json('status') !== $response->status() ? sprintf('%s ', $response->json('status') ?: 'Status not provided') : '',
+            ]),
+            'errors' => $response->json('errors') ?: 'Additional context not available',
+        ]);
     }
 }

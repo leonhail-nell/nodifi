@@ -50,7 +50,7 @@ it('handles a failed draft loan application', function () {
     $this->traveler->setWisrOfferId('failed-draft-loan-wisr-offer-id');
 
     $this->expectException(LoanApplicationException::class);
-    $this->expectExceptionMessageMatches('/^Unable to draft Wisr loan application:/');
+    $this->expectExceptionMessageMatches('/Unable to draft Wisr loan application:/');
 
     $this->invokeAction(DraftLoanApplication::class);
 });

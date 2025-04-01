@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\MoneyPlace\Exceptions;
 
 use App\Lenders\Integrations\MoneyPlace\Exceptions\Concerns\HasResponseExceptions;
-use Exception;
 use Saloon\Http\Response;
 
-class EstimateOfferException extends Exception
+class EstimateOfferException extends MoneyPlaceException
 {
     use HasResponseExceptions;
 
@@ -62,6 +61,6 @@ class EstimateOfferException extends Exception
 
     public static function missingEstimateId(): self
     {
-        return new static('Unable reprocess estimate. `estimateId` is blank.');
+        return new static(['Unable reprocess estimate. `estimateId` is blank.']);
     }
 }

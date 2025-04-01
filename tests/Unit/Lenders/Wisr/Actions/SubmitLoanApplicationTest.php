@@ -40,7 +40,7 @@ it('handles a failed submit loan application', function () {
     $this->traveler->setWisrApplicationId('failed-wisr-application-id');
 
     $this->expectException(LoanApplicationException::class);
-    $this->expectExceptionMessageMatches('/^Wisr loan application was unsuccessful/');
+    $this->expectExceptionMessageMatches('/Wisr loan application was unsuccessful/');
 
     $this->invokeAction(SubmitLoanApplication::class);
 });

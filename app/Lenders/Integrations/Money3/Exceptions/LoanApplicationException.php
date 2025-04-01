@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Money3\Exceptions;
 
-use App\Lenders\Integrations\Wisr\Exceptions\Concerns\HasResponseExceptions;
+use App\Lenders\Integrations\Money3\Exceptions\Concerns\HasResponseExceptions;
 use Exception;
 use Saloon\Http\Response;
 
@@ -12,14 +12,19 @@ class LoanApplicationException extends Exception
 {
     use HasResponseExceptions;
 
+    public function __construct(protected array $errorData, $code = 400)
+    {
+        parent::__construct(json_encode($errorData) ?: 'Money 3 submission was unsuccessful', $code);
+    }
+
     public static function missingLoanId(): self
     {
-        return new self('Unable to submit a loan application. `loanId` is blank.');
+        return new self(['Unable to submit a loan application. `loanId` is blank.']);
     }
 
     public static function missingFile(): self
     {
-        return new self('Unable to submit a loan application. No file has been uploaded.');
+        return new self(['Unable to submit a loan application. No file has been uploaded.']);
     }
 
     public static function unableToSubmitLoanApplication(?Response $response): self
@@ -40,5 +45,10 @@ class LoanApplicationException extends Exception
             "Unable to submit Money 3 document for application: {$response->json('title')}",
             $response,
         );
+    }
+
+    public function getErrorData(): array
+    {
+        return $this->errorData;
     }
 }

@@ -1,0 +1,15 @@
+{
+  "statusCode": 400,
+  "headers": {
+    "Date": "Tue, 05 Dec 2023 05:44:37 GMT",
+    "Content-Type": "application/json; charset=ISO-8859-1",
+    "Content-Length": "97",
+    "Connection": "keep-alive",
+    "Strict-Transport-Security": "max-age=31536000; includeSubdomains;",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "section-io-id": "2a37c424adc5d8b318130ee725562f39"
+  },
+  "data": "{\"errorCode\":\"INVALID_REQUEST\",\"errorMessage\":\"Error validating JSON. Error: This loan term is outside of the allowable parameters.\",\"requestId\":\"d8d3aaf0-fa21-11ef-a143-022ea37caec5\"}"
+}

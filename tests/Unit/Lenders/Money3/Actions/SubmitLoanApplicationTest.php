@@ -32,7 +32,7 @@ it('handles a failed draft loan application', function () {
     $this->traveler->setLoanId(12345);
 
     $this->expectException(LoanApplicationException::class);
-    $this->expectExceptionMessageMatches('/^Unable to submit Money 3 loan application:/');
+    $this->expectExceptionMessageMatches('/Unable to submit Money 3 loan application:/');
 
     $this->invokeAction(SubmitLoanApplication::class);
 });

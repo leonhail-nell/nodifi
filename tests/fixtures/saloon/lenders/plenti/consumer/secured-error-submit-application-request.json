@@ -1,0 +1,19 @@
+{
+  "statusCode": 400,
+  "headers": {
+    "Date": "Wed, 06 Dec 2023 01:02:38 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "167",
+    "Connection": "keep-alive",
+    "Cache-Control": "private",
+    "Location": "/application/1de2db92-c264-439b-aaab-17b8e27d0058",
+    "Referrer-Policy": "strict-origin",
+    "Server": "Kestrel",
+    "Strict-Transport-Security": "max-age=15768000;includeSubdomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-Ua-Compatible": "IE=Edge,chrome=1",
+    "X-Xss-Protection": "1; mode=block"
+  },
+  "data": "{\"Id\":\"00000000-0000-0000-0000-000000000000\",\"Errors\":{\"$.bank.accountNumber\":\"A valid account number is required\",\"$.bank.bsb.inputString\":\"A valid BSB is required\"},\"IsCompleted\":false,\"Type\":0,\"_links\":[{\"Rel\":\"\",\"Href\":\"/application/00000000-0000-0000-0000-000000000000\"}]}"
+}

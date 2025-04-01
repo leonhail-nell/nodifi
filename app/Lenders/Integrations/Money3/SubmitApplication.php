@@ -11,6 +11,7 @@ use App\Lenders\Integrations\Money3\Actions\ApplicationSubmission\UploadMultiple
 use App\Lenders\Integrations\Money3\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\Money3\Requests\SubmitDocumentRequest;
 use App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler;
+use App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
 use App\Models\Application\Lender;
 use Illuminate\Pipeline\Pipeline;
@@ -66,7 +67,11 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ),
             ];
 
-            $this->failed("Unable to submit Money 3 application: {$e->getMessage()}");
+            if ($e instanceof LoanApplicationException) {
+                $this->failed('Unable to submit Money 3 application', $e->getErrorData());
+            } else {
+                $this->failed("Unable to submit Money 3 application: {$e->getMessage()}");
+            }
 
             return null;
         }

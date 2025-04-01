@@ -48,7 +48,7 @@ it('handles a failed application status', function () {
     $this->traveler->setWisrApplicationId('declined-wisr-application-id');
 
     $this->expectException(LoanApplicationException::class);
-    $this->expectExceptionMessageMatches('/^Wisr loan application was unsuccessful/');
+    $this->expectExceptionMessageMatches('/Wisr loan application was unsuccessful/');
 
     $this->invokeAction(CheckLoanApplicationStatus::class);
 });
@@ -69,7 +69,7 @@ it('handles a saving application reaching timeout', function () {
     $this->traveler->setWisrApplicationId('successful-wisr-application-id');
 
     $this->expectException(LoanApplicationException::class);
-    $this->expectExceptionMessageMatches('/^Timed out waiting/');
+    $this->expectExceptionMessageMatches('/Timed out waiting/');
 
     $this->invokeAction(CheckLoanApplicationStatus::class);
 });

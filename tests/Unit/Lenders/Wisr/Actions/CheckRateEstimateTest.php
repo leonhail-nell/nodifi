@@ -46,7 +46,7 @@ it('handles a pending rate estimate reaching timeout', function () {
     $this->traveler->setWisrApplicationId('pending-wisr-application-id');
 
     $this->expectException(RateEstimateException::class);
-    $this->expectExceptionMessageMatches('/^Timed out waiting/');
+    $this->expectExceptionMessageMatches('/Timed out waiting/');
 
     $this->invokeAction(CheckRateEstimateStatus::class);
 });
@@ -143,4 +143,4 @@ it('handles rate estimate validation error', function () {
     $this->invokeAction(CheckRateEstimateStatus::class);
 
     expect($this->traveler->getWisrOfferId())->toBeNull();
-})->throws(RateEstimateException::class, 'Wisr rate estimate request was not successful: `200` - RateEstimateValidationError [Additional context not available]');
+})->throws(RateEstimateException::class, '{"message":"Wisr rate estimate request was not successful: `200` - RateEstimateValidationError ","errors":"Additional context not available"}');

@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Wisr\Exceptions;
 
 use App\Lenders\Integrations\Wisr\Exceptions\Concerns\HasResponseExceptions;
-use RuntimeException;
 use Saloon\Http\Response;
 
-class RateEstimateException extends RuntimeException
+class RateEstimateException extends WisrSubmissionException
 {
     use HasResponseExceptions;
 
@@ -30,7 +29,7 @@ class RateEstimateException extends RuntimeException
 
     public static function stillProcessing(): self
     {
-        return new self('Wisr application not yet ready to provide rate estimate status');
+        return new self(['Wisr application not yet ready to provide rate estimate status']);
     }
 
     public static function submissionFailed(?Response $response): self
@@ -51,6 +50,6 @@ class RateEstimateException extends RuntimeException
 
     public static function missingWisrApplicationId(): self
     {
-        return new self('Unable to check rate estimate status. `wisrApplicationId` is blank.');
+        return new self(['Unable to check rate estimate status. `wisrApplicationId` is blank.']);
     }
 }

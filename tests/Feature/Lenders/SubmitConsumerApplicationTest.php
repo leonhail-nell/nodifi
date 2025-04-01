@@ -165,19 +165,15 @@ it('fails with invalid request', function (string $applicationGuid, string $vali
 /**
  * @param  (callable(): \App\Nodifi\Enum\Values\ApplicationTarget)  $target
  */
-it('fails when sent with invalid request', function (
+it('fails and save failure message when sent with invalid request', function (
     string $applicationGuid,
-    string $connectorTypeSlug,
-    callable $target,
     array $fixture,
-    ?string $fileName = null,
+    array $expectedExternalData,
 ) {
     $application = Application::firstWhere('guid', $applicationGuid);
     $application->lenderSubmissions()->delete();
 
-    Saloon::fake([
-        '*' => MockResponse::make([], 400),
-    ]);
+    Saloon::fake($fixture);
 
     $response = $this
         ->postJson(route('run-service', 'lender-submit'), [
@@ -190,16 +186,18 @@ it('fails when sent with invalid request', function (
         ->assertOk()
         ->json('message');
 
-    $this->assertEquals('Lender Submission Failed', $response);
+    expect($response)->toBe('Lender Submission Failed');
 
-    tap($application->fresh(), function (Application $application) {
+    tap($application->fresh(), function (Application $application) use ($expectedExternalData) {
         EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
         EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
         EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
-        $this->assertNull($application->submitted_to_lender_date);
+        expect($application->submitted_to_lender_date)->toBeNull();
+        expect($application->lenderSubmission->external_data)
+            ->toEqualCanonicalizing($expectedExternalData);
     });
-})->with('consumerLenderProvider');
+})->with('errorResponseConsumerLenderProvider');
 
 dataset('consumerLenderProvider', function () {
     yield 'Wisr Secured - Direct - Owner' => [
@@ -409,5 +407,117 @@ dataset('invalidConsumerLenderProvider', function () {
     yield 'Plenti Secured' => [
         PlentiSeeder::APPLICATION_SECURED_PLENTI,
         'firstName',
+    ];
+});
+
+dataset('errorResponseConsumerLenderProvider', function () {
+    yield 'Wisr' => [
+        WisrSeeder::APPLICATION_SECURED_WISR,
+        [
+            WisrRequests\RequestRateEstimateRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-error-request-rate-estimate'),
+        ],
+        [
+            'errors' => [
+                'loanAmount' => [
+                    "'Loan Amount' must be between 5000 and 62000. You entered 1800.",
+                ],
+            ],
+            'reason' => 'Unable to submit Wisr application',
+            'message' => 'Unable to start Wisr rate estimate: `400` - ',
+        ],
+    ];
+
+    yield 'Pepper' => [
+        SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
+        [
+            PepperRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/pepper/consumer/secured-error-submit-application'),
+        ],
+        [
+            'reason' => 'Lender submission request failed',
+            'status' => 400,
+            'headers' => [],
+            'response' => [
+                'errorCode' => 'INVALID_REQUEST',
+                'requestId' => 'd8d3aaf0-fa21-11ef-a143-022ea37caec5',
+                'errorMessage' => 'Error validating JSON. Error: This loan term is outside of the allowable parameters.',
+            ],
+        ],
+    ];
+
+    yield 'Plenti' => [
+        PlentiSeeder::APPLICATION_SECURED_PLENTI,
+        [
+            PlentiRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/plenti/consumer/secured-error-submit-application-request'),
+        ],
+        [
+            'reason' => 'Lender submission request failed',
+            'status' => 400,
+            'headers' => [],
+            'response' => [
+                'Id' => '00000000-0000-0000-0000-000000000000',
+                'Type' => 0,
+                'Errors' => [
+                    '$.bank.accountNumber' => 'A valid account number is required',
+                    '$.bank.bsb.inputString' => 'A valid BSB is required',
+                ],
+                '_links' => [
+                    [
+                        'Rel' => '',
+                        'Href' => '/application/00000000-0000-0000-0000-000000000000',
+                    ],
+                ],
+                'IsCompleted' => false,
+            ],
+        ],
+    ];
+
+    yield 'Finance One' => [
+        FinanceOneSeeder::APPLICATION_SECURED_FINANCE_ONE,
+        [
+            FinanceOneRequests\SubmitDocumentRequest::class => MockResponse::fixture('lenders/finance-one/consumer/secured-owner-submit-document-request'),
+            FinanceOneRequests\Consumer\SubmitApplicationRequest::class => MockResponse::fixture('lenders/finance-one/consumer/secured-error-submit-application-request'),
+        ],
+        [
+            'reason' => 'Lender submission request failed',
+            'status' => 400,
+            'headers' => [],
+            'response' => [
+                'errors' => [
+                    'applicants' => [
+                        [
+                            'errors' => [
+                                [
+                                    'errorCode' => 'C001',
+                                    'errorType' => 'Complex',
+                                    'errorMessage' => "Applicant/Guarantor has provided a current employment of type 'benefit_family_tax', but has not provided an income with a matching type",
+                                ],
+                            ],
+                        ],
+                    ],
+                    'application' => [],
+                ],
+                'message' => 'Complex validation of submitted application failed.',
+            ],
+        ],
+    ];
+
+    yield 'Money Place' => [
+        MoneyPlaceSeeder::APPLICATION_UNSECURED_MONEY_PLACE,
+        [
+            MoneyPlaceRequests\SubmitQuoteRequest::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-owner-submit-quote-request'),
+            MoneyPlaceRequests\EstimateOfferApplication::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-error-estimate-offer-application'),
+        ],
+        [
+            'errors' => [
+                'term' => [
+                    'Please loan duration.',
+                ],
+                'licence_number' => [
+                    'Please use a test licence number.',
+                ],
+            ],
+            'reason' => 'Unable to submit Money Place application',
+            'message' => 'Unable to estimate Money Place offer: `400` - Status not provided ',
+        ],
     ];
 });

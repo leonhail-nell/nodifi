@@ -8,6 +8,6 @@ trait HasNoResponse
 {
     public static function noResponse(string $message): self
     {
-        return new self("{$message}. No response received.");
+        return new self(["{$message}. No response received."]);
     }
 }

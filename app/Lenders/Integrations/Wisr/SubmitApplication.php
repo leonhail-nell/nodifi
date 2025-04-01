@@ -9,6 +9,7 @@ use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckRateEstimat
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\DraftLoanApplication;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\RequestRateEstimate;
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\SubmitLoanApplication;
+use App\Lenders\Integrations\Wisr\Exceptions\WisrSubmissionException;
 use App\Lenders\Integrations\Wisr\Requests\CheckLoanApplicationStatusRequest;
 use App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
@@ -66,7 +67,11 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ),
             ];
 
-            $this->failed("Unable to submit Wisr application: {$e->getMessage()}");
+            if ($e instanceof WisrSubmissionException) {
+                $this->failed('Unable to submit Wisr application', $e->getErrorData());
+            } else {
+                $this->failed("Unable to submit Wisr application: {$e->getMessage()}");
+            }
 
             return null;
         }

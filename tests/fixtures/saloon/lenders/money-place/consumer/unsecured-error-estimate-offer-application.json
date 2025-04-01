@@ -1,0 +1,15 @@
+{
+  "statusCode": 400,
+  "headers": {
+    "Date": "Tue, 05 Dec 2023 23:16:25 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Server": "nginx",
+    "Cache-Control": "no-cache, private",
+    "X-Frame-Options": ["SAMEORIGIN", "SAMEORIGIN"],
+    "X-XSS-Protection": ["1; mode=block", "1; mode=block"],
+    "X-Content-Type-Options": ["nosniff", "nosniff"]
+  },
+  "data": "{\"success\":false,\"id\":\"d6ee25c0-e3cc-4c2c-bf5a-333d4311093d\",\"errors\":{\"term\":[\"Please loan duration.\"],\"licence_number\":[\"Please use a test licence number.\"]}}"
+}

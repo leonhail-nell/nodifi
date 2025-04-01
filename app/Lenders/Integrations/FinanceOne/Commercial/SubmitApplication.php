@@ -4,6 +4,7 @@ namespace App\Lenders\Integrations\FinanceOne\Commercial;
 
 use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\FinanceOne\Actions\ApplicationSubmission\SubmitDocument;
+use App\Lenders\Integrations\FinanceOne\Exceptions\DocumentSubmissionException;
 use App\Lenders\Integrations\FinanceOne\Requests\Commercial\SubmitApplicationRequest;
 use App\Lenders\Integrations\FinanceOne\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
@@ -56,7 +57,11 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ),
             ];
 
-            $this->failed("Unable to submit Finance One application: {$e->getMessage()}");
+            if ($e instanceof DocumentSubmissionException) {
+                $this->failed('Unable to submit Finance One application', $e->getErrorData());
+            } else {
+                $this->failed("Unable to submit Finance One application: {$e->getMessage()}");
+            }
 
             return null;
         }

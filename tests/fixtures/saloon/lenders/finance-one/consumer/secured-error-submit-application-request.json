@@ -1,0 +1,12 @@
+{
+  "statusCode": 400,
+  "headers": {
+    "Date": "Tue, 09 Jan 2024 04:06:50 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "70",
+    "Connection": "keep-alive",
+    "api-supported-versions": "1.0",
+    "Strict-Transport-Security": "max-age=15724800; includeSubDomains"
+  },
+  "data": "{\"message\":\"Complex validation of submitted application failed.\",\"errors\":{\"application\":[],\"applicants\":[{\"errors\":[{\"errorType\":\"Complex\",\"errorMessage\":\"Applicant/Guarantor has provided a current employment of type 'benefit_family_tax', but has not provided an income with a matching type\",\"errorCode\":\"C001\"}]}]}}"
+}

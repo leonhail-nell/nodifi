@@ -7,6 +7,7 @@ use App\Lenders\Contracts\SubmitsApplications;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\EstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\UpdateEstimateOfferApplication;
+use App\Lenders\Integrations\MoneyPlace\Exceptions\MoneyPlaceException;
 use App\Lenders\Integrations\MoneyPlace\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\MoneyPlace\Travelers\SubmissionTraveler;
 use App\Lenders\SubmitApplication as BaseSubmitApplication;
@@ -61,7 +62,11 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ),
             ];
 
-            $this->failed("Unable to submit Money Place application: {$e->getMessage()}");
+            if ($e instanceof MoneyPlaceException) {
+                $this->failed('Unable to submit Money Place application', $e->getErrorData());
+            } else {
+                $this->failed("Unable to submit Money Place application: {$e->getMessage()}");
+            }
 
             return null;
         }

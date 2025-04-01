@@ -12,6 +12,11 @@ class DocumentSubmissionException extends Exception
 {
     use HasResponseExceptions;
 
+    public function __construct(protected array $errorData, $code = 400)
+    {
+        parent::__construct(json_encode($errorData) ?: 'Finance One submission was unsuccessful', $code);
+    }
+
     public static function submissionFailed(Response $response): self
     {
         return static::fromResponse(
@@ -26,5 +31,10 @@ class DocumentSubmissionException extends Exception
             'Unable to submit Finance One document',
             $response,
         );
+    }
+
+    public function getErrorData(): array
+    {
+        return $this->errorData;
     }
 }
