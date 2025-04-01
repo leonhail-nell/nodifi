@@ -64,4 +64,32 @@ describe(AssociateTrustApplicants::class, function () {
             ->kind_id->not->toBe(Kinds\Loan::trust()->value)
             ->finance_for_business_purposes->toBe(YesNo::No->value);
     });
+
+    it('triggers the creation of a financial scorecard when creating a Trust applicant', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->has(Loan::factory([
+                'kind_id' => Kinds\Loan::individual()->value,
+                'finance_for_business_purposes' => YesNo::No->value,
+            ]))->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-4996-asset-finance')));
+
+        $this->invokeAction(AssociateTrustApplicants::class, $traveler);
+
+        expect($trust = $application->primaryBusiness())
+            ->not->toBeNull()
+            ->toBeInstanceOf(Business::class)
+            ->business_legal_name->toBe('AXXXXXXXXXXXXXXXXXXt')
+            ->kind_id->toBe(Kinds\Business::trust()->value);
+
+        expect($application->loan)
+            ->kind_id->toBe(Kinds\Loan::trust()->value)
+            ->finance_for_business_purposes->toBe(YesNo::Yes->value);
+
+        expect($trust
+            ->calculators()
+            ->forApplication($application)
+            ->financialScorecards()
+            ->first()
+        )->not()->toBeNull();
+    });
 });

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Enums\YesNo;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
@@ -27,12 +28,14 @@ class AssociateTrustApplicants extends LixiAction
                     ($trust = $this->getApplication()->businesses()->create($applicant->toNodifi()))->getKey()
                 );
 
-                AddApplicationPart::make($this->getApplication())
+                $part = AddApplicationPart::make($this->getApplication())
                     ->add($trust)
                     ->toLoan()
                     ->as(Kinds\Part::applicant())
                     ->withPriority($key + 1)
                     ->save();
+
+                BusinessAddedToRoleTree::dispatch($this->getApplication(), $part);
             });
 
         $this->getApplication()->loan?->forceFill([
