@@ -47,6 +47,7 @@ final class GetContactFromSalesforceAction extends SalesforceAction
             'LastName',
             'Birthdate',
             'Title',
+            'HasOptedOutOfEmail',
         ];
     }
 }

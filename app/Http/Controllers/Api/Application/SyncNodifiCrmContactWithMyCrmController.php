@@ -20,6 +20,7 @@ use App\Salesforce\Data\ContactData;
 use App\Salesforce\Enums\SalesforceObject;
 use App\User;
 use Illuminate\Contracts\Support\Responsable;
+use Illuminate\Support\Arr;
 use InvalidArgumentException;
 
 class SyncNodifiCrmContactWithMyCrmController
@@ -76,9 +77,18 @@ class SyncNodifiCrmContactWithMyCrmController
 
     private function createNewPerson(ContactData $contact): ResourceCreatedResponse
     {
-        return new ResourceCreatedResponse($this->mycrm->people()->create(
+        $person = $this->mycrm->people()->create(
             CreatePersonData::fromNodifiCrm($contact)->withAdviserId($this->adviser)
-        ));
+        );
+
+        $this->syncSegmentationData($person->id, $contact);
+
+        return new ResourceCreatedResponse($person);
+    }
+
+    private function syncSegmentationData(int $mycrmId, ContactData $data): void
+    {
+        $this->mycrm->people()->segmentation($mycrmId, Arr::pluck($data->campaigns, 'name'));
     }
 
     private function updateExistingEntity(AccountData $account): Responsable
@@ -105,6 +115,8 @@ class SyncNodifiCrmContactWithMyCrmController
             $contact->mycrmId,
             UpdatePersonData::fromNodifiCrm($contact)
         );
+
+        $this->syncSegmentationData($contact->mycrmId, $contact);
 
         return new NoContentResponse();
     }

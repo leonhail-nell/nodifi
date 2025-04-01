@@ -45,6 +45,7 @@ final class UpdatePersonData extends Data
             dateOfBirth: $data->birthdate,
             title: $data->title,
             gender: null,
+            consentMarketing: $data->optedOutOfEmail === false,
         );
     }
 }

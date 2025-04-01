@@ -6,7 +6,11 @@ use App\MyCRM\Data\Contacts\People\UpdatePersonData;
 use App\Salesforce\Data\ContactData;
 use Illuminate\Support\Facades\Date;
 
-uses()->group('MyCRM', 'Salesforce');
+uses()->group(
+    'MyCRM',
+    'Salesforce',
+    'SalesforceContactSync'
+);
 
 describe(UpdatePersonData::class, function () {
     it('maps a salesforce person onto a mycrm entity', function () {
@@ -21,6 +25,7 @@ describe(UpdatePersonData::class, function () {
             birthdate: Date::parse('1990-01-02'),
             title: 'Director',
             campaigns: [],
+            optedOutOfEmail: false,
         );
 
         expect(UpdatePersonData::fromNodifiCrm($contact))
@@ -32,6 +37,7 @@ describe(UpdatePersonData::class, function () {
             ->dateOfBirth->toDateString()->toBe('1990-01-02')
             ->title->toBe('Director')
             ->gender->toBeNull()
-            ->addresses->toBeEmpty();
+            ->addresses->toBeEmpty()
+            ->consentMarketing->toBeTrue();
     });
 });

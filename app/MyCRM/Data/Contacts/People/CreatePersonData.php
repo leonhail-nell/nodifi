@@ -70,6 +70,7 @@ final class CreatePersonData extends Data
             dateOfBirth: $data->birthdate,
             title: (string) $data->title,
             addresses: [],
+            consentMarketing: $data->optedOutOfEmail === false,
         );
     }
 

@@ -8,7 +8,9 @@ use App\MyCRM\Enums\EntityType;
 use App\MyCRM\Requests\Contacts\CreateEntityContactRequest;
 use App\MyCRM\Requests\Contacts\CreatePersonContactRequest;
 use App\MyCRM\Requests\Contacts\UpdateEntityContactRequest;
+use App\MyCRM\Requests\Contacts\UpdateEntitySegmentationRequest;
 use App\MyCRM\Requests\Contacts\UpdatePersonContactRequest;
+use App\MyCRM\Requests\Contacts\UpdatePersonSegmentationRequest;
 use App\Salesforce\Enums\SalesforceObject;
 use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -72,9 +74,16 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         'LastName' => 'Broker',
                         'Birthdate' => '1990-01-02',
                         'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => false,
                         'CampaignMembers' => [
-                            'totalSize' => 0,
-                            'records' => [],
+                            'totalSize' => 1,
+                            'records' => [
+                                [
+                                    'Campaign' => [
+                                        'Name' => 'Asset Finance: Business Newsletter',
+                                    ],
+                                ],
+                            ],
                         ],
                     ],
                 ],
@@ -86,6 +95,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 'personId' => 10293847,
                 'type' => ContactType::Person->value,
             ]),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
         ]);
 
         Passport::actingAs(test()->resolveActor('user'));
@@ -100,22 +110,95 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             $json->where('id', 10293847)->where('type', ContactType::Person->value);
         });
 
+        Saloon::assertSent(CreatePersonContactRequest::class);
+        Saloon::assertSent(UpdatePersonSegmentationRequest::class);
+
         Saloon::assertSent(function (Request $request) {
-            if (! $request instanceof CreatePersonContactRequest) {
-                return true;
+            if ($request instanceof CreatePersonContactRequest) {
+                AssertableJson::fromArray($request->body()->all())
+                    ->where('email', 'new.broker@nodifi.test')
+                    ->where('allocatedAdviserId', 12093487)
+                    ->where('gender', null)
+                    ->where('mobilePhone', '0498765432')
+                    ->where('firstName', 'New')
+                    ->where('middleName', 'Test')
+                    ->where('lastName', 'Broker')
+                    ->where('dateOfBirth', '1990-01-02')
+                    ->where('title', 'Principal')
+                    ->where('addresses', [])
+                    ->has('consentOptions', fn (AssertableJson $json) => $json
+                        ->where('consentMarketing', true)
+                        ->etc()
+                    );
+            } elseif ($request instanceof UpdatePersonSegmentationRequest) {
+                AssertableJson::fromArray($request->body()->all())
+                    ->has('categories', 1)
+                    ->where('categories', ['Asset Finance: Business Newsletter']);
             }
 
-            AssertableJson::fromArray($request->body()->all())
-                ->where('email', 'new.broker@nodifi.test')
-                ->where('allocatedAdviserId', 12093487)
-                ->where('gender', null)
-                ->where('mobilePhone', '0498765432')
-                ->where('firstName', 'New')
-                ->where('middleName', 'Test')
-                ->where('lastName', 'Broker')
-                ->where('dateOfBirth', '1990-01-02')
-                ->where('title', 'Principal')
-                ->where('addresses', []);
+            return true;
+        });
+    });
+
+    it('syncs segmentation data when creating a contact if there are no campaign members', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'instance_url' => 'https://salesforce.test',
+                'access_token' => 'salesforce_access_token',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 1,
+                'records' => [
+                    [
+                        'Id' => '0039200000lVvn4AAC',
+                        'MyCRMID__c' => null,
+                        'Email' => 'new.broker@nodifi.test',
+                        'Phone' => '0498765432',
+                        'FirstName' => 'New',
+                        'MiddleName' => 'Test',
+                        'LastName' => 'Broker',
+                        'Birthdate' => '1990-01-02',
+                        'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => false,
+                        'CampaignMembers' => [
+                            'totalSize' => 0,
+                            'records' => [],
+                        ],
+                    ],
+                ],
+            ]),
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'mycrm_access_token',
+            ]),
+            CreatePersonContactRequest::class => MockResponse::make([
+                'personId' => 10293847,
+                'type' => ContactType::Person->value,
+            ]),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
+        ]);
+
+        Passport::actingAs(test()->resolveActor('user'));
+
+        postJson(route('api.v2.salesforce.contacts.store'), [
+            'id' => '0039200000lVvn4AAC',
+            'type' => SalesforceObject::Contact->value,
+            'userId' => User::factory()->active()->create([
+                'mycrm_id' => 12093487,
+            ])->id,
+        ])->assertCreated()->assertJson(function (AssertableJson $json) {
+            $json->where('id', 10293847)->where('type', ContactType::Person->value);
+        });
+
+        Saloon::assertSent(CreatePersonContactRequest::class);
+        Saloon::assertSent(UpdatePersonSegmentationRequest::class);
+
+        Saloon::assertSent(function (Request $request) {
+            if ($request instanceof UpdatePersonSegmentationRequest) {
+                AssertableJson::fromArray($request->body()->all())
+                    ->has('categories', 0);
+            }
+
+            return true;
         });
     });
 
@@ -138,9 +221,16 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                         'LastName' => 'Broker',
                         'Birthdate' => '1990-01-02',
                         'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => true,
                         'CampaignMembers' => [
-                            'totalSize' => 0,
-                            'records' => [],
+                            'totalSize' => 1,
+                            'records' => [
+                                [
+                                    'Campaign' => [
+                                        'Name' => 'Asset Finance: Business Newsletter',
+                                    ],
+                                ],
+                            ],
                         ],
                     ],
                 ],
@@ -149,6 +239,7 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 'access_token' => 'mycrm_access_token',
             ]),
             UpdatePersonContactRequest::class => MockResponse::make(status: 204),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
         ]);
 
         Passport::actingAs(test()->resolveActor('user'));
@@ -161,26 +252,90 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
             ])->id,
         ])->assertNoContent();
 
+        Saloon::assertSent(UpdatePersonContactRequest::class);
+        Saloon::assertSent(UpdatePersonSegmentationRequest::class);
+
         Saloon::assertSent(function (Request $request) {
-            if (! $request instanceof UpdatePersonContactRequest) {
-                return true;
+            if ($request instanceof UpdatePersonContactRequest) {
+                AssertableJson::fromArray($request->body()->all())
+                    ->where('email', 'existing.broker@nodifi.test')
+                    ->where('gender', null)
+                    ->where('mobilePhone', '0498765432')
+                    ->where('firstName', 'Existing')
+                    ->where('middleName', 'Test')
+                    ->where('lastName', 'Broker')
+                    ->where('dateOfBirth', '1990-01-02')
+                    ->where('title', 'Principal')
+                    ->has('consentOptions', fn (AssertableJson $json) => $json
+                        ->where('consentMarketing', false)
+                        ->where('electronicMessaging', false)
+                        ->where('privacyActSigned', false)
+                        ->where('thirdPartyDisclosure', false)
+                    );
+            } elseif ($request instanceof UpdatePersonSegmentationRequest) {
+                AssertableJson::fromArray($request->body()->all())
+                    ->has('categories', 1)
+                    ->where('categories', ['Asset Finance: Business Newsletter']);
             }
 
-            AssertableJson::fromArray($request->body()->all())
-                ->where('email', 'existing.broker@nodifi.test')
-                ->where('gender', null)
-                ->where('mobilePhone', '0498765432')
-                ->where('firstName', 'Existing')
-                ->where('middleName', 'Test')
-                ->where('lastName', 'Broker')
-                ->where('dateOfBirth', '1990-01-02')
-                ->where('title', 'Principal')
-                ->has('consentOptions', fn (AssertableJson $json) => $json
-                    ->where('consentMarketing', false)
-                    ->where('electronicMessaging', false)
-                    ->where('privacyActSigned', false)
-                    ->where('thirdPartyDisclosure', false)
-                );
+            return true;
+        });
+    });
+
+    it('does not sync segmentation data when updating a contact if there are no campaign members', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'instance_url' => 'https://salesforce.test',
+                'access_token' => 'salesforce_access_token',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 1,
+                'records' => [
+                    [
+                        'Id' => '0039200000lVvn4AAC',
+                        'MyCRMID__c' => '102938475',
+                        'Email' => 'existing.broker@nodifi.test',
+                        'Phone' => '0498765432',
+                        'FirstName' => 'Existing',
+                        'MiddleName' => 'Test',
+                        'LastName' => 'Broker',
+                        'Birthdate' => '1990-01-02',
+                        'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => true,
+                        'CampaignMembers' => [
+                            'totalSize' => 0,
+                            'records' => [],
+                        ],
+                    ],
+                ],
+            ]),
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'mycrm_access_token',
+            ]),
+            UpdatePersonContactRequest::class => MockResponse::make(status: 204),
+            UpdatePersonSegmentationRequest::class => MockResponse::make(status: 204),
+        ]);
+
+        Passport::actingAs(test()->resolveActor('user'));
+
+        postJson(route('api.v2.salesforce.contacts.store'), [
+            'id' => '0039200000lVvn4AAC',
+            'type' => SalesforceObject::Contact->value,
+            'userId' => User::factory()->active()->create([
+                'mycrm_id' => 12093487,
+            ])->id,
+        ])->assertNoContent();
+
+        Saloon::assertSent(UpdatePersonContactRequest::class);
+        Saloon::assertSent(UpdatePersonSegmentationRequest::class);
+
+        Saloon::assertSent(function (Request $request) {
+            if ($request instanceof UpdatePersonSegmentationRequest) {
+                AssertableJson::fromArray($request->body()->all())
+                    ->has('categories', 0);
+            }
+
+            return true;
         });
     });
 
@@ -219,6 +374,9 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
         ])->assertCreated()->assertJson(function (AssertableJson $json) {
             $json->where('id', 2837465)->where('type', ContactType::Entity->value);
         });
+
+        Saloon::assertSent(CreateEntityContactRequest::class);
+        Saloon::assertNotSent(UpdateEntitySegmentationRequest::class);
 
         Saloon::assertSent(function (Request $request) {
             if (! $request instanceof CreateEntityContactRequest) {
@@ -268,6 +426,9 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 'mycrm_id' => 12093487,
             ])->id,
         ])->assertNoContent();
+
+        Saloon::assertSent(UpdateEntityContactRequest::class);
+        Saloon::assertNotSent(UpdateEntitySegmentationRequest::class);
 
         Saloon::assertSent(function (Request $request) {
             if (! $request instanceof UpdateEntityContactRequest) {

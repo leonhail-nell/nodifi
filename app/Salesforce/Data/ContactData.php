@@ -23,6 +23,7 @@ final readonly class ContactData
         public ?CarbonInterface $birthdate,
         public ?string $title,
         public array $campaigns,
+        public bool $optedOutOfEmail = false,
     ) {}
 
     public static function fromArray(array $parameters): static
@@ -38,6 +39,7 @@ final readonly class ContactData
             birthdate: ($date = $parameters['Birthdate'] ?? '') ? Date::parse($date) : null,
             title: $parameters['Title'] ?? null,
             campaigns: array_map(CampaignData::fromArray(...), $parameters['CampaignMembers']['records'] ?? []),
+            optedOutOfEmail: (bool) ($parameters['HasOptedOutOfEmail'] ?? false),
         );
     }
 }

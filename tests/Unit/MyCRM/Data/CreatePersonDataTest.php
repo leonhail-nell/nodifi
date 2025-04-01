@@ -6,7 +6,11 @@ use App\MyCRM\Data\Contacts\People\CreatePersonData;
 use App\Salesforce\Data\ContactData;
 use Illuminate\Support\Facades\Date;
 
-uses()->group('MyCRM', 'Salesforce');
+uses()->group(
+    'MyCRM',
+    'Salesforce',
+    'SalesforceContactSync'
+);
 
 describe(CreatePersonData::class, function () {
     it('can create a contact object with an adviser id', function () {
@@ -48,6 +52,7 @@ describe(CreatePersonData::class, function () {
             birthdate: Date::parse('1990-01-02'),
             title: 'Director',
             campaigns: [],
+            optedOutOfEmail: false,
         );
 
         expect(CreatePersonData::fromNodifiCrm($contact))
@@ -60,6 +65,7 @@ describe(CreatePersonData::class, function () {
             ->lastName->toBe('Person')
             ->dateOfBirth->toDateString()->toBe('1990-01-02')
             ->title->toBe('Director')
-            ->addresses->toBeEmpty();
+            ->addresses->toBeEmpty()
+            ->consentMarketing->toBeTrue();
     });
 });
