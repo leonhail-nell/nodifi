@@ -7,6 +7,7 @@ namespace App\Enablement\Data;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -60,12 +61,6 @@ final readonly class UpdateLoanDetailsData
         public ?Money $originationFee,
         public ?bool $originationFeeFinanced,
         public ?Money $lenderRebate,
-
-        // Payout.
-        public ?Money $payoutQuote,
-        public ?Money $actualPayoutAmount,
-        public ?CarbonInterface $payoutExpiry,
-        public ?CarbonInterface $actualPayoutDate,
     ) {}
 
     public static function fromUpdateLoanDetailsRequest(UpdateLoanDetailsRequest $request)
@@ -112,11 +107,53 @@ final readonly class UpdateLoanDetailsData
             originationFee: Money::make($request->input('feeRequirements.originationFee')),
             originationFeeFinanced: $request->boolean('feeRequirements.originationFeeFinanced'),
             lenderRebate: Money::make($request->input('feeRequirements.lenderRebate')),
+        );
+    }
 
-            actualPayoutAmount: Money::makeWhen($request->input('payout.actualPayoutAmount')),
-            payoutQuote: Money::makeWhen($request->input('payout.payoutQuote')),
-            payoutExpiry: $request->date('payout.payoutQuoteExpiry'),
-            actualPayoutDate: $request->date('payout.actualPayoutDate'),
+    public static function fromApplication(Application $application): self
+    {
+        /** @var \App\Models\Application\Loan $loan */
+        $loan = $application->loan()->firstOrFail();
+
+        return new self(
+            productType: $loan->product_type
+                ?: ProductType::defaultForApplication($application)
+                ?: throw new RuntimeException('Unable to resolve `productType` from application.'),
+            lender: Lender::find($loan->actual_lender_id),
+            otherLender: $loan->other_lender_name,
+            loanReference: $loan->actual_lender_reference,
+            lenderNotes: $loan->submission_comments,
+            personalLoanReason: PersonalLoanReason::tryFromNull($loan->personal_loan_reason),
+
+            requiredLoanAmount: Money::makeWhen($loan->actual_required_loan_amount),
+            balloon: $loan->balloon,
+            paymentTerm: $loan->actual_term_payments,
+            loanRate: $loan->actual_customer_rate,
+            baseRate: $loan->actual_base_rate,
+            brokerage: Money::makeWhen($loan->actual_broker_commission_inc_gst),
+            paymentFrequency: Frequency::from($loan->actual_payment_frequency ?: Frequency::monthly()->value),
+            paymentTerms: PaymentTerm::tryFromNull($loan->actual_payment_terms),
+            monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),
+            monthlyAccountFees: Money::makeWhen($loan->actual_account_fee),
+            saleType: SaleType::tryFrom($loan->sale_type),
+            settlementDate: $application->settlement_date,
+            isGstExempt: $loan->is_gst_exempt,
+            gstFreeAmount: new Money($loan->gst_free_amount),
+            isCarLoan: $loan->is_car_loan,
+            lctApplies: $loan->lct_applies,
+            isFuelEfficient: $loan->is_fuel_efficient,
+
+            establishmentFee: Money::make($loan->actual_bank_fees),
+            establishmentFeeFinanced: $loan->bank_fees_financed,
+            riskFee: Money::make($loan->actual_risk_fee),
+            riskFeeFinanced: $loan->risk_fee_financed,
+            ppsrFee: Money::make($loan->actual_ppsr_fee),
+            ppsrFeeFinanced: $loan->ppsr_fee_financed,
+            otherBankFees: Money::make($loan->actual_other_bank_fees),
+            otherBankFeesFinanced: $loan->other_bank_fees_financed,
+            originationFee: Money::make($loan->actual_broker_fee),
+            originationFeeFinanced: $loan->origination_fee_financed,
+            lenderRebate: Money::make($loan->actual_lender_rebate),
         );
     }
 }

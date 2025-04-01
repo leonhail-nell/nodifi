@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Actions;
 
+use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -12,6 +13,8 @@ use App\Nodifi\Support\RestructureApplication\RestructureApplication;
 
 final readonly class ChangeApplicationType
 {
+    public function __construct(private UpdateLoanDetails $updateLoanDetails) {}
+
     public function __invoke(
         Application $application,
         bool $isForBusinessUse,
@@ -48,14 +51,15 @@ final readonly class ChangeApplicationType
             $restructure->withSecondApplicant($secondaryPerson ?: Person::create());
         }
 
-        return $restructure->save();
+        return $this->updateLoanDetails($restructure->save());
     }
 
     private function changeToBusinessApplication(Application $application): Application
     {
-        return RestructureApplication::make($application)
+        return $this->updateLoanDetails(RestructureApplication::make($application)
             ->business()
-            ->save();
+            ->save()
+        );
     }
 
     private function changeToCommercialApplication(Application $application): Application
@@ -63,5 +67,12 @@ final readonly class ChangeApplicationType
         return RestructureApplication::make($application)
             ->commercial()
             ->save();
+    }
+
+    private function updateLoanDetails(Application $application): Application
+    {
+        $this->updateLoanDetails->__invoke($application, UpdateLoanDetailsData::fromApplication($application));
+
+        return $application->refresh();
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enablement\Actions\ChangeApplicationType;
 use App\Enums\Applications\ApplicationFormType;
+use App\Enums\Applications\ProductType;
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -18,7 +19,7 @@ use function PHPUnit\Framework\assertCount;
 use function PHPUnit\Framework\assertEmpty;
 use function PHPUnit\Framework\assertEquals;
 use function PHPUnit\Framework\assertNotEmpty;
-use function PHPUnit\Framework\assertNotNull;
+use function PHPUnit\Framework\assertNull;
 use function PHPUnit\Framework\assertTrue;
 
 uses(TenantedTestCase::class);
@@ -37,7 +38,7 @@ it('does not change the application type if the application are already of that 
 
     assertEquals(ApplicationType::consumerIndividual(), $application->refresh()->type);
     assertEquals(Kinds\Loan::individual(), $application->loan->kind_id);
-    assertNotNull($application->loan->personal_loan_reason);
+    assertNull($application->loan->personal_loan_reason);
     assertTrue($application->parts->isNotEmpty());
 });
 
@@ -270,4 +271,29 @@ it('will still void primary applicant current privacy disclosure when other peop
     });
 
     expect($application->secondaryPerson()->privacyDisclosure)->toBeEmpty();
+});
+
+it('updates the loan details to ensure they are accurate for the new application taxonomy', function () {
+    $application = Application::factory()->commercialSoleTrader()->create();
+
+    $application->loan->update([
+        'product_type' => ProductType::LeaseNovatedLease,
+        'lct_applies' => true,
+        'is_gst_exempt' => true,
+        'is_car_loan' => true,
+    ]);
+
+    app(ChangeApplicationType::class)->__invoke(
+        application: $application,
+        type: ApplicationFormType::Individual,
+        isForBusinessUse: false,
+        primaryPerson: $application->primaryApplicant(),
+        secondaryPerson: Person::make(['kind_id' => Kinds\Person::individual()]),
+        secondaryPersonRole: KindsPart::nonBorrowingSpouse(),
+    );
+
+    expect($application->refresh()->loan)
+        ->lct_applies->toBeFalse()
+        ->is_gst_exempt->toBeFalse()
+        ->is_car_loan->toBeFalse();
 });
