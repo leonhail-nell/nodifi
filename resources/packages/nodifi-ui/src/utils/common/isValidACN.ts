@@ -21,7 +21,10 @@ export const isValidACN = (value: string): boolean => {
   }
 
   const digits = strippedValue.split('').map((str) => Number(str));
+
+  const check = digits.pop();
+
   const complement = 10 - (sum(digits.map((num, index) => num * (8 - index))) % 10);
 
-  return complement === digits.pop();
+  return (complement === 10 ? 0 : complement) === check;
 };

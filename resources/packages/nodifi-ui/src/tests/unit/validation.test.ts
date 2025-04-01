@@ -33,7 +33,7 @@ describe('isValidAustralianPhoneNumber function', () => {
     }
   );
 
-  it.each(['002 249 998', '002249998', '006 249 976', '010 249 966', '008 749 979', '003 249 992'])(
+  it.each(['002 249 998', '002249998', '006 249 976', '010 249 966', '008 749 979', '003 249 992', '605 427 870'])(
     'should return true for valid ACNs',
     (abn) => {
       expect(isValidACN(abn)).toBe(true);
