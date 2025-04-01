@@ -8,7 +8,14 @@ import {
   SubmitCoPilotDialog,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useApplication, useApplicationType, useFeatureAccess, useModal, usePrintIndividualApplication } from '@/hooks';
+import {
+  useApplication,
+  useApplicationType,
+  useBugReport,
+  useFeatureAccess,
+  useModal,
+  usePrintIndividualApplication,
+} from '@/hooks';
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@/types/enums';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
@@ -32,6 +39,7 @@ export const ApplicationHeaderMenu = ({
   handleClose: (e: MouseEvent<HTMLElement>) => void;
 }) => {
   const { application } = useParams();
+  const { bugReportUrl } = useBugReport();
   const { data: applicationData } = useApplication(application);
   const { isCommercial } = useApplicationType();
   const { mutateAsync: printIndividualApplication, isLoading: isPrintingIndividualPdf } =
@@ -41,7 +49,6 @@ export const ApplicationHeaderMenu = ({
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
   const [openBrokerAcknowledgement] = useModal(Modal.GenerateBrokerAcknowledgementDialog);
 
-  const [openBugFeedbackDialog] = useModal(Modal.BugFeedbackDialog);
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openConfigurePrintApplicationPdfForBusinessApplicantDialog] = useModal(
     Modal.ConfigurePrintApplicationForBusinessApplicantDialog
@@ -84,12 +91,12 @@ export const ApplicationHeaderMenu = ({
     [openChangeApplicationType, handleClose]
   );
 
-  const handleOpenBugFeedbackDialog = useCallback(
+  const handleRedirectBugReport = useCallback(
     (e: MouseEvent<HTMLElement>) => {
-      openBugFeedbackDialog();
+      window.open(bugReportUrl, '_blank', 'noreferrer');
       handleClose(e);
     },
-    [openBugFeedbackDialog, handleClose]
+    [bugReportUrl, handleClose]
   );
 
   const handleSendFactFind = useCallback(
@@ -160,8 +167,8 @@ export const ApplicationHeaderMenu = ({
             ]
           : []),
         {
-          label: 'Bugs and Feedback',
-          onClick: handleOpenBugFeedbackDialog,
+          label: 'Bug Report',
+          onClick: handleRedirectBugReport,
           icon: <BugReportOutlined color={'info'} />,
           listItemSx: {
             '& .MuiListItemText-primary': {
@@ -243,8 +250,8 @@ export const ApplicationHeaderMenu = ({
           ]
         : []),
       {
-        label: 'Bugs and Feedback',
-        onClick: handleOpenBugFeedbackDialog,
+        label: 'Bug Report',
+        onClick: handleRedirectBugReport,
         icon: <BugReportOutlined color={'info'} />,
         listItemSx: {
           '& .MuiListItemText-primary': {
@@ -272,8 +279,8 @@ export const ApplicationHeaderMenu = ({
     handleChangeApplicationType,
     currentUser?.user?.defaultGroup?.canSubmitCoPilot,
     handleSubmitCoPilotApplication,
-    handleOpenBugFeedbackDialog,
     currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
+    handleRedirectBugReport,
   ]);
 
   return (

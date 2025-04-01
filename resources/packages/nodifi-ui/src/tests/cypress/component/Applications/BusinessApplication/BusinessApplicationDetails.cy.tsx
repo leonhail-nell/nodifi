@@ -169,10 +169,9 @@ describe('Business application details', () => {
 
     cy.clickButton('More').letItCook();
 
-    cy.contains('Bugs and Feedback').should('exist').click();
+    cy.contains('Bug Report').should('exist');
 
-    cy.contains('h6', 'Bugs and Feedback').should('exist');
-    cy.clickButton('Cancel');
+    cy.get('body').click(0, 0);
 
     cy.contains('button', 'Locked').should('not.exist');
 

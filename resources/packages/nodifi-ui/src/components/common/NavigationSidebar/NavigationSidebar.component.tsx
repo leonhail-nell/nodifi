@@ -1,4 +1,4 @@
-import { BugFeedbackButton, BugFeedbackDialog, NavigationItem, Node } from '@/components';
+import { BugReportButton, NavigationItem, Node } from '@/components';
 import {
   BusinessEntityNavigationItems,
   BusinessNavigationItems,
@@ -7,9 +7,8 @@ import {
   CommercialLendingNodePeopleNavigationItems,
   ConsolidatedGroupNavigationItems,
   IndividualNavigationItems,
-  Modal,
 } from '@/constants';
-import { useApplicationType, useFeatureAccess, useModal } from '@/hooks';
+import { useApplicationType, useFeatureAccess } from '@/hooks';
 import { useNavigationContext } from '@/providers';
 import {
   NodifiEnumKindsBusiness,
@@ -46,7 +45,6 @@ const ConsolidatedGroupList = () => {
 const ApplicationList = () => {
   const { application } = useNavigationContext();
   const { isCommercial, isIndividualForBusiness, isIndividualNotForBusiness, isBusiness } = useApplicationType();
-  const [open] = useModal(Modal.BugFeedbackDialog);
 
   const applicationNavigationItems = useMemo(() => {
     if (isCommercial) {
@@ -82,9 +80,7 @@ const ApplicationList = () => {
         </NavLink>
       ))}
       <Stack spacing={1}>
-        <BugFeedbackButton onClick={open} />
-
-        <BugFeedbackDialog />
+        <BugReportButton />
       </Stack>
     </List>
   );

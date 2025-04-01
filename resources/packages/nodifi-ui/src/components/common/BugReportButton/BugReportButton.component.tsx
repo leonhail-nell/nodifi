@@ -1,3 +1,4 @@
+import { useBugReport } from '@/hooks';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import { ListItem, ListItemButton, ListItemIcon, ListItemProps, ListItemText, Typography, styled } from '@mui/material';
 
@@ -25,16 +26,18 @@ export const BugFeedbackListItem = styled(ListItem)(({ theme }) => ({
   },
 }));
 
-export const BugFeedbackButton = (props: ListItemProps) => {
+export const BugReportButton = (props: ListItemProps) => {
+  const { bugReportUrl } = useBugReport();
+
   return (
-    <BugFeedbackListItem {...props}>
+    <BugFeedbackListItem {...props} onClick={() => window.open(bugReportUrl, '_blank', 'noreferrer')}>
       <ListItemButton>
         <ListItemIcon sx={{ justifyContent: 'flex-start', minWidth: 'inherit', marginRight: 0.75 }}>
           <BugReportOutlined />
         </ListItemIcon>
 
         <ListItemText>
-          <Typography variant={'body2'}>Bugs & Feedback</Typography>
+          <Typography variant={'body2'}>Bug Report</Typography>
         </ListItemText>
       </ListItemButton>
     </BugFeedbackListItem>

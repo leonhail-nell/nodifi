@@ -1,5 +1,4 @@
 import { ApplicationHeaderMenu, ApplicationStatusStage, ApplicationType, PageTitle } from '@/components';
-import { BugFeedbackDialog } from '@/components/common/BugFeedbackDialog/BugFeedbackDialog.component';
 import { Modal } from '@/constants';
 import { LendersWithoutFlow } from '@/constants/lenders';
 import {
@@ -220,8 +219,6 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
           This application is locked and can not been edited at this time.
         </Alert>
       )}
-
-      <BugFeedbackDialog />
     </Stack>
   );
 };

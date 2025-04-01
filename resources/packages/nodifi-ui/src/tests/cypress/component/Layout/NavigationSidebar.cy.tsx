@@ -79,7 +79,7 @@ describe('Navigation Sidebar', () => {
     cy.contains('Feasibility').should('exist');
     cy.contains('Scenarios').should('exist');
     cy.contains('Credit Papers').should('exist');
-    cy.contains('Bugs & Feedback').should('exist');
+    cy.contains('Bug Report').should('exist');
     cy.contains('Exit').should('exist');
   });
 });
