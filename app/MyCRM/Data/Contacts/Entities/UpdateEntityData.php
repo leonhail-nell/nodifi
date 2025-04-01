@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\MyCRM\Data\Contacts\Entities;
 
 use App\MyCRM\Data;
+use App\Salesforce\Data\AccountData;
 
 final class UpdateEntityData extends Data
 {
@@ -18,4 +19,18 @@ final class UpdateEntityData extends Data
         public ?string $phoneNumber,
         public ?string $notes,
     ) {}
+
+    public static function fromNodifiCrm(AccountData $data): static
+    {
+        return new self(
+            businessNumber: null,
+            companyNumber: null,
+            name: $data->name,
+            companyName: $data->companyName,
+            industryCode: null,
+            email: $data->email,
+            phoneNumber: $data->phone,
+            notes: null,
+        );
+    }
 }

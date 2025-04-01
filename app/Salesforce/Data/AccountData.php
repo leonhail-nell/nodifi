@@ -8,7 +8,7 @@ final readonly class AccountData
 {
     public function __construct(
         public string $id,
-        public ?string $mycrmId,
+        public ?int $mycrmId,
         public ?string $email,
         public ?string $entityType,
         public ?string $phone,
@@ -20,7 +20,7 @@ final readonly class AccountData
     {
         return new self(
             id: $parameters['Id'] ?? null,
-            mycrmId: $parameters['MyCRM_ID__c'] ?? null,
+            mycrmId: ($mycrmId = $parameters['MyCRM_ID__c'] ?? null) ? (int) $mycrmId : null,
             email: $parameters['Email__c'] ?? null,
             entityType: $parameters['EntityType__c'] ?? null,
             phone: $parameters['Phone'] ?? null,

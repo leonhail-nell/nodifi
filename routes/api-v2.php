@@ -78,6 +78,7 @@ use App\Http\Controllers\Api\Application\CreateSalesforceApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
+use App\Http\Controllers\Api\Application\SyncNodifiCrmContactWithMyCrmController;
 use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
@@ -159,6 +160,7 @@ Route::middleware('auth:mycrm,api')->group(function () {
 
     Route::prefix('salesforce')->name('salesforce.')->group(function () {
         Route::post('/applications', CreateSalesforceApplicationController::class)->name('applications.store');
+        Route::post('/contacts', SyncNodifiCrmContactWithMyCrmController::class)->name('contacts.store');
     });
 
     Route::prefix('applications')->name('applications.')->group(function () {

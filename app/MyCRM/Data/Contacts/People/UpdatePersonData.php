@@ -6,6 +6,7 @@ namespace App\MyCRM\Data\Contacts\People;
 
 use App\MyCRM\Data;
 use App\MyCRM\Enums\Gender;
+use App\Salesforce\Data\ContactData;
 use Carbon\CarbonInterface;
 use Symfony\Component\Serializer\Attribute\Context;
 use Symfony\Component\Serializer\Attribute\SerializedPath;
@@ -32,4 +33,18 @@ final class UpdatePersonData extends Data
         #[SerializedPath('[consentOptions][thirdPartyDisclosure]')]
         public bool $thirdPartyDisclosure = false,
     ) {}
+
+    public static function fromNodifiCrm(ContactData $data): static
+    {
+        return new self(
+            email: (string) $data->email,
+            mobilePhone: (string) $data->phone,
+            firstName: (string) $data->firstName,
+            middleName: (string) $data->middleName,
+            lastName: (string) $data->lastName,
+            dateOfBirth: $data->birthdate,
+            title: $data->title,
+            gender: null,
+        );
+    }
 }

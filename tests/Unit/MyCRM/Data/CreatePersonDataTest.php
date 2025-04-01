@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+use App\MyCRM\Data\Contacts\People\CreatePersonData;
+use App\Salesforce\Data\ContactData;
+use Illuminate\Support\Facades\Date;
+
+uses()->group('MyCRM', 'Salesforce');
+
+describe(CreatePersonData::class, function () {
+    it('can create a contact object with an adviser id', function () {
+        $person = new CreatePersonData(
+            email: 'test.person@nodifi.test',
+            allocatedAdviserId: 0,
+            gender: null,
+            mobilePhone: '',
+            firstName: 'Test',
+            middleName: '',
+            lastName: 'Person',
+            dateOfBirth: null,
+            title: 'Director',
+            addresses: [],
+        );
+
+        expect($person->withAdviserId(123456))
+            ->email->toBe('test.person@nodifi.test')
+            ->allocatedAdviserId->toBe(123456)
+            ->gender->toBeNull()
+            ->mobilePhone->toBe('')
+            ->firstName->toBe('Test')
+            ->middleName->toBe('')
+            ->lastName->toBe('Person')
+            ->dateOfBirth->toBeNull()
+            ->title->toBe('Director')
+            ->addresses->toBeEmpty();
+    });
+
+    it('maps a salesforce contact onto a mycrm person', function () {
+        $contact = new ContactData(
+            id: '0039200000lVvn4AAC',
+            mycrmId: null,
+            email: 'salesforce.contact@salesforce.test',
+            phone: null,
+            firstName: 'Salesforce',
+            middleName: 'Contact',
+            lastName: 'Person',
+            birthdate: Date::parse('1990-01-02'),
+            title: 'Director',
+            campaigns: [],
+        );
+
+        expect(CreatePersonData::fromNodifiCrm($contact))
+            ->email->toBe('salesforce.contact@salesforce.test')
+            ->allocatedAdviserId->toBe(0)
+            ->gender->toBeNull()
+            ->mobilePhone->toBe('')
+            ->firstName->toBe('Salesforce')
+            ->middleName->toBe('Contact')
+            ->lastName->toBe('Person')
+            ->dateOfBirth->toDateString()->toBe('1990-01-02')
+            ->title->toBe('Director')
+            ->addresses->toBeEmpty();
+    });
+});

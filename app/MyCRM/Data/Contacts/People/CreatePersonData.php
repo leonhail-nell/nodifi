@@ -7,6 +7,7 @@ namespace App\MyCRM\Data\Contacts\People;
 use App\MyCRM\Data;
 use App\MyCRM\Data\AddressData;
 use App\MyCRM\Enums\Gender;
+use App\Salesforce\Data\ContactData;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Symfony\Component\Serializer\Attribute\Context;
@@ -54,5 +55,28 @@ final class CreatePersonData extends Data
             title: $parameters['title'] ?? '',
             addresses: array_map(AddressData::fromArray(...), $parameters['addresses'] ?? []),
         );
+    }
+
+    public static function fromNodifiCrm(ContactData $data): static
+    {
+        return new self(
+            email: (string) $data->email,
+            allocatedAdviserId: 0,
+            gender: null,
+            mobilePhone: (string) $data->phone,
+            firstName: (string) $data->firstName,
+            middleName: (string) $data->middleName,
+            lastName: (string) $data->lastName,
+            dateOfBirth: $data->birthdate,
+            title: (string) $data->title,
+            addresses: [],
+        );
+    }
+
+    public function withAdviserId(int $adviserId): static
+    {
+        return tap(clone $this, function (CreatePersonData $data) use ($adviserId) {
+            $data->allocatedAdviserId = $adviserId;
+        });
     }
 }
