@@ -15,6 +15,8 @@ use App\Models\Application\Expense;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
 use App\Models\Application\Liability;
+use App\Models\Application\Part;
+use App\Models\Application\Person;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\Nodifi\Enum\Values\LoanType;
@@ -821,5 +823,103 @@ describe(SendBidController::class, function () {
                 'broker.brokerGroup.legalEntityName',
                 'liabilityPaymentFrequencies',
             );
+    });
+
+    it('validates secondary applicant address', function () {
+        Queue::fake();
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor = $this->resolveActor('user'))
+            ->create();
+
+        $group = tap(Group::factory()->create([
+            'abn' => '22233445566',
+            'email' => 'bobs@finance.com',
+        ]), fn (Group $group) => $group->users()->attach($actor));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor)
+            ->create([
+                'group_id' => $group->id,
+            ]);
+
+        $secondaryPerson = $application->people()->save(
+            Person::factory()->secondaryPerson()->make()
+        );
+
+        $part = $application->parts()->save(
+            Part::factory()->individualPriority2()->make()
+        );
+        $part->parent()->associate($application->loan);
+        $part->child()->associate($secondaryPerson);
+        $part->save();
+
+        expect($application->primaryApplicant()->current_address)->not->toBeNull();
+        expect($secondaryPerson->current_address)->toBeNull();
+
+        $application->loan()->update([
+            'actual_term_months' => 27,
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
+            'actual_monthly_payments' => 1234,
+        ]);
+
+        $application->loan_writer->userSetting->update([
+            'can_use_document_data_via_mycrm' => false,
+        ]);
+
+        $bid = $application->bid()->save(
+            Bid::factory()->make()->forceFill([
+                'application_id' => $application->id,
+                'client_additional_payments' => YesNo::Yes->value,
+                'client_settlement' => Settlement::Days7->value,
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->make([
+                'lender_name' => 'Plenti',
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->alternative()->make([
+                'lender_name' => 'Macquarie',
+                'monthly_payment' => 1234,
+            ])
+        );
+
+        Passport::actingAs($actor);
+
+        postJson(route('api.v2.applications.enablement.bid.send', [
+            'application' => $application->guid,
+        ]),
+            [
+                'cost' => 'A random cost',
+                'customerStatedPriorities' => 'Some priorities',
+                'customerStatedNeedsAndObjectives' => 'Some objectives',
+                'customerPersonalCircumstances' => 'A personal circumstance',
+                'otherRationaleOrComments' => 'Some other comments',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'Other',
+                'payingReferralFees' => false,
+                'referralPartnerName' => null,
+                'referralFeeMethod' => null,
+                'referralFeeEstimate' => null,
+                'secondaryLenderReason' => 'secondary lender reason',
+                'hasChangingCircumstances' => true,
+                'changingCircumstancesDetails' => 'Changing job.',
+            ]
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields(
+                'broker.brokerGroup.creditAuthDetails',
+                'broker.brokerGroup.legalEntityName',
+                'applicationParties.1.currentAddress',
+            );
+
+        Queue::assertNotPushed(SendBidDocumentToSign::class);
     });
 });

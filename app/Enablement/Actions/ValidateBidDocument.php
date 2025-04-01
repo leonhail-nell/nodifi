@@ -35,7 +35,7 @@ class ValidateBidDocument
         $data = [
             'applicationParties' => PartTree::make($application)
                 ->people()
-                ->filter(fn (Person $person) => $person->isPrimaryApplicant() || $person->isNonBorrower())
+                ->filter(fn (Person $person) => $person->isPrimaryApplicant() || $person->isSecondaryPerson())
                 ->map(fn (Person $person) => [
                     'firstname' => $person->first_name,
                     'lastname' => $person->last_name,

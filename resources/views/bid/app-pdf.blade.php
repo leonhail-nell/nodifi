@@ -1519,7 +1519,7 @@ $base_color = $pdfData['broker']['branding_color'];
                     <div class="inner">
                         <h5>Address History</h5>
                         <table class="tbl-basic">
-                            @foreach($borrower['address_history'] as $address)
+                            @foreach($borrower['address_history'] ?? [] as $address)
                             <tr>
                                 <td>
                                     {{$address['address']}}
