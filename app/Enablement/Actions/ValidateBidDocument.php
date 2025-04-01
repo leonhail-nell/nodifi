@@ -109,6 +109,11 @@ class ValidateBidDocument
                 'referralFeeMethod' => $bid?->referral_fee_method ?? ReferralHubFeeType::FlatFee,
                 'secondaryLenderReason' => $bid?->alternative_summary ?? '',
             ],
+            'liabilityPaymentFrequencies' => $application
+                ->liabilities
+                ->flatMap->expenses
+                ->map->payment_frequency
+                ->all(),
         ];
 
         Validator::make($data, Ruleset::bid())->validate();

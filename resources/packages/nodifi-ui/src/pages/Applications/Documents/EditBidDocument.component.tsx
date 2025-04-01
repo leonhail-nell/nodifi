@@ -111,7 +111,15 @@ export const EditBidDocument = () => {
   }, [addNotification, application, handleSubmit, sendBid]);
 
   const errors = useMemo(() => {
-    return Object.entries(sendBidError?.response?.data.errors || {}).map(([field]) => startCase(field));
+    const fieldsWithMessage = ['liabilityPaymentFrequencies'];
+
+    return Object.entries(sendBidError?.response?.data.errors || {}).map(([field, messages]) => {
+      if (fieldsWithMessage.includes(field)) {
+        return messages[0] ?? startCase(field);
+      }
+
+      return startCase(field);
+    });
   }, [sendBidError?.response?.data.errors]);
 
   return (

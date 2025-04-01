@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Rules;
 
 use App\Nodifi\Enum\Values\AppLoanType;
+use Closure;
 
 class Ruleset
 {
@@ -321,6 +322,13 @@ class Ruleset
             ],
             'recommendationReasons.secondaryLenderReason' => [
                 'required',
+            ],
+            'liabilityPaymentFrequencies' => [
+                function ($attribute, array $value, Closure $fail) {
+                    if (in_array(null, $value)) {
+                        $fail('One or more liabilities is missing a payment frequency.');
+                    }
+                },
             ],
         ];
     }
