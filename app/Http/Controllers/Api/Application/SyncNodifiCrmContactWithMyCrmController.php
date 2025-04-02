@@ -34,6 +34,8 @@ class SyncNodifiCrmContactWithMyCrmController
         protected GetContactFromSalesforceAction $getSalesforceContact,
     ) {
         $this->adviser = (int) User::where('id', $this->request->integer('userId'))->value('mycrm_id');
+
+        $this->mycrm->onBehalfOfUser($this->adviser);
     }
 
     /**

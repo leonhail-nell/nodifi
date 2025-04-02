@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 namespace App\MyCRM;
 
+use RuntimeException;
 use Saloon\Helpers\OAuth2\OAuthConfig;
+use Saloon\Http\Auth\NullAuthenticator;
 use Saloon\Http\Connector;
+use Saloon\Http\Faking\MockClient;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Http\PendingRequest;
+use Saloon\Http\Request;
+use Saloon\Http\Response;
 use Saloon\Traits\OAuth2\ClientCredentialsGrant;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 use SensitiveParameter;
@@ -87,6 +92,17 @@ class MyCrm extends Connector
     public function resolveBaseUrl(): string
     {
         return $this->baseUrl;
+    }
+
+    public function send(Request $request, ?MockClient $mockClient = null, ?callable $handleRetry = null): Response
+    {
+        if ((! isset($this->userId) || blank($this->userId)) &&
+            ! $request->getAuthenticator() instanceof NullAuthenticator
+        ) {
+            throw new RuntimeException('`X-On-Behalf-Of-User-Id` header is not set');
+        }
+
+        return parent::send($request, $mockClient, $handleRetry);
     }
 
     protected function defaultHeaders(): array
