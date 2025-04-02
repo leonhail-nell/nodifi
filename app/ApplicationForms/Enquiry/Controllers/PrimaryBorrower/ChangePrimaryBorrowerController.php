@@ -16,7 +16,11 @@ class ChangePrimaryBorrowerController extends Controller
 {
     public function __invoke(Application $application, Business $business)
     {
-        $application->primaryBusiness()->parentParts()->where('kind_id', PartKind::applicant())->delete();
+        $application
+            ->primaryBusiness()
+            ?->parentParts()
+            ->where('kind_id', PartKind::applicant())
+            ->delete();
 
         $this
             ->removeBusinessAsSpv($application, $business)

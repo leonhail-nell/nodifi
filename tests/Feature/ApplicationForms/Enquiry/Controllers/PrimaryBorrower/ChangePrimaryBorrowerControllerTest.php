@@ -92,4 +92,21 @@ describe('the change primary borrower endpoint', function () {
         expect(PartTree::make($this->application)->refresh()->specialPurposeVehicles())
             ->toBeEmpty();
     });
+
+    it('can set a primary entity when there is not currently one set', function () {
+        $this->application->businesses()->delete();
+
+        $alternate = $this->application->businesses()->save(Business::factory()->create());
+
+        patchJson(
+            uri: route('api.v2.applications.forms.enquiry.business.make-primary', [
+                'application' => $this->application->guid,
+                'business' => $alternate->id,
+            ]),
+            headers: $this->authenticateAsActor()
+        )->assertOk();
+
+        expect($this->application->refresh()->primaryBusiness()->id)
+            ->toBe($alternate->id);
+    });
 });

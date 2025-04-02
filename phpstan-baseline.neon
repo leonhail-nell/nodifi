@@ -1151,11 +1151,6 @@ parameters:
 			path: app/ApplicationForms/Enquiry/Controllers/KeyContacts/CreateKeyContactController.php
 
 		-
-			message: "#^Cannot call method parentParts\\(\\) on App\\\\Models\\\\Application\\\\Business\\|null\\.$#"
-			count: 1
-			path: app/ApplicationForms/Enquiry/Controllers/PrimaryBorrower/ChangePrimaryBorrowerController.php
-
-		-
 			message: "#^Parameter \\#1 \\$content of function response expects array\\|Illuminate\\\\Contracts\\\\View\\\\View\\|string\\|null, App\\\\ApplicationForms\\\\Data\\\\Responses\\\\BusinessData given\\.$#"
 			count: 1
 			path: app/ApplicationForms/Enquiry/Controllers/PrimaryBorrower/CreatePrimaryBorrowerController.php
