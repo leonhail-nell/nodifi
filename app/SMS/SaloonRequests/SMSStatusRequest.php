@@ -14,12 +14,14 @@ use Saloon\Http\Response as SaloonResponse;
 use Saloon\Traits\Body\HasJsonBody;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 use Saloon\Traits\Request\HasConnector;
+use Saloon\Traits\RequestProperties\HasDelay;
 use Spatie\LaravelData\DataCollection;
 
 class SMSStatusRequest extends Request implements HasBody
 {
     use AlwaysThrowOnErrors;
     use HasConnector;
+    use HasDelay;
     use HasJsonBody;
 
     protected ?string $connector = MagicSMSConnector::class;
@@ -70,6 +72,6 @@ class SMSStatusRequest extends Request implements HasBody
     protected function defaultDelay(): ?int
     {
         // Default Delay due to id not being ready immediately once queued
-        return 300;
+        return 1000;
     }
 }

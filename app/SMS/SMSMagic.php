@@ -9,6 +9,7 @@ use App\SMS\Data\SaloonResponses\SmsMagicStatusData;
 use App\SMS\SaloonRequests\SendSMSRequest;
 use App\SMS\SaloonRequests\SMSStatusRequest;
 use Illuminate\Support\Facades\Log;
+use Ramsey\Uuid\Uuid;
 
 class SMSMagic implements SMS
 {
@@ -22,6 +23,7 @@ class SMSMagic implements SMS
     public function sendSync(string $to, string $message, string $sender = 'Nodifi'): SmsMagicStatusData
     {
         Log::info('SMS Queued', [
+            'trace' => $trace = Uuid::uuid4()->toString(),
             'to' => $to,
             'message' => $message,
             'sender' => $sender,
@@ -44,6 +46,7 @@ class SMSMagic implements SMS
         );
 
         Log::info('SMS Response', [
+            'trace' => $trace,
             'response' => $response->json(),
             'timed_out' => $response->failed(),
         ]);
