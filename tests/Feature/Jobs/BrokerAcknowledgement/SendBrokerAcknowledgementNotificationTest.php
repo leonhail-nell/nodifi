@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Documents\Jobs\SendBrokerAcknowledgementNotification;
 use App\Models\Application\BrokerAcknowledgement;
 use App\Models\Application\Person;
-use App\SMS\SMS;
 use Illuminate\Foundation\Testing\WithFaker;
 use Vinkla\Hashids\Facades\Hashids;
 
@@ -19,7 +18,7 @@ it('sends a notification to an applicant', function () {
         ])->current()->generated())
         ->create();
 
-    $this->mock(SMS::class)
+    $this->mock(App\SMS\SMS::class)
         ->shouldReceive('send')
         ->withSomeOfArgs('0400000000', __('sms.broker_acknowledgement', [
             'name' => $person->brokerAcknowledgement->name,
@@ -46,7 +45,7 @@ it("doesn't send if invalid mobile number", function () {
         ])->generated())
         ->create();
 
-    $this->mock(SMS::class)->shouldNotReceive('send');
+    $this->mock(SMSMagic::class)->shouldNotReceive('send');
 
     SendBrokerAcknowledgementNotification::dispatch($person->brokerAcknowledgement);
 });

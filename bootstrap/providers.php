@@ -23,4 +23,5 @@ return [
     App\Providers\DocumentsServiceProvider::class,
     App\Providers\LaravelDataProvider::class,
     App\Providers\MacroServiceProvider::class,
+    App\Providers\SMSServiceProvider::class,
 ];

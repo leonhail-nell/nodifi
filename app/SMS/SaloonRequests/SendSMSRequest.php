@@ -32,7 +32,7 @@ class SendSMSRequest extends Request implements HasBody
     public function defaultHeaders(): array
     {
         return [
-            'apikey' => config('sms.api_key'),
+            'apikey' => config('sms.smsmagic.api_key'),
         ];
     }
 

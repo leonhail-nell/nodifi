@@ -3,6 +3,7 @@
 namespace App\Nodifi\Facades;
 
 use App\Nodifi\SMS\FakeSendSMS;
+use App\Nodifi\SMS\SendSMS;
 use Illuminate\Support\Facades\Facade;
 
 /**
@@ -28,6 +29,6 @@ class SmsSender extends Facade
 
     protected static function getFacadeAccessor()
     {
-        return 'sms.sender';
+        return SendSMS::class;
     }
 }

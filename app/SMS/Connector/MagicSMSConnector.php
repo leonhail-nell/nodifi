@@ -16,6 +16,6 @@ class MagicSMSConnector extends Connector
 
     public function resolveBaseUrl(): string
     {
-        return config('sms.url');
+        return config('sms.smsmagic.url');
     }
 }

@@ -8,7 +8,6 @@ use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
 use App\MyCRM\MyCrm;
 use App\Nodifi\NodifiData;
-use App\Nodifi\SMS\SendSMS;
 use App\Observers\TokenObserver;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
@@ -55,7 +54,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ExceptionHandler::class, Handler::class);
 
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
-        $this->app->singleton('sms.sender', fn () => new SendSMS());
 
         $this->app->bind(MyCrm::class, function ($app) {
             return new MyCrm(

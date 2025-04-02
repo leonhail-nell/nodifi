@@ -8,8 +8,8 @@ use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Application\SmsMessage;
+use App\SMS\Enums\SmsStatus;
 use App\SMS\SMS;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
 
@@ -35,29 +35,20 @@ class SendAndSaveSmsMessage
             new RuntimeException('Person does not have a mobile phone number.')
         );
 
-        $smsStatus = $this->sms->sendSync(
-            to: $receivingMobile = Str::of($person?->mobile_phone ?: $mobileNumber)
+        $success = $this->sms->send(
+            to: Str::of($person?->mobile_phone ?: $mobileNumber)
                 ->toMobileNumber(true)
                 ->__toString(),
             message: $message,
             sender: $application->smsSender ?: 'Nodifi',
         );
 
-        Log::info('Synchronous sms sent', [
-            'application_guid' => $application->guid,
-            'message' => $message,
-            'receiving_mobile' => $receivingMobile,
-            'status' => $smsStatus->smsStatus(),
-            'external_id' => $smsStatus->id,
-        ]);
-
         return $application->smsMessages()->save(
             SmsMessage::make([
                 'message' => $message,
                 'mobile_number' => $person?->mobile_phone ?: $mobileNumber,
-                'status' => $smsStatus->smsStatus(),
-                'external_id' => $smsStatus->id,
-                'delivered_on' => $smsStatus->deliveredDateTime(),
+                'status' => $success ? SmsStatus::Delivered : SmsStatus::FailedToSend,
+                'delivered_on' => $success ? now() : null,
                 'sms_from_name' => $application->smsSender ?: 'Nodifi',
             ])->recipient()->associate($person)
         );
