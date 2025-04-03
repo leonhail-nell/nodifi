@@ -316,6 +316,7 @@ Route::middleware('auth:mycrm,api')->group(function () {
                 Route::prefix('expenses')->name('expenses.')->group(function () {
                     Route::get('/accommodation', Expenses\GetAccommodationExpensesController::class)->name('accommodation');
                     Route::patch('/accommodation/{expense:id}', Expenses\UpdateAccommodationExpenseController::class)->name('accommodation.update');
+                    Route::delete('/accommodation/{expense:id}', Expenses\DeleteAccommodationExpensesController::class)->name('accommodation.destroy');
                     Route::get('/living', Expenses\GetLivingExpensesController::class)->name('living');
                     Route::patch('/living', Expenses\UpdateLivingExpenseController::class)->name('living.update');
                 });

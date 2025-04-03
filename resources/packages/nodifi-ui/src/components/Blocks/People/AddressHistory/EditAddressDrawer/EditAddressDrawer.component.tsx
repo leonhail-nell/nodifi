@@ -66,14 +66,14 @@ export const EditAddressDrawer = ({
   const { application } = useParams();
   const { mutate: updateAddressMutation, isLoading: updateAddressIsLoading } = useUpdateAddress();
   const { mutate: addAddressMutation, isLoading: addAddressIsLoading } = useAddAddress();
-  const address = useAddress(application, addressId);
+  const { data: address, isSuccess: addressIsSuccess } = useAddress(application, addressId);
   const { addNotification } = useNotifications();
 
   const methods = useForm<EditAddressDrawerSchemaType>({
     resolver: zodResolver(editAddressDrawerSchema),
     defaultValues: EditAddressDrawerFormDefaults,
-    ...(address.isSuccess && { values: address.data }),
-    mode: 'onChange',
+    ...(addressIsSuccess && !addAddress && { values: address }),
+    mode: 'onBlur',
   });
   const {
     control,
@@ -189,7 +189,6 @@ export const EditAddressDrawer = ({
 
   const handleCancel = () => {
     onClose?.();
-    reset(EditAddressDrawerFormDefaults);
     close();
   };
 
@@ -240,6 +239,10 @@ export const EditAddressDrawer = ({
                     <Autocomplete
                       id="type"
                       onChange={(_, data) => {
+                        if (data === NodifiEnumValuesOccupancySituation.Current) {
+                          setValue('endDate', null);
+                        }
+
                         onChange(data);
                       }}
                       value={value ?? null}

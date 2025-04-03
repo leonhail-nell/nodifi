@@ -1,9 +1,10 @@
-import { BaseDrawer, CheckButton, CheckButtonField, CurrencyField, FieldWrapper } from '@/components';
+import { BaseDrawer, CheckButton, CheckButtonField, CurrencyField, DeleteDialog, FieldWrapper } from '@/components';
 import { Modal, expensesFrequencyOptions, situationOptions } from '@/constants';
-import { useEditAccommodationExpenses, useModal } from '@/hooks';
+import { useDeleteAccommodationExpenses, useEditAccommodationExpenses, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditAccommodationExpensesFormSchemaType, editAccommodationExpensesFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -21,6 +22,8 @@ export const EditAccommodationExpensesDrawer = ({
   const [, close, isOpen] = useModal(Modal.EditAccommodationExpenses);
   const { application } = useParams();
   const { addNotification } = useNotifications();
+  const [openDeleteDialog, closeDeleteDialog, isDeleteDialogOpen] = useModal(Modal.DeleteDialog);
+
   const {
     control,
     handleSubmit,
@@ -44,7 +47,21 @@ export const EditAccommodationExpensesDrawer = ({
   const { mutate: editAccommodationExpenses, isLoading: editAccommodationExpensesIsLoading } =
     useEditAccommodationExpenses();
 
+  const { mutate: deleteAccommodationExpenses } = useDeleteAccommodationExpenses();
+
   const showAssignTo = useMemo(() => applicants && applicants.length > 1, [applicants]);
+
+  const handleDelete = useCallback(() => {
+    if (!application || !expense?.id) return;
+
+    deleteAccommodationExpenses(
+      { application, expense: expense.id },
+      {
+        onSuccess: close,
+        onError: () => addNotification({ title: 'Failed to delete accommodation expenses', severity: 'error' }),
+      }
+    );
+  }, [application, expense?.id, close, deleteAccommodationExpenses, addNotification]);
 
   const handleSave = useCallback(() => {
     if (!application || !expense?.id) return;
@@ -87,6 +104,15 @@ export const EditAccommodationExpensesDrawer = ({
       secondaryAction={{
         text: 'Cancel',
         onClick: close,
+      }}
+      tertiaryAction={{
+        text: 'Delete',
+        onClick: openDeleteDialog,
+        buttonProps: {
+          variant: 'text',
+          color: 'error',
+        },
+        icon: DeleteOutlined,
       }}
     >
       <Stack>
@@ -176,6 +202,18 @@ export const EditAccommodationExpensesDrawer = ({
               )}
             />
           )}
+        />
+
+        <DeleteDialog
+          open={isDeleteDialogOpen}
+          title={'Delete Expense?'}
+          description={'Are you sure you want to delete this expense from the linked address?'}
+          onDelete={() => {
+            handleDelete();
+            closeDeleteDialog();
+          }}
+          onClose={closeDeleteDialog}
+          onCancel={closeDeleteDialog}
         />
       </Stack>
     </BaseDrawer>
