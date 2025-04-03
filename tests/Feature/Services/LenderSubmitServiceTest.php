@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\LenderSlug;
+use App\Enums\RequestHeader;
 use App\Events\Services\TriggeredService;
 use App\Jobs\LenderSubmitApplication;
 use App\Lenders\Integrations\NowFinance\SubmitApplication;
@@ -476,7 +477,7 @@ it('disallows submitting a lender application when the user is guest', function 
                 'application' => $application->guid,
             ],
         ], array_merge($this->authenticateAsGuest(), [
-            'X-Request-ID' => 'lender-test',
+            RequestHeader::RequestId->value => 'lender-test',
         ]))
         ->assertForbidden();
 
@@ -1033,6 +1034,6 @@ dataset('lenderProvider', function () {
 function authenticateAs(User $user, string $password = 'secret'): array
 {
     return array_merge(test()->authenticateAs($user, $password), [
-        'X-Request-ID' => 'lender-test',
+        RequestHeader::RequestId->value => 'lender-test',
     ]);
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\MyCRM\RequestHeader;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Enums\RequestHeader as EnumsRequestHeader;
 use App\Events\Lead\Created;
 use App\Events\Services\TriggeredService;
 use App\Models\Application\Application;
@@ -369,7 +370,7 @@ it('creates an application resource for a valid package', function () {
 
     expect($application->leads()->doesntExist())->toBeTrue();
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(EnumsRequestHeader::RequestId->value)}");
 });
 
 it('identifies a tick n flick application', function () {
@@ -453,7 +454,7 @@ it('identifies a tick n flick application', function () {
         'purchase_1_purchase_price' => 15000,
     ])->whereNotNull('notes')->exists())->toBeTrue();
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(EnumsRequestHeader::RequestId->value)}");
 
     Event::assertDispatched(Created::class, fn (Created $event) => $event->application->is($application));
 });
@@ -538,7 +539,7 @@ it('identifies a tick n flick company application', function () {
         'notes' => 'Business Application: Company 1',
     ]);
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(EnumsRequestHeader::RequestId->value)}");
 
     Event::assertDispatched(Created::class, fn (Created $event) => $event->application->is($application));
 });

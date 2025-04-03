@@ -10,6 +10,7 @@ use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Lodata\LodataReadonly;
 use App\Models\Model;
+use App\Models\Passport\Client;
 use App\Nodifi\Enum\RoleName;
 use App\Observers\Application\GroupObserver;
 use App\User;
@@ -224,6 +225,11 @@ class Group extends Model implements LodataReadonly
     public function agreements(): HasMany
     {
         return $this->hasMany(ReferralHubAgreement::class);
+    }
+
+    public function clients(): BelongsToMany
+    {
+        return $this->belongsToMany(Client::class);
     }
 
     public function canOwnApps()

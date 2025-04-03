@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\RequestHeader;
 use App\Events\Services\TriggeredService;
 use App\Models\Application\Group;
 use App\User;
@@ -24,7 +25,7 @@ it('requires the lixi package', function () {
 
     Event::assertNotDispatched(TriggeredService::class);
 
-    Storage::assertExists($key = "lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists($key = "lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 
     // This ensures we are only ever storing the *encrypted* Lixi package
     $this->assertStringNotContainsString('"lixi"', Storage::get($key));
@@ -43,7 +44,7 @@ it('requires a valid lixi package', function (array $package) {
 
     Event::assertNotDispatched(TriggeredService::class);
 
-    Storage::assertExists($key = "lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists($key = "lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 
     // This ensures we are only ever storing the *encrypted* Lixi package
     $this->assertStringNotContainsString('"lixi"', Storage::get($key));
@@ -77,7 +78,7 @@ it('requires a valid transaction type', function () {
         ->assertJsonValidationErrors('lixi.Package.SchemaVersion.@LIXITransactionType')
         ->assertStatus(422);
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 });
 
 it('requires a valid transaction version', function () {
@@ -108,7 +109,7 @@ it('requires a valid transaction version', function () {
         ->assertJsonValidationErrors('lixi.Package.SchemaVersion.@LIXIVersion')
         ->assertStatus(422);
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 });
 
 it('requires the loan writer to be present', function () {
@@ -138,7 +139,7 @@ it('requires the loan writer to be present', function () {
         ->assertJsonValidationErrors('lixi.Package.Content.Application.SalesChannel.LoanWriter')
         ->assertStatus(422);
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 });
 
 it('requires the loan writer must exist', function () {
@@ -172,7 +173,7 @@ it('requires the loan writer must exist', function () {
         ->assertJsonValidationErrors('lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email')
         ->assertStatus(422);
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 });
 
 it('requires the loan writer must be active', function () {
@@ -210,7 +211,7 @@ it('requires the loan writer must be active', function () {
         ->assertJsonValidationErrors('lixi.Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email')
         ->assertStatus(422);
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 });
 
 it('requires a group be present', function () {
@@ -539,7 +540,7 @@ it('requires at lease some applicant', function () {
         ])
         ->assertStatus(422);
 
-    Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
+    Storage::assertExists("lixi-request-{$response->headers->get(RequestHeader::RequestId->value)}");
 });
 
 dataset('invalidPackageProvider', function () {

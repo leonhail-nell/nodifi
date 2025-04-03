@@ -42,11 +42,15 @@ class TransformLixi
         LixiPackage $package,
         ?ReferralHub $referralHub = null,
         ?Form $referralType = null,
+        ?int $groupId = null,
+        ?int $ownerId = null,
     ) {
         $this->traveler = LixiTraveler::make()
             ->setLixiPackage($package)
             ->setReferralHub($referralHub)
-            ->setReferralType($referralType ?? Form::myCrmTickFlick());
+            ->setReferralType($referralType ?? Form::myCrmTickFlick())
+            ->setOwner($ownerId)
+            ->setGroup($groupId);
     }
 
     public function toNodifi(): Application

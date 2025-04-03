@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\RequestHeader;
 use App\Lenders\Integrations\FinanceOne\Requests as FinanceOneRequests;
 use App\Lenders\Integrations\Macquarie\Requests as MacquarieRequests;
 use App\Lenders\Integrations\MoneyPlace\Requests as MoneyPlaceRequests;
@@ -181,7 +182,7 @@ it('fails and save failure message when sent with invalid request', function (
                 'application' => $application->guid,
             ],
         ], array_merge($this->authenticateAs($this->resolveActor('admin')), [
-            'X-Request-ID' => 'test-trace-id',
+            RequestHeader::RequestId->value => 'test-trace-id',
         ]))
         ->assertOk()
         ->json('message');

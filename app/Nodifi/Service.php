@@ -2,6 +2,7 @@
 
 namespace App\Nodifi;
 
+use App\Enums\RequestHeader;
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\CommonHelpers;
 use App\Models\Application\Application;
@@ -236,7 +237,7 @@ abstract class Service
 
     protected function requestId(): string
     {
-        return static::$request->header('X-Request-ID');
+        return static::$request->header(RequestHeader::RequestId->value);
     }
 
     private function cantRunQueryService()

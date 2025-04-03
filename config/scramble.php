@@ -1,5 +1,7 @@
 <?php
 
+use App\Scramble\LaravelPassportOperationExtension;
+
 return [
     /*
      * Your API path. By default, all routes starting with this path will be added to the docs.
@@ -80,5 +82,7 @@ return [
         'web',
     ],
 
-    'extensions' => [],
+    'extensions' => [
+        LaravelPassportOperationExtension::class,
+    ],
 ];

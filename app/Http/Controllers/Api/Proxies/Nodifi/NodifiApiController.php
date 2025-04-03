@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
+use App\Enums\RequestHeader;
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\Controller;
 use App\Http\Helpers\CommonHelpers;
@@ -104,7 +105,7 @@ abstract class NodifiApiController extends Controller
 
         $req = $client->request('POST', $url, [
             'headers' => array_filter(array_merge($this->headers, [
-                'X-Request-ID' => request()->header('X-Request-ID'),
+                'X-Request-ID' => request()->header(RequestHeader::RequestId->value),
             ])),
             'form_params' => $this->post_params,
         ]);

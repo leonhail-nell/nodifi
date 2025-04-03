@@ -16963,11 +16963,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Models/Passport/Client.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Models/Passport/PersonalAccessClient.php
 
 		-
@@ -18282,11 +18277,6 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$attach_to_users_on_applications_created on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/CreateApplication.php
-
-		-
-			message: "#^Cannot access property \\$userSetting on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/CreateApplication.php
 

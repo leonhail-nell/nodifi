@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Quotes;
 
+use App\Enums\RequestHeader;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
@@ -164,7 +165,7 @@ class LenderQuoteTest extends TenantedTestCase
                     ],
                 ],
             ], array_merge($this->authenticateAs($this->resolveActor('admin'), 'secret'), [
-                'X-Request-ID' => 'lender-test',
+                RequestHeader::RequestId->value => 'lender-test',
             ]))
             ->tap(function (TestResponse $response) use ($lender, $assertions) {
                 // As the lender quote data that comes from our integrations is double-encoded
@@ -247,7 +248,7 @@ class LenderQuoteTest extends TenantedTestCase
                     ],
                 ],
             ], array_merge($this->authenticateAs($this->resolveActor('admin'), 'secret'), [
-                'X-Request-ID' => 'lender-test',
+                RequestHeader::RequestId->value => 'lender-test',
             ]))
             ->tap(function (TestResponse $response) {
                 $lenders = data_get(
@@ -329,7 +330,7 @@ class LenderQuoteTest extends TenantedTestCase
                     ],
                 ],
             ], array_merge($this->authenticateAs($this->resolveActor('admin'), 'secret'), [
-                'X-Request-ID' => 'lender-test',
+                RequestHeader::RequestId->value => 'lender-test',
             ]))
             ->tap(function (TestResponse $response) {
                 $json = data_get(

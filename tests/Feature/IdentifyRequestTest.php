@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\RequestHeader;
 use App\Http\Middleware\IdentifyRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,7 +25,7 @@ it('identifies a request', function () {
     $this
         ->get('/test-request-identification')
         ->assertOk()
-        ->assertHeader('X-Request-ID', 'totally-random-string');
+        ->assertHeader(RequestHeader::RequestId->value, 'totally-random-string');
 });
 
 it('only identifies a request when requested', function () {
@@ -33,22 +34,22 @@ it('only identifies a request when requested', function () {
     $this
         ->get('/test-request-identification')
         ->assertOk()
-        ->assertHeaderMissing('X-Request-ID');
+        ->assertHeaderMissing(RequestHeader::RequestId->value);
 });
 
 it('does not override a request id if already set', function () {
     $this
-        ->withHeader('X-Request-ID', 'this is the request id')
+        ->withHeader(RequestHeader::RequestId->value, 'this is the request id')
         ->get('/test-request-identification')
         ->assertOk()
-        ->assertHeader('X-Request-ID', 'this is the request id');
+        ->assertHeader(RequestHeader::RequestId->value, 'this is the request id');
 });
 
 it('set the request id on the request', function () {
     Str::createUuidsUsing(fn () => 'totally-random-id');
 
     Route::get('/another-test-request', function (Request $request) {
-        return $request->header('X-Request-ID');
+        return $request->header(RequestHeader::RequestId->value);
     })->middleware(IdentifyRequest::class);
 
     $this

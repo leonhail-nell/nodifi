@@ -6,6 +6,8 @@ use App\Auth\MyCrmGuard;
 use App\Enums\ClientApi\Scope;
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
+use App\Models\Passport\Client;
+use App\Models\Passport\Token;
 use App\MyCRM\MyCrm;
 use App\Nodifi\NodifiData;
 use App\Observers\TokenObserver;
@@ -31,7 +33,6 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Passport\Passport;
-use Laravel\Passport\Token;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -133,6 +134,8 @@ class AppServiceProvider extends ServiceProvider
                 return Str::startsWith($route->uri, [
                     'api/v2/client/leads',
                     'api/client/referrals',
+                    'api/client/lixi/applications',
+                    'oauth/token',
                 ]);
             })
             ->withDocumentTransformers(function (OpenApi $openApi) {
@@ -149,6 +152,9 @@ class AppServiceProvider extends ServiceProvider
         // Observe token creation to add two factor authentication checks.
         Token::observe(TokenObserver::class);
 
+        Passport::useTokenModel(Token::class);
+        Passport::useClientModel(Client::class);
+
         // Laravel Passport
         Passport::loadKeysFrom(storage_path('/'));
 
@@ -163,6 +169,7 @@ class AppServiceProvider extends ServiceProvider
             Scope::ReadTeamMembers->value => 'Read broker team members in a group.',
             Scope::SubmitLeads->value => 'Submit application Lead records.',
             Scope::SubmitReferral->value => 'Submit a referral through the Asset Finance Exchange.',
+            Scope::LoanOptionsIntegration->value => 'API integration for loanoptions.ai.',
         ]);
 
         Auth::extend('mycrm', fn () => new MyCrmGuard(request()->bearerToken() ?? ''));

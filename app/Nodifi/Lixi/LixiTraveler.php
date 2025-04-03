@@ -6,6 +6,7 @@ namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Concerns\Makeable;
@@ -32,6 +33,10 @@ class LixiTraveler
 
     protected Form $referralType;
 
+    protected ?int $group = null;
+
+    protected ?int $owner = null;
+
     public function __construct()
     {
         $this->famResources = collect();
@@ -42,6 +47,20 @@ class LixiTraveler
     public function setApplication(Application $application): self
     {
         $this->application = $application;
+
+        return $this;
+    }
+
+    public function setOwner(?int $id): self
+    {
+        $this->owner = $id;
+
+        return $this;
+    }
+
+    public function setGroup(?int $id): self
+    {
+        $this->group = $id;
 
         return $this;
     }
@@ -70,9 +89,17 @@ class LixiTraveler
         return Arr::get($this->famResources->toArray(), $key);
     }
 
+    public function getGroup(): Group
+    {
+        return once(fn () => Group::where('id', $this->group)->firstOrFail());
+    }
+
     public function getOwner(): User
     {
-        return once(fn () => User::active()->where('email', $this->getPackage()->getBroker()->email)->firstOrFail());
+        return once(fn () => match (true) {
+            filled($this->owner) => User::active()->where('id', $this->owner)->firstOrFail(),
+            default => User::active()->where('email', $this->getPackage()->getBroker()->email)->firstOrFail()
+        });
     }
 
     public function getPackage(): LixiPackage

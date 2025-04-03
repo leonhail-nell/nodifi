@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\Enums\RequestHeader;
 use App\Models\Application\Application;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -42,7 +43,7 @@ class CreateApplication extends LixiAction
         // Attach the request user to the application
         $application->users()->attach($this->request->input('users.id'));
 
-        if ($this->request->user()->userSetting->attach_to_users_on_applications_created === 1) {
+        if ($this->request->user()?->userSetting->attach_to_users_on_applications_created === 1) {
             $application->users()->attach($this->request->user());
         }
 
@@ -73,7 +74,7 @@ class CreateApplication extends LixiAction
 
     private function sourceExternalReference(): string
     {
-        $reference = 'Lixi-'.request()->header('X-Request-ID');
+        $reference = 'Lixi-'.request()->header(RequestHeader::RequestId->value);
 
         if (! blank($uniqueId = $this->getPackage()->application()->uniqueID)) {
             $reference .= " ({$uniqueId})";
@@ -96,7 +97,7 @@ class CreateApplication extends LixiAction
     private function assignApplicationGroupAndOwner(Application $application, ?ReferralHub $referralHub): void
     {
         if (is_null($referralHub) || $referralHub->trigger_assister_submission) {
-            $application->group()->associate($this->request->input('groups.id'));
+            $application->group()->associate($this->traveler->getGroup());
             $application->owner()->associate($this->traveler->getOwner());
 
             return;

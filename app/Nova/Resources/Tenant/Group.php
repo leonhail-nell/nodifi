@@ -27,6 +27,9 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 use Laravel\Nova\Http\Requests\UpdateResourceRequest;
 use Laravel\Nova\Panel;
 
+/**
+ * @mixin \App\Models\Application\Group
+ */
 class Group extends Resource
 {
     public static $model = Models\Group::class;
@@ -36,6 +39,11 @@ class Group extends Resource
     public static $search = [
         'id', 'name', 'mycrm_id', 'abn', 'phone', 'email',
     ];
+
+    public function title()
+    {
+        return "{$this->name} ({$this->slug})";
+    }
 
     /**
      * Get the fields displayed by the resource.

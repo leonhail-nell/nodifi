@@ -1,0 +1,225 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "Content": {
+      "Application": {
+        "@UniqueID": "loan-options-1CMizti93SvqmUsfqTqmVV",
+        "Address": [
+          {
+            "@AustralianPostCode": "5000",
+            "@AustralianState": "SA",
+            "@City": "Adelaide",
+            "@Country": "AU",
+            "@Suburb": "Adelaide",
+            "@Type": "Standard",
+            "@UniqueID": "1CMizySyeWcgbLLJUpS3jw",
+            "Standard": {
+              "@StreetName": "Pirie",
+              "@StreetNumber": "Level 5/151",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "Household": [
+          {
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "@UniqueID": "1CMj19FSas8k14YZNQehA9",
+            "ExpenseDetails": {
+              "LivingExpense": [
+                {
+                  "@Amount": 300,
+                  "@Category": "Primary Residence Running Costs",
+                  "@Description": "Basic Household and Property",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "1CMj1sEe1PRHH7B2M7NU42",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "1CMj18U7xmqvED6dYFPivN"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 200,
+                  "@Category": "Groceries",
+                  "@Description": "Groceries",
+                  "@Frequency": "Weekly",
+                  "@UniqueID": "1CMj1xQThGrxpLTRQQyoU1",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "1CMj18U7xmqvED6dYFPivN"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@Amount": 100,
+                  "@Category": "Telephone, internet, pay TV and media streaming subscriptions",
+                  "@Description": "Communications",
+                  "@Frequency": "Monthly",
+                  "@UniqueID": "1CMj21rqdsSLcp1DmY15PP",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "1CMj18U7xmqvED6dYFPivN"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "Liability": [
+          {
+            "@AnnualInterestRate": 6.04,
+            "@ClearingFromThisLoanAmount": 0,
+            "@CreditLimit": 500000.0,
+            "@HasArrears": "No",
+            "@OutstandingBalance": 372339.2,
+            "@Type": "Mortgage Loan",
+            "@UniqueID": "1CMj18U7xmqvED6dYFPivN",
+            "AccountNumber": {
+              "@AccountName": "Mortgage",
+              "@AccountNumber": "837465",
+              "@BSB": "123098",
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commonwealth Bank"
+            },
+            "ContinuingRepayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "OriginalTerm": {
+              "@PaymentType": "Principal and Interest",
+              "@PaymentTypeUnits": "Years",
+              "@TotalTermDuration": 24
+            },
+            "PercentOwned": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "1CMj18U7xmqvED6dYFPivN"
+                }
+              ]
+            },
+            "Repayment": [
+              {
+                "@LoanPaymentScheduleType": "Even Total Payments",
+                "@PaymentType": "Principal and Interest",
+                "@Regular": "Yes",
+                "@RepaymentAmount": 1200,
+                "@RepaymentFrequency": "Fortnightly",
+                "@TaxDeductible": "No"
+              }
+            ],
+            "Security": [
+              {
+                "@Priority": "First Mortgage",
+                "@x_Security": "1CMj1ZMBYH2bZ1LpNGEENj"
+              }
+            ]
+          }
+        ],
+        "PersonApplicant": [
+          {
+            "@ApplicantType": "Borrower",
+            "@DateOfBirth": "1990-01-02",
+            "@Gender": "Male",
+            "@MaritalStatus": "Married",
+            "@PrimaryApplicant": "Yes",
+            "@ResidencyStatus": "Permanently in Australia",
+            "@UniqueID": "1CMj18U7xmqvED6dYFPivN",
+            "@x_Household": "1CMj19FSas8k14YZNQehA9",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@x_ResidentialAddress": "1CMizySyeWcgbLLJUpS3jw",
+                "Duration": {
+                  "@Length": 10,
+                  "@Units": "Years"
+                }
+              },
+              "EmailAddress": [
+                {
+                  "@Email": "testing.test@nodifi.test",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0498765432"
+              }
+            },
+            "Employment": [
+              {
+                "PAYG": {
+                  "@Basis": "Full Time",
+                  "@Occupation": "Tester",
+                  "@PositionTitle": "Tester",
+                  "@StartDate": "2020-01-02",
+                  "@Status": "Primary",
+                  "@UniqueID": "1CMj1MqWgQXf17sgrfKGxs",
+                  "@x_Employer": "1CMj1NgZFwpcyf8BGSSd4i",
+                  "Duration": {
+                    "@Length": 62,
+                    "@Units": "Months"
+                  },
+                  "Income": {
+                    "@GrossSalaryAmount": 100000.0,
+                    "@GrossSalaryFrequency": "Yearly"
+                  }
+                }
+              }
+            ],
+            "PersonName": {
+              "@FirstName": "Testing",
+              "@MiddleNames": "Eugene",
+              "@Surname": "Test",
+              "@NameTitle": "Mr"
+            }
+          }
+        ],
+        "RealEstateAsset": [
+          {
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "@UniqueID": "1CMj1ZMBYH2bZ1LpNGEENj",
+            "@x_Address": "1CMizySyeWcgbLLJUpS3jw",
+            "EstimatedValue": {
+              "@EstimateBasis": "Applicant Estimate",
+              "@Value": 650000
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100.0,
+                  "@x_Party": "1CMj18U7xmqvED6dYFPivN"
+                }
+              ]
+            }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Referral Partner",
+          "Introducer": {
+            "@ContactName": "Loan Options",
+            "@UniqueID": "1CMj35WAsDHpgj4MPefKua",
+            "@IntroducerID": "loan.options@nodifi.test"
+          }
+        }
+      }
+    }
+  }
+}

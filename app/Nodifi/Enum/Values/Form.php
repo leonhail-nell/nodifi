@@ -29,6 +29,7 @@ use InvalidArgumentException;
  * @method static self brokerWebsite()
  * @method static self zapier()
  * @method static self lead()
+ * @method static self loanOptions()
  * @method static bool isAfxTickFlick(int|string $value = null)
  * @method static bool isAfxCoPilot(int|string $value = null)
  * @method static bool isMyCrmTickFlick(int|string $value = null)
@@ -51,6 +52,7 @@ use InvalidArgumentException;
  * @method static bool isBrokerWebsite(int|string $value = null)
  * @method static bool isZapier(int|string $value = null)
  * @method static bool isLead(int|string $value = null)
+ * @method static bool isLoanOptions(int|string $value = null)
  */
 class Form extends Value
 {

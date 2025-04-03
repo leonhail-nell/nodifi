@@ -678,6 +678,7 @@ return [
         'Broker Website',
         'Zapier',
         'Lead',
+        'Loan Options',
     ],
     'loan_products' => [
         'Consumer Asset',

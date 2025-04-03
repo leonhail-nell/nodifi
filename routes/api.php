@@ -20,6 +20,7 @@ use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\FillApplicationRolesController;
+use App\Http\Controllers\Api\Integrations\CreateLixiApplicationController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\NodifiServicesController;
@@ -57,6 +58,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
 use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
 use Laravel\Fortify\Http\Controllers\TwoFactorQrCodeController;
+use Laravel\Passport\Http\Middleware\CheckClientCredentials;
 use Spatie\Csp\AddCspHeaders;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
@@ -77,7 +79,7 @@ Route::middleware([
 });
 
 // Client credentials routes.
-Route::middleware('client')->prefix('client')->name('client.')->group(function () {
+Route::middleware('client')->prefix('client')->name('client.')->middleware('request.identify')->group(function () {
     Route::prefix('referrals')->name('referrals.')->middleware(['auth:api', 'client:'.Scope::SubmitReferral->value])->group(function () {
         Route::post('/', CreateReferralController::class)
             ->name('create');
@@ -92,6 +94,20 @@ Route::middleware('client')->prefix('client')->name('client.')->group(function (
         Route::get('{referral:guid}/status', GetReferralStatusController::class)
             ->name('status');
     });
+
+    Route::name('integrations.')
+        ->withoutMiddleware(['api', CheckClientCredentials::class])
+        ->middleware([
+            InitializeTenancyByDomain::class,
+            PreventAccessFromCentralDomains::class,
+            'throttle:tenant',
+            'client:'.Scope::LoanOptionsIntegration->value,
+        ])
+        ->group(function () {
+            Route::prefix('lixi')->name('lixi.')->group(function () {
+                Route::post('/applications', CreateLixiApplicationController::class)->name('applications.create');
+            });
+        });
 });
 
 Route::middleware([

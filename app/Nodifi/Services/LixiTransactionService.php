@@ -40,9 +40,10 @@ class LixiTransactionService extends Service
         $this->ensureValidPayload();
 
         $application = DB::transaction(fn () => TransformLixi::make(
-            $this->package,
-            $this->referralHub,
-            $this->referralType ?? Form::myCrmTickFlick()
+            package: $this->package,
+            referralHub: $this->referralHub,
+            referralType: $this->referralType ?? Form::myCrmTickFlick(),
+            groupId: (int) $this->group->id,
         )->toNodifi());
 
         $this->responseStatus = Response::HTTP_CREATED;

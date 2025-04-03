@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\RequestHeader;
 use App\Lenders\Integrations\Money3\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\Money3\Requests\SubmitDocumentRequest;
 use App\Models\Application\Application;
@@ -80,7 +81,7 @@ it('fails when sent with invalid request', function () {
                 'application' => $application->guid,
             ],
         ], array_merge($this->authenticateAs($this->resolveActor('admin')), [
-            'X-Request-ID' => 'test-trace-id',
+            RequestHeader::RequestId->value => 'test-trace-id',
         ]))
         ->assertOk()
         ->json('message');

@@ -9,6 +9,7 @@ use App\Nova\Dashboards\Main;
 use App\Nova\Resources\Central\Lender;
 use App\Nova\Resources\Central\LenderContact;
 use App\Nova\Resources\Central\Tenant;
+use App\Nova\Resources\Passport\Client;
 use App\Nova\Resources\Tenant\Application;
 use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
@@ -79,6 +80,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::make('Content', [
                     MenuItem::resource(Formula::class)->name('Formulas'),
                 ])->icon('book-open'),
+
+                MenuSection::make('Passport', [
+                    MenuItem::resource(Client::class),
+                ])->icon('finger-print'),
             ];
 
             $base = [
@@ -167,6 +172,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
         });
 
         Nova::resourcesIn(app_path('Quotes/Nova/Resources/Rates'));
+        Nova::resourcesIn(app_path('Nova/Resources/Passport'));
 
         Nova::resources([
             User::class,
