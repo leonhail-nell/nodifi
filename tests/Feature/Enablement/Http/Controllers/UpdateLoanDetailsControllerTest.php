@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Controllers\UpdateLoanDetailsController;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
@@ -40,7 +41,12 @@ beforeEach(function () {
         ],
         'loanRate' => 2.50,
         'baseRate' => 1.75,
-        'brokerage' => 2000,
+        'brokerage' => [
+            'amountIncGst' => 2000,
+            'percentageIncGst' => 0,
+            'amountExGst' => 0,
+            'method' => BrokerageMethod::IncGstDollar->value,
+        ],
         'paymentFrequency' => Frequency::monthly()->value,
         'paymentTerms' => PaymentTerm::inArrears()->value,
         'monthlyRepayment' => 1768.50,
@@ -105,7 +111,7 @@ describe(UpdateLoanDetailsController::class, function () {
                     ->lenderDetailsData->balloon->amount->value->toBe('1000.00')
                     ->lenderDetailsData->loanRate->toBe(2.50)
                     ->lenderDetailsData->baseRate->toBe(1.75)
-                    ->lenderDetailsData->brokerageIncGst->value->toBe('2000.00')
+                    ->lenderDetailsData->brokerageIncGst->amount->value->toBe('2000.00')
                     ->lenderDetailsData->paymentFrequency->toBe(Frequency::monthly()->value)
                     ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
                     ->lenderDetailsData->monthlyRepayment->value->toBe('1768.50')
@@ -295,7 +301,12 @@ describe(UpdateLoanDetailsController::class, function () {
             ),
             data: array_merge($this->data, [
                 'loanRate' => 'this is loan rate',
-                'brokerage' => -123.50,
+                'brokerage' => [
+                    'amountIncGst' => -123.50,
+                    'amountExGst' => -123.50,
+                    'percentageExGst' => -123.50,
+                    'method' => BrokerageMethod::IncGstDollar,
+                ],
                 'monthlyRepayment' => false,
                 'monthlyAccountFees' => false,
                 'feeRequirements' => [
@@ -315,7 +326,9 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
-                'brokerage',
+                'brokerage.amountIncGst',
+                'brokerage.amountExGst',
+                'brokerage.percentageExGst',
                 'loanRate',
                 'monthlyAccountFees',
                 'monthlyRepayment',
@@ -345,6 +358,8 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
+                'brokerage',
+                'brokerage.method',
                 'paymentTerm',
                 'paymentFrequency',
                 'productType',
@@ -377,6 +392,8 @@ describe(UpdateLoanDetailsController::class, function () {
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertUnprocessable()
             ->assertValidationFields(
+                'brokerage',
+                'brokerage.method',
                 'paymentTerm',
                 'paymentFrequency',
                 'productType',

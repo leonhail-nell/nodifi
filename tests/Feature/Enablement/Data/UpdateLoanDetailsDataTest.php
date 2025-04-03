@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
@@ -31,6 +32,9 @@ it('maps values from a loan', function () {
         'actual_customer_rate' => 5.6,
         'actual_base_rate' => 7.2,
         'actual_broker_commission_inc_gst' => 222,
+        'brokerage_method' => FinancialMethod::Dollar,
+        'brokerage_gst_method' => GstMethod::IncGst,
+        'brokerage_percentage' => 1.2,
         'actual_payment_frequency' => Frequency::fortnightly()->value,
         'actual_payment_terms' => PaymentTerm::inAdvance()->value,
         'actual_monthly_payments' => 333,
@@ -68,7 +72,9 @@ it('maps values from a loan', function () {
         ->balloon->amount->toFloat()->toBe(111.0)
         ->baseRate->toBe(7.2)
         ->loanRate->toBe(5.6)
-        ->brokerage->toFloat()->toBe(222.0)
+        ->brokerageAmountIncGst->toFloat()->toBe(222.0)
+        ->brokerageAmountExGst->toFloat()->toBe(201.82)
+        ->brokeragePercentageExGst->toFloat()->toBe(0.2)
         ->paymentFrequency->toBe(Frequency::fortnightly())
         ->paymentTerms->toBe(PaymentTerm::inAdvance())
         ->monthlyRepayment->toFloat()->toBe(333.0)

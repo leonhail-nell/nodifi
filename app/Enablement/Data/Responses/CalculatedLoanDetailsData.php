@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Data\Responses;
 
 use App\Data\Data;
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
@@ -24,6 +25,9 @@ final class CalculatedLoanDetailsData extends Data
         public readonly Money $totalUpfrontFees,
         public readonly ?CarbonInterface $maturityDate,
         public readonly FixedPayment $balloon,
+        public readonly BrokerageMethod $brokerageMethod,
+        public readonly FixedPayment $brokerageIncGst,
+        public readonly FixedPayment $brokerageExGst,
     ) {}
 
     public static function fromRequest(UpdateLoanDetailsRequest $request, Application $application): self
@@ -38,6 +42,9 @@ final class CalculatedLoanDetailsData extends Data
             totalUpfrontFees: $details->totalUpfrontFees(),
             maturityDate: $details->maturityDate(),
             balloon: FixedPayment::fromFixedPayment($details->balloon()),
+            brokerageMethod: BrokerageMethod::from($request->input('brokerage.method')),
+            brokerageIncGst: FixedPayment::fromFixedPayment($details->brokerageIncGst()),
+            brokerageExGst: FixedPayment::fromFixedPayment($details->brokerageExGst()),
         );
     }
 }

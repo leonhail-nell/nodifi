@@ -1,6 +1,7 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo, StyledCard } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
 import {
+  EnablementEnumsBrokerageMethod,
   EnumsApplicationsApplicationFormType,
   EnumsFinancialMethod,
   NodifiEnumValuesAppLoanType,
@@ -37,6 +38,26 @@ export const LoanSummaryPanel = ({
         : lenderDetails?.balloon?.amount.currency,
     [lenderDetails]
   );
+
+  const brokerageLabel = useMemo(
+    () =>
+      lenderDetails?.brokerageMethod === EnablementEnumsBrokerageMethod.IncGstDollar
+        ? 'Brokerage Inc GST'
+        : 'Brokerage Ex GST',
+    [lenderDetails]
+  );
+
+  const brokerageText = useMemo(() => {
+    if (lenderDetails?.brokerageMethod === EnablementEnumsBrokerageMethod.IncGstDollar) {
+      return lenderDetails?.brokerageIncGst?.method === EnumsFinancialMethod.Percentage
+        ? `${lenderDetails?.brokerageIncGst?.percentage}%`
+        : lenderDetails?.brokerageIncGst?.amount.currency;
+    } else {
+      return lenderDetails?.brokerageExGst?.method === EnumsFinancialMethod.Percentage
+        ? `${lenderDetails?.brokerageExGst?.percentage}%`
+        : lenderDetails?.brokerageExGst?.amount.currency;
+    }
+  }, [lenderDetails]);
 
   return (
     <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50], maxWidth: 350, minWidth: 300 })}>
@@ -168,8 +189,8 @@ export const LoanSummaryPanel = ({
             direction={'row'}
             alignItems={'center'}
             justifyContent={'space-between'}
-            keyText={'Brokerage Inc GST'}
-            valueText={lenderDetails?.brokerageIncGst?.currency}
+            keyText={brokerageLabel}
+            valueText={brokerageText}
           />
 
           <KeyValue

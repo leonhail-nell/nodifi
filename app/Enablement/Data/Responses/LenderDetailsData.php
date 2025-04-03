@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Data\Responses;
 
 use App\Data\LenderData;
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\YesNo;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\AppLoanType;
@@ -34,7 +35,9 @@ class LenderDetailsData extends Data
         public ?FixedPayment $balloon,
         public ?float $loanRate,
         public ?float $baseRate,
-        public ?Money $brokerageIncGst,
+        public BrokerageMethod $brokerageMethod,
+        public FixedPayment $brokerageExGst,
+        public FixedPayment $brokerageIncGst,
         public Frequency $paymentFrequency,
         public ?PaymentTerm $paymentTerms,
         public ?Money $monthlyAccountKeepingFee,
@@ -64,7 +67,12 @@ class LenderDetailsData extends Data
             balloon: FixedPayment::fromFixedPayment($loan->balloon),
             loanRate: $loan->actual_customer_rate,
             baseRate: $loan->actual_base_rate,
-            brokerageIncGst: Money::makeWhen($loan->actual_broker_commission_inc_gst),
+            brokerageMethod: BrokerageMethod::fromFinancialMethodAndGstMethod(
+                $loan->brokerage_method,
+                $loan->brokerage_gst_method,
+            ),
+            brokerageExGst: FixedPayment::fromFixedPayment($loan->brokerage_ex_gst),
+            brokerageIncGst: FixedPayment::fromFixedPayment($loan->brokerage_inc_gst),
             paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency) ?: Frequency::monthly(),
             paymentTerms: $isSecured
                 ? PaymentTerm::tryFrom($loan->actual_payment_terms)

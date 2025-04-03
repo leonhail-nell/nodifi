@@ -1,7 +1,7 @@
 import { isRequiredAmountEnabled } from '@/constants';
 import { useDebounce, useLoanDetailsCalculation } from '@/hooks';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
-import { EnumsApplicationsProductType, EnumsFinancialMethod } from '@/types/enums';
+import { EnablementEnumsBrokerageMethod, EnumsApplicationsProductType, EnumsFinancialMethod } from '@/types/enums';
 import { useEffect, useState } from 'react';
 import { UseFormHandleSubmit, UseFormSetValue, UseFormWatch } from 'react-hook-form';
 
@@ -38,6 +38,10 @@ export const useCalculatedLoanFields = (
         'balloon.method',
         'balloon.amount',
         'balloon.percentage',
+        'brokerage.method',
+        'brokerage.amountIncGst',
+        'brokerage.amountExGst',
+        'brokerage.percentageExGst',
       ].includes(name);
 
       if (productTypeHasChanged || totalAmountFinancedRequiredUpdating) {
@@ -64,6 +68,18 @@ export const useCalculatedLoanFields = (
       } else {
         setValue('balloon.amount', data.balloon.amount.value);
       }
+    }
+
+    if (data.brokerageMethod !== EnablementEnumsBrokerageMethod.ExGstPercentage) {
+      setValue('brokerage.percentageExGst', data.brokerageExGst.percentage.toString());
+    }
+
+    if (data.brokerageMethod !== EnablementEnumsBrokerageMethod.IncGstDollar) {
+      setValue('brokerage.amountIncGst', data.brokerageIncGst.amount.value);
+    }
+
+    if (data.brokerageMethod !== EnablementEnumsBrokerageMethod.ExGstDollar) {
+      setValue('brokerage.amountExGst', data.brokerageExGst.amount.value);
     }
 
     if (!isRequiredAmountEnabled(data.productType ?? undefined)) {

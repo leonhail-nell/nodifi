@@ -2,10 +2,12 @@
 
 namespace App\Models\Application;
 
+use App\Calculators\Constants;
 use App\Casts;
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Model;
@@ -42,6 +44,8 @@ use Illuminate\Support\Str;
  * @property-read float $actual_term_partial_months
  * @property string $consolidated_group_name
  * @property-read FixedPayment $balloon
+ * @property-read FixedPayment $brokerage_inc_gst
+ * @property-read FixedPayment $brokerage_ex_gst
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
@@ -68,6 +72,10 @@ class Loan extends Model
         'is_fuel_efficient',
         'balloon_method',
         'balloon_percentage',
+        'brokerage_method',
+        'brokerage_gst_method',
+        'brokerage_percentage',
+        'itc_applies',
     ];
 
     protected $touches = ['application'];
@@ -223,6 +231,10 @@ class Loan extends Model
         'actual_base_rate' => 'double',
         'actual_customer_rate' => 'double',
         'actual_broker_commission_inc_gst' => 'double',
+        'brokerage_method' => FinancialMethod::class,
+        'brokerage_gst_method' => GstMethod::class,
+        'brokerage_percentage' => 'double',
+        'itc_applies' => 'boolean',
         'actual_bank_fees' => 'double',
         'actual_broker_fee' => 'double',
         'actual_account_fee' => 'double',
@@ -463,6 +475,34 @@ class Loan extends Model
             amount: Money::make($this->actual_balloon),
             ofAmount: Money::make($this->actual_required_loan_amount),
             percentage: BigDecimal::of($this->balloon_percentage ?: 0)
+        ));
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Support\FixedPayment, never>
+     */
+    public function brokerageIncGst(): Attribute
+    {
+        return Attribute::get(fn () => FixedPayment::forMethod(
+            method: $this->brokerage_method,
+            amount: Money::make($this->actual_broker_commission_inc_gst),
+            ofAmount: Money::make($this->actual_required_loan_amount),
+            percentage: BigDecimal::of($this->brokerage_percentage ?: 0),
+        ));
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Support\FixedPayment, never>
+     */
+    public function brokerageExGst(): Attribute
+    {
+        return Attribute::get(fn () => FixedPayment::forMethod(
+            method: $this->brokerage_method,
+            amount: Money::make($this->actual_broker_commission_inc_gst)->removeGst(),
+            ofAmount: Money::make($this->actual_required_loan_amount),
+            percentage: BigDecimal::of($this->brokerage_percentage ?: 0)
+                ->dividedBy(11, Constants::DEFAULT_SCALE, RoundingMode::HALF_UP)
+                ->multipliedBy(10),
         ));
     }
 

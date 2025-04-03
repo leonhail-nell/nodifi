@@ -132,23 +132,6 @@ export const LenderLoanDetails = ({ control, lenders, register, watch }: LenderL
         )}
 
         <FieldWrapper
-          fieldId={'brokerageIncGST'}
-          label={'Brokerage Inc GST'}
-          error={!!errors.brokerage}
-          errorMessage={errors.brokerage?.message}
-          renderField={(error, id) => (
-            <CurrencyField
-              id={id}
-              control={control}
-              name={'brokerage'}
-              error={error}
-              decimalScale={2}
-              placeholder={'0.00'}
-            />
-          )}
-        />
-
-        <FieldWrapper
           fieldId={'paymentTerms'}
           label={'Payment Terms'}
           error={!!errors.paymentTerms}

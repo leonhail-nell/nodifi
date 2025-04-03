@@ -90,6 +90,8 @@ class NullFieldsTest extends TenantedTestCase
                 'bank_fees_financed',
                 'vendor_contact_name',
                 'balloon_method',
+                'brokerage_method',
+                'brokerage_gst_method',
             )
             ->asResource($resourceType);
 

@@ -23,7 +23,7 @@ final class FixedPayment extends Data
         return new self(
             method: $fixedPayment->method,
             amount: $fixedPayment->amount,
-            percentage: $fixedPayment->percentage->multipliedBy(100)->toFloat(),
+            percentage: $fixedPayment->asPercent()->toFloat(),
         );
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Requests;
 
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Models\Application\Lender;
@@ -65,17 +66,40 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'numeric',
                 'min:0',
             ],
+            'brokerage' => [
+                'required',
+                'array',
+            ],
+            'brokerage.method' => [
+                'required',
+                Rule::enum(BrokerageMethod::class),
+            ],
+            'brokerage.amountIncGst' => [
+                'required_if:brokerage.method,'.BrokerageMethod::IncGstDollar->value,
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'brokerage.amountExGst' => [
+                'required_if:brokerage.method,'.BrokerageMethod::ExGstDollar->value,
+                'numeric',
+                'min:0',
+            ],
+            'brokerage.percentageExGst' => [
+                'required_if:brokerage.method,'.BrokerageMethod::ExGstPercentage->value,
+                'numeric',
+                'min:0',
+            ],
+            'itcApplies' => [
+                'nullable',
+                'boolean',
+            ],
             'loanRate' => [
                 'nullable',
                 'numeric',
                 'min:0',
             ],
             'baseRate' => [
-                'nullable',
-                'numeric',
-                'min:0',
-            ],
-            'brokerage' => [
                 'nullable',
                 'numeric',
                 'min:0',

@@ -1,5 +1,6 @@
 import { fixedPaymentSchema } from '@/schemas/FixedPayment.schema';
 import {
+  EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
   NodifiEnumValuesFrequency,
   NodifiEnumValuesPaymentTerm,
@@ -49,7 +50,13 @@ export const editLoanSpecificDetailsSchema = z.object({
   balloon: fixedPaymentSchema,
   loanRate: z.string(),
   baseRate: z.string(),
-  brokerage: z.string(),
+  brokerage: z.object({
+    method: z.nativeEnum(EnablementEnumsBrokerageMethod),
+    amountIncGst: z.string(),
+    amountExGst: z.string(),
+    percentageExGst: z.string(),
+  }),
+  itcApplies: z.boolean(),
   paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm).nullable(),
   monthlyAccountFees: z.string(),
   monthlyRepayment: z.string(),

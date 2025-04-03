@@ -6,13 +6,17 @@ namespace App\Enablement\Actions;
 
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Data\UpdateLoanDetailsData;
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
 use App\Nodifi\Support\NormalisePaymentTerm;
 use Illuminate\Support\Facades\Event;
+use InvalidArgumentException;
 
 class UpdateLoanDetails
 {
@@ -21,6 +25,11 @@ class UpdateLoanDetails
         UpdateLoanDetailsData $data,
     ): Loan {
         $loan = $application->loan()->firstOrFail();
+
+        throw_if(
+            $loan->isCommercial() !== $data->productType->isForBusinessPurposes(),
+            new InvalidArgumentException("Cannot update loan with `for_business_purposes` of `{$loan->finance_for_business_purposes}` to product type of `{$data->productType->value}`"),
+        );
 
         // We fill the product and loan type first as they are required to
         // compute values in the rest of this action.
@@ -33,9 +42,7 @@ class UpdateLoanDetails
         $isPersonalLoan = $loan->isConsumer() && $loan->isUnsecured();
 
         $loan->forceFill([
-            'actual_required_loan_amount' => $isSecured
-                ? $loan->application?->purchases()->sum('required_loan_amount')
-                : $data->requiredLoanAmount?->toDecimal(),
+            'actual_required_loan_amount' => $this->requiredLoanAmount($data, $application),
             'actual_lender_id' => $data->lender?->id,
             'other_lender_name' => ($data->lender?->isOtherLender() ?: false)
                 ? $data->otherLender
@@ -51,7 +58,11 @@ class UpdateLoanDetails
             'balloon_method' => $this->balloonMethod($data),
             'actual_customer_rate' => $this->customerRate($data),
             'actual_base_rate' => $data->baseRate,
-            'actual_broker_commission_inc_gst' => $data->brokerage?->toDecimal(),
+            'actual_broker_commission_inc_gst' => $this->brokerageAmountIncGst($data, $application),
+            'brokerage_percentage' => $this->brokeragePercentageIncGst($data, $application),
+            'brokerage_method' => $this->brokerageMethod($data)->toFinancialMethod(),
+            'brokerage_gst_method' => $this->brokerageMethod($data)->toGstMethod(),
+            'itc_applies' => $this->itcApplies($data),
             'actual_payment_frequency' => $data->paymentFrequency->value,
             'actual_payment_terms' => $isSecured
                 ? $data->paymentTerms?->value
@@ -92,6 +103,13 @@ class UpdateLoanDetails
         return $loan;
     }
 
+    private function requiredLoanAmount(UpdateLoanDetailsData $data, Application $application): ?float
+    {
+        return $data->productType->isSecured()
+            ? $application->purchases->sum('required_loan_amount')
+            : ($data->requiredLoanAmount?->toFloat() ?: 0);
+    }
+
     private function customerRate(UpdateLoanDetailsData $data): ?float
     {
         return $data->loanRate;
@@ -125,6 +143,38 @@ class UpdateLoanDetails
         ])
             ? ($data->balloon->asPercent()->toFloat() ?: null)
             : null;
+    }
+
+    private function brokerageMethod(UpdateLoanDetailsData $data): BrokerageMethod
+    {
+        return in_array($data->productType, [
+            ProductType::PersonalLoan,
+            ProductType::ConsumerLoan,
+        ]) && $data->brokerageMethod === BrokerageMethod::ExGstPercentage
+            ? BrokerageMethod::ExGstDollar
+            : $data->brokerageMethod;
+    }
+
+    private function brokerageIncGst(UpdateLoanDetailsData $data, Application $application): FixedPayment
+    {
+        return FixedPayment::forMethod(
+            method: $this->brokerageMethod($data)->toFinancialMethod(),
+            amount: $this->brokerageMethod($data)->toGstMethod() === GstMethod::IncGst
+                ? $data->brokerageAmountIncGst
+                : $data->brokerageAmountExGst->addGst(),
+            ofAmount: new Money($this->requiredLoanAmount($data, $application)),
+            percentage: $data->brokeragePercentageExGst->multipliedBy(1.1)
+        );
+    }
+
+    private function brokerageAmountIncGst(UpdateLoanDetailsData $data, Application $application): float
+    {
+        return $this->brokerageIncGst($data, $application)->amount->toFloat();
+    }
+
+    private function brokeragePercentageIncGst(UpdateLoanDetailsData $data, Application $application): float
+    {
+        return $this->brokerageIncGst($data, $application)->asPercent()->toFloat();
     }
 
     private function updateRelatedLoanCalculator(Loan $loan): void
@@ -175,6 +225,13 @@ class UpdateLoanDetails
     {
         return $loan->product_type === ProductType::LeaseNovatedLease && $data->isCarLoan
             ? $data->isFuelEfficient
+            : false;
+    }
+
+    private function itcApplies(UpdateLoanDetailsData $data): bool
+    {
+        return $data->productType === ProductType::ChattelMortgageSSA
+            ? $data->itcApplies
             : false;
     }
 }

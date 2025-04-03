@@ -34,7 +34,7 @@ class Money extends AbstractMoney
      * @param  \App\Nodifi\Money\Money|\Brick\Money\Money|array{amount: string, currency: string}|int|float|null  $amount
      */
     public function __construct(
-        Money|BaseMoney|array|string|int|float|null $amount,
+        Money|BaseMoney|array|string|int|float|null $amount = 0,
         RoundingMode $roundingMode = RoundingMode::HALF_EVEN,
     ) {
         $amount = BigNumber::of(match (true) {

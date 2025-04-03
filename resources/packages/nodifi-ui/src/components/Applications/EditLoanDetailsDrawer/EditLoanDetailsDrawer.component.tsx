@@ -5,6 +5,7 @@ import {
   FieldWrapper,
   LayoutGrid,
   LenderLoanDetails,
+  LoanBrokerageForm,
   LoanFundingForm,
   LoanTermForm,
   TextEditorField,
@@ -22,6 +23,7 @@ import { useNotifications } from '@/providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
 import {
   CalculatorsStructuredPaymentsEnumsPaymentFrequency,
+  EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
   EnumsFinancialMethod,
   NodifiEnumValuesFrequency,
@@ -116,7 +118,13 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       },
       loanRate: '',
       baseRate: '',
-      brokerage: '',
+      brokerage: {
+        method: EnablementEnumsBrokerageMethod.IncGstDollar,
+        amountIncGst: '',
+        amountExGst: '',
+        percentageExGst: '',
+      },
+      itcApplies: false,
       paymentTerms: null,
       monthlyAccountFees: '',
       monthlyRepayment: '',
@@ -163,7 +171,13 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         },
         loanRate: loanDetails?.lenderDetailsData.loanRate?.toString() ?? '',
         baseRate: loanDetails?.lenderDetailsData.baseRate?.toString() ?? '',
-        brokerage: loanDetails?.lenderDetailsData.brokerageIncGst?.value ?? '',
+        brokerage: {
+          method: loanDetails?.lenderDetailsData.brokerageMethod,
+          amountIncGst: loanDetails?.lenderDetailsData.brokerageIncGst.amount.value ?? '',
+          amountExGst: loanDetails.lenderDetailsData.brokerageExGst.amount.value ?? '',
+          percentageExGst: loanDetails?.lenderDetailsData.brokerageExGst.percentage.toString() ?? '',
+        },
+        itcApplies: loanDetails?.itcApplies,
         paymentTerms: loanDetails?.lenderDetailsData.paymentTerms,
         monthlyAccountFees: loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
         monthlyRepayment: loanDetails?.lenderDetailsData.monthlyRepayment?.value ?? '',
@@ -386,15 +400,19 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
               <LoanFundingForm control={control} watch={watch} setValue={setValue} />
             </LoanDetailsSection>
 
-            <LoanDetailsSection title="Term">
-              <LoanTermForm control={control} isClosed={applicationData.closed} />
-            </LoanDetailsSection>
-
             {showBalloon && (
               <LoanDetailsSection title="Balloon">
                 <BalloonForm control={control} />
               </LoanDetailsSection>
             )}
+
+            <LoanDetailsSection title="Term">
+              <LoanTermForm control={control} isClosed={applicationData.closed} />
+            </LoanDetailsSection>
+
+            <LoanDetailsSection title="Brokerage">
+              <LoanBrokerageForm control={control} />
+            </LoanDetailsSection>
 
             <LoanDetailsSection title="Fees and Requirements" subtitle="All fees are inclusive of GST">
               <Stack spacing={2}>

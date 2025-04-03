@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Data;
 
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
@@ -36,7 +37,11 @@ final readonly class UpdateLoanDetailsData
         public FixedPayment $balloon,
         public ?float $baseRate,
         public ?float $loanRate,
-        public ?Money $brokerage,
+        public BrokerageMethod $brokerageMethod,
+        public Money $brokerageAmountIncGst,
+        public Money $brokerageAmountExGst,
+        public BigDecimal $brokeragePercentageExGst,
+        public bool $itcApplies,
         public Frequency $paymentFrequency,
         public ?PaymentTerm $paymentTerms,
         public ?Money $monthlyRepayment,
@@ -83,7 +88,11 @@ final readonly class UpdateLoanDetailsData
             paymentTerm: $request->integer('paymentTerm'),
             loanRate: $request->float('loanRate'),
             baseRate: $request->float('baseRate'),
-            brokerage: Money::makeWhen($request->input('brokerage')),
+            brokerageMethod: BrokerageMethod::tryFromNull($request->input('brokerage.method')) ?: BrokerageMethod::IncGstDollar,
+            brokerageAmountIncGst: $request->money('brokerage.amountIncGst'),
+            brokerageAmountExGst: $request->money('brokerage.amountExGst'),
+            brokeragePercentageExGst: BigDecimal::of($request->float('brokerage.percentageExGst') ?: 0),
+            itcApplies: $request->boolean('itcApplies'),
             paymentFrequency: Frequency::from($request->input('paymentFrequency')),
             paymentTerms: PaymentTerm::tryFrom($request->input('paymentTerms')),
             monthlyRepayment: Money::makeWhen($request->input('monthlyRepayment')),
@@ -130,7 +139,14 @@ final readonly class UpdateLoanDetailsData
             paymentTerm: $loan->actual_term_payments,
             loanRate: $loan->actual_customer_rate,
             baseRate: $loan->actual_base_rate,
-            brokerage: Money::makeWhen($loan->actual_broker_commission_inc_gst),
+            brokerageMethod: BrokerageMethod::fromFinancialMethodAndGstMethod(
+                financialMethod: $loan->brokerage_method,
+                gstMethod: $loan->brokerage_gst_method,
+            ),
+            brokerageAmountIncGst: $loan->brokerage_inc_gst->amount,
+            brokerageAmountExGst: $loan->brokerage_ex_gst->amount,
+            brokeragePercentageExGst: $loan->brokerage_ex_gst->asPercent(),
+            itcApplies: $loan->itc_applies,
             paymentFrequency: Frequency::from($loan->actual_payment_frequency ?: Frequency::monthly()->value),
             paymentTerms: PaymentTerm::tryFromNull($loan->actual_payment_terms),
             monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),

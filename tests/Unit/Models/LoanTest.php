@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Lender;
@@ -565,6 +566,113 @@ it('returns valid balloons', function (
         0, // expectedAmount
         0, // expectedPercentage,
         FinancialMethod::Percentage, // expetcedMethod
+    ],
+]);
+
+it('calculates brokerage from brokerage fields', function (
+    ?float $brokerageAmountIncGst,
+    ?float $brokeragePercentageIncGst,
+    FinancialMethod $brokerageMethod,
+    GstMethod $brokerageGstMethod,
+    ?float $loanAmount,
+    float $expectedBrokerageAmountExGst,
+    float $expectedBrokeragePercentageExGst,
+    float $expectedBrokerageAmountIncGst,
+    float $expectedBrokeragePercentageIncGst,
+) {
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::factory()->create([
+        'actual_required_loan_amount' => $loanAmount,
+        'actual_broker_commission_inc_gst' => $brokerageAmountIncGst,
+        'brokerage_percentage' => $brokeragePercentageIncGst,
+        'brokerage_method' => $brokerageMethod,
+        'brokerage_gst_method' => $brokerageGstMethod,
+    ]);
+
+    expect($loan->brokerage_ex_gst)
+        ->amount->toFloat()->toBe($expectedBrokerageAmountExGst)
+        ->asPercent()->toFloat()->toBe($expectedBrokeragePercentageExGst);
+
+    expect($loan->brokerage_inc_gst)
+        ->amount->toFloat()->toBe($expectedBrokerageAmountIncGst)
+        ->asPercent()->toFloat()->toBe($expectedBrokeragePercentageIncGst);
+})->with([
+    '$ Inc GST' => [
+        'brokerageAmountIncGst' => 11_000,
+        'brokeragePercentageIncGst' => 12.34,
+        'brokerageMethod' => FinancialMethod::Dollar,
+        'brokerageGstMethod' => GstMethod::IncGst,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 10_000,
+        'expectedBrokeragePercentageExGst' => 10,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+    ],
+    '% Inc GST' => [
+        'brokerageAmountIncGst' => 1_234,
+        'brokeragePercentageIncGst' => 11,
+        'brokerageMethod' => FinancialMethod::Percentage,
+        'brokerageGstMethod' => GstMethod::IncGst,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 10_000,
+        'expectedBrokeragePercentageExGst' => 10,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+    ],
+    '$ Ex GST' => [
+        'brokerageAmountIncGst' => 11_000,
+        'brokeragePercentageIncGst' => 1.23,
+        'brokerageMethod' => FinancialMethod::Dollar,
+        'brokerageGstMethod' => GstMethod::ExGst,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 10_000,
+        'expectedBrokeragePercentageExGst' => 10,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+    ],
+    '% Ex GST' => [
+        'brokerageAmountIncGst' => 1_234,
+        'brokeragePercentageIncGst' => 11,
+        'brokerageMethod' => FinancialMethod::Percentage,
+        'brokerageGstMethod' => GstMethod::ExGst,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 10_000,
+        'expectedBrokeragePercentageExGst' => 10,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+    ],
+    'Nulls $ Inc Gst' => [
+        'brokerageAmountIncGst' => null,
+        'brokeragePercentageIncGst' => null,
+        'brokerageMethod' => FinancialMethod::Dollar,
+        'brokerageGstMethod' => GstMethod::IncGst,
+        'loanAmount' => null,
+        'expectedBrokerageAmountExGst' => 0,
+        'expectedBrokeragePercentageExGst' => 0,
+        'expectedBrokerageAmountIncGst' => 0,
+        'expectedBrokeragePercentageIncGst' => 0,
+    ],
+    'Nulls % Ex Gst' => [
+        'brokerageAmountIncGst' => null,
+        'brokeragePercentageIncGst' => null,
+        'brokerageMethod' => FinancialMethod::Percentage,
+        'brokerageGstMethod' => GstMethod::ExGst,
+        'loanAmount' => null,
+        'expectedBrokerageAmountExGst' => 0,
+        'expectedBrokeragePercentageExGst' => 0,
+        'expectedBrokerageAmountIncGst' => 0,
+        'expectedBrokeragePercentageIncGst' => 0,
+    ],
+    'Values that Require Rounding' => [
+        'brokerageAmountIncGst' => 10_000,
+        'brokeragePercentageIncGst' => 0,
+        'brokerageMethod' => FinancialMethod::Dollar,
+        'brokerageGstMethod' => GstMethod::IncGst,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 9090.91,
+        'expectedBrokeragePercentageExGst' => 9.09,
+        'expectedBrokerageAmountIncGst' => 10_000,
+        'expectedBrokeragePercentageIncGst' => 10,
     ],
 ]);
 

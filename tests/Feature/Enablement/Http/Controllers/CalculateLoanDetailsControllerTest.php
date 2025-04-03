@@ -1,5 +1,6 @@
 <?php
 
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\LoanTerm;
@@ -30,7 +31,12 @@ beforeEach(function () {
         ],
         'loanRate' => 2.50,
         'baseRate' => 1.75,
-        'brokerage' => 2000,
+        'brokerage' => [
+            'amountIncGst' => 0,
+            'percentageExGst' => 0,
+            'amountExGst' => 1000,
+            'method' => BrokerageMethod::ExGstDollar->value,
+        ],
         'paymentFrequency' => Frequency::monthly()->value,
         'paymentTerms' => PaymentTerm::inArrears()->value,
         'monthlyRepayment' => 1768.50,
@@ -85,6 +91,13 @@ it('returns the correct data structure for a loan', function () {
             ->maturityDate->toBe('2031-01-01')
             ->balloon->method->toBe(FinancialMethod::Percentage->value)
             ->balloon->amount->value->toBe('3200.01')
-            ->balloon->percentage->toBe(10),
+            ->balloon->percentage->toBe(10)
+            ->brokerageMethod->toBe(BrokerageMethod::ExGstDollar->value)
+            ->brokerageIncGst->method->toBe(FinancialMethod::Dollar->value)
+            ->brokerageIncGst->amount->value->toBe('1100.00')
+            ->brokerageIncGst->percentage->toBe(3.44)
+            ->brokerageExGst->method->toBe(FinancialMethod::Dollar->value)
+            ->brokerageExGst->amount->value->toBe('1000.00')
+            ->brokerageExGst->percentage->toBe(3.12)
         );
 });

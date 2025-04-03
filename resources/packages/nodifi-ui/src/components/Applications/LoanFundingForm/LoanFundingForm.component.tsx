@@ -49,7 +49,6 @@ export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormPro
           <CurrencyField
             name="requiredLoanAmount"
             control={control}
-            allowNegative
             disabled={!isRequiredAmountEnabled(productType)}
             decimalScale={2}
           />

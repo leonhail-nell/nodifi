@@ -6,10 +6,13 @@ use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Actions\UpdateLoanDetails;
 use App\Enablement\Data\Responses\FundingInsuranceData;
 use App\Enablement\Data\UpdateLoanDetailsData;
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
@@ -53,7 +56,7 @@ beforeEach(function () {
 describe(UpdateLoanDetails::class, function () {
     it('updates loans resource successfully', function () {
         $loan = $this->action->__invoke(
-            application: Loan::factory()->withApplication()->create()->application,
+            application: Loan::factory()->consumer()->withApplication()->create()->application,
             data: new UpdateLoanDetailsData(
                 productType: ProductType::ConsumerLoan,
                 requiredLoanAmount: Money::make('3000'),
@@ -64,7 +67,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money('1000'), new Money('3000')),
                 baseRate: 2.50,
                 loanRate: 1.50,
-                brokerage: Money::make('500'),
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(500),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: true,
                 paymentFrequency: Frequency::monthly(),
                 paymentTerms: PaymentTerm::inArrears(),
                 monthlyRepayment: Money::make('200'),
@@ -104,6 +111,7 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_customer_rate->toBe(1.50)
             ->actual_base_rate->toBe(2.50)
             ->actual_broker_commission_inc_gst->toBe(500.0)
+            ->itc_applies->toBeFalse()
             ->actual_payment_frequency->toBe(Frequency::monthly()->value)
             ->actual_payment_terms->toBe(PaymentTerm::inArrears()->value)
             ->actual_monthly_payments->toBe(200.0)
@@ -126,7 +134,7 @@ describe(UpdateLoanDetails::class, function () {
 
     it('will allows the user to update loan values if given parameter is null', function () {
         $loan = app(UpdateLoanDetails::class)->__invoke(
-            application: Loan::factory()->withApplication()->create()->application,
+            application: Loan::factory()->commercial()->withApplication()->create()->application,
             data: new UpdateLoanDetailsData(
                 productType: ProductType::ChattelMortgageSSA,
                 requiredLoanAmount: null,
@@ -136,7 +144,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: true,
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -173,7 +185,8 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_balloon->toBeNull()
             ->actual_customer_rate->toBeNull()
             ->actual_base_rate->toBeNull()
-            ->actual_broker_commission_inc_gst->toBeNull()
+            ->actual_broker_commission_inc_gst->toBe(0.0)
+            ->itc_applies->toBeTrue()
             ->actual_payment_terms->toBeNull()
             ->actual_monthly_payments->toBeNull()
             ->actual_account_fee->toBeNull()
@@ -190,7 +203,7 @@ describe(UpdateLoanDetails::class, function () {
 
     it('updates can set the other lender name when option selected', function (Lender $lender, ?string $expectedLenderName) {
         $loan = $this->action->__invoke(
-            application: Loan::factory()->withApplication()->create()->application,
+            application: Loan::factory()->commercial()->withApplication()->create()->application,
             data: new UpdateLoanDetailsData(
                 productType: ProductType::ChattelMortgageSSA,
                 requiredLoanAmount: null,
@@ -201,7 +214,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
                 paymentFrequency: Frequency::monthly(),
                 paymentTerms: null,
                 monthlyRepayment: null,
@@ -241,7 +258,9 @@ describe(UpdateLoanDetails::class, function () {
         Event::fake();
 
         $application = Application::factory()
-            ->withLoan()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::Yes->value,
+            ])
             ->has(Calculator::factory()->amortisation())
             ->create();
 
@@ -257,7 +276,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
                 paymentFrequency: Frequency::monthly(),
                 paymentTerms: null,
                 monthlyRepayment: null,
@@ -295,6 +318,7 @@ describe(UpdateLoanDetails::class, function () {
             ->withLoan([
                 'product_type' => ProductType::BusinessFunding,
                 'loan_type' => ProductType::BusinessFunding->toLoanType(),
+                'finance_for_business_purposes' => YesNo::Yes->value,
             ])
             ->create();
 
@@ -319,7 +343,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
                 paymentFrequency: Frequency::monthly(),
                 paymentTerms: null,
                 monthlyRepayment: null,
@@ -354,7 +382,9 @@ describe(UpdateLoanDetails::class, function () {
 
     it('updates the payment term when the frequency creates partial months', function () {
         $application = Application::factory()
-            ->withLoan()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::Yes->value,
+            ])
             ->create();
 
         $this->action->__invoke(
@@ -368,7 +398,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -408,7 +442,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -459,6 +497,7 @@ describe(UpdateLoanDetails::class, function () {
             ->withLoan([
                 'product_type' => $productType,
                 'loan_type' => $productType->toLoanType(),
+                'finance_for_business_purposes' => YesNo::fromBooleanValue($productType->isForBusinessPurposes())->value,
             ])
             ->create();
 
@@ -473,7 +512,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -630,7 +673,9 @@ describe(UpdateLoanDetails::class, function () {
 
     it('sets a customer rate for business loans', function () {
         $application = Application::factory()
-            ->withLoan()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::Yes->value,
+            ])
             ->create();
 
         expect($this->action->__invoke(
@@ -644,7 +689,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: 11.1,
                 loanRate: 22.2,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -684,7 +733,9 @@ describe(UpdateLoanDetails::class, function () {
         FinancialMethod $expectedMethod,
     ) {
         $application = Application::factory()
-            ->withLoan()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::fromBooleanValue($productType->isForBusinessPurposes())->value,
+            ])
             ->create();
 
         expect($this->action->__invoke(
@@ -698,7 +749,11 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: $balloon,
                 baseRate: null,
                 loanRate: null,
-                brokerage: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
                 paymentTerms: null,
                 monthlyRepayment: null,
                 monthlyAccountFees: null,
@@ -760,3 +815,225 @@ describe(UpdateLoanDetails::class, function () {
         ],
     ]);
 });
+
+it('sets valid brokerage values', function (
+    ProductType $productType,
+    float $loanAmount,
+    BrokerageMethod $brokerageMethod,
+    float $brokerageAmountIncGst,
+    float $brokerageAmountExGst,
+    float $brokeragePercentageExGst,
+    ?float $expectedAmountFinanced,
+    float $expectedBrokerageAmountIncGst,
+    float $expectedBrokeragePercentageIncGst,
+    FinancialMethod $expectedBrokerageMethod,
+    GstMethod $expectedBrokerageGstMethod,
+) {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::fromBooleanValue($productType->isForBusinessPurposes())?->value,
+        ])
+        ->create();
+
+    $loan = $this->action->__invoke(
+        application: $application,
+        data: new UpdateLoanDetailsData(
+            productType: $productType,
+            requiredLoanAmount: new Money($loanAmount),
+            lender: null,
+            otherLender: null,
+            loanReference: null,
+            balloon: FixedPayment::amount(new Money(), new Money()),
+            baseRate: null,
+            loanRate: null,
+            brokerageMethod: $brokerageMethod,
+            brokerageAmountIncGst: new Money($brokerageAmountIncGst),
+            brokerageAmountExGst: new Money($brokerageAmountExGst),
+            brokeragePercentageExGst: BigDecimal::of($brokeragePercentageExGst),
+            itcApplies: false,
+            paymentTerms: null,
+            monthlyRepayment: null,
+            monthlyAccountFees: null,
+            saleType: null,
+            personalLoanReason: null,
+            lenderNotes: null,
+            establishmentFee: null,
+            establishmentFeeFinanced: null,
+            ppsrFee: null,
+            ppsrFeeFinanced: null,
+            riskFee: null,
+            riskFeeFinanced: null,
+            originationFee: null,
+            originationFeeFinanced: null,
+            otherBankFees: null,
+            otherBankFeesFinanced: null,
+            lenderRebate: null,
+            settlementDate: null,
+            paymentTerm: 60,
+            paymentFrequency: Frequency::monthly(),
+            isGstExempt: false,
+            gstFreeAmount: new Money(0),
+            isCarLoan: false,
+            lctApplies: false,
+            isFuelEfficient: false,
+        )
+    );
+
+    expect($loan)
+        ->actual_total_amount_financed->toBe($expectedAmountFinanced)
+        ->actual_broker_commission_inc_gst->toBe($expectedBrokerageAmountIncGst)
+        ->brokerage_percentage->toBe($expectedBrokeragePercentageIncGst)
+        ->brokerage_method->toBe($expectedBrokerageMethod)
+        ->brokerage_gst_method->toBe($expectedBrokerageGstMethod);
+})->with([
+    'Personal Loan should ignore percentage values' => [
+        'productType' => ProductType::PersonalLoan,
+        'loanAmount' => 100_000,
+        'brokerageMethod' => BrokerageMethod::ExGstPercentage,
+        'brokerageAmountIncGst' => 0.0,
+        'brokerageAmountExGst' => 1_000,
+        'brokeragePercentageExGst' => 10.0,
+        'expectedAmountFinanced' => 100_000,
+        'expectedBrokerageAmountIncGst' => 1_100,
+        'expectedBrokeragePercentageIncGst' => 1.1,
+        'expectedBrokerageMethod' => FinancialMethod::Dollar,
+        'expectedBrokerageGstMethod' => GstMethod::ExGst,
+    ],
+    'Consumer Loan should ignore percentage values' => [
+        'productType' => ProductType::ConsumerLoan,
+        'loanAmount' => 100_000,
+        'brokerageMethod' => BrokerageMethod::ExGstPercentage,
+        'brokerageAmountIncGst' => 0.0,
+        'brokerageAmountExGst' => 1_000,
+        'brokeragePercentageExGst' => 10.0,
+        'expectedAmountFinanced' => null,
+        'expectedBrokerageAmountIncGst' => 1_100,
+        'expectedBrokeragePercentageIncGst' => 0.0,
+        'expectedBrokerageMethod' => FinancialMethod::Dollar,
+        'expectedBrokerageGstMethod' => GstMethod::ExGst,
+    ],
+    'Zeroes' => [
+        'productType' => ProductType::InsurancePremiumFunding,
+        'loanAmount' => 0.0,
+        'brokerageMethod' => BrokerageMethod::IncGstDollar,
+        'brokerageAmountIncGst' => 0.0,
+        'brokerageAmountExGst' => 0.0,
+        'brokeragePercentageExGst' => 0.0,
+        'expectedAmountFinanced' => null,
+        'expectedBrokerageAmountIncGst' => 0.0,
+        'expectedBrokeragePercentageIncGst' => 0.0,
+        'expectedBrokerageMethod' => FinancialMethod::Dollar,
+        'expectedBrokerageGstMethod' => GstMethod::IncGst,
+    ],
+    '$ Inc GST' => [
+        'productType' => ProductType::InsurancePremiumFunding,
+        'loanAmount' => 100_000,
+        'brokerageMethod' => BrokerageMethod::IncGstDollar,
+        'brokerageAmountIncGst' => 10_000,
+        'brokerageAmountExGst' => 0.0,
+        'brokeragePercentageExGst' => 0.0,
+        'expectedAmountFinanced' => 100_000,
+        'expectedBrokerageAmountIncGst' => 10_000,
+        'expectedBrokeragePercentageIncGst' => 10,
+        'expectedBrokerageMethod' => FinancialMethod::Dollar,
+        'expectedBrokerageGstMethod' => GstMethod::IncGst,
+    ],
+    '$ Ex GST' => [
+        'productType' => ProductType::InsurancePremiumFunding,
+        'loanAmount' => 100_000,
+        'brokerageMethod' => BrokerageMethod::ExGstDollar,
+        'brokerageAmountIncGst' => 0.0,
+        'brokerageAmountExGst' => 10_000.0,
+        'brokeragePercentageExGst' => 0.0,
+        'expectedAmountFinanced' => 100_000,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+        'expectedBrokerageMethod' => FinancialMethod::Dollar,
+        'expectedBrokerageGstMethod' => GstMethod::ExGst,
+    ],
+    '% Ex GST' => [
+        'productType' => ProductType::InsurancePremiumFunding,
+        'loanAmount' => 100_000,
+        'brokerageMethod' => BrokerageMethod::ExGstPercentage,
+        'brokerageAmountIncGst' => 0.0,
+        'brokerageAmountExGst' => 0.0,
+        'brokeragePercentageExGst' => 10.0,
+        'expectedAmountFinanced' => 100_000,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+        'expectedBrokerageMethod' => FinancialMethod::Percentage,
+        'expectedBrokerageGstMethod' => GstMethod::ExGst,
+    ],
+]);
+
+it('cannot set a consumer product type for a commercial application', function (
+    ProductType $productType,
+    bool $forBusiness,
+) {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::fromBooleanValue($forBusiness)->value,
+        ])
+        ->create();
+
+    try {
+        $this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: $productType,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: FixedPayment::amount(new Money(), new Money()),
+                baseRate: null,
+                loanRate: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(500),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                settlementDate: null,
+                paymentTerm: 60,
+                paymentFrequency: Frequency::monthly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
+            )
+        );
+    } catch (InvalidArgumentException $ex) {
+        $exception = $ex;
+    }
+
+    expect($exception)
+        ->toBeInstanceOf(InvalidArgumentException::class)
+        ->getMessage()->toBe("Cannot update loan with `for_business_purposes` of `{$application->loan->finance_for_business_purposes}` to product type of `{$productType->value}`");
+})->with([
+    'Commercial to Consumer' => [
+        'productType' => ProductType::ConsumerLoan,
+        'forBusiness' => true,
+    ],
+    'Consumer to Commercial' => [
+        'productType' => ProductType::ChattelMortgageSSA,
+        'forBusiness' => false,
+    ],
+]);

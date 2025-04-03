@@ -12,6 +12,7 @@
     "isCarLoan": true,
     "lctApplies": true,
     "isFuelEfficient": false,
+    "itcApplies": false,
     "lenderDetailsData": {
       "lender": {
         "id": 28,
@@ -58,9 +59,22 @@
       },
       "loanRate": 10,
       "baseRate": 10,
+      "brokerageMethod": "Inc GST $",
       "brokerageIncGst": {
-        "value": "233.00",
-        "currency": "$233.00"
+        "amount": {
+          "value": "233.00",
+          "currency": "$233.00"
+        },
+        "percentage": 10,
+        "method": "$"
+      },
+      "brokerageExGst": {
+        "amount": {
+          "value": "233.00",
+          "currency": "$233.00"
+        },
+        "percentage": 10,
+        "method": "$"
       },
       "paymentFrequency": "Weekly",
       "paymentTerms": "In Arrears",

@@ -7,6 +7,7 @@ use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use Brick\Math\BigDecimal;
 use Illuminate\Support\Facades\Date;
 use Tests\TestCase;
 
@@ -33,6 +34,9 @@ it('uses the cost of purchases for the amount required for a secured loan', func
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: new Money(0),
         balloonPercentage: 0,
+        brokerageMethod: FinancialMethod::Dollar,
+        brokerageAmountIncGst: new Money(),
+        brokeragePercentageIncGst: BigDecimal::zero(),
     );
 
     expect($value->amountRequired()->toFloat())->toBe(100_000.00);
@@ -59,6 +63,9 @@ it('uses the requested amount for the amount required for an unsecured loan', fu
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: new Money(0),
         balloonPercentage: 0,
+        brokerageMethod: FinancialMethod::Dollar,
+        brokerageAmountIncGst: new Money(),
+        brokeragePercentageIncGst: BigDecimal::zero(),
     );
 
     expect($value->amountRequired()->toFloat())->toBe(200_000.00);
@@ -85,6 +92,9 @@ it('calculates the total fees with none financed', function () {
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: new Money(0),
         balloonPercentage: 0,
+        brokerageMethod: FinancialMethod::Dollar,
+        brokerageAmountIncGst: new Money(),
+        brokeragePercentageIncGst: BigDecimal::zero(),
     );
 
     expect($value->totalFees()->toFloat())->toBe(1_666.65);
@@ -113,6 +123,9 @@ it('calculates the total financed fees with all financed', function () {
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: new Money(0),
         balloonPercentage: 0,
+        brokerageMethod: FinancialMethod::Dollar,
+        brokerageAmountIncGst: new Money(),
+        brokeragePercentageIncGst: BigDecimal::zero(),
     );
 
     expect($value->totalFees()->toFloat())->toBe(1_666.65);
@@ -141,6 +154,9 @@ it('calculates the total financed fees with some financed', function () {
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: new Money(0),
         balloonPercentage: 0,
+        brokerageMethod: FinancialMethod::Dollar,
+        brokerageAmountIncGst: new Money(),
+        brokeragePercentageIncGst: BigDecimal::zero(),
     );
 
     expect($value->totalFees()->toFloat())->toBe(1_666.65);
@@ -169,6 +185,9 @@ it('calculates the maturity date', function () {
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: new Money(0),
         balloonPercentage: 0,
+        brokerageMethod: FinancialMethod::Dollar,
+        brokerageAmountIncGst: new Money(),
+        brokeragePercentageIncGst: BigDecimal::zero(),
     );
 
     expect($value->maturityDate())->toEqual(Date::parse('2022-01-29 00:00:00'));
@@ -195,6 +214,9 @@ it('calculates the maturity date whhen the frequency is months', function () {
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: new Money(0),
         balloonPercentage: 0,
+        brokerageMethod: FinancialMethod::Dollar,
+        brokerageAmountIncGst: new Money(),
+        brokeragePercentageIncGst: BigDecimal::zero(),
     );
 
     expect($value->maturityDate())->toEqual(Date::parse('2020-09-01 00:00:00'));
@@ -221,7 +243,127 @@ it('does not calculate the maturity date if no settlement date is available', fu
         balloonMethod: FinancialMethod::Dollar,
         balloonAmount: new Money(0),
         balloonPercentage: 0,
+        brokerageMethod: FinancialMethod::Dollar,
+        brokerageAmountIncGst: new Money(),
+        brokeragePercentageIncGst: BigDecimal::zero(),
     );
 
     expect($value->maturityDate())->toBeNull();
 });
+
+it('calculated brokerage', function (
+    ?float $brokerageAmountIncGst,
+    ?float $brokeragePercentageIncGst,
+    FinancialMethod $brokerageMethod,
+    ?float $loanAmount,
+    float $expectedBrokerageAmountExGst,
+    float $expectedBrokeragePercentageExGst,
+    float $expectedBrokerageAmountIncGst,
+    float $expectedBrokeragePercentageIncGst,
+) {
+    $value = new LoanDetails(
+        productType: ProductType::InsurancePremiumFunding,
+        costOfPurchases: new Money(100_000),
+        requestedLoanAmount: new Money($loanAmount),
+        ppsrFeeFinanced: true,
+        riskFeeFinanced: false,
+        originationFeeFinanced: true,
+        establishmentFeeFinanced: false,
+        otherBankFeesFinanced: true,
+        ppsrFee: new Money(111.11),
+        riskFee: new Money(222.22),
+        originationFee: new Money(333.33),
+        establishmentFee: new Money(444.44),
+        otherBankFees: new Money(555.55),
+        paymentFrequency: Frequency::fortnightly(),
+        paymentTerm: 52,
+        settlementDate: null,
+        balloonMethod: FinancialMethod::Dollar,
+        balloonAmount: new Money(0),
+        balloonPercentage: 0,
+        brokerageMethod: $brokerageMethod,
+        brokerageAmountIncGst: new Money($brokerageAmountIncGst),
+        brokeragePercentageIncGst: BigDecimal::of($brokeragePercentageIncGst),
+    );
+
+    expect($value->brokerageIncGst())
+        ->amount->toFloat()->toBe($expectedBrokerageAmountIncGst)
+        ->asPercent()->toFloat()->toBe($expectedBrokeragePercentageIncGst)
+        ->method->toBe($brokerageMethod);
+
+    expect($value->brokerageExGst())
+        ->amount->toFloat()->toBe($expectedBrokerageAmountExGst)
+        ->asPercent()->toFloat()->toBe($expectedBrokeragePercentageExGst)
+        ->method->toBe($brokerageMethod);
+})->with([
+    '$ Inc GST' => [
+        'brokerageAmountIncGst' => 11_000,
+        'brokeragePercentageIncGst' => 12.34,
+        'brokerageMethod' => FinancialMethod::Dollar,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 10_000,
+        'expectedBrokeragePercentageExGst' => 10,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+    ],
+    '% Inc GST' => [
+        'brokerageAmountIncGst' => 1_234,
+        'brokeragePercentageIncGst' => 11,
+        'brokerageMethod' => FinancialMethod::Percentage,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 10_000,
+        'expectedBrokeragePercentageExGst' => 10,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+    ],
+    '$ Ex GST' => [
+        'brokerageAmountIncGst' => 11_000,
+        'brokeragePercentageIncGst' => 1.23,
+        'brokerageMethod' => FinancialMethod::Dollar,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 10_000,
+        'expectedBrokeragePercentageExGst' => 10,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+    ],
+    '% Ex GST' => [
+        'brokerageAmountIncGst' => 1_234,
+        'brokeragePercentageIncGst' => 11,
+        'brokerageMethod' => FinancialMethod::Percentage,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 10_000,
+        'expectedBrokeragePercentageExGst' => 10,
+        'expectedBrokerageAmountIncGst' => 11_000,
+        'expectedBrokeragePercentageIncGst' => 11,
+    ],
+    'Zeroes $ Inc Gst' => [
+        'brokerageAmountIncGst' => 0,
+        'brokeragePercentageIncGst' => 0,
+        'brokerageMethod' => FinancialMethod::Dollar,
+        'loanAmount' => null,
+        'expectedBrokerageAmountExGst' => 0,
+        'expectedBrokeragePercentageExGst' => 0,
+        'expectedBrokerageAmountIncGst' => 0,
+        'expectedBrokeragePercentageIncGst' => 0,
+    ],
+    'Zeroes % Ex Gst' => [
+        'brokerageAmountIncGst' => 0,
+        'brokeragePercentageIncGst' => 0,
+        'brokerageMethod' => FinancialMethod::Percentage,
+        'loanAmount' => null,
+        'expectedBrokerageAmountExGst' => 0,
+        'expectedBrokeragePercentageExGst' => 0,
+        'expectedBrokerageAmountIncGst' => 0,
+        'expectedBrokeragePercentageIncGst' => 0,
+    ],
+    'Values that Require Rounding' => [
+        'brokerageAmountIncGst' => 10_000,
+        'brokeragePercentageIncGst' => 0,
+        'brokerageMethod' => FinancialMethod::Dollar,
+        'loanAmount' => 100_000,
+        'expectedBrokerageAmountExGst' => 9090.91,
+        'expectedBrokeragePercentageExGst' => 9.09,
+        'expectedBrokerageAmountIncGst' => 10_000,
+        'expectedBrokeragePercentageIncGst' => 10,
+    ],
+]);

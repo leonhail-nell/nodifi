@@ -27,6 +27,7 @@ export * from './FundingPositionTables';
 export * from './GenerateBrokerAcknowledgementDialog';
 export * from './IndividualDetails';
 export * from './LenderLoanDetails';
+export * from './LoanBrokerageForm';
 export * from './LoanFundingForm';
 export * from './LoanPayoutDetails';
 export * from './LoanSummaryPanel';

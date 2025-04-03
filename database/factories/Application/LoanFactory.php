@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
@@ -76,6 +77,8 @@ class LoanFactory extends Factory
             'other_bank_fees_financed' => true,
             'bank_fees_financed' => true,
             'balloon_method' => FinancialMethod::Dollar->value,
+            'brokerage_method' => FinancialMethod::Dollar->value,
+            'brokerage_gst_method' => GstMethod::IncGst->value,
         ];
     }
 
@@ -560,6 +563,8 @@ class LoanFactory extends Factory
                     'bank_fees_financed',
                     'other_bank_fees_financed',
                     'balloon_method',
+                    'brokerage_method',
+                    'brokerage_gst_method',
                 ],
                     true)
                 ) {

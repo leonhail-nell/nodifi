@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Enablement\Support;
 
+use App\Calculators\Constants;
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
@@ -12,6 +14,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FixedPayment;
 use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
 
 final readonly class LoanDetails
@@ -36,6 +39,9 @@ final readonly class LoanDetails
         public FinancialMethod $balloonMethod,
         public Money $balloonAmount,
         public float $balloonPercentage,
+        public FinancialMethod $brokerageMethod,
+        public Money $brokerageAmountIncGst,
+        public BigDecimal $brokeragePercentageIncGst,
     ) {}
 
     public static function fromUpdateLoanDetailsRequest(UpdateLoanDetailsRequest $request, Application $application): self
@@ -60,6 +66,12 @@ final readonly class LoanDetails
             balloonMethod: FinancialMethod::tryFromNull($request->input('balloon.method')) ?: FinancialMethod::Dollar,
             balloonAmount: new Money($request->input('balloon.amount') ?: 0),
             balloonPercentage: $request->float('balloon.percentage'),
+            brokerageMethod: BrokerageMethod::from($request->input('brokerage.method'))->toFinancialMethod(),
+            brokerageAmountIncGst: BrokerageMethod::from($request->input('brokerage.method')) === BrokerageMethod::IncGstDollar
+                ? $request->money('brokerage.amountIncGst')
+                : $request->money('brokerage.amountExGst')->addGst(),
+            brokeragePercentageIncGst: BigDecimal::of($request->float('brokerage.percentageExGst') ?: 0)
+                ->multipliedBy(1.1),
         );
     }
 
@@ -72,7 +84,9 @@ final readonly class LoanDetails
 
     public function amountFinanced(): Money
     {
-        return $this->amountRequired()->add($this->totalFinancedFees());
+        return $this
+            ->amountRequired()
+            ->add($this->totalFinancedFees());
     }
 
     public function totalFees(): Money
@@ -116,6 +130,28 @@ final readonly class LoanDetails
             amount: $this->balloonAmount,
             ofAmount: $this->requestedLoanAmount,
             percentage: BigDecimal::of($this->balloonPercentage ?: 0)
+        );
+    }
+
+    public function brokerageIncGst(): FixedPayment
+    {
+        return FixedPayment::forMethod(
+            method: $this->brokerageMethod,
+            amount: $this->brokerageAmountIncGst,
+            ofAmount: $this->requestedLoanAmount,
+            percentage: $this->brokeragePercentageIncGst,
+        );
+    }
+
+    public function brokerageExGst(): FixedPayment
+    {
+        return FixedPayment::forMethod(
+            method: $this->brokerageMethod,
+            amount: $this->brokerageAmountIncGst->removeGst(),
+            ofAmount: $this->requestedLoanAmount,
+            percentage: $this->brokeragePercentageIncGst
+                ->dividedBy(11, Constants::DEFAULT_SCALE, RoundingMode::HALF_UP)
+                ->multipliedBy(10),
         );
     }
 }

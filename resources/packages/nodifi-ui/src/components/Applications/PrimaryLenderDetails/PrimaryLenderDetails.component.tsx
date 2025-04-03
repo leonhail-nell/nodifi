@@ -2,6 +2,7 @@ import { KeyValue, LayoutGrid, LayoutGridItem, Logo } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
 import { useGetLoanSpecificDetails } from '@/hooks';
 import {
+  EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
   EnumsFinancialMethod,
   EnumsLenderSlug,
@@ -53,6 +54,26 @@ export const PrimaryLenderDetails = () => {
         : loanDetails?.lenderDetailsData.balloon?.amount.currency,
     [loanDetails?.lenderDetailsData.balloon]
   );
+
+  const brokerageLabel = useMemo(
+    () =>
+      loanDetails?.lenderDetailsData.brokerageMethod === EnablementEnumsBrokerageMethod.IncGstDollar
+        ? 'Brokerage Inc GST'
+        : 'Brokerage Ex GST',
+    [loanDetails]
+  );
+
+  const brokerageText = useMemo(() => {
+    if (loanDetails?.lenderDetailsData.brokerageMethod === EnablementEnumsBrokerageMethod.IncGstDollar) {
+      return loanDetails?.lenderDetailsData.brokerageIncGst?.method === EnumsFinancialMethod.Percentage
+        ? `${loanDetails?.lenderDetailsData.brokerageIncGst?.percentage}%`
+        : loanDetails?.lenderDetailsData.brokerageIncGst?.amount.currency;
+    } else {
+      return loanDetails?.lenderDetailsData.brokerageExGst?.method === EnumsFinancialMethod.Percentage
+        ? `${loanDetails?.lenderDetailsData.brokerageExGst?.percentage}%`
+        : loanDetails?.lenderDetailsData.brokerageExGst?.amount.currency;
+    }
+  }, [loanDetails]);
 
   return (
     <Stack spacing={2}>
@@ -147,7 +168,7 @@ export const PrimaryLenderDetails = () => {
           />
         )}
 
-        <KeyValue keyText={'Brokerage Inc GST'} valueText={loanDetails?.lenderDetailsData.brokerageIncGst?.currency} />
+        <KeyValue keyText={brokerageLabel} valueText={brokerageText} />
 
         <KeyValue
           keyText={'Payment Frequency'}

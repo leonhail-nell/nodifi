@@ -23,6 +23,7 @@ final class LoanDetailsData extends Data
         public bool $isCarLoan,
         public bool $lctApplies,
         public bool $isFuelEfficient,
+        public bool $itcApplies,
         public ?ProductType $productType,
         public ?CarbonInterface $settlementDate,
         public LenderDetailsData $lenderDetailsData,
@@ -46,6 +47,7 @@ final class LoanDetailsData extends Data
             isCarLoan: $loan->is_car_loan,
             lctApplies: $loan->lct_applies,
             isFuelEfficient: $loan->is_fuel_efficient,
+            itcApplies: $loan->itc_applies,
             lenderDetailsData: LenderDetailsData::fromLoan($loan),
             fundingInsuranceData: FundingInsuranceData::fromLoan($loan),
             fundingRequirementsData: $isUnsecured
