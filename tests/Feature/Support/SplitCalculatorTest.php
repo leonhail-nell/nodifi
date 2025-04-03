@@ -66,7 +66,8 @@ describe(SplitCalculator::class, function () {
             ]);
 
         expect(SplitCalculator::fromLoan($loan)->toFloat())
-            ->toBe(500.0);
+            ->toBe(500.0)
+            ->and($loan->application->actualPartnerSplit)->toBe(500.0);
     });
 
     it('calculates a partner split for percentage fees when a tick-n-flick', function () {
@@ -95,7 +96,8 @@ describe(SplitCalculator::class, function () {
             ]);
 
         expect(SplitCalculator::fromLoan($loan)->toFloat())
-            ->toBe(200.0);
+            ->toBe(200.0)
+            ->and($loan->application->actualPartnerSplit)->toBe(200.0);
     });
 
     it('uses the loan actual partner split value for a tick-n-flick even with an associated referral agreement', function () {
@@ -124,7 +126,8 @@ describe(SplitCalculator::class, function () {
             ]);
 
         expect(SplitCalculator::fromLoan($loan)->toFloat())
-            ->toBe(100.5);
+            ->toBe(100.5)
+            ->and($loan->application->actualPartnerSplit)->toBe(100.5);
     });
 
     it('uses the co-pilot split calculation when application is a co-pilot', function () {

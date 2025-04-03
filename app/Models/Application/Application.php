@@ -25,6 +25,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\SplitCalculator;
 use App\Observers\Application\ApplicationObserver;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -1469,6 +1470,11 @@ class Application extends Model
         ]);
 
         return $this;
+    }
+
+    public function actualPartnerSplit(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->loan) ? SplitCalculator::fromLoan($this->loan)->toFloat() : 0.00);
     }
 
     protected function name(): Attribute

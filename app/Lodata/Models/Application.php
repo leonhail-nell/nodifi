@@ -134,7 +134,6 @@ class Application extends NodifiApplication
             'actual_account_fee',
             'actual_broker_commission_inc_gst',
             'actual_lender_reference',
-            'actual_partner_split',
             'actual_risk_fee',
             'actual_ppsr_fee',
             'actual_lender_rebate',
