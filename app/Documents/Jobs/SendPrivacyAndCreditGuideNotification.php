@@ -15,7 +15,6 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use Vinkla\Hashids\Facades\Hashids;
 
 class SendPrivacyAndCreditGuideNotification implements ShouldQueue
 {
@@ -45,11 +44,7 @@ class SendPrivacyAndCreditGuideNotification implements ShouldQueue
             to: $this->privacyDisclosure->phone,
             message: __($this->privacyDisclosure->application?->isConsumer() ? 'sms.privacy.consumer' : 'sms.privacy.commercial', [
                 'name' => $this->privacyDisclosure->name,
-                'url' => vsprintf('%s/%s/%s', [
-                    getNodifiDataUrl(),
-                    'privacy',
-                    Hashids::encode($this->privacyDisclosure->id),
-                ]),
+                'url' => $this->privacyDisclosure->short_url,
             ]),
             sender: $this->privacyDisclosure->application->sms_sender,
         );

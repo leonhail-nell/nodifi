@@ -6,7 +6,14 @@
       "firstName": "test",
       "lastName": "test",
       "email": "test@gmail.co",
-      "mobile": "0423232323"
+      "mobile": "0423232323",
+      "currentDocuments": [
+        {
+          "id": "123456789",
+          "type": "PrivacyAndOrCreditGuideAndQuote",
+          "url": "https://short-url.test/abc123"
+        }
+      ]
     },
     {
       "id": "280192630688980992",
@@ -14,7 +21,8 @@
       "firstName": "test 2",
       "lastName": "test 2",
       "email": "test2@gmail.co",
-      "mobile": "0423232323"
+      "mobile": "0423232323",
+      "currentDocuments": []
     }
   ]
 }

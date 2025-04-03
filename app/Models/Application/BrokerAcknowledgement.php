@@ -14,12 +14,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use Vinkla\Hashids\Facades\Hashids;
 
 /**
  * @property \Carbon\CarbonInterface|null $created_at
  * @property \Carbon\CarbonInterface|null $updated_at
  * @property-read \Carbon\CarbonInterface $expiration
  * @property-read string|null $name
+ * @property-read string $short_url
  */
 class BrokerAcknowledgement extends Model
 {
@@ -134,6 +136,16 @@ class BrokerAcknowledgement extends Model
         $query
             ->where('status', BrokerAcknowledgementStatus::Current->name)
             ->where('expires_at', '<', Date::today());
+    }
+
+    protected function shortUrl(): Attribute
+    {
+        return Attribute::get(fn () => vsprintf('%s/%s/%s', [
+            getNodifiDataUrl(),
+            'broker-acknowledgement',
+            Hashids::encode($this->id),
+        ])
+        );
     }
 
     protected function expiration(): Attribute

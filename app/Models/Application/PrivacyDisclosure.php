@@ -17,12 +17,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use Vinkla\Hashids\Facades\Hashids;
 
 /**
  * @property \Carbon\CarbonInterface|null $created_at
  * @property \Carbon\CarbonInterface|null $updated_at
  * @property-read \Carbon\CarbonInterface $expiration
  * @property-read string|null $name
+ * @property-read string $short_url
  */
 #[ObservedBy(PrivacyDisclosureObserver::class)]
 class PrivacyDisclosure extends Model implements FamResource
@@ -142,6 +144,16 @@ class PrivacyDisclosure extends Model implements FamResource
     public function isSent(): bool
     {
         return filled($this->sent_at);
+    }
+
+    protected function shortUrl(): Attribute
+    {
+        return Attribute::get(fn () => vsprintf('%s/%s/%s', [
+            getNodifiDataUrl(),
+            'privacy',
+            Hashids::encode($this->id),
+        ])
+        );
     }
 
     protected function expiration(): Attribute

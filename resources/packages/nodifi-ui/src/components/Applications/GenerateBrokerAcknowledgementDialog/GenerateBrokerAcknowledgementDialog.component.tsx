@@ -4,24 +4,44 @@ import { useModal } from '@/hooks';
 import { useGenerateBrokerAcknowledgement } from '@/hooks/Applications/useGenerateBrokerAcknowledgement';
 import { useGetBrokerAcknowledgementRecipients } from '@/hooks/Applications/useGetBrokerAcknowledgementRecipients';
 import { useNotifications } from '@/providers';
+import { EnablementEnumsSmsDocuments } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
-import { Alert, MenuItem, Select, Typography } from '@mui/material';
+import { Alert, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { startCase } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 
 export const GenerateBrokerAcknowledgementDialog = ({ application }: { application?: string }) => {
   const [, close, isOpen] = useModal(Modal.GenerateBrokerAcknowledgementDialog);
+  const [showActiveLink, setShowActiveLink] = useState<boolean>(true);
   const [selectedPerson, setSelectedPerson] = useState<string | null>(null);
   const { data: recipients } = useGetBrokerAcknowledgementRecipients(application, { enabled: !!application && isOpen });
   const { addNotification } = useNotifications();
 
   const {
     mutate: generateBrokerAcknowledgement,
+    reset: resetGenerateBrokerAcknowledgement,
     isLoading: isGeneratingBrokerAcknowledgement,
     isError: generateBrokerAcknowledgementError,
   } = useGenerateBrokerAcknowledgement();
 
+  const refreshState = useCallback(() => {
+    setSelectedPerson(null);
+    setShowActiveLink(true);
+    resetGenerateBrokerAcknowledgement();
+  }, [resetGenerateBrokerAcknowledgement]);
+
+  const activeLink = useMemo(() => {
+    const selectedRecipient = recipients?.find((recipient) => recipient.id === selectedPerson);
+    const activeLink = selectedRecipient?.currentDocuments.find(
+      (document) => document.type === EnablementEnumsSmsDocuments.BrokerAcknowledgement
+    );
+
+    return activeLink?.url;
+  }, [selectedPerson, recipients]);
+
   const handleGenerateBrokerAcknowledgement = useCallback(async () => {
+    setShowActiveLink(false);
+
     generateBrokerAcknowledgement(
       {
         application,
@@ -29,7 +49,7 @@ export const GenerateBrokerAcknowledgementDialog = ({ application }: { applicati
       },
       {
         onSuccess: () => {
-          setSelectedPerson(null);
+          refreshState();
           close();
         },
         onError: () => {
@@ -37,12 +57,12 @@ export const GenerateBrokerAcknowledgementDialog = ({ application }: { applicati
             title: 'Failed to send broker acknowledgement.',
             severity: 'error',
           });
-          setSelectedPerson(null);
+          refreshState();
           close();
         },
       }
     );
-  }, [addNotification, application, close, selectedPerson, generateBrokerAcknowledgement]);
+  }, [generateBrokerAcknowledgement, application, selectedPerson, close, refreshState, addNotification]);
 
   /**
    * This function primarily handles when all required fields are not set for a recipient.
@@ -92,16 +112,28 @@ export const GenerateBrokerAcknowledgementDialog = ({ application }: { applicati
       }}
       secondaryAction={{
         text: 'Cancel',
-        onClick: close,
+        onClick: () => {
+          refreshState();
+          close();
+        },
         buttonProps: {
           variant: 'text',
           color: 'inherit',
         },
       }}
       open={isOpen}
-      onClose={close}
+      onClose={() => {
+        refreshState();
+        close();
+      }}
       maxWidth={'md'}
     >
+      <Stack spacing={1} mb={2}>
+        <Typography color={'text.secondary'}>
+          <strong>Applicants</strong> will receive a broker acknowledgement to sign.
+        </Typography>
+      </Stack>
+
       <FieldWrapper
         fieldId={'person'}
         label={'Select Person'}
@@ -121,6 +153,19 @@ export const GenerateBrokerAcknowledgementDialog = ({ application }: { applicati
           </Select>
         )}
       />
+
+      {showActiveLink && activeLink && (
+        <Stack spacing={1} mb={2}>
+          <Typography>
+            <strong>Active Link</strong>
+          </Typography>
+          <Typography color={'text.secondary'}>
+            There is an existing link for the person selected that can be sent directly to the client for signing.
+            <br />
+            <Typography color={'info'}>{activeLink}</Typography>
+          </Typography>
+        </Stack>
+      )}
 
       {generateBrokerAcknowledgementError && (
         <Alert severity={'error'}>

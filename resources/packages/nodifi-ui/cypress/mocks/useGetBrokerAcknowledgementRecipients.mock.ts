@@ -11,6 +11,18 @@ export const useGetBrokerAcknowledgementRecipients = [
         lastName: 'User',
         email: 'fake@example.com',
         mobile: '0404 040 404',
+        currentDocuments: [
+          {
+            id: '987654321',
+            type: 'PrivacyAndOrCreditGuideAndQuote',
+            url: 'https://short-url.test/987xyz',
+          },
+          {
+            id: '123456789',
+            type: 'BrokerAcknowledgement',
+            url: 'https://short-url.test/abc123',
+          },
+        ],
       },
     ]);
   }),

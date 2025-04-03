@@ -16,7 +16,18 @@ export const useGenerateBrokerAcknowledgement = () => {
         `applications/${application}/enablement/broker-acknowledgement/recipients/${person}/generate`
       ),
     onSuccess: (_, { application }) => {
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      // Allow us to get the current document URL
+      queryClient.resetQueries({
+        queryKey: ['applications', application, 'enablement', 'broker-acknowledgement-recipients'],
+      });
+      // Refresh document statuses on the role tree for business and commercial applications
+      queryClient.resetQueries({
+        queryKey: ['applications', application, 'forms', 'role-tree'],
+      });
+      // Refresh document statuses on pills for individual applications
+      queryClient.resetQueries({
+        queryKey: ['applications', application, 'enablement', 'individual-details'],
+      });
     },
   });
 };

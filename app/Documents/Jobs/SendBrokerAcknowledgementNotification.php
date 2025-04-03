@@ -15,7 +15,6 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
-use Vinkla\Hashids\Facades\Hashids;
 
 class SendBrokerAcknowledgementNotification implements ShouldQueue
 {
@@ -45,11 +44,7 @@ class SendBrokerAcknowledgementNotification implements ShouldQueue
             to: $this->brokerAcknowledgement->phone,
             message: __('sms.broker_acknowledgement', [
                 'name' => $this->brokerAcknowledgement->name ?? '',
-                'url' => vsprintf('%s/%s/%s', [
-                    getNodifiDataUrl(),
-                    'broker-acknowledgement',
-                    Hashids::encode($this->brokerAcknowledgement->id),
-                ]),
+                'url' => $this->brokerAcknowledgement->short_url,
             ]),
             sender: $this->brokerAcknowledgement->application->sms_sender ?? '',
         );

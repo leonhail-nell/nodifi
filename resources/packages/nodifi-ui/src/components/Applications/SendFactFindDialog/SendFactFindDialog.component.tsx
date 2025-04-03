@@ -93,6 +93,7 @@ export const SendFactFindDialog = ({ application }: { application?: string }) =>
           lastName: '',
           mobile: '',
           email: params.inputValue,
+          currentDocuments: [],
         });
       }
       return filtered;

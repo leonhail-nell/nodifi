@@ -34,6 +34,10 @@ describe('Send Broker Acknowledgement', () => {
     cy.contains('Select Person').should('exist');
     cy.getByData('person').click();
     cy.contains('Test User - 0404 040 404').click();
+
+    cy.contains('Active Link').should('exist');
+    cy.contains('https://short-url.test/abc123');
+
     cy.clickButton('Send');
   });
 });

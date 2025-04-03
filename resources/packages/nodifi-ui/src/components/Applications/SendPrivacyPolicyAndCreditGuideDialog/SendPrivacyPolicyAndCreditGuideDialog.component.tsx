@@ -3,10 +3,11 @@ import { HTTP_STATUS, Modal } from '@/constants';
 import { useGetPrivacyAndCreditGuideRecipients, useModal, useSendPrivacyAndCreditGuide } from '@/hooks';
 import { useValidatePrivacyAndCreditGuide } from '@/hooks/Applications/useValidatePrivacyAndCreditGuide';
 import { useNotifications } from '@/providers';
+import { EnablementEnumsSmsDocuments } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import { Alert, CircularProgress, List, ListItem, MenuItem, Select, Stack, Typography } from '@mui/material';
 import { startCase } from 'lodash';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 export const SendPrivacyPolicyAndCreditGuideDialog = ({
   application,
@@ -16,23 +17,43 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
   isCommercial: boolean;
 }) => {
   const [, close, isOpen] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
+  const [showActiveLink, setShowActiveLink] = useState<boolean>(true);
   const [selectedPerson, setSelectedPerson] = useState<string | null>(null);
   const { data: recipients } = useGetPrivacyAndCreditGuideRecipients(application, { enabled: !!application && isOpen });
   const {
     error: validatePrivacyAndCreditGuideErrorData,
+    refetch: validatePrivacyAndCreditGuideRefetch,
     isError: validatePrivacyAndCreditGuideError,
     isLoading: validatePrivacyAndCreditGuideIsLoading,
     isFetching: validatePrivacyAndCreditGuideIsFetching,
   } = useValidatePrivacyAndCreditGuide(application, selectedPerson);
   const { addNotification } = useNotifications();
 
+  const activeLink = useMemo(() => {
+    const selectedRecipient = recipients?.find((recipient) => recipient.id === selectedPerson);
+    const activeLink = selectedRecipient?.currentDocuments.find(
+      (document) => document.type === EnablementEnumsSmsDocuments.PrivacyAndOrCreditGuideAndQuote
+    );
+
+    return activeLink?.url;
+  }, [selectedPerson, recipients]);
+
   const {
     mutate: sendPrivacyAndCreditGuide,
+    reset: resetSendPrivacyAndCreditGuide,
     isLoading: isSendingPrivacyAndCreditGuide,
     isError: sendPrivacyAndCreditGuideError,
   } = useSendPrivacyAndCreditGuide();
 
+  const refreshState = useCallback(() => {
+    setSelectedPerson(null);
+    setShowActiveLink(true);
+    resetSendPrivacyAndCreditGuide();
+  }, [resetSendPrivacyAndCreditGuide]);
+
   const handleSendPrivacyAndCreditGuide = useCallback(async () => {
+    setShowActiveLink(false);
+
     sendPrivacyAndCreditGuide(
       {
         application,
@@ -46,7 +67,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
               : 'Sent privacy policy and credit guide successfully!',
             severity: 'success',
           });
-          setSelectedPerson(null);
+          refreshState();
           close();
         },
         onError: () => {
@@ -54,12 +75,12 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
             title: isCommercial ? 'Failed to send privacy policy.' : 'Failed to send privacy policy and credit guide.',
             severity: 'error',
           });
-          setSelectedPerson(null);
+          refreshState();
           close();
         },
       }
     );
-  }, [addNotification, application, close, isCommercial, selectedPerson, sendPrivacyAndCreditGuide]);
+  }, [addNotification, application, close, isCommercial, refreshState, selectedPerson, sendPrivacyAndCreditGuide]);
 
   /**
    * This function primarily handles when all required fields are not set for a recipient.
@@ -109,6 +130,12 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
     );
   }, [validatePrivacyAndCreditGuideErrorData?.response?.data.errors]);
 
+  useEffect(() => {
+    if (selectedPerson) {
+      validatePrivacyAndCreditGuideRefetch();
+    }
+  }, [selectedPerson, validatePrivacyAndCreditGuideRefetch]);
+
   return (
     <BaseDialog
       title={isCommercial ? 'Send Privacy' : 'Send Privacy Policy and Credit Guide & Quote'}
@@ -127,16 +154,29 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
       }}
       secondaryAction={{
         text: 'Cancel',
-        onClick: close,
+        onClick: () => {
+          refreshState();
+          close();
+        },
         buttonProps: {
           variant: 'text',
           color: 'inherit',
         },
       }}
       open={isOpen}
-      onClose={close}
+      onClose={() => {
+        refreshState();
+        close();
+      }}
       maxWidth={'md'}
     >
+      <Stack spacing={1} mb={2}>
+        <Typography color={'text.secondary'}>
+          <strong>Applicants</strong> will receive a privacy statement, credit guide & quote to sign. A{' '}
+          <strong>non-borrowing spouse</strong> will only receive a privacy statement.
+        </Typography>
+      </Stack>
+
       <FieldWrapper
         fieldId={'person'}
         label={'Select Person'}
@@ -159,6 +199,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
 
       {validatePrivacyAndCreditGuideIsFetching && (
         <Alert
+          className={'mb-2'}
           severity={'info'}
           iconMapping={{
             info: <CircularProgress size={16} />,
@@ -171,6 +212,19 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
         >
           Validating data required for document
         </Alert>
+      )}
+
+      {showActiveLink && activeLink && (
+        <Stack spacing={1} mb={2}>
+          <Typography>
+            <strong>Active Link</strong>
+          </Typography>
+          <Typography color={'text.secondary'}>
+            There is an existing link for the person selected that can be sent directly to the client for signing.
+            <br />
+            <Typography color={'info'}>{activeLink}</Typography>
+          </Typography>
+        </Stack>
       )}
 
       {validatePrivacyAndCreditGuideError && (
