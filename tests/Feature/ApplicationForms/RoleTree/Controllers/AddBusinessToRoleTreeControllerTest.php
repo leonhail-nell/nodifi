@@ -355,11 +355,13 @@ describe(AddBusinessToRoleTreeController::class, function () {
             );
     });
 
-    it('requires trust type when adding trust', function () {
+    it('does not require a trust type when adding trust', function () {
         Date::setTestNow('2026-06-05');
 
         $applicantPart = AddApplicationPart::make($this->application)
-            ->add(Business::factory()->trust()->create())
+            ->add(Business::factory()->trust()->create([
+                'trust_type' => TrustType::DiscretionaryTrust,
+            ]))
             ->toLoan()
             ->as(Kinds\Part::applicant())
             ->save();
@@ -373,12 +375,13 @@ describe(AddBusinessToRoleTreeController::class, function () {
                 'selectExisting' => false,
                 'kindId' => Kinds\Business::trust(),
                 'partKindId' => Kinds\Part::partner(),
+                'trustType' => null,
             ],
             headers: $this->authenticateAsActor()
         )
-            ->assertUnprocessable()
-            ->assertValidationFields(
-                'trustType'
-            );
+            ->assertCreated();
+
+        expect($applicantPart->child->childParts->first()->child)
+            ->trust_type->toBeNull();
     });
 });

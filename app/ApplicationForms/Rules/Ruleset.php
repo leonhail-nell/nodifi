@@ -143,7 +143,6 @@ class Ruleset
             "{$prefix}trustType" => [
                 'nullable',
                 new Enum(TrustType::class),
-                'required_if:kindId,'.Kinds\Business::trust(),
             ],
             "{$prefix}legalEntityName" => [
                 'nullable',

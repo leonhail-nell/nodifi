@@ -85,16 +85,14 @@ describe('Enquiry', () => {
     cy.contains('Add Primary Entity');
     cy.autocomplete('entityType', [entityTypeOptions[2]]);
 
-    // Discretionary Trust is preselected
+    // Select Discretionary Trust.
+    cy.getByName('trustType').should('have.value', '');
+    cy.autocomplete('trustType', ['Discretionary Trust']);
     cy.getByName('trustType').should('have.value', 'Discretionary Trust');
 
-    // Clear the auto complete
+    // Clear Trust.
     cy.getByName('trustType').parent().find('[aria-label="Clear"]').realHover().click();
-
-    // Trust type is required when entity type is trust
-    cy.contains('Trust type is required').should('exist');
-
-    cy.autocomplete('trustType', ['Trust - Other']);
+    cy.getByName('trustType').should('have.value', '');
 
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/enquiry`, () => {

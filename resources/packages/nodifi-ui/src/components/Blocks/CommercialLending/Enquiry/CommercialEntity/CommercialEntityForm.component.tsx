@@ -1,7 +1,7 @@
 import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField, TextEditorField } from '@/components';
 import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
 import { CommercialEntitySchemaType } from '@/schemas';
-import { EnumsTrustType, NodifiEnumKindsBusiness, TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
+import { EnumsTrustType, NodifiEnumKindsBusiness } from '@/types/enums';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
 import { Alert, AlertTitle, Autocomplete, Button, Stack, TextField } from '@mui/material';
@@ -18,7 +18,6 @@ export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntit
     formState: { errors, dirtyFields },
     control,
     watch,
-    setValue,
     register,
   } = useFormContext<CommercialEntitySchemaType>();
 
@@ -26,14 +25,6 @@ export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntit
   const id = watch('id');
 
   const typeOptions = isTrust ? trustEntityTypeOptions : entityTypeOptions;
-
-  const handleChangeEntityType = (value?: TypeOfNodifiEnumKindsBusiness) => {
-    if (value === NodifiEnumKindsBusiness.Trust) {
-      return setValue('trustType', EnumsTrustType.DiscretionaryTrust);
-    }
-
-    setValue('trustType', null);
-  };
 
   return (
     <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12 }}>
@@ -52,7 +43,6 @@ export const CommercialEntityForm = ({ isTrust, onClickSearch }: CommercialEntit
                   id={'entityType'}
                   onChange={(_, data) => {
                     onChange(data?.value);
-                    handleChangeEntityType(data?.value);
                   }}
                   value={typeOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.label === value.label}
