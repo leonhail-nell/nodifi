@@ -444,4 +444,55 @@ describe(SyncNodifiCrmContactWithMyCrmController::class, function () {
                 ->where('notes', null);
         });
     });
+
+    it('returns errors from mycrm in a more consumable manner', function () {
+        Saloon::fake([
+            LoginApiUser::class => MockResponse::make([
+                'instance_url' => 'https://salesforce.test',
+                'access_token' => 'salesforce_access_token',
+            ]),
+            ExecuteQuery::class => MockResponse::make([
+                'totalSize' => 1,
+                'records' => [
+                    [
+                        'Id' => '0039200000lVvn4AAC',
+                        'MyCRMID__c' => null,
+                        'Email' => 'new.broker@nodifi.test',
+                        'Phone' => '0498765432',
+                        'FirstName' => 'New',
+                        'MiddleName' => 'Test',
+                        'LastName' => '',
+                        'Birthdate' => '1990-01-02',
+                        'Title' => 'Principal',
+                        'HasOptedOutOfEmail' => false,
+                        'CampaignMembers' => [
+                            'totalSize' => 0,
+                            'records' => [],
+                        ],
+                    ],
+                ],
+            ]),
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'mycrm_access_token',
+            ]),
+            CreatePersonContactRequest::class => MockResponse::make([
+                'type' => 'https://tools.ietf.org/html/rfc9110#section-15.5.1',
+                'title' => 'Validation Error',
+                'status' => 400,
+                'detail' => 'LastName is required',
+            ], status: 400),
+        ]);
+
+        Passport::actingAs(test()->resolveActor('user'));
+
+        postJson(route('api.v2.salesforce.contacts.store'), [
+            'id' => '0039200000lVvn4AAC',
+            'type' => SalesforceObject::Contact->value,
+            'userId' => User::factory()->active()->create([
+                'mycrm_id' => 12093487,
+            ])->id,
+        ])->assertBadRequest()->assertJson(function (AssertableJson $json) {
+            $json->where('message', 'Validation Error: LastName is required');
+        });
+    });
 });

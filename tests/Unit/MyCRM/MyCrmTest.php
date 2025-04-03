@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use App\MyCRM\Data\Contacts\People\CreatePersonData;
+use App\MyCRM\Exceptions\MyCrmRequestException;
 use App\MyCRM\MyCrm;
+use App\MyCRM\Requests\Contacts\CreatePersonContactRequest;
 use App\MyCRM\Requests\Health\AuthenticatedPingRequest;
 use App\MyCRM\Requests\Health\PingRequest;
 use Saloon\Http\Faking\MockClient;
@@ -40,4 +43,32 @@ describe(MyCrm::class, function () {
             $client->assertSent(AuthenticatedPingRequest::class);
         });
     });
+
+    it('presents standardised errors from mycrm', function () {
+        /** @var \App\MyCRM\MyCrm */
+        $client = test()->mycrmClient([
+            GetClientCredentialsTokenRequest::class => MockResponse::make([
+                'access_token' => 'test_access_token',
+            ], status: 200),
+            CreatePersonContactRequest::class => MockResponse::make([
+                'type' => 'https://tools.ietf.org/html/rfc9110#section-15.5.1',
+                'title' => 'Validation Error',
+                'status' => 400,
+                'detail' => 'LastName is required',
+            ], status: 400),
+        ])->onBehalfOfUser(1128015);
+
+        $client->people()->create(new CreatePersonData(
+            email: 'first.name@nodifi.test',
+            allocatedAdviserId: 1128015,
+            gender: null,
+            mobilePhone: '0498765432',
+            firstName: 'First',
+            middleName: '',
+            lastName: '',
+            dateOfBirth: null,
+            title: '',
+            addresses: [],
+        ));
+    })->throws(MyCrmRequestException::class, 'Validation Error: LastName is required');
 });

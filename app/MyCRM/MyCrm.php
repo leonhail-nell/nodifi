@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\MyCRM;
 
+use App\MyCRM\Exceptions\MyCrmRequestException;
 use RuntimeException;
 use Saloon\Helpers\OAuth2\OAuthConfig;
 use Saloon\Http\Auth\NullAuthenticator;
@@ -16,6 +17,7 @@ use Saloon\Http\Response;
 use Saloon\Traits\OAuth2\ClientCredentialsGrant;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 use SensitiveParameter;
+use Throwable;
 
 class MyCrm extends Connector
 {
@@ -92,6 +94,11 @@ class MyCrm extends Connector
     public function resolveBaseUrl(): string
     {
         return $this->baseUrl;
+    }
+
+    public function getRequestException(Response $response, ?Throwable $senderException): ?Throwable
+    {
+        return MyCrmRequestException::fromSaloonResponse($response);
     }
 
     public function send(Request $request, ?MockClient $mockClient = null, ?callable $handleRetry = null): Response
