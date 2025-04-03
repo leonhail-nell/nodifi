@@ -63,7 +63,7 @@ final class CreatePersonData extends Data
             email: (string) $data->email,
             allocatedAdviserId: 0,
             gender: null,
-            mobilePhone: (string) $data->phone,
+            mobilePhone: (string) $data->mobilePhone,
             firstName: (string) $data->firstName,
             middleName: (string) $data->middleName,
             lastName: (string) $data->lastName,

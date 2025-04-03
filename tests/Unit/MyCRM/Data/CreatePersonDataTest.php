@@ -46,6 +46,7 @@ describe(CreatePersonData::class, function () {
             mycrmId: null,
             email: 'salesforce.contact@salesforce.test',
             phone: null,
+            mobilePhone: '0498765432',
             firstName: 'Salesforce',
             middleName: 'Contact',
             lastName: 'Person',
@@ -59,7 +60,8 @@ describe(CreatePersonData::class, function () {
             ->email->toBe('salesforce.contact@salesforce.test')
             ->allocatedAdviserId->toBe(0)
             ->gender->toBeNull()
-            ->mobilePhone->toBe('')
+            ->phone->toBeNull()
+            ->mobilePhone->toBe('0498765432')
             ->firstName->toBe('Salesforce')
             ->middleName->toBe('Contact')
             ->lastName->toBe('Person')

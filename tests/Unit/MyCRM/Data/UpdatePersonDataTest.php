@@ -19,6 +19,7 @@ describe(UpdatePersonData::class, function () {
             mycrmId: null,
             email: 'salesforce.contact@salesforce.test',
             phone: null,
+            mobilePhone: '0498765432',
             firstName: 'Salesforce',
             middleName: 'Contact',
             lastName: 'Person',
@@ -30,7 +31,8 @@ describe(UpdatePersonData::class, function () {
 
         expect(UpdatePersonData::fromNodifiCrm($contact))
             ->email->toBe('salesforce.contact@salesforce.test')
-            ->mobilePhone->toBe('')
+            ->phone->toBeNull()
+            ->mobilePhone->toBe('0498765432')
             ->firstName->toBe('Salesforce')
             ->middleName->toBe('Contact')
             ->lastName->toBe('Person')

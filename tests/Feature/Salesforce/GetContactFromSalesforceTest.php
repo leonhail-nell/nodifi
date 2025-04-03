@@ -31,11 +31,13 @@ describe(GetContactFromSalesforceAction::class, function () {
             ->firstName->toBe('Michael')
             ->middleName->toBeNull()
             ->lastName->toBe('Dyrynda')
+            ->phone->toBeNull()
+            ->mobilePhone->toBe('0402497654')
             ->birthdate->toBeNull()
             ->title->toBe('Director')
             ->campaigns->toHaveCount(1)
             ->campaigns->toContainOnlyInstancesOf(CampaignData::class)
-            ->campaigns->{0}->name->toBe('Nurture: Asset Finance: Business Newsletter');
+            ->campaigns->{0}->name->toBe('Asset Finance: Business Newsletter');
     });
 
     it('can fetch a contact with specific fields from salesforce', function () {

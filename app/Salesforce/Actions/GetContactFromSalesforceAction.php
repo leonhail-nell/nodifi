@@ -41,6 +41,7 @@ final class GetContactFromSalesforceAction extends SalesforceAction
         return [
             'MyCRMID__c',
             'Email',
+            'MobilePhone',
             'Phone',
             'FirstName',
             'MiddleName',

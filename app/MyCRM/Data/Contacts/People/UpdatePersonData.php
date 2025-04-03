@@ -38,7 +38,7 @@ final class UpdatePersonData extends Data
     {
         return new self(
             email: (string) $data->email,
-            mobilePhone: (string) $data->phone,
+            mobilePhone: (string) $data->mobilePhone,
             firstName: (string) $data->firstName,
             middleName: (string) $data->middleName,
             lastName: (string) $data->lastName,
