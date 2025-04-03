@@ -31,11 +31,6 @@ final readonly class CreateApplicationQuote
             new RuntimeException('Cannot create quote for application as it is unowned.')
         );
 
-        throw_if(
-            $application->isClosed(),
-            new RuntimeException('Cannot create quote for application as it is closed.')
-        );
-
         return DB::transaction(fn () => match ($type) {
             ApplicationQuoteType::LoanCalculator => $this->createLoanCalculator($application),
             ApplicationQuoteType::LenderComparison => $this->createLenderComparison($application),

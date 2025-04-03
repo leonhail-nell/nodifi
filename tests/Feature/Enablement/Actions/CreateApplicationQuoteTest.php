@@ -141,7 +141,7 @@ it('fails to create a quote if the application is unowned', function () {
     exceptionMessage: 'Cannot create quote for application as it is unowned.',
 );
 
-it('fails to create a quote if the application is closed', function () {
+it('creates a quote if the application is closed', function () {
     $application = Application::factory()
         ->owned()
         ->create();
@@ -150,14 +150,16 @@ it('fails to create a quote if the application is closed', function () {
         'status' => ApplicationStatus::closedWon(),
     ]);
 
-    app(CreateApplicationQuote::class)->__invoke(
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: $application,
-        type: ApplicationQuoteType::LenderComparison
+        type: ApplicationQuoteType::LoanCalculator
     );
-})->throws(
-    exception: RuntimeException::class,
-    exceptionMessage: 'Cannot create quote for application as it is closed.',
-);
+
+    expect($applicationQuote->lenderComparison)->toBeNull();
+    expect($applicationQuote->loanCalculator)->not->toBeNull();
+    expect($applicationQuote->loanCalculator)
+        ->type->toBe(CalculatorType::AmortisationCalculator);
+});
 
 it('creates a loan calculator', function () {
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(

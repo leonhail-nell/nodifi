@@ -6,6 +6,7 @@ namespace App\Actions\Quotes;
 
 use App\Nodifi\Services\MakeFileService;
 use Illuminate\Support\Arr;
+use InvalidArgumentException;
 
 class GenerateQuotePDF
 {
@@ -41,6 +42,7 @@ class GenerateQuotePDF
             'nod-asset-anz-other-wheels' => 'ANZ Other Wheels',
             'nod-asset-macquarie' => 'Macquarie',
             'nod-asset-pepper' => 'Pepper',
+            'nod-asset-metro-consumer',
             'nod-asset-metro' => 'Metro Consumer',
             'nod-asset-capital' => 'Capital',
             'nod-asset-first-mac' => 'First Mac',
@@ -74,7 +76,8 @@ class GenerateQuotePDF
             'nod-asset-alex-bank' => 'Alex Bank',
             'api-westpac' => 'Westpac',
             'api-capital' => 'Capital',
-            'nod-asset-autopay-consumer' => 'Autopay Consumer'
+            'nod-asset-autopay-consumer' => 'Autopay Consumer',
+            default => throw new InvalidArgumentException("Unknown lender quote algorithm `{$lenderAlgoSlug}`."),
         };
     }
 }
