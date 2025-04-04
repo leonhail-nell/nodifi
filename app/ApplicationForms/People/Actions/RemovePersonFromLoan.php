@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\People\Actions;
 
+use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -23,8 +24,8 @@ class RemovePersonFromLoan
         );
 
         throw_unless(
-            filled($application) && $application->isConsumer(),
-            ValidationException::withMessages(['person' => "Person `{$person->id}` is not related to a consumer application."])
+            filled($application) && $application->application_form_type === ApplicationFormType::Individual,
+            ValidationException::withMessages(['person' => "Person `{$person->id}` is not related to an individual application."])
         );
 
         throw_if(
@@ -40,7 +41,7 @@ class RemovePersonFromLoan
 
         $partTree = PartTree::make($application);
 
-        if ($secondaryPerson = $application->secondaryPerson()) {
+        if ($secondaryPerson = $application->load('people')->secondaryPerson()) {
             $partTree
                 ->parts()
                 ->where('kind_id', Kinds\Part::applicant())

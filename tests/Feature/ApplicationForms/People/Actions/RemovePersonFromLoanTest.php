@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\ApplicationForms\People\Actions\RemovePersonFromLoan;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Validation\ValidationException;
 use Tests\TenantedTestCase;
 
@@ -88,3 +90,34 @@ it('removes a correct person from the application', function () {
     expect($primaryApplicant->parentParts()->first())->toBeNull();
     expect($parts->pluck('id')->toArray())->toContain($secondaryPerson->parentParts()->first()->id);
 });
+
+it('can remove a NBS from a sole trader application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->commercialSoleTrader()->create();
+
+    $primaryApplicant = $application->primaryApplicant();
+
+    AddApplicationPart::make($application)
+        ->add($nbs = Person::create())
+        ->toLoan()
+        ->as(Part::nonBorrowingSpouse())
+        ->save();
+
+    (new RemovePersonFromLoan())->__invoke($nbs);
+
+    expect($application->parts)->toHaveCount(1);
+    expect($nbs->parentParts()->first())->toBeNull();
+});
+
+it('cannot remove a person from a business application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->commercialEntity()->create();
+
+    AddApplicationPart::make($application)
+        ->add($nbs = Person::create())
+        ->toLoan()
+        ->as(Part::nonBorrowingSpouse())
+        ->save();
+
+    (new RemovePersonFromLoan())->__invoke($nbs);
+})->throws(ValidationException::class);
