@@ -12,7 +12,7 @@
   "payout_amount": "0",
   "amount_required": "70000",
   "payment_terms": "In Arrears",
-  "term_requested": "36",
+  "term_requested": "60",
   "balloon_requested": 20000,
   "residential_status": "Renter Agent",
   "employment_type": "Self Employed - Company",

@@ -19,6 +19,11 @@ class AlexBank
 
     const MAX_ALLOWABLE_LTV = 120;
 
+    const RATE_ADD_ONS = [
+        'green vehicle discount' => -1.0,
+        '6 and 7 year term loading' => 2.5,
+    ];
+
     protected $name = 'Alex Bank';
 
     protected $logo = 'lender-logo-alexbank';
@@ -35,6 +40,7 @@ class AlexBank
         $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
         $this->constants['max_allowable_residual'] = self::MAX_ALLOWABLE_RESIDUAL;
         $this->constants['max_allowable_ltv'] = self::MAX_ALLOWABLE_LTV;
+        $this->constants['rateAddOns'] = self::RATE_ADD_ONS;
         $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
     }
 

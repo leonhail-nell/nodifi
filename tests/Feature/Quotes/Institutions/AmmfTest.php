@@ -57,4 +57,34 @@ describe(AMMF::class, function () {
 
         expect($ammf->getCriteriaRate())->toBe('Standard');
     });
+
+    it('correctly gets the adjusted acceptable age term', function (
+        string $assetType,
+        string $subAssetType,
+        int $vehicleYear,
+        int $termRequested,
+        string $vehicleCondition,
+        string $propertyOwner,
+        int $naf,
+        int $expected,
+    ) {
+        $ammf = new Ammf(Input::fromArray([
+            'asset_type' => $assetType,
+            'sub_asset_type' => $subAssetType,
+            'term_requested' => $termRequested,
+            'vehicle_year' => $vehicleYear,
+            'vehicle_condition' => $vehicleCondition,
+            'property_owner' => $propertyOwner,
+            'amount_required' => $naf,
+        ])->toArray());
+
+        expect($ammf->getActualTerm())->toBe($expected);
+    })->with([
+        'Motor Vehicle' => ['Motor Vehicle', '', 2024, 48, 'New', 'Yes', 50000, 48],
+        'Jetski - Property Owner' => ['Leisure Goods', 'Jetski', 2021, 60, 'New', 'Yes', 50000, 60],
+        'Jetski - Non Property Owner' => ['Leisure Goods', 'Jetski', 2024, 84, 'New', 'No', 50000, 60],
+        'Motorbike - New' => ['Leisure Goods', 'Motorbike - Road Registered', 2024, 84, 'New', 'Yes', 25000, 84],
+        'Motorbike - Used' => ['Leisure Goods', 'Motorbike - Road Registered', 2024, 84, 'Used', 'Yes', 25000, 60],
+        'No Inputs' => ['', '', 0, 0, '', '', 0, 0],
+    ]);
 });

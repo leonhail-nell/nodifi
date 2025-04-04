@@ -37676,13 +37676,8 @@ parameters:
 			path: app/Quotes/Institutions/SelfcoLeasing.php
 
 		-
-			message: "#^Access to an undefined property object\\:\\:\\$max_lend\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/SelfcoLeasing/Calculations.php
-
-		-
 			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
-			count: 2
+			count: 1
 			path: app/Quotes/Institutions/SelfcoLeasing/Calculations.php
 
 		-

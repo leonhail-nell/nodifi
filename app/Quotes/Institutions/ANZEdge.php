@@ -27,6 +27,8 @@ class ANZEdge
 
     const PPSR = 6;
 
+    const NEGATIVE_EQUITY = 0.2;
+
     protected $model;
 
     protected $name = 'ANZ Edge';
@@ -206,9 +208,56 @@ class ANZEdge
         $knockOuts['Asset Type'] = $this->getAssetTypeKnockOutStatus($input);
         $knockOuts['Product Type'] = $this->getLoanProductTypeKnockOutStatus($input);
         $knockOuts['Low Doc Leisure'] = $this->getLowDocLeisureKnockOutStatus($input);
+        $knockOuts['Lite Doc'] = $this->getLiteDocKnockOutStatus();
         $knockOuts['Self Dec'] = $this->getSelfDecKnockOutStatus();
 
         return $knockOuts;
+    }
+
+    public function getLiteDocKnockOutStatus(): string
+    {
+        return $this->streamlineCheck() ? 'Pass' : 'Fail';
+    }
+
+    public function streamlineCheck(): bool
+    {
+        return collect([
+            'Max NAF $150K' => ($this->naf <= 150000),
+            'Must be a Property owner?' => $this->isPropertyOwner(),
+            'Dealer, Private, or sale and buy back only' => $this->validVendorType(),
+            'Motor Vehicles and Motor Bikes (Road Reg) only' => $this->validAssetType(),
+            'GST must be over 12 months' => $this->input['gst_registered_term'] >= 1,
+            'Neg Equity must be below 20%' => $this->validNegativeEquity(),
+        ])->every(fn ($check) => $check);
+    }
+
+    public function isPropertyOwner(): bool
+    {
+        return in_array($this->input['residential_status'], ['Own Outright', 'Mortgage'])
+            || $this->input['property_owner'] === 'Yes';
+    }
+
+    public function validVendorType(): bool
+    {
+        return in_array($this->input['vendor_type'], ['Dealer', 'Private Sale', 'Sale & Buy Back']);
+    }
+
+    public function validAssetType(): bool
+    {
+        return $this->input['asset_type'] === 'Motor Vehicle'
+            || $this->input['sub_asset_type'] === 'Motorbike - Road Registered';
+    }
+
+    public function validNegativeEquity(): bool
+    {
+        return $this->input['vendor_type'] !== 'Dealer'
+            || $this->input['payout_amount'] <= 0
+            || $this->checkEquity();
+    }
+
+    public function checkEquity(): bool
+    {
+        return (($this->input['payout_amount'] - $this->input['trade_in_amount'] - $this->input['deposit']) / $this->input['vehicle_purchase_price']) <= self::NEGATIVE_EQUITY;
     }
 
     private function calculateVariables($input)  // calculate and save these variables instead of calling the function everytime on the fly

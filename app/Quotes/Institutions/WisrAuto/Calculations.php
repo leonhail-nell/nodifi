@@ -19,6 +19,8 @@ class Calculations
 
     const lender_fee = 525;
 
+    const DEFAULT_DISCOUNT_RATE = 2.0;
+
     public $total_actual_fee;
 
     public $actual_term;
@@ -374,13 +376,13 @@ class Calculations
         return $this->max_earn_rate + $this->getRateLoadings();
     }
 
-    public function getDiscountApplied()
+    public function getDiscountApplied(): float
     {
         if (! InputHelper::isAssetBroker($this->input)) {
-            return 1;
+            return 2.0;
         }
 
-        return ($this->input['customer_discount_rate'] > 2) ? 2 : $this->input['customer_discount_rate'];
+        return (float) ($this->input['customer_discount_rate'] > 2) ? self::DEFAULT_DISCOUNT_RATE : $this->input['customer_discount_rate'];
     }
 
     public function getCommissionRate()
@@ -481,7 +483,7 @@ class Calculations
 
     private function getRequestedRate()
     {
-        return $this->getCardedRate() - (($this->input['asset_broker'] == 'Yes') ? $this->getDiscountApplied() : 1);
+        return $this->getCardedRate() - (($this->input['asset_broker'] === 'Yes') ? $this->getDiscountApplied() : self::DEFAULT_DISCOUNT_RATE);
     }
 
     private function getPaymentTerms()

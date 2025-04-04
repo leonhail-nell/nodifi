@@ -24,9 +24,11 @@ class KnockOuts
 
     protected $assetProfileKnockout = false;
 
+    protected $assesNoDoc = false;
+
     public function proceed()
     {
-        return $this->minimumLend && $this->loanType && $this->bankrupt && $this->ltv && $this->creditHistory && $this->creditScore && $this->acceptableTermKnockout && $this->nafBasedOnProfile && $this->assetTypeKnockout && $this->assetProfileKnockout;
+        return $this->minimumLend && $this->loanType && $this->bankrupt && $this->ltv && $this->creditHistory && $this->creditScore && $this->acceptableTermKnockout && $this->nafBasedOnProfile && $this->assetTypeKnockout && $this->assetProfileKnockout && $this->assesNoDoc;
     }
 
     public function summary()
@@ -42,6 +44,7 @@ class KnockOuts
             'nafBasedOnProfile' => $this->nafBasedOnProfile ? 'Pass' : 'Fail',
             'assetTypeKnockout' => $this->assetTypeKnockout ? 'Pass' : 'Fail',
             'assetProfileKnockout' => $this->assetProfileKnockout ? 'Pass' : 'Fail',
+            'noDoc' => $this->assesNoDoc ? 'Pass' : 'Fail',
         ];
     }
 
@@ -77,9 +80,13 @@ class KnockOuts
         $this->creditHistory = ! ($creditHistory == 'Unpaid Infringements');
     }
 
-    public function assessCreditScore($creditScore)
+    public function assessCreditScore(int $creditScore, float $naf): void
     {
-        $this->creditScore = ($creditScore == 0 || $creditScore >= 575);
+        if ($naf > 150000) {
+            $this->creditScore = ($creditScore === 0 || $creditScore >= 550);
+        } else {
+            $this->creditScore = ($creditScore === 0 || $creditScore >= 500);
+        }
     }
 
     public function assessAcceptableTermKnockout($acceptableTerm)
@@ -101,5 +108,14 @@ class KnockOuts
     {
         $sum = array_sum($tiers);
         $this->assetProfileKnockout = ! ($sum == 0);
+    }
+
+    public function assessNoDoc(string $incomeVerificationMethod, bool $isPropertyOwner): void
+    {
+        if ($incomeVerificationMethod === 'Self Declaration') {
+            $this->assesNoDoc = $isPropertyOwner;
+        } else {
+            $this->assesNoDoc = true;
+        }
     }
 }

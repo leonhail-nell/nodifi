@@ -213,50 +213,50 @@ class LibertyCommercialMaxNafFeeTableSeeder extends Seeder
 
             [
                 'tier' => 'AA (Startup)',
-                'loan_size' => 50000,
+                'loan_size' => 100000,
                 'age' => '60 months',
                 'rate' => 165,
             ],
             [
                 'tier' => 'AA (Startup)',
-                'loan_size' => 50000,
+                'loan_size' => 100000,
                 'age' => '48 months',
                 'rate' => 100,
             ],
             [
                 'tier' => 'AA (Startup)',
-                'loan_size' => 50000,
+                'loan_size' => 100000,
                 'age' => '36 months',
                 'rate' => 75,
             ],
             [
                 'tier' => 'AA (Startup)',
-                'loan_size' => 50000,
+                'loan_size' => 100000,
                 'age' => '24 months',
                 'rate' => 50,
             ],
 
             [
                 'tier' => 'A (Startup)',
-                'loan_size' => 50000,
+                'loan_size' => 35000,
                 'age' => '60 months',
                 'rate' => 135,
             ],
             [
                 'tier' => 'A (Startup)',
-                'loan_size' => 50000,
+                'loan_size' => 35000,
                 'age' => '48 months',
                 'rate' => 100,
             ],
             [
                 'tier' => 'A (Startup)',
-                'loan_size' => 50000,
+                'loan_size' => 35000,
                 'age' => '36 months',
                 'rate' => 75,
             ],
             [
                 'tier' => 'A (Startup)',
-                'loan_size' => 50000,
+                'loan_size' => 35000,
                 'age' => '24 months',
                 'rate' => 50,
             ],

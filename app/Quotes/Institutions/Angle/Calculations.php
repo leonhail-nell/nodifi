@@ -243,24 +243,20 @@ class Calculations
         return (strpos('MV & Primary', $this->getAssetCategory()) !== false) ? 'MV & Primary' : $this->getAssetCategory();
     }
 
-    public function getRateColumn()
+    public function getRateColumn(): string
     {
         $abnTerm = $this->inputs['abn_registered_term'];
         $gstTerm = $this->inputs['gst_registered_term'];
 
-        if ($this->isBirthdaySpecial() && $this->getAssetCategory() == 'MV & Primary (Property Owner)') {
-            return 'Birthday Special';
-        } elseif ($this->isAPlusEligible()) {
-            return 'A+ Rate';
-        } elseif (($abnTerm < 2 && $abnTerm > 0) || ($abnTerm >= 2 && $gstTerm < 1)) {
-            return 'ABN < 2 - EOT 15';
-        } elseif ($this->getAdjustedAgeEOT() <= 10) {
-            return 'ABN >2 - EOT 10';
-        } elseif ($this->getAdjustedAgeEOT() <= 15) {
-            return 'ABN >2 - EOT 15';
-        }
-
-        return 'ABN >2 - EOT 20';
+        return match (true) {
+            $this->isBirthdaySpecial() && $this->getAssetCategory() === 'MV & Primary (Property Owner)' => 'Birthday Special',
+            $this->isAPlusEligible() => 'A+ Rate',
+            $abnTerm < 2 && $abnTerm > 0 => 'ABN < 2 - EOT 15',
+            $abnTerm >= 2 && $gstTerm < 1 => 'ABN >2years, <1 or no GST',
+            $this->getAdjustedAgeEOT() <= 10 => 'ABN >2 - EOT 10',
+            $this->getAdjustedAgeEOT() <= 15 => 'ABN >2 - EOT 15',
+            default => 'ABN >2 - EOT 20'
+        };
     }
 
     public function isBikeBoatPrimeMover()

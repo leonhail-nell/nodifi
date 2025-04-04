@@ -208,7 +208,11 @@ class Calculations
         $baseRate = $this->getBaseRate();
         $tier = $this->getTier();
 
-        return ($tier == 'AAA' || $tier == 'AA') ? ($baseRate + 6) : ($baseRate + 10);
+        return in_array($tier, [
+            'AAA',
+            'AA',
+            'AA (Startup)',
+        ]) ? ($baseRate + $this->constants['maximumRateAddons']['A tiers']) : ($baseRate + $this->constants['maximumRateAddons']['Non A tiers']);
     }
 
     public function getRequestedRate()
@@ -381,18 +385,17 @@ class Calculations
     {
         $abn = $this->inputs['abn_registered_term'];
         $gst = $this->inputs['gst_registered_term'];
-        $creditHistory = $this->inputs['credit_history'];
         $creditScore = $this->inputs['credit_score_range'];
 
         $this->tiers['AAA'] = 0;
 
-        if ($creditScore >= 750 && $abn >= 3 && $gst >= 3 && $creditHistory == 'No Infringements') {
+        if ($creditScore >= 750 && $abn >= 3 && $gst >= 3 && $this->hasNoInfringements()) {
             $this->tiers['AAA'] = $this->isHomeOwner() ? 1 : 0;
         }
 
         $this->tiers['AA'] = 0;
 
-        if ($this->isHomeOwner() && $abn >= 1 && $gst >= 1 && $creditHistory == 'No Infringements' && $this->tiers['AAA'] < 1) {
+        if ($this->isHomeOwner() && $abn >= 1 && $gst >= 1 && $this->hasNoInfringements() && $this->tiers['AAA'] < 1) {
             $this->tiers['AA'] = ($creditScore >= 600 || $creditScore == 0) ? 2 : 0;
         }
 
@@ -404,7 +407,7 @@ class Calculations
 
         $this->tiers['A (renter)'] = 0;
 
-        if ($this->isRenter() && $abn >= 2 && $gst >= 2 && $creditHistory == 'No Infringements' && ! $this->isPropertyOwner()) {
+        if ($this->isRenter() && $abn >= 2 && $gst >= 2 && $this->hasNoInfringements() && ! $this->isPropertyOwner()) {
             $this->tiers['A (renter)'] = ($creditScore >= 600 || $creditScore == 0) ? 4 : 0;
         }
 
@@ -434,13 +437,13 @@ class Calculations
 
         $this->tiers['AA (Startup)'] = 0;
 
-        if ($this->isHomeOwner() && $abn < 1 && $creditHistory == 'No Infringements') {
+        if ($this->isHomeOwner() && $abn < 1 && $gst > 0 && $this->hasNoInfringements()) {
             $this->tiers['AA (Startup)'] = ($creditScore >= 600) ? 9 : 0;
         }
 
         $this->tiers['A (Startup)'] = 0;
 
-        if ($this->isHomeOwner() && $abn < 1 && $this->tiers['AA (Startup)'] < 1 && $creditHistory == 'No Infringements') {
+        if ($this->isHomeOwner() && $abn < 1 && $this->tiers['AA (Startup)'] < 1 && $this->hasNoInfringements()) {
             $this->tiers['A (Startup)'] = ($creditScore >= 500 || $creditScore == 0) ? 10 : 0;
         }
 
@@ -498,6 +501,11 @@ class Calculations
                 ->where('age', $age.' months')
                 ->first();
         }
+    }
+
+    public function hasNoInfringements(): bool
+    {
+        return $this->inputs['credit_history'] === 'No Infringements';
     }
 
     private function getElectricVehicleDiscount()

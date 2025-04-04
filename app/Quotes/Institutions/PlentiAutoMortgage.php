@@ -13,6 +13,14 @@ class PlentiAutoMortgage
 
     const PPSR = 0;
 
+    const RATE_LOADINGS = [
+        'caravanNonAssetBacked' => .75,
+        'motorbike' => 1.0,
+        'assetAgeEot15years' => 2.0,
+        'sevenYearTerm' => .5,
+        'electricVehicleDiscount' => -.50,
+    ];
+
     protected $name = 'Plenti Auto Mortgage';
 
     protected $logo = 'lender-logo-plenti';
@@ -29,6 +37,7 @@ class PlentiAutoMortgage
         $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
         $this->constants['ppsr'] = self::PPSR;
         $this->constants['client_age'] = (int) (InputHelper::getClientAge($this->input));
+        $this->constants['rateLoadings'] = self::RATE_LOADINGS;
     }
 
     public function getModel()

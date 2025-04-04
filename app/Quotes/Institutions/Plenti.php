@@ -14,6 +14,14 @@ class Plenti
 
     const MONTHLY_ACCOUNT_FEE = 9.9;
 
+    const RATE_LOADINGS = [
+        '7 year term' => .50,
+        'Caravan (non asset backed)' => .75,
+        'MotorBike' => 1.0,
+        'Asset Age at EOT over 15 years' => 2.0,
+        'Electric Vehicle Disount' => -.50,
+    ];
+
     public static $commercial_lender_fee = 395;
 
     public static $min_allowable_term = 36;
@@ -337,6 +345,50 @@ class Plenti
         }
 
         return $rate;
+    }
+
+    public function getRateLoadings(): array
+    {
+        return collect([
+            '7 year term' => $this->sevenYearTermRateAddOn(),
+            'Caravan (non asset backed)' => $this->caravanRateAddOn(),
+            'MotorBike' => $this->motorbikeRateAddOn(),
+            'Asset Age at EOT over 15 years' => $this->assetAgeEOTRateAddOn(),
+            'Electric Vehicle Disount' => $this->electricVehicleRateAddOn(),
+        ])->merge($this->dependentRateLoadings())->toArray();
+    }
+
+    public function sevenYearTermRateAddOn(): float
+    {
+        return $this->actual_term > 60 ? self::RATE_LOADINGS['7 year term'] : 0.0;
+    }
+
+    public function caravanRateAddOn(): float
+    {
+        if ($this->actual_term < 60) {
+            return 0.0;
+        }
+
+        if ($this->isPropertyOwner() === false) {
+            return 0.0;
+        }
+
+        return $this->getAssetType() === 'Caravan' ? self::RATE_LOADINGS['Caravan (non asset backed)'] : 0.0;
+    }
+
+    public function motorbikeRateAddOn(): float
+    {
+        return $this->getAssetType() === 'Caravan' ? self::RATE_LOADINGS['MotorBike'] : 0.0;
+    }
+
+    public function assetAgeEOTRateAddOn(): float
+    {
+        return $this->getVehicleAgeAtEOT() > 15 ? self::RATE_LOADINGS['Asset Age at EOT over 15 years'] : 0.0;
+    }
+
+    public function electricVehicleRateAddOn(): float
+    {
+        return $this->input['electric_vehicle'] === 'Full Electric' ? self::RATE_LOADINGS['Electric Vehicle Disount'] : 0.0;
     }
 
     private function getActualRates()
@@ -853,38 +905,6 @@ class Plenti
         } else {
             return ($this->input['vendor_type'] == 'Dealer') ? 499 : 599;
         }
-    }
-
-    private function getRateLoadings()
-    {
-        $rate = [];
-
-        // 7 year term
-        $rate['7 year term'] = 0;
-
-        if ($this->actual_term > 60) {
-            $rate['7 year term'] = .5;
-        }
-
-        // Caravan (non asset backed)
-        if ($this->actual_term > 60) {
-            $rate['Caravan (non asset backed)'] = (! $this->isPropertyOwner() && $this->getAssetType() == 'Caravan') ? .75 : 0;
-        }
-
-        // MotorBike
-        $rate['MotorBike'] = ($this->getAssetType() == 'Motorbike') ? 1 : 0;
-
-        // Asset Age at end of term over 15 years
-        $rate['Asset Age at end of term over 15 years'] = 0;
-
-        if ($this->getVehicleAgeAtEOT() > 15) {
-            $rate['Asset Age at end of term over 15 years'] = 2;
-        }
-
-        // Electric Vehicle Disount
-        $rate['Electric Vehicle Disount'] = (data_get($this->input, 'electric_vehicle') !== 'No') ? -.5 : 0;
-
-        return array_merge($rate, $this->dependentRateLoadings());
     }
 
     private function getRateColumn()

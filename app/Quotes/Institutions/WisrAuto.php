@@ -123,9 +123,6 @@ class WisrAuto
             $output['quotable'] = 'No';
         }
 
-        // print_r($knockouts->summary());
-        // die();
-
         // dd($knockouts->summary(),$output);
 
         return $output;

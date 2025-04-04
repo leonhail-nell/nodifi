@@ -14,7 +14,7 @@ class AngleBaseRatesTableSeeder extends Seeder
             [
                 'asset_category' => 'MV & Primary (Property Owner)',
                 'age' => 'ABN >2 - EOT 10',
-                'rate' => 8.50,
+                'rate' => 7.99,
             ],
             [
                 'asset_category' => 'MV & Primary (Property Owner)',
@@ -40,6 +40,11 @@ class AngleBaseRatesTableSeeder extends Seeder
                 'asset_category' => 'MV & Primary (Property Owner)',
                 'age' => 'Birthday Special',
                 'rate' => 6.99,
+            ],
+            [
+                'asset_category' => 'MV & Primary (Property Owner)',
+                'age' => 'ABN >2years, <1 or no GST',
+                'rate' => 11.95,
             ],
 
             [
@@ -72,6 +77,11 @@ class AngleBaseRatesTableSeeder extends Seeder
                 'age' => 'Birthday Special',
                 'rate' => 0,
             ],
+            [
+                'asset_category' => 'MV & Primary (Non Property Owner)',
+                'age' => 'ABN >2years, <1 or no GST',
+                'rate' => 16.95,
+            ],
 
             [
                 'asset_category' => 'Secondary (Property Owner)',
@@ -102,6 +112,11 @@ class AngleBaseRatesTableSeeder extends Seeder
                 'asset_category' => 'Secondary (Property Owner)',
                 'age' => 'Birthday Special',
                 'rate' => 0,
+            ],
+            [
+                'asset_category' => 'Secondary (Property Owner)',
+                'age' => 'ABN >2years, <1 or no GST',
+                'rate' => 11.95,
             ],
 
             [
@@ -134,6 +149,11 @@ class AngleBaseRatesTableSeeder extends Seeder
                 'age' => 'Birthday Special',
                 'rate' => 0,
             ],
+            [
+                'asset_category' => 'Secondary (Non Property Owner)',
+                'age' => 'ABN >2years, <1 or no GST',
+                'rate' => 16.95,
+            ],
 
             [
                 'asset_category' => 'Tertiary (Property Owner)',
@@ -165,6 +185,11 @@ class AngleBaseRatesTableSeeder extends Seeder
                 'age' => 'Birthday Special',
                 'rate' => 0,
             ],
+            [
+                'asset_category' => 'Tertiary (Property Owner)',
+                'age' => 'ABN >2years, <1 or no GST',
+                'rate' => 11.95,
+            ],
 
             [
                 'asset_category' => 'Tertiary (Non Property Owner)',
@@ -195,6 +220,11 @@ class AngleBaseRatesTableSeeder extends Seeder
                 'asset_category' => 'Tertiary (Non Property Owner)',
                 'age' => 'Birthday Special',
                 'rate' => 0,
+            ],
+            [
+                'asset_category' => 'Tertiary (Non Property Owner)',
+                'age' => 'ABN >2years, <1 or no GST',
+                'rate' => 16.95,
             ],
         ]);
     }

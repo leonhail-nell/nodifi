@@ -1,5 +1,5 @@
 {
-  "asset_broker": "Yes",
+  "asset_broker": "No",
   "loan_product": "Consumer Asset",
   "asset_type": "Motor Vehicle",
   "sub_asset_type": "",

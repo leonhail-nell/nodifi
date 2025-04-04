@@ -1,5 +1,5 @@
 {
-  "asset_broker": "Yes",
+  "asset_broker": "No",
   "loan_product": "Consumer Asset",
   "asset_type": "Motor Vehicle",
   "sub_asset_type": "",
@@ -13,7 +13,7 @@
   "amount_required": "30000",
   "payment_terms": "In Arrears",
   "term_requested": "36",
-  "balloon_requested": 20000,
+  "balloon_requested": 0,
   "residential_status": "Boarder",
   "employment_type": "Full Time",
   "credit_history": "No Infringements",

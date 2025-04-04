@@ -264,6 +264,34 @@ class AMMF
         };
     }
 
+    public function getActualTerm(): int
+    {
+        $maxAgeAtEOT = $this->getMaxAgeAtEOT();
+        $requestedAgeAtEOT = InputHelper::getRequestedAgeAtEOT($this->input);
+        $termRequested = $this->input['term_requested'] ?? 0;
+        $naf = $this->getNAF();
+
+        $condition1 = ($requestedAgeAtEOT <= $maxAgeAtEOT)
+            ? $termRequested
+            : ($termRequested / 12 - ($requestedAgeAtEOT - $maxAgeAtEOT)) * 12;
+
+        $adjustedTerm = max(0, $condition1);
+
+        $maxTerm = match (true) {
+            $naf >= 35000
+                && $this->isPropertyOwner()
+                && in_array($this->input['sub_asset_type'], ['Jetski', 'Boat - Trailered']) => 84,
+
+            $naf >= 10000
+                && $this->input['vehicle_condition'] === 'New'
+                && $this->input['sub_asset_type'] === 'Motorbike - Road Registered' => 84,
+
+            default => 60
+        };
+
+        return min($adjustedTerm, $maxTerm);
+    }
+
     private function calculateVariables()  // calculate and save these variables instead of calling the function everytime on the fly
     {
         $this->base_rate = $this->getBaseRate();
@@ -437,11 +465,6 @@ class AMMF
         return $this->getNAFBeforeFees() * (($this->getResidualAllowedPercentage($type, $this->actual_term)) / 100);
     }
 
-    private function getActualTerm()
-    {
-        return $this->getAdjustedAcceptableAGETerm();
-    }
-
     private function getSaleTypeKnockOutStatus()
     {
         if ($this->input['vendor_type'] === 'Dealer') {
@@ -543,38 +566,9 @@ class AMMF
                 : 15;
     }
 
-    private function isPropertyOwner()
+    private function isPropertyOwner(): bool
     {
-        return (in_array($this->input['residential_status'], ['Own Outright', 'Mortgage']) || $this->input['property_owner'] == 'Yes') ? 'Yes' : 'No';
-    }
-
-    private function getAdjustedAcceptableAGETerm()
-    {
-        $maxAgeAtEOT = $this->getMaxAgeAtEOT();
-        $requestedAgeAtEOT = InputHelper::getRequestedAgeAtEOT($this->input);
-
-        if ($requestedAgeAtEOT <= $maxAgeAtEOT) {
-            $condition1 = $this->input['term_requested'];
-        } else {
-            $termYears = $this->input['term_requested'] / 12;
-            $condition1 = ($termYears - ($requestedAgeAtEOT - $maxAgeAtEOT)) * 12;
-        }
-
-        $condition2 = 60;
-
-        if ($this->naf >= 35000 && $this->isPropertyOwner() == 'Yes') {
-            if (in_array($this->input['sub_asset_type'], ['Jetski', 'Boat - Trailered'])) {
-                $condition2 = 84;
-            }
-        }
-
-        $condition2 = 60;
-
-        if ($this->naf >= 10000 && $this->input['sub_asset_type'] == 'Motorbike - Road Registered') {
-            $condition2 = 84;
-        }
-
-        return min(max(0, $condition1), $condition2);
+        return in_array($this->input['residential_status'], ['Own Outright', 'Mortgage']) || $this->input['property_owner'] === 'Yes';
     }
 
     private function getEmploymentRequirementsStatus(int $threshold)

@@ -113,10 +113,10 @@ class KnockOuts
 
     public function assessCreditScore($incomeVerification, $creditScoreRange, $minAllowableCreditScore, $minAllowableCreditScoreSelfDec)
     {
-        if ($incomeVerification == 'Self Declaration') {
-            $this->creditScore = ($creditScoreRange == 0 || $creditScoreRange >= $minAllowableCreditScoreSelfDec);
+        if ($incomeVerification === 'Self Declaration') {
+            $this->creditScore = (empty($creditScoreRange) || $creditScoreRange >= $minAllowableCreditScoreSelfDec);
         } else {
-            $this->creditScore = ($creditScoreRange == 0 || $creditScoreRange >= $minAllowableCreditScore);
+            $this->creditScore = (empty($creditScoreRange) || $creditScoreRange >= $minAllowableCreditScore);
         }
     }
 

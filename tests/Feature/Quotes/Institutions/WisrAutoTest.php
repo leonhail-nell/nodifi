@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use App\Quotes\Actions\RunQuote;
+use App\Quotes\Data\Input;
 use App\Quotes\Institutions\WisrAuto;
+use App\Quotes\Institutions\WisrAuto\Calculations;
+use App\Quotes\Models\Rates\WisrAutoBaseRate;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
 
@@ -16,10 +19,37 @@ describe(WisrAuto::class, function () {
     it('correctly handles null credit score range', function () {
         test()->travelTo('2025-03-03');
 
+        WisrAutoBaseRate::truncate();
+        WisrAutoBaseRate::create([
+            'category' => 'Home Owner',
+            'comprehensive' => '450',
+            'credit_score' => 'PLUS',
+            'age' => '0-1yrs',
+            'rate' => 8.74,
+            'max_lend' => 'N/A',
+        ]);
+
         $output = app(RunQuote::class)($this->fixture('quotes/wisr-negative-base-rate-20250303'));
 
         expect($output)
             ->lenders->toHaveKey('nod-asset-wisr-auto')
-            ->lenders->{'nod-asset-wisr-auto'}->{'actual-payment'}->{'base-rate'}->toBe(7.74);
+            ->lenders->{'nod-asset-wisr-auto'}->{'actual-payment'}->{'base-rate'}->toBe(6.74);
     });
+
+    it('correctly get discount applied', function (
+        string $assetBroker,
+        ?float $customerDiscountRate,
+        ?float $discountApplied,
+    ) {
+        $wisr = new Calculations(Input::fromArray([
+            'asset_broker' => $assetBroker,
+            'customer_discount_rate' => $customerDiscountRate,
+        ])->toArray(), ['requested_broker_fee' => 100]);
+
+        expect($wisr->getDiscountApplied())->toBe($discountApplied);
+    })->with([
+        'Non-asset broker' => ['No', 0.0, 2.0],
+        'Asset broker with customer discount rate lt 2' => ['Yes', 1.0, 1.0],
+        'Asset broker with customer discount rate gt 2' => ['Yes', 5.0, 2.0],
+    ]);
 });

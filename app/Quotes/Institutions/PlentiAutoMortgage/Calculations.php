@@ -55,7 +55,7 @@ class Calculations
 
     public function getTier()
     {
-        return ($this->isPropertyOwner() == 'Yes') ? 1 : $this->getApplicableTier();
+        return $this->isPropertyOwner() ? 1 : $this->getApplicableTier();
     }
 
     public function getRateColumn()
@@ -71,7 +71,7 @@ class Calculations
 
     public function getBaseRate()
     {
-        $category = ($this->isPropertyOwner() == 'Yes') ? 'asset backed rates' : 'non asset backed rates';
+        $category = $this->isPropertyOwner() ? 'asset backed rates' : 'non asset backed rates';
 
         $result = DB::connection('quotes')->table('plenti_auto_mortgage_base_rates')
             ->where('vehicle_age', $this->getRateColumn())
@@ -82,43 +82,18 @@ class Calculations
         return (! empty($result)) ? $result->rate + array_sum($this->getRateLoadings()) : 0;
     }
 
-    public function getRateLoadings()
+    public function getRateLoadings(): array
     {
-        $assetType = $this->getAssetType();
-        $rate = [];
-
-        // Caravan (non asset backed)
-        $rate['Caravan (non asset backed)'] = 0;
-
-        if ($this->isPropertyOwner() == 'No' && $assetType == 2) {
-            $rate['Caravan (non asset backed)'] = .75;
-        }
-
-        // MotorBike
-        $rate['MotorBike'] = 0;
-
-        if ($assetType == 3) {
-            $rate['MotorBike'] = 1;
-        }
-
-        // Asset Age at end of term over 15 years
-        $rate['Asset Age at end of term over 15 years'] = 0;
-
-        if ($this->constants['vehicle_age'] >= 15) {
-            $rate['Asset Age at end of term over 15 years'] = 2;
-        }
-
-        // 7 year term
-        $rate['7 year term'] = 0;
-
-        if ($this->getActualTerm() > 60) {
-            $rate['7 year term'] = .5;
-        }
-
-        // Electric Vehicle Disount
-        $rate['Electric Vehicle Disount'] = (data_get($this->inputs, 'electric_vehicle') !== 'No') ? -.5 : 0;
-
-        return array_merge($rate, $this->dependentRateLoadings());
+        return collect([
+            'Caravan (non asset backed)' => $this->isPropertyOwner() === false && $this->getAssetType() === 2 ? 'caravanNonAssetBacked' : null,
+            'Motorbike' => $this->getAssetType() === 3 ? 'motorbike' : null,
+            'Asset Age at EOT over 15 years' => $this->constants['vehicle_age'] >= 15 ? 'assetAgeEot15years' : null,
+            '7 year term' => $this->getActualTerm() > 60 ? 'sevenYearTerm' : null,
+            'Electric Vehicle Discount' => $this->inputs['electric_vehicle'] === 'Full Electric' ? 'electricVehicleDiscount' : null,
+        ])
+            ->map(fn ($key) => $this->constants['rateLoadings'][$key] ?? 0.0)
+            ->merge($this->dependentRateLoadings())
+            ->toArray();
     }
 
     public function dependentRateLoadings()
@@ -290,7 +265,7 @@ class Calculations
         // Max Lend (Resi Status)
         $resiStatus = 125000;
 
-        if ($this->isPropertyOwner() == 'Yes') {
+        if ($this->isPropertyOwner()) {
             $resiStatus = 125000;
         } elseif (in_array($this->inputs['residential_status'], ['Boarder', 'Living With Parents'])) {
             $resiStatus = 30000;
@@ -337,10 +312,16 @@ class Calculations
         return CommonHelper::rate(60, $this->getComparisonRatePMT(), 30000, 0, 0) * 12;
     }
 
-    private function isPropertyOwner()
+    public function isPropertyOwner(): bool
     {
-        return (in_array($this->inputs['residential_status'], ['Mortgage', 'Own Outright']) || $this->inputs['property_owner'] == 'Yes')
-                ? 'Yes' : 'No';
+        if ($this->inputs['property_owner'] === 'Yes') {
+            return true;
+        }
+
+        return in_array($this->inputs['residential_status'], [
+            'Mortgage',
+            'Own Outright',
+        ]);
     }
 
     private function getCreditScoreRangeTier()

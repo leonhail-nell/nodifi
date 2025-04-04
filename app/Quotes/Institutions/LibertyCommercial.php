@@ -19,6 +19,11 @@ class LibertyCommercial
 
     const MAX_AGE_EOT = 20;
 
+    const MAXIMUM_RATE_ADDONS = [
+        'A tiers' => 6,
+        'Non A tiers' => 10,
+    ];
+
     protected $name = 'Liberty Commercial';
 
     protected $logo = 'lender-logo-liberty';
@@ -36,6 +41,7 @@ class LibertyCommercial
         $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
         $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
         $this->constants['max_age_eot'] = self::MAX_AGE_EOT;
+        $this->constants['maximumRateAddons'] = self::MAXIMUM_RATE_ADDONS;
         $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
     }
 

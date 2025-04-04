@@ -121,42 +121,36 @@ class Calculations
         return CommonHelper::rate(60, $this->getComparisonRatePMT(), 30000, 0, 0) * 12;
     }
 
-    public function getMaxAllowableTerm()
+    public function getMaxAllowableTerm(): int
     {
-        if ($this->constants['vehicle_age'] <= 8) {
-            return 84;
-        } elseif ($this->constants['vehicle_age'] <= 9) {
-            return 72;
-        } elseif ($this->constants['vehicle_age'] <= 10) {
-            return 10;
-        } elseif ($this->constants['vehicle_age'] <= 11) {
-            return 48;
-        } elseif ($this->constants['vehicle_age'] <= 12) {
-            return 36;
-        } elseif ($this->constants['vehicle_age'] <= 13) {
-            return 24;
-        } elseif ($this->constants['vehicle_age'] <= 14) {
-            return 12;
-        } else {
-            return 0;
-        }
+        return match (true) {
+            $this->constants['vehicle_age'] <= 8 => 84,
+            $this->constants['vehicle_age'] <= 9 => 72,
+            $this->constants['vehicle_age'] <= 10 => 60,
+            $this->constants['vehicle_age'] <= 11 => 48,
+            $this->constants['vehicle_age'] <= 12 => 36,
+            $this->constants['vehicle_age'] <= 13 => 24,
+            $this->constants['vehicle_age'] <= 14 => 12,
+            default => 0
+        };
     }
 
-    public function rateAddOn()
+    public function rateAddOn(): float
     {
-        $addOn = 0;
+        return collect([
+            $this->greenVehicleDiscountAddOn(),
+            $this->sixAndSevenYearTermAddOn(),
+        ])->sum();
+    }
 
-        // Green Vehicle Discount
-        if ($this->inputs['electric_vehicle'] == 'Full Electric') {
-            $addOn += -1;
-        }
+    public function greenVehicleDiscountAddOn(): float
+    {
+        return $this->inputs['electric_vehicle'] === 'Full Electric' ? $this->constants['rateAddOns']['green vehicle discount'] : 0.0;
+    }
 
-        // 6 and 7 year term
-        if ($this->getActualTerm() > 60) {
-            $addOn += 3;
-        }
-
-        return $addOn;
+    public function sixAndSevenYearTermAddOn(): float
+    {
+        return $this->getActualTerm() > 60 ? $this->constants['rateAddOns']['6 and 7 year term loading'] : 0.0;
     }
 
     private function getMaximumBrokerFee()
