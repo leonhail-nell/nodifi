@@ -9,7 +9,6 @@ use Dedoc\Scramble\Support\Generator\Operation;
 use Dedoc\Scramble\Support\Generator\RequestBodyObject;
 use Dedoc\Scramble\Support\Generator\Response;
 use Dedoc\Scramble\Support\Generator\Schema;
-use Dedoc\Scramble\Support\Generator\Types\ArrayType;
 use Dedoc\Scramble\Support\Generator\Types\IntegerType;
 use Dedoc\Scramble\Support\Generator\Types\ObjectType;
 use Dedoc\Scramble\Support\Generator\Types\StringType;
@@ -32,12 +31,12 @@ class LaravelPassportOperationExtension extends OperationExtension
                             ->addProperty('client_id', (new IntegerType())->example(1032181549687349248))
                             ->addProperty('client_secret', new StringType())
                             ->addProperty('grant_type', (new StringType())->default('client_credentials'))
-                            ->addProperty('scopes', (new ArrayType()))
+                            ->addProperty('scope', (new StringType())->example('first-scope second-scope third-scope'))
                             ->setRequired([
                                 'client_id',
                                 'client_secret',
                                 'grant_type',
-                                'scopes',
+                                'scope',
                             ])
                     ))
                     ->required(true)

@@ -29,6 +29,7 @@ spec:
           args:
             - "php artisan migrate --force --database=central &&
                php artisan db:seed --force --database=central 'Database\\Seeders\\Central\\CentralUserSeeder' &&
+               php artisan migrate --force --database=quotes --path=database/migrations/quotes &&
                php artisan tenants:migrate --force{{ if .Values.nodifi.tenants }}{{ include "nodifi.tenants" . }}{{ end }} &&
                php artisan tenants:seed --class='\\Database\\Seeders\\DatabaseSeeder' --force{{ if .Values.nodifi.tenants }}{{ include "nodifi.tenants" . }}{{ end }}"
           envFrom:
