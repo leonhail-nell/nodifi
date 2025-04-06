@@ -1,10 +1,12 @@
 import { Order, QuoteResultsTableData, QuoteResultsTableProps, QuotesResultsTableHeader } from '@/components';
 import { KeyOfLenderLogosFromSlug, LenderLogosFromSlug, tableRowNumberValue } from '@/constants';
 import { removeNonNumeric } from '@/utils';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import {
   Box,
   Checkbox,
   CircularProgress,
+  IconButton,
   Stack,
   Table,
   TableBody,
@@ -88,7 +90,9 @@ export function QuoteResultsTable({
   onChange,
   maxHeight,
   onClickRow,
+  onClickRowIcon,
   selectable = false,
+  isApplicationQuote = false,
 }: QuoteResultsTableProps) {
   const [order, setOrder] = useState<Order>('asc');
   const [orderBy, setOrderBy] = useState<keyof QuoteResultsTableData>('repayments');
@@ -158,6 +162,7 @@ export function QuoteResultsTable({
       <TableContainer sx={{ maxHeight, minWidth: 700 }}>
         <Table aria-labelledby="tableTitle" stickyHeader data-testid={'quote-results-table'}>
           <QuotesResultsTableHeader
+            isApplicationQuote={isApplicationQuote}
             selectable={selectable}
             order={order}
             orderBy={orderBy}
@@ -208,25 +213,38 @@ export function QuoteResultsTable({
                       />
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'} noWrap>
+                      <Typography noWrap>
                         {row.repayments} /<Typography variant="small">month</Typography>
                       </Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>{row.customerRate} %</Typography>
+                      <Typography>{row.customerRate} %</Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'} noWrap>
+                      <Typography noWrap>
                         {row.term}&nbsp;
                         <Typography variant="small">months</Typography>
                       </Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>{row.balloon}</Typography>
+                      <Typography>{row.balloon}</Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>{row.totalCommission}</Typography>
+                      <Typography>{row.totalCommission}</Typography>
                     </TableCell>
+                    {isApplicationQuote && (
+                      <TableCell align="center">
+                        <IconButton
+                          data-testId={`knowledge-button-${idx}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onClickRowIcon?.(row);
+                          }}
+                        >
+                          <MenuBookOutlinedIcon fontSize={'small'} color={'info'} />
+                        </IconButton>
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })

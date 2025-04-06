@@ -37,7 +37,7 @@ const headCells: readonly HeadCell[] = [
 ];
 
 export function QuotesResultsTableHeader(props: QuoteResultsTableHeaderProps) {
-  const { order, orderBy, onRequestSort, onSelectAllClick, selectable } = props;
+  const { order, orderBy, onRequestSort, onSelectAllClick, selectable, isApplicationQuote = false } = props;
   const createSortHandler = (property: keyof QuoteResultsTableData) => (event: React.MouseEvent<unknown>) => {
     onRequestSort(event, property);
   };
@@ -58,7 +58,7 @@ export function QuotesResultsTableHeader(props: QuoteResultsTableHeaderProps) {
         )}
         {headCells.map((headCell) => (
           <TableCell
-            key={headCell.label}
+            key={headCell.id}
             align={headCell.numeric ? 'right' : 'left'}
             sortDirection={orderBy === headCell.id ? order : false}
           >
@@ -76,6 +76,7 @@ export function QuotesResultsTableHeader(props: QuoteResultsTableHeaderProps) {
             </TableSortLabel>
           </TableCell>
         ))}
+        {isApplicationQuote && <TableCell />}
       </TableRow>
     </TableHead>
   );

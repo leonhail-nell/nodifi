@@ -13,6 +13,7 @@ export const Modal = {
   QuoteResultsSaveQuote: 'quote-results-save-quote-drawer',
   QuoteResultsSaveAsQuote: 'quote-results-save-as-quote-drawer',
   QuoteResultsGenerateQuotePdf: 'quote-results-generate-quote-pdf-drawer',
+  QuoteResultsLenderKnowledge: 'quote-results-lender-knowledge-drawer',
   BASCalculatorQuarters: 'bas-calculator-quarters-drawer',
   ExistingEntitiesDrawer: 'existing-entities-drawer',
   PeopleAddAddress: 'people-add-address-drawer',

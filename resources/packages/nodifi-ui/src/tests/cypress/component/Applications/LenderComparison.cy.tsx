@@ -4,6 +4,9 @@ import { HttpResponse, http } from 'msw';
 describe('Lender Comparison', () => {
   it('can create a lender comparison and view quote details retrieved in preference drawer', () => {
     cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/quotes`, () => {
+        return HttpResponse.json(applicationQuote.get.quotes);
+      }),
       http.post(`http://localhost/applications/${application.get.guid}/enablement/quotes`, () => {
         return HttpResponse.json(applicationQuote.get.lenderComparison);
       }),
@@ -57,5 +60,31 @@ describe('Lender Comparison', () => {
     cy.contains('td', 'Risk Fee').should('exist').siblings().should('have.text', selectedQuote?.riskFee?.currency);
 
     cy.contains('td', 'PSSR Fee').should('exist').siblings().should('have.text', selectedQuote?.ppsrFee?.currency);
+  });
+
+  it('can view lender knowledge drawer', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/quotes`, () => {
+        return HttpResponse.json(applicationQuote.get.quotes);
+      }),
+      http.post(`http://localhost/applications/${application.get.guid}/enablement/quotes`, () => {
+        return HttpResponse.json(applicationQuote.get.lenderComparison);
+      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/enablement/quotes/${applicationQuote.get.lenderComparison.id}`,
+        () => {
+          return HttpResponse.json(applicationQuote.get.lenderComparison);
+        }
+      ),
+    ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/quotes`);
+
+    cy.getByData('quotes-table').should('exist').find('tbody > tr').first().click();
+
+    cy.wait(500);
+
+    cy.getByData('knowledge-button-0').scrollIntoView().click({ force: true });
+    cy.contains('Lender Knowledge').should('exist');
   });
 });

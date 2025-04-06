@@ -7,6 +7,7 @@ export interface QuoteResultsTableHeaderProps {
   order: Order;
   orderBy: string;
   rowCount: number;
+  isApplicationQuote?: boolean;
 }
 
 export interface QuoteResultsTableData {
@@ -36,8 +37,10 @@ export interface QuoteResultsTableProps {
   selectable?: boolean;
   onClickRow?: (row: QuoteResultsTableData) => void;
   onChange?: (value: string[]) => void;
+  onClickRowIcon?: (row: QuoteResultsTableData) => void;
   results?: App.Data.Quotes.ResultData[];
   loading?: boolean;
+  isApplicationQuote?: boolean;
 }
 
 export interface HeadCell {

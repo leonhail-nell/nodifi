@@ -4,6 +4,8 @@ import {
   ApplicationQuoteUpdateLoanDetailsDrawer,
   DeleteDialog,
   GenerateQuotePdfDrawerProps,
+  GroupItem,
+  LenderKnowledgeDrawer,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -23,25 +25,38 @@ import {
   useEditQuote,
   useGenerateQuotePdf,
   useGetQuote,
+  useLenderResources,
   useModal,
   useRunQuote,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
-import { EnablementEnumsComplianceDocumentType, TypeOfEnumsLenderSlug } from '@/types/enums';
-import { getServerError, isLender, transformQuoteForMutation } from '@/utils';
+import {
+  EnablementEnumsComplianceDocumentType,
+  NodifiBrokerBibleEnumsApplicantType,
+  NodifiBrokerBibleEnumsLoanType,
+  TypeOfEnumsLenderSlug,
+} from '@/types/enums';
+import { getServerError, isLender, parseLenders, transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import Description from '@mui/icons-material/Description';
 import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, AlertTitle, Box, Stack, TextField, Typography } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
+  const { data: lenderResources } = useLenderResources({
+    type: 'knowledge',
+    loanType: NodifiBrokerBibleEnumsLoanType.Secured,
+    applicantType: application?.isCommercial
+      ? NodifiBrokerBibleEnumsApplicantType.Commercial
+      : NodifiBrokerBibleEnumsApplicantType.Consumer,
+  });
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {
     useErrorBoundary: true,
   });
@@ -59,10 +74,12 @@ export const EditLenderComparison = () => {
   const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
   const [openPdfModal] = useModal(Modal.QuoteResultsGenerateQuotePdf);
   const [openPreferencesModal] = useModal(Modal.ApplicationQuotePreferencesDrawer);
+  const [openLenderKnowledge] = useModal(Modal.QuoteResultsLenderKnowledge);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>();
+  const [selectedLenderKnowledge, setSelectedLenderKnowledge] = useState<GroupItem>();
   const {
     data: statelessQuote,
     isFetching: isLoadingStatelessQuote,
@@ -139,6 +156,18 @@ export const EditLenderComparison = () => {
 
   const quoteName = watch('templateDetails.name');
   const paymentTerms = watch('loanRequirements.paymentTerms');
+
+  const parsedLenders = useMemo(
+    () =>
+      parseLenders({
+        lenders: lenderResources?.data,
+        loanType: NodifiBrokerBibleEnumsLoanType.Secured,
+        applicantType: application?.isCommercial
+          ? NodifiBrokerBibleEnumsApplicantType.Commercial
+          : NodifiBrokerBibleEnumsApplicantType.Consumer,
+      }),
+    [lenderResources, application]
+  );
 
   const handleDelete = useCallback(() => {
     if (application === undefined || id === undefined) {
@@ -332,6 +361,20 @@ export const EditLenderComparison = () => {
     ]
   );
 
+  const handleClickRowIcon = useCallback(
+    (row: QuoteResultsTableData) => {
+      const filteredLenders = parsedLenders.find((lender) =>
+        row.lenderAlgoSlug.replace(/-/g, '').includes(lender.name.toLowerCase().replace(/ /g, ''))
+      );
+
+      if (filteredLenders) {
+        setSelectedLenderKnowledge(filteredLenders);
+        openLenderKnowledge();
+      }
+    },
+    [parsedLenders, openLenderKnowledge, setSelectedLenderKnowledge]
+  );
+
   if (!isSuccess || !isApplicationQuoteSuccess) {
     return <PageLoader isLoading={true} />;
   }
@@ -383,6 +426,7 @@ export const EditLenderComparison = () => {
               isForBusiness={quote.type === 'business'}
               onChange={handleChange}
               onClickResult={handleClickRowResult}
+              onClickRowIcon={handleClickRowIcon}
               generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
               saveQuoteDrawerProps={{ onSave: () => {} }}
               saveAsQuoteDrawerProps={{ onSave: () => {} }}
@@ -436,6 +480,7 @@ export const EditLenderComparison = () => {
       />
 
       <ApplicationQuoteUpdateLoanDetailsDrawer lender={lender} onSave={handleDrawerSave} />
+      <LenderKnowledgeDrawer selectedLenderKnowledge={selectedLenderKnowledge} />
     </PageContainer>
   );
 };

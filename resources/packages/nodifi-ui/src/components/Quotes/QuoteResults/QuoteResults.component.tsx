@@ -40,6 +40,7 @@ export const QuoteResults = ({
   results,
   onChange,
   onClickResult,
+  onClickRowIcon,
   isLoading = false,
   isApplicationQuote = false,
 }: QuoteResultsProps) => {
@@ -251,6 +252,7 @@ export const QuoteResults = ({
             Results
           </Typography>
           <QuoteResultsTable
+            isApplicationQuote={isApplicationQuote}
             results={results}
             loading={isLoading}
             onClickRow={(row) => {
@@ -265,6 +267,7 @@ export const QuoteResults = ({
 
               onClickResult?.(row);
             }}
+            onClickRowIcon={onClickRowIcon}
           />
         </Box>
       </Stack>

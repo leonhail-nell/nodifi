@@ -74,6 +74,7 @@ export interface QuoteResultsProps {
   isApplicationQuote?: boolean;
   onChange: (quote: QuoteFormSchemaType) => void;
   onClickResult?: (row: QuoteResultsTableData) => void;
+  onClickRowIcon?: (row: QuoteResultsTableData) => void;
 }
 
 export interface GenerateQuotePdfDrawerProps {

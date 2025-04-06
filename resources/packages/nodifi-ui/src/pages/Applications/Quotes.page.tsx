@@ -116,7 +116,7 @@ export const Quotes = () => {
           Quote
         </Button>
       </PageContentActions>
-      <TableContainer>
+      <TableContainer data-testId={'quotes-table'}>
         <Table>
           <TableHead>
             <StyledTableRow noCursor noHover>

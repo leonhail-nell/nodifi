@@ -1,37 +1,71 @@
 {
-    "get": {
-        "loanCalculator": {
-            "id": "242858332625649664",
-            "lenderComparison": null,
-            "loanCalculator": {
-                "id": "242858332625649664"
-            }
+  "get": {
+    "loanCalculator": {
+      "id": "242858332625649664",
+      "lenderComparison": null,
+      "loanCalculator": {
+        "id": "242858332625649664"
+      }
+    },
+    "lenderComparison": {
+      "id": "242858332625649664",
+      "lenderComparison": {
+        "id": "242858332625649664",
+        "preferencesAndPriorities": {
+          "preferences": {
+            "additionalPayments": null,
+            "lenderReason": "",
+            "personalLoanReason": null,
+            "preferredBalloon": null,
+            "preferredTerm": null,
+            "preferredFrequency": null,
+            "preferredPayment": null,
+            "preferredLoanAmount": null,
+            "preferredSettlement": null,
+            "preferredLender": ""
+          },
+          "priorities": {
+            "customerPriorities": [],
+            "otherCustomerPriorities": ""
+          }
         },
-        "lenderComparison" : {
-            "id": "242858332625649664",
-            "lenderComparison": {
-                "id": "242858332625649664",
-                "preferencesAndPriorities": {
-                    "preferences": {
-                        "additionalPayments": null,
-                        "lenderReason": "",
-                        "personalLoanReason": null,
-                        "preferredBalloon": null,
-                        "preferredTerm": null,
-                        "preferredFrequency": null,
-                        "preferredPayment": null,
-                        "preferredLoanAmount": null,
-                        "preferredSettlement": null,
-                        "preferredLender": ""
-                    },
-                    "priorities": {
-                        "customerPriorities": [],
-                        "otherCustomerPriorities": ""
-                    }
-                },
-                "showPreferencesAndPriorities": false
-            },
-            "loanCalculator": null
-        }        
-    }
+        "showPreferencesAndPriorities": false
+      },
+      "loanCalculator": null
+    },
+    "quotes": [
+      {
+        "id": "242858332625649664",
+        "name": "Lender Comparison",
+        "lender": "",
+        "productType": "Secured",
+        "loanAmount": {
+          "value": "32333.00",
+          "currency": "$32,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "60 Months",
+        "createdAt": "16/03/2025"
+      },
+      {
+        "id": "292083719891759104",
+        "name": "",
+        "lender": null,
+        "productType": "Consumer Asset Finance",
+        "loanAmount": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "60 Months",
+        "createdAt": "16/03/2025"
+      }
+    ]
+  }
 }
