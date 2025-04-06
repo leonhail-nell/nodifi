@@ -25,7 +25,7 @@ final readonly class Organisation implements Arrayable
             entityType: $business->kind_type?->label ?? BusinessKind::company()->label,
             abn: $business->abn_number,
             acn: $business->acn_number,
-            name: $business->registered_business_name,
+            name: $business->display_name,
         );
     }
 
