@@ -38,18 +38,6 @@ resource "kubernetes_namespace" "nodifi-data-nodificrm" {
   }
 }
 
-resource "kubernetes_namespace" "lightning-platform" {
-  count = contains(["stg", "prod"], var.environment) ? 1 : 0
-
-  metadata {
-    name = "lightning-platform"
-
-    labels = {
-      istio-injection = "enabled"
-    }
-  }
-}
-
 data "aws_security_group" "rds_security_group" {
   count = contains(["stg", "prod"], var.environment) ? 1 : 0
 

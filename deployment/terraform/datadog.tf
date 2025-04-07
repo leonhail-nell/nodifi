@@ -81,7 +81,7 @@ resource "kubectl_manifest" "datadog_agent" {
                 },
                 {
                   "name"  = "DD_CONTAINER_INCLUDE"
-                  "value" = "kube_namespace:nodifi-data.* kube_namespace:lightning-platform.* kube_namespace:gotenberg"
+                  "value" = "kube_namespace:nodifi-data.* kube_namespace:gotenberg"
                 },
                 {
                   "name"  = "DD_APM_FILTER_TAGS_REJECT"
@@ -107,7 +107,7 @@ resource "kubectl_manifest" "datadog_agent" {
             },
             {
               "name"  = "DD_CONTAINER_INCLUDE"
-              "value" = "kube_namespace:nodifi-data.* kube_namespace:lightning-platform.* kube_namespace:gotenberg"
+              "value" = "kube_namespace:nodifi-data.* kube_namespace:gotenberg"
             },
             {
               "name"  = "DD_APM_FILTER_TAGS_REJECT"
