@@ -203,3 +203,20 @@ it('correctly updates expected_value_ex_gst using PATCH method', function (): vo
     expect($financialLog)
         ->expected_value_ex_gst->toBe(150.23);
 });
+
+it('can have a pdf url set', function () {
+    $application = Application::factory()->owned($user = $this->resolveActor('user'))->create();
+    $this->actingAs($user);
+
+    postJson('/odata/FinancialLogs', [
+        'application_id' => $application->id,
+        'kind_id' => FinancialLog::brokerage(),
+        'expected_value_ex_gst' => 450,
+        'pdf_url' => 'https://filestorage.test/document.pdf',
+    ])->assertCreated();
+
+    $this->assertDatabaseHas('financial_logs', [
+        'application_id' => $application->id,
+        'pdf_url' => 'https://filestorage.test/document.pdf',
+    ]);
+});

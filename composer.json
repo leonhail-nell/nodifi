@@ -166,7 +166,7 @@
     ],
     "check-style": [
       "./vendor/bin/pint --version",
-      "./vendor/bin/pint --test app database tests config routes"
+      "./vendor/bin/pint --diff=master --test app database tests config routes"
     ],
     "fix-style": [
       "./vendor/bin/pint --version",

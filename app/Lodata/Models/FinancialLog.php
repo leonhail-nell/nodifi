@@ -49,6 +49,7 @@ use Illuminate\Support\Str;
     LodataDateTimeOffset(name: 'last_updated_date', source: 'last_updated_date'),
     LodataDateTimeOffset(name: 'exported_date', source: 'exported_date'),
     LodataString(name: 'external_reference', source: 'external_reference'),
+    LodataString(name: 'pdf_url', source: 'pdf_url'),
     LodataString(name: 'applicant_name', source: 'applicant_name', computed: true),
     LodataString(name: 'owner_group_name', source: 'owner_group_name', computed: true),
     LodataString(name: 'owner_user_name', source: 'owner_user_name', computed: true),
@@ -68,6 +69,7 @@ class FinancialLog extends NodifiFinancialLog
         'date_paid',
         'paid_value_inc_gst',
         'variance_inc_gst',
+        'pdf_url',
         'type',
     ];
 
