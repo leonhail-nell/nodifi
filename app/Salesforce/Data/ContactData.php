@@ -14,6 +14,7 @@ final readonly class ContactData
      */
     public function __construct(
         public string $id,
+        public ?int $ownerId,
         public ?int $mycrmId,
         public ?string $email,
         public ?string $phone,
@@ -31,6 +32,7 @@ final readonly class ContactData
     {
         return new self(
             id: $parameters['Id'] ?? '',
+            ownerId: ($ownerId = $parameters['Owner']['NodifiUserId__c'] ?? null) ? (int) $ownerId : null,
             mycrmId: ($mycrmId = $parameters['MyCRMID__c'] ?? null) ? (int) $mycrmId : null,
             email: $parameters['Email'] ?? null,
             phone: $parameters['Phone'] ?? null,

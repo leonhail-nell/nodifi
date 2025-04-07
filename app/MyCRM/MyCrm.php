@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\MyCRM;
 
+use App\Enums\MyCRM\RequestHeader;
 use App\MyCRM\Exceptions\MyCrmRequestException;
 use RuntimeException;
 use Saloon\Helpers\OAuth2\OAuthConfig;
@@ -45,9 +46,20 @@ class MyCrm extends Connector
             return;
         }
 
+        if (cache()->has('mycrm:access_token')) {
+            $pendingRequest->authenticate(unserialize(cache('mycrm:access_token')));
+
+            return;
+        }
+
         if ($pendingRequest->getRequest() instanceof GetClientCredentialsTokenRequest) {
             return;
         }
+
+        /** @var \Saloon\Http\Auth\AccessTokenAuthenticator */
+        $token = $this->getAccessToken();
+
+        cache()->remember('mycrm:access_token', $token->expiresAt, fn () => serialize($token));
 
         $pendingRequest->authenticate(
             $this->getAccessToken() // @phpstan-ignore-line
@@ -106,7 +118,7 @@ class MyCrm extends Connector
         if ((! isset($this->userId) || blank($this->userId)) &&
             ! $request->getAuthenticator() instanceof NullAuthenticator
         ) {
-            throw new RuntimeException('`X-On-Behalf-Of-User-Id` header is not set');
+            throw new RuntimeException(sprintf('`%s` header is not set', RequestHeader::OnBehalfOfUser->value));
         }
 
         return parent::send($request, $mockClient, $handleRetry);
@@ -115,7 +127,7 @@ class MyCrm extends Connector
     protected function defaultHeaders(): array
     {
         return array_filter([
-            'X-On-Behalf-Of-User-Id' => isset($this->userId) ? $this->userId : null,
+            RequestHeader::OnBehalfOfUser->value => isset($this->userId) ? $this->userId : null,
         ]);
     }
 

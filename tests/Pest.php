@@ -23,6 +23,10 @@
 */
 
 use PHPUnit\Framework\Assert;
+use Saloon\Http\Request;
+use Saloon\Laravel\Facades\Saloon;
+
+use function Illuminate\Support\enum_value;
 
 expect()->extend('toBeOne', function () {
     $this->toBe(1);
@@ -72,6 +76,25 @@ expect()->extend('toOnlyHaveKeys', function (array|string $keys) {
     );
 
     return $this;
+});
+
+expect()->extend('toHaveHeader', function (\BackedEnum|string $name, mixed $expected) {
+    $name = enum_value($name);
+    $class = is_object($this->value) ? $this->value::class : null;
+
+    Assert::assertNotNull($class, 'Expected class, got '.gettype($this->value));
+
+    Assert::assertInstanceOf(Request::class, $this->value, "Expected `{$class}` to be instanceof \Saloon\Http\Request.");
+
+    $headers = Saloon::mockClient()->findResponseByRequest($class)->getPendingRequest()->headers()->all();
+
+    Assert::assertArrayHasKey($name, $headers, "Expected header `{$name}` was not sent.");
+
+    Assert::assertEquals(
+        $actual = $headers[$name],
+        $expected,
+        "Expected header `{$name}` to equal `{$expected}`. Got `{$actual}`",
+    );
 });
 
 /*

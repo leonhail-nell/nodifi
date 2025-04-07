@@ -11,6 +11,7 @@ describe(UpdateEntityData::class, function () {
     it('maps a salesforce person onto a mycrm entity', function () {
         $contact = new AccountData(
             id: '0019200000jDcahAAC',
+            ownerId: null,
             mycrmId: null,
             email: 'testing.company@nodifi.test',
             entityType: 'Company',

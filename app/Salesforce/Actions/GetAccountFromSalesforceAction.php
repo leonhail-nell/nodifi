@@ -24,6 +24,7 @@ class GetAccountFromSalesforceAction extends SalesforceAction
     protected function defaultFields(): array
     {
         return [
+            'Owner.NodifiUserId__c',
             'MyCRM_ID__c',
             'Email__c',
             'EntityType__c',

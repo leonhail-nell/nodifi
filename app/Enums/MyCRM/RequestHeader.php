@@ -11,4 +11,6 @@ enum RequestHeader: string
     case MyCrmUserIdentifier = 'MyCrm-User-Id';
 
     case NodifiApplicationType = 'Nodifi-Application-Type';
+
+    case OnBehalfOfUser = 'X-On-Behalf-Of-User-Id';
 }

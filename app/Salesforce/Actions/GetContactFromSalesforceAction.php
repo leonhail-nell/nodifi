@@ -39,6 +39,7 @@ final class GetContactFromSalesforceAction extends SalesforceAction
     protected function defaultFields(): array
     {
         return [
+            'Owner.NodifiUserId__c',
             'MyCRMID__c',
             'Email',
             'MobilePhone',

@@ -41,6 +41,7 @@ describe(CreateEntityData::class, function () {
     it('maps a salesforce account onto a mycrm entity', function () {
         $account = new AccountData(
             id: '0019200000jDcahAAC',
+            ownerId: null,
             mycrmId: null,
             email: 'testing.company@nodifi.test',
             entityType: 'Company',

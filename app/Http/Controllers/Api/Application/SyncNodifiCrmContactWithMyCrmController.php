@@ -32,11 +32,7 @@ class SyncNodifiCrmContactWithMyCrmController
         protected MyCrm $mycrm,
         protected GetAccountFromSalesforceAction $getSalesforceAccount,
         protected GetContactFromSalesforceAction $getSalesforceContact,
-    ) {
-        $this->adviser = (int) User::where('id', $this->request->integer('userId'))->value('mycrm_id');
-
-        $this->mycrm->onBehalfOfUser($this->adviser);
-    }
+    ) {}
 
     /**
      * @throws \InvalidArgumentException If an unhandled SalesforceObject is encountered
@@ -56,6 +52,8 @@ class SyncNodifiCrmContactWithMyCrmController
     {
         $account = $this->getSalesforceAccount->__invoke($this->request->input('id'));
 
+        $this->adviser = $this->fetchMyCrmUserId($account->ownerId);
+
         return filled($account->mycrmId)
             ? $this->updateExistingEntity($account)
             : $this->createNewEntity($account);
@@ -65,6 +63,8 @@ class SyncNodifiCrmContactWithMyCrmController
     {
         $contact = $this->getSalesforceContact->__invoke($this->request->input('id'));
 
+        $this->adviser = $this->fetchMyCrmUserId($contact->ownerId);
+
         return filled($contact->mycrmId)
             ? $this->updateExistingPerson($contact)
             : $this->createNewPerson($contact);
@@ -72,14 +72,16 @@ class SyncNodifiCrmContactWithMyCrmController
 
     private function createNewEntity(AccountData $account): ResourceCreatedResponse
     {
-        return new ResourceCreatedResponse($this->mycrm->entities()->create(
-            CreateEntityData::fromNodifiCrm($account)->withAdviserId($this->adviser)
-        ));
+        return new ResourceCreatedResponse(
+            $this->mycrm->onBehalfOfUser($this->adviser)->entities()->create(
+                CreateEntityData::fromNodifiCrm($account)->withAdviserId($this->adviser)
+            )
+        );
     }
 
     private function createNewPerson(ContactData $contact): ResourceCreatedResponse
     {
-        $person = $this->mycrm->people()->create(
+        $person = $this->mycrm->onBehalfOfUser($this->adviser)->people()->create(
             CreatePersonData::fromNodifiCrm($contact)->withAdviserId($this->adviser)
         );
 
@@ -88,18 +90,31 @@ class SyncNodifiCrmContactWithMyCrmController
         return new ResourceCreatedResponse($person);
     }
 
-    private function syncSegmentationData(int $mycrmId, ContactData $data): void
+    private function fetchMyCrmUserId(?int $nodifiUserId): int
     {
-        $this->mycrm->people()->segmentation($mycrmId, Arr::pluck($data->campaigns, 'name'));
+        if (is_null($nodifiUserId)) {
+            throw new BadRequestResponse('Unable to sync entity. No owner reference.');
+        }
+
+        if (is_null($id = User::active()->where('id', $nodifiUserId)->value('mycrm_id'))) {
+            throw BadRequestResponse::inactiveOrMissingMyCrmReference();
+        }
+
+        return (int) $id;
+    }
+
+    private function syncSegmentationData(int $mycrmId, ContactData $contact): void
+    {
+        $this->mycrm->onBehalfOfUser($this->adviser)
+            ->people()
+            ->segmentation($mycrmId, Arr::pluck($contact->campaigns, 'name'));
     }
 
     private function updateExistingEntity(AccountData $account): Responsable
     {
-        if (is_null($account->mycrmId)) {
-            return new BadRequestResponse("Unable to update entity `{$account->id}`. No MyCRM reference.");
-        }
+        throw_if(blank($account->mycrmId), BadRequestResponse::inactiveOrMissingMyCrmReference());
 
-        $this->mycrm->entities()->update(
+        $this->mycrm->onBehalfOfUser($this->adviser)->entities()->update(
             $account->mycrmId,
             UpdateEntityData::fromNodifiCrm($account)
         );
@@ -109,11 +124,9 @@ class SyncNodifiCrmContactWithMyCrmController
 
     private function updateExistingPerson(ContactData $contact): Responsable
     {
-        if (is_null($contact->mycrmId)) {
-            return new BadRequestResponse("Unable to update person `{$contact->id}`. No MyCRM reference.");
-        }
+        throw_if(blank($contact->mycrmId), BadRequestResponse::inactiveOrMissingMyCrmReference());
 
-        $this->mycrm->people()->update(
+        $this->mycrm->onBehalfOfUser($this->adviser)->people()->update(
             $contact->mycrmId,
             UpdatePersonData::fromNodifiCrm($contact)
         );

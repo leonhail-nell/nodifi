@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Requests\Api;
 
 use App\Salesforce\Enums\SalesforceObject;
-use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -26,11 +25,6 @@ class SyncNodifiCrmContactWithMyCrmRequest extends FormRequest
             'type' => [
                 'required',
                 Rule::enum(SalesforceObject::class),
-            ],
-            'userId' => [
-                'required',
-                'numeric',
-                Rule::exists(User::class, 'id')->where('active', 1)->whereNotNull('mycrm_id'),
             ],
         ];
     }
