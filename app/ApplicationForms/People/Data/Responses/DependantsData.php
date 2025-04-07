@@ -26,6 +26,7 @@ class DependantsData extends Data
                 ->replace(' ', '')
                 ->explode(',')
                 ->filter(fn ($str) => filled($str))
+                ->values()
                 ->toArray()
         );
     }

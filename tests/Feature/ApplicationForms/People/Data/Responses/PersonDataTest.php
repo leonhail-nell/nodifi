@@ -27,6 +27,15 @@ describe('person data transfer object', function () {
         ]));
     })->throws(BadMethodCallException::class);
 
+    it('filters ages of dependants', function () {
+        expect(PersonData::from(Person::make([
+            'age_of_dependants' => ',2,3',
+        ])))->dependants->ageOfDependants->toBe([
+            '2',
+            '3',
+        ]);
+    });
+
     dataset('people', function () {
         yield 'empty person' => [
             fn () => new Person(),
