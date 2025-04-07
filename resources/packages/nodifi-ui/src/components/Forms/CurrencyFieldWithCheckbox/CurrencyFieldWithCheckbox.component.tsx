@@ -43,7 +43,7 @@ export const CurrencyFieldWithCheckbox = <
             <InputAdornment
               position="end"
               sx={(theme) => ({
-                backgroundColor: theme.palette.grey[50],
+                backgroundColor: rest.disabled ? theme.palette.grey[200] : theme.palette.grey[50],
                 paddingLeft: 1.5,
                 marginLeft: 0,
                 maxHeight: '40px',
@@ -51,7 +51,7 @@ export const CurrencyFieldWithCheckbox = <
             >
               <FormControlLabel
                 label={checkboxLabel}
-                control={<CheckboxField control={rest.control} name={checkboxName} />}
+                control={<CheckboxField control={rest.control} name={checkboxName} disabled={rest.disabled} />}
               />
             </InputAdornment>
           ),

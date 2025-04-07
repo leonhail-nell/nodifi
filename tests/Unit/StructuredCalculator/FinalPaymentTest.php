@@ -170,7 +170,8 @@ describe('Final payment without structured payments', function () {
                 brokerageMethod: FinancialMethod::Dollar,
                 brokerageAmount: Money::make(1_584.00),
                 fundingAmount: Money::make(39_600),
-                financedFees: Money::make(531.82),
+                establishmentFee: Money::make(531.82),
+                establishmentFeeFinanced: true,
                 itcApplicable: true,
             )
         );

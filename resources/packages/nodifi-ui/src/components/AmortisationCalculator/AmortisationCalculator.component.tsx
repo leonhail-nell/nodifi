@@ -473,11 +473,16 @@ export const AmortisationCalculator = ({
             <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Fee Details</Typography>
+                {!isQuoteCalculator && (
+                  <Typography variant="small">
+                    The Fee Details are populated from this application's loan details.
+                  </Typography>
+                )}
               </Stack>
             </Grid>
 
             <Grid size={{ xs: 12, md: 9 }}>
-              <AmortisationCalculatorFeeDetails control={control} />
+              <AmortisationCalculatorFeeDetails control={control} setValue={setValue} watch={watch} />
             </Grid>
           </Grid>
 

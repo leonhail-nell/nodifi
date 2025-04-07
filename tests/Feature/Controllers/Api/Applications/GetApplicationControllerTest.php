@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
+use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -193,4 +194,30 @@ it('resolves the product type when not valid', function () {
         ->assertJson([
             'productType' => null,
         ]);
+});
+
+it('returns a summation of all financed and upfront fees', function () {
+    $application = Application::factory()->withLoan()->consumerIndividual()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    $application->loan->update([
+        'actual_bank_fees' => 1000,
+        'bank_fees_financed' => true,
+        'actual_risk_fee' => 2000,
+        'risk_fee_financed' => true,
+        'actual_ppsr_fee' => 10,
+        'ppsr_fee_financed' => false,
+    ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json('loan'))
+            ->totalFinancedFees->value->toBe('3000.00')
+            ->totalUpfrontFees->value->toBe('10.00')
+        );
 });

@@ -11,6 +11,8 @@ const transformRequest = ({
 } => {
   return {
     ...input,
+    financedFees: output.financedFees.value,
+    upfrontFees: output.upfrontFees.value,
     type: fromApplicationProductType(input.type),
     lender: input.lender?.slug ?? null,
     otherLenderName: input.otherLenderName ?? '',

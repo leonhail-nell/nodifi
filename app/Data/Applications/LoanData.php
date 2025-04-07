@@ -62,6 +62,8 @@ class LoanData extends Data
         public bool $otherBankFeesFinanced,
         public bool $bankFeesFinanced,
         public MoneyData $actualLenderRebate,
+        public MoneyData $totalFinancedFees,
+        public MoneyData $totalUpfrontFees,
     ) {}
 
     public static function fromLoan(Loan $loan): self
@@ -116,6 +118,8 @@ class LoanData extends Data
             $loan->other_bank_fees_financed,
             $loan->bank_fees_financed,
             MoneyData::from($loan->actual_lender_rebate),
+            MoneyData::from($loan->total_financed_fees),
+            MoneyData::from($loan->total_upfront_fees),
         );
     }
 }

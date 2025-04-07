@@ -103,4 +103,26 @@ describe(AmortisationFormData::class, function () {
         ])->withLoanDetails($loan))
             ->type->toBe(ProductType::ConsumerLoan);
     });
+
+    it('consistently formats fee values when creating from an array', function () {
+        $data = AmortisationFormData::fromArray([
+            'type' => ProductType::ConsumerLoan->value,
+            'originationFee' => '10',
+            'lenderRebate' => '20',
+            'establishmentFee' => '30',
+            'riskFee' => '40',
+            'ppsrFee' => '50',
+            'otherBankFees' => '60',
+            'monthlyFee' => '70',
+        ]);
+
+        expect($data)
+            ->originationFee->toBe('10.00')
+            ->lenderRebate->toBe('20.00')
+            ->establishmentFee->toBe('30.00')
+            ->riskFee->toBe('40.00')
+            ->ppsrFee->toBe('50.00')
+            ->otherBankFees->toBe('60.00')
+            ->monthlyFee->toBe('70.00');
+    });
 });

@@ -63,7 +63,8 @@ describe(Input::class, function () {
             type: ProductType::ChattelMortgageSSA,
             annualInterestRate: 8.54,
             fundingAmount: Money::make(65_000),
-            financedFees: Money::make(250),
+            establishmentFee: Money::make(250),
+            establishmentFeeFinanced: true,
         ))
             ->financedAmountExBrokerage->toEqual(Money::make(65_250))
             ->totalFinancedAmount->toEqual(Money::make(65_250));
@@ -288,6 +289,25 @@ describe(Input::class, function () {
             type: ProductType::PersonalLoan,
         ))->withLoanDetails($application->loan))
             ->type->toBe(ProductType::PersonalLoan);
+    });
+
+    it('calculates financed and upfront fees correctly', function () {
+        expect(new Input(
+            type: ProductType::ChattelMortgageSSA,
+            originationFee: Money::make(250.00),
+            originationFeeFinanced: true,
+            lenderRebate: Money::make(10.00),
+            establishmentFee: Money::make(250.00),
+            establishmentFeeFinanced: true,
+            riskFee: Money::make(10.00),
+            riskFeeFinanced: false,
+            ppsrFee: Money::make(10.00),
+            ppsrFeeFinanced: false,
+            otherBankFees: Money::make(10.00),
+            otherBankFeesFinanced: false,
+        ))
+            ->financedFees->toFloat()->toBe(500.00)
+            ->upfrontFees->toFloat()->toBe(30.00);
     });
 });
 

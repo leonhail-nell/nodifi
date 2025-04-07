@@ -1,23 +1,30 @@
 import { CurrencyFieldWithCheckbox, FieldWrapper } from '@/components';
-import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
 import { FormLabel } from '@mui/material';
-import { Control, FieldPath } from 'react-hook-form';
+import { Control, FieldPath, FieldValues } from 'react-hook-form';
 
-type FeeFinancedRowProps = {
-  control: Control<EditLoanSpecificDetailsSchemaType>;
-  checkboxFieldName: FieldPath<EditLoanSpecificDetailsSchemaType>;
-  currencyFieldName: FieldPath<EditLoanSpecificDetailsSchemaType>;
+interface FeeFinancedRowProps<
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+> {
+  control: Control<TFieldValues>;
+  currencyFieldName: TName;
+  checkboxFieldName: TName;
   fieldId: string;
   label: string;
-};
+  disabled?: boolean;
+}
 
-export const FeeFinancedRow = ({
+export const FeeFinancedRow = <
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({
   control,
-  checkboxFieldName,
   currencyFieldName,
+  checkboxFieldName,
   fieldId,
   label,
-}: FeeFinancedRowProps) => {
+  disabled = false,
+}: FeeFinancedRowProps<TFieldValues, TName>) => {
   return (
     <>
       <FormLabel id={`${fieldId}Label`} htmlFor={fieldId} sx={{ marginBottom: 0.5 }}>
@@ -36,6 +43,7 @@ export const FeeFinancedRow = ({
             checkboxLabel={'Financed'}
             decimalScale={2}
             placeholder={'0.00'}
+            disabled={disabled}
           />
         )}
       />

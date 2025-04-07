@@ -42,6 +42,10 @@ final readonly class Input
      */
     public int $goalSeekTarget;
 
+    public Money $financedFees;
+
+    public Money $upfrontFees;
+
     public Money $financedAmountExBrokerage;
 
     public Money $totalFinancedAmount;
@@ -101,8 +105,17 @@ final readonly class Input
         public Money $payoutAmount = new Money(0),
 
         // Fee details
-        public Money $upfrontFees = new Money(0),
-        public Money $financedFees = new Money(0),
+        public Money $originationFee = new Money(0),
+        public bool $originationFeeFinanced = false,
+        public Money $lenderRebate = new Money(0),
+        public Money $establishmentFee = new Money(0),
+        public bool $establishmentFeeFinanced = false,
+        public Money $riskFee = new Money(0),
+        public bool $riskFeeFinanced = false,
+        public Money $ppsrFee = new Money(0),
+        public bool $ppsrFeeFinanced = false,
+        public Money $otherBankFees = new Money(0),
+        public bool $otherBankFeesFinanced = false,
         public Money $monthlyFee = new Money(0),
 
         public bool $itcApplicable = false,
@@ -127,6 +140,8 @@ final readonly class Input
         $this->brokeragePercentage = BigDecimal::of($brokeragePercentage);
 
         $this->calculateLeaseInputs();
+        $this->financedFees = $this->calculateFinancedFees();
+        $this->upfrontFees = $this->calculateUpfrontFees();
 
         // (Novated) Lease-specific calculations
         $this->calculateNonClaimableGst();
@@ -162,18 +177,27 @@ final readonly class Input
             depositAmount: $request->money('cashDeposit'),
             tradeInAmount: $request->money('tradeInAmount'),
             payoutAmount: $request->money('payoutAmount'),
-            upfrontFees: $request->money('upfrontFees'),
-            financedFees: $request->money('financedFees'),
+            originationFee: $request->money('originationFee'),
+            originationFeeFinanced: $request->boolean('originationFeeFinanced'),
+            lenderRebate: $request->money('lenderRebate'),
+            establishmentFee: $request->money('establishmentFee'),
+            establishmentFeeFinanced: $request->boolean('establishmentFeeFinanced'),
+            riskFee: $request->money('riskFee'),
+            riskFeeFinanced: $request->boolean('riskFeeFinanced'),
+            ppsrFee: $request->money('ppsrFee'),
+            ppsrFeeFinanced: $request->boolean('ppsrFeeFinanced'),
+            otherBankFees: $request->money('otherBankFees'),
+            otherBankFeesFinanced: $request->boolean('otherBankFeesFinanced'),
             monthlyFee: $request->money('monthlyFee'),
             itcApplicable: $request->boolean('itcApplies'),
             brokerageMethod: $request->enum('brokerage.method', FinancialMethod::class),
             brokerageAmount: $request->money('brokerage.amount'),
-            additionalPayments: $request->collect('structuredPayments')->map(AdditionalPayment::fromArray(...)),
             costOfGoodsSubjectToGst: $request->money('purchaseAmount'),
             totalGstFreeAmount: $request->money('gstFreeAmount'),
             isCarLoan: $request->boolean('isCarLoan'),
             lctApplies: $request->boolean('lctApplies'),
             isFuelEfficient: $request->boolean('fuelEfficient'),
+            additionalPayments: $request->collect('structuredPayments')->map(AdditionalPayment::fromArray(...)),
             purchaseAmountExGst: $request->money('purchaseAmountExGst'),
             isGstExempt: $request->boolean('isGstExempt'),
         );
@@ -213,18 +237,27 @@ final readonly class Input
             depositAmount: $this->depositAmount,
             tradeInAmount: $this->tradeInAmount,
             payoutAmount: $this->payoutAmount,
-            upfrontFees: $this->upfrontFees,
-            financedFees: $this->financedFees,
+            originationFee: $this->originationFee,
+            originationFeeFinanced: $this->originationFeeFinanced,
+            lenderRebate: $this->lenderRebate,
+            establishmentFee: $this->establishmentFee,
+            establishmentFeeFinanced: $this->establishmentFeeFinanced,
+            riskFee: $this->riskFee,
+            riskFeeFinanced: $this->riskFeeFinanced,
+            ppsrFee: $this->ppsrFee,
+            ppsrFeeFinanced: $this->ppsrFeeFinanced,
+            otherBankFees: $this->otherBankFees,
+            otherBankFeesFinanced: $this->otherBankFeesFinanced,
             monthlyFee: $this->monthlyFee,
             itcApplicable: $this->itcApplicable,
             brokerageMethod: $this->brokerageMethod,
             brokerageAmount: $this->brokerageAmount,
-            additionalPayments: $this->additionalPayments,
             costOfGoodsSubjectToGst: $this->costOfGoodsSubjectToGst,
             totalGstFreeAmount: $this->totalGstFreeAmount,
             isCarLoan: $this->isCarLoan,
             lctApplies: $this->lctApplies,
             isFuelEfficient: $this->isFuelEfficient,
+            additionalPayments: $this->additionalPayments,
             purchaseAmountExGst: $this->purchaseAmountExGst,
             isGstExempt: $this->isGstExempt,
         );
@@ -430,5 +463,31 @@ final readonly class Input
                 default => $this->periods - 1,
             },
         ];
+    }
+
+    private function calculateFinancedFees(): Money
+    {
+        $financedFees = collect([
+            $this->originationFeeFinanced ? Money::make($this->originationFee) : Money::make(0),
+            $this->establishmentFeeFinanced ? Money::make($this->establishmentFee) : Money::make(0),
+            $this->riskFeeFinanced ? Money::make($this->riskFee) : Money::make(0),
+            $this->ppsrFeeFinanced ? Money::make($this->ppsrFee) : Money::make(0),
+            $this->otherBankFeesFinanced ? Money::make($this->otherBankFees) : Money::make(0),
+        ]);
+
+        return Money::make(0)->add(...$financedFees);
+    }
+
+    private function calculateUpfrontFees(): Money
+    {
+        $upfrontFees = collect([
+            ! $this->originationFeeFinanced ? Money::make($this->originationFee) : Money::make(0),
+            ! $this->establishmentFeeFinanced ? Money::make($this->establishmentFee) : Money::make(0),
+            ! $this->riskFeeFinanced ? Money::make($this->riskFee) : Money::make(0),
+            ! $this->ppsrFeeFinanced ? Money::make($this->ppsrFee) : Money::make(0),
+            ! $this->otherBankFeesFinanced ? Money::make($this->otherBankFees) : Money::make(0),
+        ]);
+
+        return Money::make(0)->add(...$upfrontFees);
     }
 }

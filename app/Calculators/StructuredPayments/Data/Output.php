@@ -44,6 +44,8 @@ final class Output extends CalculatorOutput
         public readonly Money $luxuryCarTax = new Money(0),
         public readonly Money $nonClaimableGst = new Money(0),
         public readonly Money $gstAmount = new Money(0),
+        public readonly Money $financedFees = new Money(0),
+        public readonly Money $upfrontFees = new Money(0),
     ) {
         $this->totalRepayments = $this->schedule->reduce(
             callback: fn (Money $carry, ScheduledPayment $payment) => $carry->plus($payment->amount),

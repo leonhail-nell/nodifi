@@ -193,8 +193,6 @@ describe('Update structured payments calculator', function () {
                     'amount' => '0.00',
                     'percentage' => '0.00',
                 ],
-                'upfrontFees' => '0.00',
-                'financedFees' => '0.00',
                 'monthlyFee' => '0.00',
                 'brokerage' => [
                     'method' => '$',
@@ -231,8 +229,6 @@ describe('Update structured payments calculator', function () {
                 'amount' => '0.00',
                 'percentage' => '50.00',
             ],
-            'upfrontFees' => '666.00',
-            'financedFees' => '555.00',
             'monthlyFee' => '444.00',
             'brokerage' => [
                 'method' => '%',
@@ -421,8 +417,6 @@ describe('Update structured payments calculator by ID', function () {
                     'amount' => '0.00',
                     'percentage' => '0.00',
                 ],
-                'upfrontFees' => '0.00',
-                'financedFees' => '0.00',
                 'monthlyFee' => '0.00',
                 'brokerage' => [
                     'method' => '$',
@@ -458,8 +452,6 @@ describe('Update structured payments calculator by ID', function () {
                 'amount' => '0.00',
                 'percentage' => '50.00',
             ],
-            'upfrontFees' => '666.00',
-            'financedFees' => '555.00',
             'monthlyFee' => '444.00',
             'brokerage' => [
                 'method' => '%',

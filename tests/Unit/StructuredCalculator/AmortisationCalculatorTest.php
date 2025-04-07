@@ -71,7 +71,8 @@ describe('calculate amortisation rates', function () {
             balloonMethod: FinancialMethod::Dollar,
             balloonAmount: Money::make(10_000),
             brokerageAmount: Money::make(2_000),
-            financedFees: Money::make(250),
+            establishmentFee: Money::make(250),
+            establishmentFeeFinanced: true,
             annualInterestRate: 8.54,
         );
 

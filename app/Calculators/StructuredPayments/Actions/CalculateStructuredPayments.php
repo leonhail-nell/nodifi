@@ -39,6 +39,8 @@ class CalculateStructuredPayments
             nonClaimableGst: $calculator->input->nonClaimableGst,
             claimableGst: $calculator->input->claimableGst,
             gstAmount: $calculator->input->gstAmount,
+            financedFees: $input->financedFees,
+            upfrontFees: $input->upfrontFees,
         );
     }
 }

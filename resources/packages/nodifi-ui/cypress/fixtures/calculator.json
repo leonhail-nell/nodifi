@@ -35,8 +35,16 @@
                     "amount": "0.00",
                     "percentage": "0.00"
                 },
-                "upfrontFees": "0.00",
-                "financedFees": "0.00",
+                "originationFeeFinanced": true,
+                "lenderRebate": "0.00",
+                "establishmentFee": "0.00",
+                "establishmentFeeFinanced": true,
+                "riskFee": "0.00",
+                "riskFeeFinanced": true,
+                "ppsrFee": "0.00",
+                "ppsrFeeFinanced": true,
+                "otherBankFees": "0.00",
+                "otherBankFeesFinanced": true,
                 "monthlyFee": "0.00",
                 "brokerage": {
                     "method": "$",
@@ -2097,6 +2105,14 @@
                     "currency": "$0.00"
                 },
                 "gstAmount": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                },
+                "upfrontFees": {
+                    "value": "0.00",
+                    "currency": "$0.00"
+                },
+                "financedFees": {
                     "value": "0.00",
                     "currency": "$0.00"
                 }

@@ -121,15 +121,55 @@ class CalculateStructuredPaymentsRequest extends FormRequest
                 'numeric',
                 'min:0',
             ],
-            'upfrontFees' => [
+            'originationFee' => [
                 'nullable',
                 'numeric',
                 'min:0',
             ],
-            'financedFees' => [
+            'originationFeeFinanced' => [
+                'nullable',
+                'boolean',
+            ],
+            'lenderRebate' => [
                 'nullable',
                 'numeric',
                 'min:0',
+            ],
+            'establishmentFee' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'establishmentFeeFinanced' => [
+                'nullable',
+                'boolean',
+            ],
+            'riskFee' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'riskFeeFinanced' => [
+                'nullable',
+                'boolean',
+            ],
+            'ppsrFee' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'ppsrFeeFinanced' => [
+                'nullable',
+                'boolean',
+            ],
+            'otherBankFees' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'otherBankFeesFinanced' => [
+                'nullable',
+                'boolean',
             ],
             'monthlyFee' => [
                 'nullable',

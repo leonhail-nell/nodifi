@@ -73,6 +73,8 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->where('nonClaimableGst.value', '0.00')
                 ->where('gstAmount.value', '0.00')
                 ->where('shouldDisplayRemainingPrincipal', true)
+                ->where('financedFees.value', '0.00')
+                ->where('upfrontFees.value', '0.00')
                 ->has('schedule', 60)
             );
     });
@@ -128,6 +130,8 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->where('nonClaimableGst.value', '0.00')
                 ->where('gstAmount.value', '0.00')
                 ->where('shouldDisplayRemainingPrincipal', true)
+                ->where('financedFees.value', '0.00')
+                ->where('upfrontFees.value', '0.00')
                 ->has('schedule', 60)
             );
     });
@@ -184,6 +188,8 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->where('nonClaimableGst.value', $isGreaterThanZero)
                 ->where('gstAmount.value', $isGreaterThanZero)
                 ->where('shouldDisplayRemainingPrincipal', true)
+                ->where('financedFees.value', '0.00')
+                ->where('upfrontFees.value', '0.00')
                 ->has('schedule', 60)
             );
     });
