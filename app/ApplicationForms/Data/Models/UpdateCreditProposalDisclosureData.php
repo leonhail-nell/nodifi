@@ -50,7 +50,6 @@ class UpdateCreditProposalDisclosureData extends Data
     {
         return static::defaultOptional([
             'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
-            'tmd_client_recommendation_reason' => $request->input('recommendationReason') ?: '',
             'tmd_client_recommendation_reason_other' => $request->validated('whyCustomerDoesNotMeetTargetMarket'),
         ]);
     }

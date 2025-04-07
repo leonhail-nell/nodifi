@@ -22,10 +22,6 @@ class SaveCpddPreferenceRequest extends FormRequest
                 'string',
                 'max:255',
             ],
-            'recommendationReason' => [
-                'nullable',
-                'string',
-            ],
             'meetsTargetMarketDetermination' => [
                 'nullable',
                 'boolean',

@@ -18,30 +18,6 @@ export const ApplicationQuoteCpddPreferenceForm = () => {
   return (
     <Stack spacing={2}>
       <Box>
-        <Typography>Please provide the rationale for why this is the recommendation.</Typography>
-      </Box>
-
-      <FieldWrapper
-        fieldId={'recommendationReason'}
-        label="Recommendation Reason"
-        error={!!errors.recommendationReason}
-        errorMessage={errors.recommendationReason?.message}
-        renderField={(error) => (
-          <TextField
-            multiline
-            rows={3}
-            {...register(`recommendationReason`)}
-            error={error}
-            slotProps={{
-              htmlInput: {
-                maxLength: -1,
-              },
-            }}
-          />
-        )}
-      />
-
-      <Box>
         <Grid container spacing={2} alignItems={'center'} justifyContent={'space-between'}>
           <Grid item xs={8}>
             <Typography>

@@ -180,7 +180,6 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
     shouldUnregister: true,
     mode: 'onBlur',
     defaultValues: {
-      recommendationReason: '',
       meetsTargetMarketDetermination: null,
       whyCustomerDoesNotMeetTargetMarket: '',
     },
