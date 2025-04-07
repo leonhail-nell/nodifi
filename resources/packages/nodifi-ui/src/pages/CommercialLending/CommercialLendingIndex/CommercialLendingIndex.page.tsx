@@ -74,24 +74,22 @@ export const CommercialLendingIndex = () => {
     if (embed === NodifiIntegrations.mycrm && isAccessible('canViewGroups')) {
       return [
         {
-          label: 'Credit Paper',
-          icon: Add,
-          onClick: () => (window.location.href = '/credit-paper/create'),
-        },
-        {
           label: 'Branding Settings',
           icon: Settings,
           onClick: () => (window.location.href = '/settings/group'),
         },
       ];
     }
-    return [
-      {
-        label: 'Credit Paper',
-        icon: Add,
-        onClick: () => (window.location.href = '/credit-paper/create'),
-      },
-    ];
+
+    if (!embed) {
+      return [
+        {
+          label: 'Credit Paper',
+          icon: Add,
+          onClick: () => (window.location.href = '/credit-paper/create'),
+        },
+      ];
+    }
   }, [embed, isAccessible]);
 
   return (
