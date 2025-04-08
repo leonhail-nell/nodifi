@@ -13,4 +13,13 @@ enum EntityType: string
     case SoleTrader = 'SoleTrader';
 
     case Trust = 'Trust';
+
+    public static function fromNodifiCrm(?string $type): static
+    {
+        return match ($type) {
+            'Sole Trader' => self::SoleTrader,
+            '', null => self::Company,
+            default => self::from($type),
+        };
+    }
 }
