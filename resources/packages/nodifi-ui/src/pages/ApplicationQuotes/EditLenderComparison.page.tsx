@@ -50,13 +50,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
-  const { data: lenderResources } = useLenderResources({
-    type: 'knowledge',
-    loanType: NodifiBrokerBibleEnumsLoanType.Secured,
-    applicantType: application?.isCommercial
-      ? NodifiBrokerBibleEnumsApplicantType.Commercial
-      : NodifiBrokerBibleEnumsApplicantType.Consumer,
-  });
+  const { data: lenderResources } = useLenderResources({ type: 'knowledge' });
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {
     useErrorBoundary: true,
   });
