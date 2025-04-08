@@ -9,6 +9,7 @@ use App\Nodifi\Lixi\Concerns\AssociatesIncome;
 use App\Nodifi\Lixi\Concerns\IdentifiesAddress;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson;
+use App\Nodifi\Lixi\Resources\Types\Phone;
 use Illuminate\Support\Arr;
 
 class AssociatePersonApplicantIncome extends LixiAction
@@ -27,16 +28,17 @@ class AssociatePersonApplicantIncome extends LixiAction
 
                 $isPAYG = $kind?->equals(Income::PAYGEmployment()) ?: false;
                 $employer = $this->employer($income);
-                $contact = $this->contactPerson($employer);
+                $contactPerson = $this->contactPerson($employer);
+                $contactPhone = $this->contactPhone($employer);
 
                 $this->associateIncome(array_merge(Arr::except($income, ['employer_id']), [
                     'abn' => $employer->ABN ?? null,
-                    'address_id' => $this->identifyAddress($contact?->contact?->x_Address),
-                    'business_name' => ($isPAYG === false) ? $employer?->businessName : null,
-                    'contact_person_direct_mobile' => ($isPAYG === false) ? $contact?->contact?->mobile?->number : null,
-                    'employment_contact_phone' => $isPAYG ? $contact?->contact?->number() : null,
+                    'address_id' => $this->identifyAddress($contactPerson?->contact?->x_Address),
+                    'business_name' => ($isPAYG === false) ? ($employer?->businessName ?: $employer?->companyName) : null,
+                    'contact_person_direct_mobile' => ($isPAYG === false) ? $contactPhone?->number : null,
+                    'employment_contact_phone' => $isPAYG ? $contactPerson?->contact?->number() : null,
                     'employer_name' => $isPAYG ? $employer?->companyName : null,
-                    'employment_contact_person' => $isPAYG ? $contact?->name() : null,
+                    'employment_contact_person' => $isPAYG ? $contactPerson?->name() : null,
                 ]));
             });
     }
@@ -59,5 +61,23 @@ class AssociatePersonApplicantIncome extends LixiAction
         return $this->getPackage()->resource(
             $relatedCompany->contact->contactPerson?->x_ContactPerson
         );
+    }
+
+    private function contactPhone(?RelatedCompany $relatedCompany): ?Phone
+    {
+        if (blank($relatedCompany)) {
+            return null;
+        }
+
+        if (blank($relatedCompany->contact)) {
+            return null;
+        }
+
+        return match (true) {
+            ! is_null($person = $this->contactPerson($relatedCompany)) => $person->contact?->mobile,
+            filled($relatedCompany->contact->officeMobile) => $relatedCompany->contact->officeMobile,
+            filled($relatedCompany->contact->officePhone) => $relatedCompany->contact->officePhone,
+            default => null,
+        };
     }
 }

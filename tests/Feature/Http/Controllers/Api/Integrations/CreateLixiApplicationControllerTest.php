@@ -205,4 +205,52 @@ describe(CreateLixiApplicationController::class, function () {
 
         Storage::assertExists('lixi-request-1CMjP7nqwGXnyNbPzsg3cy');
     });
+
+    it('handles self employed application', function () {
+        /** @var \App\Models\Passport\Client */
+        $client = test()->createClient();
+
+        Passport::actingAsClient(client: $client, scopes: [
+            Scope::LoanOptionsIntegration->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'loan.options@nodifi.test',
+        ]);
+
+        $application = postJson(
+            uri: route('client.integrations.lixi.applications.create'),
+            data: [
+                'data' => $this->fixture('lixi/package/loan-options-pkg-19ede6c8-49e6-4312-a7ba-3058fe3b2394'),
+            ],
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ],
+        )
+            ->assertCreated()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->where('message', 'Application successfully created')
+                ->whereType('id', 'string')
+            )
+            ->json('id');
+
+        $application = Application::query()
+            ->with('people.incomes', 'expenses', 'liabilities', 'assets', 'lead')
+            ->firstWhere('guid', $application);
+
+        expect($application)
+            ->group_id->toBe($group->id)
+            ->owner_user_id->toBe($user->id)
+            ->people->toHaveCount(1)
+            ->expenses->toHaveCount(4)
+            ->liabilities->toHaveCount(3)
+            ->assets->toHaveCount(4)
+            ->lead->not->toBeNull()
+            ->lead->form->toEqual(Form::loanOptions())
+            ->and($application->people->first()->currentIncome())
+            ->business_name->toBe('TEST')
+            ->contact_person_direct_mobile->toBe('0451111111');
+    });
 });
