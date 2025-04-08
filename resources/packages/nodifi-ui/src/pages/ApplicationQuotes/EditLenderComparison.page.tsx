@@ -473,7 +473,11 @@ export const EditLenderComparison = () => {
         onSave={handleDrawerSave}
       />
 
-      <ApplicationQuoteUpdateLoanDetailsDrawer lender={lender} onSave={handleDrawerSave} />
+      <ApplicationQuoteUpdateLoanDetailsDrawer
+        lender={lender}
+        selectedQuote={selectedQuote}
+        onSave={handleDrawerSave}
+      />
       <LenderKnowledgeDrawer selectedLenderKnowledge={selectedLenderKnowledge} />
     </PageContainer>
   );

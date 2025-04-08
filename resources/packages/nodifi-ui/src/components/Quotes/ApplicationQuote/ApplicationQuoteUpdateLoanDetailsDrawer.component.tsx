@@ -1,18 +1,20 @@
-import { BaseDrawer } from '@/components';
-import { Modal } from '@/constants';
+import { ApplicationQuoteDetails, BaseDrawer, SelectedApplicationQuote } from '@/components';
+import { LenderLogosFromSlug, Modal } from '@/constants';
 import { useModal, useSaveLoanDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { TypeOfEnumsLenderSlug } from '@/types/enums';
-import { Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 
 export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
   lender,
+  selectedQuote,
   otherLenderName,
   onSave,
 }: {
   lender: TypeOfEnumsLenderSlug | null;
+  selectedQuote?: SelectedApplicationQuote | null;
   otherLenderName?: string;
   onSave?: (onSuccess: () => void) => void;
 }) => {
@@ -78,7 +80,26 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
         onClick: close,
       }}
     >
-      <Typography>Would you like to update the loan details based on this quote result?</Typography>
+      <Stack
+        justifyContent={'space-evenly'}
+        spacing={3}
+        sx={{
+          flexDirection: {
+            '@': 'column',
+            '@750': 'row',
+          },
+        }}
+      >
+        <Stack spacing={3}>
+          {lender && (
+            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+              <Box component={'img'} maxWidth={256} height={32} src={LenderLogosFromSlug[lender]} />
+            </Stack>
+          )}
+          <Typography>Would you like to update the loan details based on this quote result?</Typography>
+        </Stack>
+        {selectedQuote && <ApplicationQuoteDetails quoteDetails={selectedQuote} />}
+      </Stack>
     </BaseDrawer>
   );
 };
