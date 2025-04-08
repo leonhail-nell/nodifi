@@ -31,6 +31,7 @@ describe(Angle::class, function () {
             'abn_registered_term' => $abn,
             'gst_registered_term' => $gst,
             'residential_status' => $residentialStatus,
+            'has_credit_score' => true,
             'credit_score_range' => $creditScore,
             'employment_type' => $employmentType,
         ])->toArray(), [

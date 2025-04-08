@@ -18,6 +18,7 @@
   "employment_type": "Self Employed - Company",
   "credit_history": "Paid Infringements",
   "previous_bankrupt": "No",
+  "has_credit_score": false,
   "credit_score_range": "0",
   "business_income_verification_method": "Full Documentation",
   "abn_registered_date": "01/01/2024",

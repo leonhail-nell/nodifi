@@ -18,6 +18,7 @@
   "employment_type": "Self Employed - Sole Trader",
   "credit_history": "No Infringements",
   "previous_bankrupt": "No",
+  "has_credit_score": true,
   "credit_score_range": "750",
   "business_income_verification_method": "Self Declaration",
   "abn_registered_date": "01/01/2023",

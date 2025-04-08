@@ -235,6 +235,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee || '0'),
       customerDiscountRate: data.quoteCustomisation.customerRateReduction || '0',
       template: isTemplate,
+      hasCreditScore: data.applicantSituation.hasCreditScore,
     };
   }
 
@@ -299,6 +300,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
         : 0,
     customerDiscountRate: '0',
     template: isTemplate,
+    hasCreditScore: data.applicantSituationCommercial.hasCreditScore,
   };
 };
 

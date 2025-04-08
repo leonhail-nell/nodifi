@@ -220,6 +220,11 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
                 'nullable',
                 new Enum(ElectricVehicle::class),
             ],
+            'hasCreditScore' => [
+                'sometimes',
+                'nullable',
+                'boolean',
+            ],
         ];
     }
 }

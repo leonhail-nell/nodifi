@@ -262,6 +262,11 @@ trait CreatesQuote
             : null;
     }
 
+    public function hasCreditScore(): bool
+    {
+        return $this->boolean('hasCreditScore');
+    }
+
     private function getBrokerageMethod(?string $method): ?BrokerageMethod
     {
         return match ($method) {

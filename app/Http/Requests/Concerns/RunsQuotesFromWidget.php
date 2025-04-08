@@ -264,4 +264,9 @@ trait RunsQuotesFromWidget
     {
         return null;
     }
+
+    public function hasCreditScore(): bool
+    {
+        return false;
+    }
 }

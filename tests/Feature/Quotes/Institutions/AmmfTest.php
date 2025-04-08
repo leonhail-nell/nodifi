@@ -36,6 +36,7 @@ describe(AMMF::class, function () {
 
     it('correctly identifies the criteria rate', function (?int $creditScoreRange, string $criteria) {
         $ammf = new Ammf(Input::fromArray([
+            'has_credit_score' => true,
             'credit_score_range' => $creditScoreRange,
         ])->toArray());
 
@@ -51,6 +52,7 @@ describe(AMMF::class, function () {
 
     it('correctly identifies criteria rate for commercial asset', function () {
         $ammf = new Ammf(Input::fromArray([
+            'has_credit_score' => true,
             'credit_score_range' => 800,
             'loan_product' => 'Commercial Asset',
         ])->toArray());

@@ -105,4 +105,6 @@ interface CanRunQuotes
     public function isGstRegistered(): ?bool;
 
     public function template(): ?int;
+
+    public function hasCreditScore(): bool;
 }

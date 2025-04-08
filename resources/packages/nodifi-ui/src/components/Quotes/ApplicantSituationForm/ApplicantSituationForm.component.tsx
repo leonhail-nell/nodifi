@@ -193,7 +193,12 @@ export const ApplicantSituationForm = () => {
               <ToggleButtonGroup
                 {...field}
                 value={value}
-                onChange={(_e, d) => (isNull(d) ? undefined : onChange(d))}
+                onChange={(_, d) => {
+                  if (!d) {
+                    setValue('applicantSituation.creditScore', '0');
+                  }
+                  onChange(d);
+                }}
                 exclusive
               >
                 <ToggleButton sx={{ flexGrow: 1 }} value={true}>

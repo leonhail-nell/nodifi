@@ -343,4 +343,9 @@ class MockCanRunQuotes implements CanRunQuotes
     {
         return null;
     }
+
+    public function hasCreditScore(): bool
+    {
+        return false;
+    }
 }

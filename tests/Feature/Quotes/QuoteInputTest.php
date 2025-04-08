@@ -31,4 +31,25 @@ describe(Input::class, function () {
             'date_of_birth' => '',
         ]))->dateOfBirth->toBeNull();
     });
+
+    it('handles credit score', function (
+        bool $hasCreditScore,
+        mixed $creditScore,
+        bool $expectedHasCreditScore,
+        int $expectedCreditScore,
+    ) {
+        expect(Input::fromArray([
+            'has_credit_score' => $hasCreditScore,
+            'credit_score_range' => $creditScore,
+        ]))
+            ->hasCreditScore->toBe($expectedHasCreditScore)
+            ->creditScoreRange->toBe($expectedCreditScore);
+    })->with([
+        'Has credit score' => [true, 800, true, 800],
+        'Has no credit score' => [false, 123, false, 0],
+        'Valid string value' => [true, '123', true, 123],
+        'Zero value' => [true, 0, true, 0],
+        'Null value' => [true, null, true, 0],
+        'Empty string value' => [true, '', true, 0],
+    ]);
 });

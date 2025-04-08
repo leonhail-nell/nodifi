@@ -18,6 +18,7 @@
   "employment_type": "Full Time",
   "credit_history": "No Infringements",
   "previous_bankrupt": "No",
+  "has_credit_score": true,
   "credit_score_range": "800",
   "business_income_verification_method": "",
   "abn_registered_date": "0",
