@@ -390,6 +390,7 @@ it('will set the state value from the introducer for both the Account & Contact 
                 'NodifiID__c' => '885043016017580032',
                 'LMG_ServicePlanName__c' => null,
                 'LMG_ServicePlanCode__c' => null,
+                'LMG_EnterpriseId__c' => null,
             ],
         ])->andReturn([
             'success' => true,
@@ -760,6 +761,7 @@ it('will not throw an undefined error if introducer default group has no referra
                 'NodifiID__c' => '885043016017580032',
                 'LMG_ServicePlanName__c' => null,
                 'LMG_ServicePlanCode__c' => null,
+                'LMG_EnterpriseId__c' => null,
             ],
         ])->andReturn([
             'success' => true,

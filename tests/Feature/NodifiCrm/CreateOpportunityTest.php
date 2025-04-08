@@ -289,6 +289,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
                 'NodifiID__c' => '420',
                 'LMG_ServicePlanName__c' => null,
                 'LMG_ServicePlanCode__c' => null,
+                'LMG_EnterpriseId__c' => null,
             ],
         ])->andReturn([
             'success' => true,
@@ -486,6 +487,7 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
                 'NodifiID__c' => '420',
                 'LMG_ServicePlanName__c' => null,
                 'LMG_ServicePlanCode__c' => null,
+                'LMG_EnterpriseId__c' => null,
             ],
         ])->andReturn([
             'success' => true,

@@ -46,6 +46,7 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
             'BillingState' => $this->introducer->defaultGroup->state,
             'LMG_ServicePlanName__c' => $this->introducer->defaultGroup?->service_plan_name,
             'LMG_ServicePlanCode__c' => $this->introducer->defaultGroup?->service_plan_code,
+            'LMG_EnterpriseId__c' => $this->introducer->defaultGroup?->enterprise_id,
             'IsIntroducer__c' => true,
             'NodifiID__c' => $this->introducer->defaultGroup->id,
         ];
