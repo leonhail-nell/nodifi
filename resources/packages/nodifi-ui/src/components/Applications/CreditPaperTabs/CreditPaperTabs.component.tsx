@@ -3,7 +3,7 @@ import { ApplicationTab } from '@/types';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import FeedOutlined from '@mui/icons-material/FeedOutlined';
 import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
-import { ReactElement, useMemo, useState } from 'react';
+import { ReactElement, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
 export const CreditPaperTabs = (): ReactElement => {
@@ -21,11 +21,10 @@ export const CreditPaperTabs = (): ReactElement => {
       },
     ];
   }, []);
-  const { routeMatch } = useRouteMatch(creditPaperTabItems.map((page) => page.route));
-  const [currentTab, setCurrentTab] = useState<string | false>(routeMatch || false);
+  const { routeMatch: currentTab } = useRouteMatch(creditPaperTabItems.map((page) => page.route));
 
   return (
-    <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
+    <Tabs value={currentTab ?? false}>
       {creditPaperTabItems.map((page) => (
         <Tab
           key={page.route}

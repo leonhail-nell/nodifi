@@ -1,15 +1,14 @@
 import { useApplicationTabs, useRouteMatch } from '@/hooks';
 import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
-import { ReactElement, useState } from 'react';
+import { ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 
 export const ApplicationTabs = (): ReactElement => {
   const applicationTabItems = useApplicationTabs();
-  const { routeMatch } = useRouteMatch(applicationTabItems.map((page) => page.route));
-  const [currentTab, setCurrentTab] = useState<string | false>(routeMatch || false);
+  const { routeMatch: currentTab } = useRouteMatch(applicationTabItems.map((page) => page.route));
 
   return (
-    <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
+    <Tabs value={currentTab ?? false}>
       {applicationTabItems.map((page) => (
         <Tab
           key={page.route}
