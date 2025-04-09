@@ -120,6 +120,19 @@ it('correctly determine if its paid', function (): void {
     )->toBeTrue();
 });
 
+it('calculates the variance including gst', function (float $expectedValueExGst, float $paidValueIncGst, float $expected) {
+    $commission = FinancialLog::factory()->create([
+        'expected_value_ex_gst' => $expectedValueExGst,
+        'paid_value_inc_gst' => $paidValueIncGst,
+    ]);
+
+    expect($commission->variance_inc_gst)->toBe($expected);
+})->with([
+    [1000.0, 1100.0, 0.0],
+    [1234.0, 1357.40, 0.0],
+    [1234.0, 1457.40, 100.0],
+]);
+
 dataset('financialLogKindProvider', function () {
     yield 'Aggregator Commission' => [fn () => FinancialLogKind::aggregatorCommission(), 'Aggregator Commission'];
 

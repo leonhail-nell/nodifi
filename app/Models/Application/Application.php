@@ -8,7 +8,6 @@ use App\DataTransferObjects\Lender\Application as LenderApplication;
 use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\ReferralType;
-use App\Events\Application\UpdatedWebhook;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
@@ -28,6 +27,7 @@ use App\Nodifi\Money\Money;
 use App\Nodifi\Support\SplitCalculator;
 use App\Observers\Application\ApplicationObserver;
 use App\User;
+use App\Webhooks\Observers\ApplicationObserver as WebhookApplicationObserver;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -49,6 +49,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
+ * @property-read string $guid
  * @property \App\Nodifi\Enum\Values\ApplicationType|null $type
  * @property-read \App\Enums\ReferralType $referral_type
  * @property-read \App\User|null $loan_writer
@@ -67,7 +68,7 @@ use Illuminate\Support\Str;
  * @property string|null $name
  * @property-read string $file_path
  */
-#[ObservedBy(ApplicationObserver::class)]
+#[ObservedBy([ApplicationObserver::class, WebhookApplicationObserver::class])]
 class Application extends Model
 {
     use CastsEnums;
@@ -119,10 +120,6 @@ class Application extends Model
         'lender',
         'notes',
         'actual_early_payout_date',
-    ];
-
-    protected $dispatchesEvents = [
-        'updated' => UpdatedWebhook::class,
     ];
 
     /**
@@ -1151,6 +1148,11 @@ class Application extends Model
             });
     }
 
+    public function isReferral(): bool
+    {
+        return filled($this->referred_to_id) && filled($this->referred_by_id);
+    }
+
     public function getCreatedAttribute()
     {
         return $this->attributes['created_at'];
@@ -1470,6 +1472,11 @@ class Application extends Model
         ]);
 
         return $this;
+    }
+
+    public function brokerNotes(): HasMany
+    {
+        return $this->hasMany(Note::class);
     }
 
     public function actualPartnerSplit(): Attribute

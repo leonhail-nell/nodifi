@@ -51,8 +51,11 @@ use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Models\Application\Application;
+use App\Models\Application\Note;
 use App\ReferralHubs\Http\Controllers\CreateReferralController;
 use App\ReferralHubs\Http\Controllers\GetAvailableHubsController;
+use App\ReferralHubs\Http\Controllers\GetReferralNoteController;
+use App\ReferralHubs\Http\Controllers\GetReferralNotesController;
 use App\ReferralHubs\Http\Controllers\GetReferralStatusController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
@@ -91,8 +94,15 @@ Route::middleware('client')->prefix('client')->name('client.')->middleware('requ
             return Application::where('guid', $referral)->firstOrFail();
         });
 
-        Route::get('{referral:guid}/status', GetReferralStatusController::class)
-            ->name('status');
+        Route::bind('brokerNote', function (string $note) {
+            return Note::where('id', $note)->firstOrFail();
+        });
+
+        Route::prefix('{referral:guid}')->group(function () {
+            Route::get('status', GetReferralStatusController::class)->name('status');
+            Route::get('notes', GetReferralNotesController::class)->name('notes');
+            Route::get('notes/{brokerNote:id}', GetReferralNoteController::class)->name('notes.show');
+        });
     });
 
     Route::name('integrations.')

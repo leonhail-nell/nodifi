@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Models\Webhooks;
 
-use App\Models\Application\Event;
+use App\Models\Application\Group;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Contracts\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class WebhookSubscription extends Model
@@ -19,9 +19,11 @@ class WebhookSubscription extends Model
 
     protected $fillable = [
         'user_id',
+        'group_id',
         'active',
         'url',
         'signing_key',
+        'events',
     ];
 
     /**
@@ -29,7 +31,8 @@ class WebhookSubscription extends Model
      */
     protected $casts = [
         'id' => 'string',
-        'user_id' => 'string',
+        'group_id' => 'string',
+        'events' => 'json',
     ];
 
     public function scopeActive(Builder $query): void
@@ -42,8 +45,13 @@ class WebhookSubscription extends Model
         return $this->hasMany(WebhookNotification::class);
     }
 
-    public function events(): BelongsToMany
+    public function group(): BelongsTo
     {
-        return $this->belongsToMany(Event::class);
+        return $this->belongsTo(Group::class);
+    }
+
+    public function scopeForEvent(Builder $query, string $event): void
+    {
+        $query->whereJsonContains('events', $event);
     }
 }

@@ -3,10 +3,9 @@
 namespace App\Events\EventLog;
 
 use App\Models\Application\EventLog;
-use App\Webhooks\ShouldSendWebhooks;
 use Illuminate\Queue\SerializesModels;
 
-class Created implements ShouldSendWebhooks
+class Created
 {
     use SerializesModels;
 

@@ -18,6 +18,7 @@ use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\PositiveSalaryPackaging\Jobs\PushLeadToPSP;
 use App\PositiveSalaryPackaging\Jobs\SyncIntroducer as PspSyncIntroducer;
 use App\Salesforce\Enums\CacheKey;
+use App\Webhooks\Observers\FinancialLogObserver;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\ServiceProvider;
@@ -99,6 +100,7 @@ class SalesforceServiceProvider extends ServiceProvider
             SyncApplicationEntities::class => 'forrest.nodificrm',
             SyncPrivateIntroducer::class => 'forrest.nodificrm',
             SyncReferredByApplication::class => 'forrest.nodificrm',
+            FinancialLogObserver::class => 'forrest.nodificrm',
         ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)

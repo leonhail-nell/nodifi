@@ -3336,11 +3336,6 @@ parameters:
 			path: app/Data/Quotes/ResultData.php
 
 		-
-			message: "#^Parameter \\#2 \\$guid of class App\\\\Data\\\\Scenarios\\\\ScenarioData constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Data/Scenarios/ScenarioData.php
-
-		-
 			message: "#^Using nullsafe method call on non\\-nullable type Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Lead\\>\\. Use \\-\\> instead\\.$#"
 			count: 2
 			path: app/Data/Scenarios/ScenarioData.php
@@ -4279,11 +4274,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Events/Application/Updated.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Events/Application/UpdatedWebhook.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -15811,17 +15801,7 @@ parameters:
 			path: app/Listeners/UserLoggedIn.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Webhooks\\\\ShouldSendWebhooks\\:\\:\\$eventName\\.$#"
-			count: 1
-			path: app/Listeners/WebhookEventSubscriber.php
-
-		-
 			message: "#^Cannot call method getBody\\(\\) on GuzzleHttp\\\\Psr7\\\\Response\\|null\\.$#"
-			count: 1
-			path: app/Listeners/WebhookEventSubscriber.php
-
-		-
-			message: "#^Cannot call method toArray\\(\\) on App\\\\Webhooks\\\\DataTransferObjects\\\\Webhook\\|null\\.$#"
 			count: 1
 			path: app/Listeners/WebhookEventSubscriber.php
 
@@ -16259,21 +16239,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Application/FileNote.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Models/Application/FinancialLog.php
-
-		-
-			message: "#^Cannot access property \\$owner on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Models/Application/FinancialLog.php
-
-		-
-			message: "#^Cannot access property \\$settlement_date on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Models/Application/FinancialLog.php
 
 		-
 			message: "#^Parameter \\#1 \\$callback of function call_user_func_array expects callable\\(\\)\\: mixed, array\\{class\\-string\\<T\\>, 'from'\\} given\\.$#"
@@ -38489,16 +38454,6 @@ parameters:
 			message: "#^Cannot access property \\$consolidated_group_name on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
 			count: 1
 			path: app/View/Components/CreditPapers/TableOfContents.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Event\\|null\\.$#"
-			count: 1
-			path: app/Webhooks/DataTransferObjects/Webhook.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
-			path: app/Webhooks/DataTransferObjects/Webhook.php
 
 		-
 			message: "#^Part \\$timestamp \\(non\\-empty\\-array\\<string, array\\<int, string\\|null\\>\\>\\|non\\-falsy\\-string\\) of encapsed string cannot be cast to string\\.$#"

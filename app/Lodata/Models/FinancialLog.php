@@ -38,10 +38,10 @@ use Illuminate\Support\Str;
     LodataDouble(name: 'expected_value_ex_gst', source: 'expected_value_ex_gst'),
     LodataDouble(name: 'gst', source: 'gst', computed: true),
     LodataDouble(name: 'expected_total_inc_gst', source: 'expected_total_inc_gst', computed: true),
-    LodataDateTimeOffset(name: 'date_settled', source: 'date_settled', computed: true),
+    LodataDateTimeOffset(name: 'date_settled', source: 'date_settled'),
     LodataBoolean(name: 'paid', source: 'paid', computed: true),
     LodataDateTimeOffset(name: 'date_paid', source: 'date_paid'),
-    LodataDouble(name: 'paid_value_inc_gst', source: 'paid_value_inc_gst', computed: true),
+    LodataDouble(name: 'paid_value_inc_gst', source: 'paid_value_inc_gst'),
     LodataDouble(name: 'variance_inc_gst', source: 'variance_inc_gst', computed: true),
     LodataString(name: 'created_by', source: 'created_by'),
     LodataDateTimeOffset(name: 'created_date', source: 'created_date'),
@@ -68,9 +68,10 @@ class FinancialLog extends NodifiFinancialLog
         'expected_value_ex_gst',
         'date_paid',
         'paid_value_inc_gst',
-        'variance_inc_gst',
         'pdf_url',
         'type',
+        'exported_date',
+        'external_reference',
     ];
 
     protected $casts = [

@@ -9,7 +9,9 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
+use App\Webhooks\Observers\FinancialLogObserver;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +19,7 @@ use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
+ * @property-read \App\Models\Application\Application $application
  * @property float|null $gst
  * @property float|null $expected_total_inc_gst
  * @property \Carbon\Carbon|null $date_settled
@@ -25,7 +28,9 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property string|null $owner_group_name
  * @property string|null $owner_user_name
  * @property \App\Nodifi\Enum\Kinds\FinancialLog $kind_name
+ * @property-read float $variance_inc_gst
  */
+#[ObservedBy(FinancialLogObserver::class)]
 class FinancialLog extends Model implements FamResource
 {
     use CastsEnums;
@@ -46,7 +51,6 @@ class FinancialLog extends Model implements FamResource
         'expected_value_ex_gst',
         'date_paid',
         'paid_value_inc_gst',
-        'variance_inc_gst',
         'created_by',
         'created_date',
         'last_updated_by',
@@ -68,7 +72,6 @@ class FinancialLog extends Model implements FamResource
         'expected_value_ex_gst' => 'float',
         'date_paid' => 'datetime',
         'paid_value_inc_gst' => 'float',
-        'variance_inc_gst' => 'float',
         'created_by' => 'string',
         'created_date' => 'datetime',
         'last_updated_by' => 'string',
@@ -150,6 +153,19 @@ class FinancialLog extends Model implements FamResource
     {
         return Attribute::make(
             get: fn () => filled($this->date_paid)
+        );
+    }
+
+    /**
+     * `paid_value_inc_gst` - `expected_value_ex_gst (add GST)`
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<float, never>
+     */
+    protected function varianceIncGst(): Attribute
+    {
+        return Attribute::get(
+            fn () => Money::make($this->paid_value_inc_gst)
+                ->minus(Money::make($this->expected_value_ex_gst)->multipliedBy(1.1))->toFloat()
         );
     }
 }
