@@ -80,3 +80,11 @@ export const fuelTypeOptions = [
     label: NodifiEnumFuelType.PlugInHybridElectric,
   },
 ];
+
+export const PolicyFormDefaults = {
+  type: '',
+  description: '',
+  provider: '',
+  isFinanced: undefined,
+  premium: '',
+};

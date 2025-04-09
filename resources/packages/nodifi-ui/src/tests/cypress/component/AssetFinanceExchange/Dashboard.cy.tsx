@@ -126,7 +126,7 @@ describe('Asset Finance Exchange - Dashboard', () => {
 
     cy.get('span').contains('Loan Details').should('exist');
     cy.get('span').contains('Entities').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('a').contains('Documents').should('exist');
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');

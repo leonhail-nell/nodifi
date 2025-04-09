@@ -1,3 +1,4 @@
+export * from './useAddPolicy';
 export * from './useAddSecurity';
 export * from './useApplicationDetails';
 export * from './useApplicationQuote';
@@ -20,6 +21,7 @@ export * from './useGetIndividualPersonDetails';
 export * from './useGetLenderFlow';
 export * from './useGetLoanSpecificDetails';
 export * from './useGetPayoutDetails';
+export * from './useGetPolicy';
 export * from './useGetPrivacyAndCreditGuideRecipients';
 export * from './useGetSecurities';
 export * from './useGetSecurity';
@@ -41,4 +43,5 @@ export * from './useUpdateBidSecondaryLender';
 export * from './useUpdateCpddDetails';
 export * from './useUpdateLoanSpecificDetails';
 export * from './useUpdatePayoutDetails';
+export * from './useUpdatePolicy';
 export * from './useUpdateSecurity';

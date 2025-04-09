@@ -73,3 +73,47 @@ it('calculated off the purchase if loan amount does not exist', function () {
         ->payoutAmount->toDecimal()->toBe('500.00')
         ->requiredLoanAmount->toDecimal()->toBe('34700.00');
 });
+
+it('calculates the total upfront and financed policies', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    Purchase::factory()->insurance()->createMany([
+        [
+            'purchase_price' => 5000,
+            'is_financed' => true,
+            'application_id' => $application->id,
+        ],
+        [
+            'purchase_price' => 4000,
+            'is_financed' => true,
+            'application_id' => $application->id,
+        ],
+        [
+            'purchase_price' => 12000,
+            'is_financed' => false,
+            'application_id' => $application->id,
+        ],
+        [
+            'purchase_price' => 1000,
+            'is_financed' => false,
+            'application_id' => $application->id,
+        ],
+    ]);
+
+    expect(FundingRequirementsData::from($application->loan))
+        ->toBeInstanceOf(FundingRequirementsData::class)
+        ->upfrontPolicies->toDecimal()->toBe('13000.00')
+        ->financedPolicies->toDecimal()->toBe('9000.00');
+});
+
+it('excludes non-policy purchases from total policies', function () {
+    $application = Application::factory()->withLoan()->create();
+    $application->purchases()->save(
+        Purchase::factory()->motorVehicle()->create()
+    );
+
+    expect(FundingRequirementsData::from($application->loan))
+        ->toBeInstanceOf(FundingRequirementsData::class)
+        ->upfrontPolicies->toDecimal()->toBe('0.00')
+        ->financedPolicies->toDecimal()->toBe('0.00');
+});

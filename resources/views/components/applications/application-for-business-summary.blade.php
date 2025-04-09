@@ -43,9 +43,19 @@
         <div class="strong one-line">Finance For Business Purposes</div>
         <div>{{ $financeForBusinessPurposes }}</div>
     </div>
-</div>
 
-<div class="row">
+    @if(!$isSecured)
+        <div class="col-3 mt-2">
+            <div class="strong">Required Loan Amount</div>
+            <div>{{ $requiredLoanAmount }}</div>
+        </div>
+
+        <div class="col-3 mt-2">
+        <div class="strong">Total Amount Financed</div>
+            <div>{{ $totalAmountFinanced }}</div>
+        </div>
+    @endif
+
     <div class="col-3 mt-2">
         <div class="strong">Loan Term</div>
         <div>{{ $loanTerm }}</div>
@@ -65,9 +75,7 @@
         <div class="strong">Base Rate</div>
         <div>{{ $baseRate }}</div>
     </div>
-</div>
 
-<div class="row">
     <div class="col-3 mt-2">
         <div class="strong">Brokerage Inc GST</div>
         <div>{{ $brokerageIncGst }}</div>
@@ -111,7 +119,6 @@
         <div>{{ $regularMonthlyPayment }}</div>
     </div>
 </div>
-
 <div class="row">
     <div class="col-12 mt-4">
         <h2 class="mt-0 mb-0">Funding Position</h2>
@@ -119,6 +126,7 @@
 </div>
 
 <div class="row">
+    @if ($isSecured)
     <div class="col-4 mt-2">
         <table class="table mb-0">
             <thead>
@@ -148,14 +156,25 @@
                     <td>Payout Amount</td>
                     <td class="text-right">{{ $payoutAmount }}</td>
                 </tr>
+                @if ($showPolicyFields)
+                    <tr>
+                        <td>Financed Policies</td>
+                        <td class="text-right">{{ $financedPolicies }}</td>
+                    </tr>
+                @endif
                 <tr class="strong">
                     <td>Required Loan Amount</td>
                     <td class="text-right">{{ $requiredLoanAmount }}</td>
                 </tr>
+                @if ($showPolicyFields)
+                    <tr>
+                        <td>Upfront Policies</td>
+                        <td class="text-right">{{ $upfrontPolicies }}</td>
+                    </tr>
+                @endif
             </tbody>
         </table>
     </div>
-
     <div class="col-8 mt-2">
         <table class="table mb-0">
             <thead>
@@ -220,5 +239,72 @@
             </tbody>
         </table>
     </div>
+    @else
+        <div class="col-12 mt-2">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th colspan="6">Fees and Insurance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="strong">
+                        <td>Bank Fees</td>
+                        <td></td>
+                        <td class="text-right">Financed</td>
+                        <td>Other Fees</td>
+                        <td></td>
+                        <td class="text-right">Financed</td>
+                    </tr>
+
+                    <tr>
+                        <td>Establishment Fee</td>
+                        <td class="text-right">{{ $establishmentFee }}</td>
+                        <td class="text-right">{{ $establishmentFeeFinanced }}</td>
+                        <td>Origination Fee</td>
+                        <td class="text-right">{{ $originationFee }}</td>
+                        <td class="text-right">{{ $originationFeeFinanced }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Risk Fee</td>
+                        <td class="text-right">{{ $riskFee }}</td>
+                        <td class="text-right">{{ $riskFeeFinanced }}</td>
+                        <td>Lender Rebate</td>
+                        <td class="text-right">{{ $lenderRebate }}</td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td>PPSR Fee</td>
+                        <td class="text-right">{{ $ppsrFee }}</td>
+                        <td class="text-right">{{ $ppsrFeeFinanced }}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td>Other Bank Fees</td>
+                        <td class="text-right">{{ $otherBankFees }}</td>
+                        <td class="text-right">{{ $otherBankFeesFinanced }}</td>
+                        <td class="strong">Total Financed Fees</td>
+                        <td></td>
+                        <td class="text-right strong">{{ $totalFinancedFees }}</td>
+                    </tr>
+
+                    <tr class="strong">
+                        <td>Total Bank Fees</td>
+                        <td class="text-right">{{ $totalBankFees}}</td>
+                        <td></td>
+                        <td>Total Upfront Fees</td>
+                        <td></td>
+                        <td class="text-right">{{ $totalUpfrontFees }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    @endif
 </div>
 <!-- END application-for-business-summary -->
+ 

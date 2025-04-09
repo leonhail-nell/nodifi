@@ -2,13 +2,13 @@
 <table class="table table-sm table-border-medium">
     <thead>
         <tr>
-            <th>#</th>
-            <th>Date</th>
-            <th class="text-right">Payment</th>
-            <th class="text-right">Principal</th>
-            <th class="text-right">Interest</th>
-            <th class="text-right">Remaining Principal</th>
-            <th class="text-right">Balance Inc Interest</th>
+            <th style="width:10%;">#</th>
+            <th style="width:10%;">Date</th>
+            <th style="width:16%;" class="text-right" >Payment</th>
+            <th style="width:16%;" class="text-right" >Principal</th>
+            <th style="width:16%;" class="text-right" >Interest</th>
+            <th style="width:16%;" class="text-right" >Remaining Principal</th>
+            <th style="width:16%;" class="text-right" >Balance Inc Interest</th>
         </tr>
     </thead>
     <tbody>
@@ -19,24 +19,24 @@
                     <td>{{ $scheduledPayment->date }}</td>
                     <td class="text-right">{{ $scheduledPayment->amount }}</td>
                     <td class="text-right">{{ $scheduledPayment->principal }}</td>
-                    <td class="text-right">{{ $scheduledPayment->interest }}</td>
-                    <td class="text-right">{{ $scheduledPayment->remainingPrincipal }}</td>
-                    <td class="text-right">{{ $scheduledPayment->runningBalance }}</td>
+                    <td class="text-right" >{{ $scheduledPayment->interest }}</td>
+                    <td class="text-right" >{{ $scheduledPayment->remainingPrincipal }}</td>
+                    <td class="text-right" >{{ $scheduledPayment->runningBalance }}</td>
                 </tr>
             @endforeach
             @if ($showFiscalTotalRow)
                 <tr>
-                    <td colspan="2" class="strong">{{ $schedule->fiscalPeriod }}</td>
+                    <td class="strong" colspan="2">{{ $schedule->fiscalPeriod }}</td>
                     <td class="strong text-right">{{ $schedule->totalPayments }}</td>
-                    <td colspan="2" class="strong text-right">{{ $schedule->totalInterest }}</td>
+                    <td class="strong text-right" colspan="2">{{ $schedule->totalInterest }}</td>
                     <td colspan="2"></td>
                 </tr>
             @endif
         @endforeach
         <tr>
-            <td colspan="2" class="strong">Total</td>
+            <td class="strong" colspan="2">Total</td>
             <td class="strong text-right">{{ $totalAmountPayable }}</td>
-            <td colspan="2" class="strong text-right">{{ $totalInterest }}</td>
+            <td class="strong text-right" colspan="2">{{ $totalInterest }}</td>
             <td colspan="2"></td>
         </tr>
     </tbody>

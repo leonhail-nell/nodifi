@@ -37,12 +37,20 @@ export const RequirementsTable = ({ fundingRequirements }: RequirementsTableProp
             <TableCell align={'right'}>{fundingRequirements.payoutAmount.currency}</TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
+            <TableCell>Financed Policies</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.financedPolicies.currency}</TableCell>
+          </StyledTableRow>
+          <StyledTableRow noCursor noHover>
             <TableCell>
               <Typography variant={'body2'}>Required Loan Amount</Typography>
             </TableCell>
             <TableCell align={'right'}>
               <Typography variant={'body2'}>{fundingRequirements.requiredLoanAmount.currency}</Typography>
             </TableCell>
+          </StyledTableRow>
+          <StyledTableRow noCursor noHover>
+            <TableCell>Upfront Policies</TableCell>
+            <TableCell align={'right'}>{fundingRequirements.upfrontPolicies.currency}</TableCell>
           </StyledTableRow>
         </TableBody>
       </Table>

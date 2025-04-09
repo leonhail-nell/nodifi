@@ -10,6 +10,7 @@ use App\Lenders\Integrations\MoneyPlace\Enum\Purpose;
 use App\Models\Application\Asset;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\Condition;
@@ -201,6 +202,28 @@ it('correctly sets the employment details for self employed', function () {
     expect($submitApp['employment'])->toBe('self employed');
     expect($submitApp['net_annual_income'])->toBe(516000);
     expect($submitApp['employment_months'])->toBe(83);
+});
+
+it('excludes policy purchase', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => LoanType::assetFinance()->value,
+        'sale_type' => SaleType::dealer()->value,
+    ]);
+    $application->purchases()->delete();
+
+    $application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $application->purchases()->save(
+        Purchase::factory()->motorVehicle()->make()
+    );
+
+    expect(SubmitQuote::fromApplication($application->fresh()))
+        ->assetPurchaseType->toBe(AssetPurchaseType::dealer())
+        ->purpose->toBe(Purpose::usedCar())
+        ->assetYear->toBe(2019);
 });
 
 dataset('productProvider', function () {

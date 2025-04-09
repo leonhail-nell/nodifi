@@ -41,7 +41,7 @@
 
     <div class="row mt-4">
         <div class="col-12">
-            <div class="strong">Securities</div>
+            <div class="strong">Assets</div>
 
             @if (empty($securities))
                 <div class="text-muted">No securities</div>

@@ -457,6 +457,12 @@ Route::middleware('auth:mycrm,api')->group(function () {
                     Route::delete('{purchase:id}', Enablement\DeleteSecurityController::class)->name('destroy');
                 });
 
+                Route::prefix('policies')->name('policies.')->group(function () {
+                    Route::post('/', Enablement\CreatePolicyController::class)->name('store');
+                    Route::get('{policy:id}', Enablement\GetPolicyController::class)->name('show');
+                    Route::patch('{policy:id}', Enablement\UpdatePolicyController::class)->name('update');
+                });
+
                 Route::prefix('quotes')->name('quotes.')->group(function () {
                     Route::get('/', EnablementQuotes\GetApplicationQuotesController::class)->name('index');
                     Route::post('/', EnablementQuotes\CreateApplicationQuoteController::class)->name('store');

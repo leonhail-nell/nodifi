@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\Data\Data;
+use App\Enablement\Http\Requests\SavePolicyRequest;
 use App\Enablement\Http\Requests\SaveSecurityRequest;
 use App\Enums\AuState;
 use App\Enums\Purchases\VendorType;
@@ -15,7 +17,6 @@ use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Date;
-use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -56,44 +57,57 @@ class UpdateSecurityData extends Data
         public Optional|string|null $odometer,
         public Optional|string|null $hours,
         public Optional|FuelType|null $fuel_type,
+        public Optional|bool $is_financed,
+        public Optional|string|null $description,
     ) {}
 
     public static function fromSaveSecurityRequest(SaveSecurityRequest $request): self
     {
-        return new self(
-            kind_id: $request->kindId ?: Purchase::otherNotListed()->value,
-            vendor_known: $request->boolean('vendorDetails.isVendorFound'),
-            vendor_name: $request->input('vendorDetails.name'),
-            vendor_type: VendorType::tryFromNull($request->input('vendorDetails.type'))?->value,
-            vendor_business: $request->input('vendorDetails.business'),
-            vendor_phone: $request->input('vendorDetails.phone'),
-            vendor_email: $request->input('vendorDetails.email'),
-            condition: $request->input('securityDetails.condition'),
-            nvic: $request->input('additionalDetails.nvic'),
-            year_of_manufacture: $request->input('securityDetails.yearOfManufacture'),
-            make: $request->input('securityDetails.make'),
-            model: $request->input('securityDetails.model'),
-            variant: $request->input('securityDetails.variant'),
-            purchase_price: Money::makeWhen($request->input('priceDetails.purchasePrice'))?->toFloat(),
-            cash_deposit: Money::makeWhen($request->input('priceDetails.cashDeposit'))?->toFloat(),
-            trade_in_amount: Money::makeWhen($request->input('priceDetails.tradeInAmount'))?->toFloat(),
-            trade_in_description: $request->input('priceDetails.tradeInDescription'),
-            payout_amount: Money::makeWhen($request->input('priceDetails.payoutAmount'))?->toFloat(),
-            payout_to: $request->input('priceDetails.payoutTo'),
-            vin: $request->input('additionalDetails.vin'),
-            serial_number: $request->input('additionalDetails.serialNumber'),
-            hin: $request->input('additionalDetails.hin'),
-            engine_number: $request->input('additionalDetails.engineNumber'),
-            registration_number: $request->input('additionalDetails.registrationNumber'),
-            registration_state: AuState::tryFromNull($request->input('additionalDetails.registrationState'))?->toState() ?: State::tryFrom($request->input('additionalDetails.registrationState')),
-            build_date: $request->date('additionalDetails.buildDate') ? Date::parse($request->date('additionalDetails.buildDate')) : null,
-            compliance_date: $request->date('additionalDetails.complianceDate') ? Date::parse($request->date('additionalDetails.complianceDate')) : null,
-            colour: $request->input('additionalDetails.colour'),
-            body_type: BodyType::tryFromNull($request->input('additionalDetails.bodyType')),
-            transmission: Transmission::tryFromNull($request->input('additionalDetails.transmission')),
-            odometer: $request->input('additionalDetails.odometer'),
-            hours: $request->input('additionalDetails.hours'),
-            fuel_type: FuelType::tryFromNull($request->input('additionalDetails.fuelType')),
-        );
+        return self::defaultOptional([
+            'kind_id' => $request->kindId ?: Purchase::otherNotListed()->value,
+            'vendor_known' => $request->boolean('vendorDetails.isVendorFound'),
+            'vendor_name' => $request->input('vendorDetails.name'),
+            'vendor_type' => VendorType::tryFromNull($request->input('vendorDetails.type'))?->value,
+            'vendor_business' => $request->input('vendorDetails.business'),
+            'vendor_phone' => $request->input('vendorDetails.phone'),
+            'vendor_email' => $request->input('vendorDetails.email'),
+            'condition' => $request->input('securityDetails.condition'),
+            'nvic' => $request->input('additionalDetails.nvic'),
+            'year_of_manufacture' => $request->input('securityDetails.yearOfManufacture'),
+            'make' => $request->input('securityDetails.make'),
+            'model' => $request->input('securityDetails.model'),
+            'variant' => $request->input('securityDetails.variant'),
+            'purchase_price' => Money::makeWhen($request->input('priceDetails.purchasePrice'))?->toFloat(),
+            'cash_deposit' => Money::makeWhen($request->input('priceDetails.cashDeposit'))?->toFloat(),
+            'trade_in_amount' => Money::makeWhen($request->input('priceDetails.tradeInAmount'))?->toFloat(),
+            'trade_in_description' => $request->input('priceDetails.tradeInDescription'),
+            'payout_amount' => Money::makeWhen($request->input('priceDetails.payoutAmount'))?->toFloat(),
+            'payout_to' => $request->input('priceDetails.payoutTo'),
+            'vin' => $request->input('additionalDetails.vin'),
+            'serial_number' => $request->input('additionalDetails.serialNumber'),
+            'hin' => $request->input('additionalDetails.hin'),
+            'engine_number' => $request->input('additionalDetails.engineNumber'),
+            'registration_number' => $request->input('additionalDetails.registrationNumber'),
+            'registration_state' => AuState::tryFromNull($request->input('additionalDetails.registrationState'))?->toState() ?: State::tryFrom($request->input('additionalDetails.registrationState')),
+            'build_date' => $request->date('additionalDetails.buildDate') ? Date::parse($request->date('additionalDetails.buildDate')) : null,
+            'compliance_date' => $request->date('additionalDetails.complianceDate') ? Date::parse($request->date('additionalDetails.complianceDate')) : null,
+            'colour' => $request->input('additionalDetails.colour'),
+            'body_type' => BodyType::tryFromNull($request->input('additionalDetails.bodyType')),
+            'transmission' => Transmission::tryFromNull($request->input('additionalDetails.transmission')),
+            'odometer' => $request->input('additionalDetails.odometer'),
+            'hours' => $request->input('additionalDetails.hours'),
+            'fuel_type' => FuelType::tryFromNull($request->input('additionalDetails.fuelType')),
+        ]);
+    }
+
+    public static function fromSavePolicyRequest(SavePolicyRequest $request): self
+    {
+        return self::defaultOptional([
+            'kind_id' => $request->input('type'),
+            'vendor_name' => $request->input('provider'),
+            'purchase_price' => Money::makeWhen($request->input('premium'))?->toFloat(),
+            'is_financed' => $request->boolean('isFinanced'),
+            'description' => $request->input('description'),
+        ]);
     }
 }

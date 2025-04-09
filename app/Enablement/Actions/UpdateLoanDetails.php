@@ -103,10 +103,10 @@ class UpdateLoanDetails
         return $loan;
     }
 
-    private function requiredLoanAmount(UpdateLoanDetailsData $data, Application $application): ?float
+    private function requiredLoanAmount(UpdateLoanDetailsData $data, Application $application): float
     {
         return $data->productType->isSecured()
-            ? $application->purchases->sum('required_loan_amount')
+            ? $application->purchasesAndPolicies->filter->is_financed->sum->required_loan_amount
             : ($data->requiredLoanAmount?->toFloat() ?: 0);
     }
 

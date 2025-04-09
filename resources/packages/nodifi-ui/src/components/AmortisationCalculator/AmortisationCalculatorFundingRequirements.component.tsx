@@ -22,14 +22,29 @@ export const AmortisationCalculatorFundingRequirements = ({
 }: AmortisationCalculatorFundingRequirementsProps) => {
   const { errors } = useFormState({ control });
 
-  const [purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, isCarLoan, lctApplies] = useWatch({
+  const [purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, financedPolicies, isCarLoan, lctApplies] = useWatch({
     control,
-    name: ['purchaseAmount', 'cashDeposit', 'tradeInAmount', 'payoutAmount', 'isCarLoan', 'lctApplies'],
+    name: [
+      'purchaseAmount',
+      'cashDeposit',
+      'tradeInAmount',
+      'payoutAmount',
+      'financedPolicies',
+      'isCarLoan',
+      'lctApplies',
+    ],
   });
 
   const amountRequired = useMemo(
-    () => currency(Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)),
-    [cashDeposit, payoutAmount, purchaseAmount, tradeInAmount]
+    () =>
+      currency(
+        Number(purchaseAmount) -
+          Number(cashDeposit) -
+          Number(tradeInAmount) +
+          Number(payoutAmount) +
+          Number(financedPolicies)
+      ),
+    [cashDeposit, financedPolicies, payoutAmount, purchaseAmount, tradeInAmount]
   );
 
   const handlePurchaseDetailsBlur = useCallback(() => {
@@ -187,6 +202,34 @@ export const AmortisationCalculatorFundingRequirements = ({
               id={'payoutAmount'}
               control={control}
               name={'payoutAmount'}
+              decimalScale={2}
+              onBlur={() => handlePurchaseDetailsBlur()}
+              placeholder={'0.00'}
+            />
+          </LayoutGridItem>
+        </LayoutGrid>
+      )}
+
+      {itemExists(
+        [
+          ProductType.ChattelMortgageSSA,
+          ProductType.ConsumerLoan,
+          ProductType.LeaseNovatedLease,
+          ProductType.RentalOperatingLease,
+        ],
+        type
+      ) && (
+        <LayoutGrid columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
+          <Typography component={'label'} htmlFor={'financedPolicies'} variant="body2">
+            Financed Policies
+          </Typography>
+
+          <LayoutGridItem breakPoints={{ xs: 4 }}>
+            <CurrencyField
+              fullWidth
+              id={'financedPolicies'}
+              control={control}
+              name={'financedPolicies'}
               decimalScale={2}
               onBlur={() => handlePurchaseDetailsBlur()}
               placeholder={'0.00'}

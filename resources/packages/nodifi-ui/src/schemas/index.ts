@@ -94,6 +94,7 @@ export * from './PasswordResetForm.schema';
 export * from './PayeeDetailsForm.schema';
 export * from './PeopleDetails.schema';
 export * from './PersonalDetailsForm.schema';
+export * from './PolicyEditForm.schema';
 export * from './PropertyDevelopmentFundingWorksheet.schema';
 export * from './PurchasePrice.schema';
 export * from './QuestionnaireBlock.schema';

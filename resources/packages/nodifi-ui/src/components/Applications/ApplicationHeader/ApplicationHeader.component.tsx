@@ -13,7 +13,7 @@ import {
 import { useNotifications } from '@/providers';
 import { EnumsApplicationsApplicationFormType } from '@/types/enums';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
-import { Alert, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -214,11 +214,6 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         />
         <ApplicationHeaderMenu anchor={anchorEl} handleClose={handleClose} />
       </Stack>
-      {!!applicationData?.applicationUserContext?.isEditApplicationDisabled && (
-        <Alert severity={'info'} sx={{ mt: 2 }}>
-          This application is locked and can not been edited at this time.
-        </Alert>
-      )}
     </Stack>
   );
 };

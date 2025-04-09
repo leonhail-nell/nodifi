@@ -156,6 +156,14 @@
       "requiredLoanAmount": {
         "value": "23456.00",
         "currency": "$23,456.00"
+      },
+      "upfrontPolicies": {
+        "value": "20000.00",
+        "currency": "$20,000.00"
+      },
+      "financedPolicies": {
+        "value": "2334.00",
+        "currency": "$2,334.00"
       }
     }
   }

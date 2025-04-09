@@ -32,7 +32,7 @@ describe('Business application details', () => {
 
     cy.get('span').contains('Loan Details').should('exist');
     cy.get('span').contains('Entities').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('a').contains('Documents').should('exist');
     cy.get('span').contains('Quotes').should('exist');
 
@@ -44,8 +44,8 @@ describe('Business application details', () => {
     cy.get('span').contains('Entities').click();
     cy.contains('Primary Entity').should('exist');
 
-    cy.get('span').contains('Securities').click();
-    cy.contains('No securities found').should('exist');
+    cy.get('span').contains('Purchases').click();
+    cy.contains('No assets found').should('exist');
 
     cy.get('span').contains('Documents').click();
     cy.contains('Your application file folders are still being set up.').should('exist');
@@ -97,7 +97,7 @@ describe('Business application details', () => {
 
     cy.get('span').contains('Loan Details').should('exist');
     cy.get('span').contains('Entities').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('a').contains('Documents').should('exist');
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
@@ -115,8 +115,8 @@ describe('Business application details', () => {
     cy.get('span').contains('Entities').click();
     cy.contains('Primary Entity').should('exist');
 
-    cy.get('span').contains('Securities').click();
-    cy.contains('No securities found').should('exist');
+    cy.get('span').contains('Purchases').click();
+    cy.contains('No assets found').should('exist');
 
     cy.get('span').contains('Documents').click();
     cy.contains('Your application file folders are still being set up.').should('exist');
@@ -157,7 +157,7 @@ describe('Business application details', () => {
 
     cy.get('span').contains('Loan Details').should('exist');
     cy.get('span').contains('Entities').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('a').contains('Documents').should('exist');
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
@@ -178,9 +178,9 @@ describe('Business application details', () => {
     cy.get('span').contains('Entities').click();
     cy.contains('Primary Entity').should('exist');
 
-    cy.get('span').contains('Securities').click();
-    cy.contains('button', 'Security').should('be.disabled');
-    cy.contains('No securities found').should('exist');
+    cy.get('span').contains('Purchases').click();
+    cy.contains('button', 'Asset').should('be.disabled');
+    cy.contains('No assets found').should('exist');
 
     cy.get('span').contains('Documents').click();
     cy.contains('Your application file folders are still being set up.').should('exist');
@@ -225,7 +225,7 @@ describe('Business application details', () => {
 
     cy.get('span').contains('Loan Details').should('exist');
     cy.get('span').contains('Entities').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('a').contains('Documents').should('exist');
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');
@@ -263,9 +263,9 @@ describe('Business application details', () => {
     cy.get('span').contains('Entities').click();
     cy.contains('Primary Entity').should('exist');
 
-    cy.get('span').contains('Securities').click();
-    cy.contains('button', 'Security').should('exist');
-    cy.contains('No securities found').should('exist');
+    cy.get('span').contains('Purchases').click();
+    cy.contains('button', 'Asset').should('exist');
+    cy.contains('No assets found').should('exist');
 
     cy.get('span').contains('Documents').click();
     cy.contains('Your application file folders are still being set up.').should('exist');
@@ -330,7 +330,7 @@ describe('Business application details', () => {
 
     cy.get('span').contains('Loan Details').should('exist');
     cy.get('span').contains('Entities').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('a').contains('Documents').should('exist');
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h4', 'Co-Pilot Referral').should('exist');

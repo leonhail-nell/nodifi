@@ -193,4 +193,71 @@ describe(CalculateStructuredPaymentsController::class, function () {
                 ->has('schedule', 60)
             );
     });
+
+    it('shows a validation error when the balloon amount is greater than the financed amount with funding requirements set', function () {
+        test()->travelTo('2024-07-30');
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.structured-payments', [
+            'name' => 'My structured payments',
+            'type' => ProductType::ChattelMortgageSSA->value,
+            'estimatedSettlementDate' => '2024-07-30',
+            'purchaseAmount' => 65_000,
+            'cashDeposit' => 1_000,
+            'tradeInAmount' => 20_000,
+            'payoutAmount' => 1_000,
+            'financedPolicies' => 1_000,
+            'paymentTerms' => PaymentTerm::inArrears()->value,
+            'loanReason' => '',
+            'term' => 60,
+            'paymentFrequency' => Frequency::monthly()->value,
+            'wholesaleRate' => 8.54,
+            'balloon' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => 60_000,
+            ],
+            'brokerage' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => '',
+                'percentage' => '',
+            ],
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('balloon.amount');
+    });
+
+    it('shows a validation error when the brokerage amount is greater than the financed amount with funding requirements set', function () {
+        test()->travelTo('2024-07-30');
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.structured-payments', [
+            'name' => 'My structured payments',
+            'type' => ProductType::ChattelMortgageSSA->value,
+            'estimatedSettlementDate' => '2024-07-30',
+            'purchaseAmount' => 65_000,
+            'cashDeposit' => 1_000,
+            'tradeInAmount' => 20_000,
+            'payoutAmount' => 1_000,
+            'financedPolicies' => 1_000,
+            'paymentTerms' => PaymentTerm::inArrears()->value,
+            'loanReason' => '',
+            'term' => 60,
+            'paymentFrequency' => Frequency::monthly()->value,
+            'wholesaleRate' => 8.54,
+            'balloon' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => '',
+                'percentage' => '',
+            ],
+            'brokerage' => [
+                'method' => FinancialMethod::Dollar->value,
+                'amount' => 60_000,
+                'percentage' => '',
+            ],
+        ]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('brokerage.amount');
+    });
 });

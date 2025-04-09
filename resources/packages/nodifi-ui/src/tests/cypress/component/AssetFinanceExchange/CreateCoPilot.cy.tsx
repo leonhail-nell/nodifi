@@ -61,7 +61,7 @@ describe('Asset Finance Exchange - Create Co-Pilot', () => {
 
     cy.get('span').contains('Loan Details').should('exist');
     cy.get('span').contains('Entities').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('a').contains('Documents').should('exist');
     cy.get('span').contains('Quotes').should('exist');
     cy.contains('h3', 'Business Application').should('exist');

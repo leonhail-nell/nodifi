@@ -12,7 +12,7 @@ describe('Individual application details', () => {
 
   it('can view individual application and navigate between different tabs', () => {
     cy.get('span').contains('Loan Details').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('span').contains('Servicing').should('exist');
     cy.get('a').contains('Application').should('exist');
     cy.get('span').contains('Documents').should('exist');
@@ -21,8 +21,8 @@ describe('Individual application details', () => {
     cy.contains('h3', 'Individual Application').should('exist');
     cy.contains('h5', 'Primary Lender').should('exist');
 
-    cy.get('span').contains('Securities').click();
-    cy.contains('No securities found').should('exist');
+    cy.get('span').contains('Purchases').click();
+    cy.contains('No assets found').should('exist');
 
     cy.get('span').contains('Servicing').click();
     cy.contains('Monthly Income').should('exist');
@@ -62,7 +62,7 @@ describe('Individual application details', () => {
     ]);
 
     cy.get('span').contains('Loan Details').should('exist');
-    cy.get('span').contains('Securities').should('exist');
+    cy.get('span').contains('Purchases').should('exist');
     cy.get('span').contains('Servicing').should('exist');
     cy.get('a').contains('Application').should('exist');
     cy.get('span').contains('Documents').should('exist');
@@ -71,8 +71,8 @@ describe('Individual application details', () => {
     cy.contains('h3', 'Individual Application').should('exist');
     cy.contains('h5', 'Primary Lender').should('exist');
 
-    cy.get('span').contains('Securities').click();
-    cy.contains('No securities found').should('exist');
+    cy.get('span').contains('Purchases').click();
+    cy.contains('No assets found').should('exist');
 
     cy.get('span').contains('Servicing').click();
     cy.contains('Monthly Income').should('exist');

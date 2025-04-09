@@ -101,28 +101,42 @@ export const EditSecurity = () => {
     deleteSecurity(
       { application, security },
       {
-        onSuccess: () => navigate('../'),
-        onError: () => addNotification({ title: 'Failed to delete security', severity: 'error' }),
+        onSuccess: () => {
+          addNotification({ title: 'Successfully asset deleted', severity: 'success' });
+          navigate('../');
+        },
+        onError: () => addNotification({ title: 'Failed to delete asset', severity: 'error' }),
       }
     );
   }, [application, deleteSecurity, addNotification, navigate, security]);
 
-  const handleSave = useCallback(() => {
-    if (!security) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!security) return;
 
-    handleSubmit(
-      (data) => {
-        updateSecurity(
-          { application, security, data },
-          {
-            onSuccess: () => navigate('../'),
-            onError: () => addNotification({ title: 'Failed to save security', severity: 'error' }),
-          }
-        );
-      },
-      (errors) => console.error('Form errors: ', errors)
-    )();
-  }, [addNotification, handleSubmit, navigate, updateSecurity, security, application]);
+      handleSubmit(
+        (data) => {
+          updateSecurity(
+            { application, security, data },
+            {
+              onSuccess: () => {
+                addNotification({ title: 'Successfully asset updated', severity: 'success' });
+
+                if (resetForm) {
+                  navigate('../create');
+                } else {
+                  navigate('../');
+                }
+              },
+              onError: () => addNotification({ title: 'Failed to save asset', severity: 'error' }),
+            }
+          );
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
+    },
+    [addNotification, handleSubmit, navigate, updateSecurity, security, application]
+  );
 
   if (isSecurityFetching) {
     return <PageLoader isLoading />;
@@ -131,9 +145,9 @@ export const EditSecurity = () => {
   return (
     <PageContainer disableGutters={false} size={'xl'}>
       <PageHeader>
-        <NavigationBack label="Securities" to={'../'} />
+        <NavigationBack label="Purchases" to={'../'} />
 
-        <PageTitle title="Security Details" subtitle={t(`kinds:${securityData?.kindId}`)}></PageTitle>
+        <PageTitle title="Asset Details" subtitle={t(`kinds:${securityData?.kindId}`)}></PageTitle>
       </PageHeader>
 
       <PageContent>
@@ -145,7 +159,7 @@ export const EditSecurity = () => {
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleSave,
+          onClick: () => handleSave({ resetForm: false }),
           buttonProps: {
             loading: isUpdatingSecurity,
           },
@@ -161,12 +175,20 @@ export const EditSecurity = () => {
           },
           icon: Delete,
         }}
+        quaternaryAction={{
+          text: 'Save & New',
+          onClick: () => handleSave({ resetForm: true }),
+          buttonProps: {
+            loading: isUpdatingSecurity,
+          },
+        }}
       />
 
       <DeleteDialog
-        title="Delete"
+        title="Delete Asset"
         open={!!isOpen}
-        description="Are you sure you want to delete this security from the application?"
+        description="Are you sure you want to delete this asset from the application?"
+        isLoading={isDeletingSecurity}
         onDelete={handleDelete}
         onClose={() => close()}
         onCancel={() => close()}

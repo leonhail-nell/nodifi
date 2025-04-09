@@ -103,6 +103,7 @@ final readonly class Input
         public Money $depositAmount = new Money(0),
         public Money $tradeInAmount = new Money(0),
         public Money $payoutAmount = new Money(0),
+        public Money $financedPolicies = new Money(0),
 
         // Fee details
         public Money $originationFee = new Money(0),
@@ -188,6 +189,7 @@ final readonly class Input
             ppsrFeeFinanced: $request->boolean('ppsrFeeFinanced'),
             otherBankFees: $request->money('otherBankFees'),
             otherBankFeesFinanced: $request->boolean('otherBankFeesFinanced'),
+            financedPolicies: $request->money('financedPolicies'),
             monthlyFee: $request->money('monthlyFee'),
             itcApplicable: $request->boolean('itcApplies'),
             brokerageMethod: $request->enum('brokerage.method', FinancialMethod::class),
@@ -248,6 +250,7 @@ final readonly class Input
             ppsrFeeFinanced: $this->ppsrFeeFinanced,
             otherBankFees: $this->otherBankFees,
             otherBankFeesFinanced: $this->otherBankFeesFinanced,
+            financedPolicies: $this->financedPolicies,
             monthlyFee: $this->monthlyFee,
             itcApplicable: $this->itcApplicable,
             brokerageMethod: $this->brokerageMethod,
@@ -312,11 +315,12 @@ final readonly class Input
         $this->financedAmountExBrokerage = match ($this->type) {
             ProductType::LeaseNovatedLease => $this->totalBalancePayable->minus(
                 $this->claimableGst
-            ),
+            )->add($this->financedPolicies),
             ProductType::RentalOperatingLease => $this->purchaseAmountExGst
                 ->add(
                     $this->payoutAmount,
-                    $this->financedFees
+                    $this->financedFees,
+                    $this->financedPolicies
                 )
                 ->minus($this->depositAmount)
                 ->minus($this->tradeInAmount),
@@ -324,6 +328,7 @@ final readonly class Input
                 ->add(
                     $this->payoutAmount,
                     $this->financedFees,
+                    $this->type->supportsPolicyPurchases() ? $this->financedPolicies : Money::make(0)
                 )
                 ->minus($this->depositAmount)
                 ->minus($this->tradeInAmount)

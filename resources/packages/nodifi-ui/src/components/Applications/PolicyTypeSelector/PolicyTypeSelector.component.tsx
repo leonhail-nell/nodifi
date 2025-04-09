@@ -1,0 +1,27 @@
+import { AccordionSelector, AccordionSelectorItem } from '@/components';
+import { NodifiEnumKindsPurchase } from '@/types/enums';
+import { t } from 'i18next';
+import { PolicyTypeSelectorProps, TypeSelectorValue } from './PolicyTypeSelector.types';
+
+const policyTypes = [
+  {
+    id: NodifiEnumKindsPurchase.Purchase,
+    label: t(`kinds:${NodifiEnumKindsPurchase.Insurance}`),
+    value: {
+      kind: NodifiEnumKindsPurchase.Insurance,
+      parentKind: NodifiEnumKindsPurchase.Purchase,
+    },
+  },
+  {
+    id: NodifiEnumKindsPurchase.Purchase,
+    label: t(`kinds:${NodifiEnumKindsPurchase.Warranty}`),
+    value: {
+      kind: NodifiEnumKindsPurchase.Warranty,
+      parentKind: NodifiEnumKindsPurchase.Purchase,
+    },
+  },
+] as AccordionSelectorItem<TypeSelectorValue>[];
+
+export const PolicyTypeSelector = ({ onSelected }: PolicyTypeSelectorProps) => {
+  return <AccordionSelector noChildren search={false} items={policyTypes} onClick={onSelected} collapsed />;
+};

@@ -19,10 +19,14 @@ class Securities extends Component
     public function render(): View|Closure|string
     {
         return view('components.applications.securities', [
-            'purchases' => $this->application->purchases->sortBy->created_at,
-            'hasPurchases' => $this->application->purchases->isNotEmpty(),
-            'totalPurchasePrice' => $this->application->purchase_price->toDollars(),
-            'totalLoanAmount' => Money::make($this->application->loan?->actual_required_loan_amount)->toDollars(),
+            'assets' => $assets = $this->application->purchases->sortBy->created_at->values(),
+            'hasAssets' => $assets->isNotEmpty(),
+            'policies' => $policies = $this->application->policies->sortBy->created_at->values(),
+            'hasPolicies' => $policies->isNotEmpty(),
+            'showPolicies' => $this->application->loan?->isPolicyProductType() ?: false,
+            'totalAssetsPurchasePrice' => $this->application->purchase_price->toDollars(),
+            'totalAssetsLoanAmount' => Money::make($assets->sum->required_loan_amount)->toDollars(),
+            'totalPoliciesPremium' => Money::make($policies->sum->purchase_price)->toDollars(),
         ]);
     }
 }

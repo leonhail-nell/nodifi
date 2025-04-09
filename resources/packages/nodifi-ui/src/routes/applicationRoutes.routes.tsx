@@ -1,5 +1,6 @@
 import { ApplicationErrorBoundary } from '@/components';
 import {
+  AddPolicy,
   AddSecurity,
   AmortisationCalculator,
   ApplicationDetails,
@@ -11,6 +12,7 @@ import {
   Documents,
   EditBidDocument,
   EditCpdDocument,
+  EditPolicy,
   EditSecurity,
   Entities,
   EntitiesLayout,
@@ -57,7 +59,7 @@ export const applicationRoutes = (): RouteObject[] => [
             element: <LoanDetails />,
           },
           {
-            path: 'securities',
+            path: 'purchases',
             element: <SecuritiesIndex />,
           },
           {
@@ -141,7 +143,7 @@ export const applicationRoutes = (): RouteObject[] => [
         ],
       },
       {
-        path: 'securities',
+        path: 'purchases',
         children: [
           {
             path: 'create',
@@ -150,6 +152,19 @@ export const applicationRoutes = (): RouteObject[] => [
           {
             path: ':security',
             element: <EditSecurity />,
+          },
+          {
+            path: 'policy',
+            children: [
+              {
+                path: 'create',
+                element: <AddPolicy />,
+              },
+              {
+                path: ':policy',
+                element: <EditPolicy />,
+              },
+            ],
           },
         ],
       },

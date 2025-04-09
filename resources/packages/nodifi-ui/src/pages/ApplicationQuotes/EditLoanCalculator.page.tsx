@@ -82,6 +82,7 @@ export const EditLoanCalculator = () => {
       cashDeposit: '',
       tradeInAmount: '',
       payoutAmount: '',
+      financedPolicies: '',
       paymentTerms: 'In Arrears',
       term: '60',
       paymentFrequency: 'Monthly',

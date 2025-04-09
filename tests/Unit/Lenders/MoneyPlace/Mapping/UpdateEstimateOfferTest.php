@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\UpdateEstimateOffer;
 use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
 use App\Lenders\Integrations\MoneyPlace\Enum\Product;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -78,6 +79,27 @@ it('correctly sets asset year between 2000 2021', function (int $year, int $expe
 
     expect($estimateOffer->assetYear)->toBe($expected);
 })->with('assetYearProvider');
+
+it('excludes policy purchase', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => LoanType::assetFinance()->value,
+        'sale_type' => SaleType::dealer()->value,
+    ]);
+    $application->purchases()->delete();
+
+    $application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $application->purchases()->save(
+        Purchase::factory()->motorVehicle()->make()
+    );
+
+    expect(UpdateEstimateOffer::fromApplication($application->fresh()))
+        ->assetPurchaseType->toBe(AssetPurchaseType::dealer())
+        ->assetYear->toBe(2019);
+});
 
 dataset('productProvider', function () {
     return [

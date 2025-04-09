@@ -20,19 +20,23 @@ class FundingRequirementsData extends Data
         public Money $tradeInAmount,
         public Money $payoutAmount,
         public Money $requiredLoanAmount,
+        public Money $upfrontPolicies,
+        public Money $financedPolicies,
     ) {}
 
     public static function fromLoan(Loan $loan): self
     {
-        $purchases = $loan->application?->purchases()->get() ?: collect();
+        $application = $loan->application;
 
         return new self(
             saleType: SaleType::tryFrom($loan->sale_type),
-            purchasePrice: Money::make($purchases->sum->purchase_price),
-            deposit: Money::make($purchases->sum->cash_deposit),
-            tradeInAmount: Money::make($purchases->sum->trade_in_amount),
-            payoutAmount: Money::make($purchases->sum->payout_amount),
-            requiredLoanAmount: Money::make($loan->actual_required_loan_amount)
+            purchasePrice: Money::make($loan->application?->purchase_price),
+            deposit: Money::make($application?->purchase_deposit),
+            tradeInAmount: Money::make($application?->purchase_trade_in_amount),
+            payoutAmount: Money::make($application?->purchase_payout_amount),
+            requiredLoanAmount: Money::make($loan->actual_required_loan_amount),
+            upfrontPolicies: Money::make($application?->upfront_policies_amount),
+            financedPolicies: Money::make($application?->financed_policies_amount),
         );
     }
 }

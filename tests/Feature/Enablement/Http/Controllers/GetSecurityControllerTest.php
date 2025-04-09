@@ -10,7 +10,6 @@ use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Transmission;
-
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\State;
 use Laravel\Passport\Passport;
@@ -156,6 +155,7 @@ it('returns the correct data for null values', function () {
         'application_id' => $application->id,
         'kind_id' => Kinds\Purchase::motorVehicle()->value,
         'vendor_contact_name' => '',
+        'is_financed' => true,
     ]);
 
     Passport::actingAs($actor);

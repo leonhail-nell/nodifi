@@ -814,6 +814,80 @@ describe(UpdateLoanDetails::class, function () {
             FinancialMethod::Dollar, // expectedMethod
         ],
     ]);
+
+    it('excludes non-financed policies when updating loan details', function () {
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::Yes->value,
+            ])
+            ->create();
+
+        $application->purchases()->saveMany([
+            Purchase::factory()->motorVehicle()->create([
+                'purchase_price' => 21000,
+                'cash_deposit' => 1000,
+                'trade_in_amount' => 0,
+                'payout_amount' => 0,
+            ]),
+            Purchase::factory()->insurance()->create([
+                'purchase_price' => 250,
+                'is_financed' => true,
+            ]),
+            Purchase::factory()->insurance()->create([
+                'purchase_price' => 500,
+                'is_financed' => false,
+            ]),
+            Purchase::factory()->warranty()->create([
+                'purchase_price' => 750,
+                'is_financed' => true,
+            ]),
+        ]);
+
+        expect($this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ChattelMortgageSSA,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
+                baseRate: null,
+                loanRate: null,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
+                paymentTerms: null,
+                monthlyRepayment: null,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                settlementDate: null,
+                paymentTerm: 60,
+                paymentFrequency: Frequency::monthly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
+            )
+        ))
+            ->actual_required_loan_amount->toBe(21000.00);
+    });
 });
 
 it('sets valid brokerage values', function (

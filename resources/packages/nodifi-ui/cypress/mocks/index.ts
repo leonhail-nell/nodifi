@@ -4,7 +4,9 @@ import { useAbnSearch } from './useAbnSearch.mock';
 import { useAccessibleGroups } from './useAccessibleGroups.mock';
 import { useAccessibleUsers } from './useAccessibleUsers.mock';
 import { useAccommodationExpenses } from './useAccommodationExpenses.mock';
+import { useAddPolicy } from './useAddPolicy.mock';
 import { useAddPrimaryBorrower } from './useAddPrimaryBorrower.mock';
+import { useAddPurchaseAsset } from './useAddPurchaseAsset.mock';
 import { useAddSpv } from './useAddSpv.mock';
 import { useAddressAutocomplete } from './useAddressAutocomplete.mock';
 import { useApplicants } from './useApplicants.mock';
@@ -36,6 +38,8 @@ import { useCreditPaperGroupUsers } from './useCreditPaperGroupUsers.mock';
 import { useCreditPapers } from './useCreditPapers.mock';
 import { useCurrentUser } from './useCurrentUser.mock';
 import { useCustomer } from './useCustomer.mock';
+import { useDeletePolicy } from './useDeletePolicy.mock';
+import { useDeletePurchaseAsset } from './useDeletePurchaseAsset.mock';
 import { useDownloadBrokerageAndOriginationFeeInvoice } from './useDownloadBrokerageAndOriginationFeeInvoice.mock';
 import { useDownloadBusinessStatementOfPosition } from './useDownloadBusinessStatementOfPosition.mock';
 import { useDownloadPersonStatementOfPosition } from './useDownloadPersonStatementOfPosition.mock';
@@ -60,7 +64,9 @@ import { useGetLenderFlow } from './useGetLenderFlow.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
 import { useGetOwnedReferralHub } from './useGetOwnedReferralHub.mock';
 import { useGetOwnedReferralHubAgreement } from './useGetOwnedReferralHubAgreement.mock';
+import { useGetPolicy } from './useGetPolicy.mock';
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
+import { useGetPurchaseAsset } from './useGetPurchaseAsset.mock';
 import { useGetQuotes } from './useGetQuotes.mock';
 import { useGetReferral } from './useGetReferral.mock';
 import { useGetReferralHubAgreement } from './useGetReferralHubAgreement.mock';
@@ -105,6 +111,8 @@ import { useUpdateCreditPaper } from './useUpdateCreditPaper.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUpdateFinancialAnalysis } from './useUpdateFinancialAnalysis.mock';
 import { useUpdateIncome } from './useUpdateIncome.mock';
+import { useUpdatePolicy } from './useUpdatePolicy.mock';
+import { useUpdatePurchaseAsset } from './useUpdatePurchaseAsset.mock';
 import { useUserConnectors } from './useUserConnectors.mock';
 import { useValidatePrivacyAndCreditGuide } from './useValidatePrivacyAndCreditGuide.mock';
 import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
@@ -227,4 +235,12 @@ export const handlers = [
   ...useStatementOfPosition,
   ...useStatementOfPositionPrefillPersonAssetsLiabilities,
   ...useGetReferral,
+  ...useAddPolicy,
+  ...useUpdatePolicy,
+  ...useGetPolicy,
+  ...useDeletePolicy,
+  ...useAddPurchaseAsset,
+  ...useUpdatePurchaseAsset,
+  ...useGetPurchaseAsset,
+  ...useDeletePurchaseAsset,
 ];

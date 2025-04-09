@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate;
+use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Enum\Values\Lookups\Wisr\SaleType;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 uses(ApplicationSubmission::class)
@@ -37,6 +40,28 @@ it('correctly sets rate discount within allowed numbers', function (float $disco
         ->toBeFloat()
         ->toBe($expected);
 })->with('discountProvider');
+
+it('excludes policy purchase', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => LoanType::assetFinance()->value,
+    ]);
+    $application->purchases()->delete();
+
+    $application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $application->purchases()->save(
+        Purchase::factory()->motorVehicle()->make()
+    );
+
+    expect(RateEstimate::fromModel($application)->securedAssetDetails)
+        ->registrationPlate->toBe('AA123Z')
+        ->saleType->toBe(SaleType::dealer())
+        ->yearOfManufacture->toBe(2019)
+        ->registrationPlate->toBe('AA123Z');
+});
 
 dataset('loanDataProvider', function () {
     return [

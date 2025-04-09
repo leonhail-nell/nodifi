@@ -41,7 +41,7 @@ class ApplicationForIndividualSummary extends Component
                 'email' => $part->child->email ?? '-',
             ]),
             'productType' => $loan?->product_type?->toLabel() ?? '-',
-            'lender' => $loan->lender_name ?? '-',
+            'lender' => filled($loan?->lender_name) ? $loan->lender_name : '-',
             'loanReference' => $loan->actual_lender_reference ?? '-',
             'financeForBusinessPurposes' => $loan->finance_for_business_purposes ?? '-',
             'loanTerm' => vsprintf('%s %s', [
@@ -67,13 +67,19 @@ class ApplicationForIndividualSummary extends Component
                 : '-',
             'monthlyAccountKeepingFee' => Money::make($loan?->actual_account_fee)->toDollars(),
             'regularMonthlyPayment' => Money::make($loan?->actual_monthly_payments)->toDollars(),
+            'totalAmountFinanced' => $loan?->isUnsecured()
+                ? Money::make($loan->actual_total_amount_financed)->toDollars()
+                : '-',
 
+            'showPolicyFields' => $loan?->isPolicyProductType() ?: false,
             'saleType' => $loan?->sale_type,
             'purchasePrice' => $this->application->purchase_price->toDollars(),
             'deposit' => $this->application->purchase_deposit->toDollars(),
             'tradeInAmount' => $this->application->purchase_trade_in_amount->toDollars(),
             'payoutAmount' => $this->application->purchase_payout_amount->toDollars(),
+            'financedPolicies' => $this->application->financed_policies_amount->toDollars(),
             'requiredLoanAmount' => Money::make($loan?->actual_required_loan_amount)->toDollars(),
+            'upfrontPolicies' => $this->application->upfront_policies_amount->toDollars(),
 
             'establishmentFee' => Money::make($loan?->actual_bank_fees)->toDollars(),
             'establishmentFeeFinanced' => YesNo::fromBooleanValue($loan?->bank_fees_financed)?->value ?: '-',
@@ -90,6 +96,7 @@ class ApplicationForIndividualSummary extends Component
             'totalFinancedFees' => $loan?->total_financed_fees->toDollars() ?: '-',
             'totalBankFees' => $loan?->total_bank_fees->toDollars() ?: '-',
             'totalUpfrontFees' => $loan?->total_upfront_fees->toDollars() ?: '-',
+            'isSecured' => $loan?->isSecured() ?: false,
         ]);
     }
 }

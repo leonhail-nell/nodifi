@@ -19,7 +19,7 @@ class SaveSecurity
     public function __invoke(
         Application $application,
         UpdateSecurityData $securityData,
-        UpdateAddressData $addressData,
+        ?UpdateAddressData $addressData = null,
         ?Purchase $purchase = null,
     ): Purchase {
         is_null($purchase)
@@ -28,7 +28,9 @@ class SaveSecurity
 
         $purchase->refresh()->update(Arr::except($securityData->toArray(), 'kind_id'));
 
-        $this->saveSecurityVendorAddress->__invoke($purchase, $addressData);
+        if (filled($addressData)) {
+            $this->saveSecurityVendorAddress->__invoke($purchase, $addressData);
+        }
 
         return $purchase->refresh();
     }

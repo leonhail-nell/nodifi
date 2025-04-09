@@ -69,6 +69,11 @@ class CalculateStructuredPaymentsRequest extends FormRequest
                 'numeric',
                 'min:0',
             ],
+            'financedPolicies' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
             'isCarLoan' => [
                 'boolean',
             ],
@@ -247,6 +252,7 @@ class CalculateStructuredPaymentsRequest extends FormRequest
                 ->minus($this->float('cashDeposit'))
                 ->minus($this->float('tradeInAmount'))
                 ->plus($this->float('payoutAmount'))
+                ->plus($this->float('financedPolicies'))
         );
     }
 
@@ -269,6 +275,7 @@ class CalculateStructuredPaymentsRequest extends FormRequest
                 ->minus($this->float('cashDeposit'))
                 ->minus($this->float('tradeInAmount'))
                 ->plus($this->float('payoutAmount'))
+                ->plus($this->float('financedPolicies'))
         );
     }
 }

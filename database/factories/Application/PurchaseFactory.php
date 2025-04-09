@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enablement\Enums\PolicyProvider;
 use App\Enums\Purchases\VendorType;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -58,6 +59,7 @@ class PurchaseFactory extends Factory
             'vendor_email' => $this->faker->email(),
             'vendor_type' => $this->faker->randomElement(VendorType::cases())->value,
             'vendor_business' => $this->faker->word(),
+            'is_financed' => $this->faker->boolean(80),
         ];
     }
 
@@ -239,7 +241,7 @@ class PurchaseFactory extends Factory
     public function null()
     {
         return $this->afterMaking(function (Purchase $purchase) {
-            foreach (array_keys(Arr::except($purchase->getAttributes(), ['vendor_contact_name'])) as $attribute) {
+            foreach (array_keys(Arr::except($purchase->getAttributes(), ['vendor_contact_name', 'is_financed'])) as $attribute) {
                 $purchase->setAttribute($attribute, null);
             }
         });
@@ -250,5 +252,33 @@ class PurchaseFactory extends Factory
         return $this->afterCreating(function (Purchase $purchase) {
             $purchase->address()->associate(Address::factory()->business()->create());
         });
+    }
+
+    public function insurance()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) Kinds\Purchase::insurance(),
+            'purchase_price' => 5000,
+            'description' => 'This is test insurance',
+            'vendor_name' => PolicyProvider::OnePathGenInsANZ->value,
+            'payout_amount' => 0,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'is_financed' => true,
+        ]);
+    }
+
+    public function warranty()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) Kinds\Purchase::warranty(),
+            'purchase_price' => 7000,
+            'description' => 'This is test warranty',
+            'vendor_name' => PolicyProvider::PresidianDealerWarranty->value,
+            'payout_amount' => 0,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'is_financed' => true,
+        ]);
     }
 }

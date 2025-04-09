@@ -309,6 +309,29 @@ describe(Input::class, function () {
             ->financedFees->toFloat()->toBe(500.00)
             ->upfrontFees->toFloat()->toBe(30.00);
     });
+
+    it('excludes financed policies in total amount financed', function (
+        ProductType $producType,
+        Money $expected,
+    ) {
+        expect(new Input(
+            type: $producType,
+            purchaseAmountExGst: Money::make(45_000),
+            fundingAmount: Money::make(45_000),
+            payoutAmount: Money::make(1_000),
+            financedPolicies: Money::make(5_000),
+            depositAmount: Money::make(7_000),
+            tradeInAmount: Money::make(2_000),
+        ))->financedAmountExBrokerage->toEqual($expected);
+    })->with([
+        ProductType::ChattelMortgageSSA->toLabel() => [fn () => ProductType::ChattelMortgageSSA, Money::make(42_000)],
+        ProductType::ConsumerLoan->toLabel() => [fn () => ProductType::ConsumerLoan, Money::make(42_000)],
+        ProductType::LeaseNovatedLease->toLabel() => [fn () => ProductType::LeaseNovatedLease, Money::make(5_000)],
+        ProductType::RentalOperatingLease->toLabel() => [fn () => ProductType::RentalOperatingLease, Money::make(42_000)],
+        ProductType::InsurancePremiumFunding->toLabel() => [fn () => ProductType::InsurancePremiumFunding, Money::make(37_000)],
+        ProductType::BusinessFunding->toLabel() => [fn () => ProductType::BusinessFunding, Money::make(37_000)],
+        ProductType::PersonalLoan->toLabel() => [fn () => ProductType::PersonalLoan, Money::make(37_000)],
+    ]);
 });
 
 function inputStructuredInput(

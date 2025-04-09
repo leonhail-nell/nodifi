@@ -12,6 +12,7 @@ use App\Nodifi\Enum\Values\Condition;
 use App\Observers\Application\PurchaseObserver;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,6 +23,7 @@ use Illuminate\Support\Str;
  * @property \App\DataTransferObjects\Lender\Purchase $lender
  * @property-read string $formatted_description
  * @property-read float|null $recalculated_required_loan_amount
+ * @property bool $is_financed
  */
 #[ObservedBy(PurchaseObserver::class)]
 class Purchase extends Model
@@ -34,6 +36,10 @@ class Purchase extends Model
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'purchase_id';
+
+    public static $excludeFromSchemaAttributes = [
+        'is_financed',
+    ];
 
     // default `type`
     public $type = 'purchases';
@@ -90,6 +96,7 @@ class Purchase extends Model
         'vendor_email',
         'vendor_type',
         'vendor_business',
+        'is_financed',
     ];
 
     /**
@@ -143,6 +150,7 @@ class Purchase extends Model
         'compliance_date' => 'date:Y-m-d',
         'lender' => 'array',
         'vendor_email' => 'string',
+        'is_financed' => 'boolean',
     ];
 
     public static function foreignKeyName()
@@ -293,6 +301,41 @@ class Purchase extends Model
         ]);
     }
 
+    public function isPolicy(): bool
+    {
+        return in_array(
+            PurchaseKind::tryFrom($this->kind_id),
+            [
+                PurchaseKind::insurance(),
+                PurchaseKind::warranty(),
+            ]
+        );
+    }
+
+    public function isAsset(): bool
+    {
+        return ! $this->isPolicy();
+    }
+
+    public function scopeWithoutPolicies(Builder $query): void
+    {
+        $query->whereNotIn('kind_id', [
+            PurchaseKind::insurance()->value,
+            PurchaseKind::warranty()->value,
+        ])->orWhereNull('kind_id');
+    }
+
+    public function scopePolicies(Builder $query): void
+    {
+        $query->whereHas(
+            'kind',
+            fn ($query) => $query->whereIn('kind_id', [
+                PurchaseKind::insurance()->value,
+                PurchaseKind::warranty()->value,
+            ])
+        );
+    }
+
     /**
      * Generate a loan description based on various fields that describe the purchase
      *
@@ -337,6 +380,13 @@ class Purchase extends Model
     {
         return Attribute::make(
             get: fn ($value) => $this->getEnum(PurchaseKind::class, $this->kind_id),
+        );
+    }
+
+    protected function isFinanced(): Attribute
+    {
+        return Attribute::get(
+            fn (bool $isFinanced): bool => $this->isAsset() || $isFinanced,
         );
     }
 }

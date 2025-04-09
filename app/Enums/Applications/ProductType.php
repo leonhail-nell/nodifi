@@ -149,4 +149,15 @@ enum ProductType: string
     {
         return $this->toLoanType() === LoanType::assetFinance();
     }
+
+    public function supportsPolicyPurchases(): bool
+    {
+        return match ($this) {
+            self::ChattelMortgageSSA,
+            self::ConsumerLoan,
+            self::LeaseNovatedLease,
+            self::RentalOperatingLease => true,
+            default => false,
+        };
+    }
 }

@@ -10,7 +10,6 @@ use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
 use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
-
 use App\Nodifi\Enum\Values\State;
 
 use Illuminate\Testing\TestResponse;

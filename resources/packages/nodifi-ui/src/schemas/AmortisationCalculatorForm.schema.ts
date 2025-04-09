@@ -16,6 +16,7 @@ export const amortisationCalculatorFormSchema = z
     cashDeposit: z.string(),
     tradeInAmount: z.string(),
     payoutAmount: z.string(),
+    financedPolicies: z.string(),
     isCarLoan: z.boolean(),
     lctApplies: z.boolean(),
     fuelEfficient: z.boolean(),
@@ -69,99 +70,114 @@ export const amortisationCalculatorFormSchema = z
     ),
     notes: z.string(),
   })
-  .superRefine(({ type, purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, balloon, brokerage }, ctx) => {
-    if (
-      itemExists(
-        [
-          ProductType.ChattelMortgageSSA,
-          ProductType.ConsumerLoan,
-          ProductType.LeaseNovatedLease,
-          ProductType.RentalOperatingLease,
-        ],
-        type
-      ) &&
-      Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount) < 0
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Amount required must be positive',
-        path: ['purchaseAmount'],
-      });
-    }
+  .superRefine(
+    ({ type, purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, financedPolicies, balloon, brokerage }, ctx) => {
+      if (
+        itemExists(
+          [
+            ProductType.ChattelMortgageSSA,
+            ProductType.ConsumerLoan,
+            ProductType.LeaseNovatedLease,
+            ProductType.RentalOperatingLease,
+          ],
+          type
+        ) &&
+        Number(purchaseAmount) -
+          Number(cashDeposit) -
+          Number(tradeInAmount) +
+          Number(payoutAmount) +
+          Number(financedPolicies) <
+          0
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Amount required must be positive',
+          path: ['purchaseAmount'],
+        });
+      }
 
-    if (
-      itemExists(
-        [
-          ProductType.ChattelMortgageSSA,
-          ProductType.ConsumerLoan,
-          ProductType.PersonalLoan,
-          ProductType.LeaseNovatedLease,
-          ProductType.RentalOperatingLease,
-        ],
-        type
-      ) &&
-      balloon.method === EnumsFinancialMethod.Dollar &&
-      Number(balloon.amount) >
-        Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Net balloon must be less than the amount required',
-        path: ['balloon', 'amount'],
-      });
-    }
+      if (
+        itemExists(
+          [
+            ProductType.ChattelMortgageSSA,
+            ProductType.ConsumerLoan,
+            ProductType.PersonalLoan,
+            ProductType.LeaseNovatedLease,
+            ProductType.RentalOperatingLease,
+          ],
+          type
+        ) &&
+        balloon.method === EnumsFinancialMethod.Dollar &&
+        Number(balloon.amount) >
+          Number(purchaseAmount) -
+            Number(cashDeposit) -
+            Number(tradeInAmount) +
+            Number(payoutAmount) +
+            Number(financedPolicies)
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Net balloon must be less than the amount required',
+          path: ['balloon', 'amount'],
+        });
+      }
 
-    if (
-      itemExists(
-        [ProductType.ChattelMortgageSSA, ProductType.LeaseNovatedLease, ProductType.RentalOperatingLease],
-        type
-      ) &&
-      brokerage.method === EnumsFinancialMethod.Dollar &&
-      Number(brokerage.amount) >
-        Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Net brokerage must be less than the amount required',
-        path: ['brokerage', 'amount'],
-      });
-    }
+      if (
+        itemExists(
+          [ProductType.ChattelMortgageSSA, ProductType.LeaseNovatedLease, ProductType.RentalOperatingLease],
+          type
+        ) &&
+        brokerage.method === EnumsFinancialMethod.Dollar &&
+        Number(brokerage.amount) >
+          Number(purchaseAmount) -
+            Number(cashDeposit) -
+            Number(tradeInAmount) +
+            Number(payoutAmount) +
+            Number(financedPolicies)
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Net brokerage must be less than the amount required',
+          path: ['brokerage', 'amount'],
+        });
+      }
 
-    if (
-      itemExists(
-        [
-          ProductType.ChattelMortgageSSA,
-          ProductType.ConsumerLoan,
-          ProductType.PersonalLoan,
-          ProductType.LeaseNovatedLease,
-          ProductType.RentalOperatingLease,
-        ],
-        type
-      ) &&
-      balloon.method === EnumsFinancialMethod.Percentage &&
-      Number(balloon.percentage) > 100
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Net balloon must be less than 100%',
-        path: ['balloon', 'amount'],
-      });
-    }
+      if (
+        itemExists(
+          [
+            ProductType.ChattelMortgageSSA,
+            ProductType.ConsumerLoan,
+            ProductType.PersonalLoan,
+            ProductType.LeaseNovatedLease,
+            ProductType.RentalOperatingLease,
+          ],
+          type
+        ) &&
+        balloon.method === EnumsFinancialMethod.Percentage &&
+        Number(balloon.percentage) > 100
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Net balloon must be less than 100%',
+          path: ['balloon', 'amount'],
+        });
+      }
 
-    if (
-      itemExists(
-        [ProductType.ChattelMortgageSSA, ProductType.LeaseNovatedLease, ProductType.RentalOperatingLease],
-        type
-      ) &&
-      brokerage.method === EnumsFinancialMethod.Percentage &&
-      Number(brokerage.percentage) > 100
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Net brokerage must be less than 100%',
-        path: ['brokerage', 'amount'],
-      });
+      if (
+        itemExists(
+          [ProductType.ChattelMortgageSSA, ProductType.LeaseNovatedLease, ProductType.RentalOperatingLease],
+          type
+        ) &&
+        brokerage.method === EnumsFinancialMethod.Percentage &&
+        Number(brokerage.percentage) > 100
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Net brokerage must be less than 100%',
+          path: ['brokerage', 'amount'],
+        });
+      }
     }
-  });
+  );
 
 export type AmortisationCalculatorFormSchemaType = z.infer<typeof amortisationCalculatorFormSchema>;

@@ -1,4 +1,4 @@
-import { isValidFileType, VALID_FILE_TYPES } from '@/utils';
+import { isValidFileType } from '@/utils';
 import { useCallback } from 'react';
 
 type DownloadOptions = {
@@ -15,7 +15,7 @@ export const useDownload = () => {
     const url = window.URL.createObjectURL(data);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `${filename}.${VALID_FILE_TYPES[data.type]}`);
+    link.setAttribute('download', `${filename}`);
     document.body.appendChild(link);
     link.click();
 

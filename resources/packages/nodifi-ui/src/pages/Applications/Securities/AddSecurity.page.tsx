@@ -89,7 +89,7 @@ export const AddSecurity = () => {
     mode: 'onBlur',
   });
 
-  const { handleSubmit, setValue } = methods;
+  const { handleSubmit, setValue, reset } = methods;
 
   const handleTypeSelected = useCallback(
     (item: AccordionSelectorItem<TypeSelectorValue>) => {
@@ -105,33 +105,52 @@ export const AddSecurity = () => {
     [setValue]
   );
 
-  const handleSave = useCallback(() => {
-    if (!application) return;
+  const handleSave = useCallback(
+    ({ resetForm }: { resetForm: boolean }) => {
+      if (!application) return;
 
-    handleSubmit(
-      (data) => {
-        addSecurity(
-          { application, data },
-          {
-            onSuccess: () => navigate('../'),
-            onError: () =>
-              addNotification({
-                title: 'Failed to add security',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.error('Form errors: ', errors)
-    )();
-  }, [addNotification, addSecurity, application, navigate, handleSubmit]);
+      handleSubmit(
+        (data) => {
+          addSecurity(
+            { application, data },
+            {
+              onSuccess: () => {
+                addNotification({
+                  title: 'Successfully asset added',
+                  severity: 'success',
+                });
+
+                if (resetForm) {
+                  reset();
+                  setKind(undefined);
+                  setParentKindId(undefined);
+                } else {
+                  navigate('../');
+                }
+              },
+              onError: () =>
+                addNotification({
+                  title: 'Failed to add asset',
+                  severity: 'error',
+                }),
+            }
+          );
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
+    },
+    [addNotification, addSecurity, application, navigate, handleSubmit, reset, setKind, setParentKindId]
+  );
 
   return (
     <PageContainer disableGutters={false} size={parentKindId ? 'xl' : 'sm'}>
       <PageHeader>
-        <NavigationBack label="Securities" to={'../'} />
+        <NavigationBack label="Purchases" to={'../'} />
 
-        <PageTitle title="Security Details" subtitle={kind?.id ? t(`kinds:${kind.id}`) : ''}></PageTitle>
+        <PageTitle
+          title={kind?.id ? 'Asset Details' : 'Add Asset'}
+          subtitle={kind?.id ? t(`kinds:${kind.id}`) : ''}
+        ></PageTitle>
       </PageHeader>
 
       <PageContent>
@@ -149,12 +168,19 @@ export const AddSecurity = () => {
           <PageActions
             primaryAction={{
               text: 'Save',
-              onClick: handleSave,
+              onClick: () => handleSave({ resetForm: false }),
               buttonProps: {
                 loading: isAddingSecurity,
               },
             }}
             secondaryAction={{ text: 'Cancel', onClick: () => navigate('../') }}
+            quaternaryAction={{
+              text: 'Save & New',
+              onClick: () => handleSave({ resetForm: true }),
+              buttonProps: {
+                loading: isAddingSecurity,
+              },
+            }}
           />
         </>
       )}

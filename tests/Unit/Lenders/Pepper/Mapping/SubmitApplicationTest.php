@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\SubmitApplication;
 use App\Lenders\Integrations\Pepper\Enum\ApplicationType;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\AssetType;
 use App\Lenders\Integrations\Pepper\Enum\SupplierType;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\SaleType;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
@@ -48,6 +50,26 @@ it('correctly sets supplier type', function (string $saleType, string $supplierT
     EnumAssertions::assertSameEnum(SupplierType::$supplierType(), $details->supplierType);
     expect($details->supplierType->value)->toBe($expected);
 })->with('supplierTypeProvider');
+
+it('excludes policy purchase', function () {
+    $this->application->purchases()->delete();
+
+    $this->application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $this->application->purchases()->save(
+        Purchase::factory()->motorVehicle()->create()
+    );
+
+    expect($dto = SubmitApplication::fromApplication($this->application->fresh())->assets)
+        ->toHaveCount(1)
+        ->and($dto)
+        ->{0}->make->toBe('TESLA')
+        ->{0}->model->toBe('MODEL S')
+        ->{0}->nvic->toBe('06E719')
+        ->{0}->type->toBe(AssetType::motorvehicle());
+});
 
 dataset('applicationTypeProvider', function () {
     yield 'FullDoc' => ['fullDoc'];

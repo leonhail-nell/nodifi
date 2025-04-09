@@ -965,6 +965,21 @@ it('correctly sum purchase price', function () {
     expect($application)->purchase_price->toFloat()->toBe(70000.0);
 });
 
+it('correctly excludes any policies with the application purchase price', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->create();
+
+    $application->purchases()->saveMany([
+        Purchase::factory()->make(['purchase_price' => 20000]),
+        Purchase::factory()->insurance()->make(['purchase_price' => 100000]),
+        Purchase::factory()->warranty()->make(['purchase_price' => 100000]),
+        Purchase::factory()->make(['purchase_price' => 50000]),
+    ]);
+
+    expect($application)->purchase_price->toFloat()->toBe(70000.0);
+});
+
 it('correctly pull out loan sum purchase price', function () {
     $application = Application::factory()
         ->withLoan()
@@ -1200,6 +1215,36 @@ it('calculates the purchase payout amount', function () {
 
     expect($applicationWithPurchases->purchase_payout_amount->toFloat())->toBe(600.6);
     expect($applicationWithoutPurchases->purchase_payout_amount->toFloat())->toBe(0.0);
+});
+
+it('calculates financed policies on the application', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->create();
+
+    $application->purchases()->saveMany([
+        Purchase::factory()->insurance()->make(['purchase_price' => 10000, 'is_financed' => true]),
+        Purchase::factory()->insurance()->make(['purchase_price' => 20000, 'is_financed' => false]),
+        Purchase::factory()->warranty()->make(['purchase_price' => 30000, 'is_financed' => true]),
+        Purchase::factory()->warranty()->make(['purchase_price' => 40000, 'is_financed' => false]),
+    ]);
+
+    expect($application)->financed_policies_amount->toFloat()->toBe(40000.0);
+});
+
+it('calculates upfront policies on the application', function () {
+    $application = Application::factory()
+        ->withLoan()
+        ->create();
+
+    $application->purchases()->saveMany([
+        Purchase::factory()->insurance()->make(['purchase_price' => 10000, 'is_financed' => true]),
+        Purchase::factory()->insurance()->make(['purchase_price' => 20000, 'is_financed' => false]),
+        Purchase::factory()->warranty()->make(['purchase_price' => 30000, 'is_financed' => true]),
+        Purchase::factory()->warranty()->make(['purchase_price' => 40000, 'is_financed' => false]),
+    ]);
+
+    expect($application)->upfront_policies_amount->toFloat()->toBe(60000.0);
 });
 
 it('returns the amortisation report', function () {

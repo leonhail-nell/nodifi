@@ -6,10 +6,12 @@ use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\ApplicationType;
 use App\Lenders\Integrations\Westpac\Enum\Application\LenderName;
 use App\Lenders\Integrations\Westpac\Enum\DealType;
+use App\Lenders\Integrations\Westpac\Enum\FinancedGoodType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use Database\Seeders\Scenarios;
 use Illuminate\Validation\ValidationException;
 use Tests\Concerns\MatchesSnapshots;
@@ -94,6 +96,24 @@ it('ignores orphaned people and businesss', function (string $seeder) {
     expect(collect($dto->personApplicants->personApplicant)->pluck('personName.firstName'))->not->toContain('Orphan');
     expect(collect($dto->companyApplicants->companyApplicant)->pluck('companyName.businessName'))->not->toContain('Orphan');
 })->with('applicationProvider');
+
+it('excludes policy purchase', function () {
+    $application = Application::factory()
+        ->has(Loan::factory()->westpac())
+        ->create();
+
+    $application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $application->purchases()->save(
+        Purchase::factory()->motorVehicle()->create()
+    );
+
+    expect(ApplicationType::fromApplication($application)->financedGoods->motorVehicles)
+        ->motorVehicle->toHaveCount(1)
+        ->motorVehicle->{0}->financedGoodType->toBe(FinancedGoodType::MotorVehicleAndTransport);
+});
 
 dataset('applicationProvider', function () {
     return [

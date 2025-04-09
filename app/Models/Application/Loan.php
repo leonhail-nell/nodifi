@@ -506,6 +506,11 @@ class Loan extends Model
         ));
     }
 
+    public function isPolicyProductType(): bool
+    {
+        return filled($application = $this->application) && ($this->product_type ?: ProductType::defaultForApplication($application))?->supportsPolicyPurchases();
+    }
+
     protected function totalNaf(): Attribute
     {
         return Attribute::make(

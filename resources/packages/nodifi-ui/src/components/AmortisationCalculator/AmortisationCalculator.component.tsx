@@ -160,6 +160,7 @@ export const AmortisationCalculator = ({
         setValue('cashDeposit', '');
         setValue('tradeInAmount', '');
         setValue('payoutAmount', '');
+        setValue('financedPolicies', '');
         setValue('isCarLoan', false);
         setValue('lctApplies', false);
         setValue('fuelEfficient', false);
@@ -175,6 +176,7 @@ export const AmortisationCalculator = ({
         setValue('cashDeposit', '');
         setValue('tradeInAmount', '');
         setValue('payoutAmount', '');
+        setValue('financedPolicies', '');
         setValue('loanReason', '');
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
@@ -195,6 +197,7 @@ export const AmortisationCalculator = ({
         setValue('cashDeposit', '');
         setValue('tradeInAmount', '');
         setValue('payoutAmount', '');
+        setValue('financedPolicies', '');
         setValue('isCarLoan', false);
         setValue('lctApplies', false);
         setValue('fuelEfficient', false);
@@ -260,6 +263,7 @@ export const AmortisationCalculator = ({
           purchaseAmountExGst,
           tradeInAmount,
           payoutAmount,
+          financedPolicies,
           balloon,
           brokerage,
           paymentTerms,
@@ -268,7 +272,12 @@ export const AmortisationCalculator = ({
       ) => {
         if (type !== 'change') return;
 
-        const amount = Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount);
+        const amount =
+          Number(purchaseAmount) -
+          Number(cashDeposit) -
+          Number(tradeInAmount) +
+          Number(payoutAmount) +
+          Number(financedPolicies);
 
         if (
           balloon?.method === EnumsFinancialMethod.Percentage &&
@@ -277,6 +286,7 @@ export const AmortisationCalculator = ({
             name === 'cashDeposit' ||
             name === 'tradeInAmount' ||
             name === 'payoutAmount' ||
+            name === 'financedPolicies' ||
             name === 'gstFreeAmount')
         ) {
           setValue('balloon.amount', ((Number(balloon?.percentage || 0) / 100) * amount).toFixed(2));
@@ -287,6 +297,7 @@ export const AmortisationCalculator = ({
             name === 'cashDeposit' ||
             name === 'tradeInAmount' ||
             name === 'payoutAmount' ||
+            name === 'financedPolicies' ||
             name === 'gstFreeAmount')
         ) {
           setValue('balloon.percentage', ((Number(balloon?.amount || 0) / amount) * 100).toFixed(2));
@@ -299,6 +310,7 @@ export const AmortisationCalculator = ({
             name === 'cashDeposit' ||
             name === 'tradeInAmount' ||
             name === 'payoutAmount' ||
+            name === 'financedPolicies' ||
             name === 'gstFreeAmount')
         ) {
           setValue('brokerage.amount', ((Number(brokerage?.percentage || 0) / 100) * amount).toFixed(2));
@@ -309,6 +321,7 @@ export const AmortisationCalculator = ({
             name === 'cashDeposit' ||
             name === 'tradeInAmount' ||
             name === 'payoutAmount' ||
+            name === 'financedPolicies' ||
             name === 'gstFreeAmount')
         ) {
           setValue('brokerage.percentage', ((Number(brokerage?.amount || 0) / amount) * 100).toFixed(2));

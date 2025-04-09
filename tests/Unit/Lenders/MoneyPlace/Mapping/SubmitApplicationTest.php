@@ -8,6 +8,7 @@ use App\Lenders\Integrations\MoneyPlace\Enum\Industry;
 use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -309,4 +310,27 @@ it('sets earn frequency to monthly when self employed', function () {
     $submitApp = SubmitApplication::fromApplication($application)->toArray();
 
     expect($submitApp['incomes'][0]['earn_frequency'])->toBe('monthly');
+});
+
+it('excludes policy purchase', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => LoanType::assetFinance()->value,
+    ]);
+    $application->purchases()->delete();
+
+    $application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $application->purchases()->save(
+        Purchase::factory()->motorVehicle()->make()
+    );
+
+    expect(SubmitApplication::fromApplication($application->fresh()))
+        ->assetYear->toBe('2019')
+        ->assetRegistrationNumber->toBe('AA123Z')
+        ->assetPrice->toDecimal()->toBe('88296.00')
+        ->assetSellerName->not->toBeNull()
+        ->assetSellerPhone->value->not->toBeEmpty();
 });

@@ -61,6 +61,7 @@ describe('Create structured payments calculator', function () {
                 'cashDeposit' => '2222222',
                 'tradeInAmount' => '0.00',
                 'payoutAmount' => '0.00',
+                'financedPolicies' => '1000.00',
                 'isCarLoan' => false,
                 'lctApplies' => false,
                 'fuelEfficient' => false,
@@ -96,6 +97,9 @@ describe('Create structured payments calculator', function () {
                     ])
                     ->assertJson([
                         'type' => CalculatorType::AmortisationCalculator->value,
+                        'input' => [
+                            'financedPolicies' => '1000.00',
+                        ],
                     ])
             );
 
@@ -179,6 +183,7 @@ describe('Update structured payments calculator', function () {
                 'cashDeposit' => '123',
                 'tradeInAmount' => '1.00',
                 'payoutAmount' => '1.00',
+                'financedPolicies' => '1.00',
                 'isCarLoan' => false,
                 'lctApplies' => false,
                 'fuelEfficient' => false,
@@ -215,6 +220,7 @@ describe('Update structured payments calculator', function () {
             'cashDeposit' => '666',
             'tradeInAmount' => '2.00',
             'payoutAmount' => '2.00',
+            'financedPolicies' => '2.00',
             'isCarLoan' => false,
             'lctApplies' => false,
             'fuelEfficient' => false,
@@ -403,6 +409,7 @@ describe('Update structured payments calculator by ID', function () {
                 'cashDeposit' => '123',
                 'tradeInAmount' => '1.00',
                 'payoutAmount' => '1.00',
+                'financedPolicies' => '1.00',
                 'isCarLoan' => false,
                 'lctApplies' => false,
                 'fuelEfficient' => false,
@@ -438,6 +445,7 @@ describe('Update structured payments calculator by ID', function () {
             'cashDeposit' => '666',
             'tradeInAmount' => '2.00',
             'payoutAmount' => '2.00',
+            'financedPolicies' => '2.00',
             'isCarLoan' => false,
             'lctApplies' => false,
             'fuelEfficient' => false,

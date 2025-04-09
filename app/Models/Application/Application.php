@@ -64,6 +64,8 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $purchase_deposit
  * @property-read \App\Nodifi\Money\Money $purchase_trade_in_amount
  * @property-read \App\Nodifi\Money\Money $purchase_payout_amount
+ * @property-read \App\Nodifi\Money\Money $upfront_policies_amount
+ * @property-read \App\Nodifi\Money\Money $financed_policies_amount
  * @property-read \App\Enums\Applications\ApplicationFormType $application_form_type
  * @property string|null $name
  * @property-read string $file_path
@@ -380,12 +382,25 @@ class Application extends Model
         return $this->hasMany(BrokerAcknowledgement::class);
     }
 
+    public function purchasesAndPolicies(): HasMany
+    {
+        return $this->hasMany(Purchase::class);
+    }
+
     /**
      * Return purchases attached.
      */
     public function purchases(): HasMany
     {
-        return $this->hasMany(Purchase::class);
+        return $this->hasMany(Purchase::class)->withoutPolicies();
+    }
+
+    /**
+     * Return policies attached.
+     */
+    public function policies(): HasMany
+    {
+        return $this->hasMany(Purchase::class)->policies();
     }
 
     /**
@@ -1606,29 +1621,43 @@ class Application extends Model
 
     protected function purchasePrice(): Attribute
     {
-        return new Attribute(
-            get: fn () => Money::make($this->purchases->sum->purchase_price ?: $this->loan?->sum_purchase_price)
+        return Attribute::get(
+            fn () => Money::make($this->purchases->sum->purchase_price ?: $this->loan?->sum_purchase_price)
         );
     }
 
     protected function purchaseDeposit(): Attribute
     {
-        return new Attribute(
-            get: fn () => Money::make($this->purchases->sum->cash_deposit)
+        return Attribute::get(
+            fn () => Money::make($this->purchases->sum->cash_deposit)
         );
     }
 
     protected function purchaseTradeInAmount(): Attribute
     {
-        return new Attribute(
-            get: fn () => Money::make($this->purchases->sum->trade_in_amount)
+        return Attribute::get(
+            fn () => Money::make($this->purchases->sum->trade_in_amount)
         );
     }
 
     protected function purchasePayoutAmount(): Attribute
     {
-        return new Attribute(
-            get: fn () => Money::make($this->purchases->sum->payout_amount)
+        return Attribute::get(
+            fn () => Money::make($this->purchases->sum->payout_amount)
+        );
+    }
+
+    protected function financedPoliciesAmount(): Attribute
+    {
+        return Attribute::get(
+            fn () => Money::make($this->policies->filter->is_financed->sum->purchase_price)
+        );
+    }
+
+    protected function upfrontPoliciesAmount(): Attribute
+    {
+        return Attribute::get(
+            fn () => Money::make($this->policies->reject->is_financed->sum->purchase_price)
         );
     }
 

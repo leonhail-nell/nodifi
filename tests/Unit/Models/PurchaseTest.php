@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\LoanType;
 use Tests\TenantedTestCase;
 
@@ -127,4 +128,184 @@ it('will not recalculate the actual required loan amount if the loan is unsecure
 
     expect($application->loan->refresh()->actual_required_loan_amount)
         ->toBe(10000.00);
+});
+
+it('identifies policy kinds', function (
+    PurchaseKind $kind,
+    bool $expected,
+) {
+    $purchase = Purchase::factory()->create([
+        'kind_id' => $kind->value,
+    ]);
+
+    expect($purchase->isPolicy())->toBe($expected);
+})->with([
+    'Motor Vehicle' => [fn () => PurchaseKind::motorVehicle(), false],
+    'Insurance' => [fn () => PurchaseKind::insurance(), true],
+    'Warranty' => [fn () => PurchaseKind::warranty(), true],
+]);
+
+it('identifies assets kinds', function (
+    PurchaseKind $kind,
+    bool $expected,
+) {
+    $purchase = Purchase::factory()->create([
+        'kind_id' => $kind->value,
+    ]);
+
+    expect($purchase->isAsset())->toBe($expected);
+})->with([
+    'Motor Vehicle' => [fn () => PurchaseKind::motorVehicle(), true],
+    'Insurance' => [fn () => PurchaseKind::insurance(), false],
+    'Warranty' => [fn () => PurchaseKind::warranty(), false],
+]);
+
+it('calculates actual required loan amount when purchases are created', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    Purchase::factory()->insurance()->createMany([
+        [
+            'purchase_price' => 5000,
+            'is_financed' => true,
+            'application_id' => $application->id,
+        ],
+        [
+            'purchase_price' => 4000,
+            'is_financed' => true,
+            'application_id' => $application->id,
+        ],
+        [
+            'purchase_price' => 12000,
+            'is_financed' => false,
+            'application_id' => $application->id,
+        ],
+        [
+            'purchase_price' => 1000,
+            'is_financed' => false,
+            'application_id' => $application->id,
+        ],
+    ]);
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe(9000.00);
+});
+
+it('recalculates actual required loan amount when adding a new financed purchase', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    Purchase::factory()
+        ->motorVehicle()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 100000,
+            'cash_deposit' => 10000,
+            'trade_in_amount' => 15000,
+            'payout_amount' => 2000,
+            'required_loan_amount' => 0,
+        ]);
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe(77000.00);
+
+    Purchase::factory()
+        ->insurance()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 5000,
+            'is_financed' => true,
+        ]);
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe(82000.00);
+});
+
+it('recalculates actual required loan amount when is_financed value is updated', function (
+    bool $isFinanced,
+    float $expected,
+) {
+    $application = Application::factory()->withLoan()->create();
+
+    Purchase::factory()
+        ->motorVehicle()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 100000,
+            'cash_deposit' => 10000,
+            'trade_in_amount' => 15000,
+            'payout_amount' => 2000,
+            'required_loan_amount' => 0,
+        ]);
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe(77000.00);
+
+    $purchase = Purchase::factory()
+        ->insurance()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 5000,
+            'is_financed' => true,
+        ]);
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe(82000.00);
+
+    $purchase->update(['is_financed' => $isFinanced]);
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe($expected);
+})->with([
+    'Financed Purchase' => [true, 82000.00],
+    'Non-financed Purchase' => [false, 77000.00],
+]);
+
+it('recalculates actual required loan amount when removing existing financed purchases', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    Purchase::factory()
+        ->motorVehicle()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 100000,
+            'cash_deposit' => 10000,
+            'trade_in_amount' => 15000,
+            'payout_amount' => 2000,
+            'required_loan_amount' => 0,
+        ]);
+
+    $insurance = Purchase::factory()
+        ->insurance()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 5000,
+            'is_financed' => true,
+        ]);
+
+    $warranty = Purchase::factory()
+        ->warranty()
+        ->withApplication($application)
+        ->create([
+            'purchase_price' => 3000,
+            'is_financed' => true,
+        ]);
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe(85000.00);
+
+    $insurance->delete();
+    $warranty->delete();
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe(77000.00);
+});
+
+it('ensures non-financed purchases are not included in actual required loan amount', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    Purchase::factory()->insurance()->createMany([
+        [
+            'purchase_price' => 5000,
+            'is_financed' => false,
+            'application_id' => $application->id,
+        ],
+        [
+            'purchase_price' => 4000,
+            'is_financed' => false,
+            'application_id' => $application->id,
+        ],
+    ]);
+
+    expect($application->loan->fresh()->actual_required_loan_amount)->toBe(0.0);
 });

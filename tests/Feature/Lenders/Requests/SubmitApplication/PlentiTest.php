@@ -9,9 +9,12 @@ use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
+use App\Nodifi\Enum\Values\Lookups\Plenti\FinanceType;
+use App\Nodifi\Enum\Values\Lookups\Plenti\SaleType;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
@@ -406,6 +409,27 @@ it('correctly sets spouse income based on marital status', function (
 
     $this->assertSame($value, data_get($request->body()->all(), 'Application.income.spouseNetIncome'));
 })->with('applicantMaritalStatusProvider');
+
+it('excludes policy purchase', function (): void {
+    $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
+    $application->purchases()->delete();
+
+    $application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $application->purchases()->save(
+        Purchase::factory()->motorVehicle()->make()
+    );
+
+    $request = new SubmitApplicationRequest($application->fresh()->lenderSubmission);
+
+    expect($request->body()->all())
+        ->Application->loan->financeType->toBe(FinanceType::purchase()->value)
+        ->Application->loan->modelYear->toBe(2019)
+        ->Application->loan->purchasedPrice->toBe('88296')
+        ->Application->loan->saleType->toBe(SaleType::private()->value);
+});
 
 function plentiRequestFromApplication(Application $application)
 {

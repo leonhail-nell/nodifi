@@ -28,6 +28,71 @@ describe('Loan Details ', () => {
     cy.contains('h2', 'Loan Calculator').should('exist');
   });
 
+  it('shows loan details page', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          status: 'Draft',
+          stage: 'Active',
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
+        return HttpResponse.json(roleTree.get);
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/loan-details`, () => {
+        return HttpResponse.json({
+          ...loanDetails.get,
+        });
+      }),
+    ]);
+
+    cy.contains('h3', 'Funding Position').should('exist');
+    cy.contains('th', 'Requirements').should('exist');
+    cy.contains('th', 'Fees and Insurance').should('exist');
+    cy.contains('td', 'Sale Type').should('exist');
+    cy.contains('td', 'Purchase Price').should('exist');
+    cy.contains('td', 'Deposit').should('exist');
+    cy.contains('td', 'Trade in Amount').should('exist');
+    cy.contains('td', 'Payout Amount').should('exist');
+    cy.contains('td', 'Financed Policies').should('exist');
+    cy.contains('td', 'Required Loan Amount').should('exist');
+    cy.contains('td', 'Upfront Policies').should('exist');
+  });
+
+  it('hides funding position requirements for unsecured product type', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}`, () => {
+        return HttpResponse.json({
+          ...application.get,
+          status: 'Draft',
+          stage: 'Active',
+        });
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
+        return HttpResponse.json(roleTree.get);
+      }),
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/loan-details`, () => {
+        return HttpResponse.json({
+          ...loanDetails.get,
+          productType: 'personal-loan',
+          fundingRequirementsData: null,
+        });
+      }),
+    ]);
+
+    cy.contains('h3', 'Funding Position').should('exist');
+    cy.contains('th', 'Requirements').should('not.exist');
+    cy.contains('td', 'Sale Type').should('not.exist');
+    cy.contains('td', 'Purchase Price').should('not.exist');
+    cy.contains('td', 'Deposit').should('not.exist');
+    cy.contains('td', 'Trade in Amount').should('not.exist');
+    cy.contains('td', 'Payout Amount').should('not.exist');
+    cy.contains('td', 'Financed Policies').should('not.exist');
+    cy.contains('td', 'Required Loan Amount').should('not.exist');
+    cy.contains('td', 'Upfront Policies').should('not.exist');
+  });
+
   it('hides payout details section and drawer', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {

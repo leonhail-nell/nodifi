@@ -194,6 +194,8 @@ export default {
     [NodifiEnumKindsPurchase.MedicalEquipment]: 'Medical Equipment',
     [NodifiEnumKindsPurchase.SolarEquipment]: 'Solar Equipment',
     [NodifiEnumKindsPurchase.OtherNotListed]: 'Other (Not Listed)',
+    [NodifiEnumKindsPurchase.Insurance]: 'Insurance',
+    [NodifiEnumKindsPurchase.Warranty]: 'Warranty',
   },
   fields: {
     date: {

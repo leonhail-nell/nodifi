@@ -52,6 +52,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self townhouse()
  * @method static self vacantLand()
  * @method static self realEstateConstruction()
+ * @method static self insurance()
+ * @method static self warranty()
  * @method static bool isAgriculturalMachinery(int|string $value = null)
  * @method static bool isBoatMoared(int|string $value = null)
  * @method static bool isBoatTrailered(int|string $value = null)
@@ -94,6 +96,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isTownhouse(int|string $value = null)
  * @method static bool isVacantLand(int|string $value = null)
  * @method static bool isRealEstateConstruction(int|string $value = null)
+ * @method static bool isInsurance(int|string $value = null)
+ * @method static bool isWarranty(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
@@ -105,5 +109,10 @@ class Purchase extends Kind
             'agriculturalMachinery' => '9-22',
             'yellowGoods' => '9-24',
         ];
+    }
+
+    public function isPolicy(): bool
+    {
+        return $this->isInsurance() || $this->isWarranty();
     }
 }

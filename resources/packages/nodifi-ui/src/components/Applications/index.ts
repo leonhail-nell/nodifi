@@ -34,6 +34,8 @@ export * from './LoanSummaryPanel';
 export * from './LoanTermForm';
 export * from './PayoutDetails';
 export * from './PersonalDetails';
+export * from './PolicyEditForm';
+export * from './PolicyTypeSelector';
 export * from './PrimaryEntityRequiredPrompt';
 export * from './PrimaryLenderDetails';
 export * from './SecondaryLenderSummaryCard';

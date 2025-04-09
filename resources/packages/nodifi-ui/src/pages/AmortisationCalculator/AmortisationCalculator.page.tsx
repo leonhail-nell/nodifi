@@ -42,6 +42,7 @@ const defaultFormValues = {
   cashDeposit: '',
   tradeInAmount: '',
   payoutAmount: '',
+  financedPolicies: '',
   paymentTerms: NodifiEnumValuesPaymentTerm.InAdvance,
   term: '60',
   lender: null,

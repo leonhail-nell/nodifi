@@ -9,7 +9,7 @@ import {
 } from '@/components';
 import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '@/hooks';
 import { EnumsApplicationsApplicationFormType } from '@/types/enums';
-import { Stack } from '@mui/material';
+import { Alert, Stack } from '@mui/material';
 import { ReactElement, useMemo } from 'react';
 import { Outlet, useParams } from 'react-router-dom';
 
@@ -36,6 +36,14 @@ export const ApplicationLayout = (): ReactElement => {
       <PageHeader>
         <ApplicationHeader application={application} />
         <IndividualDetails application={application} applicantType={applicationData?.applicantType} />
+        {!!applicationData?.applicationUserContext?.isEditApplicationDisabled ? (
+          <Alert severity={'info'}>This application is locked and can not been edited at this time.</Alert>
+        ) : (
+          <Alert severity={'info'}>
+            “Securities” are now called “Purchases” and include the ability to also add insurance or warranty policies
+            to the deal either as financed or upfront purchases. Please contact your BSM if you have any questions.
+          </Alert>
+        )}
       </PageHeader>
 
       <Stack

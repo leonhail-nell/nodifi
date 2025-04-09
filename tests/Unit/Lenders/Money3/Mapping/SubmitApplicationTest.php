@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\Money3\Enum\LoanType;
 use App\Models\Application\Expense;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Expense as KindsExpense;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\LoanType as NodifiLoanType;
@@ -139,6 +140,25 @@ it('exclude own outright expenses', function () {
 
     // living expenses are 7 in default
     expect($submitApp['expenses'])->toHaveCount(7);
+});
+
+it('excludes policy purchase', function () {
+    $this->application->purchases()->delete();
+
+    $this->application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $this->application->purchases()->save(
+        Purchase::factory()->motorVehicle()->make()
+    );
+
+    expect($dto = SubmitApplication::fromModel($this->application))
+        ->loanType->toBe(LoanType::carPurchase())
+        ->and($dto->security)
+        ->make->toBe('TESLA')
+        ->model->toBe('MODEL S')
+        ->engineNumber->toBe('1029384756');
 });
 
 dataset('loanTypeProvider', function () {

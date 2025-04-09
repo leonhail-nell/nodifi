@@ -1,5 +1,5 @@
 <!-- START security -->
-<div class="row avoid-break">
+<div class="row avoid-break security">
     <div class="col-12">
         <div class="strong">{{ $title }}</div>
 
@@ -460,7 +460,6 @@
                 </div>
             </div>
         @endif
-
         <hr class="mt-1" />
     </div>
 </div>

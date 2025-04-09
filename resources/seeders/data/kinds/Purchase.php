@@ -49,6 +49,8 @@ return [
     ['id' => '43', 	'active' => 1, 	'parent_kind_id' => '34', 	'name' => 'Townhouse'],
     ['id' => '44', 	'active' => 1, 	'parent_kind_id' => '34', 	'name' => 'Vacant Land'],
     ['id' => '45', 	'active' => 1, 	'parent_kind_id' => '1',  	'name' => 'Real Estate - Construction'],
+    ['id' => '46', 	'active' => 1, 	'parent_kind_id' => '1',  	'name' => 'Insurance'],
+    ['id' => '47', 	'active' => 1, 	'parent_kind_id' => '1',  	'name' => 'Warranty'],
     // ['id' => '46', 'parent_kind_id' => '1',  'name' => 'Insurance - GAP Cover'],
     // ['id' => '47', 'parent_kind_id' => '46', 'name' => 'GAP Option 1' ],
     // ['id' => '48', 'parent_kind_id' => '46', 'name' => 'GAP Option 2' ],

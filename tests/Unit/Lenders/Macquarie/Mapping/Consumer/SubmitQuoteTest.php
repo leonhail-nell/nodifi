@@ -5,10 +5,14 @@ declare(strict_types=1);
 use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission\AuthenticateApplication;
 use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission\SubmitQuote as SubmitQuoteAction;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\SubmitQuote;
+use App\Lenders\Integrations\Macquarie\Enum\AssetSubtype;
+use App\Lenders\Integrations\Macquarie\Enum\BodyType;
 use App\Lenders\Integrations\Macquarie\Enum\FinanceType;
+use App\Lenders\Integrations\Macquarie\Enum\LvrBand;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use App\Lenders\Integrations\Macquarie\Requests\AuthenticateRequest;
 use App\Lenders\Integrations\Macquarie\Requests\SubmitQuoteRequest;
+use App\Models\Application\Purchase;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
@@ -86,3 +90,36 @@ it('maps asset known correctly', function (?string $nvic, string $expected) {
     'nvic is empty-ish' => ['  ', (string) YesNo::no()],
     'nvic is null' => [null, (string) YesNo::no()],
 ]);
+
+it('excludes policy purchase', function () {
+    $this->application->purchases()->delete();
+
+    $this->application->purchases()->save(
+        Purchase::factory()->insurance()->create([
+            'cash_deposit' => 5000,
+        ])
+    );
+
+    $this->application->purchases()->save(
+        Purchase::factory()->warranty()->create([
+            'cash_deposit' => 5000,
+        ])
+    );
+
+    $this->application->purchases()->save(
+        Purchase::factory()->motorVehicle()->make([
+            'cash_deposit' => 1000,
+            'lender' => [
+                'macquarie' => [
+                    'assetSubtype' => AssetSubtype::motovCarsHireTravellersAu(),
+                    'lvrBand' => LvrBand::bandA(),
+                    'bodyType' => BodyType::sedan(),
+                ],
+            ],
+        ])
+    );
+
+    expect(SubmitQuote::fromLoan($this->application->loan))
+        ->cashDeposit->toDecimal()->toBe('1000.00')
+        ->assetSubtype->toBe(AssetSubtype::motovCarsHireTravellersAu());
+});

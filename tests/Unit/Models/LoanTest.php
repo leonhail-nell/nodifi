@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
 use App\Models\Application\Application;
@@ -674,6 +675,21 @@ it('calculates brokerage from brokerage fields', function (
         'expectedBrokerageAmountIncGst' => 10_000,
         'expectedBrokeragePercentageIncGst' => 10,
     ],
+]);
+
+it('identifies the product type supported by policy purchases', function (
+    ?ProductType $productType,
+    bool $expected,
+) {
+    $loan = Loan::factory()->withApplication()->create([
+        'product_type' => $productType,
+    ]);
+
+    expect($loan->isPolicyProductType())->toBe($expected);
+})->with([
+    'Supported Product Type' => [fn () => ProductType::ConsumerLoan, true],
+    'Unsupported Product Type' => [fn () => ProductType::PersonalLoan, false],
+    'Null Product Type' => [fn () => null, false],
 ]);
 
 dataset('totalAmountFinancedProvider', function () {

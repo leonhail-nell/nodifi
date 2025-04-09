@@ -118,8 +118,8 @@ export const IndividualTabs: ApplicationTab[] = [
     icon: Notes,
   },
   {
-    label: 'Securities',
-    route: 'securities',
+    label: 'Purchases',
+    route: 'purchases',
     icon: Wallet,
   },
   {
@@ -156,8 +156,8 @@ export const BusinessTabs: ApplicationTab[] = [
     icon: LanOutlined,
   },
   {
-    label: 'Securities',
-    route: 'securities',
+    label: 'Purchases',
+    route: 'purchases',
     icon: Wallet,
   },
   {

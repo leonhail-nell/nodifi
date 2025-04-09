@@ -12,7 +12,6 @@ use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Testing\TestResponse;
-
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;

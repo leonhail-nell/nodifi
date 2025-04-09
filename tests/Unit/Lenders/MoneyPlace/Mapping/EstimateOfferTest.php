@@ -14,6 +14,7 @@ use App\Models\Application\Asset;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\Condition;
@@ -324,6 +325,27 @@ it('returns correct enums for address status', function (string $enum, string $o
 
     EnumAssertions::assertSameEnum(AddressStatus::$enum(), EstimateOffer::fromApplication($application)->addressStatus);
 })->with('addressStatusProvider');
+
+it('excludes policy purchase', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => LoanType::assetFinance()->value,
+    ]);
+    $application->purchases()->delete();
+
+    $application->purchases()->save(
+        Purchase::factory()->insurance()->create()
+    );
+
+    $application->purchases()->save(
+        Purchase::factory()->motorVehicle()->make()
+    );
+
+    expect(EstimateOffer::fromApplication($application->fresh()))
+        ->assetPurchaseType->toBe(AssetPurchaseType::private())
+        ->purpose->toBe(Purpose::usedCar())
+        ->assetYear->toBe(2019);
+});
 
 dataset('productProvider', function () {
     return [

@@ -5,6 +5,7 @@ use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\LoanTerm;
 use App\Models\Application\Application;
+use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -99,5 +100,66 @@ it('returns the correct data structure for a loan', function () {
             ->brokerageExGst->method->toBe(FinancialMethod::Dollar->value)
             ->brokerageExGst->amount->value->toBe('1000.00')
             ->brokerageExGst->percentage->toBe(3.12)
+        );
+});
+
+it('returns the correct data structure for a secured loan with financed policies', function () {
+    $application = Application::factory()->commercialEntity()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    // Remove any existing purchases
+    $application->purchases()->delete();
+
+    $application->purchasesAndPolicies()->saveMany([
+        Purchase::factory()->motorVehicle()->create([
+            'purchase_price' => 35_000.12,
+            'cash_deposit' => 2000,
+            'trade_in_amount' => 1000,
+            'payout_amount' => 0,
+        ]),
+        Purchase::factory()->insurance()->create([
+            'is_financed' => false,
+            'purchase_price' => 500,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ]),
+        Purchase::factory()->insurance()->create([
+            'is_financed' => true,
+            'purchase_price' => 1000,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ]),
+        Purchase::factory()->warranty()->create([
+            'is_financed' => true,
+            'purchase_price' => 2000,
+            'cash_deposit' => 0,
+            'trade_in_amount' => 0,
+            'payout_amount' => 0,
+        ]),
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route(
+            name: 'api.v2.applications.enablement.loan-details.calculate',
+            parameters: ['application' => $application->guid]
+        ),
+        data: array_merge(
+            $this->data, [
+                'productType' => ProductType::ChattelMortgageSSA->value,
+            ]),
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->productType->toBe(ProductType::ChattelMortgageSSA->value)
+            ->amountRequired->value->toBe('35000.12')
+            ->amountFinanced->value->toBe('39500.12')
+            ->totalFinancedFees->value->toBe('4500.00')
+            ->totalUpfrontFees->value->toBe('4300.00')
+            ->maturityDate->toBe('2031-01-01'),
         );
 });
