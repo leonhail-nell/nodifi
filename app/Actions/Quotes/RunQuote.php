@@ -97,7 +97,7 @@ class RunQuote
             'is_gst_registered' => YesNo::fromBooleanValue($request->isGstRegistered())?->value,
             'asset_broker' => YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
             'electric_vehicle' => $request->electricVehicle()?->value ?: ElectricVehicle::No->value,
-            'has_credit_score' => YesNo::fromBooleanValue($request->hasCreditScore())?->value ?? false,
+            'has_credit_score' => $request->hasCreditScore(),
             'use_defaults' => 'No',
         ]);
 
