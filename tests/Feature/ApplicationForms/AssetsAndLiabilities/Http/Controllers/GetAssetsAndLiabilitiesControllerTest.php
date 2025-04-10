@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -143,5 +144,34 @@ it('resolves the orphaned liabilities with assets that have liabilities without 
             ->{0}->kind->toBe(Kinds\Asset::motorVehicle()->value)
             ->{1}->kind->toBe(Kinds\Asset::motorVehicle()->value)
             ->{2}->kind->toBe(Kinds\Liability::carLoan()->value)
+        );
+});
+
+it('creates missing liabilities', function () {
+    $application = Application::factory()
+        ->commercialIndividual()
+        ->create([
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ])
+        ->refresh();
+
+    Passport::actingAs($actor);
+
+    $application->expenses()->delete();
+    $application->liabilities()->delete();
+
+    $application->expenses()->save($expense = Expense::factory()->create([
+        'kind_id' => (string) Kinds\Expense::HECSHelp(),
+    ]));
+
+    $expense->people()->save($application->people->first());
+
+    getJson(route('api.v2.applications.forms.assets-liabilities.index', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json('primary.otherLiabilities.rows'))
+            ->toHaveCount(1)
+            ->{0}->kind->toBe(Kinds\Liability::HECSHELP()->value)
         );
 });

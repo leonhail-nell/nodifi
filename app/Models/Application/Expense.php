@@ -336,6 +336,11 @@ class Expense extends Model
         ]);
     }
 
+    public function requiresLiability(): bool
+    {
+        return ! $this->isAccommodationExpense() && ! $this->isLivingExpense();
+    }
+
     public function doesntHaveLiability(): bool
     {
         return $this->liabilities->isEmpty();

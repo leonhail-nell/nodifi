@@ -268,6 +268,7 @@ final readonly class FinancialObjectMapping
             ],
             Kinds\Liability::otherLoan()->value => [
                 Kinds\Expense::otherLoan()->value,
+                Kinds\Expense::equipmentFinance()->value,
             ],
             Kinds\Liability::outstandingTaxation()->value => [
                 Kinds\Expense::outstandingTaxation()->value,
@@ -283,6 +284,12 @@ final readonly class FinancialObjectMapping
             ],
             Kinds\Liability::unsecuredPersonalLoan()->value => [
                 Kinds\Expense::unsecuredPersonalLoan()->value,
+            ],
+            Kinds\Liability::interestFreeNonCard()->value => [
+                Kinds\Expense::interestFreeFinance()->value,
+            ],
+            Kinds\Liability::buyNowPayLater()->value => [
+                Kinds\Expense::buyNowPayLater()->value,
             ],
         ];
     }
