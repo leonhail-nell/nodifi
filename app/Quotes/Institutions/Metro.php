@@ -18,6 +18,20 @@ class Metro
 
     const MAX_ALLOWABLE_LTV = 110;
 
+    const RATE_LOADINGS = [
+        'Asset older than 5 years at beginning of term' => 0.75,
+        'Asset older than 10 years at end of term' => 0.75,
+        'Private Sale' => 0.75,
+        'Sale / Hire back < 90 Days' => 0.75,
+        'Other Equipment' => 2.0,
+        'Non-Property Owner' => 1.0,
+    ];
+
+    const RATE_DISCOUNTS = [
+        'Electric Vehicle' => -1.0,
+        'Solar Equipment' => -1.0,
+    ];
+
     protected $model;
 
     protected $name = 'Metro';
@@ -255,6 +269,53 @@ class Metro
         $knockOuts['Defaults'] = $this->getDefaultCreditHistory(); // Cant have any defaults
 
         return $knockOuts;
+    }
+
+    public function getRateLoadings(): float
+    {
+        $rate = 0.0;
+
+        if (InputHelper::getVehicleAge($this->input) > 5) {
+            $rate += self::RATE_LOADINGS['Asset older than 5 years at beginning of term'];
+        }
+
+        if ($this->getActualAgeAtEOT() > 10) {
+            $rate += self::RATE_LOADINGS['Asset older than 10 years at end of term'];
+        }
+
+        if (in_array($this->input['vendor_type'], ['Private Sale', 'Refinance'])) {
+            $rate += self::RATE_LOADINGS['Private Sale'];
+        }
+
+        if ($this->input['vendor_type'] === 'Sale & Buy Back') {
+            $rate += self::RATE_LOADINGS['Sale / Hire back < 90 Days'];
+        }
+
+        if ($this->input['asset_type'] === 'Other Equipment') {
+            $rate += self::RATE_LOADINGS['Other Equipment'];
+        }
+
+        if ($this->isPropertyOwner() === false) {
+            $rate += self::RATE_LOADINGS['Non-Property Owner'];
+        }
+
+        if ($this->input['amount_required'] < 90000) {
+            if ($this->input['vehicle_condition'] === 'New' && $this->input['electric_vehicle'] === 'Full Electric') {
+                $rate += self::RATE_DISCOUNTS['Electric Vehicle'];
+            }
+        }
+
+        if ($this->input['sub_asset_type'] === 'Solar Equipment') {
+            $rate += self::RATE_DISCOUNTS['Solar Equipment'];
+        }
+
+        return $rate;
+    }
+
+    public function isPropertyOwner(): bool
+    {
+        return in_array($this->input['residential_status'], ['Mortgage', 'Own Outright'])
+            || $this->input['property_owner'] === 'Yes';
     }
 
     private function calculateForKnockouts()
@@ -575,10 +636,7 @@ class Metro
         }
 
         // Asset backed - OR Dealer Car and Heavy Vehicle Deals 30% Deposit
-        if ($this->input['residential_status'] == 'Mortgage'
-            || $this->input['residential_status'] == 'Own Outright'
-            || $this->input['property_owner'] == 'Yes'
-        ) {
+        if ($this->isPropertyOwner()) {
             array_push($result, 'Pass');
         } elseif ($this->input['deposit'] > ($this->input['vehicle_purchase_price'] * 0.3)) {
             array_push($result, 'Pass');
@@ -650,7 +708,7 @@ class Metro
 
     private function getLoanSizeKnockOutStatus()
     {
-        return ($this->naf > 500000) ? 'Fail' : 'Pass';
+        return ($this->getNAF() > 1000000) ? 'Fail' : 'Pass';
     }
 
     private function getAssetTypeKnockOutStatus()
@@ -745,58 +803,6 @@ class Metro
         }
 
         return $this->getBaseRateByCategory($chartNo) + $this->getRateLoadings();
-    }
-
-    private function getRateLoadings()
-    {
-        $rate = 0.0;
-
-        // Asset Older than 5 years at beginning of term
-        if (InputHelper::getVehicleAge($this->input) > 5) {
-            $rate += 0.75;
-        }
-
-        // Assets older than 10 years at end of term
-        if ($this->getActualAgeAtEOT() > 10) {
-            $rate += 0.75;
-        }
-
-        // Private Sale
-        if ($this->input['vendor_type'] == 'Private Sale' || $this->input['vendor_type'] == 'Refinance') {
-            $rate += 0.75;
-        }
-
-        // Sale / Hire back < 90 Days
-        if ($this->input['vendor_type'] == 'Sale & Buy Back') {
-            $rate += 0.75;
-        }
-
-        // Other Equipment
-        if ($this->input['asset_type'] == 'Other Equipment') {
-            $rate += 2;
-        }
-
-        // Non-Property Owner
-        if (! ($this->input['residential_status'] == 'Mortgage'
-            || $this->input['residential_status'] == 'Own Outright'
-            || $this->input['property_owner'] == 'Yes')
-        ) {
-            $rate += 1;
-        }
-
-        // Electric Vehicle
-        if ($this->input['amount_required'] < 90000) {
-            if ($this->input['vehicle_condition'] == 'New' && data_get($this->input, 'electric_vehicle') !== 'No') {
-                $rate += -1;
-            }
-        }
-
-        // Solar Equipment
-        if ($this->input['sub_asset_type'] == 'Solar Equipment') {
-            $rate += -1;
-        }
-
-        return $rate;
     }
 
     private function getActualAgeAtEOT()

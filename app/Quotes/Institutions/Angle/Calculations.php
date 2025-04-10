@@ -4,6 +4,7 @@ namespace App\Quotes\Institutions\Angle;
 
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Models\Rates\AngleBaseRate;
 use Illuminate\Support\Facades\DB;
 
 class Calculations
@@ -295,19 +296,12 @@ class Calculations
 
     public function getBaseRate()
     {
-        $assetCategory = $this->getAssetCategory();
-        $age = $this->getRateColumn();
+        $rate = AngleBaseRate::where([
+            'asset_category' => $this->getAssetCategory(),
+            'age' => $this->getRateColumn(),
+        ])->value('rate') ?: 0;
 
-        $result = DB::connection('quotes')->table('angle_base_rates')
-            ->where('asset_category', $assetCategory)
-            ->where('age', $age)
-            ->first();
-
-        if (! empty($result)) {
-            return $result->rate + $this->getRateLoadings();
-        }
-
-        return 0;
+        return $rate > 0 ? $rate + $this->getRateDiscount() : 0;
     }
 
     public function getBrokerageLoading()
@@ -426,21 +420,10 @@ class Calculations
         ];
     }
 
-    public function getRateLoadings()
+    public function getRateDiscount(): float
     {
-        $rate = 0;
-
-        // Non property owner Secondary
-        if ($this->getAssetCategory() == 'Secondary (Property Owner)' && $this->getResidenceDetailed() != 'Mortgage') {
-            $rate += 0.5;
-        }
-
-        // Non property owner Tertiary
-        if ($this->getAssetCategory() == 'Tertiary (Property Owner)' && $this->getResidenceDetailed() != 'Mortgage') {
-            $rate += 1;
-        }
-
-        return $rate;
+        return ($this->isAPlusEligible() || $this->isBirthdaySpecial())
+            && ($this->getNaf() > 300000) ? $this->constants['rate_discount'] : 0.0;
     }
 
     // A+ Eligibility

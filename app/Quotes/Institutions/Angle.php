@@ -21,6 +21,8 @@ class Angle
 
     const MAXIMUM_BROKER_FEE = 1400;
 
+    const RATE_DISCOUNT = -.5;
+
     protected $name = 'Angle';
 
     protected $logo = 'lender-logo-angle';
@@ -39,6 +41,7 @@ class Angle
         $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
         $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
         $this->constants['maximum_broker_fee'] = self::MAXIMUM_BROKER_FEE;
+        $this->constants['rate_discount'] = self::RATE_DISCOUNT;
         $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
     }
 

@@ -658,6 +658,24 @@ class Calculations
         }
     }
 
+    public function getRateLoadings(): float
+    {
+        $clientProfile = $this->getClientProfile();
+        $loadings = $this->constant['rate_loadings'];
+        $discounts = $this->constant['rate_discounts'];
+
+        $rateLoadings = [
+            'Private Sale' => $this->input['vendor_type'] === 'Private Sale' ? $loadings['Private Sale'] : 0,
+            'Premium Plus' => $clientProfile === 'Premium Plus' ? $discounts['Premium Plus'] : 0,
+            'Asset Age > 15yrs EOT' => $this->actual_age_eot > 15 ? $loadings['Asset Age > 15yrs EOT'] : 0,
+            'EV Discount' => $this->input['electric_vehicle'] === 'Full Electric' ? $discounts['EV Discount'] : 0,
+            'Prime Mover' => $this->input['sub_asset_type'] === 'Prime Mover' ? $loadings['Prime Mover'] : 0,
+            'Classic Cars' => $this->vehicle_age >= 30 ? $loadings['Classic Cars'] : 0,
+        ];
+
+        return min($this->constant['max_rate_loading'], array_sum($rateLoadings));
+    }
+
     private function productCanHaveBalloon()
     {
         if ($this->input['asset_type'] === 'Motor Vehicle' && $this->vehicle_age <= 20) {
@@ -761,73 +779,6 @@ class Calculations
     private function getBrokerageRow()
     {
         return $this->getActualWritingRate();
-    }
-
-    private function getRateLoadings()
-    {
-        $rate_loadings = [];
-        $rateChartSelection = $this->getRateChartSelection();
-        $clientProfile = $this->getClientProfile();
-
-        $rate_loadings['Private Sale'] = 0;
-
-        if ($this->input['vendor_type'] == 'Private Sale') {
-            $rate_loadings['Private Sale'] = 2;
-        }
-
-        $rate_loadings['Premium Plus'] = 0;
-
-        if ($clientProfile == 'Premium Plus') {
-            $rate_loadings['Premium Plus'] = -0.5;
-        }
-
-        $rate_loadings['Sole Trader or Partnership'] = 0;
-
-        $rate_loadings['Chart 2 Only Asset Age > 15yrs EOT'] = 0;
-
-        if ($this->actual_age_eot > 15) {
-            $rate_loadings['Chart 2 Only Asset Age > 15yrs EOT'] = 2;
-        }
-
-        $rate_loadings['EV Discount'] = 0;
-
-        if ($this->input['electric_vehicle'] == 'Full Electric') {
-            $rate_loadings['EV Discount'] = -0.9;
-        }
-
-        $rate_loadings['Prime Mover'] = 0;
-
-        if ($this->input['sub_asset_type'] == 'Prime Mover') {
-            $rate_loadings['Prime Mover'] = 2;
-        }
-
-        $rate_loadings['Classic Cars'] = 0;
-
-        if ($this->vehicle_age >= 30) {
-            $rate_loadings['Classic Cars'] = 2;
-        }
-
-        $rate_loadings['Tertiary'] = 0;
-
-        if ($rateChartSelection['Tertiary'] == 2) {
-            $rate_loadings['Tertiary'] = 2;
-        }
-
-        $rate_loadings['Loan Term <24 months'] = 0;
-
-        if ($this->actual_term < 25) {
-            $rate_loadings['Loan Term <24 months'] = 0.5;
-        }
-
-        $rate_loadings['Asset over 3 years old at Start'] = 0;
-
-        if ($this->vehicle_age > 3 && $this->input['asset_type'] !== 'Motor Vehicle') {
-            $rate_loadings['Asset over 3 years old at Start'] = 0.5;
-        }
-
-        $rate_loadings_sum = array_sum($rate_loadings);
-
-        return min($this->constant['max_rate_loading'], $rate_loadings_sum);
     }
 
     private function getLoanSizeRow()

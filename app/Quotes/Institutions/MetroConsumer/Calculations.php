@@ -116,26 +116,26 @@ class Calculations
         return ! (empty($result)) ? $result->rate + $this->rateAddOns() : 0;
     }
 
-    public function rateAddOns()
+    public function rateAddOns(): float
     {
-        $rateAddOn = 0;
+        $rateAddOn = 0.0;
 
         // Non Property Owner
         if (! $this->isPropertyOwner()) {
             if ($this->getRatesRow() == 1) {
-                $rateAddOn += 1;
+                $rateAddOn += $this->constants['rate_add_ons']['Non property owner']['Tier 1'];
             } elseif ($this->getRatesRow() == 2) {
-                $rateAddOn += 1.5;
+                $rateAddOn += $this->constants['rate_add_ons']['Non property owner']['Tier 2'];
             } else {
-                $rateAddOn += 2;
+                $rateAddOn += $this->constants['rate_add_ons']['Non property owner']['Tier 3'];
             }
         }
 
         // Electric Vehicle
         if ($this->inputs['amount_required'] < 90000
-            && $this->inputs['vehicle_condition'] == 'New'
-            && data_get($this->inputs, 'electric_vehicle') !== 'No') {
-            $rateAddOn += -1;
+            && $this->inputs['vehicle_condition'] === 'New'
+            && $this->inputs['electric_vehicle'] === 'Full Electric') {
+            $rateAddOn += $this->constants['rate_add_ons']['Electric Vehicle'];
         }
 
         return $rateAddOn;
@@ -157,7 +157,7 @@ class Calculations
             'actual' => [
                 'base-rate' => (float) $this->getBaseRate(),
                 'customer-rate' => (float) $this->getWritingRate(),
-                'commission-inc-gst' => (float) $this->actualCommission(),
+                'commission-inc-gst' => (float) $this->actualCommission() * 1.1,
             ],
             'base' => [
                 'base-rate' => (float) $this->getBaseRate(),
@@ -167,7 +167,7 @@ class Calculations
             'max' => [
                 'base-rate' => (float) $this->getBaseRate(),
                 'customer-rate' => (float) ($this->inputs['asset_broker'] == 'Yes') ? $this->getChartRate() : $this->getChartRate() - 2,
-                'commission-inc-gst' => (float) ($this->inputs['asset_broker'] == 'Yes') ? $this->maxRateCommission() : 0,
+                'commission-inc-gst' => (float) ($this->inputs['asset_broker'] == 'Yes') ? $this->maxRateCommission() * 1.1 : 0,
             ],
         ];
     }
@@ -197,6 +197,21 @@ class Calculations
     public function getLenderFee()
     {
         return ($this->inputs['vendor_type'] == 'Dealer') ? 495 : 605;
+    }
+
+    public function getRatesColumn(): string
+    {
+        return match (true) {
+            $this->inputs['vehicle_condition'] === 'New' => 'New',
+            $this->constants['vehicle_age'] <= 2 => '0-2 years',
+            $this->constants['vehicle_age'] <= 5 => '3-5 years',
+            default => '6+',
+        };
+    }
+
+    public function oversRate(): float
+    {
+        return $this->getRatesRow() === 1 ? .95 : .90;
     }
 
     private function getRetailValue()
@@ -238,19 +253,6 @@ class Calculations
         return 0;
     }
 
-    private function getRatesColumn()
-    {
-        if ($this->inputs['vehicle_condition'] == 'New' && $this->constants['vehicle_age'] == 0) {
-            return 'New';
-        } elseif ($this->constants['vehicle_age'] <= 2) {
-            return '0-2 years';
-        } elseif ($this->constants['vehicle_age'] <= 5) {
-            return '3-5 years';
-        }
-
-        return '6+';
-    }
-
     private function getRateDiscount()
     {
         if ($this->inputs['asset_broker'] == 'No' || $this->inputs['customer_discount_rate'] > 2) {
@@ -258,17 +260,6 @@ class Calculations
         }
 
         return $this->inputs['customer_discount_rate'];
-    }
-
-    private function oversRate()
-    {
-        if ($this->getRatesRow() == 1) {
-            return .90;
-        } elseif ($this->getRatesRow() == 2) {
-            return .85;
-        }
-
-        return .80;
     }
 
     private function commissionTermCalc()

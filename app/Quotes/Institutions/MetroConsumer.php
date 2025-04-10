@@ -17,6 +17,15 @@ class MetroConsumer
 
     const MONTHLY_ACCOUNT_FEE = 8.8;
 
+    const RATE_ADD_ONS = [
+        'Non property owner' => [
+            'Tier 1' => 1.0,
+            'Tier 2' => 1.5,
+            'Tier 3' => 2.0,
+        ],
+        'Electric Vehicle' => -1.0,
+    ];
+
     protected $name = 'Metro';
 
     protected $logo = 'lender-logo-metro';
@@ -35,6 +44,7 @@ class MetroConsumer
         $this->constants['ppsr'] = self::PPSR;
         $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
         $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
+        $this->constants['rate_add_ons'] = self::RATE_ADD_ONS;
     }
 
     public function getModel()

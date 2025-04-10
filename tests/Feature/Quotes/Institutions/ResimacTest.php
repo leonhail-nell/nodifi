@@ -89,4 +89,37 @@ describe(Resimac::class, function () {
         'Prime Mover assets with non property owner' => ['Heavy Vehicles', 'Prime Mover', 'No', 'Fail'],
         'Non Prime Mover assets' => ['Motor Vehicle', '', 'Yes', 'Pass'],
     ]);
+
+    it('correctly include the electic vehicle in the rate loadings and discounts', function (
+        string $electricVehicle,
+        float $expected,
+    ) {
+        $resimac = new Calculations(Input::fromArray([
+            'electric_vehicle' => $electricVehicle,
+        ])->toArray(), [
+            'consumer_fee' => 0,
+            'ppsr' => 0,
+            'monthly_account_fee' => 0,
+            'minimum_broker_fee' => 0,
+            'max_allowable_ltv' => 0,
+            'private_sale_lease' => 0,
+            'max_rate_loading' => 0,
+            'rate_loadings' => [
+                'Private Sale' => 0.0,
+                'Asset Age > 15yrs EOT' => 0.0,
+                'Prime Mover' => 0.0,
+                'Classic Cars' => 0.0,
+            ],
+            'rate_discounts' => [
+                'EV Discount' => -0.1,
+                'Premium Plus' => 0,
+            ],
+        ]);
+        expect($resimac->getRateLoadings())->toBe($expected);
+    })->with([
+        'Full Electric' => ['Full Electric', -0.1],
+        'Not Electric Vehicle' => ['No', 0.0],
+        'Plug-in Hybrid' => ['Plug-in Hybrid', 0.0],
+        'No inputs' => ['', 0.0],
+    ]);
 });

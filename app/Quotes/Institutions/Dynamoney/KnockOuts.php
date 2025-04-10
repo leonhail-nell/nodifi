@@ -24,6 +24,8 @@ class KnockOuts
 
     protected $usedAssetKnockout = false;
 
+    protected $fullDoc = false;
+
     protected $fullDocAbn = false;
 
     protected $assetPropertyOwner = false;
@@ -32,7 +34,7 @@ class KnockOuts
     {
         return $this->minimumLend && $this->loanType && $this->bankrupt && $this->lowDocLoans
             && $this->creditHistory && $this->creditScore && $this->assetTypeAndAgeKnockout && $this->totalLoanAmount
-            && $this->ltv && $this->usedAssetKnockout && $this->fullDocAbn && $this->assetPropertyOwner;
+            && $this->ltv && $this->usedAssetKnockout && $this->fullDocAbn && $this->fullDoc && $this->assetPropertyOwner;
     }
 
     public function summary()
@@ -48,6 +50,7 @@ class KnockOuts
             'totalLoanAmount' => $this->totalLoanAmount ? 'Pass' : 'Fail',
             'ltv' => $this->ltv ? 'Pass' : 'Fail',
             'usedAssetKnockout' => $this->usedAssetKnockout ? 'Pass' : 'Fail',
+            'fullDoc' => $this->fullDoc ? 'Pass' : 'Fail',
             'fullDocAbn' => $this->fullDocAbn ? 'Pass' : 'Fail',
             'assetPropertyOwner' => $this->assetPropertyOwner ? 'Pass' : 'Fail',
         ];
@@ -143,6 +146,15 @@ class KnockOuts
         }
     }
 
+    public function assessFullDoc(string $businessIncomeVerificationMethod, int $creditScore, float $depositPercentage): void
+    {
+        if ($businessIncomeVerificationMethod === 'Full Documentation' && ($creditScore > 0 && $creditScore < 500)) {
+            $this->fullDoc = ($depositPercentage >= 0.20);
+        } else {
+            $this->fullDoc = true;
+        }
+    }
+
     private function getLowDocRulesSelfDec($inputs, $naf, $rateChartNumber, $depositPercentage, $isPropertyOwner)
     {
         $lowDoc = [];
@@ -181,22 +193,10 @@ class KnockOuts
 
         $lowDoc['ABN and GST over 2 years'] = ($inputs['abn_registered_term'] >= 2 && $inputs['gst_registered_term'] >= 2);
 
-        if ($inputs['asset_type'] == 'Motor Vehicle'
-            && $isPropertyOwner == 'No'
-            && $naf > 70000
-        ) {
+        if ($isPropertyOwner === 'No') {
             $lowDoc['Non property owner requires 20% deposit'] = ($depositPercentage >= 0.20);
         } else {
             $lowDoc['Non property owner requires 20% deposit'] = true;
-        }
-
-        if ($inputs['asset_type'] == 'Heavy Vehicles'
-            && $isPropertyOwner == 'No'
-            && $naf > 100000
-        ) {
-            $lowDoc['Non-asset backed and private sale - 20% deposit'] = ($depositPercentage >= 0.20);
-        } else {
-            $lowDoc['Non-asset backed and private sale - 20% deposit'] = true;
         }
 
         $lowDoc['Credit Score'] = ($inputs['credit_score_range'] == 0 || $inputs['credit_score_range'] >= 550);

@@ -23,10 +23,10 @@ class Calculations
         $this->inputs = $inputs;
         $this->constants = $constants;
         $this->rateChartSelection = [
-            'Tier 2' => 0,
-            'Tier 3' => 0,
-            'Tier 4' => 0,
-            'Cars/Vans/Utes' => 0,
+            'Tier 1' => 5,
+            'Tier 2' => 1,
+            'Tier 3' => 2,
+            'Tier 4' => 3,
         ];
         $this->brokerageLoading = [
             '0.00' => [],
@@ -233,29 +233,33 @@ class Calculations
 
     public function getRateChartSelection()
     {
-        if (in_array($this->inputs['asset_type'], ['Heavy Vehicles', 'Yellow Goods', 'Agricultural Machinery'])
-            || $this->inputs['sub_asset_type'] == 'Material Handling - Fork Lifts, Scissor Lifts, etc'
-        ) {
-            $this->rateChartSelection['Tier 2'] = 1;
-        }
+        $selections = [
+            'Tier 2' => (in_array($this->inputs['asset_type'], [
+                'Heavy Vehicles',
+                'Yellow Goods',
+                'Agricultural Machinery',
+            ]) || in_array($this->inputs['sub_asset_type'], [
+                'Material Handling - Fork Lifts, Scissor Lifts, etc',
+                'Caravan',
+                'Camper Trailer',
+            ])) ? $this->rateChartSelection['Tier 2'] : 0,
 
-        if (in_array($this->inputs['sub_asset_type'], ['Industrial Plant - Lathes, Presses, etc', 'Solar Equipment', 'Medical Equipment'])
-        ) {
-            $this->rateChartSelection['Tier 3'] = 2;
-        }
+            'Tier 3' => in_array($this->inputs['sub_asset_type'], [
+                'Industrial Plant - Lathes, Presses, etc',
+                'Solar Equipment',
+                'Medical Equipment',
+            ]) ? $this->rateChartSelection['Tier 3'] : 0,
 
-        if (in_array($this->inputs['sub_asset_type'], ['Office Equipment - Copiers, Printers, etc', 'Computer Hardware', 'Other - Not listed'])
-        ) {
-            $this->rateChartSelection['Tier 4'] = 3;
-        }
+            'Tier 4' => in_array($this->inputs['sub_asset_type'], [
+                'Office Equipment - Copiers, Printers, etc',
+                'Computer Hardware',
+                'Other - Not listed',
+            ]) ? $this->rateChartSelection['Tier 4'] : 0,
 
-        if ($this->inputs['asset_type'] == 'Motor Vehicle'
-            || in_array($this->inputs['sub_asset_type'], ['Caravan', 'Camper Trailer'])
-        ) {
-            $this->rateChartSelection['Tier 1'] = 5;
-        }
+            'Tier 1' => $this->inputs['asset_type'] === 'Motor Vehicle' ? $this->rateChartSelection['Tier 1'] : 0,
+        ];
 
-        return array_sum($this->rateChartSelection);
+        return array_sum($selections);
     }
 
     public function getMvRateRow()
@@ -432,20 +436,28 @@ class Calculations
         return (isset($rates[$earnRateKey])) ? $rates[$earnRateKey] : 0;
     }
 
-    public function getRateLoadings()
+    public function getRateLoadings(): float
     {
-        $actualTerm = $this->getActualTerm();
-        $residentialStatus = $this->inputs['residential_status'];
-        $assetType = data_get($this->inputs, 'asset_type');
-        $incomeMethod = data_get($this->inputs, 'business_income_verification_method');
-        $depositPercentage = $this->getDepositPercentage();
+        $creditScore = $this->inputs['credit_score_range'] ?? 0;
 
-        $rateLoadings['Director Score < 500'] = ($this->inputs['credit_score_range'] > 0 && $this->inputs['credit_score_range'] < 500) ? 2 : 0;
-        $rateLoadings['Private Sale'] = ($this->inputs['vendor_type'] == 'Private Sale' || $this->inputs['vendor_type'] == 'Sale & Buy Back') ? 1.00 : 0;
-        $rateLoadings['Non-property owner'] = ($residentialStatus != 'Mortgage' && $residentialStatus != 'Own Outright' && $this->inputs['property_owner'] != 'Yes') ? 1.00 : 0;
-        $rateLoadings['ABN/GST age < 24 months'] = ($this->inputs['abn_registered_term'] < 2 || $this->inputs['gst_registered_term'] < 2) ? 2.00 : 0;
-        $rateLoadings['Paid adverse'] = ($this->inputs['credit_history'] != 'No Infringements') ? 1.00 : 0;
-        $rateLoadings['Tier 1 and 2 Age Loadings'] = $this->tierOneAndTwoLoading();
+        $rateLoadings = [
+            'Director Score < 500' => ($creditScore > 0 && $creditScore < 500)
+                ? $this->constants['rate_loadings']['Director Score < 500']
+                : 0,
+            'Private Sale' => in_array($this->inputs['vendor_type'], ['Private Sale', 'Sale & Buy Back'])
+                ? $this->constants['rate_loadings']['Private Sale']
+                : 0,
+            'Non-property owner' => $this->isPropertyOwner() === 'No'
+                ? $this->constants['rate_loadings']['Non-property owner']
+                : 0,
+            'ABN/GST age < 24 months' => ($this->inputs['abn_registered_term'] < 2 || $this->inputs['gst_registered_term'] < 2)
+                ? $this->constants['rate_loadings']['ABN/GST age < 24 months']
+                : 0,
+            'Paid adverse' => ($this->inputs['credit_history'] != 'No Infringements')
+                ? $this->constants['rate_loadings']['Paid adverse']
+                : 0,
+            'Tier 1 and 2 Age Loadings' => $this->tierOneAndTwoLoading(),
+        ];
 
         return array_sum($rateLoadings);
     }
@@ -560,16 +572,18 @@ class Calculations
         $vehicleAge = $this->getActualAgeAndTerm();
 
         if (in_array($this->getRateChartSelection(), [5, 1])) {
-            if ($vehicleAge > 8) {
-                if ($vehicleAge > 7 && $vehicleAge <= 10) {
-                    return 1;
-                }
+            if ($vehicleAge < 8) {
+                return 0;
+            }
 
-                if ($vehicleAge <= 15) {
-                    return 2.5;
-                } else {
-                    return 3.5;
-                }
+            if ($vehicleAge > 7 && $vehicleAge <= 10) {
+                return 1;
+            }
+
+            if ($vehicleAge <= 15) {
+                return 2.5;
+            } else {
+                return 3.75;
             }
         }
 

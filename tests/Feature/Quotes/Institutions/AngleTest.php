@@ -84,4 +84,37 @@ describe(Angle::class, function () {
         'EOT 15' => [12, 'ABN >2 - EOT 15'],
         'EOT 20' => [20, 'ABN >2 - EOT 20'],
     ]);
+
+    it('correctly identifies rate discount', function (
+        int $vehicleAge,
+        float $naf,
+        float $expected,
+    ) {
+        $angle = new Calculations(Input::fromArray([
+            'residential_status' => 'Mortgage',
+            'asset_type' => 'Motor Vehicle',
+            'abn_registered_term' => 8,
+            'gst_registered_term' => 4,
+            'has_credit_score' => true,
+            'credit_score_range' => 600,
+            'employment_type' => 'Full Time',
+            'amount_required' => $naf,
+        ])->toArray(), [
+            'vehicle_age' => $vehicleAge,
+            'ppsr' => 0,
+            'lender_establishment_fee' => 0,
+            'private_sale_fee' => 0,
+            'monthly_account_fee' => 0,
+            'minimum_broker_fee' => 0,
+            'maximum_broker_fee' => 0,
+            'rate_discount' => -.5,
+        ]);
+
+        expect($angle->getRateDiscount())->toBe($expected);
+    })->with([
+        'Eligible with naf gt 300000' => [5, 400000.0, -.5],
+        'Birthday Special with naf gt 300000' => [2, 400000.0, -.5],
+        'Naf lt 300000' => [2, 10000.0, 0.0],
+        'Zero values' => [0, 0, 0.0],
+    ]);
 });

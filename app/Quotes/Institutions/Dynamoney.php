@@ -25,6 +25,14 @@ class Dynamoney
 
     const MAX_BALLOON_PERCENTAGE = 30;
 
+    const RATE_LOADINGS = [
+        'Director Score < 500' => 2.0,
+        'Private Sale' => 1.0,
+        'Non-property owner' => 1.25,
+        'ABN/GST age < 24 months' => 2.0,
+        'Paid adverse' => 1.0,
+    ];
+
     protected $name = 'Dynamoney';
 
     protected $logo = 'lender-logo-dynamoney';
@@ -46,6 +54,7 @@ class Dynamoney
         $this->constants['payment_terms'] = self::PAYMENT_TERMS;
         $this->constants['max_balloon_pecentage'] = self::MAX_BALLOON_PERCENTAGE;
         $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
+        $this->constants['rate_loadings'] = self::RATE_LOADINGS;
     }
 
     public function getModel()
@@ -71,6 +80,7 @@ class Dynamoney
         $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->getMaxNafFullDoc());
         $knockouts->assessLtv($calc->getLtvOffRetail(), $calc->getMaxAllowableLtv());
         $knockouts->assessUsedAssetKnockout($this->input['sub_asset_type'], $this->input['vehicle_condition']);
+        $knockouts->assessFullDoc($this->input['business_income_verification_method'], $this->input['credit_score_range'] ?: 0, $calc->getDepositPercentage());
         $knockouts->assessFullDocABN($this->input['business_income_verification_method'], $this->input['abn_registered_term'], $this->input['gst_registered_term'], $this->input['asset_type']);
         $knockouts->assessAssetAndPropertyOwner($this->input['asset_type'], $calc->isPropertyOwner());
 

@@ -30,6 +30,18 @@ class Resimac
 
     const MAX_RATE_LOADING = 4;
 
+    const RATE_LOADINGS = [
+        'Private Sale' => 2.0,
+        'Asset Age > 15yrs EOT' => 2.0,
+        'Prime Mover' => 2.0,
+        'Classic Cars' => 2.0,
+    ];
+
+    const RATE_DISCOUNTS = [
+        'EV Discount' => -0.1,
+        'Premium Plus' => -0.5,
+    ];
+
     protected $name = 'Resimac';
 
     protected $model;
@@ -54,6 +66,8 @@ class Resimac
         $this->constant['requested_writing_rate'] = (float) ($this->input['requested_writing_rate']);
         $this->constant['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? (float) ($this->input['customer_discount_rate']) : 0;
         $this->constant['max_rate_loading'] = self::MAX_RATE_LOADING;
+        $this->constant['rate_loadings'] = self::RATE_LOADINGS;
+        $this->constant['rate_discounts'] = self::RATE_DISCOUNTS;
     }
 
     public function getModel()

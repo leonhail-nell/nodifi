@@ -19,7 +19,7 @@ describe(RunQuote::class, function () {
     it('can run a quote', function (string $name, array $lenders) {
         // Fix time such that all the relative dates, ages, etc. are consistent. This should
         // probably change whenever making updates to calculations from the ultimate calc.
-        test()->travelTo('2025-03-20');
+        test()->travelTo('2025-04-03');
 
         // There is some grim legacy code inside of the quote tool that we've ported
         // across from Lightning so for the purposes of these tests let us simply
