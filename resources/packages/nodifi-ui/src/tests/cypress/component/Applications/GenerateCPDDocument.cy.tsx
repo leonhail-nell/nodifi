@@ -3,23 +3,73 @@ import { format } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 
 describe('Generate CPD Document', () => {
-  beforeEach(() => {
+  it('can render cpd document', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
     cy.clickButton('More');
     cy.contains('Generate CPD Document').click();
-  });
 
-  it('can render cpd document', () => {
     cy.contains('Application Summary').should('exist');
     cy.contains('CPD Document').should('exist');
-    cy.contains('Primary Lender').should('exist');
+
     cy.contains('Client Preferences and Priorities').should('exist');
+    cy.contains('Lender').should('exist');
+    cy.contains('Loan Amount').should('exist');
+    cy.contains('Payment').should('exist');
+    cy.contains('Term').should('exist');
+    cy.contains('Payment Frequency').should('exist');
+    cy.contains('Balloon').should('exist');
+    cy.contains('Priorities').should('exist');
+
+    cy.contains('Lender Recommendation').should('exist');
+    cy.contains('Lender').should('exist');
+    cy.contains('Required Loan Amount').should('exist');
+    cy.contains('Payment /mth (Inc AKF)').should('exist');
+    cy.contains('Term').should('exist');
+    cy.contains('Balloon').should('exist');
+    cy.contains('Does the client fit the Target Market Determination for the product?').should('exist');
+    cy.contains(
+      'Does any party to this application expect any changes to their financial circumstances in the foreseeable future that may affect their ability to repay this loan?'
+    ).should('exist');
+
     cy.contains('Referral Fees').should('exist');
+    cy.contains('Will you be paying a referral partner for this deal?').should('exist');
+    cy.getByName('payingReferralFees').within(() => {
+      cy.contains('Yes').should('have.attr', 'aria-pressed', 'true');
+    });
+    cy.contains('Referral Partner Name').should('exist');
+    cy.contains('Referral Fee Method').should('exist');
+    cy.contains('Estimated Amount').should('exist');
+  });
+
+  it('hide balloon if not secured product type', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/enablement/loan-details`, () => {
+        return HttpResponse.json({
+          ...loanDetails.get,
+          productType: 'personal-loan',
+        });
+      }),
+    ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.contains('Individual Application').should('exist');
+    cy.clickButton('More');
+    cy.contains('Generate CPD Document').click();
+
+    cy.contains('Application Summary').should('exist');
+    cy.contains('CPD Document').should('exist');
+
+    cy.contains('Balloon').should('not.exist');
   });
 
   it('can update loan details', () => {
-    cy.clickButton('Edit');
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.contains('Individual Application').should('exist');
+    cy.clickButton('More');
+    cy.contains('Generate CPD Document').click();
+
+    cy.clickByData('editLoanSummaryPanel');
     cy.contains('Edit Loan Specific Details');
     cy.contains('Fees and Requirements');
 
@@ -82,12 +132,17 @@ describe('Generate CPD Document', () => {
     cy.clickByData('primaryAction');
 
     cy.contains('Loan details updated');
-    cy.clickButton('Edit');
+    cy.clickByData('editLoanSummaryPanel');
     cy.getByName('lender').should('have.value', 'Alex Bank');
     cy.getByName('loanReference').should('have.value', 'new reference');
   });
 
   it('can update cpd document', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.contains('Individual Application').should('exist');
+    cy.clickButton('More');
+    cy.contains('Generate CPD Document').click();
+
     cy.contains('Client Preferences and Priorities').should('exist');
     cy.getByName('meetsTargetMarketDetermination').within(() => {
       cy.contains('Yes').should('have.attr', 'aria-pressed', 'true');
@@ -119,6 +174,11 @@ describe('Generate CPD Document', () => {
     const downloadsFolder = Cypress.config('downloadsFolder');
     const fileName = `cpdd-${format(new Date(), 'dd_MM_yyyy')}.pdf`;
     const pdfBlob = new Blob(['Mock PDF Content'], { type: 'application/pdf' });
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.contains('Individual Application').should('exist');
+    cy.clickButton('More');
+    cy.contains('Generate CPD Document').click();
 
     cy.contains('Client Preferences and Priorities').should('exist');
     cy.getByName('meetsTargetMarketDetermination').within(() => {

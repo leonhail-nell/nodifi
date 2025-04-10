@@ -1,34 +1,29 @@
 import { CurrencyField, FieldWrapper, PercentageField, ToggleButtonField } from '@/components/Forms';
-import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components/common';
-import { TargetMarketDeterminationLink } from '@/constants';
+import { LayoutGrid, LayoutGridItem } from '@/components/common';
+import { Modal, TargetMarketDeterminationLink } from '@/constants';
+import { useModal } from '@/hooks';
 import { BidDocumentEditorFormSchemaType } from '@/schemas';
 import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
-import { Alert, AlertTitle, Box, Grid, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { Divider, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
+import { EditBidSecondaryLenderDrawer } from '../EditBidSecondaryLenderDrawer';
+import { EditLoanDetailsDrawer } from '../EditLoanDetailsDrawer';
+import { LoanSummaryPanel } from '../LoanSummaryPanel';
+import { SecondaryLenderSummaryCard } from '../SecondaryLenderSummaryCard';
 
 type BidDocumentEditorFormProps = {
   primaryLender?: App.Enablement.Data.Responses.LenderDetailsData;
   secondaryLender?: App.Enablement.Data.Responses.BidSecondaryLenderData;
-  priorities?: string;
-  loanAmount?: string | null;
-  term?: string | null;
-  payment?: string | null;
-  paymentFrequency?: string | null;
-  preferredLender?: string | null;
   bidSent?: boolean;
+  isSecured?: boolean;
 };
 
 export const BidDocumentEditorForm = ({
   primaryLender,
   secondaryLender,
-  loanAmount,
-  priorities,
-  term,
-  payment,
-  paymentFrequency,
-  preferredLender,
   bidSent,
+  isSecured,
 }: BidDocumentEditorFormProps) => {
   const {
     register,
@@ -36,6 +31,9 @@ export const BidDocumentEditorForm = ({
     watch,
     formState: { errors },
   } = useFormContext<BidDocumentEditorFormSchemaType>();
+
+  const [openLoanDetailsDrawer] = useModal(Modal.EditLoanDetailsDrawer);
+  const [openSecondaryLenderDrawer] = useModal(Modal.EditBidSecondaryLenderDrawer);
 
   const [meetsTargetMarketDetermination, hasChangingCircumstances, payingReferralFees, referralFeeMethod] = watch([
     'meetsTargetMarketDetermination',
@@ -45,48 +43,15 @@ export const BidDocumentEditorForm = ({
   ]);
 
   return (
-    <Stack spacing={2}>
-      <Typography variant={'h5'}>Client Preferences and Priorities</Typography>
-
-      <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-        <KeyValue keyText={'Loan Amount'} valueText={loanAmount ?? '-'} />
-
-        <KeyValue keyText={'Term'} valueText={term ?? '-'} />
-
-        <KeyValue keyText={'Payment'} valueText={payment ?? '-'} />
-
-        <KeyValue keyText={'Payment Frequency'} valueText={paymentFrequency ?? '-'} />
-
-        <KeyValue keyText={'Preferred Lender'} valueText={preferredLender ?? '-'} />
-
-        <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <KeyValue keyText={'Priorities'} valueText={priorities ?? '-'} />
-        </LayoutGridItem>
-      </LayoutGrid>
-
-      <Stack spacing={1}>
-        <Stack>
-          {primaryLender?.lender && (
-            <Typography variant={'h6'} color={'text.secondary'}>
-              {primaryLender.lender.name}
-            </Typography>
-          )}
-
-          <Typography variant={'h5'}>Primary Lender Recommendation</Typography>
-          <Typography>Please provide the rationale for why this is the primary recommendation.</Typography>
-        </Stack>
-
-        {!primaryLender?.lender && (
-          <Alert severity="error">
-            <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
-              No primary lender set.
-            </AlertTitle>
-
-            <Typography variant="body2">
-              Please set a lender from either a loan calculator or lender comparison quote.
-            </Typography>
-          </Alert>
-        )}
+    <Stack spacing={3}>
+      <Stack spacing={2}>
+        <Typography variant={'h3'}>Lender Recommendation</Typography>
+        <LoanSummaryPanel
+          lenderDetails={primaryLender}
+          isSecured={isSecured}
+          onEdit={openLoanDetailsDrawer}
+          bidSent={bidSent}
+        />
 
         <LayoutGrid columnSpacing={3} rowSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
           <FieldWrapper
@@ -200,45 +165,40 @@ export const BidDocumentEditorForm = ({
           />
 
           <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-              <Typography>
-                Does the client fit the
-                <Link
-                  href={TargetMarketDeterminationLink}
-                  target={'_blank'}
-                  rel={'noreferrer'}
-                  underline={'none'}
-                  color={'inherit'}
-                >
-                  <strong> Target Market Determination </strong>
-                </Link>
-                for the product?
-              </Typography>
-
-              <Stack width={260}>
+            <LayoutGrid spacing={2} alignItems={'center'} justifyContent={'space-between'}>
+              <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 9 }}>
+                <Typography>
+                  Does the client fit the
+                  <Link
+                    href={TargetMarketDeterminationLink}
+                    target={'_blank'}
+                    rel={'noreferrer'}
+                    underline={'none'}
+                    color={'inherit'}
+                  >
+                    <strong> Target Market Determination </strong>
+                  </Link>
+                  for the product?
+                </Typography>
+              </LayoutGridItem>
+              <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
                 <FieldWrapper
                   fieldId="meetsTargetMarketDetermination"
-                  error={!!errors?.meetsTargetMarketDetermination}
-                  errorMessage={errors?.meetsTargetMarketDetermination?.message}
+                  error={!!errors.meetsTargetMarketDetermination}
+                  errorMessage={errors.meetsTargetMarketDetermination?.message}
                   renderField={(_, id) => (
-                    <ToggleButtonField
-                      clearable
-                      control={control}
-                      name={'meetsTargetMarketDetermination'}
-                      id={id}
-                      disabled={bidSent}
-                    >
+                    <ToggleButtonField id={id} name={'meetsTargetMarketDetermination'} control={control}>
                       <ToggleButton value={true}>Yes</ToggleButton>
                       <ToggleButton value={false}>No</ToggleButton>
                     </ToggleButtonField>
                   )}
                 />
-              </Stack>
-            </Stack>
+              </LayoutGridItem>
+            </LayoutGrid>
           </LayoutGridItem>
 
           {meetsTargetMarketDetermination === false && (
-            <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <LayoutGridItem breakPoints={{ xs: 12, md: 6 }}>
               <FieldWrapper
                 fieldId={'whyCustomerDoesNotMeetTargetMarket'}
                 label={'Please outline how the customer does not meet the Target Market?'}
@@ -272,36 +232,31 @@ export const BidDocumentEditorForm = ({
           </LayoutGridItem>
 
           <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-              <Typography>
-                Does any party to this application expect any changes to their financial circumstances in the
-                foreseeable future that may affect their ability to repay this loan?
-              </Typography>
-
-              <Stack width={260}>
+            <LayoutGrid spacing={2} alignItems={'center'} justifyContent={'space-between'}>
+              <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 9 }}>
+                <Typography width={'80%'}>
+                  Does any party to this application expect any changes to their financial circumstances in the
+                  foreseeable future that may affect their ability to repay this loan?
+                </Typography>
+              </LayoutGridItem>
+              <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
                 <FieldWrapper
                   fieldId="hasChangingCircumstances"
                   error={!!errors?.hasChangingCircumstances}
                   errorMessage={errors?.hasChangingCircumstances?.message}
                   renderField={(_, id) => (
-                    <ToggleButtonField
-                      clearable
-                      control={control}
-                      name={'hasChangingCircumstances'}
-                      id={id}
-                      disabled={bidSent}
-                    >
+                    <ToggleButtonField clearable control={control} name={'hasChangingCircumstances'} id={id}>
                       <ToggleButton value={true}>Yes</ToggleButton>
                       <ToggleButton value={false}>No</ToggleButton>
                     </ToggleButtonField>
                   )}
                 />
-              </Stack>
-            </Stack>
+              </LayoutGridItem>
+            </LayoutGrid>
           </LayoutGridItem>
 
           {hasChangingCircumstances === true && (
-            <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <LayoutGridItem breakPoints={{ xs: 12, md: 6 }}>
               <FieldWrapper
                 fieldId={'changingCircumstancesDetails'}
                 label={'Please outline how the financial circumstances might change.'}
@@ -320,30 +275,68 @@ export const BidDocumentEditorForm = ({
               />
             </LayoutGridItem>
           )}
+        </LayoutGrid>
+      </Stack>
 
-          <Typography variant={'h5'}>Referral Fees</Typography>
+      <Divider />
 
+      <Stack spacing={2}>
+        <Typography variant={'h3'}>Alternative Lender</Typography>
+        <SecondaryLenderSummaryCard
+          lenderDetails={secondaryLender}
+          onEdit={openSecondaryLenderDrawer}
+          isSecured={isSecured}
+          bidSent={bidSent}
+        />
+
+        <LayoutGrid breakPoints={{ xs: 12, sm: 6 }}>
+          <FieldWrapper
+            fieldId={'secondaryLenderReason'}
+            label={'Why this is the alternative option.'}
+            error={!!errors?.secondaryLenderReason}
+            errorMessage={errors?.secondaryLenderReason?.message}
+            renderField={(error, id) => (
+              <TextField
+                id={id}
+                rows={4}
+                multiline
+                disabled={bidSent}
+                {...register('secondaryLenderReason')}
+                error={error}
+                slotProps={{
+                  htmlInput: {
+                    maxLength: -1,
+                  },
+                }}
+              />
+            )}
+          />
+        </LayoutGrid>
+
+        <Divider />
+
+        <Typography variant={'h5'}>Referral Fees</Typography>
+
+        <LayoutGrid spacing={3} breakPoints={{ xs: 6 }}>
           <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <Box>
-              <Grid container spacing={2} alignItems={'center'} justifyContent={'space-between'}>
-                <Grid item xs={8}>
-                  <Typography>Will you be paying a referral partner for this deal?</Typography>
-                </Grid>
-                <Grid item xs={4}>
-                  <FieldWrapper
-                    fieldId={'payingReferralFees'}
-                    error={!!errors.payingReferralFees}
-                    errorMessage={errors.payingReferralFees?.message}
-                    renderField={(_, id) => (
-                      <ToggleButtonField id={id} name={'payingReferralFees'} control={control}>
-                        <ToggleButton value={true}>Yes</ToggleButton>
-                        <ToggleButton value={false}>No</ToggleButton>
-                      </ToggleButtonField>
-                    )}
-                  />
-                </Grid>
-              </Grid>
-            </Box>
+            <LayoutGrid spacing={2} alignItems={'center'} justifyContent={'space-between'}>
+              <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 9 }}>
+                <Typography>Will you be paying a referral partner for this deal?</Typography>
+              </LayoutGridItem>
+              <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+                <FieldWrapper
+                  fieldId={'payingReferralFees'}
+                  error={!!errors.payingReferralFees}
+                  errorMessage={errors.payingReferralFees?.message}
+                  renderField={(_, id) => (
+                    <ToggleButtonField id={id} name={'payingReferralFees'} control={control}>
+                      <ToggleButton value={true}>Yes</ToggleButton>
+                      <ToggleButton value={false}>No</ToggleButton>
+                    </ToggleButtonField>
+                  )}
+                />
+              </LayoutGridItem>
+            </LayoutGrid>
           </LayoutGridItem>
 
           {payingReferralFees && (
@@ -398,54 +391,8 @@ export const BidDocumentEditorForm = ({
         </LayoutGrid>
       </Stack>
 
-      <Stack spacing={1}>
-        <Stack>
-          {secondaryLender?.lender && (
-            <Typography variant={'h6'} color={'text.secondary'}>
-              {secondaryLender?.lender?.name}
-            </Typography>
-          )}
-
-          <Typography variant={'h5'}>Secondary Lender Recommendation</Typography>
-          <Typography>Please provide the rationale for why this is the secondary recommendation.</Typography>
-        </Stack>
-
-        {!secondaryLender?.lender && (
-          <Alert severity="error">
-            <AlertTitle sx={{ fontSize: 16 }} color={'inherit'}>
-              No secondary lender set.
-            </AlertTitle>
-
-            <Typography variant="body2">
-              Please set a lender from either a loan calculator or lender comparison quote.
-            </Typography>
-          </Alert>
-        )}
-
-        <LayoutGrid breakPoints={{ xs: 12, sm: 6 }}>
-          <FieldWrapper
-            fieldId={'secondaryLenderReason'}
-            label={'Why this is the secondary option.'}
-            error={!!errors?.secondaryLenderReason}
-            errorMessage={errors?.secondaryLenderReason?.message}
-            renderField={(error, id) => (
-              <TextField
-                id={id}
-                rows={4}
-                multiline
-                disabled={bidSent}
-                {...register('secondaryLenderReason')}
-                error={error}
-                slotProps={{
-                  htmlInput: {
-                    maxLength: -1,
-                  },
-                }}
-              />
-            )}
-          />
-        </LayoutGrid>
-      </Stack>
+      <EditLoanDetailsDrawer />
+      <EditBidSecondaryLenderDrawer />
     </Stack>
   );
 };

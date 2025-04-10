@@ -1,4 +1,5 @@
 import {
+  ClientPreferencesAndPriorities,
   CpdDocumentEditorForm,
   EditLoanDetailsDrawer,
   LoanSummaryPanel,
@@ -7,16 +8,23 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  StyledCard,
 } from '@/components';
 import { HTTP_STATUS, Modal } from '@/constants';
-import { useApplication, useDownloadCpdd, useGetCpddDetails, useModal, useUpdateCpddDetails } from '@/hooks';
+import {
+  useBugReport,
+  useDownloadCpdd,
+  useGetCpddDetails,
+  useGetLoanSpecificDetails,
+  useModal,
+  useUpdateCpddDetails,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '@/schemas';
-import { EnumsApplicationsApplicationFormType, EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
+import { EnumsApplicationsProductType, EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
+import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
-import { Alert, Button, Divider, List, ListItem, Stack, Typography } from '@mui/material';
+import { Alert, Button, Divider, Link, List, ListItem, Stack, Typography } from '@mui/material';
 import { startCase } from 'lodash';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -25,10 +33,9 @@ import { useParams } from 'react-router-dom';
 export const EditCpdDocument = () => {
   const { application } = useParams();
   const { addNotification } = useNotifications();
+  const { bugReportUrl } = useBugReport();
   const { data: cpddDetails, isSuccess, isLoading } = useGetCpddDetails(application);
-  const { data: applicationData } = useApplication(application, {
-    useErrorBoundary: true,
-  });
+  const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
   const { mutate: downloadPdf, isLoading: downloadPdfIsLoading, error: downloadCpddError } = useDownloadCpdd();
   const { mutate: updateCpdd, isLoading: cpddUpdating } = useUpdateCpddDetails();
   const [open] = useModal(Modal.EditLoanDetailsDrawer);
@@ -60,7 +67,22 @@ export const EditCpdDocument = () => {
     mode: 'onBlur',
   });
 
-  const { handleSubmit } = methods;
+  const {
+    handleSubmit,
+    formState: { isValid, errors, isDirty },
+  } = methods;
+
+  const isSecured = useMemo(() => {
+    return itemExists(
+      [
+        EnumsApplicationsProductType.ChattelMortgageSSA,
+        EnumsApplicationsProductType.ConsumerLoan,
+        EnumsApplicationsProductType.LeaseNovatedLease,
+        EnumsApplicationsProductType.RentalOperatingLease,
+      ],
+      loanDetails?.productType
+    );
+  }, [loanDetails]);
 
   const handleSaveChanges = useCallback(() => {
     if (!application) {
@@ -105,98 +127,112 @@ export const EditCpdDocument = () => {
     )();
   }, [handleSubmit, downloadPdf, application, addNotification]);
 
-  const errors = useMemo(() => {
+  const downloadErrors = useMemo(() => {
     return Object.entries(downloadCpddError?.response?.data.errors || {}).map(([field]) => startCase(field));
   }, [downloadCpddError?.response?.data.errors]);
 
+  const formErrors = useMemo(() => {
+    return Object.entries(errors).map(([field]) => startCase(field));
+  }, [errors]);
+
   return (
-    <PageContainer size={'xl'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Application Summary" to={'../loan-details'} />
 
         <PageTitle title={'CPD Document'} />
       </PageHeader>
 
-      <PageContent isLoading={isLoading}>
-        <Stack direction={'row'} height={'auto'} spacing={2}>
-          <LoanSummaryPanel
-            applicationFormType={
-              applicationData?.applicationFormType ?? EnumsApplicationsApplicationFormType.Individual
-            }
-            lenderDetails={cpddDetails?.primaryLender}
-            fundingInsurance={cpddDetails?.fundingInsurance}
-            onEdit={open}
-          />
+      <PageContent spacing={3} isLoading={isLoading}>
+        <ClientPreferencesAndPriorities
+          clientPreferences={cpddDetails?.clientPreferences}
+          balloon={cpddDetails?.requestedBalloon?.currency}
+          priorities={cpddDetails?.priorities}
+          isSecured={isSecured}
+          isDirty={isDirty}
+        />
 
-          <Stack width={'100%'}>
-            <StyledCard sx={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
-              <Stack direction={'row'} alignItems={'center'} spacing={10}>
-                <Typography variant={'h6'}>CPD Document</Typography>
-              </Stack>
-            </StyledCard>
+        <Divider />
 
-            <StyledCard sx={{ borderTopLeftRadius: 0, borderTopRightRadius: 0, marginTop: -1 }}>
-              <Stack spacing={2}>
-                {!isLoading && (
-                  <FormProvider {...methods}>
-                    <CpdDocumentEditorForm
-                      clientPreferences={cpddDetails?.clientPreferences}
-                      priorities={cpddDetails?.priorities}
-                      primaryLender={cpddDetails?.primaryLender}
-                    />
-                  </FormProvider>
-                )}
+        <Stack spacing={2}>
+          <Typography variant={'h3'}>Lender Recommendation</Typography>
+          <LoanSummaryPanel lenderDetails={cpddDetails?.primaryLender} isSecured={isSecured} onEdit={open} />
+        </Stack>
 
-                <Divider />
+        {!isLoading && (
+          <FormProvider {...methods}>
+            <CpdDocumentEditorForm primaryLender={cpddDetails?.primaryLender} />
+          </FormProvider>
+        )}
 
-                <Stack direction={'row'} justifyContent={'flex-end'} spacing={2}>
-                  <Button variant={'light'} loading={cpddUpdating} onClick={handleSaveChanges}>
-                    Save Changes
-                  </Button>
+        <Divider />
 
-                  <Button
-                    variant={'contained'}
-                    loading={downloadPdfIsLoading}
-                    onClick={handleGenerate}
-                    disabled={!cpddDetails?.primaryLender}
-                    startIcon={<DescriptionOutlined fontSize={'small'} />}
-                  >
-                    Generate CPDD
-                  </Button>
-                </Stack>
+        {downloadCpddError && (
+          <Alert severity={'error'}>
+            <Stack spacing={1}>
+              <Typography variant={'body2'}>Failed to generate document.</Typography>
 
-                {downloadCpddError && (
-                  <>
-                    <Alert severity={'error'}>
-                      <Stack spacing={1}>
-                        <Typography variant={'body2'}>Failed to generate document.</Typography>
+              {downloadCpddError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && downloadErrors.length > 0 ? (
+                <Typography variant={'body2'} fontWeight={400}>
+                  The following data is missing, please contact your broker support manager for assistance or submit a{' '}
+                  <Link href={bugReportUrl} target={'_blank'} rel={'noreferrer'} color={'inherit'}>
+                    bug report.
+                  </Link>
+                </Typography>
+              ) : (
+                <Typography variant={'body2'} fontWeight={400}>
+                  Please contact your broker support manager for assistance or submit a{' '}
+                  <Link href={bugReportUrl} target={'_blank'} rel={'noreferrer'} color={'inherit'}>
+                    bug report.
+                  </Link>
+                </Typography>
+              )}
+            </Stack>
 
-                        {downloadCpddError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && errors.length > 0 ? (
-                          <Typography variant={'body2'} fontWeight={400}>
-                            The following data is missing, please contact your broker support manager for assistance.
-                          </Typography>
-                        ) : (
-                          <Typography variant={'body2'} fontWeight={400}>
-                            Please contact your broker support manager for assistance.
-                          </Typography>
-                        )}
-                      </Stack>
+            {downloadCpddError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && downloadErrors.length > 0 && (
+              <List dense>
+                {downloadErrors.map((field) => (
+                  <ListItem key={field} sx={{ fontWeight: 400 }}>
+                    {field}
+                  </ListItem>
+                ))}
+              </List>
+            )}
+          </Alert>
+        )}
 
-                      {downloadCpddError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && errors.length > 0 && (
-                        <List dense>
-                          {errors.map((field) => (
-                            <ListItem key={field} sx={{ fontWeight: 400 }}>
-                              {field}
-                            </ListItem>
-                          ))}
-                        </List>
-                      )}
-                    </Alert>
-                  </>
-                )}
-              </Stack>
-            </StyledCard>
-          </Stack>
+        {!isValid && formErrors.length ? (
+          <Alert severity={'error'}>
+            <Typography variant={'body2'}>Failed to validate document.</Typography>
+            <Typography variant={'body2'}>
+              There are validation errors, please review the required fields on the page.
+            </Typography>{' '}
+            <List dense>
+              {formErrors.map((field) => (
+                <ListItem key={field} sx={{ fontWeight: 400 }}>
+                  {field}
+                </ListItem>
+              ))}
+            </List>
+          </Alert>
+        ) : (
+          <></>
+        )}
+
+        <Stack direction={'row'} justifyContent={'flex-end'} spacing={2}>
+          <Button variant={'light'} loading={cpddUpdating} onClick={handleSaveChanges}>
+            Save Changes
+          </Button>
+
+          <Button
+            variant={'contained'}
+            loading={downloadPdfIsLoading}
+            onClick={handleGenerate}
+            disabled={!cpddDetails?.primaryLender}
+            startIcon={<DescriptionOutlined fontSize={'small'} />}
+          >
+            Generate CPDD
+          </Button>
         </Stack>
       </PageContent>
 

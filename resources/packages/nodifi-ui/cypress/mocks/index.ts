@@ -53,6 +53,8 @@ import { useFormulas } from './useFormulas';
 import { useGetAmortisationCalculator } from './useGetAmortisationCalculator.mock';
 import { useGetApplicationQuote } from './useGetApplicationQuote.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
+import { useGetBidDetails } from './useGetBidDetails.mock';
+import { useGetBidSecondaryLender } from './useGetBidSecondaryLender.mock';
 import { useGetBusinessesAttached } from './useGetBusinessesAttached.mock';
 import { useGetCalculator } from './useGetCalculator.mock';
 import { useGetCalculatorApplicants } from './useGetCalculatorApplicants.mock';
@@ -96,6 +98,7 @@ import { usePreferencesAndPriorities } from './usePreferencesAndPriorities.mock'
 import { usePrimaryEntity } from './usePrimaryEntity.mock';
 import { useReferences } from './useReferences.mock';
 import { useRoleTree } from './useRoleTree.mock';
+import { useSendBid } from './useSendBid.mock';
 import { useSendFactFind } from './useSendFactFind.mock';
 import { useSendPrivacyAndCreditGuide } from './useSendPrivacyAndCreditGuide.mock';
 import { useServiceabilityCalculator } from './useServiceabilityCalculator.mock';
@@ -107,6 +110,7 @@ import { useSubmitCoPilotApplication } from './useSubmitCoPilotApplication.mock'
 import { useSuggestedTarget } from './useSuggestedTarget.mock';
 import { useTerminateAgreement } from './useTerminateAgreement.mock';
 import { useToggleApplicationLocked } from './useToggleApplicationLocked.mock';
+import { useUpdateBidDetails } from './useUpdateBidDetails.mock';
 import { useUpdateCreditPaper } from './useUpdateCreditPaper.mock';
 import { useUpdateEnquiry } from './useUpdateEnquiry.mock';
 import { useUpdateFinancialAnalysis } from './useUpdateFinancialAnalysis.mock';
@@ -134,6 +138,7 @@ export const handlers = [
   ...useEditFinancialScorecardCalculator,
   ...useGetBusinessesAttached,
   ...useBusiness,
+  ...useGetBidDetails,
   ...useLenders,
   ...useSuggestedTarget,
   ...useDownloadBrokerageAndOriginationFeeInvoice,
@@ -233,6 +238,7 @@ export const handlers = [
   ...useGenerateBrokerAcknowledgement,
   ...useGetCalculatorApplicants,
   ...useStatementOfPosition,
+  ...useGetBidSecondaryLender,
   ...useStatementOfPositionPrefillPersonAssetsLiabilities,
   ...useGetReferral,
   ...useAddPolicy,
@@ -243,4 +249,6 @@ export const handlers = [
   ...useUpdatePurchaseAsset,
   ...useGetPurchaseAsset,
   ...useDeletePurchaseAsset,
+  ...useUpdateBidDetails,
+  ...useSendBid,
 ];

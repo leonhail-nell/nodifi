@@ -9,6 +9,7 @@ import applicationQuote from './applicationQuote.json';
 import applicationType from './applicationType.json';
 import assetsAndLiabilities from './assetsAndLiabilities.json';
 import basCalculator from './basCalculator.json';
+import bid from './bid.json';
 import brokerHub from './brokerHub.json';
 import business from './business.json';
 import businessEntities from './businessEntities.json';
@@ -55,6 +56,7 @@ import referralStatistics from './referralStatistics.json';
 import referrals from './referrals.json';
 import roleTree from './roleTree.json';
 import scenarios from './scenarios.json';
+import secondaryLender from './secondaryLender.json';
 import securities from './securities.json';
 import servicing from './servicing.json';
 import simpleKYC from './simpleKYC.json';
@@ -76,11 +78,11 @@ export {
   applicationType,
   assetsAndLiabilities,
   basCalculator,
+  bid,
   brokerHub,
   business,
   businessEntities,
-  businesses,
-  calculator,
+  businesses, calculator,
   calculatorApplicants,
   connectors,
   cpdd,
@@ -122,6 +124,7 @@ export {
   referralStatistics,
   roleTree,
   scenarios,
+  secondaryLender,
   securities,
   servicing,
   simpleKYC,

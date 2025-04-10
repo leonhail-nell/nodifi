@@ -121,6 +121,7 @@ describe(GetCpddDetailsController::class, function () {
                 'referralFeeMethod',
                 'referralFeeEstimate',
                 'documentSent',
+                'requestedBalloon',
             ]);
 
         assertDatabaseHas('credit_proposal_disclosures', [

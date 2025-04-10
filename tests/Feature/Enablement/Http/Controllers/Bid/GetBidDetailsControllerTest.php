@@ -136,6 +136,7 @@ describe(GetBidDetailsController::class, function () {
                 'referralFeeMethod',
                 'referralFeeEstimate',
                 'secondaryLenderReason',
+                'requestedBalloon',
                 'documentSentAt',
             ]);
 

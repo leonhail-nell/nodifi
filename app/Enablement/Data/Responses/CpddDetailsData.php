@@ -7,6 +7,7 @@ namespace App\Enablement\Data\Responses;
 use App\Data\Data;
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Models\Application\Application;
+use App\Nodifi\Money\Money;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -27,6 +28,7 @@ class CpddDetailsData extends Data
         public bool $documentSent,
         public ?bool $hasChangingCircumstances,
         public string $changingCircumstancesDetails,
+        public ?Money $requestedBalloon,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -46,6 +48,7 @@ class CpddDetailsData extends Data
             documentSent: $application->creditProposalDisclosure?->isSent() ?? false,
             hasChangingCircumstances: $application->creditProposalDisclosure?->has_changing_circumstances,
             changingCircumstancesDetails: $application->creditProposalDisclosure?->changing_circumstances_details ?: '',
+            requestedBalloon: Money::makeWhen($application->loan?->requested_balloon),
         );
     }
 }

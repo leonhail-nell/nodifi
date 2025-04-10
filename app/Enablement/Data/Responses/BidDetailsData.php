@@ -9,6 +9,7 @@ use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Nodifi\Money\Money;
 use DateTimeInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -35,6 +36,7 @@ class BidDetailsData extends Data
         public string $referralFeeEstimate,
         public ReferralHubFeeType $referralFeeMethod,
         public string $secondaryLenderReason,
+        public ?Money $requestedBalloon,
         public ?DateTimeInterface $documentSentAt,
     ) {}
 
@@ -66,6 +68,7 @@ class BidDetailsData extends Data
             referralFeeEstimate: $application->bid->referral_fee_estimate ?? '',
             referralFeeMethod: $application->bid->referral_fee_method ?? ReferralHubFeeType::FlatFee,
             secondaryLenderReason: $application->bid->alternative_summary ?? '',
+            requestedBalloon: Money::makeWhen($application->loan?->requested_balloon),
             documentSentAt: $application->bid->document_sent_at,
         );
     }
