@@ -7,10 +7,11 @@ use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Nodifi\Enum\Kinds;
 use App\NodifiCRM\Data\TROGenerator;
+use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Cache;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class, WithFaker::class);
 
 it('generates a report for all product types', function (ProductType $productType) {
     $application = Application::factory()
@@ -76,4 +77,24 @@ it('excludes policy purchases when setting the loan description', function () {
         ->toBeArray()
         ->Loan_Description__c->toBe('2021 Toyota Corolla Ascent Sport')
         ->Purchase_Price_Sum__c->toBe(3000.00);
+});
+
+it('trims characters of loan description', function () {
+    $application = Application::factory()
+        ->has(Calculator::factory()->amortisation())
+        ->withPurchases([
+            'kind_id' => Kinds\Purchase::motorVehicle()->value,
+            'purchase_price' => 3000.00,
+            'year_of_manufacture' => '2021',
+            'make' => $this->faker->text(200),
+            'model' => $this->faker->text(200),
+            'variant' => 'Ascent Sport',
+        ])
+        ->create();
+
+    Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", fn () => '1234');
+
+    expect(app(TROGenerator::class)->fromApplication($application))
+        ->toBeArray()
+        ->Loan_Description__c->toHaveLength(255);
 });
