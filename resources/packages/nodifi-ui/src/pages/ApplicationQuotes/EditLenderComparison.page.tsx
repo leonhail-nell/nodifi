@@ -25,11 +25,10 @@ import {
   useEditQuote,
   useGenerateQuotePdf,
   useGetQuote,
-  useLenderResources,
   useModal,
   useRunQuote,
 } from '@/hooks';
-import { useNotifications } from '@/providers';
+import { useBrokerHubContext, useNotifications } from '@/providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
 import {
   EnablementEnumsComplianceDocumentType,
@@ -37,20 +36,20 @@ import {
   NodifiBrokerBibleEnumsLoanType,
   TypeOfEnumsLenderSlug,
 } from '@/types/enums';
-import { getServerError, isLender, parseLenders, transformQuoteForMutation } from '@/utils';
+import { getServerError, isLender, transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import Description from '@mui/icons-material/Description';
 import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, AlertTitle, Box, Stack, TextField, Typography } from '@mui/material';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
-  const { data: lenderResources } = useLenderResources({ type: 'knowledge' });
+  const { parsedLenders, setLoanType, setApplicantType } = useBrokerHubContext();
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {
     useErrorBoundary: true,
   });
@@ -85,7 +84,13 @@ export const EditLenderComparison = () => {
 
   useEffect(() => {
     setError(getServerError(statelessQuoteError));
-  }, [setError, statelessQuoteError]);
+    setApplicantType(
+      application?.isCommercial
+        ? NodifiBrokerBibleEnumsApplicantType.Commercial
+        : NodifiBrokerBibleEnumsApplicantType.Consumer
+    );
+    setLoanType(NodifiBrokerBibleEnumsLoanType.Secured);
+  }, [setError, statelessQuoteError, application, setLoanType, setApplicantType]);
 
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
@@ -150,18 +155,6 @@ export const EditLenderComparison = () => {
 
   const quoteName = watch('templateDetails.name');
   const paymentTerms = watch('loanRequirements.paymentTerms');
-
-  const parsedLenders = useMemo(
-    () =>
-      parseLenders({
-        lenders: lenderResources?.data,
-        loanType: NodifiBrokerBibleEnumsLoanType.Secured,
-        applicantType: application?.isCommercial
-          ? NodifiBrokerBibleEnumsApplicantType.Commercial
-          : NodifiBrokerBibleEnumsApplicantType.Consumer,
-      }),
-    [lenderResources, application]
-  );
 
   const handleDelete = useCallback(() => {
     if (application === undefined || id === undefined) {

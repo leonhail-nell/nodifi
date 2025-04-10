@@ -26,6 +26,7 @@ import {
   SubmitToLender,
   TaxInvoiceRequestIndex,
 } from '@/pages';
+import { BrokerHubProvider } from '@/providers';
 import { NavigationProvider } from '@/providers/NavigationProvider';
 import {
   ApplicationLoader,
@@ -170,6 +171,7 @@ export const applicationRoutes = (): RouteObject[] => [
       },
       {
         path: 'quotes',
+        element: <BrokerHubProvider />,
         children: [
           {
             path: 'new',

@@ -1,5 +1,6 @@
 import { Order, QuoteResultsTableData, QuoteResultsTableProps, QuotesResultsTableHeader } from '@/components';
 import { KeyOfLenderLogosFromSlug, LenderLogosFromSlug, tableRowNumberValue } from '@/constants';
+import { useBrokerHubContext } from '@/providers';
 import { removeNonNumeric } from '@/utils';
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import {
@@ -15,7 +16,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 
 function createData(
   lender: string,
@@ -90,10 +91,11 @@ export function QuoteResultsTable({
   onChange,
   maxHeight,
   onClickRow,
-  onClickRowIcon,
   selectable = false,
   isApplicationQuote = false,
+  onClickRowIcon,
 }: QuoteResultsTableProps) {
+  const { parsedLenders } = useBrokerHubContext();
   const [order, setOrder] = useState<Order>('asc');
   const [orderBy, setOrderBy] = useState<keyof QuoteResultsTableData>('repayments');
   const [selected, setSelected] = useState<string[]>([]);
@@ -148,6 +150,15 @@ export function QuoteResultsTable({
       setSelected((prevSelected) => [...prevSelected, lender]);
     }
   };
+
+  const brokerKnowledgeAvailable = useCallback(
+    (row: QuoteResultsTableData) => {
+      return parsedLenders.some((lender) =>
+        row.lenderAlgoSlug.replace(/-/g, '').includes(lender.name.toLowerCase().replace(/ /g, ''))
+      );
+    },
+    [parsedLenders]
+  );
 
   const visibleRows = React.useMemo(() => rows.sort(getComparator(order, orderBy)), [order, orderBy, rows]);
 
@@ -232,7 +243,7 @@ export function QuoteResultsTable({
                     <TableCell align="right">
                       <Typography>{row.totalCommission}</Typography>
                     </TableCell>
-                    {isApplicationQuote && (
+                    {isApplicationQuote && brokerKnowledgeAvailable(row) ? (
                       <TableCell align="center">
                         <IconButton
                           data-testId={`knowledge-button-${idx}`}
@@ -244,6 +255,8 @@ export function QuoteResultsTable({
                           <MenuBookOutlinedIcon fontSize={'small'} color={'info'} />
                         </IconButton>
                       </TableCell>
+                    ) : (
+                      <TableCell />
                     )}
                   </TableRow>
                 );

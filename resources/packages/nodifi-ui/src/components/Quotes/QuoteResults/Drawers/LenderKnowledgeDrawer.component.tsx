@@ -37,11 +37,11 @@ export const LenderKnowledgeDrawer = ({ selectedLenderKnowledge }: { selectedLen
             disableGutters
             elevation={0}
             sx={{
-              borderTop: index === 0 ? '0.5px solid' : 'none',
+              borderTop: 'none',
               borderBottom: '0.5px solid',
               borderColor: 'divider',
               '&:before': {
-                border: 'none',
+                display: 'none',
               },
             }}
           >
