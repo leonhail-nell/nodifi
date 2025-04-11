@@ -1,8 +1,8 @@
 import { Motion, NodeMenu } from '@/components';
 import { useMenu } from '@/hooks';
-import { TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
 import AddCircleOutline from '@mui/icons-material/AddCircleOutline';
 import { Box, BoxProps } from '@mui/material';
+import { TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
 
 export interface NodeControlProps {
   type: Exclude<TypeOfNodifiEnumKindsBusiness, '5-1'>;

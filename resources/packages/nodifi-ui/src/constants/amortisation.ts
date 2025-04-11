@@ -4,7 +4,7 @@ import {
   NodifiEnumValuesPaymentTerm,
   TypeOfEnumsApplicationsProductType,
   TypeOfNodifiEnumValuesFrequency,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export const ProductType = {
   ChattelMortgageSSA: 'chattel-mortgage-ssa',

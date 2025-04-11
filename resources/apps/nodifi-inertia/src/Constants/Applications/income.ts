@@ -1,4 +1,5 @@
-import { NodifiEnumKindsIncome, type ApplicationConfiguration } from '@/Types';
+import { type ApplicationConfiguration } from '@/Types';
+import { NodifiEnumKindsIncome } from '@nodifi/types';
 
 export const IncomeSituations = {
   Current: 'Current',

@@ -11,15 +11,14 @@ box_private_key.pem
 resources/apps/nodifi-inertia/node_modules
 resources/apps/nodifi-inertia/routes.json
 resources/apps/nodifi-inertia/src/Types/routes.d.ts
-resources/apps/nodifi-inertia/src/Types/generated.d.ts
-resources/apps/nodifi-inertia/src/Types/enums.ts
 
 resources/packages/nodifi-ui/node_modules
 resources/packages/nodifi-ui/build
 resources/packages/nodifi-ui/storybook-static
 resources/packages/nodifi-ui/src/types/routes.d.ts
-resources/packages/nodifi-ui/src/types/generated.d.ts
-resources/packages/nodifi-ui/src/types/enums.ts
+
+resources/packages/nodifi-types/src/generated.d.ts
+resources/packages/nodifi-types/src/enums.ts
 
 /coverage
 /node_modules

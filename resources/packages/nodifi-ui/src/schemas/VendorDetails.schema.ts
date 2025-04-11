@@ -1,5 +1,5 @@
-import { EnumsPurchasesVendorType } from '@/types/enums';
 import { isValidAustralianPhoneNumber } from '@/utils';
+import { EnumsPurchasesVendorType } from '@nodifi/types';
 import { t } from 'i18next';
 import z from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';

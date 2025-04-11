@@ -1,7 +1,7 @@
 import { KeyValue, LayoutGrid, LenderLogo, StyledCard } from '@/components';
-import { NodifiEnumValuesFrequency } from '@/types/enums';
 import Edit from '@mui/icons-material/Edit';
 import { Button, Stack } from '@mui/material';
+import { NodifiEnumValuesFrequency } from '@nodifi/types';
 import { t } from 'i18next';
 
 type SecondaryLenderSummaryCardProps = {

@@ -1,7 +1,7 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, MonthYearField, ToggleButtonField } from '@/components';
 import { IdInformationSchemaType } from '@/schemas';
-import { NodifiEnumValuesMedicareColourOfCard } from '@/types/enums';
 import { Box, ToggleButton, Typography } from '@mui/material';
+import { NodifiEnumValuesMedicareColourOfCard } from '@nodifi/types';
 import { useFormContext } from 'react-hook-form';
 
 export const MedicareIdInformation = () => {

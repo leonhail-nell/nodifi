@@ -1,5 +1,6 @@
 import { GroupItem } from '@/components';
 import { useLenderResources } from '@/hooks';
+import { parseLenders } from '@/utils';
 import {
   NodifiBrokerBibleEnumsLoanType,
   TypeOfNodifiBrokerBibleEnumsApplicantType,
@@ -7,8 +8,7 @@ import {
   TypeOfNodifiBrokerBibleEnumsIndustry,
   TypeOfNodifiBrokerBibleEnumsLoanType,
   TypeOfNodifiEnumValuesAppLoanType,
-} from '@/types/enums';
-import { parseLenders } from '@/utils';
+} from '@nodifi/types';
 import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 

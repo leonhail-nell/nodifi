@@ -1,5 +1,5 @@
-import { NodifiEnumValuesEmploymentJobStatus } from '@/types/enums';
 import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
+import { NodifiEnumValuesEmploymentJobStatus } from '@nodifi/types';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';

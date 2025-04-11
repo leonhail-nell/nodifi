@@ -1,6 +1,6 @@
 import { NavigationBack, PageContainer, PageContent, PageHeader } from '@/components';
 import { useCurrentUser } from '@/hooks';
-import { EnumsCrm } from '@/types/enums';
+import { EnumsCrm } from '@nodifi/types';
 import { useNavigate } from 'react-router-dom';
 
 export const SecurityIncidentReport = () => {

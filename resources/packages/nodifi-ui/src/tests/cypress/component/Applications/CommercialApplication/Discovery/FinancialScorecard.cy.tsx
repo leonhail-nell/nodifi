@@ -1,11 +1,11 @@
+import { application, financialScorecardCalculator, roleTree } from '@cy/fixtures';
 import {
   CalculatorsFinancialScorecardsEnumsDataType,
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, financialScorecardCalculator, roleTree } from '@cy/fixtures';
+} from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('Financial scorecard', () => {

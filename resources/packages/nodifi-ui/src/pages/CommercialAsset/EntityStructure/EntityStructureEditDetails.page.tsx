@@ -2,7 +2,7 @@ import { PageLoader } from '@/components';
 import { useNode } from '@/hooks';
 import { RoleTreeEditBusinessDetails, RoleTreeEditPersonDetailsPage } from '@/pages';
 import { ApplicationFormNavigationButtonProps } from '@/types';
-import { NodifiEnumKindsPerson } from '@/types/enums';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { useParams } from 'react-router-dom';
 
 type EntityStructureEditDetailsProps = {

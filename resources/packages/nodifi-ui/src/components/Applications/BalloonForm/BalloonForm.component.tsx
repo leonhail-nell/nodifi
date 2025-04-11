@@ -7,8 +7,8 @@ import {
   ToggleButtonField,
 } from '@/components';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
-import { EnumsFinancialMethod } from '@/types/enums';
 import { InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
+import { EnumsFinancialMethod } from '@nodifi/types';
 import { Control, useFormState, useWatch } from 'react-hook-form';
 
 interface BalloonFormProps {

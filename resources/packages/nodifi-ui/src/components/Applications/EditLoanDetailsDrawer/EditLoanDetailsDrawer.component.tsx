@@ -21,6 +21,8 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Autocomplete, Box, CircularProgress, Divider, Stack, TextField, Typography } from '@mui/material';
 import {
   CalculatorsStructuredPaymentsEnumsPaymentFrequency,
   EnablementEnumsBrokerageMethod,
@@ -28,9 +30,7 @@ import {
   EnumsFinancialMethod,
   NodifiEnumValuesFrequency,
   TypeOfEnumsApplicationsProductType,
-} from '@/types/enums';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, Box, CircularProgress, Divider, Stack, TextField, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { ReactNode, useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';

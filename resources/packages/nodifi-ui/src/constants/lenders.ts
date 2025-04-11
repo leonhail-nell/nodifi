@@ -1,4 +1,4 @@
-import { EnumsLenderSlug, NodifiBrokerBibleEnumsCategory, NodifiBrokerBibleEnumsIndustry } from '@/types/enums';
+import { EnumsLenderSlug, NodifiBrokerBibleEnumsCategory, NodifiBrokerBibleEnumsIndustry } from '@nodifi/types';
 
 export const LENDER_RESOURCES_FOLDER_ID = '219624292607';
 

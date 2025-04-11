@@ -6,7 +6,7 @@ import {
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesLoanType,
   PartnerPortalReferralsEnumsInterval,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { t } from 'i18next';
 import '../i18n';
 

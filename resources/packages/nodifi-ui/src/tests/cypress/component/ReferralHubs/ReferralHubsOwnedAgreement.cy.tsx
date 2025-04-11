@@ -1,5 +1,5 @@
-import { EnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
 import { currentUser, referralHubAgreement } from '@cy/fixtures';
+import { EnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('Referral Hub Owned Agreements', () => {

@@ -8,8 +8,8 @@ import {
   PrimaryEntityRequiredPrompt,
 } from '@/components';
 import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '@/hooks';
-import { EnumsApplicationsApplicationFormType, NodifiEnumValuesApplicationType } from '@/types/enums';
 import { Alert, Stack } from '@mui/material';
+import { EnumsApplicationsApplicationFormType, NodifiEnumValuesApplicationType } from '@nodifi/types';
 import { ReactElement, useMemo } from 'react';
 import { Outlet, useParams } from 'react-router-dom';
 

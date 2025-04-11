@@ -2,8 +2,8 @@ import { AddBusiness, PageActions, PageContainer, PageContent, PageHeader, PageL
 import { useAddPrimaryBorrower, useExistingBusinesses, useGetPrimaryBorrower } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
-import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 

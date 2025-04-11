@@ -1,4 +1,4 @@
-import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@/types/enums';
+import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 

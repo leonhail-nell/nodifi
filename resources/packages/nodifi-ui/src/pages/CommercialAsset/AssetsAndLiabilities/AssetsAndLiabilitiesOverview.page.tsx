@@ -16,8 +16,8 @@ import {
   usePersonAssetsAndLiabilities,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { NodifiEnumKindsPerson } from '@/types/enums';
 import Add from '@mui/icons-material/Add';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

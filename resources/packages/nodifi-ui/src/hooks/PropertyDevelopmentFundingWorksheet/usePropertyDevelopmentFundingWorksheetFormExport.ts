@@ -7,7 +7,10 @@ import { useCallback } from 'react';
 import { UseFormHandleSubmit } from 'react-hook-form';
 
 export const usePropertyDevelopmentFundingWorksheetFormExport = (
-  handleSubmit: UseFormHandleSubmit<PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType, undefined>
+  handleSubmit: UseFormHandleSubmit<
+    PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType,
+    PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType
+  >
 ) => {
   const { mutate: calculatorExport, isLoading } = usePropertyDevelopmentFundingWorksheetExport();
 

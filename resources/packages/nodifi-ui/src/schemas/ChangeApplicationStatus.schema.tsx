@@ -1,4 +1,4 @@
-import { NodifiEnumValuesApplicationStage, NodifiEnumValuesApplicationStatus } from '@/types/enums';
+import { NodifiEnumValuesApplicationStage, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
 import { t } from 'i18next';
 import z from 'zod';
 

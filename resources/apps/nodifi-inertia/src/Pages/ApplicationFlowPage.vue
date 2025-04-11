@@ -1,7 +1,8 @@
 <script setup lang="ts">
   import { ReactWrapper } from '@/Components';
-  import { NodifiEnumValuesApplicationType, type ApplicationLayoutSettingsProvide } from '@/Types';
+  import { type ApplicationLayoutSettingsProvide } from '@/Types';
   import { Head } from '@inertiajs/vue3';
+  import { NodifiEnumValuesApplicationType } from '@nodifi/types';
   import { ApplicationFlow } from '@nodifi/ui';
   import '@nodifi/ui/dist/ui.css';
   import { computed, inject, onMounted, onUnmounted } from 'vue';

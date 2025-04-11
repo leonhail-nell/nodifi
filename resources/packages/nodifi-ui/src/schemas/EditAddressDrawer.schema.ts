@@ -1,6 +1,6 @@
 import { addressFieldFormSchema } from '@/schemas';
-import { NodifiEnumValuesOccupancySituation } from '@/types/enums';
 import { dateInUtc, removeNonNumeric } from '@/utils';
+import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import { z } from 'zod';

@@ -1,5 +1,5 @@
 import { partySchema, weightedAverageLeaseExpiryFormSchema } from '@/schemas';
-import { CalculatorsEnumsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { z } from 'zod';
 
 export const weightedAverageLeaseExpiryCalculatorFormSchema = z.object({

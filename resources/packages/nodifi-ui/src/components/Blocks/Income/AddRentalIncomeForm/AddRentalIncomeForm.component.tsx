@@ -14,13 +14,13 @@ import {
 import { DateFormat, IncomeSituationOptions, MAX_LIABILITIES } from '@/constants';
 import { EditIncomeFormSchemaType } from '@/schemas';
 
+import Add from '@mui/icons-material/Add';
+import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import {
   NodifiEnumKindsLiability,
   NodifiEnumValuesIncomeSituation,
   TypeOfNodifiEnumKindsLiability,
-} from '@/types/enums';
-import Add from '@mui/icons-material/Add';
-import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 

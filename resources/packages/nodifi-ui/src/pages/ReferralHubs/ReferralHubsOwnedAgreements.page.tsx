@@ -8,7 +8,6 @@ import {
   SearchField,
 } from '@/components';
 import { useCurrentUser, useDebounce, useGetOwnedReferralHubAgreements } from '@/hooks';
-import { EnumsCrm } from '@/types/enums';
 import {
   Stack,
   Table,
@@ -20,6 +19,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { EnumsCrm } from '@nodifi/types';
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 

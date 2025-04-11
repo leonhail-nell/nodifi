@@ -1,10 +1,10 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
 import { LoanTermOptions, MAX_QUOTABLE_VALUE } from '@/constants';
 import { LoanRequirementsCommercialFormSchemaType, QuoteFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesPaymentTerm } from '@/types/enums';
 import { transformNumberToCurrency } from '@/utils';
 import { maskitoParseNumber } from '@maskito/kit';
 import { Autocomplete, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { NodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 

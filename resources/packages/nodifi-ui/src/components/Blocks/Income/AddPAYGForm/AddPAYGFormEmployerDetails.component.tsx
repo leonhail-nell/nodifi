@@ -1,7 +1,7 @@
 import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedPhoneField } from '@/components';
 import { IndividualIncomeEmployerDetailsFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Stack, TextField, Typography } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useFormContext } from 'react-hook-form';
 
 type AddPAYGFormEmployerDetailsProps = {

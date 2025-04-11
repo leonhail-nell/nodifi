@@ -2,10 +2,11 @@
   import { ApplicationActions, BoxFiles, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
   import { useApplicationTabs } from '@/Composables';
   import { ApplicationPages, DocumentsSubTabs, EnablementIndividualApplicationType } from '@/Constants';
-  import { EnumsDocument, type TypeOfEnumsDocument, type ValuesOfDocumentsSubTabs } from '@/Types';
+  import { type ValuesOfDocumentsSubTabs } from '@/Types';
   import { Head, router } from '@inertiajs/vue3';
-  import { route } from 'momentum-trail';
+  import { EnumsDocument, type TypeOfEnumsDocument } from '@nodifi/types';
   import { IndividualDetails, ListDocuments } from '@nodifi/ui';
+  import { route } from 'momentum-trail';
   import { ref } from 'vue';
 
   const props = defineProps<{
@@ -121,6 +122,7 @@
           :tabs="documentsPageTabs"
           :selected="selectedDocumentsPageTab"
         />
+        <!-- @vue-expect-error -->
         <component
           :is="DocumentsSections.get(selectedDocumentsPageTab)?.component"
           v-bind="DocumentsSections.get(selectedDocumentsPageTab)?.props"

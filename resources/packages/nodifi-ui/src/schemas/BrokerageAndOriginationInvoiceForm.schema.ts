@@ -1,8 +1,8 @@
+import { dateInUtc } from '@/utils';
 import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   EnumsDocumentsBrokerageAndOriginationInvoiceType,
-} from '@/types/enums';
-import { dateInUtc } from '@/utils';
+} from '@nodifi/types';
 import { t } from 'i18next';
 import z from 'zod';
 

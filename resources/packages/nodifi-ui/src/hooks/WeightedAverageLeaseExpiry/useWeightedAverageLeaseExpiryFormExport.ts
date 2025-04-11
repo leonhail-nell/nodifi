@@ -4,7 +4,10 @@ import { useCallback } from 'react';
 import { UseFormHandleSubmit } from 'react-hook-form';
 
 export const useWeightedAverageLeaseExpiryFormExport = (
-  handleSubmit: UseFormHandleSubmit<WeightedAverageLeaseExpiryCalculatorFormSchemaType, undefined>
+  handleSubmit: UseFormHandleSubmit<
+    WeightedAverageLeaseExpiryCalculatorFormSchemaType,
+    WeightedAverageLeaseExpiryCalculatorFormSchemaType
+  >
 ) => {
   const { mutate: calculatorExport, isLoading } = useWeightedAverageLeaseExpiryExport();
 

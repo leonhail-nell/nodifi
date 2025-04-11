@@ -1,7 +1,7 @@
 import { PageLoader } from '@/components';
 import { useNode } from '@/hooks';
 import { EditBusinessIncome } from '@/pages';
-import { NodifiEnumKindsPerson } from '@/types/enums';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { Navigate, useParams } from 'react-router-dom';
 
 export const BusinessIncomeLoader = () => {

@@ -14,7 +14,7 @@ import {
   TypeOfEnumsQuoteAssetTypeHeavyVehicle,
   TypeOfEnumsQuoteAssetTypeLeisure,
   TypeOfEnumsQuoteAssetTypeOtherEquipment,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export const assetTypeOptions = [
   {

@@ -1,7 +1,7 @@
 import { KeyValue, LayoutGrid } from '@/components';
-import { NodifiEnumKindsIncome } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Stack, Typography } from '@mui/material';
+import { NodifiEnumKindsIncome } from '@nodifi/types';
 
 export type BaseSalaryWageDetailsRowProps = {
   kind: string;

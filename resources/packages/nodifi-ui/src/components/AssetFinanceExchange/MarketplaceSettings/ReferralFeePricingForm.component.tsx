@@ -1,8 +1,8 @@
 import { FieldWrapper, FinanceAmountTable, PercentageAmount } from '@/components';
 import { ReferralFeePricingMethodOptions, ReferralPercentageFeeDefault, ReferralPlatFeeDefault } from '@/constants';
 import { ReferralFeePricingFormSchemaType, ReferralFeePricingSchemaType } from '@/schemas';
-import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { MenuItem, Select, Stack, Typography } from '@mui/material';
+import { EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

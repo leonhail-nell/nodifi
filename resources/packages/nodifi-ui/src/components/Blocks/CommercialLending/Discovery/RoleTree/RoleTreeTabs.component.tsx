@@ -1,8 +1,8 @@
 import { ConsolidatedGroupTab } from '@/constants';
-import { NodifiEnumKindsPart } from '@/types/enums';
 import Add from '@mui/icons-material/Add';
 import TabList from '@mui/lab/TabList';
 import { Button, Stack, Tab } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { truncate } from 'lodash';
 import { Link } from 'react-router-dom';
 import 'reactflow/dist/style.css';

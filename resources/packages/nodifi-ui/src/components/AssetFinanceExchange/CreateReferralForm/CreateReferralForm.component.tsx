@@ -9,7 +9,6 @@ import {
 } from '@/components';
 import { CommercialLoanPurposeOptions, ConsumerLoanPurposeOptions, MAX_LOAN_AMOUNT } from '@/constants';
 import { CreateReferralFormSchemaType } from '@/schemas';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
 import {
   Autocomplete,
   Box,
@@ -21,6 +20,7 @@ import {
   ToggleButton,
   Typography,
 } from '@mui/material';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { t } from 'i18next';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';

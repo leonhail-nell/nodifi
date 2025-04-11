@@ -1,7 +1,7 @@
 import { DateFormat } from '@/constants';
 import { businessActivityStatementFormSchema, partySchema } from '@/schemas';
-import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { endOfQuarter, format } from 'date-fns';
 import { t } from 'i18next';
 import { useCallback } from 'react';

@@ -22,7 +22,6 @@ import {
   StructuredPaymentsFormSchemaType,
   structuredPaymentsFormSchema,
 } from '@/schemas';
-import { EnumsFinancialMethod, EnumsLenderSlug } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import AddOutlined from '@mui/icons-material/AddOutlined';
@@ -50,6 +49,7 @@ import {
   Typography,
 } from '@mui/material';
 import Grid from '@mui/material/Grid2';
+import { EnumsFinancialMethod, EnumsLenderSlug } from '@nodifi/types';
 import currency from 'currency.js';
 import { t } from 'i18next';
 import { isNumber } from 'lodash';

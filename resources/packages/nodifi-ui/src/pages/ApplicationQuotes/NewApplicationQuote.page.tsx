@@ -11,14 +11,14 @@ import {
 } from '@/components';
 import { useApplication, useCreateApplicationQuote } from '@/hooks';
 import { useNotifications } from '@/providers';
+import Calculate from '@mui/icons-material/Calculate';
+import Compare from '@mui/icons-material/Compare';
+import { Stack, Typography } from '@mui/material';
 import {
   EnablementQuotesEnumsApplicationQuoteType,
   NodifiEnumValuesAppLoanType,
   TypeOfEnablementQuotesEnumsApplicationQuoteType,
-} from '@/types/enums';
-import Calculate from '@mui/icons-material/Calculate';
-import Compare from '@mui/icons-material/Compare';
-import { Stack, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

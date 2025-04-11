@@ -1,10 +1,10 @@
+import { application, creditPaper } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, creditPaper } from '@cy/fixtures';
+} from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('Content Page', () => {

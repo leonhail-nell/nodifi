@@ -26,11 +26,11 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '@/schemas';
-import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
 import { Box, Button, Stack } from '@mui/material';
+import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

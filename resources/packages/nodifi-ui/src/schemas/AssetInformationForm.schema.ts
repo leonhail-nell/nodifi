@@ -4,7 +4,7 @@ import {
   EnumsQuoteElectricVehicle,
   NodifiEnumValuesCondition,
   NodifiEnumValuesSaleType,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { addYears } from 'date-fns';
 import { find, parseInt } from 'lodash';
 import z from 'zod';

@@ -12,8 +12,8 @@ import {
 } from '@/components';
 import { DateFormat, EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
 import { useEquifaxGetApplyReport } from '@/hooks';
-import { EquifaxEnumsStatus } from '@/types/enums';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
+import { EquifaxEnumsStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

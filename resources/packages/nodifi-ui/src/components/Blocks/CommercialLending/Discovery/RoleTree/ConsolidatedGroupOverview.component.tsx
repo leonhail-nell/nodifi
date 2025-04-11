@@ -13,12 +13,12 @@ import { Modal } from '@/constants';
 import { useDeleteNode, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { NodeData } from '@/types';
-import { NodifiEnumKindsPart } from '@/types/enums';
 import Analytics from '@mui/icons-material/Analytics';
 import AttachMoney from '@mui/icons-material/AttachMoney';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import Settings from '@mui/icons-material/Settings';
 import { Button, Stack, Typography } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useOutletContext, useParams, useRevalidator } from 'react-router-dom';
 

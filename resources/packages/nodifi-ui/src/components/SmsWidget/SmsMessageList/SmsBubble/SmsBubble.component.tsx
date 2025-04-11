@@ -1,6 +1,6 @@
 import { SmsStatusLabel } from '@/components';
-import { SMSEnumsSmsStatus } from '@/types/enums';
 import { Stack, Typography } from '@mui/material';
+import { SMSEnumsSmsStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 

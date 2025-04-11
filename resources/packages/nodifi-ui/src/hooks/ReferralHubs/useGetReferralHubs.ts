@@ -1,6 +1,6 @@
 import { usePaginatedInfiniteScroll } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
-import { TypeOfEnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { TypeOfEnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 
 export interface UseGetReferralHubsProps {
   loanType?: TypeOfEnumsReferralHubsReferralHubLoanType;

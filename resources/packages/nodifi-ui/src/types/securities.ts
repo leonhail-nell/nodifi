@@ -1,4 +1,4 @@
-import { TypeOfNodifiEnumKindsPurchase } from './enums';
+import { TypeOfNodifiEnumKindsPurchase } from '@nodifi/types';
 
 export type PurchaseParentKind = Extract<
   TypeOfNodifiEnumKindsPurchase,

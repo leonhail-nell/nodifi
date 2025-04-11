@@ -27,16 +27,16 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
+import { isLender } from '@/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, ButtonGroup, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
+import { ArrowDropDownIcon } from '@mui/x-date-pickers';
 import {
   CalculatorsEnumsCalculatorType,
   EnablementEnumsComplianceDocumentType,
   EnumsFinancialMethod,
   TypeOfEnumsLenderSlug,
-} from '@/types/enums';
-import { isLender } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, ButtonGroup, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
-import { ArrowDropDownIcon } from '@mui/x-date-pickers';
+} from '@nodifi/types';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

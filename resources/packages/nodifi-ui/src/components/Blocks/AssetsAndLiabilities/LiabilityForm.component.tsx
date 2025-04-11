@@ -8,9 +8,9 @@ import {
 } from '@/components';
 import { expensesFrequencyOptions } from '@/constants';
 import { AssetsAndLiabilitiesLiabilityFormSchemaType } from '@/schemas';
-import { NodifiEnumKindsLiability, NodifiEnumValuesFinancialInstitution } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { NodifiEnumKindsLiability, NodifiEnumValuesFinancialInstitution } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 type LiabilityFormProps = {

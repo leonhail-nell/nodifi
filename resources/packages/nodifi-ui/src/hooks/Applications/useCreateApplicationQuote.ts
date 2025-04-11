@@ -1,5 +1,5 @@
 import { useHttpClientContext } from '@/providers';
-import { TypeOfEnablementQuotesEnumsApplicationQuoteType } from '@/types/enums';
+import { TypeOfEnablementQuotesEnumsApplicationQuoteType } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type CreateApplicationQuoteRequest = {

@@ -1,7 +1,7 @@
 import { DateFormat } from '@/constants';
 import { useHttpClientContext } from '@/providers';
 import { ValidationErrorResponse } from '@/types';
-import { TypeOfEnumsReferralHubsReferralHubFeeType } from '@/types/enums';
+import { TypeOfEnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { format } from 'date-fns';

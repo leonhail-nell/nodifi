@@ -1,4 +1,4 @@
-import { NodifiEnumValuesCondition } from '@/types/enums';
+import { NodifiEnumValuesCondition } from '@nodifi/types';
 import z from 'zod';
 
 export const securityDetailsSchema = z

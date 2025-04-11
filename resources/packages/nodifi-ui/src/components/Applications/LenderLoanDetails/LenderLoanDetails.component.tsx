@@ -1,8 +1,8 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
 import { PaymentTermOptions, loanReasonOptions } from '@/constants';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
-import { EnumsApplicationsProductType, EnumsLenderSlug } from '@/types/enums';
 import { Autocomplete, Stack, TextField } from '@mui/material';
+import { EnumsApplicationsProductType, EnumsLenderSlug } from '@nodifi/types';
 import { useMemo } from 'react';
 import { Control, Controller, UseFormRegister, UseFormWatch, useFormState } from 'react-hook-form';
 

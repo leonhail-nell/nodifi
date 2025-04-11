@@ -11,8 +11,8 @@ import {
 import { Modal } from '@/constants';
 import { useModal, useReference } from '@/hooks';
 import { ReferenceEditorSchemaType } from '@/schemas';
-import { NodifiEnumKindsReference } from '@/types/enums';
 import DeleteForever from '@mui/icons-material/DeleteForever';
+import { NodifiEnumKindsReference } from '@nodifi/types';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 

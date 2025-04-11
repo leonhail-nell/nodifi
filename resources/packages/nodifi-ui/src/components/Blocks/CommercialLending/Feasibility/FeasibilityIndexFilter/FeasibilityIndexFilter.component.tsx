@@ -2,8 +2,8 @@ import { type FeasibilityFilters } from '@/components';
 import { FieldWrapper } from '@/components/Forms';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Button, MenuItem, Popover, Select, Stack } from '@mui/material';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { ReactElement, useCallback } from 'react';
 
 export const FeasibilityIndexFilterFields = {

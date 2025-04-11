@@ -1,8 +1,8 @@
 import { LayoutGrid, LayoutGridItem } from '@/components/common';
 import { CurrencyField, FieldWrapper, PercentageField, ToggleButtonField } from '@/components/Forms';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
-import { EnablementEnumsBrokerageMethod, EnumsApplicationsProductType } from '@/types/enums';
 import { InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
+import { EnablementEnumsBrokerageMethod, EnumsApplicationsProductType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { Control, useFormState, useWatch } from 'react-hook-form';
 

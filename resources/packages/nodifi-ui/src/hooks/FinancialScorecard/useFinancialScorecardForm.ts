@@ -9,13 +9,13 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CollectedPeriodsType, financialScorecardFormSchema, partySchema } from '@/schemas';
+import { transformPeriodResponseData } from '@/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CalculatorsEnumsAggregationMethod,
   CalculatorsEnumsCalculatorType,
   CalculatorsFinancialScorecardsEnumsPeriodType,
-} from '@/types/enums';
-import { transformPeriodResponseData } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
+} from '@nodifi/types';
 import { getYear } from 'date-fns';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';

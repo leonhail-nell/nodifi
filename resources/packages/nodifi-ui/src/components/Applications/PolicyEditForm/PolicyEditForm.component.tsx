@@ -1,8 +1,8 @@
 import { LayoutGrid, LayoutGridItem } from '@/components/common';
 import { CurrencyField, FieldWrapper, ToggleButtonField } from '@/components/Forms';
 import { PolicyEditFormSchemaType } from '@/schemas';
-import { EnablementEnumsPolicyProvider } from '@/types/enums';
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';
+import { EnablementEnumsPolicyProvider } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export const PolicyEditForm = () => {

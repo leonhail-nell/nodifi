@@ -9,8 +9,8 @@ import {
 } from '@/components';
 import { DateFormat, EmploymentJobStatusOptions, IncomeSituationOptions } from '@/constants';
 import { EditIncomeFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Autocomplete, Stack, TextField, ToggleButton } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { differenceInMonths } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
 

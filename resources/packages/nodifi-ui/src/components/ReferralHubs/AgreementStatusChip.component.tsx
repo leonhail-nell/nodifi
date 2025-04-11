@@ -1,8 +1,8 @@
+import { Box, Chip, Theme } from '@mui/material';
 import {
   EnumsReferralHubsReferralHubAgreementStatus,
   TypeOfEnumsReferralHubsReferralHubAgreementStatus,
-} from '@/types/enums';
-import { Box, Chip, Theme } from '@mui/material';
+} from '@nodifi/types';
 import { useCallback } from 'react';
 
 export const AgreementStatusChip = ({

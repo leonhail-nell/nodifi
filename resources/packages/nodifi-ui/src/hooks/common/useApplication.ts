@@ -1,5 +1,5 @@
 import { useHttpClientContext } from '@/providers';
-import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
+import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 export const useApplication = (application?: string, options?: { useErrorBoundary: boolean }) => {

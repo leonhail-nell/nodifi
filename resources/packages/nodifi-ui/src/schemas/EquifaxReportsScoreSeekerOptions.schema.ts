@@ -1,9 +1,9 @@
+import { removeNonNumeric } from '@/utils';
 import {
   EquifaxEnumsConsumerAccountTypeCode,
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsFormRequestScoreSeekerReportType,
-} from '@/types/enums';
-import { removeNonNumeric } from '@/utils';
+} from '@nodifi/types';
 import z from 'zod';
 
 export const EquifaxReportsScoreSeekerOptionsSchema = z

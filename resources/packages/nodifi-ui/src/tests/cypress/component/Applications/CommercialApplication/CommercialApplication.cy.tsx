@@ -1,11 +1,11 @@
 import { entityTypeOptions } from '@/constants';
+import { application, enquiry, entities, lenders, primaryEntity, roleTree } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, enquiry, entities, lenders, primaryEntity, roleTree } from '@cy/fixtures';
+} from '@nodifi/types';
 import { orderBy } from 'lodash';
 import { HttpResponse, http } from 'msw';
 

@@ -1,5 +1,5 @@
-import { NodifiEnumValuesFrequency } from '@/types/enums';
 import { removeNonNumeric } from '@/utils';
+import { NodifiEnumValuesFrequency } from '@nodifi/types';
 import z from 'zod';
 
 export const editAccommodationExpensesFormSchema = z.object({

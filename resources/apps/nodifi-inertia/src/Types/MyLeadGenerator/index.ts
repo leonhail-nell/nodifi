@@ -1,12 +1,12 @@
-import type { TypeOfNodifiEnumValuesSaleType } from '@/Types';
-import type { FunctionalComponent } from 'vue';
 import type {
   KeyOfNodifiEnumValuesCondition,
   TypeOfNodifiEnumValuesCondition,
   TypeOfNodifiEnumValuesCreditStatus,
   TypeOfNodifiEnumValuesEmploymentJobStatus,
   TypeOfNodifiEnumValuesResidentialSituation,
-} from '../enums';
+  TypeOfNodifiEnumValuesSaleType,
+} from '@nodifi/types';
+import type { FunctionalComponent } from 'vue';
 import { LogoList, type LogoType } from './../../Services/logo';
 
 export const Status = {

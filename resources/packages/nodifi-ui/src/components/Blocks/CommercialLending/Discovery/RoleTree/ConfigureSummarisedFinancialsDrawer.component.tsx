@@ -1,8 +1,8 @@
 import { BaseDrawer, FieldWrapper, ToggleButtonField } from '@/components';
 import { Modal } from '@/constants';
 import { useBusinesses, useModal, useSummarisedFinancialsForm } from '@/hooks';
-import { CalculatorsEnumsAggregationMethod, CalculatorsEnumsDataSource } from '@/types/enums';
 import { Checkbox, FormControlLabel, Radio, RadioGroup, Stack, ToggleButton, Typography } from '@mui/material';
+import { CalculatorsEnumsAggregationMethod, CalculatorsEnumsDataSource } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useParams } from 'react-router-dom';

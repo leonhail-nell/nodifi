@@ -9,12 +9,12 @@ import {
 import { DateFormat, MAX_QUOTABLE_VALUE } from '@/constants';
 import { useApplication, useLenders, useSuggestedTarget } from '@/hooks';
 import { BrokerageAndOriginationInvoiceFormSchemaType } from '@/schemas';
+import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   EnumsDocumentsBrokerageAndOriginationInvoiceType,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
-} from '@/types/enums';
-import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

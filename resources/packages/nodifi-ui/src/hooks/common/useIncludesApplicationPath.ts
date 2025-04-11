@@ -1,4 +1,4 @@
-import { EnumsApplicationsApplicationFormType } from '@/types/enums';
+import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 

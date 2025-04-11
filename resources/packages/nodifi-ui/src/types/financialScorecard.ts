@@ -1,7 +1,7 @@
 import {
   TypeOfCalculatorsFinancialScorecardsEnumsDataType,
   TypeOfCalculatorsFinancialScorecardsEnumsPeriodType,
-} from './enums';
+} from '@nodifi/types';
 
 // TODO: update type when we have BE outputs
 export interface BalanceSheetData {

@@ -1,5 +1,5 @@
-import { NodifiEnumValuesCountry, NodifiEnumValuesMedicareColourOfCard, NodifiEnumValuesState } from '@/types/enums';
 import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
+import { NodifiEnumValuesCountry, NodifiEnumValuesMedicareColourOfCard, NodifiEnumValuesState } from '@nodifi/types';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';

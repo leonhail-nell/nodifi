@@ -1,4 +1,4 @@
-import { EnumsConsumerAssetCustomerPriority } from '@/types/enums';
+import { EnumsConsumerAssetCustomerPriority } from '@nodifi/types';
 import z from 'zod';
 
 export const customerPrioritiesFormSchema = z.object({

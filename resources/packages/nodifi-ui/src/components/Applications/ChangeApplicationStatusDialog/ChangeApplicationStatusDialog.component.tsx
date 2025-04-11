@@ -3,14 +3,14 @@ import { EnablementApplicationStatusStageOptions, Modal } from '@/constants';
 import { useApplication, useChangeApplicationStatus, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { ChangeApplicationStatusSchemaType, changeApplicationStatusSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { MenuItem, Select, Stack } from '@mui/material';
 import {
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
   TypeOfNodifiEnumValuesApplicationStage,
   TypeOfNodifiEnumValuesApplicationStatus,
-} from '@/types/enums';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { MenuItem, Select, Stack } from '@mui/material';
+} from '@nodifi/types';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';

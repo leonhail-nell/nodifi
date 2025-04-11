@@ -1,5 +1,5 @@
 import { FinancialScorecardFormSchemaType } from '@/schemas';
-import { CalculatorsFinancialScorecardsEnumsDataType } from '@/types/enums';
+import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
 import { format } from 'date-fns';
 
 export const DEFAULT_COLUMN_WIDTH = 256 as const;

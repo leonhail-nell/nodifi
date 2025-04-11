@@ -1,7 +1,7 @@
 import { PageLoader } from '@/components';
 import { useGetReferralHubs } from '@/hooks';
 import { CreateCoPilot, NoReferralPartners } from '@/pages';
-import { EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { EnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 import { useMemo } from 'react';
 
 export const CreateCoPilotLoader = () => {

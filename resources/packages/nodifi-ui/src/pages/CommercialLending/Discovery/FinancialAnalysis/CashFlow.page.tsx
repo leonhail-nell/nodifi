@@ -20,10 +20,10 @@ import { useBusiness, useFinancialAnalysis, useModal, useNode, useRoleTree, useU
 import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
-import { CalculatorsFinancialScorecardsEnumsDataType } from '@/types/enums';
 import { formatCurrency } from '@/utils';
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
+import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useOutletContext, useParams } from 'react-router-dom';

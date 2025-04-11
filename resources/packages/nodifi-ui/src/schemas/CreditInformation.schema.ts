@@ -1,5 +1,5 @@
-import { EnumsApplicationsBankruptcyClaimed, NodifiEnumValuesCreditStatus } from '@/types/enums';
 import { dateInUtc, removeNonNumeric } from '@/utils';
+import { EnumsApplicationsBankruptcyClaimed, NodifiEnumValuesCreditStatus } from '@nodifi/types';
 import { isBefore, isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';

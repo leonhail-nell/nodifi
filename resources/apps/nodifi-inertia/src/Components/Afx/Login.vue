@@ -1,38 +1,38 @@
 <script setup lang="ts">
-import { Logo } from '@/Components/Afx';
-import { isLogo } from '@/Services/logo';
-import Button from 'primevue/button';
-import InputText from 'primevue/inputtext';
-import Password from 'primevue/password';
+  import { Logo } from '@/Components/Afx';
+  import { isLogo } from '@/Services/logo';
+  import Button from 'primevue/button';
+  import InputText from 'primevue/inputtext';
+  import Password from 'primevue/password';
 
-withDefaults(
-  defineProps<{
-    email: string;
-    password: string;
-    rememberMe: boolean;
-    loading?: boolean;
-    disabled?: boolean;
-    inputError?: string;
-    passwordError?: string;
-    status?: string;
-  }>(),
-  {
-    loading: false,
-    disabled: false,
-    inputError: undefined,
-    passwordError: undefined,
-    status: '',
-  }
-);
+  withDefaults(
+    defineProps<{
+      email: string;
+      password: string;
+      rememberMe: boolean;
+      loading?: boolean;
+      disabled?: boolean;
+      inputError?: string;
+      passwordError?: string;
+      status?: string;
+    }>(),
+    {
+      loading: false,
+      disabled: false,
+      inputError: undefined,
+      passwordError: undefined,
+      status: '',
+    }
+  );
 
-defineEmits<{
-  (e: 'submit-clicked'): void;
-  (e: 'secondary-button-clicked'): void;
-  (e: 'forgot-password-clicked'): void;
-  (e: 'update:email', email: string): void;
-  (e: 'update:password', password: string): void;
-  (e: 'update:remember-me', checked: boolean): void;
-}>();
+  defineEmits<{
+    (e: 'submit-clicked'): void;
+    (e: 'secondary-button-clicked'): void;
+    (e: 'forgot-password-clicked'): void;
+    (e: 'update:email', email?: string): void;
+    (e: 'update:password', password?: string): void;
+    (e: 'update:remember-me', checked: boolean): void;
+  }>();
 </script>
 
 <template>
@@ -45,7 +45,11 @@ defineEmits<{
       <form class="w-full max-w-xl">
         <p class="leading-1 mb-4 text-2xl font-medium">Login</p>
         <div>
-          <label for="first-name" class="block select-none text-sm leading-6 text-gray-900">Email Address</label>
+          <label
+            for="first-name"
+            class="block select-none text-sm leading-6 text-gray-900"
+            >Email Address</label
+          >
           <InputText
             :model-value="email"
             @update:model-value="$emit('update:email', $event)"
@@ -58,12 +62,24 @@ defineEmits<{
             autocomplete="email"
             type="text"
           />
-          <small class="p-error" id="input-error">{{ inputError || '&nbsp;' }}</small>
-          <small class="text-primary-400" id="input-status">{{ status || '&nbsp;' }}</small>
+          <small
+            class="p-error"
+            id="input-error"
+            >{{ inputError || '&nbsp;' }}</small
+          >
+          <small
+            class="text-primary-400"
+            id="input-status"
+            >{{ status || '&nbsp;' }}</small
+          >
         </div>
 
         <div>
-          <label for="first-name" class="block select-none text-sm leading-6 text-gray-900">Password</label>
+          <label
+            for="first-name"
+            class="block select-none text-sm leading-6 text-gray-900"
+            >Password</label
+          >
           <Password
             :model-value="password"
             @update:model-value="$emit('update:password', $event)"
@@ -78,7 +94,11 @@ defineEmits<{
             autocomplete="current-password"
             input-class="w-full"
           />
-          <small class="p-error" id="password-error">{{ passwordError || '&nbsp;' }}</small>
+          <small
+            class="p-error"
+            id="password-error"
+            >{{ passwordError || '&nbsp;' }}</small
+          >
         </div>
 
         <div class="flex w-full flex-row justify-between">

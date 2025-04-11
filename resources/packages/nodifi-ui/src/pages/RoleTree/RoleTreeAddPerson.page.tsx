@@ -10,9 +10,9 @@ import {
 import { useAddPerson, useExistingPeople } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
-import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';

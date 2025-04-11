@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
-import { TypeOfNodifiEnumKindsBusiness, TypeOfNodifiEnumKindsPerson } from '@/types/enums';
+import { TypeOfNodifiEnumKindsBusiness, TypeOfNodifiEnumKindsPerson } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (

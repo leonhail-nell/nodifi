@@ -1,5 +1,5 @@
 import { useApplication } from '@/hooks';
-import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType } from '@/types/enums';
+import { NodifiEnumApplicantType, NodifiEnumValuesApplicationType } from '@nodifi/types';
 import { useParams } from 'react-router-dom';
 
 export const useApplicationType = () => {

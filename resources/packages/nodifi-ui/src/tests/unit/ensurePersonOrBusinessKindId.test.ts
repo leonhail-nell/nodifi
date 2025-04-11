@@ -1,5 +1,5 @@
-import { NodifiEnumKindsPerson } from '@/types/enums';
 import { ensurePersonOrBusinessKindId } from '@/utils';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { describe, expect, it } from 'vitest';
 
 describe('ensurePersonOrBusinessKindId', () => {

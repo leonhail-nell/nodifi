@@ -1,5 +1,5 @@
 import { ApplicationType } from '@/constants';
-import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
+import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@nodifi/types';
 
 export const getApplicationType = (
   applicationType?: TypeOfNodifiEnumValuesApplicationType | null

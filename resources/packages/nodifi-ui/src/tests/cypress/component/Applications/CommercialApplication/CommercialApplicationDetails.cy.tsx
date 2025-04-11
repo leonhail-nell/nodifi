@@ -1,11 +1,11 @@
 import { DateFormat } from '@/constants';
+import { application, businessEntities, structure } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, businessEntities, structure } from '@cy/fixtures';
+} from '@nodifi/types';
 import { format } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 

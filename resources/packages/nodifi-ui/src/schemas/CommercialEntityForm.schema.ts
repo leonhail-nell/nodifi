@@ -1,6 +1,6 @@
 import { addressFieldFormSchema } from '@/schemas';
-import { EnumsCommercialLendingAnzsicDescription, EnumsTrustType, NodifiEnumKindsBusiness } from '@/types/enums';
 import { dateInUtc } from '@/utils';
+import { EnumsCommercialLendingAnzsicDescription, EnumsTrustType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';

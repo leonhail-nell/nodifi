@@ -1,5 +1,5 @@
 import { AccordionSelector, AccordionSelectorItem } from '@/components';
-import { NodifiEnumKindsIncome, TypeOfNodifiEnumKindsIncome } from '@/types/enums';
+import { NodifiEnumKindsIncome, TypeOfNodifiEnumKindsIncome } from '@nodifi/types';
 
 type TypeSelectorValue = {
   kind: Partial<TypeOfNodifiEnumKindsIncome>;

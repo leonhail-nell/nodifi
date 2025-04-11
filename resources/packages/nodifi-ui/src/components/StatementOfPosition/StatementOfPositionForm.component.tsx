@@ -10,7 +10,7 @@ import {
 } from '@/components';
 import { useDebounce, useGetCalculatorApplicants, useStatementOfPosition } from '@/hooks';
 import { StatementOfPositionFormSchemaType } from '@/schemas';
-import { CalculatorsEnumsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';

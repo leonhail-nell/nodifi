@@ -1,8 +1,8 @@
 import { PageActions, PageLoader } from '@/components';
 import { useDiscoveryLayoutRoute, useRoleTree } from '@/hooks';
-import { NodifiEnumKindsPart } from '@/types/enums';
 import Add from '@mui/icons-material/Add';
 import { Button, Container, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useState } from 'react';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 

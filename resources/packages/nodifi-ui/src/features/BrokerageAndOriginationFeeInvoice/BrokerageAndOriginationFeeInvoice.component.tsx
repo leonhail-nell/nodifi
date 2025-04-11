@@ -9,13 +9,13 @@ import {
 } from '@/components';
 import { useCurrentUser } from '@/hooks';
 import { BrokerageAndOriginationInvoiceSchemaType, brokerageAndOriginationInvoiceSchema } from '@/schemas';
-import {
-  EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
-  EnumsDocumentsBrokerageAndOriginationInvoiceType,
-} from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { maskitoParseNumber } from '@maskito/kit';
 import { Typography } from '@mui/material';
+import {
+  EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
+  EnumsDocumentsBrokerageAndOriginationInvoiceType,
+} from '@nodifi/types';
 import { ReactElement, useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import {

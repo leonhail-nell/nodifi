@@ -1,8 +1,8 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { frequencyOptions, loanReasonOptions, settlementOptions, termOptions } from '@/constants';
 import { InitialPreferencesSchemaType } from '@/schemas';
-import { NodifiEnumValuesLoanType } from '@/types/enums';
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';
+import { NodifiEnumValuesLoanType } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export type InitialPreferences = {

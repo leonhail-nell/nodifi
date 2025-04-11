@@ -8,10 +8,10 @@ import {
   loanReasonOptions,
 } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { EnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, Box, InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
 import Grid from '@mui/material/Grid2';
+import { EnumsFinancialMethod } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Control, Controller, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 

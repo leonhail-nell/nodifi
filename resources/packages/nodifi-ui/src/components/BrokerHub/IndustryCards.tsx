@@ -6,7 +6,7 @@ import {
   NodifiBrokerBibleEnumsIndustry,
   TypeOfNodifiBrokerBibleEnumsCategory,
   TypeOfNodifiBrokerBibleEnumsIndustry,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { kebabCase } from 'lodash';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';

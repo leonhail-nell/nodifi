@@ -1,17 +1,21 @@
 <script setup lang="ts">
-import { formatDate } from '@/Services/string';
-import { NodifiEnumKindsAsset, NodifiEnumValuesIncomeSituation, NodifiEnumValuesOccupancySituation } from '@/Types';
-import Checkbox from 'primevue/checkbox';
-import Chip from 'primevue/chip';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
+  import { formatDate } from '@/Services/string';
+  import {
+    NodifiEnumKindsAsset,
+    NodifiEnumValuesIncomeSituation,
+    NodifiEnumValuesOccupancySituation,
+  } from '@nodifi/types';
+  import Checkbox from 'primevue/checkbox';
+  import Chip from 'primevue/chip';
+  import Column from 'primevue/column';
+  import DataTable from 'primevue/datatable';
 
-defineProps<{
-  people: App.Data.Applications.PersonData[];
-}>();
+  defineProps<{
+    people: App.Data.Applications.PersonData[];
+  }>();
 
-const checkOwnsProperty = (id: string) =>
-  ([NodifiEnumKindsAsset.InvestmentProperty, NodifiEnumKindsAsset.OwnerOccupied] as string[]).includes(id);
+  const checkOwnsProperty = (id: string) =>
+    ([NodifiEnumKindsAsset.InvestmentProperty, NodifiEnumKindsAsset.OwnerOccupied] as string[]).includes(id);
 </script>
 
 <template>
@@ -19,9 +23,20 @@ const checkOwnsProperty = (id: string) =>
     <p class="mb-6 text-2xl font-bold">Key People</p>
 
     <DataTable :value="people">
-      <Column field="parentPartKind.name" header="Role" class="w-1/6"></Column>
-      <Column field="fullname" header="Name" class="w-1/6" />
-      <Column header="Address" class="w-2/6">
+      <Column
+        field="parentPartKind.name"
+        header="Role"
+        class="w-1/6"
+      ></Column>
+      <Column
+        field="fullname"
+        header="Name"
+        class="w-1/6"
+      />
+      <Column
+        header="Address"
+        class="w-2/6"
+      >
         <template #body="{ data }">
           {{
             data.occupancies.find(
@@ -31,7 +46,10 @@ const checkOwnsProperty = (id: string) =>
           }}
         </template>
       </Column>
-      <Column header="Appointment Date" class="w-1/6">
+      <Column
+        header="Appointment Date"
+        class="w-1/6"
+      >
         <template #body="{ data }">
           {{
             formatDate(
@@ -43,9 +61,16 @@ const checkOwnsProperty = (id: string) =>
           }}
         </template>
       </Column>
-      <Column header="Owns Property" class="w-1/6">
+      <Column
+        header="Owns Property"
+        class="w-1/6"
+      >
         <template #body="{ data }">
-          <Checkbox :model-value="checkOwnsProperty(data.kind.id)" :binary="true" disabled />
+          <Checkbox
+            :model-value="checkOwnsProperty(data.kind.id)"
+            :binary="true"
+            disabled
+          />
         </template>
       </Column>
       <template #empty>

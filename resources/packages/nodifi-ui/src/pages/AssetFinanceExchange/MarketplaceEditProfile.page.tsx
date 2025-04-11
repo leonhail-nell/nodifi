@@ -13,9 +13,9 @@ import {
 import { useCurrentUser, useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { MarketplaceEditProfileSchemaType, marketplaceEditProfileSchema } from '@/schemas';
-import { EnumsCrm } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Divider, Stack, TextField, Typography } from '@mui/material';
+import { EnumsCrm } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';

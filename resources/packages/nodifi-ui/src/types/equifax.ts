@@ -2,7 +2,7 @@ import {
   TypeOfEquifaxEnumsCommercialAccountTypeCode,
   TypeOfEquifaxEnumsConsumerAccountTypeCode,
   TypeOfEquifaxEnumsReportType,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export interface EquifaxBaseProps {
   canUseEquifax?: boolean;

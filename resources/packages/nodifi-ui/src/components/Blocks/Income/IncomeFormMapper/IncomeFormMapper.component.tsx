@@ -1,5 +1,5 @@
 import { AddEmploymentForm, AddIncomeForm, AddPAYGForm, AddRentalIncomeForm, AddSelfEmployedForm } from '@/components';
-import { NodifiEnumKindsIncome } from '@/types/enums';
+import { NodifiEnumKindsIncome } from '@nodifi/types';
 
 export const IncomeFormMapper = ({
   kind,

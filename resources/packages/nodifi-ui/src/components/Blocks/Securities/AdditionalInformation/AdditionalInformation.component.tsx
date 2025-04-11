@@ -7,8 +7,8 @@ import {
   OtherEquipment,
   YellowGoods,
 } from '@/components';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { Stack, Typography } from '@mui/material';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { useMemo } from 'react';
 
 export const AdditionalInformation = ({ kindId, parentKindId }: AdditionalInformationProps) => {

@@ -1,4 +1,4 @@
-import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@/types/enums';
+import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 
 /**
  * Ensures that the provided entity parent kind ID is either a Person (4-1) or Business (5-1).

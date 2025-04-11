@@ -1,6 +1,6 @@
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
-import { NodifiEnumKindsIncome } from '@/types/enums';
 import { formatAbn, itemExists } from '@/utils';
+import { NodifiEnumKindsIncome } from '@nodifi/types';
 
 type BusinessDetailsRowProps = {
   kind: string;

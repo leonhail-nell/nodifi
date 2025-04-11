@@ -9,7 +9,6 @@ import {
   TableRowCollapse,
 } from '@/components';
 import { useApplication, useGetLoanSpecificDetails, useGetSecurities } from '@/hooks';
-import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@/types/enums';
 import { booleanToYesNoString } from '@/utils';
 import Add from '@mui/icons-material/Add';
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
@@ -25,6 +24,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

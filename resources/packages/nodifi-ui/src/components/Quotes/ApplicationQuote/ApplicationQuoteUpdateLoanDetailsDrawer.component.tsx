@@ -2,8 +2,8 @@ import { ApplicationQuoteDetails, BaseDrawer, SelectedApplicationQuote } from '@
 import { LenderLogosFromSlug, Modal } from '@/constants';
 import { useModal, useSaveLoanDetails } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { TypeOfEnumsLenderSlug } from '@/types/enums';
 import { Box, Stack, Typography } from '@mui/material';
+import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 

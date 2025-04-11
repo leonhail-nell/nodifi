@@ -2,7 +2,6 @@ import { DeleteQuoteDialog, NavigationBack, PageContainer, PageHeader, PageTitle
 import { DateFormat } from '@/constants';
 import { useCurrentUser, useDeleteQuote, useGetQuotes } from '@/hooks';
 import { useIntersectionObserver } from '@/hooks/common/useIntersectionObserver';
-import { EnumsCrm } from '@/types/enums';
 import Add from '@mui/icons-material/Add';
 import DeleteForever from '@mui/icons-material/DeleteForever';
 import {
@@ -16,6 +15,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { EnumsCrm } from '@nodifi/types';
 import currency from 'currency.js';
 import { format, parseISO } from 'date-fns';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';

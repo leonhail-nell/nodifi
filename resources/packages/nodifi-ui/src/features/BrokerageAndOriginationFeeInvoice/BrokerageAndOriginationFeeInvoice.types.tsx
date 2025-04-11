@@ -1,7 +1,7 @@
 import {
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export type BrokerageAndOriginationInvoiceDownloadType = 'Preview' | 'Download';
 

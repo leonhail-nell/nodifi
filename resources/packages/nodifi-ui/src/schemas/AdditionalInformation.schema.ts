@@ -1,5 +1,5 @@
-import { NodifiEnumBodyType, NodifiEnumFuelType, NodifiEnumTransmission, NodifiEnumValuesState } from '@/types/enums';
 import { isNonFutureDate } from '@/utils/common/isNonFutureDate';
+import { NodifiEnumBodyType, NodifiEnumFuelType, NodifiEnumTransmission, NodifiEnumValuesState } from '@nodifi/types';
 import { z } from 'zod';
 
 export const additionalInformationSchema = z.object({

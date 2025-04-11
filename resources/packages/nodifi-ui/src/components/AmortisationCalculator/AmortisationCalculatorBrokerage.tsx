@@ -1,10 +1,10 @@
 import { CurrencyField, FieldWrapper, PercentageField, ToggleButtonField } from '@/components';
 import { ProductType, TypeOfProductType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { EnumsFinancialMethod } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Box, Stack, ToggleButton } from '@mui/material';
 import Grid from '@mui/material/Grid2';
+import { EnumsFinancialMethod } from '@nodifi/types';
 import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 
 type AmortisationCalculatorBrokerageProps = {

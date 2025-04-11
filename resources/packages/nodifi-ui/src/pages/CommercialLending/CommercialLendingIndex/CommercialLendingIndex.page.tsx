@@ -2,7 +2,6 @@ import { DeleteDialog, PageContainer, PageHeader, PageTitle, PageTitleProps } fr
 import { DateFormat, NodifiIntegrations } from '@/constants';
 import { useApplications, useArchiveApplication, useEmbed, useFeatureAccess } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { EnumsApplicationsApplicationList } from '@/types/enums';
 import Add from '@mui/icons-material/Add';
 import DeleteOutlineSharp from '@mui/icons-material/DeleteOutlineSharp';
 import Settings from '@mui/icons-material/Settings';
@@ -16,6 +15,7 @@ import {
   TablePagination,
   TableRow,
 } from '@mui/material';
+import { EnumsApplicationsApplicationList } from '@nodifi/types';
 import { format } from 'date-fns';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 

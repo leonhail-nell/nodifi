@@ -1,7 +1,7 @@
 import { KeyValue, LayoutGrid } from '@/components';
-import { EnumsApplicationsBankruptcyClaimed } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import { Stack, Typography } from '@mui/material';
+import { EnumsApplicationsBankruptcyClaimed } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 

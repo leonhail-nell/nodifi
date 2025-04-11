@@ -1,9 +1,9 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
 import { incomeFrequencyOptions } from '@/constants';
 import { EditIncomeFormSchemaType } from '@/schemas';
-import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
+import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome } from '@nodifi/types';
 import { Control, Controller, UseFormRegister, useFormState } from 'react-hook-form';
 
 type IndividualIncomeDetailsProps = {

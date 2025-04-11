@@ -6,6 +6,7 @@ interface ScrollToSectionProps {
   sections: Section[];
   renderContent: (
     props: {
+      registerRef: (id: string, element: HTMLElement | null) => void;
       refs: Record<string, HTMLElement | null>;
     } & ScrollToSectionDefaults
   ) => ReactElement;
@@ -40,9 +41,13 @@ export const ScrollToSection = ({ sections, renderContent }: ScrollToSectionProp
     }
   };
 
+  const registerRef = (id: string, element: HTMLElement | null) => {
+    refs.current[id] = element;
+  };
+
   return (
     <Stack direction={'row'} spacing={4} sx={{ overflow: 'auto' }}>
-      {renderContent({ refs: refs.current, currentSection, handleScrollToSection })}
+      {renderContent({ refs: refs.current, registerRef, currentSection, handleScrollToSection })}
     </Stack>
   );
 };

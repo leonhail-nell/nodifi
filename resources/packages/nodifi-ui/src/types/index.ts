@@ -1,4 +1,5 @@
-export * from './YTDCalculator';
+/// <reference types="@nodifi/types/src/generated" />
+
 export * from './abn';
 export * from './assetFinanceExchange';
 export * from './bas';
@@ -21,3 +22,4 @@ export * from './securities';
 export * from './staff';
 export * from './textEditorField';
 export * from './utils';
+export * from './ytdCalculator';

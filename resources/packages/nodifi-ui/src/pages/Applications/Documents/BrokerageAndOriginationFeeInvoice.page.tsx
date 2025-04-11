@@ -11,12 +11,12 @@ import {
 import { useCurrentUser, useDownloadBrokerageAndOriginationFeeInvoice } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { BrokerageAndOriginationInvoiceSchemaType, brokerageAndOriginationInvoiceSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Typography } from '@mui/material';
 import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   EnumsDocumentsBrokerageAndOriginationInvoiceType,
-} from '@/types/enums';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Typography } from '@mui/material';
+} from '@nodifi/types';
 import { format } from 'date-fns';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

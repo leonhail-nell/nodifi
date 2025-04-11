@@ -1,12 +1,12 @@
 import { IncomeTableDetails, Motion, StyledTableRow, TableRowCollapse } from '@/components';
 import { DateFormat } from '@/constants';
+import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
+import { IconButton, Stack, TableCell, Typography } from '@mui/material';
 import {
   NodifiEnumKindsIncome,
   NodifiEnumValuesIncomeSituation,
   TypeOfNodifiEnumValuesIncomeSituation,
-} from '@/types/enums';
-import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
-import { IconButton, Stack, TableCell, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { format } from 'date-fns';
 import { MouseEvent, memo, useCallback, useState } from 'react';
 

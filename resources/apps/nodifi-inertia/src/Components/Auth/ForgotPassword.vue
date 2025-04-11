@@ -1,33 +1,33 @@
 <script setup lang="ts">
-import { Logo } from '@/Components';
-import { useSharedData } from '@/Composables';
-import { isLogo } from '@/Services/logo';
-import Button from 'primevue/button';
-import InputText from 'primevue/inputtext';
-import ProgressBar from 'primevue/progressbar';
+  import { Logo } from '@/Components';
+  import { useSharedData } from '@/Composables';
+  import { isLogo } from '@/Services/logo';
+  import Button from 'primevue/button';
+  import InputText from 'primevue/inputtext';
+  import ProgressBar from 'primevue/progressbar';
 
-const { tenant } = useSharedData();
+  const { tenant } = useSharedData();
 
-withDefaults(
-  defineProps<{
-    email: string;
-    loading?: boolean;
-    disabled?: boolean;
-    inputError?: string;
-    status?: string;
-  }>(),
-  {
-    loading: false,
-    disabled: false,
-    inputError: undefined,
-    status: '',
-  }
-);
+  withDefaults(
+    defineProps<{
+      email: string;
+      loading?: boolean;
+      disabled?: boolean;
+      inputError?: string;
+      status?: string;
+    }>(),
+    {
+      loading: false,
+      disabled: false,
+      inputError: undefined,
+      status: '',
+    }
+  );
 
-defineEmits<{
-  (e: 'submit-clicked'): void;
-  (e: 'update:email', email: string): void;
-}>();
+  defineEmits<{
+    (e: 'submit-clicked'): void;
+    (e: 'update:email', email?: string): void;
+  }>();
 </script>
 
 <template>
@@ -35,8 +35,14 @@ defineEmits<{
     <div class="flex min-w-full flex-col justify-center px-0 py-12 sm:px-6 lg:min-w-5/12 lg:px-24">
       <div class="w-full sm:mx-auto sm:min-w-96 sm:max-w-md">
         <div class="relative overflow-hidden bg-white px-6 py-12 shadow sm:rounded-lg">
-          <div v-if="loading" class="absolute left-0 top-0 h-2 w-full rounded-2xl">
-            <ProgressBar mode="indeterminate" style="height: 2px"></ProgressBar>
+          <div
+            v-if="loading"
+            class="absolute left-0 top-0 h-2 w-full rounded-2xl"
+          >
+            <ProgressBar
+              mode="indeterminate"
+              style="height: 2px"
+            ></ProgressBar>
           </div>
           <div class="mb-12 sm:mx-auto sm:w-full sm:max-w-md">
             <div class="mx-auto h-full w-52">
@@ -46,7 +52,10 @@ defineEmits<{
 
           <form class="space-y-4">
             <div class="relative mt-10">
-              <div class="absolute inset-0 flex items-center" aria-hidden="true">
+              <div
+                class="absolute inset-0 flex items-center"
+                aria-hidden="true"
+              >
                 <div class="w-full border-t border-gray-200" />
               </div>
               <div class="relative flex justify-center text-sm font-medium leading-6">
@@ -57,7 +66,9 @@ defineEmits<{
               <p>Please enter your email below and we will send a password reset link</p>
             </div>
             <div class="sm:col-span-3">
-              <label for="first-name" class="block select-none text-sm font-medium leading-6 text-gray-900"
+              <label
+                for="first-name"
+                class="block select-none text-sm font-medium leading-6 text-gray-900"
                 >Email address</label
               >
               <div class="mt-2">
@@ -73,8 +84,16 @@ defineEmits<{
                   autocomplete="email"
                   type="text"
                 />
-                <small class="p-error" id="input-error">{{ inputError || '&nbsp;' }}</small>
-                <small class="text-primary-400" id="input-status">{{ status || '&nbsp;' }}</small>
+                <small
+                  class="p-error"
+                  id="input-error"
+                  >{{ inputError || '&nbsp;' }}</small
+                >
+                <small
+                  class="text-primary-400"
+                  id="input-status"
+                  >{{ status || '&nbsp;' }}</small
+                >
               </div>
             </div>
 

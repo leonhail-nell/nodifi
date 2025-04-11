@@ -13,9 +13,9 @@ import {
 import { useBusiness, useCreateOrUpdateBusinessIncome, useEntityStructureBusinessIncome, useNode } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditBusinessIncomeFormSchemaType, editBusinessIncomeFormSchema } from '@/schemas';
-import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesReportingPeriod } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box } from '@mui/material';
+import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesReportingPeriod } from '@nodifi/types';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

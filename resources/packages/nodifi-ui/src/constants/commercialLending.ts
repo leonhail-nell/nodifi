@@ -2,7 +2,7 @@ import {
   EnumsCommercialLendingAnzsicDescription,
   EnumsCommercialLendingConductRating,
   NodifiEnumKindsBusiness,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export const conductRatingOptions = [
   {

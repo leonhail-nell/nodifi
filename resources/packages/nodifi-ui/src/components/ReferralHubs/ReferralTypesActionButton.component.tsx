@@ -1,7 +1,7 @@
 import { MenuToggleButton } from '@/components';
 import { ReferralTypesMenuOptions } from '@/constants';
-import { TypeOfEnumsReferralHubsReferralHubLoanType } from '@/types/enums';
 import { Checkbox, ListItemIcon, ListItemText, Menu, MenuItem, MenuList, Stack } from '@mui/material';
+import { TypeOfEnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 import { MouseEvent, useCallback, useState } from 'react';
 
 export const ReferralTypesActionButton = ({

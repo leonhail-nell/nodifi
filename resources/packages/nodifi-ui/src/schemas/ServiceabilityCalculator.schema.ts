@@ -2,7 +2,7 @@ import {
   EnumsAuState,
   NodifiServiceabilityEnumRelationshipStatus,
   NodifiServiceabilityEnumResidentialStatus,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { z } from 'zod';
 
 export const serviceabilityCalculatorSchema = z.object({

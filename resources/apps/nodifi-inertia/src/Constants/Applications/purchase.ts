@@ -1,4 +1,5 @@
-import { NodifiEnumKindsPurchase, type ApplicationConfiguration } from '@/Types';
+import { type ApplicationConfiguration } from '@/Types';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
 
 export const PurchaseRows = {
   Condition: 'condition',

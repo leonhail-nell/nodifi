@@ -1,8 +1,8 @@
 import { PropertiesAndLeasesTable, WaleCalculation, WaleNameAndDescription } from '@/components';
 import { useDebounce, useGetCalculatorApplicants, useWeightedAverageLeaseExpiry } from '@/hooks';
 import { WeightedAverageLeaseExpiryFormSchemaType } from '@/schemas';
-import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Stack } from '@mui/material';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';

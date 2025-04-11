@@ -4,9 +4,9 @@ import { useModal } from '@/hooks';
 import { useGenerateBrokerAcknowledgement } from '@/hooks/Applications/useGenerateBrokerAcknowledgement';
 import { useGetBrokerAcknowledgementRecipients } from '@/hooks/Applications/useGetBrokerAcknowledgementRecipients';
 import { useNotifications } from '@/providers';
-import { EnablementEnumsSmsDocuments } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import { Alert, MenuItem, Select, Stack, Typography } from '@mui/material';
+import { EnablementEnumsSmsDocuments } from '@nodifi/types';
 import { startCase } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 

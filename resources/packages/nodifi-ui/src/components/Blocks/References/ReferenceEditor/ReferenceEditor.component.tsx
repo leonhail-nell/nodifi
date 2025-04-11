@@ -2,8 +2,8 @@ import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedPhoneFiel
 import { RelationshipOptions } from '@/constants';
 import { ReferenceEditorSchemaType } from '@/schemas';
 import { NodifiEnumKindsReferenceType } from '@/types';
-import { NodifiEnumValuesRelationship } from '@/types/enums';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
+import { NodifiEnumValuesRelationship } from '@nodifi/types';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

@@ -7,15 +7,15 @@ import {
   vendorTypeOptions,
 } from '@/constants';
 import { QuoteFormSchemaType } from '@/schemas';
+import Search from '@mui/icons-material/Search';
+import { Autocomplete, Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import {
   EnumsQuoteAssetType,
   EnumsQuoteElectricVehicle,
   TypeOfEnumsQuoteAssetPurchaseType,
   TypeOfEnumsQuoteAssetTypeLeisure,
   TypeOfEnumsQuoteAssetTypeOtherEquipment,
-} from '@/types/enums';
-import Search from '@mui/icons-material/Search';
-import { Autocomplete, Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
+} from '@nodifi/types';
 import { useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

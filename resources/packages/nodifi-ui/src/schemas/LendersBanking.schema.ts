@@ -1,4 +1,4 @@
-import { EnumsCommercialLendingConductRating } from '@/types/enums';
+import { EnumsCommercialLendingConductRating } from '@nodifi/types';
 import { z } from 'zod';
 
 export const lenderInfoSchema = z.object({

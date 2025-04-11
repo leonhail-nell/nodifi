@@ -7,7 +7,7 @@ import { useRef } from 'react';
 import { TaxInvoiceRequestCopyProps } from './TaxInvoiceRequestCopy.types';
 
 export const TaxInvoiceRequestCopy = ({ replyTo, customer, lender, invoiceTo }: TaxInvoiceRequestCopyProps) => {
-  const copyContent = useRef<HTMLElement>();
+  const copyContent = useRef<HTMLElement>(undefined);
   const { copy, isCopied } = useCopy(copyContent);
 
   return (

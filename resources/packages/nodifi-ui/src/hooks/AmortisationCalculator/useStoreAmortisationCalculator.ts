@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
+import { TypeOfCalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type StoreAmortisationCalculatorRequest = {

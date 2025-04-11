@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { BidSecondaryPreferenceSchemaType } from '@/schemas';
-import { TypeOfEnumsLenderSlug } from '@/types/enums';
+import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type SaveBidSecondaryPreferenceRequest = {

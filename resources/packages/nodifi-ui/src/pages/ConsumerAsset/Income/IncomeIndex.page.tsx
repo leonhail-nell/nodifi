@@ -1,8 +1,8 @@
 import { IncomeSummary, IncomeTable, PageActions, PageContent } from '@/components';
 import { useIncomes } from '@/hooks';
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Typography } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 

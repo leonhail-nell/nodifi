@@ -1,8 +1,8 @@
 import { KeyValue, LayoutGrid, ReferralOtherPartnerCard, ReferralPartnerCard } from '@/components';
 import { CreateReferralWizardSchemaType } from '@/schemas';
-import { NodifiEnumValuesLoanType } from '@/types/enums';
 import { formatCurrency } from '@/utils';
 import { FormHelperText, Stack, Typography } from '@mui/material';
+import { NodifiEnumValuesLoanType } from '@nodifi/types';
 import { t } from 'i18next';
 import { useFormContext } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';

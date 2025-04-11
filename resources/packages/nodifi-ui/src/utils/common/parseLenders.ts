@@ -1,7 +1,7 @@
 import { GroupItem, LenderResource, facetType } from '@/components';
 import { LenderLogos } from '@/constants';
 import { KeyOfLenderLogos } from '@/types';
-import { TypeOfNodifiBrokerBibleEnumsApplicantType, TypeOfNodifiBrokerBibleEnumsLoanType } from '@/types/enums';
+import { TypeOfNodifiBrokerBibleEnumsApplicantType, TypeOfNodifiBrokerBibleEnumsLoanType } from '@nodifi/types';
 
 export interface ParseLendersInterface {
   lenders?: LenderResource[];

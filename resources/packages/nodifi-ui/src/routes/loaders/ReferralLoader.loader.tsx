@@ -2,7 +2,7 @@ import { PageLoader } from '@/components';
 import { ApplicationLayoutEvent } from '@/constants';
 import { useGetReferral } from '@/hooks';
 import { ViewReferral } from '@/pages';
-import { EnumsReferralType } from '@/types/enums';
+import { EnumsReferralType } from '@nodifi/types';
 import { Navigate, useParams } from 'react-router-dom';
 
 export const ReferralLoader = () => {

@@ -6,8 +6,8 @@ import {
   OtherEquipmentInformation,
   YellowGoodsInformation,
 } from '@/components';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { Box, Stack, Typography } from '@mui/material';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { memo, useMemo } from 'react';
 
 export const AdditionalInformationKeyValue = memo(

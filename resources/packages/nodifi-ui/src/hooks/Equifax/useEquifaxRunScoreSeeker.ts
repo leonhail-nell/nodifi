@@ -4,7 +4,7 @@ import { TypeOfEquifaxReportMethodEnum } from '@/types';
 import {
   TypeOfEquifaxEnumsFormRequestPermissionType,
   TypeOfEquifaxEnumsFormRequestScoreSeekerReportType,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 

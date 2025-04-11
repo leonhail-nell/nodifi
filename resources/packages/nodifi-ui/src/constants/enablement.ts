@@ -1,14 +1,4 @@
 import { ApplicationTab } from '@/types';
-import {
-  EnablementEnumsIndividualDetailsStatus,
-  NodifiEnumValuesApplicationStage,
-  NodifiEnumValuesApplicationStatus,
-  NodifiEnumValuesApplicationType,
-  NodifiEnumValuesPaymentTerm,
-  NodifiEnumValuesSaleType,
-  TypeOfEnablementEnumsIndividualDetailsStatus,
-  TypeOfNodifiEnumValuesApplicationType,
-} from '@/types/enums';
 import BalanceOutlined from '@mui/icons-material/BalanceOutlined';
 import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
@@ -18,6 +8,16 @@ import Notes from '@mui/icons-material/Notes';
 import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
 import Wallet from '@mui/icons-material/Wallet';
 import { ChipProps } from '@mui/material/Chip';
+import {
+  EnablementEnumsIndividualDetailsStatus,
+  NodifiEnumValuesApplicationStage,
+  NodifiEnumValuesApplicationStatus,
+  NodifiEnumValuesApplicationType,
+  NodifiEnumValuesPaymentTerm,
+  NodifiEnumValuesSaleType,
+  TypeOfEnablementEnumsIndividualDetailsStatus,
+  TypeOfNodifiEnumValuesApplicationType,
+} from '@nodifi/types';
 
 export const TargetMarketDeterminationLink = 'https://nodifi.app.box.com/s/yxwbuombboifh3hc08tvx5lb6br3boc7';
 

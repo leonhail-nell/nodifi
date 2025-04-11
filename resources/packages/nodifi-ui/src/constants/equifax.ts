@@ -1,6 +1,12 @@
 import { NavigationCardProps } from '@/components';
 import { DateFormat } from '@/constants';
 import { EquifaxReportTypeRouteMapType } from '@/types';
+import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
+import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined';
+import FindInPage from '@mui/icons-material/FindInPage';
+import FolderOpenIcon from '@mui/icons-material/FolderOpen';
+import LanIcon from '@mui/icons-material/Lan';
+import Star from '@mui/icons-material/Star';
 import {
   EquifaxEnumsCollateralClass,
   EquifaxEnumsCommercialAccountTypeCode,
@@ -13,13 +19,7 @@ import {
   EquifaxEnumsState,
   EquifaxEnumsStreetType,
   KeyOfEquifaxEnumsStreetType,
-} from '@/types/enums';
-import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
-import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined';
-import FindInPage from '@mui/icons-material/FindInPage';
-import FolderOpenIcon from '@mui/icons-material/FolderOpen';
-import LanIcon from '@mui/icons-material/Lan';
-import Star from '@mui/icons-material/Star';
+} from '@nodifi/types';
 import { endOfMonth, format, startOfMonth } from 'date-fns';
 
 export const EQUIFAX_FILTER_REPORT_DEFAULT_VALUE = 'All Reports';

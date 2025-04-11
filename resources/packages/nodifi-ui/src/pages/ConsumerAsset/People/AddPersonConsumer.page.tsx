@@ -14,9 +14,9 @@ import {
 import { useAddPersonConsumer, useOrphanedPeople } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { AddPersonConsumerFormSchemaType, addPersonConsumerFormSchema } from '@/schemas';
-import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, ListItem, ListItemText, TextField, ToggleButton, Typography } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { t } from 'i18next';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';

@@ -3,7 +3,7 @@ import {
   NodifiEnumValuesEmploymentJobStatus,
   NodifiEnumValuesIncomeVerificationMethod,
   NodifiEnumValuesResidentialSituation,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { z } from 'zod';
 
 export const applicantSituationFormCommercialSchema = z

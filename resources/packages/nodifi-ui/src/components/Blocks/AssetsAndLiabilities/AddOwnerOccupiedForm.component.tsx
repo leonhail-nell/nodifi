@@ -6,9 +6,9 @@ import {
   AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
   assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
 } from '@/schemas';
-import { TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
+import { TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

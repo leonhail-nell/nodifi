@@ -1,9 +1,9 @@
 import { DatePickerField, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
 import { DateFormat, LoanPaymentFrequencyOptions } from '@/constants';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
-import { NodifiEnumValuesFrequency } from '@/types/enums';
 import { removeNonNumeric } from '@/utils';
 import { Autocomplete, InputAdornment, TextField } from '@mui/material';
+import { NodifiEnumValuesFrequency } from '@nodifi/types';
 import { t } from 'i18next';
 import { useMemo } from 'react';
 import { Control, Controller, useFormState, useWatch } from 'react-hook-form';

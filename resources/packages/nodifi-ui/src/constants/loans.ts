@@ -1,4 +1,10 @@
 import { LoanMapType } from '@/types';
+import { validProductTypes } from '@/utils/Applications';
+import Business from '@mui/icons-material/Business';
+import CarRental from '@mui/icons-material/CarRental';
+import Note from '@mui/icons-material/Note';
+import Person from '@mui/icons-material/Person';
+import Work from '@mui/icons-material/Work';
 import {
   EnumsApplicationsProductType,
   NodifiBrokerBibleEnumsApplicationType,
@@ -7,13 +13,7 @@ import {
   TypeOfEnumsApplicationsApplicationFormType,
   TypeOfEnumsApplicationsProductType,
   TypeOfNodifiEnumValuesFrequency,
-} from '@/types/enums';
-import { validProductTypes } from '@/utils/Applications';
-import Business from '@mui/icons-material/Business';
-import CarRental from '@mui/icons-material/CarRental';
-import Note from '@mui/icons-material/Note';
-import Person from '@mui/icons-material/Person';
-import Work from '@mui/icons-material/Work';
+} from '@nodifi/types';
 
 export const LoanType = {
   Secured: 'Secured',

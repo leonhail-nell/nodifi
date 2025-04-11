@@ -23,10 +23,10 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Alert, Box, Stack } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { t } from 'i18next';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

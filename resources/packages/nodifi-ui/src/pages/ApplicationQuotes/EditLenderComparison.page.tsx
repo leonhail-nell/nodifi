@@ -30,18 +30,18 @@ import {
 } from '@/hooks';
 import { useBrokerHubContext, useNotifications } from '@/providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
-import {
-  EnablementEnumsComplianceDocumentType,
-  NodifiBrokerBibleEnumsApplicantType,
-  NodifiBrokerBibleEnumsLoanType,
-  TypeOfEnumsLenderSlug,
-} from '@/types/enums';
 import { getServerError, isLender, transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import Description from '@mui/icons-material/Description';
 import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, AlertTitle, Box, Stack, TextField, Typography } from '@mui/material';
+import {
+  EnablementEnumsComplianceDocumentType,
+  NodifiBrokerBibleEnumsApplicantType,
+  NodifiBrokerBibleEnumsLoanType,
+  TypeOfEnumsLenderSlug,
+} from '@nodifi/types';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

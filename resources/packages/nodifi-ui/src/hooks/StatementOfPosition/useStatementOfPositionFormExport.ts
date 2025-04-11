@@ -4,7 +4,10 @@ import { useCallback } from 'react';
 import { UseFormHandleSubmit } from 'react-hook-form';
 
 export const useStatementOfPositionFormExport = (
-  handleSubmit: UseFormHandleSubmit<StatementOfPositionCalculatorFormSchemaType, undefined>
+  handleSubmit: UseFormHandleSubmit<
+    StatementOfPositionCalculatorFormSchemaType,
+    StatementOfPositionCalculatorFormSchemaType
+  >
 ) => {
   const { mutate: calculatorExport, isLoading } = useStatementOfPositionExport();
 

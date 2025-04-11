@@ -1,10 +1,10 @@
+import { application, statementOfPosition } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, statementOfPosition } from '@cy/fixtures';
+} from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('Feasibility', () => {

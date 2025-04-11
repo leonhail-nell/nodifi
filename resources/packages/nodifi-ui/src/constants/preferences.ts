@@ -4,7 +4,7 @@ import {
   EnumsQuoteTermRequested,
   EnumsSettlement,
   NodifiEnumValuesFrequency,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export const CustomerPriorityOptions = [
   {

@@ -1,4 +1,4 @@
-import { EquifaxEnumsAddressType } from '@/types/enums';
+import { EquifaxEnumsAddressType } from '@nodifi/types';
 import z from 'zod';
 
 export const equifaxAddressFieldFormSchema = z.object({

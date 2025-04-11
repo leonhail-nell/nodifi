@@ -1,11 +1,11 @@
+import { application, referral } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, referral } from '@cy/fixtures';
+} from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('Asset Finance Exchange - Dashboard', () => {

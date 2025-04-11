@@ -1,8 +1,8 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/components';
 import { isRequiredAmountEnabled } from '@/constants';
 import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
-import { EnumsApplicationsProductType } from '@/types/enums';
 import { ToggleButton } from '@mui/material';
+import { EnumsApplicationsProductType } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { Control, UseFormSetValue, UseFormWatch } from 'react-hook-form';
 

@@ -8,7 +8,7 @@ import {
   TypeOfEnumsAuState,
   TypeOfNodifiServiceabilityEnumRelationshipStatus,
   TypeOfNodifiServiceabilityEnumResidentialStatus,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export type SerivicingCalculatorFormType = {
   applicants: string;

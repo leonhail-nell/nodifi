@@ -5,7 +5,7 @@ import {
   LoanRequirementsFormSchemaType,
   QuoteCustomisationFormSchemaType,
 } from '@/schemas';
-import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
+import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
 
 export type QuoteForm = QuoteFormBase & (ApplicantSituationConsumer | ApplicantSituationCommercial);
 

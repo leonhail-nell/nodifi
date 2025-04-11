@@ -1,4 +1,4 @@
-import { EnumsReferralHubsReferralHubFeeType, EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { EnumsReferralHubsReferralHubFeeType, EnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 import { t } from 'i18next';
 import { z } from 'zod';
 

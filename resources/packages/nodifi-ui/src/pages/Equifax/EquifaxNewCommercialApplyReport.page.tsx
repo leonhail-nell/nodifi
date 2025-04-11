@@ -13,14 +13,14 @@ import {
 import { useEquifaxApplyReport, useEquifaxGetApplyReport } from '@/hooks';
 import { EquifaxReportRequestDetailsSchema, EquifaxReportsApplyOptionsSchema } from '@/schemas';
 import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
+import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '@/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EquifaxEnumsAddressType,
   EquifaxEnumsCommercialAccountTypeCode,
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsInterfaceScoreCard,
-} from '@/types/enums';
-import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
+} from '@nodifi/types';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

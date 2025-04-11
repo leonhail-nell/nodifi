@@ -1,7 +1,7 @@
 import { useHttpClientContext } from '@/providers';
 import { EditPersonDetailsSchemaType } from '@/schemas';
-import { NodifiEnumValuesCreditStatus, NodifiEnumValuesMaritalStatus } from '@/types/enums';
 import { QueryKeys } from '@/utils';
+import { NodifiEnumValuesCreditStatus, NodifiEnumValuesMaritalStatus } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (

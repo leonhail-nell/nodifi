@@ -7,9 +7,9 @@ import {
   MinMaxCreditScoreValues,
 } from '@/constants';
 import { CreditInformationSchemaType } from '@/schemas';
-import { EnumsApplicationsBankruptcyClaimed } from '@/types/enums';
 import { Box, Stack, ToggleButton, Typography } from '@mui/material';
 import Grid2 from '@mui/material/Grid2';
+import { EnumsApplicationsBankruptcyClaimed } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 

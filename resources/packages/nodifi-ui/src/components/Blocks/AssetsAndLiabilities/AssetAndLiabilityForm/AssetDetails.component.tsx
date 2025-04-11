@@ -1,8 +1,8 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, YearField } from '@/components';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
-import { NodifiEnumKindsAsset } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Stack, TextField, Typography } from '@mui/material';
+import { NodifiEnumKindsAsset } from '@nodifi/types';
 import { useFormContext } from 'react-hook-form';
 
 type AssetDetailsProps = {

@@ -11,9 +11,9 @@ import {
   useSubmitToLender,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { EnumsApplicationsApplicationFormType } from '@/types/enums';
 import ArrowDropDown from '@mui/icons-material/ArrowDropDown';
 import { Stack } from '@mui/material';
+import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { ComponentProps, MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 

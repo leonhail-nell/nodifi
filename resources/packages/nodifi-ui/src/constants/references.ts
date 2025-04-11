@@ -1,4 +1,4 @@
-import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@/types/enums';
+import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@nodifi/types';
 import { t } from 'i18next';
 
 export const ReferenceBaseTypes = {

@@ -1,8 +1,8 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/components';
 import { incomeFrequencyOptions } from '@/constants';
 import { IndividualIncomeRentalAssetDetailsFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesFinancialInstitution, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { NodifiEnumValuesFinancialInstitution, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
 import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
 

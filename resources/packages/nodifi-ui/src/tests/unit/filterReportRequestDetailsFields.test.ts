@@ -1,7 +1,7 @@
 import { EquifaxReportRequestDetailsSchemaType } from '@/schemas';
 import { EquifaxReportMethodEnum } from '@/types';
-import { EquifaxEnumsFormRequestCountryCodeType } from '@/types/enums';
 import { filterReportRequestDetailsFields } from '@/utils';
+import { EquifaxEnumsFormRequestCountryCodeType } from '@nodifi/types';
 import { describe, expect, it } from 'vitest';
 
 describe('filterReportRequestDetailsFields function', () => {

@@ -1,6 +1,6 @@
 import { IntegrationTable, NavigationBack, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
 import { useCurrentUser } from '@/hooks';
-import { EnumsCrm } from '@/types/enums';
+import { EnumsCrm } from '@nodifi/types';
 import { useNavigate } from 'react-router-dom';
 
 export const IntegrationSettingsPage = () => {

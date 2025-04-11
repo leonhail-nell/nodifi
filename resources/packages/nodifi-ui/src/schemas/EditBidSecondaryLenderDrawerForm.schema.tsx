@@ -1,4 +1,4 @@
-import { NodifiEnumValuesPaymentTerm } from '@/types/enums';
+import { NodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import { z } from 'zod';
 
 export const editBidSecondaryLenderFormSchema = z.object({

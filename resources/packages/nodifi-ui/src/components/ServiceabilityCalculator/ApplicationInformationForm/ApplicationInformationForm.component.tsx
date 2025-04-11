@@ -1,12 +1,12 @@
 import { FieldWrapper, IncrementorField, LayoutGrid } from '@/components';
 import { ServiceabilityCalculatorSchemaType } from '@/schemas';
+import InfoOutlined from '@mui/icons-material/InfoOutlined';
+import { Autocomplete, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
 import {
   EnumsAuState,
   NodifiServiceabilityEnumRelationshipStatus,
   NodifiServiceabilityEnumResidentialStatus,
-} from '@/types/enums';
-import InfoOutlined from '@mui/icons-material/InfoOutlined';
-import { Autocomplete, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export const ApplicationInformationForm = () => {

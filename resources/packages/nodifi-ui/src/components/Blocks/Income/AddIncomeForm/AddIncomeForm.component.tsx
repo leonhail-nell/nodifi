@@ -1,8 +1,8 @@
 import { IndividualIncomeDetails, IndividualIncomeOverview } from '@/components';
 import { EditIncomeFormSchemaType } from '@/schemas';
-import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Stack } from '@mui/material';
+import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 type AddIncomeFormProps = {

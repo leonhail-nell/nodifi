@@ -1,39 +1,43 @@
 <script setup lang="ts">
-import { Logo } from '@/Components/Afx';
-import Button from 'primevue/button';
-import InputText from 'primevue/inputtext';
+  import { Logo } from '@/Components/Afx';
+  import Button from 'primevue/button';
+  import InputText from 'primevue/inputtext';
 
-withDefaults(
-  defineProps<{
-    email: string;
-    loading?: boolean;
-    disabled?: boolean;
-    inputError?: string;
-    status?: string;
-  }>(),
-  {
-    loading: false,
-    disabled: false,
-    inputError: undefined,
-    status: '',
+  withDefaults(
+    defineProps<{
+      email: string;
+      loading?: boolean;
+      disabled?: boolean;
+      inputError?: string;
+      status?: string;
+    }>(),
+    {
+      loading: false,
+      disabled: false,
+      inputError: undefined,
+      status: '',
+    }
+  );
+
+  defineEmits<{
+    (e: 'submit-clicked'): void;
+    (e: 'update:email', email?: string): void;
+  }>();
+
+  function handleBack() {
+    window.history.back();
   }
-);
-
-defineEmits<{
-  (e: 'submit-clicked'): void;
-  (e: 'update:email', email: string): void;
-}>();
-
-function handleBack() {
-  window.history.back();
-}
 </script>
 
 <template>
   <div class="relative flex h-full flex-col items-center justify-center">
     <div class="w-full max-w-[552px] p-10">
       <div class="mb-4 w-52">
-        <Logo class="cursor-pointer" @click.prevent="handleBack" logo="asset-finance-exchange-dark" />
+        <Logo
+          class="cursor-pointer"
+          @click.prevent="handleBack"
+          logo="asset-finance-exchange-dark"
+        />
       </div>
 
       <form class="space-y-4">
@@ -43,7 +47,9 @@ function handleBack() {
           instructions to reset your password.
         </p>
         <div>
-          <label for="first-name" class="block select-none text-sm font-medium leading-6 text-gray-900"
+          <label
+            for="first-name"
+            class="block select-none text-sm font-medium leading-6 text-gray-900"
             >Email address</label
           >
           <div class="mt-2">
@@ -59,13 +65,25 @@ function handleBack() {
               autocomplete="email"
               type="text"
             />
-            <small class="p-error" id="input-error">{{ inputError || '&nbsp;' }}</small>
-            <small class="text-primary-400" id="input-status">{{ status || '&nbsp;' }}</small>
+            <small
+              class="p-error"
+              id="input-error"
+              >{{ inputError || '&nbsp;' }}</small
+            >
+            <small
+              class="text-primary-400"
+              id="input-status"
+              >{{ status || '&nbsp;' }}</small
+            >
           </div>
         </div>
 
         <div class="flex w-full flex-row justify-between">
-          <Button label="Back" @click.prevent="handleBack" id="sendButton" />
+          <Button
+            label="Back"
+            @click.prevent="handleBack"
+            id="sendButton"
+          />
           <Button
             type="submit"
             label="Send"

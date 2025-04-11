@@ -1,6 +1,6 @@
 import { AccordionSelectorItem } from '@/components';
 import { PurchaseParentKind } from '@/types';
-import { TypeOfNodifiEnumKindsPurchase } from '@/types/enums';
+import { TypeOfNodifiEnumKindsPurchase } from '@nodifi/types';
 
 export type TypeSelectorValue = {
   kind: Partial<TypeOfNodifiEnumKindsPurchase>;

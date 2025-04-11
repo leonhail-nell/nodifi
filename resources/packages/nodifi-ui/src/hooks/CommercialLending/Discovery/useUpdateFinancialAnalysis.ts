@@ -4,7 +4,7 @@ import {
   CalculatorsFinancialScorecardsEnumsCashFlowChart,
   CalculatorsFinancialScorecardsEnumsFundingAndServicingChart,
   CalculatorsFinancialScorecardsEnumsProfitabilityChart,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type UpdateFinancialAnalysisRequest = {

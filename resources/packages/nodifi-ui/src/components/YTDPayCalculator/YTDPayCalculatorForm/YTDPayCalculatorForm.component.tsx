@@ -1,10 +1,10 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, ToggleButtonField, YTDPayCalculatorFormProps } from '@/components';
 import { DateFormat, ytdPayCalculatorFinancialYear, ytdPayCalculatorFrequency } from '@/constants';
 import { type YTDPayCalculatorFormSchemaType } from '@/schemas';
-import { CalculatorsYearToDateWagesEnumsType } from '@/types/enums';
 import { getFinancialYearEnd, getFinancialYearStart } from '@/utils';
 import { Autocomplete, Box, Button, Stack, TextField, ToggleButton } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { CalculatorsYearToDateWagesEnumsType } from '@nodifi/types';
 import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

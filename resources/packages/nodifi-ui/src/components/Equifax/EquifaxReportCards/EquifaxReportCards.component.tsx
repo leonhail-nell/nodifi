@@ -2,8 +2,8 @@ import { LayoutGrid, NavigationCard } from '@/components';
 import { EquifaxReportTypeMap } from '@/constants';
 import { useCurrentUser, useEquifaxProducts } from '@/hooks';
 import { EquifaxBaseProps } from '@/types';
-import { EquifaxEnumsReportType } from '@/types/enums';
 import { styled } from '@mui/material/styles';
+import { EquifaxEnumsReportType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { Link, LinkProps } from 'react-router-dom';
 

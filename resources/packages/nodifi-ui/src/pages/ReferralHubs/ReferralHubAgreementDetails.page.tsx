@@ -14,9 +14,9 @@ import {
 import { Modal } from '@/constants';
 import { useGetOwnedReferralHubAgreement, useModal, useTerminateAgreement } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { EnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
+import { EnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

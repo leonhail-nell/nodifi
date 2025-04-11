@@ -1,5 +1,5 @@
 import { CommercialEntitySchemaType } from '@/schemas';
-import { TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
+import { TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
 
 export const transformBusinessDataResponse = (
   data: App.ApplicationForms.Data.Responses.BusinessData

@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { RadioButtonSelection } from '@/Components/Common';
-import { type TypeOfEnumsScenariosScenarioType } from '@/Types';
+  import { RadioButtonSelection } from '@/Components/Common';
+  import { type TypeOfEnumsScenariosScenarioType } from '@nodifi/types';
 
-const scenariosTypeList: TypeOfEnumsScenariosScenarioType[] = ['Consumer', 'Commercial'];
+  const scenariosTypeList: TypeOfEnumsScenariosScenarioType[] = ['Consumer', 'Commercial'];
 
-defineProps<{
-  modelValue?: TypeOfEnumsScenariosScenarioType;
-}>();
+  defineProps<{
+    modelValue?: TypeOfEnumsScenariosScenarioType;
+  }>();
 
-defineEmits<{
-  (e: 'update:modelValue', type: TypeOfEnumsScenariosScenarioType): void;
-}>();
+  defineEmits<{
+    (e: 'update:modelValue', type: TypeOfEnumsScenariosScenarioType): void;
+  }>();
 </script>
 
 <template>

@@ -10,9 +10,9 @@ import {
 import { Owner } from '@/constants';
 import { useApplicationOwnerAccess, useCreateApplication } from '@/hooks';
 import { CreateCreditPaperSchemaType, createCreditPaperSchema } from '@/schemas';
-import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
+import { NodifiEnumValuesApplicationType } from '@nodifi/types';
 import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 

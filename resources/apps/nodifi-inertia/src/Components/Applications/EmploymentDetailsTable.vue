@@ -1,41 +1,46 @@
 <script setup lang="ts">
-import { ColumnItem, GridItem } from '@/Components';
-import { IncomeConfiguration, IncomeDetails, IncomeRows, IncomeSituations } from '@/Constants';
-import { convertMonthsToYearsAndMonths, formatDate } from '@/Services/string';
-import { NodifiEnumKindsIncome, type KeyOfIncomeConfiguration } from '@/Types';
-import Chip from 'primevue/chip';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
-import { ref } from 'vue';
+  import { ColumnItem, GridItem } from '@/Components';
+  import { IncomeConfiguration, IncomeDetails, IncomeRows, IncomeSituations } from '@/Constants';
+  import { convertMonthsToYearsAndMonths, formatDate } from '@/Services/string';
+  import { type KeyOfIncomeConfiguration } from '@/Types';
+  import { NodifiEnumKindsIncome } from '@nodifi/types';
+  import Chip from 'primevue/chip';
+  import Column from 'primevue/column';
+  import DataTable from 'primevue/datatable';
+  import { ref } from 'vue';
 
-const props = defineProps<{
-  items: App.Data.Applications.IncomeData[];
-}>();
+  const props = defineProps<{
+    items: App.Data.Applications.IncomeData[];
+  }>();
 
-const DEFAULT_INDEX = 0;
+  const DEFAULT_INDEX = 0;
 
-const expandedRows = ref([]);
+  const expandedRows = ref([]);
 
-const isPrevious =
-  props.items[DEFAULT_INDEX]?.endDate && props.items[DEFAULT_INDEX]?.incomeSituation !== IncomeSituations.Current;
+  const isPrevious =
+    props.items[DEFAULT_INDEX]?.endDate && props.items[DEFAULT_INDEX]?.incomeSituation !== IncomeSituations.Current;
 
-const showRowItem = (key: KeyOfIncomeConfiguration, item: string) => {
-  const configObj = IncomeConfiguration[key];
-  const config: string[] = configObj?.rows || [];
+  const showRowItem = (key: KeyOfIncomeConfiguration, item: string) => {
+    const configObj = IncomeConfiguration[key];
+    const config: string[] = configObj?.rows || [];
 
-  return config.includes(item);
-};
+    return config.includes(item);
+  };
 
-const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
-  const configObj = IncomeConfiguration[key];
-  const config: string[] = (configObj?.details as string[]) || [];
+  const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
+    const configObj = IncomeConfiguration[key];
+    const config: string[] = (configObj?.details as string[]) || [];
 
-  return config.includes(item);
-};
+    return config.includes(item);
+  };
 </script>
 
 <template>
-  <DataTable v-model:expanded-rows="expandedRows" :value="items" data-key="id">
+  <DataTable
+    v-model:expanded-rows="expandedRows"
+    :value="items"
+    data-key="id"
+  >
     <template #empty>
       <div class="flex justify-center">
         <Chip label="No employment history found" />
@@ -43,20 +48,36 @@ const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
     </template>
 
     <Column expander />
-    <Column field="kind" header="Source" style="min-width: 200px">
+    <Column
+      field="kind"
+      header="Source"
+      style="min-width: 200px"
+    >
       <template #body="{ data }">
         <ColumnItem :value="data.kind.name" />
         <ColumnItem
           v-if="showRowItem(data.kind.id, IncomeRows.EmploymentJobStatus)"
           :value="data.employmentJobStatus"
         />
-        <ColumnItem v-if="showRowItem(data.kind.id, IncomeRows.NoIncomeReason)" :value="data.noIncomeReason" />
+        <ColumnItem
+          v-if="showRowItem(data.kind.id, IncomeRows.NoIncomeReason)"
+          :value="data.noIncomeReason"
+        />
       </template>
     </Column>
-    <Column header="Details" style="min-width: 300px">
+    <Column
+      header="Details"
+      style="min-width: 300px"
+    >
       <template #body="{ data }">
-        <ColumnItem v-if="showRowItem(data.kind.id, IncomeRows.JobTitle)" :value="data.jobTitle" />
-        <ColumnItem v-if="showRowItem(data.kind.id, IncomeRows.EmployerName)" :value="data.employerName" />
+        <ColumnItem
+          v-if="showRowItem(data.kind.id, IncomeRows.JobTitle)"
+          :value="data.jobTitle"
+        />
+        <ColumnItem
+          v-if="showRowItem(data.kind.id, IncomeRows.EmployerName)"
+          :value="data.employerName"
+        />
         <ColumnItem
           v-if="showRowItem(data.kind.id, IncomeRows.OtherBenefitDescription)"
           :value="data.otherBenefitDescription"
@@ -69,27 +90,50 @@ const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
           v-if="showRowItem(data.kind.id, IncomeRows.RelationshipsAddress)"
           :value="data.relationshipsAddress"
         />
-        <ColumnItem v-if="showRowItem(data.kind.id, IncomeRows.AdditionalNotes)" :value="data.additionalNotes" />
-        <ColumnItem v-if="showRowItem(data.kind.id, IncomeRows.NatureOfBusiness)" :value="data.natureOfBusiness" />
-        <ColumnItem v-if="showRowItem(data.kind.id, IncomeRows.BusinessName)" :value="data.businessName" />
+        <ColumnItem
+          v-if="showRowItem(data.kind.id, IncomeRows.AdditionalNotes)"
+          :value="data.additionalNotes"
+        />
+        <ColumnItem
+          v-if="showRowItem(data.kind.id, IncomeRows.NatureOfBusiness)"
+          :value="data.natureOfBusiness"
+        />
+        <ColumnItem
+          v-if="showRowItem(data.kind.id, IncomeRows.BusinessName)"
+          :value="data.businessName"
+        />
       </template>
     </Column>
-    <Column field="startDate" header="Start Date">
+    <Column
+      field="startDate"
+      header="Start Date"
+    >
       <template #body="{ data }">
         <ColumnItem :value="formatDate('dd/MM/yyyy', data.startDate)" />
       </template>
     </Column>
-    <Column v-if="isPrevious" field="endDate" header="End Date">
+    <Column
+      v-if="isPrevious"
+      field="endDate"
+      header="End Date"
+    >
       <template #body="{ data }">
         <ColumnItem :value="formatDate('dd/MM/yyyy', data.endDate)" />
       </template>
     </Column>
-    <Column field="estimatedTermInMonths" header="Time">
+    <Column
+      field="estimatedTermInMonths"
+      header="Time"
+    >
       <template #body="{ data }">
         <ColumnItem :value="convertMonthsToYearsAndMonths(data.estimatedTermInMonths)" />
       </template>
     </Column>
-    <Column v-if="!isPrevious" field="netMonthlyAmount" header="Net Mthly">
+    <Column
+      v-if="!isPrevious"
+      field="netMonthlyAmount"
+      header="Net Mthly"
+    >
       <template #body="{ data }">
         <ColumnItem :value="data.netMonthlyAmount.currency" />
       </template>
@@ -217,7 +261,10 @@ const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
           />
         </div>
 
-        <div v-if="income.data.kind.id === NodifiEnumKindsIncome.PAYGEmployment && !isPrevious" class="mt-10">
+        <div
+          v-if="income.data.kind.id === NodifiEnumKindsIncome.PAYGEmployment && !isPrevious"
+          class="mt-10"
+        >
           <p class="text-2xl font-bold">Base Salary/Wage Details</p>
 
           <div class="my-4 grid grid-cols-4 gap-6">
@@ -239,7 +286,10 @@ const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
           </div>
         </div>
 
-        <div v-if="income.data.kind.id === NodifiEnumKindsIncome.PAYGEmployment && !isPrevious" class="mt-10">
+        <div
+          v-if="income.data.kind.id === NodifiEnumKindsIncome.PAYGEmployment && !isPrevious"
+          class="mt-10"
+        >
           <p class="text-2xl font-bold">Additional Package Elements</p>
           <div class="my-4 grid grid-cols-4 gap-6">
             <GridItem
@@ -265,7 +315,10 @@ const showDetailItem = (key: KeyOfIncomeConfiguration, item: string) => {
           </div>
         </div>
 
-        <div v-if="income.data.kind.id === NodifiEnumKindsIncome.SelfEmployed && !isPrevious" class="mt-10">
+        <div
+          v-if="income.data.kind.id === NodifiEnumKindsIncome.SelfEmployed && !isPrevious"
+          class="mt-10"
+        >
           <p class="text-2xl font-bold">Income Details</p>
 
           <div class="my-4 grid grid-cols-4 gap-6">

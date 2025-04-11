@@ -1,9 +1,9 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, MonthYearField } from '@/components';
 import { fuelTypeOptions, stateOptions, transmissionOptions } from '@/constants';
 import { SecuritiesEditFormSchemaType } from '@/schemas';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { itemDoesNotExist } from '@/utils';
 import { Autocomplete, TextField } from '@mui/material';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { add } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
 

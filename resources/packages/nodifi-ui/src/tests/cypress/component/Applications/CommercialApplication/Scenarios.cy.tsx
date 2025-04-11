@@ -1,3 +1,5 @@
+import { application } from '@cy/fixtures';
+import { commercialScenario, entity, facility } from '@cy/fixtures/commercialScenarios';
 import {
   EnumsApplicationsApplicationFormType,
   EnumsCommercialLendingProduct,
@@ -5,9 +7,7 @@ import {
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application } from '@cy/fixtures';
-import { commercialScenario, entity, facility } from '@cy/fixtures/commercialScenarios';
+} from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('Scenarios', () => {

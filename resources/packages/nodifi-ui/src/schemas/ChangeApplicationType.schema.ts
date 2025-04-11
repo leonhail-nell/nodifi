@@ -1,4 +1,4 @@
-import { EnumsApplicationsApplicationFormType } from '@/types/enums';
+import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { z } from 'zod';
 
 export const changeApplicationTypeSchema = z.object({

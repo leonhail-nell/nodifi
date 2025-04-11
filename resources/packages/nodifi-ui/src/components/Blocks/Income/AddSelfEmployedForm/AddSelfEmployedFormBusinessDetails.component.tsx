@@ -1,9 +1,9 @@
 import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { DateFormat } from '@/constants';
 import { IndividualIncomeBusinessDetailsFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 type AddSelfEmployedFormBusinessDetailsProps = {

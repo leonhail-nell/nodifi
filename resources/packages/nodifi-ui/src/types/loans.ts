@@ -1,6 +1,6 @@
 import { ApplicantType, LoanType } from '@/constants';
 import SvgIcon from '@mui/material/SvgIcon';
-import { TypeOfNodifiBrokerBibleEnumsApplicationType } from './enums';
+import { TypeOfNodifiBrokerBibleEnumsApplicationType } from '@nodifi/types';
 
 export type LoanMapType = {
   [key in TypeOfNodifiBrokerBibleEnumsApplicationType]?: {

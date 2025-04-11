@@ -1,5 +1,5 @@
 import { NodeData } from '@/types';
-import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@/types/enums';
+import { NodifiEnumKindsPart, NodifiEnumKindsPerson } from '@nodifi/types';
 import dagre from 'dagre';
 import { Edge, Node, Position } from 'reactflow';
 import 'reactflow/dist/style.css';

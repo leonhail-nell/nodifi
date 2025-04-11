@@ -1,5 +1,5 @@
-import { NodifiEnumKindsBusiness, NodifiEnumKindsPart, TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
 import { Menu, MenuItem } from '@mui/material';
+import { NodifiEnumKindsBusiness, NodifiEnumKindsPart, TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
 import { Link } from 'react-router-dom';
 
 export interface NodeMenuProps {

@@ -1,6 +1,6 @@
 import { PeopleFrequencyOptions, stateOptions } from '@/constants';
-import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@/types/enums';
 import { addresses, application, person } from '@cy/fixtures';
+import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('People Step', () => {

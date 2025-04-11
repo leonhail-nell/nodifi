@@ -12,8 +12,8 @@ import {
 import { useEquifaxGetPPSRDetails, useEquifaxRunPPSRSearch } from '@/hooks';
 import { EquifaxPPSRSearchSchema, EquifaxPPSRSearchSchemaType } from '@/schemas';
 import { EquifaxRequestErrorType } from '@/types';
-import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@nodifi/types';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

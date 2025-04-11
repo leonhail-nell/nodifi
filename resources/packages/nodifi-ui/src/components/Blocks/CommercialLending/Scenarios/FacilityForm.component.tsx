@@ -1,7 +1,7 @@
 import { ScenarioFacilityCalculationsParams, useScenarioFacilityCalculations } from '@/hooks';
 import { SaveScenarioFacilitySchemaType } from '@/schemas';
-import { EnumsCommercialLendingFacilityType } from '@/types/enums';
 import { Divider, Stack, Typography } from '@mui/material';
+import { EnumsCommercialLendingFacilityType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';

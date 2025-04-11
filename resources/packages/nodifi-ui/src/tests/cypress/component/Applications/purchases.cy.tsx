@@ -1,5 +1,5 @@
-import { EnablementEnumsPolicyProvider } from '@/types/enums';
 import { application, loanDetails, roleTree, securities } from '@cy/fixtures';
+import { EnablementEnumsPolicyProvider } from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('Purchases details ', () => {

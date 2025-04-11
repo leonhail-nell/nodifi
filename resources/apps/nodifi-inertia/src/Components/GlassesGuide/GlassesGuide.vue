@@ -1,52 +1,52 @@
 <script setup lang="ts">
-import { CarDetailsSkeleton } from '@/Components';
-import type { TradeTableData } from '@/Services/glassGuide';
-import type { Option } from '@/Types';
-import { InformationCircleIcon } from '@heroicons/vue/20/solid';
-import Button from 'primevue/button';
-import Column from 'primevue/column';
-import DataTable from 'primevue/datatable';
-import Dropdown from 'primevue/dropdown';
-import InputNumber from 'primevue/inputnumber';
-import Listbox from 'primevue/listbox';
+  import { CarDetailsSkeleton } from '@/Components';
+  import type { TradeTableData } from '@/Services/glassGuide';
+  import type { Option } from '@/Types';
+  import { InformationCircleIcon } from '@heroicons/vue/20/solid';
+  import Button from 'primevue/button';
+  import Column from 'primevue/column';
+  import DataTable from 'primevue/datatable';
+  import Dropdown from 'primevue/dropdown';
+  import InputNumber from 'primevue/inputnumber';
+  import Listbox from 'primevue/listbox';
 
-defineProps<{
-  year: Option | undefined;
-  manufacturer: Option | undefined;
-  model: Option | undefined;
-  variant: Option | undefined;
-  selectedVehicle: Option | undefined;
-  kilometers: number;
-  yearOptions: Option[];
-  manufacturerOptions?: Option[];
-  modelOptions?: Option[];
-  variantOptions?: Option[];
-  tradeValues?: TradeTableData[];
-  autoDetailOptions?: Option[] | undefined;
-  autoDetailSelection?: App.Data.GlassGuide.AutoDetailsData;
-  vehicleDetails?: {
-    imageUrl: string;
-    nvic: string;
-    manufacturer: string;
-    model: string;
-    newPrice: string;
-  };
-}>();
+  defineProps<{
+    year: Option | undefined;
+    manufacturer: Option | undefined;
+    model: Option | undefined;
+    variant: Option | undefined;
+    selectedVehicle: Option | undefined;
+    kilometers: number;
+    yearOptions: Option[];
+    manufacturerOptions?: Option[];
+    modelOptions?: Option[];
+    variantOptions?: Option[];
+    tradeValues?: TradeTableData[];
+    autoDetailOptions?: Option[] | undefined;
+    autoDetailSelection?: App.Data.GlassGuide.AutoDetailsData;
+    vehicleDetails?: {
+      imageUrl: string;
+      nvic: string;
+      manufacturer: string;
+      model: string;
+      newPrice: string;
+    };
+  }>();
 
-const emits = defineEmits<{
-  (e: 'changed-year', value: Option): void;
-  (e: 'changed-manufacturer', value: Option): void;
-  (e: 'changed-model', value: Option): void;
-  (e: 'changed-variant', value: Option): void;
-  (e: 'changed-variant-selection', value: Option): void;
-  (e: 'update:year', event: Option): void;
-  (e: 'update:manufacturer', event: Option): void;
-  (e: 'update:model', event: Option): void;
-  (e: 'update:variant', event: Option): void;
-  (e: 'update:kilometers', event: string): void;
-  (e: 'clicked-update-kilometers'): void;
-  (e: 'clicked-info-icon'): void;
-}>();
+  const emits = defineEmits<{
+    (e: 'changed-year', value: Option): void;
+    (e: 'changed-manufacturer', value: Option): void;
+    (e: 'changed-model', value: Option): void;
+    (e: 'changed-variant', value: Option): void;
+    (e: 'changed-variant-selection', value: Option): void;
+    (e: 'update:year', event: Option): void;
+    (e: 'update:manufacturer', event: Option): void;
+    (e: 'update:model', event: Option): void;
+    (e: 'update:variant', event: Option): void;
+    (e: 'update:kilometers', event: string | number): void;
+    (e: 'clicked-update-kilometers'): void;
+    (e: 'clicked-info-icon'): void;
+  }>();
 </script>
 
 <template>
@@ -118,10 +118,19 @@ const emits = defineEmits<{
         </div>
       </div>
     </div>
-    <CarDetailsSkeleton v-if="!selectedVehicle" class="col-span-7" />
-    <div v-if="selectedVehicle" class="col-span-12 rounded-md bg-white p-6 drop-shadow-md lg:col-span-7 lg:max-w-xl">
+    <CarDetailsSkeleton
+      v-if="!selectedVehicle"
+      class="col-span-7"
+    />
+    <div
+      v-if="selectedVehicle"
+      class="col-span-12 rounded-md bg-white p-6 drop-shadow-md lg:col-span-7 lg:max-w-xl"
+    >
       <div class="w-full self-center justify-self-center">
-        <div v-if="vehicleDetails?.imageUrl" class="relative">
+        <div
+          v-if="vehicleDetails?.imageUrl"
+          class="relative"
+        >
           <div class="h-80 max-h-96 min-h-80 w-full overflow-hidden rounded-t-lg bg-gray-300">
             <img
               v-if="vehicleDetails.imageUrl"
@@ -134,7 +143,10 @@ const emits = defineEmits<{
             class="absolute right-3 top-3 cursor-pointer rounded-full bg-white p-1 drop-shadow-lg"
             @click="$emit('clicked-info-icon')"
           >
-            <component :is="InformationCircleIcon" class="h-8 w-8"></component>
+            <component
+              :is="InformationCircleIcon"
+              class="h-8 w-8"
+            ></component>
           </div>
         </div>
       </div>
@@ -142,32 +154,47 @@ const emits = defineEmits<{
         <div>
           <div class="mb-4 flex w-full flex-col sm:flex-row">
             <div class="flex w-full rounded-b-md bg-primary-500 text-white">
-              <div v-if="vehicleDetails?.manufacturer" class="w-full grow p-3 sm:w-auto sm:grow-0">
+              <div
+                v-if="vehicleDetails?.manufacturer"
+                class="w-full grow p-3 sm:w-auto sm:grow-0"
+              >
                 <div class="text-xs font-light">Manufacturer</div>
                 <div>
                   {{ vehicleDetails.manufacturer || '&nbsp;' }}
                 </div>
               </div>
-              <div v-if="vehicleDetails?.model" class="w-full grow p-3 sm:w-auto sm:grow-0">
+              <div
+                v-if="vehicleDetails?.model"
+                class="w-full grow p-3 sm:w-auto sm:grow-0"
+              >
                 <div class="text-xs font-light">Model</div>
                 <div>
                   {{ vehicleDetails.model || '&nbsp;' }}
                 </div>
               </div>
-              <div v-if="vehicleDetails?.nvic" class="w-full grow p-3 sm:w-auto sm:grow-0">
+              <div
+                v-if="vehicleDetails?.nvic"
+                class="w-full grow p-3 sm:w-auto sm:grow-0"
+              >
                 <div class="text-xs font-light">NVIC</div>
                 <div>
                   {{ vehicleDetails.nvic || '&nbsp;' }}
                 </div>
               </div>
-              <div v-if="vehicleDetails?.model" class="w-full grow p-3 sm:w-auto sm:grow-0">
+              <div
+                v-if="vehicleDetails?.model"
+                class="w-full grow p-3 sm:w-auto sm:grow-0"
+              >
                 <div class="text-xs font-light">RRP</div>
                 <div>$ {{ vehicleDetails.newPrice || '&nbsp;' }}</div>
               </div>
             </div>
           </div>
           <div class="mx-auto my-4 w-56 sm:ml-auto sm:mr-0 sm:mt-0">
-            <div class="p-inputgroup flex !text-xs" v-if="vehicleDetails">
+            <div
+              class="p-inputgroup flex !text-xs"
+              v-if="vehicleDetails"
+            >
               <InputNumber
                 :model-value="Number(kilometers)"
                 @update:model-value="emits('update:kilometers', $event)"
@@ -177,9 +204,16 @@ const emits = defineEmits<{
                 input-id="integeronly"
                 placeholder="Kilometers"
               />
-              <Button label="Update" :disabled="!vehicleDetails" @click="$emit('clicked-update-kilometers')" />
+              <Button
+                label="Update"
+                :disabled="!vehicleDetails"
+                @click="$emit('clicked-update-kilometers')"
+              />
             </div>
-            <div class="text-right text-sm text-gray-500" v-if="vehicleDetails">
+            <div
+              class="text-right text-sm text-gray-500"
+              v-if="vehicleDetails"
+            >
               <small>Enter the vehicle Km's to update table</small>
             </div>
           </div>
@@ -191,9 +225,18 @@ const emits = defineEmits<{
             striped-rows
           >
             <Column field="key"></Column>
-            <Column field="tradeLow" header="Trade Low"></Column>
-            <Column field="trade" header="Trade"></Column>
-            <Column field="retailValue" header="Trade High"></Column>
+            <Column
+              field="tradeLow"
+              header="Trade Low"
+            ></Column>
+            <Column
+              field="trade"
+              header="Trade"
+            ></Column>
+            <Column
+              field="retailValue"
+              header="Trade High"
+            ></Column>
           </DataTable>
         </div>
       </div>

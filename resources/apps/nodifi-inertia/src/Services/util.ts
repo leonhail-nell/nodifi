@@ -1,4 +1,4 @@
-import { NodifiEnumKindsBusiness, type TypeOfNodifiEnumKindsBusiness } from '@/Types';
+import { NodifiEnumKindsBusiness, type TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
 import { inject, type InjectionKey } from 'vue';
 
 export function unwrap<T>(data: T | T[], defaultData: T): T {

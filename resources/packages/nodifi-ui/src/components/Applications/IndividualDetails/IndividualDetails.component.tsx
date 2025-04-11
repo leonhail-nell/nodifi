@@ -1,10 +1,10 @@
 import { IndividualDetailsStatusVariant } from '@/constants';
 import { useApplication, useFeatureAccess, useIndividualDetails } from '@/hooks';
-import { NodifiEnumApplicantType, TypeOfNodifiEnumApplicantType } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import MailOutline from '@mui/icons-material/MailOutline';
 import Phone from '@mui/icons-material/Phone';
 import { Chip, Divider, Stack, Typography } from '@mui/material';
+import { NodifiEnumApplicantType, TypeOfNodifiEnumApplicantType } from '@nodifi/types';
 
 export interface IndividualDetailsProps {
   application?: string;

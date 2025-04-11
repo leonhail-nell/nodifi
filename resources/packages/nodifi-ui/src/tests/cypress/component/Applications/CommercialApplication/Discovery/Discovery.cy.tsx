@@ -1,12 +1,12 @@
 import { entityTypeOptions, stateOptions } from '@/constants';
+import { application, financialScorecardCalculator, roleTree, structure } from '@cy/fixtures';
 import {
   CalculatorsEnumsAggregationMethod,
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, financialScorecardCalculator, roleTree, structure } from '@cy/fixtures';
+} from '@nodifi/types';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 

@@ -13,7 +13,7 @@ import {
 import { EditInvestmentForm } from '@/components/Blocks/AssetsAndLiabilities/EditInvestmentForm.component';
 import { subtitleMap } from '@/constants';
 import { useApplicants, useNode } from '@/hooks';
-import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
+import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@nodifi/types';
 import { useIsFetching } from '@tanstack/react-query';
 import { memo, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';

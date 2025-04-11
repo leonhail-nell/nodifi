@@ -1,7 +1,7 @@
 import { PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
 import { BaseCalculatorInput } from '@/types';
-import { CalculatorsEnumsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 export const transformPropertyDevelopmentFundingWorksheetCalculator = (

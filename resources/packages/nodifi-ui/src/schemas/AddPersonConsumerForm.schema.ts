@@ -1,5 +1,5 @@
-import { NodifiEnumKindsPart } from '@/types/enums';
 import { isValidAustralianMobileNumber } from '@/utils/common/isValidAustralianMobileNumber';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { t } from 'i18next';
 import z from 'zod';
 

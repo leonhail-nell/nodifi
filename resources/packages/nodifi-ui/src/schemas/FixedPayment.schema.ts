@@ -1,4 +1,4 @@
-import { EnumsFinancialMethod } from '@/types/enums';
+import { EnumsFinancialMethod } from '@nodifi/types';
 import { z } from 'zod';
 
 export const fixedPaymentSchema = z.object({

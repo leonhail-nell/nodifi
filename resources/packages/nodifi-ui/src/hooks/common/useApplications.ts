@@ -1,5 +1,5 @@
 import { usePaginated } from '@/hooks';
-import { TypeOfEnumsApplicationsApplicationList } from '@/types/enums';
+import { TypeOfEnumsApplicationsApplicationList } from '@nodifi/types';
 
 export const useApplications = (
   page: number = 1,

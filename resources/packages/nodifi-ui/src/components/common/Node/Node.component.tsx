@@ -1,15 +1,15 @@
 import { NodeData } from '@/types';
-import {
-  EnablementEnumsIndividualDetailsStatus,
-  NodifiEnumKindsPerson,
-  TypeOfEnablementEnumsIndividualDetailsStatus,
-} from '@/types/enums';
 import { NODE_HEIGHT, NODE_WIDTH, formatAbn, formatAcn, formatPhoneWithPattern } from '@/utils';
 import BallotOutlined from '@mui/icons-material/BallotOutlined';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import PrivacyTipOutlined from '@mui/icons-material/PrivacyTipOutlined';
 import { IconButton, Stack, Typography, styled } from '@mui/material';
+import {
+  EnablementEnumsIndividualDetailsStatus,
+  NodifiEnumKindsPerson,
+  TypeOfEnablementEnumsIndividualDetailsStatus,
+} from '@nodifi/types';
 import { ReactNode } from 'react';
 
 type Node = {

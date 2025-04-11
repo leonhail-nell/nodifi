@@ -5,7 +5,7 @@ import {
   TypeOfNodifiBrokerBibleEnumsCategory,
   TypeOfNodifiBrokerBibleEnumsIndustry,
   TypeOfNodifiBrokerBibleEnumsLoanType,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 export interface LenderResourcesQuery {

@@ -8,11 +8,11 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import { useApplication, useGetLoanSpecificDetails, useModal } from '@/hooks';
-import { EnumsApplicationsProductType, NodifiEnumValuesApplicationStatus } from '@/types/enums';
 import Calculate from '@mui/icons-material/Calculate';
 import Edit from '@mui/icons-material/Edit';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import { Button, Stack } from '@mui/material';
+import { EnumsApplicationsProductType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const LoanDetails = () => {

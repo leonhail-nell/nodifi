@@ -3,7 +3,7 @@ import {
   EquifaxEnumsAddressType,
   EquifaxEnumsFormRequestCountryCodeType,
   TypeOfEquifaxEnumsAddressType,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export const getEquifaxDefaultAddressValues = (
   type: TypeOfEquifaxEnumsAddressType = EquifaxEnumsAddressType.Current

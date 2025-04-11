@@ -10,8 +10,8 @@ import {
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { CommercialEntitySchemaType } from '@/schemas';
-import { TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 

@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { CpddPreferenceSchemaType } from '@/schemas';
-import { TypeOfEnumsLenderSlug } from '@/types/enums';
+import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type SaveCpddPreferenceRequest = {

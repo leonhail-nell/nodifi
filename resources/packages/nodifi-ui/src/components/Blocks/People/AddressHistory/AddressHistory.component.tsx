@@ -1,10 +1,10 @@
 import { ActionsMenu, SplitButton, StyledTableRow } from '@/components';
 import { DateFormat } from '@/constants';
-import { NodifiEnumValuesOccupancySituation } from '@/types/enums';
 import Add from '@mui/icons-material/Add';
 import Delete from '@mui/icons-material/Delete';
 import Edit from '@mui/icons-material/Edit';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useCallback, useMemo } from 'react';
 import { AddressHistoryProps } from './AddressHistory.types';

@@ -3,9 +3,9 @@ import { HTTP_STATUS, Modal } from '@/constants';
 import { useGetPrivacyAndCreditGuideRecipients, useModal, useSendPrivacyAndCreditGuide } from '@/hooks';
 import { useValidatePrivacyAndCreditGuide } from '@/hooks/Applications/useValidatePrivacyAndCreditGuide';
 import { useNotifications } from '@/providers';
-import { EnablementEnumsSmsDocuments } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import { Alert, CircularProgress, List, ListItem, MenuItem, Select, Stack, Typography } from '@mui/material';
+import { EnablementEnumsSmsDocuments } from '@nodifi/types';
 import { startCase } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 

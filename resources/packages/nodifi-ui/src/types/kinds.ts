@@ -1,4 +1,4 @@
-import { TypeOfNodifiEnumKindsReference } from './enums';
+import { TypeOfNodifiEnumKindsReference } from '@nodifi/types';
 
 /**
  * Creates a type that removes the parent reference kind '6-1'

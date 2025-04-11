@@ -16,18 +16,18 @@ import {
   useModal,
   usePrintIndividualApplication,
 } from '@/hooks';
-import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@/types/enums';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
 import SwapHoriz from '@mui/icons-material/SwapHoriz';
 import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, MenuItemProps } from '@mui/material';
-import { MouseEvent, useCallback, useMemo } from 'react';
+import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
+import { MouseEvent, ReactElement, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 type ApplicationHeaderMenuAction = Pick<MenuItemProps, 'onClick' | 'disabled' | 'divider'> & {
   label: string;
-  icon: JSX.Element;
+  icon: ReactElement;
   listItemSx?: MenuItemProps['sx'];
 };
 

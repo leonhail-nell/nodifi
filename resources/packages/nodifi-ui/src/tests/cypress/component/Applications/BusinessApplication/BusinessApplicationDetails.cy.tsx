@@ -1,11 +1,11 @@
+import { application, currentUser, roleTree } from '@cy/fixtures';
 import {
   EnablementEnumsCoPilotStatus,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, currentUser, roleTree } from '@cy/fixtures';
+} from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
 
 describe('Business application details', () => {

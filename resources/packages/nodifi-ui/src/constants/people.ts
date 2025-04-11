@@ -4,7 +4,7 @@ import {
   NodifiEnumValuesFrequency,
   NodifiEnumValuesGender,
   NodifiEnumValuesMaritalStatus,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export const MartialStatusOptions = [
   {

@@ -1,9 +1,9 @@
 import { ColumnConfig, KeyOfAssetsAndLiabilitiesTableColumnConfig } from '@/constants';
-import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
 import { itemExists } from '@/utils';
 import Filter2Outlined from '@mui/icons-material/Filter2Outlined';
 import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
 import { Stack, TableCell, TableRow, Tooltip, Typography } from '@mui/material';
+import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@nodifi/types';
 import { useMemo } from 'react';
 
 type AssetsAndLiabilitiesTableRowProps = {

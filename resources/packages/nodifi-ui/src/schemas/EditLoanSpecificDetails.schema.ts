@@ -1,4 +1,5 @@
 import { fixedPaymentSchema } from '@/schemas/FixedPayment.schema';
+import { dateInUtc } from '@/utils';
 import {
   EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
@@ -6,8 +7,7 @@ import {
   NodifiEnumValuesPaymentTerm,
   NodifiEnumValuesPersonalLoanReason,
   NodifiEnumValuesSaleType,
-} from '@/types/enums';
-import { dateInUtc } from '@/utils';
+} from '@nodifi/types';
 import { z } from 'zod';
 
 export const feeRequirementsSchema = z.object({

@@ -1,4 +1,4 @@
-import { SMSEnumsSmsStatus } from '@/types/enums';
+import { SMSEnumsSmsStatus } from '@nodifi/types';
 
 export const SmsStatusText = {
   [SMSEnumsSmsStatus.Sending]: 'Sending',

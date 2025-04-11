@@ -5,7 +5,7 @@ import {
   TypeOfNodifiEnumFuelType,
   TypeOfNodifiEnumTransmission,
   TypeOfNodifiEnumValuesState,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData): SecuritiesEditFormSchemaType => {

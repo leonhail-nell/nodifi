@@ -14,7 +14,10 @@ export function validAbn(value: string): boolean {
   }
 
   const digits = strippedValue.split('').map((str) => Number(str));
-  digits[0] -= 1;
+
+  if (digits[0] !== undefined) {
+    digits[0] -= 1;
+  }
 
   return sum(digits.map((num, index) => num * (WEIGHTS[index] ?? -1))) % 89 === 0;
 }

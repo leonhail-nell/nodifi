@@ -1,5 +1,5 @@
 import { useHttpClientContext } from '@/providers';
-import { TypeOfEnumsDocument } from '@/types/enums';
+import { TypeOfEnumsDocument } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 export const useDocuments = (application: string) => {

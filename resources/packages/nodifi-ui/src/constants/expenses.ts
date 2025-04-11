@@ -1,4 +1,4 @@
-import { NodifiEnumKindsExpense, NodifiEnumValuesFrequency } from '@/types/enums';
+import { NodifiEnumKindsExpense, NodifiEnumValuesFrequency } from '@nodifi/types';
 import { t } from 'i18next';
 import '../i18n';
 

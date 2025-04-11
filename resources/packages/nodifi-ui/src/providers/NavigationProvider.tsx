@@ -1,7 +1,7 @@
 import { NavigationSidebar } from '@/components';
 import { useApplication, useNode } from '@/hooks';
-import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 import { Stack } from '@mui/material';
+import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
 import { createContext, useContext } from 'react';
 import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
 

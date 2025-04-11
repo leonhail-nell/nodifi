@@ -1,4 +1,4 @@
-import { NodifiEnumKindsPart } from '@/Types';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 
 export const PeopleSubTabs = {
   Details: 'Details',

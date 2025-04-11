@@ -1,5 +1,5 @@
-import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@/types/enums';
 import { isValidAustralianPhoneNumber } from '@/utils';
+import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@nodifi/types';
 import { z } from 'zod';
 import { addressFieldFormSchema } from '.';
 

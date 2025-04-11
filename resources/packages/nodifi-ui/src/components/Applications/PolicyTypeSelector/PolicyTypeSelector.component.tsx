@@ -1,5 +1,5 @@
 import { AccordionSelector, AccordionSelectorItem } from '@/components';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { t } from 'i18next';
 import { PolicyTypeSelectorProps, TypeSelectorValue } from './PolicyTypeSelector.types';
 

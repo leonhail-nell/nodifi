@@ -2,7 +2,7 @@ import {
   NodifiEnumValuesEmploymentJobStatus,
   NodifiEnumValuesFrequency,
   NodifiEnumValuesIncomeSituation,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { t } from 'i18next';
 
 export const EmploymentJobStatusOptions = [

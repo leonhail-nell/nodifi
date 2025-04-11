@@ -2,9 +2,9 @@ import { NavigationBack, PageContainer, PageHeader, PageTitle, YTDPayCalculatorF
 import { NodifiIntegrations, ytdPayCalculatorHeader } from '@/constants';
 import { useEmbed, useYTDPayCalculator } from '@/hooks';
 import { YTDPayCalculatorFormSchema, type YTDPayCalculatorFormSchemaType } from '@/schemas';
-import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@nodifi/types';
 import { format, subYears } from 'date-fns';
 import { ReactElement, useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

@@ -1,12 +1,12 @@
 import { EmploymentJobStatusOptions, PeopleFrequencyOptions, stateOptions } from '@/constants';
+import { application, financialScorecardCalculator, incomes, person, roleTree } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesEmploymentJobStatus,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, financialScorecardCalculator, incomes, person, roleTree } from '@cy/fixtures';
+} from '@nodifi/types';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 

@@ -1,9 +1,9 @@
 import { DatePickerField, FieldWrapper } from '@/components';
 import { AmortisationCalculatorProductOptions, DateFormat, TypeOfProductType } from '@/constants';
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { EnumsLenderSlug } from '@/types/enums';
 import { Autocomplete, Box, Stack, TextField } from '@mui/material';
 import Grid from '@mui/material/Grid2';
+import { EnumsLenderSlug } from '@nodifi/types';
 import { useMemo } from 'react';
 import { Control, Controller, UseFormRegister, UseFormWatch, useFormState } from 'react-hook-form';
 

@@ -1,4 +1,4 @@
-import { type TypeOfEnumsScenariosScenarioType } from '@/Types';
+import { type TypeOfEnumsScenariosScenarioType } from '@nodifi/types';
 
 export type ScenarioBase = {
   owner: string | undefined;

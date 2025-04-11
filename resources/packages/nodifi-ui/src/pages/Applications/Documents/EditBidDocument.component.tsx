@@ -12,11 +12,11 @@ import { useBugReport, useGetBidDetails, useGetLoanSpecificDetails, useSendBid }
 import { useUpdateBidDetails } from '@/hooks/Applications/useUpdateBidDetails';
 import { useNotifications } from '@/providers';
 import { BidDocumentEditorFormSchemaType, bidDocumentEditorFormSchema } from '@/schemas';
-import { EnumsApplicationsProductType, EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import { Alert, Button, Divider, Link, List, ListItem, Stack, Typography } from '@mui/material';
+import { EnumsApplicationsProductType, EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 import { startCase } from 'lodash';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

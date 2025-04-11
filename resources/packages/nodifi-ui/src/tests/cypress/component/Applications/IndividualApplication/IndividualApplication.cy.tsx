@@ -10,8 +10,8 @@ import {
   stateOptions,
   termOptions,
 } from '@/constants';
-import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@/types/enums';
 import { addresses, application, expenses, incomes, person, preferencesAndPriorities, references } from '@cy/fixtures';
+import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@nodifi/types';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 

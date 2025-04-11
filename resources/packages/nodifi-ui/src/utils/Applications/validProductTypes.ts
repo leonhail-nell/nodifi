@@ -3,7 +3,7 @@ import {
   EnumsApplicationsProductType,
   TypeOfEnumsApplicationsApplicationFormType,
   TypeOfEnumsApplicationsProductType,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export function validProductTypes(
   applicationFormType: TypeOfEnumsApplicationsApplicationFormType,

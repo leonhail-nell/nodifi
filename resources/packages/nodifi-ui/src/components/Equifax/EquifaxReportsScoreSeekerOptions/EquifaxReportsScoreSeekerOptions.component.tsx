@@ -1,7 +1,6 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, LayoutGridProps } from '@/components';
 import { EquifaxConsumerAccountTypeOptions } from '@/constants';
 import { EquifaxReportsScoreSeekerOptionsSchemaType } from '@/schemas';
-import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
 import {
   Autocomplete,
   Checkbox,
@@ -13,6 +12,7 @@ import {
   Typography,
 } from '@mui/material';
 import Grid from '@mui/material/Grid2';
+import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsInterfaceScoreCard } from '@nodifi/types';
 import { useCallback, useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

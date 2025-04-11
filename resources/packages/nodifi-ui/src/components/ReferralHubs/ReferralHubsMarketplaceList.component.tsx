@@ -2,11 +2,11 @@ import { AgreementStatusChip, KeyValue, LayoutGrid, PageLoader, ReferralHubSearc
 import { ReferralHubDefaultFilter } from '@/constants';
 import { useDebounce, useGetReferralHubs } from '@/hooks';
 import { TypeofReferralHubFilter } from '@/types';
-import { TypeOfEnumsReferralHubsReferralHubAgreementStatus } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import MailOutline from '@mui/icons-material/MailOutline';
 import Phone from '@mui/icons-material/Phone';
 import { Box, Card, CardProps, Stack, Typography, alpha, styled } from '@mui/material';
+import { TypeOfEnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
 import { marked } from 'marked';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';

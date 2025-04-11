@@ -13,8 +13,8 @@ import {
   SectionHeader,
 } from '@/components';
 import { useApplication, useApplicationDetails } from '@/hooks';
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Divider, Stack, Typography } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -75,7 +75,7 @@ export const ApplicationDetails = () => {
     <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 4, pb: 0 }}>
       <ScrollToSection
         sections={sections}
-        renderContent={({ refs, currentSection, handleScrollToSection }) => (
+        renderContent={({ registerRef, currentSection, handleScrollToSection }) => (
           <>
             <ScrollToSectionSidebar
               sections={sections}
@@ -85,17 +85,17 @@ export const ApplicationDetails = () => {
 
             <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'auto' }}>
               {applicationDetailsData?.applicants.map((person) => (
-                <Stack key={person.id} spacing={4} ref={(el) => (refs[person.id] = el)}>
+                <Stack key={person.id} spacing={4} ref={(el) => registerRef(person.id, el)}>
                   <SectionHeader
                     title={person.personDetails.personalDetails.name ?? ''}
                     onEdit={() => handlePersonEdit(person.id)}
                   />
-                  <Stack ref={(el) => (refs[`${person.id}-personalDetails`] = el)}>
+                  <Stack ref={(el) => registerRef(`${person.id}-personalDetails`, el)}>
                     <PersonalDetails person={person.personDetails} />
                     <AddressHistoryDetails addressHistory={person.personDetails.addressHistory} />
                   </Stack>
 
-                  <Stack spacing={1} ref={(el) => (refs[`${person.id}-income`] = el)}>
+                  <Stack spacing={1} ref={(el) => registerRef(`${person.id}-income`, el)}>
                     <Typography variant={'h5'}>Current Income</Typography>
                     <IncomeTable data={person.currentIncomes} situation={NodifiEnumValuesIncomeSituation.Current} />
                   </Stack>
@@ -107,7 +107,7 @@ export const ApplicationDetails = () => {
                 </Stack>
               ))}
 
-              <Stack spacing={2} ref={(el) => (refs['generalExpenses'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('generalExpenses', el)}>
                 <SectionHeader title={'General Expenses'} onEdit={handleExpensesEdit} />
 
                 <Stack direction={'row'} spacing={4}>
@@ -134,7 +134,7 @@ export const ApplicationDetails = () => {
                 )}
               </Stack>
 
-              <Stack spacing={2} ref={(el) => (refs['assetsLiabilities'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('assetsLiabilities', el)}>
                 <SectionHeader title={'Assets & Liabilities'} onEdit={handleAssetsLiabilitiesEdit} />
 
                 {applicationDetailsData?.applicants && applicationDetailsData?.assetsLiabilities && (
@@ -142,7 +142,7 @@ export const ApplicationDetails = () => {
                 )}
               </Stack>
 
-              <Stack spacing={2} ref={(el) => (refs['references'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('references', el)}>
                 <SectionHeader title={'References'} onEdit={handleReferencesEdit} />
 
                 {applicationDetailsData?.references && (

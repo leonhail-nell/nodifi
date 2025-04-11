@@ -1,6 +1,8 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, Logo } from '@/components';
 import { LenderLogosFromSlug } from '@/constants';
 import { useGetLoanSpecificDetails } from '@/hooks';
+import { booleanToYesNoString } from '@/utils';
+import { Divider, Stack, Typography } from '@mui/material';
 import {
   EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
@@ -8,9 +10,7 @@ import {
   EnumsLenderSlug,
   EnumsReferralHubsReferralHubLoanType,
   NodifiEnumValuesFrequency,
-} from '@/types/enums';
-import { booleanToYesNoString } from '@/utils';
-import { Divider, Stack, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { t } from 'i18next';
 import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';

@@ -18,10 +18,10 @@ import {
   bidSecondaryPreferenceSchema,
   cpddPreferenceSchema,
 } from '@/schemas';
-import { TypeOfEnumsLenderSlug } from '@/types/enums';
 import { getServerError } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';

@@ -1,9 +1,9 @@
 import { partySchema } from '@/schemas';
+import { removeNonNumeric } from '@/utils';
 import {
   CalculatorsFinancialScorecardsEnumsDataType,
   CalculatorsFinancialScorecardsEnumsPeriodType,
-} from '@/types/enums';
-import { removeNonNumeric } from '@/utils';
+} from '@nodifi/types';
 import { z } from 'zod';
 
 export const cashRatioSchema = z.object({

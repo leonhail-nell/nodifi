@@ -1,8 +1,8 @@
 import { CheckboxField, CurrencyField, FieldWrapper, KeyValue, LayoutGrid, PercentageField } from '@/components';
 import { SaveScenarioFacilitySchemaType } from '@/schemas';
-import { EnumsCommercialLendingProduct, EnumsCommercialLendingRepaymentType } from '@/types/enums';
 import { removeNonNumeric } from '@/utils';
 import { Autocomplete, FormControlLabel, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { EnumsCommercialLendingProduct, EnumsCommercialLendingRepaymentType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';

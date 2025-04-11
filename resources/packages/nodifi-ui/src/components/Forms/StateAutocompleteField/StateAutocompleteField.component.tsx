@@ -1,5 +1,5 @@
-import { NodifiEnumValuesState } from '@/types/enums';
 import { Autocomplete, createFilterOptions, TextField } from '@mui/material';
+import { NodifiEnumValuesState } from '@nodifi/types';
 import { Control, Controller, FieldPath, FieldValues } from 'react-hook-form';
 
 interface StateAutocompleteFieldProps<

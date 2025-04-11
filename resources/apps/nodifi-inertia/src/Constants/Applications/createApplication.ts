@@ -1,5 +1,6 @@
 import { features } from '@/Services/features';
-import { NodifiEnumValuesAppLoanType, NodifiEnumValuesApplicationType, type Option } from '@/Types';
+import { type Option } from '@/Types';
+import { NodifiEnumValuesAppLoanType, NodifiEnumValuesApplicationType } from '@nodifi/types';
 
 export function loanTypes(user: App.Data.UserData): Array<Option> {
   return [

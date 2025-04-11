@@ -4,7 +4,7 @@ import {
   EnumsCommercialLendingDebtServicingMethod,
   EnumsCommercialLendingProduct,
   NodifiEnumKindsBusiness,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { z } from 'zod';
 
 export const scenarioCommercialEntitySchema = z.object({

@@ -7,8 +7,8 @@ import {
 } from '@/components';
 import { useGetCalculatorApplicants, usePropertyDevelopmentFundingWorksheet } from '@/hooks';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
-import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Stack } from '@mui/material';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { debounce } from 'lodash';
 import { useCallback, useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';

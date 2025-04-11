@@ -1,5 +1,5 @@
-import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import { getFlatFees, getPercentageFees } from '@/utils';
+import { EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 
 export const getReferralHubFeesData = (
   data: App.ReferralHubs.Data.ReferralHubData | App.ReferralHubs.Data.ReferralHubAgreementData

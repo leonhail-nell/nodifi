@@ -27,14 +27,14 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { SaveScenarioFacilitySchemaType, saveScenarioFacilitySchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import Settings from '@mui/icons-material/Settings';
 import {
   EnumsCommercialLendingFacilityType,
   EnumsCommercialLendingRepaymentType,
   TypeOfEnumsCommercialLendingFacilityType,
-} from '@/types/enums';
-import { zodResolver } from '@hookform/resolvers/zod';
-import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import Settings from '@mui/icons-material/Settings';
+} from '@nodifi/types';
 import { t } from 'i18next';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

@@ -1,167 +1,167 @@
 <script setup lang="ts">
-import { CustomerDetailsStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
-import { Title } from '@/Components/Common/Page';
-import { useEmbed } from '@/Composables';
-import { CustomerDetailsStepValidator, NodifiIntegrations } from '@/Constants';
-import type { TickFlickLoanTypeOption } from '@/Types';
-import { NodifiEnumValuesAppLoanType } from '@/Types';
-import { useForm } from '@inertiajs/vue3';
-import useVuelidate from '@vuelidate/core';
-import { useStepper } from '@vueuse/core';
-import { camelCase } from 'lodash';
-import { route } from 'momentum-trail';
-import Button from 'primevue/button';
-import { computed, ref } from 'vue';
-import type { Acknowledgement } from './RequirementsStep.vue';
+  import { CustomerDetailsStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
+  import { Title } from '@/Components/Common/Page';
+  import { useEmbed } from '@/Composables';
+  import { CustomerDetailsStepValidator, NodifiIntegrations } from '@/Constants';
+  import type { TickFlickLoanTypeOption } from '@/Types';
+  import { useForm } from '@inertiajs/vue3';
+  import { NodifiEnumValuesAppLoanType } from '@nodifi/types';
+  import useVuelidate from '@vuelidate/core';
+  import { useStepper } from '@vueuse/core';
+  import { camelCase } from 'lodash';
+  import { route } from 'momentum-trail';
+  import Button from 'primevue/button';
+  import { computed, ref } from 'vue';
+  import type { Acknowledgement } from './RequirementsStep.vue';
 
-const form = useForm<{
-  group_id?: string;
-  owner_user_id?: string;
-  loan_type: string;
-  application_type: string;
-  finance_for_business_purposes: 'No' | 'Yes';
-  person_1_first_name: string;
-  person_1_last_name: string;
-  person_1_email: string;
-  person_1_mobile: string;
-  person_1_other_phone: string;
-  notes: string;
-}>({
-  group_id: undefined,
-  owner_user_id: undefined,
-  loan_type: '',
-  application_type: '',
-  finance_for_business_purposes: 'No',
-  person_1_first_name: '',
-  person_1_last_name: '',
-  person_1_email: '',
-  person_1_mobile: '',
-  person_1_other_phone: '',
-  notes: '',
-});
+  const form = useForm<{
+    group_id?: string;
+    owner_user_id?: string;
+    loan_type: string;
+    application_type: string;
+    finance_for_business_purposes: 'No' | 'Yes';
+    person_1_first_name: string;
+    person_1_last_name: string;
+    person_1_email: string;
+    person_1_mobile: string;
+    person_1_other_phone: string;
+    notes: string;
+  }>({
+    group_id: undefined,
+    owner_user_id: undefined,
+    loan_type: '',
+    application_type: '',
+    finance_for_business_purposes: 'No',
+    person_1_first_name: '',
+    person_1_last_name: '',
+    person_1_email: '',
+    person_1_mobile: '',
+    person_1_other_phone: '',
+    notes: '',
+  });
 
-const v = useVuelidate();
-defineProps<{ success: boolean }>();
-const acceptedAcknowledgements = ref<Acknowledgement[]>([]);
+  const v = useVuelidate();
+  defineProps<{ success: boolean }>();
+  const acceptedAcknowledgements = ref<Acknowledgement[]>([]);
 
-const acknowledgements = ref<Acknowledgement[]>([
-  {
-    id: 'acknowledgement1',
-    value: false,
-    label:
-      'The customer is aware I am making this referral to Nodifi and that they will be receiving an SMS from Nodifi requesting digital privacy consent',
-  },
-  {
-    id: 'acknowledgement2',
-    value: false,
-    label: 'I have not quoted any rates, repayments, or lender recommendations to the client',
-  },
-]);
+  const acknowledgements = ref<Acknowledgement[]>([
+    {
+      id: 'acknowledgement1',
+      value: false,
+      label:
+        'The customer is aware I am making this referral to Nodifi and that they will be receiving an SMS from Nodifi requesting digital privacy consent',
+    },
+    {
+      id: 'acknowledgement2',
+      value: false,
+      label: 'I have not quoted any rates, repayments, or lender recommendations to the client',
+    },
+  ]);
 
-const selectedUser = ref<App.Data.UserData | App.Data.UserListData | undefined>();
-const selectedGroup = ref<App.Data.Groups.GroupData | App.Data.Groups.GroupListData | undefined>();
-const selectedLoanType = ref<TickFlickLoanTypeOption>();
-const confirmBusinessUse = ref(false);
-const embed = useEmbed();
+  const selectedUser = ref<App.Data.UserData | App.Data.UserListData | undefined>();
+  const selectedGroup = ref<App.Data.Groups.GroupData | App.Data.Groups.GroupListData | undefined>();
+  const selectedLoanType = ref<TickFlickLoanTypeOption>();
+  const confirmBusinessUse = ref(false);
+  const embed = useEmbed();
 
-const isBusinessUse = computed(
-  () =>
-    selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.CommercialAsset ||
-    selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.BusinessFunding
-);
+  const isBusinessUse = computed(
+    () =>
+      selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.CommercialAsset ||
+      selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.BusinessFunding
+  );
 
-const isValidRequirements = computed(
-  () =>
-    acceptedAcknowledgements.value.length === acknowledgements.value.length &&
-    selectedUser.value &&
-    selectedGroup.value &&
-    selectedLoanType.value &&
-    (!isBusinessUse.value || confirmBusinessUse.value)
-);
+  const isValidRequirements = computed(
+    () =>
+      acceptedAcknowledgements.value.length === acknowledgements.value.length &&
+      selectedUser.value &&
+      selectedGroup.value &&
+      selectedLoanType.value &&
+      (!isBusinessUse.value || confirmBusinessUse.value)
+  );
 
-async function submit() {
-  if (await v.value.$getResultsForChild(CustomerDetailsStepValidator)?.$validate()) {
-    form.submit('post', route('inertia.tickflick.store'), {
-      onSuccess: () => {
-        stepper.goTo('success');
-      },
-    });
+  async function submit() {
+    if (await v.value.$getResultsForChild(CustomerDetailsStepValidator)?.$validate()) {
+      form.submit('post', route('inertia.tickflick.store'), {
+        onSuccess: () => {
+          stepper.goTo('success');
+        },
+      });
+    }
   }
-}
 
-function saveRequirements() {
-  form.group_id = selectedGroup.value?.id;
-  form.owner_user_id = selectedUser.value?.id;
-  form.loan_type = String(selectedLoanType.value?.loanType);
-  form.application_type = String(selectedLoanType.value?.applicationType);
-  form.finance_for_business_purposes = confirmBusinessUse.value ? 'Yes' : 'No';
-  stepper.goToNext();
-}
+  function saveRequirements() {
+    form.group_id = selectedGroup.value?.id;
+    form.owner_user_id = selectedUser.value?.id;
+    form.loan_type = String(selectedLoanType.value?.loanType);
+    form.application_type = String(selectedLoanType.value?.applicationType);
+    form.finance_for_business_purposes = confirmBusinessUse.value ? 'Yes' : 'No';
+    stepper.goToNext();
+  }
 
-const stepper = useStepper({
-  requirements: {
-    title: 'Requirements',
-    isValid: () => isValidRequirements.value,
-    back: {
-      label: 'Back',
-      action: () => stepper.goToPrevious(),
-    },
-    next: {
-      label: 'Next',
-      action: () => saveRequirements(),
-    },
-  },
-  customer_details: {
-    title: 'Customer Details',
-    isValid: () => true,
-    back: {
-      label: 'Back',
-      action: () => {
-        stepper.goToPrevious();
+  const stepper = useStepper({
+    requirements: {
+      title: 'Requirements',
+      isValid: () => isValidRequirements.value,
+      back: {
+        label: 'Back',
+        action: () => stepper.goToPrevious(),
+      },
+      next: {
+        label: 'Next',
+        action: () => saveRequirements(),
       },
     },
-    next: {
-      label: 'Create Tick n Flick',
-      action: () => submit(),
-    },
-  },
-  success: {
-    title: 'Success',
-    isValid: () => true,
-    back: null,
-    next: {
-      label: 'Start Again',
-      action: () => {
-        form.defaults({
-          group_id: undefined,
-          owner_user_id: form.owner_user_id ?? undefined,
-          loan_type: '',
-          application_type: '',
-          finance_for_business_purposes: 'No',
-          person_1_first_name: '',
-          person_1_last_name: '',
-          person_1_mobile: '',
-          person_1_other_phone: '',
-          person_1_email: '',
-          notes: '',
-        });
-        form.reset();
-        selectedLoanType.value = undefined;
-        confirmBusinessUse.value = false;
-        acknowledgements.value = acknowledgements.value.map((ack) => ({
-          ...ack,
-          value: false,
-        }));
-        acceptedAcknowledgements.value = [];
-        stepper.goTo('requirements');
+    customer_details: {
+      title: 'Customer Details',
+      isValid: () => true,
+      back: {
+        label: 'Back',
+        action: () => {
+          stepper.goToPrevious();
+        },
+      },
+      next: {
+        label: 'Create Tick n Flick',
+        action: () => submit(),
       },
     },
-  },
-});
+    success: {
+      title: 'Success',
+      isValid: () => true,
+      back: null,
+      next: {
+        label: 'Start Again',
+        action: () => {
+          form.defaults({
+            group_id: undefined,
+            owner_user_id: form.owner_user_id ?? undefined,
+            loan_type: '',
+            application_type: '',
+            finance_for_business_purposes: 'No',
+            person_1_first_name: '',
+            person_1_last_name: '',
+            person_1_mobile: '',
+            person_1_other_phone: '',
+            person_1_email: '',
+            notes: '',
+          });
+          form.reset();
+          selectedLoanType.value = undefined;
+          confirmBusinessUse.value = false;
+          acknowledgements.value = acknowledgements.value.map((ack) => ({
+            ...ack,
+            value: false,
+          }));
+          acceptedAcknowledgements.value = [];
+          stepper.goTo('requirements');
+        },
+      },
+    },
+  });
 
-function onBack() {
-  window.location.href = route('inertia.new-referral');
-}
+  function onBack() {
+    window.location.href = route('inertia.new-referral');
+  }
 </script>
 
 <template>

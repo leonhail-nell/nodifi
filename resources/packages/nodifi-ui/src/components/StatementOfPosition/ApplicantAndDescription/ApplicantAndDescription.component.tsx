@@ -2,8 +2,8 @@ import { FieldWrapper, LayoutGrid, PrefillAssetsLiabilitiesDialog } from '@/comp
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { StatementOfPositionFormSchemaType } from '@/schemas';
-import { EnumsKind } from '@/types/enums';
 import { Autocomplete, ListItem, ListItemText, TextField } from '@mui/material';
+import { EnumsKind } from '@nodifi/types';
 import { memo, useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

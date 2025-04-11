@@ -1,6 +1,8 @@
 import { BalloonMethods, BrokerageMethods, DateFormat, QuoteType, TypeOfBrokerageMethods } from '@/constants';
 import { CreateQuoteRequest } from '@/hooks';
 import { QuoteFormSchemaType } from '@/schemas';
+import { transformCurrencyToStringNumeric } from '@/utils';
+import { maskitoParseNumber } from '@maskito/kit';
 import {
   EnumsQuoteElectricVehicle,
   NodifiEnumValuesAppLoanType,
@@ -14,9 +16,7 @@ import {
   TypeOfNodifiEnumValuesPaymentTerm,
   TypeOfNodifiEnumValuesResidentialSituation,
   TypeOfNodifiEnumValuesSaleType,
-} from '@/types/enums';
-import { transformCurrencyToStringNumeric } from '@/utils';
-import { maskitoParseNumber } from '@maskito/kit';
+} from '@nodifi/types';
 import { format } from 'date-fns';
 
 export const transformRunQuoteResponse = (

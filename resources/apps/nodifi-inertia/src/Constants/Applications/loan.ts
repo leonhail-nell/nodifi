@@ -1,4 +1,5 @@
-import { NodifiEnumValuesAppLoanType, type ApplicationConfiguration } from '@/Types';
+import { type ApplicationConfiguration } from '@/Types';
+import { NodifiEnumValuesAppLoanType } from '@nodifi/types';
 
 export const LoanRows = {
   Lender: 'actual-lender-quote-algorithm-slug',

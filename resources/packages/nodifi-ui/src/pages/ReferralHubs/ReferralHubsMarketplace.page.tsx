@@ -8,9 +8,9 @@ import {
 } from '@/components';
 import { AssetFinanceExchangeLogo } from '@/constants';
 import { useCurrentUser } from '@/hooks';
-import { EnumsCrm } from '@/types/enums';
 import HubOutlined from '@mui/icons-material/HubOutlined';
 import { Box, Stack, Typography } from '@mui/material';
+import { EnumsCrm } from '@nodifi/types';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 

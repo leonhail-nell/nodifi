@@ -1,6 +1,6 @@
 import { AccordionSelector } from '@/components/common';
 import { SaveScenarioFacilitySchemaType } from '@/schemas';
-import { EnumsCommercialLendingFacilityType } from '@/types/enums';
+import { EnumsCommercialLendingFacilityType } from '@nodifi/types';
 import { t } from 'i18next';
 import { useFormContext } from 'react-hook-form';
 

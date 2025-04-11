@@ -1,9 +1,9 @@
 import { DatePickerField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/components';
 import { DateFormat, EmploymentJobStatusOptions, IncomeSituationOptions } from '@/constants';
 import { EditIncomeFormSchemaType } from '@/schemas';
-import { NodifiEnumKindsIncome } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';
+import { NodifiEnumKindsIncome } from '@nodifi/types';
 import { differenceInMonths } from 'date-fns';
 import { Control, Controller, UseFormRegister, useFormState, useWatch } from 'react-hook-form';
 

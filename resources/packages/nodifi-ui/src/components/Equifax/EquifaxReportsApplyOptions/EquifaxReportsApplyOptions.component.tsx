@@ -2,13 +2,13 @@ import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, LayoutGridProp
 import { EquifaxCommercialAccountTypeOptions, EquifaxConsumerAccountTypeOptions } from '@/constants';
 import { EquifaxReportsApplyOptionsSchemaType } from '@/schemas';
 import { EquifaxAccountTypeCodeOptionsType } from '@/types';
+import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
+import Grid from '@mui/material/Grid2';
 import {
   EquifaxEnumsConsentAndReport,
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsInterfaceScoreCard,
-} from '@/types/enums';
-import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
-import Grid from '@mui/material/Grid2';
+} from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

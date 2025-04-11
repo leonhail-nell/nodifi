@@ -3,13 +3,6 @@ import { AppLoanTypeNameMap, ApplicantTypeMap, IndustryEnumMap, IndustryNameMap 
 import { useBrokerHubContext } from '@/providers';
 import { TypeOfApplicantType, TypeOfLoanType } from '@/types';
 import {
-  NodifiBrokerBibleEnumsApplicationType,
-  TypeOfNodifiBrokerBibleEnumsApplicationType,
-  TypeOfNodifiBrokerBibleEnumsCategory,
-  TypeOfNodifiBrokerBibleEnumsIndustry,
-  TypeOfNodifiEnumValuesAppLoanType,
-} from '@/types/enums';
-import {
   Box,
   Button,
   FormControl,
@@ -21,6 +14,13 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import {
+  NodifiBrokerBibleEnumsApplicationType,
+  TypeOfNodifiBrokerBibleEnumsApplicationType,
+  TypeOfNodifiBrokerBibleEnumsCategory,
+  TypeOfNodifiBrokerBibleEnumsIndustry,
+  TypeOfNodifiEnumValuesAppLoanType,
+} from '@nodifi/types';
 import { kebabCase } from 'lodash';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';

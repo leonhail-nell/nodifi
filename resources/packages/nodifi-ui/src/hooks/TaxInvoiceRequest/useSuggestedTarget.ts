@@ -3,7 +3,7 @@ import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 export const useSuggestedTarget = (

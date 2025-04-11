@@ -1,9 +1,9 @@
 import { FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
 import { NumberOfPeriodsOptions, defaultFinancialScorecardItem } from '@/constants';
 import { FinancialScorecardFormSchemaType } from '@/schemas';
-import { CalculatorsFinancialScorecardsEnumsPeriodType } from '@/types/enums';
 import { calculateYearsToAdd, generateYearOptions } from '@/utils';
 import { Autocomplete, TextField } from '@mui/material';
+import { CalculatorsFinancialScorecardsEnumsPeriodType } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useCallback, useEffect } from 'react';
 import { Controller, useFieldArray, useFormContext, useFormState } from 'react-hook-form';

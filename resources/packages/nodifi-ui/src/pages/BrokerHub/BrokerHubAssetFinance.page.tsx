@@ -9,17 +9,17 @@ import {
 } from '@/components';
 import { AppLoanTypeNameMap, DEFAULT_INDEX } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
-import {
-  NodifiBrokerBibleEnumsApplicantType,
-  NodifiBrokerBibleEnumsApplicationType,
-  NodifiBrokerBibleEnumsLoanType,
-} from '@/types/enums';
 import Business from '@mui/icons-material/Business';
 import CarRental from '@mui/icons-material/CarRental';
 import Note from '@mui/icons-material/Note';
 import Person from '@mui/icons-material/Person';
 import Work from '@mui/icons-material/Work';
 import { Box, Stack, Typography } from '@mui/material';
+import {
+  NodifiBrokerBibleEnumsApplicantType,
+  NodifiBrokerBibleEnumsApplicationType,
+  NodifiBrokerBibleEnumsLoanType,
+} from '@nodifi/types';
 import { useNavigate } from 'react-router-dom';
 
 export const BrokerHubAssetFinancePage = () => {

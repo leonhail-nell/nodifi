@@ -1,4 +1,4 @@
-import { NodifiEnumValuesApplicationType, type TypeOfNodifiEnumValuesApplicationType } from '@/Types';
+import { NodifiEnumValuesApplicationType, type TypeOfNodifiEnumValuesApplicationType } from '@nodifi/types';
 import { type RouterGlobal } from 'momentum-trail';
 
 export const ApplicationActions = {

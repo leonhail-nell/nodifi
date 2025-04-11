@@ -3,14 +3,14 @@ import { DateFormat, Modal, PeopleFrequencyOptions } from '@/constants';
 import { useAddAddress, useAddress, useModal, useUpdateAddress } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditAddressDrawerSchemaType, editAddressDrawerSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
 import {
   NodifiEnumValuesFinancialInstitution,
   NodifiEnumValuesOccupancySituation,
   NodifiEnumValuesResidentialSituation,
-} from '@/types/enums';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
-import { DesktopDatePicker } from '@mui/x-date-pickers';
+} from '@nodifi/types';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';

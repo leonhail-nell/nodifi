@@ -9,8 +9,8 @@ import {
   EquifaxPPSRSearchMethodOptions,
 } from '@/constants';
 import { EquifaxPPSRSearchSchemaType } from '@/schemas';
-import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@/types/enums';
 import { Autocomplete, Checkbox, Divider, FormControlLabel, Stack, TextField } from '@mui/material';
+import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

@@ -10,13 +10,13 @@ import {
 } from '@/constants';
 import { useApplicationType, useFeatureAccess } from '@/hooks';
 import { useNavigationContext } from '@/providers';
+import { ensurePersonOrBusinessKindId } from '@/utils';
+import { Button, List, Stack, Typography } from '@mui/material';
 import {
   NodifiEnumKindsBusiness,
   TypeOfNodifiEnumApplicantType,
   TypeOfNodifiEnumValuesApplicationType,
-} from '@/types/enums';
-import { ensurePersonOrBusinessKindId } from '@/utils';
-import { Button, List, Stack, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { Link, NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
 

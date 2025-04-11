@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { EquifaxReportRequestDetailsSchemaType, EquifaxReportsScoreSeekerOptionsSchemaType } from '@/schemas';
-import { EquifaxEnumsStatus } from '@/types/enums';
+import { EquifaxEnumsStatus } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 type ScoreSeekerReportResponse = App.Equifax.Data.EquifaxReportData & {

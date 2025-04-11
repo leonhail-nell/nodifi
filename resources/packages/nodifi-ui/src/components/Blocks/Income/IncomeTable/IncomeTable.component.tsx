@@ -1,6 +1,6 @@
 import { IncomeTableRow, StyledTableRow } from '@/components';
-import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { ComponentPropsWithoutRef } from 'react';
 
 interface IncomeTableProps extends Omit<ComponentPropsWithoutRef<typeof TableContainer>, 'onClick'> {

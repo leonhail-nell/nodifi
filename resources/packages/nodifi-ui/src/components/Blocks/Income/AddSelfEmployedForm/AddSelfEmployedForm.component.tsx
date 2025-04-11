@@ -7,8 +7,8 @@ import {
 } from '@/components';
 import { DateFormat, IncomeSituationOptions, SelfEmployedEmploymentJobStatusOptions } from '@/constants';
 import { EditIncomeFormSchemaType } from '@/schemas';
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Autocomplete, Stack, TextField } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export const AddSelfEmployedForm = () => {

@@ -1,9 +1,9 @@
 import { useToggleApplicationLocked } from '@/hooks';
-import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import LockOpenIcon from '@mui/icons-material/LockOpen';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { Button, IconButton, Stack, Tooltip, Typography } from '@mui/material';
+import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
 import { MouseEvent, useCallback, useMemo } from 'react';
 
 export interface ApplicationStatusStageProps {

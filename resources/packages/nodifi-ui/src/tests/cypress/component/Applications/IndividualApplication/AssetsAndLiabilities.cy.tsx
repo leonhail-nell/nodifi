@@ -1,10 +1,10 @@
+import { application, assetsAndLiabilities, financialScorecardCalculator, person, roleTree } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
   NodifiEnumApplicantType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesLoanType,
-} from '@/types/enums';
-import { application, assetsAndLiabilities, financialScorecardCalculator, person, roleTree } from '@cy/fixtures';
+} from '@nodifi/types';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 

@@ -1,4 +1,4 @@
-import { EnumsConnectorTypeSlug } from '@/types/enums';
+import { EnumsConnectorTypeSlug } from '@nodifi/types';
 import { ReactElement } from 'react';
 import {
   CapitalSettingsDescription,

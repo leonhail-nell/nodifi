@@ -1,7 +1,7 @@
 import { ApplicantSituationCommercialCardProps, KeyValue } from '@/components';
 import { DateFormat } from '@/constants';
-import { NodifiEnumValuesIncomeVerificationMethod } from '@/types/enums';
 import { Grid } from '@mui/material';
+import { NodifiEnumValuesIncomeVerificationMethod } from '@nodifi/types';
 import { format } from 'date-fns';
 
 export function ApplicantSituationCardCommercial({

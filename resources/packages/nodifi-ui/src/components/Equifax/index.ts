@@ -10,7 +10,7 @@ export * from './EquifaxReportIndex';
 export * from './EquifaxReportIndexFilter';
 export * from './EquifaxReportRequestDetails';
 export * from './EquifaxReportRunning';
-export * from './EquifaxReportSummary';
 export * from './EquifaxReportsApplyOptions';
 export * from './EquifaxReportsScoreSeekerOptions';
+export * from './EquifaxReportSummary';
 export * from './EquifaxScoreSeekerDetails';

@@ -2,10 +2,10 @@ import { BaseDrawer, FieldWrapper, GlassGuide, LayoutGrid, YearField } from '@/c
 import { Modal, conditionOptions } from '@/constants';
 import { useModal } from '@/hooks';
 import { SecuritiesEditFormSchemaType } from '@/schemas';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { itemExists } from '@/utils';
 import Search from '@mui/icons-material/Search';
 import { Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { memo, useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

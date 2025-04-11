@@ -1,5 +1,5 @@
 import { NodifiEnumKindsReferenceType } from '@/types';
-import { NodifiEnumKindsReference } from '@/types/enums';
+import { NodifiEnumKindsReference } from '@nodifi/types';
 
 /**
  * Returns a typed Reference kind id from a string. Excluding the parent kind 6-1

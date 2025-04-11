@@ -1,16 +1,16 @@
 import { NavigationCard, PageContainer, PageTitle } from '@/components';
 import { useBrokerHubContext } from '@/providers';
-import {
-  NodifiBrokerBibleEnumsApplicantType,
-  NodifiBrokerBibleEnumsCategory,
-  NodifiBrokerBibleEnumsLoanType,
-  NodifiEnumValuesAppLoanType,
-} from '@/types/enums';
 import CurrencyExchange from '@mui/icons-material/CurrencyExchange';
 import DesignServices from '@mui/icons-material/DesignServices';
 import Healing from '@mui/icons-material/Healing';
 import HomeWork from '@mui/icons-material/HomeWork';
 import { Box, Stack, Typography } from '@mui/material';
+import {
+  NodifiBrokerBibleEnumsApplicantType,
+  NodifiBrokerBibleEnumsCategory,
+  NodifiBrokerBibleEnumsLoanType,
+  NodifiEnumValuesAppLoanType,
+} from '@nodifi/types';
 import { Link } from 'react-router-dom';
 
 export const BrokerHubCommercialFinancePage = () => {

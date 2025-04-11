@@ -1,4 +1,5 @@
-import { NodifiEnumKindsAsset, NodifiEnumKindsLiability, type ApplicationConfiguration } from '@/Types';
+import { type ApplicationConfiguration } from '@/Types';
+import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@nodifi/types';
 
 export const AssetRows = {
   Address: 'address',

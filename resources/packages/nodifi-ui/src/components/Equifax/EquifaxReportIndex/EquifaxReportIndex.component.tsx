@@ -9,7 +9,6 @@ import {
 } from '@/constants';
 import { useEquifaxReports, useEquifaxSummary, useModal } from '@/hooks';
 import { EquifaxFilters, EquifaxReportHistoryQuery } from '@/types';
-import { EquifaxEnumsReportType, EquifaxEnumsStatus, TypeOfEquifaxEnumsStatus } from '@/types/enums';
 import { isKeywordPresent } from '@/utils';
 import FileOpenOutlined from '@mui/icons-material/FileOpenOutlined';
 import FilterList from '@mui/icons-material/FilterList';
@@ -30,6 +29,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { EquifaxEnumsReportType, EquifaxEnumsStatus, TypeOfEquifaxEnumsStatus } from '@nodifi/types';
 import { compareDesc, format, parseISO } from 'date-fns';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';

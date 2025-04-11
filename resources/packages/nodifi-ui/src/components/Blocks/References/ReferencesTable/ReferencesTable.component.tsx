@@ -1,8 +1,8 @@
 import { ActionsMenu } from '@/components/common';
 import { StyledTableRow } from '@/components/Tables';
-import { NodifiEnumValuesRelationship } from '@/types/enums';
 import { formatPhoneWithPattern } from '@/utils';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { NodifiEnumValuesRelationship } from '@nodifi/types';
 import { memo, useMemo } from 'react';
 
 interface ReferencesTableProps {

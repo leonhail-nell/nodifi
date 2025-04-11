@@ -8,10 +8,6 @@ import {
 import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
 import { UseModalReturn, useModal } from '@/hooks';
 import { CollectedPeriodsType, FinancialScorecardFormSchemaType, IncomeExpenseAdjustmentSchemaType } from '@/schemas';
-import {
-  CalculatorsFinancialScorecardsEnumsDataType,
-  TypeOfCalculatorsFinancialScorecardsEnumsDataType,
-} from '@/types/enums';
 import { formatCurrency } from '@/utils';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import {
@@ -27,6 +23,10 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import {
+  CalculatorsFinancialScorecardsEnumsDataType,
+  TypeOfCalculatorsFinancialScorecardsEnumsDataType,
+} from '@nodifi/types';
 import { useCallback, useState } from 'react';
 import { Controller, useFormContext, useFormState } from 'react-hook-form';
 import { IncomeAdjustmentDrawer } from './IncomeAdjustmentDrawer.component';

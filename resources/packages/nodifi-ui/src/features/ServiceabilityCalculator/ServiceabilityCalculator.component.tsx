@@ -14,15 +14,15 @@ import { NodifiIntegrations } from '@/constants';
 import { useEmbed, useServiceabilityCalculator } from '@/hooks';
 import { ServiceabilityCalculatorSchemaType, serviceabilityCalculatorSchema } from '@/schemas';
 import { FormHandle } from '@/types';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Stack, Typography } from '@mui/material';
 import {
   EnumsAuState,
   NodifiServiceabilityEnumRelationshipStatus,
   NodifiServiceabilityEnumResidentialStatus,
   TypeOfNodifiServiceabilityEnumRelationshipStatus,
   TypeOfNodifiServiceabilityEnumResidentialStatus,
-} from '@/types/enums';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack, Typography } from '@mui/material';
+} from '@nodifi/types';
 import { debounce } from 'lodash';
 import { forwardRef, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

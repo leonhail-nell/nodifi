@@ -9,7 +9,6 @@ import {
   usePaginatedPeopleCalculator,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import FilterList from '@mui/icons-material/FilterList';
@@ -28,6 +27,7 @@ import {
   Tabs,
   Typography,
 } from '@mui/material';
+import { TypeOfCalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

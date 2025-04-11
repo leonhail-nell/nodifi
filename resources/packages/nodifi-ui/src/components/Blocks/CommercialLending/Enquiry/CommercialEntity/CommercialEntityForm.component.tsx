@@ -1,11 +1,11 @@
 import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField, TextEditorField } from '@/components';
 import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
 import { CommercialEntitySchemaType } from '@/schemas';
-import { EnumsTrustType, NodifiEnumKindsBusiness } from '@/types/enums';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
 import { Alert, AlertTitle, Autocomplete, Button, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { EnumsTrustType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 type CommercialEntityForm = {

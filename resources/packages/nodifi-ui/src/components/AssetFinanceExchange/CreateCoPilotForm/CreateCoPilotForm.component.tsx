@@ -1,7 +1,7 @@
 import { FieldWrapper, ToggleButtonField } from '@/components/Forms';
 import { CreateCoPilotApplicationSchemaType } from '@/schemas/CreateCoPilotApplication.schema';
-import { EnumsApplicationsProductType, NodifiEnumApplicantType } from '@/types/enums';
 import { Box, Button, Divider, Stack, TextField, ToggleButton } from '@mui/material';
+import { EnumsApplicationsProductType, NodifiEnumApplicantType } from '@nodifi/types';
 import { Control, UseFormRegister, useFormState, useWatch } from 'react-hook-form';
 
 interface CreateCoPilotFormProps {

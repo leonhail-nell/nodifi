@@ -1,5 +1,5 @@
-import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@/types/enums';
 import { getFinancialYearEnd, getFinancialYearStart } from '@/utils';
+import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@nodifi/types';
 import { format, isWithinInterval } from 'date-fns';
 import { isEmpty } from 'lodash';
 import z from 'zod';

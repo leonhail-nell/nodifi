@@ -14,8 +14,8 @@ import {
   SectionHeader,
 } from '@/components';
 import { useApplication, useGetIndividualPersonDetails } from '@/hooks';
-import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Divider, Stack, Typography } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -61,7 +61,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
     <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 2, pb: 0 }}>
       <ScrollToSection
         sections={sections}
-        renderContent={({ refs, currentSection, handleScrollToSection }) => (
+        renderContent={({ registerRef, currentSection, handleScrollToSection }) => (
           <>
             <Stack spacing={2}>
               <NavigationBack to={'../../'} label={'Back'} direction={'column'} buttonProps={{ fullWidth: true }} />
@@ -92,7 +92,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
             </Stack>
 
             <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'auto' }}>
-              <Stack spacing={2} ref={(el) => (refs['details'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('details', el)}>
                 <SectionHeader title={'Details'} onEdit={handleDetailsEdit} />
 
                 <PersonalDetails person={individualPersonData!.personDetails} />
@@ -117,7 +117,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
                 </Stack>
               </Stack>
 
-              <Stack spacing={2} ref={(el) => (refs['generalExpenses'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('generalExpenses', el)}>
                 <SectionHeader title={'General Expenses'} onEdit={handleGeneralExpensesEdit} />
 
                 <Stack spacing={2}>
@@ -144,7 +144,7 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
                 </Stack>
               </Stack>
 
-              <Stack spacing={2} ref={(el) => (refs['assetsLiabilities'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('assetsLiabilities', el)}>
                 <SectionHeader title={'Assets & Liabilities'} onEdit={handleAssetsLiabilitiesEdit} />
 
                 <AssetsAndLiabilitiesTable

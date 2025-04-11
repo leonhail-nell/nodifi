@@ -1,4 +1,4 @@
-import { EquifaxEnumsSearchMethod } from '@/types/enums';
+import { EquifaxEnumsSearchMethod } from '@nodifi/types';
 import z from 'zod';
 
 export const EquifaxPPSRSearchSchema = z

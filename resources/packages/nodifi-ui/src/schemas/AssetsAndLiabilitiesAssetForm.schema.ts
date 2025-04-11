@@ -1,4 +1,4 @@
-import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@/types/enums';
+import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import { t } from 'i18next';
 import { z } from 'zod';
 

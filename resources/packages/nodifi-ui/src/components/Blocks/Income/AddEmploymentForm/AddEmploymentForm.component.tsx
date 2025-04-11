@@ -1,9 +1,9 @@
 import { AddressField, DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat, IncomeSituationOptions } from '@/constants';
 import { EditIncomeFormSchemaType } from '@/schemas';
-import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
+import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 type AddEmploymentFormProps = {

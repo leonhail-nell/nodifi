@@ -1,4 +1,4 @@
-import { TypeOfEnumsReferralHubsReferralHubFeeType, TypeOfEnumsReferralHubsReferralHubLoanType } from './enums';
+import { TypeOfEnumsReferralHubsReferralHubFeeType, TypeOfEnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 
 export type DashboardFiltersType = {
   dateFrom: {

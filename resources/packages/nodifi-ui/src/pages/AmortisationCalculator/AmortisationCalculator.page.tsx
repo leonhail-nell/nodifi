@@ -22,14 +22,14 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, Stack } from '@mui/material';
 import {
   CalculatorsEnumsCalculatorType,
   CalculatorsStructuredPaymentsEnumsPaymentFrequency,
   EnumsFinancialMethod,
   NodifiEnumValuesPaymentTerm,
-} from '@/types/enums';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Stack } from '@mui/material';
+} from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

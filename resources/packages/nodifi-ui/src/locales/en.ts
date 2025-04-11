@@ -16,7 +16,7 @@ import {
   NodifiEnumValuesEmploymentJobStatus,
   NodifiEnumValuesFrequency,
   NodifiEnumValuesIncomeSituation,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 import translation from 'zod-i18n-map/locales/en/zod.json';
 

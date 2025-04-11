@@ -1,76 +1,76 @@
 <script setup lang="ts">
-import { RadioButtonSelection } from '@/Components';
-import { OwnerAssignment } from '@/Components/Common';
-import { useSharedData } from '@/Composables';
-import { BusinessApplicantType, ConsumerApplicantType, loanTypes } from '@/Constants/Applications/createApplication';
-import type { Option } from '@/Types';
-import { NodifiEnumValuesAppLoanType } from '@/Types';
-import { Head, useForm } from '@inertiajs/vue3';
-import { route } from 'momentum-trail';
-import Button from 'primevue/button';
-import Checkbox from 'primevue/checkbox';
-import { computed, ref } from 'vue';
+  import { RadioButtonSelection } from '@/Components';
+  import { OwnerAssignment } from '@/Components/Common';
+  import { useSharedData } from '@/Composables';
+  import { BusinessApplicantType, ConsumerApplicantType, loanTypes } from '@/Constants/Applications/createApplication';
+  import type { Option } from '@/Types';
+  import { Head, useForm } from '@inertiajs/vue3';
+  import { NodifiEnumValuesAppLoanType } from '@nodifi/types';
+  import { route } from 'momentum-trail';
+  import Button from 'primevue/button';
+  import Checkbox from 'primevue/checkbox';
+  import { computed, ref } from 'vue';
 
-defineProps<{
-  application: App.Data.Applications.ApplicationData;
-  nodifiCloudAccessToken: string;
-}>();
+  defineProps<{
+    application: App.Data.Applications.ApplicationData;
+    nodifiCloudAccessToken: string;
+  }>();
 
-const { user } = useSharedData();
-const selectedLoanType = ref<Option>();
-const selectedApplicantType = ref<Option>();
-const confirmBusinessUse = ref(false);
-const selectedUser = ref<App.Data.UserData | App.Data.UserListData | undefined>();
-const selectedGroup = ref<App.Data.Groups.GroupData | App.Data.Groups.GroupListData | undefined>();
+  const { user } = useSharedData();
+  const selectedLoanType = ref<Option>();
+  const selectedApplicantType = ref<Option>();
+  const confirmBusinessUse = ref(false);
+  const selectedUser = ref<App.Data.UserData | App.Data.UserListData | undefined>();
+  const selectedGroup = ref<App.Data.Groups.GroupData | App.Data.Groups.GroupListData | undefined>();
 
-const isBusinessUse = computed(() => {
-  return (
-    selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.CommercialAsset ||
-    selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.BusinessFunding
+  const isBusinessUse = computed(() => {
+    return (
+      selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.CommercialAsset ||
+      selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.BusinessFunding
+    );
+  });
+
+  const applicantTypes = computed(() => {
+    switch (isBusinessUse.value) {
+      case true:
+        return BusinessApplicantType;
+      case false:
+        return ConsumerApplicantType;
+      default:
+        return [];
+    }
+  });
+
+  const createApplicationDisabled = computed(
+    () =>
+      (isBusinessUse.value && !confirmBusinessUse.value) ||
+      !selectedUser.value ||
+      !selectedGroup.value ||
+      !selectedLoanType.value ||
+      !selectedApplicantType.value
   );
-});
 
-const applicantTypes = computed(() => {
-  switch (isBusinessUse.value) {
-    case true:
-      return BusinessApplicantType;
-    case false:
-      return ConsumerApplicantType;
-    default:
-      return [];
+  function onSelectLoanType(value: string | boolean) {
+    selectedLoanType.value = loanTypes(user).find((option) => option.id === value);
+    selectedApplicantType.value = undefined;
+    confirmBusinessUse.value = false;
   }
-});
 
-const createApplicationDisabled = computed(
-  () =>
-    (isBusinessUse.value && !confirmBusinessUse.value) ||
-    !selectedUser.value ||
-    !selectedGroup.value ||
-    !selectedLoanType.value ||
-    !selectedApplicantType.value
-);
+  function onSelectApplicantType(value: string | boolean) {
+    selectedApplicantType.value = applicantTypes.value.find((option) => option.id === value);
+  }
 
-function onSelectLoanType(value: string | boolean) {
-  selectedLoanType.value = loanTypes(user).find((option) => option.id === value);
-  selectedApplicantType.value = undefined;
-  confirmBusinessUse.value = false;
-}
+  const form = useForm({});
 
-function onSelectApplicantType(value: string | boolean) {
-  selectedApplicantType.value = applicantTypes.value.find((option) => option.id === value);
-}
-
-const form = useForm({});
-
-function handleSubmit() {
-  form
-    .transform(() => ({
-      group_id: selectedGroup.value?.id,
-      owner_user_id: selectedUser.value?.id,
-      template: selectedApplicantType.value?.id,
-    }))
-    .submit('post', route('inertia.applications.store'));
-}
+  function handleSubmit() {
+    form
+      .transform(() => ({
+        group_id: selectedGroup.value?.id,
+        owner_user_id: selectedUser.value?.id,
+        template: selectedApplicantType.value?.id,
+      }))
+      .submit('post', route('inertia.applications.store'));
+  }
 </script>
 
 <template>
@@ -106,14 +106,20 @@ function handleSubmit() {
         </div>
         <div v-if="selectedLoanType">
           <div class="text-xl font-semibold text-neutral-800">Applicant Type</div>
-          <div class="my-4 flex" v-if="isBusinessUse">
+          <div
+            class="my-4 flex"
+            v-if="isBusinessUse"
+          >
             <Checkbox
               class="confirmBusinessUse"
               input-id="confirmBusinessUse"
               v-model="confirmBusinessUse"
               :binary="true"
             />
-            <label for="confirmBusinessUse" class="ml-2 cursor-pointer leading-6">
+            <label
+              for="confirmBusinessUse"
+              class="ml-2 cursor-pointer leading-6"
+            >
               I confirm that the asset being purchased is for more than 50% business use
             </label>
           </div>

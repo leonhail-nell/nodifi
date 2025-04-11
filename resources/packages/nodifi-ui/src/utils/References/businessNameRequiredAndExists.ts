@@ -1,4 +1,4 @@
-import { NodifiEnumValuesRelationship } from '@/types/enums';
+import { NodifiEnumValuesRelationship } from '@nodifi/types';
 
 /**
  * Checks if the business name is required based on the relationship and if it exists.

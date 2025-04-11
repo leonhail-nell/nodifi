@@ -1,8 +1,8 @@
 import { NavigationCard } from '@/components';
 import { useDocuments } from '@/hooks';
-import { TypeOfEnumsDocument } from '@/types/enums';
 import DocumentScanner from '@mui/icons-material/DocumentScanner';
 import { CircularProgress, Grid, Typography } from '@mui/material';
+import { TypeOfEnumsDocument } from '@nodifi/types';
 import { ReactElement, useCallback, useMemo } from 'react';
 import { Descriptions, DocumentsToDisplay, ListDocumentsProps } from './ListDocuments.types';
 

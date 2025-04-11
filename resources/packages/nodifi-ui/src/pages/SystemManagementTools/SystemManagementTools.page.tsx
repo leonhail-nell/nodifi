@@ -1,5 +1,5 @@
 import { useCurrentUser } from '@/hooks';
-import { EnumsCrm } from '@/types/enums';
+import { EnumsCrm } from '@nodifi/types';
 import { MyCRMEmbeddedToolsPage } from './MyCRMEmbeddedTools.page';
 import { NodifiCRMEmbeddedToolsPage } from './NodifiCRMEmbeddedTools.page';
 

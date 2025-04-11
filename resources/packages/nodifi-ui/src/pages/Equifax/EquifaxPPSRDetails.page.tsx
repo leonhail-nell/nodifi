@@ -10,7 +10,7 @@ import {
 } from '@/components';
 import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
 import { useEquifaxGetPPSRDetails } from '@/hooks';
-import { EquifaxEnumsStatus } from '@/types/enums';
+import { EquifaxEnumsStatus } from '@nodifi/types';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EquifaxPPSRDetailsPage = () => {

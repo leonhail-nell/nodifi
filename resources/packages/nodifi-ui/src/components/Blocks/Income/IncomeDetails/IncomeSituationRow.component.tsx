@@ -1,8 +1,8 @@
 import { KeyValue, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
-import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Box } from '@mui/material';
+import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { format } from 'date-fns';
 
 type IncomeSituationRowProps = {

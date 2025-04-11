@@ -1,4 +1,4 @@
-import { EnumsApplicationsProductType, NodifiEnumApplicantType } from '@/types/enums';
+import { EnumsApplicationsProductType, NodifiEnumApplicantType } from '@nodifi/types';
 import { t } from 'i18next';
 import { z } from 'zod';
 

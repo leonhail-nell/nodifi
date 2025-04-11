@@ -1,4 +1,4 @@
-import { EnumsCommercialLendingFacilityType } from '@/types/enums';
+import { EnumsCommercialLendingFacilityType } from '@nodifi/types';
 import z from 'zod';
 
 export const facilitySetupSchema = z.object({

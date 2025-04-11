@@ -1,4 +1,4 @@
-import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { differenceInMonths } from 'date-fns';
 import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';

@@ -1,4 +1,4 @@
-import { TypeOfEnablementEnumsIndividualDetailsStatus } from './enums';
+import { TypeOfEnablementEnumsIndividualDetailsStatus } from '@nodifi/types';
 
 export type NodeData = {
   nodeId: string;

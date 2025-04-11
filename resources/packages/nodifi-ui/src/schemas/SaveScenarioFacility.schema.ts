@@ -2,7 +2,7 @@ import {
   EnumsCommercialLendingFacilityType,
   EnumsCommercialLendingProduct,
   EnumsCommercialLendingRepaymentType,
-} from '@/types/enums';
+} from '@nodifi/types';
 import z from 'zod';
 
 export const saveScenarioFacilitySchema = z.object({

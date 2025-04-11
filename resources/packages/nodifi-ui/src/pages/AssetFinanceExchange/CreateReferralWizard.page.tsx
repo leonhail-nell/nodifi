@@ -12,16 +12,16 @@ import { NodifiIntegrations } from '@/constants';
 import { useCreateReferral, useEmbed, useGetReferralHubs, useStepper } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CreateReferralWizardSchemaType, createReferralWizardSchema } from '@/schemas';
-import {
-  EnumsReferralHubsReferralHubAgreementStatus,
-  EnumsReferralHubsReferralHubLoanType,
-  TypeOfEnumsReferralHubsReferralHubLoanType,
-} from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
 import Send from '@mui/icons-material/Send';
+import {
+  EnumsReferralHubsReferralHubAgreementStatus,
+  EnumsReferralHubsReferralHubLoanType,
+  TypeOfEnumsReferralHubsReferralHubLoanType,
+} from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';

@@ -1,8 +1,8 @@
 import { ApplicationOwner, LayoutGrid, RadioCheckField } from '@/components';
 import { useApplicationOwnerAccess } from '@/hooks';
 import { CreateApplicationSchemaSchemaType } from '@/schemas';
-import { EnumsApplicationsRoleType } from '@/types/enums';
 import { Checkbox, FormControlLabel, FormHelperText, RadioGroup, Stack, Typography } from '@mui/material';
+import { EnumsApplicationsRoleType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 

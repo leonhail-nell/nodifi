@@ -8,9 +8,9 @@ import {
 } from '@/components';
 import { TargetMarketDeterminationLink } from '@/constants';
 import { EditCpdDocumentSchemaType } from '@/schemas';
-import { EnumsReferralHubsReferralHubFeeType } from '@/types/enums';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { Alert, AlertTitle, Divider, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 import { useFormContext } from 'react-hook-form';
 
 type CpddDocumentEditorFormProps = {

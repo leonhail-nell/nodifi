@@ -7,8 +7,8 @@ import {
   ToggleButtonField,
 } from '@/components';
 import { SecuritiesEditFormSchemaType, VendorDetailsSchemaType } from '@/schemas';
-import { EnumsPurchasesVendorType, TypeOfEnumsPurchasesVendorType } from '@/types/enums';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { EnumsPurchasesVendorType, TypeOfEnumsPurchasesVendorType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 

@@ -3,7 +3,7 @@ import {
   NodifiEnumFuelType,
   NodifiEnumTransmission,
   NodifiEnumValuesCondition,
-} from '@/types/enums';
+} from '@nodifi/types';
 
 export const conditionOptions = [
   {

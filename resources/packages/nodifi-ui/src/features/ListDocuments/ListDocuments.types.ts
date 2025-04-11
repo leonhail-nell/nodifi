@@ -1,4 +1,4 @@
-import { EnumsDocument, TypeOfEnumsDocument } from '@/types/enums';
+import { EnumsDocument, TypeOfEnumsDocument } from '@nodifi/types';
 
 export const Descriptions: Partial<Record<TypeOfEnumsDocument, string>> = {
   [EnumsDocument.TaxInvoiceRequest]:

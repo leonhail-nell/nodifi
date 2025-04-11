@@ -19,7 +19,7 @@ import {
   NodifiEnumKindsPerson,
   TypeOfNodifiEnumKindsBusiness,
   TypeOfNodifiEnumKindsPerson,
-} from '@/types/enums';
+} from '@nodifi/types';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 

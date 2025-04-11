@@ -2,9 +2,9 @@ import { FieldWrapper } from '@/components';
 import { DateFormat, EQUIFAX_FILTER_REPORT_DEFAULT_VALUE, EQUIFAX_FILTER_USER_DEFAULT_VALUE, Modal } from '@/constants';
 import { useDefaultGroupUsers, useModal } from '@/hooks';
 import { EquifaxFilters } from '@/types';
-import { EquifaxEnumsReportType } from '@/types/enums';
 import { Button, MenuItem, Popover, Select, Stack } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { EquifaxEnumsReportType } from '@nodifi/types';
 import { format } from 'date-fns';
 import { ReactElement, useCallback, useEffect, useState } from 'react';
 

@@ -1,4 +1,4 @@
-import { CalculatorsEnumsCalculatorType, TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType, TypeOfCalculatorsEnumsCalculatorType } from '@nodifi/types';
 
 export const CalculatorTypeSlug: {
   [key in TypeOfCalculatorsEnumsCalculatorType]: string;

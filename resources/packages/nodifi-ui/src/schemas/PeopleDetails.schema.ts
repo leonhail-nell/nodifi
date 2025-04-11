@@ -1,5 +1,5 @@
-import { NodifiEnumValuesGender, NodifiEnumValuesMaritalStatus } from '@/types/enums';
 import { dateInUtc, isNull, isOver18, isValidAustralianPhoneNumber } from '@/utils';
+import { NodifiEnumValuesGender, NodifiEnumValuesMaritalStatus } from '@nodifi/types';
 import { t } from 'i18next';
 import z from 'zod';
 

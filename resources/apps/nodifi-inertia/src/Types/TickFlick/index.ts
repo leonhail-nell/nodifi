@@ -1,4 +1,5 @@
-import { type Option, type TypeOfNodifiEnumValuesApplicationType, type TypeOfNodifiEnumValuesLoanType } from '@/Types';
+import { type Option } from '@/Types';
+import { type TypeOfNodifiEnumValuesApplicationType, type TypeOfNodifiEnumValuesLoanType } from '@nodifi/types';
 
 export type TickFlickLoanTypeOption = Option & {
   loanType: TypeOfNodifiEnumValuesLoanType;

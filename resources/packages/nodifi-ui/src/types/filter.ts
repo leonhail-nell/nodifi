@@ -1,4 +1,4 @@
-import { TypeOfEnumsAbrEntityStatus, TypeOfEnumsAuState } from './enums';
+import { TypeOfEnumsAbrEntityStatus, TypeOfEnumsAuState } from '@nodifi/types';
 
 export type FilterMethod = 'State' | 'Postcode';
 

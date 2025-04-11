@@ -61,7 +61,7 @@ export const IndividualBusinessDetails = ({
     <PageContent sx={{ height: '100%', minHeight: 0, overflow: 'hidden', mt: 2, pb: 0 }}>
       <ScrollToSection
         sections={sections}
-        renderContent={({ refs, currentSection, handleScrollToSection }) => (
+        renderContent={({ registerRef, currentSection, handleScrollToSection }) => (
           <>
             <Stack spacing={2}>
               <NavigationBack to={'../../'} label={'Back'} direction={'column'} buttonProps={{ fullWidth: true }} />
@@ -92,7 +92,7 @@ export const IndividualBusinessDetails = ({
             </Stack>
 
             <Stack flexGrow={1} spacing={4} pb={4} sx={{ overflow: 'auto' }}>
-              <Stack spacing={2} ref={(el) => (refs['details'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('details', el)}>
                 <SectionHeader title={'Details'} onEdit={handleDetailsEdit} />
 
                 <BusinessDetails
@@ -101,13 +101,13 @@ export const IndividualBusinessDetails = ({
                 />
               </Stack>
 
-              <Stack spacing={2} ref={(el) => (refs['financials'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('financials', el)}>
                 <SectionHeader title={'Financials'} onEdit={handleFinancialsEdit} />
 
                 <BusinessFinancials income={individualBusinessData!.businessIncome} />
               </Stack>
 
-              <Stack spacing={2} ref={(el) => (refs['assetsLiabilities'] = el)}>
+              <Stack spacing={2} ref={(el) => registerRef('assetsLiabilities', el)}>
                 <SectionHeader title={'Assets & Liabilities'} onEdit={handleAssetsLiabilitiesEdit} />
 
                 <AssetsAndLiabilitiesTable

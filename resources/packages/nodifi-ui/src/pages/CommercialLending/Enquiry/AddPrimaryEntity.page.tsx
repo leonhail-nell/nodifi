@@ -10,8 +10,8 @@ import {
 import { useAddPrimaryBorrower, useEditPrimaryEntity, useExistingBusinesses, usePrimaryEntity } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
-import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';

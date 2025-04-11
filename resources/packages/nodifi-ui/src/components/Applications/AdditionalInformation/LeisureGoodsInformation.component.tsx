@@ -1,7 +1,7 @@
 import { KeyValue, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { formatNumber, itemDoesNotExist, itemExists } from '@/utils';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { format } from 'date-fns';
 import { memo } from 'react';
 

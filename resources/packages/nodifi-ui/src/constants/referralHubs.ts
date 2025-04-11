@@ -1,4 +1,4 @@
-import { EnumsReferralHubsReferralHubLoanType } from '@/types/enums';
+import { EnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 
 export const availabilityTypes = {
   open: 'Open',

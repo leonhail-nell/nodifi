@@ -1,7 +1,7 @@
 import { useHttpClientContext } from '@/providers';
 import { EquifaxPPSRSearchSchemaType } from '@/schemas';
 import { PpsrAttachmentsType } from '@/types';
-import { EquifaxEnumsStatus } from '@/types/enums';
+import { EquifaxEnumsStatus } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 
 type PPSRDetailsResponse = App.Equifax.Data.EquifaxReportData & {

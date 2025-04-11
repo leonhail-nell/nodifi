@@ -1,0 +1,9 @@
+{
+  "name": "@nodifi/tsconfig",
+  "version": "0.0.1",
+  "files": [
+    "base.json",
+    "app-library.json",
+    "package-library.json"
+  ]
+}

@@ -11,13 +11,13 @@ import {
   RentalIncomeRow,
   SelfEmployedRow,
 } from '@/components';
+import { itemDoesNotExist, itemExists } from '@/utils';
+import { Stack } from '@mui/material';
 import {
   NodifiEnumKindsIncome,
   NodifiEnumValuesIncomeSituation,
   TypeOfNodifiEnumValuesIncomeSituation,
-} from '@/types/enums';
-import { itemDoesNotExist, itemExists } from '@/utils';
-import { Stack } from '@mui/material';
+} from '@nodifi/types';
 import { AdditionalCommentsRow } from './AdditionalCommentsRow.component';
 
 type IncomeTableCardProps = {

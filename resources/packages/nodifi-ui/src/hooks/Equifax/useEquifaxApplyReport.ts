@@ -1,7 +1,7 @@
 import { useHttpClientContext } from '@/providers';
 import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
 import { TypeOfEquifaxReportMethodEnum } from '@/types';
-import { TypeOfEquifaxEnumsFormRequestPermissionType } from '@/types/enums';
+import { TypeOfEquifaxEnumsFormRequestPermissionType } from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 

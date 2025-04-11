@@ -1,5 +1,5 @@
-import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@/types/enums';
 import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
+import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import { t } from 'i18next';
 import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';

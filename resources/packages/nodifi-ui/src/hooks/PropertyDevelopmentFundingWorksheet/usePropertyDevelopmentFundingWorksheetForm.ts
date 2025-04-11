@@ -4,8 +4,8 @@ import {
   useGetPropertyDevelopmentFundingWorksheetCalculator,
 } from '@/hooks';
 import { partySchema, propertyDevelopmentFundingWorksheetFormSchema } from '@/schemas';
-import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { t } from 'i18next';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';

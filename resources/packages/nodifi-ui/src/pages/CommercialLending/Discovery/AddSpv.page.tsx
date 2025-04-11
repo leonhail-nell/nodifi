@@ -10,8 +10,8 @@ import {
 import { useAddSpv, useExistingBusinesses } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
-import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 

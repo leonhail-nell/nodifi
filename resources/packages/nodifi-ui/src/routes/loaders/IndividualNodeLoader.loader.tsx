@@ -6,7 +6,7 @@ import {
   IndividualCommercialPersonDetails,
   IndividualPersonDetails,
 } from '@/pages';
-import { NodifiEnumKindsPerson } from '@/types/enums';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { useParams } from 'react-router-dom';
 
 export const IndividualNodeLoader = () => {

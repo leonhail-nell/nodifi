@@ -1,8 +1,8 @@
 import { DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
 import { CitizenshipInformationSchemaType } from '@/schemas';
-import { NodifiEnumValuesCountry, NodifiEnumValuesVisa } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
+import { NodifiEnumValuesCountry, NodifiEnumValuesVisa } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

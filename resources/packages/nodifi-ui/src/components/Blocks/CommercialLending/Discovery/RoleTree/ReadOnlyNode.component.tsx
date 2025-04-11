@@ -1,6 +1,6 @@
 import { Node } from '@/components';
 import { NodeData } from '@/types';
-import { NodifiEnumKindsPart } from '@/types/enums';
+import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Handle, HandleType, NodeProps, Position } from 'reactflow';

@@ -6,9 +6,9 @@ import {
   residentialStatusOptions,
 } from '@/constants';
 import { ApplicantSituationFormCommercialSchemaType } from '@/schemas';
-import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesResidentialSituation } from '@/types/enums';
 import { Autocomplete, Box, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesResidentialSituation } from '@nodifi/types';
 import { isNull } from 'lodash';
 import { Controller, useFormContext } from 'react-hook-form';
 

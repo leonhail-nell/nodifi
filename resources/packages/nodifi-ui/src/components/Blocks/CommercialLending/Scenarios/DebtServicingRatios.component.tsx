@@ -8,9 +8,9 @@ import {
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { EditScenarioSchemaType } from '@/schemas';
-import { EnumsCommercialLendingDebtServicingMethod } from '@/types/enums';
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 
 interface DebtServicingRatiosProps {

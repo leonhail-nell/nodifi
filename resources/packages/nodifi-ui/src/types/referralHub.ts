@@ -1,4 +1,4 @@
-import { TypeOfEnumsReferralHubsReferralHubLoanType } from './enums';
+import { TypeOfEnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 
 export type TypeofReferralHubFilter = {
   name?: string;

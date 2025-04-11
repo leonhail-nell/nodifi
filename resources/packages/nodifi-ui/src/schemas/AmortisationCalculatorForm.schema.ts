@@ -1,6 +1,6 @@
 import { ProductType } from '@/constants';
-import { EnumsFinancialMethod, NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm } from '@/types/enums';
 import { dateInUtc, itemExists } from '@/utils';
+import { EnumsFinancialMethod, NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import { z } from 'zod';
 
 export const amortisationCalculatorFormSchema = z

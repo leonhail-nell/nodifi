@@ -7,8 +7,8 @@ import {
 import { Modal } from '@/constants';
 import { useFinancialScorecard, useModal } from '@/hooks';
 import { FinancialScorecardFormSchemaType } from '@/schemas';
-import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@/types/enums';
 import { Stack } from '@mui/material';
+import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@nodifi/types';
 import debounce from 'lodash/debounce';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
