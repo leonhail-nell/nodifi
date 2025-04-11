@@ -24,6 +24,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\Nodifi\Support\SplitCalculator;
 use App\Observers\Application\ApplicationObserver;
 use App\User;
@@ -428,11 +429,27 @@ class Application extends Model
     }
 
     /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
+     */
+    public function peopleOnPartTree(): Collection
+    {
+        return PartTree::make($this)->people();
+    }
+
+    /**
      * Return businesses attached.
      */
     public function businesses(): HasMany
     {
         return $this->hasMany(Business::class);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Business>
+     */
+    public function businessesOnPartTree(): Collection
+    {
+        return PartTree::make($this)->businesses();
     }
 
     public function trusts(): HasMany

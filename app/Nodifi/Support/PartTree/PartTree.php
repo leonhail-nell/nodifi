@@ -68,7 +68,7 @@ final readonly class PartTree
     /**
      * Get the SPV structures attached to this part tree.
      *
-     * @return \Illuminate\Support\Collection<App\Models\Application\Part>
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Part>
      */
     public function specialPurposeVehicles(): Collection
     {
@@ -82,7 +82,7 @@ final readonly class PartTree
     /**
      * Get the key contacts attached to this part tree.
      *
-     * @return \Illuminate\Support\Collection<App\Models\Application\Person>
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
      */
     public function keyContacts(): Collection
     {
@@ -97,7 +97,7 @@ final readonly class PartTree
     /**
      * Get all people attached to this part tree.
      *
-     * @return \Illuminate\Support\Collection<App\Models\Application\Person>
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Person>
      *
      * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
      */
@@ -111,7 +111,7 @@ final readonly class PartTree
     /**
      * Get all businesses attached to this part tree.
      *
-     * @return \Illuminate\Support\Collection<App\Models\Application\Business>
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Business>
      *
      * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
      */
@@ -125,7 +125,7 @@ final readonly class PartTree
     /**
      * Get all entities attached to this part tree.
      *
-     * @return \Illuminate\Support\Collection<App\Models\Application\Person|App\Models\Application\Business|App\Models\Application\Reference>
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Person|\App\Models\Application\Business|\App\Models\Application\Reference>
      *
      * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
      */
@@ -147,7 +147,7 @@ final readonly class PartTree
      * @template TWhereInstanceOf
      *
      * @param  array<array-key, class-string<TWhereInstanceOf>>  $type
-     * @return \Illuminate\Support\Collection<App\Models\Application\Person|App\Models\Application\Business>
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Person|\App\Models\Application\Business>
      */
     public function applicants(array|string $type = []): Collection
     {
@@ -168,7 +168,7 @@ final readonly class PartTree
     /**
      * Get all parts currently used in this part tree.
      *
-     * @return \Illuminate\Support\Collection<App\Models\Application\Part>
+     * @return \Illuminate\Support\Collection<\App\Models\Application\Part>
      *
      * @throws \App\Nodifi\Support\PartTree\PartTreeException If the tree has a cyclic dependency.
      */

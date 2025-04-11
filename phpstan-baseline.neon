@@ -966,11 +966,6 @@ parameters:
 			path: app/ApplicationForms/CommercialScenarios/Controllers/CalculateDebtServicingRatiosController.php
 
 		-
-			message: "#^Parameter \\#1 \\.\\.\\.\\$businesses of method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\Models\\\\Application\\\\Calculator\\>\\:\\:forBusinesses\\(\\) expects App\\\\Models\\\\Application\\\\Business\\|string, App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Business given\\.$#"
-			count: 1
-			path: app/ApplicationForms/CommercialScenarios/Controllers/GetAvailableScorecardsController.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ApplicationForms/CommercialScenarios/Data/DebtServicingRatios/AvailableServicing.php
@@ -36482,71 +36477,6 @@ parameters:
 
 		-
 			message: "#^Cannot call method hasConsolidatedGroup\\(\\) on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:applicants\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Business\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:applicants\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Person\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:businesses\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Business\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:businesses\\(\\) should return Illuminate\\\\Support\\\\Collection&iterable\\<App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Business\\> but returns Illuminate\\\\Support\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Business\\>\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:entities\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Business\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:entities\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Person\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:entities\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Reference\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:keyContacts\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Person\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:parts\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Part\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:people\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Person\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:people\\(\\) should return Illuminate\\\\Support\\\\Collection&iterable\\<App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Person\\> but returns Illuminate\\\\Support\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Person\\>\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:specialPurposeVehicles\\(\\) has invalid return type App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Part\\.$#"
-			count: 1
-			path: app/Nodifi/Support/PartTree/PartTree.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Support\\\\PartTree\\\\PartTree\\:\\:specialPurposeVehicles\\(\\) should return Illuminate\\\\Support\\\\Collection&iterable\\<App\\\\Nodifi\\\\Support\\\\PartTree\\\\App\\\\Models\\\\Application\\\\Part\\> but returns Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Part\\>\\.$#"
 			count: 1
 			path: app/Nodifi/Support/PartTree/PartTree.php
 
