@@ -11,7 +11,6 @@ use App\Leads\Data\LeadData;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
-use App\Models\Model;
 use App\Nodifi\Enum\Values;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
@@ -38,16 +37,15 @@ class CreateLead
             return null;
         }
 
-        // We create the application without events, otherwise the status and stage are overridden
-        $application = Model::withoutEvents(fn () => Application::forceCreate([
-            // Because we create without events, we need to explicitly set the GUID.
-            // Failing to do so triggers SF to try and create another application.
-            'guid' => Str::uuid(),
+        $application = Application::forceCreate([
             'owner_user_id' => $owner->id,
             'group_id' => $group->id,
+        ]);
+
+        $application->update([
             'status' => Values\ApplicationStatus::draft(),
             'stage' => Values\ApplicationStage::active(),
-        ]));
+        ]);
 
         $application->lead()->create([
             'application_type' => Values\ApplicationType::consumerIndividual()->value,

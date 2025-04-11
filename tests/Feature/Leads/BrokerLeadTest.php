@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Leads;
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\User;
+use Illuminate\Support\Facades\Queue;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseHas;
@@ -32,7 +34,11 @@ it('it cant create a lead using a PAT without a scope', function () {
         ->assertForbidden();
 });
 
-it('it can create a lead using a PAT', function () {
+it('it can create a lead using a PAT and triggers box creation', function () {
+    Queue::fake([
+        CreateFoldersForApplication::class,
+    ]);
+
     $user = User::factory()->b2b()->withDefaultGroup()->active()->create();
 
     $leadToken = $user->createToken('Lead Token', ['leads.submit'])->accessToken;
@@ -69,4 +75,6 @@ it('it can create a lead using a PAT', function () {
         'status' => 'Draft',
         'stage' => 'Active',
     ]);
+
+    Queue::assertPushed(CreateFoldersForApplication::class);
 });
