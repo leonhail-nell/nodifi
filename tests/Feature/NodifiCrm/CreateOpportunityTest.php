@@ -13,6 +13,7 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\Form;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncApplicationEntities;
+use App\NodifiCRM\Jobs\SyncApplicationIndividuals;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
@@ -154,42 +155,6 @@ it('does not push a opportunity to NodifiCRM if not for a hub with the trigger a
         'person_1_mobile' => '0400000000',
         'purchase_1_purchase_price' => 32000,
         'form' => Form::afxCoPilot()->value,
-        'application_id' => $application->id,
-    ]);
-
-    PushApplicationToNodifiCrm::dispatchSync($application);
-});
-
-it('prevents pushing an opportunity to NodifiCRM if not from an AFX co-pilot lead source', function () {
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldNotHaveBeenCalled();
-    });
-
-    $this->coPilotHub->update(['trigger_assister_submission' => true]);
-
-    $introducer = User::factory()->create([
-        'id' => '885043203943370752',
-        'first_name' => 'Distinguished',
-        'last_name' => 'Introducer',
-        'email' => 'distinguished.introducer@lmgaf.test',
-    ]);
-
-    $application = Application::factory()->create([
-        'id' => '885042140821524480',
-        'owner_user_id' => $this->owner->id,
-        'group_id' => $this->coPilotHub->group->id,
-        'referred_by_id' => $introducer->id,
-        'referred_to_id' => $this->coPilotHub->id,
-    ]);
-
-    Lead::factory()->withoutApplication()->create([
-        'finance_for_business_purposes' => 'Yes',
-        'person_1_email' => 'lorenza.ruecker@example.net',
-        'person_1_first_name' => 'Lorenza',
-        'person_1_last_name' => 'Ruecker',
-        'person_1_mobile' => '0400000000',
-        'purchase_1_purchase_price' => 32000,
-        'form' => Form::tickNFlick()->value,
         'application_id' => $application->id,
     ]);
 
@@ -592,4 +557,396 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
         ->toBe(1)
         ->and($application->assisterSubmissions()->first())
         ->external_reference->toBe('0059200000B4ZbxAAG');
+});
+
+it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer tick flick and sync relevant individuals on application', function () {
+    Queue::fake([
+        SyncApplicationToNodifiCrm::class,
+        SyncTRODataToNodifiCrm::class,
+        SyncApplicationIndividuals::class,
+        SyncApplicationEntities::class,
+        CreateFoldersForApplication::class,
+    ]);
+
+    $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAF',
+                ],
+            ],
+        ]);
+
+        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
+            'totalSize' => 2,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                    'Name' => 'Contact',
+                    'SobjectType' => 'Contact',
+                ],
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                    'Name' => 'Organisation',
+                    'SobjectType' => 'Account',
+                ],
+            ],
+        ]);
+
+        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '420' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                ],
+            ],
+        ]);
+
+        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                ],
+            ],
+        ]);
+
+        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
+            'method' => 'PATCH',
+            'body' => [
+                'RecordTypeId' => '0059200000B4ZbxAAG',
+                'EntityType__c' => 'Company',
+                'AgreementType__c' => 'LMG',
+                'Type' => 'MyCRM',
+                'OwnerId' => '0059200000B4ZbxAAF',
+                'Name' => 'My Group',
+                'Email__c' => null,
+                'Phone' => null,
+                'BusinessName__c' => 'My Group',
+                'BillingState' => null,
+                'IsIntroducer__c' => true,
+                'NodifiID__c' => '420',
+                'LMG_ServicePlanName__c' => null,
+                'LMG_ServicePlanCode__c' => null,
+                'LMG_EnterpriseId__c' => null,
+            ],
+        ])->andReturn([
+            'success' => true,
+            'id' => '0059200000B4ZbxAAG',
+        ]);
+
+        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
+            'method' => 'PATCH',
+            'body' => [
+                'RecordTypeId' => '0059200000B4ZbxAAG',
+                'OwnerId' => '0059200000B4ZbxAAF',
+                'FirstName' => 'Distinguished',
+                'LastName' => 'Introducer',
+                'MobilePhone' => '0411111112',
+                'Email' => 'distinguished.introducer@lmgaf.test',
+                'OtherState' => null,
+                'AccountId' => '0059200000B4ZbxAAG',
+                'IsIntroducer__c' => true,
+                'NodifiID__c' => '885043203943370752',
+            ],
+        ])->andReturn([
+            'success' => true,
+            'id' => '0059200000B4ZbxAAG',
+        ]);
+
+        $mock->shouldReceive('sobjects')->with('Opportunity', [
+            'method' => 'POST',
+            'body' => [
+                'Name' => 'Partner Industries',
+                'NodifiApplication__c' => '885042140821524480',
+                'NodifiApplicationExternalID__c' => '885042140821524480',
+                'Introducer__c' => '0059200000B4ZbxAAG',
+                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
+                'PreferredLoanAmount__c' => 35_000,
+                'FinanceForBusinessUse__c' => 'No',
+                'Lender__c' => null,
+                'Amount' => 2_644,
+                'NetAmountFinanced__c' => 39_000,
+                'StageName' => 'Draft',
+                'LoanTerm__c' => 60,
+                'BalloonAmount__c' => 2_000,
+                'BrokerGroupID__c' => '196608000000135168',
+                'ReferralType__c' => 'Tick n Flick',
+                'CloseDate' => '2024-07-26',
+                'RecordTypeId' => 'finance-opportunity-id',
+            ],
+        ])->andReturn([
+            'success' => true,
+            'id' => '0059200000B4ZbxAAG',
+        ]);
+    });
+
+    $introducer = User::factory()
+        ->withDefaultGroup([
+            'id' => 420,
+            'crm' => Crm::MyCRM->value,
+            'name' => 'My Group',
+        ])
+        ->create([
+            'id' => '885043203943370752',
+            'first_name' => 'Distinguished',
+            'last_name' => 'Introducer',
+            'phone' => '0411111112',
+            'email' => 'distinguished.introducer@lmgaf.test',
+        ]);
+
+    $application = Application::factory()
+        ->consumerIndividualNbs()
+        ->createQuietly([
+            'id' => '885042140821524480',
+            'name' => 'Partner Industries',
+            'owner_user_id' => $this->owner->id,
+            'group_id' => $this->coPilotHub->group->id,
+            'referred_by_id' => $introducer->id,
+            'referred_to_id' => $this->coPilotHub->id,
+        ]);
+
+    Lead::factory()->withoutApplication()->create([
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'jane.smith@example.net',
+        'person_1_first_name' => 'Jane',
+        'person_1_last_name' => 'Smith',
+        'person_1_mobile' => '0400000000',
+        'purchase_1_purchase_price' => 32000,
+        'form' => Form::myCrmTickFlick()->value,
+        'application_id' => $application->id,
+    ]);
+
+    PushApplicationToNodifiCrm::dispatchSync($application->refresh());
+
+    Queue::assertPushed(SyncApplicationIndividuals::class, function ($job) use ($application) {
+        return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
+    });
+    Queue::assertNotPushed(SyncApplicationEntities::class);
+
+    expect($application->assisterSubmissions()->count())
+        ->toBe(0);
+
+    expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAG');
+});
+
+it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial tick flick and sync relevant entities on application', function () {
+    Queue::fake([
+        SyncApplicationToNodifiCrm::class,
+        SyncTRODataToNodifiCrm::class,
+        SyncApplicationIndividuals::class,
+        SyncApplicationEntities::class,
+        CreateFoldersForApplication::class,
+    ]);
+
+    $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '{$this->owner->id}'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAF',
+                ],
+            ],
+        ]);
+
+        $mock->shouldReceive('query')->with("SELECT Id, Name, sObjectType FROM RecordType WHERE sObjectType = 'Account' OR sObjectType = 'Contact'")->andReturn([
+            'totalSize' => 2,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAG',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                    'Name' => 'Contact',
+                    'SobjectType' => 'Contact',
+                ],
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAG',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                    'Name' => 'Organisation',
+                    'SobjectType' => 'Account',
+                ],
+            ],
+        ]);
+
+        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '420' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                ],
+            ],
+        ]);
+
+        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                ],
+            ],
+        ]);
+
+        $mock->shouldReceive('sobjects')->with('Account/0059200000B4ZbxAAG', [
+            'method' => 'PATCH',
+            'body' => [
+                'RecordTypeId' => '0059200000B4ZbxAAG',
+                'EntityType__c' => 'Company',
+                'AgreementType__c' => 'LMG',
+                'Type' => 'MyCRM',
+                'OwnerId' => '0059200000B4ZbxAAF',
+                'Name' => 'My Group',
+                'Email__c' => null,
+                'Phone' => null,
+                'BusinessName__c' => 'My Group',
+                'BillingState' => null,
+                'IsIntroducer__c' => true,
+                'NodifiID__c' => '420',
+                'LMG_ServicePlanName__c' => null,
+                'LMG_ServicePlanCode__c' => null,
+                'LMG_EnterpriseId__c' => null,
+            ],
+        ])->andReturn([
+            'success' => true,
+            'id' => '0059200000B4ZbxAAG',
+        ]);
+
+        $mock->shouldReceive('sobjects')->with('Contact/0059200000B4ZbxAAG', [
+            'method' => 'PATCH',
+            'body' => [
+                'RecordTypeId' => '0059200000B4ZbxAAG',
+                'OwnerId' => '0059200000B4ZbxAAF',
+                'FirstName' => 'Distinguished',
+                'LastName' => 'Introducer',
+                'MobilePhone' => '0411111112',
+                'Email' => 'distinguished.introducer@lmgaf.test',
+                'OtherState' => null,
+                'AccountId' => '0059200000B4ZbxAAG',
+                'IsIntroducer__c' => true,
+                'NodifiID__c' => '885043203943370752',
+            ],
+        ])->andReturn([
+            'success' => true,
+            'id' => '0059200000B4ZbxAAG',
+        ]);
+
+        $mock->shouldReceive('sobjects')->with('Opportunity', [
+            'method' => 'POST',
+            'body' => [
+                'Name' => 'Partner Industries',
+                'NodifiApplication__c' => '885042140821524480',
+                'NodifiApplicationExternalID__c' => '885042140821524480',
+                'Introducer__c' => '0059200000B4ZbxAAG',
+                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
+                'PreferredLoanAmount__c' => 35_000,
+                'FinanceForBusinessUse__c' => 'Yes',
+                'Lender__c' => null,
+                'Amount' => 2_644,
+                'NetAmountFinanced__c' => 39_000,
+                'StageName' => 'Draft',
+                'LoanTerm__c' => 60,
+                'BalloonAmount__c' => 2_000,
+                'BrokerGroupID__c' => '196608000000135168',
+                'ReferralType__c' => 'Tick n Flick',
+                'CloseDate' => '2024-07-26',
+                'RecordTypeId' => 'finance-opportunity-id',
+            ],
+        ])->andReturn([
+            'success' => true,
+            'id' => '0059200000B4ZbxAAG',
+        ]);
+    });
+
+    $introducer = User::factory()
+        ->withDefaultGroup([
+            'id' => 420,
+            'crm' => Crm::MyCRM->value,
+            'name' => 'My Group',
+        ])
+        ->create([
+            'id' => '885043203943370752',
+            'first_name' => 'Distinguished',
+            'last_name' => 'Introducer',
+            'phone' => '0411111112',
+            'email' => 'distinguished.introducer@lmgaf.test',
+        ]);
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->createQuietly([
+            'id' => '885042140821524480',
+            'name' => 'Partner Industries',
+            'owner_user_id' => $this->owner->id,
+            'group_id' => $this->coPilotHub->group->id,
+            'referred_by_id' => $introducer->id,
+            'referred_to_id' => $this->coPilotHub->id,
+        ]);
+
+    Lead::factory()->withoutApplication()->create([
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'jane.smith@example.net',
+        'person_1_first_name' => 'Jane',
+        'person_1_last_name' => 'Smith',
+        'person_1_mobile' => '0400000000',
+        'purchase_1_purchase_price' => 32000,
+        'form' => Form::myCrmTickFlick()->value,
+        'application_id' => $application->id,
+    ]);
+
+    PushApplicationToNodifiCrm::dispatchSync($application->refresh());
+
+    Queue::assertPushed(SyncApplicationEntities::class, function ($job) use ($application) {
+        return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
+    });
+    Queue::assertNotPushed(SyncApplicationIndividuals::class);
+
+    expect($application->assisterSubmissions()->count())
+        ->toBe(0);
+
+    expect($application->lead->nodifi_crm_reference)->toBe('0059200000B4ZbxAAG');
 });

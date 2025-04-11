@@ -15,7 +15,7 @@ final readonly class Organisation implements Arrayable
         private ?string $entityType,
         private ?string $abn,
         private ?string $acn,
-        private ?string $name,
+        public ?string $name,
     ) {}
 
     public static function fromBusiness(Business $business): self

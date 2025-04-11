@@ -112,12 +112,23 @@ describe(SyncApplicationEntities::class, function () {
                 'success' => true,
             ])->once();
 
+            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
+                'method' => 'PATCH',
+                'body' => [
+                    'AccountId' => 'account123',
+                ],
+            ])->andReturn([
+                'id' => 'fake-opportunity-id',
+                'success' => true,
+            ])->once();
+
             $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
                 'method' => 'POST',
                 'body' => [
                     'Opportunity__c' => 'fake-opportunity-id',
                     'Account__c' => 'account123',
                     'Role__c' => 'Applicant',
+                    'Name' => 'Test Business Name',
                 ],
             ])->andReturn([
                 'id' => 'account-opportunity-role-1',
@@ -145,6 +156,7 @@ describe(SyncApplicationEntities::class, function () {
                     'Opportunity__c' => 'fake-opportunity-id',
                     'Account__c' => 'account122',
                     'Role__c' => 'Partner',
+                    'Name' => 'Child Test Business',
                 ],
             ])->andReturn([
                 'id' => 'account-opportunity-role-2',
@@ -197,8 +209,8 @@ describe(SyncApplicationEntities::class, function () {
                 'body' => [
                     'OpportunityId' => 'fake-opportunity-id',
                     'ContactId' => 'contact121',
-                    'isPrimary' => false,
-                    'Role' => 'Partner',
+                    'IsPrimary' => false,
+                    'Role' => 'Key Person',
                 ],
             ])->andReturn([
                 'id' => 'link121',
@@ -211,7 +223,7 @@ describe(SyncApplicationEntities::class, function () {
                     'AccountId' => 'account123',
                     'ContactId' => 'contact121',
                     'IsActive' => true,
-                    'Roles' => json_encode(['Partner']),
+                    'Roles' => 'Partner',
                 ],
             ])->andReturn([
                 'id' => 'link122',
@@ -296,12 +308,23 @@ describe(SyncApplicationEntities::class, function () {
                 'success' => true,
             ])->once();
 
+            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
+                'method' => 'PATCH',
+                'body' => [
+                    'AccountId' => 'account123',
+                ],
+            ])->andReturn([
+                'id' => 'fake-opportunity-id',
+                'success' => true,
+            ])->once();
+
             $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
                 'method' => 'POST',
                 'body' => [
                     'Opportunity__c' => 'fake-opportunity-id',
                     'Account__c' => 'account123',
                     'Role__c' => 'Applicant',
+                    'Name' => 'Test Business Name',
                 ],
             ])->andReturn([
                 'id' => 'account-opportunity-role-1',
@@ -329,6 +352,7 @@ describe(SyncApplicationEntities::class, function () {
                     'Opportunity__c' => 'fake-opportunity-id',
                     'Account__c' => 'account122',
                     'Role__c' => 'Partner',
+                    'Name' => 'Child Test Business',
                 ],
             ])->andReturn([
                 'id' => 'account-opportunity-role-2',
@@ -368,6 +392,7 @@ describe(SyncApplicationEntities::class, function () {
                     'Opportunity__c' => 'fake-opportunity-id',
                     'Account__c' => 'account121',
                     'Role__c' => 'Beneficial Owner',
+                    'Name' => 'Next Child Test Business',
                 ],
             ])->andReturn([
                 'id' => 'account-opportunity-role-2',
@@ -420,8 +445,8 @@ describe(SyncApplicationEntities::class, function () {
                 'body' => [
                     'OpportunityId' => 'fake-opportunity-id',
                     'ContactId' => 'contact121',
-                    'isPrimary' => false,
-                    'Role' => 'Director',
+                    'IsPrimary' => false,
+                    'Role' => 'Key Person',
                 ],
             ])->andReturn([
                 'id' => 'link121',
@@ -434,7 +459,7 @@ describe(SyncApplicationEntities::class, function () {
                     'AccountId' => 'account121',
                     'ContactId' => 'contact121',
                     'IsActive' => true,
-                    'Roles' => json_encode(['Director']),
+                    'Roles' => 'Director',
                 ],
             ])->andReturn([
                 'id' => 'link122',
@@ -510,12 +535,23 @@ describe(SyncApplicationEntities::class, function () {
                 'success' => true,
             ])->once();
 
+            $mock->shouldReceive('sobjects')->with('Opportunity/fake-opportunity-id', [
+                'method' => 'PATCH',
+                'body' => [
+                    'AccountId' => 'account123',
+                ],
+            ])->andReturn([
+                'id' => 'fake-opportunity-id',
+                'success' => true,
+            ])->once();
+
             $mock->shouldReceive('sobjects')->with('Account_Opportunity_Role__c', [
                 'method' => 'POST',
                 'body' => [
                     'Opportunity__c' => 'fake-opportunity-id',
                     'Account__c' => 'account123',
                     'Role__c' => 'Applicant',
+                    'Name' => 'Business 123456789',
                 ],
             ])->andReturn([
                 'id' => 'account-opportunity-role-1',
@@ -543,6 +579,7 @@ describe(SyncApplicationEntities::class, function () {
                     'Opportunity__c' => 'fake-opportunity-id',
                     'Account__c' => 'account122',
                     'Role__c' => 'Partner',
+                    'Name' => 'Business 123456799',
                 ],
             ])->andReturn([
                 'id' => 'account-opportunity-role-2',
@@ -595,8 +632,8 @@ describe(SyncApplicationEntities::class, function () {
                 'body' => [
                     'OpportunityId' => 'fake-opportunity-id',
                     'ContactId' => 'contact121',
-                    'isPrimary' => false,
-                    'Role' => 'Partner',
+                    'IsPrimary' => false,
+                    'Role' => 'Key Person',
                 ],
             ])->andReturn([
                 'id' => 'link121',
@@ -609,7 +646,7 @@ describe(SyncApplicationEntities::class, function () {
                     'AccountId' => 'account123',
                     'ContactId' => 'contact121',
                     'IsActive' => true,
-                    'Roles' => json_encode(['Partner']),
+                    'Roles' => 'Partner',
                 ],
             ])->andReturn([
                 'id' => 'link122',

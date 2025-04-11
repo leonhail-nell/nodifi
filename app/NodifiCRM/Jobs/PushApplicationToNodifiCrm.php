@@ -6,6 +6,8 @@ namespace App\NodifiCRM\Jobs;
 
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
+use App\Models\Application\Lead;
+use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\Assister as AssisterEnum;
 use App\NodifiCRM\Data\CoPilot;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -68,10 +70,13 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
 
             if (data_get($response, 'success') === true) {
                 Log::info('Opportunity pushed to NodifiCRM', ['response' => $response]);
+                $opportunityId = data_get($response, 'id');
 
-                $this->createAssisterSubmission($opportunityId = data_get($response, 'id'), $assisterId);
-
-                SyncApplicationEntities::dispatch($this->application, $opportunityId);
+                match (true) {
+                    $this->application->isCoPilot() => $this->handleCoPilotOpportunity($opportunityId, $assisterId),
+                    filled($lead = $this->application->lead) => $this->handleTickFlickOpportunity($lead, $opportunityId),
+                    default => Log::info('Unable to sync relevant Entities from the Application', ['application' => $this->application->id]),
+                };
 
                 return;
             }
@@ -88,18 +93,29 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
         }
     }
 
-    private function createAssisterSubmission(string $opportunityId, string $assisterId): void
+    private function handleCoPilotOpportunity(string $opportunityId, string $assisterId): void
     {
-        if (filled($this->application->getActiveAssisterSubmission())) {
-            Log::info('Active assister submission already exists for this co-pilot application', ['application' => $this->application->id]);
-
-            return;
+        if (is_null($this->application->getActiveAssisterSubmission())) {
+            $this->application->assisterSubmissions()->forceCreate([
+                'active' => true,
+                'external_reference' => $opportunityId,
+                'assister_id' => $assisterId,
+            ]);
         }
 
-        $this->application->assisterSubmissions()->forceCreate([
-            'active' => true,
-            'external_reference' => $opportunityId,
-            'assister_id' => $assisterId,
+        SyncApplicationEntities::dispatch($this->application, $opportunityId);
+    }
+
+    private function handleTickFlickOpportunity(Lead $lead, string $opportunityId): void
+    {
+        $lead->update([
+            'nodifi_crm_reference' => $opportunityId,
         ]);
+
+        match ($this->application->applicant_type) {
+            ApplicantType::business() => SyncApplicationEntities::dispatch($this->application, $opportunityId),
+            ApplicantType::person() => SyncApplicationIndividuals::dispatch($this->application, $opportunityId),
+            default => Log::info('Unable to sync relevant Entities from the Application due to unknown applicant type', ['application' => $this->application->id]),
+        };
     }
 }

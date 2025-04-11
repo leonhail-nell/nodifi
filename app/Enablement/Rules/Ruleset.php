@@ -356,14 +356,6 @@ class Ruleset
             'primaryBusinessLegalName' => [
                 'required_if:applicantType,businesses',
             ],
-            'missingResidentialSituationOnOccupancy' => [
-                'boolean',
-                'declined',
-            ],
-            'missingIncomeOnBusinessOrApplicant' => [
-                'boolean',
-                'declined',
-            ],
         ];
     }
 }

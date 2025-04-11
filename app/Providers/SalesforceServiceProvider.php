@@ -10,6 +10,7 @@ use App\NodifiCRM\Data\TROGenerator;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncApplicationEntities;
+use App\NodifiCRM\Jobs\SyncApplicationIndividuals;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncIntroducer as NodifiCRMSyncIntroducer;
 use App\NodifiCRM\Jobs\SyncPrivateIntroducer;
@@ -98,6 +99,7 @@ class SalesforceServiceProvider extends ServiceProvider
             TROGenerator::class => 'forrest.nodificrm',
             SyncApplicationsToNodifiCRM::class => 'forrest.nodificrm',
             SyncApplicationEntities::class => 'forrest.nodificrm',
+            SyncApplicationIndividuals::class => 'forrest.nodificrm',
             SyncPrivateIntroducer::class => 'forrest.nodificrm',
             SyncReferredByApplication::class => 'forrest.nodificrm',
             FinancialLogObserver::class => 'forrest.nodificrm',

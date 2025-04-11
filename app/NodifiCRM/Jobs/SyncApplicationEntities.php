@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Part;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\NodifiCRM\Data\Contact;
+use App\NodifiCRM\Data\OpportunityContactRoleData;
 use App\NodifiCRM\Data\Organisation;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
@@ -49,16 +50,21 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
     private function syncBusiness(Part $part, ?string $parentAccountId = null): void
     {
         Log::info('Syncing Organisation Account from Application', [
-            'data' => $accountData = Organisation::fromBusiness($part->child)->toArray(),
+            'data' => ($accountData = Organisation::fromBusiness($part->child))->toArray(),
         ]);
 
-        $response = $this->salesforceClient->sobjects('Account', ['method' => 'POST', 'body' => $accountData]);
+        $response = $this->salesforceClient->sobjects('Account', ['method' => 'POST', 'body' => $accountData->toArray()]);
         $organisationAccountId = $this->throwOrGetResponseId($response, 'Failed to Create Organisation Account');
+
+        if (is_null($parentAccountId)) {
+            $this->updatePrimaryAccountOnOpportunity($organisationAccountId);
+        }
 
         $response = $this->salesforceClient->sobjects('Account_Opportunity_Role__c', ['method' => 'POST', 'body' => [
             'Opportunity__c' => $this->opportunityId,
             'Account__c' => $organisationAccountId,
             'Role__c' => $part->kind_type?->toNodifiCrmRole(),
+            'Name' => $accountData->name,
         ]]);
         $this->throwOrGetResponseId($response, 'Failed to Link to an Opportunity');
 
@@ -90,6 +96,10 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
         $response = $this->salesforceClient->sobjects('Account', ['method' => 'POST', 'body' => $accountData]);
         $individualAccountId = $this->throwOrGetResponseId($response, 'Failed to Create Individual Account');
 
+        if (is_null($parentAccountId)) {
+            $this->updatePrimaryAccountOnOpportunity($individualAccountId);
+        }
+
         Log::info('Syncing Individual Contact from Application', [
             'data' => $contactData = Contact::fromPerson($part->child, $individualAccountId)->toArray(),
         ]);
@@ -97,12 +107,14 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
         $response = $this->salesforceClient->sobjects('Contact', ['method' => 'POST', 'body' => $contactData]);
         $individualContactId = $this->throwOrGetResponseId($response, 'Failed to Create Individual Contact');
 
-        $response = $this->salesforceClient->sobjects('OpportunityContactRole', ['method' => 'POST', 'body' => [
-            'OpportunityId' => $this->opportunityId,
-            'ContactId' => $individualContactId,
-            'isPrimary' => $part->isApplicant(),
-            'Role' => $part->kind_type?->toNodifiCrmRole(),
-        ]]);
+        $response = $this->salesforceClient->sobjects('OpportunityContactRole', [
+            'method' => 'POST',
+            'body' => (new OpportunityContactRoleData(
+                contactId: $individualContactId,
+                opportunityId: $this->opportunityId,
+                isPrimary: $part->isApplicant()
+            ))->toArray(),
+        ]);
         $this->throwOrGetResponseId($response, 'Failed to Link Contact to an Opportunity');
 
         if (filled($parentAccountId)) {
@@ -111,9 +123,7 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
                     'AccountId' => $parentAccountId,
                     'ContactId' => $individualContactId,
                     'IsActive' => true,
-                    'Roles' => [
-                        $part->kind_type?->toNodifiCrmRole(),
-                    ],
+                    'Roles' => $part->kind_type?->toNodifiCrmRole(),
                 ],
             ]);
 
@@ -121,7 +131,7 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
                 'AccountId' => $parentAccountId,
                 'ContactId' => $individualContactId,
                 'IsActive' => true,
-                'Roles' => json_encode([$part->kind_type?->toNodifiCrmRole()]),
+                'Roles' => $part->kind_type?->toNodifiCrmRole(),
             ]]);
             $this->throwOrGetResponseId($response, 'Failed to Link to a Parent Account');
         }
@@ -132,5 +142,15 @@ class SyncApplicationEntities extends NodifiCrmJob implements ShouldQueue
         throw_unless(data_get($response, 'success'), new RuntimeException($exceptionMessage ?? 'Salesforce response did not return successfully'));
 
         return data_get($response, 'id');
+    }
+
+    private function updatePrimaryAccountOnOpportunity(string $accountId): void
+    {
+        $this->salesforceClient->sobjects("Opportunity/{$this->opportunityId}", [
+            'method' => 'PATCH',
+            'body' => [
+                'AccountId' => $accountId,
+            ],
+        ]);
     }
 }
