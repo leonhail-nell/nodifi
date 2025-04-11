@@ -20,7 +20,8 @@ class WaleCalculator
         $totalSquareMetres = BigDecimal::of(
             $input->leases->toCollection()->sum->lettableArea
         );
-        $totalRentCost = Money::make(0)->add(...$input->leases->toCollection()->map->annualRent);
+        $totalRentCost = Money::make(0)
+            ->add(...$input->leases->toCollection()->map(fn ($l) => new Money($l->annualRent)));
 
         return new Output(
             leaseTotals: $input->leases->map(

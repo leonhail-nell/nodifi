@@ -81,3 +81,26 @@ it('handles if the totals sum to zero', function () {
         ->waleTotal->totalYearsByArea->toBe(0.0)
         ->waleTotal->totalYearsByIncome->toBe(0.0);
 });
+
+it('calculates lease totals using nulls', function () {
+    $currentLeases = Lease::collection([
+        new Lease(
+            address: null,
+            lettableArea: null,
+            annualRent: null,
+            remainingTerm: null,
+        ),
+    ]);
+
+    $calculator = app(WaleCalculator::class);
+
+    $weightedAverageLeaseExpiry = $calculator(new Input(
+        name: 'Wale Calculator',
+        description: 'Description of Calculator',
+        leases: $currentLeases,
+    ));
+
+    expect($weightedAverageLeaseExpiry)
+        ->toBeInstanceOf(Output::class)
+        ->leaseTotals->toHaveCount(1);
+});
