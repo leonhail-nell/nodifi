@@ -2,8 +2,10 @@
 
 namespace App\Quotes\Institutions\AutopayCommercial;
 
+use App\Quotes\Enums\LoanType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Models\Rates\AutopayBaseRate;
 use Illuminate\Support\Facades\DB;
 
 class Calculations
@@ -247,17 +249,12 @@ class Calculations
 
     private function getRate()
     {
-        $result = DB::connection('quotes')->table('autopay_base_rates')
-            ->where('credit_score', $this->getCreditScoreSearch())
-            ->where('age', $this->getRateRow())
-            ->where('lvr', $this->getRateColumn())
-            ->first();
-
-        if (! empty($result)) {
-            return $result->rate;
-        }
-
-        return 0;
+        return AutopayBaseRate::where([
+            'loan_type' => LoanType::Commercial,
+            'credit_score' => $this->getCreditScoreSearch(),
+            'age' => $this->getRateRow(),
+            'lvr' => $this->getRateColumn(),
+        ])->value('rate') ?: 0;
     }
 
     private function isPropertyOwner()

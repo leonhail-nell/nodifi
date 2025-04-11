@@ -37202,7 +37202,7 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
-			count: 2
+			count: 1
 			path: app/Quotes/Institutions/AutopayCommercial/Calculations.php
 
 		-
@@ -37222,7 +37222,7 @@ parameters:
 
 		-
 			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
-			count: 2
+			count: 1
 			path: app/Quotes/Institutions/AutopayConsumer/Calculations.php
 
 		-

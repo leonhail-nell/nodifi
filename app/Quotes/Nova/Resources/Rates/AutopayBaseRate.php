@@ -17,6 +17,7 @@ class AutopayBaseRate extends QuoteLenderResource
     protected function readonlyFields(): array
     {
         return [
+            'Loan Type',
             'Credit Score',
             'Age',
             'LVR',
