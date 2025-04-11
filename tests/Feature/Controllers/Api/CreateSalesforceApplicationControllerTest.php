@@ -486,6 +486,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'Really Testing Widgets',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -531,6 +533,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->registered_business_name->toBe('Really Testing Widgets')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->date_registered_abn->toDateString()->toBe('2000-07-01')
+            ->businesses->first()->date_registered_gst->toDateString()->toBe('2000-07-01')
             ->businesses->first()->notes->toBe('This is some long text')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
@@ -555,6 +559,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'Really Testing Widgets',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -650,6 +656,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'The Test Is Real',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -694,6 +702,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->registered_business_name->toBe('The Test Is Real')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->date_registered_abn->toDateString()->toBe('2000-07-01')
+            ->businesses->first()->date_registered_gst->toDateString()->toBe('2000-07-01')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
@@ -720,6 +730,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'You Can Trust Us',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -782,6 +794,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->date_registered_abn->toDateString()->toBe('2000-07-01')
+            ->businesses->first()->date_registered_gst->toDateString()->toBe('2000-07-01')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
@@ -808,6 +822,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'You Can Trust Us',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -852,6 +868,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->date_registered_abn->toDateString()->toBe('2000-07-01')
+            ->businesses->first()->date_registered_gst->toDateString()->toBe('2000-07-01')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
@@ -878,6 +896,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'You Can Trust Us',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -896,6 +916,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'We Trust You',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => false,
                     'registeredAddress' => [
@@ -940,6 +962,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->date_registered_abn->toDateString()->toBe('2000-07-01')
+            ->businesses->first()->date_registered_gst->toDateString()->toBe('2000-07-01')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
@@ -967,6 +991,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'You Can Trust Us',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -1011,6 +1037,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->registered_business_name->toBe('You Can Trust Us')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->date_registered_abn->toDateString()->toBe('2000-07-01')
+            ->businesses->first()->date_registered_gst->toDateString()->toBe('2000-07-01')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
@@ -1100,6 +1128,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'Seriously, We Need Cash',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -1145,6 +1175,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->registered_business_name->toBe('Seriously, We Need Cash')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->date_registered_abn->toDateString()->toBe('2000-07-01')
+            ->businesses->first()->date_registered_gst->toDateString()->toBe('2000-07-01')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)
@@ -1170,6 +1202,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'Seriously, We Need Cash',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -1259,6 +1293,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => 'Really Testing Widgets',
                     'abnNumber' => '12345678901',
                     'acnNumber' => '345678901',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0498765432',
                     'isApplicant' => true,
                     'registeredAddress' => [
@@ -1276,6 +1312,8 @@ describe(CreateSalesforceApplicationController::class, function () {
                     'registeredBusinessName' => "We're serious about testing",
                     'abnNumber' => '23456789012',
                     'acnNumber' => '456789012',
+                    'dateRegisteredABN' => '2000-07-01T00:00:00.000Z',
+                    'dateRegisteredGST' => '2000-07-01T00:00:00.000Z',
                     'businessPhoneNumber' => '0497654321',
                     'isApplicant' => false,
                     'registeredAddress' => [],
@@ -1302,6 +1340,8 @@ describe(CreateSalesforceApplicationController::class, function () {
             ->businesses->first()->registered_business_name->toBe('Really Testing Widgets')
             ->businesses->first()->abn_number->toBe('12345678901')
             ->businesses->first()->acn_number->toBe('345678901')
+            ->businesses->first()->date_registered_abn->toDateString()->toBe('2000-07-01')
+            ->businesses->first()->date_registered_gst->toDateString()->toBe('2000-07-01')
             ->parts->toHaveCount(1)
             ->parts->first()->kind_id->toBe(Kinds\Part::applicant()->value)
             ->parts->first()->priority->toBe(1)

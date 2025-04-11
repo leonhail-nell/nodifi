@@ -49,6 +49,8 @@ abstract class CreateApplication
             'registered_business_name' => $data['registeredBusinessName'] ?? null,
             'abn_number' => $data['abnNumber'] ?? null,
             'acn_number' => $data['acnNumber'] ?? null,
+            'date_registered_abn' => ($date = $data['dateRegisteredABN'] ?? null) ? Date::parse($date) : null,
+            'date_registered_gst' => ($date = $data['dateRegisteredGST'] ?? null) ? Date::parse($date) : null,
             'business_phone_number' => $data['businessPhoneNumber'] ?? null,
             'notes' => $data['notes'] ?? null,
         ]);

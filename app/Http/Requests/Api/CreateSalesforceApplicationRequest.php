@@ -158,6 +158,16 @@ class CreateSalesforceApplicationRequest extends FormRequest
             'businesses.*.businessLegalName' => [
                 'required',
             ],
+            'businesses.*.dateRegisteredABN' => [
+                'sometimes',
+                'nullable',
+                'date',
+            ],
+            'businesses.*.dateRegisteredGST' => [
+                'sometimes',
+                'nullable',
+                'date',
+            ],
             'businesses.*.businessPhoneNumber' => [
                 'nullable',
                 new AustralianPhone(),
