@@ -8,10 +8,11 @@ import {
   StatementOfPositionTotals,
   VehiclesAndEquipmentTable,
 } from '@/components';
-import { useDebounce, useGetCalculatorApplicants, useStatementOfPosition } from '@/hooks';
+import { useGetCalculatorApplicants, useStatementOfPosition } from '@/hooks';
 import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
-import { useEffect, useState } from 'react';
+import debounce from 'lodash/debounce';
+import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -22,24 +23,33 @@ export const StatementOfPositionForm = () => {
     application,
     CalculatorsEnumsCalculatorType.StatementOfPosition
   );
-  const debouncedFormState = useDebounce(formState, 200);
 
   const { handleSubmit, watch } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
 
-  const { data } = useStatementOfPosition(debouncedFormState);
+  const { data } = useStatementOfPosition(formState);
+
+  const debouncedHandleSubmit = useMemo(
+    () =>
+      debounce(() => {
+        handleSubmit(
+          (values) => {
+            setFormState(values);
+          },
+          (errors) => console.error('Form errors: ', errors)
+        )();
+      }, 200),
+    [handleSubmit, setFormState]
+  );
 
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit(
-        (values) => {
-          setFormState(values);
-        },
-        (errors) => console.error('Form errors: ', errors)
-      )();
+      debouncedHandleSubmit();
+
+      return;
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit]);
+  }, [watch, debouncedHandleSubmit]);
 
   return (
     <>

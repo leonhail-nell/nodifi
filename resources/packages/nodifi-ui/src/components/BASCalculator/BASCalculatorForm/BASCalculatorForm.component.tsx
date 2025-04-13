@@ -1,6 +1,6 @@
 import { BusinessNameAndDescription, CurrencyField, FieldWrapper } from '@/components';
 import { defaultFiscalQuarter, quarterOptions } from '@/constants';
-import { useBASCalculator, useDebounce, useGetCalculatorApplicants } from '@/hooks';
+import { useBASCalculator, useGetCalculatorApplicants } from '@/hooks';
 import { BusinessActivityStatementFormSchemaType } from '@/schemas';
 import Add from '@mui/icons-material/Add';
 import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
@@ -21,7 +21,8 @@ import {
   styled,
 } from '@mui/material';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
-import { useCallback, useEffect, useState } from 'react';
+import debounce from 'lodash/debounce';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -44,7 +45,6 @@ export const BASCalculatorForm = () => {
     application,
     CalculatorsEnumsCalculatorType.BusinessActivityStatement
   );
-  const debouncedFormState = useDebounce(formState, 100);
 
   const { control, watch, handleSubmit } = useFormContext<{
     input: BusinessActivityStatementFormSchemaType;
@@ -57,7 +57,7 @@ export const BASCalculatorForm = () => {
 
   const fiscalQuartersFields = watch('input.fiscalQuarters');
 
-  const { data: basCalculatorData } = useBASCalculator(debouncedFormState);
+  const { data: basCalculatorData } = useBASCalculator(formState);
 
   const shouldAppendField = useCallback(
     (index: number) => {
@@ -87,18 +87,28 @@ export const BASCalculatorForm = () => {
     [remove]
   );
 
+  const debouncedHandleSubmit = useMemo(
+    () =>
+      debounce(() => {
+        handleSubmit(
+          (data) => {
+            setFormState(data);
+          },
+          (errors) => console.error('Form errors: ', errors)
+        )();
+      }, 200),
+    [handleSubmit, setFormState]
+  );
+
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit(
-        (data) => {
-          setFormState(data);
-        },
-        (errors) => console.error('Form errors: ', errors)
-      )();
+      debouncedHandleSubmit();
 
-      return () => formWatch.unsubscribe();
+      return;
     });
-  }, [fields, append, watch, handleSubmit]);
+
+    return () => formWatch.unsubscribe();
+  }, [watch, debouncedHandleSubmit]);
 
   return (
     <Stack mb={2}>

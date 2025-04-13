@@ -31,7 +31,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Stack, TextField } from '@mui/material';
 import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
-import { useCallback, useEffect, useState } from 'react';
+import debounce from 'lodash/debounce';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -154,21 +155,31 @@ export const EditScenario = () => {
     [openSecurityDrawer]
   );
 
+  const debouncedHandleSubmit = useMemo(
+    () =>
+      debounce(() => {
+        handleSubmit(
+          (values) => {
+            setFormState({
+              debtServicingMethod: values?.debtServicingMethod ?? null,
+              debtServicingBusinesses: values?.debtServicingBusinesses ?? [],
+            });
+          },
+          (errors) => console.error('Form errors: ', errors)
+        )();
+      }, 200),
+    [handleSubmit, setFormState]
+  );
+
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit(
-        (values) => {
-          setFormState({
-            debtServicingMethod: values?.debtServicingMethod ?? null,
-            debtServicingBusinesses: values?.debtServicingBusinesses ?? [],
-          });
-        },
-        (errors) => console.error('Form errors: ', errors)
-      )();
+      debouncedHandleSubmit();
+
+      return;
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit, setFormState]);
+  }, [watch, debouncedHandleSubmit]);
 
   const scenarioName = watch('name');
 
