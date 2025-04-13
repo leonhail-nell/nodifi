@@ -16951,41 +16951,6 @@ parameters:
 			path: app/MyCRM/Data.php
 
 		-
-			message: "#^Cannot access property \\$bid on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
-
-		-
-			message: "#^Cannot access property \\$introducer on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
-
-		-
-			message: "#^Cannot access property \\$introducer_support on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
-
-		-
-			message: "#^Cannot access property \\$locked_discount on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
-
-		-
-			message: "#^Cannot access property \\$locked_rate on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
-
-		-
-			message: "#^Parameter \\$firstName of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\User constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
-
-		-
-			message: "#^Parameter \\$lastName of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\User constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/MyCRM/Subscription/Actions/CreateSubscriptionFromUserAndGroup.php
-
-		-
 			message: "#^Parameter \\$acrNumber of class App\\\\MyCRM\\\\Subscription\\\\Data\\\\User constructor expects string\\|null, bool\\|string\\|null given\\.$#"
 			count: 1
 			path: app/MyCRM/Subscription/Data/User.php

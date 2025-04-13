@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Observers;
 
-use App\Jobs\Salesforce\SendSubscriptionToLevin;
 use App\Nodifi\Enum\RoleName;
 use App\Observers\UserObserver;
 use App\User;
@@ -60,20 +59,6 @@ describe(UserObserver::class, function () {
         $this->user->save();
 
         Queue::assertNothingPushed();
-    });
-
-    it('will submit send a fake subscription to levin', function () {
-        config()->set('features.provision_users_via_nodifi.enabled', true);
-
-        Queue::fake();
-
-        // Bind a fake NovaRequest into the container so `Nova::whenServing()` returns `true`
-        app()->bind(NovaRequest::class);
-
-        $this->user->email = 'some_new_email@nodifi.test';
-        $this->user->save();
-
-        Queue::assertPushed(SendSubscriptionToLevin::class);
     });
 
     it('assigns the `registered` role when the user is created', function () {

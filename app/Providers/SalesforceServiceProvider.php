@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use App\Console\Commands\SyncApplicationsToNodifiCRM;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
-use App\MyCRM\Subscription\Actions\SendSubscriptionToLevin;
 use App\Nodifi\Salesforce\Salesforce;
 use App\NodifiCRM\Data\TROGenerator;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
@@ -93,7 +92,6 @@ class SalesforceServiceProvider extends ServiceProvider
             CreateEngagementForApplication::class => 'forrest.levin',
             PushLeadToPSP::class => 'forrest.psp',
             NodifiCRMSyncIntroducer::class => 'forrest.nodificrm',
-            SendSubscriptionToLevin::class => 'forrest.levin',
             PspSyncIntroducer::class => 'forrest.psp',
             SyncTRODataToNodifiCrm::class => 'forrest.nodificrm',
             TROGenerator::class => 'forrest.nodificrm',

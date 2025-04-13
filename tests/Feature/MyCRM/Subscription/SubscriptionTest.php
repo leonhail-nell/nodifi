@@ -7,7 +7,6 @@ namespace Tests\Feature\MyCRM\Subscription;
 use App\Enums\AuState;
 use App\Enums\BrokerType;
 use App\Enums\Crm;
-use App\Jobs\Salesforce\SendSubscriptionToLevin;
 use App\Models\Application\Group;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateGroupFromSubscription;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
@@ -185,8 +184,6 @@ describe('it can process subscriptions from mycrm', function () {
 
         expect(Group::firstWhere('mycrm_id', '27523'))
             ->not()->toBeNull();
-
-        Queue::assertPushed(SendSubscriptionToLevin::class);
     });
 
     it('processes subscriptions without abn and registered name', function () {
@@ -203,8 +200,6 @@ describe('it can process subscriptions from mycrm', function () {
 
         expect(Group::firstWhere('mycrm_id', '27523'))
             ->not()->toBeNull();
-
-        Queue::assertPushed(SendSubscriptionToLevin::class);
     });
 
     it('creates a group from a subscription with no address state', function () {

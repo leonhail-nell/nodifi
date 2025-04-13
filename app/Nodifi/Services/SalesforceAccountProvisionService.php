@@ -4,7 +4,6 @@ namespace App\Nodifi\Services;
 
 use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
-use App\Jobs\Salesforce\SendSubscriptionToLevin;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateGroupFromSubscription;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
 use App\MyCRM\Subscription\Data\Subscription;
@@ -72,8 +71,6 @@ class SalesforceAccountProvisionService extends Service
 
         try {
             $subscription = Subscription::fromArray($payload);
-
-            SendSubscriptionToLevin::dispatchForSubscription($subscription);
 
             DB::transaction(function () use ($subscription) {
                 app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
