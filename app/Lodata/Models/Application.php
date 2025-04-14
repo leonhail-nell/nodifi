@@ -53,7 +53,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataDouble(name: 'broker_commission_inc_gst', source: 'actual_broker_commission_inc_gst'),
     LodataDouble(name: 'account_fee', source: 'actual_account_fee'),
     LodataString(name: 'lender_reference', source: 'actual_lender_reference'),
-    LodataInt64(name: 'partner_split', source: 'actual_partner_split'),
+    LodataDouble(name: 'partner_split', source: 'actual_partner_split'),
     LodataDouble(name: 'risk_fee', source: 'actual_risk_fee'),
     LodataDouble(name: 'ppsr_fee', source: 'actual_ppsr_fee'),
     LodataDouble(name: 'lender_rebate', source: 'actual_lender_rebate'),
