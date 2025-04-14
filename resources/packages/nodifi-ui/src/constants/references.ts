@@ -1,5 +1,5 @@
+import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@nodifi/types';
-import { t } from 'i18next';
 
 export const ReferenceBaseTypes = {
   Accountant: 'Accountant',

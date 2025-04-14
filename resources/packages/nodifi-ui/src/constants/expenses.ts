@@ -1,6 +1,5 @@
+import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsExpense, NodifiEnumValuesFrequency } from '@nodifi/types';
-import { t } from 'i18next';
-import '../i18n';
 
 export const situationOptions = [
   {

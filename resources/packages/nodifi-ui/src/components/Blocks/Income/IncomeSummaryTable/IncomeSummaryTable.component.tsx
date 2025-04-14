@@ -1,6 +1,6 @@
 import { StyledTableRow } from '@/components';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
-import { t } from 'i18next';
+import { t } from '@nodifi/i18n';
 
 type IncomeSummaryTableProps = {
   incomes?: App.ApplicationForms.Incomes.Data.Responses.IncomeData[];

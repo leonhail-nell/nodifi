@@ -1,8 +1,8 @@
 import { addressFieldFormSchema } from '@/schemas';
 import { dateInUtc, removeNonNumeric } from '@/utils';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { isBefore } from 'date-fns';
-import { t } from 'i18next';
 import { z } from 'zod';
 
 export const editAddressDrawerSchema = z

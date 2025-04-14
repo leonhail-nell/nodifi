@@ -1,6 +1,6 @@
 import { dateInUtc, isNull, isOver18, isValidAustralianPhoneNumber } from '@/utils';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesGender, NodifiEnumValuesMaritalStatus } from '@nodifi/types';
-import { t } from 'i18next';
 import z from 'zod';
 
 export const peopleDetailsSchema = z.object({

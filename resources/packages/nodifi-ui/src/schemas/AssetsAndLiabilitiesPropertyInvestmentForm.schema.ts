@@ -1,6 +1,6 @@
 import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
-import { t } from 'i18next';
 import { z } from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 

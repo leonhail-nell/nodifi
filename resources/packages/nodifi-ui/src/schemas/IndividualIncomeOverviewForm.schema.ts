@@ -1,7 +1,7 @@
 import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesEmploymentJobStatus } from '@nodifi/types';
 import { isBefore } from 'date-fns';
-import { t } from 'i18next';
 import z from 'zod';
 
 export const individualIncomeOverviewFormSchema = z.object({

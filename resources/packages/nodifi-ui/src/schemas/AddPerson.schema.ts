@@ -1,4 +1,4 @@
-import { t } from 'i18next';
+import { t } from '@nodifi/i18n';
 import z from 'zod';
 import { personalDetailsFormSchema } from './PersonalDetailsForm.schema';
 

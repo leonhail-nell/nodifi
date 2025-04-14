@@ -1,6 +1,6 @@
 import { AccordionSelector, AccordionSelectorItem } from '@/components';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { t } from 'i18next';
 import { SecuritiesTypeSelectorProps, TypeSelectorValue } from './SecuritiesTypeSelector.types';
 
 export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorProps) => {

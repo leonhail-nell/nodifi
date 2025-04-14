@@ -20,7 +20,7 @@ import {
 } from '@/schemas';
 import { Step } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { t } from 'i18next';
+import { t } from '@nodifi/i18n';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

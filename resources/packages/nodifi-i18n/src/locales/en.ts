@@ -14,6 +14,8 @@ import {
   NodifiEnumValuesAppLoanType,
   NodifiEnumValuesApplicationType,
   NodifiEnumValuesEmploymentJobStatus,
+  NodifiEnumValuesFrequency,
+  NodifiEnumValuesIncomeSituation,
 } from "@nodifi/types";
 
 import translation from "zod-i18n-map/locales/en/zod.json";
@@ -175,6 +177,7 @@ export default {
     [NodifiEnumKindsPurchase.MotorVehicle]: "Motor Vehicle",
     [NodifiEnumKindsPurchase.LeisureGoods]: "Leisure Goods",
     [NodifiEnumKindsPurchase.BoatMoared]: "Moored Boat",
+    [NodifiEnumKindsPurchase.BoatTrailered]: "Trailered Boat",
     [NodifiEnumKindsPurchase.Jetski]: "Jetski",
     [NodifiEnumKindsPurchase.CamperTrailer]: "Camper Trailer",
     [NodifiEnumKindsPurchase.HorseFloat]: "Horse Float",
@@ -205,6 +208,8 @@ export default {
     [NodifiEnumKindsPurchase.MedicalEquipment]: "Medical Equipment",
     [NodifiEnumKindsPurchase.SolarEquipment]: "Solar Equipment",
     [NodifiEnumKindsPurchase.OtherNotListed]: "Other (Not Listed)",
+    [NodifiEnumKindsPurchase.Insurance]: "Insurance",
+    [NodifiEnumKindsPurchase.Warranty]: "Warranty",
   },
   fields: {
     date: {
@@ -339,5 +344,30 @@ export default {
     [EnumsReferralType.CoPilot]: "Co-Pilot",
     [EnumsReferralType.Hybrid]: "Referral",
     [EnumsReferralType.TickFlick]: "Referral",
+  },
+  frequencySuffix: {
+    [NodifiEnumValuesFrequency.Daily]: "Days",
+    [NodifiEnumValuesFrequency.Weekly]: "Weeks",
+    [NodifiEnumValuesFrequency.Fortnightly]: "Fortnights",
+    [NodifiEnumValuesFrequency.Monthly]: "Months",
+    [NodifiEnumValuesFrequency.Quarterly]: "Quarters",
+    [NodifiEnumValuesFrequency.HalfYearly]: "Half-years",
+    [NodifiEnumValuesFrequency.Annual]: "Years",
+    [NodifiEnumValuesFrequency.Structured]: "Months",
+  },
+  frequencyLabel: {
+    [NodifiEnumValuesFrequency.Daily]: "Daily",
+    [NodifiEnumValuesFrequency.Weekly]: "Weekly",
+    [NodifiEnumValuesFrequency.Fortnightly]: "Fortnightly",
+    [NodifiEnumValuesFrequency.Monthly]: "Monthly",
+    [NodifiEnumValuesFrequency.Quarterly]: "Quarterly",
+    [NodifiEnumValuesFrequency.HalfYearly]: "Half-yearly",
+    [NodifiEnumValuesFrequency.Annual]: "Yearly",
+    [NodifiEnumValuesFrequency.Structured]: "Monthly",
+  },
+  incomeSituationTypes: {
+    [NodifiEnumValuesIncomeSituation.Current]: "Primary Income",
+    [NodifiEnumValuesIncomeSituation.Secondary]: "Secondary Income",
+    [NodifiEnumValuesIncomeSituation.Previous]: "Previous Employment",
   },
 } as const;

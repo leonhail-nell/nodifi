@@ -14,7 +14,7 @@ import { useNotifications } from '@/providers';
 import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
-import { t } from 'i18next';
+import { t } from '@nodifi/i18n';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

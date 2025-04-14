@@ -10,8 +10,8 @@ import {
   TablePagination,
   Typography,
 } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { format } from 'date-fns';
-import { t } from 'i18next';
 import { useNavigate } from 'react-router-dom';
 
 export const DashboardTable = ({

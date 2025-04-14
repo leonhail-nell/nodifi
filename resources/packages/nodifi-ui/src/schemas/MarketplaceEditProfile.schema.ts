@@ -1,5 +1,5 @@
 import { isValidAustralianPhoneNumber } from '@/utils';
-import { t } from 'i18next';
+import { t } from '@nodifi/i18n';
 import z from 'zod';
 
 export const marketplaceEditProfileSchema = z.object({

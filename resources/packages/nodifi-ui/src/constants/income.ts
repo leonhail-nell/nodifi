@@ -1,9 +1,9 @@
+import { t } from '@nodifi/i18n';
 import {
   NodifiEnumValuesEmploymentJobStatus,
   NodifiEnumValuesFrequency,
   NodifiEnumValuesIncomeSituation,
 } from '@nodifi/types';
-import { t } from 'i18next';
 
 export const EmploymentJobStatusOptions = [
   {
@@ -53,6 +53,7 @@ export const IncomeSituationOptions = [
     label: t(NodifiEnumValuesIncomeSituation.Previous, { ns: 'incomeSituationTypes' }),
   },
 ];
+
 export const AddIncomeFormDefaults = (person?: string, defaultToSecondary?: boolean) => ({
   kind: '',
   situation:

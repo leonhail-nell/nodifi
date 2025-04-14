@@ -1,4 +1,5 @@
 import { DashboardFiltersType, OverviewFiltersType } from '@/types';
+import { t } from '@nodifi/i18n';
 import {
   EnumsReferralHubsReferralHubFeeType,
   EnumsReferralType,
@@ -7,8 +8,6 @@ import {
   NodifiEnumValuesLoanType,
   PartnerPortalReferralsEnumsInterval,
 } from '@nodifi/types';
-import { t } from 'i18next';
-import '../i18n';
 
 export const ApplicationLayoutEvent = {
   HideNavigation: 'hide-inertia-navigation',

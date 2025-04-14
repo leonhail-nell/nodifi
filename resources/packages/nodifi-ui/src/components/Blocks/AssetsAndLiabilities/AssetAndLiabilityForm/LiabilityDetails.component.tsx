@@ -2,8 +2,8 @@ import { CurrencyField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/co
 import { expensesFrequencyOptions } from '@/constants';
 import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesFinancialInstitution } from '@nodifi/types';
-import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
 import { AssetAndLiabilityFormProps } from './AssetAndLiabilityForm.component';
 

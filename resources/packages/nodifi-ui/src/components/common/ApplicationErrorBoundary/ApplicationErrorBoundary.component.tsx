@@ -1,8 +1,8 @@
 import { NavigationBack, PageContainer, PageContent } from '@/components';
 import { isApplicationError } from '@/utils';
 import { Stack, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { isAxiosError } from 'axios';
-import { t } from 'i18next';
 import { useCallback } from 'react';
 import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
 

@@ -1,6 +1,6 @@
 import { AccordionSelector, AccordionSelectorItem } from '@/components';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { t } from 'i18next';
 import { PolicyTypeSelectorProps, TypeSelectorValue } from './PolicyTypeSelector.types';
 
 const policyTypes = [

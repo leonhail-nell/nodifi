@@ -1,8 +1,8 @@
 import { addressFieldFormSchema } from '@/schemas';
 import { dateInUtc } from '@/utils';
+import { t } from '@nodifi/i18n';
 import { EnumsCommercialLendingAnzsicDescription, EnumsTrustType, NodifiEnumKindsBusiness } from '@nodifi/types';
 import { isPast } from 'date-fns';
-import { t } from 'i18next';
 import z from 'zod';
 
 export const commercialEntityFormSchema = z.object({

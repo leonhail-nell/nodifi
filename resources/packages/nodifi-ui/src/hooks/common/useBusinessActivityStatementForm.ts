@@ -1,9 +1,9 @@
 import { DateFormat } from '@/constants';
 import { businessActivityStatementFormSchema, partySchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from '@nodifi/i18n';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { endOfQuarter, format } from 'date-fns';
-import { t } from 'i18next';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

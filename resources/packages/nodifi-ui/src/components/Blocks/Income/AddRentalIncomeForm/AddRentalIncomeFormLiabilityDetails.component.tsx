@@ -2,8 +2,8 @@ import { CurrencyField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/co
 import { incomeFrequencyOptions } from '@/constants';
 import { IndividualIncomeRentalAssetDetailsFormSchemaType } from '@/schemas';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesFinancialInstitution, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
-import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
 
 type AddRentalIncomeLiabilityDetailsProps = {

@@ -1,8 +1,8 @@
 import { equifaxAddressFieldFormSchema } from '@/schemas';
 import { EquifaxReportMethodEnum } from '@/types';
+import { t } from '@nodifi/i18n';
 import { EquifaxEnumsGender } from '@nodifi/types';
 import { sub } from 'date-fns';
-import { t } from 'i18next';
 import z from 'zod';
 
 export const EquifaxReportRequestDetailsSchema = z

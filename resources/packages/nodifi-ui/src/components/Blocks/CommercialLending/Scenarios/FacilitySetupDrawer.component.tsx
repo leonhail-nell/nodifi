@@ -4,8 +4,8 @@ import { useModal } from '@/hooks';
 import { FacilitySetupSchemaType, facilitySetupSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormControlLabel, Radio, RadioGroup, Stack } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { EnumsCommercialLendingFacilityType, TypeOfEnumsCommercialLendingFacilityType } from '@nodifi/types';
-import { t } from 'i18next';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 

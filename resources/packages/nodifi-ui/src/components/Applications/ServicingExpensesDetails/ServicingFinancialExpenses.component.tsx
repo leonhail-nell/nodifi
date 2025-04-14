@@ -1,6 +1,6 @@
 import { StyledTableRow } from '@/components';
 import { Table, TableBody, TableCell, TableContainer, TableHead } from '@mui/material';
-import { t } from 'i18next';
+import { t } from '@nodifi/i18n';
 
 export type ServicingFinancialExpensesProps = {
   expenses?: App.Data.Applications.TotalExpensesData;

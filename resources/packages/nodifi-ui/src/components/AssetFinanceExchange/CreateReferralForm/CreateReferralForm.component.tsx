@@ -20,8 +20,8 @@ import {
   ToggleButton,
   Typography,
 } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { t } from 'i18next';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 

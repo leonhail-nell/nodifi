@@ -30,12 +30,12 @@ import { SaveScenarioFacilitySchemaType, saveScenarioFacilitySchema } from '@/sc
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import Settings from '@mui/icons-material/Settings';
+import { t } from '@nodifi/i18n';
 import {
   EnumsCommercialLendingFacilityType,
   EnumsCommercialLendingRepaymentType,
   TypeOfEnumsCommercialLendingFacilityType,
 } from '@nodifi/types';
-import { t } from 'i18next';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

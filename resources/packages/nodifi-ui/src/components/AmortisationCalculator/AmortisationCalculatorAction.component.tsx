@@ -1,6 +1,6 @@
 import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { Alert, Box, Button, Stack } from '@mui/material';
-import { t } from 'i18next';
+import { t } from '@nodifi/i18n';
 import isEmpty from 'lodash/isEmpty';
 import { Control, useFormState } from 'react-hook-form';
 

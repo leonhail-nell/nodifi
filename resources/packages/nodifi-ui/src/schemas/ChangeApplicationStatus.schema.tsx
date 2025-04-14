@@ -1,5 +1,5 @@
+import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesApplicationStage, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { t } from 'i18next';
 import z from 'zod';
 
 export const changeApplicationStatusSchema = z.object({

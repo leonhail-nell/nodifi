@@ -1,5 +1,5 @@
+import { t } from '@nodifi/i18n';
 import { isFuture } from 'date-fns';
-import { t } from 'i18next';
 import z from 'zod';
 
 export const citizenshipInformationSchema = z.object({

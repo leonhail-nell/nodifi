@@ -1,8 +1,8 @@
 import { KeyValue, LayoutGrid, LenderLogo, StyledCard } from '@/components';
 import Edit from '@mui/icons-material/Edit';
 import { Button, Stack } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesFrequency } from '@nodifi/types';
-import { t } from 'i18next';
 
 type SecondaryLenderSummaryCardProps = {
   onEdit?: () => void;
