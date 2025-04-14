@@ -150,7 +150,13 @@ export const SecuritiesIndex = () => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {isPurchasesLoading && <PageLoader isLoading={true} />}
+              {isPurchasesLoading && (
+                <StyledTableRow noBorderBottom>
+                  <TableCell colSpan={5} align="center">
+                    <PageLoader isLoading={true} />
+                  </TableCell>
+                </StyledTableRow>
+              )}
 
               {isPurchasesError && (
                 <StyledTableRow noBorderBottom>
@@ -218,7 +224,13 @@ export const SecuritiesIndex = () => {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {isPurchasesLoading && <PageLoader isLoading={true} />}
+                {isPurchasesLoading && (
+                  <StyledTableRow noBorderBottom>
+                    <TableCell colSpan={5} align="center">
+                      <PageLoader isLoading={true} />
+                    </TableCell>
+                  </StyledTableRow>
+                )}
 
                 {isPurchasesError && (
                   <StyledTableRow noBorderBottom>

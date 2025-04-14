@@ -5,7 +5,7 @@ import { PolicyTypeSelectorProps, TypeSelectorValue } from './PolicyTypeSelector
 
 const policyTypes = [
   {
-    id: NodifiEnumKindsPurchase.Purchase,
+    id: NodifiEnumKindsPurchase.Insurance,
     label: t(`kinds:${NodifiEnumKindsPurchase.Insurance}`),
     value: {
       kind: NodifiEnumKindsPurchase.Insurance,
@@ -13,7 +13,7 @@ const policyTypes = [
     },
   },
   {
-    id: NodifiEnumKindsPurchase.Purchase,
+    id: NodifiEnumKindsPurchase.Warranty,
     label: t(`kinds:${NodifiEnumKindsPurchase.Warranty}`),
     value: {
       kind: NodifiEnumKindsPurchase.Warranty,
