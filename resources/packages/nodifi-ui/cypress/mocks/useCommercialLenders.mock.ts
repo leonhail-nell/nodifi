@@ -1,5 +1,5 @@
-import { lenders } from '@cy/fixtures';
 import { http, HttpResponse } from 'msw';
+import { lenders } from '../fixtures';
 
 export const useCommercialLenders = [
   http.get(`http://localhost/commercial-lenders`, () => {

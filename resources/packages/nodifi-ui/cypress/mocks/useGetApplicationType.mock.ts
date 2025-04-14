@@ -1,5 +1,5 @@
-import { application, applicationType } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, applicationType } from '../fixtures';
 
 export const useGetApplicationType = [
   http.get(`http://localhost/applications/${application.get.guid}/enablement/application-type`, () => {

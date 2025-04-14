@@ -1,5 +1,5 @@
-import { customer } from '@cy/fixtures';
 import { http, HttpResponse } from 'msw';
+import { customer } from '../fixtures';
 
 export const useCustomer = [
   http.get(`http://localhost/documents/tax-invoice-request/customer`, () => {

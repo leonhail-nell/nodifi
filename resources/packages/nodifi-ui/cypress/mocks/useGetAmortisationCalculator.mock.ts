@@ -1,5 +1,5 @@
-import { application, calculator } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, calculator } from '../fixtures';
 
 export const useGetAmortisationCalculator = [
   http.get(

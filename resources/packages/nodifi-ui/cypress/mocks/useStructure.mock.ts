@@ -1,5 +1,5 @@
-import { application, structure } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, structure } from '../fixtures';
 
 export const useStructure = [
   http.get(

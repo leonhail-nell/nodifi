@@ -1,5 +1,5 @@
-import { application } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application } from '../fixtures';
 
 export const useLoanPayoutDetails = [
   http.get(`http://localhost/applications/${application.get.guid}/enablement/payout-details`, () => {

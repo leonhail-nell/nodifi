@@ -10,6 +10,7 @@ export default defineConfig({
     viewportHeight: 1080,
     experimentalSingleTabRunMode: true,
     experimentalModifyObstructiveThirdPartyCode: true,
+    // @ts-expect-error devServerPublicPathRoute is needed for MSW to work
     devServerPublicPathRoute: '',
     devServer: {
       framework: 'react',

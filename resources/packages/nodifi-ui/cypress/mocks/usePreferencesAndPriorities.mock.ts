@@ -1,5 +1,5 @@
-import { application, preferencesAndPriorities } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, preferencesAndPriorities } from '../fixtures';
 
 export const usePreferencesAndPriorities = [
   http.get(`http://localhost/applications/${application.get.guid}/forms/preferences-and-priorities`, () => {

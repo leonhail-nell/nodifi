@@ -1,5 +1,5 @@
-import { application, applicationQuote } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, applicationQuote } from '../fixtures';
 
 export const useCreateApplicationQuote = [
   http.post(`http://localhost/applications/${application.get.guid}/enablement/quotes`, () => {

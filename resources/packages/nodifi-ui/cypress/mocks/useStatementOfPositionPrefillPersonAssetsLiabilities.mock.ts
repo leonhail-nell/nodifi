@@ -1,5 +1,5 @@
-import { application, calculatorApplicants, statementOfPosition } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, calculatorApplicants, statementOfPosition } from '../fixtures';
 
 export const useStatementOfPositionPrefillPersonAssetsLiabilities = [
   http.patch(

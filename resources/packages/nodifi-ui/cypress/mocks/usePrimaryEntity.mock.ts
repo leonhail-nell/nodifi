@@ -1,5 +1,5 @@
-import { application, primaryEntity } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, primaryEntity } from '../fixtures';
 
 export const usePrimaryEntity = [
   http.get(`http://localhost/applications/${application.get.guid}/forms/enquiry/business/*`, () => {

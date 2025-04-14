@@ -1,5 +1,5 @@
-import { application, applicationQuote } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, applicationQuote } from '../fixtures';
 
 export const useGetApplicationQuote = [
   http.get(

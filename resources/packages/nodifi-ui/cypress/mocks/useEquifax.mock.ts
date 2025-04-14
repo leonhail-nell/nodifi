@@ -1,5 +1,5 @@
-import { equifax } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { equifax } from '../fixtures';
 
 export const useEquifax = [
   http.get('http://localhost/equifax/group/check', () => {
@@ -23,15 +23,14 @@ export const useEquifax = [
   http.get('http://localhost/equifax/924826598103683072', () => {
     return HttpResponse.json(equifax.get.ppsr);
   }),
-  http.post('http://localhost/equifax/company-file-current' , async ({request }) => {
-
+  http.post('http://localhost/equifax/company-file-current', async ({ request }) => {
     const payload = (await request.json()) as { acn?: string };
 
     switch (payload?.acn) {
       case '007249989':
-      return HttpResponse.json(equifax.get.companyFilePending);
+        return HttpResponse.json(equifax.get.companyFilePending);
       case '004499987':
-      return HttpResponse.json(equifax.get.companyFileError);
+        return HttpResponse.json(equifax.get.companyFileError);
       default:
         return HttpResponse.json(equifax.get.companyFileSuccess);
     }

@@ -1,5 +1,5 @@
-import { application, secondaryLender } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, secondaryLender } from '../fixtures';
 
 export const useGetBidSecondaryLender = [
   http.get(`http://localhost/applications/${application.get.guid}/enablement/bid/secondary-lender`, () => {

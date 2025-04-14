@@ -1,5 +1,5 @@
-import { addresses, application, person } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { addresses, application, person } from '../fixtures';
 
 export const useCopyableAddressHistories = [
   http.get(

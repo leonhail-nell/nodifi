@@ -1,5 +1,5 @@
-import { application, business, calculator, financialScorecardCalculator, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, business, calculator, financialScorecardCalculator, roleTree } from '../fixtures';
 
 export const useGetCalculator = [
   http.get(

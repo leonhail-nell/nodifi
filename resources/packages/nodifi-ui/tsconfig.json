@@ -1,43 +1,12 @@
 {
+  "extends": "@nodifi/tsconfig/package-library.json",
+  "include": ["."],
+  "exclude": ["dist", "node_modules"],
   "compilerOptions": {
-    "target": "ESNext",
-    "useDefineForClassFields": true,
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
-    "moduleResolution": "node",
-    "skipLibCheck": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "noEmit": true,
-    "jsx": "react-jsx",
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitAny": true,
-    "noUncheckedIndexedAccess": true,
-    "noImplicitOverride": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "types": ["react"],
+    "outDir": "./src",
     "paths": {
       "@/*": ["./src/*"],
       "@cy/*": ["./cypress/*"]
-    },
-    "baseUrl": ".",
-    "rootDir": "./"
-  },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
-    "./vitest.setup.ts",
-    "cypress/**/*.d.ts",
-    "src/types/box-ui-elements.d.ts"
-  ],
-  "exclude": ["node_modules", "./src/**/*.test.tsx"],
-  "references": [
-    {
-      "path": "./tsconfig.node.json"
     }
-  ]
+  }
 }

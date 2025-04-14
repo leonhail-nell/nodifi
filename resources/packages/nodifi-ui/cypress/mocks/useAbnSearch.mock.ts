@@ -1,5 +1,5 @@
-import { abnLookup } from '@cy/fixtures';
 import { http, HttpResponse } from 'msw';
+import { abnLookup } from '../fixtures';
 
 export const useAbnSearch = [
   http.get('http://localhost/abr/search/name', () => {

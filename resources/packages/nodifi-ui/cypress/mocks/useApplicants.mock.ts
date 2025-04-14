@@ -1,5 +1,5 @@
-import { applicants, application, preferencesAndPriorities } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { applicants, application, preferencesAndPriorities } from '../fixtures';
 
 export const useApplicants = [
   http.get(`http://localhost/applications/${application.get.guid}/forms/people/applicants`, () => {

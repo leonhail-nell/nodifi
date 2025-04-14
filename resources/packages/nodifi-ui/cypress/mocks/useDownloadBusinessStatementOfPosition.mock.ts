@@ -1,5 +1,5 @@
-import { application, business } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, business } from '../fixtures';
 
 export const useDownloadBusinessStatementOfPosition = [
   http.get(

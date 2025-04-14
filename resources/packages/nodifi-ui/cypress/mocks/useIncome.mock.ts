@@ -1,5 +1,5 @@
-import { application, income, person } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, income, person } from '../fixtures';
 
 export const useIncome = [
   http.get(

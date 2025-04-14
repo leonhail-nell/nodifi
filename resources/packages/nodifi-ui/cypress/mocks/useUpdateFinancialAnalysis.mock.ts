@@ -1,5 +1,5 @@
-import { application, financialAnalysis, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, financialAnalysis, roleTree } from '../fixtures';
 
 export const useUpdateFinancialAnalysis = [
   http.patch(

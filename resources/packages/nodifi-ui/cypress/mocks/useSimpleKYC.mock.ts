@@ -1,5 +1,5 @@
-import { simpleKYC } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { simpleKYC } from '../fixtures';
 
 export const useSimpleKYC = [
   http.get('http://localhost/kyc?filter[per_page]=20', () => {

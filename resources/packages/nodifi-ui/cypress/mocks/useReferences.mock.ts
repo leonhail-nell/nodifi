@@ -1,5 +1,5 @@
-import { application, references } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application, references } from '../fixtures';
 
 export const useReferences = [
   http.get(`http://localhost/applications/${application.get.guid}/forms/references`, () => {

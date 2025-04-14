@@ -1,5 +1,5 @@
-import { ytdCalculator } from '@cy/fixtures';
 import { http, HttpResponse } from 'msw';
+import { ytdCalculator } from '../fixtures';
 
 export const useYTDPayCalculator = [
   http.post('http://localhost/calculators/ytd-wage', () => {

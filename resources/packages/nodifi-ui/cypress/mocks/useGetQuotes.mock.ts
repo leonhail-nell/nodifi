@@ -1,5 +1,5 @@
-import { quotes } from '@cy/fixtures';
 import { http, HttpResponse } from 'msw';
+import { quotes } from '../fixtures';
 
 export const useGetQuotes = [
   http.get('http://localhost/quotes', ({ request }) => {

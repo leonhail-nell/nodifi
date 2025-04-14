@@ -1,5 +1,5 @@
-import { application } from '@cy/fixtures';
 import { http, HttpResponse } from 'msw';
+import { application } from '../fixtures';
 
 export const useCreateApplication = [
   http.post('http://localhost/applications', () => {

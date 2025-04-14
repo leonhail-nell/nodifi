@@ -1,5 +1,5 @@
-import { application } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { application } from '../fixtures';
 
 export const useGenerateBrokerAcknowledgement = [
   http.post(
