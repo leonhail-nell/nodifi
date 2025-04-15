@@ -67,4 +67,21 @@ trait MocksForrest
                 ->andReturn($this->fixture("salesforce/{$key}/partner__c"));
         }, $binding);
     }
+
+    public function createSuccessfulNodifiCrmQueryResult(string $type, string $id): array
+    {
+        return [
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => $type,
+                        'url' => "/services/data/v63.0/sobjects/{$type}/{$id}",
+                    ],
+                    'Id' => $id,
+                ],
+            ],
+        ];
+    }
 }

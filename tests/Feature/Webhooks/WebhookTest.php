@@ -3,12 +3,12 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
-use App\Models\Application\FinancialLog;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Webhooks\WebhookSubscription;
 use App\Nodifi\Enum\Kinds\FinancialLog as FinancialLogKind;
 use App\User;
+use App\Webhooks\Jobs\DispatchFinancialLogWebhook;
 use Illuminate\Support\Facades\Bus;
 use Mockery\MockInterface;
 use Spatie\WebhookServer\CallWebhookJob;
@@ -250,7 +250,7 @@ it('does not send webhooks to mycrm if the default group is null', function () {
     Bus::assertNotDispatched(CallWebhookJob::class);
 });
 
-it('sends webhooks for finance logs created', function () {
+it('sends delayed webhooks for finance logs created', function () {
     Date::setTestNow('2024-01-01 00:00:00');
 
     Bus::fake();
@@ -288,12 +288,12 @@ it('sends webhooks for finance logs created', function () {
         $mock
             ->shouldReceive('query')
             ->with('SELECT Id from Opportunity WHERE NodifiApplication__c = \'1031150455346032640\'')
-            ->andReturn(createNodifiCrmQueryResult('Opportunity', '0059200000B4ZbxBAT'));
+            ->andReturn($this->createSuccessfulNodifiCrmQueryResult('Opportunity', '0059200000B4ZbxBAT'));
 
         $mock
             ->shouldReceive('query')
             ->with('SELECT Id from FinanceLog__x WHERE Id__c = \'1234567891011121314\'')
-            ->andReturn(createNodifiCrmQueryResult('FinanceLog__x', '0059200000B4ZbxCOW'));
+            ->andReturn($this->createSuccessfulNodifiCrmQueryResult('FinanceLog__x', '0059200000B4ZbxCOW'));
     });
 
     // Create the webhook for both the create and update events
@@ -312,50 +312,7 @@ it('sends webhooks for finance logs created', function () {
         'date_paid' => '2025-01-01',
     ]);
 
-    // Assertions for the FIRST job dispatch
-    Bus::assertDispatchedTimes(CallWebhookJob::class, 2);
-
-    Bus::assertDispatched(function (CallWebhookJob $job) use ($financialLog) {
-        return match ($job->payload['type']) {
-            'created' => assertWebhookJob($job, $financialLog, 'created'),
-            'updated' => assertWebhookJob($job, $financialLog, 'updated'),
-            default => false,
-        };
+    Bus::assertDispatched(DispatchFinancialLogWebhook::class, function (DispatchFinancialLogWebhook $job) {
+        return filled($job->delay);
     });
 });
-
-function assertWebhookJob(CallWebhookJob $job, FinancialLog $financialLog, string $type): true
-{
-    expect($job->payload)
-        ->id->toBeUuid()
-        ->and($job->payload)
-        ->toMatchArray([
-            'resource' => 'financial_log',
-            'type' => $type,
-            'created_at' => '2024-01-01T00:00:00+00:00',
-            'data' => [
-                'id' => $financialLog->id,
-                'nodificrm_finance_log_id' => '0059200000B4ZbxCOW',
-                'nodificrm_opportunity_id' => '0059200000B4ZbxBAT',
-            ],
-        ]);
-
-    return true;
-}
-
-function createNodifiCrmQueryResult(string $type, string $id): array
-{
-    return [
-        'totalSize' => 1,
-        'done' => true,
-        'records' => [
-            [
-                'attributes' => [
-                    'type' => $type,
-                    'url' => "/services/data/v63.0/sobjects/{$type}/{$id}",
-                ],
-                'Id' => $id,
-            ],
-        ],
-    ];
-}
