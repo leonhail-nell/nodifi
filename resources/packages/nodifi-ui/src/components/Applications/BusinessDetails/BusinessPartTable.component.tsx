@@ -1,8 +1,8 @@
-import { StyledTableRow } from '@/components/Tables';
-import { booleanToYesNoString } from '@/utils';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useMemo } from 'react';
+import { booleanToYesNoString } from '../../../utils';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface BusinessPartTableProps {
   data: App.Enablement.Data.Responses.BusinessPartData[];

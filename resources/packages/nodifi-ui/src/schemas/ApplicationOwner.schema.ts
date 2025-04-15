@@ -1,6 +1,6 @@
-import { Owner } from '@/constants';
 import { t } from '@nodifi/i18n';
 import z from 'zod';
+import { Owner } from '../constants';
 
 export const applicationOwnerSchema = z
   .object({

@@ -1,3 +1,15 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import Settings from '@mui/icons-material/Settings';
+import { t } from '@nodifi/i18n';
+import {
+  EnumsCommercialLendingFacilityType,
+  EnumsCommercialLendingRepaymentType,
+  TypeOfEnumsCommercialLendingFacilityType,
+} from '@nodifi/types';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   DeleteDialog,
   FacilityForm,
@@ -11,10 +23,9 @@ import {
   PageLoader,
   PageTitle,
   PageTitleProps,
-} from '@/components';
-import { Modal } from '@/constants';
+} from '../../../components';
+import { Modal } from '../../../constants';
 import {
-  ScenarioFacilityCalculationsParams,
   useCommercialLenders,
   useCreateScenarioFacility,
   useDebounce,
@@ -24,21 +35,10 @@ import {
   useScenarioEntity,
   useScenarioFacility,
   useUpdateScenarioFacility,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { SaveScenarioFacilitySchemaType, saveScenarioFacilitySchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import Settings from '@mui/icons-material/Settings';
-import { t } from '@nodifi/i18n';
-import {
-  EnumsCommercialLendingFacilityType,
-  EnumsCommercialLendingRepaymentType,
-  TypeOfEnumsCommercialLendingFacilityType,
-} from '@nodifi/types';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../hooks';
+import { ScenarioFacilityCalculationsParams } from '../../../hooks/CommercialLending/Scenarios/useScenarioFacilityCalculations';
+import { useNotifications } from '../../../providers';
+import { SaveScenarioFacilitySchemaType, saveScenarioFacilitySchema } from '../../../schemas';
 
 export const SaveScenarioFacility = () => {
   const {

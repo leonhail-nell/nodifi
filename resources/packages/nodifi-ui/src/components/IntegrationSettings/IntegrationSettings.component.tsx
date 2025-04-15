@@ -1,13 +1,15 @@
-import { CalculatorTableContainer, IntegrationSettingsDescription, IntegrationSettingsForm } from '@/components';
-import { IntegrationSettingsApplicationType, LenderLogosFromSlug, OtherLenderConnectorsLogo } from '@/constants';
-import { IntegrationSettingSchemaType } from '@/schemas';
-import { TypeOfIntegrationSettingsApplicationType } from '@/types';
 import Check from '@mui/icons-material/Check';
 import Close from '@mui/icons-material/Close';
 import ErrorOutline from '@mui/icons-material/ErrorOutline';
 import { Alert, Box, Chip, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { memo, useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { IntegrationSettingsApplicationType, LenderLogosFromSlug, OtherLenderConnectorsLogo } from '../../constants';
+import { IntegrationSettingSchemaType } from '../../schemas';
+import { TypeOfIntegrationSettingsApplicationType } from '../../types';
+import { CalculatorTableContainer } from '../common/CalculatorTableContainer.component';
+import { IntegrationSettingsDescription } from './IntegrationSettingsDescription.component';
+import { IntegrationSettingsForm } from './IntegrationSettingsForm.component';
 
 const IntegrationSettingsApplicationTypeIcon = memo(
   ({

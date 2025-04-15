@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { Rates } from '@/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { Rates } from '../../types';
 
 interface UpdateReferralHubParam {
   id?: string;

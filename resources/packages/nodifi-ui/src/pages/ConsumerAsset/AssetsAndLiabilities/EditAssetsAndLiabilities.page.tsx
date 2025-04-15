@@ -1,6 +1,11 @@
+import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@nodifi/types';
+import { useIsFetching } from '@tanstack/react-query';
+import { memo, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
-  EditAssetAndLiabilitiesForm,
   EditAssetForm,
+  EditAssetsAndLiabilitiesForm,
+  EditInvestmentForm,
   EditLiabilityForm,
   EditOwnerOccupiedForm,
   NavigationBack,
@@ -9,14 +14,9 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-} from '@/components';
-import { EditInvestmentForm } from '@/components/Blocks/AssetsAndLiabilities/EditInvestmentForm.component';
-import { subtitleMap } from '@/constants';
-import { useApplicants, useNode } from '@/hooks';
-import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@nodifi/types';
-import { useIsFetching } from '@tanstack/react-query';
-import { memo, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { subtitleMap } from '../../../constants';
+import { useApplicants, useNode } from '../../../hooks';
 
 type EditAssetsAndLiabilitiesProps = {
   isCommercial?: boolean;
@@ -118,7 +118,7 @@ const ComponentMapper = memo(({ kind, applicants, backButtonProps }: ComponentMa
     case NodifiEnumKindsAsset.Bus:
     case NodifiEnumKindsAsset.Crane:
     case NodifiEnumKindsLiability.NovatedLease:
-      return <EditAssetAndLiabilitiesForm kind={kind} applicants={applicants} backButtonProps={backButtonProps} />;
+      return <EditAssetsAndLiabilitiesForm kind={kind} applicants={applicants} backButtonProps={backButtonProps} />;
     case NodifiEnumKindsLiability.CarLoan:
     case NodifiEnumKindsLiability.NovatedLease:
     case NodifiEnumKindsLiability.OtherAssetLoan:

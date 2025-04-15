@@ -1,5 +1,3 @@
-import { AbnPageOptions } from '@/constants';
-import { ParseNameSearchResultsInterface } from '@/utils';
 import {
   Box,
   Chip,
@@ -15,7 +13,9 @@ import {
   Typography,
 } from '@mui/material';
 import { ReactElement } from 'react';
-import { StyledTableRow } from '../Tables';
+import { AbnPageOptions } from '../../constants';
+import { StyledTableRow } from '../Tables/StyledTableRow.component';
+import { ParseNameSearchResultsInterface } from './AbnLookup.component';
 
 export interface AbnLookupTableProps {
   page: number;

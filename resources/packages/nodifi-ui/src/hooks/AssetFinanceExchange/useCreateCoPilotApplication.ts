@@ -1,7 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-
-import { CreateCoPilotApplicationSchemaType } from '@/schemas/CreateCoPilotApplication.schema';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { CreateCoPilotApplicationSchemaType } from '../../schemas/CreateCoPilotApplication.schema';
 
 export const useCreateCoPilotApplication = () => {
   const { client } = useHttpClientContext();

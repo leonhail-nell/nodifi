@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
+import Send from '@mui/icons-material/Send';
+import { Divider } from '@mui/material';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
 import {
   CreateReferralForm,
   CreateReferringPartnerForm,
@@ -6,16 +12,10 @@ import {
   PageContent,
   PageHeader,
   PageTitleWithIcon,
-} from '@/components';
-import { useCreateReferral, useGetGroupReferrers, useGetReferralPartners } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { CreateReferralSchemaType, createReferralSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
-import Send from '@mui/icons-material/Send';
-import { Divider } from '@mui/material';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+} from '../../components';
+import { useCreateReferral, useGetGroupReferrers, useGetReferralPartners } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { CreateReferralSchemaType, createReferralSchema } from '../../schemas';
 
 export const CreateReferral = () => {
   const { addNotification } = useNotifications();

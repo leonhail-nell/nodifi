@@ -1,12 +1,14 @@
-import { AmortisationCalculatorAction, KeyValue, LayoutGrid } from '@/components';
-import { ProductType, TypeOfProductType } from '@/constants';
-import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { itemExists } from '@/utils';
 import CreateOutlined from '@mui/icons-material/CreateOutlined';
 import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { useMemo } from 'react';
 import { Control } from 'react-hook-form';
+import { ProductType, TypeOfProductType } from '../../constants';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
+import { itemExists } from '../../utils';
+import { KeyValue } from '../common/KeyValue.component';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { AmortisationCalculatorAction } from './AmortisationCalculatorAction.component';
 
 type AmortisationCalculatorSummaryProps = {
   type: TypeOfProductType;

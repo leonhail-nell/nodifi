@@ -1,8 +1,9 @@
-import { PageLoader } from '@/components';
-import { useNode } from '@/hooks';
-import { RoleTreeEditBusinessDetails, RoleTreeEditPersonDetailsPage } from '@/pages';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useNode } from '../../hooks';
+import { RoleTreeEditBusinessDetails } from './RoleTreeEditBusinessDetails.page';
+import { RoleTreeEditPersonDetailsPage } from './RoleTreeEditPersonDetails.page';
 
 export const RoleTreeEditDetails = () => {
   const { application, node: nodeId } = useParams();

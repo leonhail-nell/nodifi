@@ -1,3 +1,5 @@
+import { Typography } from '@mui/material';
+import { useParams } from 'react-router-dom';
 import {
   PageContainer,
   PageContent,
@@ -5,10 +7,8 @@ import {
   ServicingMonthlyExpenses,
   ServicingMonthlyIncome,
   ServicingOverview,
-} from '@/components';
-import { useGetServicingDetails } from '@/hooks';
-import { Typography } from '@mui/material';
-import { useParams } from 'react-router-dom';
+} from '../../components';
+import { useGetServicingDetails } from '../../hooks';
 
 export const Servicing = () => {
   const { application } = useParams();

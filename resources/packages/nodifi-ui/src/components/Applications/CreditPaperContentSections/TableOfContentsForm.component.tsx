@@ -1,7 +1,8 @@
-import { CheckboxField, ContentSection } from '@/components';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import { FormControlLabel } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
+import { ContentSection } from '../ContentSection.component';
 
 export const TableOfContentsForm = () => {
   const { control, watch, setValue } = useFormContext<CreditPaperContentSchemaType>();

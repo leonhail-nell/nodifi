@@ -1,5 +1,5 @@
-import { GroupLogoAcceptedFileTypes, GroupLogoMaxSize } from '@/constants';
 import z from 'zod';
+import { GroupLogoAcceptedFileTypes, GroupLogoMaxSize } from '../constants';
 
 export const logoUploadSchema = z
   .object({

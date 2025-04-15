@@ -1,3 +1,9 @@
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
+import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
+import debounce from 'lodash/debounce';
+import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
+import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
+import { useOutletContext, useParams } from 'react-router-dom';
 import {
   AnalysisTableHeader,
   FormulaDrawer,
@@ -10,8 +16,8 @@ import {
   PageTitleProps,
   StyledTableRow,
   TextEditorField,
-} from '@/components';
-import { Modal } from '@/constants';
+} from '../../../../components';
+import { Modal } from '../../../../constants';
 import {
   useBusiness,
   useFinancialAnalysis,
@@ -20,17 +26,11 @@ import {
   useNode,
   useRoleTree,
   useUpdateFinancialAnalysis,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditFinancialAnalysisSchemaType } from '@/schemas';
-import { FinancialAnalysisTableData } from '@/types';
-import { formatCurrency } from '@/utils';
-import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
-import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
-import debounce from 'lodash/debounce';
-import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
-import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
-import { useOutletContext, useParams } from 'react-router-dom';
+} from '../../../../hooks';
+import { useNotifications } from '../../../../providers';
+import { EditFinancialAnalysisSchemaType } from '../../../../schemas';
+import { FinancialAnalysisTableData } from '../../../../types';
+import { formatCurrency } from '../../../../utils';
 
 export const BusinessValueTable = ({
   data,

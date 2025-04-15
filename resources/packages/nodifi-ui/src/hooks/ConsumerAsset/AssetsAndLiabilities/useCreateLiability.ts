@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { AssetsAndLiabilitiesLiabilityFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { AssetsAndLiabilitiesLiabilityFormSchemaType } from '../../../schemas';
 
 type CreateLiabilityRequest = {
   application: string;

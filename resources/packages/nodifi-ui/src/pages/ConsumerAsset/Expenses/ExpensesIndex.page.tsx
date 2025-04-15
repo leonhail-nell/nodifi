@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import Map from '@mui/icons-material/Map';
+import { Button, Stack, Typography } from '@mui/material';
+import { useCallback, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AccommodationExpenses,
   EditAccommodationExpensesDrawer,
@@ -8,24 +14,18 @@ import {
   PageHeader,
   PageTitle,
   UnsavedChangesDialog,
-} from '@/components';
-import { Modal } from '@/constants';
+} from '../../../components';
+import { Modal } from '../../../constants';
 import {
   useAccommodationExpenses,
   useApplicants,
   useEditMonthlyLivingExpenses,
   useModal,
   useMonthlyLivingExpenses,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { ExpensesSchemaType, expensesSchema } from '@/schemas';
-import { ApplicationFormNavigationButtonProps } from '@/types';
-import { zodResolver } from '@hookform/resolvers/zod';
-import Map from '@mui/icons-material/Map';
-import { Button, Stack, Typography } from '@mui/material';
-import { useCallback, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { ExpensesSchemaType, expensesSchema } from '../../../schemas';
+import { ApplicationFormNavigationButtonProps } from '../../../types';
 
 type ExpensesIndexProps = {
   backButtonProps: ApplicationFormNavigationButtonProps;

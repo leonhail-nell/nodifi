@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { SecuritiesEditFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { SecuritiesEditFormSchemaType } from '../../schemas';
 
 type useUpdateSecurityRequest = {
   application?: string;

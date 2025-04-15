@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { PolicyEditFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { PolicyEditFormSchemaType } from '../../schemas';
 
 type useUpdatePolicyRequest = {
   application?: string;

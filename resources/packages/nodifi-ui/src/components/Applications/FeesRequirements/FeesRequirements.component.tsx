@@ -1,6 +1,3 @@
-import { CurrencyField, FeeFinancedRow, FieldWrapper, LayoutGrid } from '@/components';
-import { SaleTypeOptions } from '@/constants';
-import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
 import { Divider, MenuItem, Select, Stack } from '@mui/material';
 import { EnumsApplicationsProductType } from '@nodifi/types';
 import { useEffect, useMemo } from 'react';
@@ -13,6 +10,12 @@ import {
   useFormState,
   useWatch,
 } from 'react-hook-form';
+import { SaleTypeOptions } from '../../../constants';
+import { EditLoanSpecificDetailsSchemaType } from '../../../schemas';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { CurrencyField } from '../../Forms/CurrencyField.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { FeeFinancedRow } from './FeeFinancedRow.component';
 
 type FeesRequirementsProps = {
   control: Control<EditLoanSpecificDetailsSchemaType>;

@@ -1,4 +1,3 @@
-import { entityTypeOptions } from '@/constants';
 import { application, enquiry, entities, primaryEntity } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
@@ -7,6 +6,7 @@ import {
   NodifiEnumValuesLoanType,
 } from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
+import { entityTypeOptions } from '../../../../../constants';
 
 describe('Enquiry', () => {
   it('can add a primary entity', () => {

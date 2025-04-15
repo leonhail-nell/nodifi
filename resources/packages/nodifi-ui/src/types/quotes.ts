@@ -1,11 +1,12 @@
+import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
+import { QuoteResultsTableData } from '../components';
 import {
   ApplicantSituationFormCommercialSchemaType,
   ApplicantSituationFormSchemaType,
   AssetInformationFormSchemaType,
   LoanRequirementsFormSchemaType,
   QuoteCustomisationFormSchemaType,
-} from '@/schemas';
-import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
+} from '../schemas';
 
 export type QuoteForm = QuoteFormBase & (ApplicantSituationConsumer | ApplicantSituationCommercial);
 
@@ -34,3 +35,5 @@ export type ApplicantSituationCommercial = {
   };
   applicantSituationCommercial: ApplicantSituationFormCommercialSchemaType;
 };
+
+export type SelectedApplicationQuote = QuoteResultsTableData & { paymentTerms?: string };

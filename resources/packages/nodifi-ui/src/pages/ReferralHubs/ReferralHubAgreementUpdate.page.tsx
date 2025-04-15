@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Stack } from '@mui/material';
+import { EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AgreementUpdateDialog,
   LayoutGrid,
@@ -9,18 +15,12 @@ import {
   PageLoader,
   PageTitle,
   ReferralFeePricingForm,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useGetOwnedReferralHubAgreement, useModal, useUpdateOwnedReferralHubAgreement } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { ReferralHubAgreementUpdateSchemaType, referralHubAgreementUpdateSchema } from '@/schemas';
-import { getReferralHubFeesData } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack } from '@mui/material';
-import { EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { Modal } from '../../constants';
+import { useGetOwnedReferralHubAgreement, useModal, useUpdateOwnedReferralHubAgreement } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { ReferralHubAgreementUpdateSchemaType, referralHubAgreementUpdateSchema } from '../../schemas';
+import { getReferralHubFeesData } from '../../utils';
 
 export const ReferralHubAgreementUpdate = () => {
   const { id } = useParams();

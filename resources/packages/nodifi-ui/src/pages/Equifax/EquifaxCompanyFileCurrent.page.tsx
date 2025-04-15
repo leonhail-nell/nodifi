@@ -1,3 +1,7 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   EquifaxCompanyFileCurrentForm,
   EquifaxReportError,
@@ -8,13 +12,9 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-} from '@/components';
-import { useEquifaxGetBeneficialOwnership, useEquifaxRunCompanyFileCurrent } from '@/hooks';
-import { EquifaxCompanyFileCurrentFormSchema, EquifaxCompanyFileCurrentFormSchemaType } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { useEquifaxGetBeneficialOwnership, useEquifaxRunCompanyFileCurrent } from '../../hooks';
+import { EquifaxCompanyFileCurrentFormSchema, EquifaxCompanyFileCurrentFormSchemaType } from '../../schemas';
 
 export const EquifaxCompanyFileCurrentPage = () => {
   const navigate = useNavigate();

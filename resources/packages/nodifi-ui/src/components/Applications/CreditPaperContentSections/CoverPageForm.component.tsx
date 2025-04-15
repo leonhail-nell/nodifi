@@ -1,9 +1,12 @@
-import { ColorInputField, ContentSection, FieldWrapper, LayoutGrid } from '@/components';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import RestoreOutlined from '@mui/icons-material/RestoreOutlined';
 import { IconButton, InputAdornment, OutlinedInput, Tooltip } from '@mui/material';
 import { Fragment, useMemo } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { ColorInputField } from '../../Forms/ColorInputField/ColorInputField.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { ContentSection } from '../ContentSection.component';
 
 export const CoverPageForm = ({
   defaults,

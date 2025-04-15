@@ -1,6 +1,6 @@
-import { PageContainer, PageHeader, PageTitle } from '@/components';
-import { IncomeIndex } from '@/pages/ConsumerAsset';
 import { Stack } from '@mui/material';
+import { PageContainer, PageHeader, PageTitle } from '../../../components';
+import { IncomeIndex } from '../../ConsumerAsset/Income/IncomeIndex.page';
 
 type CommercialAssetIncomeIndexProps = {
   backButtonProps: {

@@ -1,6 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AbnLookupDrawer,
-  AbnLookupDrawerProps,
   CommercialEntityForm,
   PageActions,
   PageContainer,
@@ -9,16 +12,13 @@ import {
   PageLoader,
   PageTitle,
   UnsavedChangesDialog,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useBusiness, useModal, useNode, useUpdateBusiness } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
-import { ApplicationFormNavigationButtonProps } from '@/types';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { AbnLookupDrawerProps } from '../../components/AbnLookup/AbnLookupDrawer.component';
+import { Modal } from '../../constants';
+import { useBusiness, useModal, useNode, useUpdateBusiness } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../schemas';
+import { ApplicationFormNavigationButtonProps } from '../../types';
 
 type RoleTreeEditBusinessDetailsProps = {
   nextButtonProps: ApplicationFormNavigationButtonProps;

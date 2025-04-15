@@ -1,6 +1,7 @@
-import { LayoutGrid, LayoutGridItem } from '@/components';
-import { formatCurrency, isFlatFeeData } from '@/utils';
 import { Divider, Stack, Typography } from '@mui/material';
+import { formatCurrency, isFlatFeeData } from '../../utils';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 
 export const ReferralHubFees = ({ fees }: { fees?: App.ReferralHubs.Data.ReferralFees.ReferralFeeData[] }) => {
   return (

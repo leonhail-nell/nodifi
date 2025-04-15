@@ -1,3 +1,7 @@
+import { Divider, Stack, Typography } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AddressHistoryDetails,
   AssetsAndLiabilitiesTable,
@@ -12,12 +16,8 @@ import {
   ScrollToSection,
   ScrollToSectionSidebar,
   SectionHeader,
-} from '@/components';
-import { useApplication, useGetIndividualPersonDetails } from '@/hooks';
-import { Divider, Stack, Typography } from '@mui/material';
-import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
-import { useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useApplication, useGetIndividualPersonDetails } from '../../../hooks';
 
 export const IndividualCommercialPersonDetails = ({
   node,

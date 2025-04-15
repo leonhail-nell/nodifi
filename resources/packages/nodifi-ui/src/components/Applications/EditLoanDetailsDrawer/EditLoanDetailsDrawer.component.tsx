@@ -1,26 +1,3 @@
-import {
-  BalloonForm,
-  BaseDrawer,
-  FeesRequirements,
-  FieldWrapper,
-  LayoutGrid,
-  LenderLoanDetails,
-  LoanBrokerageForm,
-  LoanFundingForm,
-  LoanTermForm,
-  TextEditorField,
-} from '@/components';
-import { LoanPaymentFrequencyOptions, Modal, ProductTypeOptions, productTypeOptionsForApplication } from '@/constants';
-import {
-  useApplication,
-  useCalculatedLoanFields,
-  useGetLoanSpecificDetails,
-  useLenders,
-  useModal,
-  useUpdateLoanSpecificDetails,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Box, CircularProgress, Divider, Stack, TextField, Typography } from '@mui/material';
 import {
@@ -34,6 +11,32 @@ import {
 import { ReactNode, useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import {
+  LoanPaymentFrequencyOptions,
+  Modal,
+  ProductTypeOptions,
+  productTypeOptionsForApplication,
+} from '../../../constants';
+import {
+  useApplication,
+  useCalculatedLoanFields,
+  useGetLoanSpecificDetails,
+  useLenders,
+  useModal,
+  useUpdateLoanSpecificDetails,
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { EditLoanSpecificDetailsSchemaType, editLoanSpecificDetailsSchema } from '../../../schemas';
+import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.component';
+import { BalloonForm } from '../BalloonForm.component';
+import { FeesRequirements } from '../FeesRequirements/FeesRequirements.component';
+import { LenderLoanDetails } from '../LenderLoanDetails.component';
+import { LoanBrokerageForm } from '../LoanBrokerageForm.component';
+import { LoanFundingForm } from '../LoanFundingForm.component';
+import { LoanTermForm } from '../LoanTermForm.component';
 
 const LoanDetailsSection = ({
   title,

@@ -1,5 +1,5 @@
-import { getAbnCurrentEntityTable } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { getAbnCurrentEntityTable } from '../../utils';
 
 describe('getAbnCurrentEntityTable function', () => {
   it('should return current entity data', () => {

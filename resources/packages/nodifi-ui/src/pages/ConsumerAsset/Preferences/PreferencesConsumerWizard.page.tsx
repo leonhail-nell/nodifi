@@ -1,3 +1,8 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from '@nodifi/i18n';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   CustomerPriorities,
   InitialPreferences,
@@ -9,21 +14,21 @@ import {
   PageTitle,
   Steps,
   UnsavedChangesDialog,
-} from '@/components';
-import { useApplication, useEditPreferencesAndPriorities, usePreferencesAndPriorities, useStepper } from '@/hooks';
-import { useNotifications } from '@/providers';
+} from '../../../components';
+import {
+  useApplication,
+  useEditPreferencesAndPriorities,
+  usePreferencesAndPriorities,
+  useStepper,
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
 import {
   EditPreferencesAndPrioritiesFormSchemaType,
   customerPrioritiesFormSchema,
   editPreferencesAndPrioritiesFormSchema,
   initialPreferencesFormSchema,
-} from '@/schemas';
-import { Step } from '@/types';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { t } from '@nodifi/i18n';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../schemas';
+import { IStep } from '../../../types';
 
 export const PreferencesWizardSteps = {
   initialPreferences: 'initialPreferences',
@@ -32,7 +37,7 @@ export const PreferencesWizardSteps = {
 
 export type PreferencesWizardStepsType = keyof typeof PreferencesWizardSteps;
 
-export interface PreferencesWizardStep extends Step {
+export interface PreferencesWizardStep extends IStep {
   step: PreferencesWizardStepsType;
   subtitle?: string;
 }

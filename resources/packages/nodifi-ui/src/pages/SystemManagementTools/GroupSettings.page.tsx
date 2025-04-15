@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Box, Divider, Typography } from '@mui/material';
+import { EnumsCrm } from '@nodifi/types';
+import { useCallback } from 'react';
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 import {
   LogoUpload,
   NavigationBack,
@@ -6,16 +12,10 @@ import {
   PageHeader,
   PageTitle,
   TopSixLenders,
-} from '@/components';
-import { useCurrentUser, useDeleteLogo, useLenders, useUpdateTopSixLenders, useUploadLogo } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { LogoUploadSchemaType, TopSixLenderSchemaType, logoUploadSchema, topSixLenderSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, Divider, Typography } from '@mui/material';
-import { EnumsCrm } from '@nodifi/types';
-import { useCallback } from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+} from '../../components';
+import { useCurrentUser, useDeleteLogo, useLenders, useUpdateTopSixLenders, useUploadLogo } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { LogoUploadSchemaType, TopSixLenderSchemaType, logoUploadSchema, topSixLenderSchema } from '../../schemas';
 
 export const GroupSettingsPage = () => {
   const navigate = useNavigate();

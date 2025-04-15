@@ -1,5 +1,5 @@
-import { AbnBusinessDetails, Option } from '@/types';
 import { EnumsAbrEntityStatus, EnumsAuState } from '@nodifi/types';
+import { AbnBusinessDetails, Option } from '../types';
 
 export const LocationFilter = {
   State: 'State',

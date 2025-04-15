@@ -1,17 +1,18 @@
-import { MortgageOwnerOccupiedForm, PageActions } from '@/components';
-import { useApplicationType, useCreateOwnerOccupiedProperty } from '@/hooks';
-import { ComponentMapperFormProps } from '@/pages';
-import { useNotifications } from '@/providers';
-import {
-  AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
-  assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
-} from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useCreateOwnerOccupiedProperty } from '../../../hooks';
+import { ComponentMapperFormProps } from '../../../pages';
+import { useNotifications } from '../../../providers';
+import {
+  AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
+  assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
+} from '../../../schemas';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { MortgageOwnerOccupiedForm } from './MortgageOwnerOccupiedForm.component';
 
 type AddOwnerOccupiedFormProps = {
   liability?: Extract<TypeOfNodifiEnumKindsLiability, '13-21'>;

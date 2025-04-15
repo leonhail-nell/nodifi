@@ -1,5 +1,5 @@
-import { PageContainer, PageContent, PageHeader, PageTitle, ReferralHubAvailabilitySelector } from '@/components';
 import { Stack, Typography } from '@mui/material';
+import { PageContainer, PageContent, PageHeader, PageTitle, ReferralHubAvailabilitySelector } from '../../components';
 
 export const ReferralHubAvailability = () => {
   return (

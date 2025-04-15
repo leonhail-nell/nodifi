@@ -1,6 +1,6 @@
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
 import { useEffect } from 'react';
+import { Modal } from '../../../constants';
+import { useModal } from '../../../hooks';
 import { EditLoanDetailsDrawer } from './EditLoanDetailsDrawer.component';
 
 interface EmbeddedLoanDetailsDrawerProps {

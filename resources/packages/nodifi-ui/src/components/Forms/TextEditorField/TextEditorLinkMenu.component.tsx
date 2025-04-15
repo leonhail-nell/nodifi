@@ -1,7 +1,11 @@
-import { FieldWrapper, TextEditorLinkMenuProps } from '@/components';
-import { Button, Fade, Paper, Popper, Stack, TextField } from '@mui/material';
-import { getMarkRange, getMarkType } from '@tiptap/core';
+import { Button, Fade, Paper, Popper, type PopperProps, Stack, TextField } from '@mui/material';
+import { Editor, getMarkRange, getMarkType } from '@tiptap/core';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FieldWrapper } from '../FieldWrapper/FieldWrapper.component';
+
+interface TextEditorLinkMenuProps extends PopperProps {
+  editor: Editor;
+}
 
 export const TextEditorLinkMenu = ({ editor, ...rest }: TextEditorLinkMenuProps) => {
   const [textValue, setTextValue] = useState('');

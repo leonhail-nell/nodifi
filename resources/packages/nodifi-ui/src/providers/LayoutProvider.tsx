@@ -1,3 +1,4 @@
+import { ReactElement, createContext, useCallback, useContext, useMemo, useState } from 'react';
 import {
   CloseModalFn,
   LayoutProviderContext,
@@ -5,8 +6,7 @@ import {
   Modals,
   OpenModalFn,
   RegisterModalFn,
-} from '@/types';
-import { ReactElement, createContext, useCallback, useMemo, useState } from 'react';
+} from '../types';
 
 export const LayoutContext = createContext<LayoutProviderContext | null>(null);
 
@@ -75,4 +75,14 @@ export const LayoutProvider = ({ children }: LayoutProviderProps): ReactElement 
   );
 
   return <LayoutContext.Provider value={contextValue}>{children}</LayoutContext.Provider>;
+};
+
+export const useLayoutProvider = () => {
+  const context = useContext(LayoutContext) as LayoutProviderContext | null;
+
+  if (!context) {
+    throw new Error('useLayoutProvider must be used within a LayoutProvider');
+  }
+
+  return context;
 };

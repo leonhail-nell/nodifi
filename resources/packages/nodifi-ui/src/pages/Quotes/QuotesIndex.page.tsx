@@ -1,7 +1,3 @@
-import { DeleteQuoteDialog, NavigationBack, PageContainer, PageHeader, PageTitle, SearchField } from '@/components';
-import { DateFormat } from '@/constants';
-import { useCurrentUser, useDeleteQuote, useGetQuotes } from '@/hooks';
-import { useIntersectionObserver } from '@/hooks/common/useIntersectionObserver';
 import Add from '@mui/icons-material/Add';
 import DeleteForever from '@mui/icons-material/DeleteForever';
 import {
@@ -20,6 +16,9 @@ import currency from 'currency.js';
 import { format, parseISO } from 'date-fns';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { DeleteQuoteDialog, NavigationBack, PageContainer, PageHeader, PageTitle, SearchField } from '../../components';
+import { DateFormat } from '../../constants';
+import { useCurrentUser, useDeleteQuote, useGetQuotes, useIntersectionObserver } from '../../hooks';
 
 export const QuotesIndex = () => {
   const navigate = useNavigate();

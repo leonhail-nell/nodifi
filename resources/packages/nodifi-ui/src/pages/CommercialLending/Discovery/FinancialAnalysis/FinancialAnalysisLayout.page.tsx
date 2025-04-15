@@ -1,9 +1,9 @@
-import { useBusiness, useFinancialAnalysis, useNode, useRoleTree } from '@/hooks';
-import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { Stack, Tab, Tabs } from '@mui/material';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Outlet, useParams } from 'react-router-dom';
+import { useBusiness, useFinancialAnalysis, useNode, useRoleTree } from '../../../../hooks';
+import { EditFinancialAnalysisSchemaType } from '../../../../schemas';
 
 export const FinancialAnalysisLayout = () => {
   const [currentTab, setCurrentTab] = useState<string | false>(false);

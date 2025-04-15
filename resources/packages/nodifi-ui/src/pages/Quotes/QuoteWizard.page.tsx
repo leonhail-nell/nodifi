@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Box, Button, Stack, Typography } from '@mui/material';
+import { format } from 'date-fns';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 import {
   ApplicantSituationForm,
   ApplicantSituationFormCommercial,
@@ -11,10 +17,9 @@ import {
   QuoteCustomisationForm,
   QuoteResults,
   Steps,
-} from '@/components';
-import { BrokerageMethods, DateFormat } from '@/constants';
-import { useCreateQuote, useGenerateQuotePdf, useRunQuote, useStepper } from '@/hooks';
-import { QuoteWizardStepper, QuoteWizardSteps } from '@/pages';
+} from '../../components';
+import { BrokerageMethods, DateFormat } from '../../constants';
+import { useCreateQuote, useGenerateQuotePdf, useRunQuote, useStepper } from '../../hooks';
 import {
   QuoteFormSchemaType,
   applicantSituationFormCommercialSchema,
@@ -24,14 +29,9 @@ import {
   loanRequirementsFormSchema,
   quoteCustomisationFormSchema,
   quoteFormSchema,
-} from '@/schemas';
-import { transformQuoteForMutation } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, Button, Stack, Typography } from '@mui/material';
-import { format } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+} from '../../schemas';
+import { QuoteWizardStepper, QuoteWizardSteps } from '../../types';
+import { transformQuoteForMutation } from '../../utils';
 
 export const QuoteWizardPage = () => {
   const [isForBusiness, setIsForBusiness] = useState<boolean>(false);

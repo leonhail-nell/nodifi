@@ -1,6 +1,6 @@
-import { CheckButtonGroupContext } from '@/components';
 import { Stack } from '@mui/material';
 import { MouseEvent, ReactElement, useCallback, useMemo } from 'react';
+import { CheckButtonGroupContext } from './CheckButtonGroupContext';
 
 export type CheckButtonGroupProps = {
   onChange?: (event: MouseEvent<HTMLButtonElement>, value: string[]) => void;

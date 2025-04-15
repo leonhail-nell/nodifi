@@ -1,3 +1,7 @@
+import Add from '@mui/icons-material/Add';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AssetsAndLiabilitiesTable,
   PageActions,
@@ -7,19 +11,15 @@ import {
   PageLoader,
   PageTitle,
   PageTitleProps,
-} from '@/components';
+} from '../../../components';
 import {
   useBusinessAssetsAndLiabilities,
   useDownloadBusinessStatementOfPosition,
   useDownloadPersonStatementOfPosition,
   useNode,
   usePersonAssetsAndLiabilities,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import Add from '@mui/icons-material/Add';
-import { NodifiEnumKindsPerson } from '@nodifi/types';
-import { useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
 
 export const AssetsAndLiabilitiesOverview = () => {
   const { application, node: nodeId } = useParams();

@@ -1,5 +1,5 @@
-import { isKeywordPresent } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { isKeywordPresent } from '../../utils';
 
 describe('isKeywordPresent', () => {
   it('returns true if keyword exists', () => {

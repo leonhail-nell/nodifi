@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EditBidSecondaryLenderFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { EditBidSecondaryLenderFormSchemaType } from '../../schemas';
 
 type UseUpdateBidSecondaryLenderRequest = {
   application?: string;

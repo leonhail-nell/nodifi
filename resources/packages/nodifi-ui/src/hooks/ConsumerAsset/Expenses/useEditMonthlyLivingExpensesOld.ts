@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { MonthlyLivingExpensesOldFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { MonthlyLivingExpensesOldFormSchemaType } from '../../../schemas';
 
 type EditMonthlyLivingExpensesOldRequest = {
   application: string;

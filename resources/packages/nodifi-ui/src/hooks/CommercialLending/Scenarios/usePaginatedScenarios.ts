@@ -1,4 +1,4 @@
-import { usePaginated } from '@/hooks';
+import { usePaginated } from '../../usePaginated';
 
 export const usePaginatedScenarios = (
   page: number,

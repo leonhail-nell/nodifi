@@ -1,3 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+import { Alert, Button, Divider, Link, List, ListItem, Stack, Typography } from '@mui/material';
+import { EnumsApplicationsProductType, EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
+import { startCase } from 'lodash';
+import { useCallback, useMemo } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import {
   ClientPreferencesAndPriorities,
   CpdDocumentEditorForm,
@@ -8,8 +16,8 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { HTTP_STATUS, Modal } from '@/constants';
+} from '../../../components';
+import { HTTP_STATUS, Modal } from '../../../constants';
 import {
   useBugReport,
   useDownloadCpdd,
@@ -17,18 +25,10 @@ import {
   useGetLoanSpecificDetails,
   useModal,
   useUpdateCpddDetails,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '@/schemas';
-import { itemExists } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
-import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
-import { Alert, Button, Divider, Link, List, ListItem, Stack, Typography } from '@mui/material';
-import { EnumsApplicationsProductType, EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
-import { startCase } from 'lodash';
-import { useCallback, useMemo } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '../../../schemas';
+import { itemExists } from '../../../utils';
 
 export const EditCpdDocument = () => {
   const { application } = useParams();

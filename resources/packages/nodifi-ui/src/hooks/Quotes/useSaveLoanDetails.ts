@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 type SaveLoanDetailsRequest = {
   application: string;

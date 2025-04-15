@@ -1,3 +1,7 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   EditPersonDetails,
   PageActions,
@@ -7,16 +11,12 @@ import {
   PageLoader,
   PageTitle,
   UnsavedChangesDialog,
-} from '@/components';
-import { IdInformationDefaultValues } from '@/constants';
-import { useDeleteAddress, useNode, usePerson, usePersonAddresses, useUpdatePerson } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '@/schemas';
-import { ApplicationFormNavigationButtonProps } from '@/types';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { IdInformationDefaultValues } from '../../constants';
+import { useDeleteAddress, useNode, usePerson, usePersonAddresses, useUpdatePerson } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../schemas';
+import { ApplicationFormNavigationButtonProps } from '../../types';
 
 type RoleTreeEditPersonDetailsPageProps = {
   nextButtonProps: ApplicationFormNavigationButtonProps;

@@ -1,4 +1,5 @@
-import { ErrorBoundary } from '@/components';
+import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
 import {
   AbnLookupFeature,
   BASCalculator,
@@ -8,10 +9,10 @@ import {
   StatementOfPosition,
   WeightedAverageLeaseExpiry,
   YTDPayCalculator,
-} from '@/features';
-import { MyCRMToolsPage } from '@/pages';
-import { equifaxRoutes, quotesRoutes } from '@/routes';
-import { RouteObject } from 'react-router-dom';
+} from '../features';
+import { MyCRMTools } from '../pages';
+import { equifaxRoutes } from './equifax.routes';
+import { quotesRoutes } from './quotes.routes';
 
 export const nodifiToolsRoutes = (): RouteObject[] => [
   {
@@ -19,7 +20,7 @@ export const nodifiToolsRoutes = (): RouteObject[] => [
     children: [
       {
         path: `tools`,
-        element: <MyCRMToolsPage />,
+        element: <MyCRMTools />,
       },
       {
         path: `glass-guide`,

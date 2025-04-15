@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { BidDocumentEditorFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { BidDocumentEditorFormSchemaType } from '../../schemas';
 
 type UseUpdateBidDetailsRequest = {
   application?: string;

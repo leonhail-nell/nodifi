@@ -1,10 +1,10 @@
-import { useTextEditorFieldContext } from '@/components';
-import { TextEditorAlignmentOptions } from '@/constants';
-import { TextEditorActionButtonOptions } from '@/types';
 import FormatListBulleted from '@mui/icons-material/FormatListBulleted';
 import FormatListNumbered from '@mui/icons-material/FormatListNumbered';
 import { Menu, MenuItem, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
+import { TextEditorAlignmentOptions } from '../../../constants';
+import { TextEditorActionButtonOptions } from '../../../types';
+import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
 
 export const TextEditorFormattingButtons = () => {
   const [textAlignAnchorEl, setTextALignAnchorEl] = useState<null | HTMLElement>(null);

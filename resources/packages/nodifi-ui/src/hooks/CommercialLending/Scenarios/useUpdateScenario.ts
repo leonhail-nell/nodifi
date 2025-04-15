@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EditScenarioSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EditScenarioSchemaType } from '../../../schemas';
 
 interface UpdateScenarioParams {
   application?: string;

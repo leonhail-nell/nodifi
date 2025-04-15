@@ -1,6 +1,6 @@
-import { EditQuoteTemplate } from '@/components';
-import { useGetQuote } from '@/hooks';
 import { useParams } from 'react-router-dom';
+import { EditQuoteTemplate } from '../../components';
+import { useGetQuote } from '../../hooks';
 
 export const EditQuoteTemplatePage = () => {
   const { id } = useParams();

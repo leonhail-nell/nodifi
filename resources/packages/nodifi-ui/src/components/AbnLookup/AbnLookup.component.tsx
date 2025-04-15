@@ -1,16 +1,13 @@
-import {
-  AbnLookupBusinessDetailsDrawer,
-  AbnLookupDescription,
-  AbnLookupFilters,
-  AbnLookupTable,
-  FilterType,
-  SearchField,
-} from '@/components';
-import { AbnDefaultRowPage, DefaultAbnLookupFilter, Modal } from '@/constants';
-import { useAbnNameSearch, useAbnSearch, useDebounce, useModal } from '@/hooks';
-import { ParseNameSearchResultsInterface, isValidABN, parseAbrResults } from '@/utils';
 import { Button, Stack, Typography } from '@mui/material';
 import { ReactElement, useCallback, useMemo, useState } from 'react';
+import { AbnDefaultRowPage, DefaultAbnLookupFilter, Modal } from '../../constants';
+import { useAbnNameSearch, useAbnSearch, useDebounce, useModal } from '../../hooks';
+import { isValidABN, parseAbrResults } from '../../utils';
+import { SearchField } from '../Forms/SearchField.component';
+import { AbnLookupBusinessDetailsDrawer } from './AbnLookupBusinessDetailsDrawer.component';
+import { AbnLookupDescription } from './AbnLookupDescription.component';
+import { AbnLookupFilters, FilterType } from './AbnLookupFilters.component';
+import { AbnLookupTable } from './AbnLookupTable.component';
 
 type AbnLookupProps = {
   onSelect?: (data: ParseNameSearchResultsInterface) => ParseNameSearchResultsInterface;
@@ -26,6 +23,16 @@ interface SearchState {
 interface PaginationState {
   page: number;
   rowsPerPage: number;
+}
+
+export interface ParseNameSearchResultsInterface {
+  id: string;
+  name: string;
+  abn: string;
+  type: string;
+  status: string;
+  state: string;
+  postcode: string;
 }
 
 export const AbnLookup = ({ onSelect }: AbnLookupProps): ReactElement => {

@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { useMutation } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 
 type UseUpdateLoanDetailsParams = {
   application: string;

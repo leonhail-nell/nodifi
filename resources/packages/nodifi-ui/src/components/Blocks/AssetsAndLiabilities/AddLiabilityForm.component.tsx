@@ -1,13 +1,14 @@
-import { LiabilityForm, PageActions } from '@/components';
-import { useApplicationType, useCreateLiability } from '@/hooks';
-import { ComponentMapperFormProps } from '@/pages';
-import { useNotifications } from '@/providers';
-import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useCreateLiability } from '../../../hooks';
+import { ComponentMapperFormProps } from '../../../pages';
+import { useNotifications } from '../../../providers';
+import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '../../../schemas';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { LiabilityForm } from './LiabilityForm.component';
 
 type AddLiabilityFormProps = { kind: string } & ComponentMapperFormProps;
 

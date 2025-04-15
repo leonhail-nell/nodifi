@@ -1,4 +1,3 @@
-import { heavyVehicleSubtypeOptions, leisureGoodsSubtypeOptions, otherEquipmentSubtypeOptions } from '@/constants';
 import {
   EnumsQuoteAssetType,
   EnumsQuoteElectricVehicle,
@@ -8,6 +7,7 @@ import {
 import { addYears } from 'date-fns';
 import { find, parseInt } from 'lodash';
 import z from 'zod';
+import { heavyVehicleSubtypeOptions, leisureGoodsSubtypeOptions, otherEquipmentSubtypeOptions } from '../constants';
 
 export const assetInformationFormSchema = z
   .object({

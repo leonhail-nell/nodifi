@@ -1,6 +1,6 @@
-import { PageContainer } from '@/components';
 import { Button, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
+import { PageContainer } from '../../components';
 
 interface NoReferralPartnersProps {
   title?: string;

@@ -1,9 +1,10 @@
-import { KeyValue, LayoutGrid } from '@/components';
-import { DateFormat } from '@/constants';
-import { formatNumber, itemDoesNotExist, itemExists } from '@/utils';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { format } from 'date-fns';
 import { memo } from 'react';
+import { DateFormat } from '../../../constants';
+import { formatNumber, itemDoesNotExist, itemExists } from '../../../utils';
+import { KeyValue } from '../../common/KeyValue.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 
 export const LeisureGoodsInformation = memo((props: { security: App.Enablement.Data.Responses.SecurityIndexData }) => {
   const { security } = props;

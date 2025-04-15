@@ -1,3 +1,8 @@
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
+import { EquifaxEnumsStatus } from '@nodifi/types';
+import { format } from 'date-fns';
+import { useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   EquifaxReportError,
   EquifaxReportRunning,
@@ -9,14 +14,9 @@ import {
   PageTitle,
   PageTitleProps,
   PdfEmbed,
-} from '@/components';
-import { DateFormat, EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
-import { useEquifaxGetApplyReport } from '@/hooks';
-import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
-import { EquifaxEnumsStatus } from '@nodifi/types';
-import { format } from 'date-fns';
-import { useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { DateFormat, EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '../../constants';
+import { useEquifaxGetApplyReport } from '../../hooks';
 
 export const EquifaxApplyReportPage = () => {
   const params = useParams();

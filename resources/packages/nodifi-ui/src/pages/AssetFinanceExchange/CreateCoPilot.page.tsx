@@ -1,17 +1,17 @@
-import { CreateCoPilotForm, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '@/components';
-import { ApplicationLayoutEvent } from '@/constants';
-import { useCreateCoPilotApplication } from '@/hooks';
-import { useNotifications } from '@/providers';
-import {
-  CreateCoPilotApplicationSchemaType,
-  createCoPilotApplicationSchema,
-} from '@/schemas/CreateCoPilotApplication.schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ForwardToInboxOutlined from '@mui/icons-material/ForwardToInboxOutlined';
 import { Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import { CreateCoPilotForm, PageContainer, PageContent, PageHeader, PageTitleWithIcon } from '../../components';
+import { ApplicationLayoutEvent } from '../../constants';
+import { useCreateCoPilotApplication } from '../../hooks';
+import { useNotifications } from '../../providers';
+import {
+  createCoPilotApplicationSchema,
+  CreateCoPilotApplicationSchemaType,
+} from '../../schemas/CreateCoPilotApplication.schema';
 
 export const CreateCoPilot = () => {
   const { addNotification } = useNotifications();

@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EditAccommodationExpensesFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EditAccommodationExpensesFormSchemaType } from '../../../schemas';
 
 type EditAccommodationExpensesRequest = {
   application: string;

@@ -1,5 +1,5 @@
-import { passwordRequirements } from '@/utils';
 import z from 'zod';
+import { passwordRequirements } from '../utils';
 
 export const changePasswordSchema = z
   .object({

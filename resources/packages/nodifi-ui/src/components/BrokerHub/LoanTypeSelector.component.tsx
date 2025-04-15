@@ -1,7 +1,3 @@
-import { DataGroupFilterType } from '@/components';
-import { AppLoanTypeNameMap, ApplicantTypeMap, IndustryEnumMap, IndustryNameMap } from '@/constants';
-import { useBrokerHubContext } from '@/providers';
-import { TypeOfApplicantType, TypeOfLoanType } from '@/types';
 import {
   Box,
   Button,
@@ -24,6 +20,10 @@ import {
 import { kebabCase } from 'lodash';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AppLoanTypeNameMap, ApplicantTypeMap, IndustryEnumMap, IndustryNameMap } from '../../constants';
+import { useBrokerHubContext } from '../../providers/BrokerHubProvider';
+import { TypeOfApplicantType, TypeOfLoanType } from '../../types';
+import { DataGroupFilterType } from '../Tables/DataGroup.component';
 
 export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
   const {

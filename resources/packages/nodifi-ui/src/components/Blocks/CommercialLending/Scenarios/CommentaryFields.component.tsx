@@ -1,7 +1,8 @@
-import { FieldWrapper, TextEditorField } from '@/components';
-import { ScenarioSchemaType } from '@/schemas';
 import { Stack, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
+import { ScenarioSchemaType } from '../../../../schemas';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
+import { TextEditorField } from '../../../Forms/TextEditorField/TextEditorField.component';
 
 export const CommentaryFields = () => {
   const { control } = useFormContext<ScenarioSchemaType>();

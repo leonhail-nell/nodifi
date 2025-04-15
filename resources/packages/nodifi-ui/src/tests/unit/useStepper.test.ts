@@ -1,6 +1,6 @@
-import { useStepper } from '@/hooks';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { useStepper } from '../../hooks';
 
 describe('useStepper', () => {
   const steps = {

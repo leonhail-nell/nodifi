@@ -1,5 +1,5 @@
-import { BaseDialog } from '@/components';
 import { Stack, Typography } from '@mui/material';
+import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 
 interface SendForApprovalDialogProps {
   isOpen: boolean;

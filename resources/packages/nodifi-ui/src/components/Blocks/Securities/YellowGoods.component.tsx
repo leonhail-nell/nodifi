@@ -1,0 +1,123 @@
+import { Autocomplete, TextField } from '@mui/material';
+import { add } from 'date-fns';
+import { Controller, useFormContext } from 'react-hook-form';
+import { stateOptions } from '../../../constants';
+import { SecuritiesEditFormSchemaType } from '../../../schemas';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedNumberField } from '../../Forms/MaskedNumberField.component';
+import { MonthYearField } from '../../Forms/MonthYearField.component';
+
+export const YellowGoods = () => {
+  const {
+    formState: { errors },
+    register,
+    control,
+  } = useFormContext<SecuritiesEditFormSchemaType>();
+
+  return (
+    <LayoutGrid columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+      <FieldWrapper
+        fieldId={'serialNumber'}
+        label={'Serial Number'}
+        error={!!errors.additionalInformation?.serialNumber}
+        errorMessage={errors.additionalInformation?.serialNumber?.message}
+        renderField={(error) => (
+          <TextField id={'serialNumber'} error={error} {...register('additionalInformation.serialNumber')} />
+        )}
+      />
+      <FieldWrapper
+        fieldId={'engineNumber'}
+        label={'Engine Number'}
+        error={!!errors.additionalInformation?.engineNumber}
+        errorMessage={errors.additionalInformation?.engineNumber?.message}
+        renderField={(error) => (
+          <TextField id={'engineNumber'} error={error} {...register('additionalInformation.engineNumber')} />
+        )}
+      />
+      <FieldWrapper
+        fieldId={'registrationNumber'}
+        label={'Registration Number'}
+        error={!!errors.additionalInformation?.registrationNumber}
+        errorMessage={errors.additionalInformation?.registrationNumber?.message}
+        renderField={(error) => (
+          <TextField
+            id={'registrationNumber'}
+            error={error}
+            {...register('additionalInformation.registrationNumber')}
+          />
+        )}
+      />
+      <FieldWrapper
+        fieldId="registrationState"
+        label="Registration State"
+        error={!!errors.additionalInformation?.registrationState}
+        errorMessage={errors.additionalInformation?.registrationState?.message}
+        renderField={(error) => (
+          <Controller
+            control={control}
+            name="additionalInformation.registrationState"
+            render={({ field: { ref, onChange, value, ...field } }) => (
+              <Autocomplete
+                id="registrationState"
+                onChange={(_, data) => {
+                  onChange(data?.value ?? null);
+                }}
+                value={stateOptions.find((o) => o.value === value) ?? null}
+                isOptionEqualToValue={(option, value) => option.value === value.value}
+                options={stateOptions}
+                renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+              />
+            )}
+          />
+        )}
+      />
+      <FieldWrapper
+        fieldId={'buildDate'}
+        label={'Build Date'}
+        error={!!errors.additionalInformation?.buildDate}
+        errorMessage={errors.additionalInformation?.buildDate?.message}
+        renderField={(error) => (
+          <MonthYearField
+            id={'buildDate'}
+            name={'additionalInformation.buildDate'}
+            control={control}
+            error={error}
+            maxDate={add(new Date(), { years: 1 })}
+          />
+        )}
+      />
+      <FieldWrapper
+        fieldId={'complianceDate'}
+        label={'Compliance Date'}
+        error={!!errors.additionalInformation?.complianceDate}
+        errorMessage={errors.additionalInformation?.complianceDate?.message}
+        renderField={(error) => (
+          <MonthYearField
+            id={'complianceDate'}
+            name={'additionalInformation.complianceDate'}
+            control={control}
+            error={error}
+            maxDate={add(new Date(), { years: 1 })}
+          />
+        )}
+      />
+      <FieldWrapper
+        fieldId={'colour'}
+        label={'Colour'}
+        error={!!errors.additionalInformation?.colour}
+        errorMessage={errors.additionalInformation?.colour?.message}
+        renderField={(error) => <TextField id={'colour'} error={error} {...register('additionalInformation.colour')} />}
+      />
+      <FieldWrapper
+        fieldId={'hours'}
+        label={'Hours'}
+        error={!!errors.additionalInformation?.hours}
+        errorMessage={errors.additionalInformation?.hours?.message}
+        renderField={(error) => (
+          <MaskedNumberField id={'hours'} name={'additionalInformation.hours'} control={control} error={error} />
+        )}
+      />
+    </LayoutGrid>
+  );
+};

@@ -1,6 +1,3 @@
-import { HttpClientProvider, LayoutProvider, NotificationsProvider } from '@/providers';
-import { ThemeProvider } from '@/themes';
-import { NodifiClient } from '@/utils';
 import '@fontsource/inter/100.css?url';
 import '@fontsource/inter/200.css?url';
 import '@fontsource/inter/300.css?url';
@@ -13,10 +10,15 @@ import '@fontsource/inter/900.css?url';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ThemeProvider } from '../themes';
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
 import { ReactNode, createContext, useState } from 'react';
+import { NodifiClient } from '../utils/Services/api.service';
 import { AuthTokenProvider } from './AuthTokenProvider';
+import { HttpClientProvider } from './HttpClientProvider';
+import { LayoutProvider } from './LayoutProvider';
+import { NotificationsProvider } from './NotificationsProvider';
 
 interface BaseProvidersInterface {
   apiUrl: string;

@@ -1,18 +1,3 @@
-import {
-  BusinessContacts,
-  IndividualContacts,
-  LenderResource,
-  NavigationBack,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-  Resources,
-} from '@/components';
-import { LenderLogos, LoadingStatus } from '@/constants';
-import { useLenderResources } from '@/hooks';
-import { BusinessContactsProps, IndividualContactsData } from '@/pages';
-import { KeyOfLenderLogos } from '@/types';
 import Business from '@mui/icons-material/Business';
 import FolderOutlined from '@mui/icons-material/FolderOutlined';
 import LocalOfferOutlined from '@mui/icons-material/LocalOfferOutlined';
@@ -23,6 +8,20 @@ import TabPanel from '@mui/lab/TabPanel';
 import { Box, Chip, Stack, Tab } from '@mui/material';
 import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import {
+  BusinessContacts,
+  IndividualContacts,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  Resources,
+} from '../../components';
+import { LenderLogos, LoadingStatus } from '../../constants';
+import { useLenderResources } from '../../hooks';
+import { KeyOfLenderLogos, LenderResource } from '../../types';
+import { BusinessContactsProps, IndividualContactsData } from './BrokerHub.page';
 
 export const BrokerHubLenderResourcesSinglePage = () => {
   const [lender, setLender] = useState<LenderResource | null>(null);

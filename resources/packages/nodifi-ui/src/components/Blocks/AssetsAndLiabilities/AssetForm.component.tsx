@@ -1,9 +1,14 @@
-import { CheckButton, CheckButtonField, CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
-import { AssetsAndLiabilitiesAssetFormSchemaType } from '@/schemas';
-import { itemExists } from '@/utils';
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { NodifiEnumKindsAsset, NodifiEnumValuesFinancialInstitution } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
+import { AssetsAndLiabilitiesAssetFormSchemaType } from '../../../schemas';
+import { itemExists } from '../../../utils';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
+import { CheckButton } from '../../Forms/CheckButtonField/CheckButton.component';
+import { CheckButtonField } from '../../Forms/CheckButtonField/CheckButtonField.component';
+import { CurrencyField } from '../../Forms/CurrencyField.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 
 type AssetFormProps = {
   kind: string;

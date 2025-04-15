@@ -1,4 +1,3 @@
-import { referenceTypes } from '@/constants';
 import { application, references, roleTree } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
@@ -7,6 +6,7 @@ import {
   NodifiEnumValuesLoanType,
 } from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
+import { referenceTypes } from '../../../../../constants';
 
 describe('Business application', () => {
   beforeEach(() => {

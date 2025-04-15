@@ -1,9 +1,9 @@
-import { DateFormat } from '@/constants';
-import { useHttpClientContext } from '@/providers';
-import { StatementOfPositionCalculatorFormSchemaType } from '@/schemas';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { useDownload } from '../common';
+import { DateFormat } from '../../constants';
+import { useHttpClientContext } from '../../providers';
+import { StatementOfPositionCalculatorFormSchemaType } from '../../schemas';
+import { useDownload } from '../useDownload';
 
 export const useStatementOfPositionExport = () => {
   const { client } = useHttpClientContext();

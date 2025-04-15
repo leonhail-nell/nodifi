@@ -1,5 +1,5 @@
-import { PageContainer, PrimaryEntityRequiredPrompt } from '@/components';
 import { Stack } from '@mui/material';
+import { PageContainer, PrimaryEntityRequiredPrompt } from '../../../components';
 
 export interface NoPrimaryEntityProps {
   description?: string;

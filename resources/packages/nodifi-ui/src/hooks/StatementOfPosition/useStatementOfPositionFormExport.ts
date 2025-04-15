@@ -1,7 +1,7 @@
-import { useStatementOfPositionExport } from '@/hooks';
-import { StatementOfPositionCalculatorFormSchemaType } from '@/schemas';
 import { useCallback } from 'react';
 import { UseFormHandleSubmit } from 'react-hook-form';
+import { StatementOfPositionCalculatorFormSchemaType } from '../../schemas';
+import { useStatementOfPositionExport } from './useStatementOfPositionExport';
 
 export const useStatementOfPositionFormExport = (
   handleSubmit: UseFormHandleSubmit<

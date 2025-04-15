@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { ChangeApplicationTypeSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { ChangeApplicationTypeSchemaType } from '../../schemas';
 
 type UseChangeApplicationType = {
   onSuccess?: () => void;

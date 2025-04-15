@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EnquiryFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EnquiryFormSchemaType } from '../../../schemas';
 
 type useUpdateEnquiryProps = {
   onSuccess?: () => void;

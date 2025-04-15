@@ -1,4 +1,5 @@
-import { ErrorBoundary } from '@/components';
+import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
 import {
   EquifaxApplyReportPage,
   EquifaxCommercialApplyReportPage,
@@ -10,11 +11,10 @@ import {
   EquifaxNewCommercialApplyReportPage,
   EquifaxNewPPSRReportPage,
   EquifaxNewScoreSeekerPage,
-  EquifaxPPSRDetailsPage,
   EquifaxPage,
+  EquifaxPPSRDetailsPage,
   EquifaxScoreSeekerReportPage,
-} from '@/pages';
-import { RouteObject } from 'react-router-dom';
+} from '../pages';
 
 export const equifaxRoutes = (): RouteObject[] => [
   {

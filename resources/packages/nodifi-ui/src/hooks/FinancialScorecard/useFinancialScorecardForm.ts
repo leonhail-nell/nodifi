@@ -1,15 +1,3 @@
-import { NumberOfPeriodsOptions } from '@/constants';
-import {
-  useBusiness,
-  useCreateFinancialScorecardCalculator,
-  useEditFinancialScorecardCalculator,
-  useGetFinancialScorecardCalculator,
-  useNode,
-  useRoleTree,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { CollectedPeriodsType, financialScorecardFormSchema, partySchema } from '@/schemas';
-import { transformPeriodResponseData } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CalculatorsEnumsAggregationMethod,
@@ -21,6 +9,16 @@ import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { z } from 'zod';
+import { NumberOfPeriodsOptions } from '../../constants';
+import { useNotifications } from '../../providers';
+import { CollectedPeriodsType, financialScorecardFormSchema, partySchema } from '../../schemas';
+import { transformPeriodResponseData } from '../../utils';
+import { useBusiness } from '../CommercialLending/Discovery/useBusiness';
+import { useRoleTree } from '../CommercialLending/Discovery/useRoleTree';
+import { useNode } from '../useNode';
+import { useCreateFinancialScorecardCalculator } from './useCreateFinancialScorecardCalculator';
+import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecardCalculator';
+import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator';
 
 export const financialScorecardCalculatorSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.FinancialScorecard),

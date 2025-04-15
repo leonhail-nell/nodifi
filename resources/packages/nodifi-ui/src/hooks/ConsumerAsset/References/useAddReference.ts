@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { ReferenceEditorSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { ReferenceEditorSchemaType } from '../../../schemas';
 
 type AddReferenceRequest = {
   application: string;

@@ -1,6 +1,6 @@
-import { BaseDialog } from '@/components';
 import { Stack, Typography } from '@mui/material';
 import { useBlocker } from 'react-router-dom';
+import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 
 export interface UnsavedChangesDialogProps {
   onNavigate?: () => void;

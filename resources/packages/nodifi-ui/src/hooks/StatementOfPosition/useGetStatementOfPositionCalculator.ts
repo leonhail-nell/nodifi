@@ -1,9 +1,9 @@
-import { defaultStatementOfPositionItem } from '@/constants';
-import { useHttpClientContext } from '@/providers';
-import { StatementOfPositionCalculatorFormSchemaType } from '@/schemas';
-import { BaseCalculatorInput } from '@/types';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
+import { defaultStatementOfPositionItem } from '../../constants';
+import { useHttpClientContext } from '../../providers';
+import { StatementOfPositionCalculatorFormSchemaType } from '../../schemas';
+import { BaseCalculatorInput } from '../../types';
 
 export const transformStatementOfPositionCalculator = (
   data: App.Calculators.Data.CalculatorData & {

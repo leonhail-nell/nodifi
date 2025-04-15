@@ -1,5 +1,5 @@
-import { formatPhoneWithPattern } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { formatPhoneWithPattern } from '../../utils';
 
 describe('formatPhoneWithPattern function', () => {
   it('should transform mobile numbers regardless of length', () => {

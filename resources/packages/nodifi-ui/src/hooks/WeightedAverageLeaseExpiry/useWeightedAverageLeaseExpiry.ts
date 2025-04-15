@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { type WeightedAverageLeaseExpiryFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { type WeightedAverageLeaseExpiryFormSchemaType } from '../../schemas';
 
 export const useWeightedAverageLeaseExpiry = (data?: { input: WeightedAverageLeaseExpiryFormSchemaType }) => {
   const { client } = useHttpClientContext();

@@ -1,4 +1,3 @@
-import { entityTypeOptions } from '@/constants';
 import { application, enquiry, entities, lenders, primaryEntity, roleTree } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
@@ -8,6 +7,7 @@ import {
 } from '@nodifi/types';
 import { orderBy } from 'lodash';
 import { HttpResponse, http } from 'msw';
+import { entityTypeOptions } from '../../../../../constants';
 
 describe('Commercial application', () => {
   beforeEach(() => {

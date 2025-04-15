@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { BaseCalculatorInput } from '@/types';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { BaseCalculatorInput } from '../../types';
 
 export const useGetCalculators = (application?: string) => {
   const { client } = useHttpClientContext();

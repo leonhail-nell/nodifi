@@ -1,9 +1,9 @@
-import { TableRowCollapse } from '@/components/Tables';
-import { Motion } from '@/components/common';
 import ExpandMoreOutlined from '@mui/icons-material/ExpandMoreOutlined';
 import { Box, IconButton, TableCell, TableRow, Typography } from '@mui/material';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Motion } from '../../../common/Motion';
+import { TableRowCollapse } from '../../../Tables/TableRowCollapse.component';
 
 interface ProposedFacilityRowProps {
   facility: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioFacilityRowData;

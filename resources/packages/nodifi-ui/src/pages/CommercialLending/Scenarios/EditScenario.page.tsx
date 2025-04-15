@@ -1,3 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import { Stack, TextField } from '@mui/material';
+import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
+import debounce from 'lodash/debounce';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   BorrowingEntities,
   CommentaryFields,
@@ -15,8 +23,8 @@ import {
   SecuritiesTable,
   TextEditorField,
   UseOfFundsTable,
-} from '@/components';
-import { Modal } from '@/constants';
+} from '../../../components';
+import { Modal } from '../../../constants';
 import {
   useAvailableScorecards,
   useDebtServicingRatios,
@@ -24,17 +32,9 @@ import {
   useModal,
   useScenario,
   useUpdateScenario,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditScenarioSchemaType, editScenarioSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { Stack, TextField } from '@mui/material';
-import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
-import debounce from 'lodash/debounce';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Controller, FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { EditScenarioSchemaType, editScenarioSchema } from '../../../schemas';
 
 export const EditScenario = () => {
   const { application, scenario: scenarioId } = useParams();

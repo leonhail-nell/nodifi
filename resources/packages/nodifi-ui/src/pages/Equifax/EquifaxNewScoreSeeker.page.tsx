@@ -1,19 +1,3 @@
-import {
-  EquifaxReportError,
-  EquifaxReportRequestDetails,
-  EquifaxReportRunning,
-  EquifaxReportsScoreSeekerOptions,
-  NavigationBack,
-  PageActions,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-} from '@/components';
-import { useCurrentUser, useEquifaxGetScoreSeekerReport, useEquifaxRunScoreSeeker } from '@/hooks';
-import { EquifaxReportRequestDetailsSchema, EquifaxReportsScoreSeekerOptionsSchema } from '@/schemas';
-import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
-import { getEquifaxDefaultAddressValues } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EquifaxEnumsAddressType,
@@ -26,6 +10,22 @@ import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
+import {
+  EquifaxReportError,
+  EquifaxReportRequestDetails,
+  EquifaxReportRunning,
+  EquifaxReportsScoreSeekerOptions,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+} from '../../components';
+import { useCurrentUser, useEquifaxGetScoreSeekerReport, useEquifaxRunScoreSeeker } from '../../hooks';
+import { EquifaxReportRequestDetailsSchema, EquifaxReportsScoreSeekerOptionsSchema } from '../../schemas';
+import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '../../types';
+import { getEquifaxDefaultAddressValues } from '../../utils';
 
 const newScoreSeekerReportSchema = z.object({
   scoreSeekerOptions: EquifaxReportsScoreSeekerOptionsSchema,

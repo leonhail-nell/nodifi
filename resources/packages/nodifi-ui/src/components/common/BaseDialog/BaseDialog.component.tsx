@@ -1,5 +1,26 @@
-import { BaseDialogHeader, BaseDialogProps } from '@/components';
-import { Box, Button, Dialog, Stack } from '@mui/material';
+import { Box, Button, ButtonProps, Dialog, Stack, SxProps, Theme, TypographyProps } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
+import { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { ModalActions } from '../../../types';
+import { BaseDialogHeader } from './BaseDialogHeader.component';
+
+type Action = {
+  icon?: typeof SvgIcon;
+  text: string;
+  onClick: () => void;
+};
+
+export interface BaseDialogProps extends ComponentPropsWithoutRef<typeof Dialog> {
+  children?: ReactNode;
+  onClose: () => void;
+  title?: string;
+  titleProps?: TypographyProps;
+  actionsSx?: SxProps<Theme>;
+  actions?: ModalActions[];
+  primaryAction?: Action & { buttonProps?: ButtonProps };
+  secondaryAction?: Action & { buttonProps?: ButtonProps };
+  tertiaryAction?: Action & { buttonProps?: ButtonProps };
+}
 
 export const BaseDialog = ({
   primaryAction,

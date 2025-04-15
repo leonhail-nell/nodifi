@@ -1,8 +1,3 @@
-import { DeleteDialog, EditSpvDialog, EntitySearchDrawer, PageLoader, RoleTree as RoleTreeBlock } from '@/components';
-import { Modal } from '@/constants';
-import { useDeleteNode, useModal, useNode } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { getNodeTitle } from '@/utils';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import Shuffle from '@mui/icons-material/Shuffle';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
@@ -11,6 +6,17 @@ import { Dispatch, SetStateAction, useCallback, useEffect, useMemo, useState } f
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
+import {
+  DeleteDialog,
+  EditSpvDialog,
+  EntitySearchDrawer,
+  PageLoader,
+  RoleTree as RoleTreeBlock,
+} from '../../../components';
+import { Modal } from '../../../constants';
+import { useDeleteNode, useModal, useNode } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { getNodeTitle } from '../../../utils';
 
 type RoleTreeProps = {
   allowDeleteNode?: boolean;

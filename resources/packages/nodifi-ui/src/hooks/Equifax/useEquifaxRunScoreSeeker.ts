@@ -1,12 +1,12 @@
-import { useHttpClientContext } from '@/providers';
-import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
-import { TypeOfEquifaxReportMethodEnum } from '@/types';
 import {
   TypeOfEquifaxEnumsFormRequestPermissionType,
   TypeOfEquifaxEnumsFormRequestScoreSeekerReportType,
 } from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
+import { useHttpClientContext } from '../../providers';
+import { EquifaxAddressFieldFormSchemaType } from '../../schemas';
+import { TypeOfEquifaxReportMethodEnum } from '../../types';
 
 interface RunScoreSeekerRequest {
   reportType: TypeOfEquifaxEnumsFormRequestScoreSeekerReportType;

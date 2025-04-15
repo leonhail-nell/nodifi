@@ -1,15 +1,22 @@
-import { DeleteDialog, MortgageOwnerOccupiedForm, PageActions } from '@/components';
-import { useApplicationType, useDeleteAsset, useOwnerOccupiedProperty, useUpdateOwnerOccupiedProperty } from '@/hooks';
-import { useNotifications } from '@/providers';
-import {
-  AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
-  assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
-} from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import {
+  useApplicationType,
+  useDeleteAsset,
+  useOwnerOccupiedProperty,
+  useUpdateOwnerOccupiedProperty,
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import {
+  AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
+  assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
+} from '../../../schemas';
+import { DeleteDialog } from '../../common/DeleteDialog.component';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { MortgageOwnerOccupiedForm } from './MortgageOwnerOccupiedForm.component';
 
 type EditOwnerOccupiedFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];

@@ -1,5 +1,5 @@
-import { isLender } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { isLender } from '../../utils';
 
 describe('isLender', () => {
   it('returns true for valid lender strings', () => {

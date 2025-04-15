@@ -1,7 +1,7 @@
-import { ContentExplorer, PageContainer, PageContent, PageContentActions } from '@/components';
-import { useApplicationType, useGetApplicationFiles } from '@/hooks';
 import { Button, Stack, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
+import { ContentExplorer, PageContainer, PageContent, PageContentActions } from '../../../components';
+import { useApplicationType, useGetApplicationFiles } from '../../../hooks';
 
 export const Documents = () => {
   const navigate = useNavigate();

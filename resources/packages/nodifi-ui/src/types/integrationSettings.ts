@@ -1,4 +1,4 @@
-import { IntegrationSettingsApplicationType } from '@/constants';
+import { IntegrationSettingsApplicationType } from '../constants';
 
 type IntegrationSettingsRequestErrorMessage = {
   message: string[] | string;

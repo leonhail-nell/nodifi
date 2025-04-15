@@ -1,17 +1,15 @@
-import {
-  DebtServicingExerciseTable,
-  FieldWrapper,
-  FormulaDrawer,
-  ServiceRatiosTable,
-  ToggleButtonField,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { EditScenarioSchemaType } from '@/schemas';
 import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
+import { Modal } from '../../../../constants';
+import { useModal } from '../../../../hooks';
+import { EditScenarioSchemaType } from '../../../../schemas';
+import { FormulaDrawer } from '../../../common/FormulaDrawer.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
+import { ToggleButtonField } from '../../../Forms/ToggleButtonField.component';
+import { DebtServicingExerciseTable } from './DebtServicingExerciseTable.component';
+import { ServiceRatiosTable } from './ServiceRatiosTable.component';
 
 interface DebtServicingRatiosProps {
   debtRatios?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput;

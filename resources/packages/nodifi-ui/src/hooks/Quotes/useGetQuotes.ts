@@ -1,5 +1,5 @@
-import { usePaginatedInfiniteScroll } from '@/hooks';
-import { useHttpClientContext } from '@/providers';
+import { useHttpClientContext } from '../../providers';
+import { usePaginatedInfiniteScroll } from '../usePaginatedInfiniteScroll';
 
 export interface UseGetQuotesParams {
   filter?: string;

@@ -1,3 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import { Alert, Box, Stack } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useMatch, useNavigate, useParams } from 'react-router-dom';
 import {
   ContentSection,
   DeleteDialog,
@@ -9,8 +17,8 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { Modal } from '@/constants';
+} from '../../../components';
+import { Modal } from '../../../constants';
 import {
   useApplicant,
   useApplicants,
@@ -20,17 +28,9 @@ import {
   useIncomes,
   useModal,
   useUpdateIncome,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { Alert, Box, Stack } from '@mui/material';
-import { t } from '@nodifi/i18n';
-import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
-import { useCallback, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useMatch, useNavigate, useParams } from 'react-router-dom';
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { EditIncomeFormSchemaType, editIncomeFormSchema } from '../../../schemas';
 
 export const EditIncome = () => {
   const isIndividualIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');

@@ -1,3 +1,9 @@
+import Add from '@mui/icons-material/Add';
+import PeopleOutlined from '@mui/icons-material/PeopleOutlined';
+import PersonOutlined from '@mui/icons-material/PersonOutlined';
+import { Stack, Tab, Tabs, Typography } from '@mui/material';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 import {
   PageActions,
   PageContainer,
@@ -6,14 +12,8 @@ import {
   PageLoader,
   PageTitle,
   PageTitleProps,
-} from '@/components';
-import { usePeople } from '@/hooks';
-import Add from '@mui/icons-material/Add';
-import PeopleOutlined from '@mui/icons-material/PeopleOutlined';
-import PersonOutlined from '@mui/icons-material/PersonOutlined';
-import { Stack, Tab, Tabs, Typography } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
-import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { usePeople } from '../../../hooks';
 
 export const AssetsAndLiabilitiesLayout = () => {
   const { person, application } = useParams();

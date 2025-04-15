@@ -1,13 +1,13 @@
-import { PageLoader } from '@/components';
-import { useApplicationType, useNode } from '@/hooks';
+import { NodifiEnumKindsPerson } from '@nodifi/types';
+import { useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useApplicationType, useNode } from '../../hooks';
 import {
   IndividualBusinessDetails,
   IndividualCommercialBusinessDetails,
   IndividualCommercialPersonDetails,
   IndividualPersonDetails,
-} from '@/pages';
-import { NodifiEnumKindsPerson } from '@nodifi/types';
-import { useParams } from 'react-router-dom';
+} from '../../pages';
 
 export const IndividualNodeLoader = () => {
   const { application, node: nodeId } = useParams();

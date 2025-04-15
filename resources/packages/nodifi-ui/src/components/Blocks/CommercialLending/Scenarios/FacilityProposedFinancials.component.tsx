@@ -1,7 +1,3 @@
-import { CheckboxField, CurrencyField, FieldWrapper, PercentageField } from '@/components/Forms';
-import { KeyValue, LayoutGrid } from '@/components/common';
-import { SaveScenarioFacilitySchemaType } from '@/schemas';
-import { removeNonNumeric } from '@/utils';
 import { Autocomplete, FormControlLabel, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import {
   EnumsCommercialLendingFacilityType,
@@ -11,6 +7,14 @@ import {
 import { useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
+import { SaveScenarioFacilitySchemaType } from '../../../../schemas';
+import { removeNonNumeric } from '../../../../utils';
+import { KeyValue } from '../../../common/KeyValue.component';
+import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
+import { CheckboxField } from '../../../Forms/CheckboxField.component';
+import { CurrencyField } from '../../../Forms/CurrencyField.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
+import { PercentageField } from '../../../Forms/PercentageField.component';
 
 interface FacilityProposedFinancialsProps {
   lenders: App.ApplicationForms.Enquiry.Data.Responses.CommercialLenderData[];

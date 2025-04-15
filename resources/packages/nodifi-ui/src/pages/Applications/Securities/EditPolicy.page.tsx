@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import Delete from '@mui/icons-material/Delete';
+import { t } from '@nodifi/i18n';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   DeleteDialog,
   NavigationBack,
@@ -8,17 +14,11 @@ import {
   PageLoader,
   PageTitle,
   PolicyEditForm,
-} from '@/components';
-import { Modal, PolicyFormDefaults } from '@/constants';
-import { useDeleteSecurity, useGetPolicy, useModal, useUpdatePolicy } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { PolicyEditFormSchemaType, policyEditFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import Delete from '@mui/icons-material/Delete';
-import { t } from '@nodifi/i18n';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { Modal, PolicyFormDefaults } from '../../../constants';
+import { useDeleteSecurity, useGetPolicy, useModal, useUpdatePolicy } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { PolicyEditFormSchemaType, policyEditFormSchema } from '../../../schemas';
 
 export const EditPolicy = () => {
   const { application, policy } = useParams();

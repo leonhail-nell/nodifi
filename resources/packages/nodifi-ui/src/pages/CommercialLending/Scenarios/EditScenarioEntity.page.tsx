@@ -1,3 +1,7 @@
+import Add from '@mui/icons-material/Add';
+import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
+import { useCallback, useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   DeleteDialog,
   EditScenarioEntity as EditScenarioEntityBlock,
@@ -9,13 +13,9 @@ import {
   PageLoader,
   PageTitle,
   PageTitleProps,
-} from '@/components';
-import { useDeleteScenarioEntity, useScenarioEntity } from '@/hooks';
-import { useNotifications } from '@/providers';
-import Add from '@mui/icons-material/Add';
-import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useDeleteScenarioEntity, useScenarioEntity } from '../../../hooks';
+import { useNotifications } from '../../../providers';
 
 export const EditScenarioEntity = () => {
   const { application, scenario, entity } = useParams();

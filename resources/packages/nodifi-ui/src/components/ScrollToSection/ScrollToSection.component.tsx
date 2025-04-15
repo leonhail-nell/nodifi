@@ -1,6 +1,5 @@
 import { Stack } from '@mui/material';
 import { ReactElement, useEffect, useRef, useState } from 'react';
-import { ScrollToSectionDefaults, Section } from './ScrollToSection.types';
 
 interface ScrollToSectionProps {
   sections: Section[];
@@ -11,6 +10,17 @@ interface ScrollToSectionProps {
     } & ScrollToSectionDefaults
   ) => ReactElement;
 }
+
+export type Section = {
+  id: string;
+  label: string | null;
+  children?: Section[];
+};
+
+export type ScrollToSectionDefaults = {
+  currentSection?: string | null;
+  handleScrollToSection: (index: string) => void;
+};
 
 export const ScrollToSection = ({ sections, renderContent }: ScrollToSectionProps) => {
   const refs = useRef<Record<string, HTMLElement | null>>({});

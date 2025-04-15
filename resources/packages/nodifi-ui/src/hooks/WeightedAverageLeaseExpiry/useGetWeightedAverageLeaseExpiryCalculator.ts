@@ -1,8 +1,8 @@
-import { useHttpClientContext } from '@/providers';
-import { WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '@/schemas';
-import { BaseCalculatorInput } from '@/types';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '../../schemas';
+import { BaseCalculatorInput } from '../../types';
 
 export const transformWeightAverageLeaseExpiryCalculator = (
   data: App.Calculators.Data.CalculatorData & {

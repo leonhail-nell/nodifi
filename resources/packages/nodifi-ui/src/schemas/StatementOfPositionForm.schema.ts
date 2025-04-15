@@ -1,6 +1,7 @@
-import { partySchema, statementOfPositionFormSchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { z } from 'zod';
+import { partySchema } from './Party.schema';
+import { statementOfPositionFormSchema } from './StatementOfPosition.schema';
 
 export const statementOfPositionCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.StatementOfPosition),

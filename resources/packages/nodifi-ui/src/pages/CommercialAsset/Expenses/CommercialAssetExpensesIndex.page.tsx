@@ -1,3 +1,8 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Stack, Typography } from '@mui/material';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccommodationExpenses,
   EditAccommodationExpensesDrawer,
@@ -8,22 +13,17 @@ import {
   PageHeader,
   PageTitle,
   UnsavedChangesDialog,
-} from '@/components';
-import { Modal } from '@/constants';
+} from '../../../components';
+import { Modal } from '../../../constants';
 import {
   useAccommodationExpensesForPerson,
   useEditMonthlyLivingExpensesForPerson,
   useModal,
   useMonthlyLivingExpensesForPerson,
   useNode,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { MonthlyLivingExpensesOldFormSchemaType, monthlyLivingExpensesOldFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack, Typography } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { MonthlyLivingExpensesOldFormSchemaType, monthlyLivingExpensesOldFormSchema } from '../../../schemas';
 
 type ButtonProps = {
   label?: string;

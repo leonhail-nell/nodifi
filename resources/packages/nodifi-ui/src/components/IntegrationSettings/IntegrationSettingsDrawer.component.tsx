@@ -1,15 +1,18 @@
-import { BaseDrawer, DeleteDialog, IntegrationSettings, PageLoader } from '@/components';
-import { BaseDrawerSizes, Modal } from '@/constants';
-import { useDeleteIntegration, useGetIntegration, useModal, useSaveIntegration } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { IntegrationSettingSchemaType, integrationSettingSchema } from '@/schemas';
-import { getServerError } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import CloudOffIcon from '@mui/icons-material/CloudOff';
 import { Stack, Typography } from '@mui/material';
 import { isEmpty } from 'lodash';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { BaseDrawerSizes, Modal } from '../../constants';
+import { useDeleteIntegration, useGetIntegration, useModal, useSaveIntegration } from '../../hooks';
+import { useNotifications } from '../../providers/NotificationsProvider';
+import { IntegrationSettingSchemaType, integrationSettingSchema } from '../../schemas';
+import { getServerError } from '../../utils';
+import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
+import { DeleteDialog } from '../common/DeleteDialog.component';
+import { PageLoader } from '../common/Page/PageLoader';
+import { IntegrationSettings } from './IntegrationSettings.component';
 
 export interface IntegrationSettingsDrawerProps {
   connectorType?: string;
@@ -139,7 +142,9 @@ export const IntegrationSettingsDrawer = ({ connectorType }: IntegrationSettings
       size={BaseDrawerSizes.lg}
     >
       {isLoading && <PageLoader isLoading={true} />}
+
       <FormProvider {...methods}>{integration && <IntegrationSettings integration={integration} />}</FormProvider>
+
       <DeleteDialog
         open={isDeleteDialogOpen}
         title={'Disable Integration?'}

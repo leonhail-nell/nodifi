@@ -1,8 +1,11 @@
-import { CurrencyField, FeeFinancedRow, FieldWrapper, LayoutGrid } from '@/components';
-import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { Box, Divider, Stack } from '@mui/material';
 import { useEffect } from 'react';
 import { Control, UseFormSetValue, UseFormWatch, useFormState } from 'react-hook-form';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
+import { FeeFinancedRow } from '../Applications/FeesRequirements/FeeFinancedRow.component';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export type AmortisationCalculatorFeeDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;

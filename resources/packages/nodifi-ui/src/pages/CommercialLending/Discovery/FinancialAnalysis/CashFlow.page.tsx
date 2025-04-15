@@ -1,3 +1,9 @@
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
+import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
+import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
+import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
+import { useOutletContext, useParams } from 'react-router-dom';
 import {
   AnalysisTableHeader,
   CheckboxField,
@@ -13,20 +19,21 @@ import {
   ReceivableDaysChart,
   StyledTableRow,
   TextEditorField,
-  WorkingDaysChart,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useBusiness, useFinancialAnalysis, useModal, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditFinancialAnalysisSchemaType } from '@/schemas';
-import { FinancialAnalysisTableData } from '@/types';
-import { formatCurrency } from '@/utils';
-import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
-import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
-import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
-import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
-import { useOutletContext, useParams } from 'react-router-dom';
+  WorkingCapitalDaysChart,
+} from '../../../../components';
+import { Modal } from '../../../../constants';
+import {
+  useBusiness,
+  useFinancialAnalysis,
+  useModal,
+  useNode,
+  useRoleTree,
+  useUpdateFinancialAnalysis,
+} from '../../../../hooks';
+import { useNotifications } from '../../../../providers';
+import { EditFinancialAnalysisSchemaType } from '../../../../schemas';
+import { FinancialAnalysisTableData } from '../../../../types';
+import { formatCurrency } from '../../../../utils';
 
 export const EfficiencyAndCashRatiosTable = ({
   data,
@@ -302,7 +309,9 @@ export const CashFlow = () => {
 
             {cashFlowCharts.payableDays && <PayableDaysChart data={financialAnalysis.data?.cashRatioData} />}
 
-            {cashFlowCharts.workingCapitalDays && <WorkingDaysChart data={financialAnalysis.data?.cashRatioData} />}
+            {cashFlowCharts.workingCapitalDays && (
+              <WorkingCapitalDaysChart data={financialAnalysis.data?.cashRatioData} />
+            )}
 
             <ProfitToCashFlowComparisonTable data={financialAnalysis.data?.cashFlowData} />
 

@@ -1,6 +1,6 @@
-import { PageContainer } from '@/components';
-import { LenderResultsLogo } from '@/constants';
 import { Box, Button, Grid, Stack, Typography } from '@mui/material';
+import { LenderResultsLogo } from '../../constants';
+import { PageContainer } from '../common/Page/PageContainer.component';
 
 export const SimpleKYCSplashScreen = () => {
   return (

@@ -1,6 +1,6 @@
-import { LayoutGridItem } from '@/components';
 import Grid, { Grid2Props, GridSize } from '@mui/material/Grid2';
 import { Children, isValidElement } from 'react';
+import { LayoutGridItem } from './LayoutGridItem';
 
 export interface LayoutGridProps extends Grid2Props {
   breakPoints?: {

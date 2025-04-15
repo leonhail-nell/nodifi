@@ -1,8 +1,8 @@
-import { CreateScenarioFacilityParams } from '@/hooks';
-import { useHttpClientContext } from '@/providers';
-import { SaveScenarioFacilitySchemaType } from '@/schemas';
 import { EnumsCommercialLendingProduct, EnumsCommercialLendingRepaymentType } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { SaveScenarioFacilitySchemaType } from '../../../schemas';
+import { CreateScenarioFacilityParams } from './useCreateScenarioFacility';
 
 const transformRequest = (form: SaveScenarioFacilitySchemaType): CreateScenarioFacilityParams['data'] => ({
   type: form.type,

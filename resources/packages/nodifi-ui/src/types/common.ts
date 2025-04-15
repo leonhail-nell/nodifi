@@ -1,5 +1,16 @@
-import { LoadingStatus, NodifiIntegrations } from '@/constants';
 import { SvgIcon } from '@mui/material';
+import {
+  EnumsAuState,
+  KeyOfEnumsAuState,
+  KeyOfNodifiServiceabilityEnumRelationshipStatus,
+  KeyOfNodifiServiceabilityEnumResidentialStatus,
+  NodifiServiceabilityEnumRelationshipStatus,
+  NodifiServiceabilityEnumResidentialStatus,
+  TypeOfEnumsAuState,
+  TypeOfNodifiServiceabilityEnumRelationshipStatus,
+  TypeOfNodifiServiceabilityEnumResidentialStatus,
+} from '@nodifi/types';
+import { LoadingStatus, NodifiIntegrations } from '../constants';
 
 export type featureAccessType =
   | Array<keyof App.Data.UserSettingData | keyof App.Data.FeatureData>
@@ -27,12 +38,12 @@ export type ValidationErrorResponse = { errors: Record<string, string[]> };
 export type KeyOfHTTPMethods = keyof typeof HTTP_METHODS;
 export type TypeOfHTTPMethods = (typeof HTTP_METHODS)[KeyOfHTTPMethods];
 
-export type Step = {
+export interface IStep {
   isValid: () => boolean | Promise<boolean | undefined> | void;
   back?: () => void;
   onNext?: () => void;
   nextLabel?: string;
-};
+}
 
 export interface FormHandle<T> {
   isValid: () => boolean;
@@ -93,3 +104,117 @@ export interface ApplicationTab {
   route: string;
   icon: typeof SvgIcon;
 }
+
+export type Order = 'asc' | 'desc';
+
+export type facetType = 'consumer' | 'commercial';
+
+export interface FacetDetail {
+  label: string;
+  summary: string;
+}
+
+export interface FacetData {
+  [key: string]: FacetDetail;
+}
+
+export interface Facet {
+  'applicant-type': string;
+  name: string | null;
+  data: FacetData;
+}
+
+export type CommercialFacets = Record<string, Facet>;
+export type ConsumerFacets = Record<string, Facet>;
+
+export interface Contact {
+  name: string;
+  type: string;
+  email: string;
+  phone: string | null;
+  position: string | null;
+}
+
+export interface LenderResource {
+  name: string;
+  logo: string;
+  categories: string[];
+  'applicant-types': string[];
+  'loan-types': string[];
+  'box-folder-id': string;
+  facets: {
+    [key in facetType]: CommercialFacets | ConsumerFacets;
+  };
+  contacts: {
+    'Broker Support': Contact[];
+    'Customer Support': Contact[];
+    Individual: {
+      [key: string]: Contact[];
+    };
+  };
+  tags: string[];
+}
+
+export interface LenderResourceResponse {
+  data: LenderResource[];
+}
+
+export type SerivicingCalculatorFormType = {
+  applicants: string;
+  relationshipStatus: (typeof NodifiServiceabilityEnumRelationshipStatus)[KeyOfNodifiServiceabilityEnumRelationshipStatus];
+  dependantCount: string;
+  residentialStatus: (typeof NodifiServiceabilityEnumResidentialStatus)[KeyOfNodifiServiceabilityEnumResidentialStatus];
+  state: (typeof EnumsAuState)[KeyOfEnumsAuState];
+  accommodationExpense?: string;
+  creditCardLimit?: string;
+  otherLiabilityExpenses?: string;
+  generalLivingDeclared?: string;
+  ownerOccupiedMortgageBalance?: string;
+  netMonthlyTotalIncomePrimaryApplicant: string | null;
+  netMonthlyTotalIncomeSecondaryApplicant: string | null;
+  netMonthlyTotalIncomeNonBorrowingSpouse: string | null;
+  newCommitmentMonthlyPayment: string | null;
+};
+
+export type ApplicationInformationFormType = {
+  applicants: number;
+  relationshipStatus: (typeof NodifiServiceabilityEnumRelationshipStatus)[KeyOfNodifiServiceabilityEnumRelationshipStatus];
+  dependantCount: number;
+  residentialStatus: (typeof NodifiServiceabilityEnumResidentialStatus)[KeyOfNodifiServiceabilityEnumResidentialStatus];
+  state: (typeof EnumsAuState)[KeyOfEnumsAuState];
+};
+
+export type ExpensesFormType = {
+  accommodationExpense: number | null;
+  creditCardLimit: number | null;
+  otherLiabilityExpenses: number | null;
+  generalLivingDeclared: number | null;
+  ownerOccupiedMortgageBalance: number | null;
+};
+
+export type IncomeFormType = {
+  netMonthlyTotalIncomePrimaryApplicant: number | null;
+  netMonthlyTotalIncomeSecondaryApplicant: number | null;
+  netMonthlyTotalIncomeNonBorrowingSpouse: number | null;
+};
+
+export type MonthlyCommitmentFormType = {
+  newCommitmentMonthlyPayment: number | null;
+};
+
+export type ServiceabilityCalculatorRequest = {
+  applicants?: string;
+  relationship_status: TypeOfNodifiServiceabilityEnumRelationshipStatus;
+  dependant_count?: string;
+  residential_status: TypeOfNodifiServiceabilityEnumResidentialStatus;
+  state: TypeOfEnumsAuState;
+  accommodation_expense?: string;
+  credit_card_limit?: string;
+  other_liability_expenses?: string;
+  general_living_declared?: string;
+  owner_occupied_mortgage_balance?: string;
+  net_monthly_total_income_primary_applicant?: string;
+  net_monthly_total_income_secondary_applicant?: string;
+  net_monthly_total_income_non_borrowing_spouse?: string;
+  new_commitment_monthly_payment?: string;
+};

@@ -1,10 +1,10 @@
-import { partySchema } from '@/schemas';
-import { removeNonNumeric } from '@/utils';
 import {
   CalculatorsFinancialScorecardsEnumsDataType,
   CalculatorsFinancialScorecardsEnumsPeriodType,
 } from '@nodifi/types';
 import { z } from 'zod';
+import { removeNonNumeric } from '../utils';
+import { partySchema } from './Party.schema';
 
 export const cashRatioSchema = z.object({
   workingCapitalDays: z.number(),

@@ -1,6 +1,3 @@
-import { NavigationCardProps } from '@/components';
-import { DateFormat } from '@/constants';
-import { EquifaxReportTypeRouteMapType } from '@/types';
 import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
 import DirectionsCarOutlined from '@mui/icons-material/DirectionsCarOutlined';
 import FindInPage from '@mui/icons-material/FindInPage';
@@ -21,6 +18,9 @@ import {
   KeyOfEquifaxEnumsStreetType,
 } from '@nodifi/types';
 import { endOfMonth, format, startOfMonth } from 'date-fns';
+import { NavigationCardProps } from '../components';
+import { EquifaxReportTypeRouteMapType } from '../types';
+import { DateFormat } from './common';
 
 export const EQUIFAX_FILTER_REPORT_DEFAULT_VALUE = 'All Reports';
 export const EQUIFAX_FILTER_USER_DEFAULT_VALUE = 'All Users';

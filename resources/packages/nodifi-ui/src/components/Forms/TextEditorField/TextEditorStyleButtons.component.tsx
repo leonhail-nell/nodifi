@@ -1,10 +1,10 @@
-import { useTextEditorFieldContext } from '@/components';
-import { TextEditorActionButtonOptions } from '@/types';
 import FormatBold from '@mui/icons-material/FormatBold';
 import FormatItalic from '@mui/icons-material/FormatItalic';
 import FormatUnderlined from '@mui/icons-material/FormatUnderlined';
 import { ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import { useMemo } from 'react';
+import { TextEditorActionButtonOptions } from '../../../types';
+import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
 
 export const TextEditorStyleButtons = () => {
   const { editor } = useTextEditorFieldContext();

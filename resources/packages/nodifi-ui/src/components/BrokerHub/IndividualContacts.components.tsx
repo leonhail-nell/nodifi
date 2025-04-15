@@ -1,9 +1,11 @@
-import { Contact, LayoutGrid, SearchField } from '@/components';
-import { IndividualContactsData, IndividualContactsProps } from '@/pages';
 import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import { Divider, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
+import { IndividualContactsData, IndividualContactsProps } from '../../pages';
+import { Contact } from '../../types';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { SearchField } from '../Forms/SearchField.component';
 
 export const IndividualContacts = ({ contacts }: IndividualContactsProps) => {
   const [filteredContacts, setFilteredContacts] = useState<IndividualContactsData>(contacts);

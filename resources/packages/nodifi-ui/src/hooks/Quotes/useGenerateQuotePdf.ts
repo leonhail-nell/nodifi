@@ -1,5 +1,5 @@
-import { useHttpClientContext } from '@/providers';
 import { useMutation } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 export type GenerateQuotePdfRequest = {
   id: string;

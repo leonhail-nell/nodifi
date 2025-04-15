@@ -1,7 +1,7 @@
-import { ErrorBoundary } from '@/components';
-import { NewReferralPage } from '@/pages';
 import { RouteObject } from 'react-router-dom';
-import { assetFinanceExchange } from './assetFinanceExchange.routes';
+import { ErrorBoundary } from '../components';
+import { NewReferral } from '../pages';
+import { assetFinanceExchangeRoutes } from './assetFinanceExchange.routes';
 
 export const newReferralRoutes = (): RouteObject[] => [
   {
@@ -12,11 +12,11 @@ export const newReferralRoutes = (): RouteObject[] => [
         children: [
           {
             index: true,
-            element: <NewReferralPage />,
+            element: <NewReferral />,
           },
         ],
       },
-      ...assetFinanceExchange(),
+      ...assetFinanceExchangeRoutes(),
     ],
   },
 ];

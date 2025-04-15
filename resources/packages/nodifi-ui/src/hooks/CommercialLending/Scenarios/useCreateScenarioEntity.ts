@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+import { useHttpClientContext } from '../../../providers';
 
 interface CreateScenarioEntityParams {
   application?: string;

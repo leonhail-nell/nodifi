@@ -1,14 +1,12 @@
-import {
-  CheckboxField,
-  ContainedCheckbox,
-  ContentSection,
-  FieldWrapper,
-  LayoutGrid,
-  TextEditorField,
-} from '@/components';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import { FormControlLabel, Stack } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
+import { ContainedCheckbox } from '../../Forms/ContainedCheckBox.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.component';
+import { ContentSection } from '../ContentSection.component';
 
 export const ClientOverviewForm = () => {
   const { control, watch, setValue } = useFormContext<CreditPaperContentSchemaType>();

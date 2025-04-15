@@ -1,9 +1,10 @@
-import { FieldWrapper, LayoutGrid } from '@/components';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import RestoreOutlined from '@mui/icons-material/RestoreOutlined';
 import { Box, IconButton, InputAdornment, OutlinedInput, Tooltip, styled } from '@mui/material';
 import { Fragment } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 
 const StyledBox = styled(Box)(() => ({
   padding: 16,

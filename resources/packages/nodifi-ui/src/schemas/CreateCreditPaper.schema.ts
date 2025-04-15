@@ -1,5 +1,5 @@
-import { applicationOwnerSchema } from '@/schemas';
 import { z } from 'zod';
+import { applicationOwnerSchema } from './ApplicationOwner.schema';
 
 export const createCreditPaperSchema = z.object({
   applicationOwner: applicationOwnerSchema,

@@ -1,3 +1,8 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Box, Typography } from '@mui/material';
+import { ReactElement, useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   BrokerContactDetailsForm,
   BusinessDetailsForm,
@@ -18,15 +23,10 @@ import {
   PurposeForm,
   TableOfContentsForm,
   UnsavedChangesDialog,
-} from '@/components';
-import { useCreditPaper, useGetTheme, useRoleTree, useUpdateCreditPaper } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { CreditPaperContentSchemaType, creditPaperContentSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, Typography } from '@mui/material';
-import { ReactElement, useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useCreditPaper, useGetTheme, useRoleTree, useUpdateCreditPaper } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { CreditPaperContentSchemaType, creditPaperContentSchema } from '../../../schemas';
 
 export const CreditPaperContent = (): ReactElement => {
   const navigate = useNavigate();

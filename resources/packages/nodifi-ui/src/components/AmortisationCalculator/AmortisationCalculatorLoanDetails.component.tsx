@@ -1,4 +1,7 @@
-import { CurrencyField, FieldWrapper, MaskedNumberField, PercentageField, ToggleButtonField } from '@/components';
+import { Autocomplete, Box, InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
+import { EnumsFinancialMethod } from '@nodifi/types';
+import { useCallback } from 'react';
+import { Control, Controller, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
 import {
   AmortisationCalculatorPaymentFrequencyOptions,
   PaymentFrequencyTermMap,
@@ -6,14 +9,16 @@ import {
   ProductType,
   TypeOfProductType,
   loanReasonOptions,
-} from '@/constants';
-import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { itemExists } from '@/utils';
-import { Autocomplete, Box, InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
-import Grid from '@mui/material/Grid2';
-import { EnumsFinancialMethod } from '@nodifi/types';
-import { useCallback } from 'react';
-import { Control, Controller, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
+} from '../../constants';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
+import { itemExists } from '../../utils';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedNumberField } from '../Forms/MaskedNumberField.component';
+import { PercentageField } from '../Forms/PercentageField.component';
+import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 type AmortisationCalculatorLoanDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
@@ -47,31 +52,29 @@ export const AmortisationCalculatorLoanDetails = ({
 
   return (
     <Box width={'100%'}>
-      <Grid container columnSpacing={2}>
+      <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 4 }}>
         {itemExists([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], type) && (
-          <Grid size={{ xs: 4 }}>
-            <FieldWrapper
-              fieldId={'requiredAmount'}
-              label={'Required Amount'}
-              error={!!errors.purchaseAmount}
-              errorMessage={errors.purchaseAmount?.message}
-              renderField={(error, id) => (
-                <CurrencyField
-                  id={id}
-                  control={control}
-                  name={'purchaseAmount'}
-                  error={error}
-                  decimalScale={2}
-                  placeholder={'0.00'}
-                  maxValue={799_999_999}
-                />
-              )}
-            />
-          </Grid>
+          <FieldWrapper
+            fieldId={'requiredAmount'}
+            label={'Required Amount'}
+            error={!!errors.purchaseAmount}
+            errorMessage={errors.purchaseAmount?.message}
+            renderField={(error, id) => (
+              <CurrencyField
+                id={id}
+                control={control}
+                name={'purchaseAmount'}
+                error={error}
+                decimalScale={2}
+                placeholder={'0.00'}
+                maxValue={799_999_999}
+              />
+            )}
+          />
         )}
 
         {itemExists([ProductType.PersonalLoan], type) && (
-          <Grid size={{ xs: 8 }}>
+          <LayoutGridItem size={{ xs: 8 }}>
             <FieldWrapper
               fieldId={'loanReason'}
               label={'Personal Loan Reason'}
@@ -97,99 +100,91 @@ export const AmortisationCalculatorLoanDetails = ({
                 />
               )}
             />
-          </Grid>
+          </LayoutGridItem>
         )}
 
-        <Grid size={{ xs: 4 }}>
-          <FieldWrapper
-            fieldId={'wholesaleRate'}
-            label={wholesaleRateLabel(type)}
-            error={!!errors.wholesaleRate}
-            errorMessage={errors.wholesaleRate?.message}
-            renderField={(error, id) => (
-              <PercentageField id={id} control={control} name={'wholesaleRate'} error={error} />
-            )}
-          />
-        </Grid>
+        <FieldWrapper
+          fieldId={'wholesaleRate'}
+          label={wholesaleRateLabel(type)}
+          error={!!errors.wholesaleRate}
+          errorMessage={errors.wholesaleRate?.message}
+          renderField={(error, id) => (
+            <PercentageField id={id} control={control} name={'wholesaleRate'} error={error} />
+          )}
+        />
 
-        <Grid size={{ xs: 4 }}>
-          <FieldWrapper
-            fieldId={'paymentFrequency'}
-            label={'Payment Frequency'}
-            error={!!errors.paymentFrequency}
-            errorMessage={errors.paymentFrequency?.message}
-            renderField={(error, id) => (
-              <Controller
-                control={control}
-                name={'paymentFrequency'}
-                render={({ field: { ref, onChange, value, ...field } }) => (
-                  <Autocomplete
-                    id={id}
-                    onChange={(_, data) => {
-                      onChange(data?.value ?? null);
-                    }}
-                    disableClearable
-                    value={AmortisationCalculatorPaymentFrequencyOptions(type).find((o) => o.value === value)}
-                    isOptionEqualToValue={(option, value) => option.value === value.value}
-                    options={AmortisationCalculatorPaymentFrequencyOptions(type)}
-                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                  />
-                )}
-              />
-            )}
-          />
-        </Grid>
+        <FieldWrapper
+          fieldId={'paymentFrequency'}
+          label={'Payment Frequency'}
+          error={!!errors.paymentFrequency}
+          errorMessage={errors.paymentFrequency?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'paymentFrequency'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  onChange={(_, data) => {
+                    onChange(data?.value ?? null);
+                  }}
+                  disableClearable
+                  value={AmortisationCalculatorPaymentFrequencyOptions(type).find((o) => o.value === value)}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={AmortisationCalculatorPaymentFrequencyOptions(type)}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
 
-        <Grid size={{ xs: 4 }}>
-          <FieldWrapper
-            fieldId={'term'}
-            label={'Term'}
-            error={!!errors.term}
-            errorMessage={errors.term?.message}
-            renderField={(error, id) => (
-              <MaskedNumberField
-                id={id}
-                error={error}
-                control={control}
-                name={'term'}
-                inputProps={{ style: { textAlign: 'right' } }}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position={'end'}>{PaymentFrequencyTermMap[paymentFrequency]}</InputAdornment>
-                  ),
-                }}
-              />
-            )}
-          />
-        </Grid>
+        <FieldWrapper
+          fieldId={'term'}
+          label={'Term'}
+          error={!!errors.term}
+          errorMessage={errors.term?.message}
+          renderField={(error, id) => (
+            <MaskedNumberField
+              id={id}
+              error={error}
+              control={control}
+              name={'term'}
+              inputProps={{ style: { textAlign: 'right' } }}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position={'end'}>{PaymentFrequencyTermMap[paymentFrequency]}</InputAdornment>
+                ),
+              }}
+            />
+          )}
+        />
 
-        <Grid size={{ xs: 4 }}>
-          <FieldWrapper
-            fieldId={'paymentTerms'}
-            label={'Payment Terms'}
-            error={!!errors.paymentTerms}
-            errorMessage={errors.paymentTerms?.message}
-            renderField={(error, id) => (
-              <Controller
-                control={control}
-                name={'paymentTerms'}
-                render={({ field: { ref, onChange, value, ...field } }) => (
-                  <Autocomplete
-                    id={id}
-                    disableClearable
-                    onChange={(_, data) => {
-                      onChange(data ?? null);
-                    }}
-                    value={PaymentTermsOptions.find((o) => o === value)}
-                    isOptionEqualToValue={(option, value) => option === value}
-                    options={PaymentTermsOptions}
-                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                  />
-                )}
-              />
-            )}
-          />
-        </Grid>
+        <FieldWrapper
+          fieldId={'paymentTerms'}
+          label={'Payment Terms'}
+          error={!!errors.paymentTerms}
+          errorMessage={errors.paymentTerms?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'paymentTerms'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  disableClearable
+                  onChange={(_, data) => {
+                    onChange(data ?? null);
+                  }}
+                  value={PaymentTermsOptions.find((o) => o === value)}
+                  isOptionEqualToValue={(option, value) => option === value}
+                  options={PaymentTermsOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
 
         {itemExists(
           [
@@ -202,51 +197,47 @@ export const AmortisationCalculatorLoanDetails = ({
           type
         ) && (
           <>
-            <Grid size={{ xs: 4 }}>
-              <FieldWrapper
-                fieldId={'balloonMethod'}
-                label={'Balloon Method'}
-                renderField={(_, id) => (
-                  <ToggleButtonField control={control} name={'balloon.method'} id={id}>
-                    <ToggleButton value={EnumsFinancialMethod.Dollar}>$</ToggleButton>
-                    <ToggleButton value={EnumsFinancialMethod.Percentage}>%</ToggleButton>
-                  </ToggleButtonField>
-                )}
-              />
-            </Grid>
+            <FieldWrapper
+              fieldId={'balloonMethod'}
+              label={'Balloon Method'}
+              renderField={(_, id) => (
+                <ToggleButtonField control={control} name={'balloon.method'} id={id}>
+                  <ToggleButton value={EnumsFinancialMethod.Dollar}>$</ToggleButton>
+                  <ToggleButton value={EnumsFinancialMethod.Percentage}>%</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
 
-            <Grid size={{ xs: 4 }}>
-              <FieldWrapper
-                fieldId={'balloonAmount'}
-                label={'Net Balloon'}
-                error={!!errors.balloon?.amount}
-                errorMessage={errors.balloon?.amount?.message}
-                renderField={(error, id) => (
-                  <Stack direction={'row'} spacing={2}>
-                    <CurrencyField
-                      id={id}
-                      control={control}
-                      name={'balloon.amount'}
-                      error={error}
-                      disabled={balloonMethod === EnumsFinancialMethod.Percentage}
-                      decimalScale={2}
-                      placeholder={'0.00'}
-                    />
+            <FieldWrapper
+              fieldId={'balloonAmount'}
+              label={'Net Balloon'}
+              error={!!errors.balloon?.amount}
+              errorMessage={errors.balloon?.amount?.message}
+              renderField={(error, id) => (
+                <Stack direction={'row'} spacing={2}>
+                  <CurrencyField
+                    id={id}
+                    control={control}
+                    name={'balloon.amount'}
+                    error={error}
+                    disabled={balloonMethod === EnumsFinancialMethod.Percentage}
+                    decimalScale={2}
+                    placeholder={'0.00'}
+                  />
 
-                    <PercentageField
-                      control={control}
-                      name={'balloon.percentage'}
-                      error={error}
-                      disabled={balloonMethod === EnumsFinancialMethod.Dollar}
-                      onBlur={() => trigger('balloon.amount')}
-                    />
-                  </Stack>
-                )}
-              />
-            </Grid>
+                  <PercentageField
+                    control={control}
+                    name={'balloon.percentage'}
+                    error={error}
+                    disabled={balloonMethod === EnumsFinancialMethod.Dollar}
+                    onBlur={() => trigger('balloon.amount')}
+                  />
+                </Stack>
+              )}
+            />
           </>
         )}
-      </Grid>
+      </LayoutGrid>
     </Box>
   );
 };

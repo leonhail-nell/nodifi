@@ -1,6 +1,6 @@
-import { dateInUtc } from '@/utils';
 import { t } from '@nodifi/i18n';
 import z from 'zod';
+import { dateInUtc } from '../utils';
 import { addressFieldFormSchema } from './AddressField.schema';
 
 export const individualIncomeBusinessDetailsFormSchema = z.object({

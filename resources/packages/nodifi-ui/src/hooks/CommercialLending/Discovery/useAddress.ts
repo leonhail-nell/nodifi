@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { EditAddressDrawerSchemaType } from '@/schemas';
-import { QueryKeys } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EditAddressDrawerSchemaType } from '../../../schemas';
+import { QueryKeys } from '../../../utils';
 
 const transformResponse = (
   data: App.ApplicationForms.People.Data.Responses.OccupancyData

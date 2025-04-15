@@ -1,5 +1,5 @@
-import { getFileDetails } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { getFileDetails } from '../../utils';
 
 describe('getFileDetails function', () => {
   it('should return empty when file is not provided', () => {

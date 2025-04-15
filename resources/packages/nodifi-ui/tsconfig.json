@@ -5,7 +5,6 @@
   "compilerOptions": {
     "outDir": "./src",
     "paths": {
-      "@/*": ["./src/*"],
       "@cy/*": ["./cypress/*"]
     }
   }

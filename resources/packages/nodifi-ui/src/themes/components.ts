@@ -1,3 +1,4 @@
+import { Theme } from '@mui/material/styles';
 import {
   AppBar,
   Autocomplete,
@@ -17,8 +18,7 @@ import {
   TextField,
   ToggleButton,
   Typography,
-} from '@/themes/overrides';
-import { Theme } from '@mui/material/styles';
+} from './overrides';
 
 export const componentsOverride = (theme: Theme) => {
   return Object.assign(

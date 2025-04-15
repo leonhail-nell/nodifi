@@ -1,12 +1,14 @@
-import { AssetForm, DeleteDialog, PageActions } from '@/components';
-import { useApplicationType, useAsset, useDeleteAsset, useUpdateAsset } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useAsset, useDeleteAsset, useUpdateAsset } from '../../../hooks';
+import { useNotifications } from '../../../providers/NotificationsProvider';
+import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '../../../schemas';
+import { DeleteDialog } from '../../common/DeleteDialog.component';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { AssetForm } from './AssetForm.component';
 
 type EditAssetFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];

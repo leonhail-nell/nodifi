@@ -1,3 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Alert, Box } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
+import { subDays } from 'date-fns';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
+import { useMatch, useNavigate, useParams } from 'react-router-dom';
 import {
   ContentSection,
   IncomeFormMapper,
@@ -9,19 +17,11 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { AddEmploymentFormDefaults, AddIncomeFormDefaults } from '@/constants';
-import { useApplicant, useApplicants, useApplicationType, useCreateIncome, useIncomes } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, Box } from '@mui/material';
-import { t } from '@nodifi/i18n';
-import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
-import { subDays } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
-import { FormProvider, useForm, useWatch } from 'react-hook-form';
-import { useMatch, useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { AddEmploymentFormDefaults, AddIncomeFormDefaults } from '../../../constants';
+import { useApplicant, useApplicants, useApplicationType, useCreateIncome, useIncomes } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { EditIncomeFormSchemaType, editIncomeFormSchema } from '../../../schemas';
 
 export const AddIncome = () => {
   const isIndividualIncomeHistory = useMatch('/v2/applications/:application/individual/income/:income/employment/*');

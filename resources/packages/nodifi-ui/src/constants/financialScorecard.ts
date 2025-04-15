@@ -1,6 +1,6 @@
-import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { CalculatorsFinancialScorecardsEnumsDataType } from '@nodifi/types';
 import { format } from 'date-fns';
+import { FinancialScorecardFormSchemaType } from '../schemas';
 
 export const DEFAULT_COLUMN_WIDTH = 256 as const;
 export const DEFAULT_START_YEAR = 2000 as const;

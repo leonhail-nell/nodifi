@@ -1,3 +1,8 @@
+import HubOutlined from '@mui/icons-material/HubOutlined';
+import { Box, Stack, Typography } from '@mui/material';
+import { EnumsCrm } from '@nodifi/types';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   NavigationBack,
   PageContainer,
@@ -5,14 +10,9 @@ import {
   PageHeader,
   PageTitleWithIcon,
   ReferralHubsMarketplaceList,
-} from '@/components';
-import { AssetFinanceExchangeLogo } from '@/constants';
-import { useCurrentUser } from '@/hooks';
-import HubOutlined from '@mui/icons-material/HubOutlined';
-import { Box, Stack, Typography } from '@mui/material';
-import { EnumsCrm } from '@nodifi/types';
-import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+} from '../../components';
+import { AssetFinanceExchangeLogo } from '../../constants';
+import { useCurrentUser } from '../../hooks';
 
 export const ReferralHubsMarketplace = () => {
   const { data: currentUser } = useCurrentUser();

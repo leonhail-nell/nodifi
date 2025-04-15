@@ -1,3 +1,7 @@
+import { Divider, Stack, Typography } from '@mui/material';
+import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AddressHistoryDetails,
   AssetsAndLiabilitiesReadOnly,
@@ -11,12 +15,8 @@ import {
   ScrollToSection,
   ScrollToSectionSidebar,
   SectionHeader,
-} from '@/components';
-import { useApplication, useApplicationDetails } from '@/hooks';
-import { Divider, Stack, Typography } from '@mui/material';
-import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
-import { useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { useApplication, useApplicationDetails } from '../../hooks';
 
 export const ApplicationDetails = () => {
   const { application } = useParams();

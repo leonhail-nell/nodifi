@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
 
 /**
  * Transforms and filters a list of property objects. Each object in the input array is first mapped to a new object

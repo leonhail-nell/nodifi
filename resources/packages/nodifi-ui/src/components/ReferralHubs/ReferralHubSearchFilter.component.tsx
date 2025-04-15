@@ -1,6 +1,7 @@
-import { ReferralTypesActionButton, SearchField } from '@/components';
-import { TypeofReferralHubFilter } from '@/types';
 import { Button, Checkbox, Stack, styled } from '@mui/material';
+import { TypeofReferralHubFilter } from '../../types';
+import { SearchField } from '../Forms/SearchField.component';
+import { ReferralTypesActionButton } from './ReferralTypesActionButton.component';
 
 const StyledButton = styled(Button, {
   shouldForwardProp: (prop) => prop !== 'isActive',

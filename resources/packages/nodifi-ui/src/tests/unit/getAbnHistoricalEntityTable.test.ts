@@ -1,5 +1,5 @@
-import { getAbnHistoricalEntityTable } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { getAbnHistoricalEntityTable } from '../../utils';
 
 describe('getAbnHistoricalEntityTable function', () => {
   it('should return historical entity data', () => {

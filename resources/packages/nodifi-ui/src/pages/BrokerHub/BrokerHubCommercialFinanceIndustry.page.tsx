@@ -1,3 +1,6 @@
+import { Stack, Typography } from '@mui/material';
+import { useCallback } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   DataGroup,
   IndustryCards,
@@ -6,12 +9,9 @@ import {
   PageContainer,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { DEFAULT_INDEX } from '@/constants';
-import { useBrokerHubContext } from '@/providers';
-import { Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { DEFAULT_INDEX } from '../../constants';
+import { useBrokerHubContext } from '../../providers';
 
 export const BrokerHubCommercialFinanceIndustryPage = () => {
   const navigate = useNavigate();

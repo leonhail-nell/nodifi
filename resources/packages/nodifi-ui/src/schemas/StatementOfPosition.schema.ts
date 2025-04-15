@@ -1,6 +1,6 @@
-import { partySchema } from '@/schemas';
-import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
+import { removeNonNumeric } from '../utils';
+import { partySchema } from './Party.schema';
 
 export const assetAndLiability = z.object({
   asset: z.object({

@@ -1,4 +1,5 @@
-import { ApplicationErrorBoundary, ErrorBoundary } from '@/components';
+import { Navigate, RouteObject } from 'react-router-dom';
+import { ApplicationErrorBoundary, ErrorBoundary } from '../components';
 import {
   AddAssetsAndLiabilities,
   AddIncome,
@@ -19,9 +20,8 @@ import {
   RoleTree,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
-} from '@/pages';
-import { BusinessIncomeLoader, EntityStructureLoader, NodeLoader } from '@/routes';
-import { Navigate, RouteObject } from 'react-router-dom';
+} from '../pages';
+import { BusinessIncomeLoader, EntityStructureLoader, NodeLoader } from './loaders';
 
 export const businessApplicationRoutes = (): RouteObject[] => {
   return [

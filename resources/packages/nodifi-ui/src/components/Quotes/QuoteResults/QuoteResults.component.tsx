@@ -1,27 +1,3 @@
-import {
-  ApplicantSituationCard,
-  ApplicantSituationCardCommercial,
-  AssetDetailsCard,
-  BasicTermsAndFeesDrawer,
-  EditApplicantSituationDrawer,
-  EditAssetInformationDrawer,
-  EditLoanRequirementsDrawer,
-  GenerateQuotePdfDrawer,
-  LoanRequirementsCard,
-  NavigationBack,
-  PageHeader,
-  PageTitle,
-  PageTitleProps,
-  QuoteResultsProps,
-  QuoteResultsQuoteCustomisation,
-  QuoteResultsTable,
-  QuoteResultsTableData,
-  SaveAsQuoteDrawer,
-  SaveQuoteDrawer,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { QuoteFormSchemaType } from '@/schemas';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
 import Edit from '@mui/icons-material/Edit';
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
@@ -31,6 +7,42 @@ import { Box, Button, Stack, Typography, debounce } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EventType, useFormContext } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import { Modal } from '../../../constants';
+import { useModal } from '../../../hooks';
+import { QuoteFormSchemaType } from '../../../schemas';
+import { NavigationBack } from '../../common/NavigationBack.component';
+import { PageHeader } from '../../common/Page/PageHeader.component';
+import { PageTitle, PageTitleProps } from '../../common/Page/PageTitle.component';
+import { ApplicantSituationCard } from './ApplicantSituationCard.component';
+import { ApplicantSituationCardCommercial } from './ApplicantSituationCardCommercial.component';
+import { AssetDetailsCard } from './AssetDetailsCard.component';
+import { BasicTermsAndFeesDrawer } from './Drawers/BasicTermsAndFeesDrawer.component';
+import { EditApplicantSituationDrawer } from './Drawers/EditApplicantSituationDrawer.component';
+import { EditAssetInformationDrawer } from './Drawers/EditAssetInformationDrawer.component';
+import { EditLoanRequirementsDrawer } from './Drawers/EditLoanRequirementsDrawer.component';
+import { GenerateQuotePdfDrawer, GenerateQuotePdfDrawerProps } from './Drawers/GenerateQuotePdf.component';
+import { SaveAsQuoteDrawerProps } from './Drawers/LenderKnowledgeDrawer.component';
+import { SaveAsQuoteDrawer, SaveQuoteDrawerProps } from './Drawers/SaveAsQuoteDrawer.component';
+import { SaveQuoteDrawer } from './Drawers/SaveQuoteDrawer.component';
+import { LoanRequirementsCard } from './LoanRequirementsCard.component';
+import { QuoteResultsQuoteCustomisation } from './QuoteResultsQuoteCustomisation.component';
+import { QuoteResultsTable, QuoteResultsTableData } from './QuoteResultsTable.component';
+
+interface QuoteResultsProps {
+  saveQuoteDrawerProps: Pick<SaveQuoteDrawerProps, 'onSave'>;
+  saveAsQuoteDrawerProps: Pick<SaveAsQuoteDrawerProps, 'onSave'>;
+  generateQuotePdfDrawerProps: Pick<GenerateQuotePdfDrawerProps, 'onSave'>;
+  quote?: QuoteFormSchemaType;
+  results?: App.Data.Quotes.ResultData[];
+  isLoading?: boolean;
+  isForBusiness?: boolean;
+  isSaved?: boolean;
+  isWizard?: boolean;
+  isApplicationQuote?: boolean;
+  onChange: (quote: QuoteFormSchemaType) => void;
+  onClickResult?: (row: QuoteResultsTableData) => void;
+  onClickRowIcon?: (row: QuoteResultsTableData) => void;
+}
 
 export const QuoteResults = ({
   quote,

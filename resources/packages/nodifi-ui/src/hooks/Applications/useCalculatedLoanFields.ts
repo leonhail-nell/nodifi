@@ -1,9 +1,10 @@
-import { isRequiredAmountEnabled } from '@/constants';
-import { useDebounce, useLoanDetailsCalculation } from '@/hooks';
-import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
 import { EnablementEnumsBrokerageMethod, EnumsApplicationsProductType, EnumsFinancialMethod } from '@nodifi/types';
 import { useEffect, useState } from 'react';
 import { UseFormHandleSubmit, UseFormSetValue, UseFormWatch } from 'react-hook-form';
+import { isRequiredAmountEnabled } from '../../constants';
+import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
+import { useDebounce } from '../useDebounce';
+import { useLoanDetailsCalculation } from './useLoanDetailsCalculation';
 
 export const useCalculatedLoanFields = (
   application: string | undefined,

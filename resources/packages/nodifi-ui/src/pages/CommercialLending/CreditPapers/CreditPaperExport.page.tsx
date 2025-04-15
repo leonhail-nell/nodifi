@@ -1,3 +1,8 @@
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
+import { useIsMutating } from '@tanstack/react-query';
+import { format } from 'date-fns';
+import { ReactElement, useEffect, useMemo, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import {
   ContentLoader,
   NavigationBack,
@@ -7,14 +12,9 @@ import {
   PageTitle,
   PageTitleProps,
   PdfEmbed,
-} from '@/components';
-import { DateFormat } from '@/constants';
-import { useCreditPaper, useExportCreditPaper } from '@/hooks';
-import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
-import { useIsMutating } from '@tanstack/react-query';
-import { format } from 'date-fns';
-import { ReactElement, useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+} from '../../../components';
+import { DateFormat } from '../../../constants';
+import { useCreditPaper, useExportCreditPaper } from '../../../hooks';
 
 export const CreditPaperExport = (): ReactElement => {
   const { application, creditPaper: creditPaperId } = useParams();

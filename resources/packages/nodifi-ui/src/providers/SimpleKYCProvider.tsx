@@ -1,8 +1,8 @@
-import { SimpleKYCGroupSelectDialog } from '@/components/SimpleKYC';
-import { useCurrentUser, useGenerateAppFromSimpleKYC, useUserConnectors } from '@/hooks';
-import { SimpleKYCData } from '@/pages/SimpleKYC';
 import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
+import { SimpleKYCGroupSelectDialog } from '../components';
+import { useCurrentUser, useGenerateAppFromSimpleKYC, useUserConnectors } from '../hooks';
+import { SimpleKYCData } from '../types';
 
 interface SimpleKYCContextInterface {
   selectedEntity: SimpleKYCData | null;

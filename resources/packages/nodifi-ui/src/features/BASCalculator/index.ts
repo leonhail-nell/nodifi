@@ -1,1 +1,0 @@
-export * from './BASCalculator.component';

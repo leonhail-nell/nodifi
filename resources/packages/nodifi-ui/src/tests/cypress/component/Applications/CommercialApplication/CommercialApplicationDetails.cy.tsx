@@ -1,4 +1,3 @@
-import { DateFormat } from '@/constants';
 import { application, businessEntities, structure } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
@@ -8,6 +7,7 @@ import {
 } from '@nodifi/types';
 import { format } from 'date-fns';
 import { HttpResponse, http } from 'msw';
+import { DateFormat } from '../../../../../constants';
 
 describe('Commercial application details', () => {
   beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/entities`));

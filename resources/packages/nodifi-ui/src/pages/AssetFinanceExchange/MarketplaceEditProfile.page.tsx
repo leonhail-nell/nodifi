@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Divider, Stack, TextField, Typography } from '@mui/material';
+import { EnumsCrm } from '@nodifi/types';
+import { useCallback } from 'react';
+import { useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 import {
   FieldWrapper,
   MarketplaceProfileCard,
@@ -9,16 +15,10 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-} from '@/components';
-import { useCurrentUser, useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { MarketplaceEditProfileSchemaType, marketplaceEditProfileSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Divider, Stack, TextField, Typography } from '@mui/material';
-import { EnumsCrm } from '@nodifi/types';
-import { useCallback } from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+} from '../../components';
+import { useCurrentUser, useGetOwnedReferralHub, useUpdateOwnedReferralHub } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { MarketplaceEditProfileSchemaType, marketplaceEditProfileSchema } from '../../schemas';
 
 export const MarketplaceEditProfile = () => {
   const { addNotification } = useNotifications();

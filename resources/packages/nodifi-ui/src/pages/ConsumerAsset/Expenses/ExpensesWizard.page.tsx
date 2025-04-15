@@ -1,3 +1,8 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Box, Stack, Typography } from '@mui/material';
+import { useCallback, useEffect } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   EducationExpenses,
   ExpenseHeading,
@@ -14,15 +19,10 @@ import {
   UnsavedChangesDialog,
   UtilitiesAndCommunicationExpenses,
   VehicleRunningCostExpenses,
-} from '@/components';
-import { useEditMonthlyLivingExpenses, useMonthlyLivingExpenses, useStepper } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { ExpensesSchemaType, expensesSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, Stack, Typography } from '@mui/material';
-import { useCallback, useEffect } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useEditMonthlyLivingExpenses, useMonthlyLivingExpenses, useStepper } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { ExpensesSchemaType, expensesSchema } from '../../../schemas';
 
 type Step = {
   stepName: ExpensesWizardStepsType;

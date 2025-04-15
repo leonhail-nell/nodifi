@@ -1,15 +1,17 @@
-import { AssetAndLiabilityForm, DeleteDialog, PageActions } from '@/components';
-import { useApplicationType, useAssetWithLiability, useDeleteAsset, useUpdateAssetWithLiability } from '@/hooks';
-import { useNotifications } from '@/providers';
-import {
-  AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
-  assetsAndLiabilitiesAssetAndLiabilityFormSchema,
-} from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useAssetWithLiability, useDeleteAsset, useUpdateAssetWithLiability } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import {
+  AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
+  assetsAndLiabilitiesAssetAndLiabilityFormSchema,
+} from '../../../schemas';
+import { DeleteDialog } from '../../common/DeleteDialog.component';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { AssetAndLiabilityForm } from './AssetAndLiabilityForm.component';
 
 export type EditAssetAndLiabilitiesFormProps = {
   kind: string;
@@ -19,7 +21,7 @@ export type EditAssetAndLiabilitiesFormProps = {
   };
 };
 
-export const EditAssetAndLiabilitiesForm = ({
+export const EditAssetsAndLiabilitiesForm = ({
   kind,
   applicants,
   backButtonProps,

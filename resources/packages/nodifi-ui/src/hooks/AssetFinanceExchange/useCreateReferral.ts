@@ -1,10 +1,10 @@
-import { useHttpClientContext } from '@/providers';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 import {
   CreateReferralFormSchemaType,
   CreateReferralFormSummarySchemaType,
   CreateReferringPartnerFormSchemaType,
-} from '@/schemas';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+} from '../../schemas';
 
 export const useCreateReferral = () => {
   const { client } = useHttpClientContext();

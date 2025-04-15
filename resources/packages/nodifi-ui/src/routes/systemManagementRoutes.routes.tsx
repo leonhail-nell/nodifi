@@ -1,7 +1,7 @@
-import { ErrorBoundary } from '@/components';
-import { SecurityIncidentReport } from '@/features';
-import { GroupSettingsPage, IntegrationSettingsPage, SystemManagementToolsPage } from '@/pages';
 import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
+import { SecurityIncidentReport } from '../features';
+import { GroupSettingsPage, IntegrationSettingsPage, SystemManagementToolsPage } from '../pages';
 import { referralHubsRoutes } from './referralHubs.routes';
 
 export const systemManagementRoutes = (): RouteObject[] => [

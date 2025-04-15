@@ -1,10 +1,14 @@
-import { CheckboxField, ContainedCheckbox, ContentSection, FieldWrapper, LayoutGrid } from '@/components';
-import { usePaginatedScenarios } from '@/hooks';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import { Autocomplete, FormControlLabel, Stack, TextField } from '@mui/material';
 import { useEffect, useMemo } from 'react';
 import { Controller, useFormContext, useFormState } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import { usePaginatedScenarios } from '../../../hooks';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
+import { ContainedCheckbox } from '../../Forms/ContainedCheckBox.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { ContentSection } from '../ContentSection.component';
 
 export const ProposedScenarioForm = () => {
   const { application } = useParams();

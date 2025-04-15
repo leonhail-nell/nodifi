@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { OverviewFiltersType } from '@/types';
-import { buildPathWithFilterParameters } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { OverviewFiltersType } from '../../types';
+import { buildPathWithFilterParameters } from '../../utils';
 
 export const useGetReferralStatistics = (filters?: OverviewFiltersType) => {
   const { client } = useHttpClientContext();

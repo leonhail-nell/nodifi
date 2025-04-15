@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { CopyExistingAddressDrawerSchemaType } from '@/schemas';
-import { QueryKeys } from '@/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { CopyExistingAddressDrawerSchemaType } from '../../../schemas';
+import { QueryKeys } from '../../../utils';
 
 interface CopyExistingAddressParams {
   application: string;

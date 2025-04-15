@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas';
-import { ensurePersonOrBusinessKindId } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '../../../schemas';
+import { ensurePersonOrBusinessKindId } from '../../../utils';
 
 const transformResponse = (
   data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.InvestmentPropertyFormData

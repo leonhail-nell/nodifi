@@ -1,6 +1,6 @@
 import { Button, ButtonProps, Stack, styled } from '@mui/material';
 import { ReactElement } from 'react';
-import { ScrollToSectionDefaults, Section } from './ScrollToSection.types';
+import { ScrollToSectionDefaults, Section } from './ScrollToSection.component';
 
 interface ScrollToSectionSidebarProps extends ScrollToSectionDefaults {
   sections: Section[];

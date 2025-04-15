@@ -1,7 +1,7 @@
-import { TextEditorHeadings, TIPTAP_HEADINGS_DEFAULT } from '@/constants';
 import { MenuItem, Select, SelectChangeEvent, Tooltip } from '@mui/material';
 import { Level } from '@tiptap/extension-heading';
 import { useCallback, useState } from 'react';
+import { TextEditorHeadings, TIPTAP_HEADINGS_DEFAULT } from '../../../constants';
 import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
 
 export const TextEditorSelectHeading = () => {

@@ -1,8 +1,8 @@
-import { AccordionSelector } from '@/components/common';
-import { SaveScenarioFacilitySchemaType } from '@/schemas';
 import { t } from '@nodifi/i18n';
 import { EnumsCommercialLendingFacilityType } from '@nodifi/types';
 import { useFormContext } from 'react-hook-form';
+import { SaveScenarioFacilitySchemaType } from '../../../../schemas';
+import { AccordionSelector } from '../../../common/AccordionSelector/AccordionSelector.component';
 
 export const FacilityTypeForm = () => {
   const { setValue } = useFormContext<SaveScenarioFacilitySchemaType>();

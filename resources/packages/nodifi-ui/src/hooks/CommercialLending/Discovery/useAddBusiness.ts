@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { CommercialEntitySchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { CommercialEntitySchemaType } from '../../../schemas';
 
 type AddBusinessParams = {
   application?: string;

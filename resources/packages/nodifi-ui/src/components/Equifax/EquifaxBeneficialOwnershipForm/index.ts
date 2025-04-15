@@ -1,1 +1,0 @@
-export * from './EquifaxBeneficialOwnershipForm.component';

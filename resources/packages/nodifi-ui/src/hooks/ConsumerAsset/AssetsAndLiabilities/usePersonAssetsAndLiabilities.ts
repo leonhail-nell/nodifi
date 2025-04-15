@@ -1,5 +1,5 @@
-import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
 
 export const usePersonAssetsAndLiabilities = (application?: string, person?: string | null, enabled?: boolean) => {
   const { client } = useHttpClientContext();

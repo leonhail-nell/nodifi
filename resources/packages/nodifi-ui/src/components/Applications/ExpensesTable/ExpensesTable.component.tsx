@@ -1,5 +1,6 @@
-import { LayoutGrid, StyledTableRow } from '@/components';
 import { Table, TableBody, TableCell, TableHead, Typography } from '@mui/material';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface ExpensesTableProps {
   data: App.Enablement.Data.Responses.Expenses.GeneralExpenseData;

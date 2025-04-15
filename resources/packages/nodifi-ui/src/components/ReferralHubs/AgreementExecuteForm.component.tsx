@@ -1,7 +1,7 @@
-import { CheckboxField } from '@/components';
-import { ReferralHubAgreementSchemaType } from '@/schemas';
 import { Button, FormControlLabel, Stack } from '@mui/material';
 import { Control, FormProvider, UseFormReturn } from 'react-hook-form';
+import { ReferralHubAgreementSchemaType } from '../../schemas';
+import { CheckboxField } from '../Forms/CheckboxField.component';
 
 type AgreementExecuteFormProps = {
   methods: UseFormReturn<ReferralHubAgreementSchemaType>;

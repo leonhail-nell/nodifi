@@ -1,6 +1,6 @@
-import { formatCurrency } from '@/utils';
 import currency from 'currency.js';
 import { describe, expect, it } from 'vitest';
+import { formatCurrency } from '../../utils';
 
 describe('formatCurrency function', () => {
   it('it should format strings', () => {

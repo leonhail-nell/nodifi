@@ -1,9 +1,9 @@
-import { PageContainer, PageHeader, PageLoader, PageTitle } from '@/components';
-import { useApplicants } from '@/hooks';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import startCase from 'lodash/startCase';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';
+import { PageContainer, PageHeader, PageLoader, PageTitle } from '../../../components';
+import { useApplicants } from '../../../hooks';
 
 export const IncomeLayout = () => {
   const { person, application } = useParams();

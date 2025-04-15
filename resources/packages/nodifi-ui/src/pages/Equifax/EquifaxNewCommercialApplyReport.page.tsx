@@ -1,19 +1,3 @@
-import {
-  EquifaxReportError,
-  EquifaxReportRequestDetails,
-  EquifaxReportRunning,
-  EquifaxReportsApplyOptions,
-  NavigationBack,
-  PageActions,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-} from '@/components';
-import { useEquifaxApplyReport, useEquifaxGetApplyReport } from '@/hooks';
-import { EquifaxReportRequestDetailsSchema, EquifaxReportsApplyOptionsSchema } from '@/schemas';
-import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
-import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   EquifaxEnumsAddressType,
@@ -25,6 +9,22 @@ import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
+import {
+  EquifaxReportError,
+  EquifaxReportRequestDetails,
+  EquifaxReportRunning,
+  EquifaxReportsApplyOptions,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+} from '../../components';
+import { useEquifaxApplyReport, useEquifaxGetApplyReport } from '../../hooks';
+import { EquifaxReportRequestDetailsSchema, EquifaxReportsApplyOptionsSchema } from '../../schemas';
+import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '../../types';
+import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '../../utils';
 
 const newScoreSeekerReportSchema = z.object({
   reportsApplyOptions: EquifaxReportsApplyOptionsSchema,

@@ -1,3 +1,7 @@
+import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
+import { useMemo } from 'react';
+import { FormProvider } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 import {
   FinancialScorecardForm,
   FormulaDrawer,
@@ -7,13 +11,9 @@ import {
   PageHeader,
   PageTitle,
   PageTitleProps,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useFinancialScorecardForm, useModal } from '@/hooks';
-import HelpOutlineOutlinedIcon from '@mui/icons-material/HelpOutlineOutlined';
-import { useMemo } from 'react';
-import { FormProvider } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+} from '../../../components';
+import { Modal } from '../../../constants';
+import { useFinancialScorecardForm, useModal } from '../../../hooks';
 
 export const FinancialData = () => {
   const { methods, store } = useFinancialScorecardForm();

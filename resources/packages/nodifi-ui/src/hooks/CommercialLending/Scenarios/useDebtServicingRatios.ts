@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EditScenarioSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EditScenarioSchemaType } from '../../../schemas';
 
 interface DebtServicingRatiosParams {
   application?: string;

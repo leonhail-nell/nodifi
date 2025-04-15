@@ -1,5 +1,5 @@
-import { StyledTableRow } from '@/components';
 import { Table, TableBody, TableCell, TableHead } from '@mui/material';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface ExpensesTableProps {
   generalExpenses?: App.Enablement.Data.Responses.Expenses.GeneralExpenseData;

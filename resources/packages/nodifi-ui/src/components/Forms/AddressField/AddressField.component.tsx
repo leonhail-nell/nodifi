@@ -1,8 +1,11 @@
-import { AddressAutocomplete, FieldWrapper, FieldWrapperProps, LayoutGridProps, ManualAddressForm } from '@/components';
-import { AddressFieldFormSchemaType } from '@/schemas';
 import { Button, FormHelperText } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { AddressFieldFormSchemaType } from '../../../schemas';
+import { LayoutGridProps } from '../../common/LayoutGrid/LayoutGrid';
+import { FieldWrapper, FieldWrapperProps } from '../FieldWrapper/FieldWrapper.component';
+import { AddressAutocomplete } from './AddressAutocomplete.component';
+import { ManualAddressForm } from './ManualAddressForm.component';
 
 const ADDRESS_FIELD_DEFAULT = 'address';
 

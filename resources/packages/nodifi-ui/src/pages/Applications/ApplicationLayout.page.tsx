@@ -1,3 +1,7 @@
+import { Alert, Stack } from '@mui/material';
+import { EnumsApplicationsApplicationFormType, NodifiEnumValuesApplicationType } from '@nodifi/types';
+import { ReactElement, useMemo } from 'react';
+import { Outlet, useParams } from 'react-router-dom';
 import {
   ApplicationHeader,
   ApplicationTabs,
@@ -6,12 +10,8 @@ import {
   PageHeader,
   PageLoader,
   PrimaryEntityRequiredPrompt,
-} from '@/components';
-import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '@/hooks';
-import { Alert, Stack } from '@mui/material';
-import { EnumsApplicationsApplicationFormType, NodifiEnumValuesApplicationType } from '@nodifi/types';
-import { ReactElement, useMemo } from 'react';
-import { Outlet, useParams } from 'react-router-dom';
+} from '../../components';
+import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '../../hooks';
 
 export const ApplicationLayout = (): ReactElement => {
   const { application } = useParams();

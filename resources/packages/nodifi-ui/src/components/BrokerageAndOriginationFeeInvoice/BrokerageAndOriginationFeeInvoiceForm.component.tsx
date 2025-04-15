@@ -1,14 +1,3 @@
-import {
-  CurrencyField,
-  DatePickerField,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  ToggleButtonField,
-} from '@/components';
-import { DateFormat, MAX_QUOTABLE_VALUE } from '@/constants';
-import { useApplication, useLenders, useSuggestedTarget } from '@/hooks';
-import { BrokerageAndOriginationInvoiceFormSchemaType } from '@/schemas';
 import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
@@ -17,6 +6,15 @@ import {
 } from '@nodifi/types';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+import { DateFormat, MAX_QUOTABLE_VALUE } from '../../constants';
+import { useApplication, useLenders, useSuggestedTarget } from '../../hooks';
+import { BrokerageAndOriginationInvoiceFormSchemaType } from '../../schemas';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { DatePickerField } from '../Forms/DatePickerField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 export const BrokerageAndOriginationFeeInvoiceForm = ({ application }: { application: string }) => {
   const { data: applicationData } = useApplication(application);

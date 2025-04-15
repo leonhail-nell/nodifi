@@ -1,6 +1,6 @@
-import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, TaxInvoice } from '@/components';
 import { Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
+import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, TaxInvoice } from '../../../components';
 
 export const TaxInvoiceRequestIndex = () => {
   const { application } = useParams();

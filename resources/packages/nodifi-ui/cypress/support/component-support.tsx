@@ -1,10 +1,10 @@
 import { Container, ContainerProps } from '@mui/material';
 import { memo } from 'react';
 import { RouteObject, RouterProvider } from 'react-router-dom';
-import { useRouter } from '../../src/hooks/common/useRouter';
+import { useRouter } from '../../src/hooks/useRouter';
 import { BaseProvider } from '../../src/providers/BaseProvider';
 import { applicationRoutes } from '../../src/routes/applicationRoutes.routes';
-import { assetFinanceExchange } from '../../src/routes/assetFinanceExchange.routes';
+import { assetFinanceExchangeRoutes } from '../../src/routes/assetFinanceExchange.routes';
 import { brokerHubRoutes } from '../../src/routes/brokerHub.routes';
 import { equifaxRoutes } from '../../src/routes/equifax.routes';
 import { nodifiToolsRoutes } from '../../src/routes/nodifiTools.routes';
@@ -59,7 +59,7 @@ export const mountRouterComponentWithContainer = ({ containerProps }: mountRoute
 
 export const mountRouterComponentForAfx = ({ containerProps }: mountRouterComponentWithContainerType) => {
   const Component = memo(() => {
-    const router = useRouter([...assetFinanceExchange()], [`/v2/applications/${application.get.guid}`], true);
+    const router = useRouter([...assetFinanceExchangeRoutes()], [`/v2/applications/${application.get.guid}`], true);
 
     if (window.Cypress) {
       window.routerHistory = {

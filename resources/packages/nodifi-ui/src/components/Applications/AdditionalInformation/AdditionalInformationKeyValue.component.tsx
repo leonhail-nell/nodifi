@@ -1,14 +1,12 @@
-import {
-  AgriculturalMachineryInformation,
-  HeavyVehicleInformation,
-  LeisureGoodsInformation,
-  MotorVehicleInformation,
-  OtherEquipmentInformation,
-  YellowGoodsInformation,
-} from '@/components';
 import { Box, Stack, Typography } from '@mui/material';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
 import { memo, useMemo } from 'react';
+import { AgriculturalMachineryInformation } from './AgriculturalMachineryInformation.component';
+import { HeavyVehicleInformation } from './HeavyVehicleInformation.component';
+import { LeisureGoodsInformation } from './LeisureGoodsInformation.component';
+import { MotorVehicleInformation } from './MotorVehicleInformation.component';
+import { OtherEquipmentInformation } from './OtherEquipmentInformation.component';
+import { YellowGoodsInformation } from './YellowGoodsInformation.component';
 
 export const AdditionalInformationKeyValue = memo(
   (props: { security: App.Enablement.Data.Responses.SecurityIndexData }) => {

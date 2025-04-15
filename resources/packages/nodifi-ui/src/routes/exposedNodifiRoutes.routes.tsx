@@ -1,5 +1,5 @@
-import { BaseProvider } from '@/providers';
 import { Outlet, RouteObject } from 'react-router-dom';
+import { BaseProvider } from '../providers/BaseProvider';
 import { applicationRoutes } from './applicationRoutes.routes';
 import { referralHubsRoutes } from './referralHubs.routes';
 

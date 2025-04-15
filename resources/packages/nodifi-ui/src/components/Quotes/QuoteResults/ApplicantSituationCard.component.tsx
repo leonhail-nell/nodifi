@@ -1,7 +1,15 @@
-import { ApplicantSituationCardProps, KeyValue } from '@/components';
-import { DateFormat } from '@/constants';
-import { Grid } from '@mui/material';
 import { format } from 'date-fns';
+import { DateFormat } from '../../../constants';
+import { KeyValue } from '../../common/KeyValue.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+
+interface ApplicantSituationCardProps {
+  dateOfBirth?: Date;
+  residentialStatus?: string;
+  creditHistory?: string;
+  previouslyBankrupt?: boolean;
+  creditScore?: string;
+}
 
 export function ApplicantSituationCard({
   dateOfBirth,
@@ -18,25 +26,15 @@ export function ApplicantSituationCard({
   };
 
   return (
-    <Grid container spacing={2}>
-      <Grid item md={6} xs={12}>
-        <KeyValue
-          keyText={'Date of Birth'}
-          valueText={dateOfBirth ? format(dateOfBirth, DateFormat.DAY_MONTH_YEAR) : '-'}
-        />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Residential Status'} valueText={residentialStatus || '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Credit History'} valueText={creditHistory || '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Previously Bankrupt'} valueText={previouslyBankruptText(previouslyBankrupt)} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Credit Score'} valueText={creditScore || '-'} />
-      </Grid>
-    </Grid>
+    <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+      <KeyValue
+        keyText={'Date of Birth'}
+        valueText={dateOfBirth ? format(dateOfBirth, DateFormat.DAY_MONTH_YEAR) : '-'}
+      />
+      <KeyValue keyText={'Residential Status'} valueText={residentialStatus || '-'} />
+      <KeyValue keyText={'Credit History'} valueText={creditHistory || '-'} />
+      <KeyValue keyText={'Previously Bankrupt'} valueText={previouslyBankruptText(previouslyBankrupt)} />
+      <KeyValue keyText={'Credit Score'} valueText={creditScore || '-'} />
+    </LayoutGrid>
   );
 }

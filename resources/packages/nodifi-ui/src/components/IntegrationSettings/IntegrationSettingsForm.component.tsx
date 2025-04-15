@@ -1,8 +1,8 @@
-import { FieldWrapper } from '@/components';
-import { IntegrationSettingSchemaType } from '@/schemas';
 import { Autocomplete, Stack, TextField } from '@mui/material';
 import { AccountSettingsIntegrationsEnumsFieldType } from '@nodifi/types';
 import { useFormContext } from 'react-hook-form';
+import { IntegrationSettingSchemaType } from '../../schemas';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export const IntegrationSettingsForm = ({
   fields,

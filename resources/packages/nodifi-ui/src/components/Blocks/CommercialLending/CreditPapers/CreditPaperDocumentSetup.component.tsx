@@ -1,7 +1,9 @@
-import { CheckboxField, FieldWrapper, TextEditorField } from '@/components';
-import { CreditPaperWizardSchemaType } from '@/schemas';
 import { FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
+import { CreditPaperWizardSchemaType } from '../../../../schemas';
+import { CheckboxField } from '../../../Forms/CheckboxField.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
+import { TextEditorField } from '../../../Forms/TextEditorField/TextEditorField.component';
 
 export const CreditPaperDocumentSetup = () => {
   const { register, control, watch } = useFormContext<CreditPaperWizardSchemaType>();

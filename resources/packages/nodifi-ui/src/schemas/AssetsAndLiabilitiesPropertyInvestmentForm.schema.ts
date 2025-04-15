@@ -1,7 +1,7 @@
-import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
 import { z } from 'zod';
+import { dateInUtc, isNonFutureDate, isNull } from '../utils';
 import { addressFieldFormSchema } from './AddressField.schema';
 
 export const assetsAndLiabilitiesPropertyInvestmentFormSchema = z.object({

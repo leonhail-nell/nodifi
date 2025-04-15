@@ -1,5 +1,3 @@
-import { AccordionSelectorItem, AccordionSelectorProps, ItemSelector, ItemSelectorProps, Motion } from '@/components';
-import { filterAccordionItems } from '@/utils';
 import ChevronRight from '@mui/icons-material/ChevronRight';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import {
@@ -14,7 +12,25 @@ import {
   styled,
 } from '@mui/material';
 import { memo, useCallback, useMemo, useState } from 'react';
+import { filterAccordionItems } from '../../../utils';
+import { ItemSelector, ItemSelectorProps } from '../ItemSelector.component';
+import { Motion } from '../Motion';
 import { AccordionSelectorSearch } from './AccordionSelectorSearch.component';
+
+export interface AccordionSelectorProps<T> {
+  items: AccordionSelectorItem<T>[];
+  onClick?: (item: AccordionSelectorItem<T>) => void;
+  collapsed?: boolean;
+  noChildren?: boolean;
+  search?: boolean;
+}
+
+export type AccordionSelectorItem<T> = {
+  id: string;
+  label: string;
+  value: T;
+  children?: AccordionSelectorItem<T>[];
+};
 
 const StyledListItem = styled(ListItem, {
   shouldForwardProp: (prop) => prop !== 'noChildren',

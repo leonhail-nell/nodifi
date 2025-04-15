@@ -1,4 +1,5 @@
-import { ErrorBoundary } from '@/components';
+import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
 import {
   CreditPaperContent,
   CreditPaperExport,
@@ -6,8 +7,7 @@ import {
   CreditPapersIndex,
   CreditPaperViewExisting,
   NoPrimaryEntity,
-} from '@/pages';
-import { RouteObject } from 'react-router-dom';
+} from '../pages';
 import { CreditPapersLoader } from './loaders/CreditPapersLoader.loader';
 
 export const creditPaperRoutes = (): RouteObject[] => {

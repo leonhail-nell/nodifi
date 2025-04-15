@@ -1,5 +1,5 @@
-import { isFile } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { isFile } from '../../utils';
 
 describe('isFile function', () => {
   it('should check if the given value is a file type', () => {

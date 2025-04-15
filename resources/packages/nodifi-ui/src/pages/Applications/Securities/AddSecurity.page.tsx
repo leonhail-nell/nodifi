@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from '@nodifi/i18n';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
+import { useCallback, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelectorItem,
   NavigationBack,
@@ -9,18 +15,12 @@ import {
   SecuritiesEditForm,
   SecuritiesTypeSelector,
   TypeSelectorValue,
-} from '@/components';
-import { useAddSecurity } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '@/schemas';
-import { PurchaseParentKind } from '@/types';
-import { getKindById } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { t } from '@nodifi/i18n';
-import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { useCallback, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useAddSecurity } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '../../../schemas';
+import { PurchaseParentKind } from '../../../types';
+import { getKindById } from '../../../utils';
 
 export const AddSecurity = () => {
   const { application } = useParams();

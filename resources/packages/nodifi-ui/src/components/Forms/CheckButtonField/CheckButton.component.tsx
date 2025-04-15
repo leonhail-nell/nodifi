@@ -1,7 +1,7 @@
-import { useCheckButtonGroupContext } from '@/components';
-import { palette } from '@/themes';
 import { Button, Checkbox, Stack, Typography } from '@mui/material';
 import { ComponentProps, useMemo } from 'react';
+import { palette } from '../../../themes/palette';
+import { useCheckButtonGroupContext } from './CheckButtonGroupContext';
 
 export interface CheckButtonProps extends Omit<ComponentProps<typeof Button>, 'value'> {
   value: string;

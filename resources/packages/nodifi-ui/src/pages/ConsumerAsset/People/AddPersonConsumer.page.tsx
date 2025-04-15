@@ -1,3 +1,10 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Autocomplete, ListItem, ListItemText, TextField, ToggleButton, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { NodifiEnumKindsPart } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   FieldWrapper,
   LayoutGrid,
@@ -10,17 +17,10 @@ import {
   PageHeader,
   PageTitle,
   ToggleButtonField,
-} from '@/components';
-import { useAddPersonConsumer, useOrphanedPeople } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { AddPersonConsumerFormSchemaType, addPersonConsumerFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, ListItem, ListItemText, TextField, ToggleButton, Typography } from '@mui/material';
-import { t } from '@nodifi/i18n';
-import { NodifiEnumKindsPart } from '@nodifi/types';
-import { useCallback, useMemo } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useAddPersonConsumer, useOrphanedPeople } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { AddPersonConsumerFormSchemaType, addPersonConsumerFormSchema } from '../../../schemas';
 
 export const AddPersonConsumer = () => {
   const navigate = useNavigate();

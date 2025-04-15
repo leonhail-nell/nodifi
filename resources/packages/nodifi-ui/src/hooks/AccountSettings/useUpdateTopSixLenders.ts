@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { TopSixLenderSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { TopSixLenderSchemaType } from '../../schemas';
 
 export const useUpdateTopSixLenders = () => {
   const { client } = useHttpClientContext();

@@ -1,6 +1,3 @@
-import { NavigationCard } from '@/components';
-import { IndustryNameMap } from '@/constants';
-import { useBrokerHubContext } from '@/providers';
 import {
   NodifiBrokerBibleEnumsCategory,
   NodifiBrokerBibleEnumsIndustry,
@@ -10,6 +7,9 @@ import {
 import { kebabCase } from 'lodash';
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { IndustryNameMap } from '../../constants';
+import { useBrokerHubContext } from '../../providers';
+import { NavigationCard } from '../Cards/NavigationCard.component';
 
 export const IndustryCards = () => {
   const { classification, setIndustry } = useBrokerHubContext();

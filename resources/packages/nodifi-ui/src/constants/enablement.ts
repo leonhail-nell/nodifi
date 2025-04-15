@@ -1,4 +1,3 @@
-import { ApplicationTab } from '@/types';
 import BalanceOutlined from '@mui/icons-material/BalanceOutlined';
 import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
@@ -18,6 +17,7 @@ import {
   TypeOfEnablementEnumsIndividualDetailsStatus,
   TypeOfNodifiEnumValuesApplicationType,
 } from '@nodifi/types';
+import { ApplicationTab } from '../types';
 
 export const TargetMarketDeterminationLink = 'https://nodifi.app.box.com/s/yxwbuombboifh3hc08tvx5lb6br3boc7';
 

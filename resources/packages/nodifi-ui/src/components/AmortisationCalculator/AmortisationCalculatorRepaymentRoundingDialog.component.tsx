@@ -1,8 +1,10 @@
-import { BaseDialog, BaseDialogProps, CurrencyField, FieldWrapper } from '@/components';
-import { ProductType, TypeOfProductType } from '@/constants';
 import { Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
+import { ProductType, TypeOfProductType } from '../../constants';
+import { BaseDialog, BaseDialogProps } from '../common/BaseDialog/BaseDialog.component';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export interface AmortisationCalculatorRepaymentRoundingDialogProps extends BaseDialogProps {
   type: TypeOfProductType;

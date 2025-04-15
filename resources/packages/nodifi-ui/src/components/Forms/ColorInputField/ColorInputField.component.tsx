@@ -1,7 +1,13 @@
-import { ColorInputButton, ColorInputFieldProps } from '@/components';
-import { ColorInputFallbackColor } from '@/constants';
-import { InputAdornment, OutlinedInput } from '@mui/material';
+import { InputAdornment, OutlinedInput, OutlinedInputProps } from '@mui/material';
 import { ChangeEvent, forwardRef, useCallback } from 'react';
+import { ColorInputFallbackColor } from '../../../constants';
+import { ColorInputButton } from './ColorInputButton.component';
+
+interface ColorInputFieldProps
+  extends Omit<OutlinedInputProps, 'onChange' | 'select' | 'type' | 'multiline' | 'defaultValue'> {
+  value: string;
+  onChange?: (value: string) => void;
+}
 
 export const ColorInputField = forwardRef<HTMLDivElement | null, ColorInputFieldProps>(
   ({ value, onChange, ...rest }: ColorInputFieldProps, ref) => {

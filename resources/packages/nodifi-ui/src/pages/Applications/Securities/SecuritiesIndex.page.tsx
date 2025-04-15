@@ -1,15 +1,3 @@
-import {
-  Motion,
-  PageContainer,
-  PageContent,
-  PageLoader,
-  PurchasesSummary,
-  SecurityTableRowCollapse,
-  StyledTableRow,
-  TableRowCollapse,
-} from '@/components';
-import { useApplication, useGetLoanSpecificDetails, useGetSecurities } from '@/hooks';
-import { booleanToYesNoString } from '@/utils';
 import Add from '@mui/icons-material/Add';
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
 import {
@@ -27,6 +15,18 @@ import {
 import { EnumsApplicationsProductType, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import {
+  Motion,
+  PageContainer,
+  PageContent,
+  PageLoader,
+  SecurityTableRowCollapse,
+  StyledTableRow,
+  TableRowCollapse,
+} from '../../../components';
+import { PurchasesSummary } from '../../../components/Blocks/Securities/PurchasesSummary.component';
+import { useApplication, useGetLoanSpecificDetails, useGetSecurities } from '../../../hooks';
+import { booleanToYesNoString } from '../../../utils';
 
 const SecuritiesRow = (props: {
   row: App.Enablement.Data.Responses.SecurityIndexData;

@@ -1,4 +1,4 @@
-import { usePaginated } from '@/hooks';
+import { usePaginated } from '../usePaginated';
 
 export const useGetOwnedReferralHubAgreements = (
   page: number = 1,

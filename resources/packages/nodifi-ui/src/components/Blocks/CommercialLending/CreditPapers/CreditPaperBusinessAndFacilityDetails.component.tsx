@@ -1,10 +1,11 @@
-import { CheckboxField, FieldWrapper } from '@/components';
-import { usePaginatedScenarios } from '@/hooks';
-import { CreditPaperWizardSchemaType } from '@/schemas';
 import { Autocomplete, Divider, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import { usePaginatedScenarios } from '../../../../hooks';
+import { CreditPaperWizardSchemaType } from '../../../../schemas';
+import { CheckboxField } from '../../../Forms/CheckboxField.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
 export const CreditPaperBusinessAndFacilityDetails = () => {
   const {

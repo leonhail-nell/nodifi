@@ -1,15 +1,17 @@
-import { DeleteDialog, PageActions, PropertyInvestmentForm } from '@/components';
-import { useApplicationType, useDeleteAsset, useInvestmentProperty, useUpdateInvestmentProperty } from '@/hooks';
-import { useNotifications } from '@/providers';
-import {
-  AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
-  assetsAndLiabilitiesPropertyInvestmentFormSchema,
-} from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useDeleteAsset, useInvestmentProperty, useUpdateInvestmentProperty } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import {
+  AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
+  assetsAndLiabilitiesPropertyInvestmentFormSchema,
+} from '../../../schemas';
+import { DeleteDialog } from '../../common/DeleteDialog.component';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { PropertyInvestmentForm } from './PropertyInvestmentForm.component';
 
 type EditInvestmentFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];

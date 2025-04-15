@@ -1,5 +1,3 @@
-import { LenderResource } from '@/components';
-import { useHttpClientContext } from '@/providers';
 import {
   TypeOfNodifiBrokerBibleEnumsApplicantType,
   TypeOfNodifiBrokerBibleEnumsCategory,
@@ -7,6 +5,8 @@ import {
   TypeOfNodifiBrokerBibleEnumsLoanType,
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { LenderResource } from '../../types';
 
 export interface LenderResourcesQuery {
   type?: 'knowledge' | 'lender_hub';

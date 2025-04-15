@@ -1,13 +1,14 @@
-import { FieldWrapper, PercentageField } from '@/components';
-import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
+import { Grid, InputAdornment, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
+import { NumericFormat } from 'react-number-format';
+import { BrokerageMethods, TypeOfBrokerageMethods } from '../../../constants';
 import {
   QuoteCustomisationCommercialFormSchemaType,
   QuoteCustomisationFormSchemaType,
   QuoteFormSchemaType,
-} from '@/schemas';
-import { Grid, InputAdornment, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
-import { NumericFormat } from 'react-number-format';
+} from '../../../schemas';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { PercentageField } from '../../Forms/PercentageField.component';
 
 export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoading?: boolean }) => {
   const {

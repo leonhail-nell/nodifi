@@ -1,6 +1,6 @@
-import { PageLoader } from '@/components';
-import { useApplication, useRoleTree } from '@/hooks';
 import { Navigate, Outlet, useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useApplication, useRoleTree } from '../../hooks';
 
 export const EntitiesLoader = () => {
   const { application, structure } = useParams();

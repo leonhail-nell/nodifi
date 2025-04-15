@@ -1,8 +1,8 @@
-import { DateFormat } from '@/constants';
-import { useDownload } from '@/hooks/common';
-import { useHttpClientContext } from '@/providers';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
+import { DateFormat } from '../../../constants';
+import { useHttpClientContext } from '../../../providers';
+import { useDownload } from '../../useDownload';
 
 type DownloadBusinessStatementOfPosition = {
   application: string;

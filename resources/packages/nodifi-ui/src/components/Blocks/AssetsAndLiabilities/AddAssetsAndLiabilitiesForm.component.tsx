@@ -1,23 +1,24 @@
-import { AssetAndLiabilityForm, PageActions } from '@/components';
-import { useApplicationType, useCreateAssetWithLiability } from '@/hooks';
-import { ComponentMapperFormProps } from '@/pages';
-import { useNotifications } from '@/providers';
-import {
-  AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
-  assetsAndLiabilitiesAssetAndLiabilityFormSchema,
-} from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useCreateAssetWithLiability } from '../../../hooks';
+import { ComponentMapperFormProps } from '../../../pages';
+import { useNotifications } from '../../../providers';
+import {
+  AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
+  assetsAndLiabilitiesAssetAndLiabilityFormSchema,
+} from '../../../schemas';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { AssetAndLiabilityForm } from './AssetAndLiabilityForm.component';
 
 export type AddAssetAndLiabilityFormProps = {
   kind: string;
   liability?: string;
 } & ComponentMapperFormProps;
 
-export const AddAssetAndLiabilitiesForm = ({
+export const AddAssetsAndLiabilitiesForm = ({
   kind,
   applicants,
   assignedTo,

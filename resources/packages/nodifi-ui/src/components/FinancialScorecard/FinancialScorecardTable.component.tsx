@@ -1,14 +1,3 @@
-import {
-  AnnualiseDataDrawer,
-  AnnualisedDataCommentsDrawer,
-  CurrencyField,
-  FieldWrapper,
-  MaskedNumberField,
-} from '@/components';
-import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
-import { UseModalReturn, useModal } from '@/hooks';
-import { CollectedPeriodsType, FinancialScorecardFormSchemaType, IncomeExpenseAdjustmentSchemaType } from '@/schemas';
-import { formatCurrency } from '@/utils';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import {
   Autocomplete,
@@ -29,6 +18,20 @@ import {
 } from '@nodifi/types';
 import { useCallback, useState } from 'react';
 import { Controller, useFormContext, useFormState } from 'react-hook-form';
+import { DEFAULT_COLUMN_WIDTH, Modal } from '../../constants';
+import { useModal } from '../../hooks';
+import { UseModalReturn } from '../../hooks/useModal';
+import {
+  CollectedPeriodsType,
+  FinancialScorecardFormSchemaType,
+  IncomeExpenseAdjustmentSchemaType,
+} from '../../schemas';
+import { formatCurrency } from '../../utils';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { MaskedNumberField } from '../Forms/MaskedNumberField.component';
+import { AnnualiseDataDrawer } from './AnnualiseDataDrawer.component';
+import { AnnualisedDataCommentsDrawer } from './AnnualisedDataCommentsDrawer.component';
 import { IncomeAdjustmentDrawer } from './IncomeAdjustmentDrawer.component';
 
 export interface FinancialScorecardTableProps {

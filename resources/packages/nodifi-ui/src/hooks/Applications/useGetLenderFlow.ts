@@ -1,5 +1,5 @@
-import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 export const useGetLenderFlow = (application?: string, enabled: boolean = true) => {
   const { client } = useHttpClientContext();

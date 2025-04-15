@@ -1,1 +1,0 @@
-export * from './SendPrivacyPolicyAndCreditGuideDialog.component';

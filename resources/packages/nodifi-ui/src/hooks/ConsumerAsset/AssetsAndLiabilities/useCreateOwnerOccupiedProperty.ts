@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType } from '../../../schemas';
 
 type CreateAssetWithLiabilityRequest = {
   application: string;

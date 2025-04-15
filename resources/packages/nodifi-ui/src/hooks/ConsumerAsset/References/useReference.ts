@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { ReferenceEditorSchemaType } from '@/schemas';
-import { referenceKindFrom } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { ReferenceEditorSchemaType } from '../../../schemas';
+import { referenceKindFrom } from '../../../utils';
 
 const transformResponse = (
   data: App.ApplicationForms.References.Data.Responses.ReferenceData

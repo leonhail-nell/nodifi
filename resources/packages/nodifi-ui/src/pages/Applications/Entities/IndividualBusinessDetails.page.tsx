@@ -1,3 +1,6 @@
+import { Stack } from '@mui/material';
+import { useCallback, useMemo } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AssetsAndLiabilitiesTable,
   BusinessDetails,
@@ -9,11 +12,8 @@ import {
   ScrollToSection,
   ScrollToSectionSidebar,
   SectionHeader,
-} from '@/components';
-import { useApplication, useGetIndividualBusinessDetails } from '@/hooks';
-import { Stack } from '@mui/material';
-import { useCallback, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useApplication, useGetIndividualBusinessDetails } from '../../../hooks';
 
 export const IndividualBusinessDetails = ({
   node,

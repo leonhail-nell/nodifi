@@ -1,13 +1,14 @@
-import { AssetForm, PageActions } from '@/components';
-import { useApplicationType, useCreateAsset } from '@/hooks';
-import { ComponentMapperFormProps } from '@/pages';
-import { useNotifications } from '@/providers';
-import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useCreateAsset } from '../../../hooks';
+import { ComponentMapperFormProps } from '../../../pages';
+import { useNotifications } from '../../../providers';
+import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '../../../schemas';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { AssetForm } from './AssetForm.component';
 
 type AddAssetFormProps = { kind: string } & ComponentMapperFormProps;
 

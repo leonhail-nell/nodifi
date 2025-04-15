@@ -1,4 +1,3 @@
-import { StyledTableRow } from '@/components';
 import Add from '@mui/icons-material/Add';
 import {
   Button,
@@ -12,6 +11,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { StyledTableRow } from '../../../Tables/StyledTableRow.component';
 
 interface BorrowingEntitiesProps {
   borrowingEntities?: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData[];

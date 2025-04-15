@@ -1,5 +1,5 @@
-import { createNodeEdges, getRoleTreeNodes } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { createNodeEdges, getRoleTreeNodes } from '../../utils';
 
 describe('getRoleTreeNodes & createNodeEdges', () => {
   it('should create correct nodes', () => {

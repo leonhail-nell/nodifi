@@ -1,10 +1,15 @@
-import { BaseDrawer, EditLoanRequirementsDrawerProps, LoanRequirementsForm } from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { QuoteFormSchemaType } from '@/schemas';
 import { Box, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { Modal } from '../../../../constants';
+import { useModal } from '../../../../hooks';
+import { QuoteFormSchemaType } from '../../../../schemas';
+import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
+import { LoanRequirementsForm } from '../../LoanRequirementsForm.component';
+
+export interface EditLoanRequirementsDrawerProps {
+  onSave: (quote: QuoteFormSchemaType) => void;
+}
 
 export const EditLoanRequirementsDrawer = ({ onSave }: EditLoanRequirementsDrawerProps) => {
   const [, closeEditLoanRequirements, editLoanRequirementsIsOpen] = useModal(Modal.QuoteResultsEditLoanRequirements);

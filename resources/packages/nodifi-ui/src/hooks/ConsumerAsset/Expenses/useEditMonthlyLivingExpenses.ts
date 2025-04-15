@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { ExpensesSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { ExpensesSchemaType } from '../../../schemas';
 
 type EditPreferencesAndPrioritiesRequest = {
   application: string;

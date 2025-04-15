@@ -1,11 +1,18 @@
-import { PageActions, PageContainer, PageContent, PageHeader, PageTitle, TextEditorField } from '@/components';
-import { useBusiness, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { Box, Stack, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useOutletContext, useParams } from 'react-router-dom';
+import {
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  TextEditorField,
+} from '../../../../components';
+import { useBusiness, useNode, useRoleTree, useUpdateFinancialAnalysis } from '../../../../hooks';
+import { useNotifications } from '../../../../providers';
+import { EditFinancialAnalysisSchemaType } from '../../../../schemas';
 
 export const Observations = () => {
   const { mutate: updateFinancialAnalysis, isLoading: updateFinancialAnalysisIsLoading } = useUpdateFinancialAnalysis();

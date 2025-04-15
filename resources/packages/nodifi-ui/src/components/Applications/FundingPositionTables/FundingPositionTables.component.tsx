@@ -1,7 +1,10 @@
-import { FeesAndInsuranceTable, LayoutGrid, LayoutGridItem, RequirementsTable } from '@/components';
-import { useGetLoanSpecificDetails } from '@/hooks';
 import { Stack, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
+import { useGetLoanSpecificDetails } from '../../../hooks';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
+import { FeesAndInsuranceTable } from './FeesAndInsuranceTable.component';
+import { RequirementsTable } from './RequirementsTable.component';
 
 export const FundingPositionTables = () => {
   const { application } = useParams();

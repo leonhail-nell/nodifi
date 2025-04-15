@@ -1,5 +1,5 @@
-import { HttpClientInterface } from '@/utils';
 import { ReactElement, ReactNode, createContext, useContext } from 'react';
+import { HttpClientInterface } from '../utils/Services/api.types';
 
 interface HttpClientProviderProps {
   children: ReactNode;

@@ -1,3 +1,7 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { NodifiEnumKindsPart } from '@nodifi/types';
+import { FormProvider, useForm } from 'react-hook-form';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AddBusiness as AddBusinessBlock,
   NavigationBack,
@@ -6,14 +10,10 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { useAddSpv, useExistingBusinesses } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { NodifiEnumKindsPart } from '@nodifi/types';
-import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useAddSpv, useExistingBusinesses } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../../schemas';
 
 type AddSpvProps = {
   backButtonProps?: {

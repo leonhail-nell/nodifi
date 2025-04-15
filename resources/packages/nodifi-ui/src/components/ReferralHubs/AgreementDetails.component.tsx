@@ -1,6 +1,6 @@
-import { KeyValue } from '@/components';
 import { Stack } from '@mui/material';
 import { format } from 'date-fns';
+import { KeyValue } from '../common/KeyValue.component';
 
 interface AgreementDetailsProps {
   name?: string;

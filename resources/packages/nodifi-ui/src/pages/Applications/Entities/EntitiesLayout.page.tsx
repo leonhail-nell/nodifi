@@ -1,9 +1,9 @@
-import { PageLoader } from '@/components';
-import { useEntitiesLayoutRoute, useRoleTree } from '@/hooks';
 import { Autocomplete, ListItem, Stack, TextField } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { Outlet, useNavigate, useParams } from 'react-router-dom';
+import { PageLoader } from '../../../components';
+import { useEntitiesLayoutRoute, useRoleTree } from '../../../hooks';
 
 export const EntitiesLayout = () => {
   const { application, structure } = useParams();

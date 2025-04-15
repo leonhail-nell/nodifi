@@ -1,6 +1,3 @@
-import { GroupItem } from '@/components';
-import { useLenderResources } from '@/hooks';
-import { parseLenders } from '@/utils';
 import {
   NodifiBrokerBibleEnumsLoanType,
   TypeOfNodifiBrokerBibleEnumsApplicantType,
@@ -11,6 +8,9 @@ import {
 } from '@nodifi/types';
 import { ReactElement, createContext, useContext, useMemo, useState } from 'react';
 import { Outlet } from 'react-router-dom';
+import { GroupItem } from '../components';
+import { useLenderResources } from '../hooks';
+import { parseLenders } from '../utils';
 
 interface BrokerHubContextInterface {
   loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;

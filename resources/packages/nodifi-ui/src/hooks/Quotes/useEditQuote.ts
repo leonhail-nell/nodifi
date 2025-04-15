@@ -1,6 +1,6 @@
-import { CreateQuoteRequest } from '@/hooks';
-import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { CreateQuoteRequest } from './useCreateQuote';
 
 export const useEditQuote = () => {
   const { client } = useHttpClientContext();

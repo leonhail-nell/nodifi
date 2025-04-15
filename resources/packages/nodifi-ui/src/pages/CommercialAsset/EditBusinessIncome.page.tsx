@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Box } from '@mui/material';
+import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesReportingPeriod } from '@nodifi/types';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AutocompleteField,
   CurrencyField,
@@ -9,16 +15,10 @@ import {
   PageHeader,
   PageTitle,
   UnsavedChangesDialog,
-} from '@/components';
-import { useBusiness, useCreateOrUpdateBusinessIncome, useEntityStructureBusinessIncome, useNode } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditBusinessIncomeFormSchemaType, editBusinessIncomeFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Box } from '@mui/material';
-import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesReportingPeriod } from '@nodifi/types';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { useBusiness, useCreateOrUpdateBusinessIncome, useEntityStructureBusinessIncome, useNode } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { EditBusinessIncomeFormSchemaType, editBusinessIncomeFormSchema } from '../../schemas';
 
 export type EditBusinessIncomeType = {
   incomeVerificationMethod: string | null;

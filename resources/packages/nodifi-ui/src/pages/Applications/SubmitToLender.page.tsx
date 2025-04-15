@@ -1,8 +1,8 @@
-import { PageLoader } from '@/components';
-import { useApplication, useCurrentUser, useGetLenderFlow } from '@/hooks';
-import { useAuthTokenContext } from '@/providers';
 import { ReactElement, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useApplication, useCurrentUser, useGetLenderFlow } from '../../hooks';
+import { useAuthTokenContext } from '../../providers';
 
 export const SubmitToLender = (): ReactElement => {
   const { authToken } = useAuthTokenContext();

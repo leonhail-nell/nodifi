@@ -1,8 +1,8 @@
-import { PageLoader } from '@/components';
-import { useGetReferralHubs } from '@/hooks';
-import { CreateCoPilot, NoReferralPartners } from '@/pages';
 import { EnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 import { useMemo } from 'react';
+import { PageLoader } from '../../components';
+import { useGetReferralHubs } from '../../hooks';
+import { CreateCoPilot, NoReferralPartners } from '../../pages';
 
 export const CreateCoPilotLoader = () => {
   const { data, isFetching } = useGetReferralHubs({

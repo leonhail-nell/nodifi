@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { EditScenarioEntitySchemaType } from '@/schemas';
-import { HTTP_METHOD, HTTP_METHODS } from '@/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EditScenarioEntitySchemaType } from '../../../schemas';
+import { HTTP_METHOD, HTTP_METHODS } from '../../../types';
 
 const transformRequest = (
   data: UpdateScenarioEntityParams['data'],

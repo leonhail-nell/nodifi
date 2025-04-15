@@ -1,7 +1,7 @@
-import { CreditPaperContentSchemaType } from '@/schemas';
 import { Box, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
-import { ContentSection } from '../ContentSection';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { ContentSection } from '../ContentSection.component';
 
 export const FormulasForm = () => {
   const { watch, setValue } = useFormContext<CreditPaperContentSchemaType>();

@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EquifaxEnableIntegrationErrorType } from '@/types';
 import { useMutation } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { EquifaxEnableIntegrationErrorType } from '../../types';
 
 interface RunBeneficialOwnershipRequest {
   acn: string;

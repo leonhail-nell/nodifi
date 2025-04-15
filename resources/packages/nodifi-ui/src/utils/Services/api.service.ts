@@ -1,5 +1,5 @@
-import { HttpClientInterface, HttpMethod } from '@/utils';
 import axios, { AxiosError, AxiosInstance, AxiosRequestConfig } from 'axios';
+import { HttpClientInterface, HttpMethod } from './api.types';
 
 export interface NodifiClientProps {
   apiUrl: string;

@@ -1,3 +1,7 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   EntitySearchDrawer,
   KeyContactTable,
@@ -10,15 +14,11 @@ import {
   PrimaryEntitySummary,
   QuestionnaireBlock,
   UnsavedChangesDialog,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useEnquiry, useModal, useUpdateEnquiry } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EnquiryFormSchemaType, enquirySchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { Modal } from '../../../constants';
+import { useEnquiry, useModal, useUpdateEnquiry } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { EnquiryFormSchemaType, enquirySchema } from '../../../schemas';
 
 export const EnquiryIndex = () => {
   const { application } = useParams();

@@ -1,4 +1,3 @@
-import { StyledTableRow } from '@/components';
 import {
   styled,
   Table,
@@ -11,6 +10,7 @@ import {
   Typography,
 } from '@mui/material';
 import { Fragment } from 'react';
+import { StyledTableRow } from '../../../Tables/StyledTableRow.component';
 
 interface ServicingExerciseTableProps {
   servicingExercises?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise[];

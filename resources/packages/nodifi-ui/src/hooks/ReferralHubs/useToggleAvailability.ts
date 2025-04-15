@@ -1,5 +1,5 @@
-import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 export const useToggleReferralHubAvailability = () => {
   const { client } = useHttpClientContext();

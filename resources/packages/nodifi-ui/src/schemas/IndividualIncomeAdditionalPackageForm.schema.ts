@@ -1,5 +1,5 @@
-import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
+import { removeNonNumeric } from '../utils';
 
 export const individualIncomeAdditionalPackageFormSchema = z.object({
   individualIncomeAdditionalPackage: z.object({

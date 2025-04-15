@@ -1,13 +1,23 @@
-import { BaseDrawer, FieldWrapper, GenerateQuotePdfDrawerProps, QuoteResultsTable } from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { QuoteFormSchemaType } from '@/schemas';
 import Add from '@mui/icons-material/Add';
 import SaveAsOutlined from '@mui/icons-material/SaveAsOutlined';
 import { Box, TextField, Typography } from '@mui/material';
 import { useIsMutating } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { Modal } from '../../../../constants';
+import { useModal } from '../../../../hooks';
+import { QuoteFormSchemaType } from '../../../../schemas';
+import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
+import { QuoteResultsTable } from '../QuoteResultsTable.component';
+
+export interface GenerateQuotePdfDrawerProps {
+  id?: string;
+  name?: string;
+  isSaved: boolean;
+  results?: App.Data.Quotes.ResultData[];
+  onSave: (lenders: string[], name?: string, id?: string, data?: QuoteFormSchemaType) => Promise<void> | void;
+}
 
 export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }: GenerateQuotePdfDrawerProps) {
   const [, closeGenerateQuotePdf, generateQuotePdfIsOpen] = useModal(Modal.QuoteResultsGenerateQuotePdf);

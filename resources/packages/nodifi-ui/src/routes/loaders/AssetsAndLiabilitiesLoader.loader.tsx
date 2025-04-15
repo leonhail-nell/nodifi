@@ -1,6 +1,6 @@
-import { PageLoader } from '@/components';
-import { useApplicants, useAssetsAndLiabilities } from '@/hooks';
 import { Navigate, useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useApplicants, useAssetsAndLiabilities } from '../../hooks';
 
 export const AssetsAndLiabilitiesLoader = () => {
   const { application } = useParams();

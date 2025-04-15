@@ -1,3 +1,11 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
+import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
+import { Box, Button, Stack } from '@mui/material';
+import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AddressHistory,
   CitizenshipInformation,
@@ -11,8 +19,8 @@ import {
   PageContent,
   PeopleDetails,
   UnsavedChangesDialog,
-} from '@/components';
-import { IdInformationDefaultValues, Modal } from '@/constants';
+} from '../../../components';
+import { IdInformationDefaultValues, Modal } from '../../../constants';
 import {
   useApplicants,
   useApplicationType,
@@ -23,17 +31,9 @@ import {
   usePersonAddresses,
   useRemovePerson,
   useUpdatePerson,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
-import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
-import { Box, Button, Stack } from '@mui/material';
-import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
-import { useCallback, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../../schemas';
 
 interface PeopleActionsProps {
   onClickRemoveFromApplication: () => void;

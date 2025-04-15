@@ -1,19 +1,18 @@
+import { Box, Typography } from '@mui/material';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   LayoutGrid,
-  LenderResource,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   SearchField,
-} from '@/components';
-import { LenderLogos, LoadingStatus, NodifiIntegrations } from '@/constants';
-import { useEmbed, useLenderResources } from '@/hooks';
-import { KeyOfLenderLogos } from '@/types';
-import { Box, Typography } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+} from '../../components';
+import { LenderLogos, LoadingStatus, NodifiIntegrations } from '../../constants';
+import { useEmbed, useLenderResources } from '../../hooks';
+import { KeyOfLenderLogos, LenderResource } from '../../types';
 
 export const BrokerHubLenderResourcesPage = () => {
   const [lenders, setLenders] = useState<LenderResource[]>([]);

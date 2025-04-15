@@ -1,9 +1,16 @@
-import { BaseDrawer, FieldWrapper, SaveAsQuoteDrawerProps } from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { QuoteFormSchemaType } from '@/schemas';
 import { Box, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
+import { Modal } from '../../../../constants';
+import { useModal } from '../../../../hooks';
+import { QuoteFormSchemaType } from '../../../../schemas';
+import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
+import { SaveAsQuoteDrawerProps } from './LenderKnowledgeDrawer.component';
+
+export interface SaveQuoteDrawerProps {
+  name?: string;
+  onSave: (quote: QuoteFormSchemaType) => void;
+}
 
 export const SaveAsQuoteDrawer = ({ onSave }: SaveAsQuoteDrawerProps) => {
   const [, closeAsSaveQuote, saveAsQuoteIsOpen] = useModal(Modal.QuoteResultsSaveAsQuote);

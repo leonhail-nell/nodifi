@@ -1,6 +1,3 @@
-import { CheckboxField, ContentSection } from '@/components';
-import { DateFormat } from '@/constants';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import {
   Button,
   FormControlLabel,
@@ -16,6 +13,10 @@ import {
 import { format } from 'date-fns';
 import { Fragment, useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
+import { DateFormat } from '../../../constants';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
+import { ContentSection } from '../ContentSection.component';
 
 export const FeasibilityForm = () => {
   const { control, watch, setValue } = useFormContext<CreditPaperContentSchemaType>();

@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { SendFactFindSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { SendFactFindSchemaType } from '../../schemas';
 
 type SendFactFindRequest = {
   application?: string;

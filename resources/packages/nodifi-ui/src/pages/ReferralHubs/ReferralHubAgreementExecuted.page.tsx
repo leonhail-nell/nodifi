@@ -1,3 +1,5 @@
+import { Box, Button, Stack, Typography } from '@mui/material';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AgreementStatusChip,
   NavigationBack,
@@ -6,10 +8,8 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-} from '@/components';
-import { useGetReferralHubAgreement } from '@/hooks';
-import { Box, Button, Stack, Typography } from '@mui/material';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { useGetReferralHubAgreement } from '../../hooks';
 
 export const ReferralHubAgreementExecuted = () => {
   const { id } = useParams();

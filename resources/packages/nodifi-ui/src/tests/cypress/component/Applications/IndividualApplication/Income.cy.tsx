@@ -1,4 +1,3 @@
-import { EmploymentJobStatusOptions, PeopleFrequencyOptions, stateOptions } from '@/constants';
 import { application, financialScorecardCalculator, incomes, person, roleTree } from '@cy/fixtures';
 import {
   EnumsApplicationsApplicationFormType,
@@ -9,6 +8,7 @@ import {
 } from '@nodifi/types';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
+import { EmploymentJobStatusOptions, PeopleFrequencyOptions, stateOptions } from '../../../../../constants';
 
 describe('Income Step', () => {
   beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/income/${person.get.id}`));

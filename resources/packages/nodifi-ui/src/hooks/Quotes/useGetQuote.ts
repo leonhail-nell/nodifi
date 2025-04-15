@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { transformQuote } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { transformQuote } from '../../utils';
 
 export const useGetQuote = (
   id?: string,

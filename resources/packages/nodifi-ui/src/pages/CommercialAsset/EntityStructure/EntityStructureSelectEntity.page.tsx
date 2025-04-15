@@ -1,3 +1,6 @@
+import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
+import PeopleOutline from '@mui/icons-material/PeopleOutline';
+import { Link } from 'react-router-dom';
 import {
   LayoutGrid,
   NavigationBack,
@@ -6,10 +9,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import BusinessOutlined from '@mui/icons-material/BusinessOutlined';
-import PeopleOutline from '@mui/icons-material/PeopleOutline';
-import { Link } from 'react-router-dom';
+} from '../../../components';
 
 type EntityStructureSelectEntityProps = {
   backButtonProps: {

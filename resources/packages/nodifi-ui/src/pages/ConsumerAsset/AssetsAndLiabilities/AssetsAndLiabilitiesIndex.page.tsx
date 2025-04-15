@@ -1,8 +1,8 @@
-import { AssetsAndLiabilitiesTable, PageLoader } from '@/components';
-import { useAssetsAndLiabilities, useDownloadPersonStatementOfPosition } from '@/hooks';
-import { useNotifications } from '@/providers';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { AssetsAndLiabilitiesTable, PageLoader } from '../../../components';
+import { useAssetsAndLiabilities, useDownloadPersonStatementOfPosition } from '../../../hooks';
+import { useNotifications } from '../../../providers';
 
 export interface AssetsAndLiabilitiesIndexProps {
   household?: boolean;

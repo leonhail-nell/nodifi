@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from '@nodifi/i18n';
+import { NodifiEnumKindsReference } from '@nodifi/types';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelectorItem,
   NavigationBack,
@@ -8,18 +14,12 @@ import {
   PageTitle,
   ReferenceEditor,
   ReferencesTypeSelector,
-} from '@/components';
-import { ReferenceFormDefaults } from '@/constants';
-import { useAddReference } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
-import { NodifiEnumKindsReferenceType } from '@/types';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { t } from '@nodifi/i18n';
-import { NodifiEnumKindsReference } from '@nodifi/types';
-import { useCallback, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { ReferenceFormDefaults } from '../../../constants';
+import { useAddReference } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '../../../schemas';
+import { NodifiEnumKindsReferenceType } from '../../../types';
 
 export const ReferencesBrokerAdd = () => {
   const [referenceType, setReferenceType] = useState<NodifiEnumKindsReferenceType>();

@@ -1,5 +1,5 @@
-import { ReportOptions, TypeOfReportOptions } from '@/constants';
 import { Box, Card, CardProps, Stack, Typography, styled } from '@mui/material';
+import { ReportOptions, TypeOfReportOptions } from '../../constants';
 
 interface SimpleKYCReportOptionsProps {
   value: TypeOfReportOptions;

@@ -1,15 +1,3 @@
-import {
-  PageContainer,
-  PageLoader,
-  SearchField,
-  SimpleKYCLoadingScreen,
-  SimpleKYCReportOptions,
-  Steps,
-} from '@/components';
-import { LoadingStatus, ReportOptions, SortOrder, TypeOfReportOptions, TypeOfSortOrder } from '@/constants';
-import { useGenerateSimpleKYC, useGetIndividualSimpleKYC, useSimpleKYCSearch } from '@/hooks';
-import { SimpleKYSearchCData } from '@/pages';
-import { useSimpleKYCContext } from '@/providers';
 import ArrowDownward from '@mui/icons-material/ArrowDownward';
 import ArrowUpward from '@mui/icons-material/ArrowUpward';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
@@ -38,6 +26,18 @@ import {
 import { debounce } from 'lodash';
 import { SyntheticEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import {
+  PageContainer,
+  PageLoader,
+  SearchField,
+  SimpleKYCLoadingScreen,
+  SimpleKYCReportOptions,
+  Steps,
+} from '../../components';
+import { LoadingStatus, ReportOptions, SortOrder, TypeOfReportOptions, TypeOfSortOrder } from '../../constants';
+import { useGenerateSimpleKYC, useGetIndividualSimpleKYC, useSimpleKYCSearch } from '../../hooks';
+import { useSimpleKYCContext } from '../../providers';
+import { SimpleKYSearchCData } from '../../types';
 
 const StyledTableHead = styled(TableHead)<TableHeadProps>(({ theme }) => ({
   '& th': {

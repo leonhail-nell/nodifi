@@ -1,4 +1,8 @@
-import { incomeTypes } from '@/components';
+import { addresses, application, expenses, incomes, person, preferencesAndPriorities, references } from '@cy/fixtures';
+import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@nodifi/types';
+import { format, sub } from 'date-fns';
+import { HttpResponse, http } from 'msw';
+import { incomeTypes } from '../../../../../components/Blocks/Income/IncomeTypeSelector.component';
 import {
   AssetsAndLiabilitiesTypes,
   CustomerPriorityOptions,
@@ -9,11 +13,7 @@ import {
   settlementOptions,
   stateOptions,
   termOptions,
-} from '@/constants';
-import { addresses, application, expenses, incomes, person, preferencesAndPriorities, references } from '@cy/fixtures';
-import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@nodifi/types';
-import { format, sub } from 'date-fns';
-import { HttpResponse, http } from 'msw';
+} from '../../../../../constants';
 
 describe('Individual application', () => {
   it('can complete the preferences and priorities step', () => {

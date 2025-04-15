@@ -1,7 +1,7 @@
-import { PeopleFrequencyOptions, stateOptions } from '@/constants';
 import { addresses, application, person } from '@cy/fixtures';
 import { NodifiEnumValuesResidentialSituation, NodifiEnumValuesState } from '@nodifi/types';
 import { HttpResponse, http } from 'msw';
+import { PeopleFrequencyOptions, stateOptions } from '../../../../../constants';
 
 describe('People Step', () => {
   beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/people`));

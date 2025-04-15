@@ -1,11 +1,14 @@
-import { CurrencyField, FieldWrapper, PercentageField, ToggleButtonField } from '@/components';
-import { ProductType, TypeOfProductType } from '@/constants';
-import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { itemExists } from '@/utils';
 import { Box, Stack, ToggleButton } from '@mui/material';
-import Grid from '@mui/material/Grid2';
 import { EnumsFinancialMethod } from '@nodifi/types';
 import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
+import { ProductType, TypeOfProductType } from '../../constants';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
+import { itemExists } from '../../utils';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { PercentageField } from '../Forms/PercentageField.component';
+import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 type AmortisationCalculatorBrokerageProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
@@ -19,67 +22,59 @@ export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: Amor
 
   return (
     <Box width={'100%'}>
-      <Grid container columnSpacing={2}>
-        <Grid size={{ xs: 4 }}>
+      <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 4 }}>
+        <FieldWrapper
+          fieldId={'brokerageMethod'}
+          label={'Brokerage Method'}
+          renderField={(_, id) => (
+            <ToggleButtonField control={control} name={'brokerage.method'} id={id}>
+              <ToggleButton value={'$'}>$</ToggleButton>
+              <ToggleButton value={'%'}>%</ToggleButton>
+            </ToggleButtonField>
+          )}
+        />
+        <FieldWrapper
+          fieldId={'netBrokerage'}
+          label={'Net Brokerage'}
+          error={!!errors.brokerage?.amount}
+          errorMessage={errors.brokerage?.amount?.message}
+          renderField={(error, id) => (
+            <Stack direction={'row'} spacing={1}>
+              <CurrencyField
+                id={id}
+                control={control}
+                name={'brokerage.amount'}
+                error={error}
+                disabled={brokerageMethod === EnumsFinancialMethod.Percentage}
+                decimalScale={2}
+                placeholder={'0.00'}
+              />
+
+              <PercentageField
+                id={id}
+                control={control}
+                name={'brokerage.percentage'}
+                error={error}
+                disabled={brokerageMethod === EnumsFinancialMethod.Dollar}
+                onBlur={() => trigger('brokerage.amount')}
+              />
+            </Stack>
+          )}
+        />
+        {itemExists([ProductType.ChattelMortgageSSA], type) && (
           <FieldWrapper
-            fieldId={'brokerageMethod'}
-            label={'Brokerage Method'}
+            fieldId={'itcApplies'}
+            label={'ITC Applies'}
+            tooltip="ITC applies for ANZ, BOQ Metro, Pepper, NAB and Judo"
             renderField={(_, id) => (
-              <ToggleButtonField control={control} name={'brokerage.method'} id={id}>
-                <ToggleButton value={'$'}>$</ToggleButton>
-                <ToggleButton value={'%'}>%</ToggleButton>
+              <ToggleButtonField control={control} name={'itcApplies'} id={id}>
+                <ToggleButton value={false}>No</ToggleButton>
+                <ToggleButton value={true}>Yes</ToggleButton>
               </ToggleButtonField>
             )}
           />
-        </Grid>
-
-        <Grid size={{ xs: 4 }}>
-          <FieldWrapper
-            fieldId={'netBrokerage'}
-            label={'Net Brokerage'}
-            error={!!errors.brokerage?.amount}
-            errorMessage={errors.brokerage?.amount?.message}
-            renderField={(error, id) => (
-              <Stack direction={'row'} spacing={1}>
-                <CurrencyField
-                  id={id}
-                  control={control}
-                  name={'brokerage.amount'}
-                  error={error}
-                  disabled={brokerageMethod === EnumsFinancialMethod.Percentage}
-                  decimalScale={2}
-                  placeholder={'0.00'}
-                />
-
-                <PercentageField
-                  id={id}
-                  control={control}
-                  name={'brokerage.percentage'}
-                  error={error}
-                  disabled={brokerageMethod === EnumsFinancialMethod.Dollar}
-                  onBlur={() => trigger('brokerage.amount')}
-                />
-              </Stack>
-            )}
-          />
-        </Grid>
-
-        {itemExists([ProductType.ChattelMortgageSSA], type) && (
-          <Grid size={{ xs: 4 }}>
-            <FieldWrapper
-              fieldId={'itcApplies'}
-              label={'ITC Applies'}
-              tooltip="ITC applies for ANZ, BOQ Metro, Pepper, NAB and Judo"
-              renderField={(_, id) => (
-                <ToggleButtonField control={control} name={'itcApplies'} id={id}>
-                  <ToggleButton value={false}>No</ToggleButton>
-                  <ToggleButton value={true}>Yes</ToggleButton>
-                </ToggleButtonField>
-              )}
-            />
-          </Grid>
         )}
-      </Grid>
+      </LayoutGrid>
     </Box>
   );
 };

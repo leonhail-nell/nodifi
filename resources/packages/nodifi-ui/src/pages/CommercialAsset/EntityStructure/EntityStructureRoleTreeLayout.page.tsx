@@ -1,10 +1,10 @@
-import { PageLoader } from '@/components';
-import { useEntityStructureLayoutRoute, useRoleTree } from '@/hooks';
 import Add from '@mui/icons-material/Add';
 import { Button, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
 import { useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';
+import { PageLoader } from '../../../components';
+import { useEntityStructureLayoutRoute, useRoleTree } from '../../../hooks';
 
 export const EntityStructureRoleTreeLayout = () => {
   const { application } = useParams();

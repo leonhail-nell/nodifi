@@ -1,6 +1,6 @@
-import { PageLoader } from '@/components';
-import { useApplication, useApplicationType } from '@/hooks';
 import { Navigate, useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useApplication, useApplicationType } from '../../hooks';
 
 export const ApplicationLoader = () => {
   const { application: applicationGuid } = useParams();

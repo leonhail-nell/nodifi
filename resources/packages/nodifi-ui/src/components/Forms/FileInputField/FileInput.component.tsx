@@ -1,6 +1,10 @@
-import { FileInputProps } from '@/components';
-import { Box, Stack, Typography, styled } from '@mui/material';
+import { Box, InputBaseComponentProps, Stack, Typography, styled } from '@mui/material';
 import { forwardRef, useId } from 'react';
+
+interface FileInputProps extends InputBaseComponentProps {
+  text: string | { filename: string; extension: string };
+  isPlaceholder: boolean;
+}
 
 const StyleBox = styled(Box)(() => ({
   position: 'absolute',

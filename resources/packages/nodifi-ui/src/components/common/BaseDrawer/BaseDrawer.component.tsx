@@ -1,6 +1,32 @@
-import { Box, Button, Drawer, Stack } from '@mui/material';
-import { BaseDrawerProps } from './BaseDrawer.types';
+import { Theme } from '@emotion/react';
+import { Box, Button, ButtonProps, Drawer, Stack, SxProps } from '@mui/material';
+import SvgIcon from '@mui/material/SvgIcon';
+import { ResponsiveStyleValue } from '@mui/system';
+import { Property } from 'csstype';
+import { ComponentPropsWithoutRef, ReactNode } from 'react';
+import { ModalActions } from '../../../types';
 import { BaseDrawerHeader } from './BaseDrawerHeader.component';
+
+export type Action = {
+  icon?: typeof SvgIcon;
+  text: string;
+  onClick: () => void;
+};
+
+export interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer> {
+  children?: ReactNode;
+  onClose: () => void;
+  title?: string;
+  actionsSx?: SxProps<Theme>;
+  actions?: ModalActions[];
+  primaryAction?: Action & { buttonProps?: ButtonProps };
+  secondaryAction?: Action & { buttonProps?: ButtonProps };
+  tertiaryAction?: Action & { buttonProps?: ButtonProps };
+  disableContentPadding?: boolean;
+  size?: ResponsiveStyleValue<
+    Property.Width<string | number> | readonly NonNullable<Property.Width<string | number> | undefined>[] | undefined
+  >;
+}
 
 export const BaseDrawer = ({
   title,

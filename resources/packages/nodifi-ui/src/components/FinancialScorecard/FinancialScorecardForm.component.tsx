@@ -1,17 +1,15 @@
-import {
-  FinancialScorecardDescription,
-  FinancialScorecardReadOnly,
-  FinancialScorecardTable,
-  UnsavedChangesDialog,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useFinancialScorecard, useModal } from '@/hooks';
-import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { Stack } from '@mui/material';
 import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@nodifi/types';
 import debounce from 'lodash/debounce';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { Modal } from '../../constants';
+import { useFinancialScorecard, useModal } from '../../hooks';
+import { FinancialScorecardFormSchemaType } from '../../schemas';
+import { FinancialScorecardDescription } from './FinancialScorecardDescription.component';
+import { FinancialScorecardReadOnly } from './FinancialScorecardReadOnly.component';
+import { FinancialScorecardTable } from './FinancialScorecardTable.component';
+import { UnsavedChangesDialog } from './UnsavedChangesDialog.component';
 
 export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsEnumsAggregationMethod | null }) => {
   const [formState, setFormState] = useState<{ input: FinancialScorecardFormSchemaType }>();

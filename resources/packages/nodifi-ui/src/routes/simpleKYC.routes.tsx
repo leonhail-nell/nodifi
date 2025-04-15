@@ -1,7 +1,7 @@
-import { ErrorBoundary } from '@/components';
-import { SimpleKYCNewReport, SimpleKYCPage, SimpleKYCTreeViewPage } from '@/pages';
-import { SimpleKYCProvider } from '@/providers';
 import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
+import { SimpleKYCNewReport, SimpleKYCPage, SimpleKYCTreeViewPage } from '../pages';
+import { SimpleKYCProvider } from '../providers';
 
 export const simpleKYCRoutes = (): RouteObject[] => [
   {

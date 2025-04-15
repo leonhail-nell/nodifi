@@ -1,6 +1,12 @@
-import { KeyValue, LoanRequirementsCardProps } from '@/components';
-import { Grid } from '@mui/material';
 import currency from 'currency.js';
+import { KeyValue } from '../../common/KeyValue.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+
+interface LoanRequirementsCardProps {
+  purchasePrice?: string;
+  requiredLoanAmount?: string;
+  preferredLoanTerm?: string;
+}
 
 export function LoanRequirementsCard({
   purchasePrice,
@@ -8,19 +14,13 @@ export function LoanRequirementsCard({
   preferredLoanTerm,
 }: LoanRequirementsCardProps) {
   return (
-    <Grid container spacing={2}>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Purchase Price'} valueText={purchasePrice ? currency(purchasePrice).format() : '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue
-          keyText={'Required Loan Amount'}
-          valueText={requiredLoanAmount ? currency(requiredLoanAmount).format() : '-'}
-        />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Preferred Loan Term'} valueText={preferredLoanTerm ? `${preferredLoanTerm} months` : '-'} />
-      </Grid>
-    </Grid>
+    <LayoutGrid container spacing={2} breakPoints={{ xs: 12, md: 6 }}>
+      <KeyValue keyText={'Purchase Price'} valueText={purchasePrice ? currency(purchasePrice).format() : '-'} />
+      <KeyValue
+        keyText={'Required Loan Amount'}
+        valueText={requiredLoanAmount ? currency(requiredLoanAmount).format() : '-'}
+      />
+      <KeyValue keyText={'Preferred Loan Term'} valueText={preferredLoanTerm ? `${preferredLoanTerm} months` : '-'} />
+    </LayoutGrid>
   );
 }

@@ -1,8 +1,8 @@
-import { useHttpClientContext } from '@/providers';
-import { BidDocumentEditorFormSchemaType } from '@/schemas';
-import { ValidationErrorResponse } from '@/types';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+import { useHttpClientContext } from '../../providers';
+import { BidDocumentEditorFormSchemaType } from '../../schemas';
+import { ValidationErrorResponse } from '../../types';
 
 type UseSendBidRequest = {
   application?: string;

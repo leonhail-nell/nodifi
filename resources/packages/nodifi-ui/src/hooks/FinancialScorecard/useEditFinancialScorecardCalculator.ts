@@ -1,6 +1,6 @@
-import { FinancialScorecardCalculatorSchemaType } from '@/hooks';
-import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { FinancialScorecardCalculatorSchemaType } from './useFinancialScorecardForm';
 
 export const useEditFinancialScorecardCalculator = () => {
   const { client } = useHttpClientContext();

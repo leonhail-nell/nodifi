@@ -1,5 +1,5 @@
-import { PageContainer, PageContent, ReferralDetails } from '@/components';
 import { ReactElement } from 'react';
+import { PageContainer, PageContent, ReferralDetails } from '../../components';
 
 export const ViewReferral = ({
   referral,

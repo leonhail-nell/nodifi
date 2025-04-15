@@ -1,7 +1,7 @@
-import { Motion } from '@/components';
-import { useSimpleKYCContext } from '@/providers';
 import Sync from '@mui/icons-material/Sync';
 import { Box, IconButton, Stack, Typography } from '@mui/material';
+import { useSimpleKYCContext } from '../../providers/SimpleKYCProvider';
+import { Motion } from '../common/Motion';
 
 export const SimpleKYCLoadingScreen = () => {
   const { selectedEntity } = useSimpleKYCContext();

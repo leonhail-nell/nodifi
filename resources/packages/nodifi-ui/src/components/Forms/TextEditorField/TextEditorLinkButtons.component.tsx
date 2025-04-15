@@ -1,8 +1,10 @@
-import { LinkMenuState, TextEditorLinkMenu, useTextEditorFieldContext } from '@/components';
-import { TextEditorActionButtonOptions } from '@/types';
 import Link from '@mui/icons-material/Link';
 import { ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { TextEditorActionButtonOptions } from '../../../types';
+import { LinkMenuState } from './TextEditorCustomExtensions';
+import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
+import { TextEditorLinkMenu } from './TextEditorLinkMenu.component';
 
 export const TextEditorLinkButtons = () => {
   const [linkAnchorEl, setLinkAnchorEl] = useState<null | HTMLElement>(null);

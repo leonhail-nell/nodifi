@@ -1,6 +1,6 @@
-import { getFinancialYearStart } from '@/utils';
 import { format } from 'date-fns';
 import { describe, expect, it } from 'vitest';
+import { getFinancialYearStart } from '../../utils';
 
 describe('get financial year start function', () => {
   it('should get financial year start for given a year', () => {

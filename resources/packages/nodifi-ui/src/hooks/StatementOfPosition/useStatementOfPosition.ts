@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { StatementOfPositionFormSchemaType } from '../../schemas';
 
 export const useStatementOfPosition = (data?: { input: StatementOfPositionFormSchemaType }) => {
   const { client } = useHttpClientContext();

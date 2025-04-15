@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import Delete from '@mui/icons-material/Delete';
+import { Stack, TextField, Typography } from '@mui/material';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   DeleteDialog,
   FieldWrapper,
@@ -9,17 +15,11 @@ import {
   PageLoader,
   PageTitle,
   PersonalDetailsForm,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useDeleteKeyContact, useEditKeyContact, useKeyContact, useModal } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import Delete from '@mui/icons-material/Delete';
-import { Stack, TextField, Typography } from '@mui/material';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { Modal } from '../../../constants';
+import { useDeleteKeyContact, useEditKeyContact, useKeyContact, useModal } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { AddPersonSchemaType, addPersonSchema } from '../../../schemas';
 
 export const EditKeyContact = () => {
   const { application, id } = useParams();

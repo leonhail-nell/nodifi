@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { type EditPreferencesAndPrioritiesFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EditPreferencesAndPrioritiesFormSchemaType } from '../../../schemas';
 
 const transformPreferencesAndPrioritiesResponse = (
   data: App.ApplicationForms.PreferencesAndPriorities.Data.Responses.PreferencesAndPrioritiesData

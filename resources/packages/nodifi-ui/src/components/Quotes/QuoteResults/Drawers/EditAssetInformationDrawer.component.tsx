@@ -1,10 +1,15 @@
-import { AssetInformationForm, BaseDrawer, EditAssetDetailsDrawerProps } from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { QuoteFormSchemaType } from '@/schemas';
 import { Box, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { Modal } from '../../../../constants';
+import { useModal } from '../../../../hooks';
+import { QuoteFormSchemaType } from '../../../../schemas';
+import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
+import { AssetInformationForm } from '../../AssetInformationForm.component';
+
+interface EditAssetDetailsDrawerProps {
+  onSave: (quote: QuoteFormSchemaType) => void;
+}
 
 export const EditAssetInformationDrawer = ({ onSave }: EditAssetDetailsDrawerProps) => {
   const [, closeEditAssetInformation, editAssetInformationIsOpen] = useModal(Modal.QuoteResultsEditAssetInformation);

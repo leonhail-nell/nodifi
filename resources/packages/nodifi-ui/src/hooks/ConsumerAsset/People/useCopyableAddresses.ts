@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { QueryKeys } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { QueryKeys } from '../../../utils';
 
 export const useCopyableAddresses = (application?: string, person?: string) => {
   const { client } = useHttpClientContext();

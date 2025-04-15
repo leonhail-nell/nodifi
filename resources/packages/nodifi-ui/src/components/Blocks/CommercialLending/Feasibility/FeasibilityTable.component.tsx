@@ -1,14 +1,3 @@
-import { DeleteDialog, FeasibilityIndexFilter, FeasibilityRow, SearchField } from '@/components';
-import { CalculatorTypeSlug, Modal } from '@/constants';
-import {
-  useApplication,
-  useDeleteCalculator,
-  useIncludesApplicationPath,
-  useModal,
-  usePaginatedBusinessesCalculator,
-  usePaginatedPeopleCalculator,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import FilterList from '@mui/icons-material/FilterList';
@@ -30,6 +19,20 @@ import {
 import { TypeOfCalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { CalculatorTypeSlug, Modal } from '../../../../constants';
+import {
+  useApplication,
+  useDeleteCalculator,
+  useIncludesApplicationPath,
+  useModal,
+  usePaginatedBusinessesCalculator,
+  usePaginatedPeopleCalculator,
+} from '../../../../hooks';
+import { useNotifications } from '../../../../providers';
+import { DeleteDialog } from '../../../common/DeleteDialog.component';
+import { SearchField } from '../../../Forms/SearchField.component';
+import { FeasibilityIndexFilter } from './FeasibilityIndexFilter.component';
+import { FeasibilityRow } from './FeasibilityRow.component';
 
 export type FeasibilityFilters = {
   tool?: TypeOfCalculatorsEnumsCalculatorType;

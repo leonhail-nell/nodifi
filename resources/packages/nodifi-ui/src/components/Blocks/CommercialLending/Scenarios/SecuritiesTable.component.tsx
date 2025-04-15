@@ -1,4 +1,3 @@
-import { StyledTableRow } from '@/components';
 import Add from '@mui/icons-material/Add';
 import { LoadingButton } from '@mui/lab';
 import {
@@ -12,6 +11,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { StyledTableRow } from '../../../Tables/StyledTableRow.component';
 
 interface SecuritiesTableProps {
   securities?: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioSecurityData[];

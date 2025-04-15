@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { CreateSmsSchemaType } from '@/schemas';
 import { SMSEnumsSmsStatus, TypeOfSMSEnumsSmsStatus } from '@nodifi/types';
 import { QueryClient, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { CreateSmsSchemaType } from '../../schemas';
 
 export interface CreateSmsRequest extends CreateSmsSchemaType {
   id?: string;

@@ -1,7 +1,7 @@
-import { useWeightedAverageLeaseExpiryExport } from '@/hooks';
-import { type WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '@/schemas';
 import { useCallback } from 'react';
 import { UseFormHandleSubmit } from 'react-hook-form';
+import { type WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '../../schemas';
+import { useWeightedAverageLeaseExpiryExport } from './useWeightedAverageLeaseExpiryExport';
 
 export const useWeightedAverageLeaseExpiryFormExport = (
   handleSubmit: UseFormHandleSubmit<

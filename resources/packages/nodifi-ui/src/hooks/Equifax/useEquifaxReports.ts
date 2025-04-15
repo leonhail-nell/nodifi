@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EquifaxReportHistoryQuery, EquifaxReportHistoryResponseMeta } from '@/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { EquifaxReportHistoryQuery, EquifaxReportHistoryResponseMeta } from '../../types';
 
 export interface EquifaxReportResponse {
   data: App.Equifax.Data.EquifaxReportData[];

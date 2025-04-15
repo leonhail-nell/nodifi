@@ -1,7 +1,7 @@
-import { fromApplicationProductType } from '@/constants';
-import { useHttpClientContext } from '@/providers';
-import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { fromApplicationProductType } from '../../constants';
+import { useHttpClientContext } from '../../providers';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 
 const transformRequest = ({
   input,

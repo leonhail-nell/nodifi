@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { CreditPaperContentSchemaType } from '../../../schemas';
 
 const transformRequest = (data: CreditPaperContentSchemaType) => ({
   name: data.name,

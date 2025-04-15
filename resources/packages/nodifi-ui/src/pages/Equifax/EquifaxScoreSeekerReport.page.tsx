@@ -1,3 +1,5 @@
+import { EquifaxEnumsStatus } from '@nodifi/types';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   EquifaxReportError,
   EquifaxReportRunning,
@@ -7,11 +9,9 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
-import { useEquifaxGetScoreSeekerReport } from '@/hooks';
-import { EquifaxEnumsStatus } from '@nodifi/types';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '../../constants';
+import { useEquifaxGetScoreSeekerReport } from '../../hooks';
 
 export const EquifaxScoreSeekerReportPage = () => {
   const params = useParams();

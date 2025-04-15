@@ -1,3 +1,8 @@
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
+import { Box, Button, Chip, Stack, Typography } from '@mui/material';
+import { EnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
+import { useCallback } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AgreementDetails,
   AgreementStatusChip,
@@ -10,15 +15,10 @@ import {
   PageLoader,
   PageTitle,
   ReferralHubFees,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useGetOwnedReferralHubAgreement, useModal, useTerminateAgreement } from '@/hooks';
-import { useNotifications } from '@/providers';
-import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
-import { Box, Button, Chip, Stack, Typography } from '@mui/material';
-import { EnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
-import { useCallback } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { Modal } from '../../constants';
+import { useGetOwnedReferralHubAgreement, useModal, useTerminateAgreement } from '../../hooks';
+import { useNotifications } from '../../providers';
 
 export const ReferralHubAgreementDetails = () => {
   const { id } = useParams();

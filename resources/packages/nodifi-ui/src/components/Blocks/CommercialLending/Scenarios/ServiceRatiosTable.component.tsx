@@ -1,5 +1,5 @@
-import { StyledTableRow } from '@/components';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { StyledTableRow } from '../../../Tables/StyledTableRow.component';
 
 interface ServiceRatiosTableProps {
   label: string;

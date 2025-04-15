@@ -1,14 +1,4 @@
 import {
-  AgreementStatusChip,
-  NavigationBack,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-  SearchField,
-} from '@/components';
-import { useCurrentUser, useDebounce, useGetOwnedReferralHubAgreements } from '@/hooks';
-import {
   Stack,
   Table,
   TableBody,
@@ -22,6 +12,16 @@ import {
 import { EnumsCrm } from '@nodifi/types';
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import {
+  AgreementStatusChip,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  SearchField,
+} from '../../components';
+import { useCurrentUser, useDebounce, useGetOwnedReferralHubAgreements } from '../../hooks';
 
 export const ReferralHubsOwnedAgreements = () => {
   const [page, setPage] = useState(1);

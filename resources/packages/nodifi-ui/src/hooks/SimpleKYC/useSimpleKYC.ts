@@ -1,6 +1,6 @@
-import { SimpleKYCData, SimpleKYCResponseMeta } from '@/pages/SimpleKYC';
-import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { SimpleKYCData, SimpleKYCResponseMeta } from '../../types';
 
 export interface SimpleKYCQuery {
   [query: string]: string | number;

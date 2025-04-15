@@ -1,7 +1,3 @@
-import { EditScenarioSecurityDrawer, StyledTableRow } from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { SaveScenarioFacilitySchemaType } from '@/schemas';
 import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
 import {
   Autocomplete,
@@ -19,6 +15,11 @@ import {
 } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { Modal } from '../../../../constants';
+import { useModal } from '../../../../hooks';
+import { SaveScenarioFacilitySchemaType } from '../../../../schemas';
+import { StyledTableRow } from '../../../Tables/StyledTableRow.component';
+import { EditScenarioSecurityDrawer } from './EditScenarioSecurityDrawer.component';
 
 interface FacilitySecuritiesProps {
   scenario: Omit<

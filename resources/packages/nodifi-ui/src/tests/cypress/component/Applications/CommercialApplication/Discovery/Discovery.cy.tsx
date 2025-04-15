@@ -1,4 +1,3 @@
-import { entityTypeOptions, stateOptions } from '@/constants';
 import { application, financialScorecardCalculator, roleTree, structure } from '@cy/fixtures';
 import {
   CalculatorsEnumsAggregationMethod,
@@ -9,6 +8,7 @@ import {
 } from '@nodifi/types';
 import { format, sub } from 'date-fns';
 import { HttpResponse, http } from 'msw';
+import { entityTypeOptions, stateOptions } from '../../../../../../constants';
 
 describe('Discovery', () => {
   beforeEach(() => {

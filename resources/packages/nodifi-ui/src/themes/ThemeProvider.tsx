@@ -1,6 +1,3 @@
-import { useGetTheme } from '@/hooks';
-import { breakpoints, componentsOverride, palette, shadows, typography } from '@/themes';
-import { getColorSwatches } from '@/utils';
 import {
   CircularProgress,
   CssBaseline,
@@ -10,7 +7,14 @@ import {
 } from '@mui/material';
 import { ReactNode, useMemo } from 'react';
 import '../globals.css?url';
-import { palette as afxPalette } from './assetFinanceExchange';
+import { useGetTheme } from '../hooks';
+import { getColorSwatches } from '../utils';
+import { palette as afxPalette } from './assetFinanceExchange/palette';
+import { breakpoints } from './breakpoints';
+import { componentsOverride } from './components';
+import { palette } from './palette';
+import { shadows } from './shadows';
+import { typography } from './typography';
 
 export type ThemeMode = 'light' | 'dark';
 

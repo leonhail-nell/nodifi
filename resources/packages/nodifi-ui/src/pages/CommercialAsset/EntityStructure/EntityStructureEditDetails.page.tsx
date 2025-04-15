@@ -1,9 +1,10 @@
-import { PageLoader } from '@/components';
-import { useNode } from '@/hooks';
-import { RoleTreeEditBusinessDetails, RoleTreeEditPersonDetailsPage } from '@/pages';
-import { ApplicationFormNavigationButtonProps } from '@/types';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { useParams } from 'react-router-dom';
+import { PageLoader } from '../../../components';
+import { useNode } from '../../../hooks';
+import { ApplicationFormNavigationButtonProps } from '../../../types';
+import { RoleTreeEditBusinessDetails } from '../../RoleTree/RoleTreeEditBusinessDetails.page';
+import { RoleTreeEditPersonDetailsPage } from '../../RoleTree/RoleTreeEditPersonDetails.page';
 
 type EntityStructureEditDetailsProps = {
   nextButtonProps: ApplicationFormNavigationButtonProps;

@@ -1,8 +1,8 @@
-import { dateInUtc, removeNonNumeric } from '@/utils';
 import { t } from '@nodifi/i18n';
 import { EnumsApplicationsBankruptcyClaimed, NodifiEnumValuesCreditStatus } from '@nodifi/types';
 import { isBefore, isPast } from 'date-fns';
 import z from 'zod';
+import { dateInUtc, removeNonNumeric } from '../utils';
 
 export const creditInformationSchema = z
   .object({

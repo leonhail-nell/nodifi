@@ -1,5 +1,5 @@
-import { QuoteType } from '@/constants';
 import z from 'zod';
+import { QuoteType } from '../constants';
 
 export const templateDetailsFormSchema = z.object({
   loanPurpose: z.nativeEnum(QuoteType),

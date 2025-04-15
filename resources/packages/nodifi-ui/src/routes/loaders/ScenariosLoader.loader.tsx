@@ -1,8 +1,8 @@
-import { PageLoader } from '@/components';
-import { useRoleTree } from '@/hooks';
-import { updateDocumentTitle } from '@/utils';
 import { ReactNode } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useRoleTree } from '../../hooks';
+import { updateDocumentTitle } from '../../utils';
 
 interface ScenariosLoaderProps {
   children: ReactNode;

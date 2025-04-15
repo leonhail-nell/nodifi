@@ -1,7 +1,7 @@
-import { FieldWrapper } from '@/components';
-import { availabilityTypes, referralHubAvailabilityOptions } from '@/constants';
-import { useGetOwnedReferralHub, useToggleReferralHubAvailability } from '@/hooks';
 import { MenuItem, Select, Stack } from '@mui/material';
+import { availabilityTypes, referralHubAvailabilityOptions } from '../../constants';
+import { useGetOwnedReferralHub, useToggleReferralHubAvailability } from '../../hooks';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export const ReferralHubAvailabilitySelector = () => {
   const { data } = useGetOwnedReferralHub();

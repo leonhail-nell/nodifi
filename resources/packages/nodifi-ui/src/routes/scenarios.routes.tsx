@@ -1,4 +1,5 @@
-import { ErrorBoundary } from '@/components';
+import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
 import {
   CreateScenarioEntity,
   EditScenario,
@@ -6,8 +7,7 @@ import {
   NoPrimaryEntity,
   SaveScenarioFacility,
   ScenariosIndex,
-} from '@/pages';
-import { RouteObject } from 'react-router-dom';
+} from '../pages';
 import { ScenariosLoader } from './loaders';
 
 export const scenariosRoutes = (): RouteObject[] => {

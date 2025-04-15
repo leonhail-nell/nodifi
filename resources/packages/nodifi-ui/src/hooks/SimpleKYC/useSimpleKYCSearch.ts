@@ -1,6 +1,6 @@
-import { SimpleKYSearchCData } from '@/pages/SimpleKYC';
-import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { SimpleKYSearchCData } from '../../types';
 
 export const useSimpleKYCSearch = (searchTerm: string, changed: boolean) => {
   const { client } = useHttpClientContext();

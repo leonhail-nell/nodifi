@@ -1,20 +1,22 @@
-import { BaseDrawer, DeleteDialog, FieldWrapper } from '@/components';
-import { BaseDrawerSizes, Modal } from '@/constants';
-import {
-  useAvailableSecuritiesOwners,
-  useCreateScenarioSecurity,
-  useDeleteScenarioSecurity,
-  useModal,
-  useUpdateScenarioSecurity,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EditScenarioSecuritySchemaType, commercialScenarioSecuritySchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import { Autocomplete, Stack, TextField } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import { BaseDrawerSizes, Modal } from '../../../../constants';
+import {
+  useAvailableSecuritiesOwners,
+  useCreateScenarioSecurity,
+  useDeleteScenarioSecurity,
+  useModal,
+  useUpdateScenarioSecurity,
+} from '../../../../hooks';
+import { useNotifications } from '../../../../providers';
+import { EditScenarioSecuritySchemaType, commercialScenarioSecuritySchema } from '../../../../schemas';
+import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
+import { DeleteDialog } from '../../../common/DeleteDialog.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
 interface EditScenarioSecurityDrawerProps {
   security?: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioSecurityData;

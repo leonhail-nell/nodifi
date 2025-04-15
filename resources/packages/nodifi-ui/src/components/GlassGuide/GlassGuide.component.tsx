@@ -1,11 +1,6 @@
-import {
-  FieldWrapper,
-  GlassGuideCard,
-  GlassGuidePlaceholder,
-  GlassGuideProps,
-  GlassGuideVehicleSelector,
-  LayoutGrid,
-} from '@/components';
+import { maskitoParseNumber } from '@maskito/kit';
+import { Autocomplete, FormLabel, Stack, TextField } from '@mui/material';
+import { useCallback, useEffect, useState } from 'react';
 import {
   useGlassesGuideAutoDetails,
   useGlassesGuideKilometerAdjustment,
@@ -14,10 +9,17 @@ import {
   useGlassesGuideVariants,
   useGlassesGuideVehicleSpec,
   useGlassesGuideYears,
-} from '@/hooks';
-import { maskitoParseNumber } from '@maskito/kit';
-import { Autocomplete, FormLabel, Stack, TextField } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+} from '../../hooks';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { GlassGuideCard } from './GlassGuideCard.component';
+import { GlassGuidePlaceholder } from './GlassGuidePlaceholder.component';
+import { GlassGuideVehicleSelector } from './GlassGuideVehicleSelector.component';
+
+interface GlassGuideProps {
+  onSelected?: (vehicle?: App.Data.GlassGuide.AutoDetailsSpecificationData | null) => void;
+  onChangeKilometers?: (kilometers: number) => void;
+}
 
 export const GlassGuide = ({ onSelected, onChangeKilometers }: GlassGuideProps) => {
   const [actualKilometers, setActualKilometers] = useState<string>('0');

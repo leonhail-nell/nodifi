@@ -1,16 +1,3 @@
-import {
-  BrokerageAndOriginationFeeInvoiceForm,
-  NavigationBack,
-  PageActions,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-  PayeeDetailsForm,
-} from '@/components';
-import { useCurrentUser, useDownloadBrokerageAndOriginationFeeInvoice } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { BrokerageAndOriginationInvoiceSchemaType, brokerageAndOriginationInvoiceSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Typography } from '@mui/material';
 import {
@@ -21,6 +8,19 @@ import { format } from 'date-fns';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import {
+  BrokerageAndOriginationFeeInvoiceForm,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  PayeeDetailsForm,
+} from '../../../components';
+import { useCurrentUser, useDownloadBrokerageAndOriginationFeeInvoice } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { BrokerageAndOriginationInvoiceSchemaType, brokerageAndOriginationInvoiceSchema } from '../../../schemas';
 
 export const BrokerageAndOriginationFeeInvoiceIndex = () => {
   const { data: currentUser, isSuccess } = useCurrentUser();

@@ -1,3 +1,9 @@
+import TabContext from '@mui/lab/TabContext';
+import TabList from '@mui/lab/TabList';
+import TabPanel from '@mui/lab/TabPanel';
+import { Box, Button, Stack, Tab, Typography } from '@mui/material';
+import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   EquifaxEnableIntegrationDrawer,
   EquifaxReportCards,
@@ -7,18 +13,12 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { EquifaxTabs, LenderResultsLogo, Modal, NodifiIntegrations } from '@/constants';
-import { useEmbed, useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { EquifaxThemeProvider } from '@/themes';
-import { palette as equifaxPalette } from '@/themes/equifax/palette';
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
-import TabPanel from '@mui/lab/TabPanel';
-import { Box, Button, Stack, Tab, Typography } from '@mui/material';
-import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+} from '../../components';
+import { EquifaxTabs, LenderResultsLogo, Modal, NodifiIntegrations } from '../../constants';
+import { useEmbed, useEquifaxCheck, useEquifaxEnable, useModal } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { EquifaxThemeProvider } from '../../themes';
+import { palette as equifaxPalette } from '../../themes/equifax/palette';
 
 export const EquifaxPage = () => {
   const location = useLocation();

@@ -1,8 +1,10 @@
-import { CurrencyField, FieldWrapper } from '@/components/Forms';
-import { LayoutGrid, LayoutGridItem } from '@/components/common';
-import { SaveScenarioFacilitySchemaType } from '@/schemas';
 import { TextField } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
+import { SaveScenarioFacilitySchemaType } from '../../../../schemas';
+import { LayoutGrid } from '../../../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../../../common/LayoutGrid/LayoutGridItem';
+import { CurrencyField } from '../../../Forms/CurrencyField.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
 interface FacilityUseOfFundsProps {
   calculations?: App.ApplicationForms.CommercialScenarios.Data.Facilities.CalculateScenarioFacilityRepaymentsData;

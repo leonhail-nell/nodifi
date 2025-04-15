@@ -1,6 +1,6 @@
-import { PageLoader } from '@/components';
-import { useRoleTree } from '@/hooks';
 import { Navigate, useMatch, useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useRoleTree } from '../../hooks';
 
 export const DiscoveryLoader = () => {
   const { application, structure } = useParams();

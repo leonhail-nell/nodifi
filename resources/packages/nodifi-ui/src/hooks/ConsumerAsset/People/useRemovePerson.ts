@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { QueryKeys } from '@/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { QueryKeys } from '../../../utils';
 
 type RemovePersonRequest = {
   application: string;

@@ -1,7 +1,9 @@
-import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
-import { DateFormat } from '@/constants';
 import { Stack } from '@mui/material';
 import { format } from 'date-fns';
+import { DateFormat } from '../../../constants';
+import { KeyValue } from '../../common/KeyValue.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../../common/LayoutGrid/LayoutGridItem';
 import { BusinessPartTable } from './BusinessPartTable.component';
 
 interface BusinessDetailsProps {

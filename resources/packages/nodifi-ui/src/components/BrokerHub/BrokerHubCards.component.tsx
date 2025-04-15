@@ -1,9 +1,10 @@
-import { LayoutGrid, NavigationCard } from '@/components';
 import BusinessCenter from '@mui/icons-material/BusinessCenter';
 import CarRental from '@mui/icons-material/CarRental';
 import CollectionsBookmark from '@mui/icons-material/CollectionsBookmark';
 import LocalLibrary from '@mui/icons-material/LocalLibrary';
 import { Link } from 'react-router-dom';
+import { NavigationCard } from '../Cards/NavigationCard.component';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
 export const BrokerHubCards = () => {
   return (

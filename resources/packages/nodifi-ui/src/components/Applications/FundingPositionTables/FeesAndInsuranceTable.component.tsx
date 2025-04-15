@@ -1,6 +1,6 @@
-import { StyledTableRow } from '@/components';
-import { booleanToYesNoString } from '@/utils';
 import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { booleanToYesNoString } from '../../../utils';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface FeesAndInsuranceTableProps {
   fundingInsurance?: App.Enablement.Data.Responses.FundingInsuranceData;

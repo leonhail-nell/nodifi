@@ -1,10 +1,10 @@
+import { EquifaxEnumsFormRequestPermissionType } from '@nodifi/types';
 import {
   EquifaxConsumerAccountTypeOptions,
   EquifaxGenderOptions,
   EquifaxStateOptions,
   EquifaxStreetTypeOptions,
-} from '@/constants';
-import { EquifaxEnumsFormRequestPermissionType } from '@nodifi/types';
+} from '../../../../constants';
 
 describe('Equifax', () => {
   beforeEach(() => cy.navigateTo('/equifax'));

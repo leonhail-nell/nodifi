@@ -1,5 +1,5 @@
-import { SimpleKYCReports, SimpleKYCSplashScreen } from '@/components';
-import { useSimpleKYCContext } from '@/providers';
+import { SimpleKYCReports, SimpleKYCSplashScreen } from '../../components';
+import { useSimpleKYCContext } from '../../providers';
 
 export const SimpleKYCPage = () => {
   const { hasConnectors } = useSimpleKYCContext();

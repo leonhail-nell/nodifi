@@ -1,8 +1,3 @@
-import { Motion, PageContainer, PageHeader, PageTitle, PageTitleProps, SearchField, SimpleKYCMenu } from '@/components';
-import { LoadingStatus, SortOrder, TypeOfSortOrder } from '@/constants';
-import { SimpleKYCQuery, useSimpleKYC } from '@/hooks';
-import { SimpleKYCData, SimpleKYCResponseMeta } from '@/pages/SimpleKYC';
-import { useSimpleKYCContext } from '@/providers';
 import Add from '@mui/icons-material/Add';
 import ArrowDownward from '@mui/icons-material/ArrowDownward';
 import ArrowUpward from '@mui/icons-material/ArrowUpward';
@@ -24,6 +19,16 @@ import {
 } from '@mui/material';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { LoadingStatus, SortOrder, TypeOfSortOrder } from '../../constants';
+import { SimpleKYCQuery, useSimpleKYC } from '../../hooks';
+import { useSimpleKYCContext } from '../../providers/SimpleKYCProvider';
+import { SimpleKYCData, SimpleKYCResponseMeta } from '../../types';
+import { Motion } from '../common/Motion';
+import { PageContainer } from '../common/Page/PageContainer.component';
+import { PageHeader } from '../common/Page/PageHeader.component';
+import { PageTitle, PageTitleProps } from '../common/Page/PageTitle.component';
+import { SearchField } from '../Forms/SearchField.component';
+import { SimpleKYCMenu } from './SimpleKYCMenu.component';
 
 const StyledTableHead = styled(TableHead)<TableHeadProps>(({ theme }) => ({
   '& th': {

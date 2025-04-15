@@ -1,6 +1,6 @@
-import { KeyOfYTDPayCalculatorOutput } from '@/types';
 import { CalculatorsYearToDateWagesEnumsFrequency } from '@nodifi/types';
 import { addYears, getYear, subYears } from 'date-fns';
+import { KeyOfYTDPayCalculatorOutput } from '../types';
 
 export const ytdPayCalculatorHeader: { text: string; field: KeyOfYTDPayCalculatorOutput }[] = [
   { text: 'Amount Per Cycle', field: 'amountPerCycle' },

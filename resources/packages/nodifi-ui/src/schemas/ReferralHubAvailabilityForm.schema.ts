@@ -1,6 +1,6 @@
-import { availabilityTypes } from '@/constants';
 import { t } from '@nodifi/i18n';
 import z from 'zod';
+import { availabilityTypes } from '../constants';
 
 export const referralHubAvailabilityFormSchema = z.object({
   availabilityType: z

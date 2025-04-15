@@ -1,15 +1,12 @@
-import { ErrorBoundary } from '@/components';
-import { DashboardIndex } from '@/pages';
-import {
-  CreateCoPilotLoader,
-  CreateReferralLoader,
-  ReferralLoader,
-  applicationRoutes,
-  referralHubsRoutes,
-} from '@/routes';
 import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
+import { DashboardIndex } from '../pages';
+import { applicationRoutes } from './applicationRoutes.routes';
+import { CreateCoPilotLoader, CreateReferralLoader } from './loaders';
+import { ReferralLoader } from './loaders/ReferralLoader.loader';
+import { referralHubsRoutes } from './referralHubs.routes';
 
-export const assetFinanceExchange = (): RouteObject[] => [
+export const assetFinanceExchangeRoutes = (): RouteObject[] => [
   {
     errorElement: <ErrorBoundary />,
     children: [

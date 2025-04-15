@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
+import { Box, Button, Chip, Stack, Typography } from '@mui/material';
+import { useCallback } from 'react';
+import { useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AgreementDetails,
   AgreementExecuteForm,
@@ -13,22 +19,16 @@ import {
   PageTitle,
   ReferralHubFees,
   SendForApprovalDialog,
-} from '@/components';
-import { Modal } from '@/constants';
+} from '../../components';
+import { Modal } from '../../constants';
 import {
   useCurrentUser,
   useExecuteReferralHubAgreement,
   useGetReferralHubAgreement,
   useModal,
   useSendAgreementApproval,
-} from '@/hooks';
-import { referralHubAgreementSchema, type ReferralHubAgreementSchemaType } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
-import { Box, Button, Chip, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../hooks';
+import { referralHubAgreementSchema, type ReferralHubAgreementSchemaType } from '../../schemas';
 export const ReferralHubAgreementCreate = () => {
   const { id } = useParams();
   const { data, isFetching } = useGetReferralHubAgreement(id, { useErrorBoundary: true });

@@ -1,11 +1,14 @@
-import { CurrencyField, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
-import { ProductType, TypeOfProductType } from '@/constants';
-import { AmortisationCalculatorFormSchemaType } from '@/schemas';
-import { itemExists } from '@/utils';
 import { Divider, FormHelperText, Stack, ToggleButton, Typography } from '@mui/material';
 import currency from 'currency.js';
 import { useCallback, useMemo } from 'react';
 import { Control, UseFormSetValue, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
+import { ProductType, TypeOfProductType } from '../../constants';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
+import { itemExists } from '../../utils';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 export type AmortisationCalculatorFundingRequirementsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;

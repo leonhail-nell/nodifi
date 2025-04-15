@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EditLoanSpecificDetailsSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
 
 type useUpdateLoanSpecificDetailsRequest = {
   application?: string;

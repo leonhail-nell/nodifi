@@ -1,5 +1,5 @@
-import { ServicingExerciseTable } from '@/components';
 import { Stack, Typography } from '@mui/material';
+import { ServicingExerciseTable } from './ServicingExerciseTable.component';
 
 interface DebtServicingExerciseTableProps {
   availableServicing?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise[];

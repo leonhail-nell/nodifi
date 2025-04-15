@@ -1,20 +1,22 @@
-import {
-  ApplicantAndDescription,
-  BusinessInvestmentsTable,
-  CashInBankTable,
-  InvestmentsAndSuperannuationTable,
-  OtherAssetsTable,
-  PropertyTable,
-  StatementOfPositionTotals,
-  VehiclesAndEquipmentTable,
-} from '@/components';
-import { useGetCalculatorApplicants, useStatementOfPosition } from '@/hooks';
-import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import debounce from 'lodash/debounce';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import { useGetCalculatorApplicants, useStatementOfPosition } from '../../hooks';
+import { StatementOfPositionFormSchemaType } from '../../schemas';
+import { ApplicantAndDescription } from './ApplicantAndDescription.component';
+import { BusinessInvestmentsTable } from './BusinessInvestmentsTable.component';
+import { CashInBankTable } from './CashInBankTable.component';
+import { InvestmentsAndSuperannuationTable } from './InvestmentsAndSuperAnnuationTable.component';
+import { OtherAssetsTable } from './OtherAssetsTable.component';
+import { PropertyTable } from './PropertyTable.component';
+import { StatementOfPositionTotals } from './StatementOfPositionTotals.component';
+import { VehiclesAndEquipmentTable } from './VehiclesAndEquipmentTable.component';
+
+export interface StatementOfPositionTableProps {
+  totals?: App.Calculators.StatementsOfPosition.Data.AssetLiabilityTotal;
+}
 
 export const StatementOfPositionForm = () => {
   const { application } = useParams();

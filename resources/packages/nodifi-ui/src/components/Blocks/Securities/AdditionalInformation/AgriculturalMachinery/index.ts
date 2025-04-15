@@ -1,1 +1,0 @@
-export * from './AgriculturalMachinery.component';

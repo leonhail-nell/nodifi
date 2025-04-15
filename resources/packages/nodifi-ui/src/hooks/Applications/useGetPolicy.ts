@@ -1,5 +1,5 @@
-import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 export const useGetPolicy = (application?: string, policy?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();

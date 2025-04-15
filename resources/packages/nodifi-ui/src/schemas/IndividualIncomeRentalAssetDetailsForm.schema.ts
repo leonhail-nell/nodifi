@@ -1,6 +1,6 @@
-import { removeNonNumeric } from '@/utils';
 import { NodifiEnumKindsLiability } from '@nodifi/types';
 import { z } from 'zod';
+import { removeNonNumeric } from '../utils';
 
 export const individualIncomeRentalAssetDetailsFormSchema = z.object({
   individualIncomeRentalAssetDetails: z.object({

@@ -1,8 +1,3 @@
-import { AgreementStatusChip, KeyValue, LayoutGrid, PageLoader, ReferralHubSearchFilter } from '@/components';
-import { ReferralHubDefaultFilter } from '@/constants';
-import { useDebounce, useGetReferralHubs } from '@/hooks';
-import { TypeofReferralHubFilter } from '@/types';
-import { formatPhoneWithPattern } from '@/utils';
 import MailOutline from '@mui/icons-material/MailOutline';
 import Phone from '@mui/icons-material/Phone';
 import { Box, Card, CardProps, Stack, Typography, alpha, styled } from '@mui/material';
@@ -10,6 +5,15 @@ import { TypeOfEnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types
 import { marked } from 'marked';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ReferralHubDefaultFilter } from '../../constants';
+import { useDebounce, useGetReferralHubs } from '../../hooks';
+import { TypeofReferralHubFilter } from '../../types';
+import { formatPhoneWithPattern } from '../../utils';
+import { KeyValue } from '../common/KeyValue.component';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { PageLoader } from '../common/Page/PageLoader';
+import { AgreementStatusChip } from './AgreementStatusChip.component';
+import { ReferralHubSearchFilter } from './ReferralHubSearchFilter.component';
 
 interface ReferralHubNavigationCardProps {
   logo: string;

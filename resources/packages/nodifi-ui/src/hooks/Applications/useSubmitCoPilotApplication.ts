@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { ValidationErrorResponse } from '@/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+import { useHttpClientContext } from '../../providers';
+import { ValidationErrorResponse } from '../../types';
 
 type UseSubmitCoPilotApplicationRequest = {
   application?: string;

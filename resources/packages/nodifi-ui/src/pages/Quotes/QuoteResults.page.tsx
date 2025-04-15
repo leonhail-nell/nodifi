@@ -1,12 +1,12 @@
-import { GenerateQuotePdfDrawerProps, PageContainer, QuoteResults } from '@/components';
-import { BrokerageMethods } from '@/constants';
-import { useCreateQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useRunQuote } from '@/hooks';
-import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
-import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { GenerateQuotePdfDrawerProps, PageContainer, QuoteResults } from '../../components';
+import { BrokerageMethods } from '../../constants';
+import { useCreateQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useRunQuote } from '../../hooks';
+import { QuoteFormSchemaType, quoteFormSchema } from '../../schemas';
+import { transformQuoteForMutation } from '../../utils';
 
 export const QuoteResultsPage = () => {
   const { id } = useParams();

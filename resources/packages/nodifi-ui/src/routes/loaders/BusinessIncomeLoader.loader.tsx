@@ -1,8 +1,8 @@
-import { PageLoader } from '@/components';
-import { useNode } from '@/hooks';
-import { EditBusinessIncome } from '@/pages';
 import { NodifiEnumKindsPerson } from '@nodifi/types';
 import { Navigate, useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useNode } from '../../hooks';
+import { EditBusinessIncome } from '../../pages';
 
 export const BusinessIncomeLoader = () => {
   const { application, node: nodeId } = useParams();

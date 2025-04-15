@@ -1,5 +1,3 @@
-import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
-import { useFeatureAccess } from '@/hooks';
 import AddModeratorOutlined from '@mui/icons-material/AddModeratorOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import GroupsOutlined from '@mui/icons-material/GroupOutlined';
@@ -10,6 +8,8 @@ import StorefrontOutlined from '@mui/icons-material/StorefrontOutlined';
 import { Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '../../components';
+import { useFeatureAccess } from '../../hooks';
 
 export const NodifiCRMEmbeddedToolsPage = () => {
   const { isAccessible, currentUser } = useFeatureAccess();

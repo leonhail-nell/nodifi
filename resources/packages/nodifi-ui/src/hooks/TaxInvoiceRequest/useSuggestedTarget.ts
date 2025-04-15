@@ -1,10 +1,10 @@
-import { useHttpClientContext } from '@/providers';
 import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 export const useSuggestedTarget = (
   invoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType | null,

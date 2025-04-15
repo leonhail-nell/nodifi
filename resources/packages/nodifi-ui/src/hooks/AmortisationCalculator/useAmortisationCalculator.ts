@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { AmortisationCalculatorFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 
 export const useAmortisationCalculator = (data?: AmortisationCalculatorFormSchemaType) => {
   const { client } = useHttpClientContext();

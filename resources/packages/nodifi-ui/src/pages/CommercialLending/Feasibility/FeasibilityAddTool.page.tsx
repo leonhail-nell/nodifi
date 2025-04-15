@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import {
   FeasibilityToolSelector,
   NavigationBack,
@@ -5,8 +6,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { useNavigate } from 'react-router-dom';
+} from '../../../components';
 
 export const FeasibilityAddTool = () => {
   const navigate = useNavigate();

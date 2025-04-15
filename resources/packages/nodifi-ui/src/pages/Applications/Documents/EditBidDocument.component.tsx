@@ -1,18 +1,3 @@
-import {
-  BidDocumentEditorForm,
-  ClientPreferencesAndPriorities,
-  NavigationBack,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-} from '@/components';
-import { HTTP_STATUS } from '@/constants';
-import { useBugReport, useGetBidDetails, useGetLoanSpecificDetails, useSendBid } from '@/hooks';
-import { useUpdateBidDetails } from '@/hooks/Applications/useUpdateBidDetails';
-import { useNotifications } from '@/providers';
-import { BidDocumentEditorFormSchemaType, bidDocumentEditorFormSchema } from '@/schemas';
-import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import { Alert, Button, Divider, Link, List, ListItem, Stack, Typography } from '@mui/material';
@@ -21,6 +6,26 @@ import { startCase } from 'lodash';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import {
+  BidDocumentEditorForm,
+  ClientPreferencesAndPriorities,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+} from '../../../components';
+import { HTTP_STATUS } from '../../../constants';
+import {
+  useBugReport,
+  useGetBidDetails,
+  useGetLoanSpecificDetails,
+  useSendBid,
+  useUpdateBidDetails,
+} from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { BidDocumentEditorFormSchemaType, bidDocumentEditorFormSchema } from '../../../schemas';
+import { itemExists } from '../../../utils';
 
 export const EditBidDocument = () => {
   const { application } = useParams();

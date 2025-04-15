@@ -1,5 +1,5 @@
-import { removeNonNumeric } from '@/utils';
 import z from 'zod';
+import { removeNonNumeric } from '../utils';
 import { partySchema } from './Party.schema';
 
 export const businessActivityStatementQuarterSchema = z.object({

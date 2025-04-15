@@ -1,4 +1,4 @@
-import { AbnBusinessDetailsKeyName, AbnTabItem } from '@/constants';
+import { AbnBusinessDetailsKeyName, AbnTabItem } from '../constants';
 
 export type Option = {
   id: string | number;

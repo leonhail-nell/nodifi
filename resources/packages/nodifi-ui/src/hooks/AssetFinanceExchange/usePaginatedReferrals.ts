@@ -1,6 +1,6 @@
-import { usePaginated } from '@/hooks';
-import { DashboardFiltersType } from '@/types';
-import { buildPathWithFilterParameters } from '@/utils';
+import { DashboardFiltersType } from '../../types';
+import { buildPathWithFilterParameters } from '../../utils';
+import { usePaginated } from '../usePaginated';
 
 export const usePaginatedReferrals = (
   page: number = 1,

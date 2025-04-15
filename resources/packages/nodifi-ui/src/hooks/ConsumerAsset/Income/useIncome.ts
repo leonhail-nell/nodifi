@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EditIncomeFormSchemaType, IndividualIncomeRentalAssetDetailsFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EditIncomeFormSchemaType, IndividualIncomeRentalAssetDetailsFormSchemaType } from '../../../schemas';
 
 const transformResponse = (
   data: App.ApplicationForms.Incomes.Data.Forms.IncomeForm.IncomeFormData

@@ -1,6 +1,6 @@
-import { ApplicationErrorBoundary } from '@/components';
+import { RouteObject } from 'react-router-dom';
+import { ApplicationErrorBoundary } from '../components';
 import {
-  AddPolicy,
   AddSecurity,
   AmortisationCalculator,
   ApplicationDetails,
@@ -12,7 +12,6 @@ import {
   Documents,
   EditBidDocument,
   EditCpdDocument,
-  EditPolicy,
   EditSecurity,
   Entities,
   EntitiesLayout,
@@ -25,19 +24,14 @@ import {
   Servicing,
   SubmitToLender,
   TaxInvoiceRequestIndex,
-} from '@/pages';
-import { BrokerHubProvider } from '@/providers';
-import { NavigationProvider } from '@/providers/NavigationProvider';
-import {
-  ApplicationLoader,
-  ApplicationQuoteLoader,
-  EntitiesLoader,
-  IndividualNodeLoader,
-  businessApplicationRoutes,
-  commercialLendingRoutes,
-  individualApplicationRoutes,
-} from '@/routes';
-import { RouteObject } from 'react-router-dom';
+} from '../pages';
+import { AddPolicy } from '../pages/Applications/Securities/AddPolicy.page';
+import { EditPolicy } from '../pages/Applications/Securities/EditPolicy.page';
+import { BrokerHubProvider, NavigationProvider } from '../providers';
+import { businessApplicationRoutes } from './businessApplication.routes';
+import { commercialLendingRoutes } from './commercialLending.routes';
+import { individualApplicationRoutes } from './individualApplication.routes';
+import { ApplicationLoader, ApplicationQuoteLoader, EntitiesLoader, IndividualNodeLoader } from './loaders';
 
 export const applicationRoutes = (): RouteObject[] => [
   {

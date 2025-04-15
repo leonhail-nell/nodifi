@@ -1,5 +1,5 @@
-import { useNode } from '@/hooks';
 import { Outlet, useParams } from 'react-router-dom';
+import { useNode } from '../../hooks';
 
 export const NodeLoader = () => {
   const { application, structure, node } = useParams();

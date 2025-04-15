@@ -1,6 +1,6 @@
-import { partySchema } from '@/schemas';
-import { emptyStringToZero, removeNonNumeric } from '@/utils';
 import { z } from 'zod';
+import { emptyStringToZero, removeNonNumeric } from '../utils';
+import { partySchema } from './Party.schema';
 
 export const individualCost = z.object({
   totalCost: z.string().transform(removeNonNumeric).transform(emptyStringToZero),

@@ -1,15 +1,13 @@
-import {
-  useCreateStatementOfPositionCalculator,
-  useEditStatementOfPositionCalculator,
-  useGetStatementOfPositionCalculator,
-} from '@/hooks';
-import { StatementOfPositionCalculatorFormSchemaType, statementOfPositionCalculatorFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@nodifi/i18n';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { StatementOfPositionCalculatorFormSchemaType, statementOfPositionCalculatorFormSchema } from '../../schemas';
+import { useCreateStatementOfPositionCalculator } from './useCreateStatementOfPositionCalculator';
+import { useEditStatementOfPositionCalculator } from './useEditStatementOfPositionCalculator';
+import { useGetStatementOfPositionCalculator } from './useGetStatementOfPositionCalculator';
 
 export const useStatementOfPositionForm = () => {
   const { application, calculator } = useParams();

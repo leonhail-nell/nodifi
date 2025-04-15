@@ -1,6 +1,7 @@
-import { CurrencyFieldWithCheckbox, FieldWrapper } from '@/components';
 import { FormLabel } from '@mui/material';
 import { Control, FieldPath, FieldValues } from 'react-hook-form';
+import { CurrencyFieldWithCheckbox } from '../../Forms/CurrencyFieldWithCheckbox.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 
 interface FeeFinancedRowProps<
   TFieldValues extends FieldValues = FieldValues,

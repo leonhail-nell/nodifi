@@ -1,9 +1,9 @@
-import { Modal } from '@/constants';
 import { Theme } from '@emotion/react';
 import { type SxProps } from '@mui/material';
 import { type ButtonProps } from '@mui/material/Button';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ReactNode } from 'react';
+import { Modal } from '../constants';
 
 export interface LayoutProviderContext {
   modals: Modals | undefined;

@@ -1,5 +1,3 @@
-import { LoanMapType } from '@/types';
-import { validProductTypes } from '@/utils/Applications';
 import Business from '@mui/icons-material/Business';
 import CarRental from '@mui/icons-material/CarRental';
 import Note from '@mui/icons-material/Note';
@@ -14,6 +12,8 @@ import {
   TypeOfEnumsApplicationsProductType,
   TypeOfNodifiEnumValuesFrequency,
 } from '@nodifi/types';
+import { LoanMapType } from '../types';
+import { validProductTypes } from '../utils';
 
 export const LoanType = {
   Secured: 'Secured',

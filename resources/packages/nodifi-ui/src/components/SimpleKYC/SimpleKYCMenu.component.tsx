@@ -1,9 +1,9 @@
-import { SimpleKYCData } from '@/pages/SimpleKYC';
-import { useSimpleKYCContext } from '@/providers';
 import MoreVert from '@mui/icons-material/MoreVert';
 import { Box, IconButton, ListItemText, Menu, MenuItem, MenuList } from '@mui/material';
 import { MouseEvent, useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useSimpleKYCContext } from '../../providers/SimpleKYCProvider';
+import { SimpleKYCData } from '../../types';
 
 interface SimpleKYCMenuProps {
   data: SimpleKYCData;

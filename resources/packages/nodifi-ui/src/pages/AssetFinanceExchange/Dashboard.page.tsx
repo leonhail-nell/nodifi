@@ -1,3 +1,5 @@
+import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
+import { Stack } from '@mui/material';
 import {
   PageContainer,
   PageContent,
@@ -5,10 +7,8 @@ import {
   PageTitleWithIcon,
   ReferralOverview,
   ReferralsTable,
-} from '@/components';
-import { useGetReferralHubs } from '@/hooks';
-import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
-import { Stack } from '@mui/material';
+} from '../../components';
+import { useGetReferralHubs } from '../../hooks';
 
 export const DashboardIndex = () => {
   const { items: referralHubs } = useGetReferralHubs({ perPage: 10 });

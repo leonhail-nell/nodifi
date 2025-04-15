@@ -1,10 +1,10 @@
-import { LayoutGrid } from '@/components';
-import { BusinessContactsProps } from '@/pages';
 import EmailOutlined from '@mui/icons-material/EmailOutlined';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import LocalPhoneOutlined from '@mui/icons-material/LocalPhoneOutlined';
 import { Accordion, AccordionDetails, AccordionSummary, Stack, Typography } from '@mui/material';
 import { SyntheticEvent, useState } from 'react';
+import { BusinessContactsProps } from '../../pages';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
 export const BusinessContacts = ({ abn, acn, brokerSupport, customerSupport }: BusinessContactsProps) => {
   const [expanded, setExpanded] = useState<string | false>('panel1');

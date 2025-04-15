@@ -1,15 +1,3 @@
-import {
-  ActionsMenu,
-  DeleteDialog,
-  PageActions,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitle,
-  StyledTableRow,
-} from '@/components';
-import { useCreateScenario, useDeleteScenario, useDuplicateScenario, usePaginatedScenarios } from '@/hooks';
-import { useNotifications } from '@/providers';
 import Add from '@mui/icons-material/Add';
 import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
@@ -28,6 +16,18 @@ import {
 } from '@mui/material';
 import { ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import {
+  ActionsMenu,
+  DeleteDialog,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  StyledTableRow,
+} from '../../../components';
+import { useCreateScenario, useDeleteScenario, useDuplicateScenario, usePaginatedScenarios } from '../../../hooks';
+import { useNotifications } from '../../../providers';
 
 export const ScenariosIndex = (): ReactElement => {
   const { application } = useParams();

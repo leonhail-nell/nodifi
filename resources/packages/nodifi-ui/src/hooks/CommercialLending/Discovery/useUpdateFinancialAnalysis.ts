@@ -1,11 +1,11 @@
-import { useHttpClientContext } from '@/providers';
-import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import {
   CalculatorsFinancialScorecardsEnumsCashFlowChart,
   CalculatorsFinancialScorecardsEnumsFundingAndServicingChart,
   CalculatorsFinancialScorecardsEnumsProfitabilityChart,
 } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 
 type UpdateFinancialAnalysisRequest = {
   profitabilityCharts: string[];

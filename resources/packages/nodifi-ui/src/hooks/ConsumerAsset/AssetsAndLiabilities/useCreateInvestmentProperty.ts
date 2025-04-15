@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '../../../schemas';
 
 type CreateInvestmentPropertyRequest = {
   application: string;

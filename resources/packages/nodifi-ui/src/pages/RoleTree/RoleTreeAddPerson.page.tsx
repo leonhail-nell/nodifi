@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Stack } from '@mui/material';
+import { NodifiEnumKindsPart } from '@nodifi/types';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   AddPerson as AddPersonBlock,
   NavigationBack,
@@ -6,16 +12,10 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { useAddPerson, useExistingPeople } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack } from '@mui/material';
-import { NodifiEnumKindsPart } from '@nodifi/types';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { useAddPerson, useExistingPeople } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { AddPersonSchemaType, addPersonSchema } from '../../schemas';
 
 type RoleTreeAddPersonProps = {
   backButtonProps: {

@@ -1,17 +1,15 @@
-import {
-  CheckButton,
-  CheckButtonField,
-  CurrencyField,
-  FieldWrapper,
-  LayoutGrid,
-  ToggleButtonField,
-} from '@/components';
-import { expensesFrequencyOptions } from '@/constants';
-import { AssetsAndLiabilitiesLiabilityFormSchemaType } from '@/schemas';
-import { itemDoesNotExist, itemExists } from '@/utils';
 import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { NodifiEnumKindsLiability, NodifiEnumValuesFinancialInstitution } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
+import { expensesFrequencyOptions } from '../../../constants';
+import { AssetsAndLiabilitiesLiabilityFormSchemaType } from '../../../schemas';
+import { itemDoesNotExist, itemExists } from '../../../utils';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { CheckButton } from '../../Forms/CheckButtonField/CheckButton.component';
+import { CheckButtonField } from '../../Forms/CheckButtonField/CheckButtonField.component';
+import { CurrencyField } from '../../Forms/CurrencyField.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
 type LiabilityFormProps = {
   kind: string;

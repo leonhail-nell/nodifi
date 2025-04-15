@@ -1,7 +1,2 @@
-export * from './breakpoints';
-export * from './components';
-export * from './equifax';
-export * from './palette';
-export * from './shadows';
-export * from './ThemeProvider';
-export * from './typography';
+export { EquifaxThemeProvider } from './equifax/EquifaxThemeProvider';
+export { ThemeProvider } from './ThemeProvider';

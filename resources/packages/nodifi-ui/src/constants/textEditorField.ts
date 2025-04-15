@@ -1,13 +1,8 @@
-import { LinkMenuHandler } from '@/components/Forms/TextEditorField';
-import { TextEditorAlignOptions, TextEditorHeadingOptions } from '@/types';
 import FormatAlignCenter from '@mui/icons-material/FormatAlignCenter';
 import FormatAlignJustify from '@mui/icons-material/FormatAlignJustify';
 import FormatAlignLeft from '@mui/icons-material/FormatAlignLeft';
 import FormatAlignRight from '@mui/icons-material/FormatAlignRight';
-import Link from '@tiptap/extension-link';
-import TextAlign from '@tiptap/extension-text-align';
-import Underline from '@tiptap/extension-underline';
-import StarterKit from '@tiptap/starter-kit';
+import { TextEditorAlignOptions, TextEditorHeadingOptions } from '../types';
 
 export const TIPTAP_HEADINGS_DEFAULT = 'paragraph';
 
@@ -42,14 +37,4 @@ export const TextEditorAlignmentOptions: TextEditorAlignOptions[] = [
     label: 'Justify',
     icon: FormatAlignJustify,
   },
-];
-
-export const TextEditorExtensions = [
-  StarterKit.configure(),
-  Underline,
-  TextAlign.configure({
-    types: ['heading', 'paragraph'],
-  }),
-  Link,
-  LinkMenuHandler,
 ];

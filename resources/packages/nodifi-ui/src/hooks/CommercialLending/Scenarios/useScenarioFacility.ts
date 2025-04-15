@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { SaveScenarioFacilitySchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { SaveScenarioFacilitySchemaType } from '../../../schemas';
 
 const transformResponse = (
   facility: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioFacilityData

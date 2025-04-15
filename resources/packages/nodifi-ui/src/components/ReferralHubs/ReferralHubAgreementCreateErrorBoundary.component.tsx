@@ -1,12 +1,14 @@
-import { NavigationBack, PageContainer, PageContent } from '@/components';
-import { HTTP_STATUS } from '@/constants';
-import { ValidationErrorResponse } from '@/types';
 import ErrorOutlined from '@mui/icons-material/ErrorOutlined';
 import { List, ListItem, Stack, Typography } from '@mui/material';
 import { AxiosError } from 'axios';
 import { startCase } from 'lodash';
 import { useMemo } from 'react';
 import { useNavigate, useRouteError } from 'react-router-dom';
+import { HTTP_STATUS } from '../../constants';
+import { ValidationErrorResponse } from '../../types';
+import { NavigationBack } from '../common/NavigationBack.component';
+import { PageContainer } from '../common/Page/PageContainer.component';
+import { PageContent } from '../common/Page/PageContent.component';
 
 export const ReferralHubAgreementCreateErrorBoundary = () => {
   const navigate = useNavigate();

@@ -1,5 +1,5 @@
-import { getFlatFees } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { getFlatFees } from '../../utils';
 
 const fees: App.ReferralHubs.Data.Responses.ReferralFees.FlatFeeData[] = [
   {

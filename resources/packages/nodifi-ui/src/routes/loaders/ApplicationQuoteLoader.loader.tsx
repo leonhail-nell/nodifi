@@ -1,7 +1,7 @@
-import { PageLoader } from '@/components';
-import { useApplicationQuote } from '@/hooks';
-import { EditLenderComparison, EditLoanCalculator } from '@/pages';
 import { useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useApplicationQuote } from '../../hooks';
+import { EditLenderComparison, EditLoanCalculator } from '../../pages';
 
 export const ApplicationQuoteLoader = () => {
   const { application, quote: id } = useParams();

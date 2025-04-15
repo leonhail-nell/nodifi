@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { BidPreferenceSchemaType } from '@/schemas';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { BidPreferenceSchemaType } from '../../schemas';
 
 type SaveBidPreferenceRequest = {
   application: string;

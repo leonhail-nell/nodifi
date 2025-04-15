@@ -1,5 +1,5 @@
-import { useHttpClientContext } from '@/providers';
 import { useMutation } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 export const usePrintApplication = (application?: string) => {
   const { client } = useHttpClientContext();

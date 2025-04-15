@@ -1,5 +1,6 @@
-import { AnnualisedDataCommentsFields, BaseDrawer } from '@/components';
 import { Stack, Typography } from '@mui/material';
+import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
+import { AnnualisedDataCommentsFields } from './AnnualisedDataCommentsFields.component';
 
 export interface AnnualisedDataCommentsDrawerProps {
   isOpen: boolean;

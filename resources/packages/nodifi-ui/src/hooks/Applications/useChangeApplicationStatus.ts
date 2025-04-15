@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { ChangeApplicationStatusSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { ChangeApplicationStatusSchemaType } from '../../schemas';
 
 interface useChangeApplicationStatusRequest {
   application?: string;

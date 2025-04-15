@@ -1,6 +1,11 @@
-import { ThemeMode, breakpoints, componentsOverride, palette, shadows, typography } from '@/themes';
 import { ThemeProvider as MUIThemeProvider, createTheme } from '@mui/material';
 import { ReactNode } from 'react';
+import { breakpoints } from '../breakpoints';
+import { componentsOverride } from '../components';
+import { palette } from '../palette';
+import { shadows } from '../shadows';
+import { ThemeMode } from '../ThemeProvider';
+import { typography } from '../typography';
 import { palette as equifaxPalette } from './palette';
 
 interface ThemeProps {

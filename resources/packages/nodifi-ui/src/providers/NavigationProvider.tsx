@@ -1,9 +1,9 @@
-import { NavigationSidebar } from '@/components';
-import { useApplication, useNode } from '@/hooks';
 import { Stack } from '@mui/material';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
 import { createContext, useContext } from 'react';
 import { Navigate, Outlet, useLocation, useParams } from 'react-router-dom';
+import { NavigationSidebar } from '../components';
+import { useApplication, useNode } from '../hooks';
 
 interface NavigationContextInterface {
   application?: App.Data.Applications.ApplicationData & {

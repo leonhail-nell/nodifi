@@ -1,5 +1,5 @@
-import { isValidAustralianPhoneNumber } from '@/utils/common';
 import z from 'zod';
+import { isValidAustralianPhoneNumber } from '../utils';
 
 export const tickFlickCustomerDetailsFormSchema = z.object({
   firstName: z.string().min(1, {

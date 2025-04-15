@@ -1,7 +1,7 @@
-import { ErrorBoundary } from '@/components';
-import { CreateQuote, EditQuoteTemplatePage, QuoteResultsPage, QuotesIndex, QuoteWizardPage } from '@/pages';
-import { BrokerHubProvider } from '@/providers';
 import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
+import { CreateQuote, EditQuoteTemplatePage, QuoteResultsPage, QuotesIndex, QuoteWizardPage } from '../pages';
+import { BrokerHubProvider } from '../providers';
 
 export const quotesRoutes = (): RouteObject[] => [
   {

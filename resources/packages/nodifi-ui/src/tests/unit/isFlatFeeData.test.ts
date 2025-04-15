@@ -1,5 +1,5 @@
-import { isFlatFeeData } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { isFlatFeeData } from '../../utils';
 
 describe('isFlatFeeData function', () => {
   it('should check if the given object is a flat fee data', () => {

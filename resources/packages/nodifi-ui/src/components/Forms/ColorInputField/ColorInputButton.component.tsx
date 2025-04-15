@@ -1,6 +1,10 @@
 import { Box, BoxProps, styled } from '@mui/material';
-import { forwardRef } from 'react';
-import { ColorInputButtonProps } from './ColorInputButton.types';
+import { ChangeEvent, forwardRef } from 'react';
+
+type ColorInputButtonProps = {
+  value: string;
+  onChange: (value: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+};
 
 const StyleBox = styled(Box)<BoxProps & { color: string }>(({ theme, color }) => ({
   minWidth: '38px',

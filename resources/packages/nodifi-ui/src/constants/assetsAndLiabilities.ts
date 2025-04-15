@@ -1,6 +1,6 @@
-import { AccordionSelectorItem } from '@/components';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
+import { AccordionSelectorItem } from '../components';
 
 export type AssetsAndLiabilitiesTypeSelectorValue =
   | {

@@ -1,4 +1,5 @@
-import { ApplicationErrorBoundary } from '@/components';
+import { RouteObject } from 'react-router-dom';
+import { ApplicationErrorBoundary } from '../components';
 import {
   AddAssetsAndLiabilities,
   AddIncome,
@@ -16,9 +17,8 @@ import {
   ReferencesBrokerAdd,
   ReferencesBrokerEdit,
   ReferencesBrokerIndex,
-} from '@/pages';
-import { AssetsAndLiabilitiesLoader, IncomeLoader, IndividualApplicationLoader, PeopleLoader } from '@/routes';
-import { RouteObject } from 'react-router-dom';
+} from '../pages';
+import { AssetsAndLiabilitiesLoader, IncomeLoader, IndividualApplicationLoader, PeopleLoader } from './loaders';
 
 export const individualApplicationRoutes = (): RouteObject[] => {
   return [

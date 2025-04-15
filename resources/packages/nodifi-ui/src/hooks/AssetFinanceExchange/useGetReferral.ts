@@ -1,5 +1,5 @@
-import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 export const useGetReferral = (application?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();

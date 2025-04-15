@@ -1,16 +1,3 @@
-import {
-  NavigationBack,
-  NavigationCard,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageLoader,
-  PageTitle,
-  UnorderedList,
-  UnorderedListItem,
-} from '@/components';
-import { useApplication, useCreateApplicationQuote } from '@/hooks';
-import { useNotifications } from '@/providers';
 import Calculate from '@mui/icons-material/Calculate';
 import Compare from '@mui/icons-material/Compare';
 import { Stack, Typography } from '@mui/material';
@@ -21,6 +8,19 @@ import {
 } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import {
+  NavigationBack,
+  NavigationCard,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+  UnorderedList,
+  UnorderedListItem,
+} from '../../components';
+import { useApplication, useCreateApplicationQuote } from '../../hooks';
+import { useNotifications } from '../../providers';
 
 export const NewApplicationQuote = () => {
   const { application } = useParams();

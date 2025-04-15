@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
 import { TypeOfEnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
 
 type useUpdateCpddDetailsRequest = {
   application?: string;

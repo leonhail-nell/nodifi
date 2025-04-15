@@ -1,3 +1,8 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@nodifi/types';
+import { useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   EquifaxPPSRSearch,
   EquifaxReportError,
@@ -8,15 +13,10 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { useEquifaxGetPPSRDetails, useEquifaxRunPPSRSearch } from '@/hooks';
-import { EquifaxPPSRSearchSchema, EquifaxPPSRSearchSchemaType } from '@/schemas';
-import { EquifaxRequestErrorType } from '@/types';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@nodifi/types';
-import { useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../components';
+import { useEquifaxGetPPSRDetails, useEquifaxRunPPSRSearch } from '../../hooks';
+import { EquifaxPPSRSearchSchema, EquifaxPPSRSearchSchemaType } from '../../schemas';
+import { EquifaxRequestErrorType } from '../../types';
 
 export const EquifaxNewPPSRReportPage = () => {
   const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);

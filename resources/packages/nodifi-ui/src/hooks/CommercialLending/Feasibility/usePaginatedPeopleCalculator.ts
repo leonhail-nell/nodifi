@@ -1,4 +1,4 @@
-import { usePaginated } from '@/hooks';
+import { usePaginated } from '../../usePaginated';
 
 export const usePaginatedPeopleCalculator = (
   page: number = 1,

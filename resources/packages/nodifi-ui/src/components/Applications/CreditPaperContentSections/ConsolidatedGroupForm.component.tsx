@@ -1,8 +1,11 @@
-import { CheckboxField, ContainedCheckbox, ContentSection, LayoutGrid } from '@/components';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import { Button, FormControlLabel, Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
+import { ContainedCheckbox } from '../../Forms/ContainedCheckBox.component';
+import { ContentSection } from '../ContentSection.component';
 
 export const ConsolidatedGroupForm = () => {
   const { control, watch, setValue } = useFormContext<CreditPaperContentSchemaType>();

@@ -1,9 +1,9 @@
-import { CreditPapersTable, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import { useCreateCreditPaper } from '@/hooks';
-import { useNotifications } from '@/providers';
 import Add from '@mui/icons-material/Add';
 import { ReactElement, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { CreditPapersTable, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '../../../components';
+import { useCreateCreditPaper } from '../../../hooks';
+import { useNotifications } from '../../../providers';
 
 export const CreditPapersIndex = (): ReactElement => {
   const { application } = useParams();

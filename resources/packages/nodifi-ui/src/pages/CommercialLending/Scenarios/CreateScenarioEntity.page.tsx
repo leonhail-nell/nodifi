@@ -1,3 +1,5 @@
+import { useCallback } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelector,
   AccordionSelectorItem,
@@ -7,11 +9,9 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-} from '@/components';
-import { useAvailableBusinesses, useCreateScenarioEntity } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { useCallback } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useAvailableBusinesses, useCreateScenarioEntity } from '../../../hooks';
+import { useNotifications } from '../../../providers';
 
 export const CreateScenarioEntity = () => {
   const { application, scenario } = useParams();

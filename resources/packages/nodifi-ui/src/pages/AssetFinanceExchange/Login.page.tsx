@@ -1,4 +1,12 @@
-import { LoginFooter, LoginForm, PageContainer, PageContent, PageFooter, PageHeader, PageTitle } from '@/components';
+import {
+  LoginFooter,
+  LoginForm,
+  PageContainer,
+  PageContent,
+  PageFooter,
+  PageHeader,
+  PageTitle,
+} from '../../components';
 
 export const LoginIndex = () => {
   return (

@@ -1,17 +1,18 @@
-import { PageActions, PropertyInvestmentForm } from '@/components';
-import { useApplicationType, useCreateInvestmentProperty } from '@/hooks';
-import { ComponentMapperFormProps } from '@/pages';
-import { useNotifications } from '@/providers';
-import {
-  AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
-  assetsAndLiabilitiesPropertyInvestmentFormSchema,
-} from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useCreateInvestmentProperty } from '../../../hooks';
+import { ComponentMapperFormProps } from '../../../pages';
+import { useNotifications } from '../../../providers';
+import {
+  AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
+  assetsAndLiabilitiesPropertyInvestmentFormSchema,
+} from '../../../schemas';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { PropertyInvestmentForm } from './PropertyInvestmentForm.component';
 
 type AddInvestmentFormProps = {
   liability?: Extract<TypeOfNodifiEnumKindsLiability, '13-19' | '13-20'>;

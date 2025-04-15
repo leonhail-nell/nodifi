@@ -1,5 +1,3 @@
-import { Items, PrioritySelectorProps, itemKeys } from '@/components';
-import { DroppableContainer, RootContainer } from '@/components/common/PrioritySelector/Components';
 import type { DragOverEvent, DragStartEvent, UniqueIdentifier } from '@dnd-kit/core';
 import {
   DndContext,
@@ -12,8 +10,53 @@ import {
 } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 import { Stack, Typography } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
-import { Item } from './Components/SortableItem.component';
+import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
+import { DroppableContainer } from './DroppableContainer.component';
+import { RootContainer } from './RootContainer.component';
+import { Item } from './SortableItem.component';
+
+export const CONTAINER_HEIGHT = 271 as const;
+export const ITEM_HEIGHT = 54 as const;
+
+export interface PrioritySelectorProps<T> {
+  onChange?: (values: SelectorItem<T>[]) => void;
+  rootLabel?: string;
+  containerLabel?: string;
+  options: Items<T>;
+}
+
+export type SelectorItem<T> = {
+  id: string;
+  value: T;
+};
+
+export type Items<T> = {
+  root: SelectorItem<T>[];
+  container: SelectorItem<T>[];
+};
+
+export type ContainerProps<T> = {
+  containerId: string;
+  itemCount: number;
+  items: Array<SelectorItem<T>>;
+  setItems?: Dispatch<SetStateAction<Items<T>>>;
+};
+
+export interface ItemProps {
+  id: string;
+  isActive?: boolean;
+  overlay?: boolean;
+}
+
+export type SortableItemProps<T> = SelectorItem<T> & {
+  items: SelectorItem<T>[];
+  setItems?: Dispatch<SetStateAction<Items<T>>>;
+  containerId: string;
+};
+
+export const itemKeys = <I extends object>(items: I): (keyof I)[] => {
+  return Object.keys(items) as (keyof I)[];
+};
 
 export const PrioritySelector = <T,>({ onChange, rootLabel, containerLabel, options }: PrioritySelectorProps<T>) => {
   const [itemCount] = useState(Object.keys(options.root).length);

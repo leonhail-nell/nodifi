@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
+import { useHttpClientContext } from '../../providers';
 
 export const useValidatePrivacyAndCreditGuide = (application?: string, person?: string | null) => {
   const { client } = useHttpClientContext();

@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import Delete from '@mui/icons-material/Delete';
+import { t } from '@nodifi/i18n';
+import { useCallback, useMemo } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   DeleteDialog,
   NavigationBack,
@@ -7,17 +13,11 @@ import {
   PageHeader,
   PageTitle,
   ReferenceEditor,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useDeleteReference, useModal, useReference, useUpdateReference } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import Delete from '@mui/icons-material/Delete';
-import { t } from '@nodifi/i18n';
-import { useCallback, useMemo } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { Modal } from '../../../constants';
+import { useDeleteReference, useModal, useReference, useUpdateReference } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '../../../schemas';
 
 export const ReferencesBrokerEdit = () => {
   const { application, reference: referenceId } = useParams();

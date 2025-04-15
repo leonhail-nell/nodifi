@@ -1,3 +1,9 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from '@nodifi/i18n';
+import { NodifiEnumKindsPurchase } from '@nodifi/types';
+import { useCallback, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelectorItem,
   NavigationBack,
@@ -9,18 +15,12 @@ import {
   PolicyEditForm,
   PolicyTypeSelector,
   TypeSelectorValue,
-} from '@/components';
-import { PolicyFormDefaults } from '@/constants';
-import { useAddPolicy } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { PolicyEditFormSchemaType, policyEditFormSchema } from '@/schemas';
-import { getKindById } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { t } from '@nodifi/i18n';
-import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { useCallback, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { PolicyFormDefaults } from '../../../constants';
+import { useAddPolicy } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { PolicyEditFormSchemaType, policyEditFormSchema } from '../../../schemas';
+import { getKindById } from '../../../utils';
 
 export const AddPolicy = () => {
   const { application } = useParams();

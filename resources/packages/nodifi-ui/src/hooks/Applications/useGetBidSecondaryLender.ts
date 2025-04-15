@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EditBidSecondaryLenderFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { EditBidSecondaryLenderFormSchemaType } from '../../schemas';
 
 const transformResponse = (
   data: App.Enablement.Data.Responses.BidSecondaryLenderData

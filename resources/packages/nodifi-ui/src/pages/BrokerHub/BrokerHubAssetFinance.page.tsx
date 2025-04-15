@@ -1,14 +1,3 @@
-import {
-  DataGroup,
-  LoanTypeSelector,
-  NavigationBack,
-  NavigationCard,
-  PageContainer,
-  PageHeader,
-  PageTitle,
-} from '@/components';
-import { AppLoanTypeNameMap, DEFAULT_INDEX } from '@/constants';
-import { useBrokerHubContext } from '@/providers';
 import Business from '@mui/icons-material/Business';
 import CarRental from '@mui/icons-material/CarRental';
 import Note from '@mui/icons-material/Note';
@@ -21,6 +10,17 @@ import {
   NodifiBrokerBibleEnumsLoanType,
 } from '@nodifi/types';
 import { useNavigate } from 'react-router-dom';
+import {
+  DataGroup,
+  LoanTypeSelector,
+  NavigationBack,
+  NavigationCard,
+  PageContainer,
+  PageHeader,
+  PageTitle,
+} from '../../components';
+import { AppLoanTypeNameMap, DEFAULT_INDEX } from '../../constants';
+import { useBrokerHubContext } from '../../providers';
 
 export const BrokerHubAssetFinancePage = () => {
   const { parsedLenders, loanType, setApplicantType, setLoanType, setLoanCategory } = useBrokerHubContext();

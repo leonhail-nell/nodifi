@@ -1,15 +1,17 @@
-import {
-  ApplicantSituationForm,
-  ApplicantSituationFormCommercial,
-  BaseDrawer,
-  EditApplicantSituationDrawerProps,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { QuoteFormSchemaType } from '@/schemas';
 import { Box, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { Modal } from '../../../../constants';
+import { useModal } from '../../../../hooks';
+import { QuoteFormSchemaType } from '../../../../schemas';
+import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
+import { ApplicantSituationForm } from '../../ApplicantSituationForm.component';
+import { ApplicantSituationFormCommercial } from '../../ApplicantSituationFormCommercial.component';
+
+export interface EditApplicantSituationDrawerProps {
+  isForBusiness?: boolean;
+  onSave: (quote: QuoteFormSchemaType) => void;
+}
 
 export const EditApplicantSituationDrawer = ({ onSave, isForBusiness = false }: EditApplicantSituationDrawerProps) => {
   const [, closeEditApplicantSituation, editApplicantSituationIsOpen] = useModal(

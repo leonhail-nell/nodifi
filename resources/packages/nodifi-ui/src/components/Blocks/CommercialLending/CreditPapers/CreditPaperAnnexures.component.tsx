@@ -1,6 +1,3 @@
-import { CheckboxField } from '@/components';
-import { DateFormat } from '@/constants';
-import { CreditPaperWizardSchemaType } from '@/schemas';
 import {
   Divider,
   FormControlLabel,
@@ -17,6 +14,9 @@ import { grey } from '@mui/material/colors';
 import { format } from 'date-fns';
 import { Fragment } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
+import { DateFormat } from '../../../../constants';
+import { CreditPaperWizardSchemaType } from '../../../../schemas';
+import { CheckboxField } from '../../../Forms/CheckboxField.component';
 
 export const CreditPaperAnnexures = () => {
   const { control } = useFormContext<CreditPaperWizardSchemaType>();

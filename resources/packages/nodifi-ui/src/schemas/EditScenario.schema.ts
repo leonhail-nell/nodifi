@@ -1,4 +1,3 @@
-import { addressFieldFormSchema } from '@/schemas';
 import {
   EnumsCommercialLendingAnzsicDescription,
   EnumsCommercialLendingDebtServicingMethod,
@@ -6,6 +5,7 @@ import {
   NodifiEnumKindsBusiness,
 } from '@nodifi/types';
 import { z } from 'zod';
+import { addressFieldFormSchema } from './AddressField.schema';
 
 export const scenarioCommercialEntitySchema = z.object({
   id: z.string(),

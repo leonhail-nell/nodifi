@@ -1,28 +1,3 @@
-import {
-  AmortisationCalculatorAction,
-  AmortisationCalculatorBrokerage,
-  AmortisationCalculatorDisclaimer,
-  AmortisationCalculatorFeeDetails,
-  AmortisationCalculatorFundingRequirements,
-  AmortisationCalculatorLoanDetails,
-  AmortisationCalculatorProduct,
-  AmortisationCalculatorRepaymentRoundingDialog,
-  AmortisationCalculatorSummary,
-  AutocompleteField,
-  CheckboxField,
-  CurrencyField,
-  LayoutGrid,
-  LayoutGridItem,
-  StyledTableRow,
-} from '@/components';
-import { AmortisationCalculatorPaymentFrequencyDefault, Modal, ProductType, TypeOfProductType } from '@/constants';
-import { StructuredPaymentPeriodsRequest, useLenders, useModal } from '@/hooks';
-import {
-  AmortisationCalculatorFormSchemaType,
-  StructuredPaymentsFormSchemaType,
-  structuredPaymentsFormSchema,
-} from '@/schemas';
-import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import AddOutlined from '@mui/icons-material/AddOutlined';
 import CalendarMonth from '@mui/icons-material/CalendarMonth';
@@ -55,6 +30,30 @@ import currency from 'currency.js';
 import { isNumber } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { UseFormReturn, useFieldArray, useForm } from 'react-hook-form';
+import { AmortisationCalculatorPaymentFrequencyDefault, Modal, ProductType, TypeOfProductType } from '../../constants';
+import { useLenders, useModal } from '../../hooks';
+import { StructuredPaymentPeriodsRequest } from '../../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
+import {
+  AmortisationCalculatorFormSchemaType,
+  StructuredPaymentsFormSchemaType,
+  structuredPaymentsFormSchema,
+} from '../../schemas';
+import { itemExists } from '../../utils';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { AutocompleteField } from '../Forms/AutocompleteField.component';
+import { CheckboxField } from '../Forms/CheckboxField.component';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { StyledTableRow } from '../Tables/StyledTableRow.component';
+import { AmortisationCalculatorAction } from './AmortisationCalculatorAction.component';
+import { AmortisationCalculatorBrokerage } from './AmortisationCalculatorBrokerage';
+import { AmortisationCalculatorDisclaimer } from './AmortisationCalculatorDisclaimer.component';
+import { AmortisationCalculatorFeeDetails } from './AmortisationCalculatorFeeDetails.component';
+import { AmortisationCalculatorFundingRequirements } from './AmortisationCalculatorFundingRequirements.component';
+import { AmortisationCalculatorLoanDetails } from './AmortisationCalculatorLoanDetails.component';
+import { AmortisationCalculatorProduct } from './AmortisationCalculatorProduct.component';
+import { AmortisationCalculatorRepaymentRoundingDialog } from './AmortisationCalculatorRepaymentRoundingDialog.component';
+import { AmortisationCalculatorSummary } from './AmortisationCalculatorSummary.component';
 
 type AmortisationCalculatorProps = {
   isFetching: boolean;

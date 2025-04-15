@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { EquifaxBeneficialOwnershipFormSchemaType } from '@/schemas';
 import { EquifaxEnumsStatus } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { EquifaxBeneficialOwnershipFormSchemaType } from '../../schemas';
 
 type BeneficialOwnershipResponse = App.Equifax.Data.EquifaxReportData & {
   formRequest: EquifaxBeneficialOwnershipFormSchemaType;

@@ -1,7 +1,7 @@
-import { PageLoader } from '@/components';
-import { useGetReferralHubs } from '@/hooks';
-import { CreateReferralWizard, NoReferralPartners } from '@/pages';
 import { useMemo } from 'react';
+import { PageLoader } from '../../components';
+import { useGetReferralHubs } from '../../hooks';
+import { CreateReferralWizard, NoReferralPartners } from '../../pages';
 
 export const CreateReferralLoader = () => {
   const { data, isFetching } = useGetReferralHubs({ perPage: 6, hasAgreement: true });

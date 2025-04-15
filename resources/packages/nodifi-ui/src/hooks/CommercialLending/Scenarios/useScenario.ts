@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { transformBusinessDataResponse } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { transformBusinessDataResponse } from '../../../utils';
 
 export const useScenario = (application?: string, scenario?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();

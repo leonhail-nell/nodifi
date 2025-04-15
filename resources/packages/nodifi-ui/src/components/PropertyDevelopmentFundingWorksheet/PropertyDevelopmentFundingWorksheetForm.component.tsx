@@ -1,18 +1,16 @@
-import {
-  BusinessApplicantAndDescription,
-  DevelopmentCostsTable,
-  OtherInputsForm,
-  ProfitCalculationSummary,
-  PropertiesTable,
-} from '@/components';
-import { useGetCalculatorApplicants, usePropertyDevelopmentFundingWorksheet } from '@/hooks';
-import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { Stack } from '@mui/material';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { debounce } from 'lodash';
 import { useCallback, useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import { useGetCalculatorApplicants, usePropertyDevelopmentFundingWorksheet } from '../../hooks';
+import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
+import { BusinessApplicantAndDescription } from './BusinessApplicantAndDescription.component';
+import { DevelopmentCostsTable } from './DevelopmentCostsTable.component';
+import { OtherInputsForm } from './OtherInputsForm.component';
+import { ProfitCalculationSummary } from './ProfitCalculationSummary.component';
+import { PropertiesTable } from './PropertiesTable.component';
 
 export const PropertyDevelopmentFundingWorksheetForm = () => {
   const { application } = useParams();

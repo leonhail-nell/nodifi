@@ -1,6 +1,10 @@
-import { AccordionSelector, AccordionSelectorItem, AccordionSelectorProps } from '@/components';
-import { AssetsAndLiabilitiesTypeSelectorValue, AssetsAndLiabilitiesTypes } from '@/constants';
 import { useCallback, useState } from 'react';
+import { AssetsAndLiabilitiesTypeSelectorValue, AssetsAndLiabilitiesTypes } from '../../../constants';
+import {
+  AccordionSelector,
+  AccordionSelectorItem,
+  AccordionSelectorProps,
+} from '../../common/AccordionSelector/AccordionSelector.component';
 
 export interface AssetsAndLiabilitiesTypeSelectorProps {
   noChildren: boolean;

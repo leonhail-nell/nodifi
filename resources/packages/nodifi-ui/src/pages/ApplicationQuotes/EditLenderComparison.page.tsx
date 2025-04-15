@@ -1,36 +1,3 @@
-import {
-  ApplicationQuotePreferencesAndPriorities,
-  ApplicationQuoteSetPreferencesDrawer,
-  ApplicationQuoteUpdateLoanDetailsDrawer,
-  DeleteDialog,
-  GenerateQuotePdfDrawerProps,
-  GroupItem,
-  LenderKnowledgeDrawer,
-  NavigationBack,
-  PageActions,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageLoader,
-  PageTitle,
-  QuoteResults,
-  QuoteResultsTableData,
-  SelectedApplicationQuote,
-} from '@/components';
-import { BrokerageMethods, Modal } from '@/constants';
-import {
-  useApplication,
-  useApplicationQuote,
-  useDeleteApplicationQuote,
-  useEditQuote,
-  useGenerateQuotePdf,
-  useGetQuote,
-  useModal,
-  useRunQuote,
-} from '@/hooks';
-import { useBrokerHubContext, useNotifications } from '@/providers';
-import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
-import { getServerError, isLender, transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import Description from '@mui/icons-material/Description';
@@ -45,6 +12,39 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import {
+  ApplicationQuotePreferencesAndPriorities,
+  ApplicationQuoteSetPreferencesDrawer,
+  ApplicationQuoteUpdateLoanDetailsDrawer,
+  DeleteDialog,
+  GenerateQuotePdfDrawerProps,
+  GroupItem,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+  QuoteResults,
+  QuoteResultsTableData,
+} from '../../components';
+import { LenderKnowledgeDrawer } from '../../components/Quotes/QuoteResults/Drawers/LenderKnowledgeDrawer.component';
+import { BrokerageMethods, Modal } from '../../constants';
+import {
+  useApplication,
+  useApplicationQuote,
+  useDeleteApplicationQuote,
+  useEditQuote,
+  useGenerateQuotePdf,
+  useGetQuote,
+  useModal,
+  useRunQuote,
+} from '../../hooks';
+import { useBrokerHubContext, useNotifications } from '../../providers';
+import { QuoteFormSchemaType, quoteFormSchema } from '../../schemas';
+import { SelectedApplicationQuote } from '../../types';
+import { getServerError, isLender, transformQuoteForMutation } from '../../utils';
 
 export const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();

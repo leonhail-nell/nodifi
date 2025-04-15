@@ -1,15 +1,10 @@
-import {
-  applicantSituationFormCommercialSchema,
-  applicantSituationFormSchema,
-  assetInformationFormSchema,
-  loanRequirementsCommercialFormSchema,
-  loanRequirementsFormSchema,
-  quoteCustomisationCommercialFormSchema,
-  quoteCustomisationFormSchema,
-} from '@/schemas';
-
-import { QuoteType } from '@/constants';
 import { z } from 'zod';
+import { QuoteType } from '../constants';
+import { applicantSituationFormSchema } from './ApplicantSituationForm.schema';
+import { applicantSituationFormCommercialSchema } from './ApplicantSituationFormCommercial.schema';
+import { assetInformationFormSchema } from './AssetInformationForm.schema';
+import { loanRequirementsCommercialFormSchema, loanRequirementsFormSchema } from './LoanRequirementsForm.schema';
+import { quoteCustomisationCommercialFormSchema, quoteCustomisationFormSchema } from './QuoteCustomisationForm.schema';
 
 export const quoteFormSchema = z.discriminatedUnion('type', [
   z.object({

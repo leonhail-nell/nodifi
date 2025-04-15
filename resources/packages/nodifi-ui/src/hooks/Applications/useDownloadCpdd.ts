@@ -1,11 +1,11 @@
-import { DateFormat } from '@/constants';
-import { useHttpClientContext } from '@/providers';
-import { ValidationErrorResponse } from '@/types';
 import { TypeOfEnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { format } from 'date-fns';
-import { useDownload } from '../common';
+import { DateFormat } from '../../constants';
+import { useHttpClientContext } from '../../providers';
+import { ValidationErrorResponse } from '../../types';
+import { useDownload } from '../useDownload';
 
 interface UseDownloadCpddRequest {
   application?: string;

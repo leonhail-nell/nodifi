@@ -1,0 +1,186 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { MenuItem, Select, Stack } from '@mui/material';
+import {
+  NodifiEnumValuesApplicationStage,
+  NodifiEnumValuesApplicationStatus,
+  TypeOfNodifiEnumValuesApplicationStage,
+  TypeOfNodifiEnumValuesApplicationStatus,
+} from '@nodifi/types';
+import { useCallback } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
+import { EnablementApplicationStatusStageOptions, Modal } from '../../constants';
+import { useApplication, useChangeApplicationStatus, useModal } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { ChangeApplicationStatusSchemaType, changeApplicationStatusSchema } from '../../schemas';
+import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+
+export const ChangeApplicationStatusDialog = () => {
+  const { application } = useParams();
+  const { data, isSuccess } = useApplication(application);
+  const { addNotification } = useNotifications();
+  const changeApplicationStatus = useChangeApplicationStatus();
+
+  const methods = useForm<ChangeApplicationStatusSchemaType>({
+    resolver: zodResolver(changeApplicationStatusSchema),
+    defaultValues: {
+      status: NodifiEnumValuesApplicationStatus.Draft,
+      stage: NodifiEnumValuesApplicationStage.Active,
+    },
+    mode: 'onChange',
+    ...(isSuccess && data
+      ? {
+          values: {
+            stage: data.stage,
+            status: data.status,
+          },
+        }
+      : {}),
+  });
+
+  const {
+    handleSubmit,
+    watch,
+    formState: { errors },
+    control,
+    setValue,
+  } = methods;
+
+  const [, close, isOpen] = useModal(Modal.ChangeApplicationStatusDialog);
+
+  const statusValue: TypeOfNodifiEnumValuesApplicationStatus = watch('status');
+
+  const getApplicationStageDefault = useCallback(
+    (value: TypeOfNodifiEnumValuesApplicationStatus): TypeOfNodifiEnumValuesApplicationStage =>
+      EnablementApplicationStatusStageOptions[value][0],
+    []
+  );
+
+  const handleSubmitApplicationStatus = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        changeApplicationStatus.mutate(
+          {
+            application,
+            data: { status: data.status, stage: data.stage },
+          },
+          {
+            onSuccess: () => {
+              close();
+              addNotification({
+                title: 'Changes have been saved.',
+                severity: 'success',
+              });
+            },
+            onError: () => {
+              addNotification({
+                title: 'Error changing application status',
+                severity: 'error',
+              });
+            },
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [handleSubmit, application, addNotification, changeApplicationStatus, close]);
+
+  return (
+    <BaseDialog
+      title={'Change Application Status'}
+      titleProps={{
+        variant: 'h2',
+      }}
+      primaryAction={{
+        text: 'Submit',
+        onClick: handleSubmitApplicationStatus,
+        buttonProps: {
+          variant: 'contained',
+          color: 'primary',
+          loading: changeApplicationStatus.isLoading,
+          disabled: changeApplicationStatus.isLoading,
+        },
+      }}
+      secondaryAction={{
+        text: 'Cancel',
+        onClick: close,
+        buttonProps: {
+          variant: 'text',
+          color: 'inherit',
+        },
+      }}
+      open={isOpen}
+      onClose={close}
+      maxWidth="xs"
+    >
+      <Stack sx={{ pb: 2 }}>
+        <FieldWrapper
+          fieldId={'status'}
+          label="Status"
+          error={!!errors?.status}
+          errorMessage={errors?.status?.message}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={`status`}
+              render={({ field: { ref, onChange, ...field } }) => (
+                <Select
+                  inputRef={ref}
+                  defaultValue={data?.status}
+                  error={error}
+                  {...field}
+                  onChange={(e) => {
+                    onChange(e.target.value);
+                  }}
+                >
+                  {Object.values(NodifiEnumValuesApplicationStatus).map((status) => (
+                    <MenuItem
+                      key={status}
+                      value={status}
+                      onClick={() => setValue('stage', getApplicationStageDefault(status), { shouldValidate: true })}
+                    >
+                      {status}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+          )}
+        />
+        <FieldWrapper
+          fieldId={'stage'}
+          label="Stage"
+          error={!!errors?.stage}
+          errorMessage={errors?.stage?.message}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={`stage`}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Select
+                  inputRef={ref}
+                  value={value ?? getApplicationStageDefault(statusValue)}
+                  defaultValue={data?.stage}
+                  error={error}
+                  onChange={(e) => {
+                    onChange(e.target.value);
+                  }}
+                  {...field}
+                >
+                  {EnablementApplicationStatusStageOptions[statusValue].map(
+                    (stage: TypeOfNodifiEnumValuesApplicationStage) => (
+                      <MenuItem key={stage} value={stage}>
+                        {stage}
+                      </MenuItem>
+                    )
+                  )}
+                </Select>
+              )}
+            />
+          )}
+        />
+      </Stack>
+    </BaseDialog>
+  );
+};

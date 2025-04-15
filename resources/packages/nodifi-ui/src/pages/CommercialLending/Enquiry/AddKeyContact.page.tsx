@@ -1,3 +1,7 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AddPerson,
   NavigationBack,
@@ -6,13 +10,9 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { useAddKeyContact, useEnquiryPeople } from '@/hooks';
-import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useAddKeyContact, useEnquiryPeople } from '../../../hooks';
+import { AddPersonSchemaType, addPersonSchema } from '../../../schemas';
 
 export const AddKeyContact = () => {
   const { application } = useParams();

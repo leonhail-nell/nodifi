@@ -1,7 +1,7 @@
-import { PageLoader } from '@/components';
-import { useGetCalculator } from '@/hooks/Calculators/useGetCalculator';
 import { ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
+import { PageLoader } from '../../components';
+import { useGetCalculator } from '../../hooks';
 
 interface FeasibilityToolLoaderProps {
   children: ReactNode;

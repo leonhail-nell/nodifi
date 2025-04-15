@@ -1,5 +1,5 @@
-import { StyledTableRow } from '@/components';
 import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface RequirementsTableProps {
   fundingRequirements: App.Enablement.Data.Responses.FundingRequirementsData;

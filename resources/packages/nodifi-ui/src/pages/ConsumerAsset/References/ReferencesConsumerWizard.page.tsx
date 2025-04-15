@@ -1,3 +1,7 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelectorItem,
   NavigationBack,
@@ -8,14 +12,10 @@ import {
   PageTitle,
   ReferenceEditor,
   ReferencesTypeSelector,
-} from '@/components';
-import { useStepper } from '@/hooks';
-import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
-import { NodifiEnumKindsReferenceType, Step } from '@/types';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useStepper } from '../../../hooks';
+import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '../../../schemas';
+import { NodifiEnumKindsReferenceType, Step } from '../../../types';
 
 export const ReferencesWizardSteps = {
   referenceType: 'referenceType',

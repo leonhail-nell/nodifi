@@ -1,7 +1,8 @@
-import { FieldWrapper, LayoutGrid } from '@/components';
-import { PayeeDetailsFormSchemaType } from '@/schemas';
 import { Stack, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
+import { PayeeDetailsFormSchemaType } from '../../schemas';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export const PayeeDetailsForm = () => {
   const {

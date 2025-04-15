@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
+import { useHttpClientContext } from '../../providers';
 
 export const usePaginatedSmsList = (
   application?: string,

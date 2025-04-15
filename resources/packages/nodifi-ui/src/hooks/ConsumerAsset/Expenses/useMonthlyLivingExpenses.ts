@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { ExpensesSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
+import { ExpensesSchemaType } from '../../../schemas';
 
 const transformLivingExpensesResponse = (
   data: App.ApplicationForms.Expenses.Data.Responses.LivingExpenseData

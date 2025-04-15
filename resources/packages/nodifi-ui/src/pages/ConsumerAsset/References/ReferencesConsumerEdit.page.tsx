@@ -1,3 +1,7 @@
+import DeleteForever from '@mui/icons-material/DeleteForever';
+import { NodifiEnumKindsReference } from '@nodifi/types';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   DeleteDialog,
   NavigationBack,
@@ -7,14 +11,10 @@ import {
   PageHeader,
   PageTitle,
   ReferenceEditor,
-} from '@/components';
-import { Modal } from '@/constants';
-import { useModal, useReference } from '@/hooks';
-import { ReferenceEditorSchemaType } from '@/schemas';
-import DeleteForever from '@mui/icons-material/DeleteForever';
-import { NodifiEnumKindsReference } from '@nodifi/types';
-import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { Modal } from '../../../constants';
+import { useModal, useReference } from '../../../hooks';
+import { ReferenceEditorSchemaType } from '../../../schemas';
 
 export const ReferencesConsumerEdit = () => {
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);

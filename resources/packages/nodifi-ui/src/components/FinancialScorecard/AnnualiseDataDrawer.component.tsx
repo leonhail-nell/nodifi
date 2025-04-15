@@ -1,8 +1,3 @@
-import { AnnualisedDataCommentsFields, BaseDrawer, CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
-
-import { useAnnualiseFinancialScorecard, useDebounce } from '@/hooks';
-import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from '@/schemas';
-import { formatCurrency } from '@/utils';
 import RestoreOutlined from '@mui/icons-material/RestoreOutlined';
 import {
   Box,
@@ -22,6 +17,14 @@ import { debounce } from 'lodash';
 import { Dispatch, SetStateAction, memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useFormContext, useFormState } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
+import { useAnnualiseFinancialScorecard, useDebounce } from '../../hooks';
+import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from '../../schemas';
+import { formatCurrency } from '../../utils';
+import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { AnnualisedDataCommentsFields } from './AnnualisedDataCommentsFields.component';
 
 type ScorecardFormState = [
   { input: FinancialScorecardFormSchemaType } | undefined,

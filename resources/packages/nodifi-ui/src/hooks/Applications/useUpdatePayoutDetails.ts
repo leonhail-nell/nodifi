@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { EditLoanPayoutSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { EditLoanPayoutSchemaType } from '../../schemas';
 
 type useUpdatePayoutDetailsRequest = {
   application?: string;

@@ -1,8 +1,10 @@
-import { CheckboxField, ContainedCheckbox, ContentSection } from '@/components';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import { Button, FormControlLabel, Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
+import { ContainedCheckbox } from '../../Forms/ContainedCheckBox.component';
+import { ContentSection } from '../ContentSection.component';
 
 export const BusinessStructureTreeForm = () => {
   const { control, watch, setValue, getValues } = useFormContext<CreditPaperContentSchemaType>();

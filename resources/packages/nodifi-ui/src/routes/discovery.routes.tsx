@@ -1,4 +1,5 @@
-import { ConsolidatedGroupOverview, ErrorBoundary } from '@/components';
+import { Navigate, RouteObject } from 'react-router-dom';
+import { ConsolidatedGroupOverview, ErrorBoundary } from '../components';
 import {
   AddAssetsAndLiabilities,
   AddIncome,
@@ -22,9 +23,8 @@ import {
   RoleTreeAddPerson,
   RoleTreeEditDetails,
   RoleTreeLayout,
-} from '@/pages';
-import { BusinessIncomeLoader, DiscoveryLoader, NodeLoader } from '@/routes';
-import { Navigate, RouteObject } from 'react-router-dom';
+} from '../pages';
+import { BusinessIncomeLoader, DiscoveryLoader, NodeLoader } from './loaders';
 
 export const discoveryRoutes = (): RouteObject[] => {
   return [

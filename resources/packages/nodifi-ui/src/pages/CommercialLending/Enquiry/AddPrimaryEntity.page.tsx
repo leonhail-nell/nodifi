@@ -1,3 +1,8 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { NodifiEnumKindsPart } from '@nodifi/types';
+import { useCallback } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AddBusiness as AddBusinessBlock,
   NavigationBack,
@@ -6,15 +11,10 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { useAddPrimaryBorrower, useEditPrimaryEntity, useExistingBusinesses, usePrimaryEntity } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { NodifiEnumKindsPart } from '@nodifi/types';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { useAddPrimaryBorrower, useEditPrimaryEntity, useExistingBusinesses, usePrimaryEntity } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../../schemas';
 
 export const AddPrimaryEntity = () => {
   const { application, id } = useParams();

@@ -1,7 +1,10 @@
-import { CheckboxField, ContentSection, FieldWrapper, TextEditorField } from '@/components';
-import { CreditPaperContentSchemaType } from '@/schemas';
 import { FormControlLabel } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
+import { CreditPaperContentSchemaType } from '../../../schemas';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { TextEditorField } from '../../Forms/TextEditorField/TextEditorField.component';
+import { ContentSection } from '../ContentSection.component';
 
 export const PurposeForm = () => {
   const { control, watch, setValue } = useFormContext<CreditPaperContentSchemaType>();

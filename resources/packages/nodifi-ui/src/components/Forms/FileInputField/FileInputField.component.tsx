@@ -1,8 +1,21 @@
-import { FileInput, FileInputFieldProps } from '@/components';
-import { getFileDetails, isFile } from '@/utils';
+import type { IconButtonProps, TextFieldProps } from '@mui/material';
 import { InputAdornment, TextField, Typography } from '@mui/material';
 import prettyBytes from 'pretty-bytes';
 import { ChangeEvent, DragEvent, forwardRef, useCallback, useMemo } from 'react';
+import { getFileDetails, isFile } from '../../../utils';
+import { FileInput } from './FileInput.component';
+
+interface FileInputFieldProps
+  extends Omit<TextFieldProps, 'onChange' | 'select' | 'type' | 'multiline' | 'defaultValue'> {
+  acceptedTypes?: Readonly<FileInputAcceptType[]>;
+  showFileSize?: boolean;
+  clearIconButtonProps?: IconButtonProps;
+  value?: File | null;
+  onChange?: (value: File | null) => void;
+  multiple?: boolean;
+}
+
+type FileInputAcceptType = 'image/*' | '.doc' | '.pdf' | 'image/png' | 'image/jpeg' | 'image/jpg';
 
 export const FileInputField = forwardRef<HTMLDivElement | null, FileInputFieldProps>(
   (

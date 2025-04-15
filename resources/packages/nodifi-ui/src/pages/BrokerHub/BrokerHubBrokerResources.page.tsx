@@ -1,8 +1,8 @@
-import { ContentExplorer, NavigationBack, PageContainer, PageHeader, PageLoader, PageTitle } from '@/components';
-import { LENDER_RESOURCES_FOLDER_ID, LoadingStatus } from '@/constants';
-import { useBoxToken } from '@/hooks';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ContentExplorer, NavigationBack, PageContainer, PageHeader, PageLoader, PageTitle } from '../../components';
+import { LENDER_RESOURCES_FOLDER_ID, LoadingStatus } from '../../constants';
+import { useBoxToken } from '../../hooks';
 
 export const BrokerHubBrokerResourcesPage = () => {
   const {

@@ -1,7 +1,15 @@
 import {
+  NodifiEnumKindsBusiness,
+  NodifiEnumKindsPerson,
+  TypeOfNodifiEnumKindsBusiness,
+  TypeOfNodifiEnumKindsPerson,
+} from '@nodifi/types';
+import { memo, useCallback, useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import {
   AccordionSelectorItem,
-  AddAssetAndLiabilitiesForm,
   AddAssetForm,
+  AddAssetsAndLiabilitiesForm,
   AddInvestmentForm,
   AddLiabilityForm,
   AddOwnerOccupiedForm,
@@ -11,17 +19,9 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-} from '@/components';
-import { AssetsAndLiabilitiesTypeSelectorValue } from '@/constants';
-import { useNode, useApplicants as usePeopleApplicants } from '@/hooks';
-import {
-  NodifiEnumKindsBusiness,
-  NodifiEnumKindsPerson,
-  TypeOfNodifiEnumKindsBusiness,
-  TypeOfNodifiEnumKindsPerson,
-} from '@nodifi/types';
-import { memo, useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../../components';
+import { AssetsAndLiabilitiesTypeSelectorValue } from '../../../constants';
+import { useNode, useApplicants as usePeopleApplicants } from '../../../hooks';
 
 type AddAssetsAndLiabilitiesProps = {
   household?: boolean;
@@ -191,7 +191,7 @@ export const ComponentMapper = memo(
         );
       case 'AssetAndLiabilityForm':
         return (
-          <AddAssetAndLiabilitiesForm
+          <AddAssetsAndLiabilitiesForm
             kind={option.kind}
             liability={option.liability}
             applicants={applicants}

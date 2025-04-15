@@ -1,13 +1,14 @@
-import { BaseDrawer, FieldWrapper } from '@/components';
-import { BaseDrawerSizes, Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { FacilitySetupSchemaType, facilitySetupSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormControlLabel, Radio, RadioGroup, Stack } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { EnumsCommercialLendingFacilityType, TypeOfEnumsCommercialLendingFacilityType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { BaseDrawerSizes, Modal } from '../../../../constants';
+import { useModal } from '../../../../hooks';
+import { FacilitySetupSchemaType, facilitySetupSchema } from '../../../../schemas';
+import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
+import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
 
 interface FacilitySetupDrawerProps {
   facilityType?: TypeOfEnumsCommercialLendingFacilityType;

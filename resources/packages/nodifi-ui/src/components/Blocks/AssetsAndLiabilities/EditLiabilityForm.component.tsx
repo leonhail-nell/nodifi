@@ -1,12 +1,14 @@
-import { DeleteDialog, LiabilityForm, PageActions } from '@/components';
-import { useApplicationType, useDeleteLiability, useLiability, useUpdateLiability } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useApplicationType, useDeleteLiability, useLiability, useUpdateLiability } from '../../../hooks';
+import { useNotifications } from '../../../providers';
+import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '../../../schemas';
+import { DeleteDialog } from '../../common/DeleteDialog.component';
+import { PageActions } from '../../common/Page/PageActions.component';
+import { LiabilityForm } from './LiabilityForm.component';
 
 type EditLiabilityFormProps = {
   kind: string;

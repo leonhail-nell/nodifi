@@ -1,5 +1,3 @@
-import { NavigationCard, PageContainer, PageTitle } from '@/components';
-import { useBrokerHubContext } from '@/providers';
 import CurrencyExchange from '@mui/icons-material/CurrencyExchange';
 import DesignServices from '@mui/icons-material/DesignServices';
 import Healing from '@mui/icons-material/Healing';
@@ -12,6 +10,8 @@ import {
   NodifiEnumValuesAppLoanType,
 } from '@nodifi/types';
 import { Link } from 'react-router-dom';
+import { NavigationCard, PageContainer, PageTitle } from '../../components';
+import { useBrokerHubContext } from '../../providers';
 
 export const BrokerHubCommercialFinancePage = () => {
   const { setApplicantType, setLoanType, setClassification, setLoanCategory } = useBrokerHubContext();

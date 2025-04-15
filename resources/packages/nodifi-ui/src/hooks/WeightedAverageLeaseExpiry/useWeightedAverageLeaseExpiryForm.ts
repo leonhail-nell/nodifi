@@ -1,18 +1,16 @@
-import {
-  useCreateWeightedAverageLeaseExpiryCalculator,
-  useEditWeightedAverageLeaseExpiryCalculator,
-  useGetWeightedAverageLeaseExpiryCalculator,
-} from '@/hooks';
-import {
-  weightedAverageLeaseExpiryCalculatorFormSchema,
-  type WeightedAverageLeaseExpiryCalculatorFormSchemaType,
-} from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@nodifi/i18n';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
+import {
+  weightedAverageLeaseExpiryCalculatorFormSchema,
+  type WeightedAverageLeaseExpiryCalculatorFormSchemaType,
+} from '../../schemas';
+import { useCreateWeightedAverageLeaseExpiryCalculator } from './useCreateWeightedAverageLeaseExpiry';
+import { useEditWeightedAverageLeaseExpiryCalculator } from './useEditWeightedAverageLeaseExpiryCalculator';
+import { useGetWeightedAverageLeaseExpiryCalculator } from './useGetWeightedAverageLeaseExpiryCalculator';
 
 export const useWeightedAverageLeaseExpiryForm = () => {
   const { application, calculator } = useParams();

@@ -1,17 +1,3 @@
-import {
-  CreateReferralForm,
-  CreateReferralSummaryForm,
-  NavigationBack,
-  PageActions,
-  PageContainer,
-  PageContent,
-  PageHeader,
-  PageTitleWithIcon,
-} from '@/components';
-import { NodifiIntegrations } from '@/constants';
-import { useCreateReferral, useEmbed, useGetReferralHubs, useStepper } from '@/hooks';
-import { useNotifications } from '@/providers';
-import { CreateReferralWizardSchemaType, createReferralWizardSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import ChevronRight from '@mui/icons-material/ChevronRight';
@@ -25,6 +11,20 @@ import {
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
+import {
+  CreateReferralForm,
+  CreateReferralSummaryForm,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitleWithIcon,
+} from '../../components';
+import { NodifiIntegrations } from '../../constants';
+import { useCreateReferral, useEmbed, useGetReferralHubs, useStepper } from '../../hooks';
+import { useNotifications } from '../../providers';
+import { CreateReferralWizardSchemaType, createReferralWizardSchema } from '../../schemas';
 
 export const CreateReferralWizard = () => {
   const { mutate: createReferral, isLoading } = useCreateReferral();

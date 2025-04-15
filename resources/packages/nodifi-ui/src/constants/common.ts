@@ -1,5 +1,5 @@
-import { PasswordRequiremetTypes } from '@/types';
 import { NodifiEnumValuesState } from '@nodifi/types';
+import { PasswordRequiremetTypes } from '../types';
 
 export const LoadingStatus = {
   Idle: 'idle',

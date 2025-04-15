@@ -1,4 +1,5 @@
-import { ErrorBoundary } from '@/components';
+import { RouteObject } from 'react-router-dom';
+import { ErrorBoundary } from '../components';
 import {
   BrokerHubAssetFinancePage,
   BrokerHubBrokerResourcesPage,
@@ -7,9 +8,8 @@ import {
   BrokerHubLenderResourcesPage,
   BrokerHubLenderResourcesSinglePage,
   BrokerHubPage,
-} from '@/pages';
-import { BrokerHubProvider } from '@/providers';
-import { RouteObject } from 'react-router-dom';
+} from '../pages';
+import { BrokerHubProvider } from '../providers';
 
 export const brokerHubRoutes = (): RouteObject[] => [
   {

@@ -1,9 +1,9 @@
-import { PageLoader, RoleTree } from '@/components';
-import { useNode } from '@/hooks';
 import { Dispatch, SetStateAction, useEffect } from 'react';
 import { useOutletContext, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
+import { PageLoader, RoleTree } from '../../../components';
+import { useNode } from '../../../hooks';
 
 export const Entities = () => {
   const { application, structure } = useParams();

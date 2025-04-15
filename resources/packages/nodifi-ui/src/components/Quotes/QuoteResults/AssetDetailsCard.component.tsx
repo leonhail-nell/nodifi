@@ -1,5 +1,15 @@
-import { AssetDetailsCardProps, KeyValue } from '@/components';
-import { Grid } from '@mui/material';
+import { KeyValue } from '../../common/KeyValue.component';
+import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+
+interface AssetDetailsCardProps {
+  assetType?: string;
+  assetSubType?: string;
+  electricVehicle?: string;
+  vendorType?: string;
+  assetCondition?: string;
+  assetYear?: string;
+  nvic?: string;
+}
 
 export function AssetDetailsCard({
   assetType,
@@ -11,28 +21,14 @@ export function AssetDetailsCard({
   nvic,
 }: AssetDetailsCardProps) {
   return (
-    <Grid container spacing={2}>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Asset Type'} valueText={assetType || '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Sub-Type'} valueText={assetSubType || '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Electric Vehicle'} valueText={electricVehicle || '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Vendor Type'} valueText={vendorType || '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Asset Condition'} valueText={assetCondition || '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'Asset Year'} valueText={assetYear || '-'} />
-      </Grid>
-      <Grid item md={6} xs={12}>
-        <KeyValue keyText={'NVIC'} valueText={nvic?.toUpperCase() || '-'} />
-      </Grid>
-    </Grid>
+    <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+      <KeyValue keyText={'Asset Type'} valueText={assetType || '-'} />
+      <KeyValue keyText={'Sub-Type'} valueText={assetSubType || '-'} />
+      <KeyValue keyText={'Electric Vehicle'} valueText={electricVehicle || '-'} />
+      <KeyValue keyText={'Vendor Type'} valueText={vendorType || '-'} />
+      <KeyValue keyText={'Asset Condition'} valueText={assetCondition || '-'} />
+      <KeyValue keyText={'Asset Year'} valueText={assetYear || '-'} />
+      <KeyValue keyText={'NVIC'} valueText={nvic?.toUpperCase() || '-'} />
+    </LayoutGrid>
   );
 }

@@ -1,7 +1,11 @@
-import { TextEditorExtensions } from '@/constants';
+import Link from '@tiptap/extension-link';
+import TextAlign from '@tiptap/extension-text-align';
+import Underline from '@tiptap/extension-underline';
 import { Editor, EditorEvents, useEditor } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
 import { ReactNode, createContext, useCallback, useContext, useEffect } from 'react';
-import { TextEditorFieldProps } from './TextEditorField.types';
+import { LinkMenuHandler } from './TextEditorCustomExtensions';
+import { TextEditorFieldProps } from './TextEditorField.component';
 
 interface TextEditorFieldContextInterface {
   editor: Editor | null;
@@ -20,6 +24,16 @@ export const TextEditorFieldProvider = ({
   editable,
   value,
 }: TextEditorFieldProviderProps) => {
+  const TextEditorExtensions = [
+    StarterKit.configure(),
+    Underline,
+    TextAlign.configure({
+      types: ['heading', 'paragraph'],
+    }),
+    Link,
+    LinkMenuHandler,
+  ];
+
   const handleContentChange = useCallback(
     (props: EditorEvents['update']) => {
       onChange?.(props.editor?.getHTML());

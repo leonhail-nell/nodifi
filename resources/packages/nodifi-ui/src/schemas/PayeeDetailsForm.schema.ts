@@ -1,6 +1,6 @@
-import { isValidAccountNumber, isValidBSB } from '@/utils';
 import { t } from '@nodifi/i18n';
 import z from 'zod';
+import { isValidAccountNumber, isValidBSB } from '../utils';
 
 export const payeeDetailsFormSchema = z
   .object({

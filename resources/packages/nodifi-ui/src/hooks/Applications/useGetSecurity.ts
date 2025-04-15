@@ -1,5 +1,3 @@
-import { useHttpClientContext } from '@/providers';
-import { SecuritiesEditFormSchemaType } from '@/schemas';
 import {
   TypeOfNodifiEnumBodyType,
   TypeOfNodifiEnumFuelType,
@@ -7,6 +5,8 @@ import {
   TypeOfNodifiEnumValuesState,
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { SecuritiesEditFormSchemaType } from '../../schemas';
 
 const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData): SecuritiesEditFormSchemaType => {
   const { vendorDetails, securityDetails, priceDetails, additionalDetails } = data;

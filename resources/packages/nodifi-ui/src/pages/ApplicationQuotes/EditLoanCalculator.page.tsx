@@ -1,3 +1,15 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, ButtonGroup, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
+import { ArrowDropDownIcon } from '@mui/x-date-pickers';
+import {
+  CalculatorsEnumsCalculatorType,
+  EnablementEnumsComplianceDocumentType,
+  EnumsFinancialMethod,
+  TypeOfEnumsLenderSlug,
+} from '@nodifi/types';
+import { MouseEvent, useCallback, useMemo, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AmortisationCalculator,
   ApplicationQuotePreferenceType,
@@ -11,10 +23,9 @@ import {
   PageLoader,
   PageTitle,
   SplitButton,
-} from '@/components';
-import { Modal, ProductType } from '@/constants';
+} from '../../components';
+import { Modal, ProductType } from '../../constants';
 import {
-  StructuredPaymentPeriodsRequest,
   useAmortisationCalculator,
   useApplication,
   useApplicationQuote,
@@ -24,22 +35,11 @@ import {
   useModal,
   useStoreAmortisationCalculator,
   useStructuredPaymentPeriods,
-} from '@/hooks';
-import { useNotifications } from '@/providers';
-import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '@/schemas';
-import { isLender } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, ButtonGroup, ListItemText, Menu, MenuItem, Stack } from '@mui/material';
-import { ArrowDropDownIcon } from '@mui/x-date-pickers';
-import {
-  CalculatorsEnumsCalculatorType,
-  EnablementEnumsComplianceDocumentType,
-  EnumsFinancialMethod,
-  TypeOfEnumsLenderSlug,
-} from '@nodifi/types';
-import { MouseEvent, useCallback, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+} from '../../hooks';
+import { StructuredPaymentPeriodsRequest } from '../../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
+import { useNotifications } from '../../providers';
+import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '../../schemas';
+import { isLender } from '../../utils';
 
 export const EditLoanCalculator = () => {
   const { application: applicationId, quote: id } = useParams();

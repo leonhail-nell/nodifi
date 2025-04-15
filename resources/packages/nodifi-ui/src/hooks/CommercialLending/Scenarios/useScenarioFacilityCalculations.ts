@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
 import { TypeOfEnumsCommercialLendingFacilityType, TypeOfEnumsCommercialLendingRepaymentType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../../providers';
 
 export interface ScenarioFacilityCalculationsParams {
   application?: string;

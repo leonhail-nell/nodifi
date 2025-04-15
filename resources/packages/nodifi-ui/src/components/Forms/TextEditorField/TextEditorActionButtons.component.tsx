@@ -1,11 +1,9 @@
-import {
-  TextEditorFormattingButtons,
-  TextEditorLinkButtons,
-  TextEditorSelectHeading,
-  TextEditorStyleButtons,
-  TextEditorUnstyleButtons,
-} from '@/components';
 import { Paper, Stack } from '@mui/material';
+import { TextEditorFormattingButtons } from './TextEditorFormattingButtons.component';
+import { TextEditorLinkButtons } from './TextEditorLinkButtons.component';
+import { TextEditorSelectHeading } from './TextEditorSelectHeading.component';
+import { TextEditorStyleButtons } from './TextEditorStyleButtons.component';
+import { TextEditorUnstyleButtons } from './TextEditorUnstyleButtons.component';
 
 export const TextEditorActionButtons = () => {
   return (

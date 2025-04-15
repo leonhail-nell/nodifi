@@ -1,6 +1,6 @@
-import { useHttpClientContext } from '@/providers';
-import { StatementOfPositionCalculatorFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { StatementOfPositionCalculatorFormSchemaType } from '../../schemas';
 
 export const useEditStatementOfPositionCalculator = () => {
   const { client } = useHttpClientContext();

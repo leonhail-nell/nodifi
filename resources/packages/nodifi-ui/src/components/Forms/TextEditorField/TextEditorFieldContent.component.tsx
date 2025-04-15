@@ -1,8 +1,9 @@
-import { TextEditorActionButtons, useTextEditorFieldContext } from '@/components';
-import { typography } from '@/themes';
 import { Box, SxProps, Theme, styled } from '@mui/material';
 import { EditorContent } from '@tiptap/react';
 import { ForwardedRef, useCallback } from 'react';
+import { typography } from '../../../themes/typography';
+import { TextEditorActionButtons } from './TextEditorActionButtons.component';
+import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
 
 const TextEditorContainer = styled(Box, {
   shouldForwardProp: (prop) => prop !== 'error' && prop !== 'sx',

@@ -1,6 +1,6 @@
-import { CustomerPriorityOptions, frequencyOptions, settlementOptions, termOptions } from '@/constants';
 import { application, preferencesAndPriorities } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
+import { CustomerPriorityOptions, frequencyOptions, settlementOptions, termOptions } from '../../../../../constants';
 
 describe('Preferences and Priorities Step', () => {
   beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/preferences-and-priorities`));

@@ -1,5 +1,17 @@
-import { TextEditorFieldContent, TextEditorFieldProps, TextEditorFieldProvider } from '@/components';
-import { forwardRef } from 'react';
+import { BoxProps } from '@mui/material';
+import { Content } from '@tiptap/react';
+import { forwardRef, Ref } from 'react';
+import { TextEditorFieldContent } from './TextEditorFieldContent.component';
+import { TextEditorFieldProvider } from './TextEditorFieldProvider.component';
+
+export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
+  editable?: boolean;
+  error?: boolean;
+  onBlur?: () => void;
+  onChange?: (value: string) => void;
+  ref?: Ref<HTMLDivElement>;
+  value?: Content;
+}
 
 export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorFieldProps>(
   ({ editable = true, value = '', onChange, onBlur, error, ...rest }: TextEditorFieldProps, ref) => {

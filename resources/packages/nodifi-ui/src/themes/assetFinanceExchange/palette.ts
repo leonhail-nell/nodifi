@@ -1,4 +1,4 @@
-import { getColorSwatches } from '@/utils/common/getColorSwatches';
+import { getColorSwatches } from '../../utils/getColorSwatches';
 
 const PRIMARY = getColorSwatches('#52BC77');
 const SECONDARY = getColorSwatches('#072221');

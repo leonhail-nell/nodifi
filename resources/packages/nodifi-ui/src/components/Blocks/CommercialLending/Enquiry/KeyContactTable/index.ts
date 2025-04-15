@@ -1,1 +1,0 @@
-export * from './KeyContactTable.component';

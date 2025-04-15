@@ -1,7 +1,7 @@
-import { useHttpClientContext } from '@/providers';
-import { PeriodFormSchemaType } from '@/schemas';
-import { removeNonNumeric } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
+import { useHttpClientContext } from '../../providers';
+import { PeriodFormSchemaType } from '../../schemas';
+import { removeNonNumeric } from '../../utils';
 
 const transformAnnualisedData = (data?: PeriodFormSchemaType) => {
   return {
