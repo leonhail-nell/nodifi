@@ -1,14 +1,27 @@
 import { Stack, Typography } from '@mui/material';
 import { useBlocker } from 'react-router-dom';
+import { UnsavedChangesDialogContent } from '../../constants';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 
 export interface UnsavedChangesDialogProps {
+  title?: string;
+  subTitle?: string;
+  description?: string;
   onNavigate?: () => void;
   onBlocked?: () => void;
   shouldBlock: boolean | (() => boolean);
+  onNextLocation?: (location: string) => void;
 }
 
-export const UnsavedChangesDialog = ({ onNavigate, onBlocked, shouldBlock }: UnsavedChangesDialogProps) => {
+export const UnsavedChangesDialog = ({
+  title,
+  subTitle,
+  description,
+  onNavigate,
+  onBlocked,
+  shouldBlock,
+  onNextLocation,
+}: UnsavedChangesDialogProps) => {
   const blocker = useBlocker(({ currentLocation, nextLocation }) => {
     const navigateBlocked =
       typeof shouldBlock === 'function'
@@ -17,6 +30,7 @@ export const UnsavedChangesDialog = ({ onNavigate, onBlocked, shouldBlock }: Uns
 
     if (navigateBlocked) {
       onBlocked?.();
+      onNextLocation?.(nextLocation.pathname);
     }
 
     if (!navigateBlocked) {
@@ -28,7 +42,7 @@ export const UnsavedChangesDialog = ({ onNavigate, onBlocked, shouldBlock }: Uns
 
   return (
     <BaseDialog
-      title={'Unsaved Changes'}
+      title={title ?? UnsavedChangesDialogContent.title}
       open={blocker.state === 'blocked'}
       primaryAction={{
         text: 'Discard & Continue',
@@ -49,9 +63,9 @@ export const UnsavedChangesDialog = ({ onNavigate, onBlocked, shouldBlock }: Uns
       onClose={() => blocker.reset?.()}
     >
       <Stack spacing={2}>
-        <Typography>There are validation errors.</Typography>
+        <Typography>{subTitle ?? UnsavedChangesDialogContent.subTitle}</Typography>
 
-        <Typography>If you leave this page your changes will not be saved.</Typography>
+        <Typography>{description ?? UnsavedChangesDialogContent.description}</Typography>
       </Stack>
     </BaseDialog>
   );

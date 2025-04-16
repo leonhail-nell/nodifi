@@ -3,7 +3,7 @@ import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import { Alert, Button, Divider, Link, List, ListItem, Stack, Typography } from '@mui/material';
 import { EnumsApplicationsProductType, EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 import { startCase } from 'lodash';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import {
@@ -14,8 +14,9 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  UnsavedChangesDialog,
 } from '../../../components';
-import { HTTP_STATUS } from '../../../constants';
+import { HTTP_STATUS, UnsavedChangesDialogContent } from '../../../constants';
 import {
   useBugReport,
   useGetBidDetails,
@@ -35,6 +36,8 @@ export const EditBidDocument = () => {
   const { mutate: updateBidDetails, isLoading: isUpdateBidDetailsLoading } = useUpdateBidDetails();
   const { mutate: sendBid, isLoading: isSendBidLoading, isError: isSendBidError, error: sendBidError } = useSendBid();
   const { addNotification } = useNotifications();
+  const [dialogContent, setDialogContent] = useState(UnsavedChangesDialogContent);
+
   const methods = useForm<BidDocumentEditorFormSchemaType>({
     resolver: zodResolver(bidDocumentEditorFormSchema),
     defaultValues: {
@@ -135,6 +138,25 @@ export const EditBidDocument = () => {
     );
   }, [loanDetails]);
 
+  const handleNextLocation = useCallback(
+    (location: string) => {
+      if (location.includes('preferences-and-priorities')) {
+        return setDialogContent({
+          title: 'Un-saved Changes',
+          subTitle: 'If you leave this page your changes will be lost.',
+          description: '',
+        });
+      }
+
+      return setDialogContent({
+        title: 'Discard Changes',
+        subTitle: 'You have unsaved changes. If you leave this page your changes will not be saved.',
+        description: '',
+      });
+    },
+    [setDialogContent]
+  );
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
@@ -149,7 +171,6 @@ export const EditBidDocument = () => {
           balloon={bidDetails?.requestedBalloon?.currency}
           priorities={bidDetails?.priorities}
           isSecured={isSecured}
-          isDirty={isDirty}
         />
 
         <Divider />
@@ -238,6 +259,13 @@ export const EditBidDocument = () => {
           </Button>
         </Stack>
       </PageContent>
+      <UnsavedChangesDialog
+        title={dialogContent.title}
+        subTitle={dialogContent.subTitle}
+        description={dialogContent.description}
+        shouldBlock={isDirty}
+        onNextLocation={handleNextLocation}
+      />
     </PageContainer>
   );
 };

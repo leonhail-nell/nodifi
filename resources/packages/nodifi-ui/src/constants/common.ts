@@ -144,3 +144,9 @@ export const HTTP_STATUS = {
   SERVICE_UNAVAILABLE: 503,
   GATEWAY_TIMEOUT: 504,
 } as const;
+
+export const UnsavedChangesDialogContent = {
+  title: 'Unsaved Changes',
+  subTitle: 'There are validation errors.',
+  description: 'If you leave this page your changes will not be saved.',
+};

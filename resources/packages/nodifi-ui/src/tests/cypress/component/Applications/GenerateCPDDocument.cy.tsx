@@ -63,6 +63,27 @@ describe('Generate CPD Document', () => {
     cy.contains('Balloon').should('not.exist');
   });
 
+  it('show alert modal for unsaved changes', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.contains('Individual Application').should('exist');
+    cy.clickButton('More');
+    cy.contains('Generate CPD Document').click();
+
+    cy.contains('Client Preferences and Priorities').should('exist');
+    cy.getByName('meetsTargetMarketDetermination').within(() => {
+      cy.contains('No').click();
+    });
+
+    cy.clickButton('Application Summary');
+    cy.contains('Discard Changes').should('exist');
+    cy.contains('You have unsaved changes. If you leave this page your changes will not be saved.').should('exist');
+    cy.clickButton('Stay On Page');
+
+    cy.clickByData('editClientPreferencesAndPriorities');
+    cy.contains('Un-saved Changes').should('exist');
+    cy.contains('If you leave this page your changes will be lost.').should('exist');
+  });
+
   it('can update loan details', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');

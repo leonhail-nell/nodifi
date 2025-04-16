@@ -1,9 +1,8 @@
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import WarningAmber from '@mui/icons-material/WarningAmber';
 import { Alert, Button, Stack, Typography } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BaseDialog } from './BaseDialog/BaseDialog.component';
 import { KeyValue } from './KeyValue.component';
 import { LayoutGrid } from './LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from './LayoutGrid/LayoutGridItem';
@@ -13,16 +12,13 @@ export const ClientPreferencesAndPriorities = ({
   balloon,
   priorities,
   isSecured,
-  isDirty = false,
 }: {
   clientPreferences?: App.Enablement.Data.Responses.ClientPreferencesData;
   priorities?: string;
   balloon?: string;
   isSecured?: boolean;
-  isDirty?: boolean;
 }) => {
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
 
   const isInvalid = useMemo(() => {
     const splitPriorities = priorities?.split(',') || [];
@@ -38,12 +34,8 @@ export const ClientPreferencesAndPriorities = ({
   }, [clientPreferences, priorities]);
 
   const handleClickEdit = useCallback(() => {
-    if (isDirty) {
-      setOpen(true);
-    } else {
-      navigate('../individual/preferences-and-priorities');
-    }
-  }, [isDirty, navigate]);
+    navigate('../individual/preferences-and-priorities');
+  }, [navigate]);
 
   return (
     <Stack spacing={2}>
@@ -78,6 +70,7 @@ export const ClientPreferencesAndPriorities = ({
               variant={'text'}
               color={'inherit'}
               size={'small'}
+              data-testid={'editClientPreferencesAndPriorities'}
               onClick={handleClickEdit}
             >
               Edit
@@ -87,32 +80,6 @@ export const ClientPreferencesAndPriorities = ({
           <Typography>Preferences and priorities are invalid, please complete these within the application.</Typography>
         </Alert>
       )}
-
-      <BaseDialog
-        title={'Un-saved Changes'}
-        open={open}
-        primaryAction={{
-          text: 'Discard & Continue',
-          onClick: () => navigate('../individual/preferences-and-priorities'),
-          buttonProps: {
-            variant: 'text',
-            color: 'error',
-          },
-        }}
-        secondaryAction={{
-          text: 'Stay On Page',
-          onClick: () => setOpen(false),
-          buttonProps: {
-            variant: 'text',
-            color: 'primary',
-          },
-        }}
-        onClose={() => setOpen(false)}
-      >
-        <Stack spacing={2}>
-          <Typography>If you leave this page your changes will be lost.</Typography>
-        </Stack>
-      </BaseDialog>
     </Stack>
   );
 };

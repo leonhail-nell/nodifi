@@ -154,7 +154,7 @@
         "currency": "$0.00"
       }
     },
-    "priorities": "Fast Settlement, Loan Flexibility, Lowest Repayments, Low Early Payout Fees, Maximum Pre-Approval Limit",
+    "priorities": "Fast Settlement, Loan Flexibility, Lowest Repayments, Low Early Payout Fees",
     "cost": "dfds",
     "customerStatedPriorities": "dsfsdf",
     "customerStatedNeedsAndObjectives": "sdf",
