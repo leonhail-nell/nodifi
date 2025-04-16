@@ -19,7 +19,7 @@ export const QuestionnaireBlock = () => {
 
   return (
     <PageContainer>
-      <LayoutGrid container>
+      <LayoutGrid container breakPoints={{ xs: 12 }}>
         <FieldWrapper
           data-testid={'questionnaire-initial-requirements'}
           fieldId={'initialRequirements'}
