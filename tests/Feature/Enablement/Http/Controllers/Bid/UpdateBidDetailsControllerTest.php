@@ -135,7 +135,7 @@ describe(UpdateBidDetailsController::class, function () {
         assertDatabaseCount('bids', 1);
     });
 
-    it('updates bid referral fee information', function (bool $payFees, ?float $feeAmount, ?string $feeMethod, ?string $partnerName) {
+    it('updates bid referral fee information', function (?bool $meetsTarget, ?bool $payFees, ?float $feeAmount, ?string $feeMethod, ?string $partnerName) {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
         $actor->userSetting()->update([
@@ -162,7 +162,7 @@ describe(UpdateBidDetailsController::class, function () {
                 'customerStatedNeedsAndObjectives' => 'Some objectives',
                 'customerPersonalCircumstances' => 'A personal circumstance',
                 'otherRationaleOrComments' => 'Some other comments',
-                'meetsTargetMarketDetermination' => false,
+                'meetsTargetMarketDetermination' => $meetsTarget,
                 'whyCustomerDoesNotMeetTargetMarket' => 'Other',
                 'payingReferralFees' => $payFees,
                 'referralPartnerName' => $partnerName,
@@ -180,9 +180,9 @@ describe(UpdateBidDetailsController::class, function () {
             'recommendation_needs_objectives' => 'Some objectives',
             'recommendation_circumstances' => 'A personal circumstance',
             'recommendation_other' => 'Some other comments',
-            'tmd_client_fit' => 'No',
-            'tmd_client_recommendation_reason_other' => 'Other',
-            'referral_fee_payment' => $payFees,
+            'tmd_client_fit' => YesNo::fromBooleanValue($meetsTarget)?->value,
+            'tmd_client_recommendation_reason_other' => $meetsTarget ? null : 'Other',
+            'referral_fee_payment' => $payFees === null ? null : ($payFees ? 1 : 0),
             'referral_partner_name' => $partnerName,
             'referral_fee_estimate' => $feeAmount,
             'referral_fee_method' => $feeMethod,
@@ -192,8 +192,9 @@ describe(UpdateBidDetailsController::class, function () {
         ]);
         assertDatabaseCount('bids', 1);
     })->with([
-        'Flat Fee' => [true, 100.00, ReferralHubFeeType::FlatFee->value, 'Test Partner'],
-        'Percentage Fee' => [true, 10, ReferralHubFeeType::Percentage->value, 'Test Partner'],
-        'No Fees Set' => [false, null, null, null],
+        'Flat Fee' => [false, true, 100.00, ReferralHubFeeType::FlatFee->value, 'Example Partner'],
+        'Percentage Fee' => [true, true, 100.00, ReferralHubFeeType::Percentage->value, 'Example Partner'],
+        'No Fees Set' => [false, false, null, null, null],
+        'No Target Market and Fees Set' => [null, null, 100.00, ReferralHubFeeType::FlatFee->value, 'Example Partner'],
     ]);
 });

@@ -237,7 +237,7 @@ describe('Send BID Document', () => {
     cy.clickButton('More');
     cy.contains('Send BID Document').click();
 
-    cy.getByName('cost').clear().type('test');
+    cy.getByName('cost').clear();
     cy.getByName('customerStatedPriorities').clear().type('test');
     cy.getByName('customerStatedNeedsAndObjectives').clear().type('test');
     cy.getByName('customerPersonalCircumstances').clear().type('test');
@@ -255,6 +255,22 @@ describe('Send BID Document', () => {
       cy.contains('$').click();
     });
     cy.getByName('referralFeeEstimate').clear().type('200');
+
+    cy.clickButton('Save Changes');
+    cy.contains('BID Document updated successfully').should('exist');
+  });
+
+  it('save bid document with incomplete data', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.contains('Individual Application').should('exist');
+    cy.clickButton('More');
+    cy.contains('Send BID Document').click();
+
+    cy.getByName('cost').clear();
+    cy.getByName('customerStatedPriorities').clear();
+    cy.getByName('customerStatedNeedsAndObjectives').clear();
+    cy.getByName('customerPersonalCircumstances').clear();
+    cy.getByName('otherRationaleOrComments').clear();
 
     cy.clickButton('Save Changes');
     cy.contains('BID Document updated successfully').should('exist');

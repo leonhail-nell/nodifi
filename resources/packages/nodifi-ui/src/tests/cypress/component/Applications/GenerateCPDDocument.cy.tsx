@@ -170,6 +170,42 @@ describe('Generate CPD Document', () => {
     cy.contains('Successfully Update CPDD').should('exist');
   });
 
+  it('can update cpd document with incomplete data', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.contains('Individual Application').should('exist');
+    cy.clickButton('More');
+    cy.contains('Generate CPD Document').click();
+
+    cy.contains('Client Preferences and Priorities').should('exist');
+    cy.getByName('meetsTargetMarketDetermination').within(() => {
+      cy.contains('No').click();
+      cy.contains('No').should('have.attr', 'aria-pressed', 'true');
+    });
+    cy.getByName('whyCustomerDoesNotMeetTargetMarket').clear();
+    cy.getByName('hasChangingCircumstances').within(() => {
+      cy.contains('Yes').click();
+      cy.contains('Yes').should('have.attr', 'aria-pressed', 'true');
+    });
+    cy.getByName('changingCircumstancesDetails').clear();
+    cy.getByName('payingReferralFees').within(() => {
+      cy.contains('Yes').should('have.attr', 'aria-pressed', 'true');
+    });
+    cy.getByName('referralPartnerName').clear();
+    cy.getByName('referralFeeMethod').within(() => {
+      cy.contains('$').should('have.attr', 'aria-pressed', 'true');
+    });
+    cy.getByName('referralFeeEstimate').clear();
+
+    cy.worker([
+      http.patch(`http://localhost/applications/${application.get.guid}/enablement/cpdd`, () => {
+        return HttpResponse.json(cpdd.get);
+      }),
+    ]);
+
+    cy.clickButton('Save Changes');
+    cy.contains('Successfully Update CPDD').should('exist');
+  });
+
   it('can generate cpd document', () => {
     const downloadsFolder = Cypress.config('downloadsFolder');
     const fileName = `cpdd-${format(new Date(), 'dd_MM_yyyy')}.pdf`;

@@ -69,31 +69,27 @@ export const EditBidDocument = () => {
         title: 'Application ID is missing',
         severity: 'error',
       });
+      return;
     }
 
-    handleSubmit(
-      (data) => {
-        updateBidDetails(
-          { application, data },
-          {
-            onSuccess: () => {
-              addNotification({
-                title: 'BID Document updated successfully',
-                severity: 'success',
-              });
-            },
-            onError: () => {
-              addNotification({
-                title: 'Failed to update BID Document',
-                severity: 'error',
-              });
-            },
-          }
-        );
-      },
-      (errors) => console.error('Form errors: ', errors)
-    )();
-  }, [addNotification, application, handleSubmit, updateBidDetails]);
+    updateBidDetails(
+      { application, data: methods.getValues() },
+      {
+        onSuccess: () => {
+          addNotification({
+            title: 'BID Document updated successfully',
+            severity: 'success',
+          });
+        },
+        onError: () => {
+          addNotification({
+            title: 'Failed to update BID Document',
+            severity: 'error',
+          });
+        },
+      }
+    );
+  }, [addNotification, application, methods, updateBidDetails]);
 
   const bidSent = useMemo(() => !!bidDetails?.documentSentAt, [bidDetails?.documentSentAt]);
 

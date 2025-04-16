@@ -89,22 +89,17 @@ export const EditCpdDocument = () => {
       return addNotification({ title: 'Application ID is missing', severity: 'error' });
     }
 
-    handleSubmit(
-      (data) => {
-        updateCpdd(
-          {
-            application,
-            data,
-          },
-          {
-            onSuccess: () => addNotification({ title: 'Successfully Update CPDD', severity: 'success' }),
-            onError: () => addNotification({ title: 'Failed to Update CPDD', severity: 'error' }),
-          }
-        );
+    updateCpdd(
+      {
+        application,
+        data: methods.getValues(),
       },
-      (errors) => console.error('Form errors: ', errors)
-    )();
-  }, [handleSubmit, updateCpdd, application, addNotification]);
+      {
+        onSuccess: () => addNotification({ title: 'Successfully Update CPDD', severity: 'success' }),
+        onError: () => addNotification({ title: 'Failed to Update CPDD', severity: 'error' }),
+      }
+    );
+  }, [methods, updateCpdd, application, addNotification]);
 
   const handleGenerate = useCallback(() => {
     if (!application) {

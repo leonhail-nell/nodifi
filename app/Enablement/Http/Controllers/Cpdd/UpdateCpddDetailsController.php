@@ -19,9 +19,9 @@ class UpdateCpddDetailsController
 
         $application->creditProposalDisclosure
             ? $application->creditProposalDisclosure->update([
-                'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
+                'tmd_client_fit' => $request->input('meetsTargetMarketDetermination'),
                 'tmd_client_recommendation_reason_other' => $request->validated('whyCustomerDoesNotMeetTargetMarket'),
-                'referral_payment' => $request->boolean('payingReferralFees'),
+                'referral_payment' => $request->input('payingReferralFees'),
                 'referral_partner_name' => $request->validated('referralPartnerName'),
                 'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
                 'referral_fee_method' => $request->validated('referralFeeMethod'),
@@ -29,9 +29,9 @@ class UpdateCpddDetailsController
                 'changing_circumstances_details' => $request->input('changingCircumstancesDetails'),
             ])
             : $application->creditProposalDisclosure()->create([
-                'tmd_client_fit' => $request->boolean('meetsTargetMarketDetermination'),
+                'tmd_client_fit' => $request->input('meetsTargetMarketDetermination'),
                 'tmd_client_recommendation_reason_other' => $request->validated('whyCustomerDoesNotMeetTargetMarket'),
-                'referral_payment' => $request->boolean('payingReferralFees'),
+                'referral_payment' => $request->input('payingReferralFees'),
                 'referral_partner_name' => $request->validated('referralPartnerName'),
                 'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
                 'referral_fee_method' => $request->validated('referralFeeMethod'),

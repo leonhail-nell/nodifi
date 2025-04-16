@@ -88,11 +88,11 @@ class UpdateBidData extends Data
             'recommendation_needs_objectives' => $request->input('customerStatedNeedsAndObjectives'),
             'recommendation_circumstances' => $request->input('customerPersonalCircumstances'),
             'recommendation_other' => $request->input('otherRationaleOrComments'),
-            'tmd_client_fit' => YesNo::fromBooleanValue($request->boolean('meetsTargetMarketDetermination'))?->value,
+            'tmd_client_fit' => YesNo::fromBooleanValue($request->input('meetsTargetMarketDetermination'))?->value,
             'tmd_client_recommendation_reason_other' => $request->boolean('meetsTargetMarketDetermination')
                 ? null
                 : $request->input('whyCustomerDoesNotMeetTargetMarket'),
-            'referral_fee_payment' => $request->boolean('payingReferralFees'),
+            'referral_fee_payment' => $request->input('payingReferralFees'),
             'referral_partner_name' => $request->validated('referralPartnerName'),
             'referral_fee_estimate' => $request->validated('referralFeeEstimate'),
             'referral_fee_method' => $request->validated('referralFeeMethod'),

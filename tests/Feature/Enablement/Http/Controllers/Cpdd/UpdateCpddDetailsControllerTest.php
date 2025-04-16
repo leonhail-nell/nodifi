@@ -149,7 +149,7 @@ describe(UpdateCpddDetailsController::class, function () {
         assertDatabaseCount('credit_proposal_disclosures', 1);
     });
 
-    it('updates cpdd referral fee information', function (bool $payFees, ?float $feeAmount, ?string $feeMethod, ?string $partnerName) {
+    it('updates cpdd referral fee information', function (?bool $meetsTarget, ?bool $payFees, ?float $feeAmount, ?string $feeMethod, ?string $partnerName) {
         Passport::actingAs($actor = $this->resolveActor('user'));
 
         $actor->userSetting()->update([
@@ -178,7 +178,7 @@ describe(UpdateCpddDetailsController::class, function () {
                 'application' => $application->guid,
             ]),
             [
-                'meetsTargetMarketDetermination' => true,
+                'meetsTargetMarketDetermination' => $meetsTarget,
                 'whyCustomerDoesNotMeetTargetMarket' => null,
                 'payingReferralFees' => $payFees,
                 'referralPartnerName' => $partnerName,
@@ -190,7 +190,7 @@ describe(UpdateCpddDetailsController::class, function () {
 
         assertDatabaseHas('credit_proposal_disclosures', [
             'application_id' => $application->id,
-            'tmd_client_fit' => true,
+            'tmd_client_fit' => $meetsTarget,
             'tmd_client_recommendation_reason_other' => null,
             'referral_payment' => $payFees,
             'referral_partner_name' => $partnerName,
@@ -199,8 +199,9 @@ describe(UpdateCpddDetailsController::class, function () {
         ]);
         assertDatabaseCount('credit_proposal_disclosures', 1);
     })->with([
-        'Flat Fee' => [true, 100.00, ReferralHubFeeType::FlatFee->value, 'Example Partner'],
-        'Percentage Fee' => [true, 100.00, ReferralHubFeeType::Percentage->value, 'Example Partner'],
-        'No Fees Set' => [false, null, null, null],
+        'Flat Fee' => [false, true, 100.00, ReferralHubFeeType::FlatFee->value, 'Example Partner'],
+        'Percentage Fee' => [true, true, 100.00, ReferralHubFeeType::Percentage->value, 'Example Partner'],
+        'No Fees Set' => [false, false, null, null, null],
+        'No Target Market and Fees Set' => [null, null, 100.00, ReferralHubFeeType::FlatFee->value, 'Example Partner'],
     ]);
 });
