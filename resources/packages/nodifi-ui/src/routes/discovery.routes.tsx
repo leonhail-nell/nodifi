@@ -18,11 +18,11 @@ import {
   NoPrimaryEntity,
   Observations,
   Profitability,
-  RoleTree,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
   RoleTreeEditDetails,
   RoleTreeLayout,
+  RoleTreePage,
 } from '../pages';
 import { BusinessIncomeLoader, DiscoveryLoader, NodeLoader } from './loaders';
 
@@ -45,7 +45,7 @@ export const discoveryRoutes = (): RouteObject[] => {
               children: [
                 {
                   index: true,
-                  element: <RoleTree allowDeleteNode={false} />,
+                  element: <RoleTreePage allowDeleteNode={false} />,
                 },
                 {
                   path: ':node',

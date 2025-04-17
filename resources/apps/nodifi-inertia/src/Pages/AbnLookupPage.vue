@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import ReactWrapper from '@/Components/React/ReactWrapper.vue';
   import { Head } from '@inertiajs/vue3';
-  import { AbnLookupFeature } from '@nodifi/ui';
+  import { AbnLookup } from '@nodifi/features';
 
   defineProps<{
     nodifiCloudAccessToken: string;
@@ -13,6 +13,6 @@
 
   <ReactWrapper
     :token="nodifiCloudAccessToken"
-    :component="AbnLookupFeature"
+    :component="AbnLookup"
   />
 </template>

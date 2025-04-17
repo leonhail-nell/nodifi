@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import ReactWrapper from '@/Components/React/ReactWrapper.vue';
   import { Head } from '@inertiajs/vue3';
-  import { PropertyDevelopmentFundingWorksheet } from '@nodifi/ui';
+  import { PropertyDevelopmentFundingWorksheet } from '@nodifi/features';
 
   defineProps<{
     nodifiCloudAccessToken: string;

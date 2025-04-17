@@ -1,12 +1,9 @@
 <script setup lang="ts">
-  import { ApplicationActions, BoxFiles, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
+  import { ApplicationActions, BoxFiles, PageContainer, Tabs, Title } from '@/Components';
   import { useApplicationTabs } from '@/Composables';
-  import { ApplicationPages, DocumentsSubTabs, EnablementIndividualApplicationType } from '@/Constants';
+  import { ApplicationPages, DocumentsSubTabs } from '@/Constants';
   import { type ValuesOfDocumentsSubTabs } from '@/Types';
-  import { Head, router } from '@inertiajs/vue3';
-  import { EnumsDocument, type TypeOfEnumsDocument } from '@nodifi/types';
-  import { IndividualDetails, ListDocuments } from '@nodifi/ui';
-  import { route } from 'momentum-trail';
+  import { Head } from '@inertiajs/vue3';
   import { ref } from 'vue';
 
   const props = defineProps<{
@@ -36,40 +33,7 @@
         },
       },
     ],
-    [
-      DocumentsSubTabs.Generate,
-      {
-        component: ReactWrapper,
-        props: {
-          token: props.token,
-          component: ListDocuments,
-          data: {
-            applicationGuid: props.application.guid,
-            onDocumentClick: handleDocumentClick,
-          },
-        },
-      },
-    ],
   ]);
-
-  function handleDocumentClick(document: TypeOfEnumsDocument) {
-    switch (document) {
-      case EnumsDocument.TaxInvoiceRequest:
-        router.visit(
-          route('inertia.applications.tax-invoice-request', {
-            application: props.application.guid,
-          })
-        );
-        break;
-      case EnumsDocument.BrokerageAndOriginationFeeInvoice:
-        router.visit(
-          route('inertia.applications.brokerage-and-origination-invoice', {
-            application: props.application.guid,
-          })
-        );
-        break;
-    }
-  }
 
   function getTab(label: ValuesOfDocumentsSubTabs) {
     return [
@@ -95,21 +59,6 @@
         <ApplicationActions :application="application" />
       </template>
     </Title>
-
-    <ReactWrapper
-      :component="IndividualDetails"
-      :class="{
-        'mb-6 table min-h-10': !!application.applicationType
-          ? EnablementIndividualApplicationType.includes(application.applicationType)
-          : false,
-      }"
-      :token="token"
-      :full-page="false"
-      :data="{
-        application: application.guid,
-        applicantType: application.applicantType,
-      }"
-    />
 
     <Tabs
       :tabs="applicationTabs"

@@ -32,7 +32,7 @@
     "outDir": "../public/js"
   },
   "typeRoots": ["./node_modules/@types", "./src/Types"],
-  "include": ["./src/**/*.ts", "./src/**/*.d.ts", "./src/**/*.vue", "./src/test/**/*.ts", "nodifi-ui-shim.d.ts"],
+  "include": ["./src/**/*.ts", "./src/**/*.d.ts", "./src/**/*.vue", "./src/test/**/*.ts"],
   "exclude": ["node_modules", "./public"],
   "references": [
     {

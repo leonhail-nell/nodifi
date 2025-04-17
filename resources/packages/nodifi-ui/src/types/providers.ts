@@ -20,7 +20,7 @@ export type KeyOfModal = keyof typeof Modal;
 export type TypeOfModal = (typeof Modal)[KeyOfModal];
 
 export type Modals = {
-  [key in TypeOfModal]: Modal;
+  [key in TypeOfModal]: IModal;
 };
 
 export type OpenModalFn = (id: TypeOfModal) => void;
@@ -29,10 +29,10 @@ export type CloseModalFn = (id: TypeOfModal) => void;
 
 export type RegisterModalFn = (id: TypeOfModal) => void;
 
-export type Modal = {
+export interface IModal {
   id: string;
   open: boolean;
-};
+}
 
 export type ModalActions = {
   icon?: typeof SvgIcon;

@@ -2,7 +2,7 @@
   import ReactWrapper from '@/Components/React/ReactWrapper.vue';
   import type { ApplicationLayoutSettingsProvide } from '@/Types';
   import { Head } from '@inertiajs/vue3';
-  import { SmsWidget } from '@nodifi/ui';
+  import { SmsWidget } from '@nodifi/features';
   import { inject, onMounted, onUnmounted } from 'vue';
 
   const injector = inject<ApplicationLayoutSettingsProvide>('updateApplicationLayoutSettings');

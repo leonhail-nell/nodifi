@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { EmbedLayout, ReactWrapper } from '@/Components';
   import { Head } from '@inertiajs/vue3';
-  import { SystemManagementTools } from '@nodifi/ui';
+  import { SystemManagementTools } from '@nodifi/features';
 
   defineOptions({ layout: EmbedLayout });
 

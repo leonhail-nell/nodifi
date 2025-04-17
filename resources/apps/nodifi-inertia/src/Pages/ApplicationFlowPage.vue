@@ -2,9 +2,9 @@
   import { ReactWrapper } from '@/Components';
   import { type ApplicationLayoutSettingsProvide } from '@/Types';
   import { Head } from '@inertiajs/vue3';
+  import { ApplicationFlow } from '@nodifi/features';
+  import '@nodifi/features/dist/features.css';
   import { NodifiEnumValuesApplicationType } from '@nodifi/types';
-  import { ApplicationFlow } from '@nodifi/ui';
-  import '@nodifi/ui/dist/ui.css';
   import { computed, inject, onMounted, onUnmounted } from 'vue';
 
   const injector = inject<ApplicationLayoutSettingsProvide>('updateApplicationLayoutSettings');

@@ -1,4 +1,5 @@
 export { AuthTokenProvider, useAuthTokenContext } from './AuthTokenProvider';
+export { BaseProvider } from './BaseProvider';
 export { BrokerHubProvider, useBrokerHubContext } from './BrokerHubProvider';
 export { HttpClientProvider, useHttpClientContext } from './HttpClientProvider';
 export { LayoutProvider, useLayoutProvider } from './LayoutProvider';

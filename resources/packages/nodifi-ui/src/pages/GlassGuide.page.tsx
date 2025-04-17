@@ -1,10 +1,10 @@
 import { ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { GlassGuide, NavigationBack, PageContainer, PageHeader, PageTitle } from '../components';
+import { GlassGuide as GlassGuideComponent, NavigationBack, PageContainer, PageHeader, PageTitle } from '../components';
 import { NodifiIntegrations } from '../constants';
 import { useEmbed } from '../hooks';
 
-export const GlassGuidePage = (): ReactElement => {
+export const GlassGuide = (): ReactElement => {
   const { isContext } = useEmbed();
   const navigate = useNavigate();
 
@@ -19,7 +19,7 @@ export const GlassGuidePage = (): ReactElement => {
         <PageTitle title="Glass's Guide" />
       </PageHeader>
 
-      <GlassGuide />
+      <GlassGuideComponent />
     </PageContainer>
   );
 };

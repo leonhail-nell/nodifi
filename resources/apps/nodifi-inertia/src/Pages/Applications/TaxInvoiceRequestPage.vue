@@ -2,8 +2,8 @@
   import { PageContainer, ReactWrapper, Title } from '@/Components';
   import { ApplicationPages } from '@/Constants';
   import { Head, router } from '@inertiajs/vue3';
+  import { TaxInvoiceRequest } from '@nodifi/features';
   import { route } from 'momentum-trail';
-  import { TaxInvoiceRequest } from '@nodifi/ui';
   import Button from 'primevue/button';
   import { computed } from 'vue';
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { ReactWrapper } from '@/Components';
   import { Head } from '@inertiajs/vue3';
-  import { GlassGuideFeature } from '@nodifi/ui';
+  import { GlassGuide } from '@nodifi/features';
 
   defineProps<{
     nodifiCloudAccessToken: string;
@@ -13,6 +13,6 @@
 
   <ReactWrapper
     :token="nodifiCloudAccessToken"
-    :component="GlassGuideFeature"
+    :component="GlassGuide"
   />
 </template>

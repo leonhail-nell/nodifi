@@ -3,7 +3,7 @@ import { ErrorBoundary } from '../components';
 import {
   CreateScenarioEntity,
   EditScenario,
-  EditScenarioEntity,
+  EditScenarioEntityPage,
   NoPrimaryEntity,
   SaveScenarioFacility,
   ScenariosIndex,
@@ -36,7 +36,7 @@ export const scenariosRoutes = (): RouteObject[] => {
               children: [
                 {
                   index: true,
-                  element: <EditScenarioEntity />,
+                  element: <EditScenarioEntityPage />,
                 },
                 {
                   path: 'facilities',

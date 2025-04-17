@@ -4,8 +4,8 @@
   import { useSharedData } from '@/Composables';
   import { UserCircleIcon } from '@heroicons/vue/24/outline';
   import { Head, useForm } from '@inertiajs/vue3';
+  import { AccountDetails } from '@nodifi/features';
   import { route } from 'momentum-trail';
-  import { AccountDetails } from '@nodifi/ui';
   import Button from 'primevue/button';
 
   withDefaults(

@@ -6,15 +6,13 @@
     PageContainer,
     PersonCards,
     PersonDetails,
-    ReactWrapper,
     Tabs,
     Title,
   } from '@/Components';
   import { useApplicationTabs } from '@/Composables';
-  import { ApplicationPages, EnablementIndividualApplicationType, PeopleSubTabs } from '@/Constants';
+  import { ApplicationPages, PeopleSubTabs } from '@/Constants';
   import { type KeyOfPeopleSubTabs } from '@/Types';
   import { Head } from '@inertiajs/vue3';
-  import { IndividualDetails } from '@nodifi/ui';
   import { ref } from 'vue';
 
   const props = defineProps<{
@@ -69,21 +67,6 @@
         />
       </template>
     </Title>
-
-    <ReactWrapper
-      :component="IndividualDetails"
-      :class="{
-        'mb-6 table min-h-10': !!application.applicationType
-          ? EnablementIndividualApplicationType.includes(application.applicationType)
-          : false,
-      }"
-      :token="token"
-      :full-page="false"
-      :data="{
-        application: application.guid,
-        applicantType: application.applicantType,
-      }"
-    />
 
     <Tabs
       :tabs="applicationTabs"

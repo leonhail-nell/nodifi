@@ -3,7 +3,7 @@
   import { PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
   import { PlainLayout } from '@/Layouts';
   import { Head } from '@inertiajs/vue3';
-  import { AssetFinanceExchange } from '@nodifi/ui';
+  import { AssetFinanceExchange } from '@nodifi/features';
 
   defineProps<{
     nodifiCloudAccessToken: string;

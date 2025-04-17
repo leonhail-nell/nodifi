@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { ReactWrapper } from '@/Components';
   import { Head } from '@inertiajs/vue3';
-  import { NodifiTools } from '@nodifi/ui';
+  import { NodifiTools } from '@nodifi/features';
 
   defineProps<{
     nodifiCloudAccessToken: string;

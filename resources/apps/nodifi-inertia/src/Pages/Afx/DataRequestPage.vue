@@ -2,7 +2,7 @@
   import { Logo, PageContent, PageFooterTerms, SideBanner } from '@/Components/Afx';
   import ReactWrapper from '@/Components/React/ReactWrapper.vue';
   import { PlainLayout } from '@/Layouts';
-  import { DataRequest } from '@nodifi/ui';
+  import { DataRequest } from '@nodifi/features';
 
   defineOptions({ layout: PlainLayout });
 </script>

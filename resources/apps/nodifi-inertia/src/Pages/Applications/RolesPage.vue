@@ -6,20 +6,18 @@
     ExpensesTable,
     FinancialDetails,
     PageContainer,
-    ReactWrapper,
     RoleCard,
     RoleDetails,
     Tabs,
     Title,
   } from '@/Components';
   import { useApplicationTabs } from '@/Composables';
-  import { ApplicationInertia, ApplicationPages, EnablementIndividualApplicationType, RolesSubTabs } from '@/Constants';
+  import { ApplicationInertia, ApplicationPages, RolesSubTabs } from '@/Constants';
   import { isCompany } from '@/Services/util';
   import { type ValuesOfRolesSubTabs } from '@/Types';
   import { ChevronLeftIcon } from '@heroicons/vue/24/solid';
   import { Head, router } from '@inertiajs/vue3';
   import { route } from 'momentum-trail';
-  import { IndividualDetails } from '@nodifi/ui';
   import OrganizationChart from 'primevue/organizationchart';
   import { computed, ref, toRefs } from 'vue';
   import { type ApplicationData } from './AssetsPage.vue';
@@ -121,21 +119,6 @@
       <ApplicationActions :application="application" />
     </template>
   </Title>
-
-  <ReactWrapper
-    :component="IndividualDetails"
-    :class="{
-      'mb-6 table min-h-10': !!application.applicationType
-        ? EnablementIndividualApplicationType.includes(application.applicationType)
-        : false,
-    }"
-    :token="token"
-    :full-page="false"
-    :data="{
-      application: application.guid,
-      applicantType: application.applicantType,
-    }"
-  />
 
   <PageContainer>
     <Tabs

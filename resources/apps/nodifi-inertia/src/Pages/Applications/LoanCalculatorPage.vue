@@ -1,11 +1,10 @@
 <script setup lang="ts">
-  import { ApplicationActions, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
+  import { ApplicationActions, PageContainer, Tabs, Title } from '@/Components';
   import { useApplicationTabs } from '@/Composables';
-  import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
+  import { ApplicationPages } from '@/Constants';
   import { PlusIcon } from '@heroicons/vue/24/outline';
   import { Head, router } from '@inertiajs/vue3';
   import { route } from 'momentum-trail';
-  import { IndividualDetails } from '@nodifi/ui';
   import Button from 'primevue/button';
 
   const props = defineProps<{
@@ -34,21 +33,6 @@
         <ApplicationActions :application="application" />
       </template>
     </Title>
-
-    <ReactWrapper
-      :component="IndividualDetails"
-      :class="{
-        'mb-6 table min-h-10': !!application.applicationType
-          ? EnablementIndividualApplicationType.includes(application.applicationType)
-          : false,
-      }"
-      :token="token"
-      :full-page="false"
-      :data="{
-        application: application.guid,
-        applicantType: application.applicantType,
-      }"
-    />
 
     <Tabs
       :tabs="applicationTabs"

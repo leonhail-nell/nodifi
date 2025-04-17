@@ -1,16 +1,16 @@
 import { RouteObject } from 'react-router-dom';
 import { ErrorBoundary } from '../components';
 import {
-  AbnLookupFeature,
+  AbnLookupPage,
   BASCalculator,
-  GlassGuideFeature,
+  GlassGuidePage,
+  MyCRMTools,
   PropertyDevelopmentFundingWorksheet,
   ServiceabilityCalculator,
   StatementOfPosition,
   WeightedAverageLeaseExpiry,
   YTDPayCalculator,
-} from '../features';
-import { MyCRMTools } from '../pages';
+} from '../pages';
 import { equifaxRoutes } from './equifax.routes';
 import { quotesRoutes } from './quotes.routes';
 
@@ -24,11 +24,11 @@ export const nodifiToolsRoutes = (): RouteObject[] => [
       },
       {
         path: `glass-guide`,
-        element: <GlassGuideFeature />,
+        element: <GlassGuidePage />,
       },
       {
         path: `abr/search/abn`,
-        element: <AbnLookupFeature />,
+        element: <AbnLookupPage />,
       },
       {
         path: `servicing-calculator`,

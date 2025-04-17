@@ -1,8 +1,8 @@
 <script setup lang="ts">
   import { ReactWrapper } from '@/Components';
   import { Head } from '@inertiajs/vue3';
-  import { Application } from '@nodifi/ui';
-  import '@nodifi/ui/dist/ui.css';
+  import { Application } from '@nodifi/features';
+  import '@nodifi/features/dist/features.css';
 
   defineProps<{
     token: string;

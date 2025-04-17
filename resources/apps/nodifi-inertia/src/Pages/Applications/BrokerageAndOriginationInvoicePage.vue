@@ -3,8 +3,8 @@
   import ReactWrapper from '@/Components/React/ReactWrapper.vue';
   import { ApplicationPages } from '@/Constants';
   import { Head, router } from '@inertiajs/vue3';
+  import { BrokerageAndOriginationFeeInvoice } from '@nodifi/features';
   import { route } from 'momentum-trail';
-  import { BrokerageAndOriginationFeeInvoice, type BrokerageAndOriginationFeeInvoicePayload } from '@nodifi/ui';
   import Button from 'primevue/button';
 
   const props = defineProps<{
@@ -20,18 +20,15 @@
     );
   }
 
-  const handleClickDownload = (payload: BrokerageAndOriginationFeeInvoicePayload) => {
+  const handleClickDownload = (payload: any) => {
     window.location.href = routeFromPayload('download', payload);
   };
 
-  const handleClickPreview = (payload: BrokerageAndOriginationFeeInvoicePayload) => {
+  const handleClickPreview = (payload: any) => {
     window.open(routeFromPayload('preview', payload))?.focus();
   };
 
-  const routeFromPayload = (
-    downloadType: 'preview' | 'download',
-    payload: BrokerageAndOriginationFeeInvoicePayload
-  ): string => {
+  const routeFromPayload = (downloadType: 'preview' | 'download', payload: any): string => {
     return route(`inertia.brokerage-and-origination-invoice.${downloadType}`, {
       applicationGuid: props.application.guid,
       ...payload,

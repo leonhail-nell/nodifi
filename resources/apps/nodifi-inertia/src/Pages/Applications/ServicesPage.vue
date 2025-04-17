@@ -1,10 +1,9 @@
 <script setup lang="ts">
-  import { ApplicationActions, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
+  import { ApplicationActions, PageContainer, Tabs, Title } from '@/Components';
   import { useApplicationTabs } from '@/Composables';
-  import { ApplicationPages, EnablementIndividualApplicationType, ExpenseCategories, ExpenseItems } from '@/Constants';
+  import { ApplicationPages, ExpenseCategories, ExpenseItems } from '@/Constants';
   import type { TypeOfExpenseCategories } from '@/Types';
   import { Head } from '@inertiajs/vue3';
-  import { IndividualDetails } from '@nodifi/ui';
   import Column from 'primevue/column';
   import ColumnGroup from 'primevue/columngroup';
   import DataTable from 'primevue/datatable';
@@ -94,21 +93,6 @@
         <ApplicationActions :application="application" />
       </template>
     </Title>
-
-    <ReactWrapper
-      :component="IndividualDetails"
-      :class="{
-        'mb-6 table min-h-10': !!application.applicationType
-          ? EnablementIndividualApplicationType.includes(application.applicationType)
-          : false,
-      }"
-      :token="token"
-      :full-page="false"
-      :data="{
-        application: application.guid,
-        applicantType: application.applicantType,
-      }"
-    />
 
     <Tabs
       :tabs="applicationTabs"

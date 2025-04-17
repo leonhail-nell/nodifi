@@ -1,9 +1,8 @@
 <script setup lang="ts">
-  import { ApplicationActions, AssetsTable, PageContainer, PersonCards, ReactWrapper, Tabs, Title } from '@/Components';
+  import { ApplicationActions, AssetsTable, PageContainer, PersonCards, Tabs, Title } from '@/Components';
   import { useApplicationTabs } from '@/Composables';
-  import { ApplicationPages, EnablementIndividualApplicationType } from '@/Constants';
+  import { ApplicationPages } from '@/Constants';
   import { Head } from '@inertiajs/vue3';
-  import { IndividualDetails } from '@nodifi/ui';
   import { ref } from 'vue';
 
   export type PersonData = App.Data.Applications.PersonData & {
@@ -46,23 +45,6 @@
         <ApplicationActions :application="application" />
       </template>
     </Title>
-
-    <div>
-      <ReactWrapper
-        :component="IndividualDetails"
-        :class="{
-          'mb-6 table min-h-10': !!application.applicationType
-            ? EnablementIndividualApplicationType.includes(application.applicationType)
-            : false,
-        }"
-        :token="token"
-        :full-page="false"
-        :data="{
-          application: application.guid,
-          applicantType: application.applicantType,
-        }"
-      />
-    </div>
 
     <Tabs
       :tabs="applicationTabs"

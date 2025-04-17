@@ -1,15 +1,15 @@
 import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@nodifi/types';
-import { ApplicationType } from '../constants';
+import { ApplicationTypeConst } from '../constants';
 
 export const getApplicationType = (
   applicationType?: TypeOfNodifiEnumValuesApplicationType | null
-): keyof typeof ApplicationType => {
+): keyof typeof ApplicationTypeConst => {
   switch (applicationType) {
     case NodifiEnumValuesApplicationType.CommercialCompany:
     case NodifiEnumValuesApplicationType.CommercialPartnership:
     case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
-      return ApplicationType.business;
+      return ApplicationTypeConst.business;
     default:
-      return ApplicationType.individual;
+      return ApplicationTypeConst.individual;
   }
 };

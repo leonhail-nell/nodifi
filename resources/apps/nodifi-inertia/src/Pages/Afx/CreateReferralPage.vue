@@ -1,8 +1,8 @@
 <script setup lang="ts">
   import { ReactWrapper } from '@/Components';
   import { Head } from '@inertiajs/vue3';
-  import { AssetFinanceExchange } from '@nodifi/ui';
-  import '@nodifi/ui/dist/ui.css';
+  import { AssetFinanceExchange } from '@nodifi/features';
+  import '@nodifi/features/dist/features.css';
 
   defineProps<{
     nodifiCloudAccessToken: string;

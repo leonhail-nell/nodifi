@@ -2,7 +2,7 @@
   import { ReactWrapper } from '@/Components';
   import type { ApplicationLayoutSettingsProvide } from '@/Types';
   import { Head } from '@inertiajs/vue3';
-  import { AmortisationFeature } from '@nodifi/ui';
+  import { Amortisation } from '@nodifi/features';
   import { inject, onMounted, onUnmounted } from 'vue';
 
   const injector = inject<ApplicationLayoutSettingsProvide>('updateApplicationLayoutSettings');
@@ -31,6 +31,6 @@
 
   <ReactWrapper
     :token="nodifiCloudAccessToken"
-    :component="AmortisationFeature"
+    :component="Amortisation"
   />
 </template>

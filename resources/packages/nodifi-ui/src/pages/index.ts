@@ -1,9 +1,9 @@
 // Root pages
-export { AbnLookupPage } from './AbnLookup.page';
-export { AmortisationCalculator } from './AmortisationCalculator.page';
+export { AbnLookup as AbnLookupPage } from './AbnLookup.page';
+export { AmortisationCalculator as AmortisationCalculatorPage } from './AmortisationCalculator.page';
 export { BASCalculator } from './BASCalculator.page';
 export { CreateCreditPaper } from './CreateCreditPaper.page';
-export { GlassGuidePage } from './GlassGuide.page';
+export { GlassGuide as GlassGuidePage } from './GlassGuide.page';
 export { MyCRMTools } from './MyCRMTools.page';
 export { NewReferral } from './NewReferral.page';
 export { NodifiTools } from './NodifiTools.page';
@@ -104,7 +104,7 @@ export { CreditPaperViewExisting } from './CommercialLending/CreditPapers/Credit
 export { AddSpv } from './CommercialLending/Discovery/AddSpv.page';
 export { FinancialData } from './CommercialLending/Discovery/FinancialData.page';
 export { NoPrimaryEntity } from './CommercialLending/Discovery/NoPrimaryEntity.page';
-export { RoleTree } from './CommercialLending/Discovery/RoleTree.page';
+export { RoleTree as RoleTreePage } from './CommercialLending/Discovery/RoleTree.page';
 export { RoleTreeLayout } from './CommercialLending/Discovery/RoleTreeLayout.page';
 
 // Commercial Lending > Discovery > Financial Analysis
@@ -130,7 +130,7 @@ export { FeasibilityTool } from './CommercialLending/Feasibility/FeasibilityTool
 // Commercial Lending > Scenarios
 export { CreateScenarioEntity } from './CommercialLending/Scenarios/CreateScenarioEntity.page';
 export { EditScenario } from './CommercialLending/Scenarios/EditScenario.page';
-export { EditScenarioEntity } from './CommercialLending/Scenarios/EditScenarioEntity.page';
+export { EditScenarioEntity as EditScenarioEntityPage } from './CommercialLending/Scenarios/EditScenarioEntity.page';
 export { SaveScenarioFacility } from './CommercialLending/Scenarios/SaveScenarioFacility.page';
 export { ScenariosIndex } from './CommercialLending/Scenarios/ScenariosIndex.page';
 

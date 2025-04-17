@@ -1,7 +1,7 @@
 <script setup lang="ts">
   import { ReactWrapper } from '@/Components';
   import { Head } from '@inertiajs/vue3';
-  import { ServiceabilityCalculator } from '@nodifi/ui';
+  import { ServiceabilityCalculator } from '@nodifi/features';
 
   defineProps<{
     nodifiCloudAccessToken: string;

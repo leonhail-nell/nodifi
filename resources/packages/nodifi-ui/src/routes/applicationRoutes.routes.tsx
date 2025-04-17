@@ -2,7 +2,7 @@ import { RouteObject } from 'react-router-dom';
 import { ApplicationErrorBoundary } from '../components';
 import {
   AddSecurity,
-  AmortisationCalculator,
+  AmortisationCalculatorPage,
   ApplicationDetails,
   ApplicationLayout,
   BrokerageAndOriginationFeeInvoiceIndex,
@@ -110,7 +110,7 @@ export const applicationRoutes = (): RouteObject[] => [
       },
       {
         path: 'loan-calculator',
-        element: <AmortisationCalculator />,
+        element: <AmortisationCalculatorPage />,
       },
       {
         path: 'cpdd',

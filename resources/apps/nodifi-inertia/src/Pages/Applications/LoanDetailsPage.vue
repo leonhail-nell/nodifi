@@ -1,9 +1,8 @@
 <script setup lang="ts">
-  import { ApplicationActions, GridItem, Logo, PageContainer, ReactWrapper, Tabs, Title } from '@/Components';
+  import { ApplicationActions, GridItem, Logo, PageContainer, Tabs, Title } from '@/Components';
   import { useApplicationTabs } from '@/Composables';
   import {
     ApplicationPages,
-    EnablementIndividualApplicationType,
     FeesAndInsuranceRows,
     LoanDetailsConfiguration,
     LoanRows,
@@ -13,7 +12,6 @@
   import { type KeyOfLoanDetailsConfiguration } from '@/Types';
   import { Head, router } from '@inertiajs/vue3';
   import { NodifiEnumValuesAppLoanType, type TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
-  import { EmbeddedLoanDetailsDrawer, IndividualDetails } from '@nodifi/ui';
   import { route } from 'momentum-trail';
   import Button from 'primevue/button';
   import Column from 'primevue/column';
@@ -136,10 +134,6 @@
     [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.requiredLoanAmount?.currency,
     [NodifiEnumValuesAppLoanType.CommercialLending]: null,
   }));
-
-  const onCloseLoanDetails = () => {
-    showDetailsForm.value = false;
-  };
 </script>
 
 <template>
@@ -154,35 +148,6 @@
         <ApplicationActions :application="application" />
       </template>
     </Title>
-
-    <div v-if="showDetailsForm">
-      <ReactWrapper
-        :component="EmbeddedLoanDetailsDrawer"
-        class="relative max-h-0 overflow-hidden"
-        :token="token"
-        :data="{
-          application: application.guid,
-          isOpen: showDetailsForm,
-          onClose: onCloseLoanDetails,
-          onSave: () => router.reload(),
-        }"
-      />
-    </div>
-
-    <ReactWrapper
-      :component="IndividualDetails"
-      :class="{
-        'mb-6 table min-h-10': !!application.applicationType
-          ? EnablementIndividualApplicationType.includes(application.applicationType)
-          : false,
-      }"
-      :token="token"
-      :full-page="false"
-      :data="{
-        application: application.guid,
-        applicantType: application.applicantType,
-      }"
-    />
 
     <Tabs
       :tabs="applicationTabs"

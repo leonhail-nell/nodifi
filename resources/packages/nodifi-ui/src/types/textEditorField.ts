@@ -2,11 +2,11 @@ import SvgIcon from '@mui/material/SvgIcon';
 import { Level } from '@tiptap/extension-heading';
 import { MouseEvent } from 'react';
 
-export type TextEditorHeadings = Level | 'paragraph';
+export type TextEditorHeadingsType = Level | 'paragraph';
 
 export type TextEditorHeadingOptions = {
   label: string;
-  value: TextEditorHeadings;
+  value: TextEditorHeadingsType;
 };
 
 export type TextEditorAlignOptions = {

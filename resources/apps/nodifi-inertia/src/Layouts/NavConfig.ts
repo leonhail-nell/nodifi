@@ -22,7 +22,6 @@ import {
   PlusIcon,
   RectangleGroupIcon,
   UserCircleIcon,
-  UsersIcon,
   XCircleIcon,
 } from '@heroicons/vue/24/outline';
 import { Link } from '@inertiajs/vue3';
@@ -150,7 +149,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       icon: ClipboardIcon,
       visible: features.selectCreditPapers(user),
     },
-    { id: '5', href: route('inertia.contacts'), linkElement: Link, label: 'Contacts', icon: UsersIcon },
   ];
 }
 

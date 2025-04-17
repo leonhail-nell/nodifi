@@ -4,7 +4,7 @@ import { AbnLookup as AbnLookupComponent, NavigationBack, PageContainer, PageHea
 import { NodifiIntegrations } from '../constants';
 import { useEmbed } from '../hooks';
 
-export const AbnLookupPage = (): ReactElement => {
+export const AbnLookup = (): ReactElement => {
   const { isContext } = useEmbed();
   const navigate = useNavigate();
 
