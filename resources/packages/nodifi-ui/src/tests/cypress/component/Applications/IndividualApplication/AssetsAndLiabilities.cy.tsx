@@ -587,4 +587,161 @@ describe('Assets and Liabilities', () => {
     cy.contains('td', '$19,007.00').should('exist');
     cy.contains('td', '$5,565.30').should('exist');
   });
+
+  it('shows the option to merge unmapped liability on an Owner Occupied asset which can add each liability to the form', () => {
+    cy.worker([
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/assets-liabilities/liabilities/unmapped`,
+        () => {
+          return HttpResponse.json(assetsAndLiabilities.liabilities.ownerOccupied);
+        }
+      ),
+    ]);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Asset').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Property - Owner Occupied').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.getByData('unmapped-liabilities-table')
+      .should('exist')
+      .within(() => {
+        cy.get('tbody').should('exist');
+        cy.get('tbody').children().should('have.length', 2);
+        cy.contains('Owner-Occupied Mortgage').should('exist');
+        cy.clickButton('Merge');
+        cy.get('tbody').children().should('have.length', 1);
+        cy.clickButton('Merge');
+      });
+
+    cy.getByData('unmapped-liabilities-table').should('not.exist');
+
+    cy.contains('Liability Details').should('exist');
+    cy.getByName(`liabilities.${0}.amountOwing`).should('have.value', '200,000');
+    cy.getByName(`liabilities.${0}.amountFinanced`).should('have.value', '400,000');
+    cy.getByName(`liabilities.${0}.paymentAmount`).should('have.value', '2,000');
+
+    cy.getByName(`liabilities.${1}.amountOwing`).should('have.value', '400,000');
+    cy.getByName(`liabilities.${1}.amountFinanced`).should('have.value', '500,000');
+    cy.getByName(`liabilities.${1}.paymentAmount`).should('have.value', '4,000');
+  });
+
+  it('shows the option to merge unmapped liability on an Investment Property asset which can add each liability to the form', () => {
+    cy.worker([
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/assets-liabilities/liabilities/unmapped`,
+        () => {
+          return HttpResponse.json(assetsAndLiabilities.liabilities.investmentProperty);
+        }
+      ),
+    ]);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Asset').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Property - Investment').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.getByData('unmapped-liabilities-table')
+      .should('exist')
+      .within(() => {
+        cy.get('tbody').should('exist');
+        cy.get('tbody').children().should('have.length', 2);
+        cy.contains('Mortgage - Investment').should('exist');
+        cy.contains('Line Of Credit - Secured').should('exist');
+        cy.clickButton('Merge');
+        cy.get('tbody').children().should('have.length', 1);
+        cy.clickButton('Merge');
+      });
+
+    cy.getByData('unmapped-liabilities-table').should('not.exist');
+
+    cy.contains('Liability Details').should('exist');
+    cy.getByName(`liabilities.${0}.amountOwing`).should('have.value', '200,000');
+    cy.getByName(`liabilities.${0}.amountFinanced`).should('have.value', '400,000');
+    cy.getByName(`liabilities.${0}.paymentAmount`).should('have.value', '2,000');
+
+    cy.getByName(`liabilities.${1}.amountOwing`).should('have.value', '400,000');
+    cy.getByName(`liabilities.${1}.amountFinanced`).should('have.value', '500,000');
+    cy.getByName(`liabilities.${1}.paymentAmount`).should('have.value', '4,000');
+  });
+
+  it('shows the option to merge unmapped liability on an Motor Vehicle asset which will add the liability to the form', () => {
+    cy.worker([
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/assets-liabilities/liabilities/unmapped`,
+        () => {
+          return HttpResponse.json(assetsAndLiabilities.liabilities.motorVehicle);
+        }
+      ),
+    ]);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.clickButton('Add');
+
+    cy.wait(1000);
+
+    cy.getByData('type-selector').within(() => {
+      cy.contains('Asset').click({ force: true });
+      cy.wait(500);
+      cy.containsExact('Vehicle - Motor').click({ force: true });
+    });
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.getByData('unmapped-liabilities-table')
+      .should('exist')
+      .within(() => {
+        cy.get('tbody').should('exist');
+        cy.get('tbody').children().should('have.length', 2);
+        cy.contains('Car Loan').should('exist');
+        cy.contains('Novated Lease').should('exist');
+        cy.clickButton('Merge');
+      });
+
+    cy.getByData('unmapped-liabilities-table').should('not.exist');
+
+    cy.contains('Liability Details').should('exist');
+    cy.getByName(`liability.amountOwing`).should('have.value', '20,000');
+    cy.getByName(`liability.amountFinanced`).should('have.value', '40,000');
+    cy.getByName(`liability.paymentAmount`).should('have.value', '200');
+  });
+
+  it('shows the unmapped liability indicators on the index page', () => {
+    cy.worker([
+      http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
+        return HttpResponse.json(assetsAndLiabilities.withUnmapped);
+      }),
+    ]);
+
+    cy.getByData('page-loader').should('not.exist');
+
+    cy.wait(500);
+
+    cy.getByData('asset-liabilities-table').within(() => {
+      cy.contains('span', 'Unmapped Liabilities').should('exist');
+      cy.contains('td', 'Property').should('exist').click();
+      cy.contains('td', 'Vehicles').should('exist').click();
+      cy.contains('td', 'Unmapped Owner-Occupied Mortgage').should('exist');
+      cy.contains('td', 'Unmapped Other Asset Loan').should('exist');
+    });
+  });
 });

@@ -33,9 +33,10 @@ class SaveAssetWithLiability
         Application $application,
         Collection $parties = new Collection(),
         ?Asset $asset = null,
+        ?Liability $liability = null,
     ): Asset {
         $asset ??= Asset::create();
-        $liability = $asset->liabilities->first() ?: Liability::create();
+        $liability = $liability ?: $asset->liabilities->first() ?: Liability::create();
 
         $this->saveLiability->__invoke(
             application: $application,

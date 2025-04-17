@@ -18,6 +18,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class LiabilityFormData extends Data
 {
     public function __construct(
+        public string $id,
         public Kinds\Liability $kind,
         public string $description,
         public ?Money $amountOwing,
@@ -36,6 +37,7 @@ final class LiabilityFormData extends Data
     public static function fromLiability(Liability $liability): self
     {
         return new self(
+            id: $liability->id,
             kind: Kinds\Liability::from($liability->kind_id),
             description: $liability->description_other ?: '',
             amountOwing: Money::makeWhen($liability->amount_owing),

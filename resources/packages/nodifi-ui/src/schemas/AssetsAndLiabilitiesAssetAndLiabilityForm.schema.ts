@@ -13,6 +13,7 @@ export const assetsAndLiabilitiesAssetAndLiabilityFormSchema = z.object({
   model: z.string(),
   liability: z
     .object({
+      id: z.string().optional(),
       kind: z.string(),
       description: z.string(),
       amountOwing: z.string(),

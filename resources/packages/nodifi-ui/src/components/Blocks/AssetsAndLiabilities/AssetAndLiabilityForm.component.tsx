@@ -10,21 +10,28 @@ import { CheckButtonField } from '../../Forms/CheckButtonField/CheckButtonField.
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { AssetDetails } from './AssetDetails.component';
 import { LiabilityDetails } from './LiabilityDetails.component';
+import { UnmappedLiabilitiesTable } from './UnmappedLiabilitiesTable.component';
 
 export type AssetAndLiabilityFormProps = {
   kind: string;
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   onClickAddLiability?: (liabilityKind?: string) => void;
+  onClickMergeLiability?: (
+    liability: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData
+  ) => void;
   onClickRemoveLiability?: () => void;
   liability?: string;
+  unmappedLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData[];
 };
 
 export const AssetAndLiabilityForm = ({
   kind,
   applicants,
   onClickAddLiability,
+  onClickMergeLiability,
   onClickRemoveLiability,
   liability,
+  unmappedLiabilities = [],
 }: AssetAndLiabilityFormProps) => {
   const {
     control,
@@ -91,7 +98,7 @@ export const AssetAndLiabilityForm = ({
         {liability ? (
           <LiabilityDetails liability={liability} onRemoveLiability={() => onClickRemoveLiability?.()} />
         ) : (
-          <>
+          <Stack spacing={1}>
             <Typography color={'text.secondary'}>No linked liability.</Typography>
 
             <Stack direction={'row'} spacing={2}>
@@ -106,7 +113,11 @@ export const AssetAndLiabilityForm = ({
                 </Button>
               ))}
             </Stack>
-          </>
+
+            {unmappedLiabilities.length > 0 && (
+              <UnmappedLiabilitiesTable liabilities={unmappedLiabilities} onClick={onClickMergeLiability} />
+            )}
+          </Stack>
         )}
       </Stack>
     </Stack>

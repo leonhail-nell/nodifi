@@ -1,11 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
+import { NodifiEnumKindsAsset } from '@nodifi/types';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   useApplicationType,
   useDeleteAsset,
+  useGetUnmappedLiabilities,
   useOwnerOccupiedProperty,
   useUpdateOwnerOccupiedProperty,
 } from '../../../hooks';
@@ -30,6 +32,7 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data, isSuccess } = useOwnerOccupiedProperty(application, asset, { useErrorBoundary: true });
+  const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.OwnerOccupied);
   const { mutate: updateOwnerOccupiedProperty, isLoading: updateOwnerOccupiedPropertyIsLoading } =
     useUpdateOwnerOccupiedProperty();
   const { addNotification } = useNotifications();
@@ -113,7 +116,7 @@ export const EditOwnerOccupiedForm = ({ applicants, backButtonProps }: EditOwner
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <MortgageOwnerOccupiedForm applicants={applicants} />
+        <MortgageOwnerOccupiedForm applicants={applicants} unmappedLiabilities={unmappedLiabilities} />
       </FormProvider>
 
       <DeleteDialog

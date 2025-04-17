@@ -117,8 +117,10 @@ const ComponentMapper = memo(({ kind, applicants, backButtonProps }: ComponentMa
     case NodifiEnumKindsAsset.TrailerTruck:
     case NodifiEnumKindsAsset.Bus:
     case NodifiEnumKindsAsset.Crane:
-    case NodifiEnumKindsLiability.NovatedLease:
       return <EditAssetsAndLiabilitiesForm kind={kind} applicants={applicants} backButtonProps={backButtonProps} />;
+    case NodifiEnumKindsLiability.MortgageInvestment:
+    case NodifiEnumKindsLiability.MortgageOwnerOccupied:
+    case NodifiEnumKindsLiability.LineOfCreditSecured:
     case NodifiEnumKindsLiability.CarLoan:
     case NodifiEnumKindsLiability.NovatedLease:
     case NodifiEnumKindsLiability.OtherAssetLoan:

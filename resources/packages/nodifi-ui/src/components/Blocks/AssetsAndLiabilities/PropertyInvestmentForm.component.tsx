@@ -12,12 +12,14 @@ import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { PropertyInvestmentAssetDetailsForm } from './PropertyInvestmentAssetDetailsForm.component';
 import { PropertyInvestmentIncomeDetailsForm } from './PropertyInvestmentIncomeDetailsForm.component';
 import { PropertyInvestmentLiabilityDetailsForm } from './PropertyInvestmentLiabilityDetailsForm.component';
+import { UnmappedLiabilitiesTable } from './UnmappedLiabilitiesTable.component';
 
 type PropertyInvestmentFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  unmappedLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData[];
 };
 
-export const PropertyInvestmentForm = ({ applicants }: PropertyInvestmentFormProps) => {
+export const PropertyInvestmentForm = ({ applicants, unmappedLiabilities = [] }: PropertyInvestmentFormProps) => {
   const {
     control,
     formState: { errors },
@@ -35,7 +37,16 @@ export const PropertyInvestmentForm = ({ applicants }: PropertyInvestmentFormPro
   } = useFieldArray({
     control,
     name: 'liabilities',
+    keyName: '_id',
   });
+
+  const availableLiabilities = useMemo(
+    () =>
+      unmappedLiabilities.filter(
+        (liability) => !liabilities.some((formLiability) => formLiability.id === liability.id)
+      ),
+    [liabilities, unmappedLiabilities]
+  );
 
   const handleAddLiability = useCallback(
     (liabilityKind: string) => {
@@ -87,6 +98,35 @@ export const PropertyInvestmentForm = ({ applicants }: PropertyInvestmentFormPro
       },
     });
   }, [setValue, getValues]);
+
+  const handleMergeLiability = useCallback(
+    (liability: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData) => {
+      const {
+        id,
+        kind,
+        amountOwing,
+        amountFinanced,
+        financialInstitution,
+        otherInstitution,
+        toBePaidOut,
+        paymentAmount,
+        paymentFrequency,
+      } = liability;
+
+      appendLiability({
+        amountOwing: amountOwing?.value ?? '',
+        amountFinanced: amountFinanced?.value ?? '',
+        financialInstitution,
+        otherInstitution,
+        toBePaidOut,
+        paymentAmount: paymentAmount?.value ?? '',
+        paymentFrequency,
+        kind,
+        id,
+      });
+    },
+    [appendLiability]
+  );
 
   return (
     <Stack flex={1} spacing={1} mb={3}>
@@ -140,6 +180,10 @@ export const PropertyInvestmentForm = ({ applicants }: PropertyInvestmentFormPro
               </Button>
             ))}
           </Stack>
+        )}
+
+        {availableLiabilities.length > 0 && (
+          <UnmappedLiabilitiesTable liabilities={availableLiabilities} onClick={handleMergeLiability} />
         )}
       </Stack>
 

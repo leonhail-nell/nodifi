@@ -1,9 +1,16 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
+import { NodifiEnumKindsAsset } from '@nodifi/types';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useApplicationType, useDeleteAsset, useInvestmentProperty, useUpdateInvestmentProperty } from '../../../hooks';
+import {
+  useApplicationType,
+  useDeleteAsset,
+  useGetUnmappedLiabilities,
+  useInvestmentProperty,
+  useUpdateInvestmentProperty,
+} from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import {
   AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
@@ -25,6 +32,7 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data, isSuccess } = useInvestmentProperty(application, asset, { useErrorBoundary: true });
+  const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.InvestmentProperty);
   const { mutate: updateInvestmentProperty, isLoading: updateInvestmentPropertyIsLoading } =
     useUpdateInvestmentProperty();
   const { addNotification } = useNotifications();
@@ -109,7 +117,7 @@ export const EditInvestmentForm = ({ applicants, backButtonProps }: EditInvestme
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <PropertyInvestmentForm applicants={applicants} />
+        <PropertyInvestmentForm applicants={applicants} unmappedLiabilities={unmappedLiabilities} />
       </FormProvider>
 
       <DeleteDialog

@@ -1,6 +1,8 @@
 import Filter2Outlined from '@mui/icons-material/Filter2Outlined';
 import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
+import WarningIcon from '@mui/icons-material/Warning';
 import { Stack, TableCell, TableRow, Tooltip, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@nodifi/types';
 import { useMemo } from 'react';
 import { ColumnConfig, KeyOfAssetsAndLiabilitiesTableColumnConfig } from '../../../constants';
@@ -35,17 +37,26 @@ export const AssetsAndLiabilitiesTableRow = ({
         onClick={() => onClick?.(row)}
       >
         <TableCell {...columns.Details}>
-          <Stack>
-            <Typography variant={'body2'} noWrap textTransform={'capitalize'}>
-              {row.details1}
-            </Typography>
-            <Typography variant={'small'} noWrap textTransform={'capitalize'}>
-              {row.details2}
-            </Typography>
-            <Typography variant={'small'} fontWeight={600} noWrap textTransform={'capitalize'}>
-              {row.details3}
-            </Typography>
-          </Stack>
+          {row.isUnmappedLiability ? (
+            <Stack direction={'row'} alignItems={'center'} spacing={1}>
+              <WarningIcon fontSize={'small'} color={'warning'} />
+              <Typography variant={'body2'} color={'warning'} noWrap>
+                Unmapped {t(`kinds:${row.kind}`)}
+              </Typography>
+            </Stack>
+          ) : (
+            <Stack>
+              <Typography variant={'body2'} noWrap textTransform={'capitalize'}>
+                {row.details1}
+              </Typography>
+              <Typography variant={'small'} noWrap textTransform={'capitalize'}>
+                {row.details2}
+              </Typography>
+              <Typography variant={'small'} fontWeight={600} noWrap textTransform={'capitalize'}>
+                {row.details3}
+              </Typography>
+            </Stack>
+          )}
         </TableCell>
         {showOwners && (
           <TableCell {...columns.Owners}>
@@ -163,6 +174,9 @@ export const AssetsAndLiabilitiesTableRow = ({
                 NodifiEnumKindsLiability.NovatedLease,
                 NodifiEnumKindsLiability.CarLoan,
                 NodifiEnumKindsLiability.OtherAssetLoan,
+                NodifiEnumKindsLiability.MortgageInvestment,
+                NodifiEnumKindsLiability.MortgageOwnerOccupied,
+                NodifiEnumKindsLiability.LineOfCreditSecured,
               ],
               row.kind || ''
             ) && row.borrowed.currency}
@@ -219,6 +233,9 @@ export const AssetsAndLiabilitiesTableRow = ({
                 NodifiEnumKindsLiability.NovatedLease,
                 NodifiEnumKindsLiability.CarLoan,
                 NodifiEnumKindsLiability.OtherAssetLoan,
+                NodifiEnumKindsLiability.MortgageInvestment,
+                NodifiEnumKindsLiability.MortgageOwnerOccupied,
+                NodifiEnumKindsLiability.LineOfCreditSecured,
               ],
               row.kind || ''
             ) && row.owing.currency}
@@ -275,6 +292,9 @@ export const AssetsAndLiabilitiesTableRow = ({
                 NodifiEnumKindsLiability.NovatedLease,
                 NodifiEnumKindsLiability.CarLoan,
                 NodifiEnumKindsLiability.OtherAssetLoan,
+                NodifiEnumKindsLiability.MortgageInvestment,
+                NodifiEnumKindsLiability.MortgageOwnerOccupied,
+                NodifiEnumKindsLiability.LineOfCreditSecured,
               ],
               row.kind || ''
             ) && row.monthlyExpense.currency}

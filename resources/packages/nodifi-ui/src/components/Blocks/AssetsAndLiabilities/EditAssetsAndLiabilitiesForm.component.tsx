@@ -3,7 +3,13 @@ import { Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useApplicationType, useAssetWithLiability, useDeleteAsset, useUpdateAssetWithLiability } from '../../../hooks';
+import {
+  useApplicationType,
+  useAssetWithLiability,
+  useDeleteAsset,
+  useGetUnmappedLiabilities,
+  useUpdateAssetWithLiability,
+} from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import {
   AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
@@ -30,6 +36,7 @@ export const EditAssetsAndLiabilitiesForm = ({
   const { application, asset } = useParams();
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { data, isSuccess } = useAssetWithLiability(application, asset, { useErrorBoundary: true });
+  const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, kind);
   const { mutate: updateAsset, isLoading: updateAssetIsLoading } = useUpdateAssetWithLiability();
   const { addNotification } = useNotifications();
   const [open, setOpen] = useState(false);
@@ -90,6 +97,25 @@ export const EditAssetsAndLiabilitiesForm = ({
     [setValue]
   );
 
+  const handleMergeLiability = useCallback(
+    (liability: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData) => {
+      setValue('liability', {
+        id: liability.id,
+        kind: liability.kind,
+        description: liability.description,
+        amountOwing: liability.amountOwing?.value ?? '',
+        creditLimit: liability.creditLimit?.value ?? '',
+        amountFinanced: liability.amountFinanced?.value ?? '',
+        financialInstitution: liability.financialInstitution,
+        otherInstitution: liability.otherInstitution,
+        toBePaidOut: liability.toBePaidOut,
+        paymentAmount: liability?.paymentAmount?.value ?? '',
+        paymentFrequency: liability.paymentFrequency,
+      });
+    },
+    [setValue]
+  );
+
   const handleSave = useCallback(
     ({ resetForm }: { resetForm: boolean }) => {
       if (!application || !asset) return;
@@ -129,7 +155,9 @@ export const EditAssetsAndLiabilitiesForm = ({
           kind={kind}
           applicants={applicants}
           liability={liability?.kind}
+          unmappedLiabilities={unmappedLiabilities}
           onClickAddLiability={handleAddLiability}
+          onClickMergeLiability={handleMergeLiability}
           onClickRemoveLiability={handleRemoveLiability}
         />
       </FormProvider>

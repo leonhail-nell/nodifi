@@ -3,7 +3,7 @@ import { Stack } from '@mui/material';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useApplicationType, useCreateAssetWithLiability } from '../../../hooks';
+import { useApplicationType, useCreateAssetWithLiability, useGetUnmappedLiabilities } from '../../../hooks';
 import { ComponentMapperFormProps } from '../../../pages';
 import { useNotifications } from '../../../providers';
 import {
@@ -32,6 +32,7 @@ export const AddAssetsAndLiabilitiesForm = ({
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { mutate: createAssetWithLiability, isLoading: createAssetWithLiabilityIsLoading } =
     useCreateAssetWithLiability();
+  const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, kind);
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
@@ -135,6 +136,25 @@ export const AddAssetsAndLiabilitiesForm = ({
     [setValue]
   );
 
+  const handleMergeLiability = useCallback(
+    (liability: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.LiabilityFormData) => {
+      setValue('liability', {
+        id: liability.id,
+        kind: liability.kind,
+        description: liability.description,
+        amountOwing: liability.amountOwing?.value ?? '',
+        creditLimit: liability.creditLimit?.value ?? '',
+        amountFinanced: liability.amountFinanced?.value ?? '',
+        financialInstitution: liability.financialInstitution,
+        otherInstitution: liability.otherInstitution,
+        toBePaidOut: liability.toBePaidOut,
+        paymentAmount: liability?.paymentAmount?.value ?? '',
+        paymentFrequency: liability.paymentFrequency,
+      });
+    },
+    [setValue]
+  );
+
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
@@ -142,7 +162,9 @@ export const AddAssetsAndLiabilitiesForm = ({
           kind={kind}
           applicants={applicants}
           liability={liabilityWatcher?.kind}
+          unmappedLiabilities={unmappedLiabilities}
           onClickAddLiability={handleAddLiability}
+          onClickMergeLiability={handleMergeLiability}
           onClickRemoveLiability={handleRemoveLiability}
         />
       </FormProvider>

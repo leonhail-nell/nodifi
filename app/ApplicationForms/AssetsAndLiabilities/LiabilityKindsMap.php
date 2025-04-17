@@ -17,6 +17,15 @@ class LiabilityKindsMap
         ];
     }
 
+    public static function property(): array
+    {
+        return [
+            Kinds\Liability::lineOfCreditSecured(),
+            Kinds\Liability::mortgageInvestment(),
+            Kinds\Liability::mortgageOwnerOccupied(),
+        ];
+    }
+
     public static function cardsAndCredit(): array
     {
         return [

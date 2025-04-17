@@ -175,3 +175,60 @@ it('creates missing liabilities', function () {
             ->{0}->kind->toBe(Kinds\Liability::HECSHELP()->value)
         );
 });
+
+it('shows missing secured liabilities with flag to show when unmapped', function () {
+    $application = Application::factory()
+        ->commercialIndividual()
+        ->create([
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ]);
+
+    Passport::actingAs($actor);
+
+    $application->expenses()->delete();
+    $application->liabilities()->delete();
+
+    $application->liabilities()->saveMany([
+        Liability::factory()->make([
+            'kind_id' => (string) Kinds\Liability::mortgageInvestment(),
+        ]),
+        Liability::factory()->make([
+            'kind_id' => (string) Kinds\Liability::mortgageOwnerOccupied(),
+        ]),
+        Liability::factory()->make([
+            'kind_id' => (string) Kinds\Liability::carLoan(),
+        ]),
+        Liability::factory()->make([
+            'kind_id' => (string) Kinds\Liability::otherAssetLoan(),
+        ]),
+        Liability::factory()->make([
+            'kind_id' => (string) Kinds\Liability::novatedLease(),
+        ]),
+    ]);
+
+    $application->refresh()
+        ->liabilities->each(
+            fn (Liability $liability) => $liability->people()->save($application->people->first())
+        );
+
+    getJson(route('api.v2.applications.forms.assets-liabilities.index', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json('primary.property.rows'))
+            ->toHaveCount(2)
+            ->{0}->kind->toBe(Kinds\Liability::mortgageInvestment()->value)
+            ->{0}->isUnmappedLiability->toBeTrue()
+            ->{1}->kind->toBe(Kinds\Liability::mortgageOwnerOccupied()->value)
+            ->{1}->isUnmappedLiability->toBeTrue()
+
+            ->and($response->json('primary.vehicles.rows'))
+            ->toHaveCount(3)
+            ->{0}->kind->toBe(Kinds\Liability::carLoan()->value)
+            ->{0}->isUnmappedLiability->toBeTrue()
+            ->{1}->kind->toBe(Kinds\Liability::otherAssetLoan()->value)
+            ->{1}->isUnmappedLiability->toBeTrue()
+            ->{2}->kind->toBe(Kinds\Liability::novatedLease()->value)
+            ->{2}->isUnmappedLiability->toBeTrue()
+        );
+});

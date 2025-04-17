@@ -12,7 +12,9 @@ use App\ApplicationForms\Data\Models\UpdateExpenseData;
 use App\ApplicationForms\Data\Models\UpdateLiabilityData;
 use App\ApplicationForms\Rules\Ruleset;
 use App\Models\Application\Asset;
+use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,6 +24,9 @@ class SaveAssetRequest extends FormRequest
 
     public function rules()
     {
+        /** @var \App\Models\Application\Application $application */
+        $application = $this->route('application');
+
         return [
             'liability' => [
                 'nullable',
@@ -31,9 +36,12 @@ class SaveAssetRequest extends FormRequest
                 new AcceptedEnum(Kinds\Liability::class),
             ],
             ...Ruleset::asset(),
-            ...Ruleset::liability('liability.'),
+            ...Ruleset::liability(
+                prefix: 'liability.',
+                application: $application
+            ),
             ...Ruleset::assignedTo(
-                application: $this->route('application'),
+                application: $application,
                 kind: $this->input('assignedToKind')
             ),
         ];
@@ -47,6 +55,7 @@ class SaveAssetRequest extends FormRequest
             return $saveAssetWithLiability(
                 application: $this->route('application'),
                 asset: $this->route('asset'),
+                liability: Liability::firstWhere('id', $this->input('liability.id')),
                 parties: $this->parties($this->input('assignedToKind'), $this->input('assignedTo')),
                 assetData: UpdateAssetData::fromSaveAssetRequest($this),
                 liabilityData: UpdateLiabilityData::fromSaveAssetRequest($this),
@@ -54,14 +63,15 @@ class SaveAssetRequest extends FormRequest
             );
         }
 
-        $asset = $saveAsset(
+        $financialObject = FinancialObject::from($asset = $saveAsset(
             application: $this->route('application'),
             asset: $this->route('asset'),
             parties: $this->parties($this->input('assignedToKind'), $this->input('assignedTo')),
             assetData: UpdateAssetData::fromSaveAssetRequest($this),
-        );
-        $asset->liabilities()->delete();
-        $asset->expenses()->delete();
+        ));
+
+        $financialObject->liabilities->each->delete();
+        $financialObject->expenses->each->delete();
 
         return $asset->refresh();
     }

@@ -733,6 +733,434 @@
     "secondary": null,
     "household": null
   },
+  "withUnmapped": {
+    "primary": {
+      "id": "243858675221446656",
+      "name": "Person 243858675221446656",
+      "totals": {
+        "assetValue": {
+          "value": "268686.00",
+          "currency": "$268,686.00"
+        },
+        "borrowed": {
+          "value": "1466.00",
+          "currency": "$1,466.00"
+        },
+        "owing": {
+          "value": "19007.00",
+          "currency": "$19,007.00"
+        },
+        "monthlyExpense": {
+          "value": "5565.30",
+          "currency": "$5,565.30"
+        }
+      },
+      "property": {
+        "hasUnmappedLiability": true,
+        "assetValue": {
+          "value": "34343.00",
+          "currency": "$34,343.00"
+        },
+        "borrowed": {
+          "value": "1233.00",
+          "currency": "$1,233.00"
+        },
+        "owing": {
+          "value": "14342.00",
+          "currency": "$14,342.00"
+        },
+        "monthlyExpense": {
+          "value": "2766.33",
+          "currency": "$2,766.33"
+        },
+        "rows": [
+          {
+            "id": "281927076564779008",
+            "kind": "10-14",
+            "details1": "Investment Property",
+            "details2": "14 Lightsview Avenue, Lightsview, South Australia, 5085",
+            "details3": "AMP, Afterpay",
+            "owners": [
+              {
+                "id": "281918974441693184",
+                "name": "Person 281918974441693184"
+              }
+            ],
+            "splits": [
+              {
+                "lender": "AMP",
+                "borrowed": {
+                  "value": "233.00",
+                  "currency": "$233.00"
+                },
+                "owing": {
+                  "value": "2342.00",
+                  "currency": "$2,342.00"
+                },
+                "monthlyExpense": {
+                  "value": "2333.00",
+                  "currency": "$2,333.00"
+                },
+                "toBePaidOut": true
+              },
+              {
+                "lender": "Afterpay",
+                "borrowed": {
+                  "value": "1000.00",
+                  "currency": "$1,000.00"
+                },
+                "owing": {
+                  "value": "12000.00",
+                  "currency": "$12,000.00"
+                },
+                "monthlyExpense": {
+                  "value": "433.33",
+                  "currency": "$433.33"
+                },
+                "toBePaidOut": false
+              }
+            ],
+            "assetValue": {
+              "value": "34343.00",
+              "currency": "$34,343.00"
+            },
+            "borrowed": {
+              "value": "1233.00",
+              "currency": "$1,233.00"
+            },
+            "owing": {
+              "value": "14342.00",
+              "currency": "$14,342.00"
+            },
+            "monthlyExpense": {
+              "value": "2766.33",
+              "currency": "$2,766.33"
+            },
+            "toBePaidOut": true
+          },
+          {
+            "id": "281927076564779009",
+            "kind": "13-21",
+            "details1": "",
+            "details2": "",
+            "details3": "",
+            "owners": [
+              {
+                "id": "281918974441693184",
+                "name": "Person 281918974441693184"
+              }
+            ],
+            "splits": [],
+            "borrowed": {
+              "value": "1233.00",
+              "currency": "$1,233.00"
+            },
+            "owing": {
+              "value": "14342.00",
+              "currency": "$14,342.00"
+            },
+            "monthlyExpense": {
+              "value": "2766.33",
+              "currency": "$2,766.33"
+            },
+            "toBePaidOut": false,
+            "isUnmappedLiability": true
+          }
+        ]
+      },
+      "vehicles": {
+        "hasUnmappedLiability": true,
+        "assetValue": {
+          "value": "34343.00",
+          "currency": "$34,343.00"
+        },
+        "borrowed": {
+          "value": "233.00",
+          "currency": "$233.00"
+        },
+        "owing": {
+          "value": "2333.00",
+          "currency": "$2,333.00"
+        },
+        "monthlyExpense": {
+          "value": "2333.00",
+          "currency": "$2,333.00"
+        },
+        "rows": [
+          {
+            "id": "280921911738908672",
+            "kind": "10-35",
+            "details1": "Boat",
+            "details2": "2024 test test",
+            "details3": "Bank Of South Australia",
+            "owners": [
+              {
+                "id": "280502397987229696",
+                "name": "test test test"
+              }
+            ],
+            "splits": [],
+            "assetValue": {
+              "value": "34343.00",
+              "currency": "$34,343.00"
+            },
+            "borrowed": {
+              "value": "233.00",
+              "currency": "$233.00"
+            },
+            "owing": {
+              "value": "2333.00",
+              "currency": "$2,333.00"
+            },
+            "monthlyExpense": {
+              "value": "2333.00",
+              "currency": "$2,333.00"
+            },
+            "toBePaidOut": false
+          },
+          {
+            "id": "281927076564779003",
+            "kind": "13-11",
+            "details1": "",
+            "details2": "",
+            "details3": "",
+            "owners": [
+              {
+                "id": "281918974441693184",
+                "name": "Person 281918974441693184"
+              }
+            ],
+            "splits": [],
+            "borrowed": {
+              "value": "21233.00",
+              "currency": "$21,233.00"
+            },
+            "owing": {
+              "value": "14342.00",
+              "currency": "$14,342.00"
+            },
+            "monthlyExpense": {
+              "value": "2766.33",
+              "currency": "$2,766.33"
+            },
+            "toBePaidOut": false,
+            "isUnmappedLiability": true
+          }
+        ]
+      },
+      "cashInBank": {
+        "assetValue": {
+          "value": "200000.00",
+          "currency": "$200,000.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": [
+          {
+            "id": "254103977832562688",
+            "kind": "10-3",
+            "details1": "Business Account",
+            "details2": "",
+            "details3": "Bank Of South Australia",
+            "owners": [
+              {
+                "id": "243858675221446656",
+                "name": "Mattew kjh"
+              }
+            ],
+            "splits": [],
+            "assetValue": {
+              "value": "200000.00",
+              "currency": "$200,000.00"
+            },
+            "borrowed": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "owing": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "monthlyExpense": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "toBePaidOut": false
+          }
+        ]
+      },
+      "otherInvestments": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "cardsAndCredit": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "2332.00",
+          "currency": "$2,332.00"
+        },
+        "monthlyExpense": {
+          "value": "233.00",
+          "currency": "$233.00"
+        },
+        "rows": [
+          {
+            "id": "284842043103285248",
+            "kind": "13-5",
+            "details1": "Line of Credit - Unsecured",
+            "details2": "",
+            "details3": "AMP",
+            "owners": [],
+            "splits": [],
+            "assetValue": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "borrowed": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "owing": {
+              "value": "2332.00",
+              "currency": "$2,332.00"
+            },
+            "monthlyExpense": {
+              "value": "233.00",
+              "currency": "$233.00"
+            },
+            "toBePaidOut": false
+          }
+        ]
+      },
+      "otherLoans": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "otherLiabilities": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "2333.00",
+          "currency": "$2,333.00"
+        },
+        "monthlyExpense": {
+          "value": "233.00",
+          "currency": "$233.00"
+        },
+        "rows": [
+          {
+            "id": "280932472088870912",
+            "kind": "13-23",
+            "details1": "HECS-HELP",
+            "details2": "",
+            "details3": "",
+            "owners": [
+              {
+                "id": "280502397987229696",
+                "name": "test test test"
+              }
+            ],
+            "splits": [],
+            "assetValue": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "borrowed": {
+              "value": "0.00",
+              "currency": "$0.00"
+            },
+            "owing": {
+              "value": "2333.00",
+              "currency": "$2,333.00"
+            },
+            "monthlyExpense": {
+              "value": "233.00",
+              "currency": "$233.00"
+            },
+            "toBePaidOut": true
+          }
+        ]
+      },
+      "homeContents": {
+        "assetValue": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "borrowed": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "owing": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "monthlyExpense": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "rows": []
+      },
+      "kind": {
+        "id": "3-2",
+        "name": "Applicant"
+      }
+    },
+    "secondary": null,
+    "household": null
+  },
   "assets": {
     "get": {
       "id": "254103977832562688",
@@ -848,5 +1276,154 @@
       "assignedToKind": "4-1"
     }
   },
-  "liabilities": []
+  "liabilities": {
+    "initial": [],
+    "ownerOccupied": [
+      {
+        "id":"243858675221446656",
+        "kind": "13-21",
+        "description": "",
+        "amountOwing": {
+          "value": "200000.00",
+          "currency": "$200,000.00"
+        },
+        "amountFinanced": {
+          "value": "400000.00",
+          "currency": "$400,000.00"
+        },
+        "creditLimit": null,
+        "financialInstitution": null,
+        "otherInstitution": "",
+        "toBePaidOut": false,
+        "paymentAmount": {
+          "value": "2000.00",
+          "currency": "$2,000.00"
+        },
+        "paymentFrequency": "Monthly",
+        "assignedTo": ["243858675221446656"],
+        "assignedToKind": "4-1"
+      }, {
+        "id":"243858675221446657",
+        "kind": "13-21",
+        "description": "",
+        "amountOwing": {
+          "value": "400000.00",
+          "currency": "$400,000.00"
+        },
+        "amountFinanced": {
+          "value": "500000.00",
+          "currency": "$500,000.00"
+        },
+        "creditLimit": null,
+        "financialInstitution": null,
+        "otherInstitution": "",
+        "toBePaidOut": false,
+        "paymentAmount": {
+          "value": "4000.00",
+          "currency": "$4,000.00"
+        },
+        "paymentFrequency": "Monthly",
+        "assignedTo": ["243858675221446656"],
+        "assignedToKind": "4-1"
+      }
+    ],
+    "investmentProperty": [
+      {
+        "id":"243858675221446656",
+        "kind": "13-19",
+        "description": "",
+        "amountOwing": {
+          "value": "200000.00",
+          "currency": "$200,000.00"
+        },
+        "amountFinanced": {
+          "value": "400000.00",
+          "currency": "$400,000.00"
+        },
+        "creditLimit": null,
+        "financialInstitution": null,
+        "otherInstitution": "",
+        "toBePaidOut": false,
+        "paymentAmount": {
+          "value": "2000.00",
+          "currency": "$2,000.00"
+        },
+        "paymentFrequency": "Monthly",
+        "assignedTo": ["243858675221446656"],
+        "assignedToKind": "4-1"
+      }, {
+        "id":"243858675221446657",
+        "kind": "13-20",
+        "description": "",
+        "amountOwing": {
+          "value": "400000.00",
+          "currency": "$400,000.00"
+        },
+        "amountFinanced": {
+          "value": "500000.00",
+          "currency": "$500,000.00"
+        },
+        "creditLimit": null,
+        "financialInstitution": null,
+        "otherInstitution": "",
+        "toBePaidOut": false,
+        "paymentAmount": {
+          "value": "4000.00",
+          "currency": "$4,000.00"
+        },
+        "paymentFrequency": "Monthly",
+        "assignedTo": ["243858675221446656"],
+        "assignedToKind": "4-1"
+      }
+    ],
+    "motorVehicle": [
+      {
+        "id":"243858675221446656",
+        "kind": "13-9",
+        "description": "",
+        "amountOwing": {
+          "value": "20000.00",
+          "currency": "$20,000.00"
+        },
+        "amountFinanced": {
+          "value": "40000.00",
+          "currency": "$40,000.00"
+        },
+        "creditLimit": null,
+        "financialInstitution": null,
+        "otherInstitution": "",
+        "toBePaidOut": false,
+        "paymentAmount": {
+          "value": "200.00",
+          "currency": "$200.00"
+        },
+        "paymentFrequency": "Monthly",
+        "assignedTo": ["243858675221446656"],
+        "assignedToKind": "4-1"
+      }, {
+        "id":"243858675221446657",
+        "kind": "13-10",
+        "description": "",
+        "amountOwing": {
+          "value": "40000.00",
+          "currency": "$40,000.00"
+        },
+        "amountFinanced": {
+          "value": "50000.00",
+          "currency": "$50,000.00"
+        },
+        "creditLimit": null,
+        "financialInstitution": null,
+        "otherInstitution": "",
+        "toBePaidOut": false,
+        "paymentAmount": {
+          "value": "400.00",
+          "currency": "$4,00.00"
+        },
+        "paymentFrequency": "Monthly",
+        "assignedTo": ["243858675221446656"],
+        "assignedToKind": "4-1"
+      }
+    ]
+  }
 }

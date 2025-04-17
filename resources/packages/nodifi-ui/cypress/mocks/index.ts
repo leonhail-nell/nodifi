@@ -80,6 +80,7 @@ import { useGetRoleTreeBusinesses } from './useGetRoleTreeBusinesses.mock';
 import { useGetSecurities } from './useGetSecurities.mock';
 import { useGetServicingDetails } from './useGetServicingDetails.mock';
 import { useGetTheme } from './useGetTheme.mock';
+import { useGetUnmappedLiabilities } from './useGetUnmappedLiabilities.mock';
 import { useGlassGuide } from './useGlassGuide.mock';
 import { useIncome } from './useIncome.mock';
 import { useIncomes } from './useIncomes.mock';
@@ -251,4 +252,5 @@ export const handlers = [
   ...useDeletePurchaseAsset,
   ...useUpdateBidDetails,
   ...useSendBid,
+  ...useGetUnmappedLiabilities,
 ];

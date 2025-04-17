@@ -498,3 +498,95 @@ it('maps all categories of asset or liability and calculates totals for all cate
         ->primary->otherLiabilities->rows->toHaveCount(1)
         ->secondary->toBeNull();
 });
+
+it('will show an unmapped liability flag if a vehicle liability has no asset', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add($primary = Person::factory()->create())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    FinancialObject::empty()
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'kind_id' => Kinds\Liability::carLoan(),
+            ]),
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    FinancialObject::empty()
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'kind_id' => Kinds\Liability::novatedLease(),
+            ]),
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    FinancialObject::empty()
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'kind_id' => Kinds\Liability::otherAssetLoan(),
+            ]),
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    expect(IndexData::fromApplication($application->refresh()))
+        ->primary->vehicles->rows->{0}->kind->toBe(Kinds\Liability::carLoan()->value)
+        ->primary->vehicles->rows->{0}->isUnmappedLiability->toBeTrue()
+        ->primary->vehicles->hasUnmappedLiability->toBeTrue()
+
+        ->primary->vehicles->rows->{1}->kind->toBe(Kinds\Liability::novatedLease()->value)
+        ->primary->vehicles->rows->{1}->isUnmappedLiability->toBeTrue()
+        ->primary->vehicles->hasUnmappedLiability->toBeTrue()
+
+        ->primary->vehicles->rows->{2}->kind->toBe(Kinds\Liability::otherAssetLoan()->value)
+        ->primary->vehicles->rows->{2}->isUnmappedLiability->toBeTrue()
+        ->primary->vehicles->hasUnmappedLiability->toBeTrue();
+});
+
+it('returns does not return any unmapped liabilities if not for a vehicle or if already has an asset', function () {
+    $application = Application::factory()->withLoan()->create();
+
+    AddApplicationPart::make($application)
+        ->add($primary = Person::factory()->create())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    FinancialObject::empty()
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'kind_id' => Kinds\Liability::creditCard(),
+            ]),
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    FinancialObject::empty()
+        ->addAsset(Asset::factory()->create([
+            'kind_id' => Kinds\Asset::motorVehicle(),
+            'asset_value' => 1.00,
+        ])
+        )
+        ->addLiability(
+            liability: Liability::factory()->create([
+                'kind_id' => Kinds\Liability::carLoan(),
+            ]),
+        )
+        ->attachParty($primary)
+        ->attachApplication($application);
+
+    expect(IndexData::fromApplication($application->refresh()))
+        ->primary->cardsAndCredit->rows->{0}->kind->toBe(Kinds\Liability::creditCard()->value)
+        ->primary->cardsAndCredit->rows->{0}->isUnmappedLiability->toBeFalse()
+        ->primary->cardsAndCredit->hasUnmappedLiability->toBeFalse()
+
+        ->primary->vehicles->rows->{0}->kind->toBe(Kinds\Asset::motorVehicle()->value)
+        ->primary->vehicles->rows->{0}->isUnmappedLiability->toBeFalse()
+        ->primary->vehicles->hasUnmappedLiability->toBeFalse();
+});

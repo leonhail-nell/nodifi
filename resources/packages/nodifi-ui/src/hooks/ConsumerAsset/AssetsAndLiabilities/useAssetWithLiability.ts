@@ -20,6 +20,7 @@ const transformResponse = (
     model: data.model,
     liability: data.liability
       ? {
+          id: data.liability.id,
           kind: data.liability.kind,
           description: data.liability.description,
           amountOwing: data.liability.amountOwing?.value ?? '',

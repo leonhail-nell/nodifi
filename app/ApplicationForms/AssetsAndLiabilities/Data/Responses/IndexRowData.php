@@ -30,6 +30,7 @@ class IndexRowData extends Data
         public Money $owing,
         public Money $monthlyExpense,
         public bool $toBePaidOut,
+        public bool $isUnmappedLiability,
     ) {}
 
     public static function fromFinancialObject(FinancialObject $financialObject): self
@@ -53,6 +54,7 @@ class IndexRowData extends Data
             owing: Money::make($financialObject->liabilities->sum->amount_owing),
             monthlyExpense: Money::make(0)->add(...$financialObject->expenses->map->monthly_amount),
             toBePaidOut: $financialObject->liabilities->filter->isToBePaidOut()->isNotEmpty(),
+            isUnmappedLiability: is_null($financialObject->asset) && $financialObject->liabilities->contains->isSecured(),
         );
     }
 

@@ -29,6 +29,13 @@ export const Chip = (theme: Theme) => {
           },
         },
         {
+          props: { variant: 'light', color: 'warning' },
+          style: {
+            backgroundColor: theme.palette.warning.lighter,
+            color: theme.palette.warning.main,
+          },
+        },
+        {
           props: { variant: 'success' },
           style: {
             color: theme.palette.success.main,

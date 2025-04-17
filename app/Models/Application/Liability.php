@@ -226,6 +226,18 @@ class Liability extends Model
         return Kinds\Liability::tryFrom($this->kind_id)?->equals(Kinds\Liability::mortgageInvestment()) ?: false;
     }
 
+    public function isSecured(): bool
+    {
+        return in_array($this->liability_kind, [
+            Kinds\Liability::carLoan(),
+            Kinds\Liability::otherAssetLoan(),
+            Kinds\Liability::novatedLease(),
+            Kinds\Liability::lineOfCreditSecured(),
+            Kinds\Liability::mortgageInvestment(),
+            Kinds\Liability::mortgageOwnerOccupied(),
+        ]);
+    }
+
     public function isToBePaidOut(): bool
     {
         return filter_var($this->to_be_paid_out, FILTER_VALIDATE_BOOLEAN) ?: false;

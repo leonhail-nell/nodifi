@@ -20,20 +20,23 @@ class IndexGroupedRowData extends Data
         public Money $monthlyExpense,
         /** @var \App\ApplicationForms\AssetsAndLiabilities\Data\Responses\IndexRowData[] */
         public array $rows,
+        public bool $hasUnmappedLiability,
     ) {}
 
     public static function fromFinancialObjects(FinancialObject ...$financialObjects): self
     {
         $financialObjects = collect($financialObjects);
 
+        $financialRows = $financialObjects
+            ->map(IndexRowData::fromFinancialObject(...));
+
         return new self(
             assetValue: Money::make($financialObjects->sum(fn (FinancialObject $fo) => $fo->asset?->asset_value)),
             borrowed: Money::make($financialObjects->sum(fn (FinancialObject $fo) => $fo->liabilities->sum(fn (Liability $l) => $l->amount_borrowed->toFloat()))),
             owing: Money::make($financialObjects->sum(fn (FinancialObject $fo) => $fo->liabilities->sum->amount_owing)),
             monthlyExpense: Money::make(0)->add(...$financialObjects->flatMap(fn (FinancialObject $fo) => $fo->expenses->map->monthly_amount)),
-            rows: $financialObjects
-                ->map(IndexRowData::fromFinancialObject(...))
-                ->all()
+            rows: $financialRows->all(),
+            hasUnmappedLiability: $financialRows->contains->isUnmappedLiability,
         );
     }
 }

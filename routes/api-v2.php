@@ -5,6 +5,7 @@ use App\AccountSettings\Integrations\Http\Controllers as Integrations;
 use App\AccountSettings\Theme\Http\Controllers\GetThemeController;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers\GetUnmappedLiabilitiesController;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\InvestmentPropertyAsset;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Middleware\OwnerOccupiedPropertyAsset;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
@@ -203,6 +204,7 @@ Route::middleware('auth:mycrm,api')->group(function () {
                     Route::get('/people/{person:id}/download', AssetsAndLiabilities\DownloadPersonStatementOfPositionController::class)->name('person.download');
 
                     Route::post('/liabilities', AssetsAndLiabilities\CreateLiabilityController::class)->name('liabilities.store');
+                    Route::get('/liabilities/unmapped', GetUnmappedLiabilitiesController::class)->name('liabilities.unmapped');
                     Route::get('/liabilities/{liability:id}', AssetsAndLiabilities\GetLiabilityController::class)->name('liabilities.show');
                     Route::patch('/liabilities/{liability:id}', AssetsAndLiabilities\UpdateLiabilityController::class)->name('liabilities.update');
                     Route::delete('/liabilities/{liability:id}', AssetsAndLiabilities\DeleteLiabilityController::class)->name('liabilities.destroy');

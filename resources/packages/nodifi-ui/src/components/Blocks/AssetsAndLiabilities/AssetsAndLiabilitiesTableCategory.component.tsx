@@ -41,6 +41,10 @@ export const AssetsAndLiabilitiesTableCategory = ({
             </Typography>
 
             <Chip label={data.rows.length} size={'small'} variant={'light'} />
+
+            {data.hasUnmappedLiability && (
+              <Chip label={'Unmapped Liabilities'} size={'small'} color={'warning'} variant={'light'} />
+            )}
           </Stack>
         </TableCell>
         {showOwners && <TableCell {...columns.Owners}></TableCell>}

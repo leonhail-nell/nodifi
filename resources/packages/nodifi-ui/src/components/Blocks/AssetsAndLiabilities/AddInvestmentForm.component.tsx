@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
+import { NodifiEnumKindsAsset, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useApplicationType, useCreateInvestmentProperty } from '../../../hooks';
+import { useApplicationType, useCreateInvestmentProperty, useGetUnmappedLiabilities } from '../../../hooks';
 import { ComponentMapperFormProps } from '../../../pages';
 import { useNotifications } from '../../../providers';
 import {
@@ -31,6 +31,7 @@ export const AddInvestmentForm = ({
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { mutate: createInvestmentProperty, isLoading: createInvestmentPropertyIsLoading } =
     useCreateInvestmentProperty();
+  const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.InvestmentProperty);
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>({
@@ -117,7 +118,7 @@ export const AddInvestmentForm = ({
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <PropertyInvestmentForm applicants={applicants} />
+        <PropertyInvestmentForm applicants={applicants} unmappedLiabilities={unmappedLiabilities} />
       </FormProvider>
 
       <PageActions

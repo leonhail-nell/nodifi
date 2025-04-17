@@ -115,6 +115,25 @@ dataset('financialInstitutionProvider', function () {
     ];
 });
 
+it('identifies if liability is secured', function (callable $liability, bool $expected): void {
+    expect($liability()->isSecured())->toBe($expected);
+})->with([
+    'Credit Card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::creditCard()]), false],
+    'Fuel Card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::fuelCard()]), false],
+    'Line of credit' => [fn () => Liability::make(['kind_id' => Kinds\Liability::lineOfCreditUnsecured()]), false],
+    'Overdraft' => [fn () => Liability::make(['kind_id' => Kinds\Liability::overdraft()]), false],
+    'Store card' => [fn () => Liability::make(['kind_id' => Kinds\Liability::storeCard()]), false],
+    'Mortgage Investment' => [fn () => Liability::make(['kind_id' => Kinds\Liability::mortgageInvestment()]), true],
+    'Mortgage Owner Occupied' => [fn () => Liability::make(['kind_id' => Kinds\Liability::mortgageOwnerOccupied()]), true],
+    'Line of Credit - Secured' => [fn () => Liability::make(['kind_id' => Kinds\Liability::lineOfCreditSecured()]), true],
+    'Novated Lease' => [fn () => Liability::make(['kind_id' => Kinds\Liability::novatedLease()]), true],
+    'Car Loan' => [fn () => Liability::make(['kind_id' => Kinds\Liability::carLoan()]), true],
+    'Other Asset Loan' => [fn () => Liability::make(['kind_id' => Kinds\Liability::otherAssetLoan()]), true],
+    'Unsecured Personal Loan' => [fn () => Liability::make(['kind_id' => Kinds\Liability::unsecuredPersonalLoan()]), false],
+    'Other Loan' => [fn () => Liability::make(['kind_id' => Kinds\Liability::otherLoan()]), false],
+    'No Kind' => [fn () => Liability::make(['kind_id' => null]), false],
+]);
+
 dataset('propertyProvider', function () {
     return [
         'Owner occupied' => [fn () => Kinds\Liability::mortgageOwnerOccupied()],

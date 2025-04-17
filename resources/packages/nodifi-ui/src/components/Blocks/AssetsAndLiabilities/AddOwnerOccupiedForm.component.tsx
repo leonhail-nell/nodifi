@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
+import { NodifiEnumKindsAsset, TypeOfNodifiEnumKindsLiability } from '@nodifi/types';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { useApplicationType, useCreateOwnerOccupiedProperty } from '../../../hooks';
+import { useApplicationType, useCreateOwnerOccupiedProperty, useGetUnmappedLiabilities } from '../../../hooks';
 import { ComponentMapperFormProps } from '../../../pages';
 import { useNotifications } from '../../../providers';
 import {
@@ -31,6 +31,7 @@ export const AddOwnerOccupiedForm = ({
   const { isCommercial: isCommercialLending } = useApplicationType();
   const { mutate: createOwnerOccupiedProperty, isLoading: createOwnerOccupiedPropertyIsLoading } =
     useCreateOwnerOccupiedProperty();
+  const { data: unmappedLiabilities } = useGetUnmappedLiabilities(application, NodifiEnumKindsAsset.OwnerOccupied);
   const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType>({
@@ -119,7 +120,7 @@ export const AddOwnerOccupiedForm = ({
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
-        <MortgageOwnerOccupiedForm applicants={applicants} />
+        <MortgageOwnerOccupiedForm applicants={applicants} unmappedLiabilities={unmappedLiabilities} />
       </FormProvider>
 
       <PageActions

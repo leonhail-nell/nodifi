@@ -209,6 +209,7 @@ export { useDeleteAsset } from './ConsumerAsset/AssetsAndLiabilities/useDeleteAs
 export { useDeleteLiability } from './ConsumerAsset/AssetsAndLiabilities/useDeleteLiability';
 export { useDownloadBusinessStatementOfPosition } from './ConsumerAsset/AssetsAndLiabilities/useDownloadBusinessStatementOfPosition';
 export { useDownloadPersonStatementOfPosition } from './ConsumerAsset/AssetsAndLiabilities/useDownloadPersonStatementOfPosition';
+export { useGetUnmappedLiabilities } from './ConsumerAsset/AssetsAndLiabilities/useGetUnmappedLiabilities';
 export { useInvestmentProperty } from './ConsumerAsset/AssetsAndLiabilities/useInvestmentProperty';
 export { useLiability } from './ConsumerAsset/AssetsAndLiabilities/useLiability';
 export { useOwnerOccupiedProperty } from './ConsumerAsset/AssetsAndLiabilities/useOwnerOccupiedProperty';

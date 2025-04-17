@@ -896,11 +896,6 @@ parameters:
 			path: app/ApplicationForms/AssetsAndLiabilities/Http/Requests/SaveAssetRequest.php
 
 		-
-			message: "#^Parameter \\$application of static method App\\\\ApplicationForms\\\\Rules\\\\Ruleset\\:\\:assignedTo\\(\\) expects App\\\\Models\\\\Application\\\\Application\\|null, object\\|string\\|null given\\.$#"
-			count: 1
-			path: app/ApplicationForms/AssetsAndLiabilities/Http/Requests/SaveAssetRequest.php
-
-		-
 			message: "#^Parameter \\$asset of callable App\\\\ApplicationForms\\\\AssetsAndLiabilities\\\\Actions\\\\SaveAsset expects App\\\\Models\\\\Application\\\\Asset\\|null, object\\|string\\|null given\\.$#"
 			count: 1
 			path: app/ApplicationForms/AssetsAndLiabilities/Http/Requests/SaveAssetRequest.php
