@@ -53,12 +53,18 @@
             "Commercial - Sole Trader",
             "Commercial - Trust - Individual Trustee",
             "Commercial - Trust - Company Trustee",
+            "Commercial - Lending",
             null
           ],
           "readOnly": true
         },
         "type": {
-          "enum": ["Unsecured", "Asset Finance", null],
+          "enum": [
+            "Unsecured",
+            "Asset Finance",
+            "Unknown",
+            null
+          ],
           "readOnly": true
         },
         "brokerage": {
