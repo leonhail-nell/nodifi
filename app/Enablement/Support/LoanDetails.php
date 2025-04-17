@@ -62,7 +62,9 @@ final readonly class LoanDetails
             otherBankFees: new Money($request->input('feeRequirements.otherBankFees') ?: 0),
             paymentFrequency: Frequency::from($request->input('paymentFrequency')),
             paymentTerm: $request->integer('paymentTerm'),
-            settlementDate: $request->date('settlementDate'),
+            settlementDate: $application->status?->isClosedWon()
+                ? $request->date('settlementDate')
+                : $request->date('estimatedSettlement'),
             balloonMethod: FinancialMethod::tryFromNull($request->input('balloon.method')) ?: FinancialMethod::Dollar,
             balloonAmount: new Money($request->input('balloon.amount') ?: 0),
             balloonPercentage: $request->float('balloon.percentage'),

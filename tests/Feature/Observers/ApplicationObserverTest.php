@@ -20,6 +20,10 @@ describe(ApplicationObserver::class, function () {
             'settlement_date' => null,
         ]);
 
+        $application->loan->update([
+            'estimated_settlement' => null,
+        ]);
+
         $application->update([
             'status' => ApplicationStatus::closedWon(),
         ]);
@@ -41,5 +45,24 @@ describe(ApplicationObserver::class, function () {
 
         expect($application->settlement_date->toDateTimeString())
             ->toBe(Date::createFromTimeString('2024-10-11 11:00:00')->toDateTimeString());
+    });
+
+    it('will default the settlement date from the estimated settlement date', function () {
+        Date::setTestNow('2024-10-11 11:00:00');
+
+        $application = Application::factory()->consumerIndividual()->create([
+            'settlement_date' => null,
+        ]);
+
+        $application->loan->update([
+            'estimated_settlement' => Date::parse('2024-11-11'),
+        ]);
+
+        $application->update([
+            'status' => ApplicationStatus::closedWon(),
+        ]);
+
+        expect($application->settlement_date->toDateTimeString())
+            ->toBe(Date::createFromTimeString('2024-11-11 00:00:00')->toDateTimeString());
     });
 });

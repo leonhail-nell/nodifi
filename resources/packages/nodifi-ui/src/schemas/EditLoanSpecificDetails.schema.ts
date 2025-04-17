@@ -66,6 +66,7 @@ export const editLoanSpecificDetailsSchema = z.object({
   paymentTerm: z.string().refine((val) => Number(val) > 0, {
     message: 'The term must be above zero.',
   }),
+  estimatedSettlement: z.date().nullable().transform(dateInUtc),
   settlementDate: z.date().nullable(),
   maturityDate: z.date().nullable(),
 });

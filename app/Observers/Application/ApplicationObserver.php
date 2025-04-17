@@ -65,7 +65,7 @@ class ApplicationObserver
             && $application->status?->isClosedWon()
             && ! filled($application->settlement_date)
         ) {
-            $application->settlement_date = Date::now()->toImmutable();
+            $application->settlement_date = $application->loan?->estimated_settlement ?: Date::now()->toImmutable();
         }
 
         if ($application->isDirty('status')

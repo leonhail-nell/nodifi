@@ -5,6 +5,7 @@ import {
   EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
   EnumsFinancialMethod,
+  NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesFrequency,
   TypeOfEnumsApplicationsProductType,
 } from '@nodifi/types';
@@ -134,6 +135,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       lenderNotes: '',
       paymentFrequency: CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
       paymentTerm: '',
+      estimatedSettlement: null,
       settlementDate: null,
       maturityDate: null,
       feeRequirements: {
@@ -189,6 +191,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
           loanDetails.lenderDetailsData.paymentFrequency ?? CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
         paymentTerm: String(loanDetails.lenderDetailsData.paymentTerm ?? ''),
         settlementDate: loanDetails.settlementDate ? new Date(loanDetails.settlementDate) : null,
+        estimatedSettlement: loanDetails.estimatedSettlement ? new Date(loanDetails.estimatedSettlement) : null,
         maturityDate: null,
         feeRequirements: {
           saleType: loanDetails?.fundingRequirementsData?.saleType ?? null,
@@ -410,7 +413,10 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
             )}
 
             <LoanDetailsSection title="Term">
-              <LoanTermForm control={control} isClosed={applicationData.closed} />
+              <LoanTermForm
+                control={control}
+                isClosedWon={applicationData.status === NodifiEnumValuesApplicationStatus.ClosedWon}
+              />
             </LoanDetailsSection>
 
             <LoanDetailsSection title="Brokerage">

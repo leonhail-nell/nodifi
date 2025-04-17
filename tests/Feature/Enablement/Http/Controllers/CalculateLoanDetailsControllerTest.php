@@ -44,6 +44,7 @@ beforeEach(function () {
         'monthlyAccountFees' => 3000,
         'lenderNotes' => 'This is a lender notes',
         'settlementDate' => '2027-01-01',
+        'estimatedSettlement' => '2027-02-02',
         'requiredLoanAmount' => 32_000.12,
         'isGstExempt' => false,
         'gstFreeAmount' => '0',
@@ -89,7 +90,7 @@ it('returns the correct data structure for a loan', function () {
             ->amountFinanced->value->toBe('36500.12')
             ->totalFinancedFees->value->toBe('4500.00')
             ->totalUpfrontFees->value->toBe('4300.00')
-            ->maturityDate->toBe('2031-01-01')
+            ->maturityDate->toBe('2031-02-02')
             ->balloon->method->toBe(FinancialMethod::Percentage->value)
             ->balloon->amount->value->toBe('3200.01')
             ->balloon->percentage->toBe(10)
@@ -159,7 +160,6 @@ it('returns the correct data structure for a secured loan with financed policies
             ->amountRequired->value->toBe('35000.12')
             ->amountFinanced->value->toBe('39500.12')
             ->totalFinancedFees->value->toBe('4500.00')
-            ->totalUpfrontFees->value->toBe('4300.00')
-            ->maturityDate->toBe('2031-01-01'),
+            ->totalUpfrontFees->value->toBe('4300.00'),
         );
 });

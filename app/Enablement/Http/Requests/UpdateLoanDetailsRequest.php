@@ -153,6 +153,14 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'required',
                 'boolean',
             ],
+            'settlementDate' => [
+                'nullable',
+                'date',
+            ],
+            'estimatedSettlement' => [
+                'nullable',
+                'date',
+            ],
             'feeRequirements.personalLoanReason' => [
                 Rule::excludeIf($isNotPersonalLoan),
                 'nullable',

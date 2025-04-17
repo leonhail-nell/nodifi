@@ -216,6 +216,7 @@ describe(GetLoanDetailsController::class, function () {
         $lostApplication = Application::factory()->lost()->withLoan([
             'loan_type' => LoanType::unsecured(),
             'finance_for_business_purposes' => YesNo::No->value,
+            'estimated_settlement' => '2024-09-09',
         ])->create([
             'settlement_date' => null,
             'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
@@ -224,6 +225,7 @@ describe(GetLoanDetailsController::class, function () {
         $settledApplication = Application::factory()->settled()->withLoan([
             'loan_type' => LoanType::unsecured(),
             'finance_for_business_purposes' => YesNo::No->value,
+            'estimated_settlement' => null,
         ])->create([
             'settlement_date' => '2024-09-10',
             'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
@@ -239,7 +241,8 @@ describe(GetLoanDetailsController::class, function () {
                     ->id->toBe($lostApplication->loan->id)
                     ->isApplicationClosed->toBeTrue()
                     ->isUnsecured->toBeTrue()
-                    ->settlementDate->toBeNull();
+                    ->settlementDate->toBeNull()
+                    ->estimatedSettlement->toBe('2024-09-09');
             });
 
         getJson(route('api.v2.applications.enablement.loan-details', [
@@ -250,7 +253,8 @@ describe(GetLoanDetailsController::class, function () {
                     ->id->toBe($settledApplication->loan->id)
                     ->isApplicationClosed->toBeTrue()
                     ->isUnsecured->toBeTrue()
-                    ->settlementDate->toBe('2024-09-10');
+                    ->settlementDate->toBe('2024-09-10')
+                    ->estimatedSettlement->toBeNull();
             });
     });
 });

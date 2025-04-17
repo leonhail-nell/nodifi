@@ -14,10 +14,10 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 interface LoanTermFormProps {
   control: Control<EditLoanSpecificDetailsSchemaType>;
-  isClosed: boolean;
+  isClosedWon: boolean;
 }
 
-export const LoanTermForm = ({ control, isClosed }: LoanTermFormProps) => {
+export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
   const { errors } = useFormState({ control });
 
   const paymentFrequency = useWatch({ control, name: 'paymentFrequency' });
@@ -89,21 +89,41 @@ export const LoanTermForm = ({ control, isClosed }: LoanTermFormProps) => {
         </LayoutGridItem>
 
         <LayoutGridItem size={{ xs: 12, sm: 6, xl: 4 }}>
-          <FieldWrapper
-            fieldId={'settlementDate'}
-            label={isClosed ? 'Settlement' : 'Estimated Settlement'}
-            error={!!errors.settlementDate}
-            errorMessage={errors.settlementDate?.message}
-            renderField={(error, id) => (
-              <DatePickerField
-                id={id}
-                control={control}
-                name={'settlementDate'}
-                format={DateFormat.DAY_MONTH_YEAR}
-                error={error}
-              />
-            )}
-          />
+          {isClosedWon && (
+            <FieldWrapper
+              fieldId={'settlementDate'}
+              label={'Settlement'}
+              error={!!errors.settlementDate}
+              errorMessage={errors.settlementDate?.message}
+              renderField={(error, id) => (
+                <DatePickerField
+                  id={id}
+                  control={control}
+                  name={'settlementDate'}
+                  format={DateFormat.DAY_MONTH_YEAR}
+                  error={error}
+                />
+              )}
+            />
+          )}
+
+          {!isClosedWon && (
+            <FieldWrapper
+              fieldId={'estimatedSettlement'}
+              label={'Estimated Settlement'}
+              error={!!errors.estimatedSettlement}
+              errorMessage={errors.estimatedSettlement?.message}
+              renderField={(error, id) => (
+                <DatePickerField
+                  id={id}
+                  control={control}
+                  name={'estimatedSettlement'}
+                  format={DateFormat.DAY_MONTH_YEAR}
+                  error={error}
+                />
+              )}
+            />
+          )}
         </LayoutGridItem>
       </LayoutGrid>
     </>

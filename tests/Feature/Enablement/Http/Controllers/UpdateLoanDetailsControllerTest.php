@@ -52,7 +52,8 @@ beforeEach(function () {
         'monthlyRepayment' => 1768.50,
         'monthlyAccountFees' => 3000,
         'lenderNotes' => 'This is a lender notes',
-        'settlementDate' => '2027-01-01',
+        'estimatedSettlement' => '2027-01-01',
+        'settlementDate' => '2027-02-02',
         'isGstExempt' => false,
         'gstFreeAmount' => '0',
         'isCarLoan' => false,
@@ -105,7 +106,8 @@ describe(UpdateLoanDetailsController::class, function () {
                     ->id->toBe($application->loan->id)
                     ->productType->toBe(ProductType::ChattelMortgageSSA->value)
                     ->isUnsecured->toBeFalse()
-                    ->settlementDate->toBe('2027-01-01')
+                    ->settlementDate->toBeNull()
+                    ->estimatedSettlement->toBe('2027-01-01')
                     ->lenderDetailsData->loanReference->toBe('A-01234567')
                     ->lenderDetailsData->paymentTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
                     ->lenderDetailsData->balloon->amount->value->toBe('1000.00')

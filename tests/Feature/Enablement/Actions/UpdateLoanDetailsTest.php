@@ -91,6 +91,7 @@ describe(UpdateLoanDetails::class, function () {
                 lenderRebate: Money::make('1000'),
                 lenderNotes: 'This is a lender notes',
                 settlementDate: Date::parse('2020-01-01'),
+                estimatedSettlement: Date::parse('2020-02-02'),
                 isGstExempt: false,
                 gstFreeAmount: new Money(0),
                 isCarLoan: false,
@@ -98,6 +99,9 @@ describe(UpdateLoanDetails::class, function () {
                 isFuelEfficient: false,
             )
         );
+
+        expect($loan->application)
+            ->settlement_date->toBeNull();
 
         expect($loan)
             ->product_type->toBe(ProductType::ConsumerLoan)
@@ -129,7 +133,8 @@ describe(UpdateLoanDetails::class, function () {
             ->ppsr_fee_financed->toBeFalse()
             ->actual_other_bank_fees->toBe(100.0)
             ->other_bank_fees_financed->toBeTrue()
-            ->submission_comments->toBe('This is a lender notes');
+            ->submission_comments->toBe('This is a lender notes')
+            ->estimated_settlement->format('Y-m-d')->toBe('2020-02-02');
     });
 
     it('will allows the user to update loan values if given parameter is null', function () {
@@ -167,6 +172,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 // We don't allow these parameters to be null.
                 paymentTerm: LoanTerm::TERM_24_MONTHS->value,
                 paymentFrequency: Frequency::monthly(),
@@ -238,6 +244,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 isGstExempt: false,
                 gstFreeAmount: new Money(0),
                 isCarLoan: false,
@@ -300,6 +307,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 isGstExempt: false,
                 gstFreeAmount: new Money(0),
                 isCarLoan: false,
@@ -367,6 +375,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 isGstExempt: false,
                 gstFreeAmount: new Money(0),
                 isCarLoan: false,
@@ -421,6 +430,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 paymentTerm: 15, // 6.9 months.
                 paymentFrequency: Frequency::fortnightly(),
                 isGstExempt: false,
@@ -465,6 +475,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 paymentTerm: 14, // 6.5 months.
                 paymentFrequency: Frequency::fortnightly(),
                 isGstExempt: false,
@@ -535,6 +546,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 paymentTerm: 14, // 6.5 months.
                 paymentFrequency: Frequency::fortnightly(),
 
@@ -712,6 +724,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 paymentTerm: 60,
                 paymentFrequency: Frequency::monthly(),
                 isGstExempt: false,
@@ -772,6 +785,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 paymentTerm: 60,
                 paymentFrequency: Frequency::monthly(),
                 isGstExempt: false,
@@ -877,6 +891,7 @@ describe(UpdateLoanDetails::class, function () {
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 paymentTerm: 60,
                 paymentFrequency: Frequency::monthly(),
                 isGstExempt: false,
@@ -943,6 +958,7 @@ it('sets valid brokerage values', function (
             otherBankFeesFinanced: null,
             lenderRebate: null,
             settlementDate: null,
+            estimatedSettlement: null,
             paymentTerm: 60,
             paymentFrequency: Frequency::monthly(),
             isGstExempt: false,
@@ -1085,6 +1101,7 @@ it('cannot set a consumer product type for a commercial application', function (
                 otherBankFeesFinanced: null,
                 lenderRebate: null,
                 settlementDate: null,
+                estimatedSettlement: null,
                 paymentTerm: 60,
                 paymentFrequency: Frequency::monthly(),
                 isGstExempt: false,

@@ -76,6 +76,7 @@ class Loan extends Model
         'brokerage_gst_method',
         'brokerage_percentage',
         'itc_applies',
+        'estimated_settlement',
     ];
 
     protected $touches = ['application'];
@@ -168,6 +169,7 @@ class Loan extends Model
         'lct_applies',
         'is_fuel_efficient',
         'actual_lender_id',
+        'estimated_settlement',
     ];
 
     /**
@@ -272,6 +274,7 @@ class Loan extends Model
         'is_car_loan' => 'boolean',
         'lct_applies' => 'boolean',
         'is_fuel_efficient' => 'boolean',
+        'estimated_settlement' => 'date:Y-m-d',
     ];
 
     public static function foreignKeyName()
