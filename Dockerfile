@@ -45,7 +45,7 @@ RUN npm i -g bun@1.2.4
 RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
     bun install && \
     bun pdf && \
-    bun --filter @nodifi/ui build && \
+    bun --filter @nodifi/features build && \
     bun --filter @nodifi/inertia build && \
     bun --filter @nodifi/inertia widget:build
 
@@ -94,6 +94,6 @@ RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_
     fi
 
 COPY --chown=www-data:www-data --from=node_build /app/public/assets/css /var/www/html/public/assets/css
-COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-ui/dist /var/www/html/nodifi-ui/dist
+COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-features/dist /var/www/html/nodifi-features/dist
 COPY --chown=www-data:www-data --from=node_build /app/public/build /var/www/html/public/build
 COPY --chown=www-data:www-data --from=node_build /app/public/widget /var/www/html/public/widget
