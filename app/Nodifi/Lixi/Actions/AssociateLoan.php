@@ -23,16 +23,24 @@ class AssociateLoan extends LixiAction
     {
         $this->loanType = ReferralHubLoanType::tryFromName($this->request->input('loans.loanType') ?: '');
 
+        $loanDetails = $this->getPackage()->loanDetails();
+
         $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
             'kind_id' => $this->getLoanKind(),
             'loan_type' => $this->getLoanType()->value,
             'lead_purpose' => $this->request->input('loans.product'),
             'finance_for_business_purposes' => (YesNo::fromBooleanValue($this->isFinanceForBusinessPurposes()) ?: YesNo::No)->value,
+            'actual_required_loan_amount' => $loanDetails->amountRequested,
+            'actual_term_months' => $loanDetails->term?->toMonths(),
         ]));
     }
 
     protected function isFinanceForBusinessPurposes(): bool
     {
+        if ($this->getPackage()->loanDetails()->loanPurpose?->isForBusinessPurposes() ?: false) {
+            return true;
+        }
+
         if ($this->getPackage()->applicant()->isBusiness()) {
             return true;
         }
@@ -52,6 +60,7 @@ class AssociateLoan extends LixiAction
             filled($this->loanType) => $this->loanType->toLoanType(),
             $this->request->filled('loans.type') => LoanType::from($this->request->input('loans.type')),
             $this->request->input('loans.application_type') === ApplicationType::commercialLending()->value => LoanType::unknown(),
+            filled($loanType = $this->getPackage()->loanDetails()->loanType) => LoanType::tryFrom($loanType->toNodifi() ?: '') ?: LoanType::assetFinance(),
             default => LoanType::assetFinance(),
         };
     }

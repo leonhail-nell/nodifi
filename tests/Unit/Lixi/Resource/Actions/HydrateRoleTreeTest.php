@@ -22,211 +22,243 @@ uses(
     MocksSnowflakes::class,
 )->group('Lixi', 'Lixi-Action');
 
-it('correctly hydrates trust applicant role tree', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        $application = Application::factory()->has(Loan::factory()->trust()->commercial())->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-4996-asset-finance')));
+describe(HydrateRoleTree::class, function () {
+    it('correctly hydrates trust applicant role tree', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->has(Loan::factory()->trust()->commercial())->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-4996-asset-finance')));
 
-    /** @var \App\Models\Application\Trust $trust */
-    $traveler->setFamResource(
-        'Family_372548',
-        ($trust = $application->trusts()->save(Trust::factory()->make()))->getKey()
-    );
+        /** @var \App\Models\Application\Trust $trust */
+        $traveler->setFamResource(
+            'Family_372548',
+            ($trust = $application->trusts()->save(Trust::factory()->make()))->getKey()
+        );
 
-    // Add the applicant to the loan here, which is otherwise done by AssociateTrustApplicants
-    AddApplicationPart::make($application)->add($trust)->toLoan()->asPrimaryApplicant()->save();
+        // Add the applicant to the loan here, which is otherwise done by AssociateTrustApplicants
+        AddApplicationPart::make($application)->add($trust)->toLoan()->asPrimaryApplicant()->save();
 
-    // Family_372548 beneficiaries
-    $traveler->setFamResource(
-        'Family_9446750',
-        $application->people()->save(Person::factory()->make())->getKey()
-    );
+        // Family_372548 beneficiaries
+        $traveler->setFamResource(
+            'Family_9446750',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
 
-    $traveler->setFamResource(
-        'Family_370232',
-        ($beneficiary1 = $application->businesses()->save(Business::factory()->make()))->getKey()
-    );
+        $traveler->setFamResource(
+            'Family_370232',
+            ($beneficiary1 = $application->businesses()->save(Business::factory()->make()))->getKey()
+        );
 
-    //   Family_370232 beneficial owners
-    $traveler->setFamResource(
-        'Family_9501643',
-        $application->people()->save(Person::factory()->make())->getKey()
-    );
+        //   Family_370232 beneficial owners
+        $traveler->setFamResource(
+            'Family_9501643',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
 
-    $traveler->setFamResource(
-        'Family_370228',
-        $application->businesses()->save(Business::factory()->make())->getKey()
-    );
+        $traveler->setFamResource(
+            'Family_370228',
+            $application->businesses()->save(Business::factory()->make())->getKey()
+        );
 
-    $traveler->setFamResource(
-        'Family_371181',
-        $application->businesses()->save(Business::factory()->make())->getKey()
-    );
-    //   End Family_370232 beneficial owners
+        $traveler->setFamResource(
+            'Family_371181',
+            $application->businesses()->save(Business::factory()->make())->getKey()
+        );
+        //   End Family_370232 beneficial owners
 
-    $traveler->setFamResource(
-        'Family_372701',
-        ($beneficiary2 = $application->businesses()->save(Business::factory()->make()))->getKey()
-    );
+        $traveler->setFamResource(
+            'Family_372701',
+            ($beneficiary2 = $application->businesses()->save(Business::factory()->make()))->getKey()
+        );
 
-    //   Family_372701 beneficial owners
-    $traveler->setFamResource(
-        'Family_9435275',
-        $application->people()->save(Person::factory()->make())->getKey()
-    );
-    //   End Family_372701 beneficial owners
-    // End Family_372548 beneficiaries
+        //   Family_372701 beneficial owners
+        $traveler->setFamResource(
+            'Family_9435275',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
+        //   End Family_372701 beneficial owners
+        // End Family_372548 beneficiaries
 
-    // Family_372548 trustees
-    $traveler->setFamResource(
-        'Family_8583472',
-        $application->people()->save(Person::factory()->make())->getKey()
-    );
+        // Family_372548 trustees
+        $traveler->setFamResource(
+            'Family_8583472',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
 
-    $traveler->setFamResource(
-        'Family_372874',
-        $application->businesses()->save(Business::factory()->make())->getKey()
-    );
-    // End Family_372548 trustees
+        $traveler->setFamResource(
+            'Family_372874',
+            $application->businesses()->save(Business::factory()->make())->getKey()
+        );
+        // End Family_372548 trustees
 
-    $this->invokeAction(HydrateRoleTree::class, $traveler);
+        $this->invokeAction(HydrateRoleTree::class, $traveler);
 
-    expect($application->refresh())
-        ->applicants->toHaveCount(1)
-        ->trustees->toHaveCount(2)
-        ->beneficiaries->toHaveCount(7);
+        expect($application->refresh())
+            ->applicants->toHaveCount(1)
+            ->trustees->toHaveCount(2)
+            ->beneficiaries->toHaveCount(7);
 
-    expect($trust->refresh())
-        ->parentParts->where('kind_id', Kinds\Part::applicant())->toHaveCount(1)
-        ->trustees->toHaveCount(2)
-        ->beneficiaries->toHaveCount(3);
+        expect($trust->refresh())
+            ->parentParts->where('kind_id', Kinds\Part::applicant())->toHaveCount(1)
+            ->trustees->toHaveCount(2)
+            ->beneficiaries->toHaveCount(3);
 
-    expect($beneficiary1->refresh())
-        ->beneficiaries->toHaveCount(3);
+        expect($beneficiary1->refresh())
+            ->beneficiaries->toHaveCount(3);
 
-    expect($beneficiary2->refresh())
-        ->beneficiaries->toHaveCount(1);
-});
+        expect($beneficiary2->refresh())
+            ->beneficiaries->toHaveCount(1);
+    });
 
-it('correctly hydrates company applicant role tree', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-8126-asset-finance')));
+    it('correctly hydrates company applicant role tree', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-8126-asset-finance')));
 
-    /** @var \App\Models\Application\Business $business */
-    $traveler->setFamResource(
-        'Family_176273',
-        ($business = $application->businesses()->save(Business::factory()->make()))->getKey()
-    );
+        /** @var \App\Models\Application\Business $business */
+        $traveler->setFamResource(
+            'Family_176273',
+            ($business = $application->businesses()->save(Business::factory()->make()))->getKey()
+        );
 
-    // Add the applicant to the loan here, which is otherwise done by AssociateTrustApplicants
-    AddApplicationPart::make($application)->add($business)->toLoan()->asPrimaryApplicant()->save();
+        // Add the applicant to the loan here, which is otherwise done by AssociateTrustApplicants
+        AddApplicationPart::make($application)->add($business)->toLoan()->asPrimaryApplicant()->save();
 
-    // Family_176273 Director
-    $traveler->setFamResource(
-        'Family_5150752',
-        $application->people()->save(Person::factory()->make())->getKey()
-    );
+        // Family_176273 Director
+        $traveler->setFamResource(
+            'Family_5150752',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
 
-    // Family_176273 shareholders
-    //   Family_194809 shareholder
-    $traveler->setFamResource(
-        'Family_194809',
-        ($shareholder = $application->businesses()->save(Business::factory()->make()))->getKey()
-    );
+        // Family_176273 shareholders
+        //   Family_194809 shareholder
+        $traveler->setFamResource(
+            'Family_194809',
+            ($shareholder = $application->businesses()->save(Business::factory()->make()))->getKey()
+        );
 
-    //   Family_194809 beneficiaries
-    //     Family_194809 beneficiary 1
-    $traveler->setFamResource(
-        'Family_2726976',
-        $application->people()->save(Person::factory()->make())->getKey()
-    );
+        //   Family_194809 beneficiaries
+        //     Family_194809 beneficiary 1
+        $traveler->setFamResource(
+            'Family_2726976',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
 
-    //     Family_194809 beneficiary 2
-    $traveler->setFamResource(
-        'Family_275279',
-        $application->businesses()->save(Business::factory()->make())->getKey()
-    );
-    //   End Family_194809 beneficiaries
-    // End Family_176273 shareholders
+        //     Family_194809 beneficiary 2
+        $traveler->setFamResource(
+            'Family_275279',
+            $application->businesses()->save(Business::factory()->make())->getKey()
+        );
+        //   End Family_194809 beneficiaries
+        // End Family_176273 shareholders
 
-    $this->invokeAction(HydrateRoleTree::class, $traveler);
+        $this->invokeAction(HydrateRoleTree::class, $traveler);
 
-    expect($application->refresh())
-        ->applicants->toHaveCount(1)
-        ->directors->toHaveCount(1)
-        ->beneficiaries->toHaveCount(3);
+        expect($application->refresh())
+            ->applicants->toHaveCount(1)
+            ->directors->toHaveCount(1)
+            ->beneficiaries->toHaveCount(3);
 
-    expect($business->refresh())
-        ->parentParts->where('kind_id', Kinds\Part::applicant())->toHaveCount(1)
-        ->directors->toHaveCount(1)
-        ->beneficiaries->toHaveCount(1);
+        expect($business->refresh())
+            ->parentParts->where('kind_id', Kinds\Part::applicant())->toHaveCount(1)
+            ->directors->toHaveCount(1)
+            ->beneficiaries->toHaveCount(1);
 
-    expect($shareholder->refresh())
-        ->beneficiaries->toHaveCount(2);
-});
+        expect($shareholder->refresh())
+            ->beneficiaries->toHaveCount(2);
+    });
 
-it('correctly hydrates directors who are guarantors', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-17575-commercial-finance')));
+    it('correctly hydrates directors who are guarantors', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-17575-commercial-finance')));
 
-    /** @var \App\Models\Application\Business $business */
-    $traveler->setFamResource(
-        'Family_396411',
-        ($business = $application->businesses()->save(Business::factory()->make()))->getKey()
-    );
+        /** @var \App\Models\Application\Business $business */
+        $traveler->setFamResource(
+            'Family_396411',
+            ($business = $application->businesses()->save(Business::factory()->make()))->getKey()
+        );
 
-    // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
-    AddApplicationPart::make($application)->add($business)->toLoan()->asPrimaryApplicant()->save();
+        // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
+        AddApplicationPart::make($application)->add($business)->toLoan()->asPrimaryApplicant()->save();
 
-    // Family_10600248 Director, Shareholder
-    $traveler->setFamResource(
-        'Family_10600248',
-        $application->people()->save(Person::factory()->make())->getKey()
-    );
+        // Family_10600248 Director, Shareholder
+        $traveler->setFamResource(
+            'Family_10600248',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
 
-    // Family_10600252 Director, Shareholder
-    $traveler->setFamResource(
-        'Family_10600252',
-        $application->people()->save(Person::factory()->make())->getKey()
-    );
+        // Family_10600252 Director, Shareholder
+        $traveler->setFamResource(
+            'Family_10600252',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
 
-    $this->invokeAction(HydrateRoleTree::class, $traveler);
+        $this->invokeAction(HydrateRoleTree::class, $traveler);
 
-    expect($application->refresh())
-        ->applicants->toHaveCount(1)
-        ->directors->toHaveCount(2)
-        ->beneficiaries->toHaveCount(2);
+        expect($application->refresh())
+            ->applicants->toHaveCount(1)
+            ->directors->toHaveCount(2)
+            ->beneficiaries->toHaveCount(2);
 
-    expect($business->refresh())
-        ->parentParts->where('kind_id', Kinds\Part::applicant())->toHaveCount(1)
-        ->directors->toHaveCount(2)
-        ->beneficiaries->toHaveCount(2);
-});
+        expect($business->refresh())
+            ->parentParts->where('kind_id', Kinds\Part::applicant())->toHaveCount(1)
+            ->directors->toHaveCount(2)
+            ->beneficiaries->toHaveCount(2);
+    });
 
-it('creates financial scorecards for related companies', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-16247-commercial-finance')));
+    it('creates financial scorecards for related companies', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-16247-commercial-finance')));
 
-    /** @var \App\Models\Application\Business $primaryApplication */
-    $traveler->setFamResource(
-        'Family_394526',
-        ($primaryApplication = $application->businesses()->save(Business::factory()->make()))->getKey()
-    );
+        /** @var \App\Models\Application\Business $primaryApplication */
+        $traveler->setFamResource(
+            'Family_394526',
+            ($primaryApplication = $application->businesses()->save(Business::factory()->make()))->getKey()
+        );
 
-    // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
-    AddApplicationPart::make($application)->add($primaryApplication)->toLoan()->asPrimaryApplicant()->save();
+        // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
+        AddApplicationPart::make($application)->add($primaryApplication)->toLoan()->asPrimaryApplicant()->save();
 
-    /** @var \App\Models\Application\Business $relatedCompany */
-    // Family_Family_383247 Shareholder
-    $traveler->setFamResource(
-        'Family_394527',
-        ($relatedCompany = $application->businesses()->save(Business::factory()->make()))->getKey()
-    );
+        /** @var \App\Models\Application\Business $relatedCompany */
+        // Family_Family_383247 Shareholder
+        $traveler->setFamResource(
+            'Family_394527',
+            ($relatedCompany = $application->businesses()->save(Business::factory()->make()))->getKey()
+        );
 
-    $this->invokeAction(HydrateRoleTree::class, $traveler);
+        $this->invokeAction(HydrateRoleTree::class, $traveler);
 
-    expect($relatedCompany->financialScorecard())->not->toBeNull();
+        expect($relatedCompany->financialScorecard())->not->toBeNull();
+    });
+
+    it('hydrates guarantor from loan details', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            $application = Application::factory()->has(Loan::factory()->company()->commercial())->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-pkg-001-simple-business')));
+
+        /** @var \App\Models\Application\Business $primaryApplicant */
+        $traveler->setFamResource(
+            'COMPANY-001',
+            ($primaryApplicant = $application->businesses()->save(Business::factory()->make()))->getKey()
+        );
+
+        // Add the applicant to the loan here, which is otherwise done by AssociateCompanyApplicants
+        AddApplicationPart::make($application)->add($primaryApplicant)->toLoan()->asPrimaryApplicant()->save();
+
+        /** @var \App\Models\Application\Person $guarantor */
+        // PERSON-001 Guarantor
+        $traveler->setFamResource(
+            'PERSON-001',
+            $application->people()->save(Person::factory()->make())->getKey()
+        );
+
+        $this->invokeAction(HydrateRoleTree::class, $traveler);
+
+        expect($application->refresh())
+            ->guarantors->toHaveCount(1);
+
+        expect($primaryApplicant->refresh())
+            ->guarantors->toHaveCount(1);
+    });
 });

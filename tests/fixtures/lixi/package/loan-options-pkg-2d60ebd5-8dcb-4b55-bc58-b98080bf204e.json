@@ -1,0 +1,356 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "pkg-2d60ebd5-8dcb-4b55-bc58-b98080bf204e",
+    "Publisher": {
+      "@CompanyName": "Loan Options",
+      "@LIXICode": "LOANOPTIONS",
+      "@PublishedDateTime": "2025-04-09T06:43:28.761Z",
+      "Software": {
+        "@LIXICode": "NSMIDO6",
+        "@Name": "Loan Options Platform",
+        "@Version": "1.0"
+      }
+    },
+    "Recipient": [
+      {
+        "@LIXICode": "TARGETLENDER",
+        "@SequenceNumber": 1
+      }
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.60"
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Content": {
+      "Application": {
+        "@UniqueID": "app-9c1aa734-1f3f-4bc9-a44d-0bcc97310d74",
+        "Address": [
+          {
+            "@UniqueID": "addr-pers-fc65644a-7628-4d72-839b-df5dd4ba53ea",
+            "@SequenceNumber": 1,
+            "@Type": "Standard",
+            "@Country": "AU",
+            "@AustralianState": "QLD",
+            "@Suburb": "Brisbane City",
+            "@AustralianPostCode": "4000",
+            "Standard": {
+              "@StreetNumber": "111",
+              "@StreetName": "Eagle"
+            }
+          }
+        ],
+        "PersonApplicant": [
+          {
+            "@UniqueID": "person-5965c8ed-ac67-4eff-a8ff-47446c089438",
+            "@SequenceNumber": 1,
+            "@ApplicantType": "Borrower",
+            "@PrimaryApplicant": "Yes",
+            "PersonName": {
+              "@FirstName": "Jack",
+              "@Surname": "Hamblin",
+              "@NameTitle": "Mr"
+            },
+            "@DateOfBirth": "1996-01-01",
+            "@Gender": "Male",
+            "@MaritalStatus": "Single",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "EmailAddress": [
+                {
+                  "@UniqueID": "email-8848a15e-138c-440f-b390-58ae20164ec4",
+                  "@SequenceNumber": 1,
+                  "@Email": "jack+2@loanoptions.ai",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@Number": "0423945042",
+                "@CountryCode": "61"
+              },
+              "CurrentAddress": {
+                "@x_ResidentialAddress": "addr-pers-fc65644a-7628-4d72-839b-df5dd4ba53ea",
+                "@HousingStatus": "Own Home",
+                "Duration": {
+                  "@Length": 120,
+                  "@Units": "Months"
+                }
+              },
+              "PriorAddress": []
+            },
+            "Employment": [
+              {
+                "PAYG": {
+                  "@UniqueID": "payg-7ecbbd8c-7f9a-41d9-aedc-5382b05e9fca",
+                  "@SequenceNumber": 1,
+                  "@Status": "Primary",
+                  "@Occupation": "test",
+                  "@x_Employer": "employer-95b78aed-429b-4077-ac5e-1b7f582d2af9",
+                  "Duration": {
+                    "@Length": 120,
+                    "@Units": "Months"
+                  },
+                  "@Basis": "Full Time",
+                  "@PositionTitle": "test",
+                  "Income": {
+                    "@GrossSalaryAmount": 1111111,
+                    "@GrossSalaryFrequency": "Weekly"
+                  }
+                }
+              }
+            ],
+            "ProofOfIdentity": [
+              {
+                "@UniqueID": "poi-dl-e24f1078-0308-4c98-9090-9d8ba1350912",
+                "@SequenceNumber": 1,
+                "@DocumentType": "Australian Drivers Licence",
+                "@DocumentNumber": "123123",
+                "@AustralianStateOfIssue": "ACT",
+                "@ExpiryDate": "2100-11-11"
+              }
+            ],
+            "Privacy": {
+              "@AllowCreditCheck": "Yes",
+              "@CreditAuthoritySigned": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "CreditHistory": [
+              {
+                "@UniqueID": "credHist-702009b3-7d26-4c92-b019-b4387fa774f9",
+                "@SequenceNumber": 1,
+                "@Issue": "Default",
+                "@Details": "PREV_COMP_CREDIT"
+              }
+            ],
+            "@x_Household": "household-03e9b8aa-5da5-45ec-8a1e-66f34eef6be9"
+          }
+        ],
+        "Household": [
+          {
+            "@UniqueID": "household-03e9b8aa-5da5-45ec-8a1e-66f34eef6be9",
+            "@SequenceNumber": 1,
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "ExpenseDetails": {
+              "LivingExpense": [
+                {
+                  "@UniqueID": "exp-bbf5e0d4-9ef5-4694-8c70-10b21fa46f8f",
+                  "@SequenceNumber": 1,
+                  "@Category": "General Basic Insurances",
+                  "@Amount": 1111,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-5965c8ed-ac67-4eff-a8ff-47446c089438"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-986744eb-a9d1-4788-a798-f9cdec9d3ff6",
+                  "@SequenceNumber": 2,
+                  "@Category": "Transport",
+                  "@Amount": 111,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-5965c8ed-ac67-4eff-a8ff-47446c089438"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-c5ec2a7d-f10a-47e4-ac02-d6db878ce44c",
+                  "@SequenceNumber": 3,
+                  "@Category": "Private Schooling and Tuition",
+                  "@Amount": 111,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-5965c8ed-ac67-4eff-a8ff-47446c089438"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-f95a2a96-920d-44fa-a5be-b79773aea781",
+                  "@SequenceNumber": 4,
+                  "@Category": "Other",
+                  "@Amount": 11,
+                  "@Frequency": "Monthly",
+                  "@Description": "other",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-5965c8ed-ac67-4eff-a8ff-47446c089438"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@UniqueID": "loan-3f20c0f4-e845-41df-bc0f-634c605bfba4",
+            "@SequenceNumber": 1,
+            "@LoanType": "Personal Loan",
+            "@AmountRequested": 50000,
+            "Term": {
+              "@TotalTermDuration": 5,
+              "@TotalTermUnits": "Years",
+              "@PaymentType": "Principal and Interest"
+            },
+            "LoanPurpose": {
+              "@PrimaryPurpose": "Personal",
+              "@NCCPStatus": "Regulated"
+            },
+            "LendingPurpose": [
+              {
+                "@SequenceNumber": 1,
+                "@Description": "Personal Use",
+                "@PurposeAmount": 50000
+              }
+            ],
+            "ProposedRepayment": {},
+            "Security": []
+          }
+        ],
+        "Liability": [],
+        "RealEstateAsset": [],
+        "NonRealEstateAsset": [],
+        "ContributionFunds": [],
+        "Overview": {},
+        "SalesChannel": {
+          "@Type": "Referral Partner",
+          "Introducer": {
+            "@ContactName": "Loan Options",
+            "@IntroducerID": "LOANOPTIONS"
+          }
+        },
+        "RelatedCompany": [
+          {
+            "@UniqueID": "employer-95b78aed-429b-4077-ac5e-1b7f582d2af9",
+            "@SequenceNumber": 1,
+            "@CompanyName": "TEST",
+            "Contact": {}
+          }
+        ],
+        "RelatedPerson": [],
+        "Summary": {
+          "RolledUpAmounts": {},
+          "Fee": [],
+          "Signature": []
+        },
+        "OtherIncome": [
+          {
+            "@UniqueID": "otherInc-c2190e8f-1107-420f-ab25-7c8881c439ee",
+            "@SequenceNumber": 1,
+            "@Type": "Other Income",
+            "@Amount": 222,
+            "@Frequency": "Weekly",
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-5965c8ed-ac67-4eff-a8ff-47446c089438"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Attachment": [
+      {
+        "@UniqueID": "att-c3c207e1-f2f2-4650-a870-ca3e9114225f",
+        "@SequenceNumber": 1,
+        "@Filename": "doc-b33d714c-3eb9-4fa4-958a-40a682f15880-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-eeb6e51c-4285-4580-82b9-a2884e1e2b50",
+        "@SequenceNumber": 2,
+        "@Filename": "creditGuide-doc-67f5bf43348bd09fd14c9176-1744158538810.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditGuide",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-945bf1b0-0ff1-47ee-8634-c3db1f958cf4",
+        "@SequenceNumber": 3,
+        "@Filename": "brokerPrivacyDisclosure-doc-67f5bf43348bd09fd14c9176-1744158539328.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "brokerPrivacyDisclosure",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-ecc7e8ca-bd95-41d2-bcdb-e5e3cde68423",
+        "@SequenceNumber": 4,
+        "@Filename": "creditQuote-doc-67f5bf43348bd09fd14c9176-1744158539845.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditQuote",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-41c56843-7779-4e49-b2b4-1ffce9fc6272",
+        "@SequenceNumber": 5,
+        "@Filename": "doc-77a0f622-3fa3-400b-b78a-3bb8e45fa03b-credit_reportpdf",
+        "@MediaType": "application/octet-stream",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Equifax Credit Report",
+            "@Description": "CreditReport",
+            "@SequenceNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

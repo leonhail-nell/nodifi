@@ -1,0 +1,239 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "pkg-3ba47b7e-9eb5-45a6-9607-b54c0b2da01b",
+    "Publisher": {
+      "@CompanyName": "Loan Options",
+      "@LIXICode": "LOANOPTIONS",
+      "@PublishedDateTime": "2025-04-09T06:43:28.069Z",
+      "Software": {
+        "@LIXICode": "NSMIDO6",
+        "@Name": "Loan Options Platform",
+        "@Version": "1.0"
+      }
+    },
+    "Recipient": [
+      {
+        "@LIXICode": "TARGETLENDER",
+        "@SequenceNumber": 1
+      }
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.60"
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Content": {
+      "Application": {
+        "@UniqueID": "app-7b29ebbe-ea5c-442c-9d64-4d6ac88df98c",
+        "Address": [
+          {
+            "@UniqueID": "addr-biz-f169c9ae-551e-45b5-a06d-777855d203e2",
+            "@SequenceNumber": 1,
+            "@Type": "Standard",
+            "@Country": "AU",
+            "@AustralianState": "NSW",
+            "@Suburb": "Surry Hills",
+            "Standard": {
+              "@StreetNumber": "50",
+              "@StreetName": "Parkham"
+            }
+          }
+        ],
+        "PersonApplicant": [
+          {
+            "@UniqueID": "person-c531c221-4149-4621-b377-a86e0892b19e",
+            "@SequenceNumber": 1,
+            "@ApplicantType": "Borrower",
+            "@PrimaryApplicant": "Yes",
+            "PersonName": {
+              "@FirstName": "Jack",
+              "@Surname": "test",
+              "@NameTitle": "Mr"
+            },
+            "@DateOfBirth": "1996-01-01",
+            "@Gender": "Male",
+            "@MaritalStatus": "Single",
+            "@Citizenship": "AU",
+            "@ResidencyStatus": "Permanently in Australia",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "EmailAddress": [
+                {
+                  "@UniqueID": "email-9feb966a-3b62-4d9b-8109-10ddbf443170",
+                  "@SequenceNumber": 1,
+                  "@Email": "jack+2@loanoptions.ai",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@Number": "0423945042",
+                "@CountryCode": "61"
+              },
+              "PriorAddress": []
+            },
+            "Employment": [],
+            "ProofOfIdentity": [
+              {
+                "@UniqueID": "poi-dl-ec5925ee-f158-49da-a5b4-e90ec1ac6237",
+                "@SequenceNumber": 1,
+                "@DocumentType": "Australian Drivers Licence",
+                "@DocumentNumber": "123123123123",
+                "@AustralianStateOfIssue": "ACT",
+                "@ExpiryDate": "2100-10-10"
+              }
+            ],
+            "Privacy": {
+              "@AllowCreditCheck": "Yes",
+              "@CreditAuthoritySigned": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "CreditHistory": [
+              {
+                "@UniqueID": "credHist-25ad9772-0ad2-47cf-ab42-eb400c8d0066",
+                "@SequenceNumber": 1,
+                "@Issue": "Default",
+                "@Details": "PREV_COMP_CREDIT"
+              }
+            ],
+            "@x_Household": "household-dfdae6a6-ef96-462b-b5ec-74e3d14e6fd3"
+          }
+        ],
+        "Household": [
+          {
+            "@UniqueID": "household-dfdae6a6-ef96-462b-b5ec-74e3d14e6fd3",
+            "@SequenceNumber": 1,
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "ExpenseDetails": {
+              "LivingExpense": []
+            }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@UniqueID": "loan-35e79473-d6fa-4f1f-913e-76c7a04b08b8",
+            "@SequenceNumber": 1,
+            "@LoanType": "Term Loan",
+            "@AmountRequested": 50000,
+            "Term": {
+              "@TotalTermDuration": 5,
+              "@TotalTermUnits": "Years",
+              "@PaymentType": "Principal and Interest"
+            },
+            "LoanPurpose": {
+              "@PrimaryPurpose": "Business",
+              "@NCCPStatus": "Unregulated"
+            },
+            "LendingPurpose": [
+              {
+                "@SequenceNumber": 1,
+                "@Description": "Business",
+                "@PurposeAmount": 50000
+              }
+            ],
+            "ProposedRepayment": {},
+            "Security": []
+          }
+        ],
+        "Liability": [],
+        "RealEstateAsset": [],
+        "NonRealEstateAsset": [],
+        "ContributionFunds": [],
+        "Overview": {},
+        "SalesChannel": {
+          "@Type": "Referral Partner",
+          "Introducer": {
+            "@ContactName": "Loan Options",
+            "@IntroducerID": "JACKS TESTING"
+          }
+        },
+        "RelatedCompany": [
+          {
+            "@UniqueID": "relatedco-biz-6d612a2e-d78d-408c-abd9-70220cb400ee",
+            "@SequenceNumber": 1,
+            "@CompanyName": "LOAN OPTIONS AI PTY LTD",
+            "@ABN": "75641873716",
+            "Contact": {
+              "@x_Address": "addr-biz-f169c9ae-551e-45b5-a06d-777855d203e2"
+            }
+          }
+        ],
+        "RelatedPerson": [],
+        "Summary": {
+          "RolledUpAmounts": {},
+          "Fee": [],
+          "Signature": []
+        }
+      }
+    },
+    "Attachment": [
+      {
+        "@UniqueID": "att-9d4a3a9b-0767-42f6-8dfa-112cfad2b2c2",
+        "@SequenceNumber": 1,
+        "@Filename": "doc-c2028b0f-1895-4ef3-b5ac-c69013858deb-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-509dd8f0-4d34-477e-aa6a-398a80ceac2f",
+        "@SequenceNumber": 2,
+        "@Filename": "creditGuide-doc-67f5bd57348bd09fd14c605e-1744158047205.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditGuide",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-837feace-52d3-4288-a199-a2e9be438a1d",
+        "@SequenceNumber": 3,
+        "@Filename": "brokerPrivacyDisclosure-doc-67f5bd57348bd09fd14c605e-1744158047598.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "brokerPrivacyDisclosure",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-a4af6075-f6ab-4124-a043-534d4b3a1050",
+        "@SequenceNumber": 4,
+        "@Filename": "creditQuote-doc-67f5bd57348bd09fd14c605e-1744158048132.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditQuote",
+            "@SequenceNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

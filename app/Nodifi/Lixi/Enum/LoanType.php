@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Enum;
 
+use App\Nodifi\Enum\Values as Nodifi;
 use App\Nodifi\Lixi\Enum;
 
 /**
@@ -80,5 +81,34 @@ class LoanType extends Enum
             'termLoan' => 'Term Loan',
             'tradeFinanceLoan' => 'Trade Finance Loan',
         ];
+    }
+
+    public function toNodifi(): string
+    {
+        return (string) match (true) {
+            $this->isAmortisingHomeLoan() => Nodifi\LoanType::propertyFinance(),
+            $this->isBankGuarantee() => Nodifi\LoanType::unknown(),
+            $this->isBridgingFinance() => Nodifi\LoanType::propertyFinance(),
+            $this->isChattelMortgage() => Nodifi\LoanType::assetFinance(),
+            $this->isCommercialBill() => Nodifi\LoanType::unknown(),
+            $this->isCommercialHirePurchase() => Nodifi\LoanType::assetFinance(),
+            $this->isCreditCard() => Nodifi\LoanType::unknown(),
+            $this->isFinanceLease() => Nodifi\LoanType::assetFinance(),
+            $this->isInvoiceFinancingLoan() => Nodifi\LoanType::unknown(),
+            $this->isLease() => Nodifi\LoanType::assetFinance(),
+            $this->isLineOfCredit() => Nodifi\LoanType::unsecured(),
+            $this->isLineOfCreditHomeLoan() => Nodifi\LoanType::propertyFinance(),
+            $this->isMarginLoan() => Nodifi\LoanType::unknown(),
+            $this->isMortgageLoan() => Nodifi\LoanType::propertyFinance(),
+            $this->isNovatedLease() => Nodifi\LoanType::novatedLease(),
+            $this->isOperatingLease() => Nodifi\LoanType::assetFinance(),
+            $this->isOtherLoan() => Nodifi\LoanType::unknown(),
+            $this->isOverdraft() => Nodifi\LoanType::unsecured(),
+            $this->isPersonalLoan() => Nodifi\LoanType::unsecured(),
+            $this->isReverseMortgage() => Nodifi\LoanType::propertyFinance(),
+            $this->isTermLoan() => Nodifi\LoanType::unknown(),
+            $this->isTradeFinanceLoan() => Nodifi\LoanType::unknown(),
+            default => '',
+        };
     }
 }

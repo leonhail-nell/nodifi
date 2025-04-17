@@ -22,10 +22,13 @@ class AssociateRealEstateAssets extends LixiAction
 
     public function execute(): void
     {
+        $securities = $this->getPackage()->securities()->pluck('x_Security');
+
         collect($this->getPackage()->application()->realEstateAsset)
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
             ->reject(fn (RealEstateAsset $r) => blank($r->primaryPurpose?->assetKind()))
+            ->reject(fn (RealEstateAsset $r) => $securities->contains($r->identifier()))
             ->each(function (RealEstateAsset $realEstateAsset) {
                 $asset = $this->createAssetResource($realEstateAsset);
                 $lixiLiabilities = $this->liabilityFor($realEstateAsset);

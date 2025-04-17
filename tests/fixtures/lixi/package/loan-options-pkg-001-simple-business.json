@@ -1,0 +1,329 @@
+{
+  "Package": {
+    "@UniqueID": "pkg-001",
+    "Content": {
+      "Application": {
+        "@UniqueID": "APP-001",
+        "Address": [
+          {
+            "@UniqueID": "ADDR-001",
+            "@AustralianPostCode": "3006",
+            "@AustralianState": "VIC",
+            "@Country": "AU",
+            "@Suburb": "Southbank",
+            "@Type": "Standard",
+            "Standard": {
+              "@StreetName": "Bale",
+              "@StreetNumber": "11",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "CompanyApplicant": [
+          {
+            "@UniqueID": "COMPANY-001",
+            "@ABN": "50217549833",
+            "@CompanyName": "EVERYTHING TASMANIAN TOURISM SERVICES",
+            "@BusinessName": "FRASER, KAREN LEE",
+            "@BusinessStructure": "Company",
+            "@PrimaryApplicant": "Yes",
+            "@ApplicantType": "Borrower",
+            "Business": {
+              "@Industry": "Arts & Lifestyle",
+              "@StartDate": "2008-04-07",
+              "@NumberOfEmployees": 2,
+              "@OwnPremises": "Yes"
+            },
+            "Contact": {
+              "@Email": "jack+2@loanoptions.ai",
+              "@x_PrincipalTradingAddress": "ADDR-001",
+              "OfficePhone": {
+                "@CountryCode": "61",
+                "@AustralianDialingCode": "04",
+                "@Number": "23945042"
+              }
+            },
+            "Director": [
+              {
+                "@x_Director": "PERSON-001",
+                "@SequenceNumber": 1
+              }
+            ]
+          }
+        ],
+        "RelatedPerson": [
+          {
+            "@UniqueID": "PERSON-001",
+            "PersonName": {
+              "@NameTitle": "Mr",
+              "@FirstName": "Jack",
+              "@MiddleNames": "test",
+              "@Surname": "test"
+            },
+            "Contact": {
+              "@Email": "jack+2@loanoptions.ai",
+              "@x_Address": "ADDR-001",
+              "Mobile": {
+                "@CountryCode": "61",
+                "@AustralianDialingCode": "04",
+                "@Number": "23945042"
+              }
+            }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@UniqueID": "LOAN-001",
+            "@LoanType": "Line of Credit",
+            "@AmountRequested": 50000,
+            "Borrowers": {
+              "@Proportions": "Specified",
+              "Owner": [
+                {
+                  "@x_Party": "COMPANY-001",
+                  "@Percent": 100
+                }
+              ]
+            },
+            "Guarantor": [
+              {
+                "@x_Guarantor": "PERSON-001"
+              }
+            ],
+            "LendingPurpose": [
+              {
+                "@SequenceNumber": 1,
+                "@Description": "Working Capital"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full",
+          "@IsAccountVariation": "No",
+          "@IsResubmission": "No"
+        }
+      }
+    },
+    "Publisher": {
+      "@CompanyName": "Loan Options",
+      "@LIXICode": "LOANOPTIONS",
+      "@PublishedDateTime": "2025-04-09T06:43:27.981Z",
+      "Software": {
+        "@LIXICode": "NSMIDO6",
+        "@Name": "Loan Options Platform",
+        "@Version": "1.0"
+      }
+    },
+    "Attachment": [
+      {
+        "@UniqueID": "att-948e6ece-7679-4d0f-af45-a17ff8c59050",
+        "@SequenceNumber": 1,
+        "@Filename": "doc-1790c91b-2d96-4326-b41d-12f11678422b-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-c88d5f94-6b96-42af-b6a8-d250a098de22",
+        "@SequenceNumber": 2,
+        "@Filename": "creditGuide-doc-67f350c821ecdfbff3517ba8-1743999182924.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditGuide",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-a9c63914-4677-4b08-8b63-19ee48503d7c",
+        "@SequenceNumber": 3,
+        "@Filename": "brokerPrivacyDisclosure-doc-67f350c821ecdfbff3517ba8-1743999183238.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "brokerPrivacyDisclosure",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-856bb937-7d6f-4f79-851a-1ce11811c7e0",
+        "@SequenceNumber": 4,
+        "@Filename": "creditQuote-doc-67f350c821ecdfbff3517ba8-1743999183584.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditQuote",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-8d505e88-46f7-420e-81bc-b8152aaaf68d",
+        "@SequenceNumber": 5,
+        "@Filename": "doc-f612488c-ba94-4c32-a8c9-d50ba9d88e1b-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-69a6c5dd-d51a-4176-81f5-d796f31b4819",
+        "@SequenceNumber": 6,
+        "@Filename": "doc-26f17a7c-9bb7-4bc3-a804-a4049fac3f48-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-8449e359-d8a8-43a0-8b35-9f82e710717b",
+        "@SequenceNumber": 7,
+        "@Filename": "doc-fb7be688-dd2f-488f-afbe-ca1edf949237-credit_reportpdf",
+        "@MediaType": "application/octet-stream",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Equifax Credit Report",
+            "@Description": "CreditReport",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-9edb7415-db7d-46f2-83f5-309e8cd38ee9",
+        "@SequenceNumber": 8,
+        "@Filename": "doc-a3996bb2-0ec3-4b94-83f7-502e7f925a5b-app_drivers_licence_front_67f350c821ecdfbff3517bab_614595.heic",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/heic",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Australian Drivers Licence",
+            "@Description": "app_drivers_licence_front",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-5c465d91-2d2b-4fdb-96dc-447f1352f1ce",
+        "@SequenceNumber": 9,
+        "@Filename": "doc-d83b33f5-fed9-44a4-a053-271c9e85198e-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-8330420e-4f35-4464-aff6-0b236dae549a",
+        "@SequenceNumber": 10,
+        "@Filename": "creditGuide-doc-67f350c821ecdfbff3517ba8-1744081748556.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditGuide",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-3643b17e-3231-4516-b370-78248142ae44",
+        "@SequenceNumber": 11,
+        "@Filename": "brokerPrivacyDisclosure-doc-67f350c821ecdfbff3517ba8-1744081748935.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "brokerPrivacyDisclosure",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-00034aa8-8140-48e8-9d81-32f6089f3174",
+        "@SequenceNumber": 12,
+        "@Filename": "creditQuote-doc-67f350c821ecdfbff3517ba8-1744081749371.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditQuote",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-4f93f3f1-28db-4d51-880d-d7852f2a430b",
+        "@SequenceNumber": 13,
+        "@Filename": "doc-a4bff700-0e20-4bbc-91a3-be6e9c42f4ed-app_drivers_licence_front_67f4934a873851fecbccfc21_238698.png",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Australian Drivers Licence",
+            "@Description": "app_drivers_licence_front",
+            "@SequenceNumber": 1
+          }
+        ]
+      }
+    ],
+    "Recipient": [
+      {
+        "@LIXICode": "TARGETLENDER",
+        "@SequenceNumber": 1
+      }
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.60"
+    }
+  }
+}

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\AuState;
 use App\Nodifi\Lixi\Enum\Condition;
@@ -137,6 +138,11 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 
         return $this->type->equals(VehicleType::car())
             && Str::endsWith($this->description, '(Bike)');
+    }
+
+    public function purchaseKind(): Purchase
+    {
+        return Purchase::motorVehicle();
     }
 
     public function references(): array

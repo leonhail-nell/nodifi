@@ -47,10 +47,27 @@ class CreditReport extends LixiDataTransferObject
         ]));
     }
 
+    public function toNodifi(): array
+    {
+        return [
+            $this->resolveNodifiField() => $this->riskScore,
+        ];
+    }
+
     public function references(): array
     {
         return [
             'x_Party',
         ];
+    }
+
+    private function resolveNodifiField(): string
+    {
+        return match ($this->source) {
+            'Equifax Comprehensive Score' => 'comprehensive_credit_score',
+            'Equifax One Score' => 'one_score',
+            'Equifax Veda Score' => 'one_to_one_score',
+            default => 'comprehensive_credit_score',
+        };
     }
 }

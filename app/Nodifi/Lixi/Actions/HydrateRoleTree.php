@@ -11,6 +11,8 @@ use App\Models\Application\Trust;
 use App\Nodifi\Contracts\ReferencesEntity;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Guarantor;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedCompany;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\TrustApplicant;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -21,6 +23,7 @@ class HydrateRoleTree extends LixiAction
     {
         $this->hydrateCompanyApplicants();
         $this->hydrateTrustApplicants();
+        $this->hydrateLoanGuarantors();
     }
 
     private function hydrateCompanyApplicants(): void
@@ -41,6 +44,18 @@ class HydrateRoleTree extends LixiAction
                     fn (ReferencesEntity $shareholder) => $this->addRelatedPart($shareholder, $business)
                 );
             });
+    }
+
+    private function hydrateLoanGuarantors(): void
+    {
+        if (($applicant = $this->getPackage()->applicant()) instanceof PersonApplicant) {
+            return;
+        }
+
+        $business = Business::findOrFail($this->getFamResource($applicant->identifier()));
+
+        collect($this->getPackage()->loanDetails()->guarantor)
+            ->each(fn (Guarantor $guarantor) => $this->addRelatedPart($guarantor, $business, Part::guarantor()));
     }
 
     private function hydrateTrustApplicants(): void

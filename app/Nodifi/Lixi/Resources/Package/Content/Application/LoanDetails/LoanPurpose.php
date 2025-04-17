@@ -35,4 +35,14 @@ class LoanPurpose extends LixiDataTransferObject
             'primaryPurpose' => PrimaryPurposeLoanPurpose::tryFrom(data_get($parameters, 'primaryPurpose')),
         ]));
     }
+
+    public function isForBusinessPurposes(): bool
+    {
+        return match (true) {
+            is_null($this->primaryPurpose) => false,
+            $this->primaryPurpose->isBusiness() => true,
+            $this->primaryPurpose->isInvestmentNonResidential() => true,
+            default => false,
+        };
+    }
 }

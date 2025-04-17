@@ -191,6 +191,11 @@ class Business extends Model implements FamResource
         return $this->childParts()->where('kind_id', Kinds\Part::beneficialOwner());
     }
 
+    public function guarantors(): MorphMany
+    {
+        return $this->childParts()->where('kind_id', Kinds\Part::guarantor());
+    }
+
     /**
      * Return kind this business belongs to.
      */

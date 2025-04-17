@@ -16,10 +16,13 @@ class AssociateNonRealEstateAssets extends LixiAction
 
     public function execute(): void
     {
+        $securities = $this->getPackage()->securities()->pluck('x_Security');
+
         collect($this->getPackage()->application()->nonRealEstateAsset)
             ->reject(fn (UniquelyIdentifiable $r) => blank($r->identifier()))
             ->reject(fn (UniquelyIdentifiable $r) => $this->hasFamResource($r->identifier()))
             ->reject(fn (NonRealEstateAsset $r) => blank($r->resolveKind()))
+            ->reject(fn (NonRealEstateAsset $r) => $securities->contains($r->identifier()))
             ->each(function (NonRealEstateAsset $nonRealEstateAsset) {
                 $this->associateOwnership(
                     $nonRealEstateAsset->ownership(),

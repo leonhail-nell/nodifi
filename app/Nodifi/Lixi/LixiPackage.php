@@ -9,7 +9,9 @@ use App\Nodifi\Lixi\Enum\ApplicantType;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer;
+use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 use RecursiveArrayIterator;
 use RecursiveIteratorIterator;
@@ -53,15 +55,16 @@ class LixiPackage
     }
 
     /**
-     * @return \App\Nodifi\Lixi\Resources\Package\Attachment[]
+     * @return \Illuminate\Support\Collection<int, \App\Nodifi\Lixi\Resources\Package\Attachment>
      */
-    public function attachments(): array
+    public function attachments(): Collection
     {
-        if (! $attachments = data_get($this->package, 'attachment')) {
-            return [];
-        }
+        return collect($this->package->attachment ?: []);
+    }
 
-        return $attachments;
+    public function loanDetails(): LoanDetails
+    {
+        return $this->application()->loanDetails[0] ?? new LoanDetails();
     }
 
     /**
@@ -95,6 +98,14 @@ class LixiPackage
         }
 
         return data_get($this->package->content, $path);
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, \App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails\Security>
+     */
+    public function securities(): Collection
+    {
+        return collect($this->loanDetails()->security);
     }
 
     /**

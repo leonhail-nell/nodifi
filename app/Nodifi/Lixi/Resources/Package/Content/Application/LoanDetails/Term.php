@@ -12,6 +12,7 @@ use App\Nodifi\Lixi\Enum\TotalTermType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Types\Duration;
+use BCMath\Number;
 use Carbon\CarbonInterface;
 
 class Term extends LixiDataTransferObject
@@ -84,5 +85,21 @@ class Term extends LixiDataTransferObject
             'totalTermType' => TotalTermType::tryFrom(data_get($parameters, 'totalTermType')),
             'totalTermUnits' => LoanTermUnits::tryFrom(data_get($parameters, 'totalTermUnits')),
         ]));
+    }
+
+    public function toMonths(): int
+    {
+        if (blank($this->totalTermDuration) || blank($this->totalTermUnits)) {
+            return 0;
+        }
+
+        $base = new Number($this->totalTermDuration);
+
+        return (int) (match (true) {
+            $this->totalTermUnits->isDays() => $base->div(365)->mul(12),
+            $this->totalTermUnits->isWeeks() => $base->div(52)->mul(12),
+            $this->totalTermUnits->isYears() => $base->mul(12),
+            default => $base,
+        })->round()->__toString();
     }
 }

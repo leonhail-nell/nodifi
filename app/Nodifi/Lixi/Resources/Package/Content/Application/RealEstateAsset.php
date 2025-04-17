@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
 use App\Models\Application\Asset;
-use App\Nodifi\Enum\Kinds\Income;
+use App\Nodifi\Contracts\AsSecurity;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
@@ -44,7 +45,7 @@ use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 
-class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
+class RealEstateAsset extends LixiDataTransferObject implements AsSecurity, IdentifiesOwnership
 {
     use HasOwners {
         ownership as baseOwnership;
@@ -233,7 +234,7 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
             'person_id' => $this->ownership()->keys()->first(),
             'incomeable_type' => Asset::make()->getMorphClass(),
             'incomeable_id' => $this->uniqueID,
-            'kind_id' => Income::rentalIncome()->value,
+            'kind_id' => Kinds\Income::rentalIncome()->value,
             'address_id' => $this->x_Address,
             'employment_job_status' => EmploymentJobStatus::otherIncome()->value,
             'income_period' => Frequency::monthly()->value,
@@ -244,12 +245,31 @@ class RealEstateAsset extends LixiDataTransferObject implements IdentifiesOwners
         ];
     }
 
+    public function isConstruction(): bool
+    {
+        return $this->construction?->isYes() || ! is_null($this->constructionDetails);
+    }
+
     public function ownership(?iterable $owners = null): Collection
     {
         return $this->baseOwnership(
             collect($this->percentOwned->owner ?? [])
                 ->filter(fn (Owner $owner) => $owner->percent > 0)
         );
+    }
+
+    public function toSecurity(): array
+    {
+        return [
+            'kind_id' => ($this->isConstruction() ? Kinds\Purchase::realEstateConstruction() : Kinds\Purchase::realEstateEstablished())->value,
+            'purchase_price' => ($this->isConstruction() ? $this->constructionDetails?->totalAmount : $this->estimatedValue?->value) ?: 0,
+            'description' => collect([
+                $this->primaryPurpose?->value,
+                $this->occupancy?->value,
+                $this->transaction?->value,
+            ])->filter()->implode(' - ') ?: null,
+            'build_date' => $this->constructionDetails?->estimatedCompletionDate,
+        ];
     }
 
     public function references(): array

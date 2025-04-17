@@ -9,6 +9,7 @@ use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\ProofOfIdentity;
+use App\Nodifi\Lixi\Resources\Package\Content\CreditReport;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 
 class AssociatePersonApplicants extends LixiAction
@@ -51,6 +52,13 @@ class AssociatePersonApplicants extends LixiAction
                 ->map->toNodifi()
                 ->each(function ($proof) use (&$data) {
                     $data = array_merge($data, $proof);
+                });
+
+            collect($this->getPackage()->package->content->creditReport)
+                ->filter(fn (CreditReport $r) => $r->x_Party === $applicant->identifier())
+                ->map->toNodifi()
+                ->each(function ($report) use (&$data) {
+                    $data = array_merge($data, $report);
                 });
         });
     }

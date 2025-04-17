@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Lixi\Enum\OtherAssetType;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\HasDescription;
@@ -27,5 +28,10 @@ class OtherAsset extends LixiDataTransferObject implements AssetDescriptor
         parent::__construct(array_merge($parameters, [
             'type' => OtherAssetType::tryFrom(data_get($parameters, 'type')),
         ]));
+    }
+
+    public function purchaseKind(): Purchase
+    {
+        return Purchase::otherNotListed();
     }
 }

@@ -7,6 +7,7 @@ namespace App\Enums\Applications;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Lixi\Enum as Lixi;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -37,6 +38,43 @@ enum ProductType: string
                 ? self::ChattelMortgageSSA
                 : self::ConsumerLoan,
             default => null,
+        };
+    }
+
+    public static function fromLixiLoanType(?Lixi\LoanType $loanType, bool $isForBusinessPurposes): self
+    {
+        if (is_null($loanType)) {
+            return self::ConsumerLoan;
+        }
+
+        if ($isForBusinessPurposes && ! is_null($productType = match ($loanType) {
+            Lixi\LoanType::commercialHirePurchase(),
+            Lixi\LoanType::financeLease(),
+            Lixi\LoanType::lease(),
+            Lixi\LoanType::lineOfCredit(),
+            Lixi\LoanType::marginLoan(),
+            Lixi\LoanType::overdraft(),
+            Lixi\LoanType::termLoan() => self::BusinessFunding,
+            default => null,
+        })) {
+            return $productType;
+        }
+
+        return match ($loanType) {
+            Lixi\LoanType::amortisingHomeLoan() => self::ConsumerLoan,
+            Lixi\LoanType::bankGuarantee(),
+            Lixi\LoanType::bridgingFinance(),
+            Lixi\LoanType::commercialBill(),
+            Lixi\LoanType::invoiceFinancingLoan(),
+            Lixi\LoanType::tradeFinanceLoan() => self::BusinessFunding,
+            Lixi\LoanType::chattelMortgage(),
+            Lixi\LoanType::commercialHirePurchase() => self::ChattelMortgageSSA,
+            Lixi\LoanType::novatedLease() => self::LeaseNovatedLease,
+            Lixi\LoanType::personalLoan() => self::PersonalLoan,
+            Lixi\LoanType::financeLease(),
+            Lixi\LoanType::lease(),
+            Lixi\LoanType::operatingLease() => self::RentalOperatingLease,
+            default => self::ConsumerLoan,
         };
     }
 

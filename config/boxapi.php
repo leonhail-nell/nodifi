@@ -3,9 +3,9 @@
 return [
     'enabled' => env('BOX_ENABLED', 1),
 
-    'au_client_id' => env('BOX_AU_CLIENT_ID'),
+    'au_client_id' => env('BOX_AU_CLIENT_ID') ?: 'au_client_id',
     'au_client_secret' => env('BOX_AU_CLIENT_SECRET'),
-    'app_user_id' => env('BOX_APP_USER_ID'),
+    'app_user_id' => env('BOX_APP_USER_ID') ?: 'app_user_id',
 
     'expiration' => 60,
     'folder_id' => env('BOX_FOLDER_ID'),

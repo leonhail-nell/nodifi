@@ -545,6 +545,11 @@ class Application extends Model
         return $this->parts()->where('kind_id', Kinds\Part::director());
     }
 
+    public function guarantors(): HasMany
+    {
+        return $this->parts()->where('kind_id', Kinds\Part::guarantor());
+    }
+
     public function trustees(): HasMany
     {
         return $this->parts()->where('kind_id', Kinds\Part::trustee());

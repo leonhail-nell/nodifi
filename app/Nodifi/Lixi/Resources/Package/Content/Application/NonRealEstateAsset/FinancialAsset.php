@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Lixi\Enum\FinancialAssetType;
 use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
@@ -48,5 +49,10 @@ class FinancialAsset extends LixiDataTransferObject implements AssetDescriptor
             'bank_account_number' => $this->accountNumber?->accountNumber ?: null,
             'bsb_number' => $this->accountNumber?->BSB ?: null,
         ];
+    }
+
+    public function purchaseKind(): Purchase
+    {
+        return Purchase::otherNotListed();
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Lixi\Enum\Condition;
 use App\Nodifi\Lixi\Enum\ExcessUsageCalculationMethod;
 use App\Nodifi\Lixi\Enum\GoodToBeUsedLocation;
@@ -72,6 +73,11 @@ class ITAndAVEquipment extends LixiDataTransferObject implements AssetDescriptor
             'type' => ITAndAVEquipmentType::tryFrom(data_get($parameters, 'type')),
             'usageUnitOfMeasurement' => UsageUnitOfMeasurement::tryFrom(data_get($parameters, 'usageUnitOfMeasurement')),
         ]));
+    }
+
+    public function purchaseKind(): Purchase
+    {
+        return Purchase::computerHardware();
     }
 
     public function references(): array

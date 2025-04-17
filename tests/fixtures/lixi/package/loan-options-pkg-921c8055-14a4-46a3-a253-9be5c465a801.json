@@ -1,0 +1,406 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "pkg-921c8055-14a4-46a3-a253-9be5c465a801",
+    "Publisher": {
+      "@CompanyName": "Loan Options",
+      "@LIXICode": "LOANOPTIONS",
+      "@PublishedDateTime": "2025-04-09T06:43:28.396Z",
+      "Software": {
+        "@LIXICode": "NSMIDO6",
+        "@Name": "Loan Options Platform",
+        "@Version": "1.0"
+      }
+    },
+    "Recipient": [
+      {
+        "@LIXICode": "TARGETLENDER",
+        "@SequenceNumber": 1
+      }
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.60"
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Content": {
+      "Application": {
+        "@UniqueID": "app-1f0aa0ed-5245-4dad-bb66-f2a310739083",
+        "Address": [],
+        "PersonApplicant": [
+          {
+            "@UniqueID": "person-14d8c317-a445-47e7-88f6-46dbae2a2390",
+            "@SequenceNumber": 1,
+            "@ApplicantType": "Borrower",
+            "@PrimaryApplicant": "Yes",
+            "PersonName": {
+              "@FirstName": "Jack Hamblin",
+              "@Surname": "carCommercial",
+              "@NameTitle": "Mr"
+            },
+            "@DateOfBirth": "1996-01-01",
+            "@Gender": "Male",
+            "@MaritalStatus": "Single",
+            "@Citizenship": "AU",
+            "@ResidencyStatus": "Permanently in Australia",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "EmailAddress": [
+                {
+                  "@UniqueID": "email-4ac1fbbe-3e32-422f-804f-6450606f813a",
+                  "@SequenceNumber": 1,
+                  "@Email": "jack+2@loanoptions.ai",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@Number": "0423945042",
+                "@CountryCode": "61"
+              },
+              "PriorAddress": []
+            },
+            "Employment": [],
+            "ProofOfIdentity": [
+              {
+                "@UniqueID": "poi-dl-ac7514a5-8c31-4d21-a7a5-ae8aed534a16",
+                "@SequenceNumber": 1,
+                "@DocumentType": "Australian Drivers Licence",
+                "@DocumentNumber": "123123",
+                "@AustralianStateOfIssue": "ACT",
+                "@ExpiryDate": "2100-12-11"
+              }
+            ],
+            "Privacy": {
+              "@AllowCreditCheck": "Yes",
+              "@CreditAuthoritySigned": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "CreditHistory": [
+              {
+                "@UniqueID": "credHist-979ff3c3-9408-49d8-b66c-f81bbf43dd7a",
+                "@SequenceNumber": 1,
+                "@Issue": "Default",
+                "@Details": "PREV_COMP_CREDIT"
+              }
+            ],
+            "@x_Household": "household-1e26b3c6-4016-48f2-ad2c-d8f8f8280dc1"
+          }
+        ],
+        "Household": [
+          {
+            "@UniqueID": "household-1e26b3c6-4016-48f2-ad2c-d8f8f8280dc1",
+            "@SequenceNumber": 1,
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "ExpenseDetails": {
+              "LivingExpense": []
+            }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@UniqueID": "loan-47011ec6-b80c-4f19-b0cd-430ce417def4",
+            "@SequenceNumber": 1,
+            "@LoanType": "Personal Loan",
+            "@AmountRequested": 50000,
+            "Term": {
+              "@TotalTermDuration": 5,
+              "@TotalTermUnits": "Years",
+              "@PaymentType": "Principal and Interest"
+            },
+            "LoanPurpose": {
+              "@PrimaryPurpose": "Personal",
+              "@NCCPStatus": "Unregulated"
+            },
+            "LendingPurpose": [
+              {
+                "@SequenceNumber": 1,
+                "@Description": "Purchase Vehicle",
+                "@PurposeAmount": 50000
+              }
+            ],
+            "ProposedRepayment": {},
+            "Security": []
+          }
+        ],
+        "Liability": [
+          {
+            "@UniqueID": "liab-a804f5f2-253c-4fb9-b284-b85babaa684e",
+            "@SequenceNumber": 1,
+            "@Type": "Car Loan",
+            "@OutstandingBalance": 1000,
+            "@ClearingFromThisLoan": "No",
+            "@ClosingOnSettlement": "No",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Pepper"
+            },
+            "Repayment": [
+              {
+                "@UniqueID": "liabRepay-c9d702c6-5124-400c-a74e-3546b3af3700",
+                "@SequenceNumber": 1,
+                "@RepaymentAmount": 1000,
+                "@RepaymentFrequency": "Monthly",
+                "@Regular": "Yes"
+              }
+            ],
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            }
+          }
+        ],
+        "RealEstateAsset": [
+          {
+            "@UniqueID": "asset-c6af82db-8de2-44b3-bb3d-0d9795d3e824",
+            "@SequenceNumber": 1,
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "EstimatedValue": {
+              "@Value": 1000,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            }
+          },
+          {
+            "@UniqueID": "asset-realEstate-0-6455675d-5849-4ece-8133-d64a5257df8e",
+            "@SequenceNumber": 2,
+            "@Occupancy": "Non Owner",
+            "@PrimaryPurpose": "Investment",
+            "EstimatedValue": {
+              "@Value": 1000,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            }
+          }
+        ],
+        "NonRealEstateAsset": [
+          {
+            "@UniqueID": "asset-e6895f98-9f48-48fa-8609-66ed6049ac86",
+            "@SequenceNumber": 1,
+            "@Type": "Financial Asset",
+            "EstimatedValue": {
+              "@Value": 10000,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            },
+            "FinancialAsset": {
+              "@Type": "Savings Account"
+            }
+          },
+          {
+            "@UniqueID": "asset-afebb1b1-aaed-44d7-aaf2-efa722a61254",
+            "@SequenceNumber": 2,
+            "@Type": "Financial Asset",
+            "EstimatedValue": {
+              "@Value": 10000,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            },
+            "FinancialAsset": {
+              "@Type": "Superannuation"
+            }
+          },
+          {
+            "@UniqueID": "asset-372a450a-3760-40a6-b46d-17fb858cea08",
+            "@SequenceNumber": 3,
+            "@Type": "Other",
+            "EstimatedValue": {
+              "@Value": 100,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            },
+            "OtherAsset": {
+              "@Type": "Other"
+            }
+          },
+          {
+            "@UniqueID": "asset-vehicles-0-7d461e08-e486-4827-be35-a89e46c40d95",
+            "@SequenceNumber": 4,
+            "@Type": "Motor Vehicle and Transport",
+            "EstimatedValue": {
+              "@Value": 1000,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            },
+            "MotorVehicle": {
+              "@Type": "Car"
+            }
+          },
+          {
+            "@UniqueID": "asset-plantEquipment-0-4e1fd5a9-68c0-4698-b04a-76a7fad3bae0",
+            "@SequenceNumber": 5,
+            "@Type": "Plant, Equipment and Industrial",
+            "EstimatedValue": {
+              "@Value": 1000,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            }
+          },
+          {
+            "@UniqueID": "asset-vehicle-sec-296391f7-8e70-43b6-960f-e98bdc3c60b6",
+            "@SequenceNumber": 6,
+            "@Type": "Motor Vehicle and Transport",
+            "@ToBeUsedAsSecurity": "Yes",
+            "EstimatedValue": {
+              "@Value": 50000,
+              "@EstimateBasis": "Price Guide"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-14d8c317-a445-47e7-88f6-46dbae2a2390"
+                }
+              ]
+            },
+            "MotorVehicle": {
+              "@Type": "Car",
+              "@Make": "FERRARI",
+              "@Model": "458",
+              "@Year": "2010",
+              "@Condition": "Used"
+            }
+          }
+        ],
+        "ContributionFunds": [],
+        "Overview": {},
+        "SalesChannel": {
+          "@Type": "Referral Partner",
+          "Introducer": {
+            "@ContactName": "Loan Options",
+            "@IntroducerID": "JACKS TESTING"
+          }
+        },
+        "RelatedCompany": [],
+        "RelatedPerson": [],
+        "Summary": {
+          "RolledUpAmounts": {},
+          "Fee": [],
+          "Signature": []
+        }
+      }
+    },
+    "Attachment": [
+      {
+        "@UniqueID": "att-b1c566ac-5e69-40d6-962c-136d2000a72e",
+        "@SequenceNumber": 1,
+        "@Filename": "doc-4424b12f-51c3-4d5f-be9c-71709c82dcc4-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/LoanOptions-1.png",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-bf928230-5a7b-428c-88a9-c98075e976f3",
+        "@SequenceNumber": 2,
+        "@Filename": "creditGuide-doc-67f49cdcf62075971e117dfd-1744084197285.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditGuide",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-0b4e412f-4318-47a5-be85-eb6de8af6a83",
+        "@SequenceNumber": 3,
+        "@Filename": "brokerPrivacyDisclosure-doc-67f49cdcf62075971e117dfd-1744084197670.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "brokerPrivacyDisclosure",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-ca03f584-b42e-4ae8-afb1-e67e630bbce2",
+        "@SequenceNumber": 4,
+        "@Filename": "creditQuote-doc-67f49cdcf62075971e117dfd-1744084198126.pdf",
+        "@URI": "https://loanoptions-public-assets-75026221234.s3.ap-southeast-2.amazonaws.com/sample-documents/sample.pdf",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "creditQuote",
+            "@SequenceNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

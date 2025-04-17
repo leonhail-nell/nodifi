@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset;
 
+use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\AircraftType;
 use App\Nodifi\Lixi\Enum\Condition;
@@ -86,6 +87,11 @@ class Aircraft extends LixiDataTransferObject implements AssetDescriptor
             'type' => AircraftType::tryFrom(data_get($parameters, 'type')),
             'usageUnitOfMeasurement' => UsageUnitOfMeasurement::tryFrom(data_get($parameters, 'usageUnitOfMeasurement')),
         ]));
+    }
+
+    public function purchaseKind(): Purchase
+    {
+        return Purchase::otherNotListed();
     }
 
     public function references(): array

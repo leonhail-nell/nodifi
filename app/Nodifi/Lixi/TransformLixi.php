@@ -9,6 +9,8 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Lixi\Actions\AssociateAddresses;
+use App\Nodifi\Lixi\Actions\AssociateApplicationQuote;
+use App\Nodifi\Lixi\Actions\AssociateAttachments;
 use App\Nodifi\Lixi\Actions\AssociateCommercialLendingApplication;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicants;
@@ -25,6 +27,7 @@ use App\Nodifi\Lixi\Actions\AssociatePersonApplicants;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateAssets;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
 use App\Nodifi\Lixi\Actions\AssociatesCalculation;
+use App\Nodifi\Lixi\Actions\AssociateSecurities;
 use App\Nodifi\Lixi\Actions\AssociateTrustApplicants;
 use App\Nodifi\Lixi\Actions\BroadcastsCreation;
 use App\Nodifi\Lixi\Actions\CreateApplication;
@@ -32,6 +35,9 @@ use App\Nodifi\Lixi\Actions\HydrateRoleTree;
 use Illuminate\Pipeline\Pipeline;
 use Illuminate\Support\Facades\App;
 
+/**
+ * @method static \App\Nodifi\Lixi\TransformLixi make(\App\Nodifi\Lixi\LixiPackage $package, \App\Models\Application\ReferralHub|null $referralHub = null, \App\Nodifi\Enum\Values\Form|null $referralType = null, int|null $groupId = null, int|null $ownerId = null)
+ */
 class TransformLixi
 {
     use Makeable;
@@ -71,14 +77,17 @@ class TransformLixi
                 AssociateNonRealEstateAssets::class,
                 AssociateRealEstateAssets::class,
                 AssociateRealEstateIncome::class,
+                AssociateSecurities::class,
                 AssociatePersonApplicantIncome::class,
                 AssociateCompanyApplicantIncome::class,
                 AssociateLivingExpenses::class,
                 AssociateOtherCommitments::class,
                 AssociateOccupancies::class,
                 AssociateLiabilities::class,
+                AssociateApplicationQuote::class,
                 BroadcastsCreation::class,
                 AssociatesCalculation::class,
+                AssociateAttachments::class,
             ])
             ->thenReturn()->getApplication();
     }
