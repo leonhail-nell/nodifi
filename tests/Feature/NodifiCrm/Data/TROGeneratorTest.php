@@ -7,11 +7,11 @@ use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Nodifi\Enum\Kinds;
 use App\NodifiCRM\Data\TROGenerator;
-use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class, WithFaker::class);
+uses(TenantedTestCase::class);
 
 it('generates a report for all product types', function (ProductType $productType) {
     $application = Application::factory()
@@ -86,8 +86,8 @@ it('trims characters of loan description', function () {
             'kind_id' => Kinds\Purchase::motorVehicle()->value,
             'purchase_price' => 3000.00,
             'year_of_manufacture' => '2021',
-            'make' => $this->faker->text(200),
-            'model' => $this->faker->text(200),
+            'make' => Str::random(200),
+            'model' => Str::random(200),
             'variant' => 'Ascent Sport',
         ])
         ->create();
