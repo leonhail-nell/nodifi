@@ -95,6 +95,10 @@ class Application extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'application_id';
 
+    public static $excludeFromSchemaAttributes = [
+        'engagement_external_reference',
+    ];
+
     // base `route`
     public $baseRoute = 'applications';
 
@@ -123,6 +127,7 @@ class Application extends Model
         'lender',
         'notes',
         'actual_early_payout_date',
+        'engagement_external_reference',
     ];
 
     /**
@@ -164,6 +169,7 @@ class Application extends Model
         'referred_by_id' => 'string',
         'referred_to_id' => 'string',
         'actual_early_payout_date' => 'date:Y-m-d',
+        'engagement_external_reference' => 'string',
     ];
 
     public static function boot()

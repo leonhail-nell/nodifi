@@ -172,7 +172,7 @@ class InitDataService extends Service
             }
         }
 
-        $attr = $this->attributesToFields($this->application, ['type', 'actual_early_payout_date'], 'applications');
+        $attr = $this->attributesToFields($this->application, ['type', 'actual_early_payout_date', 'engagement_external_reference'], 'applications');
         $id = (string) ($attr['id']);
         $attributes = $attr['attributes'];
 

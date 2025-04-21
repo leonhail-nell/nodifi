@@ -207,7 +207,7 @@ describe('Create entity applicant engagement', function () {
 
         Saloon::assertSent(CreateEngagementWithEntityRequest::class);
 
-        expect($application->fresh())->source_external_reference->toBe('Engagement-1234-AssetFinance');
+        expect($application->fresh())->engagement_external_reference->toBe('Engagement-1234-AssetFinance');
     });
 
     it('dispatches correct request for a commercial trust application', function () {
@@ -244,7 +244,7 @@ describe('Create entity applicant engagement', function () {
 
         Saloon::assertSent(CreateEngagementWithEntityRequest::class);
 
-        expect($application->fresh())->source_external_reference->toBe('Engagement-1234-AssetFinance');
+        expect($application->fresh())->engagement_external_reference->toBe('Engagement-1234-AssetFinance');
     });
 
     it('dispatches correct request for a commercial partnertship application', function () {
@@ -281,7 +281,7 @@ describe('Create entity applicant engagement', function () {
 
         Saloon::assertSent(CreateEngagementWithEntityRequest::class);
 
-        expect($application->fresh())->source_external_reference->toBe('Engagement-1234-AssetFinance');
+        expect($application->fresh())->engagement_external_reference->toBe('Engagement-1234-AssetFinance');
     });
 
     it('creates entity engagements only if enabled to do so', function () {
@@ -301,7 +301,7 @@ describe('Create entity applicant engagement', function () {
 
         Saloon::assertNothingSent();
 
-        expect($application->fresh())->source_external_reference->toBeNull();
+        expect($application->fresh())->engagement_external_reference->toBeNull();
     });
 
     it('handles an application being created without a company applicant', function () {

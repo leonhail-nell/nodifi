@@ -121,7 +121,7 @@ describe('Create individual applicant engagement', function () {
 
         Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 
-        expect($application->fresh())->source_external_reference->toBe('Engagement-1234-AssetFinance');
+        expect($application->fresh())->engagement_external_reference->toBe('Engagement-1234-AssetFinance');
     });
 
     it('transforms a sole trader application to create engagement request', function () {

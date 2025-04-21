@@ -69,6 +69,7 @@ class Application extends Resource
             Select::make('Stage')->options(ApplicationStage::toArray())->readonly()->filterable(),
             Select::make('Target')->options(ApplicationTarget::toArray())->readonly()->filterable(),
             Text::make('External Reference', 'source_external_reference')->readonly(),
+            Text::make('Engagement External Reference')->readonly(),
             Text::make('Lead Source', fn (ApplicationModel $a) => $a->lead?->form),
             Code::make('Lixi', fn (ApplicationModel $a) => json_encode(json_decode($a->lixiPayload()), JSON_PRETTY_PRINT))->showOnDetail(fn () => ! is_null($this->resource->lixiId()))->readonly()->json(),
             DateTime::make('Created At')->readonly()->filterable(),

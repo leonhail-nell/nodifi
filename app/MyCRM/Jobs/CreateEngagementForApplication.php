@@ -61,7 +61,7 @@ class CreateEngagementForApplication implements ShouldQueue
         $engagement = $this->createAssetFinanceEngagement();
 
         $this->application->update([
-            'source_external_reference' => sprintf('Engagement-%s-AssetFinance', $engagement),
+            'engagement_external_reference' => sprintf('Engagement-%s-AssetFinance', $engagement),
         ]);
     }
 

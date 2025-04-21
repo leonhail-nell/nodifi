@@ -1,9 +1,13 @@
 <?php
 
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
+use App\MyCRM\Requests\Engagements\CreateEngagementWithEntityRequest;
 use App\MyCRM\Requests\Engagements\CreateEngagementWithPersonRequest;
+use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -40,7 +44,7 @@ describe('Create engagement for application', function () {
 
         Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 
-        expect($application->fresh())->source_external_reference->toBeNull();
+        expect($application->fresh())->engagement_external_reference->toBeNull();
     })->throws(RuntimeException::class);
 
     it('handles empty engagement id', function () {
@@ -67,7 +71,7 @@ describe('Create engagement for application', function () {
 
         Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 
-        expect($application->fresh())->source_external_reference->toBeNull();
+        expect($application->fresh())->engagement_external_reference->toBeNull();
     })->throws(RuntimeException::class);
 
     it('does not create engagement if the owner group is not enabled', function (Models\Application $application) {
@@ -77,7 +81,7 @@ describe('Create engagement for application', function () {
 
         CreateEngagementForApplication::dispatch($application->lead);
 
-        expect($application->fresh())->source_external_reference->toBeNull();
+        expect($application->fresh())->engagement_external_reference->toBeNull();
 
         Saloon::assertNothingSent();
     })->with([
@@ -141,7 +145,7 @@ describe('Create engagement for application', function () {
 
         Saloon::assertNotSent(CreateEngagementWithPersonRequest::class);
 
-        expect($application->fresh())->source_external_reference->toBeNull();
+        expect($application->fresh())->engagement_external_reference->toBeNull();
     });
 
     it('does not create an engagement if the broker is not a nodificrm broker', function () {
@@ -181,5 +185,43 @@ describe('Create engagement for application', function () {
         CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertNothingSent();
+    });
+
+    it('ensures mycrm id stored in engagement external reference', function () {
+        config(['features.create_engagement.entity.enabled' => true]);
+
+        Queue::fake([
+            SyncApplicationToNodifiCrm::class,
+            SyncTRODataToNodifiCrm::class,
+            CreateFoldersForApplication::class,
+        ]);
+
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MockResponse([
+                'access_token' => 'REDACTED',
+            ]),
+            CreateEngagementWithEntityRequest::class => new MockResponse([
+                'engagementId' => '1234',
+                'familyId' => '2345',
+                'familyAssociatedEntityId' => '3456',
+            ]),
+        ]);
+
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create([
+                'username' => 'test.broker',
+                'mycrm_id' => 'partner-reference',
+            ])
+        )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
+        )->save();
+
+        $application = $application->refresh();
+
+        $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
+
+        CreateEngagementForApplication::dispatch($application->lead);
+
+        expect($application->fresh())->engagement_external_reference->toBe('Engagement-1234-AssetFinance');
     });
 });
