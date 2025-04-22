@@ -45,7 +45,7 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
             'partnerAbn' => $this->partnerAbn,
             'partnerFullAddress' => $this->partnerFullAddress,
             'partnerPhone' => $this->partnerPhone,
-            'customerName' => $this->applicant->name(),
+            'customerName' => $this->applicant->display_name,
             'lenders' => $this->application->group?->lendersForPrivacy,
         ];
     }

@@ -365,4 +365,26 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         expect($document->data()['lenders'])->toHaveCount(1)
             ->and($document->data()['lenders'][0])->id->toBe($lender1->id);
     }
+
+    #[Test]
+    public function it_returns_full_name_of_applicant(): void
+    {
+        $application = Application::factory()->owned()->create();
+
+        $application->loan()->save(
+            Loan::factory()->commercialEntity()->make()
+        );
+
+        $person = $application->people()->save(
+            Person::factory()->make([
+                'first_name' => 'Allison',
+                'middle_name' => 'Hermiston',
+                'last_name' => 'Hirthe',
+            ])
+        );
+
+        $document = new \App\Documents\PrivacyDisclosure($application, $person, 'Entity Name', 'ABN', 'Address', 'Phone');
+
+        expect($document->data()['customerName'])->toBe('Allison Hermiston Hirthe');
+    }
 }

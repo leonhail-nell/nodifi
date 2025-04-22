@@ -53,6 +53,7 @@ class SendPrivacyPolicyAndCreditGuide
         if (filled($person->privacyDisclosure) && ! $person->privacyDisclosure->willBeVoid([
             'loan_writer_id' => $application->loan_writer?->id,
             'first_name' => $person->first_name,
+            'middle_name' => $person->middle_name,
             'last_name' => $person->last_name,
             'email' => $person->email,
             'phone' => $person->mobile_phone,
@@ -66,6 +67,7 @@ class SendPrivacyPolicyAndCreditGuide
             'application_id' => $application->id,
             'loan_writer_id' => $application->loan_writer?->id,
             'first_name' => $person->first_name,
+            'middle_name' => $person->middle_name,
             'last_name' => $person->last_name,
             'email' => $person->email,
             'phone' => $person->mobile_phone,

@@ -103,7 +103,6 @@ it('determines a privacy disclosure will be void', function (array $changed) {
         'email' => 'disclosed.privacy@nodifi.test',
         'phone' => '0498765432',
     ]);
-
     $this->assertTrue($disclosure->willBeVoid($changed));
 })->with('willVoidProvider');
 
@@ -137,6 +136,19 @@ it('will not expire privacy disclosure unless it is expiring', function () {
     $disclosure->expire();
 
     $this->assertSame(PrivacyDisclosureStatus::Current, $disclosure->status);
+});
+
+it('checks the middle name when voiding a privacy disclosure', function () {
+    $disclosure = PrivacyDisclosure::factory()->current()->make([
+        'first_name' => 'Allison',
+        'last_name' => 'Hirthe',
+        'email' => 'allison.hirthe@nodifi.test',
+        'phone' => '0498765432',
+    ]);
+
+    $this->assertTrue($disclosure->willBeVoid([
+        'middle_name' => 'Test Middle',
+    ]));
 });
 
 dataset('willVoidProvider', function () {

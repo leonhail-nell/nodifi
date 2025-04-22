@@ -117,6 +117,7 @@ class PrivacyDisclosure extends Model implements FamResource
     {
         return (clone $this)->fill($changes)->isDirty([
             'first_name',
+            'middle_name',
             'last_name',
             'phone',
             'email',
