@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\Bid\UpdateSecondaryLenderController;
 use App\Enums\LenderSlug;
-use App\Enums\LoanTerm;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
@@ -139,7 +138,7 @@ describe(UpdateSecondaryLenderController::class, function () {
         ]), [
             'requiredLoanAmount' => '20000',
             'lender' => Lender::firstWhere('slug', LenderSlug::Plenti->value)->id,
-            'loanTerm' => LoanTerm::TERM_12_MONTHS->value,
+            'loanTerm' => '27',
             'balloon' => '700',
             'customerRate' => '2.5',
             'baseRate' => '5.5',
@@ -163,7 +162,7 @@ describe(UpdateSecondaryLenderController::class, function () {
             'bid_id' => $application->bid->id,
             'required_loan_amount' => '20000.00',
             'lender_name' => Lender::firstWhere('name', LenderSlug::Plenti->value)->name,
-            'loan_term' => (string) LoanTerm::TERM_12_MONTHS->value,
+            'loan_term' => '27',
             'balloon_amount' => '700.00',
             'customer_rate' => '2.50',
             'base_rate' => '5.50',

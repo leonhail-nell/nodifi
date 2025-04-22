@@ -51,6 +51,8 @@ beforeEach(function () {
         'isCarLoan' => false,
         'lctApplies' => false,
         'isFuelEfficient' => false,
+        'isEffectiveRateAdjusted' => false,
+        'isRegularRepaymentAdjusted' => false,
         'feeRequirements' => [
             'saleType' => SaleType::dealer()->value,
             'personalLoanReason' => PersonalLoanReason::education()->value,
@@ -149,6 +151,7 @@ it('returns the correct data structure for a secured loan with financed policies
             name: 'api.v2.applications.enablement.loan-details.calculate',
             parameters: ['application' => $application->guid]
         ),
+
         data: array_merge(
             $this->data, [
                 'productType' => ProductType::ChattelMortgageSSA->value,
@@ -161,5 +164,37 @@ it('returns the correct data structure for a secured loan with financed policies
             ->amountFinanced->value->toBe('39500.12')
             ->totalFinancedFees->value->toBe('4500.00')
             ->totalUpfrontFees->value->toBe('4300.00'),
+        );
+});
+
+it('returns structured payments', function () {
+    $application = Application::factory()->commercialEntity()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route(
+            name: 'api.v2.applications.enablement.loan-details.calculate',
+            parameters: ['application' => $application->guid]
+        ),
+        data: [
+            ...$this->data,
+            'productType' => ProductType::InsurancePremiumFunding->value,
+            'structuredPayments' => [
+                [
+                    'period' => 1,
+                    'date' => Date::parse('2000-01-01'),
+                    'paymentAmount' => '10000',
+                    'plusRegularPayment' => true,
+                ],
+            ],
+        ],
+    )
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->amortisationOutput->schedule->{0}->additionalPayment->amount->value->toBe('10000.00')
+            ->amortisationOutput->schedule->{0}->additionalPayment->plusRegularPayment->toBeTrue()
         );
 });

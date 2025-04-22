@@ -1,12 +1,15 @@
-import { ToggleButton } from '@mui/material';
+import Calculate from '@mui/icons-material/Calculate';
+import LockOpen from '@mui/icons-material/LockOpen';
+import { InputAdornment, MenuItem, Select, Stack, ToggleButton } from '@mui/material';
 import { EnumsApplicationsProductType } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
-import { Control, UseFormSetValue, UseFormWatch } from 'react-hook-form';
-import { isRequiredAmountEnabled } from '../../constants';
+import { Control, Controller, UseFormSetValue, useFormState, UseFormWatch } from 'react-hook-form';
+import { isRequiredAmountEnabled, SaleTypeOptions } from '../../constants';
 import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { PercentageField } from '../Forms/PercentageField.component';
 import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 interface LoanFundingFormProps {
@@ -18,6 +21,9 @@ interface LoanFundingFormProps {
 export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormProps) => {
   const productType = watch('productType');
   const isCarLoan = watch('isCarLoan');
+  const isEffectiveRateAdjusted = watch('isEffectiveRateAdjusted');
+
+  const { errors } = useFormState({ control });
 
   const isGstExemptVisible = useMemo(
     () => productType === EnumsApplicationsProductType.RentalOperatingLease,
@@ -38,6 +44,28 @@ export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormPro
     [productType, isCarLoan]
   );
 
+  const showIndividualRates = useMemo(
+    () =>
+      productType === EnumsApplicationsProductType.ConsumerLoan ||
+      productType === EnumsApplicationsProductType.PersonalLoan,
+    [productType]
+  );
+
+  const showBusinessRates = useMemo(
+    () =>
+      productType !== EnumsApplicationsProductType.ConsumerLoan &&
+      productType !== EnumsApplicationsProductType.PersonalLoan,
+    [productType]
+  );
+
+  const showSaleType = useMemo(
+    () =>
+      productType !== EnumsApplicationsProductType.PersonalLoan &&
+      productType !== EnumsApplicationsProductType.InsurancePremiumFunding &&
+      productType !== EnumsApplicationsProductType.BusinessFunding,
+    [productType]
+  );
+
   const handleIsCarLoanChanged = useCallback(() => {
     setValue('lctApplies', false);
     setValue('isFuelEfficient', false);
@@ -54,17 +82,120 @@ export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormPro
             control={control}
             disabled={!isRequiredAmountEnabled(productType)}
             decimalScale={2}
+            maxValue={799_999_999}
           />
         )}
       />
 
-      <FieldWrapper
-        label="Total Amount Financed"
-        fieldId="totalAmountFinanced"
-        renderField={() => (
-          <CurrencyField name="totalAmountFinanced" control={control} allowNegative disabled decimalScale={2} />
-        )}
-      />
+      {showIndividualRates && (
+        <FieldWrapper
+          fieldId={'loanRate'}
+          label={'Customer Rate'}
+          error={!!errors.loanRate}
+          errorMessage={errors.loanRate?.message}
+          renderField={(error, id) => <PercentageField id={id} control={control} name={'loanRate'} error={error} />}
+        />
+      )}
+
+      {showIndividualRates && (
+        <FieldWrapper
+          fieldId={'baseRate'}
+          label={'Base Rate'}
+          error={!!errors.baseRate}
+          errorMessage={errors.baseRate?.message}
+          renderField={(error, id) => <PercentageField id={id} control={control} name={'baseRate'} error={error} />}
+        />
+      )}
+
+      {showBusinessRates && (
+        <FieldWrapper
+          fieldId={'baseRate'}
+          label={'Wholesale Rate'}
+          error={!!errors.baseRate}
+          errorMessage={errors.baseRate?.message}
+          renderField={(error, id) => <PercentageField id={id} control={control} name={'baseRate'} error={error} />}
+        />
+      )}
+
+      {showBusinessRates && (
+        <FieldWrapper
+          fieldId={'loanRate'}
+          label={'Effective Rate'}
+          error={!!errors.loanRate}
+          errorMessage={errors.loanRate?.message}
+          renderField={(error, id) => (
+            <PercentageField
+              id={id}
+              control={control}
+              name={'loanRate'}
+              error={error}
+              disabled={!isEffectiveRateAdjusted}
+              slotProps={{
+                htmlInput: {
+                  style: { textAlign: 'right' },
+                },
+                input: {
+                  endAdornment: (
+                    <Controller
+                      control={control}
+                      name="isEffectiveRateAdjusted"
+                      render={({ field: { onChange, value } }) => (
+                        <InputAdornment position={'end'} onClick={() => onChange(!value)}>
+                          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                            %
+                            <Stack direction="row" sx={{ alignItems: 'center' }}>
+                              {isEffectiveRateAdjusted ? (
+                                <>
+                                  <Calculate /> Calculate
+                                </>
+                              ) : (
+                                <>
+                                  <LockOpen /> Unlock
+                                </>
+                              )}
+                            </Stack>
+                          </Stack>
+                        </InputAdornment>
+                      )}
+                    />
+                  ),
+                },
+              }}
+            />
+          )}
+        />
+      )}
+
+      {showSaleType && (
+        <FieldWrapper
+          fieldId={'saleType'}
+          label={'Sale Type'}
+          error={!!errors.feeRequirements?.saleType}
+          errorMessage={errors.feeRequirements?.saleType?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={`feeRequirements.saleType`}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Select
+                  id={id}
+                  inputRef={ref}
+                  error={error}
+                  onChange={(e) => onChange(e.target.value)}
+                  value={value ?? ''}
+                  {...field}
+                >
+                  {SaleTypeOptions.map((option, index) => (
+                    <MenuItem key={index} value={option.value}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+          )}
+        />
+      )}
 
       {isGstExemptVisible && (
         <FieldWrapper

@@ -7,6 +7,7 @@ namespace App\Enablement\Quotes\Actions;
 use App\ApplicationForms\Data\Models\UpdateQuoteSettingData;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Enablement\Quotes\Enums\ApplicationQuoteType;
 use App\Enablement\Quotes\Exceptions\QuoteException;
 use App\Enums\Applications\ProductType;
@@ -66,8 +67,8 @@ final readonly class CreateApplicationQuote
             type: CalculatorType::AmortisationCalculator,
             application: $application,
             input: [
+                ...AmortisationFormData::fromApplication($application)->toArray(),
                 'type' => $this->defaultProductType($application)?->value ?: ProductType::ChattelMortgageSSA->value,
-                'input' => null,
             ],
         );
 

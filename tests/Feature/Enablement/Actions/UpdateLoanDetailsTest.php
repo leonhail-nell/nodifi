@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Actions\UpdateLoanDetails;
-use App\Enablement\Data\Responses\FundingInsuranceData;
+use App\Enablement\Data\ScheduledPaymentData;
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
@@ -13,8 +12,8 @@ use App\Enums\GstMethod;
 use App\Enums\LenderSlug;
 use App\Enums\LoanTerm;
 use App\Enums\YesNo;
+use App\Models\Application\AmortisationSchedule;
 use App\Models\Application\Application;
-use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
@@ -26,31 +25,12 @@ use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FixedPayment;
 use Brick\Math\BigDecimal;
 use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
 beforeEach(function () {
     $this->action = app(UpdateLoanDetails::class);
-
-    $this->fundingInsurance = new FundingInsuranceData(
-        establishmentFee: Money::make('2000'),
-        establishmentFeeFinanced: true,
-        ppsrFee: Money::make('0'),
-        ppsrFeeFinanced: false,
-        riskFee: Money::make('500'),
-        riskFeeFinanced: true,
-        originationFee: Money::make('1000'),
-        originationFeeFinanced: false,
-        otherBankFees: Money::make('100'),
-        otherBankFeesFinanced: true,
-        totalBankFees: null,
-        totalFinancedFees: null,
-        totalUpfrontFees: null,
-        lenderRebate: Money::make('1000'),
-        nafBeforeInsurance: null
-    );
 });
 
 describe(UpdateLoanDetails::class, function () {
@@ -67,6 +47,7 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money('1000'), new Money('3000')),
                 baseRate: 2.50,
                 loanRate: 1.50,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(500),
                 brokerageAmountExGst: new Money(),
@@ -74,7 +55,8 @@ describe(UpdateLoanDetails::class, function () {
                 itcApplies: true,
                 paymentFrequency: Frequency::monthly(),
                 paymentTerms: PaymentTerm::inArrears(),
-                monthlyRepayment: Money::make('200'),
+                regularRepayment: Money::make('200'),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: Money::make('500'),
                 saleType: SaleType::dealer(),
                 personalLoanReason: PersonalLoanReason::education(),
@@ -118,7 +100,7 @@ describe(UpdateLoanDetails::class, function () {
             ->itc_applies->toBeFalse()
             ->actual_payment_frequency->toBe(Frequency::monthly()->value)
             ->actual_payment_terms->toBe(PaymentTerm::inArrears()->value)
-            ->actual_monthly_payments->toBe(200.0)
+            ->actual_monthly_payments->toBe(700.0)
             ->actual_account_fee->toBe(500.0)
             ->sale_type->toBe(SaleType::dealer()->value)
             ->personal_loan_reason->toBeNull()
@@ -134,7 +116,10 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_other_bank_fees->toBe(100.0)
             ->other_bank_fees_financed->toBeTrue()
             ->submission_comments->toBe('This is a lender notes')
-            ->estimated_settlement->format('Y-m-d')->toBe('2020-02-02');
+            ->estimated_settlement->format('Y-m-d')->toBe('2020-02-02')
+            ->is_effective_rate_adjusted->toBeFalse()
+            ->is_regular_repayment_adjusted->toBeFalse()
+            ->regular_repayment->toFloat()->toBe(200.0);
     });
 
     it('will allows the user to update loan values if given parameter is null', function () {
@@ -149,13 +134,15 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
                 brokeragePercentageExGst: BigDecimal::zero(),
                 itcApplies: true,
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -194,7 +181,7 @@ describe(UpdateLoanDetails::class, function () {
             ->actual_broker_commission_inc_gst->toBe(0.0)
             ->itc_applies->toBeTrue()
             ->actual_payment_terms->toBeNull()
-            ->actual_monthly_payments->toBeNull()
+            ->actual_monthly_payments->toBe(0.0)
             ->actual_account_fee->toBeNull()
             ->sale_type->toBeNull()
             ->personal_loan_reason->toBeNull()
@@ -220,6 +207,7 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
@@ -227,7 +215,8 @@ describe(UpdateLoanDetails::class, function () {
                 itcApplies: false,
                 paymentFrequency: Frequency::monthly(),
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -261,66 +250,6 @@ describe(UpdateLoanDetails::class, function () {
         'Other Lender not set with name' => [fn () => Lender::factory()->create(), null],
     ]);
 
-    it('updates the "for-loan" calculator when the loan details are updated', function () {
-        Event::fake();
-
-        $application = Application::factory()
-            ->withLoan([
-                'finance_for_business_purposes' => YesNo::Yes->value,
-            ])
-            ->has(Calculator::factory()->amortisation())
-            ->create();
-
-        $this->action->__invoke(
-            application: $application,
-            data: new UpdateLoanDetailsData(
-                productType: ProductType::ChattelMortgageSSA,
-                requiredLoanAmount: null,
-                lender: null,
-                otherLender: null,
-                loanReference: null,
-                paymentTerm: LoanTerm::TERM_24_MONTHS->value,
-                balloon: FixedPayment::amount(new Money(0), new Money(0)),
-                baseRate: null,
-                loanRate: null,
-                brokerageMethod: BrokerageMethod::IncGstDollar,
-                brokerageAmountIncGst: new Money(),
-                brokerageAmountExGst: new Money(),
-                brokeragePercentageExGst: BigDecimal::zero(),
-                itcApplies: false,
-                paymentFrequency: Frequency::monthly(),
-                paymentTerms: null,
-                monthlyRepayment: null,
-                monthlyAccountFees: null,
-                saleType: null,
-                personalLoanReason: null,
-                lenderNotes: null,
-                establishmentFee: null,
-                establishmentFeeFinanced: null,
-                ppsrFee: null,
-                ppsrFeeFinanced: null,
-                riskFee: null,
-                riskFeeFinanced: null,
-                originationFee: null,
-                originationFeeFinanced: null,
-                otherBankFees: null,
-                otherBankFeesFinanced: null,
-                lenderRebate: null,
-                settlementDate: null,
-                estimatedSettlement: null,
-                isGstExempt: false,
-                gstFreeAmount: new Money(0),
-                isCarLoan: false,
-                lctApplies: false,
-                isFuelEfficient: false,
-            )
-        );
-
-        Event::assertDispatched(ApplicationCalculatorWasUpdated::class, fn ($event) => expect($event)
-            ->calculator->id->toBe($application->calculators->first()->id)
-        );
-    });
-
     it('updates fields conditionally based on the new product and loan types', function () {
         $application = Application::factory()
             ->withLoan([
@@ -351,6 +280,7 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
@@ -358,7 +288,8 @@ describe(UpdateLoanDetails::class, function () {
                 itcApplies: false,
                 paymentFrequency: Frequency::monthly(),
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -407,13 +338,15 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
                 brokeragePercentageExGst: BigDecimal::zero(),
                 itcApplies: false,
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -452,13 +385,15 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
                 brokeragePercentageExGst: BigDecimal::zero(),
                 itcApplies: false,
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -523,13 +458,15 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
                 brokeragePercentageExGst: BigDecimal::zero(),
                 itcApplies: false,
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -701,13 +638,15 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: 11.1,
                 loanRate: 22.2,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
                 brokeragePercentageExGst: BigDecimal::zero(),
                 itcApplies: false,
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -762,13 +701,15 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: $balloon,
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
                 brokeragePercentageExGst: BigDecimal::zero(),
                 itcApplies: false,
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -868,13 +809,15 @@ describe(UpdateLoanDetails::class, function () {
                 balloon: FixedPayment::amount(new Money(0), new Money(0)),
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(),
                 brokerageAmountExGst: new Money(),
                 brokeragePercentageExGst: BigDecimal::zero(),
                 itcApplies: false,
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -935,13 +878,15 @@ it('sets valid brokerage values', function (
             balloon: FixedPayment::amount(new Money(), new Money()),
             baseRate: null,
             loanRate: null,
+            isEffectiveRateAdjusted: false,
             brokerageMethod: $brokerageMethod,
             brokerageAmountIncGst: new Money($brokerageAmountIncGst),
             brokerageAmountExGst: new Money($brokerageAmountExGst),
             brokeragePercentageExGst: BigDecimal::of($brokeragePercentageExGst),
             itcApplies: false,
             paymentTerms: null,
-            monthlyRepayment: null,
+            regularRepayment: new Money(),
+            isRegularRepaymentAdjusted: false,
             monthlyAccountFees: null,
             saleType: null,
             personalLoanReason: null,
@@ -1078,13 +1023,15 @@ it('cannot set a consumer product type for a commercial application', function (
                 balloon: FixedPayment::amount(new Money(), new Money()),
                 baseRate: null,
                 loanRate: null,
+                isEffectiveRateAdjusted: false,
                 brokerageMethod: BrokerageMethod::IncGstDollar,
                 brokerageAmountIncGst: new Money(500),
                 brokerageAmountExGst: new Money(),
                 brokeragePercentageExGst: BigDecimal::zero(),
                 itcApplies: false,
                 paymentTerms: null,
-                monthlyRepayment: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
                 monthlyAccountFees: null,
                 saleType: null,
                 personalLoanReason: null,
@@ -1128,3 +1075,100 @@ it('cannot set a consumer product type for a commercial application', function (
         'forBusiness' => false,
     ],
 ]);
+
+it('saves scheduled payments', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])
+        ->create();
+
+    $this->action->__invoke(
+        application: $application,
+        data: new UpdateLoanDetailsData(
+            productType: ProductType::InsurancePremiumFunding,
+            requiredLoanAmount: new Money(10_000),
+            lender: null,
+            otherLender: null,
+            loanReference: null,
+            balloon: FixedPayment::amount(new Money(), new Money()),
+            baseRate: null,
+            loanRate: null,
+            isEffectiveRateAdjusted: false,
+            brokerageMethod: BrokerageMethod::IncGstDollar,
+            brokerageAmountIncGst: new Money(),
+            brokerageAmountExGst: new Money(),
+            brokeragePercentageExGst: BigDecimal::zero(),
+            itcApplies: false,
+            paymentTerms: null,
+            regularRepayment: new Money(),
+            isRegularRepaymentAdjusted: false,
+            monthlyAccountFees: null,
+            saleType: null,
+            personalLoanReason: null,
+            lenderNotes: null,
+            establishmentFee: null,
+            establishmentFeeFinanced: null,
+            ppsrFee: null,
+            ppsrFeeFinanced: null,
+            riskFee: null,
+            riskFeeFinanced: null,
+            originationFee: null,
+            originationFeeFinanced: null,
+            otherBankFees: null,
+            otherBankFeesFinanced: null,
+            lenderRebate: null,
+            settlementDate: null,
+            estimatedSettlement: null,
+            paymentTerm: 60,
+            paymentFrequency: Frequency::monthly(),
+            isGstExempt: false,
+            gstFreeAmount: new Money(0),
+            isCarLoan: false,
+            lctApplies: false,
+            isFuelEfficient: false,
+            scheduledPayments: collect([
+                new ScheduledPaymentData(
+                    period: 5,
+                    date: Date::parse('2020-01-01'),
+                    paymentAmount: new Money(1_000),
+                    plusRegularPayment: true,
+                ),
+                new ScheduledPaymentData(
+                    period: 8,
+                    date: Date::parse('2020-05-01'),
+                    paymentAmount: new Money(2_000),
+                    plusRegularPayment: false,
+                ),
+            ]),
+        )
+    );
+
+    expect($application->refresh()->loan->scheduledPayments)
+        ->toHaveCount(2)
+        ->get(0)->period->toBe(5)
+        ->get(0)->date->format('Y-m-d')->toBe('2020-01-01')
+        ->get(0)->payment_amount->toFloat()->toBe(1_000.0)
+        ->get(0)->plus_regular_payment->toBeTrue()
+        ->get(1)->period->toBe(8)
+        ->get(1)->date->format('Y-m-d')->toBe('2020-05-01')
+        ->get(1)->payment_amount->toFloat()->toBe(2_000.0)
+        ->get(1)->plus_regular_payment->toBeFalse();
+});
+
+it('deletes the amortisation schedule from the database when the loan details are updated', function () {
+    $application = Application::factory()
+        ->amortisation()
+        ->create();
+
+    $application->loan->amortisationSchedule()->save(AmortisationSchedule::factory()->create([
+        'principal' => 123.45,
+    ]));
+
+    $this->action->__invoke(
+        application: $application,
+        data: UpdateLoanDetailsData::fromApplication($application),
+    );
+
+    expect($application->refresh()->loan->amortisationSchedule)->toHaveCount(0);
+});

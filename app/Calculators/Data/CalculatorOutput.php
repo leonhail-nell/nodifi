@@ -16,10 +16,7 @@ class CalculatorOutput extends Data
     public static function fromCalculator(Calculator $calculator): ?self
     {
         return match ($calculator->type) {
-            CalculatorType::AmortisationCalculator => match (true) {
-                $calculator->isForLoan() => Output::fromLoanAndCalculator($calculator),
-                default => Output::fromCalculator($calculator),
-            },
+            CalculatorType::AmortisationCalculator => Output::fromCalculator($calculator),
             default => null,
         };
     }

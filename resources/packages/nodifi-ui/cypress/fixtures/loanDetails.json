@@ -48,6 +48,7 @@
       "loanProduct": "Asset Finance",
       "loanType": "Commercial Asset",
       "paymentTerm": 12,
+      "paymentTermInMonths": 3,
       "personalLoanReason": null,
       "balloon": {
         "amount": {
@@ -86,7 +87,9 @@
         "value": "673.00",
         "currency": "$673.00"
       },
-      "lenderNotes": "<p>This is test</p>"
+      "lenderNotes": "<p>This is test</p>",
+      "isRegularRepaymentAdjusted": false,
+      "isEffectiveRateAdjusted": false
     },
     "fundingInsuranceData": {
       "establishmentFee": {
@@ -165,6 +168,7 @@
         "value": "2334.00",
         "currency": "$2,334.00"
       }
-    }
+    },
+    "scheduledPayments": []
   }
 }

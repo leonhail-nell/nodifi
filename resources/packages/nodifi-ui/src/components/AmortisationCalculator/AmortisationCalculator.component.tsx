@@ -53,6 +53,7 @@ import { AmortisationCalculatorFundingRequirements } from './AmortisationCalcula
 import { AmortisationCalculatorLoanDetails } from './AmortisationCalculatorLoanDetails.component';
 import { AmortisationCalculatorProduct } from './AmortisationCalculatorProduct.component';
 import { AmortisationCalculatorRepaymentRoundingDialog } from './AmortisationCalculatorRepaymentRoundingDialog.component';
+import { AmortisationCalculatorRepaymentSchedule } from './AmortisationCalculatorRepaymentSchedule.component';
 import { AmortisationCalculatorSummary } from './AmortisationCalculatorSummary.component';
 
 type AmortisationCalculatorProps = {
@@ -462,21 +463,11 @@ export const AmortisationCalculator = ({
             <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
                 <Typography variant="h4">Loan Details</Typography>
-                {!isQuoteCalculator && type === ProductType.PersonalLoan && (
-                  <Typography variant="small">
-                    The Personal Loan Reason is populated from this application's loan details.
-                  </Typography>
-                )}
               </Stack>
             </Grid>
 
             <Grid size={{ xs: 12, md: 9 }}>
-              <AmortisationCalculatorLoanDetails
-                control={control}
-                type={type}
-                trigger={trigger}
-                disablePersonalLoan={!isQuoteCalculator}
-              />
+              <AmortisationCalculatorLoanDetails control={control} type={type} trigger={trigger} />
             </Grid>
           </Grid>
 
@@ -728,42 +719,7 @@ export const AmortisationCalculator = ({
             errorMessage={isError ? t('serverError', { ns: 'amortisationCalculator' }) : undefined}
           />
 
-          <TableContainer>
-            <Table>
-              <TableHead>
-                <StyledTableRow noCursor>
-                  <TableCell>#</TableCell>
-                  <TableCell sx={{ minWidth: 120 }}>Date</TableCell>
-                  <TableCell align={'right'}>Payment</TableCell>
-                  <TableCell align={'right'}>Principal</TableCell>
-                  <TableCell align={'right'}>Interest</TableCell>
-                  {results?.shouldDisplayRemainingPrincipal && (
-                    <TableCell align={'right'} sx={{ minWidth: 180 }}>
-                      Remaining Principal
-                    </TableCell>
-                  )}
-                  <TableCell align={'right'} sx={{ minWidth: 180 }}>
-                    Balance Inc Interest
-                  </TableCell>
-                </StyledTableRow>
-              </TableHead>
-              <TableBody>
-                {results?.schedule.map((row, index) => (
-                  <StyledTableRow noHover noCursor key={index}>
-                    <TableCell>{row.period}</TableCell>
-                    <TableCell>{row.date}</TableCell>
-                    <TableCell align={'right'}>{row.amount.currency}</TableCell>
-                    <TableCell align={'right'}>{row.principal.currency}</TableCell>
-                    <TableCell align={'right'}>{row.interest.currency}</TableCell>
-                    {results?.shouldDisplayRemainingPrincipal && (
-                      <TableCell align={'right'}>{row.remainingPrincipal.currency}</TableCell>
-                    )}
-                    <TableCell align={'right'}>{row.runningBalance.currency}</TableCell>
-                  </StyledTableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </TableContainer>
+          <AmortisationCalculatorRepaymentSchedule results={results} />
 
           <AmortisationCalculatorDisclaimer />
         </Stack>

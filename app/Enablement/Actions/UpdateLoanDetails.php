@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Enablement\Actions;
 
-use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
@@ -12,11 +11,11 @@ use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FixedPayment;
 use App\Nodifi\Support\NormalisePaymentTerm;
 use Carbon\CarbonInterface;
-use Illuminate\Support\Facades\Event;
 use InvalidArgumentException;
 
 class UpdateLoanDetails
@@ -59,16 +58,19 @@ class UpdateLoanDetails
             'balloon_method' => $this->balloonMethod($data),
             'actual_customer_rate' => $this->customerRate($data),
             'actual_base_rate' => $data->baseRate,
+            'is_effective_rate_adjusted' => $this->isEffectiveRateAdjusted($data),
             'actual_broker_commission_inc_gst' => $this->brokerageAmountIncGst($data, $application),
             'brokerage_percentage' => $this->brokeragePercentageIncGst($data, $application),
             'brokerage_method' => $this->brokerageMethod($data)->toFinancialMethod(),
             'brokerage_gst_method' => $this->brokerageMethod($data)->toGstMethod(),
             'itc_applies' => $this->itcApplies($data),
             'actual_payment_frequency' => $data->paymentFrequency->value,
-            'actual_payment_terms' => $isSecured
-                ? $data->paymentTerms?->value
-                : null,
-            'actual_monthly_payments' => $data->monthlyRepayment?->toDecimal(),
+            'actual_payment_terms' => $data->paymentTerms?->value,
+            'actual_monthly_payments' => $this
+                ->monthlyRepaymentIncludingAccountKeepingFee($data)
+                ->toDecimal(),
+            'regular_repayment' => $data->regularRepayment->toDecimal(),
+            'is_regular_repayment_adjusted' => $this->isRegularRepaymentAdjusted($data),
             'actual_account_fee' => $data->monthlyAccountFees?->toDecimal(),
             'sale_type' => $isSecured
                 ? $data->saleType?->value
@@ -100,7 +102,13 @@ class UpdateLoanDetails
             'settlement_date' => $this->settlementDate($data, $application),
         ]);
 
-        $this->updateRelatedLoanCalculator($loan->refresh());
+        $loan->amortisationSchedule()->delete();
+
+        $loan->scheduledPayments()->delete();
+        $loan->scheduledPayments()->saveMany($data
+            ->scheduledPayments
+            ->map->toModel()
+        );
 
         return $loan;
     }
@@ -184,15 +192,19 @@ class UpdateLoanDetails
         return $this->brokerageIncGst($data, $application)->asPercent()->toFloat();
     }
 
-    private function updateRelatedLoanCalculator(Loan $loan): void
+    private function isRegularRepaymentAdjusted(UpdateLoanDetailsData $data): bool
     {
-        $calculator = $loan->application?->calculators()->amortisationSchedule()->forLoan()->first();
+        return (! $data->productType->supportsStructuredPayments()) || $data->isRegularRepaymentAdjusted;
+    }
 
-        if (is_null($calculator)) {
-            return;
-        }
-
-        Event::dispatch(new ApplicationCalculatorWasUpdated($calculator));
+    private function monthlyRepaymentIncludingAccountKeepingFee(UpdateLoanDetailsData $data): Money
+    {
+        return (new Money($data->regularRepayment))
+            ->toRational()
+            ->multipliedBy($data->paymentFrequency->annualMultiplier())
+            ->dividedBy(Frequency::monthly()->annualMultiplier())
+            ->plus(new Money($data->monthlyAccountFees))
+            ->toMoney();
     }
 
     private function isGstExempt(Loan $loan, UpdateLoanDetailsData $data): bool
@@ -240,5 +252,10 @@ class UpdateLoanDetails
         return $data->productType === ProductType::ChattelMortgageSSA
             ? $data->itcApplies
             : false;
+    }
+
+    private function isEffectiveRateAdjusted(UpdateLoanDetailsData $data): bool
+    {
+        return $data->productType->isForBusinessPurposes() && $data->isEffectiveRateAdjusted;
     }
 }

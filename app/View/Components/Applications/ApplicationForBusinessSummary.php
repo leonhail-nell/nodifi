@@ -4,24 +4,18 @@ declare(strict_types=1);
 
 namespace App\View\Components\Applications;
 
+use App\Enums\Applications\ProductType;
 use App\Enums\YesNo;
-use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Values\Abn;
 use App\Values\Acn;
-use Brick\Math\BigDecimal;
-use Brick\Math\RoundingMode;
 use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\View\Component;
+use Illuminate\Support\Collection;
+use RuntimeException;
 
-class ApplicationForBusinessSummary extends Component
+class ApplicationForBusinessSummary extends BaseLoanDetailsSummary
 {
-    public function __construct(
-        private Application $application,
-    ) {}
-
     public function render(): View|Closure|string
     {
         $primaryApplicant = $this->application->primaryBusiness();
@@ -35,44 +29,16 @@ class ApplicationForBusinessSummary extends Component
             'applicantAcn' => filled($primaryApplicant?->acn_number)
                 ? Acn::make($primaryApplicant->acn_number)->formatted
                 : '',
-            'productType' => $loan?->product_type?->toLabel() ?? '-',
-            'lender' => filled($loan?->lender_name) ? $loan->lender_name : '-',
-            'loanReference' => $loan->actual_lender_reference ?? '-',
-            'financeForBusinessPurposes' => $loan->finance_for_business_purposes ?? '-',
-            'loanTerm' => vsprintf('%s %s', [
-                $loan?->actual_term_payments ?: '-',
-                Frequency::from($loan?->actual_payment_frequency ?: Frequency::monthly()->value)->suffix(),
-            ]),
-            'balloon' => $loan?->isSecured()
-                ? Money::make($loan->actual_balloon)->toDollars()
-                : '-',
-            'loanRate' => sprintf(
-                '%s %%',
-                BigDecimal::of($loan->actual_customer_rate ?? 0)->toScale(2, RoundingMode::HALF_UP),
-            ),
-            'baseRate' => sprintf(
-                '%s %%',
-                BigDecimal::of($loan->actual_base_rate ?? 0)->toScale(2, RoundingMode::HALF_UP),
-            ),
-            'brokerageIncGst' => Money::make($loan?->actual_broker_commission_inc_gst)->toDollars(),
-            'brokerageExGst' => Money::make($loan?->actual_broker_commission_inc_gst)
-                ->removeGst()
-                ->toDollars(),
+
+            'loanSpecificDetails' => $loan?->product_type ? $this->loanSpecificDetails($loan->product_type) : collect(),
+
+            'paymentDetails' => $loan?->product_type ? $this->paymentDetails($loan->product_type) : collect(),
+
             'brokerageNetPercentage' => sprintf(
                 '%s %%',
                 $loan?->brokerage_net_percentage ?? '0',
             ),
-
-            'paymentFrequency' => $loan->actual_payment_frequency ?? '-',
-            'paymentTerms' => $loan?->isSecured()
-                ? ($loan->actual_payment_terms ?? '-')
-                : '-',
-            'monthlyAccountKeepingFee' => Money::make($loan?->actual_account_fee)->toDollars(),
-            'regularMonthlyPayment' => Money::make($loan?->actual_monthly_payments)->toDollars(),
-            'totalAmountFinanced' => $loan?->isUnsecured()
-                ? Money::make($loan->actual_total_amount_financed)->toDollars()
-                : '-',
-
+            'structuredPayments' => $this->formatStructuredPayments($loan?->scheduledPayments ?: collect()),
             'showPolicyFields' => $loan?->isPolicyProductType() ?: false,
             'saleType' => $loan?->sale_type,
             'purchasePrice' => $this->application->purchase_price->toDollars(),
@@ -99,6 +65,166 @@ class ApplicationForBusinessSummary extends Component
             'totalBankFees' => $loan?->total_bank_fees->toDollars() ?: '-',
             'totalUpfrontFees' => $loan?->total_upfront_fees->toDollars() ?: '-',
             'isSecured' => $loan?->isSecured() ?: false,
+
+            'hasRepaymentSummary' => $loan?->product_type === ProductType::LeaseNovatedLease,
+            'totalBalancePayable' => $this->amortisation()?->totalBalancePayable->toDollars(),
+            'claimableGst' => $this->amortisation()?->claimableGst->toDollars(),
+            'totalAmountFinancedExBrokerage' => $this->amountFinancedExBrokerage(),
+            'netBrokerage' => $this->brokerageExGst(),
+            'totalAmountFinancedIncBrokerage' => $this->amountFinancedIncBrokerage(),
+            'baseInterestRate' => $this->wholesaleRate(),
+            'effectiveRate' => $this->effectiveRate(),
+            'repaymentExGst' => $this->amortisation()?->repaymentExGst->toDollars(),
+            'repaymentGstAmount' => $this->amortisation()?->repaymentGstAmount->toDollars(),
+            'repaymentTotalIncGst' => $this->amortisation()?->repaymentTotalIncGst->toDollars(),
+            'luxuryCarTax' => $this->amortisation()?->luxuryCarTax->toDollars(),
+            'nonClaimableGst' => $this->amortisation()?->nonClaimableGst->toDollars(),
+            'gstAmount' => $this->amortisation()?->gstAmount->toDollars(),
+        ]);
+    }
+
+    private function loanSpecificDetails(ProductType $productType): Collection
+    {
+        return match ($productType) {
+            ProductType::ChattelMortgageSSA => $this->chattelMortgageSSALoanSpecificDetails(),
+            ProductType::LeaseNovatedLease => $this->leaseNovatedLeaseLoanSpecificDetails(),
+            ProductType::RentalOperatingLease => $this->rentalOperatingLeaseLoanSpecificDetails(),
+            ProductType::InsurancePremiumFunding => $this->insurancePremiumFundingLoanSpecificDetails(),
+            ProductType::BusinessFunding => $this->businessFundingLoanSpecificDetails(),
+            ProductType::ConsumerLoan, ProductType::PersonalLoan => throw new RuntimeException('Not supported on Business applications'),
+        };
+    }
+
+    private function chattelMortgageSSALoanSpecificDetails(): Collection
+    {
+        return collect([
+            new Detail('Product Type', $this->productType()),
+            new Detail('Lender', $this->lender()),
+            new Detail('Loan Reference', $this->loanReference()),
+            new Detail('Finance For Business Purposes', $this->financeForBusinessPurposes()),
+            new Detail('Amount Financed Ex Brokerage', $this->amountFinancedExBrokerage()),
+            new Detail('Amount Financed Inc Brokerage', $this->amountFinancedIncBrokerage()),
+            new Detail('Loan Term', $this->loanTerm()),
+            new Detail('Wholesale Rate', $this->wholesaleRate()),
+            new Detail('Effective Rate', $this->effectiveRate()),
+            new Detail('Net Balloon', $this->netBalloon()),
+            new Detail('Brokerage (Inc GST)', $this->brokerageIncGst()),
+            new Detail('Brokerage (Ex GST)', $this->brokerageExGst()),
+            new Detail('ITC Applies', $this->itcApplies()),
+            new Detail('Estimated Settlement', $this->estimatedSettlement()),
+            new Detail('Estimated Maturity', $this->estimatedMaturity()),
+        ]);
+    }
+
+    private function leaseNovatedLeaseLoanSpecificDetails(): Collection
+    {
+        return collect([
+            new Detail('Product Type', $this->productType()),
+            new Detail('Lender', $this->lender()),
+            new Detail('Loan Reference', $this->loanReference()),
+            new Detail('Finance For Business Purposes', $this->financeForBusinessPurposes()),
+            new Detail('Total Amount Financed', $this->totalAmountFinanced()),
+            new Detail('Loan Term', $this->loanTerm()),
+            new Detail('GST Free Amount', $this->gstFreeAmount()),
+            new Detail('Is Car Loan', $this->isCarLoan()),
+            new Detail('LCT Applies', $this->lctApplies()),
+            new Detail('Fuel Efficient', $this->fuelEfficient()),
+            new Detail('Wholesale Rate', $this->wholesaleRate()),
+            new Detail('Effective Rate', $this->effectiveRate()),
+            new Detail('Net Balloon', $this->netBalloon()),
+            new Detail('Brokerage (Inc GST)', $this->brokerageIncGst()),
+            new Detail('Brokerage (Ex GST)', $this->brokerageExGst()),
+            new Detail('Estimated Settlement', $this->estimatedSettlement()),
+            new Detail('Estimated Maturity', $this->estimatedMaturity()),
+        ]);
+    }
+
+    private function rentalOperatingLeaseLoanSpecificDetails(): Collection
+    {
+        return collect([
+            new Detail('Product Type', $this->productType()),
+            new Detail('Lender', $this->lender()),
+            new Detail('Loan Reference', $this->loanReference()),
+            new Detail('Finance For Business Purposes', $this->financeForBusinessPurposes()),
+            new Detail('Total Amount Financed', $this->totalAmountFinanced()),
+            new Detail('Loan Term', $this->loanTerm()),
+            new Detail('Is GST Exempt', $this->isGstExempt()),
+            new Detail('GST Free Amount', $this->gstFreeAmount()),
+            new Detail('Wholesale Rate', $this->wholesaleRate()),
+            new Detail('Effective Rate', $this->effectiveRate()),
+            new Detail('Net Balloon', $this->netBalloon()),
+            new Detail('Brokerage (Inc GST)', $this->brokerageIncGst()),
+            new Detail('Brokerage (Ex GST)', $this->brokerageExGst()),
+            new Detail('Estimated Settlement', $this->estimatedSettlement()),
+            new Detail('Estimated Maturity', $this->estimatedMaturity()),
+        ]);
+    }
+
+    private function insurancePremiumFundingLoanSpecificDetails(): Collection
+    {
+        return collect([
+            new Detail('Product Type', $this->productType()),
+            new Detail('Lender', $this->lender()),
+            new Detail('Loan Reference', $this->loanReference()),
+            new Detail('Finance For Business Purposes', $this->financeForBusinessPurposes()),
+            new Detail('Total Amount Financed', $this->totalAmountFinanced()),
+            new Detail('Loan Term', $this->loanTerm()),
+            new Detail('Wholesale Rate', $this->wholesaleRate()),
+            new Detail('Effective Rate', $this->effectiveRate()),
+            new Detail('Brokerage (Inc GST)', $this->brokerageIncGst()),
+            new Detail('Brokerage (Ex GST)', $this->brokerageExGst()),
+            new Detail('Estimated Settlement', $this->estimatedSettlement()),
+            new Detail('Estimated Maturity', $this->estimatedMaturity()),
+        ]);
+    }
+
+    private function businessFundingLoanSpecificDetails(): Collection
+    {
+        return collect([
+            new Detail('Product Type', $this->productType()),
+            new Detail('Lender', $this->lender()),
+            new Detail('Loan Reference', $this->loanReference()),
+            new Detail('Finance For Business Purposes', $this->financeForBusinessPurposes()),
+            new Detail('Total Amount Financed', $this->totalAmountFinanced()),
+            new Detail('Loan Term', $this->loanTerm()),
+            new Detail('Wholesale Rate', $this->wholesaleRate()),
+            new Detail('Effective Rate', $this->effectiveRate()),
+            new Detail('Brokerage (Inc GST)', $this->brokerageIncGst()),
+            new Detail('Brokerage (Ex GST)', $this->brokerageExGst()),
+            new Detail('Estimated Settlement', $this->estimatedSettlement()),
+            new Detail('Estimated Maturity', $this->estimatedMaturity()),
+        ]);
+    }
+
+    private function paymentDetails(ProductType $productType): Collection
+    {
+        return match ($productType) {
+            ProductType::ChattelMortgageSSA => $this->chattelMortgageSSAPaymentDetails(),
+            ProductType::LeaseNovatedLease,
+            ProductType::BusinessFunding,
+            ProductType::InsurancePremiumFunding,
+            ProductType::RentalOperatingLease => $this->standardPaymentDetails(),
+            ProductType::ConsumerLoan, ProductType::PersonalLoan => throw new RuntimeException('Not supported on Business applications'),
+        };
+    }
+
+    private function chattelMortgageSSAPaymentDetails(): Collection
+    {
+        return collect([
+            ...$this->standardPaymentDetails()->toArray(),
+            new Detail('Total Interest Payable', $this->totalInterestPayable()),
+        ]);
+    }
+
+    private function standardPaymentDetails(): Collection
+    {
+        return collect([
+            new Detail('Payment Frequency', $this->paymentFrequency()),
+            new Detail('Payment Terms', $this->paymentTerms()),
+            new Detail('Regular Repayment (exAFK)', $this->regularRepaymentExAkf(), '/'.$this->paymentFrequency()),
+            new Detail('Monthly Account Keeping Fee (AKF)', $this->monthlyAccountKeepingFee()),
+            new Detail('Regular Monthly Payment (Inc AKF)', $this->regularMonthlyPaymentIncAkf()),
+            new Detail('Total Repayments', $this->totalRepayments()),
         ]);
     }
 }

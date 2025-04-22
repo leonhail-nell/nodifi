@@ -43,6 +43,7 @@ export const CurrencyField = <
   placeholder = '0',
   thousandSeparator = ',',
   allowNegative = false,
+  endAdornment,
   ...rest
 }: CurrencyFieldProps<TFieldValues, TName>) => {
   const isAllowed = useCallback(
@@ -92,6 +93,7 @@ export const CurrencyField = <
             },
             input: {
               name,
+              endAdornment,
               startAdornment: <InputAdornment position="start">$</InputAdornment>,
             },
           }}

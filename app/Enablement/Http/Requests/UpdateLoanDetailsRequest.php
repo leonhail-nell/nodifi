@@ -104,6 +104,10 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'numeric',
                 'min:0',
             ],
+            'isEffectiveRateAdjusted' => [
+                'required',
+                'boolean',
+            ],
             'paymentFrequency' => [
                 'required',
                 new AcceptedEnum(Frequency::class),
@@ -118,10 +122,14 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'nullable',
                 new AcceptedEnum(PaymentTerm::class),
             ],
-            'monthlyRepayment' => [
+            'regularRepayment' => [
                 'nullable',
                 'numeric',
                 'min:0',
+            ],
+            'isRegularRepaymentAdjusted' => [
+                'required',
+                'boolean',
             ],
             'monthlyAccountFees' => [
                 'nullable',

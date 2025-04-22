@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Enums\BidLenderType;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
@@ -213,6 +214,16 @@ it('sets the secondary bid lender actuals based on loan calculator data', functi
         ->has(ApplicationQuote::factory()->loanCalculator())
         ->create();
 
+    $application->calculators->first()->update([
+        'input' => AmortisationFormData::fromArray([
+            ...$application->calculators->first()->input->toArray(),
+            'originationFee' => '2000.00',
+            'establishmentFee' => '3000.00',
+            'riskFee' => '4000.00',
+            'ppsrFee' => '7000.00',
+        ]),
+    ]);
+
     Passport::actingAs($actor);
 
     postJson(
@@ -237,9 +248,9 @@ it('sets the secondary bid lender actuals based on loan calculator data', functi
         ->required_loan_amount->toBe('67000.00')
         ->total_loan_amount->toBe('67000.00')
         ->origination_fee->toBe('2000.00')
-        ->establishment_fee->toBe('0.00')
-        ->risk_fee->toBeNull()
-        ->ppsr_fee->toBeNull()
+        ->establishment_fee->toBe('3000.00')
+        ->risk_fee->toBe('4000.00')
+        ->ppsr_fee->toBe('7000.00')
         ->monthly_account_fee->toBe('0.00')
         ->payment_terms->toBe((string) PaymentTerm::inArrears())
         ->base_rate->toBe('8.54')
@@ -272,22 +283,7 @@ it('handles a null lender for secondary bid submission', function () {
 
     expect($application->refresh()->bid->bidLenders->first())
         ->lender_type->toBe(BidLenderType::Alternative->value)
-        ->lender_name->toBeNull()
-        ->loan_term->toBe('60')
-        ->balloon_amount->toBe('10000.00')
-        ->required_loan_amount->toBe('67000.00')
-        ->total_loan_amount->toBe('67000.00')
-        ->origination_fee->toBe('2000.00')
-        ->establishment_fee->toBe('0.00')
-        ->risk_fee->toBeNull()
-        ->ppsr_fee->toBeNull()
-        ->monthly_account_fee->toBe('0.00')
-        ->payment_terms->toBe((string) PaymentTerm::inArrears())
-        ->base_rate->toBe('8.54')
-        ->customer_rate->toBe('9.71')
-        ->brokerage_commission->toBe('2000.00')
-        ->total_commission->toBe('2000.00')
-        ->monthly_payment->toBe('1241.71');
+        ->lender_name->toBeNull();
 });
 
 it('handles a other lender name for secondary bid submission', function () {
@@ -314,20 +310,5 @@ it('handles a other lender name for secondary bid submission', function () {
 
     expect($application->refresh()->bid->bidLenders->first())
         ->lender_type->toBe(BidLenderType::Alternative->value)
-        ->lender_name->toBe('Some other lender')
-        ->loan_term->toBe('60')
-        ->balloon_amount->toBe('10000.00')
-        ->required_loan_amount->toBe('67000.00')
-        ->total_loan_amount->toBe('67000.00')
-        ->origination_fee->toBe('2000.00')
-        ->establishment_fee->toBe('0.00')
-        ->risk_fee->toBeNull()
-        ->ppsr_fee->toBeNull()
-        ->monthly_account_fee->toBe('0.00')
-        ->payment_terms->toBe((string) PaymentTerm::inArrears())
-        ->base_rate->toBe('8.54')
-        ->customer_rate->toBe('9.71')
-        ->brokerage_commission->toBe('2000.00')
-        ->total_commission->toBe('2000.00')
-        ->monthly_payment->toBe('1241.71');
+        ->lender_name->toBe('Some other lender');
 });

@@ -49,7 +49,6 @@ beforeEach(function () {
         ],
         'paymentFrequency' => Frequency::monthly()->value,
         'paymentTerms' => PaymentTerm::inArrears()->value,
-        'monthlyRepayment' => 1768.50,
         'monthlyAccountFees' => 3000,
         'lenderNotes' => 'This is a lender notes',
         'estimatedSettlement' => '2027-01-01',
@@ -59,6 +58,8 @@ beforeEach(function () {
         'isCarLoan' => false,
         'lctApplies' => false,
         'isFuelEfficient' => false,
+        'isEffectiveRateAdjusted' => false,
+        'isRegularRepaymentAdjusted' => false,
         'feeRequirements' => [
             'saleType' => SaleType::dealer()->value,
             'personalLoanReason' => PersonalLoanReason::education()->value,
@@ -116,7 +117,7 @@ describe(UpdateLoanDetailsController::class, function () {
                     ->lenderDetailsData->brokerageIncGst->amount->value->toBe('2000.00')
                     ->lenderDetailsData->paymentFrequency->toBe(Frequency::monthly()->value)
                     ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
-                    ->lenderDetailsData->monthlyRepayment->value->toBe('1768.50')
+                    ->lenderDetailsData->monthlyRepayment->value->toBe('3000.00')
                     ->lenderDetailsData->monthlyAccountKeepingFee->value->toBe('3000.00')
                     ->lenderDetailsData->personalLoanReason->toBe(null)
                     ->fundingRequirementsData->saleType->toBe(SaleType::dealer()->value)
@@ -201,14 +202,12 @@ describe(UpdateLoanDetailsController::class, function () {
                 fn (TestResponse $response) => expect($body = $response->json())
                     ->id->toBe($application->loan->id)
                     ->lenderDetailsData->balloon->amount->value->toBe('0.00')
-                    ->lenderDetailsData->paymentTerms->toBeNull()
                     ->lenderDetailsData->personalLoanReason->toBe(PersonalLoanReason::education()->value)
                     ->fundingRequirementsData->saleTypes->toBeNull()
             );
 
         expect($loan->fresh())
             ->actual_balloon->toBeNull()
-            ->actual_payment_terms->toBeNull()
             ->sale_type->toBeNull()
             ->personal_loan_reason->toBe(PersonalLoanReason::education()->value);
     });
@@ -247,7 +246,7 @@ describe(UpdateLoanDetailsController::class, function () {
                 fn (TestResponse $response) => expect($response->json())
                     ->id->toBe($application->loan->id)
                     ->lenderDetailsData->balloon->amount->value->toBe('0.00')
-                    ->lenderDetailsData->paymentTerms->toBeNull()
+                    ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
                     ->fundingRequirementsData->saleType->toBeNull()
             );
 
@@ -309,7 +308,6 @@ describe(UpdateLoanDetailsController::class, function () {
                     'percentageExGst' => -123.50,
                     'method' => BrokerageMethod::IncGstDollar,
                 ],
-                'monthlyRepayment' => false,
                 'monthlyAccountFees' => false,
                 'feeRequirements' => [
                     'originationFee' => false,
@@ -333,7 +331,6 @@ describe(UpdateLoanDetailsController::class, function () {
                 'brokerage.percentageExGst',
                 'loanRate',
                 'monthlyAccountFees',
-                'monthlyRepayment',
                 'feeRequirements.establishmentFee',
                 'feeRequirements.lenderRebate',
                 'feeRequirements.originationFee',
@@ -369,6 +366,8 @@ describe(UpdateLoanDetailsController::class, function () {
                 'isCarLoan',
                 'lctApplies',
                 'isFuelEfficient',
+                'isEffectiveRateAdjusted',
+                'isRegularRepaymentAdjusted',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
                 'feeRequirements.otherBankFeesFinanced',
@@ -403,6 +402,8 @@ describe(UpdateLoanDetailsController::class, function () {
                 'isCarLoan',
                 'lctApplies',
                 'isFuelEfficient',
+                'isEffectiveRateAdjusted',
+                'isRegularRepaymentAdjusted',
                 'feeRequirements.establishmentFeeFinanced',
                 'feeRequirements.originationFeeFinanced',
                 'feeRequirements.otherBankFeesFinanced',

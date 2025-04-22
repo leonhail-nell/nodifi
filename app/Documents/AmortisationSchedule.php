@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Documents;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
@@ -23,14 +24,14 @@ class AmortisationSchedule implements CanGeneratePdf, Document
 
     public function __construct(
         private Application $application,
-        private Calculator $calculator,
+        private ?Calculator $calculator,
     ) {
-        throw_unless(
-            $application->id === $calculator->application_id,
+        throw_if(
+            filled($calculator) && $application->id !== $calculator->application_id,
             new RuntimeException(sprintf(
                 'Cannot generate a amortisation pdf from application `%s` as it doesn\'t match calculator application `%s`.',
                 $application->guid,
-                $calculator->application_id,
+                $calculator?->application_id,
             ))
         );
 
@@ -49,10 +50,10 @@ class AmortisationSchedule implements CanGeneratePdf, Document
 
     public function data(): array
     {
-        /**
-         * @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $input
-         */
-        $input = $this->calculator->input;
+        $input = is_null($this->calculator)
+            ? AmortisationFormData::fromApplication($this->application)
+            : AmortisationFormData::fromCalculator($this->calculator);
+
         $group = $this->application->group;
 
         return [

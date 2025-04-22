@@ -73,7 +73,10 @@ class CollectionServiceProvider extends ServiceProvider
             /** @var \Illuminate\Support\Collection $this */
             return $this
                 ->reject(function ($value, $key) use ($resource) {
-                    return Str::endsWith($key, '_id') || in_array($key, Resources::getRelated($resource));
+                    return Str::endsWith($key, '_id')
+                        || in_array($key, Resources::getRelated($resource))
+                        // @phpstan-ignore-next-line
+                        || in_array($key, (Resources::getModel($resource))::$excludeFromSchemaAttributes ?? []);
                 })
                 ->mapWithKeys(fn ($value, $key) => [str_replace('_', '-', $key) => $value]);
         });

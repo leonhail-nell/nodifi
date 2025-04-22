@@ -24,14 +24,12 @@ type AmortisationCalculatorLoanDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
   type: TypeOfProductType;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
-  disablePersonalLoan: boolean;
 };
 
 export const AmortisationCalculatorLoanDetails = ({
   control,
   type,
   trigger,
-  disablePersonalLoan = false,
 }: AmortisationCalculatorLoanDetailsProps) => {
   const { errors } = useFormState({ control });
   const balloonMethod = useWatch({ control, name: 'balloon.method' });
@@ -94,7 +92,6 @@ export const AmortisationCalculatorLoanDetails = ({
                       isOptionEqualToValue={(option, value) => option.value === value?.value}
                       options={loanReasonOptions}
                       renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                      disabled={disablePersonalLoan}
                     />
                   )}
                 />

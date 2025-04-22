@@ -1,16 +1,7 @@
-import { Divider, MenuItem, Select, Stack } from '@mui/material';
+import { Divider, Stack } from '@mui/material';
 import { EnumsApplicationsProductType } from '@nodifi/types';
 import { useEffect, useMemo } from 'react';
-import {
-  Control,
-  Controller,
-  UseFormResetField,
-  UseFormSetValue,
-  UseFormWatch,
-  useFormState,
-  useWatch,
-} from 'react-hook-form';
-import { SaleTypeOptions } from '../../../constants';
+import { Control, UseFormResetField, UseFormSetValue, UseFormWatch, useFormState, useWatch } from 'react-hook-form';
 import { EditLoanSpecificDetailsSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../../Forms/CurrencyField.component';
@@ -31,14 +22,6 @@ export const FeesRequirements = ({ control, watch, setValue, resetField }: FeesR
     control,
     name: 'productType',
   });
-
-  const showSaleType = useMemo(
-    () =>
-      productType !== EnumsApplicationsProductType.PersonalLoan &&
-      productType !== EnumsApplicationsProductType.InsurancePremiumFunding &&
-      productType !== EnumsApplicationsProductType.BusinessFunding,
-    [productType]
-  );
 
   const showMonthlyAccountKeepingFee = useMemo(
     () => productType !== EnumsApplicationsProductType.BusinessFunding,
@@ -87,37 +70,6 @@ export const FeesRequirements = ({ control, watch, setValue, resetField }: FeesR
     <Stack spacing={2} divider={<Divider />}>
       <Stack spacing={2}>
         <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
-          {showSaleType && (
-            <FieldWrapper
-              fieldId={'saleType'}
-              label={'Sale Type'}
-              error={!!errors.feeRequirements?.saleType}
-              errorMessage={errors.feeRequirements?.saleType?.message}
-              renderField={(error, id) => (
-                <Controller
-                  control={control}
-                  name={`feeRequirements.saleType`}
-                  render={({ field: { ref, onChange, value, ...field } }) => (
-                    <Select
-                      id={id}
-                      inputRef={ref}
-                      error={error}
-                      onChange={(e) => onChange(e.target.value)}
-                      value={value ?? ''}
-                      {...field}
-                    >
-                      {SaleTypeOptions.map((option, index) => (
-                        <MenuItem key={index} value={option.value}>
-                          {option.label}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  )}
-                />
-              )}
-            />
-          )}
-
           <FeeFinancedRow
             control={control}
             currencyFieldName={'feeRequirements.originationFee'}

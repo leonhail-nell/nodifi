@@ -74,6 +74,7 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
                 : 'No Licensee ABN Provided',
             'generatedAt' => $this->generatedAt->format('Y/m/d'),
 
+            'displayBusinessSummary' => $this->application->loan?->product_type?->isForBusinessPurposes() ?: false,
             'displayAssetsAndLiabilities' => $assets->isNotEmpty() || $liabilities->isNotEmpty(),
             'displayExpenses' => $applicant?->expenses->isNotEmpty(),
             'displayReferences' => $this->application->references->isNotEmpty(),

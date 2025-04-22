@@ -5,9 +5,6 @@ declare(strict_types=1);
 use App\Calculators\StructuredPayments\Data\Input;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\Applications\ProductType;
-use App\Enums\FinancialMethod;
-use App\Models\Application\Application;
-use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Tests\TenantedTestCase;
@@ -244,52 +241,6 @@ describe(Input::class, function () {
             47,
         ],
     ]);
-
-    it('correctly sets the annual interest rate when recreating from an existing input', function () {
-        $loan = Loan::factory()->make([
-            'product_type' => ProductType::ChattelMortgageSSA,
-        ]);
-
-        expect((new Input(
-            type: ProductType::ChattelMortgageSSA,
-            annualInterestRate: 15,
-            balloonPercentage: 10,
-            brokeragePercentage: 10,
-            balloonMethod: FinancialMethod::Percentage,
-            brokerageMethod: FinancialMethod::Percentage,
-            purchaseAmount: Money::make(123_530.00),
-        ))->withLoanDetails($loan))
-            ->annualInterestRate->toFloat()->toBe(0.15);
-    });
-
-    it('merges loan details with input data', function () {
-        $loan = loan::factory()->make([
-            'product_type' => ProductType::BusinessFunding,
-        ]);
-
-        expect((new Input(
-            type: ProductType::ChattelMortgageSSA,
-        ))->withLoanDetails($loan))
-            ->type->toBe(ProductType::BusinessFunding);
-    });
-
-    it('defaults to the default loan type when the loan product type is null', function () {
-        $application = Application::factory()->commercialEntity()->create();
-
-        expect((new Input(
-            type: ProductType::PersonalLoan,
-        ))->withLoanDetails($application->loan))
-            ->type->toBe(ProductType::ChattelMortgageSSA);
-    });
-
-    it('defaults to the calculator type when the loan product type is null and has no default', function () {
-        $application = Application::factory()->withLoan()->create();
-
-        expect((new Input(
-            type: ProductType::PersonalLoan,
-        ))->withLoanDetails($application->loan))
-            ->type->toBe(ProductType::PersonalLoan);
-    });
 
     it('calculates financed and upfront fees correctly', function () {
         expect(new Input(

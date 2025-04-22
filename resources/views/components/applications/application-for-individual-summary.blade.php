@@ -3,7 +3,7 @@
     <div class="col-12">
         <div class="section-header mb-0">
             <p>Summary</p>
-            <h1>Application Summary</h1>
+            <h1>Application Details</h1>
         </div>
 
         <h2 class="mt-4 mb-0">Key People</h2>
@@ -53,17 +53,10 @@
         <div>{{ $financeForBusinessPurposes }}</div>
     </div>
 
-    @if(!$isSecured)
-        <div class="col-3 mt-2">
-            <div class="strong">Required Loan Amount</div>
-            <div>{{ $requiredLoanAmount }}</div>
-        </div>
-
-        <div class="col-3 mt-2">
+    <div class="col-3 mt-2">
         <div class="strong">Total Amount Financed</div>
-            <div>{{ $totalAmountFinanced }}</div>
-        </div>
-    @endif
+        <div>{{ $totalAmountFinanced }}</div>
+    </div>
 
     <div class="col-3 mt-2">
         <div class="strong">Loan Term</div>
@@ -71,13 +64,8 @@
     </div>
 
     <div class="col-3 mt-2">
-        <div class="strong">Balloon</div>
-        <div>{{ $balloon }}</div>
-    </div>
-
-    <div class="col-3 mt-2">
-        <div class="strong">Loan Rate</div>
-        <div>{{ $loanRate }}</div>
+        <div class="strong">Customer Rate</div>
+        <div>{{ $customerRate }}</div>
     </div>
 
     <div class="col-3 mt-2">
@@ -85,9 +73,31 @@
         <div>{{ $baseRate }}</div>
     </div>
 
+    @if($supportsBalloon)
+        <div class="col-3 mt-2">
+            <div class="strong">Net Balloon</div>
+            <div>{{ $netBalloon }}</div>
+        </div>
+    @endif
+
     <div class="col-3 mt-2">
-        <div class="strong">Brokerage Inc GST</div>
+        <div class="strong">Brokerage (Ex GST)</div>
+        <div>{{ $brokerageExGst }}</div>
+    </div>
+
+    <div class="col-3 mt-2">
+        <div class="strong">Brokerage (Inc GST)</div>
         <div>{{ $brokerageIncGst }}</div>
+    </div>
+
+    <div class="col-3 mt-2">
+        <div class="strong">Estimated Settlement</div>
+        <div>{{ $estimatedSettlement }}</div>
+    </div>
+
+    <div class="col-3 mt-2">
+        <div class="strong">Estimated Maturity</div>
+        <div>{{ $estimatedMaturity }}</div>
     </div>
 </div>
 
@@ -109,6 +119,11 @@
     </div>
 
     <div class="col-3 mt-2">
+        <div class="strong">Regular Repayment (ex AKF)</div>
+        <div>{{ $regularRepaymentExAkf }} <span class="text-muted">/{{ $paymentFrequency }}</span></div>
+    </div>
+
+    <div class="col-3 mt-2">
         <div class="strong">Monthly Account Keeping Fee (AKF)</div>
         <div>{{ $monthlyAccountKeepingFee }}</div>
     </div>
@@ -117,7 +132,46 @@
         <div class="strong">Regular Monthly Payment (Inc AKF)</div>
         <div>{{ $regularMonthlyPayment }}</div>
     </div>
+
+    <div class="col-3 mt-2">
+        <div class="strong">Total Repayments</div>
+        <div>{{ $totalRepayments }}</div>
+    </div>
 </div>
+
+@if($structuredPayments->isNotEmpty())
+    <div class="row">
+        <div class="col-12 mt-4">
+            <h2 class="mt-0 mb-0">Structured Payments</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 mt-2">
+            <table class="table mb-0">
+                <thead>
+                <tr>
+                    <th style="width: 10%">Repayment</th>
+                    <th style="width: 50%">Date</th>
+                    <th style="width: 20%" class="text-right">Payment Amount</th>
+                    <th style="width: 20%">Plus Regular Repayment</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach($structuredPayments as $scheduledPayment)
+                    <tr>
+                        <td>{{ $scheduledPayment->repayment }}</td>
+                        <td>{{ $scheduledPayment->date }}</td>
+                        <td class="text-right">{{ $scheduledPayment->paymentAmount }}</td>
+                        <td>{{ $scheduledPayment->plusRegularRepayment }}</td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+@endif
+
 <div class="row">
     <div class="col-12 mt-4">
         <h2 class="mt-0 mb-0">Funding Position</h2>

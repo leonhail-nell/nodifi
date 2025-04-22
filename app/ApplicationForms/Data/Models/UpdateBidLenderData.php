@@ -10,11 +10,11 @@ use App\Data\Data;
 use App\Data\Quotes\ResultData;
 use App\Enablement\Http\Requests\Bid\UpdateSecondaryLenderRequest;
 use App\Enums\BidLenderType;
-use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Support\NormalisePaymentTerm;
 use Illuminate\Support\Facades\Log;
 use Spatie\LaravelData\Optional;
 
@@ -79,12 +79,17 @@ final class UpdateBidLenderData extends Data
     public static function fromAmortisationCalculator(Input $input, Output $output): static
     {
         return static::defaultOptional([
-            'loan_term' => LoanTerm::tryFromNull($input->periods)?->value,
+            'loan_term' => NormalisePaymentTerm::fromPayments(
+                $input->paymentFrequency->toFrequencyValue(),
+                $input->periods,
+            )->numberOfMonthsInclusive(),
             'balloon_amount' => $input->balloon->amount->toDecimal(),
             'required_loan_amount' => $input->totalFinancedAmount->toDecimal(),
             'total_loan_amount' => $output->totalAmountFinanced->toDecimal(),
-            'origination_fee' => $input->brokerage->amount->toDecimal(),
-            'establishment_fee' => $input->upfrontFees->toDecimal(),
+            'origination_fee' => $input->originationFee->toDecimal(),
+            'establishment_fee' => $input->establishmentFee->toDecimal(),
+            'risk_fee' => $input->riskFee->toDecimal(),
+            'ppsr_fee' => $input->ppsrFee->toDecimal(),
             'monthly_account_fee' => $input->monthlyFee->toDecimal(),
             'payment_terms' => $input->paymentTerm->value,
             'base_rate' => $input->annualInterestRate->multipliedBy(100)->toFloat(),
@@ -96,6 +101,7 @@ final class UpdateBidLenderData extends Data
                     current: $input->paymentFrequency->toFrequencyValue(),
                     new: Frequency::monthly(),
                 )
+                ->add($input->monthlyFee)
                 ->toDecimal(),
         ]);
     }

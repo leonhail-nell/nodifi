@@ -19,6 +19,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Nodifi\Money\Money;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class LoanFactory extends Factory
@@ -79,6 +80,9 @@ class LoanFactory extends Factory
             'balloon_method' => FinancialMethod::Dollar->value,
             'brokerage_method' => FinancialMethod::Dollar->value,
             'brokerage_gst_method' => GstMethod::IncGst->value,
+            'regular_repayment' => new Money($this->faker->randomFloat(2, 0, 3000)),
+            'is_regular_repayment_adjusted' => $this->faker->boolean(),
+            'is_effective_rate_adjusted' => $this->faker->boolean(),
         ];
     }
 
@@ -565,6 +569,9 @@ class LoanFactory extends Factory
                     'balloon_method',
                     'brokerage_method',
                     'brokerage_gst_method',
+                    'regular_repayment',
+                    'is_regular_repayment_adjusted',
+                    'is_effective_rate_adjusted',
                 ],
                     true)
                 ) {

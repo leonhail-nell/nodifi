@@ -2,10 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Calculators\Enums\CalculatorType;
+use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
+use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
+use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
@@ -77,7 +84,6 @@ it('maps values from a loan', function () {
         ->brokeragePercentageExGst->toFloat()->toBe(0.2)
         ->paymentFrequency->toBe(Frequency::fortnightly())
         ->paymentTerms->toBe(PaymentTerm::inAdvance())
-        ->monthlyRepayment->toFloat()->toBe(333.0)
         ->monthlyAccountFees->toFloat()->toBe(444.0)
         ->saleType->toBe(SaleType::dealer())
         ->isGstExempt->toBeTrue()
@@ -97,3 +103,136 @@ it('maps values from a loan', function () {
         ->originationFeeFinanced->toBeTrue()
         ->lenderRebate->toFloat()->toBe(666.0);
 });
+
+it('maps values from a loan calculator', function () {
+    Date::setTestNow('2024-01-01');
+
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create();
+
+    $calculator = Calculator::factory()
+        ->create([
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => new AmortisationFormData(
+                name: 'Amortisation Calculator',
+                type: ProductType::ChattelMortgageSSA,
+                estimatedSettlementDate: Date::today()->subMonths(5),
+                purchaseAmountExGst: '59090.91',
+                isGstExempt: true,
+                purchaseAmount: '65000.00',
+                cashDeposit: '0.00',
+                tradeInAmount: '0.00',
+                payoutAmount: '0.00',
+                financedPolicies: '0.00',
+                isCarLoan: true,
+                lctApplies: false,
+                fuelEfficient: true,
+                gstFreeAmount: '2323.23',
+                paymentTerms: PaymentTerm::inArrears(),
+                loanReason: PersonalLoanReason::funeralExpenses()->value,
+                term: '111',
+                paymentFrequency: PaymentFrequency::Weekly,
+                wholesaleRate: '8.54',
+                balloon: new FixedPayment(method: FinancialMethod::Dollar, amount: '10000.00', percentage: '0'),
+                originationFee: '666.66',
+                originationFeeFinanced: true,
+                lenderRebate: '1212.12',
+                establishmentFee: '333.33',
+                establishmentFeeFinanced: true,
+                riskFee: '555.55',
+                riskFeeFinanced: true,
+                ppsrFee: '444.44',
+                ppsrFeeFinanced: false,
+                otherBankFees: '777.77',
+                otherBankFeesFinanced: false,
+                monthlyFee: '222.22',
+                brokerage: new FixedPayment(method: FinancialMethod::Dollar, amount: '2000.00', percentage: '0'),
+                itcApplies: true,
+                structuredPayments: [
+                    [
+                        'period' => 1,
+                        'date' => Date::today(),
+                        'paymentAmount' => '2000.00',
+                        'plusRegularPayment' => false,
+                    ],
+                    [
+                        'period' => 25,
+                        'date' => Date::today()->addMonths(25),
+                        'paymentAmount' => '2000.00',
+                        'plusRegularPayment' => true,
+                    ],
+                    [
+                        'period' => 36,
+                        'date' => Date::today()->addMonths(36),
+                        'paymentAmount' => '1500.00',
+                        'plusRegularPayment' => false,
+                    ],
+                ],
+                regularRepaymentAdjustment: '100.00',
+                notes: 'These are some notes',
+            ),
+            'data_source' => null,
+        ]);
+
+    expect(UpdateLoanDetailsData::fromApplication($application)
+        ->mergeWithLoanCalculator($calculator, app(CalculateStructuredPayments::class))
+    )
+        ->productType->toBe(ProductType::ChattelMortgageSSA)
+        ->requiredLoanAmount->toFloat()->toBe(65000.0)
+        ->paymentTerm->toBe(111)
+        ->balloon->method->toBe(FinancialMethod::Dollar)
+        ->balloon->percentage->toFloat()->toBe(0.1502505)
+        ->balloon->amount->toFloat()->toBe(10000.0)
+        ->baseRate->toBe(8.54)
+        ->loanRate->toBe(11.14)
+        ->itcApplies->toBeTrue()
+        ->paymentFrequency->value->toBe(Frequency::weekly()->value)
+        ->paymentTerms->value->toBe(PaymentTerm::inArrears()->value)
+        ->regularRepayment->toFloat()->toBe(100.0)
+        ->isRegularRepaymentAdjusted->toBeTrue()
+        ->monthlyAccountFees->toFloat()->toBe(222.22)
+        ->personalLoanReason->value->toBe(PersonalLoanReason::funeralExpenses()->value)
+        ->establishmentFeeFinanced->toBeTrue()
+        ->establishmentFee->toFloat()->toBe(333.33)
+        ->ppsrFeeFinanced->toBeFalse()
+        ->ppsrFee->toFloat()->toBe(444.44)
+        ->riskFeeFinanced->toBeTrue()
+        ->riskFee->toFloat()->toBe(555.55)
+        ->originationFeeFinanced->toBeTrue()
+        ->originationFee->toFloat()->toBe(666.66)
+        ->otherBankFeesFinanced->toBeFalse()
+        ->lenderRebate->toFloat()->toBe(1212.12)
+        ->settlementDate->toEqual(Date::today()->subMonths(5))
+        ->isGstExempt->toBeTrue()
+        ->gstFreeAmount->toFloat()->toBe(2323.23)
+        ->isCarLoan->toBeTrue()
+        ->lctApplies->toBeFalse()
+        ->isFuelEfficient->toBeTrue()
+        ->scheduledPayments->toHaveCount(3)
+        ->scheduledPayments->get(0)->period->toBe(1)
+        ->scheduledPayments->get(0)->date->toEqual(Date::today())
+        ->scheduledPayments->get(0)->paymentAmount->toFloat()->toBe(2000.0)
+        ->scheduledPayments->get(0)->plusRegularPayment->toBeFalse()
+        ->scheduledPayments->get(1)->period->toBe(25)
+        ->scheduledPayments->get(1)->date->toEqual(Date::today()->addMonths(25))
+        ->scheduledPayments->get(1)->paymentAmount->toFloat()->toBe(2000.0)
+        ->scheduledPayments->get(1)->plusRegularPayment->toBeTrue()
+        ->scheduledPayments->get(2)->period->toBe(36)
+        ->scheduledPayments->get(2)->date->toEqual(Date::today()->addMonths(36))
+        ->scheduledPayments->get(2)->paymentAmount->toFloat()->toBe(1500.0)
+        ->scheduledPayments->get(2)->plusRegularPayment->toBeFalse();
+});
+
+it('rejects calculators that are not a loan calculator', function () {
+    $application = Application::factory()
+        ->commercialEntity()
+        ->create();
+
+    $calculator = Calculator::factory()
+        ->financialScorecard()
+        ->create();
+
+    UpdateLoanDetailsData::fromApplication($application)
+        ->mergeWithLoanCalculator($calculator, app(CalculateStructuredPayments::class));
+})->throws(InvalidArgumentException::class, 'Invalid calculator type `Financial Scorecard`.');

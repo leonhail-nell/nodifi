@@ -2543,11 +2543,6 @@ parameters:
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
-			path: app/Calculators/StructuredPayments/Data/Input/FixedPayment.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
 			path: app/Calculators/StructuredPayments/Data/Input/ScheduledPayment.php
 
 		-
@@ -34587,7 +34582,7 @@ parameters:
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 4
+			count: 2
 			path: app/Nodifi/Money/RationalMoney.php
 
 		-

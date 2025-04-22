@@ -205,67 +205,6 @@ final readonly class Input
         );
     }
 
-    /**
-     * This method is an instance method and used on an existing instance of Input.
-     *
-     * Because the constructor of Input calculates certain things such as interest rates it also
-     * divides input interest rate figures by 100 however if the below method is used then the
-     * calculation will occur twice.
-     *
-     * If the wholesale rate is 15% when Input is constructed it will divide this by 100 producing 0.15, if
-     * we then call `withLoanDetails` on that instance we get a new instance where the input of the wholesale
-     * rate is 0.15% which then in turn is then divided by 100 producing 0.0015% which is then used in all
-     * the dependent calculations producing unexpected results.
-     *
-     * To deal with this `annualInterestRate` is multipled by 100 to return it to its intended input rate.
-     */
-    public function withLoanDetails(Loan $loan): self
-    {
-        return new self(
-            type: $loan->product_type
-                ?: ProductType::defaultForApplication($loan->application()->firstOrFail())
-                ?: $this->type,
-            annualInterestRate: $this->annualInterestRate->multipliedBy(100)->toFloat(),
-            balloonPercentage: $this->balloonPercentage->toFloat(),
-            brokeragePercentage: $this->brokeragePercentage->toFloat(),
-            settlementDate: $this->settlementDate,
-            paymentFrequency: $this->paymentFrequency,
-            periods: $this->periods,
-            paymentTerm: $this->paymentTerm,
-            balloonMethod: $this->balloonMethod,
-            balloonAmount: $this->balloonAmount,
-            standardPaymentAdjustment: $this->standardPaymentAdjustment,
-            fundingAmount: $this->fundingAmount,
-            depositAmount: $this->depositAmount,
-            tradeInAmount: $this->tradeInAmount,
-            payoutAmount: $this->payoutAmount,
-            originationFee: $this->originationFee,
-            originationFeeFinanced: $this->originationFeeFinanced,
-            lenderRebate: $this->lenderRebate,
-            establishmentFee: $this->establishmentFee,
-            establishmentFeeFinanced: $this->establishmentFeeFinanced,
-            riskFee: $this->riskFee,
-            riskFeeFinanced: $this->riskFeeFinanced,
-            ppsrFee: $this->ppsrFee,
-            ppsrFeeFinanced: $this->ppsrFeeFinanced,
-            otherBankFees: $this->otherBankFees,
-            otherBankFeesFinanced: $this->otherBankFeesFinanced,
-            financedPolicies: $this->financedPolicies,
-            monthlyFee: $this->monthlyFee,
-            itcApplicable: $this->itcApplicable,
-            brokerageMethod: $this->brokerageMethod,
-            brokerageAmount: $this->brokerageAmount,
-            costOfGoodsSubjectToGst: $this->costOfGoodsSubjectToGst,
-            totalGstFreeAmount: $this->totalGstFreeAmount,
-            isCarLoan: $this->isCarLoan,
-            lctApplies: $this->lctApplies,
-            isFuelEfficient: $this->isFuelEfficient,
-            additionalPayments: $this->additionalPayments,
-            purchaseAmountExGst: $this->purchaseAmountExGst,
-            isGstExempt: $this->isGstExempt,
-        );
-    }
-
     public function hasAdditionalPayments(): bool
     {
         return $this->additionalPayments->isNotEmpty();

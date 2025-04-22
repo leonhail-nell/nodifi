@@ -4,7 +4,7 @@ import { NodifiEnumValuesFrequency } from '@nodifi/types';
 import { useMemo } from 'react';
 import { Control, Controller, useFormState, useWatch } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
-import { DateFormat, LoanPaymentFrequencyOptions } from '../../constants';
+import { DateFormat, LoanPaymentFrequencyOptions, PaymentTermOptions } from '../../constants';
 import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
 import { removeNonNumeric } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -20,13 +20,22 @@ interface LoanTermFormProps {
 export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
   const { errors } = useFormState({ control });
 
+  const paymentTermInMonths = useWatch({ control, name: 'paymentTermInMonths' });
   const paymentFrequency = useWatch({ control, name: 'paymentFrequency' });
   const type = useWatch({ control, name: 'productType' });
 
-  const termEndLabel = useMemo(
-    () => t(paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySuffix' }),
-    [paymentFrequency]
-  );
+  const termEndLabel = useMemo(() => {
+    const baseLabel = t(paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySuffix' });
+
+    if (
+      paymentFrequency !== NodifiEnumValuesFrequency.Monthly &&
+      paymentFrequency !== NodifiEnumValuesFrequency.Structured
+    ) {
+      return baseLabel + ` (${paymentTermInMonths} Months)`;
+    }
+
+    return baseLabel;
+  }, [paymentFrequency, paymentTermInMonths]);
 
   return (
     <>
@@ -89,6 +98,33 @@ export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
         </LayoutGridItem>
 
         <LayoutGridItem size={{ xs: 12, sm: 6, xl: 4 }}>
+          <FieldWrapper
+            fieldId={'paymentTerms'}
+            label={'Payment Terms'}
+            error={!!errors.paymentTerms}
+            errorMessage={errors.paymentTerms?.message}
+            renderField={(error, id) => (
+              <Controller
+                control={control}
+                name={'paymentTerms'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id={id}
+                    onChange={(_, data) => {
+                      onChange(data?.value ?? null);
+                    }}
+                    value={PaymentTermOptions?.find((option) => option.value === value) ?? null}
+                    isOptionEqualToValue={(option, value) => option.value === value?.value}
+                    options={PaymentTermOptions}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+        </LayoutGridItem>
+
+        <LayoutGridItem size={{ xs: 12, sm: 6, xl: 4 }}>
           {isClosedWon && (
             <FieldWrapper
               fieldId={'settlementDate'}
@@ -124,6 +160,25 @@ export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
               )}
             />
           )}
+        </LayoutGridItem>
+
+        <LayoutGridItem size={{ xs: 12, sm: 6, xl: 2 }}>
+          <FieldWrapper
+            fieldId={'maturityDate'}
+            label={'Maturity Date'}
+            error={!!errors.maturityDate}
+            errorMessage={errors.maturityDate?.message}
+            renderField={(error, id) => (
+              <DatePickerField
+                id={id}
+                control={control}
+                name={'maturityDate'}
+                format={DateFormat.DAY_MONTH_YEAR}
+                error={error}
+                disabled={true}
+              />
+            )}
+          />
         </LayoutGridItem>
       </LayoutGrid>
     </>

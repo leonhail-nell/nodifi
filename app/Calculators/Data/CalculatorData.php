@@ -39,25 +39,11 @@ class CalculatorData extends Data
 
     public static function fromModel(Models\Application\Calculator $calculator): self
     {
-        $input = $calculator->input;
-
-        if (
-            $calculator->isAmortisationCalculator()
-            && $calculator->isForLoan()
-            && filled($calculator->application?->loan)
-        ) {
-            /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $input */
-            $input = $calculator->input;
-            $loan = $calculator->application->loan;
-
-            $input = $input->withLoanDetails($loan);
-        }
-
         return new static(
             id: $calculator->id,
             type: $calculator->type,
             createdAt: $calculator->created_at,
-            input: $input,
+            input: $calculator->input,
             output: CalculatorOutput::fromCalculator($calculator),
             analysis: ! is_null($calculator->input) ? FinancialAnalysisData::optional($calculator->analysis) : null,
             parties: PartyData::collection(

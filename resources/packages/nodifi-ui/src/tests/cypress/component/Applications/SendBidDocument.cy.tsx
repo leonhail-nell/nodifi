@@ -248,7 +248,7 @@ describe('Send BID Document', () => {
     cy.getByData('secondary-lender-edit').click();
     cy.getByName('requiredLoanAmount').should('have.value', '1,000,000.00');
     cy.getByName('monthlyAccountFees').should('have.value', '1,000.00');
-    cy.getByName('loanTerm').should('have.value', '60 months');
+    cy.getByName('loanTerm').should('have.value', '60');
     cy.getByName('balloon').should('have.value', '200.00');
   });
 

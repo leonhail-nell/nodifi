@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, Box, CircularProgress, Divider, Stack, TextField, Typography } from '@mui/material';
+import { Box, CircularProgress, Divider, Stack, Typography } from '@mui/material';
 import {
   CalculatorsStructuredPaymentsEnumsPaymentFrequency,
   EnablementEnumsBrokerageMethod,
@@ -7,17 +7,11 @@ import {
   EnumsFinancialMethod,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesFrequency,
-  TypeOfEnumsApplicationsProductType,
 } from '@nodifi/types';
 import { ReactNode, useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import {
-  LoanPaymentFrequencyOptions,
-  Modal,
-  ProductTypeOptions,
-  productTypeOptionsForApplication,
-} from '../../../constants';
+import { Modal } from '../../../constants';
 import {
   useApplication,
   useCalculatedLoanFields,
@@ -37,6 +31,8 @@ import { FeesRequirements } from '../FeesRequirements/FeesRequirements.component
 import { LenderLoanDetails } from '../LenderLoanDetails.component';
 import { LoanBrokerageForm } from '../LoanBrokerageForm.component';
 import { LoanFundingForm } from '../LoanFundingForm.component';
+import { LoanRepaymentsSummary } from '../LoanRepaymentsSummary/LoanRepaymentsSummary.component';
+import { LoanStructuredPaymentsForm } from '../LoanStructuredPaymentsForm';
 import { LoanTermForm } from '../LoanTermForm.component';
 
 const LoanDetailsSection = ({
@@ -131,11 +127,15 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
       itcApplies: false,
       paymentTerms: null,
       monthlyAccountFees: '',
+      regularRepayment: '',
       monthlyRepayment: '',
+      isRegularRepaymentAdjusted: false,
+      isEffectiveRateAdjusted: false,
       lenderNotes: '',
       paymentFrequency: CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
       paymentTerm: '',
       estimatedSettlement: null,
+      paymentTermInMonths: '',
       settlementDate: null,
       maturityDate: null,
       feeRequirements: {
@@ -155,6 +155,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         totalFinancedFees: '',
         totalUpfrontFees: '',
       },
+      structuredPayments: [],
     },
     ...(isSuccess && {
       values: {
@@ -185,14 +186,18 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         itcApplies: loanDetails?.itcApplies,
         paymentTerms: loanDetails?.lenderDetailsData.paymentTerms,
         monthlyAccountFees: loanDetails?.lenderDetailsData.monthlyAccountKeepingFee?.value ?? '',
+        regularRepayment: loanDetails?.lenderDetailsData.regularRepayment?.value ?? '',
         monthlyRepayment: loanDetails?.lenderDetailsData.monthlyRepayment?.value ?? '',
+        isRegularRepaymentAdjusted: loanDetails.lenderDetailsData.isRegularRepaymentAdjusted,
+        isEffectiveRateAdjusted: loanDetails.lenderDetailsData.isEffectiveRateAdjusted,
         lenderNotes: loanDetails?.lenderDetailsData.lenderNotes ?? '',
         paymentFrequency:
           loanDetails.lenderDetailsData.paymentFrequency ?? CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
         paymentTerm: String(loanDetails.lenderDetailsData.paymentTerm ?? ''),
+        paymentTermInMonths: String(loanDetails.lenderDetailsData.paymentTermInMonths ?? ''),
         settlementDate: loanDetails.settlementDate ? new Date(loanDetails.settlementDate) : null,
         estimatedSettlement: loanDetails.estimatedSettlement ? new Date(loanDetails.estimatedSettlement) : null,
-        maturityDate: null,
+        maturityDate: loanDetails.maturityDate ? new Date(loanDetails.maturityDate) : null,
         feeRequirements: {
           saleType: loanDetails?.fundingRequirementsData?.saleType ?? null,
           personalLoanReason: loanDetails?.lenderDetailsData.personalLoanReason ?? null,
@@ -210,6 +215,12 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
           totalFinancedFees: loanDetails?.fundingInsuranceData.totalFinancedFees?.value ?? '',
           totalUpfrontFees: loanDetails?.fundingInsuranceData.totalUpfrontFees?.value ?? '',
         },
+        structuredPayments: loanDetails.scheduledPayments.map((o) => ({
+          period: o.period,
+          date: new Date(o.date),
+          paymentAmount: o.paymentAmount,
+          plusRegularPayment: o.plusRegularPayment,
+        })),
       },
     }),
   });
@@ -253,77 +264,9 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     )();
   }, [handleSubmit, handleClose, updateLoanDetails, application, addNotification, onSave]);
 
-  const handleProductTypeChanged = useCallback(
-    (productType?: TypeOfEnumsApplicationsProductType) => {
-      const frequency = getValues('paymentFrequency');
-
-      if (productType && !LoanPaymentFrequencyOptions(productType).find((o) => o.value === frequency)) {
-        setValue(
-          'paymentFrequency',
-          LoanPaymentFrequencyOptions(productType)[0]?.value ?? NodifiEnumValuesFrequency.Monthly
-        );
-      }
-
-      if (productType === EnumsApplicationsProductType.ChattelMortgageSSA) {
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-      }
-
-      if (productType === EnumsApplicationsProductType.ConsumerLoan) {
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-      }
-
-      if (productType === EnumsApplicationsProductType.PersonalLoan) {
-        setValue('balloon.method', EnumsFinancialMethod.Dollar);
-        setValue('balloon.amount', '');
-        setValue('balloon.percentage', '');
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-      }
-
-      if (productType === EnumsApplicationsProductType.LeaseNovatedLease) {
-        setValue('isGstExempt', false);
-      }
-
-      if (productType === EnumsApplicationsProductType.RentalOperatingLease) {
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-      }
-
-      if (productType === EnumsApplicationsProductType.InsurancePremiumFunding) {
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-      }
-
-      if (productType === EnumsApplicationsProductType.BusinessFunding) {
-        setValue('balloon.method', EnumsFinancialMethod.Dollar);
-        setValue('balloon.amount', '');
-        setValue('balloon.percentage', '');
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-      }
-    },
-    [setValue, getValues]
-  );
-
   const productType = watch('productType');
+
+  const paymentFrequency = watch('paymentFrequency');
 
   const showBalloon = useMemo(
     () =>
@@ -332,7 +275,7 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
     [productType]
   );
 
-  useCalculatedLoanFields(application, setValue, watch, handleSubmit);
+  const { data: calculations } = useCalculatedLoanFields(application, setValue, watch, handleSubmit);
 
   return (
     <BaseDrawer
@@ -367,50 +310,20 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
         <>
           <Stack spacing={2}>
             <LoanDetailsSection title="Product">
-              <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }} alignItems={'center'}>
-                <FieldWrapper
-                  fieldId={'productType'}
-                  label={'Product Type'}
-                  renderField={(error, id) => (
-                    <Controller
-                      control={control}
-                      name={'productType'}
-                      render={({ field: { ref, onChange, value, ...field } }) => (
-                        <Autocomplete
-                          id={id}
-                          disableClearable
-                          onChange={(_, data) => {
-                            handleProductTypeChanged(data?.value);
-                            onChange(data?.value);
-                          }}
-                          value={ProductTypeOptions.find((o) => o.value === value)}
-                          isOptionEqualToValue={(option, value) => option.value === value.value}
-                          options={productTypeOptionsForApplication(
-                            applicationData?.applicationFormType,
-                            applicationData?.isCommercial
-                          )}
-                          renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                        />
-                      )}
-                    />
-                  )}
-                />
-              </LayoutGrid>
-            </LoanDetailsSection>
-
-            <LoanDetailsSection title="Loan Details">
-              <LenderLoanDetails control={control} lenders={lenders} register={register} watch={watch} />
+              <LenderLoanDetails
+                control={control}
+                lenders={lenders}
+                register={register}
+                watch={watch}
+                getValues={getValues}
+                setValue={setValue}
+                application={applicationData}
+              />
             </LoanDetailsSection>
 
             <LoanDetailsSection title="Funding">
               <LoanFundingForm control={control} watch={watch} setValue={setValue} />
             </LoanDetailsSection>
-
-            {showBalloon && (
-              <LoanDetailsSection title="Balloon">
-                <BalloonForm control={control} />
-              </LoanDetailsSection>
-            )}
 
             <LoanDetailsSection title="Term">
               <LoanTermForm
@@ -418,6 +331,12 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
                 isClosedWon={applicationData.status === NodifiEnumValuesApplicationStatus.ClosedWon}
               />
             </LoanDetailsSection>
+
+            {showBalloon && (
+              <LoanDetailsSection title="Balloon">
+                <BalloonForm control={control} />
+              </LoanDetailsSection>
+            )}
 
             <LoanDetailsSection title="Brokerage">
               <LoanBrokerageForm control={control} />
@@ -430,6 +349,12 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
                 </LayoutGrid>
               </Stack>
             </LoanDetailsSection>
+
+            {paymentFrequency === NodifiEnumValuesFrequency.Structured && (
+              <LoanDetailsSection title="Structured Payments">
+                <LoanStructuredPaymentsForm control={control} watch={watch} setValue={setValue} />
+              </LoanDetailsSection>
+            )}
 
             <LoanDetailsSection title="Lender Submission Notes">
               <Stack spacing={2}>
@@ -458,6 +383,10 @@ export const EditLoanDetailsDrawer = ({ applicationGuid, onSave, onClose }: Edit
                   )}
                 />
               </Stack>
+            </LoanDetailsSection>
+
+            <LoanDetailsSection title="Repayment Summary">
+              <LoanRepaymentsSummary control={control} watch={watch} calculations={calculations} setValue={setValue} />
             </LoanDetailsSection>
           </Stack>
         </>
