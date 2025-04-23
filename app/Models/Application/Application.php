@@ -7,6 +7,7 @@ namespace App\Models\Application;
 use App\DataTransferObjects\Lender\Application as LenderApplication;
 use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ApplicationFormType;
+use App\Enums\LoanTerm;
 use App\Enums\ReferralType;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\JsonApi\Resources;
@@ -1614,7 +1615,7 @@ class Application extends Model
         return new Attribute(
             get: fn ($actualEarlyPayoutDate) => filled($actualEarlyPayoutDate)
                 ? Date::parse($actualEarlyPayoutDate)
-                : $this->settlement_date?->addMonths($this->loan?->actual_term_months ?: 0)->setTime(0, 0)
+                : $this->settlement_date?->addMonths($this->loan?->actual_term_months ?: LoanTerm::TERM_60_MONTHS->value)->setTime(0, 0)
         );
     }
 

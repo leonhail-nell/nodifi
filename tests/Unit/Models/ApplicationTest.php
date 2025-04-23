@@ -1401,6 +1401,26 @@ it('can identify when a user is the applications Co-Pilot referrer or within the
         ->and($application->isCoPilotReferredBy(User::factory()->create()))->toBeFalse();
 })->with('applicationCoPilotProvider');
 
+it('correctly calculate `actual_early_payout_date` of loan with 60 loan term by default', function (
+    ?int $loanTerm,
+    string $expected,
+) {
+    $application = Application::factory()
+        ->withLoan([
+            'actual_term_months' => $loanTerm,
+        ])
+        ->create([
+            'settlement_date' => Date::createFromDate(2024, 07, 01),
+            'actual_early_payout_date' => null,
+        ]);
+
+    expect($application->actual_early_payout_date->toDateString())
+        ->toBe($expected);
+})->with([
+    'Zero actual loan term' => [0, '2029-07-01'],
+    'No actual loan term' => [null, '2029-07-01'],
+]);
+
 dataset('applicationCoPilotProvider', [
     'Co-Pilot' => [
         fn () => Application::factory()->coPilotApplication()->create(),
