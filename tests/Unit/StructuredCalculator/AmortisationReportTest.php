@@ -3,7 +3,10 @@
 declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\AmortisationReport;
+use App\Calculators\StructuredPayments\Exceptions\InvalidInputException;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
@@ -11,16 +14,24 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
 
 describe(AmortisationReport::class, function () {
+    it('requires an amortisation calculator', function () {
+        new AmortisationReport(
+            Calculator::factory()->financialScorecard()->create(),
+        );
+    })->throws(InvalidInputException::class, 'Unsupported calculator type `Financial Scorecard`.');
+
     it('requires an application to have a loan', function () {
         new AmortisationReport(
-            Application::factory()->create(),
+            Calculator::factory()->amortisation()->create(),
         );
-    })->throws(InvalidArgumentException::class, 'Application has no loan.');
+    })->throws(InvalidInputException::class, 'Unsupported calculator type `Amortisation Calculator`.');
 
     it('defaults to the current date', function () {
-        expect(new AmortisationReport(Application::factory()
-            ->amortisation()
-            ->create()
+        expect(new AmortisationReport(
+            Calculator::factory()
+                ->for(Application::factory()->withLoan())
+                ->amortisation()
+                ->create()
         ))->reportDate->toDateString()->toEqual(today()->toDateString());
     });
 
@@ -28,7 +39,8 @@ describe(AmortisationReport::class, function () {
         test()->travelTo('2024-08-18');
 
         expect(new AmortisationReport(
-            Application::factory()
+            Calculator::factory()
+                ->for(Application::factory()->withLoan())
                 ->amortisation()
                 ->create(),
             Date::parse('2026-08-18'),
@@ -45,7 +57,8 @@ describe(AmortisationReport::class, function () {
         test()->travelTo('2024-08-18');
 
         expect(new AmortisationReport(
-            Application::factory()
+            Calculator::factory()
+                ->for(Application::factory()->withLoan())
                 ->balancedAmortisation()
                 ->create(),
             Date::parse('2026-08-18'),
@@ -63,7 +76,8 @@ describe(AmortisationReport::class, function () {
         test()->travelTo('2024-08-18');
 
         expect(new AmortisationReport(
-            Application::factory()
+            Calculator::factory()
+                ->for(Application::factory()->withLoan())
                 ->amortisation()
                 ->create(),
             Date::parse('2026-08-18'),
@@ -74,10 +88,25 @@ describe(AmortisationReport::class, function () {
         test()->travelTo('2024-10-01');
 
         expect(new AmortisationReport(
-            Application::factory()
+            Calculator::factory()
+                ->for(Application::factory()->withLoan())
                 ->amortisation()
                 ->create(),
             Date::today()->addMonths(60),
         ))->remainingBalance->toEqual(Money::make(0));
     });
+
+    it('handles an "Business Funding" loan', function () {
+        test()->travelTo('2024-10-01');
+
+        expect(new AmortisationReport(
+            Calculator::factory()
+                ->for(Application::factory()->withLoan([
+                    'product_type' => ProductType::BusinessFunding,
+                ]))
+                ->amortisation()
+                ->create(),
+            Date::today()->addMonths(60),
+        ))->remainingBalance->toEqual(Money::make(0));
+    })->throws(InvalidInputException::class, 'Unsupported product type `business-funding`.');
 });

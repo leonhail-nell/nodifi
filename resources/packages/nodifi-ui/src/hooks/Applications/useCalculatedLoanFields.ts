@@ -1,9 +1,9 @@
 import { EnablementEnumsBrokerageMethod, EnumsApplicationsProductType, EnumsFinancialMethod } from '@nodifi/types';
-import debounce from 'lodash/debounce';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { UseFormHandleSubmit, UseFormSetValue, UseFormWatch } from 'react-hook-form';
 import { isRequiredAmountEnabled } from '../../constants';
 import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
+import { useDebounce } from '../useDebounce';
 import { useLoanDetailsCalculation } from './useLoanDetailsCalculation';
 
 export const useCalculatedLoanFields = (
@@ -13,52 +13,19 @@ export const useCalculatedLoanFields = (
   handleSubmit: UseFormHandleSubmit<EditLoanSpecificDetailsSchemaType>
 ) => {
   const [input, setInput] = useState<EditLoanSpecificDetailsSchemaType>();
-  const loanDetailsCalculation = useLoanDetailsCalculation({ application, data: input });
-  const { data, isSuccess } = loanDetailsCalculation;
-
-  const debouncedHandleSubmit = useMemo(
-    () =>
-      debounce(() => {
-        handleSubmit(
-          (formState) => setInput(structuredClone(formState)),
-          (errors) => console.error(errors)
-        )();
-      }, 400),
-    [handleSubmit, setInput]
-  );
+  const debouncedInput = useDebounce(input, 300);
+  const { data, isSuccess } = useLoanDetailsCalculation({ application, data: debouncedInput });
 
   useEffect(() => {
-    if (input === undefined) {
-      handleSubmit((formState) => {
-        if (formState.productType !== undefined) {
-          setInput(structuredClone(formState));
-        }
-      })();
-    }
-  }, [input, setInput, handleSubmit]);
-
-  useEffect(() => {
-    const { unsubscribe } = watch((values, { name, type }) => {
-      const requiresEffect =
-        type === 'change' ||
-        (type === undefined && values.productType !== input?.productType) ||
-        (type === undefined && name === 'structuredPayments');
-
-      if (!requiresEffect) {
+    const { unsubscribe } = watch((_, { name, type }) => {
+      if (type !== 'change' || name === undefined) {
         return;
       }
 
-      const productTypeEffected = values.productType !== input?.productType;
+      const productTypeHasChanged = name === 'productType';
 
-      const effectedValuesHaveChanged = [
-        'productType',
+      const totalAmountFinancedRequiredUpdating = [
         'requiredLoanAmount',
-        'paymentFrequency',
-        'paymentTerm',
-        'loanRate',
-        'baseRate',
-        'paymentTerms',
-        'monthlyAccountFees',
         'feeRequirements.originationFee',
         'feeRequirements.originationFeeFinanced',
         'feeRequirements.riskFee',
@@ -76,30 +43,15 @@ export const useCalculatedLoanFields = (
         'brokerage.amountIncGst',
         'brokerage.amountExGst',
         'brokerage.percentageExGst',
-        'monthlyRepayment',
-        'isMonthlyRepaymentAdjusted',
-        'regularRepayment',
-        'isRegularRepaymentAdjusted',
-        'isEffectiveRateAdjusted',
-        'paymentTerm',
-        'paymentFrequency',
-        'settlementDate',
-        'isCarLoan',
-        'lctApplies',
-        'gstFreeAmount',
-      ].includes(name ?? '');
+      ].includes(name);
 
-      const structuredPaymentsHaveChanged = name?.includes('structuredPayments');
-
-      if (effectedValuesHaveChanged || structuredPaymentsHaveChanged || productTypeEffected) {
-        debouncedHandleSubmit();
-
-        return;
+      if (productTypeHasChanged || totalAmountFinancedRequiredUpdating) {
+        handleSubmit((formState) => setInput(structuredClone(formState)))();
       }
     });
 
     return () => unsubscribe();
-  }, [watch, debouncedHandleSubmit, input?.productType]);
+  }, [watch, setInput, handleSubmit]);
 
   useEffect(() => {
     if (!isSuccess) {
@@ -107,22 +59,6 @@ export const useCalculatedLoanFields = (
     }
 
     setValue('totalAmountFinanced', data.amountFinanced.value);
-    setValue('monthlyRepayment', data.monthlyRepayment.value);
-    setValue('paymentTermInMonths', data.paymentTermInMonths.toString());
-    setValue('maturityDate', data.maturityDate ? new Date(data.maturityDate) : null);
-
-    if (
-      data.productType !== EnumsApplicationsProductType.PersonalLoan &&
-      data.productType !== EnumsApplicationsProductType.ConsumerLoan &&
-      !data.isEffectiveRateAdjusted &&
-      Number(data.amortisationOutput?.effectiveRate) > 0
-    ) {
-      setValue('loanRate', String(data.amortisationOutput?.effectiveRate ?? '0'));
-    }
-
-    if (!data.isRegularRepaymentAdjusted && Number(data.regularRepayment.value) > 0) {
-      setValue('regularRepayment', data.regularRepayment.value ?? '');
-    }
 
     if (
       data.productType !== EnumsApplicationsProductType.PersonalLoan &&
@@ -151,6 +87,4 @@ export const useCalculatedLoanFields = (
       setValue('requiredLoanAmount', data.amountRequired.value);
     }
   }, [data, isSuccess, setValue]);
-
-  return loanDetailsCalculation;
 };

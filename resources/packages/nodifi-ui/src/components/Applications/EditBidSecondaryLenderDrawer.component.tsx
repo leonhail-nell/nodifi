@@ -1,14 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { NumericFormat } from 'react-number-format';
 import { useParams } from 'react-router-dom';
-import { Modal, PaymentTermOptions } from '../../constants';
+import { Modal, PaymentTermOptions, termOptions } from '../../constants';
 import { useGetBidSecondaryLender, useLenders, useModal, useUpdateBidSecondaryLender } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { EditBidSecondaryLenderFormSchemaType, editBidSecondaryLenderFormSchema } from '../../schemas';
-import { removeNonNumeric } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../Forms/CurrencyField.component';
@@ -156,24 +154,20 @@ export const EditBidSecondaryLenderDrawer = () => {
               label={'Loan Term'}
               error={!!errors.loanTerm}
               errorMessage={errors.loanTerm?.message}
-              renderField={() => (
+              renderField={(error, id) => (
                 <Controller
                   control={control}
                   name={'loanTerm'}
-                  render={({ field: { ref, onChange, ...rest } }) => (
-                    <NumericFormat
-                      customInput={TextField}
-                      decimalScale={0}
-                      allowNegative={false}
-                      onChange={(e) => {
-                        onChange(removeNonNumeric(e.target.value));
+                  render={({ field: { ref, onChange, value, ...field } }) => (
+                    <Autocomplete
+                      id={id}
+                      onChange={(_, data) => {
+                        onChange(data?.value ?? null);
                       }}
-                      InputProps={{
-                        endAdornment: <InputAdornment position="end">Months</InputAdornment>,
-                        inputProps: { style: { textAlign: 'right' } },
-                        ref,
-                      }}
-                      {...rest}
+                      value={termOptions.find((o) => o.value === value) ?? null}
+                      isOptionEqualToValue={(option, value) => option.value === value?.value}
+                      options={termOptions}
+                      renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     />
                   )}
                 />

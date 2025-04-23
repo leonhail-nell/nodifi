@@ -6,8 +6,6 @@ namespace App\Enablement\Quotes\Actions;
 
 use App\ApplicationForms\Data\Models\UpdateLoanData;
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
-use App\Enablement\Actions\UpdateLoanDetails;
-use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Lender;
 use RuntimeException;
@@ -16,14 +14,13 @@ class SaveLoanDetails
 {
     public function __construct(
         private CalculateStructuredPayments $calculate,
-        private UpdateLoanDetails $updateLoanDetails,
     ) {}
 
     public function __invoke(
         ApplicationQuote $applicationQuote,
         ?Lender $lender,
         ?string $otherLenderName,
-    ) {
+    ): null {
         $application = $applicationQuote->application;
         $loan = $application?->loan;
 
@@ -44,18 +41,16 @@ class SaveLoanDetails
         }
 
         if (filled($applicationQuote->loanCalculator)) {
-            $this->updateLoanDetails->__invoke(
-                application: $application,
-                data: UpdateLoanDetailsData::fromApplication($application)->mergeWithLoanCalculator(
-                    $applicationQuote->loanCalculator,
-                    $this->calculate,
-                ),
-            );
-
-            $loan->update([
-                'actual_lender_id' => $lender?->id ?: $loan->actual_lender_id,
-                'other_lender_name' => $otherLenderName ?: $loan->other_lender_name,
-            ]);
+            $loan->forceFill([
+                'actual_lender_id' => $lender?->id,
+                'other_lender_name' => $otherLenderName ?: '',
+                ...UpdateLoanData::fromLoanCalculatorActuals(
+                    input: $input = $applicationQuote->loanCalculator->input->toInput(),
+                    output: $this->calculate->__invoke($input),
+                )->toArray(),
+            ])->save();
         }
+
+        return null;
     }
 }

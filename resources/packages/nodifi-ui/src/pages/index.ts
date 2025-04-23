@@ -20,7 +20,6 @@ export { EditLoanCalculator } from './ApplicationQuotes/EditLoanCalculator.page'
 export { NewApplicationQuote } from './ApplicationQuotes/NewApplicationQuote.page';
 
 // Applications
-export { Amortisation } from './Applications/Amortisation.page';
 export { ApplicationDetails } from './Applications/ApplicationDetails.page';
 export { ApplicationLayout } from './Applications/ApplicationLayout.page';
 export { CreditPapers } from './Applications/CreditPapers.page';

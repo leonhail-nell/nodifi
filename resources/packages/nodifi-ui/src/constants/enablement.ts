@@ -1,6 +1,5 @@
 import BalanceOutlined from '@mui/icons-material/BalanceOutlined';
 import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
-import CalendarMonth from '@mui/icons-material/CalendarMonth';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
 import LanOutlined from '@mui/icons-material/LanOutlined';
@@ -189,17 +188,10 @@ export const CommercialTabs: ApplicationTab[] = [
     route: 'credit-papers',
     icon: DescriptionOutlined,
   },
+
   {
     label: 'Documents',
     route: 'documents',
     icon: FolderOpenOutlined,
-  },
-];
-
-export const AmortisationTabs: ApplicationTab[] = [
-  {
-    label: 'Amortisation',
-    route: 'amortisation',
-    icon: CalendarMonth,
   },
 ];

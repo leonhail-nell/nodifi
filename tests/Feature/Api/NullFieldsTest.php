@@ -93,9 +93,6 @@ class NullFieldsTest extends TenantedTestCase
                 'brokerage_method',
                 'brokerage_gst_method',
                 'is_financed',
-                'regular_repayment',
-                'is_regular_repayment_adjusted',
-                'is_effective_rate_adjusted',
             )
             ->asResource($resourceType);
 

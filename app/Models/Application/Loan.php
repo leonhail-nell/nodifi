@@ -5,7 +5,6 @@ namespace App\Models\Application;
 use App\Calculators\Constants;
 use App\Casts;
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
-use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
@@ -31,7 +30,6 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 
@@ -48,7 +46,6 @@ use Illuminate\Support\Str;
  * @property-read FixedPayment $balloon
  * @property-read FixedPayment $brokerage_inc_gst
  * @property-read FixedPayment $brokerage_ex_gst
- * @property-read \Carbon\CarbonInterface|null $maturity_date
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
@@ -80,9 +77,6 @@ class Loan extends Model
         'brokerage_percentage',
         'itc_applies',
         'estimated_settlement',
-        'is_effective_rate_adjusted',
-        'regular_repayment',
-        'is_regular_repayment_adjusted',
     ];
 
     protected $touches = ['application'];
@@ -232,15 +226,12 @@ class Loan extends Model
         'actual_term_months' => 'integer',
         'actual_term_payments' => 'integer',
         'actual_monthly_payments' => 'double',
-        'regular_repayment' => Casts\Money::class,
-        'is_regular_repayment_adjusted' => 'boolean',
         'actual_payment_terms' => 'string',
         'actual_balloon' => 'double',
         'balloon_method' => FinancialMethod::class,
         'balloon_percentage' => 'double',
         'actual_base_rate' => 'double',
         'actual_customer_rate' => 'double',
-        'is_effective_rate_adjusted' => 'boolean',
         'actual_broker_commission_inc_gst' => 'double',
         'brokerage_method' => FinancialMethod::class,
         'brokerage_gst_method' => GstMethod::class,
@@ -357,16 +348,6 @@ class Loan extends Model
     public function childParts(): MorphMany
     {
         return $this->morphMany(Part::class, 'parent_partable');
-    }
-
-    public function scheduledPayments(): HasMany
-    {
-        return $this->hasMany(ScheduledPayment::class);
-    }
-
-    public function amortisationSchedule(): HasMany
-    {
-        return $this->hasMany(AmortisationSchedule::class);
     }
 
     public function getTargetPrefixAttribute(): string
@@ -672,13 +653,5 @@ class Loan extends Model
             Frequency::tryFromNull($this->actual_payment_frequency) ?: Frequency::monthly(),
             $this->actual_term_months ?: LoanTerm::TERM_60_MONTHS->value,
         )->numberOfPayments()));
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Carbon\CarbonInterface|null, never>
-     */
-    protected function maturityDate(): Attribute
-    {
-        return Attribute::get(fn () => $this->application ? LoanDetails::fromApplication($this->application)->maturityDate() : null);
     }
 }

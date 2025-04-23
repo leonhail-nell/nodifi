@@ -5,18 +5,25 @@ declare(strict_types=1);
 namespace App\Calculators\StructuredPayments\Controllers;
 
 use App\Calculators\StructuredPayments\AmortisationCalculator;
-use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
+use Illuminate\Http\Response;
 
 class DownloadStructuredPaymentsCsvController
 {
     public function __invoke(Application $application, ?Calculator $calculator = null)
     {
-        $input = is_null($calculator)
-            ? AmortisationFormData::fromApplication($application)
-            : AmortisationFormData::fromCalculator($calculator);
+        $calculator ??= $application->calculators()->amortisationSchedule()->forLoan()->first();
 
+        abort_unless(
+            $calculator?->isAmortisationCalculator() ?: false,
+            Response::HTTP_NOT_FOUND,
+        );
+
+        /**
+         * @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $input
+         */
+        $input = $calculator->input;
         $amortisationCalculator = AmortisationCalculator::fromInput($input->toInput());
 
         return response()->streamDownload(function () use ($amortisationCalculator) {

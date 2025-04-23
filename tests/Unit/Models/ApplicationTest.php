@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\AmortisationReport;
-use App\Enums\Applications\ProductType;
 use App\Enums\Crm;
 use App\Enums\PrivacyDisclosureStatus;
 use App\Enums\ReferralType;
@@ -1250,10 +1249,8 @@ it('calculates upfront policies on the application', function () {
 
 it('returns the amortisation report', function () {
     $application = Application::factory()
-        ->withLoan([
-            'product_type' => ProductType::ChattelMortgageSSA,
-            'actual_term_payments' => 60,
-        ])
+        ->withLoan()
+        ->has(Calculator::factory()->amortisation())
         ->create();
 
     $application = LodataModels\Application::find($application->id);

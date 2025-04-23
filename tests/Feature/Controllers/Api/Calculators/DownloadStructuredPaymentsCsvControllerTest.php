@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Controllers\DownloadStructuredPaymentsCsvController;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Calculator;
@@ -43,10 +46,16 @@ describe(DownloadStructuredPaymentsCsvController::class, function () {
     it('downloads csv for application with amortisation schedule', function () {
         Passport::actingAs($user = test()->resolveActor('user'));
 
-        $application = Application::factory()
-            ->balancedAmortisation()
-            ->owned($user)
-            ->create();
+        $application = Application::factory()->owned($user)->create();
+        $application->calculators()->create([
+            'type' => CalculatorType::AmortisationCalculator,
+            'input' => AmortisationFormData::fromArray([
+                'name' => 'Amortisation Test',
+                'type' => ProductType::ChattelMortgageSSA->value,
+                'wholesaleRate' => '8.54',
+                'purchaseAmount' => '65000.00',
+            ]),
+        ]);
 
         getJson(route('api.v2.calculators.structured-payments.loan.download-csv', $application))
             ->assertOk()

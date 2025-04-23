@@ -2,7 +2,6 @@ import { RouteObject } from 'react-router-dom';
 import { ApplicationErrorBoundary } from '../components';
 import {
   AddSecurity,
-  Amortisation,
   AmortisationCalculatorPage,
   ApplicationDetails,
   ApplicationLayout,
@@ -73,10 +72,6 @@ export const applicationRoutes = (): RouteObject[] => [
           {
             path: 'quotes',
             element: <Quotes />,
-          },
-          {
-            path: 'amortisation',
-            element: <Amortisation />,
           },
           {
             path: 'entities',

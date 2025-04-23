@@ -7,7 +7,6 @@ namespace App\Enablement\Quotes\Http\Controllers;
 use App\ApplicationForms\Data\Models\UpdateBidData;
 use App\Enablement\Quotes\Actions\SaveBidPreference;
 use App\Enablement\Quotes\Http\Requests\SaveBidPreferenceRequest;
-use App\Enums\Applications\ProductType;
 use App\Enums\BidLenderType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
@@ -33,15 +32,6 @@ class SaveBidPreferenceController
             condition: $application->isClosed(),
             exception: ValidationException::withMessages([
                 'application' => 'Cannot update primary BID preference for closed application.',
-            ]),
-        );
-
-        $applicationIsForBusiness = ($application->loan?->product_type ?: ProductType::defaultForApplication($application))?->isForBusinessPurposes();
-        $quoteIsForBusiness = $applicationQuote->loanCalculator?->input->type->isForBusinessPurposes();
-        throw_if(
-            condition: $applicationQuote->isLoanCalculator() && $applicationIsForBusiness !== $quoteIsForBusiness,
-            exception: ValidationException::withMessages([
-                'productType' => 'Cannot update primary BID preference as the product type is incompatible.',
             ]),
         );
 

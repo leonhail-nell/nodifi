@@ -2,9 +2,6 @@
 
 namespace Database\Factories\Application;
 
-use App\Enums\Applications\ProductType;
-use App\Enums\FinancialMethod;
-use App\Enums\GstMethod;
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
@@ -34,7 +31,6 @@ use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Models\Application\Reference;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ScheduledPayment;
 use App\Models\Application\Sub;
 use App\Models\Application\Term;
 use App\Models\Flex\Flow;
@@ -48,13 +44,10 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
-use App\Nodifi\Enum\Values\PaymentTerm;
-use App\Nodifi\Money\Money;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\User;
-use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 
@@ -1881,148 +1874,5 @@ class ApplicationFactory extends Factory
                 Lead::factory()->commercialPAYGChattelMortage($attributes)->make()
             );
         });
-    }
-
-    /**
-     * Creates an application that will return idempotent amortisation
-     * calculations.
-     */
-    public function amortisation(
-        ?CarbonInterface $estimatedSettlementDate = null,
-        string $purchaseAmount = '65000.00',
-        string $term = '60',
-    ) {
-        return $this
-            ->afterCreating(function (Application $application) use (
-                $estimatedSettlementDate,
-                $term,
-                $purchaseAmount,
-            ) {
-                $application->update([
-                    'settlement_date' => $estimatedSettlementDate ?: Date::today(),
-                ]);
-
-                $application->loan()->save(Loan::factory()->create([
-                    'product_type' => ProductType::ChattelMortgageSSA,
-                    'finance_for_business_purposes' => YesNo::Yes->value,
-                    'is_gst_exempt' => false,
-                    'is_car_loan' => false,
-                    'lct_applies' => false,
-                    'is_fuel_efficient' => false,
-                    'gst_free_amount' => new Money(),
-                    'actual_payment_terms' => PaymentTerm::inArrears()->value,
-                    'actual_term_payments' => $term,
-                    'actual_payment_frequency' => Frequency::monthly()->value,
-                    'actual_customer_rate' => 8.54,
-                    'actual_base_rate' => 8.54,
-                    'balloon_method' => FinancialMethod::Dollar,
-                    'actual_balloon' => 10_000,
-                    'balloon_percentage' => 0,
-                    'actual_broker_fee' => '0.00',
-                    'origination_fee_financed' => false,
-                    'actual_bank_fees' => '0.00',
-                    'bank_fees_financed' => false,
-                    'actual_risk_fee' => '0.00',
-                    'risk_fee_financed' => false,
-                    'actual_ppsr_fee' => '0.00',
-                    'ppsr_fee_financed' => false,
-                    'actual_other_bank_fees' => '0.00',
-                    'other_bank_fees_financed' => false,
-                    'actual_account_fee' => '0.00',
-                    'actual_lender_rebate' => '0.00',
-                    'itc_applies' => false,
-                    'is_regular_repayment_adjusted' => false,
-                    'personal_loan_reason' => '',
-                    'actual_broker_commission_inc_gst' => 2200,
-                    'brokerage_percentage' => 0,
-                    'brokerage_method' => FinancialMethod::Dollar,
-                    'brokerage_gst_method' => GstMethod::IncGst,
-                ]));
-
-                $application->purchases()->save(Purchase::create([
-                    'purchase_price' => $purchaseAmount,
-                    'cash_deposit' => 0,
-                    'trade_in_amount' => 0,
-                    'payout_amount' => 0,
-                ]));
-            });
-    }
-
-    /**
-     * Creates an application that will return idempotent balanced
-     * amortisation calculations.
-     */
-    public function balancedAmortisation()
-    {
-        return $this
-            ->afterCreating(function (Application $application) {
-                $application->update([
-                    'settlement_date' => Date::today(),
-                ]);
-
-                $application->loan()->save(Loan::factory()->create([
-                    'product_type' => ProductType::ChattelMortgageSSA,
-                    'is_gst_exempt' => false,
-                    'is_car_loan' => false,
-                    'lct_applies' => false,
-                    'is_fuel_efficient' => false,
-                    'gst_free_amount' => new Money(),
-                    'actual_payment_terms' => PaymentTerm::inArrears()->value,
-                    'actual_term_payments' => 60,
-                    'actual_payment_frequency' => Frequency::monthly()->value,
-                    'actual_customer_rate' => 8.54,
-                    'actual_base_rate' => 8.54,
-                    'balloon_method' => FinancialMethod::Dollar,
-                    'actual_balloon' => 10_000,
-                    'balloon_percentage' => 0,
-                    'actual_broker_fee' => '0.00',
-                    'origination_fee_financed' => false,
-                    'actual_bank_fees' => '0.00',
-                    'bank_fees_financed' => false,
-                    'actual_risk_fee' => '0.00',
-                    'risk_fee_financed' => false,
-                    'actual_ppsr_fee' => '0.00',
-                    'ppsr_fee_financed' => false,
-                    'actual_other_bank_fees' => '0.00',
-                    'other_bank_fees_financed' => false,
-                    'actual_account_fee' => '0.00',
-                    'actual_lender_rebate' => '0.00',
-                    'itc_applies' => false,
-                    'is_regular_repayment_adjusted' => false,
-                    'personal_loan_reason' => '',
-                    'actual_broker_commission_inc_gst' => 2200,
-                    'brokerage_percentage' => 0,
-                    'brokerage_method' => FinancialMethod::Dollar,
-                    'brokerage_gst_method' => GstMethod::IncGst,
-                ]));
-
-                $application->loan->scheduledPayments()->saveMany([
-                    ScheduledPayment::factory()->create([
-                        'period' => 1,
-                        'date' => Date::today(),
-                        'payment_amount' => new Money('2000.00'),
-                        'plus_regular_payment' => false,
-                    ]),
-                    ScheduledPayment::factory()->create([
-                        'period' => 25,
-                        'date' => Date::today()->addMonths(25),
-                        'payment_amount' => new Money('2000.00'),
-                        'plus_regular_payment' => false,
-                    ]),
-                    ScheduledPayment::factory()->create([
-                        'period' => 36,
-                        'date' => Date::today()->addMonths(36),
-                        'payment_amount' => new Money('1500.00'),
-                        'plus_regular_payment' => false,
-                    ]),
-                ]);
-
-                $application->purchases()->save(Purchase::create([
-                    'purchase_price' => 65000.00,
-                    'cash_deposit' => 0,
-                    'trade_in_amount' => 0,
-                    'payout_amount' => 0,
-                ]));
-            });
     }
 }

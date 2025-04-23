@@ -2,14 +2,12 @@
 
 namespace App\Nodifi\Enum\Values;
 
-use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Concerns\Enum\MakeWhenFilled;
 use App\Enums\Concerns\TriesFromNull;
 use App\Nodifi\Contracts\AnnualisedFrequency;
 use App\Nodifi\Contracts\MonthlyFrequency;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Carbon\CarbonInterval;
-use RuntimeException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -108,20 +106,6 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
             $this->isHalfYearly() => CarbonInterval::months(6),
             $this->isAnnual() => CarbonInterval::year(),
             $this->isStructured() => CarbonInterval::month(),
-        };
-    }
-
-    public function toStructuredPaymentsCalculatorFrequency(): PaymentFrequency
-    {
-        return match (true) {
-            $this->isWeekly() => PaymentFrequency::Weekly,
-            $this->isFortnightly() => PaymentFrequency::Fortnightly,
-            $this->isMonthly() => PaymentFrequency::Monthly,
-            $this->isQuarterly() => PaymentFrequency::Quarterly,
-            $this->isHalfYearly() => PaymentFrequency::HalfYearly,
-            $this->isAnnual() => PaymentFrequency::Annual,
-            $this->isStructured() => PaymentFrequency::Structured,
-            default => throw new RuntimeException("Structured payment calculator does not support frequency `{$this->value}`."),
         };
     }
 }

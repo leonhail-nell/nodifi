@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Enablement\Quotes\Enums\ClientRecommendationReason;
-use App\Enums\Applications\ProductType;
 use App\Enums\BidLenderType;
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
@@ -338,20 +336,15 @@ it('sets the loan actuals based on selected lender comparison data', function ()
 
 it('sets the loan actuals based on loan calculator data', function () {
     $application = Application::factory()
-        ->consumerIndividual()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->loanCalculator())
         ->create();
 
-    $application->loan->update([
-        'product_type' => ProductType::ConsumerLoan,
-    ]);
+    $lender = Lender::where('slug', LenderSlug::Plenti->value)->firstOrFail();
 
-    $application->calculators->first()->update([
-        'input' => AmortisationFormData::fromArray([
-            ...$application->calculators->first()->input->toArray(),
-            'type' => ProductType::PersonalLoan->value,
-        ]),
+    $actor->userSetting->update([
+        'bid' => 1,
     ]);
 
     Passport::actingAs($actor);
@@ -361,26 +354,50 @@ it('sets the loan actuals based on loan calculator data', function () {
             'application' => $application->guid,
             'applicationQuote' => $application->applicationQuotes->first()->id,
         ]),
-        data: []
+        data: [
+            'lender' => LenderSlug::Plenti,
+            'cost' => 'cost value',
+            'customerStatedPriorities' => 'priorities value',
+            'customerStatedNeedsAndObjectives' => 'objectives value',
+            'customerPersonalCircumstances' => 'circumstances value',
+            'otherRationaleOrComments' => 'comments value',
+            'meetsTargetMarketDetermination' => true,
+            'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
+            'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
+        ]
     )->assertNoContent();
 
     expect($application->loan->refresh())
-        ->product_type->toBe(ProductType::PersonalLoan);
+        ->actual_lender_id->toBe($lender->id)
+        ->actual_required_loan_amount->toBeNull()
+        ->other_lender_name->toBeNull()
+        ->actual_term_months->toBe(60)
+        ->actual_balloon->toBe(10000.0)
+        ->actual_customer_rate->toBe(9.71)
+        ->actual_base_rate->toBe(8.54)
+        ->actual_broker_commission_inc_gst->toBe(2200.0)
+        ->actual_payment_frequency->toBe((string) Frequency::monthly())
+        ->actual_monthly_payments->toBe(1241.71)
+        ->actual_account_fee->toBe(0.00)
+        ->actual_broker_fee->toBeNull()
+        ->actual_bank_fees->toBeNull()
+        ->actual_risk_fee->toBeNull()
+        ->actual_ppsr_fee->toBeNull()
+        ->actual_other_bank_fees->toBeNull()
+        ->actual_payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->origination_fee_financed->toBeTrue()
+        ->bank_fees_financed->toBeTrue()
+        ->risk_fee_financed->toBeTrue()
+        ->ppsr_fee_financed->toBeTrue()
+        ->other_bank_fees_financed->toBeTrue();
 })->group('Calculators', 'AmortisationCalculator');
 
 it('handles null lender when setting the loan actuals based on loan calculator data', function () {
     $application = Application::factory()
-        ->consumerIndividual()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->loanCalculator())
         ->create();
-
-    $application->calculators->first()->update([
-        'input' => AmortisationFormData::fromArray([
-            ...$application->calculators->first()->input->toArray(),
-            'type' => ProductType::PersonalLoan->value,
-        ]),
-    ]);
 
     $actor->userSetting->update([
         'bid' => 1,
@@ -395,30 +412,51 @@ it('handles null lender when setting the loan actuals based on loan calculator d
         ]),
         data: [
             'lender' => null,
+            'cost' => 'cost value',
+            'customerStatedPriorities' => 'priorities value',
+            'customerStatedNeedsAndObjectives' => 'objectives value',
+            'customerPersonalCircumstances' => 'circumstances value',
+            'otherRationaleOrComments' => 'comments value',
+            'meetsTargetMarketDetermination' => true,
+            'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
+            'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
         ]
     )->assertNoContent();
 
     expect($application->loan->refresh())
         ->actual_lender_id->toBeNull()
-        ->other_lender_name->toBeNull();
+        ->actual_required_loan_amount->toBeNull()
+        ->other_lender_name->toBeNull()
+        ->actual_term_months->toBe(60)
+        ->actual_balloon->toBe(10000.0)
+        ->actual_customer_rate->toBe(9.71)
+        ->actual_base_rate->toBe(8.54)
+        ->actual_broker_commission_inc_gst->toBe(2200.0)
+        ->actual_payment_frequency->toBe((string) Frequency::monthly())
+        ->actual_monthly_payments->toBe(1241.71)
+        ->actual_account_fee->toBe(0.00)
+        ->actual_broker_fee->toBeNull()
+        ->actual_bank_fees->toBeNull()
+        ->actual_risk_fee->toBeNull()
+        ->actual_ppsr_fee->toBeNull()
+        ->actual_other_bank_fees->toBeNull()
+        ->actual_payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->origination_fee_financed->toBeTrue()
+        ->bank_fees_financed->toBeTrue()
+        ->risk_fee_financed->toBeTrue()
+        ->ppsr_fee_financed->toBeTrue()
+        ->other_bank_fees_financed->toBeTrue();
 })->group('Calculators', 'AmortisationCalculator');
 
 it('handles setting of another lender when setting the loan actuals based on loan calculator data', function () {
     $application = Application::factory()
-        ->consumerIndividual()
+        ->withLoan()
         ->owned($actor = $this->resolveActor('user'))
         ->has(ApplicationQuote::factory()->loanCalculator())
         ->create();
 
     $lender = Lender::where('slug', LenderSlug::Other->value)->firstOrFail();
 
-    $application->calculators->first()->update([
-        'input' => AmortisationFormData::fromArray([
-            ...$application->calculators->first()->input->toArray(),
-            'type' => ProductType::PersonalLoan->value,
-        ]),
-    ]);
-
     $actor->userSetting->update([
         'bid' => 1,
     ]);
@@ -433,44 +471,38 @@ it('handles setting of another lender when setting the loan actuals based on loa
         data: [
             'lender' => LenderSlug::Other,
             'otherLenderName' => 'Other Lender',
+            'cost' => 'cost value',
+            'customerStatedPriorities' => 'priorities value',
+            'customerStatedNeedsAndObjectives' => 'objectives value',
+            'customerPersonalCircumstances' => 'circumstances value',
+            'otherRationaleOrComments' => 'comments value',
+            'meetsTargetMarketDetermination' => true,
+            'recommendationReason' => ClientRecommendationReason::ClientRequested->value,
+            'whyCustomerDoesNotMeetTargetMarket' => 'recommendation reason',
         ]
     )->assertNoContent();
 
     expect($application->loan->refresh())
         ->actual_lender_id->toBe($lender->id)
-        ->other_lender_name->toBe('Other Lender');
+        ->actual_required_loan_amount->toBeNull()
+        ->other_lender_name->toBe('Other Lender')
+        ->actual_term_months->toBe(60)
+        ->actual_balloon->toBe(10000.0)
+        ->actual_customer_rate->toBe(9.71)
+        ->actual_base_rate->toBe(8.54)
+        ->actual_broker_commission_inc_gst->toBe(2200.0)
+        ->actual_payment_frequency->toBe((string) Frequency::monthly())
+        ->actual_monthly_payments->toBe(1241.71)
+        ->actual_account_fee->toBe(0.00)
+        ->actual_broker_fee->toBeNull()
+        ->actual_bank_fees->toBeNull()
+        ->actual_risk_fee->toBeNull()
+        ->actual_ppsr_fee->toBeNull()
+        ->actual_other_bank_fees->toBeNull()
+        ->actual_payment_terms->toBe((string) PaymentTerm::inArrears())
+        ->origination_fee_financed->toBeTrue()
+        ->bank_fees_financed->toBeTrue()
+        ->risk_fee_financed->toBeTrue()
+        ->ppsr_fee_financed->toBeTrue()
+        ->other_bank_fees_financed->toBeTrue();
 })->group('Calculators', 'AmortisationCalculator');
-
-it('rejects when product type "is for business purposes" do not match', function () {
-    $application = Application::factory()
-        ->consumerIndividual()
-        ->owned($actor = $this->resolveActor('user'))
-        ->has(ApplicationQuote::factory()->loanCalculator())
-        ->create();
-
-    $application->calculators->first()->update([
-        'input' => AmortisationFormData::fromArray([
-            ...$application->calculators->first()->input->toArray(),
-            'type' => ProductType::ChattelMortgageSSA->value,
-        ]),
-    ]);
-
-    $actor->userSetting->update([
-        'bid' => 1,
-    ]);
-
-    Passport::actingAs($actor);
-
-    postJson(
-        uri: route('api.v2.applications.enablement.quotes.bid-preference.store', [
-            'application' => $application->guid,
-            'applicationQuote' => $application->applicationQuotes->first()->id,
-        ]),
-        data: [
-            'lender' => LenderSlug::Other,
-            'otherLenderName' => 'Other Lender',
-        ]
-    )
-        ->assertUnprocessable()
-        ->assertValidationFields('productType');
-});

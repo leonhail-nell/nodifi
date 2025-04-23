@@ -8,10 +8,7 @@ use App\ApplicationForms\Data\Models\UpdateBidData;
 use App\ApplicationForms\Data\Models\UpdateBidLenderData;
 use App\ApplicationForms\Data\Models\UpdateLoanData;
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
-use App\Enablement\Actions\UpdateLoanDetails;
-use App\Enablement\Data\UpdateLoanDetailsData;
 use App\Enums\BidLenderType;
-use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
@@ -23,7 +20,6 @@ class SaveBidPreference
 {
     public function __construct(
         private CalculateStructuredPayments $calculate,
-        private UpdateLoanDetails $updateLoanDetails,
     ) {}
 
     public function __invoke(
@@ -58,7 +54,7 @@ class SaveBidPreference
 
         if ($type === BidLenderType::Primary) {
             // Save the primary lender preference actuals on the loan.
-            $this->savePrimaryPreferenceToLoan($application, $loan, $applicationQuote, $lender, $otherLenderName);
+            $this->savePrimaryPreferenceToLoan($loan, $applicationQuote, $lender, $otherLenderName);
         }
 
         if ($type === BidLenderType::Alternative) {
@@ -72,7 +68,6 @@ class SaveBidPreference
     }
 
     private function savePrimaryPreferenceToLoan(
-        Application $application,
         Loan $loan,
         ApplicationQuote $applicationQuote,
         ?Lender $lender,
@@ -90,18 +85,14 @@ class SaveBidPreference
         }
 
         if (filled($applicationQuote->loanCalculator)) {
-            $this->updateLoanDetails->__invoke(
-                application: $application,
-                data: UpdateLoanDetailsData::fromApplication($application)->mergeWithLoanCalculator(
-                    $applicationQuote->loanCalculator,
-                    $this->calculate,
-                ),
-            );
-
-            $loan->update([
-                'actual_lender_id' => $lender?->id ?: $loan->actual_lender_id,
-                'other_lender_name' => $otherLenderName ?: $loan->other_lender_name,
-            ]);
+            $loan->forceFill([
+                'actual_lender_id' => $lender?->id,
+                'other_lender_name' => $otherLenderName,
+                ...UpdateLoanData::fromLoanCalculatorActuals(
+                    input: $input = $applicationQuote->loanCalculator->input->toInput(),
+                    output: $this->calculate->__invoke($input),
+                )->toArray(),
+            ])->save();
         }
     }
 

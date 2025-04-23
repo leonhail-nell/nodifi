@@ -1,20 +1,13 @@
-import { EnumsApplicationsProductType } from '@nodifi/types';
-import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
-import { AmortisationTabs, BusinessTabs, CommercialTabs, IndividualTabs } from '../constants';
+import { BusinessTabs, CommercialTabs, IndividualTabs } from '../constants';
 import { ApplicationTab } from '../types';
 import { useApplication } from './useApplication';
 import { useApplicationType } from './useApplicationType';
 
 export const useApplicationTabs = (): ApplicationTab[] => {
   const { application } = useParams();
-  const { data: applicationData, isLoading } = useApplication(application);
+  const { isLoading } = useApplication(application);
   const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
-
-  const includesAmortisation = useMemo(
-    () => applicationData?.productType !== EnumsApplicationsProductType.BusinessFunding,
-    [applicationData]
-  );
 
   if (isLoading) {
     return [];
@@ -25,11 +18,11 @@ export const useApplicationTabs = (): ApplicationTab[] => {
   }
 
   if (isBusiness) {
-    return [...BusinessTabs, ...(includesAmortisation ? AmortisationTabs : [])];
+    return BusinessTabs;
   }
 
   if (isIndividualNotForBusiness || isIndividualForBusiness) {
-    return [...IndividualTabs, ...(includesAmortisation ? AmortisationTabs : [])];
+    return IndividualTabs;
   }
 
   throw new Error('Unsupported application type.');

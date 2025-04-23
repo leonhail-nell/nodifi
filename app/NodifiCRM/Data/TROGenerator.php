@@ -6,7 +6,6 @@ namespace App\NodifiCRM\Data;
 
 use App\Calculators\StructuredPayments\AmortisationReport;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
-use App\Enablement\Support\LoanDetails;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\SaleType;
@@ -23,12 +22,14 @@ class TROGenerator
 
     public function fromApplication(Application $application): array
     {
+        $amortisationCalculator = $application->calculators->first->isAmortisationCalculator();
+
         try {
-            $hasAmortisationReport = $application->loan?->actual_term_payments > 0
-                && $application->loan->product_type?->supportsStructuredPayments();
+            $hasAmortisationReport = filled($amortisationCalculator)
+                && $application->loan?->product_type?->supportsStructuredPayments();
 
             $amortisationReport = $hasAmortisationReport
-                ? new AmortisationReport($application)
+                ? new AmortisationReport($amortisationCalculator)
                 : null;
         } catch (Throwable $t) {
             Log::error(sprintf('An error has occurred creating an Amortisation Report while syncing a TROGenerator object: %s', $t->getMessage()), [
@@ -46,8 +47,6 @@ class TROGenerator
 
         throw_if(! $ownerId, new RuntimeException("No Salesforce User found for user {$application->owner_user_id}"));
 
-        $details = LoanDetails::fromApplication($application);
-
         return [
             'Actual_Early_Payout_Date__c' => $application->actual_early_payout_date?->toDateString(),
             'Actual_Payout_Amount__c' => $application->loan?->actual_payout_amount,
@@ -61,9 +60,9 @@ class TROGenerator
             'CalculatorModel_Next_12m_Payments__c' => $amortisationReport?->nextTwelveMonthsPayments->toFloat() ?: '0.00',
             'CalculatorModel_Remaining_Loan_Balance__c' => $amortisationReport?->remainingBalance->toFloat() ?: '0.00',
             'CalculatorModel_Structured_Payments__c' => $this->structuredLoanPayments($amortisationReport),
-            'Calculator_Brokerage_Dollar__c' => $details->brokerageExGst()->amount->toDecimal(),
-            'Calculator_Brokerage_Percentage__c' => (string) ($details->brokerageExGst()->percentage->toFloat()),
-            'Calculator_Product_Type__c' => $details->productType->toLabel(),
+            'Calculator_Brokerage_Dollar__c' => $amortisationCalculator?->input->brokerage->amount,
+            'Calculator_Brokerage_Percentage__c' => $amortisationCalculator?->input->brokerage->percentage,
+            'Calculator_Product_Type__c' => $amortisationCalculator?->input->type->toLabel(),
             'Closed_Date__c' => $application->closed_date?->format('Y-m-d'),
             'COG_Record_ID__c' => $application->source_external_reference ?: '',
             'Customer_Rate__c' => $application->loan?->actual_customer_rate,

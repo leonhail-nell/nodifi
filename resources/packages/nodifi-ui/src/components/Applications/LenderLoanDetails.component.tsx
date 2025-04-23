@@ -1,50 +1,22 @@
 import { Autocomplete, Stack, TextField } from '@mui/material';
-import {
-  EnumsApplicationsProductType,
-  EnumsFinancialMethod,
-  EnumsLenderSlug,
-  NodifiEnumValuesFrequency,
-  TypeOfEnumsApplicationsProductType,
-} from '@nodifi/types';
-import { useCallback, useMemo } from 'react';
-import {
-  Control,
-  Controller,
-  UseFormGetValues,
-  UseFormRegister,
-  UseFormSetValue,
-  UseFormWatch,
-  useFormState,
-} from 'react-hook-form';
-import {
-  LoanPaymentFrequencyOptions,
-  ProductTypeOptions,
-  loanReasonOptions,
-  productTypeOptionsForApplication,
-} from '../../constants';
+import { EnumsApplicationsProductType, EnumsLenderSlug } from '@nodifi/types';
+import { useMemo } from 'react';
+import { Control, Controller, UseFormRegister, UseFormWatch, useFormState } from 'react-hook-form';
+import { PaymentTermOptions, loanReasonOptions } from '../../constants';
 import { EditLoanSpecificDetailsSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { PercentageField } from '../Forms/PercentageField.component';
 
 type LenderLoanDetailsProps = {
   control: Control<EditLoanSpecificDetailsSchemaType>;
   lenders?: App.Data.LenderData[];
   register: UseFormRegister<EditLoanSpecificDetailsSchemaType>;
   watch: UseFormWatch<EditLoanSpecificDetailsSchemaType>;
-  getValues: UseFormGetValues<EditLoanSpecificDetailsSchemaType>;
-  setValue: UseFormSetValue<EditLoanSpecificDetailsSchemaType>;
-  application?: App.Data.Applications.ApplicationData;
 };
 
-export const LenderLoanDetails = ({
-  control,
-  lenders,
-  register,
-  watch,
-  getValues,
-  setValue,
-  application,
-}: LenderLoanDetailsProps) => {
+export const LenderLoanDetails = ({ control, lenders, register, watch }: LenderLoanDetailsProps) => {
   const { errors } = useFormState({ control });
 
   const productType = watch('productType');
@@ -56,147 +28,28 @@ export const LenderLoanDetails = ({
     [productType]
   );
 
+  const showIndividualRates = useMemo(
+    () =>
+      productType === EnumsApplicationsProductType.ConsumerLoan ||
+      productType === EnumsApplicationsProductType.PersonalLoan,
+    [productType]
+  );
+
+  const showBusinessRates = useMemo(
+    () =>
+      productType !== EnumsApplicationsProductType.ConsumerLoan &&
+      productType !== EnumsApplicationsProductType.PersonalLoan,
+    [productType]
+  );
+
   const isOtherLender = useMemo(
     () => lenders?.find((lender) => String(lender.id) === selectedLender)?.slug === EnumsLenderSlug.Other,
     [lenders, selectedLender]
   );
 
-  const handleProductTypeChanged = useCallback(
-    (productType?: TypeOfEnumsApplicationsProductType) => {
-      const frequency = getValues('paymentFrequency');
-
-      if (productType && !LoanPaymentFrequencyOptions(productType).find((o) => o.value === frequency)) {
-        setValue(
-          'paymentFrequency',
-          LoanPaymentFrequencyOptions(productType)[0]?.value ?? NodifiEnumValuesFrequency.Monthly
-        );
-      }
-
-      if (productType === EnumsApplicationsProductType.ChattelMortgageSSA) {
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-        setValue('structuredPayments', []);
-      }
-
-      if (productType === EnumsApplicationsProductType.ConsumerLoan) {
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-        setValue('structuredPayments', []);
-      }
-
-      if (productType === EnumsApplicationsProductType.PersonalLoan) {
-        setValue('balloon.method', EnumsFinancialMethod.Dollar);
-        setValue('balloon.amount', '');
-        setValue('balloon.percentage', '');
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-        setValue('structuredPayments', []);
-      }
-
-      if (productType === EnumsApplicationsProductType.LeaseNovatedLease) {
-        setValue('isGstExempt', false);
-        setValue('structuredPayments', []);
-      }
-
-      if (productType === EnumsApplicationsProductType.RentalOperatingLease) {
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-        setValue('structuredPayments', []);
-      }
-
-      if (productType === EnumsApplicationsProductType.InsurancePremiumFunding) {
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-        setValue('structuredPayments', []);
-      }
-
-      if (productType === EnumsApplicationsProductType.BusinessFunding) {
-        setValue('balloon.method', EnumsFinancialMethod.Dollar);
-        setValue('balloon.amount', '');
-        setValue('balloon.percentage', '');
-        setValue('gstFreeAmount', '');
-        setValue('isGstExempt', false);
-        setValue('isCarLoan', false);
-        setValue('lctApplies', false);
-        setValue('isFuelEfficient', false);
-        setValue('isRegularRepaymentAdjusted', true);
-        setValue('structuredPayments', []);
-      }
-    },
-    [setValue, getValues]
-  );
-
   return (
     <Stack spacing={2}>
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
-        <FieldWrapper
-          fieldId={'productType'}
-          label={'Product Type'}
-          renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'productType'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  disableClearable
-                  onChange={(_, data) => {
-                    handleProductTypeChanged(data?.value);
-                    onChange(data?.value);
-                  }}
-                  value={ProductTypeOptions.find((o) => o.value === value)}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={productTypeOptionsForApplication(
-                    application?.applicationFormType,
-                    application?.isCommercial
-                  )}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
-            />
-          )}
-        />
-
-        {showPersonalLoanReason && (
-          <FieldWrapper
-            fieldId={'personalLoanReason'}
-            label={'Personal Loan Reason'}
-            error={!!errors.feeRequirements?.personalLoanReason}
-            errorMessage={errors.feeRequirements?.personalLoanReason?.message}
-            renderField={(error, id) => (
-              <Controller
-                control={control}
-                name={'feeRequirements.personalLoanReason'}
-                render={({ field: { ref, onChange, value, ...field } }) => (
-                  <Autocomplete
-                    id={id}
-                    onChange={(_, data) => {
-                      onChange(data?.value ?? null);
-                    }}
-                    value={loanReasonOptions?.find((option) => option.value === value) ?? null}
-                    isOptionEqualToValue={(option, value) => option.value === value?.value}
-                    options={loanReasonOptions}
-                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                  />
-                )}
-              />
-            )}
-          />
-        )}
-
         <FieldWrapper
           fieldId={'lender'}
           label={'Lender'}
@@ -240,6 +93,115 @@ export const LenderLoanDetails = ({
           errorMessage={errors.loanReference?.message}
           renderField={(error) => <TextField id={'loanReference'} error={error} {...register('loanReference')} />}
         />
+
+        {showIndividualRates && (
+          <FieldWrapper
+            fieldId={'loanRate'}
+            label={'Customer Rate'}
+            error={!!errors.loanRate}
+            errorMessage={errors.loanRate?.message}
+            renderField={(error, id) => <PercentageField id={id} control={control} name={'loanRate'} error={error} />}
+          />
+        )}
+
+        {showIndividualRates && (
+          <FieldWrapper
+            fieldId={'baseRate'}
+            label={'Base Rate'}
+            error={!!errors.baseRate}
+            errorMessage={errors.baseRate?.message}
+            renderField={(error, id) => <PercentageField id={id} control={control} name={'baseRate'} error={error} />}
+          />
+        )}
+
+        {showBusinessRates && (
+          <FieldWrapper
+            fieldId={'baseRate'}
+            label={'Wholesale Rate'}
+            error={!!errors.baseRate}
+            errorMessage={errors.baseRate?.message}
+            renderField={(error, id) => <PercentageField id={id} control={control} name={'baseRate'} error={error} />}
+          />
+        )}
+
+        {showBusinessRates && (
+          <FieldWrapper
+            fieldId={'loanRate'}
+            label={'Customer Rate'}
+            error={!!errors.loanRate}
+            errorMessage={errors.loanRate?.message}
+            renderField={(error, id) => <PercentageField id={id} control={control} name={'loanRate'} error={error} />}
+          />
+        )}
+
+        <FieldWrapper
+          fieldId={'paymentTerms'}
+          label={'Payment Terms'}
+          error={!!errors.paymentTerms}
+          errorMessage={errors.paymentTerms?.message}
+          renderField={(error, id) => (
+            <Controller
+              control={control}
+              name={'paymentTerms'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={id}
+                  onChange={(_, data) => {
+                    onChange(data?.value ?? null);
+                  }}
+                  value={PaymentTermOptions?.find((option) => option.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value?.value}
+                  options={PaymentTermOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
+          )}
+        />
+
+        <FieldWrapper
+          fieldId={'monthlyPayment'}
+          label={'Monthly Payment (inc AKF)'}
+          error={!!errors.monthlyRepayment}
+          errorMessage={errors.monthlyRepayment?.message}
+          renderField={(error, id) => (
+            <CurrencyField
+              id={id}
+              control={control}
+              name={'monthlyRepayment'}
+              error={error}
+              decimalScale={2}
+              placeholder={'0.00'}
+            />
+          )}
+        />
+
+        {showPersonalLoanReason && (
+          <FieldWrapper
+            fieldId={'personalLoanReason'}
+            label={'Personal Loan Reason'}
+            error={!!errors.feeRequirements?.personalLoanReason}
+            errorMessage={errors.feeRequirements?.personalLoanReason?.message}
+            renderField={(error, id) => (
+              <Controller
+                control={control}
+                name={'feeRequirements.personalLoanReason'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id={id}
+                    onChange={(_, data) => {
+                      onChange(data?.value ?? null);
+                    }}
+                    value={loanReasonOptions?.find((option) => option.value === value) ?? null}
+                    isOptionEqualToValue={(option, value) => option.value === value?.value}
+                    options={loanReasonOptions}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+        )}
       </LayoutGrid>
     </Stack>
   );

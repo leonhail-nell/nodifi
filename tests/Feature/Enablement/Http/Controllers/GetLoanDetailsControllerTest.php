@@ -3,15 +3,11 @@
 declare(strict_types=1);
 
 use App\Enablement\Http\Controllers\GetLoanDetailsController;
-use App\Enums\Applications\ProductType;
 use App\Enums\YesNo;
-use App\Models\Application\AmortisationSchedule;
 use App\Models\Application\Application;
-use App\Models\Application\ScheduledPayment;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
-use App\Nodifi\Money\Money;
 use App\User;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -74,7 +70,7 @@ describe(GetLoanDetailsController::class, function () {
                     ->lenderDetailsData->not->toBeEmpty()
                     ->lenderDetailsData->otherLenderName->toBe('Other Lender')
                     ->lenderDetailsData->balloon->amount->value->toBe('1000.00')
-                    ->lenderDetailsData->paymentTerms->toBe(PaymentTerm::inArrears()->value)
+                    ->lenderDetailsData->paymentTerms->toBeNull()
                     ->lenderDetailsData->personalLoanReason->toBe(PersonalLoanReason::homeImprovements()->value)
                     ->fundingInsuranceData->not->toBeEmpty()
                     ->fundingRequirementsData->toBeNull();
@@ -171,6 +167,7 @@ describe(GetLoanDetailsController::class, function () {
                     ->isUnsecured->toBeTrue()
                     ->lenderDetailsData->not->toBeEmpty()
                     ->lenderDetailsData->balloon->amount->value->toBe('1000.00')
+                    ->lenderDetailsData->paymentTerms->toBeNull()
                     ->lenderDetailsData->personalLoanReason->toBeNull()
                     ->fundingInsuranceData->not->toBeEmpty()
                     ->fundingRequirementsData->toBeNull();
@@ -260,121 +257,4 @@ describe(GetLoanDetailsController::class, function () {
                     ->estimatedSettlement->toBeNull();
             });
     });
-});
-
-it('returns structured payments', function () {
-    $application = Application::factory()->withLoan([
-        'loan_type' => LoanType::assetFinance(),
-        'finance_for_business_purposes' => YesNo::Yes->value,
-    ])->create([
-        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
-    ]);
-
-    $application->loan->scheduledPayments()->save(ScheduledPayment::factory()->create([
-        'period' => 5,
-        'date' => Date::parse('2020-01-01'),
-        'payment_amount' => new Money(10_000.12),
-        'plus_regular_payment' => true,
-    ]));
-
-    Passport::actingAs($actor);
-
-    getJson(route('api.v2.applications.enablement.loan-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertOk()
-        ->tap(fn (TestResponse $response) => expect($response->json())
-            ->scheduledPayments->toHaveCount(1)
-            ->scheduledPayments->{0}->period->toBe(5)
-            ->scheduledPayments->{0}->date->toBe('2020-01-01')
-            ->scheduledPayments->{0}->paymentAmount->toBe('10000.12')
-            ->scheduledPayments->{0}->plusRegularPayment->toBeTrue()
-        );
-});
-
-it('returns an amortisation schedule', function () {
-    $application = Application::factory()
-        ->owned($actor = test()->resolveActor('user'))
-        ->amortisation()
-        ->create();
-
-    Passport::actingAs($actor);
-
-    getJson(route('api.v2.applications.enablement.loan-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertOk()
-        ->tap(fn ($response) => expect($response->json())
-            ->isAmortisationSuccessful->toBeTrue()
-            ->amortisationOutput->not->toBeNull()
-        );
-});
-
-it('fails gracefully if an amortisation schedule cannot be generated due to invalid input', function () {
-    $application = Application::factory()
-        ->owned($actor = test()->resolveActor('user'))
-        ->amortisation()
-        ->create();
-
-    $application->loan->update([
-        'product_type' => ProductType::InsurancePremiumFunding,
-        'actual_base_rate' => 0.0,
-        'actual_required_loan_amount' => 799_999_999.99,
-    ]);
-
-    Passport::actingAs($actor);
-
-    getJson(route('api.v2.applications.enablement.loan-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertOk()
-        ->tap(fn ($response) => expect($response->json())
-            ->isAmortisationSuccessful->toBeFalse()
-            ->amortisationOutput->toBeNull()
-        );
-});
-
-it('does not fail if the amortisation schedule is not supported by the product type', function () {
-    $application = Application::factory()
-        ->owned($actor = test()->resolveActor('user'))
-        ->amortisation()
-        ->create();
-
-    Passport::actingAs($actor);
-
-    $application->loan->update([
-        'product_type' => ProductType::BusinessFunding,
-    ]);
-
-    getJson(route('api.v2.applications.enablement.loan-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertOk()
-        ->tap(fn ($response) => expect($response->json())
-            ->isAmortisationSuccessful->toBeTrue()
-            ->amortisationOutput->toBeNull()
-        );
-});
-
-it('returns the amortisation schedule saved in the database if it exists', function () {
-    $application = Application::factory()
-        ->owned($actor = test()->resolveActor('user'))
-        ->amortisation()
-        ->create();
-
-    Passport::actingAs($actor);
-
-    $application->loan->amortisationSchedule()->save(AmortisationSchedule::factory()->create([
-        'principal' => 123.45,
-    ]));
-
-    getJson(route('api.v2.applications.enablement.loan-details', [
-        'application' => $application->guid,
-    ]))
-        ->assertOk()
-        ->tap(fn ($response) => expect($response->json())
-            ->isAmortisationSuccessful->toBeTrue()
-            ->amortisationOutput->schedule->toHaveCount(1)
-            ->amortisationOutput->schedule->{0}->principal->value->toBe('123.45')
-        );
 });

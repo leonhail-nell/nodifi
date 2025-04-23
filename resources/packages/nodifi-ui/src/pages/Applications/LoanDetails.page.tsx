@@ -1,8 +1,9 @@
+import Calculate from '@mui/icons-material/Calculate';
 import Edit from '@mui/icons-material/Edit';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import { Button, Stack } from '@mui/material';
-import { NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { useParams } from 'react-router-dom';
+import { EnumsApplicationsProductType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   EditLoanDetailsDrawer,
   EditLoanPayoutDrawer,
@@ -18,6 +19,7 @@ export const LoanDetails = () => {
   const { application } = useParams();
   const { isLoading } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
   const { data: applicationData } = useApplication(application);
+  const navigate = useNavigate();
 
   const [open] = useModal(Modal.EditLoanDetailsDrawer);
   const [openLoanPayoutDrawer] = useModal(Modal.EditLoanPayoutDrawer);
@@ -43,6 +45,18 @@ export const LoanDetails = () => {
             Loan Payout
           </Button>
         )}
+        <Button
+          variant={'light'}
+          color={'info'}
+          startIcon={<Calculate />}
+          onClick={() => navigate('../loan-calculator')}
+          disabled={
+            applicationData?.applicationUserContext?.isEditApplicationDisabled ||
+            applicationData?.productType === EnumsApplicationsProductType.BusinessFunding
+          }
+        >
+          Loan Calculator
+        </Button>
       </Stack>
 
       <PrimaryLenderDetails />

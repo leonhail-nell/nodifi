@@ -10,11 +10,9 @@ use App\Calculators\StructuredPayments\Data\Input\ScheduledPayment;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Data\LenderData;
 use App\Enablement\Quotes\Contracts\DetailsQuote;
-use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
-use App\Models\Application\Application;
-use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
+use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -22,7 +20,6 @@ use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 #[TypeScript]
 class AmortisationFormData extends CalculatorInput implements DetailsQuote
@@ -81,11 +78,7 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
 
         return new self(
             name: $input['name'] ?? '',
-            type: ProductType::from($input['type'] ?? ProductType::ChattelMortgageSSA->value),
-            lender: filled($lenderSlug)
-                ? LenderData::tryFrom(Lender::where('slug', $lenderSlug)->first())
-                : null,
-            otherLenderName: $input['otherLenderName'] ?? '',
+            type: ProductType::from($input['type'] ?? ''),
             estimatedSettlementDate: rescue(
                 callback: fn () => Date::createFromFormat('d/m/Y', $estimatedSettlementDate),
                 rescue: fn () => Date::parse($estimatedSettlementDate),
@@ -125,74 +118,11 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             structuredPayments: collect($input['structuredPayments'] ?? [])->map(ScheduledPayment::fromArray(...))->toArray(),
             regularRepaymentAdjustment: $input['regularRepaymentAdjustment'] ?? '0.00',
             notes: $input['notes'] ?? '',
+            lender: filled($lenderSlug)
+                ? LenderData::tryFrom(Lender::where('slug', $lenderSlug)->first())
+                : null,
+            otherLenderName: $input['otherLenderName'] ?? '',
         );
-    }
-
-    public static function fromLoanDetails(LoanDetails $details): self
-    {
-        return new self(
-            name: '',
-            type: $details->productType,
-            estimatedSettlementDate: $details->settlementDate ?: Date::now(),
-            purchaseAmountExGst: $details->amountPurchasedExGst()->toDecimal(),
-            isGstExempt: $details->isGstExempt,
-            purchaseAmount: $details->amountPurchased()->toDecimal(),
-            financedPolicies: $details->financedPolicies()->toDecimal(),
-            cashDeposit: $details->cashDeposit()->toDecimal(),
-            tradeInAmount: $details->tradeIn()->toDecimal(),
-            payoutAmount: $details->payout()->toDecimal(),
-            isCarLoan: $details->isCarLoan,
-            lctApplies: $details->lctApplies,
-            fuelEfficient: $details->isFuelEfficient,
-            gstFreeAmount: $details->gstFreeAmount->toDecimal(),
-            paymentTerms: $details->paymentTerms,
-            loanReason: '',
-            term: (string) $details->paymentTerm,
-            paymentFrequency: $details->paymentFrequency->toStructuredPaymentsCalculatorFrequency(),
-            wholesaleRate: (string) ($details->productType->isForBusinessPurposes() ? $details->baseRate : $details->loanRate),
-            balloon: FixedPayment::fromFixedPayment($details->balloon()),
-            originationFee: $details->originationFee->toDecimal(),
-            originationFeeFinanced: $details->originationFeeFinanced,
-            lenderRebate: $details->lenderRebate()->toDecimal(),
-            establishmentFee: $details->establishmentFee->toDecimal(),
-            establishmentFeeFinanced: $details->establishmentFeeFinanced,
-            riskFee: $details->riskFee->toDecimal(),
-            riskFeeFinanced: $details->riskFeeFinanced,
-            ppsrFee: $details->ppsrFee->toDecimal(),
-            ppsrFeeFinanced: $details->ppsrFeeFinanced,
-            otherBankFees: $details->otherBankFees->toDecimal(),
-            otherBankFeesFinanced: $details->otherBankFeesFinanced,
-            monthlyFee: $details->monthlyAccountKeepingFee->toDecimal(),
-            brokerage: $details->productType->isForBusinessPurposes()
-                ? FixedPayment::fromFixedPayment($details->brokerageExGst())
-                : FixedPayment::zero(),
-            itcApplies: $details->itcApplies,
-            structuredPayments: $details->scheduledPayments
-                ->map->toCalculatorInput()
-                ->toArray(),
-            regularRepaymentAdjustment: $details->adjustedRegularRepayment()->toDecimal(),
-            notes: '',
-            lender: null,
-            otherLenderName: '',
-        );
-    }
-
-    public static function fromCalculator(Calculator $calculator): self
-    {
-        throw_unless(
-            $calculator->isAmortisationCalculator(),
-            new NotFoundHttpException(),
-        );
-
-        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $input */
-        $input = $calculator->input;
-
-        return $input;
-    }
-
-    public static function fromApplication(Application $application)
-    {
-        return self::fromLoanDetails(LoanDetails::fromApplication($application));
     }
 
     public function quoteName(): string
@@ -272,6 +202,53 @@ class AmortisationFormData extends CalculatorInput implements DetailsQuote
             additionalPayments: collect($this->structuredPayments)->map(AdditionalPayment::fromArray(...)),
             purchaseAmountExGst: Money::make($this->purchaseAmountExGst),
             isGstExempt: $this->isGstExempt,
+        );
+    }
+
+    public function withLoanDetails(Loan $loan): self
+    {
+        return new self(
+            name: $this->name,
+            type: $loan->product_type
+                ?: ProductType::defaultForApplication($loan->application()->firstOrFail())
+                ?: $this->type,
+            estimatedSettlementDate: $this->estimatedSettlementDate,
+            purchaseAmountExGst: $this->purchaseAmountExGst,
+            isGstExempt: $this->isGstExempt,
+            purchaseAmount: $this->purchaseAmount,
+            cashDeposit: $this->cashDeposit,
+            tradeInAmount: $this->tradeInAmount,
+            payoutAmount: $this->payoutAmount,
+            financedPolicies: $this->financedPolicies,
+            isCarLoan: $this->isCarLoan,
+            lctApplies: $this->lctApplies,
+            fuelEfficient: $this->fuelEfficient,
+            gstFreeAmount: $this->gstFreeAmount,
+            paymentTerms: $this->paymentTerms,
+            loanReason: (string) PersonalLoanReason::tryFrom($loan->personal_loan_reason) ?: '',
+            term: $this->term,
+            paymentFrequency: $this->paymentFrequency,
+            wholesaleRate: $this->wholesaleRate,
+            balloon: $this->balloon,
+            originationFee: $this->originationFee,
+            originationFeeFinanced: $this->originationFeeFinanced,
+            lenderRebate: $this->lenderRebate,
+            establishmentFee: $this->establishmentFee,
+            establishmentFeeFinanced: $this->establishmentFeeFinanced,
+            riskFee: $this->riskFee,
+            riskFeeFinanced: $this->riskFeeFinanced,
+            ppsrFee: $this->ppsrFee,
+            ppsrFeeFinanced: $this->ppsrFeeFinanced,
+            otherBankFees: $this->otherBankFees,
+            otherBankFeesFinanced: $this->otherBankFeesFinanced,
+            monthlyFee: $this->monthlyFee,
+            brokerage: $this->brokerage,
+            itcApplies: $this->itcApplies,
+            structuredPayments: $this->structuredPayments,
+            regularRepaymentAdjustment: $this->regularRepaymentAdjustment,
+            notes: $this->notes,
+            lender: $this->lender,
+            otherLenderName: $this->otherLenderName,
         );
     }
 }

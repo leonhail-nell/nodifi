@@ -71,11 +71,4 @@ final readonly class FixedPayment
             ->multipliedBy(100)
             ->toScale(2, RoundingMode::HALF_UP);
     }
-
-    public function formatted(bool $includePercent = true): string
-    {
-        return $includePercent
-            ? sprintf('%s (%s%%)', $this->amount->toDollars(), $this->asPercent())
-            : $this->amount->toDollars();
-    }
 }

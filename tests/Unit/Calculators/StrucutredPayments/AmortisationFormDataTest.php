@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
-use App\Models\Application\Calculator;
+use App\Models\Application\Loan;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
@@ -52,6 +52,58 @@ describe(AmortisationFormData::class, function () {
             ->loanTerm()->toBeNull();
     });
 
+    it('merges loan details into form data', function () {
+        $loan = Loan::factory()->create([
+            'product_type' => ProductType::PersonalLoan,
+        ]);
+
+        expect(AmortisationFormData::fromArray([
+            'type' => ProductType::ConsumerLoan->value,
+            'purchaseAmount' => '',
+            'term' => '',
+            'balloon' => [
+                'amount' => '',
+                'method' => '$',
+                'percentage' => '',
+            ],
+        ])->withLoanDetails($loan))
+            ->type->toBe(ProductType::PersonalLoan);
+    });
+
+    it('uses the default product type when the loan product type is null', function () {
+        $application = Application::factory()->commercialEntity()->create();
+
+        expect(AmortisationFormData::fromArray([
+            'type' => ProductType::InsurancePremiumFunding->value,
+            'purchaseAmount' => '',
+            'term' => '',
+            'balloon' => [
+                'amount' => '',
+                'method' => '$',
+                'percentage' => '',
+            ],
+        ])->withLoanDetails($application->loan))
+            ->type->toBe(ProductType::ChattelMortgageSSA);
+    });
+
+    it('uses the calculator type when the loan product type is null and has no default', function () {
+        $loan = Loan::factory()->withApplication()->create([
+            'product_type' => null,
+        ]);
+
+        expect(AmortisationFormData::fromArray([
+            'type' => ProductType::ConsumerLoan->value,
+            'purchaseAmount' => '',
+            'term' => '',
+            'balloon' => [
+                'amount' => '',
+                'method' => '$',
+                'percentage' => '',
+            ],
+        ])->withLoanDetails($loan))
+            ->type->toBe(ProductType::ConsumerLoan);
+    });
+
     it('consistently formats fee values when creating from an array', function () {
         $data = AmortisationFormData::fromArray([
             'type' => ProductType::ConsumerLoan->value,
@@ -73,36 +125,4 @@ describe(AmortisationFormData::class, function () {
             ->otherBankFees->toBe('60.00')
             ->monthlyFee->toBe('70.00');
     });
-});
-
-it('can be created from a calculator', function () {
-    $calculator = Calculator::factory()
-        ->amortisation()
-        ->create();
-
-    expect(AmortisationFormData::fromCalculator($calculator))
-        ->toBeInstanceOf(AmortisationFormData::class);
-});
-
-it('can be created from an application', function () {
-    $application = Application::factory()
-        ->amortisation()
-        ->create();
-
-    expect(AmortisationFormData::fromApplication($application))
-        ->toBeInstanceOf(AmortisationFormData::class);
-});
-
-it('is created with no brokerage when the application is consumer', function () {
-    $application = Application::factory()
-        ->consumerIndividual()
-        ->create();
-
-    $application->loan->update([
-        'actual_broker_commission_inc_gst' => 100,
-    ]);
-
-    expect(AmortisationFormData::fromApplication($application))
-        ->toBeInstanceOf(AmortisationFormData::class)
-        ->brokerage->amount->toBe('0.00');
 });

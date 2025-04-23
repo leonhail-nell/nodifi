@@ -692,21 +692,6 @@ it('identifies the product type supported by policy purchases', function (
     'Null Product Type' => [fn () => null, false],
 ]);
 
-it('calculates a maturity date', function () {
-    /** @var \App\Models\Application\Loan $loan */
-    $loan = Loan::factory()->withApplication(
-        Application::create([
-            'settlement_date' => '2025-04-14',
-        ])
-    )->create([
-        'actual_payment_frequency' => Frequency::weekly(),
-        'actual_term_payments' => 2,
-    ]);
-
-    expect($loan->maturity_date?->toDateString())
-        ->toBe('2025-04-28');
-});
-
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];
 

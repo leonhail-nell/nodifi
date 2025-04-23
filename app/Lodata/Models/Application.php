@@ -180,11 +180,8 @@ class Application extends NodifiApplication
     public function amortisationReport(): ?AmortisationReport
     {
         return once(function (): ?AmortisationReport {
-            $hasValidReport = $this->loan?->actual_term_payments > 0
-                && $this->loan->product_type?->supportsStructuredPayments();
-
-            if ($hasValidReport) {
-                return new AmortisationReport($this);
+            if (($calculator = $this->calculators->first->isAmortisationCalculator())?->input?->term > 0) {
+                return new AmortisationReport($calculator);
             }
 
             return null;

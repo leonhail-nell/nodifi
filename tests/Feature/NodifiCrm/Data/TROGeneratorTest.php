@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\Nodifi\Enum\Kinds;
 use App\NodifiCRM\Data\TROGenerator;
 use Illuminate\Support\Facades\Cache;
@@ -14,6 +15,7 @@ uses(TenantedTestCase::class);
 
 it('generates a report for all product types', function (ProductType $productType) {
     $application = Application::factory()
+        ->has(Calculator::factory()->amortisation())
         ->withLoan([
             'product_type' => $productType,
         ])
@@ -49,18 +51,16 @@ it('generates a report for all product types', function (ProductType $productTyp
 
 it('excludes policy purchases when setting the loan description', function () {
     $application = Application::factory()
-        ->withLoan()
+        ->has(Calculator::factory()->amortisation())
         ->withPurchases([
             'kind_id' => Kinds\Purchase::insurance()->value,
             'description' => 'Policy Insurance Purchase',
             'purchase_price' => 3000.00,
-        ])
-        ->withPurchases([
+        ])->withPurchases([
             'kind_id' => Kinds\Purchase::warranty()->value,
             'description' => 'Policy Warranty Purchase',
             'purchase_price' => 3000.00,
-        ])
-        ->withPurchases([
+        ])->withPurchases([
             'kind_id' => Kinds\Purchase::motorVehicle()->value,
             'description' => 'Vehicle',
             'purchase_price' => 3000.00,
@@ -81,7 +81,7 @@ it('excludes policy purchases when setting the loan description', function () {
 
 it('trims characters of loan description', function () {
     $application = Application::factory()
-        ->amortisation()
+        ->has(Calculator::factory()->amortisation())
         ->withPurchases([
             'kind_id' => Kinds\Purchase::motorVehicle()->value,
             'purchase_price' => 3000.00,
@@ -97,18 +97,4 @@ it('trims characters of loan description', function () {
     expect(app(TROGenerator::class)->fromApplication($application))
         ->toBeArray()
         ->Loan_Description__c->toHaveLength(255);
-});
-
-it('returns expected values', function () {
-    $application = Application::factory()
-        ->balancedAmortisation()
-
-        ->create();
-
-    Cache::rememberForever("nodificrm.userId.{$application->owner_user_id}", fn () => '1234');
-
-    expect(app(TROGenerator::class)->fromApplication($application))
-        ->Calculator_Brokerage_Dollar__c->toBe('2000.00')
-        ->Calculator_Brokerage_Percentage__c->toBe('0.0307692')
-        ->Calculator_Product_Type__c->toBe('Chattel Mortgage / SSA');
 });

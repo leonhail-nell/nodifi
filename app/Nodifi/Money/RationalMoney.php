@@ -43,7 +43,7 @@ class RationalMoney extends AbstractMoney
             $that = $that->getAmount();
         }
 
-        return new self($this->money->dividedBy($that, $roundingMode));
+        return new static($this->money->dividedBy($that, $roundingMode));
     }
 
     public function getAmount(): BigRational
@@ -64,17 +64,7 @@ class RationalMoney extends AbstractMoney
             $that = $that->getAmount();
         }
 
-        return new self($this->money->multipliedBy($that, $roundingMode));
-    }
-
-    public function plus(
-        Money|RationalMoney|BigNumber|int|float|string $that,
-    ): RationalMoney {
-        if ($that instanceof Money) {
-            $that = $that->getAmount();
-        }
-
-        return new self($this->money->plus($that));
+        return new static($this->money->multipliedBy($that, $roundingMode));
     }
 
     public function toMoney(RoundingMode $roundingMode = RoundingMode::HALF_EVEN): Money

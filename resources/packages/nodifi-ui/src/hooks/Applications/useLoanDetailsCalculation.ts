@@ -12,7 +12,6 @@ export const useLoanDetailsCalculation = ({ application, data }: UseLoanDetailsC
 
   return useQuery<App.Enablement.Data.Responses.CalculatedLoanDetailsData>({
     enabled: !!data && !!application,
-    keepPreviousData: true,
     queryKey: ['applications', application, 'enablement', 'loan-details', 'calculate', data],
     queryFn: () => client.post(`applications/${application}/enablement/loan-details/calculate`, data),
   });

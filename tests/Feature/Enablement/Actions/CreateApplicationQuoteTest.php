@@ -143,7 +143,6 @@ it('fails to create a quote if the application is unowned', function () {
 
 it('creates a quote if the application is closed', function () {
     $application = Application::factory()
-        ->consumerIndividual()
         ->owned()
         ->create();
 
@@ -163,25 +162,18 @@ it('creates a quote if the application is closed', function () {
 });
 
 it('creates a loan calculator', function () {
-    $application = Application::factory()
-        ->owned()
-        ->consumerIndividual()
-        ->create();
-
-    $application->loan->forceFill([
-        'actual_term_payments' => 123,
-    ])->save();
-
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
-        application: $application,
+        application: Application::factory()
+            ->owned()
+            ->consumerIndividual()
+            ->create(),
         type: ApplicationQuoteType::LoanCalculator
     );
 
     expect($applicationQuote->lenderComparison)->toBeNull();
     expect($applicationQuote->loanCalculator)->not->toBeNull();
     expect($applicationQuote->loanCalculator)
-        ->type->toBe(CalculatorType::AmortisationCalculator)
-        ->input->term->toBe('123');
+        ->type->toBe(CalculatorType::AmortisationCalculator);
 });
 
 it('creates a loan calculator that is seperate from the one attached to the loan.', function () {
