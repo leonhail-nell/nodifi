@@ -121,7 +121,7 @@ class HydrateRoleTree extends LixiAction
             fn (ReferencesEntity $beneficiary) => $this->addRelatedPart($beneficiary, $child)
         );
 
-        collect($related->trustee ?? [])->each(
+        collect($related->trustee ?? [])->merge($related->trustees ?? [])->each(
             fn (ReferencesEntity $trustee) => $this->addRelatedPart($trustee, $child, Part::trustee())
         );
     }
