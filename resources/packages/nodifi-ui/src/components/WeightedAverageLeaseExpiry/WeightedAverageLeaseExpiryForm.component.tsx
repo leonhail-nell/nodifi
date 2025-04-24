@@ -1,9 +1,10 @@
 import { Stack } from '@mui/material';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
-import { useEffect, useState } from 'react';
+import { debounce } from 'lodash';
+import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { useDebounce, useGetCalculatorApplicants, useWeightedAverageLeaseExpiry } from '../../hooks';
+import { useGetCalculatorApplicants, useWeightedAverageLeaseExpiry } from '../../hooks';
 import { WeightedAverageLeaseExpiryFormSchemaType } from '../../schemas';
 import { PropertiesAndLeasesTable } from './PropertiesAndLeasesTable.component';
 import { WaleCalculation } from './WaleCalculation.component';
@@ -16,24 +17,33 @@ export const WeightedAverageLeaseExpiryForm = () => {
     application,
     CalculatorsEnumsCalculatorType.WeightedAverageLeaseExpiry
   );
-  const debouncedFormState = useDebounce(formState, 500);
 
   const { handleSubmit, watch } = useFormContext<{ input: WeightedAverageLeaseExpiryFormSchemaType }>();
 
-  const { data } = useWeightedAverageLeaseExpiry(debouncedFormState);
+  const debouncedHandleSubmit = useMemo(
+    () =>
+      debounce(() => {
+        handleSubmit(
+          (data) => {
+            setFormState(data);
+          },
+          (errors) => console.error('Form errors: ', errors)
+        )();
+      }, 200),
+    [handleSubmit, setFormState]
+  );
+
+  const { data } = useWeightedAverageLeaseExpiry(formState);
 
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit(
-        (values) => {
-          setFormState(values);
-        },
-        (errors) => console.error('Form errors: ', errors)
-      )();
+      debouncedHandleSubmit();
+
+      return;
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit]);
+  }, [watch, debouncedHandleSubmit]);
 
   return (
     <>

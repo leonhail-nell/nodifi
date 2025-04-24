@@ -30,7 +30,7 @@
                     <td>{{ $lease->address }}</td>
                     <td class="text-right">{{ $lease->lettableArea }} m<sup>2</sup></td>
                     <td class="text-right">{{ $output->leaseTotals[$index]->areaPercentage }} %</td>
-                    <td class="text-right">{{ $lease->annualRent->toDollars() }}</td>
+                    <td class="text-right">{{ $lease->annualRent?->toDollars() }}</td>
                     <td class="text-right">{{ $output->leaseTotals[$index]->annualRentPercentage }} %</td>
                     <td class="text-right" style="width: 55px">{{ $lease->remainingTerm }} years</td>
                     <td class="small text-muted" style="width: 65px">({{ $output->leaseTotals[$index]->remainingTermMonths }} months)</td>

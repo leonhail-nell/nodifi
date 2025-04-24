@@ -18,10 +18,10 @@ class WaleCalculator
     public function __invoke(Input $input): Output
     {
         $totalSquareMetres = BigDecimal::of(
-            $input->leases->toCollection()->sum->lettableArea
+            collect($input->leases->toCollection())->sum->lettableArea
         );
         $totalRentCost = Money::make(0)
-            ->add(...$input->leases->toCollection()->map(fn ($l) => new Money($l->annualRent)));
+            ->add(...collect($input->leases->toCollection())->map(fn ($l) => new Money($l->annualRent)));
 
         return new Output(
             leaseTotals: $input->leases->map(
@@ -41,9 +41,9 @@ class WaleCalculator
         }
 
         return collect($lease)
-            ->map(fn (Lease $lease) => BigDecimal::of($lease->lettableArea)
+            ->map(fn (Lease $lease) => BigDecimal::of($lease->lettableArea ?: 0)
                 ->dividedBy($totalSquareMetres, 2, RoundingMode::HALF_UP)
-                ->multipliedBy($lease->remainingTerm)
+                ->multipliedBy($lease->remainingTerm ?: 0)
             )
             ->reduce(
                 fn (BigDecimal $carry, BigDecimal $item) => $carry->plus($item),
@@ -60,7 +60,9 @@ class WaleCalculator
 
         return Money::make(0)->add(
             ...collect($lease)->map(
-                fn (Lease $lease) => $lease->annualRent->dividedBy($totalRentCost->getAmount())->multipliedBy($lease->remainingTerm)
+                fn (Lease $lease) => (new Money($lease->annualRent))
+                    ->dividedBy($totalRentCost->getAmount())
+                    ->multipliedBy($lease->remainingTerm ?: 0)
             )
         );
     }

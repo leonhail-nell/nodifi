@@ -2573,46 +2573,6 @@ parameters:
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
-			path: app/Calculators/WALE/Data/Input.php
-
-		-
-			message: "#^Parameter \\#1 \\$value of static method Brick\\\\Math\\\\BigNumber\\:\\:of\\(\\) expects Brick\\\\Math\\\\BigNumber\\|float\\|int\\|string, string\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/WALE/Data/LeaseTotal.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Calculators/WALE/Data/LeaseTotal.php
-
-		-
-			message: "#^Access to an undefined property Illuminate\\\\Support\\\\Enumerable\\<\\(int\\|string\\), mixed\\>\\:\\:\\$sum\\.$#"
-			count: 1
-			path: app/Calculators/WALE/WaleCalculator.php
-
-		-
-			message: "#^Cannot call method dividedBy\\(\\) on App\\\\Nodifi\\\\Money\\\\Money\\|null\\.$#"
-			count: 1
-			path: app/Calculators/WALE/WaleCalculator.php
-
-		-
-			message: "#^Parameter \\#1 \\$that of method App\\\\Nodifi\\\\Money\\\\Money\\:\\:multipliedBy\\(\\) expects Brick\\\\Math\\\\BigNumber\\|float\\|int\\|string, string\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/WALE/WaleCalculator.php
-
-		-
-			message: "#^Parameter \\#1 \\$that of method Brick\\\\Math\\\\BigDecimal\\:\\:multipliedBy\\(\\) expects Brick\\\\Math\\\\BigNumber\\|float\\|int\\|string, string\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/WALE/WaleCalculator.php
-
-		-
-			message: "#^Parameter \\#1 \\$value of static method Brick\\\\Math\\\\BigNumber\\:\\:of\\(\\) expects Brick\\\\Math\\\\BigNumber\\|float\\|int\\|string, string\\|null given\\.$#"
-			count: 1
-			path: app/Calculators/WALE/WaleCalculator.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
 			path: app/Calculators/YearToDateWages/Data/YTDWage.php
 
 		-

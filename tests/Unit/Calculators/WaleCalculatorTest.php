@@ -104,3 +104,32 @@ it('calculates lease totals using nulls', function () {
         ->toBeInstanceOf(Output::class)
         ->leaseTotals->toHaveCount(1);
 });
+
+it('calculates leases using nulls', function () {
+    $currentLeases = Lease::collection([
+        new Lease(
+            address: null,
+            lettableArea: '100',
+            annualRent: new Money('100'),
+            remainingTerm: '1',
+        ),
+        new Lease(
+            address: null,
+            lettableArea: null,
+            annualRent: null,
+            remainingTerm: null,
+        ),
+    ]);
+
+    $calculator = app(WaleCalculator::class);
+
+    $weightedAverageLeaseExpiry = $calculator(new Input(
+        name: 'Wale Calculator',
+        description: 'Description of Calculator',
+        leases: $currentLeases,
+    ));
+
+    expect($weightedAverageLeaseExpiry)
+        ->toBeInstanceOf(Output::class)
+        ->leaseTotals->toHaveCount(2);
+});

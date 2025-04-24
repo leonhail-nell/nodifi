@@ -23,11 +23,11 @@ class LeaseTotal extends Data
     {
         $calculatedArea = $totalArea->isZero()
             ? $totalArea
-            : BigDecimal::of($leaseData->lettableArea)
+            : BigDecimal::of($leaseData->lettableArea ?: 0)
                 ->multipliedBy(100)
                 ->dividedBy($totalArea, 2, RoundingMode::HALF_UP);
 
-        return new static(
+        return new self(
             areaPercentage: $calculatedArea->toFloat(),
             annualRentPercentage: $leaseData->annualRent?->percentageOf($totalRent)->toFloat() ?: 0,
             remainingTermMonths: BigDecimal::of($leaseData->remainingTerm ?: '0')->multipliedBy(12)->toScale(0, RoundingMode::CEILING)->toFloat(),

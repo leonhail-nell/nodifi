@@ -23,7 +23,7 @@ class Input extends CalculatorInput
 
     public static function fromWaleCalculatorRequest(WaleCalculatorRequest $request): self
     {
-        return new static(
+        return new self(
             name: $request->input('name') ?: '',
             description: $request->input('description') ?: '',
             leases: Lease::collection(
