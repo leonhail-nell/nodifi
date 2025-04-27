@@ -2,7 +2,6 @@
 
 namespace App\Quotes\Institutions\AutopayCommercial;
 
-use App\Quotes\Enums\LoanType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Models\Rates\AutopayBaseRate;
@@ -10,6 +9,12 @@ use Illuminate\Support\Facades\DB;
 
 class Calculations
 {
+    const RATE_LOADINGS = [
+        'Age of Vehicle' => 1.5,
+        'Non property owner' => 1.5,
+        'Full Electric' => -1.0,
+    ];
+
     protected $inputs;
 
     protected $constants;
@@ -202,6 +207,21 @@ class Calculations
         return round($customerRate ?: 0, 2);
     }
 
+    public function rateLoadings(): float
+    {
+        return array_sum([
+            'Age of Vehicle' => ($this->getActualAgeEOT() > 15)
+                ? self::RATE_LOADINGS['Age of Vehicle']
+                : 0.0,
+            'Non property owner' => (! $this->isPropertyOwner())
+                ? self::RATE_LOADINGS['Non property owner']
+                : 0.0,
+            'Full Electric' => ($this->inputs['electric_vehicle'] === 'Full Electric')
+                ? self::RATE_LOADINGS['Full Electric']
+                : 0.0,
+        ]);
+    }
+
     private function getRateColumn()
     {
         $ltvRetail = $this->getLtvOffRetail() * 100;
@@ -249,12 +269,12 @@ class Calculations
 
     private function getRate()
     {
-        return AutopayBaseRate::where([
-            'loan_type' => LoanType::Commercial,
-            'credit_score' => $this->getCreditScoreSearch(),
-            'age' => $this->getRateRow(),
-            'lvr' => $this->getRateColumn(),
-        ])->value('rate') ?: 0;
+        return AutopayBaseRate::commercial()
+            ->where([
+                'credit_score' => $this->getCreditScoreSearch(),
+                'age' => $this->getRateRow(),
+                'lvr' => $this->getRateColumn(),
+            ])->value('rate') ?: 0;
     }
 
     private function isPropertyOwner()
@@ -262,29 +282,6 @@ class Calculations
         return $this->inputs['residential_status'] === 'Mortgage'
             || $this->inputs['residential_status'] === 'Own Outright'
             || $this->inputs['property_owner'] === 'Yes';
-    }
-
-    private function rateLoadings()
-    {
-        $ageOfVehicle = 0;
-
-        if ($this->getActualAgeEOT() > 15) {
-            $ageOfVehicle = 1.5;
-        }
-
-        $nonPropertyOwner = 0;
-
-        if (! $this->isPropertyOwner()) {
-            $nonPropertyOwner = 1.25;
-        }
-
-        $fullElectric = 0;
-
-        if ($this->inputs['electric_vehicle'] === 'Full Electric') {
-            $fullElectric = -1.00;
-        }
-
-        return $ageOfVehicle + $nonPropertyOwner + $fullElectric;
     }
 
     private function getBalloonColumn()

@@ -18,6 +18,7 @@ class AutopayBaseRate extends QuoteLenderResource
     {
         return [
             'Loan Type',
+            'Broker Type',
             'Credit Score',
             'Age',
             'LVR',

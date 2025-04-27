@@ -2,6 +2,7 @@
 
 namespace Database\Seeders\Quotes;
 
+use App\Quotes\Enums\BrokerType;
 use App\Quotes\Enums\LoanType;
 use App\Quotes\Models\Rates\AutopayBaseRate;
 use Illuminate\Database\Seeder;
@@ -14,6 +15,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
         AutopayBaseRate::insert([
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => 'New',
                 'lvr' => '<=90%',
@@ -21,6 +23,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => 'New',
                 'lvr' => '>90%-110%',
@@ -28,6 +31,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => 'New',
                 'lvr' => '>110%-130%',
@@ -35,6 +39,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '0-5',
                 'lvr' => '<=90%',
@@ -42,6 +47,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '0-5',
                 'lvr' => '>90%-110%',
@@ -49,6 +55,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '0-5',
                 'lvr' => '>110%-130%',
@@ -56,6 +63,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '0-9',
                 'lvr' => '<=90%',
@@ -63,6 +71,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '0-9',
                 'lvr' => '>90%-110%',
@@ -70,6 +79,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '0-9',
                 'lvr' => '>110%-130%',
@@ -77,6 +87,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '10+',
                 'lvr' => '<=90%',
@@ -84,6 +95,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '10+',
                 'lvr' => '>90%-110%',
@@ -91,6 +103,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '850+',
                 'age' => '10+',
                 'lvr' => '>110%-130%',
@@ -98,6 +111,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => 'New',
                 'lvr' => '<=90%',
@@ -105,6 +119,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => 'New',
                 'lvr' => '>90%-110%',
@@ -112,6 +127,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => 'New',
                 'lvr' => '>110%-130%',
@@ -119,6 +135,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '0-5',
                 'lvr' => '<=90%',
@@ -126,6 +143,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '0-5',
                 'lvr' => '>90%-110%',
@@ -133,6 +151,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '0-5',
                 'lvr' => '>110%-130%',
@@ -140,6 +159,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '0-9',
                 'lvr' => '<=90%',
@@ -147,6 +167,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '0-9',
                 'lvr' => '>90%-110%',
@@ -154,6 +175,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '0-9',
                 'lvr' => '>110%-130%',
@@ -161,6 +183,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '10+',
                 'lvr' => '<=90%',
@@ -168,6 +191,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '10+',
                 'lvr' => '>90%-110%',
@@ -175,6 +199,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '750-849',
                 'age' => '10+',
                 'lvr' => '>110%-130%',
@@ -182,6 +207,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => 'New',
                 'lvr' => '<=90%',
@@ -189,6 +215,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => 'New',
                 'lvr' => '>90%-110%',
@@ -196,6 +223,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => 'New',
                 'lvr' => '>110%-130%',
@@ -203,6 +231,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '0-5',
                 'lvr' => '<=90%',
@@ -210,6 +239,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '0-5',
                 'lvr' => '>90%-110%',
@@ -217,6 +247,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '0-5',
                 'lvr' => '>110%-130%',
@@ -224,6 +255,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '0-9',
                 'lvr' => '<=90%',
@@ -231,6 +263,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '0-9',
                 'lvr' => '>90%-110%',
@@ -238,6 +271,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '0-9',
                 'lvr' => '>110%-130%',
@@ -245,6 +279,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '10+',
                 'lvr' => '<=90%',
@@ -252,6 +287,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '10+',
                 'lvr' => '>90%-110%',
@@ -259,6 +295,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '650-749',
                 'age' => '10+',
                 'lvr' => '>110%-130%',
@@ -266,6 +303,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => 'New',
                 'lvr' => '<=90%',
@@ -273,6 +311,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => 'New',
                 'lvr' => '>90%-110%',
@@ -280,6 +319,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => 'New',
                 'lvr' => '>110%-130%',
@@ -287,6 +327,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '0-5',
                 'lvr' => '<=90%',
@@ -294,6 +335,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '0-5',
                 'lvr' => '>90%-110%',
@@ -301,6 +343,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '0-5',
                 'lvr' => '>110%-130%',
@@ -308,6 +351,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '0-9',
                 'lvr' => '<=90%',
@@ -315,6 +359,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '0-9',
                 'lvr' => '>90%-110%',
@@ -322,6 +367,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '0-9',
                 'lvr' => '>110%-130%',
@@ -329,6 +375,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '10+',
                 'lvr' => '<=90%',
@@ -336,6 +383,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '10+',
                 'lvr' => '>90%-110%',
@@ -343,13 +391,399 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::AssetBroker,
                 'credit_score' => '550-649',
                 'age' => '10+',
                 'lvr' => '>110%-130%',
                 'rate' => 12.90,
             ],
             [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => 'New',
+                'lvr' => '<=90%',
+                'rate' => 8.15,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => 'New',
+                'lvr' => '>90%-110%',
+                'rate' => 8.75,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => 'New',
+                'lvr' => '>110%-130%',
+                'rate' => 8.90,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '0-5',
+                'lvr' => '<=90%',
+                'rate' => 8.45,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '0-5',
+                'lvr' => '>90%-110%',
+                'rate' => 8.95,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '0-5',
+                'lvr' => '>110%-130%',
+                'rate' => 9.10,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '0-9',
+                'lvr' => '<=90%',
+                'rate' => 9.25,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '0-9',
+                'lvr' => '>90%-110%',
+                'rate' => 9.75,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '0-9',
+                'lvr' => '>110%-130%',
+                'rate' => 9.90,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '10+',
+                'lvr' => '<=90%',
+                'rate' => 10.65,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '10+',
+                'lvr' => '>90%-110%',
+                'rate' => 11.15,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '850+',
+                'age' => '10+',
+                'lvr' => '>110%-130%',
+                'rate' => 11.30,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => 'New',
+                'lvr' => '<=90%',
+                'rate' => 8.60,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => 'New',
+                'lvr' => '>90%-110%',
+                'rate' => 8.90,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => 'New',
+                'lvr' => '>110%-130%',
+                'rate' => 9.25,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '0-5',
+                'lvr' => '<=90%',
+                'rate' => 8.80,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '0-5',
+                'lvr' => '>90%-110%',
+                'rate' => 9.20,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '0-5',
+                'lvr' => '>110%-130%',
+                'rate' => 9.45,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '0-9',
+                'lvr' => '<=90%',
+                'rate' => 9.65,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '0-9',
+                'lvr' => '>90%-110%',
+                'rate' => 10.05,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '0-9',
+                'lvr' => '>110%-130%',
+                'rate' => 10.30,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '10+',
+                'lvr' => '<=90%',
+                'rate' => 11.05,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '10+',
+                'lvr' => '>90%-110%',
+                'rate' => 11.45,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '750-849',
+                'age' => '10+',
+                'lvr' => '>110%-130%',
+                'rate' => 11.70,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => 'New',
+                'lvr' => '<=90%',
+                'rate' => 8.75,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => 'New',
+                'lvr' => '>90%-110%',
+                'rate' => 9.10,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => 'New',
+                'lvr' => '>110%-130%',
+                'rate' => 9.45,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '0-5',
+                'lvr' => '<=90%',
+                'rate' => 8.95,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '0-5',
+                'lvr' => '>90%-110%',
+                'rate' => 9.35,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '0-5',
+                'lvr' => '>110%-130%',
+                'rate' => 9.65,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '0-9',
+                'lvr' => '<=90%',
+                'rate' => 9.75,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '0-9',
+                'lvr' => '>90%-110%',
+                'rate' => 10.20,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '0-9',
+                'lvr' => '>110%-130%',
+                'rate' => 10.50,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '10+',
+                'lvr' => '<=90%',
+                'rate' => 11.15,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '10+',
+                'lvr' => '>90%-110%',
+                'rate' => 11.60,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '650-749',
+                'age' => '10+',
+                'lvr' => '>110%-130%',
+                'rate' => 11.90,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => 'New',
+                'lvr' => '<=90%',
+                'rate' => 9.05,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => 'New',
+                'lvr' => '>90%-110%',
+                'rate' => 10.25,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => 'New',
+                'lvr' => '>110%-130%',
+                'rate' => 11.05,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '0-5',
+                'lvr' => '<=90%',
+                'rate' => 9.35,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '0-5',
+                'lvr' => '>90%-110%',
+                'rate' => 10.45,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '0-5',
+                'lvr' => '>110%-130%',
+                'rate' => 11.35,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '0-9',
+                'lvr' => '<=90%',
+                'rate' => 10.25,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '0-9',
+                'lvr' => '>90%-110%',
+                'rate' => 11.45,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '0-9',
+                'lvr' => '>110%-130%',
+                'rate' => 12.15,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '10+',
+                'lvr' => '<=90%',
+                'rate' => 11.65,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '10+',
+                'lvr' => '>90%-110%',
+                'rate' => 12.85,
+            ],
+            [
+                'loan_type' => LoanType::Consumer,
+                'broker_type' => BrokerType::MortgageBroker,
+                'credit_score' => '550-649',
+                'age' => '10+',
+                'lvr' => '>110%-130%',
+                'rate' => 13.55,
+            ],
+            [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => 'New',
                 'lvr' => '<=90%',
@@ -357,6 +791,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => 'New',
                 'lvr' => '>90%-110%',
@@ -364,6 +799,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => 'New',
                 'lvr' => '>110%-130%',
@@ -371,6 +807,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '0-5',
                 'lvr' => '<=90%',
@@ -378,6 +815,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '0-5',
                 'lvr' => '>90%-110%',
@@ -385,6 +823,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '0-5',
                 'lvr' => '>110%-130%',
@@ -392,6 +831,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '0-9',
                 'lvr' => '<=90%',
@@ -399,6 +839,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '0-9',
                 'lvr' => '>90%-110%',
@@ -406,6 +847,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '0-9',
                 'lvr' => '>110%-130%',
@@ -413,6 +855,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '10+',
                 'lvr' => '<=90%',
@@ -420,6 +863,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '10+',
                 'lvr' => '>90%-110%',
@@ -427,6 +871,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '850+',
                 'age' => '10+',
                 'lvr' => '>110%-130%',
@@ -434,6 +879,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => 'New',
                 'lvr' => '<=90%',
@@ -441,6 +887,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => 'New',
                 'lvr' => '>90%-110%',
@@ -448,6 +895,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => 'New',
                 'lvr' => '>110%-130%',
@@ -455,6 +903,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '0-5',
                 'lvr' => '<=90%',
@@ -462,6 +911,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '0-5',
                 'lvr' => '>90%-110%',
@@ -469,6 +919,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '0-5',
                 'lvr' => '>110%-130%',
@@ -476,6 +927,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '0-9',
                 'lvr' => '<=90%',
@@ -483,6 +935,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '0-9',
                 'lvr' => '>90%-110%',
@@ -490,6 +943,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '0-9',
                 'lvr' => '>110%-130%',
@@ -497,6 +951,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '10+',
                 'lvr' => '<=90%',
@@ -504,6 +959,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '10+',
                 'lvr' => '>90%-110%',
@@ -511,6 +967,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '750-849',
                 'age' => '10+',
                 'lvr' => '>110%-130%',
@@ -518,6 +975,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => 'New',
                 'lvr' => '<=90%',
@@ -525,6 +983,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => 'New',
                 'lvr' => '>90%-110%',
@@ -532,6 +991,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => 'New',
                 'lvr' => '>110%-130%',
@@ -539,6 +999,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '0-5',
                 'lvr' => '<=90%',
@@ -546,6 +1007,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '0-5',
                 'lvr' => '>90%-110%',
@@ -553,6 +1015,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '0-5',
                 'lvr' => '>110%-130%',
@@ -560,6 +1023,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '0-9',
                 'lvr' => '<=90%',
@@ -567,6 +1031,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '0-9',
                 'lvr' => '>90%-110%',
@@ -574,6 +1039,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '0-9',
                 'lvr' => '>110%-130%',
@@ -581,6 +1047,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '10+',
                 'lvr' => '<=90%',
@@ -588,6 +1055,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '10+',
                 'lvr' => '>90%-110%',
@@ -595,6 +1063,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '650-749',
                 'age' => '10+',
                 'lvr' => '>110%-130%',
@@ -602,6 +1071,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => 'New',
                 'lvr' => '<=90%',
@@ -609,6 +1079,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => 'New',
                 'lvr' => '>90%-110%',
@@ -616,6 +1087,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => 'New',
                 'lvr' => '>110%-130%',
@@ -623,6 +1095,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '0-5',
                 'lvr' => '<=90%',
@@ -630,6 +1103,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '0-5',
                 'lvr' => '>90%-110%',
@@ -637,6 +1111,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '0-5',
                 'lvr' => '>110%-130%',
@@ -644,6 +1119,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '0-9',
                 'lvr' => '<=90%',
@@ -651,6 +1127,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '0-9',
                 'lvr' => '>90%-110%',
@@ -658,6 +1135,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '0-9',
                 'lvr' => '>110%-130%',
@@ -665,6 +1143,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '10+',
                 'lvr' => '<=90%',
@@ -672,6 +1151,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '10+',
                 'lvr' => '>90%-110%',
@@ -679,6 +1159,7 @@ class AutopayBaseRatesTableSeeder extends Seeder
             ],
             [
                 'loan_type' => LoanType::Commercial,
+                'broker_type' => null,
                 'credit_score' => '550-649',
                 'age' => '10+',
                 'lvr' => '>110%-130%',
