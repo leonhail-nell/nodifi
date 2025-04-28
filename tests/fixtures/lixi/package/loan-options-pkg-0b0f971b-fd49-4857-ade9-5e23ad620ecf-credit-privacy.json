@@ -1,0 +1,457 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "pkg-0b0f971b-fd49-4857-ade9-5e23ad620ecf",
+    "Publisher": {
+      "@CompanyName": "Loan Options",
+      "@LIXICode": "LOANOPTIONS",
+      "@PublishedDateTime": "2025-04-08T23:19:06.192Z",
+      "Software": {
+        "@LIXICode": "LOPLATFORM",
+        "@Name": "Loan Options Platform",
+        "@Version": "1.0"
+      }
+    },
+    "Recipient": [
+      {
+        "@LIXICode": "TARGETLENDER",
+        "@SequenceNumber": 1
+      }
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.83"
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Content": {
+      "Application": {
+        "@UniqueID": "app-f1c2a12f-325a-481f-879f-5440eff4867c",
+        "Address": [
+          {
+            "@UniqueID": "addr-5edc22cf-8c68-4163-a08c-64b8eeca5cd6",
+            "@SequenceNumber": 1,
+            "@Type": "Standard",
+            "@Country": "AU",
+            "@AustralianState": "NSW",
+            "@Suburb": "Granville",
+            "@AustralianPostCode": "2142",
+            "Standard": {
+              "@StreetNumber": "100",
+              "@StreetName": "Abbott"
+            }
+          }
+        ],
+        "PersonApplicant": [
+          {
+            "@UniqueID": "person-24cc2de7-e019-4b7f-a645-1200165812ae",
+            "@SequenceNumber": 1,
+            "@ApplicantType": "Borrower",
+            "@PrimaryApplicant": "Yes",
+            "PersonName": {
+              "@FirstName": "Nirlep",
+              "@Surname": "Adhikari",
+              "@NameTitle": "Mr"
+            },
+            "@DateOfBirth": "1992-09-04",
+            "@Gender": "Male",
+            "@MaritalStatus": "Single",
+            "@Citizenship": "AU",
+            "@ResidencyStatus": "Permanently in Australia",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "EmailAddress": [
+                {
+                  "@UniqueID": "email-1b4f8049-5bf1-49fb-aedb-dd604bd701bc",
+                  "@SequenceNumber": 1,
+                  "@Email": "nirlep+10@loanoptions.ai",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@Number": "451170321",
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61"
+              },
+              "CurrentAddress": {
+                "@x_ResidentialAddress": "addr-5edc22cf-8c68-4163-a08c-64b8eeca5cd6",
+                "@HousingStatus": "Own Home",
+                "Duration": {
+                  "@Length": 48,
+                  "@Units": "Months"
+                }
+              }
+            },
+            "Employment": [
+              {
+                "SelfEmployed": {
+                  "@UniqueID": "se-84d9122b-0f96-4d26-a927-2aa476471553",
+                  "@SequenceNumber": 1,
+                  "@Status": "Primary",
+                  "@Occupation": "test",
+                  "@x_Employer": "employer-7b665dc7-c7b6-4b80-a4bd-d2e690305ce1",
+                  "Duration": {
+                    "@Length": 96,
+                    "@Units": "Months"
+                  },
+                  "BusinessIncome": [
+                    {
+                      "@SequenceNumber": 1,
+                      "@ProfitAfterTax": 1200
+                    }
+                  ]
+                }
+              }
+            ],
+            "ProofOfIdentity": [],
+            "Privacy": {
+              "@AllowCreditCheck": "Yes",
+              "@CreditAuthoritySigned": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "CreditHistory": [
+              {
+                "@UniqueID": "credHist-1f3818fd-ee0f-436a-8436-8f4b88461a3d",
+                "@SequenceNumber": 1,
+                "@Issue": "Other",
+                "@Details": "PREV_COMP_CREDIT"
+              }
+            ],
+            "@x_Household": "household-4afa7444-42c3-48c1-83a0-ce0babe05ddc"
+          }
+        ],
+        "Household": [
+          {
+            "@UniqueID": "household-4afa7444-42c3-48c1-83a0-ce0babe05ddc",
+            "@SequenceNumber": 1,
+            "@NumberOfAdults": 1,
+            "ExpenseDetails": {
+              "LivingExpense": [
+                {
+                  "@UniqueID": "exp-079df43d-1ab9-4daf-b0c3-79295e35fff5",
+                  "@SequenceNumber": 1,
+                  "@Category": "General Basic Insurances",
+                  "@Amount": 12,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-1075d173-5251-4faa-b3b4-972378d12837",
+                  "@SequenceNumber": 1,
+                  "@Category": "Transport",
+                  "@Amount": 12,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-cbe2d42d-a38a-49f0-a106-77c1ac3da013",
+                  "@SequenceNumber": 1,
+                  "@Category": "Private Schooling and Tuition",
+                  "@Amount": 12,
+                  "@Frequency": "Monthly",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "@UniqueID": "exp-5c5238aa-9efc-4198-8615-b0113d5ee024",
+                  "@SequenceNumber": 1,
+                  "@Category": "Other",
+                  "@Amount": 12,
+                  "@Frequency": "Monthly",
+                  "@Description": "other",
+                  "PercentResponsible": {
+                    "Owner": [
+                      {
+                        "@Percent": 100,
+                        "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@UniqueID": "loan-d059aeee-2d9c-43d0-a681-3d3e154bff68",
+            "@SequenceNumber": 1,
+            "@LoanType": "Personal Loan",
+            "@AmountRequested": 15000,
+            "Term": {
+              "@TotalTermDuration": 4,
+              "@TotalTermUnits": "Years",
+              "@PaymentType": "Principal and Interest"
+            },
+            "LoanPurpose": {
+              "@PrimaryPurpose": "Personal",
+              "@NCCPStatus": "Regulated"
+            },
+            "ProposedRepayment": {},
+            "Security": []
+          }
+        ],
+        "Liability": [
+          {
+            "@UniqueID": "liab-3582bdbb-c30d-40c8-be4d-d40e9137d517",
+            "@SequenceNumber": 1,
+            "@Type": "Credit Card",
+            "@OutstandingBalance": 200,
+            "@CreditLimit": 100,
+            "@ClearingFromThisLoan": "No",
+            "@ClosingOnSettlement": "No",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Pepper"
+            },
+            "Repayment": [
+              {
+                "@UniqueID": "liabRepay-a595ff76-7f02-4843-94bc-4a71c0359666",
+                "@SequenceNumber": 1,
+                "@RepaymentAmount": 3.8,
+                "@RepaymentFrequency": "Monthly",
+                "@Regular": "Yes"
+              }
+            ],
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                }
+              ]
+            }
+          },
+          {
+            "@UniqueID": "liab-108e9337-920e-48dc-9800-0f7834bdb631",
+            "@SequenceNumber": 2,
+            "@Type": "Mortgage Loan",
+            "@OutstandingBalance": 400,
+            "@ClearingFromThisLoan": "No",
+            "@ClosingOnSettlement": "No",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Resimac"
+            },
+            "Repayment": [
+              {
+                "@UniqueID": "liabRepay-d45f3e21-754e-46e5-9855-0bfa7a51277d",
+                "@SequenceNumber": 1,
+                "@RepaymentAmount": 400,
+                "@RepaymentFrequency": "Monthly",
+                "@Regular": "Yes"
+              }
+            ],
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                }
+              ]
+            }
+          },
+          {
+            "@UniqueID": "liab-8ab8b689-a7a3-4957-9db5-83b2e165b304",
+            "@SequenceNumber": 3,
+            "@Type": "Car Loan",
+            "@OutstandingBalance": 200,
+            "@ClearingFromThisLoan": "No",
+            "@ClosingOnSettlement": "No",
+            "AccountNumber": {
+              "@FinancialInstitution": "Other",
+              "@OtherFIName": "Commbank"
+            },
+            "Repayment": [
+              {
+                "@UniqueID": "liabRepay-bf020b2c-1f73-4fad-8739-98223eb6d1c5",
+                "@SequenceNumber": 1,
+                "@RepaymentAmount": 100,
+                "@RepaymentFrequency": "Monthly",
+                "@Regular": "Yes"
+              }
+            ],
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                }
+              ]
+            }
+          }
+        ],
+        "RealEstateAsset": [
+          {
+            "@UniqueID": "asset-8ed75af3-827a-45c0-9009-8535683cb3bf",
+            "@SequenceNumber": 1,
+            "@Occupancy": "Owner Primary",
+            "@PrimaryPurpose": "Owner Occupied",
+            "EstimatedValue": {
+              "@Value": 100,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                }
+              ]
+            },
+            "@x_Address": "addr-5edc22cf-8c68-4163-a08c-64b8eeca5cd6"
+          }
+        ],
+        "NonRealEstateAsset": [
+          {
+            "@UniqueID": "asset-a146c4db-6bac-4f5b-a41e-862677a58440",
+            "@SequenceNumber": 1,
+            "@Type": "Financial Asset",
+            "EstimatedValue": {
+              "@Value": 100,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                }
+              ]
+            },
+            "FinancialAsset": {
+              "@Type": "Savings Account"
+            }
+          },
+          {
+            "@UniqueID": "asset-668216b7-2a37-42d9-a3d6-db4d2b71876b",
+            "@SequenceNumber": 2,
+            "@Type": "Financial Asset",
+            "EstimatedValue": {
+              "@Value": 100,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                }
+              ]
+            },
+            "FinancialAsset": {
+              "@Type": "Superannuation"
+            }
+          },
+          {
+            "@UniqueID": "asset-a49f34a0-8532-4ee6-882b-78f8d11068b7",
+            "@SequenceNumber": 3,
+            "@Type": "Other",
+            "EstimatedValue": {
+              "@Value": 100,
+              "@EstimateBasis": "Applicant Estimate"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                }
+              ]
+            },
+            "OtherAsset": {
+              "@Type": "Other"
+            }
+          }
+        ],
+        "ContributionFunds": [],
+        "Overview": {},
+        "SalesChannel": {
+          "@Type": "Referral Partner",
+          "Introducer": {
+            "@ContactName": "Loan Options",
+            "@IntroducerID": "loan.options@nodifi.test"
+          }
+        },
+        "RelatedCompany": [
+          {
+            "@UniqueID": "employer-7b665dc7-c7b6-4b80-a4bd-d2e690305ce1",
+            "@SequenceNumber": 1,
+            "@CompanyName": "TEST",
+            "Contact": {
+              "OfficePhone": {
+                "@Number": "0451111111"
+              }
+            }
+          }
+        ],
+        "RelatedPerson": [],
+        "Summary": {
+          "RolledUpAmounts": {},
+          "Fee": [],
+          "Signature": []
+        },
+        "OtherIncome": [
+          {
+            "@UniqueID": "otherInc-b02160e0-3479-40c9-b30d-e76253f1537d",
+            "@SequenceNumber": 1,
+            "@Type": "Other Income",
+            "@Amount": 1200,
+            "@Frequency": "Weekly",
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-24cc2de7-e019-4b7f-a645-1200165812ae"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Attachment": [
+      {
+        "@UniqueID": "att-959e5f30-72a5-4542-ae46-e8aba3587e38",
+        "@SequenceNumber": 1,
+        "@Filename": "privacyAndCreditGuide.pdf",
+        "@URI": "https://images.ctfassets.net/ticbtmcn8ib7/5dfDCdGpo7gvB29mHuVzfA/6278abce39f09222f003a00476aeccbe/privacyAndCreditGuide.jpg",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "@DateReceived": "2025-04-04",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "Credit and Privacy Guide",
+            "@SequenceNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

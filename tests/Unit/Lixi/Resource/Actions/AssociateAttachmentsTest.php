@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use App\Box\Requests\TokenRequest;
 use App\Box\Requests\UploadFile;
+use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Lixi\Actions\AssociateAttachments;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -75,5 +77,73 @@ describe(AssociateAttachments::class, function () {
             fn (UploadFile $file) => $file->body()->get('file')->filename === 'att-26be3684-26af-4773-a040-f0aa1387b681_medicare_card.png'
                 && $file->body()->get('file')->value === 'here be file contents',
         ]);
+    });
+
+    it('handles privacy and credit guide', function () {
+        test()->travelTo('2025-04-28 12:03:00');
+        test()->freezeTime();
+
+        app()->singleton(Configuration::class, function () {
+            /** @var \Lcobucci\JWT\Signer&\PHPUnit\Framework\MockObject\MockObject $signer */
+            $signer = spy(Signer::class);
+            $key = InMemory::plainText('private');
+
+            return Configuration::forSymmetricSigner($signer, $key);
+        });
+
+        Http::fake([
+            '*' => 'this is the privacy and credit guide',
+        ]);
+
+        Saloon::fake([
+            TokenRequest::class => MockResponse::make(['access_token' => 'the_box_token']),
+            UploadFile::class => MockResponse::make([
+                'entries' => [
+                    [
+                        'id' => 'b91e740c-8470-4403-b904-51767338d55b',
+                        'name' => 'privacyAndCreditGuide.pdf',
+                    ],
+                ],
+            ]),
+        ]);
+
+        /** @var \App\Models\Application\Application */
+        $application = Application::factory()->withLoan()->withBox()->create()->load('box');
+
+        $traveler = LixiTraveler::make()->setApplication(
+            $application->load('box')
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-pkg-0b0f971b-fd49-4857-ade9-5e23ad620ecf-credit-privacy')));
+
+        $traveler->setFamResource(
+            'person-24cc2de7-e019-4b7f-a645-1200165812ae',
+            $application->people()->save(Person::factory([
+                'first_name' => 'Private',
+                'middle_name' => null,
+                'last_name' => 'Citizen',
+                'mobile_phone' => '0498765432',
+                'email' => 'private.citizen@nodifi.test',
+            ])->applicant()->create())->id
+        );
+
+        $this->invokeAction(AssociateAttachments::class, $traveler);
+
+        Saloon::mockClient()->assertSentInOrder([
+            TokenRequest::class,
+            fn (UploadFile $file) => $file->body()->get('file')->filename === 'att-959e5f30-72a5-4542-ae46-e8aba3587e38_privacyAndCreditGuide.pdf'
+                && $file->body()->get('file')->value === 'this is the privacy and credit guide',
+        ]);
+
+        expect($application->primaryApplicant()->privacyDisclosure)
+            ->not->toBeNull()
+            ->document_id->toBe('b91e740c-8470-4403-b904-51767338d55b')
+            ->status->toBe(PrivacyDisclosureStatus::Current)
+            ->first_name->toBe('Private')
+            ->middle_name->toBeNull()
+            ->last_name->toBe('Citizen')
+            ->phone->toBe('0498765432')
+            ->email->toBe('private.citizen@nodifi.test')
+            ->sent_at->toDateTimeString()->toBe('2025-04-28 12:03:00')
+            ->signed_at->toDateTimeString()->toBe('2025-04-28 12:03:00')
+            ->expires_at->toDateString()->toBe('2025-05-27');
     });
 });

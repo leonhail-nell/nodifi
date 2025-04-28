@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Box\Box;
+use App\Box\DataTransferObjects\File;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application as Models;
 use Illuminate\Bus\Batchable;
@@ -15,7 +16,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Http;
 
-final class UploadUrlToBox implements ShouldQueue
+class UploadUrlToBox implements ShouldQueue
 {
     use Batchable;
     use Dispatchable;
@@ -30,10 +31,10 @@ final class UploadUrlToBox implements ShouldQueue
         protected string $filename,
     ) {}
 
-    public function handle(Box $box): void
+    public function handle(Box $box): ?File
     {
         if ($this->batch()?->cancelled()) {
-            return;
+            return null;
         }
 
         info('Uploading {file} to Box {folder}', [
@@ -48,7 +49,7 @@ final class UploadUrlToBox implements ShouldQueue
 
             $this->release(10);
 
-            return;
+            return null;
         }
 
         if (filter_var($this->url, FILTER_VALIDATE_URL) === false) {
@@ -58,10 +59,10 @@ final class UploadUrlToBox implements ShouldQueue
                 'folder' => $this->destination->folder,
             ]);
 
-            return;
+            return null;
         }
 
-        $box->uploadFromContent(
+        return $box->uploadFromContent(
             filename: $this->filename,
             content: Http::get($this->url)->body(),
             destinationFolderId: $this->destination->folder

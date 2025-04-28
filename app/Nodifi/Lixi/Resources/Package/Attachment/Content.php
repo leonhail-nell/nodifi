@@ -12,6 +12,8 @@ class Content extends LixiDataTransferObject
 {
     use Sequenced;
 
+    public const string CREDIT_AND_PRIVACY_GUIDE = 'Credit and Privacy Guide';
+
     public ?string $description;
 
     public ?AttachmentType $type;
@@ -23,5 +25,11 @@ class Content extends LixiDataTransferObject
         parent::__construct(array_merge($parameters, [
             'type' => AttachmentType::tryFrom(data_get($parameters, 'type')),
         ]));
+    }
+
+    public function isPrivacyGuide(): bool
+    {
+        return $this->description === static::CREDIT_AND_PRIVACY_GUIDE
+            && $this->type?->isOther();
     }
 }
