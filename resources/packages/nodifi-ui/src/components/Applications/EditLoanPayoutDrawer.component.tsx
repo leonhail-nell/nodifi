@@ -15,7 +15,8 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export const EditLoanPayoutDrawer = () => {
   const { application } = useParams();
-  const { data: payoutDetails, isSuccess } = useGetPayoutDetails(application, { useErrorBoundary: true });
+  const [, close, isOpen] = useModal(Modal.EditLoanPayoutDrawer);
+  const { data: payoutDetails, isSuccess } = useGetPayoutDetails(application, isOpen, { useErrorBoundary: true });
   const { mutate: updatePayoutDetails, isLoading } = useUpdatePayoutDetails();
   const { addNotification } = useNotifications();
 
@@ -42,8 +43,6 @@ export const EditLoanPayoutDrawer = () => {
       },
     }),
   });
-
-  const [, close, isOpen] = useModal(Modal.EditLoanPayoutDrawer);
 
   const handleClose = useCallback(() => {
     reset();
