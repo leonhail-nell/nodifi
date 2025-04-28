@@ -51,7 +51,7 @@ it('requires a valid applicant type', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => 'Beep Boop',
+            'type' => 'Beep Booop',
             'loanType' => LoanType::unsecured(),
         ],
     )

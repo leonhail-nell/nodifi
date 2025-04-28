@@ -253,7 +253,7 @@ jobs:
           GOTENBERG_URL: http://localhost:3000
           FEATURE_GOTENBERG_ENABLED: true
         run: |
-          sudo apt-get update
+          sudo apt-get update --allow-releaseinfo-change
           sudo apt-get install wkhtmltopdf -y
           composer ptest
   typecheck:
