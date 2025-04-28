@@ -135,6 +135,7 @@ class InitPageService extends Service
                     'introducer',
                     'introducer_support',
                     'can_use_document_data_via_mycrm',
+                    'api_rate_limit',
                 ],
             ],
             [

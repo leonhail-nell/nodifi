@@ -7,10 +7,14 @@ use App\Models\Model;
 use App\Observers\UserSettingObserver;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 
+/**
+ * @property-read int $api_rate_limit
+ */
 #[ObservedBy(UserSettingObserver::class)]
 class UserSetting extends Model
 {
@@ -27,6 +31,7 @@ class UserSetting extends Model
 
     public static $excludeFromSchemaAttributes = [
         'settingable_type',
+        'api_rate_limit',
     ];
 
     protected $fillable = [
@@ -61,6 +66,7 @@ class UserSetting extends Model
         'restrict_to_lightning_lenders',
         'introducer',
         'introducer_support',
+        'api_rate_limit',
     ];
 
     /**
@@ -107,6 +113,7 @@ class UserSetting extends Model
         'can_execute_referral_hub_agreement' => 'boolean',
         'asset_broker' => 'integer',
         'restrict_to_lightning_lenders' => 'array',
+        'api_rate_limit' => 'integer',
     ];
 
     public static function foreignKeyName()
@@ -148,5 +155,15 @@ class UserSetting extends Model
     public function owner(): MorphTo
     {
         return $this->morphTo('settingable');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<int, never>
+     */
+    public function apiRateLimit(): Attribute
+    {
+        return Attribute::get(
+            fn (?int $apiRateLimit) => $apiRateLimit ?: config('app.requests_per_minute'),
+        );
     }
 }
