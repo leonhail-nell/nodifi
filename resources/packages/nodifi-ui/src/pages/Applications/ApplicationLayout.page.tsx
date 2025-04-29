@@ -1,5 +1,5 @@
 import { Alert, Stack } from '@mui/material';
-import { EnumsApplicationsApplicationFormType, NodifiEnumValuesApplicationType } from '@nodifi/types';
+import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
 import { ReactElement, useMemo } from 'react';
 import { Outlet, useParams } from 'react-router-dom';
 import {
@@ -39,14 +39,6 @@ export const ApplicationLayout = (): ReactElement => {
         {!!applicationData?.applicationUserContext?.isEditApplicationDisabled && (
           <Alert severity={'info'}>This application is locked and can not been edited at this time.</Alert>
         )}
-
-        {!applicationData?.applicationUserContext?.isEditApplicationDisabled &&
-          applicationData?.applicationType !== NodifiEnumValuesApplicationType.CommercialLending && (
-            <Alert severity={'info'}>
-              “Securities” are now called “Purchases” and include the ability to also add insurance or warranty policies
-              to the deal either as financed or upfront purchases. Please contact your BSM if you have any questions.
-            </Alert>
-          )}
       </PageHeader>
 
       <Stack
