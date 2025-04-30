@@ -12,7 +12,7 @@ on:
         description: The tag to set against the built image.
         type: string
       release:
-        required: true
+        required: false
         type: string
       push:
         required: false
