@@ -11,7 +11,7 @@
     "build": "vite build",
     "build:prod": "vite build --mode=prod",
     "build:staging": "vite build --mode=staging",
-    "build:staging-mycrm": "vite build --mode=staging_myrcrm",
+    "build:staging-mycrm": "vite build --mode=staging_mycrm",
     "build:staging-nodificrm": "vite build --mode=staging_nodificrm",
     "build:review": "vite build --mode=review",
     "build:dev": "vite build --mode=dev"
