@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { PeriodFormSchemaType } from '../../schemas';
 import { removeNonNumeric } from '../../utils';
 
@@ -23,12 +23,10 @@ const transformAnnualisedData = (data?: PeriodFormSchemaType) => {
 };
 
 export const useAnnualiseFinancialScorecard = (data?: PeriodFormSchemaType, isOpen?: boolean) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<App.Calculators.FinancialScorecards.Data.Period>({
     queryKey: ['calculators', 'financial-scorecard', 'annualise', data],
     queryFn: () =>
-      client.post('calculators/financial-scorecard/annualise', {
+      clientApi.post('calculators/financial-scorecard/annualise', {
         ...transformAnnualisedData(data?.annualised?.dataType === 'Annualised' ? data?.annualised : data),
       }),
     enabled: !!isOpen && !!data?.dataType && data?.operatingRevenue !== '0',

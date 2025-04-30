@@ -1,12 +1,10 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { useHttpClientContext } from '../providers';
 import { YTDPayCalculatorFormSchemaType } from '../schemas';
 import { transformCurrencyToStringNumeric } from '../utils';
 
 export const useYTDPayCalculator = (formData?: YTDPayCalculatorFormSchemaType) => {
-  const { client } = useHttpClientContext();
-
   const requestData = {
     frequency: formData?.payFrequency,
     type: formData?.type,
@@ -19,7 +17,7 @@ export const useYTDPayCalculator = (formData?: YTDPayCalculatorFormSchemaType) =
   return useQuery<{ data: App.Calculators.YearToDateWages.Data.YTDWageCalculatorOutput }>({
     queryKey: ['calculators', 'ytd-wage', requestData],
     queryFn: () => {
-      return client.post('calculators/ytd-wage', requestData);
+      return clientApi.post('calculators/ytd-wage', requestData);
     },
     enabled: !!formData,
   });

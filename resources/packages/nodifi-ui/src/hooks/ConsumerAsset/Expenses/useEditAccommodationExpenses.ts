@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditAccommodationExpensesFormSchemaType } from '../../../schemas';
 
 type EditAccommodationExpensesRequest = {
@@ -9,13 +9,12 @@ type EditAccommodationExpensesRequest = {
 };
 
 export const useEditAccommodationExpenses = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useEditAccommodationExpenses'],
     mutationFn: ({ application, expense, data }: EditAccommodationExpensesRequest) =>
-      client.patch(`applications/${application}/forms/expenses/accommodation/${expense}`, data),
+      clientApi.patch(`applications/${application}/forms/expenses/accommodation/${expense}`, data),
     onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
     },

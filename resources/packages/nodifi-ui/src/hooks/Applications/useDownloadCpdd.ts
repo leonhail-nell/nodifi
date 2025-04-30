@@ -1,9 +1,9 @@
+import { clientApi } from '@nodifi/client-api';
 import { TypeOfEnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
 import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { ValidationErrorResponse } from '../../types';
 import { useDownload } from '../useDownload';
 
@@ -22,13 +22,12 @@ interface UseDownloadCpddRequest {
 }
 
 export const useDownloadCpdd = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation<Blob, AxiosError<ValidationErrorResponse>, UseDownloadCpddRequest>({
     mutationKey: ['useDownloadCpdd'],
     mutationFn: async ({ application, data }: UseDownloadCpddRequest) => {
-      const response = await client.post<Blob>(`/applications/${application}/enablement/cpdd/generate-pdf`, data, {
+      const response = await clientApi.post<Blob>(`/applications/${application}/enablement/cpdd/generate-pdf`, data, {
         responseType: 'blob',
       });
 

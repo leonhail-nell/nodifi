@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 
 type UseUpdateLoanDetailsParams = {
@@ -8,12 +8,10 @@ type UseUpdateLoanDetailsParams = {
 };
 
 export const useUpdateLoanDetails = () => {
-  const { client } = useHttpClientContext();
-
   return useMutation({
     mutationKey: ['useUpdateLoanDetails'],
     mutationFn: ({ application, data }: UseUpdateLoanDetailsParams) => {
-      return client.post(`/applications/${application}/structured-payments/populate-loan`, data);
+      return clientApi.post(`/applications/${application}/structured-payments/populate-loan`, data);
     },
   });
 };

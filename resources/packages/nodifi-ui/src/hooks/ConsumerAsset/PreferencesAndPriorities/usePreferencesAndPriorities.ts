@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditPreferencesAndPrioritiesFormSchemaType } from '../../../schemas';
 
 const transformPreferencesAndPrioritiesResponse = (
@@ -25,12 +25,10 @@ const transformPreferencesAndPrioritiesResponse = (
 };
 
 export const usePreferencesAndPriorities = (application?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'preferences-and-priorities'],
     queryFn: () =>
-      client.get<App.ApplicationForms.PreferencesAndPriorities.Data.Responses.PreferencesAndPrioritiesData, unknown>(
+      clientApi.get<App.ApplicationForms.PreferencesAndPriorities.Data.Responses.PreferencesAndPrioritiesData, unknown>(
         `applications/${application}/forms/preferences-and-priorities`
       ),
     select: transformPreferencesAndPrioritiesResponse,

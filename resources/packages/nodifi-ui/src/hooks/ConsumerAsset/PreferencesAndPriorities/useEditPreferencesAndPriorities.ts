@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 
 type EditPreferencesAndPrioritiesRequest = {
   application: string;
@@ -27,13 +27,12 @@ type useEditPreferencesAndPriorities = {
 };
 
 export const useEditPreferencesAndPriorities = ({ onSuccess, onError }: useEditPreferencesAndPriorities = {}) => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useEditPreferencesAndPriorities'],
     mutationFn: ({ application, preferences, priorities }: EditPreferencesAndPrioritiesRequest) =>
-      client.patch(`applications/${application}/forms/preferences-and-priorities`, {
+      clientApi.patch(`applications/${application}/forms/preferences-and-priorities`, {
         preferences,
         priorities,
       }),

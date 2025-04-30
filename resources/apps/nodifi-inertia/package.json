@@ -7,7 +7,12 @@
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
-    "build": "vite build",
+    "build:prod": "vite build --mode=prod",
+    "build:staging": "vite build --mode=staging",
+    "build:staging-mycrm": "vite build --mode=staging_mycrm",
+    "build:staging-nodificrm": "vite build --mode=staging_nodificrm",
+    "build:review": "vite build --mode=review",
+    "build:dev": "vite build --mode=dev",
     "dev": "vite",
     "widget:build": "vite build --config=vite.widget.config.ts",
     "widget:dev": "vite dev --config=vite.widget.config.ts"

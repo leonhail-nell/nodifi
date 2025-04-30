@@ -44,7 +44,7 @@ export const mountRouterComponentWithContainer = ({ containerProps }: mountRoute
     }
 
     return (
-      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+      <BaseProvider token={'token'}>
         <RouterProvider router={router} />
       </BaseProvider>
     );
@@ -68,7 +68,7 @@ export const mountRouterComponentForAfx = ({ containerProps }: mountRouterCompon
     }
 
     return (
-      <BaseProvider apiUrl={'http://localhost/'} token={''} afx={true}>
+      <BaseProvider token={'token'} afx={true}>
         <RouterProvider router={router} />
       </BaseProvider>
     );

@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { NodifiEnumValuesCreditStatus, NodifiEnumValuesMaritalStatus } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditPersonDetailsSchemaType } from '../../../schemas';
 import { QueryKeys } from '../../../utils';
 
@@ -91,8 +91,6 @@ const transformResponse = (
 };
 
 export const usePerson = (application?: string, person?: string, options?: { useErrorBoundary: boolean }) => {
-  const { client } = useHttpClientContext();
-
   if (!application || !person) {
     throw new Error('Application and person are required');
   }
@@ -100,7 +98,7 @@ export const usePerson = (application?: string, person?: string, options?: { use
   return useQuery({
     queryKey: QueryKeys.applications.forms.people.show(application, person),
     queryFn: (): Promise<App.ApplicationForms.People.Data.Responses.PersonData> =>
-      client.get(`applications/${application}/forms/people/${person}`),
+      clientApi.get(`applications/${application}/forms/people/${person}`),
     enabled: !!application && !!person,
     select: transformResponse,
     ...options,

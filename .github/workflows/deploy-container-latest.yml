@@ -129,6 +129,9 @@ jobs:
           bun run build
         env:
           VITE_S3_URL: ${{ vars.S3_URL }}
+          VITE_NODIFI_OAUTH_DOMAIN: ${{ vars.NODIFI_OAUTH_DOMAIN }}
+          VITE_NODIFI_OAUTH_CLIENT_ID: ${{ vars.NODIFI_OAUTH_CLIENT_ID }}
+          VITE_NODIFI_API_URL: ${{ vars.NODIFI_API_URL }}
           VITE_APP_VERSION: ${{ needs.generate-release-name.outputs.release }}
           VITE_WIDGET_NAME: ${{ vars.WIDGET_NAME }}
           VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}

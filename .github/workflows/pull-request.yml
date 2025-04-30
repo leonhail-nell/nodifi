@@ -280,7 +280,7 @@ jobs:
           path: |
             node_modules
             resources/apps/nodifi-inertia/node_modules
-            resources/packages/nodifi-ui/node_modules
+            resources/packages/nodifi-features/node_modules
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
@@ -317,7 +317,7 @@ jobs:
           path: |
             node_modules
             resources/apps/nodifi-inertia/node_modules
-            resources/packages/nodifi-ui/node_modules
+            resources/packages/nodifi-features/node_modules
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
@@ -351,8 +351,8 @@ jobs:
           path: |
             node_modules
             resources/apps/nodifi-inertia/node_modules
-            resources/packages/nodifi-ui/node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
+            resources/packages/nodifi-features/node_modules
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - uses: oven-sh/setup-bun@v2
       - run: bun install

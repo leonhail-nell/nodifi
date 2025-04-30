@@ -1,7 +1,7 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { useDownload } from '../useDownload';
 
 type DownloadRepaymentScheduleRequest = {
@@ -10,13 +10,12 @@ type DownloadRepaymentScheduleRequest = {
 };
 
 export const useDownloadRepaymentSchedule = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['useDownloadRepaymentSchedule'],
     mutationFn: ({ application, calculator }: DownloadRepaymentScheduleRequest) =>
-      client.get<Blob>(
+      clientApi.get<Blob>(
         `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}/download-pdf`,
         undefined,
         { responseType: 'blob' }

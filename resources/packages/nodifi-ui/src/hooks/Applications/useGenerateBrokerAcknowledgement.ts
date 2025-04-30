@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 
 type GenerateBrokerAcknowledgementRequest = {
   application?: string;
@@ -7,12 +7,11 @@ type GenerateBrokerAcknowledgementRequest = {
 };
 
 export const useGenerateBrokerAcknowledgement = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, person }: GenerateBrokerAcknowledgementRequest) =>
-      client.post<App.Enablement.Data.Responses.BrokerAcknowledgementData>(
+      clientApi.post<App.Enablement.Data.Responses.BrokerAcknowledgementData>(
         `applications/${application}/enablement/broker-acknowledgement/recipients/${person}/generate`
       ),
     onSuccess: (_, { application }) => {

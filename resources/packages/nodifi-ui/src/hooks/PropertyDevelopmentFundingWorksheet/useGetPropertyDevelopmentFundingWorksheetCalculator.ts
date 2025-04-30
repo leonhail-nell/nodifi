@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { BaseCalculatorInput } from '../../types';
 import { PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType } from './usePropertyDevelopmentFundingWorksheetForm';
 
@@ -108,15 +108,13 @@ export const transformPropertyDevelopmentFundingWorksheetCalculator = (
 };
 
 export const useGetPropertyDevelopmentFundingWorksheetCalculator = (application?: string, calculator?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'calculators', calculator],
     queryFn: (): Promise<
       App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.PropertyDevelopmentFundingWorksheets.Data.Input;
       }
-    > => client.get(`applications/${application}/forms/calculators/${calculator}`),
+    > => clientApi.get(`applications/${application}/forms/calculators/${calculator}`),
     enabled: !!application && !!calculator,
     select: transformPropertyDevelopmentFundingWorksheetCalculator,
   });

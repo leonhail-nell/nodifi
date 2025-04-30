@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { EditBidSecondaryLenderFormSchemaType } from '../../schemas';
 
 const transformResponse = (
@@ -24,12 +24,10 @@ const transformResponse = (
 };
 
 export const useGetBidSecondaryLender = (application?: string, options?: { useErrorBoundary: boolean }) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'enablement', 'secondary-lender'],
     queryFn: () =>
-      client.get<App.Enablement.Data.Responses.BidSecondaryLenderData>(
+      clientApi.get<App.Enablement.Data.Responses.BidSecondaryLenderData>(
         `applications/${application}/enablement/bid/secondary-lender`
       ),
     enabled: !!application,

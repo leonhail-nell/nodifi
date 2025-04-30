@@ -17,12 +17,12 @@ export interface RenderWrapperProps {
 
 export const RenderWrapper = (
   Component: ElementType,
-  { apiUrl, token, data, root, router = false, afx }: RenderWrapperProps
+  { token, data, root, router = false, afx }: RenderWrapperProps
 ) => {
   const renderRoot = createRoot(root as Element);
 
   const renderComponents = () => (
-    <BaseProvider apiUrl={apiUrl} token={token} afx={afx}>
+    <BaseProvider token={token} afx={afx}>
       {!router ? (
         <BrowserRouter>
           <Component {...data} />

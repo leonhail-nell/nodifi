@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 
 interface DeleteScenarioSecurityParams {
   application?: string;
@@ -8,13 +8,12 @@ interface DeleteScenarioSecurityParams {
 }
 
 export const useDeleteScenarioSecurity = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useDeleteScenarioSecurity'],
     mutationFn: ({ application, scenario, security }: DeleteScenarioSecurityParams) =>
-      client.delete(`applications/${application}/forms/commercial-scenarios/${scenario}/securities/${security}`),
+      clientApi.delete(`applications/${application}/forms/commercial-scenarios/${scenario}/securities/${security}`),
     onSuccess: (_, { application, scenario }) => {
       queryClient.invalidateQueries({
         queryKey: ['applications', application, 'forms', 'commercial-scenarios', scenario],

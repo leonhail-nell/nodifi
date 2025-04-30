@@ -1,9 +1,8 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '../../schemas';
 
 export const useCreateWeightedAverageLeaseExpiryCalculator = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -14,7 +13,7 @@ export const useCreateWeightedAverageLeaseExpiryCalculator = () => {
       application?: string;
       data?: WeightedAverageLeaseExpiryCalculatorFormSchemaType;
     }) =>
-      client.post(`applications/${application}/forms/calculators`, {
+      clientApi.post(`applications/${application}/forms/calculators`, {
         ...data,
         parties: data?.input?.selectedBusiness ? [data?.input?.selectedBusiness] : [],
       }),

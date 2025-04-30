@@ -29,6 +29,8 @@
     "@mui/styles": "^6.4.0",
     "@mui/x-data-grid": "^7.24.0",
     "@mui/x-date-pickers": "^6.19.6",
+    "@nodifi/auth": "*",
+    "@nodifi/client-api": "*",
     "@nodifi/i18n": "*",
     "@nodifi/types": "*",
     "@originjs/vite-plugin-federation": "1.3.8",

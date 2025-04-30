@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { QueryKeys } from '../../../utils';
 
 type ChangePersonRoleRequest = {
@@ -9,12 +9,11 @@ type ChangePersonRoleRequest = {
 };
 
 export const useChangePersonRole = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, person, partKind }: ChangePersonRoleRequest) =>
-      client.patch(`applications/${application}/forms/people/${person}/change-role`, {
+      clientApi.patch(`applications/${application}/forms/people/${person}/change-role`, {
         partKind,
       }),
     onSuccess: (_, { application }) => {

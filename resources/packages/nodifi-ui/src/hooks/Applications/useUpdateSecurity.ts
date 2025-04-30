@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { SecuritiesEditFormSchemaType } from '../../schemas';
 
 type useUpdateSecurityRequest = {
@@ -57,12 +57,11 @@ const transformRequest = (data: SecuritiesEditFormSchemaType) => {
 };
 
 export const useUpdateSecurity = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, security, data }: useUpdateSecurityRequest) =>
-      client.patch(`applications/${application}/enablement/securities/${security}`, transformRequest(data)),
+      clientApi.patch(`applications/${application}/enablement/securities/${security}`, transformRequest(data)),
     onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
     },

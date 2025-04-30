@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { QueryKeys } from '../../../utils';
 
 type RemovePersonRequest = {
@@ -8,12 +8,11 @@ type RemovePersonRequest = {
 };
 
 export const useRemovePerson = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, person }: RemovePersonRequest) =>
-      client.patch(`applications/${application}/forms/people/${person}/remove`),
+      clientApi.patch(`applications/${application}/forms/people/${person}/remove`),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });

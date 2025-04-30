@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { BaseCalculatorInput } from '../../types';
 import { BusinessActivityStatementCalculatorFormSchemaType } from '../useBusinessActivityStatementForm';
 
@@ -30,15 +30,13 @@ export const transformBusinessActivityStatementCalculator = (
 };
 
 export const useGetBusinessActivityStatementCalculator = (application?: string, id?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'calculators', id],
     queryFn: (): Promise<
       App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.BusinessActivityStatements.Data.BasCalculatorInput;
       }
-    > => client.get(`applications/${application}/forms/calculators/${id}`),
+    > => clientApi.get(`applications/${application}/forms/calculators/${id}`),
     enabled: !!application && !!id,
     select: transformBusinessActivityStatementCalculator,
   });

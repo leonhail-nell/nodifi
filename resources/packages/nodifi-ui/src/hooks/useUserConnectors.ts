@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../providers';
 
 interface UserConnectorsQuery {
   [query: string]: string | undefined;
@@ -16,12 +16,11 @@ export interface UserConnectorsResponse {
 }
 
 export const useUserConnectors = (query: UserConnectorsQuery) => {
-  const { client } = useHttpClientContext();
   const hasQuery = !!query?.['users[]'];
 
   return useQuery<UserConnectorsResponse>({
     queryKey: ['connectors', query],
-    queryFn: () => client.get('connectors', query),
+    queryFn: () => clientApi.get('connectors', query),
     enabled: hasQuery,
   });
 };

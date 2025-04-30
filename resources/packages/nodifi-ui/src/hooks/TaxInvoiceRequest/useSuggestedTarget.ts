@@ -1,18 +1,16 @@
+import { clientApi } from '@nodifi/client-api';
 import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget,
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 
 export const useSuggestedTarget = (
   invoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType | null,
   lenderSlug: string | null,
   applicationGuid?: string
 ) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget>({
     queryKey: [
       'documents',
@@ -27,7 +25,7 @@ export const useSuggestedTarget = (
         return EnumsDocumentsBrokerageAndOriginationInvoiceTarget.Customer;
       }
 
-      const data = await client.get<{ target: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget }, object>(
+      const data = await clientApi.get<{ target: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget }, object>(
         'documents/brokerage-and-origination-invoice/suggested-target',
         {
           invoiceType,

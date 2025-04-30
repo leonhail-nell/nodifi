@@ -1,7 +1,7 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { useDownload } from '../useDownload';
 
 type EquifaxDownloadReportsCsvRequest = {
@@ -10,13 +10,12 @@ type EquifaxDownloadReportsCsvRequest = {
 };
 
 export const useEquifaxDownloadReportsCsv = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['useEquifaxDownloadReportsCsv'],
     mutationFn: async ({ dateFrom, dateTo }: EquifaxDownloadReportsCsvRequest) => {
-      const data = await client.get<Blob>(
+      const data = await clientApi.get<Blob>(
         `/equifax/download-reports`,
         { dateFrom, dateTo },
         {

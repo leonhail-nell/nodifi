@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditPersonDetailsSchemaType } from '../../../schemas';
 import { QueryKeys } from '../../../utils';
 
@@ -9,7 +9,6 @@ type useUpdatePerson = {
 };
 
 export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -22,7 +21,7 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
       person: string;
       data?: EditPersonDetailsSchemaType;
     }) =>
-      client.patch<App.ApplicationForms.People.Data.Responses.PersonData, unknown>(
+      clientApi.patch<App.ApplicationForms.People.Data.Responses.PersonData, unknown>(
         `applications/${application}/forms/people/${person}`,
         data
       ),

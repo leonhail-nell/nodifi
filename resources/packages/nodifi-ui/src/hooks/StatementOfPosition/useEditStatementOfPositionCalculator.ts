@@ -1,9 +1,8 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { StatementOfPositionCalculatorFormSchemaType } from '../../schemas';
 
 export const useEditStatementOfPositionCalculator = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -16,7 +15,7 @@ export const useEditStatementOfPositionCalculator = () => {
       calculator: string;
       data?: StatementOfPositionCalculatorFormSchemaType;
     }) =>
-      client.patch(`applications/${application}/forms/calculators/${calculator}`, {
+      clientApi.patch(`applications/${application}/forms/calculators/${calculator}`, {
         ...data,
         parties: data?.input?.parties ?? [],
       }),

@@ -1,18 +1,17 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
 import { useDownload } from '../useDownload';
 
 export const usePropertyDevelopmentFundingWorksheetExport = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['usePropertyDevelopmentFundingWorksheetExport'],
     mutationFn: (formData: PropertyDevelopmentFundingWorksheetSchemaType) =>
-      client.post<Blob, PropertyDevelopmentFundingWorksheetSchemaType>(
+      clientApi.post<Blob, PropertyDevelopmentFundingWorksheetSchemaType>(
         `calculators/property-development-funding-worksheet/download`,
         formData,
         { responseType: 'blob' }

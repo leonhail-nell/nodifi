@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 
 interface SaveIntegrationParameters {
   connectorType: string;
@@ -7,13 +7,12 @@ interface SaveIntegrationParameters {
 }
 
 export const useSaveIntegration = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useSaveIntegration'],
     mutationFn: (data: SaveIntegrationParameters) =>
-      client.patch(`account-settings/integrations/${data.connectorType}`, data.settings),
+      clientApi.patch(`account-settings/integrations/${data.connectorType}`, data.settings),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['account-settings', 'integrations'] });
     },

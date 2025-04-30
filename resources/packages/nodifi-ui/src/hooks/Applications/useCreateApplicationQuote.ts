@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { TypeOfEnablementQuotesEnumsApplicationQuoteType } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 
 type CreateApplicationQuoteRequest = {
   application: string;
@@ -10,12 +10,11 @@ type CreateApplicationQuoteRequest = {
 };
 
 export const useCreateApplicationQuote = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, data }: CreateApplicationQuoteRequest) =>
-      client.post<App.Enablement.Quotes.Data.Responses.ApplicationQuoteData>(
+      clientApi.post<App.Enablement.Quotes.Data.Responses.ApplicationQuoteData>(
         `applications/${application}/enablement/quotes`,
         data
       ),

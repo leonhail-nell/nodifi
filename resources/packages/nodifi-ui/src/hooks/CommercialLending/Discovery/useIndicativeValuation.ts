@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 
 type IndicativeValuationRequest = {
   application?: string;
@@ -8,11 +8,9 @@ type IndicativeValuationRequest = {
 };
 
 export const useIndicativeValuation = () => {
-  const { client } = useHttpClientContext();
-
   return useMutation({
     mutationFn: ({ application, calculator, data }: IndicativeValuationRequest) =>
-      client.post<App.Calculators.Data.FinancialAnalysis.BusinessValueData, unknown>(
+      clientApi.post<App.Calculators.Data.FinancialAnalysis.BusinessValueData, unknown>(
         `applications/${application}/forms/discovery/financial-scorecard/${calculator}/financial-analysis/indicative-valuation`,
         { periods: data }
       ),

@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { AssetsAndLiabilitiesAssetFormSchemaType } from '../../../schemas';
 import { ensurePersonOrBusinessKindId } from '../../../utils';
 
@@ -18,12 +18,10 @@ const transformResponse = (
 };
 
 export const useAsset = (application?: string, asset?: string, options?: { useErrorBoundary: boolean }) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'assets-liabilities', 'assets', asset],
     queryFn: () =>
-      client.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.AssetFormData>(
+      clientApi.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.AssetFormData>(
         `applications/${application}/forms/assets-liabilities/assets/${asset}`
       ),
     enabled: !!application && !!asset,

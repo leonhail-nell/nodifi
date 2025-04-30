@@ -1,3 +1,4 @@
+import { clientApi } from '@nodifi/client-api';
 import {
   TypeOfNodifiBrokerBibleEnumsApplicantType,
   TypeOfNodifiBrokerBibleEnumsCategory,
@@ -5,7 +6,6 @@ import {
   TypeOfNodifiBrokerBibleEnumsLoanType,
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { LenderResource } from '../../types';
 
 export interface LenderResourcesQuery {
@@ -23,12 +23,10 @@ export const useLenderResources = ({
   classification,
   industry,
 }: LenderResourcesQuery) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<{ data: LenderResource[] }>({
     queryKey: ['lender-resources', 'broker-bible', type, applicantType, loanType, classification, industry],
     queryFn: () =>
-      client.get('lender-resources/broker-bible', {
+      clientApi.get('lender-resources/broker-bible', {
         for: type,
         applicant_type: applicantType,
         loan_type: loanType,

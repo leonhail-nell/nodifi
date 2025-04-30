@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { CommercialEntitySchemaType } from '../../../schemas';
 
 type AddBusinessParams = {
@@ -27,12 +27,11 @@ type AddBusinessRequest = AddBusinessParams &
   );
 
 export const useAddBusiness = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, node, data }: AddBusinessRequest) =>
-      client.post(`applications/${application}/forms/role-tree/${node}/add-business`, {
+      clientApi.post(`applications/${application}/forms/role-tree/${node}/add-business`, {
         ...data,
       }),
     onSuccess: (_, { application }) => {

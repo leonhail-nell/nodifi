@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Facade;
 
 return [
+    'vite_bundle' => env('VITE_BUNDLE', 'nodifi-inertia'),
+
     'processing_platform' => env('PROCESSING_PLATFORM', 'salesforce'),
 
     'requests_per_minute' => env('APP_REQUESTS_PER_MINUTE', 60),

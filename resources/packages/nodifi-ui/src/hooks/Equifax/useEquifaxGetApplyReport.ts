@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { EquifaxEnumsStatus } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { EquifaxReportRequestDetailsSchemaType, EquifaxReportsApplyOptionsSchemaType } from '../../schemas';
 
 type ApplyReportResponse = App.Equifax.Data.EquifaxReportData & {
@@ -11,11 +11,9 @@ type ApplyReportResponse = App.Equifax.Data.EquifaxReportData & {
 };
 
 export const useEquifaxGetApplyReport = (id?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<ApplyReportResponse>({
     queryKey: ['equifax', id, 'apply-report'],
-    queryFn: () => client.get(`equifax/${id}`),
+    queryFn: () => clientApi.get(`equifax/${id}`),
     enabled: !!id,
     refetchInterval: (data) => {
       if (data && (data.status === EquifaxEnumsStatus.Complete || data.status === EquifaxEnumsStatus.Failed)) {

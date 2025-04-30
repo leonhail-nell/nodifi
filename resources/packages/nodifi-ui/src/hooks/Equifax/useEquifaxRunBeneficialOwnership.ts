@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { EquifaxEnableIntegrationErrorType } from '../../types';
 
 interface RunBeneficialOwnershipRequest {
@@ -7,8 +7,6 @@ interface RunBeneficialOwnershipRequest {
 }
 
 export const useEquifaxRunBeneficialOwnership = () => {
-  const { client } = useHttpClientContext();
-
   return useMutation<
     App.Equifax.Data.EquifaxReportData,
     EquifaxEnableIntegrationErrorType,
@@ -16,7 +14,7 @@ export const useEquifaxRunBeneficialOwnership = () => {
   >({
     mutationKey: ['useEquifaxRunBeneficialOwnership'],
     mutationFn: (data) => {
-      return client.post(`equifax/beneficial-owner`, data);
+      return clientApi.post(`equifax/beneficial-owner`, data);
     },
   });
 };

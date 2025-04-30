@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditIncomeFormSchemaType, IndividualIncomeRentalAssetDetailsFormSchemaType } from '../../../schemas';
 
 const transformResponse = (
@@ -125,12 +125,10 @@ export const useIncome = (
   income?: string,
   options?: { useErrorBoundary: boolean }
 ) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'incomes', 'people', person, 'incomes', income],
     queryFn: (): Promise<App.ApplicationForms.Incomes.Data.Forms.IncomeForm.IncomeFormData> =>
-      client.get(`applications/${application}/forms/incomes/people/${person}/incomes/${income}`),
+      clientApi.get(`applications/${application}/forms/incomes/people/${person}/incomes/${income}`),
     enabled: !!application && !!person && !!income,
     select: transformResponse,
     ...options,

@@ -1,7 +1,7 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { useDownload } from '../useDownload';
 
 type DownloadBrokerageAndOriginationFeeInvoiceRequest = {
@@ -16,13 +16,12 @@ type DownloadBrokerageAndOriginationFeeInvoiceRequest = {
 };
 
 export const useDownloadBrokerageAndOriginationFeeInvoice = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['useDownloadBrokerageAndOriginationFeeInvoice'],
     mutationFn: async (request: DownloadBrokerageAndOriginationFeeInvoiceRequest) => {
-      const data = await client.get<Blob>(`/documents/brokerage-and-origination-invoice/download`, request, {
+      const data = await clientApi.get<Blob>(`/documents/brokerage-and-origination-invoice/download`, request, {
         responseType: 'blob',
       });
 

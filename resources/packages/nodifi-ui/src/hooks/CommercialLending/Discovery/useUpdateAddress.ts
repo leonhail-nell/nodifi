@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditAddressDrawerSchemaType } from '../../../schemas';
 import { QueryKeys } from '../../../utils';
 
@@ -11,12 +11,11 @@ type UpdateAddressRequest = {
 };
 
 export const useUpdateAddress = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, people, occupancy, data }: UpdateAddressRequest) =>
-      client.patch(`applications/${application}/forms/people/${people}/addresses/${occupancy}`, data),
+      clientApi.patch(`applications/${application}/forms/people/${people}/addresses/${occupancy}`, data),
     onSuccess: (_, { application, people, occupancy }) => {
       queryClient.invalidateQueries({
         queryKey: QueryKeys.applications.forms.people.show(application, people),

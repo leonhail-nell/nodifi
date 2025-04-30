@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { TypeOfEnumsCommercialLendingFacilityType, TypeOfEnumsCommercialLendingRepaymentType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 
 export interface ScenarioFacilityCalculationsParams {
   application?: string;
@@ -31,8 +31,6 @@ export const useScenarioFacilityCalculations = ({
   entity,
   data,
 }: ScenarioFacilityCalculationsParams) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     enabled: !!data,
     queryKey: [
@@ -48,7 +46,7 @@ export const useScenarioFacilityCalculations = ({
     ],
     queryFn:
       (): Promise<App.ApplicationForms.CommercialScenarios.Data.Facilities.CalculateScenarioFacilityRepaymentsData> =>
-        client.post(
+        clientApi.post(
           `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${entity}/facilities/calculate-repayments`,
           data
         ),

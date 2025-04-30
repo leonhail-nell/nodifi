@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 
 export interface PrintBusinessApplicationRequest {
   applicationSummary: boolean;
@@ -24,11 +24,12 @@ export interface PrintBusinessApplicationRequest {
 }
 
 export const usePrintBusinessApplication = (application?: string) => {
-  const { client } = useHttpClientContext();
-
   return useMutation({
     mutationKey: ['usePrintBusinessApplication'],
     mutationFn: (data: PrintBusinessApplicationRequest) =>
-      client.post<App.Data.FileDownloadData>(`applications/${application}/enablement/print-business-application`, data),
+      clientApi.post<App.Data.FileDownloadData>(
+        `applications/${application}/enablement/print-business-application`,
+        data
+      ),
   });
 };

@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 
 interface CreateScenarioSecurityParams {
   application?: string;
@@ -13,13 +13,12 @@ interface CreateScenarioSecurityParams {
 }
 
 export const useCreateScenarioSecurity = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useCreateScenarioSecurity'],
     mutationFn: ({ application, scenario, data }: CreateScenarioSecurityParams) =>
-      client.post<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioSecurityData>(
+      clientApi.post<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioSecurityData>(
         `applications/${application}/forms/commercial-scenarios/${scenario}/securities`,
         data
       ),

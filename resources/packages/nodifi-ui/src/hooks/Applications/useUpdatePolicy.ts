@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { PolicyEditFormSchemaType } from '../../schemas';
 
 type useUpdatePolicyRequest = {
@@ -9,12 +9,11 @@ type useUpdatePolicyRequest = {
 };
 
 export const useUpdatePolicy = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, policy, data }: useUpdatePolicyRequest) =>
-      client.patch(`applications/${application}/enablement/policies/${policy}`, data),
+      clientApi.patch(`applications/${application}/enablement/policies/${policy}`, data),
     onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
     },

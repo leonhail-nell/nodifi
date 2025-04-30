@@ -17,7 +17,7 @@ class BladeDirectivesProvider extends ServiceProvider
         Blade::directive('tenantVite', function ($expression) {
             $class = Vite::class;
 
-            return "<?php echo app('{$class}')({$expression}); ?>";
+            return "<?php echo app('{$class}')->__invoke({$expression}); ?>";
         });
     }
 }

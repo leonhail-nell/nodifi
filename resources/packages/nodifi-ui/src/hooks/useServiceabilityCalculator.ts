@@ -1,14 +1,12 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../providers';
 import { ServiceabilityCalculatorRequest } from '../types';
 
 export const useServiceabilityCalculator = (form: ServiceabilityCalculatorRequest, hasChange: boolean) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<App.Data.ServicingCalculator.LenderData[]>({
     queryKey: ['servicing-calculator', form],
     queryFn: () =>
-      client.post('servicing-calculator', {
+      clientApi.post('servicing-calculator', {
         ...form,
         applicants: parseInt(form.applicants || '1'),
         dependant_count: parseInt(form.dependant_count || '0'),

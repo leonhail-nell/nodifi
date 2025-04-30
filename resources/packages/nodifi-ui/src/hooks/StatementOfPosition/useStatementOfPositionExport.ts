@@ -1,18 +1,17 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { StatementOfPositionCalculatorFormSchemaType } from '../../schemas';
 import { useDownload } from '../useDownload';
 
 export const useStatementOfPositionExport = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['useStatementOfPositionExport'],
     mutationFn: (formData: StatementOfPositionCalculatorFormSchemaType) =>
-      client.post<Blob, unknown>(`calculators/statement-of-position/download`, formData.input, {
+      clientApi.post<Blob, unknown>(`calculators/statement-of-position/download`, formData.input, {
         responseType: 'blob',
       }),
     onSuccess: (data, { input }) => {

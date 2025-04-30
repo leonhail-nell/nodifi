@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditScenarioSchemaType } from '../../../schemas';
 
 interface DebtServicingRatiosParams {
@@ -9,8 +9,6 @@ interface DebtServicingRatiosParams {
 }
 
 export const useDebtServicingRatios = (data?: DebtServicingRatiosParams) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput>(
     {
       queryKey: [
@@ -23,7 +21,7 @@ export const useDebtServicingRatios = (data?: DebtServicingRatiosParams) => {
         data?.data,
       ],
       queryFn: () => {
-        return client.post(
+        return clientApi.post(
           `applications/${data?.application}/forms/commercial-scenarios/${data?.scenario}/calculate-debt-servicing`,
           data?.data
         );

@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { BidDocumentEditorFormSchemaType } from '../../schemas';
 
 type UseUpdateBidDetailsRequest = {
@@ -8,12 +8,11 @@ type UseUpdateBidDetailsRequest = {
 };
 
 export const useUpdateBidDetails = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, data }: UseUpdateBidDetailsRequest) =>
-      client.patch(`applications/${application}/enablement/bid`, data),
+      clientApi.patch(`applications/${application}/enablement/bid`, data),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries(['applications', application]);
     },

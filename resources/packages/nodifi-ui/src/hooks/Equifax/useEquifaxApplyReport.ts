@@ -1,7 +1,7 @@
+import { clientApi } from '@nodifi/client-api';
 import { TypeOfEquifaxEnumsFormRequestPermissionType } from '@nodifi/types';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { useHttpClientContext } from '../../providers';
 import { EquifaxAddressFieldFormSchemaType } from '../../schemas';
 import { TypeOfEquifaxReportMethodEnum } from '../../types';
 
@@ -25,12 +25,10 @@ interface RunApplyReportResquest {
 }
 
 export const useEquifaxApplyReport = () => {
-  const { client } = useHttpClientContext();
-
   return useMutation({
     mutationKey: ['useEquifaxApplyReport'],
     mutationFn: async (data: RunApplyReportResquest) => {
-      return client.post<App.Equifax.Data.EquifaxReportData, RunApplyReportResquest>(`equifax/apply`, {
+      return clientApi.post<App.Equifax.Data.EquifaxReportData, RunApplyReportResquest>(`equifax/apply`, {
         ...data,
         dateOfBirth: data.dateOfBirth ? format(data.dateOfBirth, 'yyyy-MM-dd') : undefined,
         fileNumber: data.fileNumber,

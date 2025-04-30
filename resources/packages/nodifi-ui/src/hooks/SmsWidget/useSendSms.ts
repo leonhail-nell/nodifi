@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { SMSEnumsSmsStatus, TypeOfSMSEnumsSmsStatus } from '@nodifi/types';
 import { QueryClient, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { CreateSmsSchemaType } from '../../schemas';
 
 export interface CreateSmsRequest extends CreateSmsSchemaType {
@@ -91,13 +91,12 @@ export const createSmsData = (
 };
 
 export const useSendSms = (rowsPerPage: number, application?: string) => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useSendSms', application],
     mutationFn: (data: CreateSmsRequest) =>
-      client.post<
+      clientApi.post<
         App.SMS.Data.Responses.SmsMessageData,
         Omit<CreateSmsSchemaType, 'recipientId'> | Omit<CreateSmsSchemaType, 'mobileNumber'>
       >(

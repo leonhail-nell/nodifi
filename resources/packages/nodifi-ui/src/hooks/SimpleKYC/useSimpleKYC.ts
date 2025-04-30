@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { SimpleKYCData, SimpleKYCResponseMeta } from '../../types';
 
 export interface SimpleKYCQuery {
@@ -13,11 +13,9 @@ export interface SimpleKYCResponse {
 }
 
 export const useSimpleKYC = (query: SimpleKYCQuery) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<SimpleKYCResponse>({
     queryKey: ['kyc', query],
-    queryFn: () => client.get('kyc', query),
+    queryFn: () => clientApi.get('kyc', query),
     refetchInterval: 20000,
   });
 };

@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 
 type SendPrivacyAndCreditGuideRequest = {
   application?: string;
@@ -7,12 +7,11 @@ type SendPrivacyAndCreditGuideRequest = {
 };
 
 export const useSendPrivacyAndCreditGuide = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, person }: SendPrivacyAndCreditGuideRequest) =>
-      client.post(`applications/${application}/enablement/send-privacy-policy/${person}`),
+      clientApi.post(`applications/${application}/enablement/send-privacy-policy/${person}`),
     onSuccess: (_, { application }) => {
       // Allow us to get the current document URL
       queryClient.resetQueries({

@@ -30,6 +30,8 @@ resources/packages/nodifi-types/src/enums.ts
 /public/vendor/xhprof
 /public/widget
 /public/nodifi-modules
+/public/*nodifi-inertia
+/public/
 /storage/*.key
 /storage/*.pem
 /storage/tenant*

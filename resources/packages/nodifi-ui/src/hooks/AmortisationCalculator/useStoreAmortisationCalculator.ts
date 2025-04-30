@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { TypeOfCalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 
 type StoreAmortisationCalculatorRequest = {
@@ -11,12 +11,11 @@ type StoreAmortisationCalculatorRequest = {
 };
 
 export const useStoreAmortisationCalculator = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, calculator, type, input }: StoreAmortisationCalculatorRequest) =>
-      client.put<StoreAmortisationCalculatorRequest>(
+      clientApi.put<StoreAmortisationCalculatorRequest>(
         `calculators/${application}/structured-payments/${calculator ?? 'for-loan'}`,
         {
           type,

@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { FinancialScorecardFormSchemaType } from '../../schemas';
 
 const transformFinancialData = (data?: FinancialScorecardFormSchemaType) => {
@@ -46,12 +46,10 @@ const transformFinancialData = (data?: FinancialScorecardFormSchemaType) => {
 };
 
 export const useFinancialScorecard = (data?: { input: FinancialScorecardFormSchemaType }) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['calculators', 'financial-scorecard', data],
     queryFn: (): Promise<App.Calculators.FinancialScorecards.Data.Scorecard> =>
-      client.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
+      clientApi.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
     enabled: !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear,
     keepPreviousData: true,
   });

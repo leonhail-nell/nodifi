@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../providers';
 
 export const useAccessibleUsers = ({
   filter,
@@ -10,11 +10,9 @@ export const useAccessibleUsers = ({
   groupId?: string;
   enabled?: boolean;
 }) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<App.Data.UserListData[]>({
     queryKey: ['users', 'accessible-users', filter, groupId],
-    queryFn: () => client.get('users/accessible-users', { filter, groupId }),
+    queryFn: () => clientApi.get('users/accessible-users', { filter, groupId }),
     enabled: enabled,
   });
 };

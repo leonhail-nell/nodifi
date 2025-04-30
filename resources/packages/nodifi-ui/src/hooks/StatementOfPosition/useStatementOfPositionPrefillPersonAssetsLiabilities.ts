@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { AxiosError } from 'axios';
-import { useHttpClientContext } from '../../providers';
 import { StatementOfPositionFormSchemaType } from '../../schemas';
 import { ValidationErrorResponse } from '../../types';
 
@@ -11,15 +11,13 @@ type StatementOfPositionPrefillPersonAssetsLiabilitiesRequest = {
 };
 
 export const useStatementOfPositionPrefillPersonAssetsLiabilities = () => {
-  const { client } = useHttpClientContext();
-
   return useMutation<
     App.Calculators.StatementsOfPosition.Data.Input,
     AxiosError<ValidationErrorResponse>,
     StatementOfPositionPrefillPersonAssetsLiabilitiesRequest
   >({
     mutationFn: ({ application, selectedParty, input }: StatementOfPositionPrefillPersonAssetsLiabilitiesRequest) =>
-      client.patch(
+      clientApi.patch(
         `applications/${application}/forms/feasibility/statement-of-position/people/${selectedParty.id}/prefill-input`,
         input
       ),

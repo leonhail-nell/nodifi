@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { SaveScenarioFacilitySchemaType } from '../../../schemas';
 
 const transformResponse = (
@@ -48,8 +48,6 @@ export const useScenarioFacility = (
   facility?: string,
   options?: { useErrorBoundary: boolean }
 ) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: [
       'applications',
@@ -63,7 +61,7 @@ export const useScenarioFacility = (
       facility,
     ],
     queryFn: (): Promise<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioFacilityData> =>
-      client.get(
+      clientApi.get(
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${entity}/facilities/${facility}`
       ),
     select: transformResponse,

@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
 import { fromApplicationProductType } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 
 const transformRequest = ({
@@ -27,12 +27,10 @@ export type GetAmortisationCalculatorResponse = {
 };
 
 export const useGetAmortisationCalculator = (application?: string, calculator?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['calculators', application, 'structured-payments', calculator ?? 'for-loan'],
     queryFn: () =>
-      client.get<GetAmortisationCalculatorResponse>(
+      clientApi.get<GetAmortisationCalculatorResponse>(
         `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}`
       ),
     enabled: !!application,

@@ -12,9 +12,14 @@
     "typecheck": "turbo typecheck",
     "test:vitest": "turbo test",
     "app:inertia": "turbo dev --filter @nodifi/inertia",
-    "build": "turbo build",
-    "build:nodifi-ui": "turbo build --filter @nodifi/ui",
-    "build:nodifi-inertia": "turbo build --filter @nodifi/inertia"
+    "build:prod": "turbo build:prod",
+    "build:staging": "turbo build:staging",
+    "build:staging-mycrm": "turbo build:staging-mycrm",
+    "build:staging-nodificrm": "turbo build:staging-nodificrm",
+    "build:review": "turbo build:review",
+    "build:dev": "turbo build:dev",
+    "build:nodifi-ui": "turbo build:dev --filter @nodifi/ui",
+    "build:nodifi-inertia": "turbo build:dev --filter @nodifi/inertia"
   },
   "dependencies": {
     "axios": "1.7.9",

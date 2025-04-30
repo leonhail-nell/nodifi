@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { ChangeApplicationTypeSchemaType } from '../../schemas';
 
 type UseChangeApplicationType = {
@@ -13,12 +13,11 @@ interface useChangeApplicationTypeRequest {
 }
 
 export const useChangeApplicationType = ({ onSuccess, onError }: UseChangeApplicationType = {}) => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, data }: useChangeApplicationTypeRequest) =>
-      client.patch(`applications/${application}/enablement/change-application-type`, data),
+      clientApi.patch(`applications/${application}/enablement/change-application-type`, data),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application] });
       queryClient.invalidateQueries({ queryKey: ['calculators', application] });

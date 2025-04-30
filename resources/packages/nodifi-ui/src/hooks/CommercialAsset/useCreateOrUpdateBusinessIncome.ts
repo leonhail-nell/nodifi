@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { EditBusinessIncomeType } from '../../pages/CommercialAsset/EditBusinessIncome.page';
-import { useHttpClientContext } from '../../providers';
 
 type CreateOrUpdateBusinessIncomeRequest = {
   application?: string;
@@ -14,12 +14,11 @@ type UseCreateOrUpdateBusinessIncome = {
 };
 
 export const useCreateOrUpdateBusinessIncome = ({ onSuccess, onError }: UseCreateOrUpdateBusinessIncome = {}) => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, business, data }: CreateOrUpdateBusinessIncomeRequest) =>
-      client.post(`applications/${application}/forms/incomes/business/${business}/income`, data),
+      clientApi.post(`applications/${application}/forms/incomes/business/${business}/income`, data),
     onSuccess: (_, { application }) => {
       onSuccess?.();
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'incomes'] });

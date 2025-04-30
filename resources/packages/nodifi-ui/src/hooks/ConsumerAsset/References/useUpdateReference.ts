@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { ReferenceEditorSchemaType } from '../../../schemas';
 
 type UpdateReferenceRequest = {
@@ -9,12 +9,11 @@ type UpdateReferenceRequest = {
 };
 
 export const useUpdateReference = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, reference, data }: UpdateReferenceRequest) =>
-      client.patch<App.ApplicationForms.Data.Responses.PersonData>(
+      clientApi.patch<App.ApplicationForms.Data.Responses.PersonData>(
         `applications/${application}/forms/references/${reference}`,
         data
       ),

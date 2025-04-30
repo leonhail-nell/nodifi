@@ -1,0 +1,21 @@
+{
+  "name": "@nodifi/auth",
+  "private": true,
+  "version": "0.0.1",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pkce-challenge": "^4.1.0",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@nodifi/tsconfig": "*",
+    "@nodifi/types": "*",
+    "typescript": "^5.8.2"
+  }
+}

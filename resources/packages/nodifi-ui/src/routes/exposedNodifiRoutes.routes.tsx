@@ -3,10 +3,10 @@ import { BaseProvider } from '../providers/BaseProvider';
 import { applicationRoutes } from './applicationRoutes.routes';
 import { referralHubsRoutes } from './referralHubs.routes';
 
-export const exposedNodifiRoutes = (apiUrl: string): RouteObject[] => [
+export const exposedNodifiRoutes = (): RouteObject[] => [
   {
     element: (
-      <BaseProvider apiUrl={apiUrl ?? ''}>
+      <BaseProvider>
         <Outlet />
       </BaseProvider>
     ),

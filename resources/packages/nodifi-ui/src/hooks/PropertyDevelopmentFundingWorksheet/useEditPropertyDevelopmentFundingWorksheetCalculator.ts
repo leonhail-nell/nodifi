@@ -1,10 +1,9 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { mapWithIndexAndFilterInvalidRows } from './usePropertyDevelopmentFundingWorksheet';
 import { PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType } from './usePropertyDevelopmentFundingWorksheetForm';
 
 export const useEditPropertyDevelopmentFundingWorksheetCalculator = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -17,7 +16,7 @@ export const useEditPropertyDevelopmentFundingWorksheetCalculator = () => {
       calculator: string;
       data?: PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType;
     }) =>
-      client.patch(`applications/${application}/forms/calculators/${calculator}`, {
+      clientApi.patch(`applications/${application}/forms/calculators/${calculator}`, {
         ...data,
         parties: data?.input?.selectedBusiness ? [data?.input?.selectedBusiness] : [],
         input: {

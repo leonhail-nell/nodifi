@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType } from '../../../schemas';
 
 type UpdateOwnerOccupiedPropertyRequest = {
@@ -9,12 +9,11 @@ type UpdateOwnerOccupiedPropertyRequest = {
 };
 
 export const useUpdateOwnerOccupiedProperty = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, asset, data }: UpdateOwnerOccupiedPropertyRequest) =>
-      client.patch(`applications/${application}/forms/assets-liabilities/owner-occupied-properties/${asset}`, data),
+      clientApi.patch(`applications/${application}/forms/assets-liabilities/owner-occupied-properties/${asset}`, data),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'assets-liabilities'] });
     },

@@ -1,4 +1,4 @@
-import { useHttpClientContext } from '../../providers';
+import { clientApi } from '@nodifi/client-api';
 import { usePaginatedInfiniteScroll } from '../usePaginatedInfiniteScroll';
 
 export interface UseGetQuotesParams {
@@ -9,10 +9,8 @@ export interface UseGetQuotesParams {
 }
 
 export const useGetQuotes = ({ filter, user, template, rowsPerPage }: UseGetQuotesParams) => {
-  const { client } = useHttpClientContext();
-
   return usePaginatedInfiniteScroll<App.Data.Quotes.QuoteSettingData>({
     queryKey: ['quotes', filter, user, template, rowsPerPage],
-    queryFn: ({ pageParam = 1 }) => client.get('quotes', { page: pageParam, filter, user, template, rowsPerPage }),
+    queryFn: ({ pageParam = 1 }) => clientApi.get('quotes', { page: pageParam, filter, user, template, rowsPerPage }),
   });
 };

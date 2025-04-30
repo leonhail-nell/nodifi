@@ -1,7 +1,7 @@
+import { clientApi } from '@nodifi/client-api';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 import { defaultStatementOfPositionItem } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { StatementOfPositionCalculatorFormSchemaType } from '../../schemas';
 import { BaseCalculatorInput } from '../../types';
 
@@ -39,15 +39,13 @@ export const statementOfPositionMap = (item: App.Calculators.StatementsOfPositio
 });
 
 export const useGetStatementOfPositionCalculator = (application?: string, calculator?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'calculators', calculator],
     queryFn: (): Promise<
       App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.StatementsOfPosition.Data.Input;
       }
-    > => client.get(`applications/${application}/forms/calculators/${calculator}`),
+    > => clientApi.get(`applications/${application}/forms/calculators/${calculator}`),
     enabled: !!application && !!calculator,
     select: transformStatementOfPositionCalculator,
   });

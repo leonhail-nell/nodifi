@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { SecuritiesEditFormSchemaType } from '../../schemas';
 
 type AddSecurityRequest = {
@@ -56,12 +56,11 @@ const transformRequest = (data: SecuritiesEditFormSchemaType) => {
 };
 
 export const useAddSecurity = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, data }: AddSecurityRequest) =>
-      client.post<App.Enablement.Data.Responses.SecurityFormData>(
+      clientApi.post<App.Enablement.Data.Responses.SecurityFormData>(
         `applications/${application}/enablement/securities`,
         transformRequest(data)
       ),

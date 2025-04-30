@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { MonthlyLivingExpensesOldFormSchemaType } from '../../../schemas';
 
 const transformLivingExpensesResponse = (
@@ -22,12 +22,10 @@ const transformLivingExpensesResponse = (
 };
 
 export const useMonthlyLivingExpensesOld = (application?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'expenses', 'living'],
     queryFn: () =>
-      client.get<App.ApplicationForms.Expenses.Data.Responses.LivingExpenseData>(
+      clientApi.get<App.ApplicationForms.Expenses.Data.Responses.LivingExpenseData>(
         `applications/${application}/forms/expenses/living`
       ),
     select: transformLivingExpensesResponse,

@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 
 export interface CreateQuoteRequest {
   id?: string;
@@ -40,13 +40,12 @@ export interface CreateQuoteRequest {
 }
 
 export const useCreateQuote = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['createQuote'],
     mutationFn: async (data: CreateQuoteRequest) =>
-      client.post<App.Data.Quotes.QuoteSettingData, CreateQuoteRequest>(`quotes`, data),
+      clientApi.post<App.Data.Quotes.QuoteSettingData, CreateQuoteRequest>(`quotes`, data),
     onSuccess: () => queryClient.resetQueries({ queryKey: ['quotes'] }),
   });
 };

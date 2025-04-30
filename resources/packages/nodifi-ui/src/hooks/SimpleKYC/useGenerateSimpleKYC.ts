@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { SimpleKYCData } from '../../types';
 
 export interface GenerateSimpleKYCRequest {
@@ -14,11 +14,9 @@ export interface GenerateSimpleKYCResponse {
 }
 
 export const useGenerateSimpleKYC = () => {
-  const { client } = useHttpClientContext();
-
   return useMutation({
     mutationKey: ['generateSimpleKYC'],
     mutationFn: async (data: GenerateSimpleKYCRequest) =>
-      client.post<GenerateSimpleKYCResponse, GenerateSimpleKYCRequest>('kyc', data),
+      clientApi.post<GenerateSimpleKYCResponse, GenerateSimpleKYCRequest>('kyc', data),
   });
 };

@@ -1,6 +1,6 @@
+import { clientApi } from '@nodifi/client-api';
 import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '../../schemas';
 import { BaseCalculatorInput } from '../../types';
 
@@ -28,15 +28,13 @@ export const transformWeightAverageLeaseExpiryCalculator = (
 };
 
 export const useGetWeightedAverageLeaseExpiryCalculator = (application?: string, calculator?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'calculators', calculator],
     queryFn: (): Promise<
       App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.WALE.Data.Input;
       }
-    > => client.get(`applications/${application}/forms/calculators/${calculator}`),
+    > => clientApi.get(`applications/${application}/forms/calculators/${calculator}`),
     enabled: !!application && !!calculator,
     select: transformWeightAverageLeaseExpiryCalculator,
   });

@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 
 type UseChangePrimaryEntityParams = {
   application: string;
@@ -7,13 +7,12 @@ type UseChangePrimaryEntityParams = {
 };
 
 export const useChangePrimaryEntity = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['changePrimaryEntity'],
     mutationFn: ({ application, id }: UseChangePrimaryEntityParams) =>
-      client.patch<App.ApplicationForms.Data.Responses.BusinessData, string>(
+      clientApi.patch<App.ApplicationForms.Data.Responses.BusinessData, string>(
         `applications/${application}/forms/enquiry/business/${id}/make-primary`
       ),
     onSuccess: (_, { application }) => {

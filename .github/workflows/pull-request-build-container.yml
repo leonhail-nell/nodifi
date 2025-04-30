@@ -29,6 +29,7 @@ jobs:
     with:
       environment: dev
       tag: ${{ needs.get-release-info.outputs.tag }}
+      release: ${{ needs.get-release-info.outputs.release }}
       push: true
     secrets: inherit
   sync-assets-to-s3:

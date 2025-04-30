@@ -1,13 +1,12 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 
 export const useUploadLogo = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (file: File) => {
-      return client.post(
+      return clientApi.post(
         `/account-settings/group/logo`,
         {
           groupLogo: file,

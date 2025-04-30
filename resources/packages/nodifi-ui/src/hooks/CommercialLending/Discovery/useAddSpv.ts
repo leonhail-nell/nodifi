@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { CommercialEntitySchemaType } from '../../../schemas';
 
 type AddSpvParams = {
@@ -27,12 +27,11 @@ type AddSpvRequest = AddSpvParams &
   );
 
 export const useAddSpv = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, data }: AddSpvRequest) =>
-      client.post<App.ApplicationForms.RoleTree.Data.Responses.NodeData, unknown>(
+      clientApi.post<App.ApplicationForms.RoleTree.Data.Responses.NodeData, unknown>(
         `applications/${application}/forms/role-tree/spv`,
         {
           ...data,

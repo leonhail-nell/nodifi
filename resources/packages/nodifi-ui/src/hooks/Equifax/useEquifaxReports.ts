@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { EquifaxReportHistoryQuery, EquifaxReportHistoryResponseMeta } from '../../types';
 
 export interface EquifaxReportResponse {
@@ -9,12 +9,11 @@ export interface EquifaxReportResponse {
 }
 
 export const useEquifaxReports = (query: EquifaxReportHistoryQuery) => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useQuery<EquifaxReportResponse>({
     queryKey: ['useEquifaxReports', query],
-    queryFn: () => client.get('equifax', query),
+    queryFn: () => clientApi.get('equifax', query),
     refetchInterval: 20000,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['equifax', undefined, 'score-seeker-report'] });

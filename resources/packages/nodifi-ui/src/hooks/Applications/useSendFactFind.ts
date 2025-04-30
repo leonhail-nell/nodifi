@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { SendFactFindSchemaType } from '../../schemas';
 
 type SendFactFindRequest = {
@@ -8,12 +8,11 @@ type SendFactFindRequest = {
 };
 
 export const useSendFactFind = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ application, applicantForm }: SendFactFindRequest) =>
-      client.post(`applications/${application}/enablement/invite-applicant`, applicantForm),
+      clientApi.post(`applications/${application}/enablement/invite-applicant`, applicantForm),
     onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
     },

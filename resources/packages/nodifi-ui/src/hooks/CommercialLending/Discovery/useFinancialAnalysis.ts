@@ -1,10 +1,10 @@
+import { clientApi } from '@nodifi/client-api';
 import {
   CalculatorsFinancialScorecardsEnumsCashFlowChart,
   CalculatorsFinancialScorecardsEnumsFundingAndServicingChart,
   CalculatorsFinancialScorecardsEnumsProfitabilityChart,
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditFinancialAnalysisSchemaType } from '../../../schemas';
 
 type FinancialAnalysisData = {
@@ -81,8 +81,6 @@ const transformResponse = (
 };
 
 export const useFinancialAnalysis = (application?: string, calculator?: string) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: [
       'applications',
@@ -94,7 +92,7 @@ export const useFinancialAnalysis = (application?: string, calculator?: string) 
       'financial-analysis',
     ],
     queryFn: () => {
-      return client.get<App.Calculators.Data.FinancialAnalysisData, []>(
+      return clientApi.get<App.Calculators.Data.FinancialAnalysisData, []>(
         `applications/${application}/forms/discovery/financial-scorecard/${calculator}/financial-analysis`
       );
     },

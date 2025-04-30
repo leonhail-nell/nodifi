@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { EditScenarioEntitySchemaType } from '../../../schemas';
 import { HTTP_METHOD, HTTP_METHODS } from '../../../types';
 
@@ -26,13 +26,12 @@ interface UpdateScenarioEntityParams {
 }
 
 export const useUpdateScenarioEntity = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useUpdateScenarioEntity'],
     mutationFn: ({ application, scenario, entity, data }: UpdateScenarioEntityParams) =>
-      client.patch(
+      clientApi.patch(
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${entity}`,
         transformRequest(data, HTTP_METHODS.PATCH)
       ),

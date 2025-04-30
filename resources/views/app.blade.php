@@ -20,7 +20,8 @@
     <link rel="mask-icon" href="assets/img/favicon/safari-pinned-tab.svg" color="#201547">
     @endif
 
-    @tenantVite('src/app.ts')
+    @tenantVite('src/app.ts', config('app.vite_bundle'))
+
     @inertiaHead
 </head>
 

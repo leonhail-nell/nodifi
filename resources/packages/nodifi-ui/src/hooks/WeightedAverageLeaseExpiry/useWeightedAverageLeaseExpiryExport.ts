@@ -1,18 +1,17 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { type WeightedAverageLeaseExpiryFormSchemaType } from '../../schemas';
 import { useDownload } from '../useDownload';
 
 export const useWeightedAverageLeaseExpiryExport = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['useWeightedAverageLeaseExpiryExport'],
     mutationFn: (formData: WeightedAverageLeaseExpiryFormSchemaType) =>
-      client.post<Blob, WeightedAverageLeaseExpiryFormSchemaType>(
+      clientApi.post<Blob, WeightedAverageLeaseExpiryFormSchemaType>(
         `calculators/weighted-average-lease-expiry/download`,
         formData,
         {

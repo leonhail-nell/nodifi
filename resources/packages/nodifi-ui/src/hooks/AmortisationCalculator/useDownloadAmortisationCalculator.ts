@@ -1,7 +1,7 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
-import { useHttpClientContext } from '../../providers';
 import { useDownload } from '../useDownload';
 
 type DownloadAmortisationCalculatorRequest = {
@@ -10,13 +10,12 @@ type DownloadAmortisationCalculatorRequest = {
 };
 
 export const useDownloadAmortisationCalculator = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['useDownloadAmortisationCalculator'],
     mutationFn: async ({ application, calculator }: DownloadAmortisationCalculatorRequest) => {
-      const data = await client.get<Blob>(
+      const data = await clientApi.get<Blob>(
         `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}/download-csv`,
         undefined,
         {

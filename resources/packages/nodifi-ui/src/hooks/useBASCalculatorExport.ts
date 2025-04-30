@@ -1,19 +1,18 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
 import { DateFormat } from '../constants';
-import { useHttpClientContext } from '../providers';
 import { BusinessActivityStatementFormSchemaType } from '../schemas';
 import { transformCurrencyToStringNumeric } from '../utils';
 import { useDownload } from './useDownload';
 
 export const useBASCalculatorExport = () => {
-  const { client } = useHttpClientContext();
   const { download } = useDownload();
 
   return useMutation({
     mutationKey: ['generateBASPdf'],
     mutationFn: (formData: BusinessActivityStatementFormSchemaType) =>
-      client.post<Blob, BusinessActivityStatementFormSchemaType>(
+      clientApi.post<Blob, BusinessActivityStatementFormSchemaType>(
         `calculators/business-activity-statement/download`,
         {
           selectedBusiness: formData?.selectedBusiness,

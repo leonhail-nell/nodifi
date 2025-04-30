@@ -1,9 +1,8 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { BusinessActivityStatementCalculatorFormSchemaType } from '../useBusinessActivityStatementForm';
 
 export const useEditBusinessActivityStatementCalculator = () => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -16,7 +15,7 @@ export const useEditBusinessActivityStatementCalculator = () => {
       calculator: string;
       data?: BusinessActivityStatementCalculatorFormSchemaType;
     }) =>
-      client.patch(`applications/${application}/forms/calculators/${calculator}`, {
+      clientApi.patch(`applications/${application}/forms/calculators/${calculator}`, {
         ...data,
         parties: data?.input?.selectedBusiness ? [data?.input?.selectedBusiness] : [],
       }),

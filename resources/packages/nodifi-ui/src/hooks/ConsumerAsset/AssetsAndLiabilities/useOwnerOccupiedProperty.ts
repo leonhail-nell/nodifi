@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType } from '../../../schemas';
 import { ensurePersonOrBusinessKindId } from '../../../utils';
 
@@ -30,12 +30,10 @@ export const useOwnerOccupiedProperty = (
   asset?: string,
   options?: { useErrorBoundary: boolean }
 ) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'forms', 'assets-liabilities', 'owner-occupied-properties', asset],
     queryFn: () =>
-      client.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.OwnerOccupiedPropertyFormData>(
+      clientApi.get<App.ApplicationForms.AssetsAndLiabilities.Data.Responses.OwnerOccupiedPropertyFormData>(
         `applications/${application}/forms/assets-liabilities/owner-occupied-properties/${asset}`
       ),
     enabled: !!application && !!asset,

@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation } from '@tanstack/react-query';
-import { useHttpClientContext } from '../providers';
 
 type CreateApplicationRequest = {
   owner_user_id: string;
@@ -8,10 +8,8 @@ type CreateApplicationRequest = {
 };
 
 export const useCreateApplication = () => {
-  const { client } = useHttpClientContext();
-
   return useMutation({
     mutationFn: ({ ...data }: CreateApplicationRequest) =>
-      client.post<App.Data.Applications.ApplicationData, CreateApplicationRequest>(`applications`, data),
+      clientApi.post<App.Data.Applications.ApplicationData, CreateApplicationRequest>(`applications`, data),
   });
 };

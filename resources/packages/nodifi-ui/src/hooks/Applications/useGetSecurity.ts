@@ -1,3 +1,4 @@
+import { clientApi } from '@nodifi/client-api';
 import {
   TypeOfNodifiEnumBodyType,
   TypeOfNodifiEnumFuelType,
@@ -5,7 +6,6 @@ import {
   TypeOfNodifiEnumValuesState,
 } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { SecuritiesEditFormSchemaType } from '../../schemas';
 
 const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData): SecuritiesEditFormSchemaType => {
@@ -59,12 +59,10 @@ const transformResponse = (data: App.Enablement.Data.Responses.SecurityFormData)
 };
 
 export const useGetSecurity = (application?: string, security?: string, options?: { useErrorBoundary: boolean }) => {
-  const { client } = useHttpClientContext();
-
   return useQuery({
     queryKey: ['applications', application, 'enablement', 'securities', security],
     queryFn: () =>
-      client.get<App.Enablement.Data.Responses.SecurityFormData>(
+      clientApi.get<App.Enablement.Data.Responses.SecurityFormData>(
         `applications/${application}/enablement/securities/${security}`
       ),
     enabled: !!application && !!security,

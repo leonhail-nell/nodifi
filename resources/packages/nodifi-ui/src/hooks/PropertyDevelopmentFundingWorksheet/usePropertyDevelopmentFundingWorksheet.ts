@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../providers';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '../../schemas';
 
 /**
@@ -23,12 +23,10 @@ export const mapWithIndexAndFilterInvalidRows = (
 export const usePropertyDevelopmentFundingWorksheet = (data?: {
   input: PropertyDevelopmentFundingWorksheetSchemaType;
 }) => {
-  const { client } = useHttpClientContext();
-
   return useQuery<App.Calculators.PropertyDevelopmentFundingWorksheets.Data.Output>({
     queryKey: ['calculators', 'property-development-funding-worksheet', data],
     queryFn: () => {
-      return client.post('calculators/property-development-funding-worksheet', {
+      return clientApi.post('calculators/property-development-funding-worksheet', {
         ...data?.input,
         properties: {
           ...mapWithIndexAndFilterInvalidRows(data?.input?.properties),

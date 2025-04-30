@@ -1,5 +1,5 @@
+import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useHttpClientContext } from '../../../providers';
 import { CommercialEntitySchemaType } from '../../../schemas';
 
 type UseUpdateBusiness = {
@@ -8,7 +8,6 @@ type UseUpdateBusiness = {
 };
 
 export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}) => {
-  const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -21,7 +20,7 @@ export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}
       business?: string;
       data?: CommercialEntitySchemaType;
     }) =>
-      client.patch<App.ApplicationForms.Data.Responses.BusinessData, unknown>(
+      clientApi.patch<App.ApplicationForms.Data.Responses.BusinessData, unknown>(
         `applications/${application}/forms/businesses/${business}`,
         data
       ),
