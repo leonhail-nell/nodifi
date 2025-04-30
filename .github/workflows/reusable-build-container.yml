@@ -73,8 +73,8 @@ jobs:
             VITE_REVIEW_NODIFI_OAUTH_CLIENT_ID=${{ vars._REVIEW_NODIFI_OAUTH_CLIENT_ID }}
             VITE_PROD_API_URL=${{ vars.PROD_API_URL }}
             VITE_STAGING_API_URL=${{ vars.STAGING_API_URL }}
-            VITE_STAGING_MYCRM_API_URL=${{ vars.STAGING_API_URL }}
-            VITE_STAGING_NODIFICRM_API_URL=${{ vars.STAGING_API_URL }}
+            VITE_STAGING_MYCRM_API_URL=${{ vars.STAGING_MYCRM_API_URL }}
+            VITE_STAGING_NODIFICRM_API_URL=${{ vars.STAGING_NODIFICRM_API_URL }}
             VITE_REVIEW_API_URL=https://${{ inputs.release }}.dev.nodifi.cloud/api/v2
             VITE_APP_VERSION=${{ inputs.tag }}
             VITE_WIDGET_NAME=${{ vars.WIDGET_NAME }}
