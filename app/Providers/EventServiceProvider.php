@@ -11,18 +11,14 @@ use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Listeners\AggregateFinancialScorecard;
 use App\Calculators\Listeners\SyncLoanCalculator;
 use App\Calculators\StructuredPayments\Listeners\PersistAmortisationSchedule;
+use App\Listeners\AFXLeadSubscriber;
 use App\Listeners\ApplicationEventSubscriber;
 use App\Listeners\BidSubscriber;
 use App\Listeners\CommitmentEventSubscriber;
 use App\Listeners\EventLogEventSubscriber;
 use App\Listeners\FlowEventSubscriber;
 use App\Listeners\QuoteSettingEventSubscriber;
-use App\Listeners\SalesforceEventSubscriber;
-use App\Listeners\SalesforceEventSubscriberNonQueue;
 use App\Listeners\StepEventSubscriber;
-use App\Listeners\Tenant\Group\CarBuyersEventSubscriber;
-use App\Listeners\Tenant\Group\LeadifyEventSubscriber;
-use App\Listeners\Tenant\Group\PriceMyCarEventSubscriber;
 use App\Listeners\UserEventSubscriber;
 use App\Listeners\UserLoggedIn;
 use App\Listeners\WebhookEventSubscriber;
@@ -75,19 +71,15 @@ class EventServiceProvider extends ServiceProvider
      */
     protected $subscribe = [
         UserEventSubscriber::class,
-        SalesforceEventSubscriber::class,
-        SalesforceEventSubscriberNonQueue::class,
         FlowEventSubscriber::class,
         EventLogEventSubscriber::class,
         ApplicationEventSubscriber::class,
-        PriceMyCarEventSubscriber::class,
         StepEventSubscriber::class,
         QuoteSettingEventSubscriber::class,
         CommitmentEventSubscriber::class,
-        CarBuyersEventSubscriber::class,
-        LeadifyEventSubscriber::class,
         BidSubscriber::class,
         WebhookEventSubscriber::class,
+        AFXLeadSubscriber::class,
     ];
 
     /**

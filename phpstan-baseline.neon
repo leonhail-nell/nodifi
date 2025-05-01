@@ -15698,32 +15698,7 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Listeners/SalesforceEventSubscriber.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Listeners/SalesforceEventSubscriberNonQueue.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Listeners/StepEventSubscriber.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Listeners/Tenant/Group/CarBuyersEventSubscriber.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Listeners/Tenant/Group/LeadifyEventSubscriber.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Listeners/Tenant/Group/PriceMyCarEventSubscriber.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -35287,27 +35262,12 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$assisterSubmissions on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 3
+			count: 1
 			path: app/Nodifi/Services/AssisterSubmitService.php
 
 		-
 			message: "#^Cannot access property \\$flow on App\\\\Models\\\\Flex\\\\FlowStatus\\|null\\.$#"
 			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot access property \\$flowStatuses on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot access property \\$guid on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot access property \\$leads on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 3
 			path: app/Nodifi/Services/AssisterSubmitService.php
 
 		-
@@ -35326,27 +35286,12 @@ parameters:
 			path: app/Nodifi/Services/AssisterSubmitService.php
 
 		-
-			message: "#^Cannot call method fill\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
 			message: "#^Cannot call method flowStatuses\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Services/AssisterSubmitService.php
 
 		-
-			message: "#^Cannot call method forceFill\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
 			message: "#^Cannot call method hasTickFlick\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot call method save\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 2
 			path: app/Nodifi/Services/AssisterSubmitService.php
 
@@ -35357,6 +35302,11 @@ parameters:
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
+			count: 1
+			path: app/Nodifi/Services/AssisterSubmitService.php
+
+		-
+			message: "#^Parameter \\#1 \\$application of job class App\\\\NodifiCRM\\\\Jobs\\\\PushApplicationToNodifiCrm constructor expects App\\\\Models\\\\Application\\\\Application in App\\\\NodifiCRM\\\\Jobs\\\\PushApplicationToNodifiCrm\\:\\:dispatch\\(\\), App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
 			count: 1
 			path: app/Nodifi/Services/AssisterSubmitService.php
 

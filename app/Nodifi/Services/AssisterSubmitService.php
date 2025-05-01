@@ -2,16 +2,17 @@
 
 namespace App\Nodifi\Services;
 
-use App\Jobs\Salesforce\FlowCompleted;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
+use App\Models\Application\ReferralHub;
 use App\Models\Flex\Flow;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Form;
+use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -83,12 +84,16 @@ class AssisterSubmitService extends ApplicationSubmitService
         abort_if(
             $this->hasActiveAssisterSub(),
             422,
-            'Cannot re-submit the application with existing active '.data_get($this->application->assisterSubmissions->firstWhere('active', 1), 'assister.slug').' assister submission.'
+            'Cannot re-submit the application with existing active '.data_get($this->application?->assisterSubmissions->firstWhere('active', 1), 'assister.slug').' assister submission.'
         );
     }
 
     protected function submit(): void
     {
+        if (! $this->application) {
+            return;
+        }
+
         if ($this->shouldSetTargetOnly()) {
             $this->application->forceFill([
                 'target' => ApplicationTarget::assister(),
@@ -130,15 +135,20 @@ class AssisterSubmitService extends ApplicationSubmitService
 
         $this->createAssisterSub(Assister::firstWhere('slug', $this->data('data.assister') ?? getDefaultAssister()));
 
-        $this->getJobClass()::dispatch(
-            $this->application,
-            $this->application->leads->first(),
-            $this->assister,
-            $this->flow,
-            ($user = request()->user()),
-            request()->ip(),
-            $user?->token()->client->id ?? null
-        );
+        $hub = ReferralHub::supportsCoPilot()->first();
+
+        if (! $hub) {
+            return;
+        }
+
+        $this->application?->update([
+            'owner_user_id' => $hub->group->groupAppManagers()->pluck('id')->first(),
+            'group_id' => $hub->group_id,
+            'referred_by_id' => $this->application->owner_user_id,
+            'referred_to_id' => $hub->id,
+        ]);
+
+        PushApplicationToNodifiCrm::dispatch($this->application);
 
         Log::info('Application submitted', [
             'target' => $this->application->target->value,
@@ -153,11 +163,6 @@ class AssisterSubmitService extends ApplicationSubmitService
         }
 
         return $this->application->hasTickFlick();
-    }
-
-    private function getJobClass()
-    {
-        return FlowCompleted::class;
     }
 
     private function isInviteFlow()
@@ -196,6 +201,10 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function hasActiveAssisterSub(): bool
     {
+        if (! $this->application) {
+            return false;
+        }
+
         if ($this->application->leads->isNotEmpty()) {
             return false;
         }
