@@ -531,4 +531,33 @@ describe('the create or update address action', function () {
             ->occupancy_situation
             ->toBe(OccupancySituation::current()->value);
     });
+
+    it('will not create an expense if the situation is null and expense information is passed through', function () {
+        $application = Application::factory()->create();
+        $application->people()->save(
+            $person = Person::factory()->create()
+        );
+
+        $request = UpdateAddressRequest::create('/', parameters: [
+            'type' => OccupancySituation::current()->value,
+            'situation' => null,
+            'expenseDetails' => [
+                'paymentAmount' => '125.465',
+                'paymentFrequency' => Frequency::weekly()->value,
+            ],
+        ]);
+
+        expect($occupancy = $this->action->__invoke(
+            $request,
+            $application,
+            $person,
+        ))
+            ->residential_situation->toBeNull()
+            ->occupancy_situation->toBe(OccupancySituation::current()->value);
+
+        expect(Expense::forPersonAndAddress(
+            $person,
+            $occupancy->address
+        )->first())->toBeNull();
+    })->only();
 });

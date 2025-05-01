@@ -104,6 +104,7 @@ export const EditAddressDrawer = ({
 
   const showExpenseDetails =
     type === NodifiEnumValuesOccupancySituation.Current &&
+    situation !== null &&
     situation !== NodifiEnumValuesResidentialSituation.OwnOutright;
 
   const showOtherInstitution = financialInstitution === NodifiEnumValuesFinancialInstitution.Other;

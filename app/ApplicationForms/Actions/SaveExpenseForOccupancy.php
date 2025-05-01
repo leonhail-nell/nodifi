@@ -34,7 +34,8 @@ class SaveExpenseForOccupancy
     private function requiresExpense(Occupancy $occupancy): bool
     {
         return OccupancySituation::tryFrom($occupancy->occupancy_situation)?->isCurrent()
-            && ! ResidentialSituation::tryFrom($occupancy->residential_situation)?->isOwnOutright();
+            && filled($situation = ResidentialSituation::tryFrom($occupancy->residential_situation))
+            && ! $situation->isOwnOutright();
     }
 
     private function createExpense(
