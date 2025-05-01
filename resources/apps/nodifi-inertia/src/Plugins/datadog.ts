@@ -4,7 +4,7 @@ import { router } from '@inertiajs/core';
 import { nextTick } from 'process';
 
 export const datadog = () => {
-  if (import.meta.env.VITE_APP_VERSION === undefined || import.meta.env.MODE !== 'production') {
+  if (import.meta.env.VITE_APP_VERSION === undefined || import.meta.env.MODE !== 'prod') {
     return;
   }
 
