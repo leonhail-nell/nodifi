@@ -142,3 +142,17 @@ it('creates the application folder structures on creation', function () {
 
     Queue::assertPushed(CreateFoldersForApplication::class, 1);
 });
+
+it('exposes the box folder id on the application', function () {
+    test()->actingAs($actor = $this->resolveActor('user'));
+
+    $application = Application::factory()->withBox()->owned($actor)->create();
+    $application->refresh();
+    $application->box->update(['folder' => 5544332211]);
+
+    getJson("/odata/Applications({$application->id})")
+        ->tap(function (TestResponse $r) {
+            expect(json_decode($r->streamedContent()))
+                ->box_folder_id->toBe('5544332211');
+        });
+});

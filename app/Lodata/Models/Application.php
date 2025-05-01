@@ -41,6 +41,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataString(name: 'notes', source: 'notes'),
     LodataString(name: 'finance_for_business_purposes', source: 'finance_for_business_purposes'),
     LodataString(name: 'loan_type', source: 'loan_type'),
+    LodataString(name: 'box_folder_id', source: 'box_folder_id'),
     LodataString(name: 'application_type', source: 'type'),
     LodataString(name: 'lender', source: 'lender'),
     LodataInt64(name: 'term_months', source: 'actual_term_months'),
@@ -192,6 +193,13 @@ class Application extends NodifiApplication
     {
         return Attribute::make(
             get: fn () => $this->loan?->loan_type,
+        );
+    }
+
+    protected function boxFolderId(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->box?->folder,
         );
     }
 
