@@ -86,6 +86,24 @@ it('does not create a liability for expenses that do not require one', function 
     [fn () => Kinds\Expense::livingExpenses()],
 ]);
 
+it('does not create empty liability if a null kind expense', function () {
+    $application = Application::factory()
+        ->commercialIndividual()
+        ->create();
+
+    $application->expenses()->delete();
+    $application->liabilities()->delete();
+
+    $application->expenses()->save(Expense::factory()->create([
+        'kind_id' => null,
+    ]));
+
+    $application = app(EnsureExpensesHaveLiabilities::class)->__invoke($application);
+
+    expect($application->liabilities)->toHaveCount(0);
+    expect($application->expenses->first()->liabilities)->toHaveCount(0);
+});
+
 it('does not create a liability for an expense that already has one', function () {
     $application = Application::factory()
         ->commercialIndividual()
