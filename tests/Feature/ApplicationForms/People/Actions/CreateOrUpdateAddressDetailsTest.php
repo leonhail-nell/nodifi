@@ -559,5 +559,5 @@ describe('the create or update address action', function () {
             $person,
             $occupancy->address
         )->first())->toBeNull();
-    })->only();
+    });
 });
