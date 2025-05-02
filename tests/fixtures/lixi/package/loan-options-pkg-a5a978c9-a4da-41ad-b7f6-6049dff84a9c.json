@@ -231,7 +231,7 @@
           "@Type": "Referral Partner",
           "Introducer": {
             "@ContactName": "Loan Options",
-            "@IntroducerID": "JACKS TESTING"
+            "@IntroducerID": "loan.options@nodifi.test"
           }
         },
         "RelatedCompany": [

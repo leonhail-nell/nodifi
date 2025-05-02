@@ -18,7 +18,9 @@ describe(TransformLixi::class, function () {
         );
 
         $group = Group::factory()->canOwnApplications()->hasAttached(
-            User::factory()->active()
+            User::factory([
+                'email' => 'loan.options@nodifi.test',
+            ])->active()
         )->create();
 
         $application = TransformLixi::make(

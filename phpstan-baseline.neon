@@ -17976,11 +17976,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateCompanyApplicantIncome.php
 
 		-
-			message: "#^Cannot access property \\$introducerID on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\SalesChannel\\\\Introducer\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLead.php
-
-		-
 			message: "#^PHPDoc tag @var above assignment does not specify variable name\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateLead.php

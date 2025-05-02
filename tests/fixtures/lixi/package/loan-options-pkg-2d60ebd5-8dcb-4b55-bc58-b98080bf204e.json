@@ -240,7 +240,7 @@
           "@Type": "Referral Partner",
           "Introducer": {
             "@ContactName": "Loan Options",
-            "@IntroducerID": "LOANOPTIONS"
+            "@IntroducerID": "loan.options@nodifi.test"
           }
         },
         "RelatedCompany": [

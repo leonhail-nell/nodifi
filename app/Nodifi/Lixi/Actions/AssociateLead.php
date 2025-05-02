@@ -12,8 +12,11 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
+use App\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -22,18 +25,13 @@ class AssociateLead extends LixiAction
 {
     private Applicant $applicant;
 
+    private SalesChannel $salesChannel;
+
+    private Introducer $introducer;
+
     public function execute(): void
     {
-        $referralHub = $this->traveler->getReferralHub();
-
-        // As the introducer is currently not coming through correctly we need to check if the referral hub is set also to determine if this is a referral.
-        if (is_null(($application = $this->traveler->getPackage()->application())->salesChannel?->introducer) && is_null($referralHub)) {
-            return;
-        }
-
-        // If the introducerID is missing at this point, this is not a Tick and Flick.
-        // No need to proceed with associating a lead as this is a full application.
-        if (is_null($referralHub) && is_null($application->salesChannel?->introducer->introducerID)) {
+        if ($this->isValidLead() === false) {
             return;
         }
 
@@ -70,6 +68,7 @@ class AssociateLead extends LixiAction
                 $this->getPackage()->application()->loanDetails
             )->sum('amountRequested') ?: null,
             'notes' => $this->leadNotes() ?: null,
+            ...$this->introducerDetails(),
         ]), fn (Lead $lead) => $this->handleLeadCreation($lead));
     }
 
@@ -183,6 +182,18 @@ class AssociateLead extends LixiAction
             && $this->phoneMissing($this->applicant->contactHome());
     }
 
+    /**
+     * @return array{'introducer_first_name': ?string, 'introducer_last_name': ?string, 'introducer_email': ?string, 'introducer_phone': ?string, 'introducer_business_name': ?string, 'introducer_business_abn': ?string}
+     */
+    private function introducerDetails(): array
+    {
+        if (filled($email = $this->introducer->introducerID)) {
+            return $this->nodifiIntroducer($email);
+        }
+
+        return $this->privateIntroducer();
+    }
+
     private function companyContactDetailsMissing(): bool
     {
         return $this->contactEmailMissing()
@@ -209,5 +220,72 @@ class AssociateLead extends LixiAction
                 default => PushLeadToNodifiCrm::dispatch($lead),
             });
         }
+    }
+
+    /**
+     * @return array{'introducer_first_name': ?string, 'introducer_last_name': ?string, 'introducer_email': ?string, 'introducer_phone': ?string, 'introducer_business_name': ?string, 'introducer_business_abn': ?string}
+     */
+    private function nodifiIntroducer(string $email): array
+    {
+        $introducer = User::query()
+            ->with('defaultGroup:id,name,abn')
+            ->where('email', $email)
+            ->select('default_group_id', 'first_name', 'last_name', 'email', 'phone')
+            ->firstOrFail();
+
+        return [
+            'introducer_first_name' => $introducer->first_name,
+            'introducer_last_name' => $introducer->last_name,
+            'introducer_email' => $introducer->email,
+            'introducer_phone' => $introducer->phone,
+            'introducer_business_name' => $introducer->defaultGroup?->name,
+            'introducer_business_abn' => $introducer->defaultGroup?->abn,
+        ];
+    }
+
+    /**
+     * @return array{'introducer_first_name': ?string, 'introducer_last_name': ?string, 'introducer_email': ?string, 'introducer_phone': ?string, 'introducer_business_name': ?string, 'introducer_business_abn': ?string}
+     */
+    private function privateIntroducer(): array
+    {
+        return [
+            'introducer_first_name' => Str::of((string) $this->introducer->contactName)->before(' ')->toString(),
+            'introducer_last_name' => Str::of((string) $this->introducer->contactName)->after(' ')->toString(),
+            'introducer_email' => null,
+            'introducer_phone' => null,
+            'introducer_business_name' => $this->introducer->companyName,
+            'introducer_business_abn' => null,
+        ];
+    }
+
+    private function isValidLead(): bool
+    {
+        $referralHub = $this->traveler->getReferralHub();
+
+        if (is_null($salesChannel = $this->traveler->getPackage()->application()->salesChannel)) {
+            return false;
+        }
+
+        $this->salesChannel = $salesChannel;
+
+        // As the introducer is currently not coming through correctly we need to
+        // check if the referral hub is set to determine if this is a referral.
+        if (is_null($introducer = $this->salesChannel->introducer) && is_null($referralHub)) {
+            return false;
+        }
+
+        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer $introducer */
+        $this->introducer = $introducer;
+
+        // If the introducerID is missing at this point, this is not a Tick and Flick.
+        // No need to proceed with associating a lead as this is a full application.
+        if (is_null($referralHub) &&
+            is_null($this->introducer->introducerID) &&
+            is_null($this->introducer->contactName)
+        ) {
+            return false;
+        }
+
+        return true;
     }
 }

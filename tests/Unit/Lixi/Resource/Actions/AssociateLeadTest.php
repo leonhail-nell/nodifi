@@ -14,6 +14,7 @@ use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
+use App\User;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Request;
 use Illuminate\Validation\ValidationException;
@@ -25,225 +26,347 @@ uses(
     InvokesActions::class,
 )->group('Lixi', 'Lixi-Action');
 
-it('associates a lead with an application', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
-        ->setReferralType(Form::tickNFlick());
-
-    $this->invokeAction(AssociateLead::class, $traveler);
-
-    expect($traveler->getApplication()->lead)->not->toBeNull();
+beforeEach(function () {
+    User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]);
 });
 
-it('correctly sets person part when application is company', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
-        ->setReferralType(Form::tickNFlick());
-
-    $this->invokeAction(AssociateLead::class, $traveler);
-
-    expect($traveler->getApplication()->lead->person_1_part)->toBe(Part::director()->value);
-});
-
-it('correctly sets person part when application is individual', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-tnf')))
-        ->setReferralType(Form::tickNFlick());
-
-    $this->invokeAction(AssociateLead::class, $traveler);
-
-    expect($traveler->getApplication()->lead->person_1_part)->toBe(Part::applicant()->value);
-});
-
-it('will trigger creation of the lead when the application is associated with a referralHub', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-tnf')))
-        ->setReferralType(Form::tickNFlick())
-        ->setReferralHub(ReferralHub::factory()->create());
-
-    $this->invokeAction(AssociateLead::class, $traveler);
-
-    expect($traveler->getApplication()->lead->person_1_part)->toBe(Part::applicant()->value);
-});
-
-it('handles company applicant only having a mobile office phone', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8706-asset-finance-referral')))
-        ->setReferralType(Form::tickNFlick());
-
-    $this->invokeAction(AssociateLead::class, $traveler);
-})->throwsNoExceptions();
-
-it('handles each of the loan types when submitting', function (?string $setLoanValue, YesNo $businessPurposes, string $loanType) {
-    $hub = ReferralHub::factory()->create();
-
-    $traveller = LixiTraveler::make()
-        ->setApplication(
+describe(AssociateLead::class, function () {
+    it('associates a lead with an application', function () {
+        $traveler = LixiTraveler::make()->setApplication(
             Application::factory()->create()
-        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8949-sole-trader')))
-        ->setReferralHub($hub)
-        ->setReferralType(Form::myCrmTickFlick());
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+            ->setReferralType(Form::tickNFlick());
 
-    $associateLead = new AssociateLead(Request::create('', 'POST', [
-        'referralHubId' => $hub->id,
-        'referralTypeId' => null,
-        'loans' => [
-            'loanType' => $setLoanValue,
-        ],
-    ]));
-    $associateLead($traveller, fn () => null);
+        $this->invokeAction(AssociateLead::class, $traveler);
 
-    expect($traveller->getApplication()->lead)
-        ->form->toBe(Form::myCrmTickFlick())
-        ->loan_type->toBe($loanType)
-        ->finance_for_business_purposes->toBe($businessPurposes->value);
+        expect($traveler->getApplication()->lead)->not->toBeNull();
+    });
 
-    $this->invokeAction(AssociateLead::class, $traveller);
-})->with([
-    'Commercial Asset' => ['CommercialAsset', YesNo::Yes, 'Asset Finance'],
-    'Consumer Asset' => ['ConsumerAsset', YesNo::No, 'Asset Finance'],
-    'Business Funding' => ['BusinessFunding', YesNo::Yes,  'Unsecured'],
-    'Personal Loan' => ['PersonalLoan', YesNo::No, 'Unsecured'],
-    'Novated Lease' => ['NovatedLease', YesNo::No, 'Novated Lease'],
-    'Handles Null' => [null, YesNo::No, 'Asset Finance'],
-]);
+    it('correctly sets person part when application is company', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+            ->setReferralType(Form::tickNFlick());
 
-it('throws a validation exception when the lead details are missing', function () {
-    $traveler = LixiTraveler::make()->setApplication(
-        Application::factory()->create()
-    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-missing-first-name')))
-        ->setReferralType(Form::tickNFlick());
+        $this->invokeAction(AssociateLead::class, $traveler);
 
-    $this->invokeAction(AssociateLead::class, $traveler);
-})->throws(ValidationException::class);
+        expect($traveler->getApplication()->lead->person_1_part)->toBe(Part::director()->value);
+    });
 
-it('handles fallback of a trust applicant without trustee information', function () {
-    $traveler = LixiTraveler::make()
-        ->setApplication(Application::factory()->create())
-        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-20985-asset-finance-referral')))
-        ->setReferralHub(ReferralHub::factory()->create())
-        ->setReferralType(Form::myCrmCoPilot());
+    it('correctly sets person part when application is individual', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-tnf')))
+            ->setReferralType(Form::tickNFlick());
 
-    $this->invokeAction(AssociateLead::class, $traveler);
+        $this->invokeAction(AssociateLead::class, $traveler);
 
-    expect($traveler->getApplication())
-        ->lead->application_type->toEqual(ApplicationType::consumerIndividual());
-});
+        expect($traveler->getApplication()->lead->person_1_part)->toBe(Part::applicant()->value);
+    });
 
-it('marks lead as already expanded to prevent duplicate loan creation', function () {
-    $traveler = LixiTraveler::make()
-        ->setApplication(Application::factory()->create())
-        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
-        ->setReferralType(Form::tickNFlick());
+    it('will trigger creation of the lead when the application is associated with a referralHub', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-tnf')))
+            ->setReferralType(Form::tickNFlick())
+            ->setReferralHub(ReferralHub::factory()->create());
 
-    $this->invokeAction(AssociateLead::class, $traveler);
+        $this->invokeAction(AssociateLead::class, $traveler);
 
-    expect($traveler->getApplication())
-        ->lead->expanded->toBe(1);
-});
+        expect($traveler->getApplication()->lead->person_1_part)->toBe(Part::applicant()->value);
+    });
 
-it('will trigger a job to send to NodifiCRM as an opportunity when sent to our LMGAF Referral Hub', function () {
-    $this->withoutDefer();
-    Queue::fake([
-        PushApplicationToNodifiCrm::class,
-        PushLeadToNodifiCrm::class,
+    it('handles company applicant only having a mobile office phone', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8706-asset-finance-referral')))
+            ->setReferralType(Form::tickNFlick());
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+    })->throwsNoExceptions();
+
+    it('handles each of the loan types when submitting', function (?string $setLoanValue, YesNo $businessPurposes, string $loanType) {
+        $hub = ReferralHub::factory()->create();
+
+        $traveller = LixiTraveler::make()
+            ->setApplication(
+                Application::factory()->create()
+            )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-8949-sole-trader')))
+            ->setReferralHub($hub)
+            ->setReferralType(Form::myCrmTickFlick());
+
+        $associateLead = new AssociateLead(Request::create('', 'POST', [
+            'referralHubId' => $hub->id,
+            'referralTypeId' => null,
+            'loans' => [
+                'loanType' => $setLoanValue,
+            ],
+        ]));
+        $associateLead($traveller, fn () => null);
+
+        expect($traveller->getApplication()->lead)
+            ->form->toBe(Form::myCrmTickFlick())
+            ->loan_type->toBe($loanType)
+            ->finance_for_business_purposes->toBe($businessPurposes->value);
+
+        $this->invokeAction(AssociateLead::class, $traveller);
+    })->with([
+        'Commercial Asset' => ['CommercialAsset', YesNo::Yes, 'Asset Finance'],
+        'Consumer Asset' => ['ConsumerAsset', YesNo::No, 'Asset Finance'],
+        'Business Funding' => ['BusinessFunding', YesNo::Yes,  'Unsecured'],
+        'Personal Loan' => ['PersonalLoan', YesNo::No, 'Unsecured'],
+        'Novated Lease' => ['NovatedLease', YesNo::No, 'Novated Lease'],
+        'Handles Null' => [null, YesNo::No, 'Asset Finance'],
     ]);
 
-    $lmgaf = ReferralHub::factory()
-        ->for(Group::factory()->nodifiCrm())
-        ->withReferralAgreementExecutor()
-        ->create([
-            'name' => 'LMGAF',
-            'supports_co_pilot' => true,
+    it('throws a validation exception when the lead details are missing', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440-missing-first-name')))
+            ->setReferralType(Form::tickNFlick());
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+    })->throws(ValidationException::class);
+
+    it('handles fallback of a trust applicant without trustee information', function () {
+        $traveler = LixiTraveler::make()
+            ->setApplication(Application::factory()->create())
+            ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-20985-asset-finance-referral')))
+            ->setReferralHub(ReferralHub::factory()->create())
+            ->setReferralType(Form::myCrmCoPilot());
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+
+        expect($traveler->getApplication())
+            ->lead->application_type->toEqual(ApplicationType::consumerIndividual());
+    });
+
+    it('marks lead as already expanded to prevent duplicate loan creation', function () {
+        $traveler = LixiTraveler::make()
+            ->setApplication(Application::factory()->create())
+            ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+            ->setReferralType(Form::tickNFlick());
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+
+        expect($traveler->getApplication())
+            ->lead->expanded->toBe(1);
+    });
+
+    it('will trigger a job to send to NodifiCRM as an opportunity when sent to our LMGAF Referral Hub', function () {
+        $this->withoutDefer();
+        Queue::fake([
+            PushApplicationToNodifiCrm::class,
+            PushLeadToNodifiCrm::class,
         ]);
 
-    $traveler = LixiTraveler::make()
-        ->setApplication(Application::factory()->for($lmgaf->group)->referred()->for($lmgaf, 'referredTo')->create())
-        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
-        ->setReferralType(Form::myCrmTickFlick())
-        ->setReferralHub($lmgaf);
+        $lmgaf = ReferralHub::factory()
+            ->for(Group::factory()->nodifiCrm())
+            ->withReferralAgreementExecutor()
+            ->create([
+                'name' => 'LMGAF',
+                'supports_co_pilot' => true,
+            ]);
 
-    $this->invokeAction(AssociateLead::class, $traveler);
+        $traveler = LixiTraveler::make()
+            ->setApplication(Application::factory()->for($lmgaf->group)->referred()->for($lmgaf, 'referredTo')->create())
+            ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+            ->setReferralType(Form::myCrmTickFlick())
+            ->setReferralHub($lmgaf);
 
-    expect($traveler->getApplication())
-        ->referred_to_id->toBe($lmgaf->id)
-        ->group->id->toBe($lmgaf->group_id);
+        $this->invokeAction(AssociateLead::class, $traveler);
 
-    Queue::assertNotPushed(PushLeadToNodifiCrm::class);
-    Queue::assertPushed(PushApplicationToNodifiCrm::class, 1);
-});
+        expect($traveler->getApplication())
+            ->referred_to_id->toBe($lmgaf->id)
+            ->group->id->toBe($lmgaf->group_id);
 
-it('will trigger a job to send to NodifiCRM as a lead when sent another Referral Hub using MyCRM', function () {
-    $this->withoutDefer();
-    Queue::fake([
-        PushApplicationToNodifiCrm::class,
-        PushLeadToNodifiCrm::class,
-    ]);
+        Queue::assertNotPushed(PushLeadToNodifiCrm::class);
+        Queue::assertPushed(PushApplicationToNodifiCrm::class, 1);
+    });
 
-    ReferralHub::factory()
-        ->for(Group::factory()->nodifiCrm())
-        ->withReferralAgreementExecutor()
-        ->create([
-            'name' => 'LMGAF',
-            'supports_co_pilot' => true,
+    it('will trigger a job to send to NodifiCRM as a lead when sent another Referral Hub using MyCRM', function () {
+        $this->withoutDefer();
+        Queue::fake([
+            PushApplicationToNodifiCrm::class,
+            PushLeadToNodifiCrm::class,
         ]);
 
-    $otherHub = ReferralHub::factory()
-        ->for(Group::factory()->nodifiCrm())
-        ->withReferralAgreementExecutor()
-        ->create([
-            'name' => 'Other Hub',
-            'supports_co_pilot' => false,
+        ReferralHub::factory()
+            ->for(Group::factory()->nodifiCrm())
+            ->withReferralAgreementExecutor()
+            ->create([
+                'name' => 'LMGAF',
+                'supports_co_pilot' => true,
+            ]);
+
+        $otherHub = ReferralHub::factory()
+            ->for(Group::factory()->nodifiCrm())
+            ->withReferralAgreementExecutor()
+            ->create([
+                'name' => 'Other Hub',
+                'supports_co_pilot' => false,
+            ]);
+
+        $traveler = LixiTraveler::make()
+            ->setApplication(Application::factory()->for($otherHub->group)->referred()->for($otherHub, 'referredTo')->create())
+            ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+            ->setReferralType(Form::myCrmTickFlick())
+            ->setReferralHub($otherHub);
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+
+        expect($traveler->getApplication())
+            ->referred_to_id->toBe($otherHub->id)
+            ->group->id->toBe($otherHub->group_id);
+
+        Queue::assertPushed(PushLeadToNodifiCrm::class, 1);
+        Queue::assertNotPushed(PushApplicationToNodifiCrm::class);
+    });
+
+    it('will not trigger the job to send to NodifiCRM if form type is a co-pilot from MyCRM', function () {
+        $this->withoutDefer();
+        Queue::fake([
+            PushApplicationToNodifiCrm::class,
+            PushLeadToNodifiCrm::class,
         ]);
 
-    $traveler = LixiTraveler::make()
-        ->setApplication(Application::factory()->for($otherHub->group)->referred()->for($otherHub, 'referredTo')->create())
-        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
-        ->setReferralType(Form::myCrmTickFlick())
-        ->setReferralHub($otherHub);
+        $lmgaf = ReferralHub::factory()
+            ->for(Group::factory()->nodifiCrm())
+            ->withReferralAgreementExecutor()
+            ->create([
+                'name' => 'LMGAF',
+                'supports_co_pilot' => true,
+            ]);
 
-    $this->invokeAction(AssociateLead::class, $traveler);
+        $traveler = LixiTraveler::make()
+            ->setApplication(Application::factory()->for($lmgaf->group)->referred()->for($lmgaf, 'referredTo')->create())
+            ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
+            ->setReferralType(Form::myCrmCoPilot())
+            ->setReferralHub($lmgaf);
 
-    expect($traveler->getApplication())
-        ->referred_to_id->toBe($otherHub->id)
-        ->group->id->toBe($otherHub->group_id);
+        $this->invokeAction(AssociateLead::class, $traveler);
 
-    Queue::assertPushed(PushLeadToNodifiCrm::class, 1);
-    Queue::assertNotPushed(PushApplicationToNodifiCrm::class);
-});
+        expect($traveler->getApplication())
+            ->referred_to_id->toBe($lmgaf->id)
+            ->group->id->toBe($lmgaf->group_id);
 
-it('will not trigger the job to send to NodifiCRM if form type is a co-pilot from MyCRM', function () {
-    $this->withoutDefer();
-    Queue::fake([
-        PushApplicationToNodifiCrm::class,
-        PushLeadToNodifiCrm::class,
-    ]);
+        Queue::assertNotPushed(PushLeadToNodifiCrm::class);
+        Queue::assertNotPushed(PushApplicationToNodifiCrm::class);
+    });
 
-    $lmgaf = ReferralHub::factory()
-        ->for(Group::factory()->nodifiCrm())
-        ->withReferralAgreementExecutor()
-        ->create([
-            'name' => 'LMGAF',
-            'supports_co_pilot' => true,
-        ]);
+    it('stores introducer details via introducer id when present', function () {
+        Queue::fake();
 
-    $traveler = LixiTraveler::make()
-        ->setApplication(Application::factory()->for($lmgaf->group)->referred()->for($lmgaf, 'referredTo')->create())
-        ->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521439-tnf-company')))
-        ->setReferralType(Form::myCrmCoPilot())
-        ->setReferralHub($lmgaf);
+        $introducer = User::factory()
+            ->for(Group::factory([
+                'name' => 'Loan Introduction Group',
+                'abn' => '1023456789',
+            ]), 'defaultGroup')
+            ->active()
+            ->create([
+                'email' => 'loan.introducer@nodifi.test',
+                'first_name' => 'Loan',
+                'last_name' => 'Introducer',
+                'phone' => '0498765432',
+            ]);
 
-    $this->invokeAction(AssociateLead::class, $traveler);
+        $traveler = LixiTraveler::make()
+            ->setApplication($application = Application::factory()->create())
+            ->setLixiPackage(LixiPackage::make([
+                'Package' => [
+                    'Content' => [
+                        'Application' => [
+                            'PersonApplicant' => [
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                    'Contact' => [
+                                        'EmailAddress' => [
+                                            [
+                                                '@Email' => 'first.borrower@nodifi.test',
+                                            ],
+                                        ],
+                                        'Mobile' => [
+                                            '@Number' => '0487654321',
+                                        ],
+                                    ],
+                                    'PersonName' => [
+                                        '@FirstName' => 'Person',
+                                        '@Surname' => 'Applicant',
+                                    ],
+                                ],
+                            ],
+                            'SalesChannel' => [
+                                'Introducer' => [
+                                    '@IntroducerID' => $introducer->email,
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ]));
 
-    expect($traveler->getApplication())
-        ->referred_to_id->toBe($lmgaf->id)
-        ->group->id->toBe($lmgaf->group_id);
+        $this->invokeAction(AssociateLead::class, $traveler);
 
-    Queue::assertNotPushed(PushLeadToNodifiCrm::class);
-    Queue::assertNotPushed(PushApplicationToNodifiCrm::class);
+        expect($application)
+            ->lead->not->toBeNull()
+            ->lead->introducer_first_name->toBe('Loan')
+            ->lead->introducer_last_name->toBe('Introducer')
+            ->lead->introducer_email->toBe('loan.introducer@nodifi.test')
+            ->lead->introducer_phone->toBe('0498765432')
+            ->lead->introducer_business_name->toBe('Loan Introduction Group')
+            ->lead->introducer_business_abn->toBe('1023456789');
+    });
+
+    it('stores introducer details via introducer contact when present', function () {
+        Queue::fake();
+
+        $traveler = LixiTraveler::make()
+            ->setApplication($application = Application::factory()->create())
+            ->setLixiPackage(LixiPackage::make([
+                'Package' => [
+                    'Content' => [
+                        'Application' => [
+                            'PersonApplicant' => [
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                    'Contact' => [
+                                        'EmailAddress' => [
+                                            [
+                                                '@Email' => 'first.borrower@nodifi.test',
+                                            ],
+                                        ],
+                                        'Mobile' => [
+                                            '@Number' => '0487654321',
+                                        ],
+                                    ],
+                                    'PersonName' => [
+                                        '@FirstName' => 'Person',
+                                        '@Surname' => 'Applicant',
+                                    ],
+                                ],
+                            ],
+                            'SalesChannel' => [
+                                'Introducer' => [
+                                    '@ContactName' => 'Loan Options-Introducer',
+                                    '@CompanyName' => 'Loan Options Broker',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ]));
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+
+        expect($application)
+            ->lead->not->toBeNull()
+            ->lead->introducer_first_name->toBe('Loan')
+            ->lead->introducer_last_name->toBe('Options-Introducer')
+            ->lead->introducer_email->toBeNull()
+            ->lead->introducer_phone->toBeNull()
+            ->lead->introducer_business_name->toBe('Loan Options Broker')
+            ->lead->introducer_business_abn->toBeNull();
+    });
 });
