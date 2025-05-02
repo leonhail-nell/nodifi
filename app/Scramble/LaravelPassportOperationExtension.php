@@ -18,6 +18,10 @@ class LaravelPassportOperationExtension extends OperationExtension
 {
     public function handle(Operation $operation, RouteInfo $routeInfo): void
     {
+        if (str_starts_with($operation->path, 'oauth')) {
+            $operation->setTags(['Authentication']);
+        }
+
         // Path of the 'passport.token' route.
         if ($operation->path === 'oauth/token') {
             // Remove default Security if needed.
