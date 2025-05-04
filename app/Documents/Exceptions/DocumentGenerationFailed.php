@@ -45,6 +45,11 @@ final class DocumentGenerationFailed extends RuntimeException
         return new self("No licensee for application {$application->guid}", self::NO_LICENSEE);
     }
 
+    public static function noApplication(): static
+    {
+        return new self('No related application for document generation', self::FILE_CANT_BE_CREATED);
+    }
+
     /**
      * @param  class-string<\App\Documents\Document\Document>  $document
      */

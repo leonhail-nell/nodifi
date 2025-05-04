@@ -132,7 +132,6 @@
 
                 <p class="text-sm" style="margin-bottom: 12px">We have appointed a number of credit representatives, both people and businesses, to provide credit services. Details of the credit representative you are dealing with are set out below. In some instances, the person assisting you may change during the assistance process. Where this happens, the information set out in this credit guide and quote remains relevant and applicable.</p>
 
-
                 @if($partnerIsCreditRep)
                     <h2 style="margin-bottom: 8px">Credit representative business details</h2>
 
@@ -277,14 +276,14 @@
                 <td class="text-bottom" style="position: relative; width: 66%">
                     <p style="position: relative; margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">
                         &nbsp;
-                        <div style="position: absolute; top: -19px; left: 0px; font-size: 33px; color: white; z-index: -1;">[[s|1]]</div>
+                        <div style="position: absolute; top: -19px; left: 0px; font-size: 33px; color: white; z-index: -1;">{{$customerSignature}}</div>
                     </p>
                 </td>
             </tr>
 
             <tr>
                 <td style="width: 33%"><p class="text-sm font-bold">Date Signed:</p></td>
-                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">&nbsp;[[d|1]]</p></td>
+                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">&nbsp;{{$dateSigned}}</p></td>
             </tr>
         </table>
     </div>

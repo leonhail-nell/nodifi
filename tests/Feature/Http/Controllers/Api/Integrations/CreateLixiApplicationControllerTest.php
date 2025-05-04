@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\ClientApi\Scope;
 use App\Enums\RequestHeader;
 use App\Http\Controllers\Api\Integrations\CreateLixiApplicationController;
+use App\Http\Requests\Api\Integrations\ClientGroupFormRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\Form;
@@ -26,6 +27,10 @@ uses(
 );
 
 describe(CreateLixiApplicationController::class, function () {
+    it('uses the correct form request')
+        ->expect(CreateLixiApplicationController::class)
+        ->toUseFormRequest('__invoke', ClientGroupFormRequest::class);
+
     it('disallows unauthenticated access', function () {
         postJson(route('client.integrations.lixi.applications.create'))->assertUnauthorized();
     });
@@ -34,66 +39,6 @@ describe(CreateLixiApplicationController::class, function () {
         Passport::actingAsClient(client: test()->createClient(), scopes: []);
 
         postJson(route('client.integrations.lixi.applications.create'))->assertForbidden();
-    });
-
-    it('requires nodifi assigned group and user', function () {
-        Passport::actingAsClient(client: test()->createClient(), scopes: [
-            Scope::LoanOptionsIntegration->value,
-        ]);
-
-        postJson(route('client.integrations.lixi.applications.create'), headers: [
-            RequestHeader::NodifiGroupId->value => null,
-            RequestHeader::NodifiUserId->value => null,
-        ])->assertForbidden();
-    });
-
-    it('disallows access to inaccessible groups', function () {
-        $client = test()->createClient();
-
-        Passport::actingAsClient(client: $client, scopes: [
-            Scope::LoanOptionsIntegration->value,
-        ]);
-
-        $group = Group::factory()->create();
-
-        postJson(route('client.integrations.lixi.applications.create'), headers: [
-            RequestHeader::NodifiGroupId->value => $group->id,
-        ])->assertForbidden();
-    });
-
-    it('disallows access to users within inaccessible groups', function () {
-        /** @var \App\Models\Passport\Client */
-        $client = test()->createClient();
-
-        Passport::actingAsClient(client: $client, scopes: [
-            Scope::LoanOptionsIntegration->value,
-        ]);
-
-        $group = Group::factory()->hasAttached($client)->create();
-
-        $user = User::factory()->active()->has(Group::factory())->create();
-
-        postJson(route('client.integrations.lixi.applications.create'), headers: [
-            RequestHeader::NodifiGroupId->value => $group->id,
-            RequestHeader::NodifiUserId->value => $user->id,
-        ])->assertForbidden();
-    });
-
-    it('disallows access to inactive users in accessible groups', function () {
-        /** @var \App\Models\Passport\Client */
-        $client = test()->createClient();
-
-        Passport::actingAsClient(client: $client, scopes: [
-            Scope::LoanOptionsIntegration->value,
-        ]);
-
-        $group = Group::factory()->hasAttached($client)->create();
-        $user = User::factory()->inactive()->hasAttached($group)->create();
-
-        postJson(route('client.integrations.lixi.applications.create'), headers: [
-            RequestHeader::NodifiGroupId->value => $group->id,
-            RequestHeader::NodifiUserId->value => $user->id,
-        ])->assertForbidden();
     });
 
     it('allows access to accessible groups and their users', function () {

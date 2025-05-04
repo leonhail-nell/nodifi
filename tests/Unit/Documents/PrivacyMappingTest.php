@@ -22,7 +22,10 @@ use Tests\TenantedTestCase;
 uses(
     TenantedTestCase::class,
     MocksForrest::class,
-)->group('Slow');
+)->group(
+    'DocumentGeneration',
+    'DocumentGeneration-PrivacyDisclosure'
+);
 
 /**
  * These tests interact with SalesForce with "live" (test) data that
@@ -57,6 +60,8 @@ it('maps partner that is a credit licensee', function () {
         'partnerLegalEntityName' => 'Janes Finance Pty Ltd',
         'partnerPhone' => '0400000000',
         'partnerFullAddress' => '123 Fake Street, ADELAIDE SA 5000 Australia',
+        'customerSignature' => '[[s|1]]',
+        'dateSigned' => '[[d|1]]',
     ]);
 });
 
@@ -82,6 +87,8 @@ it('maps an introducer that is a credit rep of a license', function () {
         'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',
         'customerName' => 'Jane Smith',
         'partnerPhone' => 'N/A',
+        'customerSignature' => '[[s|1]]',
+        'dateSigned' => '[[d|1]]',
     ]);
 });
 
@@ -107,6 +114,8 @@ it('maps an introducer that is an employee of a credit license', function () {
         'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',
         'customerName' => 'Jane Smith',
         'partnerPhone' => 'N/A',
+        'customerSignature' => '[[s|1]]',
+        'dateSigned' => '[[d|1]]',
     ]);
 });
 
@@ -151,5 +160,7 @@ it('gets data from mycrm to generate a privacy disclosure', function () {
         'partnerFullAddress' => '123 Main Street, ADELAIDE SA 5000 Australia',
         'partnerPhone' => '1300 000 000',
         'customerName' => 'Jane Smith',
+        'customerSignature' => '[[s|1]]',
+        'dateSigned' => '[[d|1]]',
     ]);
 });

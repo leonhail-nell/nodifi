@@ -20,7 +20,9 @@ use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\FillApplicationRolesController;
+use App\Http\Controllers\Api\Integrations\CreateCreditGuideAndQuoteController;
 use App\Http\Controllers\Api\Integrations\CreateLixiApplicationController;
+use App\Http\Controllers\Api\Integrations\CreatePrivacyDisclosureController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\NodifiServicesController;
@@ -111,11 +113,22 @@ Route::middleware('client')->prefix('client')->name('client.')->middleware('requ
             InitializeTenancyByDomain::class,
             PreventAccessFromCentralDomains::class,
             'throttle:tenant',
-            'client:'.Scope::LoanOptionsIntegration->value,
         ])
         ->group(function () {
-            Route::prefix('lixi')->name('lixi.')->group(function () {
-                Route::post('/applications', CreateLixiApplicationController::class)->name('applications.create');
+            Route::middleware('client:'.Scope::LoanOptionsIntegration->value)->group(function () {
+                Route::prefix('lixi')->name('lixi.')->group(function () {
+                    Route::post('/applications', CreateLixiApplicationController::class)->name('applications.create');
+                });
+            });
+
+            Route::prefix('documents')->name('documents.')->group(function () {
+                Route::post('/privacy-disclosure', CreatePrivacyDisclosureController::class)
+                    ->middleware('client:'.Scope::CreatePrivacyDisclosure->value)
+                    ->name('privacy-disclosure.create');
+
+                Route::post('/credit-guide', CreateCreditGuideAndQuoteController::class)
+                    ->middleware('client:'.Scope::CreateCreditGuideAndQuote->value)
+                    ->name('credit-guide.create');
             });
         });
 });

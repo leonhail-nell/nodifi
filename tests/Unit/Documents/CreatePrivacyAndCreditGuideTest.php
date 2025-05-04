@@ -18,6 +18,7 @@ use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
 use App\Documents\PrivacyDisclosure as DocumentsPrivacyDisclosure;
 use App\Documents\SalesforceCreditGuideAndQuote;
 use App\Models\Application\Application;
+use App\Models\Application\Group as ApplicationGroup;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
@@ -135,7 +136,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             $partner
         );
 
-        $this->privacyDisclosure = new DocumentsPrivacyDisclosure(
+        $this->privacyDisclosure = DocumentsPrivacyDisclosure::forApplicationApplicant(
             $application,
             $application->primaryApplicant(),
             'ACL Holder',
@@ -360,7 +361,14 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $lender2 = Lender::factory()->create();
         $application->group->lenders()->sync([$lender1->id => ['show_on_privacy' => true], $lender2->id => ['show_on_privacy' => false]]);
 
-        $document = new \App\Documents\PrivacyDisclosure($application, $person, 'Entity Name', 'ABN', 'Address', 'Phone');
+        $document = new \App\Documents\PrivacyDisclosure(
+            $person->fullname(),
+            'Entity Name',
+            'ABN',
+            'Address',
+            'Phone',
+            $application->group->lendersForPrivacy,
+        );
 
         expect($document->data()['lenders'])->toHaveCount(1)
             ->and($document->data()['lenders'][0])->id->toBe($lender1->id);
@@ -383,8 +391,76 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             ])
         );
 
-        $document = new \App\Documents\PrivacyDisclosure($application, $person, 'Entity Name', 'ABN', 'Address', 'Phone');
+        $document = new \App\Documents\PrivacyDisclosure(
+            $person->fullname(),
+            'Entity Name',
+            'ABN',
+            'Address',
+            'Phone',
+            collect()
+        );
 
         expect($document->data()['customerName'])->toBe('Allison Hermiston Hirthe');
+    }
+
+    #[Test]
+    public function it_sets_default_fields(): void
+    {
+        $this->travelTo('2025-04-30');
+
+        $group = ApplicationGroup::factory()->create();
+
+        $document = \App\Documents\PrivacyDisclosure::forExternalCollaborator(
+            partner: $group,
+            applicantName: 'Test Person',
+            dateSigned: null,
+            signature: null,
+            currentDate: null,
+        );
+
+        expect($document->data())
+            ->{'dateSigned'}->toBe('[[d|1]]')
+            ->{'signature'}->toBe('[[s|1]]')
+            ->{'currentDate'}->toBe('30-04-2025');
+    }
+
+    #[Test]
+    public function it_sets_default_fields_when_passed_empty_strings(): void
+    {
+        $this->travelTo('2025-04-30');
+
+        $group = ApplicationGroup::factory()->create();
+
+        $document = \App\Documents\PrivacyDisclosure::forExternalCollaborator(
+            partner: $group,
+            applicantName: 'Test Person',
+            dateSigned: '',
+            signature: '',
+            currentDate: '',
+        );
+
+        expect($document->data())
+            ->{'dateSigned'}->toBe('[[d|1]]')
+            ->{'signature'}->toBe('[[s|1]]')
+            ->{'currentDate'}->toBe('30-04-2025');
+    }
+
+    #[Test]
+    public function it_uses_fields_when_specified(): void
+    {
+        $group = ApplicationGroup::factory()->create();
+
+        $document = \App\Documents\PrivacyDisclosure::forExternalCollaborator(
+            partner: $group,
+            applicantName: 'Test Person',
+            dateSigned: 'APPLICANT_SIGNED',
+            signature: 'APPLICANT_SIGNATURE',
+            currentDate: '2025-05-01',
+        );
+
+        expect($document->data())
+            ->{'dateSigned'}->toBe('APPLICANT_SIGNED')
+            ->{'signature'}->toBe('APPLICANT_SIGNATURE')
+            ->{'currentDate'}->toBe('2025-05-01');
     }
 }

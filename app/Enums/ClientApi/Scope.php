@@ -8,6 +8,10 @@ enum Scope: string
 {
     case LoanOptionsIntegration = 'api.integration.loanoptions';
 
+    case CreateCreditGuideAndQuote = 'documents.credit-guide.create';
+
+    case CreatePrivacyDisclosure = 'documents.privacy-disclosure.create';
+
     case ReadTeamMembers = 'groups:team-members.read';
 
     case SubmitLeads = 'leads.submit';

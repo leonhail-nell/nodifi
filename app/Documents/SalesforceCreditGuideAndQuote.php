@@ -19,8 +19,13 @@ class SalesforceCreditGuideAndQuote extends CreditGuideAndQuote
         private Person|Business $applicant,
         private Relationship $user,
         private Partner $partner,
+        private ?string $customerSignature = null,
+        private ?string $dateSigned = null,
     ) {
-        parent::__construct($application, $applicant);
+        parent::__construct((string) $applicant->name());
+
+        $this->customerSignature = filled($this->customerSignature) ? $this->customerSignature : '[[s|1]]';
+        $this->dateSigned = filled($this->dateSigned) ? $this->dateSigned : '[[d|1]]';
     }
 
     public function data(): array
@@ -65,6 +70,8 @@ class SalesforceCreditGuideAndQuote extends CreditGuideAndQuote
             'creditRepLender4' => $this->partner->Top_6_Lender_4__c,
             'creditRepLender5' => $this->partner->Top_6_Lender_5__c,
             'creditRepLender6' => $this->partner->Top_6_Lender_6__c,
+            'customerSignature' => $this->customerSignature,
+            'dateSigned' => $this->dateSigned,
         ];
     }
 }

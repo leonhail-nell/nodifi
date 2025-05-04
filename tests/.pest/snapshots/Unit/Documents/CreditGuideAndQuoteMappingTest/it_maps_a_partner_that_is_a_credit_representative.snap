@@ -34,5 +34,7 @@
     "creditRepLender3": "Firstmac",
     "creditRepLender4": "Finance 1",
     "creditRepLender5": "Pepper",
-    "creditRepLender6": "ING"
+    "creditRepLender6": "ING",
+    "customerSignature": "[[s|1]]",
+    "dateSigned": "[[d|1]]"
 }

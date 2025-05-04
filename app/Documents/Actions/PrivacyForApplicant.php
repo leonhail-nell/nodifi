@@ -28,7 +28,12 @@ class PrivacyForApplicant
         $partner = Partner::find($relationship?->Partner__c);
         throw_if(is_null($partner), DocumentGenerationFailed::noPartner($person->application));
 
-        return new PrivacyDisclosure(
+        throw_unless(
+            $person->application,
+            DocumentGenerationFailed::missingData(static::class, 'Person is not linked with an application'),
+        );
+
+        return PrivacyDisclosure::forApplicationApplicant(
             $person->application,
             $person,
             $partner->Legal_Entity_Name_Text__c,
@@ -45,7 +50,7 @@ class PrivacyForApplicant
             DocumentGenerationFailed::missingData(static::class, 'Application missing Loan Writer\'s default Group')
         );
 
-        return new PrivacyDisclosure(
+        return PrivacyDisclosure::forApplicationApplicant(
             application: $person->application,
             applicant: $person,
             partnerLegalEntityName: $partner->name,

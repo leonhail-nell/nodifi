@@ -21,6 +21,9 @@ use Throwable;
 #[Group('Integration Partners')]
 class CreateLixiApplicationController
 {
+    /**
+     * Create an application from a Lixi CAL request.
+     */
     #[
         HeaderParameter(
             name: RequestHeader::NodifiGroupId->value,

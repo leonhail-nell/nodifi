@@ -56,7 +56,22 @@ class CreditGuideAndQuote
 
     protected function createWithDataFromMyCRM(Person $person): Documents\CreditGuideAndQuote
     {
-        $userId = (int) $person->application?->loan_writer->mycrm_id;
+        throw_if(
+            is_null($person->application),
+            DocumentGenerationFailed::noApplication()
+        );
+
+        throw_if(
+            is_null($person->application->loan_writer),
+            DocumentGenerationFailed::noLicensee($person->application)
+        );
+
+        throw_if(
+            is_null($person->application->loan_writer->defaultGroup),
+            DocumentGenerationFailed::noPartner($person->application)
+        );
+
+        $userId = (int) $person->application->loan_writer->mycrm_id;
 
         $connector = $this->mycrm->onBehalfOfUser($userId);
 
@@ -64,8 +79,9 @@ class CreditGuideAndQuote
         $topLenders = $connector->brokers()->topLenders($userId);
 
         return new Documents\MyCRMCreditGuideAndQuote(
-            application: $person->application,
-            applicant: $person,
+            applicantName: (string) $person->name(),
+            creditRep: $person->application->loan_writer->defaultGroup,
+            loanWriter: $person->application->loan_writer,
             creditLicense: $creditLicense,
             topLenders: $topLenders,
         );

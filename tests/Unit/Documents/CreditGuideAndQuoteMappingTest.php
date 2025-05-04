@@ -25,7 +25,11 @@ use Tests\TenantedTestCase;
 uses(
     TenantedTestCase::class,
     MocksForrest::class,
-)->group('Slow');
+)->group(
+    'Slow',
+    'DocumentGeneration',
+    'DocumentGeneration-CreditGuide'
+);
 
 beforeEach(function () {
     Date::setTestNow('2024-01-10');

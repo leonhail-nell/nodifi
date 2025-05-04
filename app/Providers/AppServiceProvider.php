@@ -2,15 +2,10 @@
 
 namespace App\Providers;
 
-use App\Auth\MyCrmGuard;
-use App\Enums\ClientApi\Scope;
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
-use App\Models\Passport\Client;
-use App\Models\Passport\Token;
 use App\MyCRM\MyCrm;
 use App\Nodifi\NodifiData;
-use App\Observers\TokenObserver;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Dedoc\Scramble\Scramble;
@@ -23,7 +18,6 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
@@ -126,7 +120,7 @@ class AppServiceProvider extends ServiceProvider
 
         Passport::ignoreRoutes();
 
-        $this->bootAuth();
+        $this->app->register(PassportServiceProvider::class);
         $this->configureRateLimiting();
 
         Scramble::configure()
@@ -135,6 +129,8 @@ class AppServiceProvider extends ServiceProvider
                     'api/v2/client/leads',
                     'api/client/referrals',
                     'api/client/lixi/applications',
+                    'api/client/documents/credit-guide',
+                    'api/client/documents/privacy-disclosure',
                     'oauth/token',
                 ]);
             })
@@ -145,36 +141,6 @@ class AppServiceProvider extends ServiceProvider
             });
 
         RequestException::dontTruncate();
-    }
-
-    public function bootAuth(): void
-    {
-        // Observe token creation to add two factor authentication checks.
-        Token::observe(TokenObserver::class);
-
-        Passport::useTokenModel(Token::class);
-        Passport::useClientModel(Client::class);
-
-        // Laravel Passport
-        Passport::loadKeysFrom(storage_path('/'));
-
-        // expiry
-        Passport::tokensExpireIn(Date::now()->addMinutes((int) config('passport.token_expires_in')));
-        Passport::personalAccessTokensExpireIn(Date::now()->addMinutes((int) config('passport.personal_access_token_expires_in')));
-
-        // Disabled by default in Passport 12.x, but we're still using it for the foreseeable future.
-        Passport::enablePasswordGrant();
-
-        Passport::tokensCan([
-            Scope::ReadTeamMembers->value => 'Read broker team members in a group.',
-            Scope::SubmitLeads->value => 'Submit application Lead records.',
-            Scope::SubmitReferral->value => 'Submit a referral through the Asset Finance Exchange.',
-            Scope::LoanOptionsIntegration->value => 'API integration for loanoptions.ai.',
-        ]);
-
-        Auth::extend('mycrm', fn () => new MyCrmGuard(request()->bearerToken() ?? ''));
-
-        Passport::ignoreRoutes();
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BoxController;
+use App\Models\Application\Group;
 use Illuminate\Support\Facades\Route;
 
 /*

@@ -16,7 +16,10 @@ use App\Models\Salesforce\Relationship;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group(
+    'DocumentGeneration',
+    'DocumentGeneration-CreditProposalDisclosure'
+);
 
 beforeEach(function () {
     Date::setTestNow('2024-01-10');

@@ -34,5 +34,7 @@
     "creditRepLender3": null,
     "creditRepLender4": null,
     "creditRepLender5": null,
-    "creditRepLender6": null
+    "creditRepLender6": null,
+    "customerSignature": "[[s|1]]",
+    "dateSigned": "[[d|1]]"
 }

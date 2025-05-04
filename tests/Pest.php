@@ -22,6 +22,7 @@
 |
 */
 
+use Illuminate\Foundation\Http\FormRequest;
 use PHPUnit\Framework\Assert;
 use Saloon\Http\Request;
 use Saloon\Laravel\Facades\Saloon;
@@ -95,6 +96,27 @@ expect()->extend('toHaveHeader', function (\BackedEnum|string $name, mixed $expe
         $expected,
         "Expected header `{$name}` to equal `{$expected}`. Got `{$actual}`",
     );
+});
+
+/**
+ * @link https://github.com/jasonmccreary/laravel-test-assertions/blob/master/src/Traits/AdditionalAssertions.php#L14-L32
+ */
+expect()->extend('toUseFormRequest', function (string $method, string $formRequest) {
+    expect(is_subclass_of($formRequest, FormRequest::class))->toBeTrue();
+
+    try {
+        $reflector = new ReflectionClass($this->value);
+        $action = $reflector->getMethod($method);
+    } catch (ReflectionException $e) {
+        Assert::fail(sprintf('Controller action `%s@%s` could not be found', $this->value, $method));
+    }
+
+    expect($action->isPublic())->toBeTrue("Method `{$method}` is not public. Controller methods must be public.");
+
+    expect(collect($action->getParameters()))->contains(function ($parameter) use ($formRequest) {
+        return $parameter->getType() instanceof ReflectionNamedType
+            && (($name = $parameter->getType()->getName()) === $formRequest || is_subclass_of($name, $formRequest));
+    })->toBeTrue("Method `{$method}` does not use the `{$formRequest}` form request.");
 });
 
 /*

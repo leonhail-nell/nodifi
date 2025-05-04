@@ -32,5 +32,7 @@
     "creditRepLender3": "Macquarie",
     "creditRepLender4": "National Australia Bank",
     "creditRepLender5": "Beyond Bank",
-    "creditRepLender6": "BankWest"
+    "creditRepLender6": "BankWest",
+    "customerSignature": "[[s|1]]",
+    "dateSigned": "[[d|1]]"
 }

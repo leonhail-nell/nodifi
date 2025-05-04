@@ -6,17 +6,13 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
-use App\Models\Application\Application;
-use App\Models\Application\Business;
-use App\Models\Application\Person;
 
 abstract class CreditGuideAndQuote implements CanGeneratePdf, Document
 {
     use DefaultPdfGenerator;
 
     public function __construct(
-        private Application $application,
-        private Person|Business $applicant,
+        private string $applicantName,
     ) {}
 
     public function pdfTemplate(): string
@@ -26,10 +22,6 @@ abstract class CreditGuideAndQuote implements CanGeneratePdf, Document
 
     public function name(): string
     {
-        return sprintf(
-            'Credit Guide and Quote for Application %s and Applicant %s',
-            $this->application->applicationName(),
-            $this->applicant->name()
-        );
+        return "Credit Guide and Quote for Applicant {$this->applicantName}";
     }
 }

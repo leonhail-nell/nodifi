@@ -3401,11 +3401,6 @@ parameters:
 			path: app/Documents/Actions/BuildBestInterestDutyDocument.php
 
 		-
-			message: "#^Cannot access property \\$mycrm_id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
 			message: "#^Parameter \\#1 \\$application of static method App\\\\Documents\\\\Exceptions\\\\DocumentGenerationFailed\\:\\:noAccount\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/CreditGuideAndQuote.php
@@ -3417,11 +3412,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$application of static method App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:forApplication\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
-			message: "#^Parameter \\$application of class App\\\\Documents\\\\MyCRMCreditGuideAndQuote constructor expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/CreditGuideAndQuote.php
 
@@ -3479,11 +3469,6 @@ parameters:
 			message: "#^Parameter \\$relationship of class App\\\\Documents\\\\SalesforceCreditProposalDisclosureDocument constructor expects App\\\\Models\\\\Salesforce\\\\Relationship, App\\\\Models\\\\Salesforce\\\\Relationship\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/CreditProposalDisclosure.php
-
-		-
-			message: "#^Parameter \\#1 \\$application of class App\\\\Documents\\\\PrivacyDisclosure constructor expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
 
 		-
 			message: "#^Parameter \\#1 \\$application of static method App\\\\Documents\\\\Exceptions\\\\DocumentGenerationFailed\\:\\:noPartner\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"

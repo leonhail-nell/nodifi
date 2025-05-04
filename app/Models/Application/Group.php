@@ -37,6 +37,7 @@ use Illuminate\Support\Str;
 /**
  * @property-read string $full_address
  * @property \App\Data\Groups\GroupSettingsData $settings
+ * @property \Illuminate\Support\Collection<int, \App\Models\Application\Lender> $lendersForPrivacy
  */
 #[
     LodataIdentifier('Groups'),

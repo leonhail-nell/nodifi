@@ -186,14 +186,14 @@
                 <td class="text-bottom" style="position: relative; width: 66%">
                     <p style="position: relative; margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">
                         &nbsp;
-                        <div style="position: absolute; top: -19px; left: 0px; font-size: 33px; color: white; z-index: -1;">[[s|1]]</div>
+                        <div style="position: absolute; top: -19px; left: 0px; font-size: 33px; color: white; z-index: -1;">{{$signature}}</div>
                     </p>
                 </td>
             </tr>
 
             <tr>
                 <td style="width: 33%"><p class="text-sm font-bold">Date Signed:</p></td>
-                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">&nbsp;[[d|1]]</p></td>
+                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">&nbsp;{{$dateSigned}}</p></td>
             </tr>
         </table>
     </div>

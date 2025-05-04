@@ -11,6 +11,7 @@ use App\Documents\Enums\PdfGenerator;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\Factory;
 
 class Documents
 {
@@ -23,9 +24,19 @@ class Documents
     private array $pdfGenerators;
 
     public function __construct(
+        private Factory $view,
         PdfGeneratorInterface ...$pdfGenerators,
     ) {
         $this->pdfGenerators = $pdfGenerators;
+    }
+
+    public function generateHtml(Document&CanGeneratePdf $document): static
+    {
+        $this->contentType = 'text/html';
+        $this->contentName = "{$document->name()}.html";
+        $this->content = $this->view->make($document->pdfTemplate(), $document->data())->render();
+
+        return $this;
     }
 
     public function generatePdf(Document&CanGeneratePdf $document, ?PdfGenerator $pdfGenerator = null): static
@@ -54,6 +65,15 @@ class Documents
         return new Response($this->content, 200, [
             'Content-Type' => $this->contentType,
             'Content-Disposition' => "attachment; filename=\"{$this->contentName}\"",
+        ]);
+    }
+
+    public function html(): Response
+    {
+        $this->checkDocumentGenerated();
+
+        return new Response($this->content, 200, [
+            'Content-Type' => $this->contentType,
         ]);
     }
 
