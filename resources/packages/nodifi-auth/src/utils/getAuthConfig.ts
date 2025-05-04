@@ -2,8 +2,8 @@ import { AuthConfig } from "../types/auth.types";
 
 export const getAuthConfig = (): AuthConfig => {
   return {
-    domain: window.appConfig.oauthDomain,
-    clientId: window.appConfig.oauthClientId,
+    domain: import.meta.env.VITE_OAUTH_DOMAIN || "",
+    clientId: import.meta.env.VITE_OAUTH_CLIENT_ID || "",
     redirectUri:
       typeof window !== "undefined" ? `${window.location.origin}/callback` : "",
     scope: "",

@@ -15,28 +15,118 @@
         "^typecheck"
       ]
     },
-    "build": {
+    "build:prod": {
+      "env": [
+        "VITE_PROD_API_URL",
+        "VITE_PROD_NODIFI_OAUTH_DOMAIN",
+        "VITE_PROD_NODIFI_OAUTH_CLIENT_ID",
+        "VITE_S3_URL"
+      ],
       "dependsOn": [
-        "^build"
+        "^build:prod"
+      ],
+      "outputs": [
+        "dist/**",
+        "../../../public/**"
+      ],
+      "cache": false
+    },
+    "build:staging": {
+      "env": [
+        "VITE_STAGING_API_URL",
+        "VITE_STAGING_NODIFI_OAUTH_DOMAIN",
+        "VITE_STAGING_NODIFI_OAUTH_CLIENT_ID",
+        "VITE_S3_URL"
+      ],
+      "dependsOn": [
+        "^build:staging"
       ],
       "outputs": [
         "dist/**",
         "../../../public/**"
       ]
     },
-    "test": {
+    "build:staging-mycrm": {
       "env": [
-        "LARAVEL_BYPASS_ENV_CHECK"
+        "VITE_STAGING_MYCRM_API_URL",
+        "VITE_STAGING_MYCRM_NODIFI_OAUTH_DOMAIN",
+        "VITE_STAGING_MYCRM_NODIFI_OAUTH_CLIENT_ID",
+        "VITE_S3_URL"
       ],
+      "dependsOn": [
+        "^build:staging-mycrm"
+      ],
+      "outputs": [
+        "dist/**",
+        "../../../public/**"
+      ],
+      "cache": false
+    },
+    "build:staging-nodificrm": {
+      "env": [
+        "VITE_STAGING_NODIFICRM_API_URL",
+        "VITE_STAGING_NODIFICRM_NODIFI_OAUTH_DOMAIN",
+        "VITE_STAGING_NODIFICRM_NODIFI_OAUTH_CLIENT_ID",
+        "VITE_S3_URL"
+      ],
+      "dependsOn": [
+        "^build:staging-nodificrm"
+      ],
+      "outputs": [
+        "dist/**",
+        "../../../public/**"
+      ],
+      "cache": false
+    },
+    "build:review": {
+      "env": [
+        "VITE_REVIEW_API_URL",
+        "VITE_REVIEW_NODIFI_OAUTH_DOMAIN",
+        "VITE_REVIEW_NODIFI_OAUTH_CLIENT_ID",
+        "VITE_S3_URL"
+      ],
+      "dependsOn": [
+        "^build:review"
+      ],
+      "outputs": [
+        "dist/**",
+        "../../../public/**"
+      ],
+      "cache": false
+    },
+    "build:dev": {
+      "env": [
+        "VITE_DEV_API_URL",
+        "VITE_DEV_NODIFI_OAUTH_DOMAIN",
+        "VITE_DEV_NODIFI_OAUTH_CLIENT_ID",
+        "VITE_S3_URL"
+      ],
+      "dependsOn": [
+        "^build:dev"
+      ],
+      "outputs": [
+        "../../../public/**"
+      ],
+      "cache": false
+    },
+    "test": {
       "dependsOn": [
         "//#generate",
         "^test"
       ]
     },
     "dev": {
+      "env": [
+        "VITE_DEV_NODIFI_OAUTH_DOMAIN",
+        "VITE_DEV_NODIFI_OAUTH_CLIENT_ID",
+        "VITE_DEV_AFX_OAUTH_DOMAIN",
+        "VITE_DEV_AFX_OAUTH_CLIENT_ID",
+        "VITE_DEV_API_URL",
+        "VITE_S3_URL"
+      ],
       "dependsOn": [
         "//#generate",
-        "^build"
+        "^build:dev"
       ],
       "cache": false,
       "persistent": true
