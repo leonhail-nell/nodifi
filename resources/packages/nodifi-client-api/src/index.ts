@@ -99,5 +99,5 @@ const createClientApi = (config: ClientApiConfig): ClientApiInterface => {
 };
 
 export const clientApi = createClientApi({
-  apiUrl: import.meta.env.VITE_API_URL,
+  apiUrl: window.appConfig.apiUrl || "",
 });

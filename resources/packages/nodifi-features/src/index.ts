@@ -1,4 +1,4 @@
-/// <reference types="@nodifi/types/src/generated" />
+/// <reference types="@nodifi/types" />
 
 export { AbnLookup } from './AbnLookup/AbnLookup.component';
 export { AccountDetails } from './AccountDetails/AccountDetails.component';

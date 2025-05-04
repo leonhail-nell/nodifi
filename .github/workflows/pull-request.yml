@@ -290,7 +290,7 @@ jobs:
           composer install --no-progress --prefer-dist --optimize-autoloader
       - uses: oven-sh/setup-bun@v2
       - run: bun install
-      - run: bun typecheck
+      - run: bun run typecheck
   vitest:
     runs-on: ubuntu-latest
     needs: ["changed-files"]
@@ -318,7 +318,7 @@ jobs:
             node_modules
             resources/apps/nodifi-inertia/node_modules
             resources/packages/nodifi-features/node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/yarn.lock') }}
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
         run: |
@@ -334,8 +334,8 @@ jobs:
         env:
           LARAVEL_BYPASS_ENV_CHECK: 1
         run: |
-          bun --filter @nodifi/inertia test
-          bun --filter @nodifi/ui test
+          bun run --filter @nodifi/inertia test
+          bun run --filter @nodifi/ui test
   lint:
     runs-on: ubuntu-latest
     needs: ["changed-files"]
@@ -356,7 +356,7 @@ jobs:
           restore-keys: ${{ runner.os }}-node-modules-
       - uses: oven-sh/setup-bun@v2
       - run: bun install
-      - run: bun lint
+      - run: bun run lint
   cypress:
     runs-on: ubuntu-latest-16-cores
     timeout-minutes: 60

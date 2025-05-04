@@ -1,18 +1,3 @@
-/// <reference types="@nodifi/types/src/generated" />
-
-declare global {
-  interface Window {
-    inertiaToken: string;
-    auth: {
-      authStateManager: {
-        getAuthState: () => {
-          accessToken: {
-            accessToken: string;
-          };
-        };
-      };
-    };
-  }
-}
+/// <reference types="@nodifi/types" />
 
 export * from "./auth.types";

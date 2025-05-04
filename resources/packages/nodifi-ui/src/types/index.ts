@@ -1,4 +1,4 @@
-/// <reference types="@nodifi/types/src/generated" />
+/// <reference types="@nodifi/types" />
 
 export * from './abn';
 export * from './assetFinanceExchange';

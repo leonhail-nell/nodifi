@@ -126,8 +126,8 @@ jobs:
       - run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
           bun install
-          bun generate
-          bun build:prod
+          bun run generate
+          bun run build
         env:
           VITE_S3_URL: ${{ vars.S3_URL }}
           VITE_PROD_NODIFI_OAUTH_DOMAIN: ${{ vars.PROD_NODIFI_OAUTH_DOMAIN }}

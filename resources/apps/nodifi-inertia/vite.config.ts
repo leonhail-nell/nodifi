@@ -1,3 +1,4 @@
+import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { resolve } from 'path';
@@ -5,10 +6,9 @@ import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const folderMode = mode.toLowerCase().replace(/_/g, '-');
 
   return {
-    base: `/${folderMode}-nodifi-inertia/`,
+    base: `/nodifi-inertia/`,
     define: {
       'process.env.NODE_ENV': JSON.stringify(env.NODE_ENV),
     },
@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
         input: './src/app.ts',
         refresh: true,
       }),
+      react(),
       vue({
         template: {
           transformAssetUrls: {
@@ -31,7 +32,7 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'esnext',
       sourcemap: env.NODE_ENV === 'development',
-      outDir: `../../../public/${folderMode}-nodifi-inertia`,
+      outDir: `../../../public/nodifi-inertia`,
       emptyOutDir: true,
       rollupOptions: {
         input: resolve(__dirname, 'src/app.ts'),

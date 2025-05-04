@@ -26,4 +26,10 @@ return [
         'Resources' => App\Http\Helpers\JsonApi\Resources::class,
         'Salesforce' => App\Nodifi\Salesforce\Salesforce::class,
     ])->toArray(),
+
+    'bundle_config' => [
+        'oauth_domain' => env('APP_OAUTH_DOMAIN', ''),
+        'oauth_client_id' => env('APP_OAUTH_CLIENT_ID', ''),
+        'api_url' => env('APP_API_URL', ''),
+    ],
 ];
