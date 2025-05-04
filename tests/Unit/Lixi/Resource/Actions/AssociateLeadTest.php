@@ -369,4 +369,51 @@ describe(AssociateLead::class, function () {
             ->lead->introducer_business_name->toBe('Loan Options Broker')
             ->lead->introducer_business_abn->toBeNull();
     });
+
+    it('handles missing introducer with referral hub set', function () {
+        Queue::fake();
+
+        $traveler = LixiTraveler::make()
+            ->setApplication($application = Application::factory()->create())
+            ->setLixiPackage(LixiPackage::make([
+                'Package' => [
+                    'Content' => [
+                        'Application' => [
+                            'PersonApplicant' => [
+                                [
+                                    '@ApplicantType' => 'Borrower',
+                                    'Contact' => [
+                                        'EmailAddress' => [
+                                            [
+                                                '@Email' => 'first.borrower@nodifi.test',
+                                            ],
+                                        ],
+                                        'Mobile' => [
+                                            '@Number' => '0487654321',
+                                        ],
+                                    ],
+                                    'PersonName' => [
+                                        '@FirstName' => 'Person',
+                                        '@Surname' => 'Applicant',
+                                    ],
+                                ],
+                            ],
+                            'SalesChannel' => [],
+                        ],
+                    ],
+                ],
+            ]))
+            ->setReferralHub(ReferralHub::factory()->create());
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+
+        expect($application)
+            ->lead->not->toBeNull()
+            ->lead->introducer_first_name->toBeNull()
+            ->lead->introducer_last_name->toBeNull()
+            ->lead->introducer_email->toBeNull()
+            ->lead->introducer_phone->toBeNull()
+            ->lead->introducer_business_name->toBeNull()
+            ->lead->introducer_business_abn->toBeNull();
+    });
 });

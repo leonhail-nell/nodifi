@@ -249,8 +249,8 @@ class AssociateLead extends LixiAction
     private function privateIntroducer(): array
     {
         return [
-            'introducer_first_name' => Str::of((string) $this->introducer->contactName)->before(' ')->toString(),
-            'introducer_last_name' => Str::of((string) $this->introducer->contactName)->after(' ')->toString(),
+            'introducer_first_name' => Str::of((string) $this->introducer->contactName)->before(' ')->toString() ?: null,
+            'introducer_last_name' => Str::of((string) $this->introducer->contactName)->after(' ')->toString() ?: null,
             'introducer_email' => null,
             'introducer_phone' => null,
             'introducer_business_name' => $this->introducer->companyName,
@@ -274,8 +274,7 @@ class AssociateLead extends LixiAction
             return false;
         }
 
-        /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer $introducer */
-        $this->introducer = $introducer;
+        $this->introducer = $introducer ?: new Introducer();
 
         // If the introducerID is missing at this point, this is not a Tick and Flick.
         // No need to proceed with associating a lead as this is a full application.
