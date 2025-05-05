@@ -25,8 +25,10 @@ class UploadUrlToBox implements ShouldQueue
     use SerializesModels;
     use TagsJobs;
 
+    protected Models\Box $box;
+
     public function __construct(
-        protected Models\Box $destination,
+        protected Models\Application $application,
         protected string $url,
         protected string $filename,
     ) {}
@@ -37,16 +39,7 @@ class UploadUrlToBox implements ShouldQueue
             return null;
         }
 
-        info('Uploading {file} to Box {folder}', [
-            'file' => $this->filename,
-            'folder' => $this->destination->folder,
-        ]);
-
-        if (blank($this->destination->folder)) {
-            info('Box folder for {application} does not exist. Releasing.', [
-                'application' => $this->destination->application_id,
-            ]);
-
+        if ($this->ensureBoxFolderExists() === false) {
             $this->release(10);
 
             return null;
@@ -54,18 +47,48 @@ class UploadUrlToBox implements ShouldQueue
 
         if (filter_var($this->url, FILTER_VALIDATE_URL) === false) {
             info('Not uploading {filename} to folder {folder}. Invalid URL.', [
-                'application' => $this->destination->application_id,
+                'application' => $this->application->id,
                 'filename' => $this->filename,
-                'folder' => $this->destination->folder,
+                'folder' => $this->box->folder,
             ]);
 
             return null;
         }
 
+        if (is_null($this->box->folder)) {
+            info('Box folder for {application} does not exist. Releasing.', [
+                'application' => $this->application->id,
+            ]);
+
+            $this->release(10);
+
+            return null;
+        }
+
+        info('Uploading {file} to Box {folder}', [
+            'file' => $this->filename,
+            'folder' => $this->box->folder,
+        ]);
+
         return $box->uploadFromContent(
             filename: $this->filename,
             content: Http::get($this->url)->body(),
-            destinationFolderId: $this->destination->folder
+            destinationFolderId: $this->box->folder
         );
+    }
+
+    private function ensureBoxFolderExists(): bool
+    {
+        if (is_null($this->application->box)) {
+            info('Box relationship for {application} does not exist. Releasing.', [
+                'application' => $this->application->id,
+            ]);
+
+            return false;
+        }
+
+        $this->box = $this->application->box;
+
+        return true;
     }
 }

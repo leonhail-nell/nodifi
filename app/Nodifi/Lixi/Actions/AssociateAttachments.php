@@ -13,16 +13,12 @@ class AssociateAttachments extends LixiAction
 {
     public function execute(): void
     {
-        if (is_null($box = $this->getApplication()->box)) {
-            return;
-        }
-
         $delay = now()->addMinute();
 
         Bus::batch(
             $this->getPackage()->attachments()
                 ->reject(fn (Attachment $attachment) => blank($attachment->URI))
-                ->map(function (Attachment $attachment) use ($box, $delay) {
+                ->map(function (Attachment $attachment) use ($delay) {
                     if (collect($attachment->content)->first()?->isPrivacyGuide()) {
                         return (new UploadPrivacyFromUrlToBox(
                             application: $this->getApplication(),
@@ -32,7 +28,7 @@ class AssociateAttachments extends LixiAction
                     }
 
                     return (new UploadUrlToBox(
-                        destination: $box,
+                        application: $this->getApplication(),
                         url: (string) $attachment->URI,
                         filename: "{$attachment->uniqueID}_{$attachment->filename}"
                     ))->delay($delay);

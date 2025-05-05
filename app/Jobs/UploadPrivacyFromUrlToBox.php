@@ -26,7 +26,7 @@ class UploadPrivacyFromUrlToBox extends UploadUrlToBox
             return;
         }
 
-        parent::__construct($application->box, $url, $filename);
+        parent::__construct($application, $url, $filename);
     }
 
     public function handle(Box $box): ?File
