@@ -30,22 +30,6 @@ ARG VITE_WIDGET_NAME
 ARG VITE_WIDGET_DATA_URL
 ARG VITE_DATADOG_ENV=prod
 ARG VITE_DATADOG_PROXY_URL
-ARG VITE_PROD_NODIFI_OAUTH_DOMAIN
-ARG VITE_PROD_NODIFI_OAUTH_CLIENT_ID
-ARG VITE_PROD_API_URL
-ARG VITE_STAGING_NODIFI_OAUTH_DOMAIN
-ARG VITE_STAGING_NODIFI_OAUTH_CLIENT_ID
-ARG VITE_STAGING_API_URL
-ARG VITE_STAGING_MYCRM_NODIFI_OAUTH_DOMAIN
-ARG VITE_STAGING_MYCRM_NODIFI_OAUTH_CLIENT_ID
-ARG VITE_STAGING_MYCRM_API_URL
-ARG VITE_STAGING_NODIFICRM_NODIFI_OAUTH_DOMAIN
-ARG VITE_STAGING_NODIFICRM_NODIFI_OAUTH_CLIENT_ID
-ARG VITE_STAGING_NODIFICRM_API_URL
-ARG VITE_REVIEW_NODIFI_OAUTH_DOMAIN
-ARG VITE_REVIEW_NODIFI_OAUTH_CLIENT_ID
-ARG VITE_REVIEW_API_URL
-ARG VITE_BUNDLE
 
 ENV NODE_OPTIONS="--max-old-space-size=6096"
 
@@ -61,11 +45,7 @@ RUN npm i -g bun@1.2.4
 RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
     bun install && \
     bun pdf && \
-    bun build:prod && \
-    bun build:staging && \
-    bun build:staging-mycrm && \
-    bun build:staging-nodificrm && \
-    bun build:review && \
+    bun run build && \
     bun --filter @nodifi/inertia widget:build
 
 # This stage installs everything to run nodifi-data in production
@@ -114,9 +94,5 @@ RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_
 
 COPY --chown=www-data:www-data --from=node_build /app/public/assets/css /var/www/html/public/assets/css
 COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-features/dist /var/www/html/nodifi-features/dist
-COPY --chown=www-data:www-data --from=node_build /app/public/prod-nodifi-inertia /var/www/html/public/prod-nodifi-inertia
-COPY --chown=www-data:www-data --from=node_build /app/public/staging-nodifi-inertia /var/www/html/public/staging-nodifi-inertia
-COPY --chown=www-data:www-data --from=node_build /app/public/staging-mycrm-nodifi-inertia /var/www/html/public/staging-mycrm-nodifi-inertia
-COPY --chown=www-data:www-data --from=node_build /app/public/staging-nodificrm-nodifi-inertia /var/www/html/public/staging-nodificrm-nodifi-inertia
-COPY --chown=www-data:www-data --from=node_build /app/public/review-nodifi-inertia /var/www/html/public/review-nodifi-inertia
+COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-inertia /var/www/html/public/nodifi-inertia
 COPY --chown=www-data:www-data --from=node_build /app/public/widget /var/www/html/public/widget

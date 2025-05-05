@@ -6,14 +6,10 @@ import stripTestIdPlugin from './plugins/vite-strip-testid-plugin';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const envMode = mode.toUpperCase();
 
   return {
     define: {
       'process.env.NODE_ENV': JSON.stringify(env.NODE_ENV),
-      'import.meta.env.VITE_API_URL': JSON.stringify(env[`VITE_${envMode}_API_URL`] || ''),
-      'import.meta.env.VITE_OAUTH_DOMAIN': JSON.stringify(env[`VITE_${envMode}_NODIFI_OAUTH_DOMAIN`] || ''),
-      'import.meta.env.VITE_OAUTH_CLIENT_ID': JSON.stringify(env[`VITE_${envMode}_NODIFI_OAUTH_CLIENT_ID`] || ''),
     },
     plugins: [react(), stripTestIdPlugin()],
     build: {

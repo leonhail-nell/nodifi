@@ -17,9 +17,11 @@ export default defineConfig({
       bundler: 'vite',
       viteConfig: defineViteConfig({
         define: {
-          'import.meta.env.VITE_OAUTH_DOMAIN': JSON.stringify('http://localhost/'),
-          'import.meta.env.VITE_OAUTH_CLIENT_ID': JSON.stringify('0'),
-          'import.meta.env.VITE_API_URL': JSON.stringify('http://localhost/'),
+          'window.appConfig': JSON.stringify({
+            oauthDomain: 'http://localhost/',
+            oauthClientId: '0',
+            apiUrl: 'http://localhost/',
+          }),
         },
         plugins: [react()],
         resolve: {

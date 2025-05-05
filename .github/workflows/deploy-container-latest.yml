@@ -126,8 +126,8 @@ jobs:
       - run: |
           echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
           bun install
-          bun generate
-          bun build:prod
+          bun run generate
+          bun run build
         env:
           VITE_S3_URL: ${{ vars.S3_URL }}
           VITE_PROD_NODIFI_OAUTH_DOMAIN: ${{ vars.PROD_NODIFI_OAUTH_DOMAIN }}
@@ -140,6 +140,6 @@ jobs:
           NODE_OPTIONS: "--max-old-space-size=6096"
           NODE_ENV: "development"
       - run: |
-          npx datadog-ci sourcemaps upload ./public/prod-nodifi-inertia --service=inertia-frontend --release-version=${{ needs.generate-release-name.outputs.release }} --minified-path-prefix=/prod-nodifi-inertia/
+          npx datadog-ci sourcemaps upload ./public/nodifi-inertia --service=inertia-frontend --release-version=${{ needs.generate-release-name.outputs.release }} --minified-path-prefix=/nodifi-inertia/
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
