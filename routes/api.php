@@ -84,8 +84,13 @@ Route::middleware([
 });
 
 // Client credentials routes.
-Route::middleware('client')->prefix('client')->name('client.')->middleware('request.identify')->group(function () {
-    Route::prefix('referrals')->name('referrals.')->middleware(['auth:api', 'client:'.Scope::SubmitReferral->value])->group(function () {
+Route::middleware('client')->prefix('client')->name('client.')->middleware([
+    'request.identify',
+    InitializeTenancyByDomain::class,
+    PreventAccessFromCentralDomains::class,
+    'throttle:tenant']
+)->group(function () {
+    Route::prefix('referrals')->name('referrals.')->middleware(['client:'.Scope::SubmitReferral->value])->group(function () {
         Route::post('/', CreateReferralController::class)
             ->name('create');
 
@@ -110,9 +115,7 @@ Route::middleware('client')->prefix('client')->name('client.')->middleware('requ
     Route::name('integrations.')
         ->withoutMiddleware(['api', CheckClientCredentials::class])
         ->middleware([
-            InitializeTenancyByDomain::class,
-            PreventAccessFromCentralDomains::class,
-            'throttle:tenant',
+            'client:'.Scope::LoanOptionsIntegration->value,
         ])
         ->group(function () {
             Route::middleware('client:'.Scope::LoanOptionsIntegration->value)->group(function () {
