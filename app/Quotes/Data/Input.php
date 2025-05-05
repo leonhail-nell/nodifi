@@ -6,11 +6,13 @@ namespace App\Quotes\Data;
 
 use App\Data\Data;
 use App\Enums\YesNo;
+use ArrayAccess;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 
-class Input extends Data
+class Input extends Data implements ArrayAccess
 {
     public function __construct(
         public string $quoteType,
@@ -150,6 +152,59 @@ class Input extends Data
         );
 
         return $result instanceof CarbonInterface ? $result : null;
+    }
+
+    public function offsetExists(mixed $offset): bool
+    {
+        return property_exists($this, Str::of($offset)->camel()->toString());
+    }
+
+    public function offsetGet(mixed $offset): mixed
+    {
+        if (! $this->offsetExists($offset)) {
+            throw new InvalidArgumentException(vsprintf('Property `%s` does not exist on `%s`', [
+                $offset,
+                class_basename($this),
+            ]));
+        }
+
+        $offset = Str::of($offset)->camel()->toString();
+
+        $value = $this->{$offset};
+
+        return match (true) {
+            $value instanceof CarbonInterface => $value->toDateString(),
+            $value instanceof YesNo => $value->value,
+            default => $value
+        };
+    }
+
+    public function offsetSet(mixed $offset, mixed $value): void
+    {
+        if (! $this->offsetExists($offset)) {
+            throw new InvalidArgumentException(vsprintf('Property `%s` does not exist on `%s`', [
+                $offset,
+                class_basename($this),
+            ]));
+        }
+
+        $offset = Str::of($offset)->camel()->toString();
+
+        $this->{$offset} = $value;
+    }
+
+    public function offsetUnset(mixed $offset): void
+    {
+        if (! $this->offsetExists($offset)) {
+            throw new InvalidArgumentException(vsprintf('Property `%s` does not exist on `%s', [
+                $offset,
+                class_basename($this),
+            ]));
+        }
+
+        $offset = Str::of($offset)->camel()->toString();
+
+        unset($this->{$offset});
     }
 
     public function toArray(): array

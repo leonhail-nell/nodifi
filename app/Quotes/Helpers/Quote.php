@@ -69,9 +69,9 @@ class Quote
 
     public static function getResults($input)
     {
-        $input = Input::fromArray($input)->toArray();
+        $input = Input::fromArray($input);
 
-        if (! array_key_exists('customer_discount_rate', $input)) {
+        if (! isset($input['customer_discount_rate'])) {
             $input['customer_discount_rate'] = 0;
         }
 

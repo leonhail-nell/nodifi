@@ -28,7 +28,7 @@ describe(PepperConsumer::class, function () {
             'rate' => 15.19,
         ]);
 
-        $output = app(RunQuote::class)($this->fixture('quotes/pepper-consumer-test-rate-20250325'));
+        $output = app(RunQuote::class)($this->fixture('quotes/payloads/pepper-consumer-test-rate-20250325'));
 
         expect($output)
             ->lenders->toHaveKey('nod-asset-pepper-consumer')

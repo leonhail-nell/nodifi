@@ -38,7 +38,7 @@ describe(AMMF::class, function () {
         $ammf = new Ammf(Input::fromArray([
             'has_credit_score' => true,
             'credit_score_range' => $creditScoreRange,
-        ])->toArray());
+        ]));
 
         expect($ammf->getCriteriaRate())->toBe($criteria);
     })->with([
@@ -55,7 +55,7 @@ describe(AMMF::class, function () {
             'has_credit_score' => true,
             'credit_score_range' => 800,
             'loan_product' => 'Commercial Asset',
-        ])->toArray());
+        ]));
 
         expect($ammf->getCriteriaRate())->toBe('Standard');
     });
@@ -78,7 +78,7 @@ describe(AMMF::class, function () {
             'vehicle_condition' => $vehicleCondition,
             'property_owner' => $propertyOwner,
             'amount_required' => $naf,
-        ])->toArray());
+        ]));
 
         expect($ammf->getActualTerm())->toBe($expected);
     })->with([

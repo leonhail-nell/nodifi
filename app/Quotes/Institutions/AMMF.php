@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Helpers\Quote;
@@ -60,7 +61,13 @@ class AMMF
 
     protected $actual_rate;
 
-    public function __construct(protected $input)
+    protected $consumer_base_rate;
+
+    protected $card_base_rate;
+
+    protected $base_rate_per;
+
+    public function __construct(protected Input $input)
     {
         $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
         $this->input['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? $this->input['customer_discount_rate'] : 0;
@@ -110,7 +117,7 @@ class AMMF
         $this->criteria_rate = $this->getCriteriaRate();
         $this->table_rate = $this->getTableRate();
 
-        $this->input = $this->getCommisionPercentage();
+        $this->getCommisionPercentage();
 
         // Quotable?
         $output['quotable'] = 'No';
@@ -671,7 +678,7 @@ class AMMF
             return (5.0 / 100) * $this->naf;
         }
 
-        return ($this->input['base_rate_per'] / 100) * $this->naf;
+        return ($this->base_rate_per / 100) * $this->naf;
     }
 
     private function getCommissionMultiplier()
@@ -693,9 +700,7 @@ class AMMF
 
     private function getCommisionPercentage() // get Consumer Base Rate and Actual Rate
     {
-        $input = $this->input;
-
-        if ($input['loan_product'] == 'Consumer Asset') {
+        if ($this->input['loan_product'] == 'Consumer Asset') {
             // get carded rate
             $asset_type = 'Consumer Marine & Motorcycle';
             $amount = $this->getLoanSizeColumn();
@@ -703,11 +708,11 @@ class AMMF
             $card_base_rate = DB::connection('quotes')->table('ammf_base_rates')->where('asset_type', $asset_type)->where('criteria', $this->criteria_rate)->where('amount', $amount)->value('rate') ?: 0;
 
             $brate = $card_base_rate + $this->getRateLoading();
-            $requested_rate = ($brate - (float) ($input['customer_discount_rate']));
+            $requested_rate = ($brate - (float) ($this->input['customer_discount_rate']));
 
             $i = 0;
             $per = 5.0;
-            $x = ($brate - (float) ($input['customer_discount_rate']));
+            $x = ($brate - (float) ($this->input['customer_discount_rate']));
             $bper = 0;
 
             $stop = 0;
@@ -733,17 +738,11 @@ class AMMF
                 $i++;
             }
 
-            $result['consumer_base_rate'] = $brate;
-            $result['card_base_rate'] = $card_base_rate + $this->getRateLoading();
-            $result['actual_rate'] = isset($ar) ? $ar : 0;
-            $result['base_rate_per'] = $bper;
-
-            $this->actual_rate = $result['actual_rate'];
-
-            $input = array_merge($this->input, $result);
+            $this->consumer_base_rate = $brate;
+            $this->card_base_rate = $card_base_rate + $this->getRateLoading();
+            $this->actual_rate = isset($ar) ? $ar : 0;
+            $this->base_rate_per = $bper;
         }
-
-        return $input;
     }
 
     private function getPrivateorUsed()
@@ -782,7 +781,7 @@ class AMMF
 
             return $card_base_rate;
         } elseif ($this->input['loan_product'] == 'Consumer Asset') {
-            return $this->input['consumer_base_rate'];
+            return $this->consumer_base_rate;
         } else {
             return 0;
         }
@@ -807,7 +806,7 @@ class AMMF
             return (float) $this->base_rate + 7; // Add 7%
         }
 
-        return (float) $this->input['card_base_rate'];
+        return (float) $this->card_base_rate;
     }
 
     private function getRequestedRate()
