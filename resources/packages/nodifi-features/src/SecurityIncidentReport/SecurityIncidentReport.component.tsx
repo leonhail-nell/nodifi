@@ -12,7 +12,7 @@ export const SecurityIncidentReport = () => {
         <NavigationBack
           label={'Back'}
           buttonProps={{ onClick: () => navigate(-1) }}
-          hide={currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
+          hide={!currentUser || currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM}
         />
       </PageHeader>
       <PageContent alignItems={'center'}>

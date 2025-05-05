@@ -321,7 +321,7 @@ export const useAuthClient = (token?: string) => {
     };
 
     // TODO: this token logic should be removed when fully off of Inertia
-    if (token) {
+    if (token || token === "") {
       setIsAuthenticated(true);
       setIsLoading(false);
       window.inertiaToken = token;
