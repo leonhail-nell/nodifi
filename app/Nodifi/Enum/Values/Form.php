@@ -3,6 +3,7 @@
 namespace App\Nodifi\Enum\Values;
 
 use App\Enums\LeadSource;
+use App\Enums\ReferralType;
 use InvalidArgumentException;
 
 /**
@@ -87,6 +88,15 @@ class Form extends Value
             self::myCrmCoPilot() => LeadSource::AssetFinanceExchange,
             self::brokerWebsite() => LeadSource::WebformContact,
             default => LeadSource::Other,
+        };
+    }
+
+    public function toReferralType(): ?ReferralType
+    {
+        return match ($this) {
+            self::tickNFlick() => ReferralType::TickFlick,
+            self::afxTickFlick() => ReferralType::TickFlick,
+            default => null
         };
     }
 }

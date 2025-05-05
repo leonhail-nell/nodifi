@@ -262,6 +262,7 @@ it('will use the lead purchase price if there is not loan amount on the loan res
                 'PreferredLoanAmount__c' => '32000.0',
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Asset Finance Exchange',
+                'ReferralType__c' => 'Tick n Flick',
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
@@ -438,6 +439,7 @@ it('will set the state value from the introducer for both the Account & Contact 
                 'LeadSource' => 'Referral - Asset Finance Exchange',
                 'IntroducerAccount__c' => '0059200000B4ZbxAAG',
                 'Introducer__c' => '0059200000B4ZbxAAG',
+                'ReferralType__c' => 'Tick n Flick'
             ],
         ])->andReturn([
             'id' => 'abc123DEf',
@@ -549,6 +551,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
                 'PreferredLoanAmount__c' => '32000.0',
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Asset Finance Exchange',
+                'ReferralType__c' => 'Tick n Flick',
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
@@ -809,6 +812,7 @@ it('will not throw an undefined error if introducer default group has no referra
                 'LeadSource' => 'Referral - Asset Finance Exchange',
                 'IntroducerAccount__c' => '0059200000B4ZbxAAG',
                 'Introducer__c' => '0059200000B4ZbxAAG',
+                'ReferralType__c' => 'Tick n Flick',
             ],
         ])->andReturn([
             'id' => 'abc123DEf',

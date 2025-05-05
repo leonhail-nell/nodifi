@@ -71,6 +71,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'PreferredLoanAmount__c' => $loanAmount,
             'NodifiApplicationExternalID__c' => $this->lead->application->id,
             'LeadSource' => $leadSource?->value,
+            'ReferralType__c' => $this->lead->form?->toReferralType()?->value,
         ]);
 
         $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->lead->application->owner->id)), 'records.0.Id');
