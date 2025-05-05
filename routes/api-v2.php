@@ -35,6 +35,7 @@ use App\Calculators\FinancialScorecards\Controllers\AnnualiseFinancialPeriodCont
 use App\Calculators\FinancialScorecards\Controllers\CalculateFinancialScorecardController;
 use App\Calculators\FinancialScorecards\Controllers\CalculateIndicativeValuation;
 use App\Calculators\FinancialScorecards\Controllers\FinancialAnalysisController;
+use App\Calculators\LoanCalculators\Controllers as LoanCalculators;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\CalculatePropertyDevelopmentFundingWorksheetController;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\DownloadPropertyDevelopmentFundingWorksheetController;
 use App\Calculators\StatementsOfPosition\Controllers\CalculateStatementOfPositionController;
@@ -589,6 +590,13 @@ Route::middleware('auth:mycrm,api')->group(function () {
         Route::patch('/{quoteSetting}', [QuotesController::class, 'edit'])->name('edit');
         Route::delete('/{quoteSetting}', [QuotesController::class, 'destroy'])->name('delete');
         Route::post('/{quoteSetting}/generate-pdf', [QuotesController::class, 'generatePDF'])->name('pdf');
+    });
+
+    Route::prefix('loan-calculators')->name('loan-calculators.')->group(function () {
+        Route::post('/', LoanCalculators\StoreLoanCalculatorController::class)->name('store');
+        Route::get('/{calculator}', LoanCalculators\GetLoanCalculatorController::class)->name('show');
+        Route::patch('/{calculator}', LoanCalculators\UpdateLoanCalculatorController::class)->name('update');
+        Route::delete('/{calculator}', LoanCalculators\DeleteLoanCalculatorController::class)->name('delete');
     });
 
     Route::prefix('referral-hubs')->name('referral-hubs.')->group(function () {

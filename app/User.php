@@ -8,6 +8,7 @@ use App\Enums\Platform;
 use App\Events\User\Saved;
 use App\Lodata\LodataReadonly;
 use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\Models\Application\Commitment;
 use App\Models\Application\Connector;
 use App\Models\Application\EquifaxReport;
@@ -302,6 +303,11 @@ class User extends Authenticatable implements LodataReadonly
     public function equifaxReports(): HasMany
     {
         return $this->hasMany(EquifaxReport::class);
+    }
+
+    public function calculators(): HasMany
+    {
+        return $this->hasMany(Calculator::class);
     }
 
     public function forgotPasswordEvent()

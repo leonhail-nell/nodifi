@@ -8,6 +8,7 @@ use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\Person;
+use App\User;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -180,5 +181,13 @@ describe(Calculator::class, function () {
             ->toHaveCount(2)
             ->first()->isForLoan()->toBeFalse()
             ->last()->isForLoan()->toBeTrue();
+    });
+
+    it('identifies a calculator for a user', function () {
+        $calculator = Calculator::factory()
+            ->for($user = User::factory()->create())
+            ->create();
+
+        expect($calculator->user->id)->toBe($user->id);
     });
 });

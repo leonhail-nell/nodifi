@@ -12,19 +12,23 @@ use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Enums\Kind;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
+use App\User;
 use Illuminate\Support\Collection;
 
 class StoreCalculatorAction
 {
     public function __invoke(
         CalculatorType $type,
-        Application $application,
+        ?Application $application = null,
         ?array $input = null,
         ?DataSource $dataSource = null,
         Collection $aggregateChildren = new Collection(),
         Collection $parties = new Collection(),
+        ?User $user = null,
     ): Calculator {
-        $calculator = $application->calculators()->make([
+        $calculator = Calculator::make([
+            'application_id' => $application?->id,
+            'user_id' => $user?->id,
             'type' => $type,
             'input' => CalculatorInput::fromCalculatorInputRequest($input, $type),
             'data_source' => $dataSource,

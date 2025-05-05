@@ -9,6 +9,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Enums\DataSource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
+use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -38,6 +39,7 @@ class Calculator extends Model
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',
+        'user_id' => 'string',
         'type' => CalculatorType::class,
         'aggregate_children' => 'array',
         'input' => CalculatorInput::class,
@@ -74,6 +76,11 @@ class Calculator extends Model
     public function people(): MorphToMany
     {
         return $this->morphedByMany(Person::class, 'calculatable');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function isAggregateRoot(): bool
