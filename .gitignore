@@ -8,7 +8,7 @@
 openapi.json
 box_private_key.pem
 
-resources/apps/nodifi-inertia/node_modules
+resources/apps/*/node_modules
 resources/apps/nodifi-inertia/routes.json
 resources/apps/nodifi-inertia/src/Types/routes.d.ts
 

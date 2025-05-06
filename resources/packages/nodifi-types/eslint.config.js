@@ -2,7 +2,6 @@ import typescript from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
 import prettier from "eslint-plugin-prettier";
 import reactHooks from "eslint-plugin-react-hooks";
-import reactRefresh from "eslint-plugin-react-refresh";
 import unusedImports from "eslint-plugin-unused-imports";
 import globals from "globals";
 
@@ -32,7 +31,6 @@ export default [
   },
   {
     plugins: {
-      "react-refresh": reactRefresh,
       "react-hooks": reactHooks,
       prettier: prettier,
       "@typescript-eslint": typescript,
