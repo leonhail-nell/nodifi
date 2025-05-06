@@ -6,11 +6,11 @@ namespace App\ReferralHubs\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
-use App\Models\Application\Note;
+use App\ReferralHubs\Http\Requests\GetReferralNoteRequest;
 use App\ReferralHubs\Http\Responses\GetReferralNoteResponse;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\PathParameter;
-use Gate;
+use Illuminate\Support\Facades\Gate;
 
 #[Group('Asset Finance Exchange API')]
 final class GetReferralNoteController extends Controller
@@ -34,14 +34,20 @@ final class GetReferralNoteController extends Controller
         )
     ]
     public function __invoke(
+        GetReferralNoteRequest $request,
         Application $referral,
-        Note $note,
+        string $id,
     ) {
-        $this->authorize('view', $referral);
+        Gate::forUser($request->referrer())
+            ->authorize('view', $referral);
+
+        $brokerNote = $referral->brokerNotes()
+            ->where('id', $id)
+            ->firstOrFail();
 
         // Don't allow access to private notes
-        Gate::allowIf($note->public);
+        Gate::allowIf($brokerNote->public);
 
-        return GetReferralNoteResponse::make($note);
+        return GetReferralNoteResponse::make($brokerNote);
     }
 }

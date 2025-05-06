@@ -53,7 +53,6 @@ use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Models\Application\Application;
-use App\Models\Application\Note;
 use App\ReferralHubs\Http\Controllers\CreateReferralController;
 use App\ReferralHubs\Http\Controllers\GetAvailableHubsController;
 use App\ReferralHubs\Http\Controllers\GetReferralNoteController;
@@ -84,39 +83,37 @@ Route::middleware([
 });
 
 // Client credentials routes.
-Route::middleware('client')->prefix('client')->name('client.')->middleware([
-    'request.identify',
+Route::middleware([
+    'client',
     InitializeTenancyByDomain::class,
     PreventAccessFromCentralDomains::class,
-    'throttle:tenant']
-)->group(function () {
-    Route::prefix('referrals')->name('referrals.')->middleware(['client:'.Scope::SubmitReferral->value])->group(function () {
-        Route::post('/', CreateReferralController::class)
-            ->name('create');
+    'throttle:tenant',
+])->prefix('client')->name('client.')->group(function () {
+    Route::prefix('referrals')->name('referrals.')
+        ->withoutMiddleware([CheckClientCredentials::class])
+        ->middleware([
+            'client:'.Scope::SubmitReferral->value,
+        ])
+        ->group(function () {
+            Route::post('/', CreateReferralController::class)
+                ->name('create');
 
-        Route::get('/hubs', GetAvailableHubsController::class)
-            ->name('hubs');
+            Route::get('/hubs', GetAvailableHubsController::class)
+                ->name('hubs');
 
-        Route::bind('referral', function ($referral) {
-            return Application::where('guid', $referral)->firstOrFail();
+            Route::bind('referral', function ($referral) {
+                return Application::where('guid', $referral)->firstOrFail();
+            });
+
+            Route::prefix('{referral:guid}')->group(function () {
+                Route::get('status', GetReferralStatusController::class)->name('status');
+                Route::get('notes', GetReferralNotesController::class)->name('notes');
+                Route::get('notes/{id}', GetReferralNoteController::class)->name('notes.show');
+            });
         });
-
-        Route::bind('brokerNote', function (string $note) {
-            return Note::where('id', $note)->firstOrFail();
-        });
-
-        Route::prefix('{referral:guid}')->group(function () {
-            Route::get('status', GetReferralStatusController::class)->name('status');
-            Route::get('notes', GetReferralNotesController::class)->name('notes');
-            Route::get('notes/{brokerNote:id}', GetReferralNoteController::class)->name('notes.show');
-        });
-    });
 
     Route::name('integrations.')
         ->withoutMiddleware(['api', CheckClientCredentials::class])
-        ->middleware([
-            'client:'.Scope::LoanOptionsIntegration->value,
-        ])
         ->group(function () {
             Route::middleware('client:'.Scope::LoanOptionsIntegration->value)->group(function () {
                 Route::prefix('lixi')->name('lixi.')->group(function () {

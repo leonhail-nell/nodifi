@@ -21,19 +21,12 @@ final class CreateReferralController extends Controller
         CreateReferralRequest $request,
         CreateReferral $createReferral,
     ) {
-        $referrer = $request->authenticatedUser();
-
-        throw_unless(
-            filled($referrer->defaultGroup),
-            ValidationException::withMessages([
-                'default_group_id' => 'Your account requires a default group to be set',
-            ]),
-        );
+        $referrer = $request->referrer();
 
         throw_unless(
             ReferralHubAgreement::active()->forHubAndGroup(
                 ReferralHub::whereKey($request->input('referral_hub_id'))->firstOrFail(),
-                $referrer->defaultGroup,
+                $request->group(),
             )->exists(),
             ValidationException::withMessages([
                 'referral_hub_id' => 'The referral hub selected does not have an active agreement with your group',

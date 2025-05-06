@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 use App\Enums\ClientApi\Scope;
 use App\Enums\ReferralHubs\ReferralLoanType;
+use App\Enums\RequestHeader;
 use App\Enums\YesNo;
 use App\Leads\Enum\State;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -16,6 +18,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\ReferralHubs\Http\Controllers\CreateReferralController;
 use App\User;
 use Illuminate\Testing\TestResponse;
+use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -27,52 +30,89 @@ describe(CreateReferralController::class, function () {
         postJson(route('client.referrals.create'))->assertUnauthorized();
     });
 
-    it('rejects an authenticated user personal access token without the correct scope', function () {
-        postJson(route('client.referrals.create'), headers: $this->authenticateAsPat($this->resolveActor('user')))
+    it('rejects an authenticated client without the correct scope', function () {
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: []);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'referrer@nodifi.test',
+        ]);
+
+        postJson(
+            uri: route('client.referrals.create'),
+            data: [],
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ]
+        )
             ->assertForbidden();
     });
 
-    it('throws an exception if the authenticated user with the correct scope has no default group set', function () {
-        postJson(route('client.referrals.create'), [
-            'referral_hub_id' => ReferralHub::factory()->create()->id,
-            'referral_loan_type' => ReferralLoanType::CommercialAsset->value,
-            'first_name' => 'Bruce',
-            'last_name' => 'Wayne',
-            'email' => 'bruce@wayne.com',
-            'mobile' => '0412345678',
-            'state' => State::NSW->value,
-            'amount' => 10000,
-        ], $this->authenticateAsPat(User::factory()->create(), scopes: Scope::SubmitReferral))
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors('default_group_id');
-    });
-
     it('throws validation error if selected hub is does not have active agreement with users group', function () {
-        postJson(route('client.referrals.create'), [
-            'referral_hub_id' => ReferralHub::factory()->create()->id,
-            'referral_loan_type' => ReferralLoanType::CommercialAsset->value,
-            'first_name' => 'Bruce',
-            'last_name' => 'Wayne',
-            'email' => 'bruce@wayne.com',
-            'mobile' => '0412345678',
-            'state' => State::NSW->value,
-            'amount' => 10000,
-        ], $this->authenticateAsPat($this->resolveActor('user'), scopes: Scope::SubmitReferral))
+        /** @var \App\Models\Passport\Client */
+        $client = test()->createClient();
+
+        Passport::actingAsClient(client: $client, scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'referrer@nodifi.test',
+        ]);
+
+        postJson(
+            uri: route('client.referrals.create'),
+            data: [
+                'referral_hub_id' => ReferralHub::factory()->create()->id,
+                'referral_loan_type' => ReferralLoanType::CommercialAsset->value,
+                'first_name' => 'Bruce',
+                'last_name' => 'Wayne',
+                'email' => 'bruce@wayne.com',
+                'mobile' => '0412345678',
+                'state' => State::NSW->value,
+                'amount' => 10000,
+            ],
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ]
+        )
             ->assertUnprocessable()
             ->assertJsonValidationErrors('referral_hub_id');
     });
 
     it('shows other validation errors if provided details are not valid', function () {
-        postJson(route('client.referrals.create'), [
-            'referral_hub_id' => ReferralHub::factory()->create()->id,
-            'referral_loan_type' => null,
-            'first_name' => 'B',
-            'last_name' => 'W',
-            'email' => '',
-            'mobile' => '041234',
-            'state' => 'South Aussie',
-            'amount' => -5,
-        ], $this->authenticateAsPat($this->resolveActor('user'), scopes: Scope::SubmitReferral))
+        /** @var \App\Models\Passport\Client */
+        $client = test()->createClient();
+
+        Passport::actingAsClient(client: $client, scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
+
+        postJson(
+            uri: route('client.referrals.create'),
+            data: [
+                'referral_hub_id' => ReferralHub::factory()->create()->id,
+                'referral_loan_type' => null,
+                'first_name' => 'B',
+                'last_name' => 'W',
+                'email' => '',
+                'mobile' => '041234',
+                'state' => 'South Aussie',
+                'amount' => -5,
+            ], headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ]
+        )
             ->assertUnprocessable()
             ->assertJsonValidationErrors([
                 'referral_loan_type',
@@ -85,6 +125,19 @@ describe(CreateReferralController::class, function () {
     });
 
     it('allows the submission of an AFX referral', function () {
+        /** @var \App\Models\Passport\Client */
+        $client = test()->createClient();
+
+        Passport::actingAsClient(client: $client, scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
+
         $hub = ReferralHub::factory()
             ->create();
 
@@ -97,19 +150,25 @@ describe(CreateReferralController::class, function () {
 
         ReferralHubAgreement::factory()->create([
             'referral_hub_id' => $hub->id,
-            'group_id' => ($user = $this->resolveActor('user'))->default_group_id,
+            'group_id' => $user->default_group_id,
         ]);
 
-        postJson(route('client.referrals.create'), [
-            'referral_hub_id' => $hub->id,
-            'referral_loan_type' => ReferralLoanType::CommercialAsset->value,
-            'first_name' => 'Bruce',
-            'last_name' => 'Wayne',
-            'email' => 'bruce@wayne.com',
-            'mobile' => '0412345678',
-            'state' => State::NSW->value,
-            'amount' => 10000,
-        ], $this->authenticateAsPat($user, scopes: Scope::SubmitReferral))
+        postJson(
+            uri: route('client.referrals.create'),
+            data: [
+                'referral_hub_id' => $hub->id,
+                'referral_loan_type' => ReferralLoanType::CommercialAsset->value,
+                'first_name' => 'Bruce',
+                'last_name' => 'Wayne',
+                'email' => 'bruce@wayne.com',
+                'mobile' => '0412345678',
+                'state' => State::NSW->value,
+                'amount' => 10000,
+            ], headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ]
+        )
             ->assertCreated()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))
                 ->guid->not->toBeNull()

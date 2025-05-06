@@ -20,7 +20,7 @@ final class GetAvailableHubsController extends Controller
         GetAvailableReferralHubsRequest $request,
         GetReferralHubs $getReferralHubs,
     ) {
-        $user = $request->authenticatedUser();
+        $user = $request->referrer();
 
         throw_unless(
             filled($user->defaultGroup),

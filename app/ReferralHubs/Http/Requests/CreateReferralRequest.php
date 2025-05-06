@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Http\Requests;
 
 use App\Enums\ReferralHubs\ReferralLoanType;
+use App\Http\Requests\Api\Integrations\ClientGroupFormRequest;
 use App\Leads\Enum\State;
 use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-final class CreateReferralRequest extends FormRequest
+final class CreateReferralRequest extends ClientGroupFormRequest
 {
     public function rules(): array
     {

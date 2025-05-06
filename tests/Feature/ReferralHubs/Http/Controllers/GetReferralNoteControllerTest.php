@@ -3,9 +3,13 @@
 declare(strict_types=1);
 
 use App\Enums\ClientApi\Scope;
+use App\Enums\RequestHeader;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\ReferralHubs\Http\Controllers\GetReferralNoteController;
+use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
+use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -24,27 +28,18 @@ describe(GetReferralNoteController::class, function () {
 
         getJson(route('client.referrals.notes.show', [
             'referral' => Application::factory()->create()->guid,
-            'brokerNote' => $note->id,
+            'id' => $note->id,
         ]))->assertUnauthorized();
     });
 
-    it('rejects a guest user with the correct scope set', function () {
-        $application = Application::factory()->create();
+    it('rejects an authenticated user client token without the correct scope', function () {
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: []);
 
-        $note = $application->brokerNotes()->create([
-            'created_by_id' => $this->resolveActor('user')->id,
-            'content' => 'Another really important note',
-            'public' => true,
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
         ]);
-
-        getJson(route('client.referrals.notes.show', [
-            'referral' => Application::factory()->create()->guid,
-            'brokerNote' => $note->id,
-        ]), $this->authenticateAsGuest(null, Scope::SubmitReferral))->assertUnauthorized();
-    });
-
-    it('rejects an authenticated user personal access token without the correct scope', function () {
-        $user = $this->resolveActor('user');
 
         $application = Application::factory()->create();
 
@@ -54,14 +49,27 @@ describe(GetReferralNoteController::class, function () {
             'public' => true,
         ]);
 
-        getJson(route('client.referrals.notes.show', [
-            'referral' => $application->guid,
-            'brokerNote' => $note->id,
-        ]), $this->authenticateAsPat($user))->assertForbidden();
+        getJson(
+            uri: route('client.referrals.notes.show', [
+                'referral' => $application->guid,
+                'id' => $note->id,
+            ]),
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ])->assertForbidden();
     });
 
     it('rejects an authenticated user with the correct scope if not referrer/owner of application', function () {
-        $user = $this->resolveActor('user');
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
 
         $application = Application::factory()->create();
 
@@ -71,16 +79,30 @@ describe(GetReferralNoteController::class, function () {
             'public' => true,
         ]);
 
-        getJson(route('client.referrals.notes.show', [
-            'referral' => Application::factory()->create()->guid,
-            'brokerNote' => $note->id,
-        ]), $this->authenticateAsPat($user, scopes: Scope::SubmitReferral))->assertForbidden();
+        getJson(
+            uri: route('client.referrals.notes.show', [
+                'referral' => Application::factory()->create()->guid,
+                'id' => $note->id,
+            ]), headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ])->assertForbidden();
     });
 
     it('allows an authenticated user with the correct scope to view an individual note', function () {
         Date::setTestNow('2025-01-01 00:00:00');
 
-        $user = $this->resolveActor('user');
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'first_name' => 'test',
+            'last_name' => 'referrer',
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
 
         $application = Application::factory()->approved()->create([
             'guid' => '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98',
@@ -105,17 +127,20 @@ describe(GetReferralNoteController::class, function () {
         getJson(
             uri: route('client.referrals.notes.show', [
                 'referral' => $application->guid,
-                'brokerNote' => '2',
+                'id' => '2',
             ]),
-            headers: [...$this->authenticateAsPat($user, scopes: Scope::SubmitReferral)]
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ]
         )
             ->assertOk()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('data', fn (AssertableJson $json) => $json
                     ->where('id', '2')
                     ->where('application_id', '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98')
-                    ->where('created_by', 'testing.user')
-                    ->where('created_by_email', 'testing.user@nodifi.com.au')
+                    ->where('created_by', 'test referrer')
+                    ->where('created_by_email', 'referrer@nodifi.test')
                     ->where('created_at', '2025-01-01T00:00:00+00:00')
                     ->where('content', 'Another really important note'))
             );
@@ -124,7 +149,15 @@ describe(GetReferralNoteController::class, function () {
     it('will 403 if a private note', function () {
         Date::setTestNow('2025-01-01 00:00:00');
 
-        $user = $this->resolveActor('user');
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
 
         $application = Application::factory()->approved()->create([
             'guid' => '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98',
@@ -143,9 +176,12 @@ describe(GetReferralNoteController::class, function () {
         getJson(
             uri: route('client.referrals.notes.show', [
                 'referral' => $application->guid,
-                'brokerNote' => '1',
+                'id' => '1',
             ]),
-            headers: [...$this->authenticateAsPat($user, scopes: Scope::SubmitReferral)]
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ]
         )->assertForbidden();
     });
 });

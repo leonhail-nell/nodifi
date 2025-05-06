@@ -56,7 +56,7 @@ final class ReferralChanged extends Data
                 'referral_id' => $note->application->guid,
                 'url' => route('client.referrals.notes.show', [
                     'referral' => $note->application->guid,
-                    'brokerNote' => $note->id,
+                    'id' => $note->id,
                 ]),
             ]
         );

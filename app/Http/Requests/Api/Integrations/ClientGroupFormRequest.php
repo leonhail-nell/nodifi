@@ -32,7 +32,12 @@ abstract class ClientGroupFormRequest extends FormRequest
 
     public function loanWriter(): User
     {
-        return User::active()->findOrFail($this->headers->get(RequestHeader::NodifiUserId->value));
+        return $this->retrieveUser();
+    }
+
+    public function referrer(): User
+    {
+        return $this->retrieveUser();
     }
 
     protected function groupAndUserAccessible(): bool
@@ -65,5 +70,10 @@ abstract class ClientGroupFormRequest extends FormRequest
         }
 
         return true;
+    }
+
+    private function retrieveUser(): User
+    {
+        return User::active()->findOrFail($this->headers->get(RequestHeader::NodifiUserId->value));
     }
 }

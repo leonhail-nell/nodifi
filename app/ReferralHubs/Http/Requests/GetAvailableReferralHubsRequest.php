@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Http\Requests;
 
 use App\Enums\ReferralHubs\ReferralLoanType;
+use App\Http\Requests\Api\Integrations\ClientGroupFormRequest;
 use App\Leads\Enum\State;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-final class GetAvailableReferralHubsRequest extends FormRequest
+final class GetAvailableReferralHubsRequest extends ClientGroupFormRequest
 {
     public function rules(): array
     {

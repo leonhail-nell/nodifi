@@ -6,9 +6,11 @@ namespace App\ReferralHubs\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
+use App\ReferralHubs\Http\Requests\GetReferralNotesRequest;
 use App\ReferralHubs\Http\Responses\GetReferralNoteResponse;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\PathParameter;
+use Illuminate\Support\Facades\Gate;
 
 #[Group('Asset Finance Exchange API')]
 final class GetReferralNotesController extends Controller
@@ -24,9 +26,11 @@ final class GetReferralNotesController extends Controller
         )
     ]
     public function __invoke(
+        GetReferralNotesRequest $request,
         Application $referral,
     ) {
-        $this->authorize('view', $referral);
+        Gate::forUser($request->referrer())
+            ->authorize('view', $referral);
 
         return GetReferralNoteResponse::collection(
             $referral
