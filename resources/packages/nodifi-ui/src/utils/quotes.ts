@@ -286,6 +286,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     propertyOwner: data.applicantSituationCommercial.hasInvestmentProperty,
     creditStatus: data.applicantSituationCommercial.creditDefaults,
     previouslyBankrupt: data.applicantSituationCommercial.bankruptcyClaimed,
+    hasCreditScore: data.applicantSituationCommercial.hasCreditScore,
     creditScore: data.applicantSituationCommercial.creditScore || undefined,
     requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee || '0'),
     preferredRate:
