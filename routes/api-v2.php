@@ -109,6 +109,7 @@ use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
 use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
+use App\Quotes\Http\Controllers\GetStandaloneQuotesController;
 use App\ReferralHubs\Http\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Http\Controllers\Agreement\SendReferralHubAgreementController;
@@ -638,6 +639,8 @@ Route::middleware('auth:mycrm,api')->group(function () {
         Route::get('{application:guid}', SecuritiesController::class)->name('securities');
         Route::get('{application:guid}/{security}', [SecuritiesController::class, 'edit'])->name('edit');
     });
+
+    Route::get('/standalone-quotes', GetStandaloneQuotesController::class)->name('standalone-quotes.index');
 
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('current-user', CurrentUser::class)->name('current-user');

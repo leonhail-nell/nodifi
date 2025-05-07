@@ -6,7 +6,6 @@ namespace Tests\Feature\Enablement\Actions;
 
 use App\Calculators\Enums\CalculatorType;
 use App\Enablement\Quotes\Actions\CreateApplicationQuote;
-use App\Enablement\Quotes\Enums\ApplicationQuoteType;
 use App\Enablement\Quotes\Exceptions\QuoteException;
 use App\Enums\Applications\ProductType as ApplicationsProductType;
 use App\Enums\ProductType;
@@ -14,6 +13,7 @@ use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\ElectricVehicle;
+use App\Enums\QuoteSourceType;
 use App\Enums\QuoteType;
 use App\Enums\YesNo;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
@@ -71,7 +71,7 @@ it('creates a lender comparison', function () {
             ->owned($user)
             ->consumerIndividual()
             ->create(),
-        type: ApplicationQuoteType::LenderComparison
+        type: QuoteSourceType::LenderComparison
     );
 
     expect($applicationQuote->loanCalculator)->toBeNull();
@@ -87,7 +87,7 @@ it('creates a lender comparison from an empty application', function () {
         application: $application = Application::factory()
             ->owned($user)
             ->create(),
-        type: ApplicationQuoteType::LenderComparison
+        type: QuoteSourceType::LenderComparison
     );
 
     expect($applicationQuote->loanCalculator)->toBeNull();
@@ -134,7 +134,7 @@ it('creates a lender comparison from an empty application', function () {
 it('fails to create a quote if the application is unowned', function () {
     app(CreateApplicationQuote::class)->__invoke(
         application: Application::factory()->create(),
-        type: ApplicationQuoteType::LenderComparison
+        type: QuoteSourceType::LenderComparison
     );
 })->throws(
     exception: RuntimeException::class,
@@ -152,7 +152,7 @@ it('creates a quote if the application is closed', function () {
 
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: $application,
-        type: ApplicationQuoteType::LoanCalculator
+        type: QuoteSourceType::LoanCalculator
     );
 
     expect($applicationQuote->lenderComparison)->toBeNull();
@@ -167,7 +167,7 @@ it('creates a loan calculator', function () {
             ->owned()
             ->consumerIndividual()
             ->create(),
-        type: ApplicationQuoteType::LoanCalculator
+        type: QuoteSourceType::LoanCalculator
     );
 
     expect($applicationQuote->lenderComparison)->toBeNull();
@@ -183,7 +183,7 @@ it('creates a loan calculator that is seperate from the one attached to the loan
             ->consumerIndividual()
             ->has(Calculator::factory()->amortisation())
             ->create(),
-        type: ApplicationQuoteType::LoanCalculator
+        type: QuoteSourceType::LoanCalculator
     );
 
     expect($applicationQuote->lenderComparison)->toBeNull();
@@ -198,7 +198,7 @@ it('creates a commercial lender comparison', function () {
             ->owned()
             ->commercialEntity()
             ->create(),
-        type: ApplicationQuoteType::LenderComparison
+        type: QuoteSourceType::LenderComparison
     );
 
     expect($applicationQuote->lenderComparison->loan_product)->toBe(LoanProduct::commercialAsset()->value);
@@ -210,7 +210,7 @@ it('creates a consumer lender comparison', function () {
             ->owned()
             ->consumerIndividual()
             ->create(),
-        type: ApplicationQuoteType::LenderComparison
+        type: QuoteSourceType::LenderComparison
     );
 
     expect($applicationQuote->lenderComparison->loan_product)->toBe(LoanProduct::consumerAsset()->value);
@@ -222,7 +222,7 @@ it('throws when attempting to create a lender comparison for a personal loan app
             ->owned()
             ->withLoanSelectedLenderPlentiPersonal()
             ->create(),
-        type: ApplicationQuoteType::LenderComparison
+        type: QuoteSourceType::LenderComparison
     );
 })->throws(QuoteException::class);
 
@@ -231,7 +231,7 @@ it('correctly maps a quote setting from a commercial application', function (App
 
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: $application,
-        type: ApplicationQuoteType::LenderComparison
+        type: QuoteSourceType::LenderComparison
     );
 
     $expectedPayload = getFullAppQuotePayload($application);
@@ -285,7 +285,7 @@ it('creates an application quote from multiple securities', function () {
 
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: $application,
-        type: ApplicationQuoteType::LenderComparison
+        type: QuoteSourceType::LenderComparison
     );
 
     expect($applicationQuote->lenderComparison)
@@ -310,7 +310,7 @@ it('sets the product type from the application when creating a loan calculator',
 
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: $application,
-        type: ApplicationQuoteType::LoanCalculator
+        type: QuoteSourceType::LoanCalculator
     );
 
     expect($applicationQuote->loanCalculator->input->type)
@@ -330,7 +330,7 @@ it('sets a default product type when the application product type is business fu
 
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: $application,
-        type: ApplicationQuoteType::LoanCalculator
+        type: QuoteSourceType::LoanCalculator
     );
 
     expect($applicationQuote->loanCalculator->input->type)
@@ -350,7 +350,7 @@ it('sets a default product type when the application product type is not set whe
 
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
         application: $application,
-        type: ApplicationQuoteType::LoanCalculator
+        type: QuoteSourceType::LoanCalculator
     );
 
     expect($applicationQuote->loanCalculator->input->type)

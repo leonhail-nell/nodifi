@@ -1,11 +1,11 @@
 import { clientApi } from '@nodifi/client-api';
-import { TypeOfEnablementQuotesEnumsApplicationQuoteType } from '@nodifi/types';
+import { TypeOfEnumsQuoteSourceType } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type CreateApplicationQuoteRequest = {
   application: string;
   data: {
-    type: TypeOfEnablementQuotesEnumsApplicationQuoteType;
+    type: TypeOfEnumsQuoteSourceType;
   };
 };
 

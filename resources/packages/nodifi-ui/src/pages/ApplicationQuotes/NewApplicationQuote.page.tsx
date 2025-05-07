@@ -1,11 +1,7 @@
 import Calculate from '@mui/icons-material/Calculate';
 import Compare from '@mui/icons-material/Compare';
 import { Stack, Typography } from '@mui/material';
-import {
-  EnablementQuotesEnumsApplicationQuoteType,
-  NodifiEnumValuesAppLoanType,
-  TypeOfEnablementQuotesEnumsApplicationQuoteType,
-} from '@nodifi/types';
+import { EnumsQuoteSourceType, NodifiEnumValuesAppLoanType, TypeOfEnumsQuoteSourceType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -31,7 +27,7 @@ export const NewApplicationQuote = () => {
   const navigate = useNavigate();
 
   const handleCreateApplicationQuote = useCallback(
-    (type: TypeOfEnablementQuotesEnumsApplicationQuoteType) => {
+    (type: TypeOfEnumsQuoteSourceType) => {
       if (!application) {
         addNotification({
           severity: 'error',
@@ -71,7 +67,7 @@ export const NewApplicationQuote = () => {
         <Stack spacing={2}>
           <NavigationCard
             sx={{ position: 'relative' }}
-            onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LoanCalculator)}
+            onClick={() => handleCreateApplicationQuote(EnumsQuoteSourceType.LoanCalculator)}
             type="vertical"
             title={'Loan Calculator'}
             description={
@@ -98,7 +94,7 @@ export const NewApplicationQuote = () => {
             applicationData?.type !== NodifiEnumValuesAppLoanType.PersonalLoan && (
               <NavigationCard
                 sx={{ position: 'relative' }}
-                onClick={() => handleCreateApplicationQuote(EnablementQuotesEnumsApplicationQuoteType.LenderComparison)}
+                onClick={() => handleCreateApplicationQuote(EnumsQuoteSourceType.LenderComparison)}
                 type="vertical"
                 title={'Lender Comparison'}
                 description={

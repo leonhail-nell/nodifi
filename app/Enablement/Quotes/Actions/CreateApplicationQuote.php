@@ -7,9 +7,9 @@ namespace App\Enablement\Quotes\Actions;
 use App\ApplicationForms\Data\Models\UpdateQuoteSettingData;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
-use App\Enablement\Quotes\Enums\ApplicationQuoteType;
 use App\Enablement\Quotes\Exceptions\QuoteException;
 use App\Enums\Applications\ProductType;
+use App\Enums\QuoteSourceType;
 use App\Enums\QuoteType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
@@ -24,7 +24,7 @@ final readonly class CreateApplicationQuote
         private StoreCalculatorAction $createCalculator,
     ) {}
 
-    public function __invoke(Application $application, ApplicationQuoteType $type): ApplicationQuote
+    public function __invoke(Application $application, QuoteSourceType $type): ApplicationQuote
     {
         throw_if(
             is_null($application->owner_user_id),
@@ -32,8 +32,8 @@ final readonly class CreateApplicationQuote
         );
 
         return DB::transaction(fn () => match ($type) {
-            ApplicationQuoteType::LoanCalculator => $this->createLoanCalculator($application),
-            ApplicationQuoteType::LenderComparison => $this->createLenderComparison($application),
+            QuoteSourceType::LoanCalculator => $this->createLoanCalculator($application),
+            QuoteSourceType::LenderComparison => $this->createLenderComparison($application),
         });
     }
 

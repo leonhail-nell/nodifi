@@ -215,6 +215,19 @@ class Calculator extends Model
         );
     }
 
+    public function scopeAccessible(Builder $query, User $user)
+    {
+        $query->whereHas(
+            'user',
+            fn ($query) => $query->active()->accessible($user)
+        );
+    }
+
+    public function scopeStandalone(Builder $query)
+    {
+        $query->whereDoesntHave('application');
+    }
+
     protected function name(): Attribute
     {
         return Attribute::make(

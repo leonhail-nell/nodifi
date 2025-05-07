@@ -206,4 +206,15 @@ describe(Calculator::class, function () {
 
         expect($calculator->isForLoan())->toBeTrue();
     });
+
+    it('scopes to standalone calculator', function () {
+        Calculator::factory()
+            ->create(['application_id' => null]);
+
+        Calculator::factory()
+            ->for(Application::factory()->create())
+            ->create();
+
+        expect(Calculator::standalone()->count())->toBeOne();
+    });
 });

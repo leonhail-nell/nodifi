@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Enablement\Quotes\Http\Requests;
 
-use App\Enablement\Quotes\Enums\ApplicationQuoteType;
+use App\Enums\QuoteSourceType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -14,7 +14,7 @@ class CreateApplicationQuoteRequest extends FormRequest
     {
         return [
             'type' => [
-                Rule::enum(ApplicationQuoteType::class),
+                Rule::enum(QuoteSourceType::class),
             ],
         ];
     }

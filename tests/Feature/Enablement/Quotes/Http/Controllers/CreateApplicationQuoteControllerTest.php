@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Enablement\Quotes\Enums\ApplicationQuoteType;
+use App\Enums\QuoteSourceType;
 use App\Models\Application\Application;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -23,7 +23,7 @@ it('creates a lender comparison', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => ApplicationQuoteType::LenderComparison->value,
+            'type' => QuoteSourceType::LenderComparison->value,
         ]
     )->assertCreated();
 
@@ -44,7 +44,7 @@ it('creates a loan calculator', function () {
             'application' => $application->guid,
         ]),
         data: [
-            'type' => ApplicationQuoteType::LoanCalculator->value,
+            'type' => QuoteSourceType::LoanCalculator->value,
         ]
     )->assertCreated();
 
@@ -86,7 +86,7 @@ it('fails when attempting to create a loan comparison for a personal loan applic
             'application' => $application->guid,
         ]),
         data: [
-            'type' => ApplicationQuoteType::LenderComparison->value,
+            'type' => QuoteSourceType::LenderComparison->value,
         ]
     )
         ->assertUnprocessable();
