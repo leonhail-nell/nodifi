@@ -28,7 +28,7 @@ describe(GetReferralNoteController::class, function () {
 
         getJson(route('client.referrals.notes.show', [
             'referral' => Application::factory()->create()->guid,
-            'id' => $note->id,
+            'brokerNote' => $note->id,
         ]))->assertUnauthorized();
     });
 
@@ -52,7 +52,7 @@ describe(GetReferralNoteController::class, function () {
         getJson(
             uri: route('client.referrals.notes.show', [
                 'referral' => $application->guid,
-                'id' => $note->id,
+                'brokerNote' => $note->id,
             ]),
             headers: [
                 RequestHeader::NodifiGroupId->value => $group->id,
@@ -82,7 +82,7 @@ describe(GetReferralNoteController::class, function () {
         getJson(
             uri: route('client.referrals.notes.show', [
                 'referral' => Application::factory()->create()->guid,
-                'id' => $note->id,
+                'brokerNote' => $note->id,
             ]), headers: [
                 RequestHeader::NodifiGroupId->value => $group->id,
                 RequestHeader::NodifiUserId->value => $user->id,
@@ -111,13 +111,13 @@ describe(GetReferralNoteController::class, function () {
 
         $application->brokerNotes()->createMany([
             [
-                'id' => '1',
+                'id' => '8f8e8478-9035-4d23-b9a7-62f4d2612ce4',
                 'created_by_id' => $user->id,
                 'content' => 'A really important note',
                 'public' => true,
             ],
             [
-                'id' => '2',
+                'id' => '8f8e8478-9035-4d23-b9a7-62f4d2612ce5',
                 'created_by_id' => $user->id,
                 'content' => 'Another really important note',
                 'public' => true,
@@ -127,7 +127,7 @@ describe(GetReferralNoteController::class, function () {
         getJson(
             uri: route('client.referrals.notes.show', [
                 'referral' => $application->guid,
-                'id' => '2',
+                'brokerNote' => '8f8e8478-9035-4d23-b9a7-62f4d2612ce5',
             ]),
             headers: [
                 RequestHeader::NodifiGroupId->value => $group->id,
@@ -137,7 +137,7 @@ describe(GetReferralNoteController::class, function () {
             ->assertOk()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('data', fn (AssertableJson $json) => $json
-                    ->where('id', '2')
+                    ->where('id', '8f8e8478-9035-4d23-b9a7-62f4d2612ce5')
                     ->where('application_id', '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98')
                     ->where('created_by', 'test referrer')
                     ->where('created_by_email', 'referrer@nodifi.test')
@@ -166,7 +166,7 @@ describe(GetReferralNoteController::class, function () {
 
         $application->brokerNotes()->createMany([
             [
-                'id' => '1',
+                'id' => '8f8e8478-9035-4d23-b9a7-62f4d2612ce5',
                 'created_by_id' => $user->id,
                 'content' => 'A really important note',
                 'public' => false,
@@ -176,7 +176,7 @@ describe(GetReferralNoteController::class, function () {
         getJson(
             uri: route('client.referrals.notes.show', [
                 'referral' => $application->guid,
-                'id' => '1',
+                'brokerNote' => '8f8e8478-9035-4d23-b9a7-62f4d2612ce5',
             ]),
             headers: [
                 RequestHeader::NodifiGroupId->value => $group->id,

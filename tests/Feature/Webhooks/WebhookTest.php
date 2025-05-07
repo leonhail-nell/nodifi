@@ -129,7 +129,7 @@ it('sends webhooks for notes created', function () {
             'data' => [
                 'id' => $noteId,
                 'referral_id' => '76a51ea9-bc7a-4350-9895-9bff15719494',
-                'url' => route('client.referrals.notes.show', ['referral' => '76a51ea9-bc7a-4350-9895-9bff15719494', 'id' => $noteId]),
+                'url' => route('client.referrals.notes.show', ['referral' => '76a51ea9-bc7a-4350-9895-9bff15719494', 'brokerNote' => $noteId]),
             ],
         ]));
 });
