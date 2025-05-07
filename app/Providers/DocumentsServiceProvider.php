@@ -7,7 +7,6 @@ namespace App\Providers;
 use App\Documents\Contracts\PdfGeneratorInterface;
 use App\Documents\Documents;
 use App\Documents\Generators\GotenbergGenerator;
-use App\Documents\Generators\LaravelPdfGenerator;
 use App\Documents\Generators\SnappyGenerator;
 use Gotenberg\Gotenberg;
 use Gotenberg\Modules\ChromiumPdf;
@@ -34,7 +33,6 @@ class DocumentsServiceProvider extends ServiceProvider
             ->needs(PdfGeneratorInterface::class)
             ->give([
                 SnappyGenerator::class,
-                LaravelPdfGenerator::class,
                 GotenbergGenerator::class,
             ]);
     }

@@ -93,8 +93,6 @@ class ApplicationForIndividualApplicantDocument implements CanGeneratePdf, Docum
 
     public function pdfGenerator(): PdfGenerator
     {
-        return config('features.gotenberg.enabled')
-            ? PdfGenerator::Gotenberg
-            : PdfGenerator::LaravelPdf;
+        return PdfGenerator::Gotenberg;
     }
 }

@@ -47,10 +47,6 @@ return [
         'enabled' => env('FEATURE_ENABLEMENT_V2_ENABLED', false),
     ],
 
-    'gotenberg' => [
-        'enabled' => env('FEATURE_GOTENBERG_ENABLED', false),
-    ],
-
     'commercialEnablement' => [
         'enabled' => env('FEATURE_COMMERCIAL_ENABLEMENT_ENABLED', false),
     ],

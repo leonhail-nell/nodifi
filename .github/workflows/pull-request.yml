@@ -251,7 +251,6 @@ jobs:
           GOOGLE_MAPS_API_KEY: ${{secrets.GOOGLE_MAPS_API_KEY}}
           SKIP_PDF_GENERATION: false
           GOTENBERG_URL: http://localhost:3000
-          FEATURE_GOTENBERG_ENABLED: true
         run: |
           sudo apt-get update --allow-releaseinfo-change
           sudo apt-get install wkhtmltopdf -y

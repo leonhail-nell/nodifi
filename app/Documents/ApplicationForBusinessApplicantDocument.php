@@ -78,8 +78,6 @@ class ApplicationForBusinessApplicantDocument implements CanGeneratePdf, Documen
 
     public function pdfGenerator(): PdfGenerator
     {
-        return config('features.gotenberg.enabled')
-            ? PdfGenerator::Gotenberg
-            : PdfGenerator::LaravelPdf;
+        return PdfGenerator::Gotenberg;
     }
 }

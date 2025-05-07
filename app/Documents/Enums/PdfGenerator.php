@@ -8,7 +8,5 @@ enum PdfGenerator
 {
     case Snappy;
 
-    case LaravelPdf;
-
     case Gotenberg;
 }
