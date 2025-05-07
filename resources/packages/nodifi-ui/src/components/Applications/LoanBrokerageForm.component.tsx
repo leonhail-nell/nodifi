@@ -125,7 +125,7 @@ export const LoanBrokerageForm = ({ control }: LoanTermBrokerageProps) => {
       {showItcApplies && (
         <LayoutGridItem size={{ xs: 12, sm: 6, xl: 4 }}>
           <FieldWrapper
-            label="ICT Applies"
+            label="ITC Applies"
             fieldId="itcApplies"
             renderField={() => (
               <ToggleButtonField control={control} name={'itcApplies'}>
