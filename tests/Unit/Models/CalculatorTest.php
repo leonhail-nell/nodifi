@@ -190,4 +190,20 @@ describe(Calculator::class, function () {
 
         expect($calculator->user->id)->toBe($user->id);
     });
+
+    it('identifies for loan has related application', function () {
+        $calculator = Calculator::factory()
+            ->has(ApplicationQuote::factory()->lenderComparison())
+            ->create([
+                'application_id' => Application::factory()->create(),
+            ]);
+
+        expect($calculator->isForLoan())->toBeFalse();
+
+        $calculator = Calculator::factory()->amortisation()
+            ->has(ApplicationQuote::factory()->loanCalculator())
+            ->create();
+
+        expect($calculator->isForLoan())->toBeTrue();
+    });
 });

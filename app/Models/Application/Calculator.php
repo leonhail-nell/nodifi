@@ -135,7 +135,7 @@ class Calculator extends Model
 
     public function isForLoan(): bool
     {
-        return is_null($this->applicationQuote);
+        return is_null($this->applicationQuote) && ! is_null($this->application);
     }
 
     /**

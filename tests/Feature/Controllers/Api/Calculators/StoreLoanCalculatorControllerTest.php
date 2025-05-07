@@ -89,6 +89,7 @@ describe(StoreLoanCalculatorController::class, function () {
                     ->toHaveDataStructure(CalculatorData::class)
                     ->and($result = $response->json())
                     ->type->toBe(CalculatorType::AmortisationCalculator->value)
+                    ->output->not->toBeNull()
                     ->input->not->toBeNull()
                     ->and(Calculator::find($result['id'])->application)->toBeNull()
             );
