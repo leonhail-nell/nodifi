@@ -16,11 +16,11 @@ class SecurityOperationExtension extends OperationExtension
     public function handle(Operation $operation, RouteInfo $routeInfo): void
     {
         collect([
-            'client/leads' => collect(['http' => []]),
             'client/referral' => collect(['oauth2' => [Scope::SubmitReferral->value]]),
             'client/lixi' => collect(['oauth2' => [Scope::LoanOptionsIntegration->value, Scope::Lixi->value]]),
             'client/documents/credit-guide' => collect(['oauth2' => [Scope::CreateCreditGuideAndQuote->value]]),
             'client/documents/privacy-disclosure' => collect(['oauth2' => [Scope::CreatePrivacyDisclosure->value]]),
+            'client/leads' => collect(['http' => [], 'oauth2' => [Scope::SubmitLeads->value]]),
         ])->first(
             fn ($value, $path) => Str::of($operation->path)->contains($path)
         )?->tap(fn ($security) => [
