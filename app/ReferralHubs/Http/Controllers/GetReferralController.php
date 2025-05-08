@@ -8,14 +8,14 @@ use App\Enums\RequestHeader;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\ReferralHubs\Http\Requests\GetReferralStatusRequest;
-use App\ReferralHubs\Http\Responses\GetReferralStatusResponse;
+use App\ReferralHubs\Http\Responses\ReferralResponse;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 use Dedoc\Scramble\Attributes\PathParameter;
 use Illuminate\Support\Facades\Gate;
 
 #[Group('Asset Finance Exchange API')]
-final class GetReferralStatusController extends Controller
+final class GetReferralController extends Controller
 {
     #[
         HeaderParameter(
@@ -35,9 +35,9 @@ final class GetReferralStatusController extends Controller
         PathParameter(
             name: 'referral',
             description: 'Referral guid from create referral response',
+            required: true,
             type: 'string',
             format: 'guid',
-            required: true,
             example: '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98'
         )
     ]
@@ -48,6 +48,6 @@ final class GetReferralStatusController extends Controller
         Gate::forUser($request->referrer())
             ->authorize('view', $referral);
 
-        return GetReferralStatusResponse::make($referral);
+        return ReferralResponse::make($referral);
     }
 }

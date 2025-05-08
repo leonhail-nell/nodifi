@@ -12,7 +12,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * @mixin \App\Models\Application\Application
  */
-final class CreateReferralResponse extends JsonResource
+final class ReferralResponse extends JsonResource
 {
     public function toArray(Request $request): array
     {
@@ -61,6 +61,33 @@ final class CreateReferralResponse extends JsonResource
              * @example New
              */
             'stage' => $this->stage?->label ?: ApplicationStage::new()->label,
+
+            /**
+             * The name of the broker the referral has been assigned to
+             *
+             * @var stirng
+             *
+             * @example John Ultimo
+             */
+            'broker_name' => $this->owner?->name,
+
+            /**
+             * The name of the broker the referral has been assigned to
+             *
+             * @var stirng
+             *
+             * @example john@ultimo.finance
+             */
+            'broker_email' => $this->owner?->email,
+
+            /**
+             * The name of the broker the referral has been assigned to
+             *
+             * @var stirng
+             *
+             * @example 0400 123 456
+             */
+            'broker_phone' => $this->owner?->phone,
         ];
     }
 }

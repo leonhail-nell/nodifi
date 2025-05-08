@@ -8,7 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\ReferralHubs\Http\Controllers\GetReferralStatusController;
+use App\ReferralHubs\Http\Controllers\GetReferralController;
 use App\User;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -18,9 +18,9 @@ use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
 
-describe(GetReferralStatusController::class, function () {
+describe(GetReferralController::class, function () {
     it('authenticates the endpoint', function () {
-        getJson(route('client.referrals.status', [
+        getJson(route('client.referrals.get', [
             'referral' => Application::factory()->create()->guid,
         ]))
             ->assertUnauthorized();
@@ -35,7 +35,7 @@ describe(GetReferralStatusController::class, function () {
         ]);
 
         getJson(
-            uri: route('client.referrals.status', [
+            uri: route('client.referrals.get', [
                 'referral' => Application::factory()->create([
                     'referred_by_id' => $user->id,
                 ])->guid,
@@ -58,7 +58,7 @@ describe(GetReferralStatusController::class, function () {
         ]);
 
         getJson(
-            uri: route('client.referrals.status', [
+            uri: route('client.referrals.get', [
                 'referral' => Application::factory()->create()->guid,
             ]), headers: [
                 RequestHeader::NodifiGroupId->value => $group->id,
@@ -78,13 +78,13 @@ describe(GetReferralStatusController::class, function () {
             'default_group_id' => $group->id,
         ]);
 
-        $application = Application::factory()->approved()->create([
+        $application = Application::factory()->approved()->owned()->create([
             'guid' => '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98',
             'referred_by_id' => $user->id,
         ]);
 
         getJson(
-            uri: route('client.referrals.status', [
+            uri: route('client.referrals.get', [
                 'referral' => $application->guid,
             ]), headers: [
                 RequestHeader::NodifiGroupId->value => $group->id,
@@ -94,6 +94,9 @@ describe(GetReferralStatusController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response->json('data'))
                 ->status->toBe(ApplicationStatus::approved()->label)
                 ->stage->toBe(ApplicationStage::active()->label)
+                ->broker_email->toBe($application->owner?->email)
+                ->broker_name->toBe($application->owner?->name)
+                ->broker_phone->toBe($application->owner?->phone)
                 ->guid->toBe('21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98')
             );
     });

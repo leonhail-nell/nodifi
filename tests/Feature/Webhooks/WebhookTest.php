@@ -72,7 +72,7 @@ it('scopes webhooks to groups and sends the new style payload', function () {
             'created_at' => '2024-01-01T00:00:00+00:00',
             'data' => [
                 'id' => '76a51ea9-bc7a-4350-9895-9bff15719494',
-                'url' => route('client.referrals.status', ['referral' => '76a51ea9-bc7a-4350-9895-9bff15719494']),
+                'url' => route('client.referrals.get', ['referral' => '76a51ea9-bc7a-4350-9895-9bff15719494']),
             ],
         ]));
 });

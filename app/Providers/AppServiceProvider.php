@@ -8,9 +8,6 @@ use App\MyCRM\MyCrm;
 use App\Nodifi\NodifiData;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
-use Dedoc\Scramble\Scramble;
-use Dedoc\Scramble\Support\Generator\OpenApi;
-use Dedoc\Scramble\Support\Generator\SecurityScheme;
 use Exception;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Debug\ExceptionHandler;
@@ -21,7 +18,6 @@ use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
@@ -122,23 +118,6 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->register(PassportServiceProvider::class);
         $this->configureRateLimiting();
-
-        Scramble::configure()
-            ->routes(function ($route) {
-                return Str::startsWith($route->uri, [
-                    'api/v2/client/leads',
-                    'api/client/referrals',
-                    'api/client/lixi/applications',
-                    'api/client/documents/credit-guide',
-                    'api/client/documents/privacy-disclosure',
-                    'oauth/token',
-                ]);
-            })
-            ->withDocumentTransformers(function (OpenApi $openApi) {
-                $openApi->secure(
-                    SecurityScheme::http('bearer')
-                );
-            });
 
         RequestException::dontTruncate();
     }

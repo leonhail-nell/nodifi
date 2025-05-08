@@ -1,6 +1,7 @@
 <?php
 
 use App\Scramble\LaravelPassportOperationExtension;
+use App\Scramble\SecurityOperationExtension;
 
 return [
     /*
@@ -83,6 +84,7 @@ return [
     ],
 
     'extensions' => [
+        SecurityOperationExtension::class,
         LaravelPassportOperationExtension::class,
     ],
 ];

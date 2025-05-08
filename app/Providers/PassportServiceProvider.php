@@ -47,6 +47,7 @@ class PassportServiceProvider extends ServiceProvider
             Scope::CreateCreditGuideAndQuote->value => 'Create credit guide and quote documents.',
             Scope::CreatePrivacyDisclosure->value => 'Create privacy disclosure documents.',
             Scope::LoanOptionsIntegration->value => 'API integration for loanoptions.ai.',
+            Scope::Lixi->value => 'Submit applications as Lixi.',
             Scope::ReadTeamMembers->value => 'Read broker team members in a group.',
             Scope::SubmitLeads->value => 'Submit application Lead records.',
             Scope::SubmitReferral->value => 'Submit a referral through the Asset Finance Exchange.',

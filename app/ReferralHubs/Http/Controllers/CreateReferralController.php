@@ -11,7 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
 use App\ReferralHubs\Http\Requests\CreateReferralRequest;
-use App\ReferralHubs\Http\Responses\CreateReferralResponse;
+use App\ReferralHubs\Http\Responses\ReferralResponse;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 use Illuminate\Validation\ValidationException;
@@ -51,7 +51,7 @@ final class CreateReferralController extends Controller
             ]),
         );
 
-        return CreateReferralResponse::make($createReferral(
+        return ReferralResponse::make($createReferral(
             ReferralData::fromHubCreateReferralRequest($request, $referrer),
         ));
     }

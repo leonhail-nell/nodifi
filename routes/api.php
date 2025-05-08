@@ -50,15 +50,16 @@ use App\Http\Controllers\SimpleKycPdfReport;
 use App\Http\Controllers\SimpleKycTreeReport;
 use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\ValidCreditLicenseController;
+use App\Http\Middleware\DefaultHeaders;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Models\Application\Application;
 use App\Models\Application\Note;
 use App\ReferralHubs\Http\Controllers\CreateReferralController;
 use App\ReferralHubs\Http\Controllers\GetAvailableHubsController;
+use App\ReferralHubs\Http\Controllers\GetReferralController;
 use App\ReferralHubs\Http\Controllers\GetReferralNoteController;
 use App\ReferralHubs\Http\Controllers\GetReferralNotesController;
-use App\ReferralHubs\Http\Controllers\GetReferralStatusController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
 use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
@@ -89,6 +90,7 @@ Route::middleware([
     InitializeTenancyByDomain::class,
     PreventAccessFromCentralDomains::class,
     'throttle:tenant',
+    DefaultHeaders::class,
 ])->prefix('client')->name('client.')->group(function () {
     Route::prefix('referrals')->name('referrals.')
         ->middleware([
@@ -110,7 +112,7 @@ Route::middleware([
             });
 
             Route::prefix('{referral:guid}')->group(function () {
-                Route::get('status', GetReferralStatusController::class)->name('status');
+                Route::get('/', GetReferralController::class)->name('get');
                 Route::get('notes', GetReferralNotesController::class)->name('notes');
                 Route::get('notes/{brokerNote:id}', GetReferralNoteController::class)->name('notes.show');
             });

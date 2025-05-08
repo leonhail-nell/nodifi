@@ -39,7 +39,7 @@ final class ReferralChanged extends Data
             createdAt: Date::now(),
             data: [
                 'id' => $application->guid,
-                'url' => route('client.referrals.status', ['referral' => $application->guid]),
+                'url' => route('client.referrals.get', ['referral' => $application->guid]),
             ]
         );
     }

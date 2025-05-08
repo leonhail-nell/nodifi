@@ -20,13 +20,11 @@ class LaravelPassportOperationExtension extends OperationExtension
     {
         if (str_starts_with($operation->path, 'oauth')) {
             $operation->setTags(['Authentication']);
+            $operation->security = [];
         }
 
         // Path of the 'passport.token' route.
         if ($operation->path === 'oauth/token') {
-            // Remove default Security if needed.
-            $operation->addSecurity([]);
-
             // Add Request body.
             $operation->addRequestBodyObject(
                 RequestBodyObject::make()
