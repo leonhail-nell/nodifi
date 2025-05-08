@@ -144,7 +144,7 @@ Route::middleware('client')->prefix('client')->name('client.')->group(function (
     Route::prefix('leads')->name('leads.')->group(function () {
         Route::post('/', CreateLeadController::class)
             ->name('create')
-            ->middleware(['auth:api', 'client:'.Scope::SubmitLeads->value]);
+            ->middleware(['client:'.Scope::SubmitLeads->value]);
     });
 
     Route::prefix('embr')->name('embr.leads.')->group(function () {

@@ -9,7 +9,7 @@ use App\Http\Resources\CreateLeadResponse;
 use App\Leads\Actions\CreateLead;
 use App\Leads\Http\Requests\Api\CreateLeadRequest;
 use Dedoc\Scramble\Attributes\Group;
-use Illuminate\Http as Http;
+use Illuminate\Http;
 
 #[Group('Leads API')]
 class CreateLeadController extends Controller

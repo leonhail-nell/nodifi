@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace App\Leads\Data;
 
 use App\Data\Data;
+use App\Enums\RequestHeader;
 use App\Enums\YesNo;
 use App\Leads\Http\Requests\Api\CreateLeadRequest;
 use App\Leads\Http\Requests\Api\Embr\CreateLeadRequest as CreateEmbrLeadRequest;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class LeadData extends Data
@@ -51,7 +53,7 @@ class LeadData extends Data
                 postcode: $request->input('postcode'),
             ),
             form: Form::tryFrom($request->input('form')) ?? Form::lead(),
-            groupId: (int) $request->user()?->default_group_id,
+            groupId: (int) ($request->headers->get(RequestHeader::NodifiGroupId->value) ?: Auth::guard('api')->user()?->default_group_id),
             utm: new UtmData(
                 content: $request->input('utm_content'),
                 medium: $request->input('utm_medium'),
@@ -73,7 +75,7 @@ class LeadData extends Data
             ),
             forBusinessUse: $request->filled('business_name'),
             notes: $request->input('notes', ''),
-            ownerId: (int) $request->user()?->id,
+            ownerId: (int) ($request->headers->get(RequestHeader::NodifiUserId->value) ?: Auth::guard('api')->user()?->id),
             externalId: $request->input('external_id'),
         );
     }
