@@ -6,6 +6,7 @@ namespace App\MyCRM;
 
 use App\Enums\MyCRM\RequestHeader;
 use App\MyCRM\Exceptions\MyCrmRequestException;
+use Illuminate\Container\Attributes\Config;
 use RuntimeException;
 use Saloon\Helpers\OAuth2\OAuthConfig;
 use Saloon\Http\Auth\NullAuthenticator;
@@ -31,10 +32,18 @@ class MyCrm extends Connector
      * @param  string[]  $scopes
      */
     public function __construct(
-        #[SensitiveParameter] private readonly string $baseUrl,
-        #[SensitiveParameter] private readonly string $tokenEndpoint,
-        #[SensitiveParameter] private readonly string $clientId,
-        #[SensitiveParameter] private readonly string $clientSecret,
+        #[SensitiveParameter]
+        #[Config('services.mycrm.nodifi.url')]
+        private readonly string $baseUrl,
+        #[SensitiveParameter]
+        #[Config('services.mycrm.auth.url')]
+        private readonly string $tokenEndpoint,
+        #[SensitiveParameter]
+        #[Config('services.mycrm.nodifi.client_id')]
+        private readonly string $clientId,
+        #[SensitiveParameter]
+        #[Config('services.mycrm.nodifi.client_secret')]
+        private readonly string $clientSecret,
         private readonly array $scopes = ['nodifi.integrations.api'],
     ) {}
 
@@ -46,13 +55,13 @@ class MyCrm extends Connector
             return;
         }
 
-        if (cache()->has('mycrm:access_token')) {
-            $pendingRequest->authenticate(unserialize(cache('mycrm:access_token')));
-
+        if ($pendingRequest->getRequest() instanceof GetClientCredentialsTokenRequest) {
             return;
         }
 
-        if ($pendingRequest->getRequest() instanceof GetClientCredentialsTokenRequest) {
+        if (cache()->has('mycrm:access_token')) {
+            $pendingRequest->authenticate(unserialize(cache('mycrm:access_token')));
+
             return;
         }
 

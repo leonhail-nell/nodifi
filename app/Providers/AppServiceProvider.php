@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
-use App\MyCRM\MyCrm;
 use App\Nodifi\NodifiData;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
@@ -45,15 +44,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ExceptionHandler::class, Handler::class);
 
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
-
-        $this->app->bind(MyCrm::class, function ($app) {
-            return new MyCrm(
-                baseUrl: $app['config']['services.mycrm.nodifi.url'],
-                tokenEndpoint: $app['config']['services.mycrm.auth.url'],
-                clientId: $app['config']['services.mycrm.nodifi.client_id'],
-                clientSecret: $app['config']['services.mycrm.nodifi.client_secret'],
-            );
-        });
 
         if (! $this->app->environment('production', 'staging', 'review')) {
             $this->app->register(DuskServiceProvider::class);
