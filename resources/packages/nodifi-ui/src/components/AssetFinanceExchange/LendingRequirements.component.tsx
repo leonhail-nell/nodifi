@@ -21,7 +21,7 @@ export const LendingRequirements = ({ referral }: LendingRequirementsProps) => {
 
       <Stack>
         <Typography variant={'h6'}>Submission Notes</Typography>
-        <Typography>{notes}</Typography>
+        <Typography whiteSpace={'pre-line'}>{notes}</Typography>
       </Stack>
     </Stack>
   );
