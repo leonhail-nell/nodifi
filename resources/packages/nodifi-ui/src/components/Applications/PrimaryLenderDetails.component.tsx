@@ -3,7 +3,6 @@ import { t } from '@nodifi/i18n';
 import {
   EnablementEnumsBrokerageMethod,
   EnumsApplicationsProductType,
-  EnumsFinancialMethod,
   EnumsLenderSlug,
   EnumsReferralHubsReferralHubLoanType,
   NodifiEnumValuesFrequency,
@@ -64,17 +63,13 @@ export const PrimaryLenderDetails = () => {
     [loanDetails]
   );
 
-  const brokerageText = useMemo(() => {
-    if (loanDetails?.lenderDetailsData.brokerageMethod === EnablementEnumsBrokerageMethod.IncGstDollar) {
-      return loanDetails?.lenderDetailsData.brokerageIncGst?.method === EnumsFinancialMethod.Percentage
-        ? `${loanDetails?.lenderDetailsData.brokerageIncGst?.percentage}%`
-        : loanDetails?.lenderDetailsData.brokerageIncGst?.amount.currency;
-    } else {
-      return loanDetails?.lenderDetailsData.brokerageExGst?.method === EnumsFinancialMethod.Percentage
-        ? `${loanDetails?.lenderDetailsData.brokerageExGst?.percentage}%`
-        : loanDetails?.lenderDetailsData.brokerageExGst?.amount.currency;
-    }
-  }, [loanDetails]);
+  const brokerageText = useMemo(
+    () =>
+      loanDetails?.lenderDetailsData.brokerageMethod === EnablementEnumsBrokerageMethod.IncGstDollar
+        ? `${loanDetails?.lenderDetailsData.brokerageIncGst?.amount.currency} (${loanDetails?.lenderDetailsData.brokerageIncGst?.percentage}%)`
+        : `${loanDetails?.lenderDetailsData.brokerageExGst?.amount.currency} (${loanDetails?.lenderDetailsData.brokerageExGst?.percentage}%)`,
+    [loanDetails]
+  );
 
   return (
     <Stack spacing={2}>

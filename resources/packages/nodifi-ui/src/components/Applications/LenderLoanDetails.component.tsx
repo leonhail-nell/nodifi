@@ -133,6 +133,7 @@ export const LenderLoanDetails = ({
         setValue('lctApplies', false);
         setValue('isFuelEfficient', false);
         setValue('isRegularRepaymentAdjusted', true);
+        setValue('isEffectiveRateAdjusted', true);
         setValue('structuredPayments', []);
       }
     },

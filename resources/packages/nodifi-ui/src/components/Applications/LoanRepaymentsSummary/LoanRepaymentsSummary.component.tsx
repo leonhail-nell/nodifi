@@ -150,17 +150,19 @@ export const LoanRepaymentsSummary = ({ control, watch, calculations }: LoanRepa
                               <InputAdornment position={'end'} onClick={() => onChange(!value)}>
                                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                                   %
-                                  <Stack direction="row" sx={{ alignItems: 'center' }}>
-                                    {isEffectiveRateAdjusted ? (
-                                      <>
-                                        <Calculate /> Calculate
-                                      </>
-                                    ) : (
-                                      <>
-                                        <LockOpen /> Unlock
-                                      </>
-                                    )}
-                                  </Stack>
+                                  {productType !== EnumsApplicationsProductType.BusinessFunding && (
+                                    <Stack direction="row" sx={{ alignItems: 'center' }}>
+                                      {isEffectiveRateAdjusted ? (
+                                        <>
+                                          <Calculate /> Calculate
+                                        </>
+                                      ) : (
+                                        <>
+                                          <LockOpen /> Unlock
+                                        </>
+                                      )}
+                                    </Stack>
+                                  )}
                                 </Stack>
                               </InputAdornment>
                             )}
@@ -192,6 +194,16 @@ export const LoanRepaymentsSummary = ({ control, watch, calculations }: LoanRepa
             />
           </LayoutGridItem>
         </LayoutGrid>
+
+        {productType === EnumsApplicationsProductType.BusinessFunding && (
+          <Alert severity="info">
+            <Typography>
+              Due to the nature of Cash Flow Lending, it's difficult to accurately calculate repayments that work for
+              all lenders and products. As such, you will need to manually input the repayment and effective rate
+              values.
+            </Typography>
+          </Alert>
+        )}
 
         {productType !== EnumsApplicationsProductType.BusinessFunding && (
           <Typography variant="h6">Calculated Values</Typography>
