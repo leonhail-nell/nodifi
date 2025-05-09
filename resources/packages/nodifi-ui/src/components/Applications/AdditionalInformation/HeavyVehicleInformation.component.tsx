@@ -29,7 +29,7 @@ export const HeavyVehicleInformation = memo((props: { security: App.Enablement.D
         <KeyValue keyText="Transmission" valueText={security.transmission} />
       )}
 
-      <KeyValue keyText="Odometer" valueText={formatNumber(security.odometer, 'kilometer')} />
+      <KeyValue keyText="Odometer" valueText={formatNumber({ value: security.odometer, unit: 'kilometer' })} />
       <KeyValue keyText="Fuel Type" valueText={security.fuelType} />
     </LayoutGrid>
   );

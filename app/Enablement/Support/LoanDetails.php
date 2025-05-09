@@ -5,23 +5,35 @@ declare(strict_types=1);
 namespace App\Enablement\Support;
 
 use App\Calculators\Constants;
+use App\Enablement\Data\ScheduledPaymentData;
 use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Models\Application\Application;
+use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FixedPayment;
+use App\Nodifi\Support\NormalisePaymentTerm;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 
-final readonly class LoanDetails
+/**
+ * @property \Illuminate\Support\Collection<array-key, \App\Enablement\Data\ScheduledPaymentData> $scheduledPayments
+ */
+final class LoanDetails
 {
     public function __construct(
         public ProductType $productType,
-        public Money $costOfPurchases,
+        public Money $priceOfPurchases,
+        public Money $cashDepositOfPurchases,
+        public Money $tradeInOfPurchases,
+        public Money $payoutOfPurchases,
+        public Money $priceOfFinancedPolicies,
         public Money $requestedLoanAmount,
         public bool $ppsrFeeFinanced,
         public bool $riskFeeFinanced,
@@ -35,6 +47,9 @@ final readonly class LoanDetails
         public Money $otherBankFees,
         public Frequency $paymentFrequency,
         public int $paymentTerm,
+        public float $baseRate,
+        public float $loanRate,
+        public PaymentTerm $paymentTerms,
         public ?CarbonInterface $settlementDate,
         public FinancialMethod $balloonMethod,
         public Money $balloonAmount,
@@ -42,13 +57,36 @@ final readonly class LoanDetails
         public FinancialMethod $brokerageMethod,
         public Money $brokerageAmountIncGst,
         public BigDecimal $brokeragePercentageIncGst,
+        public bool $isGstExempt,
+        public Money $gstFreeAmount,
+        public bool $isCarLoan,
+        public bool $lctApplies,
+        public bool $isFuelEfficient,
+        public bool $itcApplies,
+        public Money $monthlyAccountKeepingFee,
+        public Money $regularRepayment,
+        public bool $isRegularRepaymentAdjusted,
+        public bool $isEffectiveRateAdjusted,
+        public ?Lender $lender,
+        public Money $lenderRebate,
+        public Collection $scheduledPayments = new Collection(),
     ) {}
 
     public static function fromUpdateLoanDetailsRequest(UpdateLoanDetailsRequest $request, Application $application): self
     {
         return new self(
             productType: ProductType::from($request->input('productType')),
-            costOfPurchases: new Money($application->purchasesAndPolicies->filter->is_financed->sum('required_loan_amount')),
+            priceOfPurchases: new Money($application
+                ->purchases
+                ->filter->is_financed
+                ->sum('purchase_price')),
+            cashDepositOfPurchases: new Money($application->purchases()->sum('cash_deposit')),
+            tradeInOfPurchases: new Money($application->purchases()->sum('trade_in_amount')),
+            payoutOfPurchases: new Money($application->purchases()->sum('payout_amount')),
+            priceOfFinancedPolicies: new Money($application
+                ->policies
+                ->filter->is_financed
+                ->sum('purchase_price')),
             requestedLoanAmount: new Money($request->input('requiredLoanAmount')),
             ppsrFeeFinanced: $request->boolean('feeRequirements.ppsrFeeFinanced'),
             riskFeeFinanced: $request->boolean('feeRequirements.riskFeeFinanced'),
@@ -65,6 +103,9 @@ final readonly class LoanDetails
             settlementDate: $application->status?->isClosedWon()
                 ? $request->date('settlementDate')
                 : $request->date('estimatedSettlement'),
+            baseRate: $request->float('baseRate'),
+            loanRate: $request->float('loanRate'),
+            paymentTerms: PaymentTerm::tryFromNull($request->input('paymentTerms')) ?: PaymentTerm::inAdvance(),
             balloonMethod: FinancialMethod::tryFromNull($request->input('balloon.method')) ?: FinancialMethod::Dollar,
             balloonAmount: new Money($request->input('balloon.amount') ?: 0),
             balloonPercentage: $request->float('balloon.percentage'),
@@ -74,13 +115,119 @@ final readonly class LoanDetails
                 : $request->money('brokerage.amountExGst')->addGst(),
             brokeragePercentageIncGst: BigDecimal::of($request->float('brokerage.percentageExGst') ?: 0)
                 ->multipliedBy(1.1),
+            itcApplies: $request->boolean('itcApplies'),
+            isGstExempt: $request->boolean('isGstExempt'),
+            gstFreeAmount: $request->money('gstFreeAmount'),
+            isCarLoan: $request->boolean('isCarLoan'),
+            lctApplies: $request->boolean('lctApplies'),
+            isFuelEfficient: $request->boolean('isFuelEfficient'),
+            monthlyAccountKeepingFee: $request->money('monthlyAccountFees'),
+            regularRepayment: $request->money('regularRepayment'),
+            isRegularRepaymentAdjusted: $request->boolean('isRegularRepaymentAdjusted'),
+            isEffectiveRateAdjusted: $request->boolean('isEffectiveRateAdjusted'),
+            lender: Lender::find($request->integer('lender')),
+            lenderRebate: $request->money('feeRequirements.lenderRebate'),
+            scheduledPayments: $request
+                ->collect('structuredPayments')
+                ->map(fn ($arr) => ScheduledPaymentData::fromRequestArray($arr)),
         );
+    }
+
+    public static function fromApplication(Application $application): self
+    {
+        $loan = $application->loan()->firstOrFail();
+
+        return new self(
+            productType: $loan->product_type
+                ?: ProductType::defaultForApplication($application)
+                ?: ProductType::ChattelMortgageSSA,
+            priceOfPurchases: new Money($application
+                ->purchases
+                ->filter->is_financed
+                ->sum('purchase_price')),
+            cashDepositOfPurchases: new Money($application->purchases()->sum('cash_deposit')),
+            tradeInOfPurchases: new Money($application->purchases()->sum('trade_in_amount')),
+            payoutOfPurchases: new Money($application->purchases()->sum('payout_amount')),
+            priceOfFinancedPolicies: new Money($application
+                ->policies
+                ->filter->is_financed
+                ->sum('purchase_price')),
+            requestedLoanAmount: new Money($loan->actual_required_loan_amount),
+            ppsrFeeFinanced: $loan->ppsr_fee_financed,
+            riskFeeFinanced: $loan->risk_fee_financed,
+            originationFeeFinanced: $loan->origination_fee_financed,
+            establishmentFeeFinanced: $loan->bank_fees_financed,
+            otherBankFeesFinanced: $loan->other_bank_fees_financed,
+            ppsrFee: new Money($loan->actual_ppsr_fee),
+            riskFee: new Money($loan->actual_risk_fee),
+            originationFee: new Money($loan->actual_broker_fee),
+            establishmentFee: new Money($loan->actual_bank_fees),
+            otherBankFees: new Money($loan->actual_other_bank_fees),
+            paymentFrequency: Frequency::tryFromNull($loan->actual_payment_frequency) ?: Frequency::monthly(),
+            paymentTerm: $loan->actual_term_payments,
+            baseRate: $loan->actual_base_rate ?: 0,
+            loanRate: $loan->actual_customer_rate ?: 0,
+            paymentTerms: PaymentTerm::tryFromNull($loan->actual_payment_terms) ?: PaymentTerm::inAdvance(),
+            settlementDate: $application->status?->isClosedWon()
+                ? $application->settlement_date
+                : $loan->estimated_settlement,
+            isGstExempt: $loan->is_gst_exempt,
+            gstFreeAmount: new Money($loan->gst_free_amount),
+            isCarLoan: $loan->is_car_loan,
+            lctApplies: $loan->lct_applies,
+            isFuelEfficient: $loan->is_fuel_efficient,
+            monthlyAccountKeepingFee: new Money($loan->actual_account_fee),
+            regularRepayment: new Money($loan->regular_repayment),
+            isRegularRepaymentAdjusted: $loan->is_regular_repayment_adjusted,
+            balloonMethod: $loan->balloon->method,
+            balloonAmount: $loan->balloon->amount,
+            balloonPercentage: $loan->balloon->asPercent()->toFloat(),
+            brokerageMethod: $loan->brokerage_method,
+            brokerageAmountIncGst: $loan->brokerage_inc_gst->amount,
+            brokeragePercentageIncGst: $loan->brokerage_ex_gst->asPercent(),
+            itcApplies: $loan->itc_applies,
+            isEffectiveRateAdjusted: $loan->is_effective_rate_adjusted,
+            lender: $loan->actualLender,
+            lenderRebate: new Money($loan->actual_lender_rebate),
+            scheduledPayments: $loan->scheduledPayments->map(ScheduledPaymentData::fromScheduledPayment(...)),
+        );
+    }
+
+    public function withRegularRepayment(Money $regularRepayment): self
+    {
+        return tap(clone $this, fn ($dto) => $dto->regularRepayment = $regularRepayment);
+    }
+
+    public function financedPolicies(): Money
+    {
+        return $this->productType->isSecured()
+            ? $this->priceOfFinancedPolicies
+            : new Money();
+    }
+
+    public function amountPurchased(): Money
+    {
+        return $this->productType->isSecured()
+            ? $this->priceOfPurchases
+            : $this->requestedLoanAmount;
+    }
+
+    public function amountPurchasedExGst(): Money
+    {
+        if ($this->isGstExempt) {
+            return $this->amountPurchased();
+        }
+
+        return $this->amountPurchased()->removeGst();
     }
 
     public function amountRequired(): Money
     {
         return $this->productType->isSecured()
-            ? Money::make($this->costOfPurchases)
+            ? Money::make($this->amountPurchased())
+                ->add($this->financedPolicies())
+                ->add($this->payoutOfPurchases)
+                ->minus($this->cashDepositOfPurchases->add($this->tradeInOfPurchases))
             : Money::make($this->requestedLoanAmount);
     }
 
@@ -140,7 +287,7 @@ final readonly class LoanDetails
         return FixedPayment::forMethod(
             method: $this->brokerageMethod,
             amount: $this->brokerageAmountIncGst,
-            ofAmount: $this->requestedLoanAmount,
+            ofAmount: $this->amountRequired(),
             percentage: $this->brokeragePercentageIncGst,
         );
     }
@@ -150,10 +297,81 @@ final readonly class LoanDetails
         return FixedPayment::forMethod(
             method: $this->brokerageMethod,
             amount: $this->brokerageAmountIncGst->removeGst(),
-            ofAmount: $this->requestedLoanAmount,
+            ofAmount: $this->amountRequired(),
             percentage: $this->brokeragePercentageIncGst
                 ->dividedBy(11, Constants::DEFAULT_SCALE, RoundingMode::HALF_UP)
                 ->multipliedBy(10),
         );
+    }
+
+    public function cashDeposit(): Money
+    {
+        if (! in_array($this->productType, [
+            ProductType::ChattelMortgageSSA,
+            ProductType::ConsumerLoan,
+        ])) {
+            return new Money();
+        }
+
+        return $this->cashDepositOfPurchases;
+    }
+
+    public function tradeIn(): Money
+    {
+        if (! in_array($this->productType, [
+            ProductType::ChattelMortgageSSA,
+            ProductType::ConsumerLoan,
+        ])) {
+            return new Money();
+        }
+
+        return $this->tradeInOfPurchases;
+    }
+
+    public function payout(): Money
+    {
+        if (! in_array($this->productType, [
+            ProductType::ChattelMortgageSSA,
+            ProductType::ConsumerLoan,
+        ])) {
+            return new Money();
+        }
+
+        return $this->payoutOfPurchases;
+    }
+
+    public function adjustedRegularRepayment(): Money
+    {
+        return $this->isRegularRepaymentAdjusted ? $this->regularRepayment : new Money();
+    }
+
+    public function monthlyRepayment(): Money
+    {
+        $regularRepayment = $this->productType === ProductType::LeaseNovatedLease
+            ? $this->regularRepayment->addGst()
+            : $this->regularRepayment;
+
+        return $regularRepayment
+            ->normaliseFrequency($this->paymentFrequency, Frequency::monthly())
+            ->add($this->monthlyAccountKeepingFee);
+    }
+
+    public function paymentTermInMonths(): int
+    {
+        return NormalisePaymentTerm::fromPayments($this->paymentFrequency, $this->paymentTerm)->numberOfMonthsInclusive();
+    }
+
+    public function lenderRebate(): Money
+    {
+        if (! in_array($this->productType, [
+            ProductType::ChattelMortgageSSA,
+            ProductType::ConsumerLoan,
+            ProductType::LeaseNovatedLease,
+            ProductType::RentalOperatingLease,
+        ])) {
+            return new Money();
+        }
+
+        return $this->lenderRebate;
     }
 }

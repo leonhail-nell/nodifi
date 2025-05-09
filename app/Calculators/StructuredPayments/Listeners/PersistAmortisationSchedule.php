@@ -21,16 +21,9 @@ class PersistAmortisationSchedule
             return;
         }
 
-        $input = $event->calculator->input->toInput();
+        $input = $event->calculator->input;
 
-        if (
-            $event->calculator->isForLoan()
-            && $event->calculator->application?->loan?->product_type?->supportsStructuredPayments()
-        ) {
-            $input = $input->withLoanDetails($event->calculator->application->loan);
-        }
-
-        $output = $this->calculateStructuredPayments->__invoke($input);
+        $output = $this->calculateStructuredPayments->__invoke($input->toInput());
 
         // We are replacing the existing schedule, so delete existing records
         $event->calculator->amortisationSchedule()->delete();

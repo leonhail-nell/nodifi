@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Documents;
 
-use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
@@ -12,7 +11,6 @@ use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
-use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Database\Seeders\Scenarios\SoleTraderWithDealerMotorVehicleSale;
@@ -21,8 +19,6 @@ use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
-
-use function Pest\Laravel\postJson;
 
 uses(
     TenantedTestCase::class,
@@ -294,23 +290,9 @@ it('correctly maps finance type', function (): void {
     $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
     $application->save();
 
-    postJson(route('api.v2.applications.structured-payments.populate-loan', $application), [
-        'type' => ProductType::ChattelMortgageSSA->value,
-        'estimatedSettlementDate' => '2024-10-08',
-        'purchaseAmount' => '65000.00',
-        'paymentTerms' => PaymentTerm::inArrears()->value,
-        'term' => '60',
-        'paymentFrequency' => PaymentFrequency::Monthly->value,
-        'wholesaleRate' => '8.54',
-        'balloon' => [
-            'method' => '$',
-            'amount' => '10000.00',
-        ],
-        'brokerage' => [
-            'method' => '$',
-            'amount' => '2000.00',
-        ],
-    ])->assertNoContent();
+    $application->loan->update([
+        'product_type' => ProductType::ChattelMortgageSSA,
+    ]);
 
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,

@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Enablement\Data;
 
+use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -18,9 +21,16 @@ use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FixedPayment;
 use Brick\Math\BigDecimal;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
 use RuntimeException;
+use Throwable;
 
-final readonly class UpdateLoanDetailsData
+/**
+ * @property \Illuminate\Support\Collection<array-key, \App\Enablement\Data\ScheduledPaymentData> $scheduledPayments
+ */
+final class UpdateLoanDetailsData
 {
     public function __construct(
         // General.
@@ -37,6 +47,7 @@ final readonly class UpdateLoanDetailsData
         public FixedPayment $balloon,
         public ?float $baseRate,
         public ?float $loanRate,
+        public bool $isEffectiveRateAdjusted,
         public BrokerageMethod $brokerageMethod,
         public Money $brokerageAmountIncGst,
         public Money $brokerageAmountExGst,
@@ -44,7 +55,8 @@ final readonly class UpdateLoanDetailsData
         public bool $itcApplies,
         public Frequency $paymentFrequency,
         public ?PaymentTerm $paymentTerms,
-        public ?Money $monthlyRepayment,
+        public Money $regularRepayment,
+        public bool $isRegularRepaymentAdjusted,
         public ?Money $monthlyAccountFees,
         public ?SaleType $saleType,
         public ?CarbonInterface $settlementDate,
@@ -67,6 +79,8 @@ final readonly class UpdateLoanDetailsData
         public ?Money $originationFee,
         public ?bool $originationFeeFinanced,
         public ?Money $lenderRebate,
+
+        public Collection $scheduledPayments = new Collection(),
     ) {}
 
     public static function fromUpdateLoanDetailsRequest(UpdateLoanDetailsRequest $request)
@@ -89,6 +103,7 @@ final readonly class UpdateLoanDetailsData
             paymentTerm: $request->integer('paymentTerm'),
             loanRate: $request->float('loanRate'),
             baseRate: $request->float('baseRate'),
+            isEffectiveRateAdjusted: $request->boolean('isEffectiveRateAdjusted'),
             brokerageMethod: BrokerageMethod::tryFromNull($request->input('brokerage.method')) ?: BrokerageMethod::IncGstDollar,
             brokerageAmountIncGst: $request->money('brokerage.amountIncGst'),
             brokerageAmountExGst: $request->money('brokerage.amountExGst'),
@@ -96,7 +111,8 @@ final readonly class UpdateLoanDetailsData
             itcApplies: $request->boolean('itcApplies'),
             paymentFrequency: Frequency::from($request->input('paymentFrequency')),
             paymentTerms: PaymentTerm::tryFrom($request->input('paymentTerms')),
-            monthlyRepayment: Money::makeWhen($request->input('monthlyRepayment')),
+            regularRepayment: Money::make($request->input('regularRepayment')),
+            isRegularRepaymentAdjusted: $request->boolean('isRegularRepaymentAdjusted'),
             monthlyAccountFees: Money::makeWhen($request->input('monthlyAccountFees')),
             saleType: SaleType::tryFrom($request->input('feeRequirements.saleType')),
             settlementDate: $request->date('settlementDate'),
@@ -118,6 +134,10 @@ final readonly class UpdateLoanDetailsData
             originationFee: Money::make($request->input('feeRequirements.originationFee')),
             originationFeeFinanced: $request->boolean('feeRequirements.originationFeeFinanced'),
             lenderRebate: Money::make($request->input('feeRequirements.lenderRebate')),
+
+            scheduledPayments: $request
+                ->collect('structuredPayments')
+                ->map(fn ($arr) => ScheduledPaymentData::fromRequestArray($arr)),
         );
     }
 
@@ -141,6 +161,7 @@ final readonly class UpdateLoanDetailsData
             paymentTerm: $loan->actual_term_payments,
             loanRate: $loan->actual_customer_rate,
             baseRate: $loan->actual_base_rate,
+            isEffectiveRateAdjusted: $loan->is_effective_rate_adjusted,
             brokerageMethod: BrokerageMethod::fromFinancialMethodAndGstMethod(
                 financialMethod: $loan->brokerage_method,
                 gstMethod: $loan->brokerage_gst_method,
@@ -151,7 +172,8 @@ final readonly class UpdateLoanDetailsData
             itcApplies: $loan->itc_applies,
             paymentFrequency: Frequency::from($loan->actual_payment_frequency ?: Frequency::monthly()->value),
             paymentTerms: PaymentTerm::tryFromNull($loan->actual_payment_terms),
-            monthlyRepayment: Money::makeWhen($loan->actual_monthly_payments),
+            regularRepayment: new Money($loan->regular_repayment),
+            isRegularRepaymentAdjusted: $loan->is_regular_repayment_adjusted,
             monthlyAccountFees: Money::makeWhen($loan->actual_account_fee),
             saleType: SaleType::tryFrom($loan->sale_type),
             settlementDate: $application->settlement_date,
@@ -173,6 +195,104 @@ final readonly class UpdateLoanDetailsData
             originationFee: Money::make($loan->actual_broker_fee),
             originationFeeFinanced: $loan->origination_fee_financed,
             lenderRebate: Money::make($loan->actual_lender_rebate),
+
+            scheduledPayments: $loan
+                ->scheduledPayments
+                ->map(ScheduledPaymentData::fromScheduledPayment(...)),
+        );
+    }
+
+    public static function fromApplicationWithAmortisation(
+        Application $application,
+        CalculateStructuredPayments $calculateStructuredPayments,
+    ): self {
+        /** @var \App\Calculators\StructuredPayments\Data\Output|null $amortisationOutput */
+        $amortisationOutput = ! $application->loan?->product_type?->supportsStructuredPayments() ? null : rescue(
+            callback: fn () => $calculateStructuredPayments->__invoke(
+                input: AmortisationFormData::fromApplication($application)->toInput(),
+                schedule: $application->loan->amortisationSchedule,
+            ),
+            report: fn (Throwable $e) => Log::warning('Failed to amortise loan when updating loan details', [
+                'exception' => $e,
+            ]),
+        );
+
+        return tap(self::fromApplication($application), function (UpdateLoanDetailsData $data) use ($amortisationOutput) {
+            $data->loanRate = $data->isEffectiveRateAdjusted ? $data->loanRate : $amortisationOutput?->effectiveRate;
+            $data->regularRepayment = $data->isRegularRepaymentAdjusted ? $data->regularRepayment : ($amortisationOutput?->regularPayment ?: Money::make(0));
+
+            return $data;
+        });
+    }
+
+    public function mergeWithLoanCalculator(
+        Calculator $calculator,
+        CalculateStructuredPayments $calculateStructuredPayments,
+    ) {
+        throw_unless(
+            $calculator->isAmortisationCalculator(),
+            new InvalidArgumentException("Invalid calculator type `{$calculator->type->value}`."),
+        );
+
+        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $form */
+        $form = $calculator->input;
+        $input = $form->toInput();
+        $output = $calculateStructuredPayments->__invoke($input);
+
+        /** @var array */
+        $structuredPayments = $form->structuredPayments;
+
+        return new self(
+            productType: $input->type,
+            lender: $form->lender
+                ? Lender::find($form->lender->id)
+                : $this->lender,
+            otherLender: $form->lender
+                ? $form->otherLenderName
+                : $this->otherLender,
+            loanReference: $this->loanReference,
+            lenderNotes: $this->lenderNotes,
+            saleType: $this->saleType,
+            brokerageMethod: $this->brokerageMethod,
+            brokerageAmountIncGst: $this->brokerageAmountIncGst,
+            brokerageAmountExGst: $this->brokerageAmountExGst,
+            brokeragePercentageExGst: $this->brokeragePercentageExGst,
+            requiredLoanAmount: $input->fundingAmount,
+            paymentTerm: $input->periods,
+            balloon: $input->balloon,
+            baseRate: $input
+                ->annualInterestRate
+                ->multipliedBy(100)
+                ->toFloat(),
+            loanRate: $output->effectiveRate,
+            isEffectiveRateAdjusted: false,
+            itcApplies: $form->itcApplies,
+            paymentFrequency: $input->paymentFrequency->toFrequencyValue(),
+            paymentTerms: $input->paymentTerm,
+            regularRepayment: $output->regularPayment,
+            isRegularRepaymentAdjusted: $input->standardPaymentAdjustment->isGreaterThan(0),
+            monthlyAccountFees: $input->monthlyFee,
+            personalLoanReason: PersonalLoanReason::tryFromNull($form->loanReason),
+            establishmentFee: $input->establishmentFee,
+            establishmentFeeFinanced: $input->establishmentFeeFinanced,
+            ppsrFee: $input->ppsrFee,
+            ppsrFeeFinanced: $input->ppsrFeeFinanced,
+            riskFee: $input->riskFee,
+            riskFeeFinanced: $input->riskFeeFinanced,
+            originationFee: $input->originationFee,
+            originationFeeFinanced: $input->originationFeeFinanced,
+            otherBankFees: $input->otherBankFees,
+            otherBankFeesFinanced: $input->otherBankFeesFinanced,
+            lenderRebate: $input->lenderRebate,
+            settlementDate: $input->settlementDate,
+            estimatedSettlement: $input->settlementDate,
+            isGstExempt: $input->isGstExempt,
+            gstFreeAmount: $input->totalGstFreeAmount,
+            isCarLoan: $input->isCarLoan,
+            lctApplies: $input->lctApplies,
+            isFuelEfficient: $input->isFuelEfficient,
+            scheduledPayments: collect($structuredPayments)
+                ->map(ScheduledPaymentData::fromRequestArray(...)),
         );
     }
 }

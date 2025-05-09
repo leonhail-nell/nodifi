@@ -103,6 +103,7 @@ final class RestructureToIndividualApplication
 
         // Update loan.
         $this->application->refresh()->loan?->forceFill([
+            'actual_payment_terms' => $this->isCommercial ? $this->application->loan?->actual_payment_terms : null,
             'kind_id' => $this->isCommercial
                 ? (string) Kinds\Loan::soleTrader()
                 : (string) Kinds\Loan::individual(),

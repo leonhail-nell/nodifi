@@ -4,6 +4,7 @@ export { ApplicationError, isApplicationError } from './ApplicationError';
 export { booleanToYesNoString } from './booleanToYesNoString';
 export { buildPathWithFilterParameters } from './buildPathWithFilterParameters';
 export { businessNameRequiredAndExists } from './businessNameRequiredAndExists';
+export { calculatorProductType } from './calculatorProductType';
 export { createId } from './createId';
 export { dateInUtc } from './dateInUtc';
 export { emptyStringToZero } from './emptyStringToZero';

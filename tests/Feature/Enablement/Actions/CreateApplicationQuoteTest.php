@@ -8,11 +8,13 @@ use App\Calculators\Enums\CalculatorType;
 use App\Enablement\Quotes\Actions\CreateApplicationQuote;
 use App\Enablement\Quotes\Exceptions\QuoteException;
 use App\Enums\Applications\ProductType as ApplicationsProductType;
+use App\Enums\LenderSlug;
 use App\Enums\ProductType;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\ElectricVehicle;
+use App\Enums\Quote\TermRequested;
 use App\Enums\QuoteSourceType;
 use App\Enums\QuoteType;
 use App\Enums\YesNo;
@@ -20,6 +22,7 @@ use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Income;
+use App\Models\Application\Lender;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Purchase;
 use App\Models\Application\QuoteSetting;
@@ -101,7 +104,7 @@ it('creates a lender comparison from an empty application', function () {
         ->loan_product->toBe((string) LoanProduct::commercialAsset())
         ->amount_required->toBe(0.0)
         ->balloon_requested->toBe(0.0)
-        ->term_requested->toBe('48')
+        ->term_requested->toBe((string) TermRequested::TERM_60_MONTHS->value)
         ->asset_type->toBe(AssetType::OtherEquipment->value)
         ->sub_asset_type->toBe(AssetTypeOtherEquipment::OtherNotListed->value)
         ->electric_vehicle->toBe(ElectricVehicle::No->value)
@@ -143,6 +146,7 @@ it('fails to create a quote if the application is unowned', function () {
 
 it('creates a quote if the application is closed', function () {
     $application = Application::factory()
+        ->consumerIndividual()
         ->owned()
         ->create();
 
@@ -162,18 +166,25 @@ it('creates a quote if the application is closed', function () {
 });
 
 it('creates a loan calculator', function () {
+    $application = Application::factory()
+        ->owned()
+        ->consumerIndividual()
+        ->create();
+
+    $application->loan->forceFill([
+        'actual_term_payments' => 123,
+    ])->save();
+
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
-        application: Application::factory()
-            ->owned()
-            ->consumerIndividual()
-            ->create(),
+        application: $application,
         type: QuoteSourceType::LoanCalculator
     );
 
     expect($applicationQuote->lenderComparison)->toBeNull();
     expect($applicationQuote->loanCalculator)->not->toBeNull();
     expect($applicationQuote->loanCalculator)
-        ->type->toBe(CalculatorType::AmortisationCalculator);
+        ->type->toBe(CalculatorType::AmortisationCalculator)
+        ->input->term->toBe('123');
 });
 
 it('creates a loan calculator that is seperate from the one attached to the loan.', function () {
@@ -357,6 +368,63 @@ it('sets a default product type when the application product type is not set whe
         ->toBe(ApplicationsProductType::ConsumerLoan);
 });
 
+it('maps different loan terms and payment frequencies to lender comparison terms', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned()
+        ->create();
+
+    $application->loan->update([
+        'actual_term_months' => 12,
+    ]);
+
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application,
+        type: QuoteSourceType::LenderComparison
+    );
+
+    expect($applicationQuote->lenderComparison)->term_requested->toBe((string) TermRequested::TERM_12_MONTHS->value);
+});
+
+it('will default loan term if unable to map to valid term', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned()
+        ->create();
+
+    $application->loan->update([
+        'actual_term_months' => 71,
+    ]);
+
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application,
+        type: QuoteSourceType::LenderComparison
+    );
+
+    expect($applicationQuote->lenderComparison)->term_requested->toBe((string) TermRequested::TERM_60_MONTHS->value);
+});
+
+it('maps the lender when creating a loan calculator quote', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->owned()
+        ->create();
+
+    $application->loan->update([
+        'actual_lender_id' => Lender::firstWhere('slug', LenderSlug::Pepper->value)->id,
+    ]);
+
+    $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
+        application: $application,
+        type: QuoteSourceType::LoanCalculator
+    );
+
+    expect($applicationQuote->loanCalculator->input->lender->name)->toBe('Pepper');
+});
+
 dataset('applications', [
     'Commercial Business' => function () {
         $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
@@ -368,7 +436,6 @@ dataset('applications', [
             'requested_required_loan_amount' => 73100,
             'requested_writing_rate' => 18,
             'actual_required_loan_amount' => 73100,
-            'requested_term_months' => 48,
             'actual_term_months' => 48,
             'requested_broker_fee' => 1200,
             'actual_broker_fee' => 1200,
@@ -402,7 +469,7 @@ dataset('applications', [
             'requested_writing_rate' => null,
             'actual_writing_rate' => null,
             'actual_required_loan_amount' => 73100,
-            'requested_term_months' => 48,
+            'actual_term_months' => 48,
             'requested_broker_fee' => 1200,
             'actual_broker_fee' => 1200,
         ]);

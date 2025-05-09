@@ -16,7 +16,7 @@ export const OtherEquipmentInformation = memo(
           keyText="Build Date"
           valueText={security.buildDate && format(security.buildDate, DateFormat.MONTH_YEAR)}
         />
-        <KeyValue keyText="Hours" valueText={formatNumber(security.hours)} />
+        <KeyValue keyText="Hours" valueText={formatNumber({ value: security.hours })} />
       </LayoutGrid>
     );
   }

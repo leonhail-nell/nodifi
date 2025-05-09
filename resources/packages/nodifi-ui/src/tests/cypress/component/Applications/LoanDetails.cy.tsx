@@ -2,32 +2,6 @@ import { application, loanDetails, roleTree } from '@cy/fixtures';
 import { HttpResponse, http } from 'msw';
 
 describe('Loan Details ', () => {
-  it('shows loan calculator page', () => {
-    cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}`, () => {
-        return HttpResponse.json({
-          ...application.get,
-          status: 'Draft',
-          stage: 'Active',
-        });
-      }),
-      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
-        return HttpResponse.json(roleTree.get);
-      }),
-      http.get(`http://localhost/applications/${application.get.guid}/enablement/loan-details`, () => {
-        return HttpResponse.json({
-          ...loanDetails.get,
-        });
-      }),
-    ]);
-
-    cy.contains('Loan Calculator').should('exist');
-    cy.clickButton('Loan Calculator');
-
-    cy.contains('Application Summary').should('exist');
-    cy.contains('h2', 'Loan Calculator').should('exist');
-  });
-
   it('shows loan details page', () => {
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}`, () => {
@@ -102,22 +76,6 @@ describe('Loan Details ', () => {
           stage: 'Active',
         });
       }),
-      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
-        return HttpResponse.json(roleTree.get);
-      }),
-      http.get(`http://localhost/applications/${application.get.guid}/enablement/loan-details`, () => {
-        return HttpResponse.json({
-          ...loanDetails.get,
-        });
-      }),
-      http.get(`http://localhost/applications/${application.get.guid}/enablement/payout-details`, () => {
-        return HttpResponse.json({
-          payoutQuote: null,
-          actualPayoutAmount: null,
-          payoutExpiry: null,
-          actualPayoutDate: null,
-        });
-      }),
     ]);
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
@@ -133,14 +91,6 @@ describe('Loan Details ', () => {
           ...application.get,
           status: 'Closed - Won',
           stage: 'Closed Won',
-        });
-      }),
-      http.get(`http://localhost/applications/${application.get.guid}/forms/role-tree`, () => {
-        return HttpResponse.json(roleTree.get);
-      }),
-      http.get(`http://localhost/applications/${application.get.guid}/enablement/loan-details`, () => {
-        return HttpResponse.json({
-          ...loanDetails.get,
         });
       }),
       http.get(`http://localhost/applications/${application.get.guid}/enablement/payout-details`, () => {
@@ -173,5 +123,15 @@ describe('Loan Details ', () => {
     cy.clickButton('Save');
 
     cy.contains('h3', 'Edit Payout Details').should('not.exist');
+  });
+
+  it('shows lender submission notes and drawer', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.contains('Lender Notes').should('exist');
+    cy.clickButton('Lender Notes');
+    cy.contains('h3', 'Lender Notes').should('exist');
+    cy.getByName('lenderNotes').invoke('text', 'Test foo!');
+    cy.clickButton('Save');
+    cy.contains('h3', 'Lender Notes').should('not.exist');
   });
 });

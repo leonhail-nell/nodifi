@@ -18,7 +18,7 @@
     "businessAddress2": "",
     "clientName": "",
     "clientAddress": null,
-    "financeType": null,
+    "financeType": "-",
     "loanTerm": "- Months",
     "lenderReference": null,
     "wholeSaleRate": null,

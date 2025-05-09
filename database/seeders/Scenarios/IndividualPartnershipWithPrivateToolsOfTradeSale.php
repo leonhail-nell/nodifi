@@ -40,6 +40,7 @@ class IndividualPartnershipWithPrivateToolsOfTradeSale extends SubmissionScenari
                 'actual_broker_commission_inc_gst' => 1_200.00,
                 'actual_payment_frequency' => (string) Values\Frequency::monthly(),
                 'actual_term_months' => 60,
+                'actual_payment_terms' => Values\PaymentTerm::inArrears()->value,
             ])
         );
     }

@@ -4,7 +4,7 @@ import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { LenderLogosFromSlug, Modal } from '../../constants';
+import { LenderLogosFromSlug, Modal, ProductType } from '../../constants';
 import { useModal, useSaveBidPreference, useSaveBidSecondaryPreference, useSaveCpddPreference } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';
 import {
@@ -16,7 +16,7 @@ import {
   cpddPreferenceSchema,
 } from '../../schemas';
 import { SelectedApplicationQuote } from '../../types';
-import { getServerError } from '../../utils';
+import { getServerError, itemDoesNotExist } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { ApplicationQuoteBidPrimaryPreferenceForm } from './ApplicationQuoteBidPrimaryPreferenceForm.component';
@@ -30,7 +30,9 @@ type ApplicationQuotePreferenceFor = 'bid' | 'cpdd';
 
 interface ApplicationQuoteSetPreferencesDrawerProps {
   preferenceFor: ApplicationQuotePreferenceFor;
+  productType?: string;
   lender: TypeOfEnumsLenderSlug | null;
+  isCalculatorInvalid?: boolean;
   selectedQuote?: SelectedApplicationQuote | null;
   otherLenderName?: string;
   preferenceType?: ApplicationQuotePreferenceType;
@@ -40,6 +42,8 @@ interface ApplicationQuoteSetPreferencesDrawerProps {
 export const ApplicationQuoteSetPreferencesDrawer = ({
   preferenceType,
   lender,
+  isCalculatorInvalid,
+  productType,
   selectedQuote,
   otherLenderName,
   preferenceFor,
@@ -48,6 +52,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   const { application, quote: applicationQuote } = useParams();
   const { addNotification } = useNotifications();
   const [, close, isOpen] = useModal(Modal.ApplicationQuotePreferencesDrawer);
+  const [openUnableToSetLenderDialog] = useModal(Modal.UnableToSetLenderDialog);
   const [selectedPreference, setSelectedPreference] = useState<ApplicationQuotePreferenceType>(
     preferenceType ?? 'primary'
   );
@@ -55,6 +60,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   const { mutate: saveBidSecondaryPreference, isLoading: isSavingBidSecondaryPreference } =
     useSaveBidSecondaryPreference();
   const { mutate: saveCpddPreference, isLoading: isSavingCpddPreference } = useSaveCpddPreference();
+  const [openEditPurchasesPromptDialog] = useModal(Modal.EditPurchasesPromptDialog);
 
   // The preference type (primary or secondary) can be set by the parent component,
   // and if not set we show a toggle button to set it in this component. Here we
@@ -79,6 +85,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
       whyCustomerDoesNotMeetTargetMarket: '',
     },
   });
+
   const handleSubmitBidPreference = bidPreferenceMethods.handleSubmit(
     (data) => {
       if (!(application && applicationQuote)) {
@@ -104,6 +111,11 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
           {
             onSuccess: () => {
               close();
+
+              if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
+                openEditPurchasesPromptDialog();
+              }
+
               addNotification({
                 severity: 'success',
                 description: 'Primary lender preference saved.',
@@ -130,6 +142,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
       recommendationReason: '',
     },
   });
+
   const handleSubmitBidSecondaryPreference = bidSecondaryPreferenceMethods.handleSubmit(
     (data) => {
       if (!(application && applicationQuote)) {
@@ -154,6 +167,10 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
           },
           {
             onSuccess: () => {
+              if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
+                openEditPurchasesPromptDialog();
+              }
+
               close();
               addNotification({
                 severity: 'success',
@@ -182,6 +199,7 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
       whyCustomerDoesNotMeetTargetMarket: '',
     },
   });
+
   const handleSubmitCpddPreference = cpddPreferenceMethods.handleSubmit(
     (data) => {
       if (!(application && applicationQuote)) {
@@ -206,6 +224,9 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
           },
           {
             onSuccess: () => {
+              if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
+                openEditPurchasesPromptDialog();
+              }
               close();
               addNotification({
                 severity: 'success',
@@ -226,10 +247,16 @@ export const ApplicationQuoteSetPreferencesDrawer = ({
   );
 
   const handleSave = useCallback(() => {
+    if (isCalculatorInvalid) {
+      return openUnableToSetLenderDialog();
+    }
+
     if (preferenceFor === 'bid' && preference === 'primary') handleSubmitBidPreference();
     if (preferenceFor === 'bid' && preference === 'secondary') handleSubmitBidSecondaryPreference();
     if (preferenceFor === 'cpdd') handleSubmitCpddPreference();
   }, [
+    isCalculatorInvalid,
+    openUnableToSetLenderDialog,
     handleSubmitBidPreference,
     handleSubmitBidSecondaryPreference,
     handleSubmitCpddPreference,

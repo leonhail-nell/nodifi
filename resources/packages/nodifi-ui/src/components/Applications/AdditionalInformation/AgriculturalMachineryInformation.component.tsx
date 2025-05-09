@@ -24,7 +24,7 @@ export const AgriculturalMachineryInformation = memo(
           valueText={security.complianceDate && format(security.complianceDate, DateFormat.MONTH_YEAR)}
         />
         <KeyValue keyText="Colour" valueText={security.colour} />
-        <KeyValue keyText="Odometer" valueText={formatNumber(security.odometer, 'kilometer')} />
+        <KeyValue keyText="Odometer" valueText={formatNumber({ value: security.odometer, unit: 'kilometer' })} />
       </LayoutGrid>
     );
   }

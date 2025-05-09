@@ -84,11 +84,10 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
 
             'financier' => $this->application->loan?->actualLender?->name ?? Str::title($this->application->creditProposalDisclosure?->lender_name),
             'financedAmount' => $amountFinanced->toDollars(),
-            'financeTerm' => vsprintf('%s %s', [
-                $this->application->loan?->actual_term_payments ?: '-',
-                Frequency::from($this->application->loan?->actual_payment_frequency ?: Frequency::monthly()->value)->suffix(),
-            ]),
+            'financeTerm' => $this->application->loan?->loan_term,
             'balloon' => Money::make($this->application->loan?->actual_balloon ?: 0)->toDollars(),
+            'regularRepayment' => $this->regularRepayment(),
+            'monthlyAccountKeepingFee' => Money::make($this->application->loan?->actual_account_fee)->toDollars(),
             'monthlyRepayment' => $this->application->loan?->actual_monthly_payments ?? 0,
             'originationFee' => $originationFee->toDollars(),
             'establishmentFee' => $establishmentFee->toDollars(),
@@ -102,5 +101,15 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
             'referralPartner' => $this->application->creditProposalDisclosure?->referral_partner_name,
             'feeEstimate' => $this->application->creditProposalDisclosure?->formatted_referral_fee ?: Money::make(0)->toDollars(),
         ];
+    }
+
+    protected function regularRepayment(): string
+    {
+        $frequency = Frequency::tryFrom($this->application->loan?->actual_payment_frequency) ?: Frequency::monthly();
+
+        return sprintf('%s /%s',
+            $this->application->loan?->regular_repayment?->toDollars() ?: Money::make(0)->toDollars(),
+            $frequency->suffixSingular(),
+        );
     }
 }

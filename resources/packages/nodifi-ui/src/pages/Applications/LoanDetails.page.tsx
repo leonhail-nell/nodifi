@@ -1,10 +1,11 @@
-import Calculate from '@mui/icons-material/Calculate';
 import Edit from '@mui/icons-material/Edit';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
+import StickyNote2OutlinedIcon from '@mui/icons-material/StickyNote2Outlined';
 import { Button, Stack } from '@mui/material';
-import { EnumsApplicationsProductType, NodifiEnumValuesApplicationStatus } from '@nodifi/types';
-import { useNavigate, useParams } from 'react-router-dom';
+import { NodifiEnumValuesApplicationStatus } from '@nodifi/types';
+import { useParams } from 'react-router-dom';
 import {
+  EditLenderSubmissionNotesDrawer,
   EditLoanDetailsDrawer,
   EditLoanPayoutDrawer,
   FundingPositionTables,
@@ -19,9 +20,9 @@ export const LoanDetails = () => {
   const { application } = useParams();
   const { isLoading } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
   const { data: applicationData } = useApplication(application);
-  const navigate = useNavigate();
 
   const [open] = useModal(Modal.EditLoanDetailsDrawer);
+  const [openLenderSubmissionNotesDrawer] = useModal(Modal.EditLenderSubmissionNotesDrawer);
   const [openLoanPayoutDrawer] = useModal(Modal.EditLoanPayoutDrawer);
 
   if (isLoading) {
@@ -40,29 +41,33 @@ export const LoanDetails = () => {
         >
           Loan Details
         </Button>
-        {applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedWon && (
-          <Button variant={'light'} color={'info'} startIcon={<RequestQuoteIcon />} onClick={openLoanPayoutDrawer}>
-            Loan Payout
-          </Button>
-        )}
         <Button
           variant={'light'}
           color={'info'}
-          startIcon={<Calculate />}
-          onClick={() => navigate('../loan-calculator')}
-          disabled={
-            applicationData?.applicationUserContext?.isEditApplicationDisabled ||
-            applicationData?.productType === EnumsApplicationsProductType.BusinessFunding
-          }
+          startIcon={<StickyNote2OutlinedIcon />}
+          onClick={openLenderSubmissionNotesDrawer}
+          disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
         >
-          Loan Calculator
+          Lender Notes
         </Button>
+        {applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedWon && (
+          <Button
+            variant={'light'}
+            color={'info'}
+            startIcon={<RequestQuoteIcon />}
+            onClick={openLoanPayoutDrawer}
+            disabled={applicationData?.applicationUserContext?.isEditApplicationDisabled}
+          >
+            Loan Payout
+          </Button>
+        )}
       </Stack>
 
       <PrimaryLenderDetails />
       {applicationData?.status === NodifiEnumValuesApplicationStatus.ClosedWon && <LoanPayoutDetails />}
       <FundingPositionTables />
       <EditLoanDetailsDrawer />
+      <EditLenderSubmissionNotesDrawer />
       <EditLoanPayoutDrawer />
     </Stack>
   );

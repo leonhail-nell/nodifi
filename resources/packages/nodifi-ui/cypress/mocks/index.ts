@@ -63,9 +63,11 @@ import { useGetFinancialAnalysis } from './useGetFinancialAnalysis.mock';
 import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
+import { useGetLenderSubmissionNotes } from './useGetLenderSubmissionNotes.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
 import { useGetOwnedReferralHub } from './useGetOwnedReferralHub.mock';
 import { useGetOwnedReferralHubAgreement } from './useGetOwnedReferralHubAgreement.mock';
+import { useGetPayoutDetails } from './useGetPayoutDetails.mock';
 import { useGetPolicy } from './useGetPolicy.mock';
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
 import { useGetPurchaseAsset } from './useGetPurchaseAsset.mock';
@@ -124,6 +126,8 @@ import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
 
 export const handlers = [
   ...useApplication,
+  ...useGetPayoutDetails,
+  ...useGetLenderSubmissionNotes,
   ...useCurrentUser,
   ...usePreferencesAndPriorities,
   ...useApplicants,

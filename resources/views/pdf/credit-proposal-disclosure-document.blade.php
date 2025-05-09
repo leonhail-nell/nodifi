@@ -118,7 +118,7 @@
             </tr>
 
             <tr>
-                <td class="font-bold"><p class="text-sm font-bold">Amount Financed</p></td>
+                <td class="font-bold"><p class="text-sm font-bold">Financed Amount</p></td>
                 <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $financedAmount }}</p></td>
             </tr>
 
@@ -131,6 +131,20 @@
                 <td class="font-bold"><p class="text-sm font-bold">Balloon</p></td>
                 <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $balloon }}</p></td>
             </tr>
+
+            @if(isset($regularRepayment))
+                <tr>
+                    <td class="font-bold"><p class="text-sm"><span class="font-bold">Regular Repayment</span><br /><span class="text-light-gray text-xs">Excluding any account keeping fees</span></p></td>
+                    <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $regularRepayment }}</p></td>
+                </tr>
+            @endif
+
+            @if(isset($monthlyAccountKeepingFee))
+                <tr>
+                    <td class="font-bold"><p class="text-sm font-bold">Monthly Account Keeping Fee</p></td>
+                    <td><p class="text-sm text-right" style="margin-bottom: 4px;">{{ $monthlyAccountKeepingFee }}</p></td>
+                </tr>
+            @endif
 
             <tr>
                 <td class="font-bold"><p class="text-sm"><span class="font-bold">Monthly Repayment</span><br /><span class="text-light-gray text-xs">Including any account keeping fees</span></p></td>

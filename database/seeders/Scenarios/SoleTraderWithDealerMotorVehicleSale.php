@@ -35,6 +35,7 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
                 'actual_monthly_payments' => 2220.74,
                 'actual_payment_frequency' => Frequency::monthly(),
                 'actual_term_months' => 60,
+                'actual_payment_terms' => Values\PaymentTerm::inArrears()->value,
             ])
         );
     }

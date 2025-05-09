@@ -10,11 +10,21 @@
  *
  * @returns {string} - The formatted number with the unit (e.g., '10 fl oz'). If no value is provided, it returns an empty string.
  */
-export const formatNumber = (value?: string | number | null, unit?: Intl.NumberFormatOptions['unit']): string => {
-  if (!value) return '';
+type FormatNumberProps = {
+  value?: string | number | null;
+  unit?: string | undefined;
+  options?: Intl.NumberFormatOptions;
+};
+
+export const formatNumber = (options: FormatNumberProps): string => {
+  if (!options.value) return '';
 
   return new Intl.NumberFormat(
     'en-AU',
-    unit ? { style: 'unit', unit, unitDisplay: 'short' } : { style: 'decimal' }
-  ).format(Number(value));
+    options.options
+      ? options.options
+      : options.unit
+        ? { style: 'unit', unit: options.unit, unitDisplay: 'short' }
+        : { style: 'decimal' }
+  ).format(Number(options.value));
 };

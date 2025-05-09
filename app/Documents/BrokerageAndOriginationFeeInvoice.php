@@ -6,6 +6,7 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
 use App\Enums\LenderSlug;
@@ -86,7 +87,7 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'businessAddress2' => $this->application->group?->formatAddressLocality(),
             'clientName' => $this->clientName(),
             'clientAddress' => $this->primaryApplicant?->current_address?->fullAddress(),
-            'financeType' => $this->application->calculators()->amortisationSchedule()->forLoan()->first()?->input?->type?->toLabel(),
+            'financeType' => $this->application->loan?->product_type?->toLabel() ?: ProductType::defaultForApplication($this->application)?->toLabel() ?: '-',
             'loanTerm' => vsprintf('%s %s', [
                 $this->application->loan?->actual_term_payments ?: '-',
                 Frequency::from($this->application->loan?->actual_payment_frequency ?: Frequency::monthly()->value)->suffix(),

@@ -103,7 +103,7 @@ it('returns lender details data correctly with the correct loan type for Persona
         ->brokerageIncGst->amount->toDecimal()->toBe('900.00')
         ->paymentFrequency->toBe(Frequency::monthly())
         ->paymentTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
-        ->paymentTerms->toBe($loan->isSecured() ? PaymentTerm::inArrears() : null)
+        ->paymentTerms->toBe(PaymentTerm::inArrears())
         ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
         ->totalCommission->toDecimal()->toBe('1100.00');
 });
@@ -191,7 +191,7 @@ it('returns lender details data correctly with the correct loan type for Busines
         ->brokerageIncGst->amount->toDecimal()->toBe('900.00')
         ->paymentFrequency->toBe(Frequency::monthly())
         ->paymentTerm->toBe(LoanTerm::TERM_48_MONTHS->value)
-        ->paymentTerms->toBe($loan->isSecured() ? PaymentTerm::inArrears() : null)
+        ->paymentTerms->toBe(PaymentTerm::inArrears())
         ->monthlyAccountKeepingFee->toDecimal()->toBe('1200.00')
         ->totalCommission->toDecimal()->toBe('1100.00');
 });

@@ -311,16 +311,12 @@ $base_color = $pdfData['broker']['branding_color'];
                             </tr>
                             <tr>
                                 <td class="text-gray"> Estimated Interest Rate </td>
-                                <td>{{ $pdfData['selected_product']['Estimated Interest Rate'] }}%</td>
+                                <td>{{ $pdfData['selected_product']['Estimated Interest Rate'] }}</td>
                             </tr>
                             <tr>
                                 <td class="text-gray">Required Amount </td>
                                 <td>{{ $pdfData['selected_product']['Required Loan Amount'] }}</td>
                             </tr>
-                            <!-- <tr>
-                                <td class="text-gray"> Total Loan Amount </td>
-                                <td>{{ $pdfData['selected_product']['Total Loan Amount'] }}</td>
-                            </tr> -->
                         </table>
                     </div>
                 </td>
@@ -331,12 +327,14 @@ $base_color = $pdfData['broker']['branding_color'];
                         <table class="tbl-basic-2">
                             <tr>
                                 <td class="text-blue"> Estimated Repayment </td>
-                                <td>{{ $pdfData['selected_product']['Estimated Repayment'] }} per month</td>
+                                <td>{{ $pdfData['selected_product']['Estimated Repayment'] }}</td>
                             </tr>
-                            <!-- <tr>
-                                <td class="text-blue">Total Cost Range</td>
-                                <td><strong>{{ $pdfData['selected_product']['Total Cost Range From'] }} - {{ $pdfData['selected_product']['Total Cost Range To'] }}</strong></td>
-                            </tr> -->
+                            @if(isset($pdfData['selected_product']['Monthly Repayment']))
+                                <tr>
+                                    <td class="text-blue"> Estimated Monthly Repayment (Including any Account Keeping Fees)</td>
+                                    <td>{{ $pdfData['selected_product']['Monthly Repayment'] }}</td>
+                                </tr>
+                            @endif
                         </table>
                     </div>
                 </td>
@@ -463,16 +461,12 @@ $base_color = $pdfData['broker']['branding_color'];
                             </tr>
                             <tr>
                                 <td class="text-gray"> Estimated Interest Rate </td>
-                                <td>{{ $pdfData['alternative']['Estimated Interest Rate'] }}%</td>
+                                <td>{{ $pdfData['alternative']['Estimated Interest Rate'] }}</td>
                             </tr>
                             <tr>
                                 <td class="text-gray">Required Amount </td>
                                 <td>{{ $pdfData['alternative']['Required Loan Amount'] }}</td>
                             </tr>
-                            <!-- <tr>
-                                <td class="text-gray"> Total Loan Amount </td>
-                                <td>{{ $pdfData['alternative']['Total Loan Amount'] }}</td>
-                            </tr> -->
                         </table>
                     </div>
                 </td>
@@ -483,12 +477,14 @@ $base_color = $pdfData['broker']['branding_color'];
                         <table class="tbl-basic-2">
                             <tr>
                                 <td class="text-blue"> Estimated Repayment </td>
-                                <td>{{ $pdfData['alternative']['Estimated Repayment'] }} per month</td>
+                                <td>{{ $pdfData['alternative']['Estimated Repayment'] }}</td>
                             </tr>
-                            <!-- <tr>
-                                <td class="text-blue">Total Cost Range</td>
-                                <td><strong>{{ $pdfData['alternative']['Total Cost Range From'] }} - {{ $pdfData['alternative']['Total Cost Range To'] }}</strong></td>
-                            </tr> -->
+                            @if(isset($pdfData['alternative']['Monthly Repayment']))
+                                <tr>
+                                    <td class="text-blue"> Estimated Monthly Repayment (Including any Account Keeping Fees)</td>
+                                    <td>{{ $pdfData['alternative']['Monthly Repayment'] }}</td>
+                                </tr>
+                            @endif
                         </table>
                     </div>
                 </td>

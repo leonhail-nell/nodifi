@@ -7,6 +7,7 @@ namespace App\Documents;
 use App\Documents\Contracts\Document;
 use App\Documents\DataTransferObjects\BestInterestDuty\Broker;
 use App\Documents\DataTransferObjects\BestInterestDuty\FullTransparencyPartOne;
+use App\Documents\DataTransferObjects\BestInterestDuty\SelectedProduct;
 use App\Documents\DataTransferObjects\BestInterestDuty\YourBroker;
 
 /**
@@ -22,6 +23,8 @@ final readonly class BestInterestDutyDocument implements Document
         private YourBroker $yourBroker,
         private FullTransparencyPartOne $fullTransparencyPartOne,
         private Broker $broker,
+        private SelectedProduct $primaryProduct,
+        private SelectedProduct $alternativeProduct,
     ) {}
 
     public function name(): string
@@ -61,6 +64,25 @@ final readonly class BestInterestDutyDocument implements Document
                 'branding_color' => $this->broker->brandingColour,
                 'logo_url' => $this->broker->logoUrl,
                 'document_name' => $this->broker->documentName,
+            ],
+            'selected_product' => [
+                'Lender Name' => $this->primaryProduct->lenderName,
+                'Lender Class' => $this->primaryProduct->lenderClass,
+                'Loan Term' => $this->primaryProduct->loanTerm,
+                'Estimated Interest Rate' => $this->primaryProduct->estimatedInterestRate,
+                'Required Loan Amount' => $this->primaryProduct->requiredLoanAmount,
+                'Estimated Repayment' => $this->primaryProduct->estimatedRepayment,
+                'Monthly Repayment' => $this->primaryProduct->monthlyRepayment,
+            ],
+            'alternative' => [
+                'Lender Name' => $this->alternativeProduct->lenderName,
+                'Lender Class' => $this->alternativeProduct->lenderClass,
+                'Loan Term' => $this->alternativeProduct->loanTerm,
+                'Estimated Interest Rate' => $this->alternativeProduct->estimatedInterestRate,
+                'Required Loan Amount' => $this->alternativeProduct->requiredLoanAmount,
+                'Estimated Repayment' => $this->alternativeProduct->estimatedRepayment,
+                'Monthly Repayment' => $this->alternativeProduct->monthlyRepayment,
+                'Alternative Summary' => $this->alternativeProduct->alternativeSummary,
             ],
         ];
     }

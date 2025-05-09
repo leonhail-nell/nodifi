@@ -197,7 +197,7 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
           <Stack sx={{ padding: 0, margin: 0 }}>
             {printBusinessData?.structures &&
               printBusinessData.structures.map((item: { id: string; title: string }, index) => (
-                <StyledChildRow>
+                <StyledChildRow key={item.id}>
                   <FormControlLabel
                     label={item.title}
                     control={<CheckboxField control={control} name={`structures.${index}.checked`} defaultChecked />}
@@ -215,7 +215,7 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
           <Stack sx={{ padding: 0, margin: 0 }}>
             {printBusinessData?.businesses &&
               printBusinessData.businesses.map((item: { id: string; title: string }, index) => (
-                <StyledChildRow>
+                <StyledChildRow key={item.id}>
                   <FormControlLabel
                     label={item.title}
                     control={
@@ -266,7 +266,7 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
           <Stack sx={{ padding: 0, margin: 0 }}>
             {printBusinessData?.people &&
               printBusinessData.people.map((item: { id: string; title: string }, index) => (
-                <StyledChildRow>
+                <StyledChildRow key={item.id}>
                   <FormControlLabel
                     label={item.title}
                     control={

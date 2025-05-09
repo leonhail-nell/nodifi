@@ -59,4 +59,7 @@ export const Modal = {
   EditLoanPayoutDrawer: 'edit-loan-payout-drawer',
   GenerateBrokerAcknowledgementDialog: 'generate-broker-acknowledgement-dialog',
   MergeEntityAssetsLiabilitiesDialog: 'merge-entity-assets-liabilities-dialog',
+  EditLenderSubmissionNotesDrawer: 'edit-lender-submission-notes-drawer',
+  UnableToSetLenderDialog: 'unable-to-set-lender-dialog',
+  EditPurchasesPromptDialog: 'edit-purchases-prompt-dialog',
 } as const;

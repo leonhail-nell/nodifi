@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Money\Money;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -308,4 +309,33 @@ it('ensures non-financed purchases are not included in actual required loan amou
     ]);
 
     expect($application->loan->fresh()->actual_required_loan_amount)->toBe(0.0);
+});
+
+it('updates required loan amount dependent fields', function () {
+    $application = Application::factory()
+        ->amortisation(
+            regularRepayment: Money::make(1_000.00)
+        )
+        ->create();
+
+    expect($application->loan->regular_repayment->toFloat())->toBe(1_000.00);
+
+    $application->purchases->first->update(['purchase_price' => 50000]);
+
+    expect($application->loan->refresh()->regular_repayment->toFloat())->toBe(933.67);
+});
+
+it('does not override dependent fields if they are adjusted', function () {
+    $application = Application::factory()
+        ->amortisation(
+            regularRepayment: Money::make(1_000.00),
+            isRegularRepaymentAdjusted: true,
+        )
+        ->create();
+
+    expect($application->loan->regular_repayment->toFloat())->toBe(1_000.00);
+
+    $application->purchases->first->update(['purchase_price' => 50000]);
+
+    expect($application->loan->refresh()->regular_repayment->toFloat())->toBe(1_000.0);
 });

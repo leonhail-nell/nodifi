@@ -26,7 +26,9 @@ export { AmortisationCalculatorFundingRequirements } from './AmortisationCalcula
 export { AmortisationCalculatorLoanDetails } from './AmortisationCalculator/AmortisationCalculatorLoanDetails.component';
 export { AmortisationCalculatorProduct } from './AmortisationCalculator/AmortisationCalculatorProduct.component';
 export { AmortisationCalculatorRepaymentRoundingDialog } from './AmortisationCalculator/AmortisationCalculatorRepaymentRoundingDialog.component';
+export { AmortisationCalculatorRepaymentSchedule } from './AmortisationCalculator/AmortisationCalculatorRepaymentSchedule.component';
 export { AmortisationCalculatorSummary } from './AmortisationCalculator/AmortisationCalculatorSummary.component';
+export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/AmortisationCalculatorSummaryValues.component';
 
 // Applications components
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
@@ -46,6 +48,7 @@ export { CpdDocumentEditorForm } from './Applications/CpdDocumentEditorForm.comp
 export { CreditPapersTable } from './Applications/CreditPapersTable.component';
 export { CreditPaperTabs } from './Applications/CreditPaperTabs.component';
 export { EditBidSecondaryLenderDrawer } from './Applications/EditBidSecondaryLenderDrawer.component';
+export { EditLenderSubmissionNotesDrawer } from './Applications/EditLenderSubmissionNotesDrawer/EditLenderSubmissionNotesDrawer.component';
 export { EmbeddedLoanDetailsDrawer } from './Applications/EditLoanDetailsDrawer/EmbeddedLoanDetailsDrawer.component';
 export { GenerateBrokerAcknowledgementDialog } from './Applications/GenerateBrokerAcknowledgementDialog.component';
 export { IndividualDetails } from './Applications/IndividualDetails.component';

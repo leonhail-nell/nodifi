@@ -5,6 +5,7 @@ import { NodifiEnumValuesFrequency } from '@nodifi/types';
 import { StyledCard } from '../Cards/StyledCard.component';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { LenderLogo } from '../common/LenderLogo.component';
 
 type LoanSummaryPanelProps = {
@@ -39,7 +40,12 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, bidSent, isSecured = f
 
           <KeyValue keyText={'Required Loan Amount'} valueText={lenderDetails?.totalAmountFinanced.currency} />
 
-          <KeyValue keyText={'Payment /mth (Inc AKF)'} valueText={lenderDetails?.monthlyRepayment?.currency} />
+          <LayoutGridItem breakPoints={{ xs: 6, md: 3 }}>
+            <KeyValue
+              keyText={'Regular Repayment (Inc AKF)'}
+              valueText={`${lenderDetails?.regularRepayment?.currency} /${t(lenderDetails?.paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySingularSuffix' })}`}
+            />
+          </LayoutGridItem>
 
           <KeyValue
             keyText={'Term'}

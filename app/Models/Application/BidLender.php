@@ -2,8 +2,10 @@
 
 namespace App\Models\Application;
 
+use App\Casts\Money;
 use App\Enums\BidLenderType;
 use App\Models\Model;
+use App\Nodifi\Enum\Values\Frequency;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,11 +20,19 @@ class BidLender extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'bid_lender_id';
 
+    public static $excludeFromSchemaAttributes = [
+        'payment_frequency',
+        'loan_term_months',
+        'regular_repayment',
+    ];
+
     protected $fillable = [
         'lender_type',
         'lender_name',
         'lender_logo_class',
         'loan_term',
+        'payment_frequency',
+        'loan_term_months',
         'balloon_amount',
         'rate_range_from',
         'rate_range_to',
@@ -46,6 +56,7 @@ class BidLender extends Model
         'brokerage_commission',
         'total_commission',
         'monthly_payment',
+        'regular_repayment',
     ];
 
     /**
@@ -58,6 +69,8 @@ class BidLender extends Model
         'lender_name' => 'string',
         'lender_logo_class' => 'string',
         'loan_term' => 'string',
+        'payment_frequency' => 'string',
+        'loan_term_months' => 'integer',
         'balloon_amount' => 'decimal:2',
         'rate_range_from' => 'decimal:2',
         'rate_range_to' => 'decimal:2',
@@ -81,6 +94,7 @@ class BidLender extends Model
         'brokerage_commission' => 'decimal:2',
         'total_commission' => 'decimal:2',
         'monthly_payment' => 'decimal:2',
+        'regular_repayment' => Money::class,
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -136,6 +150,24 @@ class BidLender extends Model
     public function isAlternative(): bool
     {
         return $this->lender_type === BidLenderType::Alternative->value;
+    }
+
+    public function formattedLoanTerm(): string
+    {
+        $frequency = Frequency::from($this->payment_frequency ?: Frequency::monthly()->value);
+
+        $value = vsprintf('%s %s', [
+            $this->loan_term ?: '-',
+            $frequency->suffix(),
+        ]);
+
+        if (! in_array($frequency->value, [Frequency::monthly()->value, Frequency::structured()->value], true)) {
+            $paymentTermInMonths = $this->loan_term_months;
+
+            return sprintf('%s (%s Months)', $value, $paymentTermInMonths);
+        }
+
+        return $value;
     }
 
     protected function scopePrimary(Builder $query): Builder

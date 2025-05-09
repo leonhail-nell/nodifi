@@ -59,7 +59,10 @@ export const editLoanSpecificDetailsSchema = z.object({
   itcApplies: z.boolean(),
   paymentTerms: z.nativeEnum(NodifiEnumValuesPaymentTerm).nullable(),
   monthlyAccountFees: z.string(),
+  regularRepayment: z.string(),
   monthlyRepayment: z.string(),
+  isRegularRepaymentAdjusted: z.boolean(),
+  isEffectiveRateAdjusted: z.boolean(),
   lenderNotes: z.string(),
   feeRequirements: feeRequirementsSchema,
   paymentFrequency: z.nativeEnum(NodifiEnumValuesFrequency),
@@ -67,8 +70,17 @@ export const editLoanSpecificDetailsSchema = z.object({
     message: 'The term must be above zero.',
   }),
   estimatedSettlement: z.date().nullable().transform(dateInUtc),
-  settlementDate: z.date().nullable(),
-  maturityDate: z.date().nullable(),
+  settlementDate: z.date().nullable().transform(dateInUtc),
+  maturityDate: z.date().nullable().transform(dateInUtc),
+  paymentTermInMonths: z.string(),
+  structuredPayments: z.array(
+    z.object({
+      period: z.number(),
+      date: z.date(),
+      paymentAmount: z.string(),
+      plusRegularPayment: z.boolean(),
+    })
+  ),
 });
 
 export type EditLoanSpecificDetailsSchemaType = z.infer<typeof editLoanSpecificDetailsSchema>;

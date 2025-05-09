@@ -75,18 +75,18 @@ class UpdateLoanDetailsRequest extends FormRequest
                 Rule::enum(BrokerageMethod::class),
             ],
             'brokerage.amountIncGst' => [
-                'required_if:brokerage.method,'.BrokerageMethod::IncGstDollar->value,
+                'present_if:brokerage.method,'.BrokerageMethod::IncGstDollar->value,
                 'nullable',
                 'numeric',
                 'min:0',
             ],
             'brokerage.amountExGst' => [
-                'required_if:brokerage.method,'.BrokerageMethod::ExGstDollar->value,
+                'present_if:brokerage.method,'.BrokerageMethod::ExGstDollar->value,
                 'numeric',
                 'min:0',
             ],
             'brokerage.percentageExGst' => [
-                'required_if:brokerage.method,'.BrokerageMethod::ExGstPercentage->value,
+                'present_if:brokerage.method,'.BrokerageMethod::ExGstPercentage->value,
                 'numeric',
                 'min:0',
             ],
@@ -104,6 +104,10 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'numeric',
                 'min:0',
             ],
+            'isEffectiveRateAdjusted' => [
+                'required',
+                'boolean',
+            ],
             'paymentFrequency' => [
                 'required',
                 new AcceptedEnum(Frequency::class),
@@ -118,10 +122,14 @@ class UpdateLoanDetailsRequest extends FormRequest
                 'nullable',
                 new AcceptedEnum(PaymentTerm::class),
             ],
-            'monthlyRepayment' => [
+            'regularRepayment' => [
                 'nullable',
                 'numeric',
                 'min:0',
+            ],
+            'isRegularRepaymentAdjusted' => [
+                'required',
+                'boolean',
             ],
             'monthlyAccountFees' => [
                 'nullable',

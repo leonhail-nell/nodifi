@@ -126,6 +126,7 @@ export const LoanBrokerageForm = ({ control }: LoanTermBrokerageProps) => {
         <LayoutGridItem size={{ xs: 12, sm: 6, xl: 4 }}>
           <FieldWrapper
             label="ITC Applies"
+            tooltip="ITC applies for ANZ, BOQ Metro, Pepper, NAB and Judo"
             fieldId="itcApplies"
             renderField={() => (
               <ToggleButtonField control={control} name={'itcApplies'}>

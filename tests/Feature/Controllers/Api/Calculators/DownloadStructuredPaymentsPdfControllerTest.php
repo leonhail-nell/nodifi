@@ -51,16 +51,10 @@ describe(DownloadStructuredPaymentsPdfController::class, function () {
         Storage::fake();
         Passport::actingAs($user = test()->resolveActor('user'));
 
-        $application = Application::factory()->owned($user)->create();
-        $application->calculators()->create([
-            'type' => CalculatorType::AmortisationCalculator,
-            'input' => AmortisationFormData::fromArray([
-                'name' => 'Amortisation Test',
-                'type' => ProductType::ChattelMortgageSSA->value,
-                'wholesaleRate' => '8.54',
-                'purchaseAmount' => '65000.00',
-            ]),
-        ]);
+        $application = Application::factory()
+            ->amortisation()
+            ->owned($user)
+            ->create();
 
         getJson(route('api.v2.calculators.structured-payments.loan.download-pdf', $application))
             ->assertOk()

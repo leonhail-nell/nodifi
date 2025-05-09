@@ -10,10 +10,15 @@ use App\Documents\DataTransferObjects\BestInterestDuty\Account;
 use App\Documents\DataTransferObjects\BestInterestDuty\Broker;
 use App\Documents\DataTransferObjects\BestInterestDuty\FullTransparencyPartOne;
 use App\Documents\DataTransferObjects\BestInterestDuty\Licensee;
+use App\Documents\DataTransferObjects\BestInterestDuty\SelectedProduct;
 use App\Documents\DataTransferObjects\BestInterestDuty\YourBroker;
 use App\Models\Application\Application;
+use App\Models\Application\BidLender;
 use App\Models\Application\Person;
 use App\MyCRM\MyCrm;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Money\Money;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 final readonly class BuildBestInterestDutyDocument
@@ -25,16 +30,17 @@ final readonly class BuildBestInterestDutyDocument
     public function __invoke(Application $application): BestInterestDutyDocument
     {
         throw_if(
-            is_null($application->bid),
+            is_null($application->bid) || is_null($application->bid->primary_lender) || is_null($application->bid->alternative_lender),
             new RuntimeException("BID does not exist for application {$application->id}"),
         );
 
         $owner = $application->loan_writer;
-        $bidFilename = $application->bid->bid_filename;
         $brokerId = (int) $application->owner->mycrm_id;
-        $bidLender = $application->bid->primary_lender;
-
         $creditLicense = $this->mycrm->onBehalfOfUser($brokerId)->brokers()->license($brokerId);
+
+        $bidFilename = $application->bid->bid_filename;
+        $bidLender = $application->bid->primary_lender;
+        $alternativeBidLender = $application->bid->alternative_lender;
 
         $clientName = $application
             ->people()
@@ -86,7 +92,37 @@ final readonly class BuildBestInterestDutyDocument
                     email: $creditLicense->email,
                     number: $creditLicense->formatLicenseeDetails(),
                 )
+            ),
+            primaryProduct: new SelectedProduct(
+                lenderName: $bidLender->lender_name,
+                lenderClass: $bidLender->lender_logo_class,
+                loanTerm: $bidLender->formattedLoanTerm(),
+                estimatedInterestRate: ($bidLender->customer_rate ?: '0.00').'%',
+                requiredLoanAmount: Money::make($bidLender->required_loan_amount)->toDollars(),
+                estimatedRepayment: $this->estimatedRepayment($bidLender),
+                monthlyRepayment: Money::make($bidLender->monthly_payment)->toDollars()
+            ),
+            alternativeProduct: new SelectedProduct(
+                lenderName: $alternativeBidLender->lender_name,
+                lenderClass: $alternativeBidLender->lender_logo_class,
+                loanTerm: $alternativeBidLender->formattedLoanTerm(),
+                estimatedInterestRate: ($alternativeBidLender->customer_rate ?: '0.00').'%',
+                requiredLoanAmount: Money::make($alternativeBidLender->required_loan_amount)->toDollars(),
+                estimatedRepayment: $this->estimatedRepayment($alternativeBidLender),
+                monthlyRepayment: Money::make($alternativeBidLender->monthly_payment)->toDollars(),
+                alternativeSummary: $application->bid->alternative_summary,
             )
+        );
+    }
+
+    private function estimatedRepayment(BidLender $bidLender): string
+    {
+        $frequency = Frequency::tryFrom($bidLender->payment_frequency) ?: Frequency::monthly();
+
+        return sprintf(
+            '%s per %s',
+            Money::make($bidLender->regular_repayment)->toDollars(),
+            Str::lower($frequency->suffixSingular()),
         );
     }
 }

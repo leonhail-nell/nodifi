@@ -1,5 +1,5 @@
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
-import { FormControl, FormControlProps, FormHelperText, FormLabel, Stack, Tooltip } from '@mui/material';
+import { FormControl, FormControlProps, FormHelperText, FormLabel, Stack, Tooltip, TooltipProps } from '@mui/material';
 import { ReactNode } from 'react';
 import { Counter } from './FieldWrapperCounter.component';
 
@@ -13,7 +13,7 @@ export interface FieldWrapperProps extends FormControlProps {
   counter?: boolean;
   length?: number;
   maxLength?: number;
-  tooltip?: string;
+  tooltip?: TooltipProps['title'];
   disableHelperText?: boolean;
 }
 

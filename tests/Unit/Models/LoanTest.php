@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Lender;
@@ -14,6 +15,7 @@ use App\Models\Application\Person;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\LenderSubmissionType;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -690,6 +692,74 @@ it('identifies the product type supported by policy purchases', function (
     'Supported Product Type' => [fn () => ProductType::ConsumerLoan, true],
     'Unsupported Product Type' => [fn () => ProductType::PersonalLoan, false],
     'Null Product Type' => [fn () => null, false],
+]);
+
+it('calculates a maturity date', function () {
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::factory()->withApplication(
+        Application::create([
+            'settlement_date' => '2025-04-14',
+        ])
+    )->create([
+        'actual_payment_frequency' => Frequency::weekly(),
+        'actual_term_payments' => 2,
+    ]);
+
+    $loan->application->update([
+        'status' => ApplicationStatus::closedWon(),
+    ]);
+
+    expect($loan->maturity_date?->toDateString())
+        ->toBe('2025-04-28');
+});
+
+it('defaults the payment terms if not set', function (YesNo $financeForBusinessPurposes, PaymentTerm $expectedPaymentTerm) {
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::factory()->create([
+        'actual_payment_terms' => null,
+        'finance_for_business_purposes' => $financeForBusinessPurposes->value,
+    ]);
+
+    expect($loan->actual_payment_terms)->toBe($expectedPaymentTerm->value);
+})->with([
+    'for consumer applications' => [fn () => YesNo::No, fn () => PaymentTerm::inArrears()],
+    'for business applications' => [fn () => YesNo::Yes, fn () => PaymentTerm::inAdvance()],
+]);
+
+it('formats a loan term', function (?Frequency $frequency, int $termMonths, int $termPayments, string $expected) {
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::factory()->create([
+        'actual_payment_frequency' => $frequency?->value,
+        'actual_term_months' => $termMonths,
+        'actual_term_payments' => $termPayments,
+    ]);
+
+    expect($loan->loan_term)->toBe($expected);
+})->with([
+    'will show months' => [
+        fn () => Frequency::fortnightly(), // frequency
+        7, // expectedTermMonths
+        14, // expectedTermPayments
+        '14 Fortnights (7 Months)',
+    ],
+    'will not show if already monthly' => [
+        fn () => Frequency::monthly(), // frequency
+        7, // expectedTermMonths
+        7, // expectedTermPayments
+        '7 Months',
+    ],
+    'will not show if structured payments' => [
+        fn () => Frequency::structured(), // frequency
+        7, // expectedTermMonths
+        7, // expectedTermPayments
+        '7 Months',
+    ],
+    'defaults to monthly if frequency not set' => [
+        fn () => null, // frequency
+        7, // expectedTermMonths
+        7, // expectedTermPayments
+        '7 Months',
+    ],
 ]);
 
 dataset('totalAmountFinancedProvider', function () {

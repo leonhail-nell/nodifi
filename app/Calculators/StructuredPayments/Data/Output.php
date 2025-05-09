@@ -56,28 +56,6 @@ final class Output extends CalculatorOutput
         $this->shouldDisplayRemainingPrincipal = $this->schedule->sum(fn (ScheduledPayment $payment) => $payment->remainingPrincipal->toFloat()) > 0;
     }
 
-    public static function fromLoanAndCalculator(Calculator $calculator): ?self
-    {
-        $loan = $calculator->application?->loan;
-
-        Log::info('Building structured payments calculator output from calculator and loan.', [
-            'calculator' => $calculator->id,
-            'loan' => $loan?->id,
-        ]);
-
-        if ($calculator->type !== CalculatorType::AmortisationCalculator || is_null($loan)) {
-            return null;
-        }
-
-        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData $form */
-        $form = $calculator->input;
-
-        return app(CalculateStructuredPayments::class)->__invoke(
-            $form->toInput()->withLoanDetails($loan),
-            $calculator->amortisationSchedule,
-        );
-    }
-
     public static function fromCalculator(Calculator $calculator): ?self
     {
         Log::info('Building structured payments calculator output from calculator.', [

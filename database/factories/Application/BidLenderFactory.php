@@ -57,6 +57,7 @@ class BidLenderFactory extends Factory
     {
         return $this->state(fn () => [
             'lender_name' => 'Macquarie',
+            'lender_logo_class' => 'lender-logo-macquarie',
         ]);
     }
 

@@ -2,12 +2,15 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Concerns\Enum\MakeWhenFilled;
 use App\Enums\Concerns\TriesFromNull;
 use App\Nodifi\Contracts\AnnualisedFrequency;
 use App\Nodifi\Contracts\MonthlyFrequency;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Carbon\CarbonInterval;
+use Illuminate\Support\Str;
+use RuntimeException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -80,19 +83,24 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
         };
     }
 
-    public function suffix(): string
+    public function suffixSingular(): string
     {
         return match (true) {
-            $this->isDaily() => 'Days',
-            $this->isWeekly() => 'Weeks',
-            $this->isFortnightly() => 'Fortnights',
-            $this->isMonthly() => 'Months',
-            $this->isQuarterly() => 'Quarters',
-            $this->isHalfYearly() => 'Half-years',
-            $this->isAnnual() => 'Years',
-            $this->isStructured() => 'Months',
+            $this->isDaily() => 'Day',
+            $this->isWeekly() => 'Week',
+            $this->isFortnightly() => 'Fortnight',
+            $this->isMonthly() => 'Month',
+            $this->isQuarterly() => 'Quarter',
+            $this->isHalfYearly() => 'Half-year',
+            $this->isAnnual() => 'Year',
+            $this->isStructured() => 'Month',
             default => '',
         };
+    }
+
+    public function suffix(): string
+    {
+        return Str::of($this->suffixSingular())->plural();
     }
 
     public function interval(): CarbonInterval
@@ -106,6 +114,20 @@ class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
             $this->isHalfYearly() => CarbonInterval::months(6),
             $this->isAnnual() => CarbonInterval::year(),
             $this->isStructured() => CarbonInterval::month(),
+        };
+    }
+
+    public function toStructuredPaymentsCalculatorFrequency(): PaymentFrequency
+    {
+        return match (true) {
+            $this->isWeekly() => PaymentFrequency::Weekly,
+            $this->isFortnightly() => PaymentFrequency::Fortnightly,
+            $this->isMonthly() => PaymentFrequency::Monthly,
+            $this->isQuarterly() => PaymentFrequency::Quarterly,
+            $this->isHalfYearly() => PaymentFrequency::HalfYearly,
+            $this->isAnnual() => PaymentFrequency::Annual,
+            $this->isStructured() => PaymentFrequency::Structured,
+            default => throw new RuntimeException("Structured payment calculator does not support frequency `{$this->value}`."),
         };
     }
 }

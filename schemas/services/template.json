@@ -158,7 +158,8 @@
                                 "type": "null"
                             },
                             "actual-payment-terms": {
-                                "type": "null"
+                                "type": "string",
+                                "value": "In Arrears"
                             },
                             "actual-naf": {
                                 "type": "null"

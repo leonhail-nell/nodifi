@@ -12,7 +12,7 @@ import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { LenderLogosFromSlug } from '../../constants';
 import { useGetLoanSpecificDetails } from '../../hooks';
-import { booleanToYesNoString } from '../../utils';
+import { booleanToYesNoString, formatNumber } from '../../utils';
 import { KeyValue } from '../common/KeyValue.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
@@ -52,9 +52,7 @@ export const PrimaryLenderDetails = () => {
 
   const balloonText = useMemo(
     () =>
-      loanDetails?.lenderDetailsData.balloon?.method === EnumsFinancialMethod.Percentage
-        ? `${loanDetails?.lenderDetailsData.balloon?.percentage}%`
-        : loanDetails?.lenderDetailsData.balloon?.amount.currency,
+      `${loanDetails?.lenderDetailsData.balloon?.amount.currency} (${loanDetails?.lenderDetailsData.balloon?.percentage}%)`,
     [loanDetails?.lenderDetailsData.balloon]
   );
 
@@ -109,12 +107,15 @@ export const PrimaryLenderDetails = () => {
           valueText={loanDetails?.lenderDetailsData.totalAmountFinanced?.currency}
         />
 
-        <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-          <KeyValue
-            keyText={'Regular Monthly Payment (inc AKF)'}
-            valueText={loanDetails?.lenderDetailsData.monthlyRepayment?.currency}
-          />
-        </LayoutGridItem>
+        <KeyValue
+          keyText={'Regular Repayment (ex AKF)'}
+          valueText={loanDetails?.lenderDetailsData.regularRepayment?.currency}
+        />
+
+        <KeyValue
+          keyText={'Monthly Payment (inc AKF)'}
+          valueText={loanDetails?.lenderDetailsData.monthlyRepayment?.currency}
+        />
       </LayoutGrid>
 
       <Divider />
@@ -146,28 +147,56 @@ export const PrimaryLenderDetails = () => {
         {showIndividualRates && (
           <KeyValue
             keyText={'Customer Rate'}
-            valueText={loanDetails?.lenderDetailsData.loanRate ? `${loanDetails?.lenderDetailsData.loanRate} %` : null}
+            valueText={
+              loanDetails?.lenderDetailsData.loanRate
+                ? formatNumber({
+                    value: loanDetails?.lenderDetailsData.loanRate / 100,
+                    options: { style: 'percent', minimumFractionDigits: 2 },
+                  })
+                : null
+            }
           />
         )}
 
         {showIndividualRates && (
           <KeyValue
             keyText={'Base Rate'}
-            valueText={loanDetails?.lenderDetailsData.baseRate ? `${loanDetails?.lenderDetailsData.baseRate} %` : null}
+            valueText={
+              loanDetails?.lenderDetailsData.baseRate
+                ? formatNumber({
+                    value: loanDetails.lenderDetailsData.baseRate / 100,
+                    options: { style: 'percent', minimumFractionDigits: 2 },
+                  })
+                : null
+            }
           />
         )}
 
         {showBusinessRates && (
           <KeyValue
             keyText={'Wholesale Rate'}
-            valueText={loanDetails?.lenderDetailsData.baseRate ? `${loanDetails?.lenderDetailsData.baseRate} %` : null}
+            valueText={
+              loanDetails?.lenderDetailsData.baseRate
+                ? formatNumber({
+                    value: loanDetails.lenderDetailsData.baseRate / 100,
+                    options: { style: 'percent', minimumFractionDigits: 2 },
+                  })
+                : null
+            }
           />
         )}
 
         {showBusinessRates && (
           <KeyValue
-            keyText={'Customer Rate'}
-            valueText={loanDetails?.lenderDetailsData.loanRate ? `${loanDetails?.lenderDetailsData.loanRate} %` : null}
+            keyText={'Effective Rate'}
+            valueText={
+              loanDetails?.lenderDetailsData.loanRate
+                ? formatNumber({
+                    value: loanDetails.lenderDetailsData.loanRate / 100,
+                    options: { style: 'percent', minimumFractionDigits: 2 },
+                  })
+                : null
+            }
           />
         )}
 

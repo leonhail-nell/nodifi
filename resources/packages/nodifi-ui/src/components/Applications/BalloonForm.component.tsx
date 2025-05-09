@@ -43,6 +43,7 @@ export const BalloonForm = ({ control }: BalloonFormProps) => {
             renderField={(error, id) => (
               <Stack direction={'row'} spacing={2}>
                 <CurrencyField
+                  fullWidth
                   id={id}
                   control={control}
                   name={'balloon.amount'}
@@ -54,6 +55,7 @@ export const BalloonForm = ({ control }: BalloonFormProps) => {
 
                 {balloonMethod !== EnumsFinancialMethod.Percentage && Number(amountRequired) === 0 && (
                   <TextField
+                    fullWidth
                     disabled={true}
                     value={'N/A'}
                     slotProps={{
@@ -69,6 +71,7 @@ export const BalloonForm = ({ control }: BalloonFormProps) => {
 
                 {(balloonMethod === EnumsFinancialMethod.Percentage || Number(amountRequired) > 0) && (
                   <PercentageField
+                    fullWidth
                     control={control}
                     name={'balloon.percentage'}
                     error={error}

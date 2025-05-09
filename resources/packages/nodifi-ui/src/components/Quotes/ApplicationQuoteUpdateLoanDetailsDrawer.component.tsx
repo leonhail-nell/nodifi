@@ -2,20 +2,25 @@ import { Box, Stack, Typography } from '@mui/material';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
 import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
-import { LenderLogosFromSlug, Modal } from '../../constants';
+import { LenderLogosFromSlug, Modal, ProductType } from '../../constants';
 import { useModal, useSaveLoanDetails } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';
 import { SelectedApplicationQuote } from '../../types';
+import { itemDoesNotExist } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
 import { ApplicationQuoteDetails } from './ApplicationQuoteDetails.component';
 
 export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
   lender,
+  isCalculatorInvalid,
+  productType,
   selectedQuote,
   otherLenderName,
   onSave,
 }: {
   lender: TypeOfEnumsLenderSlug | null;
+  productType?: string;
+  isCalculatorInvalid?: boolean;
   selectedQuote?: SelectedApplicationQuote | null;
   otherLenderName?: string;
   onSave?: (onSuccess: () => void) => void;
@@ -24,6 +29,8 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
   const { mutate: saveLoanDetails, isLoading } = useSaveLoanDetails();
   const [, close, isOpen] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
   const { addNotification } = useNotifications();
+  const [openUnableToSetLenderDialog] = useModal(Modal.UnableToSetLenderDialog);
+  const [openEditPurchasesPromptDialog] = useModal(Modal.EditPurchasesPromptDialog);
 
   const handleSave = useCallback(() => {
     if (!application) {
@@ -42,11 +49,19 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
       return;
     }
 
+    if (isCalculatorInvalid) {
+      return openUnableToSetLenderDialog();
+    }
+
     onSave?.(() =>
       saveLoanDetails(
         { application, applicationQuote: quote, lender, otherLenderName },
         {
           onSuccess: () => {
+            if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
+              openEditPurchasesPromptDialog();
+            }
+
             addNotification({
               title: 'Loan details updated',
               severity: 'success',
@@ -63,7 +78,20 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
         }
       )
     );
-  }, [addNotification, application, close, lender, onSave, otherLenderName, quote, saveLoanDetails]);
+  }, [
+    productType,
+    openEditPurchasesPromptDialog,
+    addNotification,
+    application,
+    close,
+    lender,
+    onSave,
+    otherLenderName,
+    quote,
+    saveLoanDetails,
+    openUnableToSetLenderDialog,
+    isCalculatorInvalid,
+  ]);
 
   return (
     <BaseDrawer

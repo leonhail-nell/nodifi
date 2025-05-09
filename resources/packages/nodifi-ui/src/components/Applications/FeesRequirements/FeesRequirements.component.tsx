@@ -1,16 +1,6 @@
-import { Divider, MenuItem, Select, Stack } from '@mui/material';
-import { EnumsApplicationsProductType } from '@nodifi/types';
-import { useEffect, useMemo } from 'react';
-import {
-  Control,
-  Controller,
-  UseFormResetField,
-  UseFormSetValue,
-  UseFormWatch,
-  useFormState,
-  useWatch,
-} from 'react-hook-form';
-import { SaleTypeOptions } from '../../../constants';
+import { Divider, Stack } from '@mui/material';
+import { useEffect } from 'react';
+import { Control, UseFormResetField, UseFormSetValue, UseFormWatch, useFormState } from 'react-hook-form';
 import { EditLoanSpecificDetailsSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { CurrencyField } from '../../Forms/CurrencyField.component';
@@ -26,24 +16,6 @@ type FeesRequirementsProps = {
 
 export const FeesRequirements = ({ control, watch, setValue, resetField }: FeesRequirementsProps) => {
   const { errors } = useFormState({ control });
-
-  const productType = useWatch({
-    control,
-    name: 'productType',
-  });
-
-  const showSaleType = useMemo(
-    () =>
-      productType !== EnumsApplicationsProductType.PersonalLoan &&
-      productType !== EnumsApplicationsProductType.InsurancePremiumFunding &&
-      productType !== EnumsApplicationsProductType.BusinessFunding,
-    [productType]
-  );
-
-  const showMonthlyAccountKeepingFee = useMemo(
-    () => productType !== EnumsApplicationsProductType.BusinessFunding,
-    [productType]
-  );
 
   useEffect(() => {
     const subscription = watch((value, { name, type }) => {
@@ -76,48 +48,13 @@ export const FeesRequirements = ({ control, watch, setValue, resetField }: FeesR
       }
     });
 
-    if (!showMonthlyAccountKeepingFee) {
-      resetField('monthlyAccountFees', { defaultValue: '' });
-    }
-
     return () => subscription.unsubscribe();
-  }, [resetField, setValue, showMonthlyAccountKeepingFee, watch]);
+  }, [resetField, setValue, watch]);
 
   return (
     <Stack spacing={2} divider={<Divider />}>
       <Stack spacing={2}>
         <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, lg: 4 }}>
-          {showSaleType && (
-            <FieldWrapper
-              fieldId={'saleType'}
-              label={'Sale Type'}
-              error={!!errors.feeRequirements?.saleType}
-              errorMessage={errors.feeRequirements?.saleType?.message}
-              renderField={(error, id) => (
-                <Controller
-                  control={control}
-                  name={`feeRequirements.saleType`}
-                  render={({ field: { ref, onChange, value, ...field } }) => (
-                    <Select
-                      id={id}
-                      inputRef={ref}
-                      error={error}
-                      onChange={(e) => onChange(e.target.value)}
-                      value={value ?? ''}
-                      {...field}
-                    >
-                      {SaleTypeOptions.map((option, index) => (
-                        <MenuItem key={index} value={option.value}>
-                          {option.label}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  )}
-                />
-              )}
-            />
-          )}
-
           <FeeFinancedRow
             control={control}
             currencyFieldName={'feeRequirements.originationFee'}
@@ -211,24 +148,22 @@ export const FeesRequirements = ({ control, watch, setValue, resetField }: FeesR
             />
           </LayoutGrid>
 
-          {showMonthlyAccountKeepingFee && (
-            <FieldWrapper
-              fieldId={'monthlyAccountFees'}
-              label={'Monthly Account Keeping (AKF)'}
-              error={!!errors.monthlyAccountFees}
-              errorMessage={errors.monthlyAccountFees?.message}
-              renderField={(error, id) => (
-                <CurrencyField
-                  id={id}
-                  control={control}
-                  name={'monthlyAccountFees'}
-                  error={error}
-                  decimalScale={2}
-                  placeholder={'0.00'}
-                />
-              )}
-            />
-          )}
+          <FieldWrapper
+            fieldId={'monthlyAccountFees'}
+            label={'Monthly Account Keeping (AKF)'}
+            error={!!errors.monthlyAccountFees}
+            errorMessage={errors.monthlyAccountFees?.message}
+            renderField={(error, id) => (
+              <CurrencyField
+                id={id}
+                control={control}
+                name={'monthlyAccountFees'}
+                error={error}
+                decimalScale={2}
+                placeholder={'0.00'}
+              />
+            )}
+          />
         </LayoutGrid>
       </Stack>
     </Stack>

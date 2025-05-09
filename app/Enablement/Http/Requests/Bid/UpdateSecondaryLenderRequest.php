@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Requests\Bid;
 
-use App\Enums\LoanTerm;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Rules\AcceptedEnum;
@@ -29,7 +28,8 @@ class UpdateSecondaryLenderRequest extends FormRequest
             ],
             'loanTerm' => [
                 'nullable',
-                Rule::enum(LoanTerm::class),
+                'integer',
+                'min:0',
             ],
             'balloon' => [
                 Rule::excludeIf($isUnsecured),

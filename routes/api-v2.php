@@ -432,6 +432,8 @@ Route::middleware('auth:mycrm,api')->group(function () {
                 Route::get('files', Enablement\ApplicationFilesController::class)->name('files');
                 Route::get('payout-details', Enablement\GetPayoutDetailsController::class)->name('payout-details');
                 Route::patch('payout-details', Enablement\UpdatePayoutDetailsController::class)->name('payout-details.update');
+                Route::get('lender-submission-notes', Enablement\GetLenderSubmissionNotesController::class)->name('lender-submission-notes');
+                Route::patch('lender-submission-notes', Enablement\UpdateLenderSubmissionNotesController::class)->name('lender-submission-notes.update');
 
                 Route::prefix('cpdd')->name('cpdd.')->group(function () {
                     Route::get('/', Enablement\Cpdd\GetCpddDetailsController::class)->name('index');

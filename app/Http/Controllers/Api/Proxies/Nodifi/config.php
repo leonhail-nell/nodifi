@@ -12,7 +12,7 @@ $quotes = [
     ],
     'term_requested' => [
         'resource' => 'loan',
-        'field' => 'requested_term_months',
+        'field' => 'actual_term_months',
         'function' => null,
     ],
     'amount_required' => [

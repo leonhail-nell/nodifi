@@ -6,6 +6,7 @@ namespace App\Enablement\Quotes\Http\Controllers;
 
 use App\Enablement\Quotes\Actions\SaveLoanDetails;
 use App\Enablement\Quotes\Http\Requests\SaveLoanDetailsRequest;
+use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Models\Application\ApplicationQuote;
 use App\Models\Application\Lender;
@@ -30,6 +31,15 @@ class SaveLoanDetailsController
             condition: $application->isClosed(),
             exception: ValidationException::withMessages([
                 'application' => 'Cannot update loan details for closed application.',
+            ]),
+        );
+
+        $applicationIsForBusiness = ($application->loan?->product_type ?: ProductType::defaultForApplication($application))?->isForBusinessPurposes();
+        $quoteIsForBusiness = $applicationQuote->loanCalculator?->input->type->isForBusinessPurposes();
+        throw_if(
+            condition: $applicationQuote->isLoanCalculator() && $applicationIsForBusiness !== $quoteIsForBusiness,
+            exception: ValidationException::withMessages([
+                'productType' => 'Cannot update loan details as the product type does not match.',
             ]),
         );
 

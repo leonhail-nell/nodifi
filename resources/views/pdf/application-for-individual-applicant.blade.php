@@ -17,7 +17,11 @@
 
         <hr class="mt-4 mb-4"/>
 
-        <x-applications.application-for-individual-summary :application="$application" />
+        @if($displayBusinessSummary)
+            <x-applications.application-for-business-summary :application="$application" />
+        @else
+            <x-applications.application-for-individual-summary :application="$application" />
+        @endif
 
         <x-applications.lender-notes :application="$application" />
 

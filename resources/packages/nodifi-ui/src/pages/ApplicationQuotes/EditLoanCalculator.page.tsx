@@ -8,7 +8,7 @@ import {
   TypeOfEnumsLenderSlug,
 } from '@nodifi/types';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   AmortisationCalculator,
@@ -24,11 +24,14 @@ import {
   PageTitle,
   SplitButton,
 } from '../../components';
-import { Modal, ProductType } from '../../constants';
+import { EditPurchasesPromptDialog } from '../../components/Quotes/EditPurchasesPromptDialog.component';
+import { UnableToSetLenderDialog } from '../../components/Quotes/UnableToSetLenderDialog.component';
+import { CalculatorProductTypes, Modal, ProductType } from '../../constants';
 import {
   useAmortisationCalculator,
   useApplication,
   useApplicationQuote,
+  useApplicationType,
   useDownloadAmortisationCalculator,
   useDownloadRepaymentSchedule,
   useGetAmortisationCalculator,
@@ -39,7 +42,7 @@ import {
 import { StructuredPaymentPeriodsRequest } from '../../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
 import { useNotifications } from '../../providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '../../schemas';
-import { isLender } from '../../utils';
+import { calculatorProductType, isLender } from '../../utils';
 
 export const EditLoanCalculator = () => {
   const { application: applicationId, quote: id } = useParams();
@@ -67,7 +70,10 @@ export const EditLoanCalculator = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [openPreferencesModal] = useModal(Modal.ApplicationQuotePreferencesDrawer);
   const [openUpdateLoanDetailsDrawer] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
+  const [, closeUnableToSetLenderDialog, isUnableToSetLenderDialogOpen] = useModal(Modal.UnableToSetLenderDialog);
+  const [, closeEditPurchasesPromptDialog, isEditPurchasesPromptDialogOpen] = useModal(Modal.EditPurchasesPromptDialog);
   const [splitLoader, setSplitLoader] = useState(false);
+  const { isIndividualForBusiness, isIndividualNotForBusiness, isBusiness } = useApplicationType();
 
   const methods = useForm<AmortisationCalculatorFormSchemaType>({
     resolver: zodResolver(amortisationCalculatorFormSchema),
@@ -123,7 +129,20 @@ export const EditLoanCalculator = () => {
     },
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),
   });
-  const { handleSubmit, reset, setValue, getValues, watch } = methods;
+  const { handleSubmit, reset, setValue, getValues, watch, control } = methods;
+
+  const productType = useWatch({
+    control: methods.control,
+    name: 'type',
+  });
+
+  const isCalculatorInvalid = useMemo(
+    () =>
+      (calculatorProductType(productType) === CalculatorProductTypes.consumer && isBusiness) ||
+      (calculatorProductType(productType) === CalculatorProductTypes.consumer && isIndividualForBusiness) ||
+      (calculatorProductType(productType) === CalculatorProductTypes.commercial && isIndividualNotForBusiness),
+    [isIndividualForBusiness, isIndividualNotForBusiness, isBusiness, productType]
+  );
 
   const handleCalculate = useCallback(() => {
     handleSubmit(
@@ -404,6 +423,8 @@ export const EditLoanCalculator = () => {
 
       <ApplicationQuoteSetPreferencesDrawer
         lender={lender}
+        isCalculatorInvalid={isCalculatorInvalid}
+        productType={productType}
         otherLenderName={otherLenderName}
         preferenceType={preferenceType}
         preferenceFor={
@@ -414,8 +435,24 @@ export const EditLoanCalculator = () => {
 
       <ApplicationQuoteUpdateLoanDetailsDrawer
         lender={lender}
+        isCalculatorInvalid={isCalculatorInvalid}
+        productType={productType}
         otherLenderName={otherLenderName}
         onSave={handleDrawerSave}
+      />
+
+      <UnableToSetLenderDialog
+        open={isUnableToSetLenderDialogOpen}
+        productType={productType}
+        title={'Unable to Set Lender'}
+        onClose={closeUnableToSetLenderDialog}
+      />
+
+      <EditPurchasesPromptDialog
+        open={isEditPurchasesPromptDialogOpen}
+        control={control}
+        title={'Edit Purchases'}
+        onClose={closeEditPurchasesPromptDialog}
       />
     </>
   );

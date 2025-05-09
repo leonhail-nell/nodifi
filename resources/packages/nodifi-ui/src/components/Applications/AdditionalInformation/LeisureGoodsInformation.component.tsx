@@ -91,7 +91,7 @@ export const LeisureGoodsInformation = memo((props: { security: App.Enablement.D
           NodifiEnumKindsPurchase.Motorhome,
         ],
         security.kind?.id
-      ) && <KeyValue keyText="Odometer" valueText={formatNumber(security.odometer, 'kilometer')} />}
+      ) && <KeyValue keyText="Odometer" valueText={formatNumber({ value: security.odometer, unit: 'kilometer' })} />}
 
       {itemExists(
         [
@@ -101,7 +101,7 @@ export const LeisureGoodsInformation = memo((props: { security: App.Enablement.D
           NodifiEnumKindsPurchase.MarineEngine,
         ],
         security.kind?.id
-      ) && <KeyValue keyText="Hours" valueText={formatNumber(security.hours)} />}
+      ) && <KeyValue keyText="Hours" valueText={formatNumber({ value: security.hours })} />}
 
       {itemExists([NodifiEnumKindsPurchase.TrailBikeUnregistered], security.kind?.id) && (
         <KeyValue keyText="Fuel Type" valueText={security.fuelType} />

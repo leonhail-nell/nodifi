@@ -40,6 +40,7 @@ export { useGetCpddDetails } from './Applications/useGetCpddDetails';
 export { useGetIndividualBusinessDetails } from './Applications/useGetIndividualBusinessDetails';
 export { useGetIndividualPersonDetails } from './Applications/useGetIndividualPersonDetails';
 export { useGetLenderFlow } from './Applications/useGetLenderFlow';
+export { useGetLenderSubmissionNotes } from './Applications/useGetLenderSubmissionNotes';
 export { useGetLoanSpecificDetails } from './Applications/useGetLoanSpecificDetails';
 export { useGetPayoutDetails } from './Applications/useGetPayoutDetails';
 export { useGetPolicy } from './Applications/useGetPolicy';
@@ -62,6 +63,7 @@ export { useToggleApplicationLocked } from './Applications/useToggleApplicationL
 export { useUpdateBidDetails } from './Applications/useUpdateBidDetails';
 export { useUpdateBidSecondaryLender } from './Applications/useUpdateBidSecondaryLender';
 export { useUpdateCpddDetails } from './Applications/useUpdateCpddDetails';
+export { useUpdateLenderSubmissionNotes } from './Applications/useUpdateLenderSubmissionNotes';
 export { useUpdateLoanSpecificDetails } from './Applications/useUpdateLoanSpecificDetails';
 export { useUpdatePayoutDetails } from './Applications/useUpdatePayoutDetails';
 export { useUpdatePolicy } from './Applications/useUpdatePolicy';

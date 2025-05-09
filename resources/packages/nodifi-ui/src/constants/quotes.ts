@@ -432,3 +432,8 @@ export const electricVehicleOptions = [
     value: EnumsQuoteElectricVehicle.PHEV,
   },
 ];
+
+export const CalculatorProductTypes = {
+  consumer: 'consumer',
+  commercial: 'commercial',
+} as const;

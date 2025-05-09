@@ -23,7 +23,7 @@ export const YellowGoodsInformation = memo((props: { security: App.Enablement.Da
         valueText={security.complianceDate && format(security.complianceDate, DateFormat.MONTH_YEAR)}
       />
       <KeyValue keyText="Colour" valueText={security.colour} />
-      <KeyValue keyText="Hours" valueText={formatNumber(security.hours)} />
+      <KeyValue keyText="Hours" valueText={formatNumber({ value: security.hours })} />
     </LayoutGrid>
   );
 });

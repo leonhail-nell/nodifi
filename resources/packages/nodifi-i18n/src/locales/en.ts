@@ -355,6 +355,16 @@ export default {
     [NodifiEnumValuesFrequency.Annual]: "Years",
     [NodifiEnumValuesFrequency.Structured]: "Months",
   },
+  frequencySingularSuffix: {
+    [NodifiEnumValuesFrequency.Daily]: "Day",
+    [NodifiEnumValuesFrequency.Weekly]: "Week",
+    [NodifiEnumValuesFrequency.Fortnightly]: "Fortnight",
+    [NodifiEnumValuesFrequency.Monthly]: "Month",
+    [NodifiEnumValuesFrequency.Quarterly]: "Quarter",
+    [NodifiEnumValuesFrequency.HalfYearly]: "Half-year",
+    [NodifiEnumValuesFrequency.Annual]: "Year",
+    [NodifiEnumValuesFrequency.Structured]: "Month",
+  },
   frequencyLabel: {
     [NodifiEnumValuesFrequency.Daily]: "Daily",
     [NodifiEnumValuesFrequency.Weekly]: "Weekly",

@@ -33,9 +33,9 @@ class BidPDFController extends Controller
         $pdfData['your_goals'] = self::getYourGoals($application);
 
         // page 5
-        $pdfData['selected_product'] = self::getSelectedProduct($application, 'Primary');
+        $pdfData['selected_product'] = self::getFromExternal('selected_product', $application);
         $pdfData['rationale_recommendation'] = self::getRationaleRecommendation($application);
-        $pdfData['alternative'] = self::getSelectedProduct($application, 'Alternative');
+        $pdfData['alternative'] = self::getFromExternal('alternative', $application);
 
         // page 7
         $pdfData['loan_preferences'] = self::getLoanPreferences($application);
@@ -118,6 +118,8 @@ class BidPDFController extends Controller
             'your_broker' => self::getYourBroker($application),
             'full_transparency_p1' => self::getFullTransparencyP1($application),
             'broker' => self::getBrokerDetails($application),
+            'selected_product' => self::getSelectedProduct($application, 'Primary'),
+            'alternative' => self::getSelectedProduct($application, 'Alternative'),
             default => throw new RuntimeException("Unable to resolve data from Salesforce for `{$data}`")
         };
     }
@@ -133,6 +135,8 @@ class BidPDFController extends Controller
             'your_broker' => self::$bestInterestDutyDocument['your_broker'],
             'full_transparency_p1' => self::$bestInterestDutyDocument['full_transparency_p1'],
             'broker' => self::$bestInterestDutyDocument['broker'],
+            'selected_product' => self::$bestInterestDutyDocument['selected_product'],
+            'alternative' => self::$bestInterestDutyDocument['alternative'],
             default => throw new RuntimeException("Unable to resolve data from Nodifi for `{$data}`")
         };
     }

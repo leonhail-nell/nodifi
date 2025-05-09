@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace App\Calculators\StructuredPayments;
 
-use App\Calculators\Enums\CalculatorType;
 use App\Calculators\StructuredPayments\Data\AdditionalPayment;
+use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Data\ScheduledPayment;
-use App\Calculators\StructuredPayments\Exceptions\InvalidInputException;
-use App\Models\Application\Calculator;
+use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
+use InvalidArgumentException;
 
 final readonly class AmortisationReport
 {
@@ -33,19 +33,19 @@ final readonly class AmortisationReport
     private AmortisationCalculator $calculator;
 
     public function __construct(
-        Calculator $calculator,
+        Application $application,
         public CarbonInterface $reportDate = new CarbonImmutable('now'),
     ) {
         throw_unless(
-            $calculator->type === CalculatorType::AmortisationCalculator && filled($calculator->application?->loan),
-            InvalidInputException::unsupportedCalculator($calculator)
+            filled($application->loan),
+            new InvalidArgumentException('Application has no loan.'),
         );
 
-        $this->calculator = AmortisationCalculator::fromInput($calculator->input
-            ->withLoanDetails($calculator->application->loan)
-            ->toInput()
+        $this->calculator = AmortisationCalculator::fromInput(
+            AmortisationFormData::fromApplication($application)->toInput()
         );
-        $this->payment = $this->calculator->balancedPayment;
+
+        $this->payment = $this->calculator->actualPaymentAmount;
 
         $this->filterSchedule();
         $this->calculateNextTwelveMonths();
