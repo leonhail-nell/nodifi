@@ -58,7 +58,7 @@ export const EditCpdDocument = () => {
       values: {
         meetsTargetMarketDetermination: cpddDetails.meetsTargetMarket,
         whyCustomerDoesNotMeetTargetMarket: cpddDetails.whyDoesNotMeetTargetMarket,
-        payingReferralFees: cpddDetails.payingReferralFees,
+        payingReferralFees: cpddDetails.payingReferralFees ?? Boolean(cpddDetails.referralPartnerName),
         referralPartnerName: cpddDetails.referralPartnerName,
         referralFeeMethod: cpddDetails.referralFeeMethod,
         referralFeeEstimate: cpddDetails.referralFeeEstimate,

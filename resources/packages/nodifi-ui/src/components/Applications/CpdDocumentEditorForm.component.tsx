@@ -1,7 +1,7 @@
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
 import { Alert, AlertTitle, Divider, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { EnumsReferralHubsReferralHubFeeType } from '@nodifi/types';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { TargetMarketDeterminationLink } from '../../constants';
 import { EditCpdDocumentSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -20,15 +20,12 @@ export const CpdDocumentEditorForm = ({ primaryLender }: CpddDocumentEditorFormP
     control,
     register,
     formState: { errors },
-    watch,
   } = useFormContext<EditCpdDocumentSchemaType>();
 
-  const [meetsTargetMarketDetermination, hasChangingCircumstances, payingReferralFees, referralFeeMethod] = watch([
-    'meetsTargetMarketDetermination',
-    'hasChangingCircumstances',
-    'payingReferralFees',
-    'referralFeeMethod',
-  ]);
+  const [meetsTargetMarketDetermination, hasChangingCircumstances, payingReferralFees, referralFeeMethod] = useWatch({
+    control,
+    name: ['meetsTargetMarketDetermination', 'hasChangingCircumstances', 'payingReferralFees', 'referralFeeMethod'],
+  });
 
   return (
     <Stack spacing={2}>

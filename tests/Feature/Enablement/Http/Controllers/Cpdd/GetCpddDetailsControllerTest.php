@@ -6,6 +6,7 @@ use App\Enablement\Data\Responses\CpddDetailsData;
 use App\Enablement\Http\Controllers\Cpdd\GetCpddDetailsController;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Enums\LenderSlug;
+use App\Enums\ReferralHubs\ReferralHubFeeType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
@@ -166,6 +167,43 @@ describe(GetCpddDetailsController::class, function () {
         assertDatabaseCount('credit_proposal_disclosures', 1);
     });
 
+    it('gets cpdd details with referred by group and actual partner split values if they exist', function () {
+        $actor = $this->resolveActor('user');
+
+        $actor->userSetting()->update([
+            'bid' => 0,
+        ]);
+
+        $application = Application::factory()
+            ->withLoan([
+                'finance_for_business_purposes' => YesNo::No,
+            ])
+            ->consumerIndividual()
+            ->owned($this->resolveActor('user'))
+            ->has(CreditProposalDisclosure::factory([
+                'lender_id' => $lender = Lender::where('slug', LenderSlug::Pepper)->value('id'),
+                'referral_partner_name' => 'Test Referral Partner',
+                'referral_fee_estimate' => 1000,
+                'referral_fee_method' => ReferralHubFeeType::FlatFee,
+                'referral_payment' => true,
+            ])->current())
+            ->create();
+
+        $application->loan->actualLender()->associate($lender)->save();
+
+        Passport::actingAs($actor);
+
+        getJson(route('api.v2.applications.enablement.cpdd.index', [
+            'application' => $application->guid,
+        ]))
+            ->assertJsonStructure(CpddDetailsData::structure())
+            ->assertJson([
+                'referralPartnerName' => 'Test Referral Partner',
+                'referralFeeEstimate' => 1000,
+                'payingReferralFees' => true,
+            ]);
+    });
+
     it('should not default paying referral fees and target market when created', function () {
         $actor = $this->resolveActor('user');
 
@@ -188,9 +226,10 @@ describe(GetCpddDetailsController::class, function () {
         ]))
             ->ray()
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->meetsTargetMarket->toBeNull()
-                ->payingReferralFees->toBeNull()
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->meetsTargetMarket->toBeNull()
+                    ->payingReferralFees->toBeNull()
             );
 
         assertDatabaseCount('credit_proposal_disclosures', 1);
