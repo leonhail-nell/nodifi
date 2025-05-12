@@ -6,11 +6,12 @@ import { Autocomplete, Box, Button, Stack, TextField, Typography } from '@mui/ma
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { BrokerageMethods, loanPurposeOptions } from '../../constants';
-import { useCreateQuote, useDeleteQuote, useEditQuote } from '../../hooks';
-import { QuoteFormSchemaType, quoteFormSchema } from '../../schemas';
+import { BrokerageMethods, loanPurposeOptions, Modal } from '../../constants';
+import { useCreateQuote, useDeleteQuote, useEditQuote, useModal } from '../../hooks';
+import { quoteFormSchema, QuoteFormSchemaType } from '../../schemas';
 import { transformQuoteForMutation } from '../../utils';
 import { NavigationCard } from '../Cards/NavigationCard.component';
+import { DeleteDialog } from '../common/DeleteDialog.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { NavigationBack } from '../common/NavigationBack.component';
 import { PageContainer } from '../common/Page/PageContainer.component';
@@ -20,7 +21,6 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { ApplicantSituationForm } from './ApplicantSituationForm.component';
 import { ApplicantSituationFormCommercial } from './ApplicantSituationFormCommercial.component';
 import { AssetInformationForm } from './AssetInformationForm.component';
-import { DeleteQuoteDialog } from './DeleteQuoteDialog.component';
 import { LoanRequirementsForm } from './LoanRequirementsForm.component';
 import { QuoteCustomisationForm } from './QuoteCustomisationForm.component';
 import { TemplateDetailsForm } from './TemplateDetailsForm.component';
@@ -36,9 +36,9 @@ export const EditQuoteTemplate = ({
   const createQuote = useCreateQuote();
   const editQuote = useEditQuote();
   const deleteQuote = useDeleteQuote();
+  const [setOpen, setClose, isOpen] = useModal(Modal.QuoteDeleteDialog);
   const [loanPurpose, setLoanPurpose] = useState<'personal' | 'business'>('personal');
   const [isForBusiness, setIsForBusiness] = useState(false);
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
@@ -246,7 +246,7 @@ export const EditQuoteTemplate = ({
                 color="error"
                 startIcon={<DeleteOutline />}
                 variant="text"
-                onClick={() => setIsDeleteDialogOpen(true)}
+                onClick={setOpen}
                 sx={{ flowDirection: 'row-reverse' }}
               >
                 Delete Template
@@ -265,12 +265,11 @@ export const EditQuoteTemplate = ({
         </Stack>
       </FormProvider>
 
-      <DeleteQuoteDialog
-        open={isDeleteDialogOpen}
-        handleCancel={() => setIsDeleteDialogOpen(false)}
-        handleDelete={handleDelete}
-        isTemplate
-      />
+      <DeleteDialog title={'Confirmation'} onCancel={setClose} onClose={setClose} onDelete={handleDelete} open={isOpen}>
+        <Stack spacing={4}>
+          <Typography>Are you sure you want to delete the template?</Typography>
+        </Stack>
+      </DeleteDialog>
     </PageContainer>
   );
 };

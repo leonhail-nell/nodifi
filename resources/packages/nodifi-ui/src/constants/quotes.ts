@@ -395,11 +395,11 @@ export const QuoteType = {
 
 export const loanPurposeOptions = [
   {
-    label: 'Personal',
+    label: 'Consumer Asset Finance',
     value: QuoteType.personal,
   },
   {
-    label: 'Business',
+    label: 'Chattel Mortgage / SSA',
     value: QuoteType.business,
   },
 ] as const;

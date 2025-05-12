@@ -6,6 +6,7 @@ namespace App\Enums\Applications;
 
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Enum as Lixi;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
@@ -97,6 +98,16 @@ enum ProductType: string
                 self::PersonalLoan,
             ],
             default => [],
+        };
+    }
+
+    public static function fromLoanProduct(?LoanProduct $loanProduct): ?self
+    {
+        return match ($loanProduct) {
+            LoanProduct::consumerAsset() => self::ConsumerLoan,
+            LoanProduct::commercialAsset() => self::ChattelMortgageSSA,
+            LoanProduct::consumerUnsecured() => self::PersonalLoan,
+            default => null,
         };
     }
 

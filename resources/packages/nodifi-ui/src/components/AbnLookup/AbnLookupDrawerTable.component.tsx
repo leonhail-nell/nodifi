@@ -16,7 +16,7 @@ import {
   Typography,
 } from '@mui/material';
 import { Fragment, ReactElement, useState } from 'react';
-import { AbnPageOptions } from '../../constants';
+import { PageOptionsDefault } from '../../constants';
 import { useAbnSearch } from '../../hooks';
 import { abnEntityDetails, formatAbn, formatAcn } from '../../utils';
 import { KeyValue } from '../common/KeyValue.component';
@@ -196,7 +196,7 @@ export const AbnLookupDrawerTable = ({
       </TableContainer>
       {!isLoading && (
         <TablePagination
-          rowsPerPageOptions={AbnPageOptions}
+          rowsPerPageOptions={PageOptionsDefault}
           component="div"
           count={total}
           rowsPerPage={rowsPerPage}

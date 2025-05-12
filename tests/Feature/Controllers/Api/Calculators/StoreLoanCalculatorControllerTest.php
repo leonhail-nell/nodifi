@@ -28,6 +28,7 @@ uses(TenantedTestCase::class)->group('Calculators', 'LoanCalculators');
 beforeEach(function () {
     $this->input = [
         'name' => 'Test Amortisation',
+        'lender' => 'alex-bank',
         'type' => ProductType::ChattelMortgageSSA->value,
         'estimatedSettlementDate' => '2024-08-06',
         'purchaseAmountExGst' => '0.00',
@@ -91,6 +92,7 @@ describe(StoreLoanCalculatorController::class, function () {
                     ->type->toBe(CalculatorType::AmortisationCalculator->value)
                     ->output->not->toBeNull()
                     ->input->not->toBeNull()
+                    ->input->lender->slug->toBe('alex-bank')
                     ->and(Calculator::find($result['id'])->application)->toBeNull()
             );
 

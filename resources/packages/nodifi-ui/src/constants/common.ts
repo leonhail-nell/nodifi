@@ -150,3 +150,6 @@ export const UnsavedChangesDialogContent = {
   subTitle: 'There are validation errors.',
   description: 'If you leave this page your changes will not be saved.',
 };
+
+export const PageOptionsDefault = [25, 50, 75, 100, 125, 150, 175, 200];
+export const PageRowDefault = 25;

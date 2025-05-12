@@ -1,54 +1,120 @@
 import Add from '@mui/icons-material/Add';
-import DeleteForever from '@mui/icons-material/DeleteForever';
+import CalculateOutlined from '@mui/icons-material/CalculateOutlined';
+import Delete from '@mui/icons-material/Delete';
+import Edit from '@mui/icons-material/Edit';
+import Rule from '@mui/icons-material/Rule';
 import {
-  Box,
+  Button,
+  CircularProgress,
   Stack,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
+  TablePagination,
   TableRow,
   Typography,
 } from '@mui/material';
-import { EnumsCrm } from '@nodifi/types';
-import currency from 'currency.js';
-import { format, parseISO } from 'date-fns';
-import { MouseEvent, useCallback, useMemo, useState } from 'react';
+import { t } from '@nodifi/i18n';
+import { EnumsCrm, EnumsQuoteSourceType } from '@nodifi/types';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DeleteQuoteDialog, NavigationBack, PageContainer, PageHeader, PageTitle, SearchField } from '../../components';
-import { DateFormat } from '../../constants';
-import { useCurrentUser, useDeleteQuote, useGetQuotes, useIntersectionObserver } from '../../hooks';
+import {
+  ActionsMenu,
+  DeleteDialog,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  SearchField,
+  StyledTableRow,
+} from '../../components';
+import { Modal, MuiColours, PageOptionsDefault, PageRowDefault } from '../../constants';
+import { useCurrentUser, useDeleteLoanCalculator, useDeleteQuote, useGetQuotes, useModal } from '../../hooks';
+import { useNotifications } from '../../providers';
+
+interface PaginationState {
+  page: number;
+  rowsPerPage: number;
+}
 
 export const QuotesIndex = () => {
   const navigate = useNavigate();
-  const deleteQuote = useDeleteQuote();
+  const { mutate: deleteCalculator, isLoading: deleteCalculatorLoading } = useDeleteLoanCalculator();
+  const { mutate: deleteQuote, isLoading: deleteQuoteIsLoading } = useDeleteQuote();
+  const { addNotification } = useNotifications();
+
+  const [nameSearch, setNameSearch] = useState('');
   const [filter, setFilter] = useState('');
-  const [open, setOpen] = useState(false);
+  const [pagination, setPagination] = useState<PaginationState>({
+    page: 0,
+    rowsPerPage: PageRowDefault,
+  });
+  const [setOpen, setClose, isOpen] = useModal(Modal.QuoteDeleteDialog);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
   const { data: currentUser } = useCurrentUser();
 
-  const quotes = useGetQuotes({
+  const { data, isLoading, isSuccess, isError } = useGetQuotes({
     filter,
-    user: currentUser?.user?.id,
-    template: 0,
+    page: pagination.page,
+    rowsPerPage: pagination.rowsPerPage,
   });
 
-  const handleClickOpen = (id: string, e: MouseEvent) => {
-    e.stopPropagation();
-    setSelectedQuoteId(id);
-    setOpen(true);
-  };
+  const handleClickDelete = useCallback(
+    (id: string) => {
+      setSelectedQuoteId(id);
+      setOpen();
+    },
+    [setSelectedQuoteId, setOpen]
+  );
 
   const handleDelete = useCallback(() => {
-    deleteQuote.mutate(selectedQuoteId);
-    setSelectedQuoteId(undefined);
-    setOpen(false);
-  }, [deleteQuote, setSelectedQuoteId, setOpen, selectedQuoteId]);
+    const filteredQuotes = data?.data.find((quote) => quote.id === selectedQuoteId);
+
+    if (filteredQuotes?.source === EnumsQuoteSourceType.LoanCalculator) {
+      return deleteCalculator(selectedQuoteId, {
+        onSuccess: () => {
+          addNotification({
+            title: 'Quote deleted successfully',
+            severity: 'success',
+          });
+          setSelectedQuoteId(undefined);
+          setClose();
+        },
+        onError: () =>
+          addNotification({
+            title: 'Failed to delete quote',
+            severity: 'error',
+          }),
+      });
+    }
+
+    return deleteQuote(selectedQuoteId, {
+      onSuccess: () => {
+        addNotification({
+          title: 'Quote deleted successfully',
+          severity: 'success',
+        });
+        setSelectedQuoteId(undefined);
+        setClose();
+      },
+      onError: () =>
+        addNotification({
+          title: 'Failed to delete quote',
+          severity: 'error',
+        }),
+    });
+  }, [deleteCalculator, setSelectedQuoteId, setClose, selectedQuoteId, addNotification, data, deleteQuote]);
 
   const handleClickQuote = useCallback(
-    (id: string) => {
-      navigate(`../quotes/${id}`);
+    (row: App.Quotes.Data.StandaloneQuoteIndexData) => {
+      if (row.source === EnumsQuoteSourceType.LoanCalculator) {
+        return navigate(`../quotes/loan-calculators/${row.id}`);
+      }
+
+      return navigate(`../quotes/${row.id}`);
     },
     [navigate]
   );
@@ -58,21 +124,71 @@ export const QuotesIndex = () => {
       {
         label: 'Quote',
         icon: Add,
-        onClick: () => navigate('/quotes/create'),
+        onClick: () => navigate('/quotes/add-quote'),
       },
     ];
   }, [navigate]);
 
-  const fetchMoreQuotes = useCallback(
-    (isIntersecting: boolean) => {
-      if (isIntersecting && !quotes.isFetchingNextPage) {
-        quotes.fetchNextPage();
-      }
-    },
-    [quotes]
-  );
+  const QuoteRow = memo(({ row }: { row: App.Quotes.Data.StandaloneQuoteIndexData }) => {
+    const { id, name, productType, loanAmount, balloon, term, createdAt, source } = row;
 
-  const { ref: intersectionRef } = useIntersectionObserver(fetchMoreQuotes);
+    const quoteActions = useMemo(() => {
+      return [
+        {
+          icon: Edit,
+          title: 'Edit',
+          onClick: () => handleClickQuote(row),
+        },
+        {
+          icon: Delete,
+          title: 'Delete',
+          color: MuiColours.Error,
+          onClick: () => handleClickDelete(id),
+        },
+      ];
+    }, [row, id]);
+
+    return (
+      <StyledTableRow key={id} noHover onClick={() => handleClickQuote(row)}>
+        <TableCell width={300} sx={{ textWrap: 'nowrap' }}>
+          <Stack direction={'row'} spacing={1} alignItems={'center'}>
+            {source === EnumsQuoteSourceType.LoanCalculator ? <CalculateOutlined /> : <Rule />}
+            {name}
+          </Stack>
+        </TableCell>
+        <TableCell width={200} sx={{ textWrap: 'nowrap' }}>
+          {productType ? t(productType, { ns: 'applicationProductTypes' }) : '-'}
+        </TableCell>
+        <TableCell align={'right'}>{loanAmount.currency}</TableCell>
+        <TableCell align={'right'}>{balloon.currency}</TableCell>
+        <TableCell width={120} sx={{ textWrap: 'nowrap' }}>
+          {term}
+        </TableCell>
+        <TableCell>{createdAt}</TableCell>
+        <TableCell width={60}>
+          <ActionsMenu actions={quoteActions} />
+        </TableCell>
+      </StyledTableRow>
+    );
+  });
+
+  const searchAdornment = () => (
+    <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
+      <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
+        <Typography variant="small" noWrap>
+          {data?.meta?.total} {data?.meta?.total === 1 ? 'Result' : 'Results'}
+        </Typography>
+      </Stack>
+      <Button
+        data-testid={'search-abn-button'}
+        variant={'light'}
+        onClick={() => setFilter(nameSearch)}
+        loading={isLoading}
+      >
+        Search
+      </Button>
+    </Stack>
+  );
 
   return (
     <PageContainer>
@@ -83,60 +199,79 @@ export const QuotesIndex = () => {
           hide={currentUser?.user?.defaultGroup?.crm !== EnumsCrm.MyCRM}
         />
 
-        <PageTitle title="Quote Estimates" actions={pageActions} />
+        <PageTitle title="Quotes" actions={pageActions} />
       </PageHeader>
 
-      <Stack direction="column" spacing={1}>
+      <PageContent isLoading={isLoading} spacing={1}>
         <SearchField
-          onSearch={(text) => setFilter(text)}
-          endInputAdornment={
-            <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
-              <Typography variant="small" noWrap>
-                {quotes.total}
-                {quotes.total === 1 ? ' Result' : ' Results'}
-              </Typography>
-            </Stack>
-          }
+          onSearch={(text) => setNameSearch(text)}
+          onKeyDown={(e) => e.key === 'Enter' && setFilter(nameSearch)}
+          endInputAdornment={searchAdornment()}
         />
-        <TableContainer sx={{ flex: 1 }}>
+        <TableContainer>
           <Table data-testid="quotes-table" stickyHeader>
             <TableHead sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
               <TableRow>
                 <TableCell>Name</TableCell>
-                <TableCell>Loan Type</TableCell>
-                <TableCell align={'right'}>Amount required</TableCell>
+                <TableCell>Product Type</TableCell>
+                <TableCell align={'right'}>Loan Amount</TableCell>
+                <TableCell align={'right'}>Balloon</TableCell>
+                <TableCell>Term</TableCell>
                 <TableCell>Date Created</TableCell>
-                <TableCell>User</TableCell>
                 <TableCell></TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {quotes.items.map((quote) => (
-                <TableRow key={quote.id} sx={{ cursor: 'pointer' }} onClick={() => handleClickQuote(quote.id)}>
-                  <TableCell>{quote.name}</TableCell>
-                  <TableCell>
-                    {quote.type} - {quote.assetType}
+              {isLoading && (
+                <StyledTableRow noCursor noHover>
+                  <TableCell colSpan={7}>
+                    <Stack flexDirection={'row'} justifyContent={'center'}>
+                      <CircularProgress />
+                    </Stack>
                   </TableCell>
-                  <TableCell align={'right'}>{currency(quote.amountRequired).format()}</TableCell>
-                  <TableCell>{format(parseISO(quote.createdAt), DateFormat.DAY_MONTH_YEAR)}</TableCell>
-                  <TableCell>{quote.user}</TableCell>
-                  <TableCell className="delete-cell" onClick={(e) => handleClickOpen(quote.id, e)}>
-                    <DeleteForever color={'error'} sx={{ cursor: 'pointer' }} />
+                </StyledTableRow>
+              )}
+              {isSuccess && data?.data.length > 0 && data?.data.map((item) => <QuoteRow key={item.id} row={item} />)}
+              {!isLoading && data?.data.length === 0 && (
+                <StyledTableRow noHover noCursor>
+                  <TableCell colSpan={7} sx={{ textAlign: 'center' }}>
+                    No Results Found
                   </TableCell>
-                </TableRow>
-              ))}
+                </StyledTableRow>
+              )}
+              {!isLoading && isError && (
+                <StyledTableRow noHover noCursor>
+                  <TableCell colSpan={7} sx={{ textAlign: 'center' }}>
+                    Error fetching quotes. Please try again.
+                  </TableCell>
+                </StyledTableRow>
+              )}
             </TableBody>
           </Table>
-          <Box ref={intersectionRef} sx={{ marginTop: -37.5, height: 300, zIndex: -1, position: 'relative' }}></Box>
-          {!quotes.hasNextPage && (
-            <Box display="flex" justifyContent="center" alignItems="center" sx={{ height: 100 }}>
-              <Typography color="text.secondary">Displaying all quotes.</Typography>
-            </Box>
-          )}
         </TableContainer>
-      </Stack>
+        <TablePagination
+          rowsPerPageOptions={PageOptionsDefault}
+          component="div"
+          count={data?.meta?.total ?? 0}
+          rowsPerPage={pagination.rowsPerPage}
+          page={pagination.page}
+          onPageChange={(_, page) => setPagination((prev) => ({ ...prev, page }))}
+          onRowsPerPageChange={(e) => setPagination((prev) => ({ ...prev, rowsPerPage: Number(e.target.value) }))}
+        />
+      </PageContent>
 
-      <DeleteQuoteDialog open={open} handleCancel={() => setOpen(false)} handleDelete={() => handleDelete()} />
+      <DeleteDialog
+        title={'Confirmation'}
+        onCancel={setClose}
+        isLoading={deleteCalculatorLoading || deleteQuoteIsLoading}
+        onClose={setClose}
+        onDelete={handleDelete}
+        open={isOpen}
+      >
+        <Stack spacing={4}>
+          <Typography>Are you sure you want to delete the quote?</Typography>
+        </Stack>
+      </DeleteDialog>
     </PageContainer>
   );
 };

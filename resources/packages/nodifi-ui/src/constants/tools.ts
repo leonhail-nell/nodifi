@@ -12,9 +12,9 @@ import SearchOutlined from '@mui/icons-material/SearchOutlined';
 export const CRMTools = [
   {
     id: 'quoteTool',
-    label: `Quote Tool`,
+    label: `Quotes`,
     link: '/quotes',
-    description: 'Run an instant quote for a scenario requiring minimal data.',
+    description: 'Run an instant quote for a scenario requiring minimal data or access a loan calculator.',
     icon: RequestQuoteOutlined,
   },
   {

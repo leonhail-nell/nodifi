@@ -294,16 +294,23 @@ export { usePropertyDevelopmentFundingWorksheetForm } from './PropertyDevelopmen
 export { usePropertyDevelopmentFundingWorksheetFormExport } from './PropertyDevelopmentFundingWorksheet/usePropertyDevelopmentFundingWorksheetFormExport';
 
 // Quotes
+export { useCreateLoanCalculator } from './Quotes/useCreateLoanCalculator';
 export { useCreateQuote } from './Quotes/useCreateQuote';
+export { useDeleteLoanCalculator } from './Quotes/useDeleteLoanCalculator';
 export { useDeleteQuote } from './Quotes/useDeleteQuote';
+export { useDownloadLoanCalculatorCsv } from './Quotes/useDownloadLoanCalculatorCsv';
+export { useDownloadLoanCalculatorPdf } from './Quotes/useDownloadLoanCalculatorPdf';
 export { useEditQuote } from './Quotes/useEditQuote';
 export { useGenerateQuotePdf } from './Quotes/useGenerateQuotePdf';
+export { useGetLoanCalculator } from './Quotes/useGetLoanCalculator';
 export { useGetQuote } from './Quotes/useGetQuote';
 export { useGetQuotes } from './Quotes/useGetQuotes';
+export { useGetQuoteTemplates } from './Quotes/useGetQuoteTemplates';
 export { useRunQuote } from './Quotes/useRunQuote';
 export { useSaveBidPreference } from './Quotes/useSaveBidPreference';
 export { useSaveBidSecondaryPreference } from './Quotes/useSaveBidSecondaryPreference';
 export { useSaveCpddPreference } from './Quotes/useSaveCpddPreference';
+export { useSaveLoanCalculator } from './Quotes/useSaveLoanCalculator';
 export { useSaveLoanDetails } from './Quotes/useSaveLoanDetails';
 
 // Referral Hubs

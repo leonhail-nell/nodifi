@@ -46,6 +46,8 @@ export const useCreateQuote = () => {
     mutationKey: ['createQuote'],
     mutationFn: async (data: CreateQuoteRequest) =>
       clientApi.post<App.Data.Quotes.QuoteSettingData, CreateQuoteRequest>(`quotes`, data),
-    onSuccess: () => queryClient.resetQueries({ queryKey: ['quotes'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['quotes'] });
+    },
   });
 };

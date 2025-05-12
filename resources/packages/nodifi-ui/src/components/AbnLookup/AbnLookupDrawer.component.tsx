@@ -1,6 +1,6 @@
 import { Button, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
-import { AbnDefaultRowPage, DefaultAbnLookupFilter, Modal } from '../../constants';
+import { DefaultAbnLookupFilter, Modal, PageRowDefault } from '../../constants';
 import { useAbnNameSearch, useAbnSearch, useModal } from '../../hooks';
 import { abnEntityDetails, isValidABN, parseAbrResults } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
@@ -34,7 +34,7 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
 
   const [pagination, setPagination] = useState<PaginationState>({
     page: 0,
-    rowsPerPage: AbnDefaultRowPage,
+    rowsPerPage: PageRowDefault,
   });
 
   const [filters, setFilters] = useState<FilterType>(DefaultAbnLookupFilter);

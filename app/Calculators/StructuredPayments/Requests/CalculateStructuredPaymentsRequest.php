@@ -7,6 +7,7 @@ namespace App\Calculators\StructuredPayments\Requests;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Rules\AcceptedEnum;
 use Brick\Math\BigDecimal;
@@ -205,6 +206,10 @@ class CalculateStructuredPaymentsRequest extends FormRequest
                 'nullable',
                 'numeric',
                 'min:0',
+            ],
+            'lender' => [
+                'nullable',
+                Rule::exists(Lender::class, 'slug'),
             ],
         ];
     }

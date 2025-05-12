@@ -25,7 +25,7 @@ import {
 } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import { t } from '@nodifi/i18n';
-import { EnumsFinancialMethod, EnumsLenderSlug } from '@nodifi/types';
+import { EnumsFinancialMethod, EnumsLenderSlug, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import currency from 'currency.js';
 import { isNumber } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -65,6 +65,7 @@ type AmortisationCalculatorProps = {
   structuredPaymentPeriods?: App.Calculators.StructuredPayments.Data.Responses.Period[];
   onSetStructuredPayments: (data?: StructuredPaymentPeriodsRequest) => void;
   isQuoteCalculator?: boolean;
+  isStandalone?: boolean;
 } & UseFormReturn<AmortisationCalculatorFormSchemaType>;
 
 export const AmortisationCalculator = ({
@@ -82,6 +83,7 @@ export const AmortisationCalculator = ({
   isError,
   structuredPaymentPeriods = [],
   isQuoteCalculator = false,
+  isStandalone = false,
 }: AmortisationCalculatorProps) => {
   const [open, close, isOpen] = useModal(Modal.AmortisationCalculatorRepaymentRounding);
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule' | 'notes'>('configuration');
@@ -138,6 +140,7 @@ export const AmortisationCalculator = ({
         setValue('fuelEfficient', false);
         setValue('loanReason', '');
         setValue('structuredPayments', []);
+        setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InAdvance);
         onSetStructuredPayments(undefined);
       } else if (type === ProductType.ConsumerLoan) {
         setValue('purchaseAmountExGst', '');
@@ -152,6 +155,7 @@ export const AmortisationCalculator = ({
         setValue('brokerage.percentage', '');
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
+        setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InArrears);
         onSetStructuredPayments(undefined);
       } else if (type === ProductType.PersonalLoan) {
         setValue('purchaseAmountExGst', '');
@@ -169,6 +173,7 @@ export const AmortisationCalculator = ({
         setValue('brokerage.percentage', '');
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
+        setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InArrears);
         onSetStructuredPayments(undefined);
       } else if (type === ProductType.LeaseNovatedLease) {
         setValue('purchaseAmountExGst', '');
@@ -180,6 +185,7 @@ export const AmortisationCalculator = ({
         setValue('loanReason', '');
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
+        setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InAdvance);
         onSetStructuredPayments(undefined);
       } else if (type === ProductType.RentalOperatingLease) {
         setValue('gstFreeAmount', '');
@@ -189,6 +195,7 @@ export const AmortisationCalculator = ({
         setValue('loanReason', '');
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
+        setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InAdvance);
         onSetStructuredPayments(undefined);
       } else if (type === ProductType.InsurancePremiumFunding) {
         setValue('purchaseAmountExGst', '');
@@ -210,6 +217,7 @@ export const AmortisationCalculator = ({
         setValue('brokerage.percentage', '');
         setValue('itcApplies', false);
         setValue('structuredPayments', []);
+        setValue('paymentTerms', NodifiEnumValuesPaymentTerm.InAdvance);
         onSetStructuredPayments(undefined);
       }
 
@@ -362,10 +370,12 @@ export const AmortisationCalculator = ({
 
   return (
     <>
-      <Alert severity="info" sx={{ marginBottom: 2 }}>
-        Please note this tool is in pilot release, changes in the loan calculator below will not update the application.
-        For more information please reach out to your BSM.
-      </Alert>
+      {!isStandalone && (
+        <Alert severity="info" sx={{ marginBottom: 2 }}>
+          Please note this tool is in pilot release, changes in the loan calculator below will not update the
+          application. For more information please reach out to your BSM.
+        </Alert>
+      )}
 
       <Stack
         direction="row"
@@ -379,12 +389,14 @@ export const AmortisationCalculator = ({
         <Tabs value={tab} onChange={(_, v) => setTab(v)}>
           <Tab label={'Configuration'} icon={<Tune />} iconPosition={'start'} value={'configuration'} />
           <Tab
-            label={'Repayment Schedule'}
+            label={isStandalone ? 'Amortisation Schedule' : 'Repayment Schedule'}
             icon={<CalendarMonth />}
             iconPosition={'start'}
             value={'repayment-schedule'}
           />
-          {isQuoteCalculator && <Tab label={'Notes'} icon={<Notes />} iconPosition={'start'} value={'notes'} />}
+          {isQuoteCalculator && !isStandalone && (
+            <Tab label={'Notes'} icon={<Notes />} iconPosition={'start'} value={'notes'} />
+          )}
         </Tabs>
       </Stack>
 

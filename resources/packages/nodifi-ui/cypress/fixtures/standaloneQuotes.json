@@ -1,0 +1,441 @@
+{
+  "get": {
+    "data": [
+      {
+        "id": "310657067922792448",
+        "name": "test 22",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310651245983875072",
+        "name": "test 21",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649794048774144",
+        "name": "test 20",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649766478573568",
+        "name": "test 19",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649740021526528",
+        "name": "test 18",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649712903876608",
+        "name": "test 17",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649686326718464",
+        "name": "test 16",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649663349387264",
+        "name": "test 15",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649629035978752",
+        "name": "test 14",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649597107621888",
+        "name": "test 13",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649568741302272",
+        "name": "test 12",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649543722749952",
+        "name": "test 11",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649520304807936",
+        "name": "test 10",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649495070347264",
+        "name": "test 9",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649445927854080",
+        "name": "test 7",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649421295919104",
+        "name": "test 6",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310649002228097024",
+        "name": "test 5",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310648978823802880",
+        "name": "test 4",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310648956662845440",
+        "name": "test 3",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310648938073571328",
+        "name": "test 2",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310648877814857728",
+        "name": "test 1",
+        "productType": null,
+        "loanAmount": {
+          "value": "23333.00",
+          "currency": "$23,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "48 Months",
+        "createdAt": "07/05/2025",
+        "source": "Lender Comparison"
+      },
+      {
+        "id": "310648651541729280",
+        "name": "Loan Calculator",
+        "productType": "Chattel Mortgage / SSA",
+        "loanAmount": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "60 Months",
+        "createdAt": "07/05/2025",
+        "source": "Loan Calculator"
+      },
+      {
+        "id": "310647390247784448",
+        "name": "Loan Calculator",
+        "productType": "Rental / Operating Lease",
+        "loanAmount": {
+          "value": "2333.00",
+          "currency": "$2,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "60 Months",
+        "createdAt": "07/05/2025",
+        "source": "Loan Calculator"
+      },
+      {
+        "id": "310597337533882368",
+        "name": "Loan Calculator",
+        "productType": "Lease / Novated Lease",
+        "loanAmount": {
+          "value": "20000.00",
+          "currency": "$20,000.00"
+        },
+        "balloon": {
+          "value": "332.00",
+          "currency": "$332.00"
+        },
+        "term": "60 Months",
+        "createdAt": "07/05/2025",
+        "source": "Loan Calculator"
+      },
+      {
+        "id": "305569135324278784",
+        "name": "New Quote test",
+        "productType": null,
+        "loanAmount": {
+          "value": "2333.00",
+          "currency": "$2,333.00"
+        },
+        "balloon": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "term": "60 Months",
+        "createdAt": "23/04/2025",
+        "source": "Lender Comparison"
+      }
+    ],
+    "links": [
+      {
+        "url": null,
+        "label": "&laquo; Previous",
+        "active": false
+      },
+      {
+        "url": "/?page=1",
+        "label": "1",
+        "active": true
+      },
+      {
+        "url": "/?page=2",
+        "label": "2",
+        "active": false
+      },
+      {
+        "url": "/?page=2",
+        "label": "Next &raquo;",
+        "active": false
+      }
+    ],
+    "meta": {
+      "current_page": 1,
+      "first_page_url": "/?page=1",
+      "from": 1,
+      "last_page": 2,
+      "last_page_url": "/?page=2",
+      "next_page_url": "/?page=2",
+      "path": "/",
+      "per_page": 25,
+      "prev_page_url": null,
+      "to": 25,
+      "total": 27
+    }
+  }
+}

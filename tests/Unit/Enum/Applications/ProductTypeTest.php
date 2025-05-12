@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\LoanType;
 use Tests\TenantedTestCase;
 
@@ -124,5 +125,29 @@ it('returns whether a product type is for business purposes', function (
     'Insurance Premium Funding' => [
         ProductType::InsurancePremiumFunding,
         true,
+    ],
+]);
+
+it('identifies which product type from loan product', function (
+    ?LoanProduct $loanProduct,
+    ?ProductType $productType,
+) {
+    expect(ProductType::fromLoanProduct($loanProduct))->toBe($productType);
+})->with([
+    'Consumer Asset' => [
+        fn () => LoanProduct::consumerAsset(),
+        fn () => ProductType::ConsumerLoan,
+    ],
+    'Commercial Asset' => [
+        fn () => LoanProduct::commercialAsset(),
+        fn () => ProductType::ChattelMortgageSSA,
+    ],
+    'Consumer Unsecured' => [
+        fn () => LoanProduct::consumerUnsecured(),
+        fn () => ProductType::PersonalLoan,
+    ],
+    'Null Value' => [
+        null,
+        null,
     ],
 ]);

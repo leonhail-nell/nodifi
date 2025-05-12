@@ -62,4 +62,5 @@ export const Modal = {
   EditLenderSubmissionNotesDrawer: 'edit-lender-submission-notes-drawer',
   UnableToSetLenderDialog: 'unable-to-set-lender-dialog',
   EditPurchasesPromptDialog: 'edit-purchases-prompt-dialog',
+  QuoteDeleteDialog: 'quote-delete-dialog',
 } as const;

@@ -37,6 +37,7 @@ import incomes from './incomes.json';
 import individualDetails from './individualDetails.json';
 import lenderFlow from './lenderFlow.json';
 import lenders from './lenders.json';
+import loanCalculator from './loanCalculator.json';
 import loanDetails from './loanDetails.json';
 import node from './node.json';
 import people from './people.json';
@@ -60,6 +61,7 @@ import secondaryLender from './secondaryLender.json';
 import securities from './securities.json';
 import servicing from './servicing.json';
 import simpleKYC from './simpleKYC.json';
+import standaloneQuotes from './standaloneQuotes.json';
 import statementOfPosition from './statementOfPosition.json';
 import structure from './structure.json';
 import suggestedTarget from './suggestedTarget.json';
@@ -104,8 +106,7 @@ export {
   incomes,
   individualDetails,
   lenderFlow,
-  lenders,
-  loanDetails,
+  lenders, loanCalculator, loanDetails,
   node,
   people,
   person,
@@ -127,8 +128,7 @@ export {
   secondaryLender,
   securities,
   servicing,
-  simpleKYC,
-  statementOfPosition,
+  simpleKYC, standaloneQuotes, statementOfPosition,
   structure,
   suggestedTarget,
   theme,

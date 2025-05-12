@@ -1,6 +1,14 @@
 import { RouteObject } from 'react-router-dom';
 import { ErrorBoundary } from '../components';
-import { CreateQuote, EditQuoteTemplatePage, QuoteResultsPage, QuotesIndex, QuoteWizardPage } from '../pages';
+import {
+  AddQuote,
+  CreateQuote,
+  EditQuoteLoanCalculator,
+  EditQuoteTemplatePage,
+  QuoteResultsPage,
+  QuotesIndex,
+  QuoteWizardPage,
+} from '../pages';
 import { BrokerHubProvider } from '../providers';
 
 export const quotesRoutes = (): RouteObject[] => [
@@ -18,12 +26,26 @@ export const quotesRoutes = (): RouteObject[] => [
         element: <CreateQuote />,
       },
       {
+        path: 'add-quote',
+        element: <AddQuote />,
+      },
+      {
         path: 'wizard',
         element: <QuoteWizardPage />,
       },
       {
         path: 'create/template',
         element: <EditQuoteTemplatePage />,
+      },
+      {
+        path: 'loan-calculators',
+        element: <EditQuoteLoanCalculator />,
+        children: [
+          {
+            path: ':id',
+            element: <EditQuoteLoanCalculator />,
+          },
+        ],
       },
       {
         path: ':id',

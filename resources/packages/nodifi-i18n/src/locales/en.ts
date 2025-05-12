@@ -1,6 +1,7 @@
 import {
   EnablementQuotesEnumsClientRecommendationReason,
   EnumsApplicationsApplicationFormType,
+  EnumsApplicationsProductType,
   EnumsCommercialLendingFacilityType,
   EnumsReferralType,
   NodifiEnumApplicantType,
@@ -379,5 +380,16 @@ export default {
     [NodifiEnumValuesIncomeSituation.Current]: "Primary Income",
     [NodifiEnumValuesIncomeSituation.Secondary]: "Secondary Income",
     [NodifiEnumValuesIncomeSituation.Previous]: "Previous Employment",
+  },
+  applicationProductTypes: {
+    [EnumsApplicationsProductType.InsurancePremiumFunding]:
+      "Insurance Premium Funding",
+    [EnumsApplicationsProductType.ChattelMortgageSSA]: "Chattel Mortgage / SSA",
+    [EnumsApplicationsProductType.ConsumerLoan]: "Consumer Asset Finance",
+    [EnumsApplicationsProductType.LeaseNovatedLease]: "Lease / Novated Lease",
+    [EnumsApplicationsProductType.RentalOperatingLease]:
+      "Rental / Operating Lease",
+    [EnumsApplicationsProductType.PersonalLoan]: "Consumer Personal Loan",
+    [EnumsApplicationsProductType.BusinessFunding]: "Business Funding",
   },
 } as const;

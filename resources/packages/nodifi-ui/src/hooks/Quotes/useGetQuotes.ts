@@ -1,16 +1,22 @@
 import { clientApi } from '@nodifi/client-api';
-import { usePaginatedInfiniteScroll } from '../usePaginatedInfiniteScroll';
+import { useQuery } from '@tanstack/react-query';
+import { Paginator } from '../../types';
 
-export interface UseGetQuotesParams {
+export interface useGetQuotesParams {
   filter?: string;
-  user?: string;
-  template?: 1 | 0;
+  page?: number;
   rowsPerPage?: number;
 }
 
-export const useGetQuotes = ({ filter, user, template, rowsPerPage }: UseGetQuotesParams) => {
-  return usePaginatedInfiniteScroll<App.Data.Quotes.QuoteSettingData>({
-    queryKey: ['quotes', filter, user, template, rowsPerPage],
-    queryFn: ({ pageParam = 1 }) => clientApi.get('quotes', { page: pageParam, filter, user, template, rowsPerPage }),
+export const useGetQuotes = ({ filter, page, rowsPerPage }: useGetQuotesParams) => {
+  return useQuery<Paginator<App.Quotes.Data.StandaloneQuoteIndexData>>({
+    queryKey: ['quotes', filter, page, rowsPerPage],
+    queryFn: async () => {
+      return await clientApi.get('standalone-quotes', {
+        filter,
+        page,
+        per_page: rowsPerPage,
+      });
+    },
   });
 };

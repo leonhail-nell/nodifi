@@ -536,7 +536,6 @@ export { ApplicationQuoteSetPreferencesDrawer } from './Quotes/ApplicationQuoteS
 export type { ApplicationQuotePreferenceType } from './Quotes/ApplicationQuoteSetPreferencesDrawer.component';
 export { ApplicationQuoteUpdateLoanDetailsDrawer } from './Quotes/ApplicationQuoteUpdateLoanDetailsDrawer.component';
 export { AssetInformationForm } from './Quotes/AssetInformationForm.component';
-export { DeleteQuoteDialog } from './Quotes/DeleteQuoteDialog.component';
 export { EditQuoteTemplate } from './Quotes/EditQuoteTemplate.component';
 export { LoanPurposeStep } from './Quotes/LoanPurposeStep.component';
 export { LoanRequirementsForm } from './Quotes/LoanRequirementsForm.component';

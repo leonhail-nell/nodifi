@@ -186,7 +186,9 @@ export { EquifaxPPSRDetailsPage } from './Equifax/EquifaxPPSRDetails.page';
 export { EquifaxScoreSeekerReportPage } from './Equifax/EquifaxScoreSeekerReport.page';
 
 // Quotes
+export { AddQuote } from './Quotes/AddQuote.page';
 export { CreateQuote } from './Quotes/CreateQuote.page';
+export { EditQuoteLoanCalculator } from './Quotes/EditQuoteLoanCalculator.page';
 export { EditQuoteTemplatePage } from './Quotes/EditQuoteTemplate.page';
 export { QuoteResultsPage } from './Quotes/QuoteResults.page';
 export { QuotesIndex } from './Quotes/QuotesIndex.page';

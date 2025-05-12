@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Enums\Applications\ProductType;
-use App\Enums\ProductType as ProductTypeQuote;
 use App\Enums\QuoteSourceType;
 use App\Models\Application\Calculator;
 use App\Models\Application\QuoteSetting;
@@ -40,7 +39,7 @@ describe(ListStandaloneQuotes::class, function () {
             ->toHaveCount(2)
             ->and($result[0])
             ->name->toBe("Gary's quote for a Jetski.")
-            ->productType->toBe(ProductTypeQuote::Secured->value)
+            ->productType->toBe(ProductType::ConsumerLoan)
             ->loanAmount->toDecimal()->toBe('4000.00')
             ->balloon->toDecimal()->toBe('200.00')
             ->term->toBe('24 Months')
@@ -48,7 +47,7 @@ describe(ListStandaloneQuotes::class, function () {
             ->source->toBe(QuoteSourceType::LenderComparison)
             ->and($result[1])
             ->name->toBe('Amortisation Calculator')
-            ->productType->toBe(ProductType::ChattelMortgageSSA->toLabel())
+            ->productType->toBe(ProductType::ChattelMortgageSSA)
             ->loanAmount->toDecimal()->toBe('67000.00')
             ->balloon->toDecimal()->toBe('10000.00')
             ->term->toBe('60 Months')
@@ -158,7 +157,7 @@ describe(ListStandaloneQuotes::class, function () {
                 'user_id' => $this->user->id,
             ]);
 
-        expect(app(ListStandaloneQuotes::class)->__invoke(user: $this->user, filter: 'Amortisation Calculator'))
+        expect(app(ListStandaloneQuotes::class)->__invoke(user: $this->user, filter: 'amortisation'))
             ->toHaveCount(1)
             ->first()->name->toBe('Amortisation Calculator');
     });

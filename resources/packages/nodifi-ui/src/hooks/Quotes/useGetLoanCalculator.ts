@@ -1,0 +1,36 @@
+import { clientApi } from '@nodifi/client-api';
+import { useQuery } from '@tanstack/react-query';
+import { fromApplicationProductType } from '../../constants';
+import { AmortisationCalculatorFormSchemaType } from '../../schemas';
+
+const transformRequest = ({
+  input,
+  output,
+}: GetAmortisationCalculatorResponse): AmortisationCalculatorFormSchemaType & {
+  results: App.Calculators.StructuredPayments.Data.Output;
+} => {
+  return {
+    ...input,
+    financedFees: output.financedFees.value,
+    upfrontFees: output.upfrontFees.value,
+    type: fromApplicationProductType(input.type),
+    lender: input.lender?.slug ?? null,
+    otherLenderName: input.otherLenderName ?? '',
+    results: output,
+    estimatedSettlementDate: new Date(input.estimatedSettlementDate),
+  };
+};
+
+export type GetAmortisationCalculatorResponse = {
+  input: App.Calculators.StructuredPayments.Data.AmortisationFormData;
+  output: App.Calculators.StructuredPayments.Data.Output;
+};
+
+export const useGetLoanCalculator = (calculator?: string) => {
+  return useQuery({
+    queryKey: ['loan-calculators', calculator],
+    queryFn: () => clientApi.get<GetAmortisationCalculatorResponse>(`/loan-calculators/${calculator}`),
+    enabled: !!calculator,
+    select: transformRequest,
+  });
+};

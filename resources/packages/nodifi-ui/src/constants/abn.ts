@@ -52,10 +52,6 @@ export const AbnBusinessDetailsCurrent: AbnBusinessDetails[] = [
   { text: 'Main Business Location', key: 'mainBusinessPhysicalAddress', keyName: AbnBusinessDetailsKeyName.address },
 ];
 
-export const AbnPageOptions = [25, 50, 75, 100, 125, 150, 175, 200];
-
-export const AbnDefaultRowPage = 25;
-
 export const LocationFilterOptions = [LocationFilter.State, LocationFilter.Postcode] as const;
 
 export type LocationFilterOptionsType = (typeof LocationFilterOptions)[number];

@@ -1,6 +1,6 @@
 import { Button, Stack, Typography } from '@mui/material';
 import { ReactElement, useCallback, useMemo, useState } from 'react';
-import { AbnDefaultRowPage, DefaultAbnLookupFilter, Modal } from '../../constants';
+import { DefaultAbnLookupFilter, Modal, PageRowDefault } from '../../constants';
 import { useAbnNameSearch, useAbnSearch, useDebounce, useModal } from '../../hooks';
 import { isValidABN, parseAbrResults } from '../../utils';
 import { SearchField } from '../Forms/SearchField.component';
@@ -45,7 +45,7 @@ export const AbnLookup = ({ onSelect }: AbnLookupProps): ReactElement => {
 
   const [pagination, setPagination] = useState<PaginationState>({
     page: 0,
-    rowsPerPage: AbnDefaultRowPage,
+    rowsPerPage: PageRowDefault,
   });
 
   const [filters, setFilters] = useState<FilterType>(DefaultAbnLookupFilter);

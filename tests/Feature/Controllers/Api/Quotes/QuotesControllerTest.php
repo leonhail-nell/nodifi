@@ -21,6 +21,7 @@ use Illuminate\Support\Str;
 use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
+
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseCount;
@@ -107,7 +108,7 @@ it('can store quote setting', function (): void {
 
     $user = $this->resolveActor('admin');
 
-    $this
+    $response = $this
         ->postJson(
             route('api.v2.quotes.store'),
             [

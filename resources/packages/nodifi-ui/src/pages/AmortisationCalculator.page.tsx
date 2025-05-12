@@ -1,11 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Stack } from '@mui/material';
-import {
-  CalculatorsEnumsCalculatorType,
-  CalculatorsStructuredPaymentsEnumsPaymentFrequency,
-  EnumsFinancialMethod,
-  NodifiEnumValuesPaymentTerm,
-} from '@nodifi/types';
+import { CalculatorsEnumsCalculatorType } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -19,7 +14,7 @@ import {
   PageTitle,
   SplitButton,
 } from '../components';
-import { ProductType, fromApplicationProductType } from '../constants';
+import { AmortisationCalculatorDefaultFormValues, ProductType, fromApplicationProductType } from '../constants';
 import {
   useAmortisationCalculator,
   useApplication,
@@ -33,58 +28,6 @@ import {
 import { StructuredPaymentPeriodsRequest } from '../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
 import { useNotifications } from '../providers';
 import { AmortisationCalculatorFormSchemaType, amortisationCalculatorFormSchema } from '../schemas';
-
-const defaultFormValues = {
-  name: 'Loan Calculator',
-  type: ProductType.ChattelMortgageSSA,
-  estimatedSettlementDate: new Date(),
-  purchaseAmount: '',
-  cashDeposit: '',
-  tradeInAmount: '',
-  payoutAmount: '',
-  financedPolicies: '',
-  paymentTerms: NodifiEnumValuesPaymentTerm.InAdvance,
-  term: '60',
-  lender: null,
-  otherLenderName: '',
-  paymentFrequency: CalculatorsStructuredPaymentsEnumsPaymentFrequency.Monthly,
-  wholesaleRate: '6.00',
-  fuelEfficient: false,
-  isCarLoan: false,
-  isGstExempt: false,
-  gstFreeAmount: '',
-  loanReason: '',
-  lctApplies: false,
-  purchaseAmountExGst: '',
-  balloon: {
-    method: EnumsFinancialMethod.Dollar,
-    amount: '',
-    percentage: '',
-  },
-  originationFee: '',
-  originationFeeFinanced: false,
-  lenderRebate: '',
-  establishmentFee: '',
-  establishmentFeeFinanced: false,
-  riskFee: '',
-  riskFeeFinanced: false,
-  ppsrFee: '',
-  ppsrFeeFinanced: false,
-  otherBankFees: '',
-  otherBankFeesFinanced: false,
-  monthlyFee: '',
-  financedFees: '',
-  upfrontFees: '',
-  brokerage: {
-    method: EnumsFinancialMethod.Dollar,
-    amount: '',
-    percentage: '',
-  },
-  regularRepaymentAdjustment: '',
-  itcApplies: false,
-  structuredPayments: [],
-  notes: '',
-};
 
 export const AmortisationCalculator = () => {
   const { application } = useParams();
@@ -111,11 +54,11 @@ export const AmortisationCalculator = () => {
   const methods = useForm<AmortisationCalculatorFormSchemaType>({
     resolver: zodResolver(amortisationCalculatorFormSchema),
     mode: 'onBlur',
-    defaultValues: defaultFormValues,
+    defaultValues: AmortisationCalculatorDefaultFormValues,
     ...(storedCalculatorIsError &&
       isApplicationSuccess && {
         values: {
-          ...defaultFormValues,
+          ...AmortisationCalculatorDefaultFormValues,
           type: fromApplicationProductType(applicationData.productType ?? ProductType.ChattelMortgageSSA),
           loanReason: applicationData.loan?.personalLoanReason ?? '',
         },

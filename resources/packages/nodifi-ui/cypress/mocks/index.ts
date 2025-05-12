@@ -33,6 +33,7 @@ import { useCopyableAddresses } from './useCopyableAddresses.mock';
 import { useCreateApplication } from './useCreateApplication.mock';
 import { useCreateApplicationQuote } from './useCreateApplicationQuote.mock';
 import { useCreateCoPilotApplication } from './useCreateCoPilotApplication.mock';
+import { useCreateLoanCalculator } from './useCreateLoanCalculator.mock';
 import { useCreditPaper } from './useCreditPaper.mock';
 import { useCreditPaperGroupUsers } from './useCreditPaperGroupUsers.mock';
 import { useCreditPapers } from './useCreditPapers.mock';
@@ -64,6 +65,7 @@ import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCa
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
 import { useGetLenderSubmissionNotes } from './useGetLenderSubmissionNotes.mock';
+import { useGetLoanCalculator } from './useGetLoanCalculator.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
 import { useGetOwnedReferralHub } from './useGetOwnedReferralHub.mock';
 import { useGetOwnedReferralHubAgreement } from './useGetOwnedReferralHubAgreement.mock';
@@ -71,6 +73,7 @@ import { useGetPayoutDetails } from './useGetPayoutDetails.mock';
 import { useGetPolicy } from './useGetPolicy.mock';
 import { useGetPrivacyAndCreditGuideRecipients } from './useGetPrivacyAndCreditGuideRecipients.mock';
 import { useGetPurchaseAsset } from './useGetPurchaseAsset.mock';
+import { useGetQuoteTemplates } from './useGetQuoteTemplates.mock';
 import { useGetQuotes } from './useGetQuotes.mock';
 import { useGetReferral } from './useGetReferral.mock';
 import { useGetReferralHubAgreement } from './useGetReferralHubAgreement.mock';
@@ -101,6 +104,7 @@ import { usePreferencesAndPriorities } from './usePreferencesAndPriorities.mock'
 import { usePrimaryEntity } from './usePrimaryEntity.mock';
 import { useReferences } from './useReferences.mock';
 import { useRoleTree } from './useRoleTree.mock';
+import { useSaveLoanCalculator } from './useSaveLoanCalculator.mock';
 import { useSendBid } from './useSendBid.mock';
 import { useSendFactFind } from './useSendFactFind.mock';
 import { useSendPrivacyAndCreditGuide } from './useSendPrivacyAndCreditGuide.mock';
@@ -153,7 +157,7 @@ export const handlers = [
   ...useGetPrivacyAndCreditGuideRecipients,
   ...useEquifax,
   ...useGlassGuide,
-  ...useGetQuotes,
+  ...useGetQuoteTemplates,
   ...useUserConnectors,
   ...useSimpleKYC,
   ...useCustomer,
@@ -257,4 +261,8 @@ export const handlers = [
   ...useUpdateBidDetails,
   ...useSendBid,
   ...useGetUnmappedLiabilities,
+  ...useGetLoanCalculator,
+  ...useSaveLoanCalculator,
+  ...useCreateLoanCalculator,
+  ...useGetQuotes,
 ];

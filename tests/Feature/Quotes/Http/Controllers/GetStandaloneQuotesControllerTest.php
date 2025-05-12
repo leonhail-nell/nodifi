@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Enums\Applications\ProductType;
-use App\Enums\ProductType as ProductTypeQuote;
 use App\Enums\QuoteSourceType;
 use App\Models\Application\Calculator;
 use App\Models\Application\QuoteSetting;
@@ -52,14 +51,17 @@ describe(GetStandaloneQuotesController::class, function () {
                 'application_id' => null,
             ]);
 
-        getJson(route('api.v2.standalone-quotes.index'))
+        getJson(route('api.v2.standalone-quotes.index', [
+            'page' => 0,
+            'per_page' => 10,
+        ]))
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($result = $response->json()['data'])
                     ->toHaveCount(2)
                     ->and($result[0])
                     ->name->toBe("Gary's quote for a Jetski.")
-                    ->productType->toBe(ProductTypeQuote::Secured->value)
+                    ->productType->toBe(ProductType::ConsumerLoan->value)
                     ->loanAmount->value->toBe('4000.00')
                     ->balloon->value->toBe('200.00')
                     ->term->toBe('24 Months')
@@ -67,7 +69,7 @@ describe(GetStandaloneQuotesController::class, function () {
                     ->source->toBe(QuoteSourceType::LenderComparison->value)
                     ->and($result[1])
                     ->name->toBe('Amortisation Calculator')
-                    ->productType->toBe(ProductType::ChattelMortgageSSA->toLabel())
+                    ->productType->toBe(ProductType::ChattelMortgageSSA->value)
                     ->loanAmount->value->toBe('67000.00')
                     ->balloon->value->toBe('10000.00')
                     ->term->toBe('60 Months')
@@ -92,7 +94,10 @@ describe(GetStandaloneQuotesController::class, function () {
 
         expect($calculator->application)->not->toBenull();
 
-        getJson(route('api.v2.standalone-quotes.index'))
+        getJson(route('api.v2.standalone-quotes.index', [
+            'page' => 0,
+            'per_page' => 10,
+        ]))
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response->json()['data'])
@@ -130,7 +135,10 @@ describe(GetStandaloneQuotesController::class, function () {
             'user_id' => $this->user->id,
         ]);
 
-        getJson(route('api.v2.standalone-quotes.index'))
+        getJson(route('api.v2.standalone-quotes.index', [
+            'page' => 0,
+            'per_page' => 10,
+        ]))
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response->json()['data'])
@@ -167,7 +175,10 @@ describe(GetStandaloneQuotesController::class, function () {
             ->for(User::factory()->active()->create())
             ->create(['application_id' => null]);
 
-        getJson(route('api.v2.standalone-quotes.index'))
+        getJson(route('api.v2.standalone-quotes.index', [
+            'page' => 0,
+            'per_page' => 10,
+        ]))
             ->assertOk()
             ->tap(function (TestResponse $response) use ($quote, $calc) {
                 expect($result = $response->json()['data'])
@@ -194,7 +205,8 @@ describe(GetStandaloneQuotesController::class, function () {
             ]);
 
         getJson(route('api.v2.standalone-quotes.index', [
-            'filter' => 'Amortisation Calculator',
+            'filter' => 'Amortisation',
+            'page' => 0,
         ]))
             ->assertOk()
             ->tap(function (TestResponse $response) {
@@ -221,7 +233,10 @@ describe(GetStandaloneQuotesController::class, function () {
                 'application_id' => null,
             ]);
 
-        getJson(route('api.v2.standalone-quotes.index'))
+        getJson(route('api.v2.standalone-quotes.index', [
+            'page' => 0,
+            'per_page' => 10,
+        ]))
             ->assertOk()
             ->tap(function (TestResponse $response) use ($calc) {
                 expect($response->json()['data'])

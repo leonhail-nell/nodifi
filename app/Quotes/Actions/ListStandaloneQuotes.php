@@ -16,7 +16,7 @@ class ListStandaloneQuotes
     public function __invoke(
         User $user,
         ?string $filter = null,
-        int $page = 1,
+        int $page = 0,
         int $rowsPerPage = 10,
     ): LengthAwarePaginator {
         $loanCalculator = Calculator::with('user')
@@ -37,9 +37,9 @@ class ListStandaloneQuotes
         $slicedResults = ($data = collect($quotes)->merge($loanCalculator))
             ->sortByDesc('createdAt')
             ->when(filled($filter),
-                fn ($result) => $result->where('name', $filter)
+                fn ($result) => $result->filter(fn ($item) => str_contains(strtolower($item->name), strtolower($filter ?: '')))
             )
-            ->slice(($page - 1) * $rowsPerPage, $rowsPerPage)
+            ->slice(($page) * $rowsPerPage, $rowsPerPage)
             ->values();
 
         return new LengthAwarePaginator(

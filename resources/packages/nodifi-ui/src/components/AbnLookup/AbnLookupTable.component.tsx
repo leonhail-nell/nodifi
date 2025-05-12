@@ -13,7 +13,7 @@ import {
   Typography,
 } from '@mui/material';
 import { ReactElement } from 'react';
-import { AbnPageOptions } from '../../constants';
+import { PageOptionsDefault } from '../../constants';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 import { ParseNameSearchResultsInterface } from './AbnLookup.component';
 
@@ -112,7 +112,7 @@ export const AbnLookupTable = ({
       </TableContainer>
       {!isLoading && (
         <TablePagination
-          rowsPerPageOptions={AbnPageOptions}
+          rowsPerPageOptions={PageOptionsDefault}
           component="div"
           count={total}
           rowsPerPage={rowsPerPage}

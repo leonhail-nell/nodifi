@@ -2,11 +2,11 @@ import Delete from '@mui/icons-material/Delete';
 import Edit from '@mui/icons-material/Edit';
 import Person from '@mui/icons-material/Person';
 import Quiz from '@mui/icons-material/Quiz';
-import { Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  DeleteQuoteDialog,
+  DeleteDialog,
   EmptyCard,
   LayoutGrid,
   NavigationBack,
@@ -15,14 +15,15 @@ import {
   PageHeader,
   PageTitle,
 } from '../../components';
-import { useCurrentUser, useDeleteQuote, useGetQuotes } from '../../hooks';
+import { Modal } from '../../constants';
+import { useCurrentUser, useDeleteQuote, useGetQuoteTemplates, useModal } from '../../hooks';
 
 export const CreateQuote = () => {
   const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
-  const quotes = useGetQuotes({ template: 1, user: currentUser?.user?.id, rowsPerPage: 8 });
+  const quotes = useGetQuoteTemplates({ template: 1, user: currentUser?.user?.id, rowsPerPage: 8 });
   const deleteQuote = useDeleteQuote();
-  const [open, setOpen] = useState(false);
+  const [setOpen, setClose, isOpen] = useModal(Modal.QuoteDeleteDialog);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
 
   const templates = useMemo(() => quotes.data?.pages.at(0)?.data ?? [], [quotes.data]);
@@ -30,7 +31,7 @@ export const CreateQuote = () => {
   const handleClickOpen = useCallback(
     (id: string) => {
       setSelectedQuoteId(id);
-      setOpen(true);
+      setOpen();
     },
     [setOpen, setSelectedQuoteId]
   );
@@ -38,21 +39,21 @@ export const CreateQuote = () => {
   const handleDelete = useCallback(() => {
     deleteQuote.mutate(selectedQuoteId);
     setSelectedQuoteId(undefined);
-    setOpen(false);
-  }, [setOpen, setSelectedQuoteId, selectedQuoteId, deleteQuote]);
+    setClose();
+  }, [setClose, setSelectedQuoteId, selectedQuoteId, deleteQuote]);
 
   return (
     <PageContainer size="sm">
       <PageHeader>
         <NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />
-        <PageTitle title="Quote Estimates" />
+        <PageTitle title="New Lender Comparison Wizard" />
       </PageHeader>
 
       <Stack spacing={2}>
         <Link to={'/quotes/wizard'}>
           <NavigationCard
-            title={'Quote Wizard'}
-            description={'Create a custom quote estimate.'}
+            title={'Lender Comparison Wizard'}
+            description={'Create a custom lender comparison.'}
             variant="outlined"
             icon={Quiz}
           />
@@ -98,7 +99,11 @@ export const CreateQuote = () => {
         </LayoutGrid>
       </Stack>
 
-      <DeleteQuoteDialog open={open} handleCancel={() => setOpen(false)} handleDelete={handleDelete} isTemplate />
+      <DeleteDialog title={'Confirmation'} onCancel={setClose} onClose={setClose} onDelete={handleDelete} open={isOpen}>
+        <Stack spacing={4}>
+          <Typography>Are you sure you want to delete the quote?</Typography>
+        </Stack>
+      </DeleteDialog>
     </PageContainer>
   );
 };
