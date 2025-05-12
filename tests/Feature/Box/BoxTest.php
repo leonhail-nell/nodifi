@@ -76,6 +76,7 @@ class BoxTest extends TenantedTestCase
             MockResponse::fixture('create_box_folder_tenant'),
             MockResponse::fixture('create_box_folder_applications'),
             MockResponse::fixture('create_box_folder_partner'),
+            MockResponse::fixture('create_box_folder_group'),
             MockResponse::fixture('create_box_folder_client'),
         ]);
 
@@ -101,6 +102,7 @@ class BoxTest extends TenantedTestCase
             MockResponse::fixture('create_box_folder_tenant'),
             MockResponse::fixture('create_box_folder_applications'),
             MockResponse::fixture('create_box_folder_partner'),
+            MockResponse::fixture('create_box_folder_group'),
             MockResponse::fixture('create_box_folder_client'),
             UploadFile::class => MockResponse::fixture('upload_testfile'),
         ]);

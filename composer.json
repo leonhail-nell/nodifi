@@ -39,7 +39,7 @@
     "cloudcreativity/laravel-json-api": "dev-1.x-php84",
     "dedoc/scramble": "^0.12.8",
     "dompdf/dompdf": "^2.0.8",
-    "flat3/lodata": "^5.33.7",
+    "flat3/lodata": "5.33.7",
     "flynsarmy/csv-seeder": "^2.0",
     "glhd/bits": "^0.4.1",
     "google/apiclient": "^2.18.2",

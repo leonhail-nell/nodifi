@@ -1,16 +1,17 @@
 {
-  "statusCode": 201,
-  "headers": {
-    "Date": "Tue, 26 Sep 2023 06:34:54 GMT",
-    "Content-Type": "application/json",
-    "Transfer-Encoding": "chunked",
-    "x-envoy-upstream-service-time": "1598",
-    "etag": "\"0\"",
-    "box-request-id": "011570091a736c37974c3d38539c64658",
-    "cache-control": "no-cache, no-store",
-    "strict-transport-security": "max-age=31536000",
-    "Via": "1.1 google",
-    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
-  },
-  "data": "{\"type\":\"folder\",\"id\":\"227884364729\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"CLIENT FILES\",\"created_at\":\"2023-09-25T23:34:54-07:00\",\"modified_at\":\"2023-09-25T23:34:54-07:00\",\"description\":\"\",\"size\":0,\"path_collection\":{\"total_count\":7,\"entries\":[{\"type\":\"folder\",\"id\":\"0\",\"sequence_id\":null,\"etag\":null,\"name\":\"All Files\"},{\"type\":\"folder\",\"id\":\"40302946110\",\"sequence_id\":\"5\",\"etag\":\"5\",\"name\":\"Web Dev\"},{\"type\":\"folder\",\"id\":\"145279773003\",\"sequence_id\":\"4\",\"etag\":\"4\",\"name\":\"nodifi-cloud-dev\"},{\"type\":\"folder\",\"id\":\"145342170946\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"nodifi-cloud\"},{\"type\":\"folder\",\"id\":\"202853009997\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"nodifi\"},{\"type\":\"folder\",\"id\":\"227885432914\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"applications\"},{\"type\":\"folder\",\"id\":\"227882113321\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"PARTNER FOLDER - cea1831f-671e-3edc-90bc-fc5e2d17dd29\"}]},\"created_by\":{\"type\":\"user\",\"id\":\"2436439530\",\"name\":\"Joy Tapar\",\"login\":\"mary.tapar@positivelendingsolutions.com.au\"},\"modified_by\":{\"type\":\"user\",\"id\":\"2436439530\",\"name\":\"Joy Tapar\",\"login\":\"mary.tapar@positivelendingsolutions.com.au\"},\"trashed_at\":null,\"purged_at\":null,\"content_created_at\":\"2023-09-25T23:34:54-07:00\",\"content_modified_at\":\"2023-09-25T23:34:54-07:00\",\"owned_by\":{\"type\":\"user\",\"id\":\"3852962680\",\"name\":\"Rexie David\",\"login\":\"rexie.david@positivelendingsolutions.com.au\"},\"shared_link\":null,\"folder_upload_email\":null,\"parent\":{\"type\":\"folder\",\"id\":\"227882113321\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"PARTNER FOLDER - cea1831f-671e-3edc-90bc-fc5e2d17dd29\"},\"item_status\":\"active\",\"item_collection\":{\"total_count\":0,\"entries\":[],\"offset\":0,\"limit\":100,\"order\":[{\"by\":\"type\",\"direction\":\"ASC\"},{\"by\":\"name\",\"direction\":\"ASC\"}]}}"
+    "statusCode": 201,
+    "headers": {
+        "date": "Mon, 12 May 2025 03:18:53 GMT",
+        "content-type": "application\/json",
+        "x-envoy-upstream-service-time": "717",
+        "etag": "\"0\"",
+        "box-request-id": "08f71f6470652aeafe181ceb3642d9ea3",
+        "cache-control": "no-cache, no-store",
+        "strict-transport-security": "max-age=31536000",
+        "via": "1.1 google",
+        "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "Transfer-Encoding": "chunked"
+    },
+    "data": "{\"type\":\"folder\",\"id\":\"320762329378\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"CLIENT FILES\",\"created_at\":\"2025-05-11T20:18:52-07:00\",\"modified_at\":\"2025-05-11T20:18:52-07:00\",\"description\":\"\",\"size\":0,\"path_collection\":{\"total_count\":6,\"entries\":[{\"type\":\"folder\",\"id\":\"0\",\"sequence_id\":null,\"etag\":null,\"name\":\"All Files\"},{\"type\":\"folder\",\"id\":\"40302946110\",\"sequence_id\":\"5\",\"etag\":\"5\",\"name\":\"Web Dev\"},{\"type\":\"folder\",\"id\":\"145279773003\",\"sequence_id\":\"4\",\"etag\":\"4\",\"name\":\"nodifi-cloud-dev\"},{\"type\":\"folder\",\"id\":\"145342170946\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"nodifi-cloud\"},{\"type\":\"folder\",\"id\":\"320762603941\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"1046613183657508864\"},{\"type\":\"folder\",\"id\":\"320763195990\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"PARTNER FOLDER - 9ca826fb-829c-3088-b1e1-172fe46f06d7\"}]},\"created_by\":{\"type\":\"user\",\"id\":\"24207905603\",\"name\":\"Support\",\"login\":\"support@nodifi.com.au\"},\"modified_by\":{\"type\":\"user\",\"id\":\"24207905603\",\"name\":\"Support\",\"login\":\"support@nodifi.com.au\"},\"trashed_at\":null,\"purged_at\":null,\"content_created_at\":\"2025-05-11T20:18:52-07:00\",\"content_modified_at\":\"2025-05-11T20:18:52-07:00\",\"owned_by\":{\"type\":\"user\",\"id\":\"3852962680\",\"name\":\"Rexie David\",\"login\":\"rexie.david@positivelendingsolutions.com.au\"},\"shared_link\":null,\"folder_upload_email\":null,\"parent\":{\"type\":\"folder\",\"id\":\"320763195990\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"PARTNER FOLDER - 9ca826fb-829c-3088-b1e1-172fe46f06d7\"},\"item_status\":\"active\",\"item_collection\":{\"total_count\":0,\"entries\":[],\"offset\":0,\"limit\":100,\"order\":[{\"by\":\"type\",\"direction\":\"ASC\"},{\"by\":\"name\",\"direction\":\"ASC\"}]}}",
+    "context": []
 }

@@ -6,6 +6,7 @@ use App\Box\Jobs\CreateFoldersForApplication;
 use App\Box\Requests\CreateFolder;
 use App\Box\Requests\TokenRequest;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use Illuminate\Support\Facades\Queue;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Blake2b;
@@ -44,7 +45,7 @@ it('does not create folders when the folder name is temporarily reserved', funct
 });
 
 it('throws the correct error when the request fails', function () {
-    $this->expectExceptionMessage('Unable to create Box hierarchy (nodifi-cloud/nodifi/applications/PARTNER FOLDER');
+    $this->expectExceptionMessage('Unable to create Box hierarchy (nodifi-cloud/nodifi/123456/applications/PARTNER FOLDER');
 
     Saloon::fake([
         TokenRequest::class => MockResponse::fixture('box_token_request'),
@@ -52,6 +53,9 @@ it('throws the correct error when the request fails', function () {
     ]);
 
     $application = Application::factory()
+        ->for(Group::factory([
+            'id' => '123456',
+        ]))
         ->targetAssister()
         ->consumerIndividual()
         ->create();
@@ -91,10 +95,14 @@ it('creates folders when the folders already exist', function () {
         MockResponse::fixture('box_folder_conflict_error_item_in_use'),
         MockResponse::fixture('box_folder_conflict_error_item_in_use'),
         MockResponse::fixture('create_box_folder_partner'),
+        MockResponse::fixture('create_box_folder_group'),
         MockResponse::fixture('create_box_folder_client'),
     ]);
 
     $application = Application::factory()
+        ->for(Group::factory([
+            'id' => 1046613183657508864,
+        ]))
         ->targetAssister()
         ->consumerIndividual()
         ->create();
@@ -104,6 +112,6 @@ it('creates folders when the folders already exist', function () {
     CreateFoldersForApplication::dispatchSync($application);
 
     expect($application->refresh()->box)
-        ->folder->toBe(227882113321)
-        ->b2c_folder->toBe(227884364729);
+        ->folder->toBe(320763195990)
+        ->b2c_folder->toBe(320762329378);
 });
