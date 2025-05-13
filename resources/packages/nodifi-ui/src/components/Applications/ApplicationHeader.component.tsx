@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { LendersWithoutFlow, Modal } from '../../constants';
 import {
   useApplication,
+  useCurrentUser,
   useFeatureAccess,
   useGetLenderFlow,
   useModal,
@@ -25,6 +26,7 @@ export interface ApplicationHeaderProps extends ComponentProps<typeof Stack> {
 }
 
 export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderProps): ReactElement => {
+  const { data: user } = useCurrentUser();
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const { data: applicationData } = useApplication(application);
   const { data: roleTreeData } = useRoleTree(application);
@@ -38,7 +40,10 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     isFetching: isSubmitApiStatusFetching,
     error: submitApiStatusError,
     isError: isSubmitApiStatusError,
-  } = useSubmitApiStatus(application, !applicationData?.applicationUserContext?.isCoPilotReferredBy);
+  } = useSubmitApiStatus(
+    application,
+    user?.user.features.newSubmitViaApi && !applicationData?.applicationUserContext?.isCoPilotReferredBy
+  );
 
   const { isAccessible, currentUser } = useFeatureAccess();
   const { addNotification } = useNotifications();

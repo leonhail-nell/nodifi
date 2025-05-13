@@ -47,6 +47,10 @@ abstract class SubmitApplication extends BaseApi
             try {
                 $this->checkLenderSubmission?->__invoke($this->application);
             } catch (LenderSubmissionValidationException $e) {
+                $this->failed('Unable to build application submission request.', [
+                    'errors' => ['submission' => [$e->getMessage()]],
+                ]);
+
                 $this->lenderSubmission?->update([
                     'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
                 ]);
