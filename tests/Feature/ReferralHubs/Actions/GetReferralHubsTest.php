@@ -77,7 +77,7 @@ describe(GetReferralHubs::class, function () {
             ->toHaveCount(3);
     });
 
-    it('will show only available hubs unless the closed one has an agreement already', function () {
+    it('will show only available hubs even if the closed one has an agreement already', function () {
         $closed = ReferralHub::factory()
             ->closed()
             ->createMany(3);
@@ -94,7 +94,7 @@ describe(GetReferralHubs::class, function () {
 
         expect(app(GetReferralHubs::class)->__invoke($this->user))
             ->toBeInstanceOf(Paginator::class)
-            ->toHaveCount(4);
+            ->toHaveCount(3);
     });
 
     it('ensures it only checks the users group for the agreement', function () {
@@ -504,5 +504,51 @@ describe(GetReferralHubs::class, function () {
             user: $this->user,
             state: null
         ))->toHaveCount(3);
+    });
+
+    it('will filter hubs by whether they have an active agreement only when the hub is available', function () {
+        $open = ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        $group = $this->user->defaultGroup;
+
+        $groupAppManager = User::factory()
+            ->hasAttached($group)
+            ->groupAppManager()
+            ->referralAgreementExecutor()
+            ->create([
+                'default_group_id' => $group->id,
+            ]);
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $open->first()->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+        $closed = ReferralHub::factory()
+            ->closed()
+            ->create();
+
+        ReferralHubAgreement::factory()
+            ->create([
+                'referral_hub_id' => $closed->first()->id,
+                'group_id' => $group->id,
+                'executed_at' => now(),
+                'executed_by_id' => $groupAppManager->id,
+                'created_by_id' => $this->user->id,
+            ]);
+
+
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user, hasAgreement: true))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->id->toBe($open->first()->id);
     });
 });

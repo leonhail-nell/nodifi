@@ -86,20 +86,9 @@ class ReferralHub extends Model
         $query->where('supports_co_pilot', true);
     }
 
-    public function scopeAcceptingReferrals(Builder $query, Group $group): void
+    public function scopeAcceptingReferrals(Builder $query): void
     {
-        $query->where('available', true)
-            ->orWhereHas('agreements',
-                function (Builder $query) use ($group) {
-                    /**
-                     * @var \App\Models\Application\ReferralHubAgreement $query
-                     */
-                    $query->where('group_id', $group->id)
-                        ->whereHas('terms', function (Builder $query) {
-                            $query->where('available', true);
-                        })->active();
-                }
-            );
+        $query->where('available', true);
     }
 
     public function scopeAutomaticallyCreateDefaultAgreement(Builder $query): void
