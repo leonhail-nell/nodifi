@@ -2,8 +2,10 @@
 
 namespace App\Quotes\Institutions\Pepper;
 
+use App\Quotes\Enums\Pepper\AssetCategory;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Models\Rates\PepperBaseRate;
 use Illuminate\Support\Facades\DB;
 
 class Calculations
@@ -63,10 +65,9 @@ class Calculations
 
     public function getMaxAgeEOT()
     {
-        $assetCategory = $this->getAssetCategory();
         $tier = $this->getTier();
 
-        if ($assetCategory == 'TERTIARY') {
+        if ($this->getAssetCategory() === AssetCategory::Tertiary) {
             return 8;
         } elseif ($this->inputs['asset_type'] == 'Motor Vehicle' && $tier == 'A') {
             return 20;
@@ -316,32 +317,21 @@ class Calculations
         }
     }
 
-    public function getAssetCategory()
+    public function getAssetCategory(): AssetCategory
     {
         $assetType = $this->inputs['asset_type'];
         $subAssetType = $this->inputs['sub_asset_type'];
 
-        if ($assetType != 'Other Equipment' || $subAssetType == 'Material Handling - Fork Lifts, Scissor Lifts, etc') {
-            return 'PRIME';
-        } elseif ($subAssetType == 'Industrial Plant - Lathes, Presses, etc' || $subAssetType == 'Other - Not Listed') {
-            return 'SECONDARY';
-        } else {
-            return 'TERTIARY';
-        }
+        return match (true) {
+            $assetType !== 'Other Equipment' || $subAssetType === 'Material Handling - Fork Lifts, Scissor Lifts, etc' => AssetCategory::Prime,
+            $subAssetType === 'Industrial Plant - Lathes, Presses, etc' => AssetCategory::Secondary,
+            default => AssetCategory::Tertiary
+        };
     }
 
-    public function getRateChart()
+    public function getRateChart(): string
     {
-        $assetType = $this->inputs['asset_type'];
-        $subAssetType = $this->inputs['sub_asset_type'];
-
-        if (in_array($assetType, ['Motor Vehicle', 'Leisure Goods', 'Heavy Vehicles', 'Yellow Goods', 'Agricultural Machinery'])) {
-            return 'A';
-        } elseif ($assetType == 'Other Equipment') {
-            return 'C';
-        } else {
-            return null;
-        }
+        return $this->getAssetCategory()->toRateChart();
     }
 
     public function getRateColumn()
@@ -365,7 +355,7 @@ class Calculations
             return 110000;
         } elseif ($this->isMotorbike() != 0 || $this->inputs['sub_asset_type'] == 'Trail Bike - Unregistered') {
             return $this->getTier() == 'C' ? 40000 : 55000;
-        } elseif ($this->getTier() == 'B' && $this->isSelfDec() == 'No' && $this->getAssetCategory() == 'SECONDARY') {
+        } elseif ($this->getTier() == 'B' && $this->isSelfDec() == 'No' && $this->getAssetCategory() === AssetCategory::Secondary) {
             return 150000;
         } else {
             $allowableNaf = [
@@ -386,7 +376,7 @@ class Calculations
                 ],
             ];
 
-            $asset = $this->getAssetCategory();
+            $asset = $this->getAssetCategory()->value;
             $tier = $this->getTier();
 
             return data_get($allowableNaf, "{$tier}.{$asset}");
@@ -395,16 +385,14 @@ class Calculations
 
     public function getMaxAllowableNAFPrivateSale()
     {
-        $asset = $this->getAssetCategory();
-
-        switch ($asset) {
-            case 'PRIME':
+        switch ($this->getAssetCategory()) {
+            case AssetCategory::Prime:
                 return 150000;
 
-            case 'SECONDARY':
+            case AssetCategory::Secondary:
                 return 100000;
 
-            case 'TERTIARY':
+            case AssetCategory::Tertiary:
                 return 0;
 
             default:
@@ -423,19 +411,15 @@ class Calculations
         return 0;
     }
 
-    public function getBaseRate()
+    public function getBaseRate(): float
     {
-        $category = ($this->getRateChart() == 'A') ? 'Primary' : 'Secondary & Tertiary';
-        $age = $this->getRateColumn();
-        $tier = $this->getTier();
+        $rate = PepperBaseRate::where([
+            'category' => $this->getAssetCategory()->value,
+            'age' => $this->getRateColumn(),
+            'tier' => $this->getTier(),
+        ])->value('rate') ?: 0.0;
 
-        $result = DB::connection('quotes')->table('pepper_base_rates')
-            ->where('category', $category)
-            ->where('age', $age)
-            ->where('tier', $tier)
-            ->first();
-
-        return ! empty($result) ? ($result->rate + $this->getRateLoadings()) : 0;
+        return $rate > 0 ? $rate + $this->getRateLoadings() : 0.0;
     }
 
     public function isMotorbike()

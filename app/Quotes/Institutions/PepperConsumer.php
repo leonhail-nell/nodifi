@@ -21,7 +21,7 @@ class PepperConsumer
         'A' => .90,
         'B' => .85,
         'C' => .80,
-        'Non Asset Broker' => .34,
+        'Non Asset Broker' => .45,
     ];
 
     public static $minimum_broker_fee = 0;

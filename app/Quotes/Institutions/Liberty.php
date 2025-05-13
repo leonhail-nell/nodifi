@@ -10,19 +10,20 @@ use Illuminate\Support\Facades\DB;
 
 class Liberty
 {
-    const PPSR = 10.2;
-
-    public static $commercial_lender_fee = 395;
-
-    public static $equalisation_fees = [
-        'A+' => 1.00,
+    private const array EQUALISATION_FEE = [
         'A' => 2.00,
         'B+' => 3.00,
         'B' => 9.00,
         'C' => 10.00,
     ];
 
-    public static $max_allowable_ltv = 150;
+    private const int COMMERCIAL_LENDER_FEE = 395;
+
+    private const int CONSUMER_LENDER_FEE = 595;
+
+    private const int MAX_ALLOWABLE_LTV = 150;
+
+    private const float PPSR = 10.2;
 
     protected $model;
 
@@ -73,8 +74,6 @@ class Liberty
     protected $total_actual_fees;
 
     protected $maximum_broker_fee;
-
-    protected $consumer_lender_fee;
 
     public function __construct(protected $input)
     {
@@ -171,7 +170,6 @@ class Liberty
         $this->vehicle_age = InputHelper::getVehicleAge($this->input);
         $this->actual_term = $this->getActualTerm();
         $this->adjusted_age_eot = $this->getAdjustedAgeAtEot();
-        $this->consumer_lender_fee = $this->getConsumerLenderFee();
         $this->maximum_broker_fee = $this->getMaximumBrokerFee();
         $this->total_actual_fees = $this->getTotalActualFees();
         $this->actual_broker_fee = $this->getActualBrokerFee();
@@ -266,6 +264,19 @@ class Liberty
     public function getComparisonRate()
     {
         return CommonHelper::rate(60, $this->getComparisonRatePMT(), 30000, 0, 0) * 12;
+    }
+
+    public function getEqualisationFee(): float
+    {
+        $rate = match ($this->risk_grade) {
+            'A' => self::EQUALISATION_FEE['A'],
+            'B' => self::EQUALISATION_FEE['B'],
+            'B+' => self::EQUALISATION_FEE['B+'],
+            'C' => self::EQUALISATION_FEE['C'],
+            default => 0,
+        };
+
+        return $this->input['amount_required'] * $rate / 100;
     }
 
     private function calculateVariables()  // calculate and save these variables instead of calling the function everytime on the fly
@@ -681,7 +692,7 @@ class Liberty
 
     private function getLTVKnockOutStatus()
     {
-        if (self::$max_allowable_ltv < $this->ltv_applicable) {
+        if ($this->ltv_applicable > self::MAX_ALLOWABLE_LTV) {
             return 'Fail';
         }
 
@@ -765,11 +776,11 @@ class Liberty
     private function getTotalActualFees()
     {
         if ($this->input['loan_product'] == 'Consumer Asset') {
-            return $this->consumer_lender_fee + $this->getEqualisationFee() + self::PPSR;
+            return self::CONSUMER_LENDER_FEE + $this->getEqualisationFee() + self::PPSR;
         }
 
         if ($this->input['loan_product'] == 'Commercial Asset') {
-            return self::$commercial_lender_fee + $this->getEqualisationFee() + self::PPSR;
+            return self::COMMERCIAL_LENDER_FEE + $this->getEqualisationFee() + self::PPSR;
         }
 
         return 0;
@@ -911,33 +922,6 @@ class Liberty
     private function getMaximumRate()
     {
         return max($this->compare_rates);
-    }
-
-    private function getEqualisationFee()
-    {
-        $rate = 0;
-
-        if ($this->risk_grade === 'A+') {
-            $rate = self::$equalisation_fees['A+'];
-        }
-
-        if ($this->risk_grade === 'A') {
-            $rate = self::$equalisation_fees['A'];
-        }
-
-        if ($this->risk_grade === 'B') {
-            $rate = self::$equalisation_fees['B'];
-        }
-
-        if ($this->risk_grade === 'B+') {
-            $rate = self::$equalisation_fees['B+'];
-        }
-
-        if ($this->risk_grade === 'C') {
-            $rate = self::$equalisation_fees['C'];
-        }
-
-        return $this->input['amount_required'] * $rate / 100;
     }
 
     private function getLtvTrade()
@@ -1417,11 +1401,6 @@ class Liberty
         // die();
         // =L99*L100
         return $this->getApplicableCommission() * ($this->getFairValueMultiplier() / 100);
-    }
-
-    private function getConsumerLenderFee()
-    {
-        return ($this->input['asset_type'] == 'Motor Vehicle') ? 545 : 595;
     }
 
     private function getMaximumBrokerFee()

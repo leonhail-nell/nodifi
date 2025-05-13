@@ -37311,11 +37311,6 @@ parameters:
 			path: app/Quotes/Institutions/Pepper.php
 
 		-
-			message: "#^Access to an undefined property object\\:\\:\\$rate\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/Pepper/Calculations.php
-
-		-
 			message: "#^Access to an undefined property object\\:\\:\\$residual\\.$#"
 			count: 1
 			path: app/Quotes/Institutions/Pepper/Calculations.php

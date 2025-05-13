@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Quotes\Actions\RunQuote;
+use App\Quotes\Data\Input;
 use App\Quotes\Institutions\Liberty;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
@@ -21,4 +22,65 @@ describe(Liberty::class, function () {
         expect($output)
             ->not->toHaveKey('nod-asset-liberty');
     });
+
+    it('correctly identifies equalisation fee', function (array $input, float $expected) {
+        $liberty = new Liberty(Input::fromArray($input)->toArray());
+
+        $liberty->getOutput();
+
+        expect($liberty)->getEqualisationFee()->toBe($expected);
+    })->with([
+        '1 yr Property owner - Full Time - No Infringements' => [
+            [
+                'amount_required' => 50000,
+                'employment_type' => 'Full Time',
+                'credit_score_range' => 900,
+                'term_current_employment' => 5,
+                'term_previous_employment' => 20,
+                'credit_history' => 'No Infringements',
+                'residential_status' => 'Mortgage',
+                'term_current_residential' => 12,
+            ],
+            1000.0,
+        ],
+        '3 yrs Renter Private - Casual - No Infringements' => [
+            [
+                'amount_required' => 50000,
+                'employment_type' => 'Casual',
+                'credit_score_range' => 800,
+                'term_current_employment' => 6,
+                'term_previous_employment' => 30,
+                'credit_history' => 'No Infringements',
+                'residential_status' => 'Renter Private',
+                'term_current_residential' => 1,
+            ],
+            4500.0,
+        ],
+        'Property Owner - Casual - Paid Infringements' => [
+            [
+                'amount_required' => 50000,
+                'employment_type' => 'Casual',
+                'credit_score_range' => 500,
+                'term_current_employment' => 1,
+                'term_previous_employment' => 10,
+                'credit_history' => 'Paid Infringements',
+                'residential_status' => 'Mortagage',
+                'term_current_residential' => 27,
+            ],
+            5000.0,
+        ],
+        'No inputs' => [
+            [
+                'amount_required' => 0,
+                'employment_type' => '',
+                'credit_score_range' => 0,
+                'term_current_employment' => 0,
+                'term_previous_employment' => 0,
+                'credit_history' => '',
+                'residential_status' => '',
+                'term_current_residential' => 0,
+            ],
+            0.0,
+        ],
+    ]);
 });
