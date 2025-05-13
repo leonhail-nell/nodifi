@@ -4,6 +4,7 @@ import {
   AddSecurity,
   Amortisation,
   AmortisationCalculatorPage,
+  ApiSubmissions,
   ApplicationDetails,
   ApplicationLayout,
   BrokerageAndOriginationFeeInvoiceIndex,
@@ -24,6 +25,8 @@ import {
   SecuritiesIndex,
   Servicing,
   SubmitToLender,
+  SubmitViaApi,
+  SubmitViaApiResult,
   TaxInvoiceRequestIndex,
 } from '../pages';
 import { AddPolicy } from '../pages/Applications/Securities/AddPolicy.page';
@@ -32,7 +35,13 @@ import { BrokerHubProvider, NavigationProvider } from '../providers';
 import { businessApplicationRoutes } from './businessApplication.routes';
 import { commercialLendingRoutes } from './commercialLending.routes';
 import { individualApplicationRoutes } from './individualApplication.routes';
-import { ApplicationLoader, ApplicationQuoteLoader, EntitiesLoader, IndividualNodeLoader } from './loaders';
+import {
+  ApplicationLoader,
+  ApplicationQuoteLoader,
+  EntitiesLoader,
+  IndividualNodeLoader,
+  SubmissionAcknowledgementsLoader,
+} from './loaders';
 
 export const applicationRoutes = (): RouteObject[] => [
   {
@@ -77,6 +86,10 @@ export const applicationRoutes = (): RouteObject[] => [
           {
             path: 'amortisation',
             element: <Amortisation />,
+          },
+          {
+            path: 'api-submissions',
+            element: <ApiSubmissions />,
           },
           {
             path: 'entities',
@@ -185,6 +198,23 @@ export const applicationRoutes = (): RouteObject[] => [
       {
         path: 'submit-to-lender',
         element: <SubmitToLender />,
+      },
+      {
+        path: 'submission-acknowledgements',
+        element: <SubmissionAcknowledgementsLoader />,
+      },
+      {
+        path: 'submit-via-api',
+        children: [
+          {
+            index: true,
+            element: <SubmitViaApi />,
+          },
+          {
+            path: ':submission',
+            element: <SubmitViaApiResult />,
+          },
+        ],
       },
     ],
   },

@@ -128,6 +128,9 @@ export { RequirementsTable } from './Applications/FundingPositionTables/Requirem
 export { ServicingFinancialExpenses } from './Applications/ServicingExpensesDetails/ServicingFinancialExpenses.component';
 export { ServicingGeneralExpenses } from './Applications/ServicingExpensesDetails/ServicingGeneralExpenses.component';
 
+// Applications > SubmissionDetailsDrawer components
+export { SubmissionDetailsDrawer } from './Applications/SubmissionDetailsDrawer/SubmissionDetailsDrawer.component';
+
 // AssetFinanceExchange components
 export { AccountDetails } from './AssetFinanceExchange/AccountDetails.component';
 export { ClientDetails } from './AssetFinanceExchange/ClientDetails.component';

@@ -99,10 +99,14 @@ class LenderSubmitService extends ApplicationSubmitService
 
     private function createLenderSubmission(): ?LenderSubmission
     {
+        /** @var \App\User $user */
+        $user = static::$request->user();
+
         return $this->application->lenderSubmissions()->save(
             LenderSubmission::make()->forceFill([
                 'lender_id' => $this->application->loan->actualLender->id,
                 'active' => 1,
+                'submitted_by' => $user->id,
             ])
         );
     }

@@ -1038,6 +1038,7 @@ return [
         'Lender Submission Dispatched',
         'Lender Submission Successful',
         'Lender Submission Failed',
+        'Lender Submission Pending',
     ],
     'hybrid_option_tenants' => [
         'choice',

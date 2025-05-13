@@ -1,0 +1,12 @@
+{
+  "get": {
+    "enabled": {
+      "enabled": true,
+      "message": ""
+    },
+    "disabled": {
+      "enabled": false,
+      "message": "Error message"
+    }
+  }
+}

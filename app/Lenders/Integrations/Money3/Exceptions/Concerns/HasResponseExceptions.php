@@ -23,7 +23,7 @@ trait HasResponseExceptions
                 $response->status(),
                 $response->json('status') !== $response->status() ? sprintf('%s ', $response->json('status') ?: 'Status not provided') : '',
             ]),
-            'errors' => $response->json('errors') ?: 'Additional context not available',
+            'errors' => $response->json('errors') ?: ['submission' => ['Additional context not available']],
         ]);
     }
 }

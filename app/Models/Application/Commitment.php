@@ -26,7 +26,10 @@ class Commitment extends Model
         'commitmentable_type',
     ];
 
-    protected $fillable = [];
+    protected $fillable = [
+        'committer_user_id',
+        'application_id',
+    ];
 
     /**
      * @var array<string, string>

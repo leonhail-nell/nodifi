@@ -2,6 +2,9 @@
 
 namespace App\Lenders;
 
+use App\Enablement\Actions\CheckLenderSubmission;
+use App\Enablement\Exceptions\LenderSubmissionValidationException;
+use App\Features\NewSubmitViaApi;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
@@ -24,6 +27,7 @@ abstract class SubmitApplication extends BaseApi
         protected ?Encrypter $encrypter = null,
         protected ?User $authenticatedUser = null,
         protected ?LenderSubmission $lenderSubmission = null,
+        protected ?CheckLenderSubmission $checkLenderSubmission = null,
     ) {
         parent::__construct(...func_get_args());
 
@@ -39,6 +43,18 @@ abstract class SubmitApplication extends BaseApi
 
     protected function runLender()
     {
+        if ($this->authenticatedUser?->features()->active(NewSubmitViaApi::class)) {
+            try {
+                $this->checkLenderSubmission?->__invoke($this->application);
+            } catch (LenderSubmissionValidationException $e) {
+                $this->lenderSubmission?->update([
+                    'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
+                ]);
+
+                throw $e;
+            }
+        }
+
         try {
             $request = $this->makeRequest();
         } catch (ValidationException $e) {

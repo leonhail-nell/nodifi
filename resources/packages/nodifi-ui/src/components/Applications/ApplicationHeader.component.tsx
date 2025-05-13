@@ -10,6 +10,7 @@ import {
   useGetLenderFlow,
   useModal,
   useRoleTree,
+  useSubmitApiStatus,
   useSubmitCoPilotApplication,
   useSubmitToLender,
 } from '../../hooks';
@@ -33,6 +34,12 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     application,
     !applicationData?.applicationUserContext?.isCoPilotReferredBy
   );
+  const {
+    isFetching: isSubmitApiStatusFetching,
+    error: submitApiStatusError,
+    isError: isSubmitApiStatusError,
+  } = useSubmitApiStatus(application, !applicationData?.applicationUserContext?.isCoPilotReferredBy);
+
   const { isAccessible, currentUser } = useFeatureAccess();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
@@ -59,6 +66,20 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
   }, [
     applicationData?.applicationFormType,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    isAccessible,
+  ]);
+
+  const showSubmitViaApiButton = useMemo(() => {
+    return (
+      isAccessible('canSelectIntegrations') &&
+      applicationData?.applicationFormType !== EnumsApplicationsApplicationFormType.Commercial &&
+      !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
+      currentUser?.user.features.newSubmitViaApi
+    );
+  }, [
+    applicationData?.applicationFormType,
+    applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    currentUser?.user.features.newSubmitViaApi,
     isAccessible,
   ]);
 
@@ -111,6 +132,10 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     }
   }, [shouldNotRedirectToLenderFlow, submitToLender, application, addNotification, navigate, applicationData?.guid]);
 
+  const handleSubmitViaApi = useCallback(async () => {
+    navigate(`/v2/applications/${applicationData?.guid}/submission-acknowledgements`);
+  }, [navigate, applicationData?.guid]);
+
   const handleEditApplication = useCallback(
     (e: MouseEvent<HTMLElement>) => {
       if (!!applicationData?.applicationUserContext?.isEditApplicationDisabled) {
@@ -143,6 +168,17 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const applicationActionsMap = useMemo(
     () => [
+      ...(showSubmitViaApiButton
+        ? [
+            {
+              label: 'Submit via API',
+              onClick: handleSubmitViaApi,
+              disabled: isSubmitApiStatusFetching || isSubmitApiStatusError,
+              loading: isSubmitApiStatusFetching,
+              tooltip: submitApiStatusError?.response?.data?.message,
+            },
+          ]
+        : []),
       ...(showSubmitToLenderButton
         ? [
             {
@@ -179,6 +215,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     [
       showSubmitToLenderButton,
       handleSubmitToLender,
+      handleSubmitViaApi,
       isLenderFlowFetching,
       isSubmittingToLender,
       lenderFlow?.flow,
@@ -187,9 +224,13 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
       openSubmitCoPilotDialog,
       coPilotDisabled,
       isSubmittingCoPilot,
+      isSubmitApiStatusFetching,
+      showSubmitViaApiButton,
       applicationData?.applicationUserContext?.isEditApplicationDisabled,
       handleEditApplication,
       handleOpenMenu,
+      isSubmitApiStatusError,
+      submitApiStatusError?.response?.data?.message,
     ]
   );
 

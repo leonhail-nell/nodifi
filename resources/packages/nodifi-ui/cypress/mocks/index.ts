@@ -34,6 +34,7 @@ import { useCreateApplication } from './useCreateApplication.mock';
 import { useCreateApplicationQuote } from './useCreateApplicationQuote.mock';
 import { useCreateCoPilotApplication } from './useCreateCoPilotApplication.mock';
 import { useCreateLoanCalculator } from './useCreateLoanCalculator.mock';
+import { useCreateSubmissionAcknowledgements } from './useCreateSubmissionAcknowledgements.mock';
 import { useCreditPaper } from './useCreditPaper.mock';
 import { useCreditPaperGroupUsers } from './useCreditPaperGroupUsers.mock';
 import { useCreditPapers } from './useCreditPapers.mock';
@@ -64,7 +65,9 @@ import { useGetFinancialAnalysis } from './useGetFinancialAnalysis.mock';
 import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator.mock';
 import { useGetIndividualBusinessDetails } from './useGetIndividualBusinessDetails.mock';
 import { useGetLenderFlow } from './useGetLenderFlow.mock';
+import { useGetLenderSubmission } from './useGetLenderSubmission.mock';
 import { useGetLenderSubmissionNotes } from './useGetLenderSubmissionNotes.mock';
+import { useGetLenderSubmissions } from './useGetLenderSubmissions.mock';
 import { useGetLoanCalculator } from './useGetLoanCalculator.mock';
 import { useGetLoanSpecificDetails } from './useGetLoanSpecificDetails.mock';
 import { useGetOwnedReferralHub } from './useGetOwnedReferralHub.mock';
@@ -84,6 +87,7 @@ import { useGetReferrals } from './useGetReferrals.mock';
 import { useGetRoleTreeBusinesses } from './useGetRoleTreeBusinesses.mock';
 import { useGetSecurities } from './useGetSecurities.mock';
 import { useGetServicingDetails } from './useGetServicingDetails.mock';
+import { useGetSubmissionAcknowledgements } from './useGetSubmissionAcknowledgements.mock';
 import { useGetTheme } from './useGetTheme.mock';
 import { useGetUnmappedLiabilities } from './useGetUnmappedLiabilities.mock';
 import { useGlassGuide } from './useGlassGuide.mock';
@@ -113,6 +117,7 @@ import { useSimpleKYC } from './useSimpleKYC.mock';
 import { useStatementOfPosition } from './useStatementOfPosition.mock';
 import { useStatementOfPositionPrefillPersonAssetsLiabilities } from './useStatementOfPositionPrefillPersonAssetsLiabilities.mock';
 import { useStructure } from './useStructure.mock';
+import { useSubmitApiStatus } from './useSubmitApiStatus.mock';
 import { useSubmitCoPilotApplication } from './useSubmitCoPilotApplication.mock';
 import { useSuggestedTarget } from './useSuggestedTarget.mock';
 import { useTerminateAgreement } from './useTerminateAgreement.mock';
@@ -129,6 +134,10 @@ import { useValidatePrivacyAndCreditGuide } from './useValidatePrivacyAndCreditG
 import { useYTDPayCalculator } from './useYTDPayCalculator.mock';
 
 export const handlers = [
+  ...useSubmitApiStatus,
+  ...useGetLenderSubmission,
+  ...useGetSubmissionAcknowledgements,
+  ...useCreateSubmissionAcknowledgements,
   ...useApplication,
   ...useGetPayoutDetails,
   ...useGetLenderSubmissionNotes,
@@ -139,6 +148,7 @@ export const handlers = [
   ...usePersonAddresses,
   ...useAddSpv,
   ...useCopyableAddresses,
+  ...useGetLenderSubmissions,
   ...useCopyableAddressHistories,
   ...useIncomes,
   ...useIncome,

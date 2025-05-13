@@ -13,8 +13,8 @@ import { EnablementApplicationStatusStageOptions, Modal } from '../../constants'
 import { useApplication, useChangeApplicationStatus, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { ChangeApplicationStatusSchemaType, changeApplicationStatusSchema } from '../../schemas';
-import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 
 export const ChangeApplicationStatusDialog = () => {
   const { application } = useParams();

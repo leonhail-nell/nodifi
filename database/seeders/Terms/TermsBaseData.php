@@ -239,5 +239,28 @@ class TermsBaseData
             'description' => '',
             'content' => 'wisr/wisr-acknowledge-wisr-criteria-001.jsonc',
         ],
+
+        // Submit to Lender via API  Submission Acknowledgements
+
+        [
+            'slug' => 'privacy-disclosure-statements',
+            'description' => '',
+            'content' => 'submission-acknowledgements/privacy-disclosure-statements.jsonc',
+        ],
+        [
+            'slug' => 'privacy-disclosure-and-credit-guide-and-quote',
+            'description' => '',
+            'content' => 'submission-acknowledgements/privacy-disclosure-and-credit-guide-and-quote.jsonc',
+        ],
+        [
+            'slug' => 'cpd',
+            'description' => '',
+            'content' => 'submission-acknowledgements/cpd.jsonc',
+        ],
+        [
+            'slug' => 'bid',
+            'description' => '',
+            'content' => 'submission-acknowledgements/bid.jsonc',
+        ],
     ];
 }

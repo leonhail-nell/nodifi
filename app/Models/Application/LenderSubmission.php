@@ -2,11 +2,14 @@
 
 namespace App\Models\Application;
 
+use App\Data\UserListData;
+use App\Enums\LenderSlug;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Traits\PatchesJsonAttribute;
+use App\User;
 use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
@@ -24,6 +27,10 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * @property-read string $external_identifier
+ * @property-read ?UserListData $owner
+ * @property-read ?UserListData $submitted_by
+ * @property-read ?string $lender_portal_link
+ * @property-read array $submission_response
  */
 #[
     LodataIdentifier('LenderSubmissions'),
@@ -55,6 +62,7 @@ class LenderSubmission extends Model
 
     protected $fillable = [
         'connector_id',
+        'submitted_by',
         'other_lender_name',
         'external_reference',
         'active',
@@ -71,6 +79,7 @@ class LenderSubmission extends Model
         'application_id' => 'string',
         'lender_id' => 'string',
         'connector_id' => 'string',
+        'submitted_by' => 'string',
         'other_lender_name' => 'string',
         'active' => 'integer',
         'status' => 'string',
@@ -191,10 +200,68 @@ class LenderSubmission extends Model
         return $traces;
     }
 
+    public function isPending(): bool
+    {
+        return LenderSubmissionStatus::tryFrom($this->status)?->equals(LenderSubmissionStatus::lenderSubmissionPending()) ?: false;
+    }
+
     protected function externalIdentifier(): Attribute
     {
         return Attribute::make(
             get: fn () => "{$this->application?->guid}-{$this->id}"
         );
+    }
+
+    protected function owner(): Attribute
+    {
+        return Attribute::make(fn () => $this->connector?->owner ? UserListData::fromUser($this->connector->owner) : null);
+    }
+
+    protected function submittedBy(): Attribute
+    {
+        return Attribute::make(fn () => filled($id = $this->attributes['submitted_by'] ?? null)
+        ? ($user = User::find($id)) instanceof User
+            ? UserListData::fromUser($user)
+            : null
+        : null);
+    }
+
+    protected function lenderPortalLink(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => match ($this->lender?->slug) {
+                LenderSlug::Capital->value => 'https://driveonline.westpac.com.au/',
+                LenderSlug::Plenti->value => 'https://portal.plenti.com.au/',
+                LenderSlug::MoneyPlace->value => 'https://moneyplace.com.au/login',
+                LenderSlug::Westpac->value => 'https://driveonline.westpac.com.au/',
+                LenderSlug::Money3->value => 'https://auth.money3.com.au/',
+                LenderSlug::NowFinance->value => 'https://nowfinance.ibszone.com',
+                LenderSlug::Pepper->value => 'https://appflow.pepper.com.au/suite/sites/pepper-home?signin=native',
+                LenderSlug::FinanceOne->value => 'https://prime.financeone.com.au/',
+                LenderSlug::SocietyOne->value => 'https://broker.societyone.com.au/login/',
+                LenderSlug::Wisr->value => 'https://broker.wisr.com.au/',
+                default => null
+            }
+        );
+    }
+
+    protected function directApplicationLink(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => ! is_null($this->external_reference) ? match ($this->lender?->slug) {
+                LenderSlug::Capital->value => data_get($this->external_data, 'url'),
+                LenderSlug::Plenti->value => sprintf('https://portal.plenti.com.au/application/detail/%s', $this->external_reference),
+                LenderSlug::NowFinance->value => sprintf('https://nowfinance.ibszone.com/finance_applications/%s', $this->external_reference),
+                LenderSlug::FinanceOne->value => sprintf('https://prime.financeone.com.au/applications/submitted/%s', $this->external_reference),
+                LenderSlug::Wisr->value => sprintf('https://broker.wisr.com.au/loans/details/%s', $this->external_reference),
+                LenderSlug::Westpac->value => data_get($this->external_data, 'url'),
+                default => null
+            } : null
+        );
+    }
+
+    protected function submissionResponse(): Attribute
+    {
+        return Attribute::make(fn () => $this->external_data ?? []);
     }
 }

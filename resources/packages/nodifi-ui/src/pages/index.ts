@@ -21,6 +21,7 @@ export { NewApplicationQuote } from './ApplicationQuotes/NewApplicationQuote.pag
 
 // Applications
 export { Amortisation } from './Applications/Amortisation.page';
+export { ApiSubmissions } from './Applications/ApiSubmissions.page';
 export { ApplicationDetails } from './Applications/ApplicationDetails.page';
 export { ApplicationLayout } from './Applications/ApplicationLayout.page';
 export { CreditPapers } from './Applications/CreditPapers.page';
@@ -28,7 +29,10 @@ export { Feasibility } from './Applications/Feasibility.page';
 export { LoanDetails } from './Applications/LoanDetails.page';
 export { Quotes } from './Applications/Quotes.page';
 export { Servicing } from './Applications/Servicing.page';
+export { SubmissionAcknowledgements } from './Applications/SubmissionAcknowledgements.page';
 export { SubmitToLender } from './Applications/SubmitToLender.page';
+export { SubmitViaApi } from './Applications/SubmitViaApi.page';
+export { SubmitViaApiResult } from './Applications/SubmitViaApiResult.page';
 
 // Applications > Documents
 export { BrokerageAndOriginationFeeInvoiceIndex } from './Applications/Documents/BrokerageAndOriginationFeeInvoice.page';

@@ -143,4 +143,4 @@ it('handles rate estimate validation error', function () {
     $this->invokeAction(CheckRateEstimateStatus::class);
 
     expect($this->traveler->getWisrOfferId())->toBeNull();
-})->throws(RateEstimateException::class, '{"message":"Wisr rate estimate request was not successful: `200` - RateEstimateValidationError ","errors":"Additional context not available"}');
+})->throws(RateEstimateException::class, '{"message":"Wisr rate estimate request was not successful: `200` - RateEstimateValidationError ","errors":{"submission":["Additional context not available"]}}');

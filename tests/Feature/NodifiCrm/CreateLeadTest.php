@@ -439,7 +439,7 @@ it('will set the state value from the introducer for both the Account & Contact 
                 'LeadSource' => 'Referral - Asset Finance Exchange',
                 'IntroducerAccount__c' => '0059200000B4ZbxAAG',
                 'Introducer__c' => '0059200000B4ZbxAAG',
-                'ReferralType__c' => 'Tick n Flick'
+                'ReferralType__c' => 'Tick n Flick',
             ],
         ])->andReturn([
             'id' => 'abc123DEf',

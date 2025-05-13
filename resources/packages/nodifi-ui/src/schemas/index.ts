@@ -115,6 +115,7 @@ export * from './SetPeople.schema';
 export * from './StatementOfPosition.schema';
 export * from './StatementOfPositionForm.schema';
 export * from './StructuredPaymentsForm.schema';
+export * from './SubmissionAcknowledgement.schema';
 export * from './TemplateDetailsForm.schema';
 export * from './TickFlickCustomerDetailsForm.schema';
 export * from './TopSixLenders.schema';

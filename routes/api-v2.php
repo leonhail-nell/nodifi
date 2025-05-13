@@ -427,7 +427,13 @@ Route::middleware('auth:mycrm,api')->group(function () {
                 Route::post('print', Enablement\PrintApplicationController::class)->name('print');
                 Route::post('submit-to-lender', Enablement\SubmitToLenderController::class)->name('submit-to-lender');
                 Route::post('submit-copilot', Enablement\SubmitCoPilotController::class)->name('submit-copilot');
+
                 Route::get('lender-flow', Enablement\GetLenderFlowController::class)->name('lender-flow');
+
+                Route::get('submit-api-status', Enablement\GetSubmitApiStatusController::class)->name('submit-api-status');
+                Route::get('submission-acknowledgements', Enablement\GetSubmissionAcknowledgementsController::class)->name('submission-acknowledgements.index');
+                Route::post('submission-acknowledgements', Enablement\CreateSubmissionAcknowledgementsController::class)->name('submission-acknowledgements.store');
+
                 Route::post('/send-privacy-policy/{person:id}', Enablement\SendPrivacyPolicyController::class)->name('send-privacy-policy');
                 Route::get('files', Enablement\ApplicationFilesController::class)->name('files');
                 Route::get('payout-details', Enablement\GetPayoutDetailsController::class)->name('payout-details');
@@ -478,6 +484,11 @@ Route::middleware('auth:mycrm,api')->group(function () {
                     Route::post('{applicationQuote:id}/bid-preference', EnablementQuotes\SaveBidPreferenceController::class)->name('bid-preference.store');
                     Route::post('{applicationQuote:id}/bid-secondary-preference', EnablementQuotes\SaveBidSecondaryPreferenceController::class)->name('bid-secondary-preference.store');
                     Route::post('{applicationQuote:id}/cpdd-preference', EnablementQuotes\SaveCpddPreferenceController::class)->name('cpdd-preference.store');
+                });
+
+                Route::prefix('lender-submissions')->name('lender-submissions.')->group(function () {
+                    Route::get('/', Enablement\GetLenderSubmissionsController::class)->name('index');
+                    Route::get('{lenderSubmission:id}', Enablement\GetLenderSubmissionController::class)->name('show');
                 });
             });
         });

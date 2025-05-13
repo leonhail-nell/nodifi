@@ -135,5 +135,15 @@ class TermGroupsBaseData
                 'wisr-hard-credit-enquiry-001',
             ],
         ],
+        [
+            'slug' => 'submission-acknowledgements',
+            'description' => 'Used for Submit to Lender via API',
+            'terms' => [
+                'privacy-disclosure-statements',
+                'privacy-disclosure-and-credit-guide-and-quote',
+                'cpd',
+                'bid',
+            ],
+        ],
     ];
 }

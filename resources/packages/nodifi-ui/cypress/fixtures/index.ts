@@ -3,6 +3,7 @@ import accessibleGroups from './accessibleGroups.json';
 import accessibleUsers from './accessibleUsers.json';
 import accommodation from './accommodation.json';
 import addresses from './addresses.json';
+import apiSubmissions from './apiSubmissions.json';
 import applicants from './applicants.json';
 import application from './application.json';
 import applicationQuote from './applicationQuote.json';
@@ -64,6 +65,8 @@ import simpleKYC from './simpleKYC.json';
 import standaloneQuotes from './standaloneQuotes.json';
 import statementOfPosition from './statementOfPosition.json';
 import structure from './structure.json';
+import submissionAcknowledgements from './submissionAcknowledgements.json';
+import submitApiStatus from './submitApiStatus.json';
 import suggestedTarget from './suggestedTarget.json';
 import theme from './theme.json';
 import ytdCalculator from './ytdCalculator.json';
@@ -74,6 +77,7 @@ export {
   accessibleUsers,
   accommodation,
   addresses,
+  apiSubmissions,
   applicants,
   application,
   applicationQuote,
@@ -130,6 +134,8 @@ export {
   servicing,
   simpleKYC, standaloneQuotes, statementOfPosition,
   structure,
+  submissionAcknowledgements,
+  submitApiStatus,
   suggestedTarget,
   theme,
   ytdCalculator

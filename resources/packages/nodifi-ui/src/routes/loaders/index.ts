@@ -16,3 +16,4 @@ export { IndividualNodeLoader } from './IndividualNodeLoader.loader';
 export { NodeLoader } from './NodeLoader.loader';
 export { PeopleLoader } from './PeopleLoader.loader';
 export { ScenariosLoader } from './ScenariosLoader.loader';
+export { SubmissionAcknowledgementsLoader } from './SubmissionAcknowledgementsLoader.loader';

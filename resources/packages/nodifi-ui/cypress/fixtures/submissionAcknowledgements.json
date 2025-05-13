@@ -1,0 +1,43 @@
+{
+  "get": {
+    "initial": {
+      "acknowledgements": [
+        {
+          "id": "123",
+          "slug": "cpd",
+          "description": "",
+          "content": "CPD documents have been signed by the applicants and filed against the application."
+        },
+        {
+          "id": "456",
+          "slug": "privacy-disclosure-and-credit-guide-and-quote",
+          "description": "",
+          "content": "Privacy disclosure and credit guide and quote has been signed and filed against the application."
+        }
+      ]
+    },
+    "success": {
+      "acknowledgements": [
+        {
+          "id": "123",
+          "slug": "cpd",
+          "description": "",
+          "content": "CPD documents have been signed by the applicants and filed against the application."
+        },
+        {
+          "id": "456",
+          "slug": "privacy-disclosure-and-credit-guide-and-quote",
+          "description": "",
+          "content": "Privacy disclosure and credit guide and quote has been signed and filed against the application."
+        }
+      ]
+    },
+    "error": {
+      "errors": {
+        "submissions": [
+          "No active credentials for the selected lender."
+        ]
+      }
+    }
+  }
+}

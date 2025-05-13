@@ -1,6 +1,7 @@
 /// <reference types="@nodifi/types" />
 
 export * from './abn';
+export * from './apiSubmissions';
 export * from './assetFinanceExchange';
 export * from './bas';
 export * from './calculators';

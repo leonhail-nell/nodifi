@@ -6,6 +6,7 @@ import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
 import LanOutlined from '@mui/icons-material/LanOutlined';
 import Notes from '@mui/icons-material/Notes';
 import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
+import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import Wallet from '@mui/icons-material/Wallet';
 import { ChipProps } from '@mui/material/Chip';
 import {
@@ -201,5 +202,13 @@ export const AmortisationTabs: ApplicationTab[] = [
     label: 'Amortisation',
     route: 'amortisation',
     icon: CalendarMonth,
+  },
+];
+
+export const ApiSubmissionsTabs: ApplicationTab[] = [
+  {
+    route: 'api-submissions',
+    label: 'API Submissions',
+    icon: SendOutlinedIcon,
   },
 ];

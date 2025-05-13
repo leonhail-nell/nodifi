@@ -1,0 +1,164 @@
+{
+  "get": [
+    {
+      "id": "1027406862385315840",
+      "owner": {
+        "id": "1026340380840710144",
+        "name": "Nodifi Developer",
+        "username": "developer",
+        "email": "developer@nodifi.com.au"
+      },
+      "applicationId": "1026340624533966848",
+      "lenderId": "11",
+      "active": false,
+      "status": "Lender Submission Successful",
+      "statusLabel": "Success",
+      "externalReference": "edcf2e5b-9ddd-4d59-bd90-23413ce82f34",
+      "systemSubmissionReference": "8c5cff29-a370-3683-9541-1f560157831f-1027406862385315840",
+      "lenderPortalLink": "https://portal.plenti.com.au/",
+      "submissionResponse": [],
+      "lender": {
+        "id": 11,
+        "name": "Plenti",
+        "slug": "plenti",
+        "businessName": "Plenti RE Ltd",
+        "address": {
+          "streetNumber": "14",
+          "streetName": "Martin",
+          "streetType": "Place",
+          "suburb": "Sydney",
+          "state": "New South Wales",
+          "postcode": "2000",
+          "country": "Australia",
+          "full": "Level 5/14 Martin Place, Sydney, New South Wales, Australia, 2000"
+        }
+      },
+      "createdAt": "2025-03-20",
+      "updatedAt": "2025-03-20"
+    },
+    {
+      "id": "1027388636097306624",
+      "owner": {
+        "id": "1026340380840710144",
+        "name": "Nodifi Developer",
+        "username": "developer",
+        "email": "developer@nodifi.com.au"
+      },
+      "applicationId": "1026340624533966848",
+      "lenderId": "11",
+      "active": false,
+      "status": "Lender Submission Failed",
+      "statusLabel": "Failed",
+      "externalReference": "edcf2e5b-9ddd-4d59-bd90-23413ce82f34",
+      "systemSubmissionReference": "8c5cff29-a370-3683-9541-1f560157831f-1027388636097306624",
+      "lenderPortalLink": "https://portal.plenti.com.au/",
+      "submissionResponse": {},
+      "lender": {
+        "id": 11,
+        "name": "Plenti",
+        "slug": "plenti",
+        "businessName": "Plenti RE Ltd",
+        "address": {
+          "streetNumber": "14",
+          "streetName": "Martin",
+          "streetType": "Place",
+          "suburb": "Sydney",
+          "state": "New South Wales",
+          "postcode": "2000",
+          "country": "Australia",
+          "full": "Level 5/14 Martin Place, Sydney, New South Wales, Australia, 2000"
+        }
+      },
+      "createdAt": "2025-03-05",
+      "updatedAt": "2025-03-20"
+    },
+    {
+      "id": "1027407634918584320",
+      "owner": {
+        "id": "1026340380840710144",
+        "name": "Nodifi Developer",
+        "username": "developer",
+        "email": "developer@nodifi.com.au"
+      },
+      "applicationId": "1026340624533966848",
+      "lenderId": "25",
+      "active": true,
+      "status": "Lender Submission Failed",
+      "statusLabel": "Failed",
+      "externalReference": "edcf2e5b-9ddd-4d59-bd90-23413ce82f34",
+      "systemSubmissionReference": "8c5cff29-a370-3683-9541-1f560157831f-1027407634918584320",
+      "lenderPortalLink": "https://moneyplace.com.au/login",
+      "submissionResponse": {
+        "errors": {
+          "loanAmount": [
+            "'Loan Amount' must be between 10000 and 147000. You entered 8000."
+          ]
+        },
+        "reason": "Unable to submit Wisr application",
+        "message": "Unable to start Wisr rate estimate: `400` - "
+      },
+      "lender": {
+        "id": 25,
+        "name": "MoneyPlace",
+        "slug": "money-place",
+        "businessName": "Money Place Assets Pty Ltd",
+        "address": {
+          "streetNumber": "535",
+          "streetName": "Bourke",
+          "streetType": "Street",
+          "suburb": "Melbourne",
+          "state": "Victoria",
+          "postcode": "3000",
+          "country": "Australia",
+          "full": "Level 16/535 Bourke Street, Melbourne, Victoria, Australia, 3000"
+        }
+      },
+      "createdAt": "2025-02-19",
+      "updatedAt": "2025-03-20"
+    },
+    {
+      "id": "1027389666596950016",
+      "owner": {
+        "id": "1026340380840710144",
+        "name": "Nodifi Developer",
+        "username": "developer",
+        "email": "developer@nodifi.com.au"
+      },
+      "applicationId": "1026340624533966848",
+      "lenderId": "11",
+      "active": false,
+      "status": "Lender Submission Dispatched",
+      "statusLabel": "Processing",
+      "externalReference": "edcf2e5b-9ddd-4d59-bd90-23413ce82f34",
+      "systemSubmissionReference": "8c5cff29-a370-3683-9541-1f560157831f-1027389666596950016",
+      "lenderPortalLink": "https://portal.plenti.com.au/",
+      "submissionResponse": {
+        "errors": {
+          "loanAmount": [
+            "'Loan Amount' must be between 10000 and 147000. You entered 8000."
+          ]
+        },
+        "reason": "Unable to submit Wisr application",
+        "message": "Unable to start Wisr rate estimate: `400` - "
+      },
+      "lender": {
+        "id": 11,
+        "name": "Plenti",
+        "slug": "plenti",
+        "businessName": "Plenti RE Ltd",
+        "address": {
+          "streetNumber": "14",
+          "streetName": "Martin",
+          "streetType": "Place",
+          "suburb": "Sydney",
+          "state": "New South Wales",
+          "postcode": "2000",
+          "country": "Australia",
+          "full": "Level 5/14 Martin Place, Sydney, New South Wales, Australia, 2000"
+        }
+      },
+      "createdAt": "2025-01-20",
+      "updatedAt": "2025-03-20"
+    }
+  ]
+}
