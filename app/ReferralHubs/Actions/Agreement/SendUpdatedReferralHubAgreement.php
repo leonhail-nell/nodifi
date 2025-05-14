@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Mail;
 
 class SendUpdatedReferralHubAgreement
 {
-    public function __invoke(Group $group, ReferralHub $referralHub): void
+    public function __invoke(Group $group, ReferralHub $referralHub, bool $forMlp = false): void
     {
         $recipients = $group->referralAgreementExecutors();
 
@@ -25,7 +25,7 @@ class SendUpdatedReferralHubAgreement
 
         $recipients->each(
             fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
-                ->queue(new SendUpdatedReferralHubAgreementMailable($referralHub, $group, requestedBy: $executor))
+                ->queue(new SendUpdatedReferralHubAgreementMailable($referralHub, $group, requestedBy: $executor, forMlp: $forMlp))
         );
     }
 }

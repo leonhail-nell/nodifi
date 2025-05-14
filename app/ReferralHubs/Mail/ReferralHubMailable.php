@@ -23,6 +23,7 @@ abstract class ReferralHubMailable extends Mailable
         public Group $group,
         public ?User $requestedBy = null,
         public ?ReferralHubAgreement $agreement = null,
+        public bool $forMlp = false,
     ) {}
 
     protected function resolveRedirectUrl(string $urlPath = ''): string

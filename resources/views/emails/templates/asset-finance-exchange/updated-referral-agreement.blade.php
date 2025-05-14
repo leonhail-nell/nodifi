@@ -25,7 +25,16 @@
         margin-bottom: 12px;">
         This email is being sent to inform <strong>{{ $referralHubName }}</strong> has sent you an updated referral agreement.
     </p>
-    
+
+    @if($forMlp)
+        <p style="
+        overflow-wrap: break-word;
+        margin-top: 12px;
+        margin-bottom: 12px;">
+            This is in relation to the change LMG Asset communicated this week via email.
+        </p>
+    @endif
+
     <p style="
         overflow-wrap: break-word;
         margin-top: 12px;
@@ -39,6 +48,15 @@
         margin-bottom: 12px;">
          All existing referrals will continue to be processed under the active agreement when they were submitted.
     </p>
+
+    @if($forMlp)
+        <p style="
+        overflow-wrap: break-word;
+        margin-top: 12px;
+        margin-bottom: 12px;">
+            For any questions, please reach out to Jordan Mutton - <a href="mailto:jordan.mutton@lmg.broker">jordan.mutton@lmg.broker</a>
+        </p>
+    @endif
 </div>
 
 @include(
