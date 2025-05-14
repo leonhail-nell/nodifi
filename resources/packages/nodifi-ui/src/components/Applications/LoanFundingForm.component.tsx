@@ -72,13 +72,16 @@ export const LoanFundingForm = ({ control, watch, setValue }: LoanFundingFormPro
     [productType, requiredLoanAmount]
   );
 
-  const requiredAmountLabel = useMemo(
-    () =>
-      productType === EnumsApplicationsProductType.LeaseNovatedLease
-        ? 'Cost of Goods (Subject to GST)'
-        : 'Required Amount',
-    [productType]
-  );
+  const requiredAmountLabel = useMemo(() => {
+    switch (productType) {
+      case EnumsApplicationsProductType.LeaseNovatedLease:
+        return 'Cost of Goods (Subject to GST)';
+      case EnumsApplicationsProductType.RentalOperatingLease:
+        return 'Required Amount (Inc GST)';
+      default:
+        return 'Required Amount';
+    }
+  }, [productType]);
 
   const handleIsCarLoanChanged = useCallback(() => {
     setValue('lctApplies', false);

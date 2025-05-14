@@ -48,7 +48,8 @@ export const LoanRepaymentsSummary = ({ control, watch, calculations }: LoanRepa
 
   const regularRepaymentLabel = useMemo(
     () =>
-      productType === EnumsApplicationsProductType.LeaseNovatedLease
+      productType === EnumsApplicationsProductType.LeaseNovatedLease ||
+      productType === EnumsApplicationsProductType.RentalOperatingLease
         ? 'Regular Repayment (Ex GST & AKF)'
         : 'Regular Repayment (Ex AKF)',
     [productType]
