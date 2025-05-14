@@ -171,39 +171,4 @@ describe(AssociatePersonApplicants::class, function () {
             'priority' => 3,
         ]))->doesntExist())->toBeTrue();
     });
-
-    it('associates credit scores with applicants', function () {
-        $fixture = $this->fixture('lixi/package/loan-options-pkg-2d60ebd5-8dcb-4b55-bc58-b98080bf204e');
-
-        Arr::set($fixture, 'Package.Content.CreditReport', [
-            [
-                '@RiskScore' => 900,
-                '@Source' => 'Equifax Comprehensive Score',
-                '@x_Party' => 'person-5965c8ed-ac67-4eff-a8ff-47446c089438',
-            ],
-            [
-                '@RiskScore' => 850,
-                '@Source' => 'Equifax One Score',
-                '@x_Party' => 'person-5965c8ed-ac67-4eff-a8ff-47446c089438',
-            ],
-            [
-                '@RiskScore' => 861,
-                '@Source' => 'Equifax Veda Score',
-                '@x_Party' => 'person-5965c8ed-ac67-4eff-a8ff-47446c089438',
-            ],
-        ]);
-
-        $traveler = LixiTraveler::make()->setApplication(
-            $application = Application::factory()->withLoan()->create()
-        )->setLixiPackage(LixiPackage::make($fixture));
-
-        $this->invokeAction(AssociatePersonApplicants::class, $traveler);
-
-        expect($application->people()->where([
-            'email' => 'jack+2@loanoptions.ai',
-            'comprehensive_credit_score' => 900,
-            'one_score' => 850,
-            'one_to_one_score' => 861,
-        ]))->exists()->toBeTrue();
-    });
 });

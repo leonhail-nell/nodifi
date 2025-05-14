@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content;
 
+use App\Nodifi\Contracts\ReferencesEntity;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Enum\YesNo;
+use App\Nodifi\Lixi\Exceptions\InvalidReferenceException;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use Carbon\CarbonInterface;
 
-class CreditReport extends LixiDataTransferObject
+class CreditReport extends LixiDataTransferObject implements ReferencesEntity
 {
     use ParsesDates;
 
@@ -45,6 +47,13 @@ class CreditReport extends LixiDataTransferObject
             'ASICExtractDate' => $this->parseDate(data_get($parameters, 'ASICExtractDate')),
             'isRegisteredBusiness' => YesNo::tryFrom(data_get($parameters, 'isRegisteredBusiness')),
         ]));
+    }
+
+    public function reference(): string
+    {
+        throw_if(blank($this->x_Party), InvalidReferenceException::missingReference(static::class));
+
+        return $this->x_Party;
     }
 
     public function toNodifi(): array

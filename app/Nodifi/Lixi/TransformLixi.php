@@ -14,6 +14,7 @@ use App\Nodifi\Lixi\Actions\AssociateAttachments;
 use App\Nodifi\Lixi\Actions\AssociateCommercialLendingApplication;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicants;
+use App\Nodifi\Lixi\Actions\AssociateCreditReports;
 use App\Nodifi\Lixi\Actions\AssociateDefaultPerson;
 use App\Nodifi\Lixi\Actions\AssociateLead;
 use App\Nodifi\Lixi\Actions\AssociateLiabilities;
@@ -73,6 +74,7 @@ class TransformLixi
                 AssociateTrustApplicants::class,
                 AssociateDefaultPerson::class,
                 HydrateRoleTree::class,
+                AssociateCreditReports::class,
                 AssociateCommercialLendingApplication::class,
                 AssociateNonRealEstateAssets::class,
                 AssociateRealEstateAssets::class,

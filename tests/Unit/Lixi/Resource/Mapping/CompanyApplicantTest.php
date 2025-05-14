@@ -20,6 +20,7 @@ describe(CompanyApplicant::class, function () {
             'external_reference' => '91827364',
             'abn_number' => '123456789',
             'acn_number' => null,
+            'date_registered_gst' => null,
             'business_legal_name' => 'Company 1 Pty Ltd',
             'registered_business_name' => 'Company 1',
             'business_phone_number' => '0400000000',

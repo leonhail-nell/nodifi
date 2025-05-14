@@ -66,4 +66,18 @@ describe(AssociateCompanyApplicants::class, function () {
             fn (Business $business) => expect($business->financialScorecard())->not->toBeNull()
         );
     });
+
+    it('associates gst registration date', function () {
+        $fixture = $this->fixture('lixi/package/mycrm-company-asset-association');
+        $fixture['Package']['Content']['Application']['CompanyApplicant'][0]['@GSTRegisteredDate'] = '2000-07-01';
+
+        $traveler = LixiTraveler::make()->setApplication(
+            /** @var \App\Models\Application\Application */
+            $application = Application::factory()->withLoan()->create()
+        )->setLixiPackage(LixiPackage::make($fixture));
+
+        $this->invokeAction(AssociateCompanyApplicants::class, $traveler);
+
+        expect($application->businesses->first())->date_registered_gst->toDateString()->toBe('2000-07-01');
+    });
 });
