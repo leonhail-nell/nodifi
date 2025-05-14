@@ -15,7 +15,7 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('Box');
 
 beforeEach(function () {
     Queue::fake()->except([CreateFoldersForApplication::class]);
@@ -45,7 +45,7 @@ it('does not create folders when the folder name is temporarily reserved', funct
 });
 
 it('throws the correct error when the request fails', function () {
-    $this->expectExceptionMessage('Unable to create Box hierarchy (nodifi-cloud/nodifi/123456/applications/PARTNER FOLDER');
+    $this->expectExceptionMessage('Unable to create Box hierarchy (nodifi/123456/applications/PARTNER FOLDER');
 
     Saloon::fake([
         TokenRequest::class => MockResponse::fixture('box_token_request'),
@@ -69,7 +69,6 @@ it('does not create additional folders once a request has failed', function () {
     Saloon::fake([
         TokenRequest::class => MockResponse::fixture('box_token_request'),
         MockResponse::fixture('box_folder_conflict_error_item_in_use'),
-        MockResponse::fixture('box_folder_conflict_error_item_in_use'),
         MockResponse::fixture('box_folder_conflict_error_name_temporarily_reserved'),
         MockResponse::fixture('create_box_folder_partner'),
         MockResponse::fixture('create_box_folder_client'),
@@ -84,14 +83,13 @@ it('does not create additional folders once a request has failed', function () {
 
     CreateFoldersForApplication::dispatchSync($application);
 
-    Saloon::assertSentCount(4);
+    Saloon::assertSentCount(3);
     expect($application->refresh()->box)->toBeNull();
 });
 
 it('creates folders when the folders already exist', function () {
     Saloon::fake([
         TokenRequest::class => MockResponse::fixture('box_token_request'),
-        MockResponse::fixture('box_folder_conflict_error_item_in_use'),
         MockResponse::fixture('box_folder_conflict_error_item_in_use'),
         MockResponse::fixture('box_folder_conflict_error_item_in_use'),
         MockResponse::fixture('create_box_folder_partner'),

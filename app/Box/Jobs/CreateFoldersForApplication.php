@@ -36,7 +36,7 @@ class CreateFoldersForApplication implements ShouldQueue
         $b2bFolderName = sprintf('PARTNER FOLDER - %s', $this->application->guid);
         $b2cFolderName = 'CLIENT FILES';
 
-        $path = vsprintf('nodifi-cloud/%s/%s/applications/%s/%s', [
+        $path = vsprintf('%s/%s/applications/%s/%s', [
             getCurrentTenantSubDomain(),
             $this->application->group_id,
             $b2bFolderName,
