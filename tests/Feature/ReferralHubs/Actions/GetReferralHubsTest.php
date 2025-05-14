@@ -551,4 +551,21 @@ describe(GetReferralHubs::class, function () {
             ->first()
             ->id->toBe($open->first()->id);
     });
+
+    it('will always return a co-pilot hub even if loan type provided differs', function () {
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        $coPilot = ReferralHub::factory()
+            ->open()
+            ->supportsCoPilots()
+            ->create();
+
+        expect(app(GetReferralHubs::class)->__invoke($this->user, supportsCoPilot: true, loanType: ReferralHubLoanType::CommercialAsset))
+            ->toBeInstanceOf(Paginator::class)
+            ->toHaveCount(1)
+            ->first()
+            ->id->toBe($coPilot->id);
+    });
 });

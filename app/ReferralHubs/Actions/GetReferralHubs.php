@@ -30,6 +30,12 @@ class GetReferralHubs
             UserException::hasNoDefaultGroup($user)
         );
 
+        if($supportsCoPilot === true) {
+            return ReferralHub::orderBy('name')
+                ->supportsCoPilot()
+                ->paginate();
+        }
+
         return ReferralHub::orderBy('name')
             // By default, only show referral hubs that are open to receiving referrals
             ->acceptingReferrals()
