@@ -242,4 +242,8 @@ export const IndustryEnumMap = {
   ],
 };
 
-export const LendersWithoutFlow = [EnumsLenderSlug.Westpac.valueOf(), EnumsLenderSlug.Capital.valueOf()];
+export const LendersWithoutFlow: string[] = [
+  EnumsLenderSlug.Westpac,
+  EnumsLenderSlug.Capital,
+  EnumsLenderSlug.Macquarie,
+];
