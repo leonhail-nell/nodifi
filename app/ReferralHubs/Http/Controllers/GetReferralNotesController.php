@@ -8,7 +8,7 @@ use App\Enums\RequestHeader;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\ReferralHubs\Http\Requests\GetReferralNotesRequest;
-use App\ReferralHubs\Http\Responses\GetReferralNoteResponse;
+use App\ReferralHubs\Http\Responses\ReferralNoteResponse;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 use Dedoc\Scramble\Attributes\PathParameter;
@@ -48,7 +48,7 @@ final class GetReferralNotesController extends Controller
         Gate::forUser($request->referrer())
             ->authorize('view', $referral);
 
-        return GetReferralNoteResponse::collection(
+        return ReferralNoteResponse::collection(
             $referral
                 ->brokerNotes()
                 ->public()

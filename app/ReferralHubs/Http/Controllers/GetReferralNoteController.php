@@ -9,7 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Note;
 use App\ReferralHubs\Http\Requests\GetReferralNoteRequest;
-use App\ReferralHubs\Http\Responses\GetReferralNoteResponse;
+use App\ReferralHubs\Http\Responses\ReferralNoteResponse;
 use Dedoc\Scramble\Attributes\Group;
 use Dedoc\Scramble\Attributes\HeaderParameter;
 use Dedoc\Scramble\Attributes\PathParameter;
@@ -61,6 +61,6 @@ final class GetReferralNoteController extends Controller
         // Don't allow access to private notes
         Gate::allowIf($brokerNote->public);
 
-        return GetReferralNoteResponse::make($brokerNote);
+        return ReferralNoteResponse::make($brokerNote);
     }
 }

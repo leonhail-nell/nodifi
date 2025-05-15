@@ -10,7 +10,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * @mixin \App\Models\Application\Note
  */
-final class GetReferralNoteResponse extends JsonResource
+final class ReferralNoteResponse extends JsonResource
 {
     public function toArray(Request $request): array
     {

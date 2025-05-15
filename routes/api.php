@@ -56,6 +56,7 @@ use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Models\Application\Application;
 use App\Models\Application\Note;
 use App\ReferralHubs\Http\Controllers\CreateReferralController;
+use App\ReferralHubs\Http\Controllers\CreateReferralNoteController;
 use App\ReferralHubs\Http\Controllers\GetAvailableHubsController;
 use App\ReferralHubs\Http\Controllers\GetReferralController;
 use App\ReferralHubs\Http\Controllers\GetReferralNoteController;
@@ -114,6 +115,7 @@ Route::middleware([
             Route::prefix('{referral:guid}')->group(function () {
                 Route::get('/', GetReferralController::class)->name('get');
                 Route::get('notes', GetReferralNotesController::class)->name('notes');
+                Route::post('notes', CreateReferralNoteController::class)->name('notes.create');
                 Route::get('notes/{brokerNote:id}', GetReferralNoteController::class)->name('notes.show');
             });
         });

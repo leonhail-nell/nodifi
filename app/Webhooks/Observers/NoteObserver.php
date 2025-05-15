@@ -29,6 +29,11 @@ final class NoteObserver extends ConditionalWebhookObserver
             ->active()
             ->forEvent('notes.created')
             ->each(function (WebhookSubscription $webhookSubscription) use ($note) {
+                // Don't send the webhook if the note was created by the referrer.
+                if ($webhookSubscription->group_id === $note->createdBy->defaultGroup?->id) {
+                    return;
+                }
+
                 $this->dispatchWebhook(
                     subscription: $webhookSubscription,
                     payloadFactory: fn (UuidInterface $uuid) => ReferralChanged::noteCreated($uuid, $note),
