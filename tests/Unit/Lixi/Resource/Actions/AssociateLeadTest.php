@@ -155,8 +155,9 @@ describe(AssociateLead::class, function () {
             ->lead->expanded->toBe(1);
     });
 
-    it('will trigger a job to send to NodifiCRM as an opportunity when sent to our LMGAF Referral Hub', function () {
+    it('will trigger a job to send to NodifiCRM as an opportunity when sent a hub id set in config', function () {
         $this->withoutDefer();
+
         Queue::fake([
             PushApplicationToNodifiCrm::class,
             PushLeadToNodifiCrm::class,
@@ -167,8 +168,11 @@ describe(AssociateLead::class, function () {
             ->withReferralAgreementExecutor()
             ->create([
                 'name' => 'LMGAF',
-                'supports_co_pilot' => true,
             ]);
+
+        config()->set('referral-hubs.hub_ids_direct_opportunity_creation', [
+            $lmgaf->id,
+        ]);
 
         $traveler = LixiTraveler::make()
             ->setApplication(Application::factory()->for($lmgaf->group)->referred()->for($lmgaf, 'referredTo')->create())

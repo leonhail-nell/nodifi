@@ -94,4 +94,6 @@ return [
             ],
         ],
     ],
+
+    'hub_ids_direct_opportunity_creation' => explode(',', env('HUBS_NODIFICRM_OPPORTUNITY_CREATION', '') ?: ''),
 ];

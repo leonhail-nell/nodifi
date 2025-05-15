@@ -214,8 +214,9 @@ class AssociateLead extends LixiAction
     {
         Created::dispatch($lead);
 
+
         if (filled($lead->application) && $lead->application->group?->usesNodifiCrm() && $lead->form?->isMyCrmTickFlick()) {
-            defer(fn () => match ($this->traveler->getReferralHub()?->supports_co_pilot) {
+            defer(fn () => match (in_array($this->traveler->getReferralHub()?->id ?: '', config('referral-hubs.hub_ids_direct_opportunity_creation'))) {
                 true => PushApplicationToNodifiCrm::dispatch($lead->application),
                 default => PushLeadToNodifiCrm::dispatch($lead),
             });
