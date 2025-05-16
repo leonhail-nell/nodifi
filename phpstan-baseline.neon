@@ -531,11 +531,6 @@ parameters:
 			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php
 
 		-
-			message: "#^Method App\\\\Actions\\\\Fortify\\\\RedirectToTwoFactorSetup\\:\\:prepareTwoFactorSetupRequiredResponse\\(\\) should return Illuminate\\\\Http\\\\RedirectResponse\\|Illuminate\\\\Http\\\\Response but returns Illuminate\\\\Http\\\\JsonResponse\\|Illuminate\\\\Http\\\\RedirectResponse\\.$#"
-			count: 1
-			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php
-
-		-
 			message: "#^Parameter \\#1 \\$user of method App\\\\Actions\\\\Fortify\\\\RedirectToTwoFactorSetup\\:\\:enforcesTwoFactorForUser\\(\\) expects App\\\\User, App\\\\User\\|null given\\.$#"
 			count: 1
 			path: app/Actions/Fortify/RedirectToTwoFactorSetup.php

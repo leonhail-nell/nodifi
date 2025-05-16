@@ -7,12 +7,12 @@ import {
   TableContainer,
   TableHead,
   TablePagination,
+  TableRow,
   Typography,
 } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
-import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
 export const DashboardTable = ({
   page = 0,
@@ -36,9 +36,9 @@ export const DashboardTable = ({
       {referrals && referrals.length > 0 ? (
         <Table data-testid={'dashboard-table'} stickyHeader aria-label="sticky table">
           <TableHead>
-            <StyledTableRow>
+            <TableRow>
               <TableCell>Name</TableCell>
-              <TableCell width={150}>Business Use</TableCell>
+              <TableCell width={250}>Business Use</TableCell>
               <TableCell width={150} align={'right'}>
                 Amount
               </TableCell>
@@ -49,12 +49,12 @@ export const DashboardTable = ({
               <TableCell>Partner</TableCell>
               <TableCell>Type</TableCell>
               <TableCell width={200}>Stage</TableCell>
-            </StyledTableRow>
+            </TableRow>
           </TableHead>
           <TableBody>
             {referrals.map((referral) => {
               return (
-                <StyledTableRow
+                <TableRow
                   hover
                   tabIndex={-1}
                   key={referral.id}
@@ -91,7 +91,7 @@ export const DashboardTable = ({
                       label={referral.status}
                     />
                   </TableCell>
-                </StyledTableRow>
+                </TableRow>
               );
             })}
           </TableBody>

@@ -19,6 +19,20 @@ return Application::configure(basePath: dirname(__DIR__))
         // channels: __DIR__.'/../routes/channels.php',
         health: '/up',
         then: function () {
+            if (isAssetFinanceExchange()) {
+                Route::middleware([
+                    'universal',
+                    'web',
+                ])->group(__DIR__.'/../routes/asset-finance-exchange.php');
+            }
+
+            if (isPartnerPortal()) {
+                Route::middleware([
+                    'universal',
+                    'web',
+                ])->group(__DIR__.'/../routes/partner-portal.php');
+            }
+
             Route::middleware([
                 'universal',
                 'tenant',
@@ -83,6 +97,8 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Http\Middleware\HandleCors::class,
             \App\Http\Middleware\HandleCors::class,
         );
+
+        $middleware->statefulApi();
 
         $middleware->alias([
             'auth.guest' => \App\Http\Middleware\AuthenticateWithGuest::class,

@@ -23,6 +23,8 @@ resources/packages/nodifi-types/src/enums.ts
 /coverage
 /node_modules
 /public/build
+/public/asset-finance-exchange
+/public/nodifi-inertia
 /public/hot
 /public/release
 /public/storage
@@ -31,7 +33,6 @@ resources/packages/nodifi-types/src/enums.ts
 /public/widget
 /public/nodifi-modules
 /public/*nodifi-inertia
-/public/
 /storage/*.key
 /storage/*.pem
 /storage/tenant*

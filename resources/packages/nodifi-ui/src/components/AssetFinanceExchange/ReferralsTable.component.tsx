@@ -1,4 +1,4 @@
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { DashboardDefaultFilter } from '../../constants';
 import { useDebounce, useFeatureAccess, usePaginatedReferrals } from '../../hooks';
@@ -49,26 +49,26 @@ export const ReferralsTable = ({ referralHubs }: { referralHubs: App.ReferralHub
   );
 
   return (
-    <>
+    <Box>
       <Typography variant={'h3'}>Deals</Typography>
-      <Stack>
-        <SearchField
-          onSearch={(value) => setSearchTerm(value)}
-          endInputAdornment={
-            <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
-              <Typography variant="small" noWrap>
-                {total} {total === 1 ? 'Result' : 'Results'}
-              </Typography>
-              <DashboardFilters
-                filter={filter}
-                onChange={handleChangeFilter}
-                onClear={handleClear}
-                referralHubs={referralHubs}
-                showUserFilter={isAccessible('canSelectAppOwnerOthers')}
-              />
-            </Stack>
-          }
-        />
+      <SearchField
+        onSearch={(value) => setSearchTerm(value)}
+        endInputAdornment={
+          <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
+            <Typography variant="small" noWrap>
+              {total} {total === 1 ? 'Result' : 'Results'}
+            </Typography>
+            <DashboardFilters
+              filter={filter}
+              onChange={handleChangeFilter}
+              onClear={handleClear}
+              referralHubs={referralHubs}
+              showUserFilter={isAccessible('canSelectAppOwnerOthers')}
+            />
+          </Stack>
+        }
+      />
+      <Box sx={{ width: '100%' }}>
         <DashboardTable
           page={page}
           perPage={perPage}
@@ -77,7 +77,7 @@ export const ReferralsTable = ({ referralHubs }: { referralHubs: App.ReferralHub
           total={total}
           referrals={data?.data ?? []}
         />
-      </Stack>
-    </>
+      </Box>
+    </Box>
   );
 };

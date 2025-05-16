@@ -5,5 +5,6 @@ export * from './pages';
 export * from './providers';
 export * from './routes';
 export * from './schemas';
+export { ThemeProvider } from './themes/ThemeProvider';
 export * from './types';
 export * from './utils';

@@ -1,3 +1,5 @@
+import '@/css/fonts';
+import '@/css/styles.css';
 import { AppRouter } from '@/routes';
 import { AppProvider } from './AppProvider';
 

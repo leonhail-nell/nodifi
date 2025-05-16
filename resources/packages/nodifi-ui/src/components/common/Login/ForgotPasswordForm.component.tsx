@@ -1,0 +1,94 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, Stack, TextField, Typography } from '@mui/material';
+import { useCallback, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { Link } from 'react-router-dom';
+import { z } from 'zod';
+import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { AuthLayout } from './AuthLayout.component';
+
+const forgotPasswordFormSchema = z.object({
+  email: z.string().email('Invalid email address'),
+});
+
+type ForgotPasswordFormProps = {
+  backToLoginPath: string;
+  onSubmit: (email: string) => void;
+};
+
+export const ForgotPasswordForm = ({ backToLoginPath, onSubmit }: ForgotPasswordFormProps) => {
+  const [sent, setSent] = useState(false);
+  const [email] = useState('bob@gmail.com');
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<{
+    email: string;
+  }>({
+    defaultValues: {
+      email: '',
+    },
+    resolver: zodResolver(forgotPasswordFormSchema),
+  });
+
+  const onSubmitForm = useCallback(() => {
+    handleSubmit(
+      ({ email }) => {
+        onSubmit(email);
+        setSent(true);
+      },
+      (errors) => console.error('Form errors:', errors)
+    )();
+
+    setSent(true);
+    onSubmit(email);
+  }, [email, handleSubmit, onSubmit]);
+
+  if (sent) {
+    return (
+      <AuthLayout backToLoginPath={backToLoginPath}>
+        <Typography variant="h2">Password Reset Sent</Typography>
+
+        <Typography>
+          {`If an account exists for ${email} a password reset email will be sent with instructions to reset your
+          password.`}
+        </Typography>
+
+        <Typography>Password reset links are valid for 48 hours.</Typography>
+
+        <Link to={backToLoginPath}>
+          <Button variant={'contained'} color={'primary'}>
+            Back To Login
+          </Button>
+        </Link>
+      </AuthLayout>
+    );
+  }
+
+  return (
+    <AuthLayout backToLoginPath={backToLoginPath}>
+      <Typography variant="h2">Forgot Password?</Typography>
+
+      <Typography>
+        If you have forgotten your password you can enter your email address below to receive an email with instructions
+        to reset your password.
+      </Typography>
+
+      <FieldWrapper
+        fieldId={'email'}
+        label={'Email Address'}
+        error={!!errors.email}
+        errorMessage={errors.email?.message}
+        renderField={(error, id) => <TextField id={id} fullWidth {...register('email')} error={error} />}
+      />
+
+      <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
+        <Button variant={'contained'} color={'primary'} onClick={onSubmitForm}>
+          Next
+        </Button>
+      </Stack>
+    </AuthLayout>
+  );
+};

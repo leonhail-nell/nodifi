@@ -3,8 +3,6 @@
 use Illuminate\Support\Facades\Facade;
 
 return [
-    'vite_bundle' => env('VITE_BUNDLE', 'nodifi-inertia'),
-
     'processing_platform' => env('PROCESSING_PLATFORM', 'salesforce'),
 
     'requests_per_minute' => env('APP_REQUESTS_PER_MINUTE', 60),
@@ -19,6 +17,8 @@ return [
 
     'afx_domains' => array_merge(explode(',', env('AFX_DOMAINS') ?: ''), ['assetfinanceexchange.com.au', 'assetfinance.exchange']),
 
+    'partner_portal_domains' => array_merge(explode(',', env('PARTNER_PORTAL_DOMAINS') ?: ''), ['partner-portal.test']),
+
     'aliases' => Facade::defaultAliases()->merge([
         'NodifiData' => App\Nodifi\Facades\NodifiData::class,
         'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
@@ -28,8 +28,8 @@ return [
     ])->toArray(),
 
     'bundle_config' => [
-        'oauth_domain' => env('APP_OAUTH_DOMAIN', ''),
-        'oauth_client_id' => env('APP_OAUTH_CLIENT_ID', ''),
+        'auth_url' => env('APP_AUTH_URL', ''),
         'api_url' => env('APP_API_URL', ''),
+        'app_name' => env('APP_PLATFORM_NAME', 'Nodifi'),
     ],
 ];

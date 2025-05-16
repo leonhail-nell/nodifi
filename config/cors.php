@@ -27,6 +27,8 @@ return [
         '*.2nodificloud.com',
         '*.3nodificloud.com',
         '*.dev-nodifi.com.au',
+        '*.asset-finance-exchange.test',
+        '*.partner-portal.test',
     ]))->filter()->toArray(),
 
     'excepted_routes' => [
@@ -37,4 +39,6 @@ return [
         '/widget/submit',
         '/nodifi-react/remoteEntry.js',
     ],
+
+    'supports_credentials' => true,
 ];

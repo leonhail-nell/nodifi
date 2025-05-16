@@ -31,25 +31,7 @@ class FortifyServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        Fortify::loginView(function () {
-            return Inertia::render(isAfx() ? 'Afx/Auth/LoginPage' : 'Auth/LoginPage', [
-                'canResetPassword' => Route::has('password.request'),
-                'status' => session('status'),
-            ]);
-        });
-
-        Fortify::requestPasswordResetLinkView(function () {
-            return Inertia::render(isAfx() ? 'Afx/Auth/ForgotPasswordPage' : 'Auth/ForgotPasswordPage', [
-                'status' => session('status'),
-            ]);
-        });
-
-        Fortify::resetPasswordView(function (Request $request) {
-            return Inertia::render(isAfx() ? 'Afx/Auth/ResetPasswordPage' : 'Auth/ResetPasswordPage', [
-                'email' => $request->input('email'),
-                'token' => $request->route('token'),
-            ]);
-        });
+        $this->bootViews();
 
         Fortify::authenticateUsing(function (Request $request) {
             $user = User::where('email', $request->input(Fortify::username()))
@@ -80,14 +62,6 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
-        Fortify::confirmPasswordView(function () {
-            return Inertia::render(isAfx() ? 'Afx/Auth/ConfirmPasswordPage' : 'Auth/ConfirmPasswordPage');
-        });
-
-        Fortify::twoFactorChallengeView(function () {
-            return Inertia::render(isAfx() ? 'Afx/Auth/TwoFactorChallenge' : 'Auth/TwoFactorChallenge');
-        });
-
         RateLimiter::for('login', function (Request $request) {
             $email = (string) $request->email;
 
@@ -115,6 +89,37 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
     }
 
+    public function bootViews(): void
+    {
+        Fortify::loginView(function () {
+            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/LoginPage' : 'Auth/LoginPage', [
+                'canResetPassword' => Route::has('password.request'),
+                'status' => session('status'),
+            ]);
+        });
+
+        Fortify::requestPasswordResetLinkView(function () {
+            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/ForgotPasswordPage' : 'Auth/ForgotPasswordPage', [
+                'status' => session('status'),
+            ]);
+        });
+
+        Fortify::resetPasswordView(function (Request $request) {
+            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/ResetPasswordPage' : 'Auth/ResetPasswordPage', [
+                'email' => $request->input('email'),
+                'token' => $request->route('token'),
+            ]);
+        });
+
+        Fortify::confirmPasswordView(function () {
+            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/ConfirmPasswordPage' : 'Auth/ConfirmPasswordPage');
+        });
+
+        Fortify::twoFactorChallengeView(function () {
+            return $this->appView() ?? Inertia::render(isAfx() ? 'Afx/Auth/TwoFactorChallenge' : 'Auth/TwoFactorChallenge');
+        });
+    }
+
     public function register(): void
     {
         $this->app->extend(
@@ -127,5 +132,16 @@ class FortifyServiceProvider extends ServiceProvider
     {
         return ($user->isAfxUser() && isAfx())
             || ($user->isNodifiUser() && isNodifi());
+    }
+
+    private function appView()
+    {
+        if (isAssetFinanceExchange()) {
+            return view('afx');
+        }
+
+        if (isPartnerPortal()) {
+            return view('partner-portal');
+        }
     }
 }

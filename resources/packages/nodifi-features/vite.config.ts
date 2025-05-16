@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'esnext',
       outDir: 'dist',
-      emptyOutDir: true,
+      emptyOutDir: false,
       sourcemap: process.env.NODE_ENV === 'development',
       lib: {
         entry: 'src/index.ts',

@@ -4,9 +4,9 @@ declare global {
   interface Window {
     inertiaToken: string;
     appConfig: {
-      oauthDomain: string;
-      oauthClientId: string;
+      authUrl: string;
       apiUrl: string;
+      appName: string;
     };
     auth: {
       authStateManager: {

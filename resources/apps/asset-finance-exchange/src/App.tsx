@@ -1,0 +1,50 @@
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
+import { AuthProvider } from '@nodifi/auth';
+import i18next, { I18nextProvider } from '@nodifi/i18n';
+import { LayoutProvider, NotificationsProvider, ThemeProvider } from '@nodifi/ui';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { useState } from 'react';
+import './App.css';
+import { AssetFinanceExchangeBrowserRoutes } from './routes';
+
+const App = () => {
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 1000 * 60,
+            refetchOnWindowFocus: false,
+            retry: false,
+            networkMode: 'always',
+          },
+          mutations: {
+            networkMode: 'always',
+          },
+        },
+      })
+  );
+
+  return (
+    <LocalizationProvider dateAdapter={AdapterDateFns}>
+      <QueryClientProvider client={queryClient}>
+        <ReactQueryDevtools />
+        <AuthProvider>
+          <I18nextProvider i18n={i18next}>
+            <ThemeProvider afx>
+              <NotificationsProvider>
+                <LayoutProvider>
+                  <AssetFinanceExchangeBrowserRoutes />
+                </LayoutProvider>
+              </NotificationsProvider>
+            </ThemeProvider>
+          </I18nextProvider>
+        </AuthProvider>
+      </QueryClientProvider>
+    </LocalizationProvider>
+  );
+};
+
+export default App;

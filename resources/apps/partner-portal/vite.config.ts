@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react-swc';
+import laravel from 'laravel-vite-plugin';
 import { resolve } from 'path';
 import { defineConfig, loadEnv } from 'vite';
 
@@ -6,7 +7,17 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   return {
-    plugins: [react()],
+    plugins: [
+      laravel({
+        publicDirectory: '../../../public',
+        hotFile: '../../../public/hot',
+        input: './src/main.tsx',
+        buildDirectory: 'partner-portal',
+        detectTls: true,
+        refresh: true,
+      }),
+      react(),
+    ],
     build: {
       target: 'esnext',
       sourcemap: env.NODE_ENV === 'development',

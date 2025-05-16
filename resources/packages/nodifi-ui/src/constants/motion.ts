@@ -3,17 +3,22 @@ export const EasingValue = {
   Spring: [0.175, 0.85, 0.2, 1.15],
   Linear: [0, 0, 1, 1],
 } as const;
+export type KeyOfEasingValue = keyof typeof EasingValue;
+export type TypeOfEasingValue = (typeof EasingValue)[KeyOfEasingValue];
 
 export const MotionDefaults = {
   Type: 'slide',
   Initial: 'exit',
 } as const;
+export type KeyOfMotionDefaults = keyof typeof MotionDefaults;
+export type TypeOfMotionDefaults = (typeof MotionDefaults)[KeyOfMotionDefaults];
 
 export type MotionDirection = 'up' | 'down' | 'left' | 'right';
 
 export interface CustomMotion {
   value: string | number;
   direction?: MotionDirection;
+  ease?: TypeOfEasingValue;
 }
 
 export const createFadeMotion = (custom: CustomMotion, duration = 0.1) => ({
@@ -22,20 +27,20 @@ export const createFadeMotion = (custom: CustomMotion, duration = 0.1) => ({
   transition: { duration, ease: EasingValue.Default },
 });
 
-export const createSlideMotion = (custom: CustomMotion, duration = 0.2) => ({
+export const createSlideMotion = (custom: CustomMotion, duration = 0.2, ease = EasingValue.Default) => ({
   x: custom.direction === 'left' ? -custom.value : custom.direction === 'right' ? custom.value : 0,
   y: custom.direction === 'up' ? -custom.value : custom.direction === 'down' ? custom.value : 0,
-  transition: { duration, ease: EasingValue.Default },
+  transition: { duration, ease: custom.ease ?? ease },
 });
 
-export const createRotateMotion = (custom: CustomMotion, duration: 0.2) => ({
+export const createRotateMotion = (custom: CustomMotion, duration: 0.2, ease = EasingValue.Spring) => ({
   transform: `rotate(${custom.value ?? 180}deg)`,
-  transition: { duration, ease: EasingValue.Spring },
+  transition: { duration, ease: custom.ease ?? ease },
 });
 
-export const createStretchMotion = (custom: CustomMotion, duration = 0.2) => ({
+export const createStretchMotion = (custom: CustomMotion, duration = 0.2, ease = EasingValue.Spring) => ({
   width: custom.value ?? '100%',
-  transition: { duration, ease: EasingValue.Spring },
+  transition: { duration, ease: custom.ease ?? ease },
 });
 
 export const createSpinMotion = (custom: CustomMotion, duration = 1) => ({

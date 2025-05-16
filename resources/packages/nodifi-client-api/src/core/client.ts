@@ -7,8 +7,8 @@ export const createBaseClient = (config: ClientApiConfig): AxiosInstance => {
   const { apiUrl } = config;
 
   const axiosInstance = axios.create({
-    baseURL: apiUrl,
-    withCredentials: false,
+    baseURL: `${apiUrl}`,
+    withCredentials: true,
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",

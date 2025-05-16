@@ -9,8 +9,10 @@
     "pdf": "npx mix",
     "generate": "php -d memory_limit=-1 artisan app:generate-typescript && php artisan trail:generate",
     "lint": "turbo lint",
+    "lint:fix": "turbo lint -- --fix",
     "typecheck": "turbo typecheck",
     "test:vitest": "turbo test",
+    "app:asset-finance-exchange": "turbo dev --filter @nodifi/asset-finance-exchange",
     "app:inertia": "turbo dev --filter @nodifi/inertia",
     "app:partner-portal": "turbo dev --filter @nodifi/partner-portal",
     "build": "turbo build"
@@ -40,6 +42,7 @@
     "eslint-plugin-prettier": "^5.2.3",
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
     "eslint-plugin-unused-imports": "^4.1.4",
     "globals": "^16.0.0",
     "prettier": "^3.5.3",

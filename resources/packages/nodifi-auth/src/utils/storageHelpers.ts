@@ -1,3 +1,4 @@
+//TODO This is not being used anymore
 export const removeFromStorage = (items: string[]) => {
   items.forEach((item) => localStorage.removeItem(item));
 };

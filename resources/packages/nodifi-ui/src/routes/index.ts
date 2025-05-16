@@ -11,7 +11,6 @@ export { equifaxRoutes } from './equifax.routes';
 export { exposedNodifiRoutes } from './exposedNodifiRoutes.routes';
 export { feasibilityRoutes } from './feasibility.routes';
 export { individualApplicationRoutes } from './individualApplication.routes';
-export { loginRoutes } from './loginRoutes.routes';
 export { newReferralRoutes } from './newReferralRoutes.routes';
 export { nodifiToolsRoutes } from './nodifiTools.routes';
 export { quotesRoutes } from './quotes.routes';

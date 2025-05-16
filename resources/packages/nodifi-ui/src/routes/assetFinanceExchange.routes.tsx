@@ -1,9 +1,8 @@
 import { RouteObject } from 'react-router-dom';
 import { ErrorBoundary } from '../components';
-import { DashboardIndex } from '../pages';
+import { DashboardIndex, ViewReferral } from '../pages';
 import { applicationRoutes } from './applicationRoutes.routes';
 import { CreateCoPilotLoader, CreateReferralLoader } from './loaders';
-import { ReferralLoader } from './loaders/ReferralLoader.loader';
 import { referralHubsRoutes } from './referralHubs.routes';
 
 export const assetFinanceExchangeRoutes = (): RouteObject[] => [
@@ -19,7 +18,7 @@ export const assetFinanceExchangeRoutes = (): RouteObject[] => [
           },
           {
             path: 'referrals/:referralId',
-            element: <ReferralLoader />,
+            element: <ViewReferral />,
           },
         ],
       },

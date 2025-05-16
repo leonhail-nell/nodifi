@@ -8,7 +8,7 @@ import { worker } from './component';
 import { mountRouterComponentForAfx, mountRouterComponentWithContainer } from './component-support';
 import { containsExact } from './contains-support';
 import { drag } from './drag-support';
-import { getByData, getByName } from './get-support';
+import { getByData, getById, getByName } from './get-support';
 import { checkboxByName, radioByName } from './radio-support';
 import { textBoxField } from './text-box-field-support';
 
@@ -76,6 +76,7 @@ Cypress.Commands.add('radioByName', radioByName);
 Cypress.Commands.add('checkboxByName', checkboxByName);
 Cypress.Commands.add('getByName', getByName);
 Cypress.Commands.add('getByData', getByData);
+Cypress.Commands.add('getById', getById);
 Cypress.Commands.add('containsExact', containsExact);
 Cypress.Commands.add('clickByName', clickByName);
 Cypress.Commands.add('clickByData', clickByData);

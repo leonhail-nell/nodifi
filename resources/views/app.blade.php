@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="https://cdn01.boxcdn.net/platform/elements/17.1.0/en-US/explorer.css" />
     <script type="text/javascript" src="https://cdn01.boxcdn.net/platform/elements/17.1.0/en-US/explorer.js"></script>
 
-
     @if (isset($page['props']['afx']) && $page['props']['afx'])
         <link rel="icon" type="image/svg+xml" href="/assets/img/favicon/afx-favicon.svg">
         <link rel="alternate icon" href="/assets/img/favicon/afx-favicon.ico">
@@ -22,9 +21,9 @@
 
     <script type="application/json" id="__APP_CONFIG__">
     {
-        "oauthDomain": "{{ config('app.bundle_config.oauth_domain') }}",
-        "oauthClientId": "{{ config('app.bundle_config.oauth_client_id') }}",
-        "apiUrl": "{{ config('app.bundle_config.api_url') }}"
+        "authUrl": "{{ config('app.bundle_config.auth_url') }}",
+        "apiUrl": "{{ config('app.bundle_config.api_url') }}",
+        "appName": "{{ config('app.bundle_config.app_name') }}"
     }
     </script>
 

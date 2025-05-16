@@ -7,6 +7,7 @@ namespace App\Actions\Fortify;
 use App\Auth\Concerns\ConfiguresTwoFactorAuthentication;
 use App\User;
 use Illuminate\Contracts\Auth\StatefulGuard;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -40,7 +41,7 @@ class RedirectToTwoFactorSetup extends RedirectIfTwoFactorAuthenticatable
     private function prepareTwoFactorSetupRequiredResponse(
         Request $request,
         User $user,
-    ): Response|RedirectResponse {
+    ): Response|RedirectResponse|JsonResponse {
         if (! $user->isTwoFactorEnabled()) {
             $this->enableTwoFactorAuthentication->__invoke($user);
         }

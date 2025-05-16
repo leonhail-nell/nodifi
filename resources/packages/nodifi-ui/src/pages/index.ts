@@ -60,7 +60,6 @@ export { CreateCoPilot } from './AssetFinanceExchange/CreateCoPilot.page';
 export { CreateReferral } from './AssetFinanceExchange/CreateReferral.page';
 export { CreateReferralWizard } from './AssetFinanceExchange/CreateReferralWizard.page';
 export { DashboardIndex } from './AssetFinanceExchange/Dashboard.page';
-export { LoginIndex } from './AssetFinanceExchange/Login.page';
 export { MarketplaceEditProfile } from './AssetFinanceExchange/MarketplaceEditProfile.page';
 export { MarketplaceSettings } from './AssetFinanceExchange/MarketplaceSettings.page';
 export { NoReferralPartners } from './AssetFinanceExchange/NoReferralPartners.page';

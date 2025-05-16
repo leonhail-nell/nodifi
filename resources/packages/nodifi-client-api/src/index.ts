@@ -99,5 +99,5 @@ const createClientApi = (config: ClientApiConfig): ClientApiInterface => {
 };
 
 export const clientApi = createClientApi({
-  apiUrl: window.appConfig.apiUrl || "",
+  apiUrl: window.appConfig.apiUrl,
 });

@@ -11,8 +11,8 @@ import {
   ReferralHubAvailability,
   ReferralHubsMarketplace,
   ReferralHubsOwnedAgreements,
+  ViewReferral,
 } from '../pages';
-import { ReferralLoader } from './loaders/ReferralLoader.loader';
 
 export const referralHubsRoutes = (): RouteObject[] => [
   {
@@ -70,7 +70,7 @@ export const referralHubsRoutes = (): RouteObject[] => [
           },
           {
             path: 'referrals/:referralId',
-            element: <ReferralLoader />,
+            element: <ViewReferral />,
           },
           {
             path: 'availability',

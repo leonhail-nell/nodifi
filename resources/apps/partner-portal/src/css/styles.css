@@ -1,0 +1,13 @@
+html,
+body,
+#root {
+    height: 100%;
+}
+html {
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}

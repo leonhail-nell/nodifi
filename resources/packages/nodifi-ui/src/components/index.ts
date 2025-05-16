@@ -10,6 +10,7 @@ export { AbnLookupDrawerTable } from './AbnLookup/AbnLookupDrawerTable.component
 export { AbnLookupFilters } from './AbnLookup/AbnLookupFilters.component';
 export type { FilterType } from './AbnLookup/AbnLookupFilters.component';
 export { AbnLookupTable } from './AbnLookup/AbnLookupTable.component';
+export { PageTitleMeta } from './common/Page/PageTitleMeta.component';
 
 // Root components
 export { AddScenarioForm } from './AddScenarioForm.component';
@@ -142,11 +143,9 @@ export { CreateReferringPartnerForm } from './AssetFinanceExchange/CreateReferri
 export { DashboardFilters } from './AssetFinanceExchange/DashboardFilters.component';
 export { DashboardTable } from './AssetFinanceExchange/DashboardTable.component';
 export { FinanceAmountTable } from './AssetFinanceExchange/FinanceAmountTable.component';
-export { ForgotPasswordForm } from './AssetFinanceExchange/ForgotPassword.component';
 export { ForgotPasswordSummary } from './AssetFinanceExchange/ForgotPasswordSummary.component';
 export { LendingRequirements } from './AssetFinanceExchange/LendingRequirements.component';
 export { LoginFooter } from './AssetFinanceExchange/LoginFooter.component';
-export { LoginForm } from './AssetFinanceExchange/LoginForm.component';
 export { MarketplaceProfileCard } from './AssetFinanceExchange/MarketplaceProfileCard.component';
 export { PasswordResetForm } from './AssetFinanceExchange/PasswordResetForm.component';
 export { PasswordResetFormRequirements } from './AssetFinanceExchange/PasswordResetFormRequirements.component';
@@ -660,6 +659,7 @@ export { IconTile } from './common/IconTile.component';
 export { ItemSelector } from './common/ItemSelector.component';
 export { KeyValue } from './common/KeyValue.component';
 export { Logo } from './common/Logo.component';
+export { MainNavigation } from './common/MainNavigation.component';
 export { MasterScaleRange } from './common/MasterScaleRange.component';
 export { MenuToggleButton } from './common/MenuToggleButton.component';
 export { Motion } from './common/Motion';
@@ -716,3 +716,12 @@ export { Key } from './common/PrioritySelector/Key.component';
 export { PrioritySelector } from './common/PrioritySelector/PrioritySelector.component';
 export { RootContainer } from './common/PrioritySelector/RootContainer.component';
 export { SortableItem } from './common/PrioritySelector/SortableItem.component';
+
+// common > Login components
+export { ForgotPasswordForm } from './common/Login/ForgotPasswordForm.component';
+export { LoginForm } from './common/Login/LoginForm.component';
+export { ResetPasswordForm } from './common/Login/ResetPasswordForm.component';
+export { TwoFactorAuthenticationForm } from './common/Login/TwoFactorAuthenticationForm.component';
+export { TwoFactorRecoveryCodeForm } from './common/Login/TwoFactorRecoveryCodeForm.component';
+export { TwoFactorRecoveryCodesForm } from './common/Login/TwoFactorRecoveryCodesForm.component';
+export { TwoFactorSetupForm } from './common/Login/TwoFactorSetupForm.component';

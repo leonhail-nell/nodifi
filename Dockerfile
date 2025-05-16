@@ -36,6 +36,7 @@ ARG VITE_WIDGET_NAME
 ARG VITE_WIDGET_DATA_URL
 ARG VITE_DATADOG_ENV=prod
 ARG VITE_DATADOG_PROXY_URL
+ARG VITE_BUNDLE
 
 ENV NODE_OPTIONS="--max-old-space-size=6096"
 
@@ -104,4 +105,5 @@ RUN composer dump-autoload --optimize
 COPY --chown=www-data:www-data --from=node_build /app/public/assets/css /var/www/html/public/assets/css
 COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-features/dist /var/www/html/nodifi-features/dist
 COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-inertia /var/www/html/public/nodifi-inertia
+COPY --chown=www-data:www-data --from=node_build /app/public/asset-finance-exchange /var/www/html/public/asset-finance-exchange
 COPY --chown=www-data:www-data --from=node_build /app/public/widget /var/www/html/public/widget

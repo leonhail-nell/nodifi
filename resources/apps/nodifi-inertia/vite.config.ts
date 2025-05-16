@@ -1,4 +1,3 @@
-import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { resolve } from 'path';
@@ -19,7 +18,6 @@ export default defineConfig(({ mode }) => {
         input: './src/app.ts',
         refresh: true,
       }),
-      react(),
       vue({
         template: {
           transformAssetUrls: {

@@ -1,1 +1,1 @@
-window.appConfig = { oauthDomain: '', oauthClientId: '', apiUrl: '' };
+window.appConfig = { authUrl: '', apiUrl: '', appName: '' };

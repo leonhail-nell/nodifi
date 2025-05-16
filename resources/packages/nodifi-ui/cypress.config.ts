@@ -18,9 +18,7 @@ export default defineConfig({
       viteConfig: defineViteConfig({
         define: {
           'window.appConfig': JSON.stringify({
-            oauthDomain: 'http://localhost/',
-            oauthClientId: '0',
-            apiUrl: 'http://localhost/',
+            apiUrl: 'http://localhost',
           }),
         },
         plugins: [react()],

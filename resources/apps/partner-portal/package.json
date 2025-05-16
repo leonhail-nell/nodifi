@@ -12,7 +12,10 @@
   },
   "dependencies": {
     "@nodifi/ui": "*",
-    "@nodifi/i18n": "*"
+    "@nodifi/i18n": "*",
+    "@fontsource/inter": "^5.2.5",
+    "@tanstack/react-query": "^4.36.1",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
     "@nodifi/tsconfig": "*",
