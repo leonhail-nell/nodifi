@@ -8,7 +8,6 @@ use App\Jobs\Tenancy\MigrateDatabase;
 use App\Tenant;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Stancl\JobPipeline\JobPipeline;
 use Stancl\Tenancy\Events;
@@ -75,20 +74,6 @@ class TenancyServiceProvider extends ServiceProvider
             ],
             Events\TenancyInitialized::class => [
                 Listeners\BootstrapTenancy::class,
-                function (Events\TenancyInitialized $event) {
-                    if (isNodifi()) {
-                        /** @var \App\Tenant|null */
-                        $tenant = $event->tenancy->tenant;
-
-                        $domain = $tenant?->domains()
-                            ->where('domain', 'not like', '%nodifidata%')
-                            ->value('domain');
-
-                        if (filled($domain)) {
-                            URL::forceRootUrl(URL::formatScheme().$domain);
-                        }
-                    }
-                },
             ],
 
             Events\EndingTenancy::class => [],
