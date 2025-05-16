@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { EnumsReferralHubsReferralHubAgreementStatus } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -61,6 +62,17 @@ export const ReferralHubAgreementCreate = () => {
     executeAgreement.mutate({ referralHub: data?.hub.id }, { onSuccess: () => navigate('../executed') });
   }, [data?.hub.id, executeAgreement, navigate]);
 
+  const agreementFees = useMemo(() => {
+    if (
+      data?.agreement?.fees &&
+      data?.agreement?.status !== EnumsReferralHubsReferralHubAgreementStatus.AgreementTerminated
+    ) {
+      return data.agreement.fees;
+    }
+
+    return data?.hub?.fees;
+  }, [data]);
+
   if (isFetching) {
     return <PageLoader isLoading />;
   }
@@ -114,7 +126,7 @@ export const ReferralHubAgreementCreate = () => {
           </PageContentActions>
         )}
         <Stack spacing={2} my={2}>
-          <ReferralHubFees fees={data?.hub?.fees} />
+          <ReferralHubFees fees={agreementFees} />
         </Stack>
         <Stack spacing={1} my={2}>
           <Typography variant={'h4'} sx={{ marginBottom: 2 }}>

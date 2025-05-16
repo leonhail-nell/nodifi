@@ -37552,11 +37552,6 @@ parameters:
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
-			path: app/ReferralHubs/Data/ReferralHubData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/ReferralHubs/Data/Responses/ReferralFees/FlatFeeData.php
 

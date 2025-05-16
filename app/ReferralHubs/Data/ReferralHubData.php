@@ -35,12 +35,12 @@ class ReferralHubData extends Data
         public readonly ?string $phone,
     ) {}
 
-    public static function fromReferralHub(ReferralHub $referralHub, ?User $user = null): static
+    public static function fromReferralHub(ReferralHub $referralHub, ?User $user = null): self
     {
         if (filled($user)
             && $agreement = ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->latest()->first()
         ) {
-            return new static(
+            return new self(
                 id: $referralHub->id,
                 name: $referralHub->name,
                 logoPath: $referralHub->logo_path,
@@ -50,7 +50,7 @@ class ReferralHubData extends Data
                 supportsCoPilot: $referralHub->supports_co_pilot,
                 createdAt: $referralHub->created_at,
                 agreementStatus: ReferralHubAgreementStatus::fromReferralHubAgreement($agreement),
-                fees: $agreement->isActive()
+                fees: $agreement->isActive() || $agreement->isPending()
                     ? ReferralFeeData::fromReferralHubAgreement($agreement)
                     : ReferralFeeData::fromReferralHub($referralHub),
                 email: $referralHub->email ?: $referralHub->group->email,
@@ -58,7 +58,7 @@ class ReferralHubData extends Data
             );
         }
 
-        return new static(
+        return new self(
             id: $referralHub->id,
             name: $referralHub->name,
             logoPath: $referralHub->logo_path,
