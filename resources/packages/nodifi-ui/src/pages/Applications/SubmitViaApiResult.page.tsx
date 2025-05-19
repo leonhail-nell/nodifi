@@ -39,8 +39,10 @@ export const SubmitViaApiResult = (): ReactElement => {
   const navigate = useNavigate();
 
   const submissionErrors = useMemo(() => {
-    if (!lenderSubmission?.submissionResponse?.errors) return [];
-    return Object.values(lenderSubmission.submissionResponse.errors).map((error) => error.map((message) => message));
+    if (lenderSubmission?.submissionResponse?.errors) {
+      return Object.values(lenderSubmission.submissionResponse.errors).map((error) => error.map((message) => message));
+    }
+    return [];
   }, [lenderSubmission]);
 
   const gotoApplicationSummary = useCallback(() => {
@@ -121,21 +123,22 @@ export const SubmitViaApiResult = (): ReactElement => {
                   label={lenderSubmission?.statusLabel}
                 />
               </Stack>
-              {lenderSubmission?.lenderPortalLink && (
-                <Link to={lenderSubmission?.lenderPortalLink} target="_blank">
-                  <Stack
-                    spacing={1}
-                    flexDirection={'row'}
-                    alignItems={'center'}
-                    justifyContent={{ sm: 'flex-start', md: 'flex-end' }}
-                  >
-                    <Typography color="info" sx={{ textDecoration: 'underline' }}>
-                      Open Lender Portal
-                    </Typography>
-                    <OpenInNewIcon color="info" />
-                  </Stack>
-                </Link>
-              )}
+              {lenderSubmission?.status === NodifiEnumValuesLenderSubmissionStatus.LenderSubmissionSuccessful &&
+                lenderSubmission?.lenderPortalLink && (
+                  <Link to={lenderSubmission?.lenderPortalLink} target="_blank">
+                    <Stack
+                      spacing={1}
+                      flexDirection={'row'}
+                      alignItems={'center'}
+                      justifyContent={{ sm: 'flex-start', md: 'flex-end' }}
+                    >
+                      <Typography color="info" sx={{ textDecoration: 'underline' }}>
+                        Open Lender Portal
+                      </Typography>
+                      <OpenInNewIcon color="info" />
+                    </Stack>
+                  </Link>
+                )}
             </LayoutGrid>
             <LayoutGrid container columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 3 }}>
               <KeyValue keyText={'Lender'} valueText={lenderSubmission?.lender.name} />
@@ -143,7 +146,7 @@ export const SubmitViaApiResult = (): ReactElement => {
               <KeyValue
                 keyText={'Date Submitted'}
                 valueText={
-                  lenderSubmission?.createdAt && format(lenderSubmission?.createdAt, DateFormat.DAY_MONTH_YEAR)
+                  lenderSubmission?.createdAt && format(lenderSubmission?.createdAt, DateFormat.DAY_MONTH_YEAR_TIME)
                 }
               />
             </LayoutGrid>
@@ -172,10 +175,10 @@ export const SubmitViaApiResult = (): ReactElement => {
               </Box>
             )}
 
-            {lenderSubmission?.status === NodifiEnumValuesLenderSubmissionStatus.LenderSubmissionFailed &&
-              submissionErrors.length > 0 && (
-                <Stack>
-                  <Typography variant="h6">Submission Response</Typography>
+            {lenderSubmission?.status === NodifiEnumValuesLenderSubmissionStatus.LenderSubmissionFailed && (
+              <Stack>
+                <Typography variant="h6">Submission Response</Typography>
+                {submissionErrors.length > 0 ? (
                   <List sx={{ pl: 2 }}>
                     {submissionErrors.map((error, index) => (
                       <ListItem
@@ -193,8 +196,15 @@ export const SubmitViaApiResult = (): ReactElement => {
                       </ListItem>
                     ))}
                   </List>
-                </Stack>
-              )}
+                ) : (
+                  <Box p={2} bgcolor={'grey.50'} borderRadius={1}>
+                    <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
+                      {JSON.stringify(lenderSubmission?.submissionResponse)}
+                    </Typography>
+                  </Box>
+                )}
+              </Stack>
+            )}
           </Stack>
         )}
       </PageContent>

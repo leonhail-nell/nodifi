@@ -15,6 +15,6 @@ class ApiSubmissionException extends Exception
 
     public static function notSupported(string $lender): self
     {
-        return new self("`{$lender}` does not support API submission");
+        return new self("{$lender} does not support API submission");
     }
 }

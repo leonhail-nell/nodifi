@@ -11,7 +11,6 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\User;
 use Illuminate\Validation\ValidationException;
@@ -43,12 +42,16 @@ abstract class SubmitApplication extends BaseApi
 
     protected function runLender()
     {
+        $this->lenderSubmission?->update([
+            'connector_id' => $this->connector?->id,
+        ]);
+
         if ($this->authenticatedUser?->features()->active(NewSubmitViaApi::class)) {
             try {
                 $this->checkLenderSubmission?->__invoke($this->application);
             } catch (LenderSubmissionValidationException $e) {
                 $this->failed('Unable to build application submission request.', [
-                    'errors' => ['submission' => [$e->getMessage()]],
+                    'errors' => $e->validator->errors(),
                 ]);
 
                 $this->lenderSubmission?->update([
@@ -77,7 +80,6 @@ abstract class SubmitApplication extends BaseApi
             $this->failed("Unable to submit application to lender: {$e->getMessage()}");
 
             $this->application->update([
-                'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::active(),
             ]);
 
@@ -98,7 +100,6 @@ abstract class SubmitApplication extends BaseApi
             'status' => LenderSubmissionStatus::lenderSubmissionSuccessful(),
             'external_reference' => $this->responseId($response),
             'external_data' => $response->json(),
-            'connector_id' => $this->connector?->id,
             'lender_quote_algorithm_slug' => $this->application->selectionLenderQuoteAlgorithm()?->slug,
         ]);
 

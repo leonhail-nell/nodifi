@@ -37,7 +37,7 @@ final readonly class GetSubmissionAcknowledgements
             return match ($term->slug) {
                 'privacy-disclosure-and-credit-guide-and-quote' => ! $entities->contains(fn ($entity) => $entity->privacyDisclosureStatus === IndividualDetailsStatus::Signed),
                 'cpd' => $application->requiresCpdd() && ! $entities->contains(fn ($entity) => $entity->factFindStatus === IndividualDetailsStatus::Sent),
-                'bid' => $application->requiresBid() && $application->bid_status === IndividualDetailsStatus::NotSent,
+                'bid' => $application->requiresBid(),
                 default => false
             };
         })->values();

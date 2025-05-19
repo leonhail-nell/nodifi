@@ -633,7 +633,7 @@ it('restore lender submission state on successful and return data when submissio
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->targetAssister()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->approved()->create();
 
     $this
         ->postJson(route('run-service', 'lender-submit'), [
@@ -663,7 +663,7 @@ it('restore lender submission state on successful and return data when submissio
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::approved(), $application->status);
         EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
 
@@ -685,7 +685,7 @@ it('restore lender submission state and return message on failed when submission
     });
 
     /** @var \App\Models\Application\Application $application */
-    $application = Application::factory()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->create();
+    $application = Application::factory()->targetAssister()->withFlowStatuses()->withLoanSelectedLenderNowFinance()->withCreditOfficer()->submitted()->create();
 
     $message = $this
         ->postJson(route('run-service', 'lender-submit'), [
@@ -706,7 +706,7 @@ it('restore lender submission state and return message on failed when submission
 
     tap($application->fresh(), function (Application $application) {
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
         EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
         EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
         $this->assertNull($application->submitted_to_lender_date);

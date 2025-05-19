@@ -18,8 +18,10 @@ export const SubmissionDetailsDrawer = ({ submission }: SubmissionDetailsDrawerP
   const [, close, isOpen] = useModal(Modal.SubmissionDetailsDrawer);
 
   const submissionErrors = useMemo(() => {
-    if (!submission?.submissionResponse?.errors) return [];
-    return Object.values(submission.submissionResponse.errors).map((error) => error.map((message) => message));
+    if (submission?.submissionResponse?.errors) {
+      return Object.values(submission.submissionResponse.errors).map((error) => error.map((message) => message));
+    }
+    return [];
   }, [submission]);
 
   return (
@@ -60,21 +62,22 @@ export const SubmissionDetailsDrawer = ({ submission }: SubmissionDetailsDrawerP
                 label={submission.statusLabel}
               />
             </Stack>
-            {submission.lenderPortalLink && (
-              <Link to={submission.lenderPortalLink} target="_blank">
-                <Stack
-                  spacing={1}
-                  flexDirection={'row'}
-                  alignItems={'center'}
-                  justifyContent={{ sm: 'flex-start', md: 'flex-end' }}
-                >
-                  <Typography color="info" sx={{ textDecoration: 'underline' }}>
-                    Open Lender Portal
-                  </Typography>
-                  <OpenInNewIcon color="info" />
-                </Stack>
-              </Link>
-            )}
+            {submission.status === NodifiEnumValuesLenderSubmissionStatus.LenderSubmissionSuccessful &&
+              submission.lenderPortalLink && (
+                <Link to={submission.lenderPortalLink} target="_blank">
+                  <Stack
+                    spacing={1}
+                    flexDirection={'row'}
+                    alignItems={'center'}
+                    justifyContent={{ sm: 'flex-start', md: 'flex-end' }}
+                  >
+                    <Typography color="info" sx={{ textDecoration: 'underline' }}>
+                      Open Lender Portal
+                    </Typography>
+                    <OpenInNewIcon color="info" />
+                  </Stack>
+                </Link>
+              )}
           </LayoutGrid>
           <LayoutGrid container columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
             <KeyValue keyText={'Lender'} valueText={submission.lender.name} />
@@ -93,7 +96,7 @@ export const SubmissionDetailsDrawer = ({ submission }: SubmissionDetailsDrawerP
             />
             <KeyValue
               keyText={'Date Submitted'}
-              valueText={submission.createdAt && format(submission.createdAt, DateFormat.DAY_MONTH_YEAR)}
+              valueText={submission.createdAt && format(submission.createdAt, DateFormat.DAY_MONTH_YEAR_TIME)}
             />
           </LayoutGrid>
 
@@ -105,13 +108,14 @@ export const SubmissionDetailsDrawer = ({ submission }: SubmissionDetailsDrawerP
             </Box>
           )}
 
-          {submission.status === NodifiEnumValuesLenderSubmissionStatus.LenderSubmissionFailed &&
-            submissionErrors.length > 0 && (
-              <Stack>
-                <Typography variant="h6">Submission Response</Typography>
+          {submission?.status === NodifiEnumValuesLenderSubmissionStatus.LenderSubmissionFailed && (
+            <Stack>
+              <Typography variant="h6">Submission Response</Typography>
+              {submissionErrors.length > 0 ? (
                 <List sx={{ pl: 2 }}>
-                  {submissionErrors.map((error) => (
+                  {submissionErrors.map((error, index) => (
                     <ListItem
+                      key={index}
                       sx={(theme) => ({
                         display: 'list-item',
                         listStyleType: 'disc',
@@ -125,8 +129,15 @@ export const SubmissionDetailsDrawer = ({ submission }: SubmissionDetailsDrawerP
                     </ListItem>
                   ))}
                 </List>
-              </Stack>
-            )}
+              ) : (
+                <Box p={2} bgcolor={'grey.50'} borderRadius={1}>
+                  <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
+                    {JSON.stringify(submission?.submissionResponse)}
+                  </Typography>
+                </Box>
+              )}
+            </Stack>
+          )}
         </Stack>
       )}
     </BaseDrawer>

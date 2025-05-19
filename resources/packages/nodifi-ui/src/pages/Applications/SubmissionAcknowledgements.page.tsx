@@ -10,12 +10,11 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { ReactElement, useCallback, useMemo } from 'react';
+import { ReactElement, useCallback } from 'react';
 import { FormProvider, useFieldArray, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CheckboxField, NavigationBack, PageContainer, PageContent, PageHeader, PageTitle } from '../../components';
-import { LendersWithoutFlow } from '../../constants';
-import { useApplication, useCreateSubmissionAcknowledgements, useSubmitToLender } from '../../hooks';
+import { useCreateSubmissionAcknowledgements } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { SubmissionAcknowledgementSchemaType, submissionAcknowledgementSchema } from '../../schemas';
 
@@ -32,11 +31,9 @@ export const SubmissionAcknowledgements = ({
   submissionErrors,
 }: SubmissionAcknowledgementsProps): ReactElement => {
   const { application } = useParams();
-  const { data: applicationData } = useApplication(application);
   const { mutate: createSubmissionAcknowledgements } = useCreateSubmissionAcknowledgements();
   const navigate = useNavigate();
   const { addNotification } = useNotifications();
-  const { mutate: submitToLender, isLoading: isSubmittingToLender } = useSubmitToLender();
 
   const methods = useForm<SubmissionAcknowledgementSchemaType>({
     resolver: zodResolver(submissionAcknowledgementSchema),
@@ -62,10 +59,6 @@ export const SubmissionAcknowledgements = ({
 
   const submissionAcknowledgementsValues = watch('acknowledgements');
 
-  const shouldNotRedirectToLenderFlow = useMemo(() => {
-    return LendersWithoutFlow.includes(applicationData?.loan?.lender?.slug ?? '');
-  }, [applicationData?.loan?.lender?.slug]);
-
   const handleSave = useCallback(
     (data: SubmissionAcknowledgementSchemaType) => {
       if (!application) {
@@ -83,36 +76,7 @@ export const SubmissionAcknowledgements = ({
         },
         {
           onSuccess: () => {
-            if (shouldNotRedirectToLenderFlow) {
-              submitToLender(
-                {
-                  application,
-                },
-                {
-                  onSuccess: () => {
-                    addNotification({
-                      title: 'Details submitted to lender successfully!',
-                      severity: 'success',
-                    });
-                    navigate(`/v2/applications/${application}/loan-details`);
-                  },
-                  onError: () => {
-                    addNotification({
-                      title: 'Failed to submit details to lender.',
-                      severity: 'error',
-                    });
-                    navigate(`/v2/applications/${application}/loan-details`);
-                  },
-                }
-              );
-            } else {
-              addNotification({
-                severity: 'success',
-                title: 'Redirecting to submission.',
-              });
-
-              navigate(`/v2/applications/${application}/submit-via-api`);
-            }
+            navigate(`/v2/applications/${application}/submit-via-api`);
           },
           onError: () => {
             addNotification({
@@ -123,14 +87,7 @@ export const SubmissionAcknowledgements = ({
         }
       );
     },
-    [
-      createSubmissionAcknowledgements,
-      shouldNotRedirectToLenderFlow,
-      submitToLender,
-      application,
-      addNotification,
-      navigate,
-    ]
+    [createSubmissionAcknowledgements, application, addNotification, navigate]
   );
   return (
     <PageContainer disableGutters={false}>
@@ -184,10 +141,7 @@ export const SubmissionAcknowledgements = ({
             <Stack spacing={2} direction={'row'} justifyContent="flex-end">
               <Button
                 variant="contained"
-                disabled={
-                  !submissionAcknowledgementsValues.every((acknowledgement) => acknowledgement.checked) ||
-                  isSubmittingToLender
-                }
+                disabled={!submissionAcknowledgementsValues.every((acknowledgement) => acknowledgement.checked)}
                 onClick={() => handleSubmit(handleSave, (errors) => console.error('Form errors: ', errors))()}
               >
                 Submit Application

@@ -197,7 +197,6 @@ describe('API Submissions', () => {
     ).click();
     cy.contains('Submit Application').should('not.be.disabled');
     cy.clickButton('Submit Application');
-    cy.contains('Redirecting to submission.').should('exist');
 
     cy.window().then((win) => {
       win.postMessage(

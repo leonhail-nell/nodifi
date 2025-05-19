@@ -14,5 +14,8 @@ export const useSubmitToLender = () => {
     onSuccess: (_, { application }) => {
       queryClient.resetQueries({ queryKey: ['applications', application] });
     },
+    onError: (_, { application }) => {
+      queryClient.resetQueries({ queryKey: ['applications', application, 'enablement', 'lender-submissions'] });
+    },
   });
 };

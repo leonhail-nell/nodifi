@@ -56,7 +56,7 @@ describe(GetLenderSubmissionsController::class, function () {
             ->tap(function ($response) {
                 $jsonResponse = $response->json();
                 expect($jsonResponse)
-                    ->message->toBe('`Macquarie` does not support API submission');
+                    ->message->toBe('Macquarie does not support API submission');
             });
     });
 

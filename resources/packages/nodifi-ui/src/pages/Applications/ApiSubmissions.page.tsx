@@ -47,13 +47,15 @@ export const ApiSubmissions = () => {
                       ? { noHover: true, noCursor: true }
                       : { onClick: () => handleClick(submission) })}
                   >
-                    <TableCell>{submission.lender.name}</TableCell>
-                    <TableCell>{submission.submittedBy?.name ?? '-'}</TableCell>
-                    <TableCell>{submission.externalReference ?? '-'}</TableCell>
-                    <TableCell>
-                      {submission.createdAt && format(submission.createdAt, DateFormat.DAY_MONTH_YEAR)}
+                    <TableCell width={'25%'}>{submission.lender.name}</TableCell>
+                    <TableCell width={'25%'}>{submission.submittedBy?.name ?? '-'}</TableCell>
+                    <TableCell width={'15%'}>
+                      {!!submission.externalReference ? submission.externalReference : '-'}
                     </TableCell>
-                    <TableCell align="right">
+                    <TableCell width={'25%'}>
+                      {submission.createdAt && format(submission.createdAt, DateFormat.DAY_MONTH_YEAR_TIME)}
+                    </TableCell>
+                    <TableCell align="right" width={'10%'}>
                       <Chip
                         icon={
                           submission.status === NodifiEnumValuesLenderSubmissionStatus.LenderSubmissionDispatched ? (

@@ -7,7 +7,6 @@ use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\ApplicationSubmitService;
 use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use Illuminate\Support\Facades\Validator;
@@ -40,7 +39,6 @@ class LenderSubmitService extends ApplicationSubmitService
 
         if ($this->application->target?->equals(ApplicationTarget::lender()) ?: false) {
             $this->application->update([
-                'status' => ApplicationStatus::draft(),
                 'stage' => ApplicationStage::submittingToTarget(),
             ]);
         }

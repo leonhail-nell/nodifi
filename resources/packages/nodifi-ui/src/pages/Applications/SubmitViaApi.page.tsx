@@ -3,7 +3,14 @@ import { getAccessToken } from '@nodifi/auth';
 import { ReactElement, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { NavigationBack, PageLoader } from '../../components';
-import { useApplication, useCurrentUser, useGetLenderFlow, useGetLoanSpecificDetails } from '../../hooks';
+import { LendersWithoutFlow } from '../../constants';
+import {
+  useApplication,
+  useCurrentUser,
+  useGetLenderFlow,
+  useGetLoanSpecificDetails,
+  useSubmitToLender,
+} from '../../hooks';
 
 export const SubmitViaApi = (): ReactElement => {
   const { application } = useParams();
@@ -13,6 +20,7 @@ export const SubmitViaApi = (): ReactElement => {
   const { data: applicationData, isLoading: isLoadingApplication } = useApplication(application);
   const { data: lenderFlow, isLoading: isLoadingLenderFlow } = useGetLenderFlow(application);
   const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
+  const { mutate: submitToLender } = useSubmitToLender();
   const navigate = useNavigate();
 
   const submitToLenderSource = useMemo(() => {
@@ -25,6 +33,10 @@ export const SubmitViaApi = (): ReactElement => {
 
     return `${baseUrl}?${query.toString()}`;
   }, [authToken, currentUser?.user, currentUser?.tenant, applicationData?.guid, lenderFlow?.flow]);
+
+  const shouldRedirectToLenderFlow = useMemo(() => {
+    return !LendersWithoutFlow.includes(applicationData?.loan?.lender?.slug ?? '');
+  }, [applicationData?.loan?.lender?.slug]);
 
   const handleMessage = useCallback(
     (e: MessageEvent) => {
@@ -40,8 +52,22 @@ export const SubmitViaApi = (): ReactElement => {
   );
 
   useEffect(() => {
-    getAccessToken().then(setAuthToken);
-  }, [setAuthToken]);
+    if (shouldRedirectToLenderFlow) {
+      getAccessToken().then(setAuthToken);
+    } else {
+      setLoading(true);
+      submitToLender(
+        {
+          application,
+        },
+        {
+          onSettled: () => {
+            navigate(`/v2/applications/${application}/api-submissions`);
+          },
+        }
+      );
+    }
+  }, [setAuthToken, submitToLender, application, navigate, shouldRedirectToLenderFlow]);
 
   useEffect(() => {
     window.addEventListener('message', handleMessage);
@@ -51,7 +77,10 @@ export const SubmitViaApi = (): ReactElement => {
     };
   }, [handleMessage]);
 
-  if (!authToken || isLoadingCurrentUser || isLoadingApplication || isLoadingLenderFlow) {
+  if (
+    (!authToken || isLoadingCurrentUser || isLoadingApplication || isLoadingLenderFlow) &&
+    shouldRedirectToLenderFlow
+  ) {
     return <PageLoader isLoading />;
   }
 
