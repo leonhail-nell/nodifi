@@ -589,7 +589,6 @@ class Calculations
         return in_array($this->inputs['asset_type'], [
             'Motor Vehicle', 'Heavy Vehicles',
             'Yellow Goods', 'Agricultural Machinery',
-            'Leisure Goods',
         ]) || $this->inputs['sub_asset_type'] === 'Material Handling - Fork Lifts, Scissor Lifts, etc';
     }
 
