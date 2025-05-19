@@ -52,4 +52,36 @@ describe(Input::class, function () {
         'Null value' => [true, null, true, 0],
         'Empty string value' => [true, '', true, 0],
     ]);
+
+    it('calculates abn registered term when date is provided', function () {
+        test()->travelTo('2025-05-19');
+
+        expect(Input::fromArray([
+            'abn_registered_term' => '01/07/2020',
+        ]))->abnRegisteredTerm->toBe(4.882191780821918);
+    });
+
+    it('uses abn registered term if provided', function () {
+        test()->travelTo('2025-05-19');
+
+        expect(Input::fromArray([
+            'abn_registered_term' => 4.019283746,
+        ]))->abnRegisteredTerm->toBe(4.019283746);
+    });
+
+    it('calculates gst registered term when date is provided', function () {
+        test()->travelTo('2025-05-19');
+
+        expect(Input::fromArray([
+            'gst_registered_term' => '01/07/2020',
+        ]))->gstRegisteredTerm->toBe(4.882191780821918);
+    });
+
+    it('uses gst registered term if provided', function () {
+        test()->travelTo('2025-05-19');
+
+        expect(Input::fromArray([
+            'gst_registered_term' => 4.019283746,
+        ]))->gstRegisteredTerm->toBe(4.019283746);
+    });
 });

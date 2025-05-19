@@ -121,8 +121,8 @@ class Input extends Data implements ArrayAccess
             termCurrentEmployment: (int) ($input['term_current_employment'] ?? 0),
             previousBankrupt: YesNo::fromBooleanValue($input['previous_bankrupt'] ?? false) ?: YesNo::No,
             propertyOwner: YesNo::fromBooleanValue($input['property_owner'] ?? false) ?: YesNo::No,
-            abnRegisteredTerm: (float) ($input['abn_registered_term'] ?? 0),
-            gstRegisteredTerm: (float) ($input['gst_registered_term'] ?? 0),
+            abnRegisteredTerm: (float) static::resolveTerm($input['abn_registered_term'] ?? ''),
+            gstRegisteredTerm: (float) static::resolveTerm($input['gst_registered_term'] ?? ''),
             gapBetweenJobs: (int) ($input['gap_between_jobs'] ?? 0),
             deposit: (int) ($input['deposit'] ?? 0),
             vehiclePurchasePrice: (float) ($input['vehicle_purchase_price'] ?? 0),
@@ -152,6 +152,15 @@ class Input extends Data implements ArrayAccess
         );
 
         return $result instanceof CarbonInterface ? $result : null;
+    }
+
+    protected static function resolveTerm(string|float $term): float
+    {
+        if (is_float($term)) {
+            return $term;
+        }
+
+        return static::resolveDate($term)?->diffInYears(Date::today(), absolute: true) ?: 0;
     }
 
     public function offsetExists(mixed $offset): bool

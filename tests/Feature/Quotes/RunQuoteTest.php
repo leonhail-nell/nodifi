@@ -3,9 +3,6 @@
 declare(strict_types=1);
 
 use App\Quotes\Actions\RunQuote;
-use Illuminate\Support\Arr;
-use Illuminate\Support\Facades\Date;
-use Illuminate\Support\Str;
 use Illuminate\Testing\AssertableJsonString;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
@@ -29,29 +26,7 @@ describe(RunQuote::class, function () {
         $this->withoutDeprecationHandling();
         $this->withoutExceptionHandling();
 
-        $fixture = $this->fixture("quotes/{$name}");
-
-        if (Str::of($name)->startsWith('commercial_')) {
-            // Calculate the abn_registered_term based on the abn_registered_date
-            Arr::set(
-                $fixture,
-                'abn_registered_term',
-                Date::createFromFormat('d/m/Y', Arr::pull($fixture, 'abn_registered_date'))->startOfDay()->diffInYears()
-            );
-
-            // Calculate the gst_registered_term based on the gst_registered_date
-            Arr::set(
-                $fixture,
-                'gst_registered_term',
-                Date::createFromFormat('d/m/Y', Arr::pull($fixture, 'gst_registered_date'))->startOfDay()->diffInYears()
-            );
-        } else {
-            Arr::forget($fixture, ['abn_registered_date', 'gst_registered_date']);
-            Arr::set($fixture, 'abn_registered_term', '');
-            Arr::set($fixture, 'gst_registered_term', '');
-        }
-
-        $output = app(RunQuote::class)($fixture);
+        $output = app(RunQuote::class)($this->fixture("quotes/{$name}"));
         $lenders = array_map(fn (string $lender) => "nod-asset-{$lender}", $lenders);
 
         expect($output)

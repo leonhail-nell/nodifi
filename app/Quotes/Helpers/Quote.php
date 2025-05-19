@@ -71,10 +71,6 @@ class Quote
     {
         $input = Input::fromArray($input);
 
-        if (! isset($input['customer_discount_rate'])) {
-            $input['customer_discount_rate'] = 0;
-        }
-
         $input['customer_discount_rate'] = ($input['customer_discount_rate'] <= 2) ? $input['customer_discount_rate'] : 2.00;
 
         if ($input['employment_type'] == 'Other Income' || $input['employment_type'] == 'Not Gainfully Employed') {
