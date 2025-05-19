@@ -13,11 +13,11 @@ final class DependentListType extends DataTransferObject
 
     public static function fromPerson(Person $person): static
     {
-        $dependents = explode(',', $person->age_of_dependants ?: '');
+        $dependents = array_filter(explode(',', $person->age_of_dependants ?: ''));
 
         return new self([
-            'dependent' => DependentType::arrayOf(array_map(fn (int $age, int $key) => [
-                'age' => $age,
+            'dependent' => DependentType::arrayOf(array_map(fn ($age, int $key) => [
+                'age' => (int) $age,
             ], array_values($dependents), array_keys($dependents))),
         ]);
     }

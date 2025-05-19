@@ -14,9 +14,11 @@ final class DependentsType extends DataTransferObject
 
     public static function fromPerson(Person $person): static
     {
+        $hasDependants = preg_match('/\d/', $person->age_of_dependants ?: '') === 1;
+
         return new self([
-            'numberOfDependents' => $person->number_of_dependants ?: 0,
-            'dependentList' => $person->age_of_dependants ? DependentListType::fromPerson($person) : null,
+            'numberOfDependents' => $hasDependants ? $person->number_of_dependants : 0,
+            'dependentList' => $hasDependants ? DependentListType::fromPerson($person) : null,
         ]);
     }
 

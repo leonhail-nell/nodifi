@@ -14106,11 +14106,6 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/CompanyApplicantType.php
 
 		-
-			message: "#^Parameter \\#1 \\$callback of function array_map expects \\(callable\\(string, int\\)\\: mixed\\)\\|null, Closure\\(int, int\\)\\: array\\{age\\: int\\} given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/DataTransferObjects/DependentListType.php
-
-		-
 			message: "#^Call to function method_exists\\(\\) with 'App\\\\\\\\Lenders\\\\\\\\Integrations\\\\\\\\Westpac\\\\\\\\DataTransferObjects\\\\\\\\EarthMovingFinancedGoodsType' and 'purchaseKey' will always evaluate to false\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/DataTransferObjects/EarthMovingFinancedGoodsType.php

@@ -31,10 +31,12 @@ it('correctly maps dependents', function () {
     )->toMatchSnapshot();
 });
 
-it('correctly serialises dependents', function () {
+it('correctly serialises dependents', function (
+    string $ageOfDepedants,
+) {
     $dto = DependentsType::fromPerson(Person::factory()->make([
         'number_of_dependants' => 2,
-        'age_of_dependants' => '2,4',
+        'age_of_dependants' => $ageOfDepedants,
     ]));
 
     tap($dto->toArray(), function (array $dto) {
@@ -44,7 +46,10 @@ it('correctly serialises dependents', function () {
         expect($dto['DependentList']['Dependent'][0]['Age'])->toBe(2);
         expect($dto['DependentList']['Dependent'][1]['Age'])->toBe(4);
     });
-});
+})->with([
+    ['2,4'],
+    [',2,,4'],
+]);
 
 it('correctly maps dependents when there are none', function () {
     $dto = DependentsType::fromPerson(Person::factory()->make([
@@ -72,4 +77,14 @@ it('correctly serialises dependents where there are none', function () {
         expect($dto['NumberOfDependents'])->toBe(0);
         $this->assertArrayNotHasKey('DependentList', $dto);
     });
+});
+
+it('correctly maps dependants when age is comma string', function () {
+    $dto = DependentsType::fromPerson(Person::factory()->make([
+        'number_of_dependants' => 2,
+        'age_of_dependants' => ',',
+    ]));
+
+    expect($dto->numberOfDependents)->toEqual(0);
+    expect($dto->dependentList)->toBeNull();
 });
