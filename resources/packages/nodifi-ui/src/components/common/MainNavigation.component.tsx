@@ -40,9 +40,6 @@ export const MainNavigation = ({ logos, items, onLogout }: MainNavigationProps) 
   const [isOpen, setIsOpen] = useState(false);
   const { routeMatch: currentPage } = useRouteMatch(items.map((page) => page.route));
   const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
-  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('sm'));
-
-  console.log('isMobile', isMobile);
 
   return (
     <>

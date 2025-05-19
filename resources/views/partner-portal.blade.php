@@ -5,6 +5,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
 
+    <title>{{ config('app.bundle_config.app_name') }}</title>
+
     <link rel="icon" type="image/svg+xml" href="/assets/img/favicon/afx-favicon.svg">
     <link rel="alternate icon" href="/assets/img/favicon/afx-favicon.ico">
     <link rel="apple-touch-icon" href="/assets/img/favicon/afx-apple-touch-icon.png">
@@ -14,7 +16,7 @@
     {
         "authUrl": "{{ config('app.bundle_config.auth_url') }}",
         "apiUrl": "{{ config('app.bundle_config.api_url') }}",
-        "appName": "{{ config('app.bundle_config.app_name') }}",
+        "appName": "{{ config('app.bundle_config.app_name') }}"
     }
     </script>
 

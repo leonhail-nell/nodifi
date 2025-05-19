@@ -48,6 +48,7 @@ const Login = () => {
             onLogin={handleLogin}
             forgotPasswordPath={paths.forgotPassword.href()}
             error={'Error Login Response'}
+            brandLogo={`${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`}
           />
         </Stack>
       </Stack>

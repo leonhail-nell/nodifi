@@ -3,22 +3,18 @@ import { Alert, AlertTitle, Box, Button, Stack, TextField, Typography } from '@m
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
-import { z } from 'zod';
+import { loginFormSchema } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-import { AuthLayout } from './AuthLayout.component';
-
-const loginFormSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(1, 'Password is required'),
-});
+import { AuthContainer } from './AuthContainer.component';
 
 type LoginFormProps = {
   onLogin: (email: string, password: string) => void;
   forgotPasswordPath: string;
   error?: string;
+  brandLogo: string;
 };
 
-export const LoginForm = ({ onLogin, forgotPasswordPath, error }: LoginFormProps) => {
+export const LoginForm = ({ onLogin, forgotPasswordPath, error, brandLogo }: LoginFormProps) => {
   const {
     register,
     handleSubmit,
@@ -28,25 +24,21 @@ export const LoginForm = ({ onLogin, forgotPasswordPath, error }: LoginFormProps
     password: string;
   }>({
     defaultValues: {
-      email: 'afxdev@nodifi.com.au',
-      password: 'password',
+      email: '',
+      password: '',
     },
     resolver: zodResolver(loginFormSchema),
   });
 
-  const onSubmit = useCallback(() => {
-    handleSubmit(
-      ({ email, password }) => {
-        onLogin(email, password);
-      },
-      (errors) => {
-        console.error('Form errors: ', errors);
-      }
-    )();
-  }, [handleSubmit, onLogin]);
+  const onSubmit = useCallback(
+    ({ email, password }: { email: string; password: string }) => {
+      onLogin(email, password);
+    },
+    [onLogin]
+  );
 
   return (
-    <AuthLayout>
+    <AuthContainer brandLogo={brandLogo}>
       <Typography variant="h2">Login</Typography>
 
       <Stack component={'form'} spacing={2} onSubmit={handleSubmit(onSubmit)}>
@@ -85,6 +77,6 @@ export const LoginForm = ({ onLogin, forgotPasswordPath, error }: LoginFormProps
           </Button>
         </Stack>
       </Stack>
-    </AuthLayout>
+    </AuthContainer>
   );
 };

@@ -1,11 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Stack, TextField, Typography } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
+import { FormEvent, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { z } from 'zod';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-import { AuthLayout } from './AuthLayout.component';
+import { AuthContainer } from './AuthContainer.component';
 
 const forgotPasswordFormSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -14,15 +14,22 @@ const forgotPasswordFormSchema = z.object({
 type ForgotPasswordFormProps = {
   backToLoginPath: string;
   onSubmit: (email: string) => void;
+  error?: boolean;
+  showSent?: boolean;
+  brandLogo: string;
 };
 
-export const ForgotPasswordForm = ({ backToLoginPath, onSubmit }: ForgotPasswordFormProps) => {
-  const [sent, setSent] = useState(false);
-  const [email] = useState('bob@gmail.com');
-
+export const ForgotPasswordForm = ({
+  backToLoginPath,
+  onSubmit,
+  error,
+  showSent,
+  brandLogo,
+}: ForgotPasswordFormProps) => {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm<{
     email: string;
@@ -33,22 +40,25 @@ export const ForgotPasswordForm = ({ backToLoginPath, onSubmit }: ForgotPassword
     resolver: zodResolver(forgotPasswordFormSchema),
   });
 
-  const onSubmitForm = useCallback(() => {
-    handleSubmit(
-      ({ email }) => {
-        onSubmit(email);
-        setSent(true);
-      },
-      (errors) => console.error('Form errors:', errors)
-    )();
+  const email = watch('email');
 
-    setSent(true);
-    onSubmit(email);
-  }, [email, handleSubmit, onSubmit]);
+  const onSubmitForm = useCallback(
+    (e: FormEvent<HTMLFormElement>) => {
+      e.preventDefault();
 
-  if (sent) {
+      handleSubmit(
+        ({ email }) => {
+          onSubmit(email);
+        },
+        (errors) => console.error('Form errors:', errors)
+      )();
+    },
+    [handleSubmit, onSubmit]
+  );
+
+  if (showSent) {
     return (
-      <AuthLayout backToLoginPath={backToLoginPath}>
+      <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
         <Typography variant="h2">Password Reset Sent</Typography>
 
         <Typography>
@@ -63,12 +73,12 @@ export const ForgotPasswordForm = ({ backToLoginPath, onSubmit }: ForgotPassword
             Back To Login
           </Button>
         </Link>
-      </AuthLayout>
+      </AuthContainer>
     );
   }
 
   return (
-    <AuthLayout backToLoginPath={backToLoginPath}>
+    <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
       <Typography variant="h2">Forgot Password?</Typography>
 
       <Typography>
@@ -76,19 +86,23 @@ export const ForgotPasswordForm = ({ backToLoginPath, onSubmit }: ForgotPassword
         to reset your password.
       </Typography>
 
-      <FieldWrapper
-        fieldId={'email'}
-        label={'Email Address'}
-        error={!!errors.email}
-        errorMessage={errors.email?.message}
-        renderField={(error, id) => <TextField id={id} fullWidth {...register('email')} error={error} />}
-      />
+      <Stack component={'form'} onSubmit={onSubmitForm} spacing={2}>
+        <FieldWrapper
+          fieldId={'email'}
+          label={'Email Address'}
+          error={!!errors.email}
+          errorMessage={errors.email?.message}
+          renderField={(error, id) => <TextField id={id} fullWidth {...register('email')} error={error} />}
+        />
 
-      <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
-        <Button variant={'contained'} color={'primary'} onClick={onSubmitForm}>
-          Next
-        </Button>
+        {error && <Alert severity={'error'}>Invalid email, please try again.</Alert>}
+
+        <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
+          <Button variant={'contained'} color={'primary'} type={'submit'}>
+            Next
+          </Button>
+        </Stack>
       </Stack>
-    </AuthLayout>
+    </AuthContainer>
   );
 };

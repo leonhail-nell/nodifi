@@ -33,7 +33,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
       <ReactQueryDevtools />
       <AuthProvider>
         <I18nextProvider i18n={i18next}>
-          <ThemeProvider afx={true}>
+          <ThemeProvider>
             <NotificationsProvider>
               <LayoutProvider>{children}</LayoutProvider>
             </NotificationsProvider>

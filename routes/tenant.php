@@ -77,6 +77,7 @@ use App\Http\Controllers\Salesforce\SalesforceToolController;
 use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\SalesforceCanvasMiddleware;
 use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Http\Controllers\NewPasswordController;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
@@ -95,6 +96,10 @@ Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'h
 
 Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
 Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm-setup');
+
+// TODO: might not need this anymore now we handle the fortify views differently
+// Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])
+//     ->name('password.reset');
 
 Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
 Route::get('broker-acknowledgement/{hashId}', BrokerAcknowledgementController::class)->name('broker-acknowledgement');

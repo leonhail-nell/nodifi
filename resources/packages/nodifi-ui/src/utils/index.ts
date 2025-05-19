@@ -43,6 +43,7 @@ export { isOver18 } from './isOver18';
 export { isValidABN } from './isValidABN';
 export { isValidAccountNumber } from './isValidAccountNumber';
 export { isValidACN } from './isValidACN';
+export { isValidationError } from './isValidationError';
 export { isValidAustralianMobileNumber, isValidAustralianMobileNumberPrefix } from './isValidAustralianMobileNumber';
 export { isValidAustralianPhoneNumber } from './isValidAustralianPhoneNumber';
 export { isValidBSB } from './isValidBSB';
@@ -59,7 +60,6 @@ export {
 export { parseAbrResults } from './parseAbrResults';
 export { parseLenders } from './parseLenders';
 export { pascalToSentence } from './pascalToSentence';
-export { passwordRequirements } from './passwordRequirements';
 export { QueryKeys } from './queryKeys';
 export { transformQuote, transformQuoteForMutation, transformRunQuoteResponse } from './quotes';
 export { referenceKindFrom } from './referenceKindFrom';

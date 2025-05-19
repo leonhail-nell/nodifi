@@ -20,6 +20,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({
     twoFactorVerifyCode,
     forgotPassword,
     getAccessToken,
+    resetPassword,
   } = useAuthClient({
     checkOnInit,
     token,
@@ -38,6 +39,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({
       twoFactorVerifyCode,
       forgotPassword,
       getAccessToken,
+      resetPassword,
     }),
     [
       authenticated,
@@ -51,6 +53,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({
       twoFactorGenerateQrCode,
       twoFactorVerifyCode,
       user,
+      resetPassword,
     ],
   );
 

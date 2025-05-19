@@ -133,7 +133,6 @@ export { ServicingGeneralExpenses } from './Applications/ServicingExpensesDetail
 export { SubmissionDetailsDrawer } from './Applications/SubmissionDetailsDrawer/SubmissionDetailsDrawer.component';
 
 // AssetFinanceExchange components
-export { AccountDetails } from './AssetFinanceExchange/AccountDetails.component';
 export { ClientDetails } from './AssetFinanceExchange/ClientDetails.component';
 export { ConfirmTwoFactorAuth } from './AssetFinanceExchange/ConfirmTwoFactorAuth.component';
 export { CreateCoPilotForm } from './AssetFinanceExchange/CreateCoPilotForm.component';
@@ -147,8 +146,6 @@ export { ForgotPasswordSummary } from './AssetFinanceExchange/ForgotPasswordSumm
 export { LendingRequirements } from './AssetFinanceExchange/LendingRequirements.component';
 export { LoginFooter } from './AssetFinanceExchange/LoginFooter.component';
 export { MarketplaceProfileCard } from './AssetFinanceExchange/MarketplaceProfileCard.component';
-export { PasswordResetForm } from './AssetFinanceExchange/PasswordResetForm.component';
-export { PasswordResetFormRequirements } from './AssetFinanceExchange/PasswordResetFormRequirements.component';
 export { PercentageAmount } from './AssetFinanceExchange/PercentageAmount.component';
 export { ReferralDetails } from './AssetFinanceExchange/ReferralDetails.component';
 export { ReferralFeePricingForm } from './AssetFinanceExchange/ReferralFeePricingForm.component';
@@ -172,10 +169,6 @@ export { ConsumerNoEntries } from './Blocks/ConsumerNoEntries.component';
 export { AccountDefaultGroupEdit } from './Blocks/AccountSettings/AccountDefaultGroupEdit.component';
 export { AccountPersonalInformation } from './Blocks/AccountSettings/AccountPersonalInformation.component';
 export { AccountTwoFactorAction } from './Blocks/AccountSettings/AccountTwoFactorAction.component';
-export { ChangePassword } from './Blocks/AccountSettings/ChangePassword.component';
-export { ChangePasswordRequirements } from './Blocks/AccountSettings/ChangePasswordRequirements.component';
-export { TwoFactorRecoveryCodesSetup } from './Blocks/AccountSettings/TwoFactorRecoveryCodesSetup.component';
-export { TwoFactorSetupQR } from './Blocks/AccountSettings/TwoFactorSetupQR.component';
 
 // Blocks > Application components
 export { ApplicationOwner } from './Blocks/Application/ApplicationOwner.component';
@@ -718,10 +711,18 @@ export { RootContainer } from './common/PrioritySelector/RootContainer.component
 export { SortableItem } from './common/PrioritySelector/SortableItem.component';
 
 // common > Login components
+export { AuthContainer } from './common/Login/AuthContainer.component';
+export { AuthLayout } from './common/Login/AuthLayout.component';
 export { ForgotPasswordForm } from './common/Login/ForgotPasswordForm.component';
 export { LoginForm } from './common/Login/LoginForm.component';
 export { ResetPasswordForm } from './common/Login/ResetPasswordForm.component';
+export { ResetPasswordFormRequirements } from './common/Login/ResetPasswordFormRequirements.component';
 export { TwoFactorAuthenticationForm } from './common/Login/TwoFactorAuthenticationForm.component';
 export { TwoFactorRecoveryCodeForm } from './common/Login/TwoFactorRecoveryCodeForm.component';
 export { TwoFactorRecoveryCodesForm } from './common/Login/TwoFactorRecoveryCodesForm.component';
 export { TwoFactorSetupForm } from './common/Login/TwoFactorSetupForm.component';
+
+// AccountSettings
+export { AccountDetails } from './AccountSettings/AccountDetails.component';
+export { AccountSecurity } from './AccountSettings/AccountSecurity.component';
+export { AccountSettingsLayout } from './AccountSettings/AccountSettingsLayout.component';

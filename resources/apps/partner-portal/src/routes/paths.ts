@@ -7,6 +7,10 @@ export const paths = {
     path: 'dashboard',
     href: () => '/dashboard',
   },
+  accountSettings: {
+    path: 'account-settings',
+    href: () => '/account-settings',
+  },
   login: {
     path: 'login',
     href: () => '/login',
@@ -32,7 +36,7 @@ export const paths = {
     href: () => '/two-factor-recovery-codes',
   },
   resetPassword: {
-    path: 'reset-password',
-    href: () => '/reset-password',
+    path: 'reset-password/:token',
+    href: (token: string, email: string) => `/reset-password/${token}?email=${encodeURIComponent(email)}`,
   },
 } as const;

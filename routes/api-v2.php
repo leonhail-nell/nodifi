@@ -138,19 +138,19 @@ Route::middleware('client')->prefix('client')->name('client.')->group(function (
     Route::prefix('groups')->name('groups.')->group(function () {
         Route::get('{group:id}/team-members', TeamMembersController::class)
             ->name('team-members')
-            ->middleware('client:' . Scope::ReadTeamMembers->value);
+            ->middleware('client:'.Scope::ReadTeamMembers->value);
     });
 
     Route::prefix('leads')->name('leads.')->group(function () {
         Route::post('/', CreateLeadController::class)
             ->name('create')
-            ->middleware(['client:' . Scope::SubmitLeads->value]);
+            ->middleware(['client:'.Scope::SubmitLeads->value]);
     });
 
     Route::prefix('embr')->name('embr.leads.')->group(function () {
         Route::post('/leads', CreateEmbrLeadController::class)
             ->name('create')
-            ->middleware('client:' . Scope::SubmitLeads->value);
+            ->middleware('client:'.Scope::SubmitLeads->value);
     });
 });
 

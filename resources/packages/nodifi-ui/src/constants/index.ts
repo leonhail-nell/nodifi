@@ -24,6 +24,7 @@ export * from './masterscaleRange';
 export * from './modal';
 export * from './motion';
 export * from './navigation';
+export * from './password';
 export * from './people';
 export * from './preferences';
 export * from './quotes';

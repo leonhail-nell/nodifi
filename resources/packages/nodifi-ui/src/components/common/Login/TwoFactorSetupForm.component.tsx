@@ -2,15 +2,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Alert, Box, Button, FormLabel, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
+import { twoFactorSetupFormSchema } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { ContentLoader } from '../ContentLoader.component';
-import { AuthLayout } from './AuthLayout.component';
+import { AuthContainer } from './AuthContainer.component';
 import { TwoFactorRecoveryCodesForm } from './TwoFactorRecoveryCodesForm.component';
-
-const twoFactorSetupFormSchema = z.object({
-  code: z.string().min(1, 'Verification code is required'),
-});
 
 type TwoFactorSetupFormProps = {
   qrCode?: string;
@@ -20,6 +16,7 @@ type TwoFactorSetupFormProps = {
   onVerify: (code: string) => void;
   error?: boolean;
   showRecoveryCodesStep?: boolean;
+  brandLogo: string;
 };
 
 export const TwoFactorSetupForm = ({
@@ -28,8 +25,9 @@ export const TwoFactorSetupForm = ({
   onVerify,
   error,
   isLoading,
-  recoveryCodes = [],
   showRecoveryCodesStep,
+  brandLogo,
+  recoveryCodes = [],
 }: TwoFactorSetupFormProps) => {
   const {
     register,
@@ -56,11 +54,17 @@ export const TwoFactorSetupForm = ({
   }, [handleSubmit, onVerify]);
 
   if (showRecoveryCodesStep) {
-    return <TwoFactorRecoveryCodesForm backToLoginPath={backToLoginPath} recoveryCodes={recoveryCodes} />;
+    return (
+      <TwoFactorRecoveryCodesForm
+        backToLoginPath={backToLoginPath}
+        recoveryCodes={recoveryCodes}
+        brandLogo={brandLogo}
+      />
+    );
   }
 
   return (
-    <AuthLayout backToLoginPath={backToLoginPath}>
+    <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
       <Typography variant="h2">2-Factor Authentication Setup</Typography>
 
       <Typography color={'text.secondary'}>
@@ -102,6 +106,6 @@ export const TwoFactorSetupForm = ({
           </Button>
         </Stack>
       </Stack>
-    </AuthLayout>
+    </AuthContainer>
   );
 };

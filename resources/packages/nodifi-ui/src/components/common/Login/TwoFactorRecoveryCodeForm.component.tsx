@@ -4,12 +4,9 @@ import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { z } from 'zod';
+import { twoFactorRecoveryCodeFormSchema } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-import { AuthLayout } from './AuthLayout.component';
-
-const twoFactorRecoveryCodeFormSchema = z.object({
-  recoveryCode: z.string().min(1, 'Recovery code is required.'),
-});
+import { AuthContainer } from './AuthContainer.component';
 
 type TwoFactorRecoveryCodeFormSchemaType = z.infer<typeof twoFactorRecoveryCodeFormSchema>;
 
@@ -18,6 +15,7 @@ type TwoFactorRecoveryCodeFormProps = {
   backToLoginPath: string;
   appAuthenticationPath: string;
   error: boolean;
+  brandLogo: string;
 };
 
 export const TwoFactorRecoveryCodeForm = ({
@@ -25,6 +23,7 @@ export const TwoFactorRecoveryCodeForm = ({
   backToLoginPath,
   appAuthenticationPath,
   error,
+  brandLogo,
 }: TwoFactorRecoveryCodeFormProps) => {
   const {
     register,
@@ -49,7 +48,7 @@ export const TwoFactorRecoveryCodeForm = ({
   }, [handleSubmit, onVerify]);
 
   return (
-    <AuthLayout backToLoginPath={backToLoginPath}>
+    <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
       <Typography variant="h2">2-Factor Recovery Code</Typography>
 
       <Typography>Please enter a recovery code to login to your account.</Typography>
@@ -79,6 +78,6 @@ export const TwoFactorRecoveryCodeForm = ({
           </Button>
         </Stack>
       </Stack>
-    </AuthLayout>
+    </AuthContainer>
   );
 };

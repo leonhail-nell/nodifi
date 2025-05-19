@@ -1,40 +1,41 @@
 import { paths } from '@/routes';
-import { Box, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { TwoFactorRecoveryCodeForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
+import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const TwoFactorRecoveryCode = () => {
   const { twoFactorChallenge } = useAuth();
   const navigate = useNavigate();
-  const { mutateAsync, isError } = useMutation({
+  const { mutate, isError } = useMutation({
     mutationFn: (codes: { code?: string; recoveryCode?: string }) => twoFactorChallenge(codes),
   });
 
-  const handleVerifyRecoveryCode = async (recoveryCode: string) => {
-    const res = await mutateAsync({
-      recoveryCode,
-    });
-
-    if (typeof res === 'object') {
-      navigate(paths.dashboard.href());
-    }
-  };
+  const handleVerifyRecoveryCode = useCallback(
+    (recoveryCode: string) => {
+      mutate(
+        {
+          recoveryCode,
+        },
+        {
+          onSuccess: () => {
+            navigate(paths.dashboard.href());
+          },
+        }
+      );
+    },
+    [mutate, navigate]
+  );
 
   return (
-    <Stack direction={'row'} height={'100%'}>
-      <Box flexBasis={493} sx={{ backgroundColor: '#072221' }} />
-
-      <Stack direction={'column'} justifyContent={'center'} alignItems={'center'} flex={1} paddingX={13}>
-        <TwoFactorRecoveryCodeForm
-          onVerify={handleVerifyRecoveryCode}
-          backToLoginPath={paths.home.path}
-          appAuthenticationPath={paths.twoFactorAuthentication.href()}
-          error={isError}
-        />
-      </Stack>
-    </Stack>
+    <TwoFactorRecoveryCodeForm
+      onVerify={handleVerifyRecoveryCode}
+      backToLoginPath={paths.home.path}
+      appAuthenticationPath={paths.twoFactorAuthentication.href()}
+      error={isError}
+      brandLogo={`${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`}
+    />
   );
 };
 

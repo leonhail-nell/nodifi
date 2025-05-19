@@ -2,20 +2,21 @@ import CheckCircleOutline from '@mui/icons-material/CheckCircleOutline';
 import HighlightOff from '@mui/icons-material/HighlightOff';
 import { FormLabel, LinearProgress, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
+import { PASSWORD_VALIDATION } from '../../../constants';
 
 type PasswordResetFormRequirementsProps = {
   password: string;
   repeatPassword: string;
 };
 
-export const PasswordResetFormRequirements = ({ password, repeatPassword }: PasswordResetFormRequirementsProps) => {
+export const ResetPasswordFormRequirements = ({ password, repeatPassword }: PasswordResetFormRequirementsProps) => {
   const requirements = useMemo(
     () => ({
-      minLength: password.length >= 12,
-      uppercase: /[A-Z]/.test(password),
-      specialChar: /[!@#$%^&*(),.?":{}|<>]/.test(password),
-      number: /\d/.test(password),
-      match: password === repeatPassword,
+      minLength: password.length >= PASSWORD_VALIDATION.MIN_LENGTH,
+      uppercase: PASSWORD_VALIDATION.UPPERCASE.test(password),
+      specialChar: PASSWORD_VALIDATION.SPECIAL_CHAR.test(password),
+      number: PASSWORD_VALIDATION.NUMBER.test(password),
+      match: password === repeatPassword && password && repeatPassword,
     }),
     [password, repeatPassword]
   );
@@ -62,7 +63,7 @@ export const PasswordResetFormRequirements = ({ password, repeatPassword }: Pass
         </Stack>
 
         <Stack direction={'row'} spacing={1} alignItems={'center'}>
-          {isValid(requirements.match)}
+          {isValid(!!password && !!repeatPassword && password === repeatPassword)}
           <Typography color={'text.secondary'}>Both passwords match</Typography>
         </Stack>
       </Stack>

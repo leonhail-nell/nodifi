@@ -4,22 +4,21 @@ import { Alert, Box, Button, FormControlLabel, Grid2 as Grid, Stack, Tooltip, Ty
 import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import { z } from 'zod';
+import { twoFactoryRecoveryCodesFormSchema } from '../../../schemas';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
-import { AuthLayout } from './AuthLayout.component';
-
-const twoFactoryRecoveryCodesFormSchema = z.object({
-  savedCodes: z.boolean().refine((val) => val === true, {
-    message: 'You must confirm that you have saved the recovery codes',
-  }),
-});
+import { AuthContainer } from './AuthContainer.component';
 
 type TwoFactorRecoveryCodesFormProps = {
   recoveryCodes: string[];
   backToLoginPath: string;
+  brandLogo: string;
 };
 
-export const TwoFactorRecoveryCodesForm = ({ recoveryCodes, backToLoginPath }: TwoFactorRecoveryCodesFormProps) => {
+export const TwoFactorRecoveryCodesForm = ({
+  recoveryCodes,
+  backToLoginPath,
+  brandLogo,
+}: TwoFactorRecoveryCodesFormProps) => {
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const {
@@ -55,7 +54,7 @@ export const TwoFactorRecoveryCodesForm = ({ recoveryCodes, backToLoginPath }: T
   }, [handleSubmit, navigate]);
 
   return (
-    <AuthLayout backToLoginPath={backToLoginPath}>
+    <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
       <Typography variant="h2">Recovery Codes</Typography>
 
       <Stack spacing={1}>
@@ -104,6 +103,6 @@ export const TwoFactorRecoveryCodesForm = ({ recoveryCodes, backToLoginPath }: T
           </Button>
         </Stack>
       </Stack>
-    </AuthLayout>
+    </AuthContainer>
   );
 };
