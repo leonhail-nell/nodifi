@@ -19,7 +19,9 @@ class SourcesOfAdditionalFundsData extends Data
         public string $key,
         public string $name,
         public ?Product $facility,
+        public string $lender,
         public Money $additionalFunds,
+        public Money $amountFinanced,
         public string $useOfFunds,
     ) {}
 
@@ -30,7 +32,9 @@ class SourcesOfAdditionalFundsData extends Data
             key: $facility->key,
             name: $facility->commercialScenarioEntity->business->display_name ?? '',
             facility: $facility->proposed_product,
+            lender: $facility->lender,
             additionalFunds: $facility->additional_funds,
+            amountFinanced: $facility->amount_financed,
             useOfFunds: $facility->use_of_funds,
         );
     }

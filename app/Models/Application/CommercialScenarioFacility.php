@@ -19,6 +19,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property-read \App\Nodifi\Money\Money $additional_funds
+ * @property-read \App\Nodifi\Money\Money $amount_financed
+ * @property-read string $lender
  * @property-read \App\Nodifi\Money\Money $existing_monthly_repayment
  * @property-read \App\Nodifi\Money\Money $existing_annual_repayment
  * @property-read \App\Nodifi\Money\Money $existing_buffered_monthly_repayment
@@ -110,6 +112,24 @@ class CommercialScenarioFacility extends Model
                 FacilityType::ExistingToBeUpdated => $this->existingToBeUpdatedAdditionalFunds(),
                 default => Money::make(0)
             }
+        );
+    }
+
+    public function amountFinanced(): Attribute
+    {
+        return Attribute::get(
+            fn () => $this->hasProposedFinancials()
+                ? $this->proposed_amount_financed
+                : $this->existing_amount_financed
+        );
+    }
+
+    public function lender(): Attribute
+    {
+        return Attribute::get(
+            fn () => $this->hasProposedFinancials()
+                ? $this->proposed_lender
+                : $this->existing_lender
         );
     }
 

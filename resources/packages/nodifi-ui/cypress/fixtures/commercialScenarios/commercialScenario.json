@@ -318,7 +318,12 @@
         "key": "F1",
         "name": "Smith Scaffolding",
         "facility": "Other",
+        "lender": "ANZ",
         "additionalFunds": {
+          "value": "1000000.00",
+          "currency": "$1,000,000.00"
+        },
+        "amountFinanced": {
           "value": "1000000.00",
           "currency": "$1,000,000.00"
         },
@@ -328,9 +333,14 @@
         "key": "F2",
         "name": "Smith Scaffolding",
         "facility": "Other",
+        "lender": "ANZ",
         "additionalFunds": {
           "value": "1500000.00",
           "currency": "$1,500,000.00"
+        },
+        "amountFinanced": {
+          "value": "1000000.00",
+          "currency": "$1,000,000.00"
         },
         "useOfFunds": "Purchase of commercial equipment."
       }

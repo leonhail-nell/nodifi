@@ -68,6 +68,7 @@ class ProposedFacilities extends Component
             'shouldShowSourceAndUseOfFunds' => $this->creditPaper->report_data->proposedScenario->sourceAndFunds,
             'sourceAndUseOfFunds' => $scenario->sources_of_additional_funds,
             'sourceAndUseOfFundsTotal' => $scenario->total_additional_funds,
+            'sourceAndUseOfFundsAmountFinancedTotal' => $scenario->total_amount_financed,
             'totalExistingAmountFinanced' => $scenario->total_existing_amount_financed,
             'totalExistingMonthlyRepayment' => $scenario->total_existing_monthly_repayment,
             'totalProposedAmountFinanced' => $scenario->total_proposed_amount_financed,

@@ -38,6 +38,7 @@ class CommercialScenarioData extends Data
         #[DataCollectionOf(SourcesOfAdditionalFundsData::class)]
         public DataCollection $sourcesOfAdditionalFunds,
         public Money $totalAdditionalFunds,
+        public Money $totalAmountFinanced,
         public Money $totalExistingAmountFinanced,
         public Money $totalExistingMonthlyRepayment,
         public Money $totalProposedAmountFinanced,
@@ -95,6 +96,7 @@ class CommercialScenarioData extends Data
             securities: $securities,
             sourcesOfAdditionalFunds: $sourcesOfAdditionalFunds,
             totalAdditionalFunds: $commercialScenario->total_additional_funds,
+            totalAmountFinanced: $commercialScenario->total_amount_financed,
             totalExistingAmountFinanced: $commercialScenario->total_existing_amount_financed,
             totalExistingMonthlyRepayment: $commercialScenario->total_existing_monthly_repayment,
             totalProposedAmountFinanced: $commercialScenario->total_proposed_amount_financed,

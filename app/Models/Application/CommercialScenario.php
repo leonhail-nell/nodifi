@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\CommercialScenarioFacility> $sources_of_additional_funds
  * @property-read \App\Nodifi\Money\Money $total_additional_funds
+ * @property-read \App\Nodifi\Money\Money $total_amount_financed
  * @property-read \App\Nodifi\Money\Money $total_existing_amount_financed
  * @property-read \App\Nodifi\Money\Money $total_existing_monthly_repayment
  * @property-read \App\Nodifi\Money\Money $total_proposed_amount_financed
@@ -87,6 +88,15 @@ class CommercialScenario extends Model
             $this
                 ->sources_of_additional_funds
                 ->sum(fn ($facility) => $facility->additional_funds->toFloat())
+        ));
+    }
+
+    public function totalAmountFinanced(): Attribute
+    {
+        return Attribute::get(fn () => Money::make(
+            $this
+                ->sources_of_additional_funds
+                ->sum(fn ($facility) => $facility->amount_financed->toFloat())
         ));
     }
 

@@ -144,13 +144,17 @@ describe('Scenarios', () => {
     cy.get('#use-of-funds tbody > tr:first-child').within(() => {
       cy.getByData('business-name').should('have.text', 'Smith Scaffolding');
       cy.getByData('facility').should('have.text', 'Other');
+      cy.getByData('lender').should('have.text', 'ANZ');
       cy.getByData('additional-funds').should('have.text', '$1,000,000.00');
+      cy.getByData('amount-financed').should('have.text', '$1,000,000.00');
       cy.getByData('use-of-funds').should('have.text', 'Purchase of commercial equipment.');
     });
     cy.get('#use-of-funds tbody > tr:nth-child(2)').within(() => {
       cy.getByData('business-name').should('have.text', 'Smith Scaffolding');
       cy.getByData('facility').should('have.text', 'Other');
+      cy.getByData('lender').should('have.text', 'ANZ');
       cy.getByData('additional-funds').should('have.text', '$1,500,000.00');
+      cy.getByData('amount-financed').should('have.text', '$1,000,000.00');
       cy.getByData('use-of-funds').should('have.text', 'Purchase of commercial equipment.');
     });
     cy.get('#use-of-funds tbody > tr:last-child').within(() => {

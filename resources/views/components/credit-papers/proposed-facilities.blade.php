@@ -54,10 +54,11 @@
 
         <table class="table table-sm mb-5">
             <tr>
-                <th style="width: 25%">Business</th>
-                <th style="width: 17%">Product Type</th>
-                <th style="width: 17%" class="text-right">Additional Funds</th>
-                <th style="width: 41%">Use of Funds</th>
+                <th style="width: 29%">Business</th>
+                <th style="width: 22%">Product Type</th>
+                <th style="width: 17%">Lender</th>
+                <th style="width: 16%" class="text-right">Additional Funds</th>
+                <th style="width: 16%" class="text-right">Amount Financed</th>
             </tr>
 
             @if($sourceAndUseOfFunds->isEmpty())
@@ -67,18 +68,20 @@
             @else
                 @foreach($sourceAndUseOfFunds as $facility)
                     <tr>
-                        <td>{{ $facility->key }}. {{ $facility->commercialScenarioEntity->business->name}}</td>
+                        <td>{{ $facility->key }}. {{ $facility->commercialScenarioEntity->business->name}}<br><span class="small text-muted">{{ $facility->use_of_funds ?: '-' }}</span></td>
                         <td>{{ $facility->proposed_product}}</td>
+                        <td>{{ $facility->lender}}</td>
                         <td class="text-right">{{ $facility->additional_funds->toDollars() }}</td>
-                        <td>{{ $facility->use_of_funds ?: '-' }}</td>
+                        <td class="text-right">{{ $facility->amount_financed->toDollars() }}</td>
                     </tr>
                 @endforeach
 
                 <tr>
                     <td><strong>Total</strong></td>
                     <td></td>
-                    <td class="text-right"><strong>{{ $sourceAndUseOfFundsTotal->toDollars() }}</strong></td>
                     <td></td>
+                    <td class="text-right"><strong>{{ $sourceAndUseOfFundsTotal->toDollars() }}</strong></td>
+                    <td class="text-right"><strong>{{ $sourceAndUseOfFundsAmountFinancedTotal->toDollars() }}</strong></td>
                 </tr>
             @endif
         </table><!-- /.table -->

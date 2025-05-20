@@ -242,6 +242,7 @@ export const EditScenario = () => {
 
             <UseOfFundsTable
               totalAdditionalFunds={scenario.data?.totalAdditionalFunds}
+              totalAmountFinanced={scenario.data?.totalAmountFinanced}
               sourcesOfAdditionalFunds={scenario.data?.sourcesOfAdditionalFunds}
             />
 
