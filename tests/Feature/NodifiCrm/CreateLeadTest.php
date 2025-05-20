@@ -75,6 +75,7 @@ it('pushes a lead into salesforce', function () {
                 'PreferredLoanAmount__c' => 50000,
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Private Introducer',
+                'IsIntegration__c' => true,
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
@@ -159,6 +160,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
                 'PreferredLoanAmount__c' => 50000.0,
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Private Introducer',
+                'IsIntegration__c' => true,
             ],
         ])->once();
     });
@@ -263,6 +265,7 @@ it('will use the lead purchase price if there is not loan amount on the loan res
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Asset Finance Exchange',
                 'ReferralType__c' => 'Tick n Flick',
+                'IsIntegration__c' => true,
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
@@ -440,6 +443,7 @@ it('will set the state value from the introducer for both the Account & Contact 
                 'IntroducerAccount__c' => '0059200000B4ZbxAAG',
                 'Introducer__c' => '0059200000B4ZbxAAG',
                 'ReferralType__c' => 'Tick n Flick',
+                'IsIntegration__c' => true,
             ],
         ])->andReturn([
             'id' => 'abc123DEf',
@@ -552,6 +556,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
                 'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Asset Finance Exchange',
                 'ReferralType__c' => 'Tick n Flick',
+                'IsIntegration__c' => true,
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
@@ -813,6 +818,7 @@ it('will not throw an undefined error if introducer default group has no referra
                 'IntroducerAccount__c' => '0059200000B4ZbxAAG',
                 'Introducer__c' => '0059200000B4ZbxAAG',
                 'ReferralType__c' => 'Tick n Flick',
+                'IsIntegration__c' => true,
             ],
         ])->andReturn([
             'id' => 'abc123DEf',

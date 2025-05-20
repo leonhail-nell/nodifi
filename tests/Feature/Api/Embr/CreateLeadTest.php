@@ -128,6 +128,7 @@ NOTES;
                 'LeadSource' => 'Purchased',
                 'OwnerId' => '0059200000B4ZbxAAF',
                 'Direct_Allocation__c' => true,
+                'IsIntegration__c' => true,
             ],
         ])->andReturn([
             'id' => 'abc123DEf',
@@ -237,6 +238,7 @@ it('can create a lead with owner user not found in SF', function (array $query, 
                 'LeadSource' => 'Purchased',
                 'OwnerId' => $ownerId,
                 'Direct_Allocation__c' => true,
+                'IsIntegration__c' => true,
             ]),
         ]);
     });
