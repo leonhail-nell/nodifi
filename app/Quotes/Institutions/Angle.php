@@ -2,58 +2,16 @@
 
 namespace App\Quotes\Institutions;
 
-use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Angle\Calculations;
+use App\Quotes\Institutions\Angle\Definitions;
 use App\Quotes\Institutions\Angle\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class Angle
+class Angle extends Institution implements Definitions
 {
-    const LENDER_ESTABLISHMENT_FEE = 540;
-
-    const PRIVATE_SALE_FEE = 700;
-
-    const PPSR = 0;
-
-    const MONTHLY_ACCOUNT_FEE = 4.95;
-
-    const MINIMUM_BROKER_FEE = 0;
-
-    const MAXIMUM_BROKER_FEE = 1400;
-
-    const RATE_DISCOUNT = -.5;
-
-    protected $name = 'Angle';
-
-    protected $logo = 'lender-logo-angle';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
-    {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        $this->constants['ppsr'] = self::PPSR;
-        $this->constants['lender_establishment_fee'] = self::LENDER_ESTABLISHMENT_FEE;
-        $this->constants['private_sale_fee'] = self::PRIVATE_SALE_FEE;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
-        $this->constants['maximum_broker_fee'] = self::MAXIMUM_BROKER_FEE;
-        $this->constants['rate_discount'] = self::RATE_DISCOUNT;
-        $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
-        $calc = new Calculations($this->input, $this->constants);
         $knockouts = new KnockOuts();
+        $calc = new Calculations($this->input);
 
         /**
          * Assess Knockouts
@@ -70,13 +28,12 @@ class Angle
         $knockouts->assesDepositNotAssetBacked($calc->getDepositPercent(), $this->input['residential_status'], $this->input['property_owner']);
         $knockouts->assesDepositABNNeed($calc->getDepositPercent(), $this->input['abn_registered_term']);
         $knockouts->assessCantDoUnderLowDoc($this->input['residential_status'], $this->input['property_owner'], $this->input['business_income_verification_method']);
-        // $knockouts->assessSecondaryAndTertiaryStartTerm($calc->getAssetCategory(), $this->constants['vehicle_age']);
         $knockouts->assessMotorVehicleCost($this->input['asset_type'], $this->input['vehicle_purchase_price']);
         $knockouts->assessIncomeVerification($this->input['business_income_verification_method'], $this->input['abn_registered_term'], $calc->getNaf(), $calc->getResidenceDetailed());
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         if ($knockouts->proceed()) {
@@ -93,7 +50,7 @@ class Angle
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
                 'PPSR Fee' => 0,
             ];
@@ -107,7 +64,7 @@ class Angle
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $rates['max']['base-rate'],
@@ -119,13 +76,13 @@ class Angle
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => $this->constants['monthly_account_fee'],
-                'setup_risk_fee' => $calc->getTotalActualLenderFees() - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->getTotalActualLenderFees() - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';

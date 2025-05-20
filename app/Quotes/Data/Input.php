@@ -6,22 +6,27 @@ namespace App\Quotes\Data;
 
 use App\Data\Data;
 use App\Enums\YesNo;
+use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\SaleType;
 use ArrayAccess;
+use BackedEnum;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use Spatie\Enum\Enum;
 
 class Input extends Data implements ArrayAccess
 {
     public function __construct(
         public string $quoteType,
-        public string $loanProduct,
+        public ?LoanProduct $loanProduct,
         public float $amountRequired,
         public int $termRequested,
         public int $balloonRequested,
         public string $paymentTerms,
-        public string $residentialStatus,
+        public ?ResidentialSituation $residentialStatus,
         public string $employmentType,
         public string $creditHistory,
         public string $businessIncomeVerificationMethod,
@@ -29,7 +34,7 @@ class Input extends Data implements ArrayAccess
         public int $creditScoreRange,
         public string $assetType,
         public string $subAssetType,
-        public string $vendorType,
+        public ?SaleType $vendorType,
         public string $vehicleCondition,
         public int $vehicleYear,
         public string $nvic,
@@ -79,12 +84,12 @@ class Input extends Data implements ArrayAccess
     {
         return new self(
             quoteType: $input['quote_type'] ?? '',
-            loanProduct: $input['loan_product'] ?? '',
+            loanProduct: LoanProduct::tryFrom($input['loan_product'] ?? ''),
             amountRequired: (float) ($input['amount_required'] ?? 0),
             termRequested: (int) ($input['term_requested'] ?? 0),
             balloonRequested: (int) ($input['balloon_requested'] ?? 0),
             paymentTerms: $input['payment_terms'] ?? '',
-            residentialStatus: $input['residential_status'] ?? '',
+            residentialStatus: ResidentialSituation::tryFrom($input['residential_status'] ?? ''),
             employmentType: $input['employment_type'] ?? '',
             creditHistory: $input['credit_history'] ?? '',
             businessIncomeVerificationMethod: $input['business_income_verification_method'] ?? '',
@@ -92,7 +97,7 @@ class Input extends Data implements ArrayAccess
             creditScoreRange: ($input['has_credit_score'] ?? false) ? (int) ($input['credit_score_range'] ?? 0) : 0,
             assetType: $input['asset_type'] ?? '',
             subAssetType: $input['sub_asset_type'] ?? '',
-            vendorType: $input['vendor_type'] ?? '',
+            vendorType: SaleType::tryFrom($input['vendor_type'] ?? ''),
             vehicleCondition: $input['vehicle_condition'] ?? '',
             vehicleYear: (int) ($input['vehicle_year'] ?? 0),
             nvic: $input['nvic'] ?? '',
@@ -163,6 +168,51 @@ class Input extends Data implements ArrayAccess
         return static::resolveDate($term)?->diffInYears(Date::today(), absolute: true) ?: 0;
     }
 
+    public function applicantAge(): int
+    {
+        if (filled($this->clientAge)) {
+            return $this->clientAge;
+        }
+
+        if (blank($this->dateOfBirth)) {
+            return 0;
+        }
+
+        return (int) $this->dateOfBirth->diffInYears(Date::today(), absolute: true);
+    }
+
+    public function isAssetBroker(): bool
+    {
+        return $this->assetBroker === YesNo::Yes;
+    }
+
+    public function isPrivateSale(): bool
+    {
+        return $this->vendorType?->isPrivateSale() ?: false;
+    }
+
+    public function isPropertyOwner(): bool
+    {
+        return $this->propertyOwner === YesNo::Yes || $this->residentialStatus?->isPropertyOwner() === true;
+    }
+
+    public function isRenter(): bool
+    {
+        return in_array($this->residentialStatus, [
+            ResidentialSituation::renterAgent(),
+            ResidentialSituation::renterPrivate(),
+        ]);
+    }
+
+    public function securityAge(): int
+    {
+        if (blank($this->vehicleYear) || $this->vehicleYear === 0) {
+            return 0;
+        }
+
+        return (int) date('Y') - $this->vehicleYear;
+    }
+
     public function offsetExists(mixed $offset): bool
     {
         return property_exists($this, Str::of($offset)->camel()->toString());
@@ -183,7 +233,8 @@ class Input extends Data implements ArrayAccess
 
         return match (true) {
             $value instanceof CarbonInterface => $value->toDateString(),
-            $value instanceof YesNo => $value->value,
+            $value instanceof BackedEnum => $value->value,
+            $value instanceof Enum => $value->value,
             default => $value
         };
     }

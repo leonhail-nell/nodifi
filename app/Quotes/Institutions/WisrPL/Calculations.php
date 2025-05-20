@@ -2,29 +2,22 @@
 
 namespace App\Quotes\Institutions\WisrPL;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use Illuminate\Support\Facades\DB;
 
-class Calculations
+class Calculations implements Definitions
 {
-    protected $inputs;
-
-    protected $constants;
-
     protected $cardedMaxNafExfees;
 
-    public function __construct($inputs, $constants)
-    {
-        $this->inputs = $inputs;
-        $this->constants = $constants;
-    }
+    public function __construct(protected Input $input) {}
 
     // J23
     public function getActualTerm()
     {
-        if ($this->inputs['term_requested'] > 60) {
+        if ($this->input['term_requested'] > 60) {
             return 84;
-        } elseif ($this->inputs['term_requested'] > 36) {
+        } elseif ($this->input['term_requested'] > 36) {
             return 60;
         } else {
             return 36;
@@ -34,9 +27,9 @@ class Calculations
     // J15
     public function getLenderFee()
     {
-        if ($this->inputs['amount_required'] < 20000) {
+        if ($this->input['amount_required'] < 20000) {
             return 475;
-        } elseif ($this->inputs['amount_required'] < 35000) {
+        } elseif ($this->input['amount_required'] < 35000) {
             return 525;
         } else {
             return 795;
@@ -46,25 +39,25 @@ class Calculations
     // J17
     public function getTotalActualFees()
     {
-        return $this->constants['risk_fee'] + $this->getLenderFee();
+        return static::RISK_FEE + $this->getLenderFee();
     }
 
     // J26
     public function getMaximumBrokerFee()
     {
-        return ($this->inputs['amount_required'] >= 20000) ? 2000 : 990;
+        return ($this->input['amount_required'] >= 20000) ? 2000 : 990;
     }
 
     // J28
     public function getActualBrokerFee()
     {
-        return min($this->getMaximumBrokerFee(), $this->inputs['requested_broker_fee']);
+        return min($this->getMaximumBrokerFee(), $this->input['requested_broker_fee']);
     }
 
     // J32
     public function getNAF()
     {
-        return $this->inputs['amount_required'] + $this->getTotalActualFees() + $this->getActualBrokerFee();
+        return $this->input['amount_required'] + $this->getTotalActualFees() + $this->getActualBrokerFee();
     }
 
     // D31
@@ -74,58 +67,58 @@ class Calculations
         $rows['comprehensive'] = '706';
         $rows['credit_score'] = '729';
 
-        if ($this->inputs['credit_score_range'] >= 1050) {
+        if ($this->input['credit_score_range'] >= 1050) {
             $rows['comprehensive'] = '1050';
             $rows['credit_score'] = 'PLUS';
-        } elseif ($this->inputs['credit_score_range'] >= 1000) {
+        } elseif ($this->input['credit_score_range'] >= 1000) {
             $rows['comprehensive'] = '1000';
             $rows['credit_score'] = '1049';
-        } elseif ($this->inputs['credit_score_range'] >= 985) {
+        } elseif ($this->input['credit_score_range'] >= 985) {
             $rows['comprehensive'] = '985';
             $rows['credit_score'] = '999';
-        } elseif ($this->inputs['credit_score_range'] >= 920) {
+        } elseif ($this->input['credit_score_range'] >= 920) {
             $rows['comprehensive'] = '920';
             $rows['credit_score'] = '984';
-        } elseif ($this->inputs['credit_score_range'] >= 880) {
+        } elseif ($this->input['credit_score_range'] >= 880) {
             $rows['comprehensive'] = '880';
             $rows['credit_score'] = '919';
-        } elseif ($this->inputs['credit_score_range'] >= 835) {
+        } elseif ($this->input['credit_score_range'] >= 835) {
             $rows['comprehensive'] = '835';
             $rows['credit_score'] = '879';
-        } elseif ($this->inputs['credit_score_range'] >= 800) {
+        } elseif ($this->input['credit_score_range'] >= 800) {
             $rows['comprehensive'] = '800';
             $rows['credit_score'] = '834';
-        } elseif ($this->inputs['credit_score_range'] >= 765) {
+        } elseif ($this->input['credit_score_range'] >= 765) {
             $rows['comprehensive'] = '765';
             $rows['credit_score'] = '799';
-        } elseif ($this->inputs['credit_score_range'] >= 730) {
+        } elseif ($this->input['credit_score_range'] >= 730) {
             $rows['comprehensive'] = '730';
             $rows['credit_score'] = '764';
-        } elseif ($this->inputs['credit_score_range'] >= 706) {
+        } elseif ($this->input['credit_score_range'] >= 706) {
             $rows['comprehensive'] = '706';
             $rows['credit_score'] = '729';
-        } elseif ($this->inputs['credit_score_range'] >= 685) {
+        } elseif ($this->input['credit_score_range'] >= 685) {
             $rows['comprehensive'] = '685';
             $rows['credit_score'] = '705';
-        } elseif ($this->inputs['credit_score_range'] >= 640) {
+        } elseif ($this->input['credit_score_range'] >= 640) {
             $rows['comprehensive'] = '640';
             $rows['credit_score'] = '684';
-        } elseif ($this->inputs['credit_score_range'] >= 611) {
+        } elseif ($this->input['credit_score_range'] >= 611) {
             $rows['comprehensive'] = '611';
             $rows['credit_score'] = '639';
-        } elseif ($this->inputs['credit_score_range'] >= 590) {
+        } elseif ($this->input['credit_score_range'] >= 590) {
             $rows['comprehensive'] = '590';
             $rows['credit_score'] = '610';
-        } elseif ($this->inputs['credit_score_range'] >= 540) {
+        } elseif ($this->input['credit_score_range'] >= 540) {
             $rows['comprehensive'] = '540';
             $rows['credit_score'] = '589';
-        } elseif ($this->inputs['credit_score_range'] >= 500) {
+        } elseif ($this->input['credit_score_range'] >= 500) {
             $rows['comprehensive'] = '500';
             $rows['credit_score'] = '539';
-        } elseif ($this->inputs['credit_score_range'] >= 450) {
+        } elseif ($this->input['credit_score_range'] >= 450) {
             $rows['comprehensive'] = '450';
             $rows['credit_score'] = '499';
-        } elseif ($this->inputs['credit_score_range'] > 0 || $this->inputs['credit_score_range'] < 0) {
+        } elseif ($this->input['credit_score_range'] > 0 || $this->input['credit_score_range'] < 0) {
             return false;
         }
 
@@ -156,7 +149,7 @@ class Calculations
     // J35
     public function getBrokeragePayableInGST()
     {
-        return $this->inputs['amount_required'] * 0.015;
+        return $this->input['amount_required'] * 0.015;
     }
 
     // OUTPUT PAGE INFO
@@ -178,18 +171,18 @@ class Calculations
         ];
     }
 
-    public function getMonthlyPayment($rate, $monthly_account_fee)
+    public function getMonthlyPayment($rate)
     {
         $nper = $this->getActualTerm();
         $pv = $this->getNAF();
         $fv = 0;
 
-        return CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->getPaymentTerms()) + $monthly_account_fee;
+        return CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->getPaymentTerms()) + static::MONTHLY_ACCOUNT_FEE;
     }
 
     public function getPaymentTerms()
     {
-        return CommonHelper::getPaymentTermsType($this->inputs['payment_terms']);
+        return CommonHelper::getPaymentTermsType($this->input['payment_terms']);
     }
 
     public function getCardedMaxNafFees()
@@ -208,8 +201,8 @@ class Calculations
     {
         $total = 0;
         $band = $this->getBand();
-        $isPropertyOwner = $this->isPropertyOwner();
-        $NAFbeforeFees = $this->inputs['amount_required'];
+        $isPropertyOwner = $this->input->isPropertyOwner();
+        $NAFbeforeFees = $this->input['amount_required'];
 
         // Diamond $0 to $30,000
         $total += ($band == 'Diamond' && $NAFbeforeFees < 30001) ? -0.25 : 0;
@@ -242,33 +235,27 @@ class Calculations
         $total += ($band == 'Bronze' && $NAFbeforeFees > 20000) ? 0.35 : 0;
 
         // Homeowner
-        $total += ($isPropertyOwner == 'Yes') ? -0.20 : 0;
+        $total += ($isPropertyOwner === true) ? -0.20 : 0;
 
         // Non Homeowner
-        $total += ($isPropertyOwner == 'No') ? 0.20 : 0;
+        $total += ($isPropertyOwner === false) ? 0.20 : 0;
 
         return $total;
     }
 
-    private function isPropertyOwner()
-    {
-        return (in_array($this->inputs['residential_status'], ['Mortgage', 'Own Outright']) || $this->inputs['property_owner'] == 'Yes')
-                ? 'Yes' : 'No';
-    }
-
     private function getBand()
     {
-        if ($this->inputs['credit_score_range'] > 834) {
+        if ($this->input['credit_score_range'] > 834) {
             return 'Diamond';
-        } elseif ($this->inputs['credit_score_range'] < 835 && $this->inputs['credit_score_range'] > 729) {
+        } elseif ($this->input['credit_score_range'] < 835 && $this->input['credit_score_range'] > 729) {
             return 'Platinum';
-        } elseif ($this->inputs['credit_score_range'] < 730 && $this->inputs['credit_score_range'] > 639) {
+        } elseif ($this->input['credit_score_range'] < 730 && $this->input['credit_score_range'] > 639) {
             return 'Gold';
-        } elseif ($this->inputs['credit_score_range'] < 640 && $this->inputs['credit_score_range'] > 539) {
+        } elseif ($this->input['credit_score_range'] < 640 && $this->input['credit_score_range'] > 539) {
             return 'Silver';
-        } elseif ($this->inputs['credit_score_range'] >= 450) {
+        } elseif ($this->input['credit_score_range'] >= 450) {
             return 'Bronze';
-        } elseif ($this->inputs['credit_score_range'] == 0) {
+        } elseif ($this->input['credit_score_range'] == 0) {
             return 'Gold';
         }
 
@@ -279,6 +266,6 @@ class Calculations
     {
         $pv = -30000 - $this->getTotalActualFees();
 
-        return CommonHelper::pmt($this->getCardedRateNAFFees() / 12, 60, -$pv, 0, 0) + $this->constants['monthly_account_fee'];
+        return CommonHelper::pmt($this->getCardedRateNAFFees() / 12, 60, -$pv, 0, 0) + static::MONTHLY_ACCOUNT_FEE;
     }
 }

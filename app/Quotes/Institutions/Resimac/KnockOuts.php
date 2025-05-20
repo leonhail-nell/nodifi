@@ -2,7 +2,9 @@
 
 namespace App\Quotes\Institutions\Resimac;
 
-class KnockOuts extends Calculations
+use App\Quotes\Data\Input;
+
+class KnockOuts implements Definitions
 {
     protected $term = false;
 
@@ -30,10 +32,7 @@ class KnockOuts extends Calculations
 
     protected $primeMoverPropertyOwner = false;
 
-    public function __construct($input, $constant)
-    {
-        parent::__construct($input, $constant);
-    }
+    public function __construct(protected Input $input, protected Calculations $calculations) {}
 
     public function proceed()
     {
@@ -67,7 +66,7 @@ class KnockOuts extends Calculations
 
     public function assessTerm()
     {
-        $this->term = ($this->actual_term < 12) ? false : true;
+        $this->term = ($this->calculations->getActualTerm() < 12) ? false : true;
     }
 
     public function assessLoanUsage()
@@ -82,15 +81,17 @@ class KnockOuts extends Calculations
 
     public function assesMaxLoanRules()
     {
-        $this->max_loan = ($this->input['amount_required'] > $this->getActualMaxLoanSize()) ? false : true;
+        $this->max_loan = ($this->input['amount_required'] > $this->calculations->getActualMaxLoanSize()) ? false : true;
     }
 
     public function assetDepositRules()
     {
-        if ($this->isPropertyOwner() == 'No') {
-            $this->deposit = ($this->input['asset_type'] == 'Motor Vehicle') ? $this->getNonAsset10Deposit() : $this->getNonAsset20Deposit();
-        } else {
+        if ($this->input->isPropertyOwner()) {
             $this->deposit = true;
+        } else {
+            $this->deposit = ($this->input['asset_type'] == 'Motor Vehicle')
+                ? $this->calculations->getNonAsset10Deposit()
+                : $this->calculations->getNonAsset20Deposit();
         }
     }
 
@@ -106,7 +107,7 @@ class KnockOuts extends Calculations
 
     public function assesAssetKnockOut()
     {
-        $this->asset_knock_out = array_sum($this->getRateChartSelection()) > 0;
+        $this->asset_knock_out = array_sum($this->calculations->getRateChartSelection()) > 0;
     }
 
     public function assessCreditScore()
@@ -116,7 +117,7 @@ class KnockOuts extends Calculations
 
     public function assessLTVKnockout()
     {
-        $this->ltv = ! (($this->getLTVApplicable() * 100) > $this->constant['max_allowable_ltv']);
+        $this->ltv = ! (($this->calculations->getLTVApplicable() * 100) > static::MAX_ALLOWABLE_LTV);
     }
 
     public function assessGstRulesSelfDec()
@@ -127,13 +128,13 @@ class KnockOuts extends Calculations
 
     public function assessCustomKnockout()
     {
-        $this->customKnockout = ($this->input['credit_score_range'] == 0 || $this->input['credit_score_range'] >= $this->getActuaCreditScore());
+        $this->customKnockout = ($this->input['credit_score_range'] == 0 || $this->input['credit_score_range'] >= $this->calculations->getActuaCreditScore());
     }
 
     public function assessPrimeMoverPropertyOwner()
     {
         if ($this->input['sub_asset_type'] === 'Prime Mover') {
-            $this->primeMoverPropertyOwner = ($this->isPropertyOwner() === 'Yes');
+            $this->primeMoverPropertyOwner = $this->input->isPropertyOwner();
         } else {
             $this->primeMoverPropertyOwner = true;
         }

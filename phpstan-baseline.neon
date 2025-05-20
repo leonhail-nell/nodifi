@@ -36951,11 +36951,6 @@ parameters:
 			path: app/Quotes/Institutions/ANZEdge.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/ANZEdge.php
-
-		-
 			message: "#^Comparison operation \"\\=\\=\" between \\(array\\|float\\|int\\) and 0 results in an error\\.$#"
 			count: 1
 			path: app/Quotes/Institutions/ANZEdge.php
@@ -36964,11 +36959,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Quotes/Institutions/ANZEdge.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/ANZOtherWheels.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -37054,11 +37044,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Quotes/Institutions/AutopayConsumer/KnockOuts.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/Capital.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -37211,11 +37196,6 @@ parameters:
 			path: app/Quotes/Institutions/LibertyCommercial/KnockOuts.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Quotes\\\\Models\\\\QuoteLender\\|null\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/Metro.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Quotes/Institutions/Metro.php
@@ -37289,11 +37269,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Quotes/Institutions/Pepper.php
-
-		-
-			message: "#^Access to an undefined property object\\:\\:\\$residual\\.$#"
-			count: 1
-			path: app/Quotes/Institutions/Pepper/Calculations.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"

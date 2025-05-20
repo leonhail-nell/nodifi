@@ -108,7 +108,7 @@ class KnockOut
 
     public function assessSaleAndBuyBack($saleAndBuyBack)
     {
-        $this->saleAndBuyBack = ($saleAndBuyBack != 'Sale & Buy Back');
+        $this->saleAndBuyBack = ($saleAndBuyBack != 'Sale & Buyback');
     }
 
     public function assessClientAge($clientAge)

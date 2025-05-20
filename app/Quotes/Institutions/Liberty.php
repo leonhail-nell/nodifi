@@ -2,33 +2,15 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Models\QuoteLender;
-use Illuminate\Support\Facades\Cache;
+use App\Quotes\Institutions\Liberty\Definitions;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class Liberty
+class Liberty extends Institution implements Definitions
 {
-    private const array EQUALISATION_FEE = [
-        'A' => 2.00,
-        'B+' => 3.00,
-        'B' => 9.00,
-        'C' => 10.00,
-    ];
-
-    private const int COMMERCIAL_LENDER_FEE = 395;
-
-    private const int CONSUMER_LENDER_FEE = 595;
-
-    private const int MAX_ALLOWABLE_LTV = 150;
-
-    private const float PPSR = 10.2;
-
-    protected $model;
-
-    protected $name = 'Liberty';
-
     protected $naf;
 
     protected $base_rate;
@@ -73,76 +55,30 @@ class Liberty
 
     protected $total_actual_fees;
 
-    protected $maximum_broker_fee;
-
-    public function __construct(protected $input)
+    public function getLibertyLoanSizeTable(): Collection
     {
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->input['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? $this->input['customer_discount_rate'] : 0;
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        if (! Cache::has('LibertyLoanSizeTable')) {
-            Cache::put(
-                'LibertyLoanSizeTable', DB::connection('quotes')->table('liberty_loan_size')->get(), 120
-            );
-        }
-
-        if (! Cache::has('LibertyBalloonGuidelinesTable')) {
-            Cache::put(
-                'LibertyBalloonGuidelinesTable', DB::connection('quotes')->table('liberty_balloon_guidelines')->get(), 120
-            );
-        }
-
-        if (! Cache::has('LibertyCommissionScalingTable')) {
-            Cache::put(
-                'LibertyCommissionScalingTable', DB::connection('quotes')->table('liberty_commission_scaling')->get(), 120
-            );
-        }
-
-        if (! Cache::has('LibertyBaseRatesTable')) {
-            Cache::put(
-                'LibertyBaseRatesTable', DB::connection('quotes')->table('liberty_base_rates')->get(), 120
-            );
-        }
+        return once(fn () => DB::connection('quotes')->table('liberty_loan_size')->get());
     }
 
-    public function getModel()
+    public function getLibertyBalloonGuidelinesTable(): Collection
     {
-        return $this->model;
+        return once(fn () => DB::connection('quotes')->table('liberty_balloon_guidelines')->get());
     }
 
-    public function getLibertyLoanSizeTable()
+    public function getLibertyCommissionScalingTable(): Collection
     {
-        return collect(Cache::get('LibertyLoanSizeTable', function () {
-            DB::connection('quotes')->table('liberty_loan_size')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('liberty_commission_scaling')->get());
     }
 
-    public function getLibertyBalloonGuidelinesTable()
+    public function getLibertyBaseRatesTable(): Collection
     {
-        return collect(Cache::get('LibertyBalloonGuidelinesTable', function () {
-            DB::connection('quotes')->table('liberty_balloon_guidelines')->get();
-        }));
-    }
-
-    public function getLibertyCommissionScalingTable()
-    {
-        return collect(Cache::get('LibertyCommissionScalingTable', function () {
-            DB::connection('quotes')->table('liberty_commission_scaling')->get();
-        }));
-    }
-
-    public function getLibertyBaseRatesTable()
-    {
-        return collect(Cache::get('LibertyBaseRatesTable', function () {
-            DB::connection('quotes')->table('liberty_base_rates')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('liberty_base_rates')->get());
     }
 
     public function getOutput()
     {
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->model->logo_class;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -158,7 +94,6 @@ class Liberty
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
 
@@ -170,7 +105,6 @@ class Liberty
         $this->vehicle_age = InputHelper::getVehicleAge($this->input);
         $this->actual_term = $this->getActualTerm();
         $this->adjusted_age_eot = $this->getAdjustedAgeAtEot();
-        $this->maximum_broker_fee = $this->getMaximumBrokerFee();
         $this->total_actual_fees = $this->getTotalActualFees();
         $this->actual_broker_fee = $this->getActualBrokerFee();
         $this->naf = $this->getNAF();
@@ -231,14 +165,11 @@ class Liberty
         ];
 
         $output['variables'] = [
-            'ppsr' => self::PPSR,
+            'ppsr' => static::PPSR,
             'monthly_account_fee' => $this->monthly_account_fee,
-            'setup_risk_fee' => $this->total_actual_fees - self::PPSR,
+            'setup_risk_fee' => $this->total_actual_fees - static::PPSR,
         ];
 
-        // print_r($output);
-        // die();
-        // dd($output, $this->getKnockOuts());
         return $output;
     }
 
@@ -269,10 +200,10 @@ class Liberty
     public function getEqualisationFee(): float
     {
         $rate = match ($this->risk_grade) {
-            'A' => self::EQUALISATION_FEE['A'],
-            'B' => self::EQUALISATION_FEE['B'],
-            'B+' => self::EQUALISATION_FEE['B+'],
-            'C' => self::EQUALISATION_FEE['C'],
+            'A' => static::EQUALISATION_FEE['A'],
+            'B' => static::EQUALISATION_FEE['B'],
+            'B+' => static::EQUALISATION_FEE['B+'],
+            'C' => static::EQUALISATION_FEE['C'],
             default => 0,
         };
 
@@ -312,7 +243,7 @@ class Liberty
         if ($this->category == 'Commercial') {
             return $this->maximum_rate;
         } else {
-            return ($this->input['asset_broker'] == 'Yes')
+            return $this->input->isAssetBroker()
                 ? $this->getApplicableMaxRate()
                 : $this->getApplicableMaxRate() - 2;
         }
@@ -322,16 +253,16 @@ class Liberty
     {
         // =IF(Inputs!C3="Consumer Asset",Q98,IF(OR(Inputs!C19="Mortgage",Inputs!C19="Own Outright"),X25,IF(Inputs!C19="Renter Agent",X33,IF(Inputs!C19="Renter Private",X41,X49))))
         if ($this->category == 'Commercial') {
-            if (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes') {
+            if ($this->input->isPropertyOwner()) {
                 $this->setAssetBackedRisk();
             } else {
-                switch ($this->input['residential_status']) {
-                    case 'Renter Agent':
+                switch ($this->input->residentialStatus) {
+                    case ResidentialSituation::renterAgent():
                         $this->setRentingAgentRisk();
 
                         break;
 
-                    case 'Renter Private':
+                    case ResidentialSituation::renterPrivate():
                         $this->setRentingPrivateRisk();
 
                         break;
@@ -692,7 +623,7 @@ class Liberty
 
     private function getLTVKnockOutStatus()
     {
-        if ($this->ltv_applicable > self::MAX_ALLOWABLE_LTV) {
+        if ($this->ltv_applicable > static::MAX_ALLOWABLE_LTV) {
             return 'Fail';
         }
 
@@ -748,7 +679,7 @@ class Liberty
     private function getDepositKnockOutStatus()
     {
         if ($this->input['asset_type'] == 'Motor Vehicle'
-            || (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes')
+            || ($this->input->isPropertyOwner())
             || (in_array($this->input['sub_asset_type'], ['Caravan', 'Camper Trailer']) && $this->getDepositPercentage() > 2.5)
         ) {
             return 'Pass';
@@ -766,8 +697,8 @@ class Liberty
 
     private function getActualBrokerFee()
     {
-        if ($this->input['requested_broker_fee'] > $this->maximum_broker_fee) {
-            return $this->maximum_broker_fee;
+        if ($this->input['requested_broker_fee'] > static::MAXIMUM_BROKER_FEE) {
+            return static::MAXIMUM_BROKER_FEE;
         }
 
         return $this->input['requested_broker_fee'];
@@ -776,11 +707,11 @@ class Liberty
     private function getTotalActualFees()
     {
         if ($this->input['loan_product'] == 'Consumer Asset') {
-            return self::CONSUMER_LENDER_FEE + $this->getEqualisationFee() + self::PPSR;
+            return static::CONSUMER_LENDER_FEE + $this->getEqualisationFee() + static::PPSR;
         }
 
         if ($this->input['loan_product'] == 'Commercial Asset') {
-            return self::COMMERCIAL_LENDER_FEE + $this->getEqualisationFee() + self::PPSR;
+            return static::COMMERCIAL_LENDER_FEE + $this->getEqualisationFee() + static::PPSR;
         }
 
         return 0;
@@ -788,40 +719,6 @@ class Liberty
 
     private function getBaseRate()
     {
-        // new =IF(Inputs!C3="Commercial Asset",E67,(L91-2%))
-        // old  =E67
-
-        /* if ($this->category === 'Consumer')
-         {
-             if ($this->risk_grade === 'AAA')
-             {
-                 if (empty($this->input['retail_value']) || empty($this->input['']) || $this->ltv_applicable < 1)
-                 {
-                     $row = 'DRIVE LTV < 100%';
-                 } else
-                 {
-                     if ($this->ltv_applicable < 1.3)
-                     {
-                         $row = 'DRIVE LTV 100% to 130%';
-                     } else
-                     {
-                         $row = 'DRIVE LTV 131% to 150%';
-                     }
-                 }
-             } else
-             {
-                 $row = 'DRIVE LTV 100% to 130%';
-             }
-
-             $base_rate = $this->getLibertyBaseRatesTable()
-                             ->where('category', $this->category)
-                             ->where('row', $row)
-                             ->where('risk_grade', $this->risk_grade)
-                             ->first()
-                     ->rate;
-             return $base_rate + $this->rate_loadings;
-         } */
-
         if ($this->category === 'Commercial') {
             // =IF(Inputs!C3="Commercial Asset",E67,(L91-2%))
 
@@ -834,7 +731,6 @@ class Liberty
             } else {
                 $row = 'Star, Start Up, & Replacement';
             }
-            // print_r($this->risk_grade);
 
             $base_rate = $this->getLibertyBaseRatesTable()
                 ->where('category', $this->category)
@@ -844,9 +740,6 @@ class Liberty
 
             return $base_rate + $this->rate_loadings;
         } else {
-            // print_r($this->getApplicableMaxRate());
-            // print_r($this->getApplicableMaxRate());
-
             return $this->getApplicableMaxRate() - 2.00;
         }
     }
@@ -883,7 +776,7 @@ class Liberty
             case 'max':
                 $commission = ($this->category == 'Commercial')
                     ? $this->maximum_rate
-                    : (($this->input['asset_broker'] == 'Yes')
+                    : ($this->input->isAssetBroker()
                         ? $this->getApplicableMaxCommission()
                         : 0);
 
@@ -1048,25 +941,12 @@ class Liberty
                         }
                     }
                 }
-                // $row = 'Rate Add - Vehicle 5 yrs or older';
-                // $rate1 = $this->getLibertyBaseRatesTable()
-                //                 ->where('row', $row)
-                //                 ->where('risk_grade', $this->risk_grade)
-                //                 ->first()
-                //         ->rate;
             }
         } else {
             $rate1 = 0;
         }
 
         if ($this->residual_amount > 0) {
-            // $row = 'Rate Add - Balloon';
-            // $rate2 = $this->getLibertyBaseRatesTable()
-            //                 ->where('row', $row)
-            //                 ->where('risk_grade', $this->risk_grade)
-            //                 ->first()
-            //         ->rate;
-
             $rate2 = 0.10;
         } else {
             $rate2 = 0;
@@ -1165,15 +1045,15 @@ class Liberty
         $risk['score_before_residence_type'] = min($risk['employment_type'], $risk['employment_term'], $risk['credit_score_range']) + $risk['credit_history'];
 
         // Residence Type
-        if (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes') {
+        if ($this->input->isPropertyOwner()) {
             if (isset($this->input['term_current_residential']) && $this->input['term_current_residential'] <= 24) {
                 $risk['residence_type'] = ($this->input['term_current_residential'] != 0) ? 1 : 0;
             } else {
                 $risk['residence_type'] = 0;
             }
-        } elseif ($this->input['residential_status'] == 'Renter Agent') {
+        } elseif ($this->input->residentialStatus?->isRenterAgent()) {
             $risk['residence_type'] = 1;
-        } elseif ($this->input['residential_status'] == 'Renter Private' || $this->input['residential_status'] == 'Employer Provided') {
+        } elseif ($this->input->residentialStatus?->isRenterPrivate() || $this->input->residentialStatus?->employerProvided()) {
             $risk['residence_type'] = 2;
         } else {
             $risk['residence_type'] = 3;
@@ -1299,8 +1179,6 @@ class Liberty
     {
         $max_rate = $this->getApplicableMaxRate();
         $requested_writing_rate = $this->getRequestedRate();
-        // print_r($max_rate );
-        // die();
 
         // =IF(L92>=L91,0%,IF(L92<=(L91-2%),2%,(L91-L92)))
         if ($requested_writing_rate >= $max_rate) {
@@ -1314,7 +1192,7 @@ class Liberty
 
     private function getActualRate()
     {
-        return ($this->input['asset_broker'] == 'Yes')
+        return $this->input->isAssetBroker()
             ? $this->getApplicableMaxRate() - $this->getRateDiscountApplied()
             : $this->getApplicableMaxRate() - 2;
     }
@@ -1328,9 +1206,6 @@ class Liberty
         $row = $this->getApplicableRowAge();
         $risk_grade = $this->getApplicableColumn();
 
-        // print_r($row); echo "<br />";
-        // print_r($risk_grade); echo "<br />";
-
         $rate = $this->getLibertyBaseRatesTable()
             ->where('category', $category)
             ->where('row', $row)
@@ -1342,7 +1217,7 @@ class Liberty
 
     private function getCommissionDiscountApplied()
     {
-        return ($this->input['asset_broker'] == 'Yes')
+        return $this->input->isAssetBroker()
             ? ($this->getRateDiscountApplied() / 2) * 100
             : 100;
     }
@@ -1350,7 +1225,6 @@ class Liberty
     private function getPercentageCommissionAvailable()
     {
         // =100%-L97
-        // print_r($this->getCommissionDiscountApplied());
         $rate = 100 - $this->getCommissionDiscountApplied();
 
         return $rate;
@@ -1358,15 +1232,10 @@ class Liberty
 
     private function getApplicableCommission()
     {
-        // print_r($this->naf); echo "<br />";
-        // print_r($this->getApplicableMaxCommissionRate());
-        // echo "<br />";
         // =(K52*L96)*L98
         $naf = ($this->naf * $this->getApplicableMaxCommissionRate()) / 100;
         $rate = ($naf * $this->getPercentageCommissionAvailable()) / 100;
 
-        // print_r($rate);
-        // die();
         return $rate;
     }
 
@@ -1397,15 +1266,8 @@ class Liberty
 
     private function getActualCommission()
     {
-        // print_r($this->getApplicableCommission());
-        // die();
         // =L99*L100
         return $this->getApplicableCommission() * ($this->getFairValueMultiplier() / 100);
-    }
-
-    private function getMaximumBrokerFee()
-    {
-        return 1950;
     }
 
     private function getLoanSizeCaravans()

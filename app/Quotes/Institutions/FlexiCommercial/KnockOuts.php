@@ -2,6 +2,8 @@
 
 namespace App\Quotes\Institutions\FlexiCommercial;
 
+use App\Quotes\Data\Input;
+
 class KnockOuts
 {
     protected $minimumLend = false;
@@ -169,7 +171,7 @@ class KnockOuts
         return ($incomeVerification == 'Full Documentation') ? 'No' : 'Yes';
     }
 
-    private function getLowDocRules($inputs, $naf, $rateChartNumber, $depositPercentage)
+    private function getLowDocRules(Input $inputs, $naf, $rateChartNumber, $depositPercentage)
     {
         $lowDoc = [];
 
@@ -191,7 +193,7 @@ class KnockOuts
 
         if ($inputs['sub_asset_type'] != 'Prime Mover') {
             $lowDoc['Prime Mover rules'] = true;
-        } elseif (in_array($inputs['residential_status'], ['Mortgage', 'Own Outright']) || $inputs['property_owner'] == 'Yes') {
+        } elseif ($inputs->isPropertyOwner()) {
             $lowDoc['Prime Mover rules'] = ($inputs['gst_registered_term'] >= 2);
         } else {
             $lowDoc['Prime Mover rules'] = false;
@@ -204,7 +206,7 @@ class KnockOuts
         } elseif ($rateChartNumber == 3) {
             $lowDoc['$50-$250k - Must be GST over 2 years and property owner or 20% deposit'] = true;
         } else {
-            $lowDoc['$50-$250k - Must be GST over 2 years and property owner or 20% deposit'] = ((in_array($inputs['residential_status'], ['Mortgage', 'Own Outright']) || $inputs['property_owner'] == 'Yes') || $depositPercentage >= 0.20);
+            $lowDoc['$50-$250k - Must be GST over 2 years and property owner or 20% deposit'] = ($inputs->isPropertyOwner() || $depositPercentage >= 0.20);
         }
 
         $lowDoc['$50k-$250k must be GST over 2 years'] = true;
@@ -232,7 +234,7 @@ class KnockOuts
         } elseif ($rateChartNumber != 3) {
             $lowDoc['$20k-$150k - must be property owner'] = true;
         } else {
-            $lowDoc['$20k-$150k - must be property owner'] = (in_array($inputs['residential_status'], ['Mortgage', 'Own Outright']) || $inputs['property_owner'] == 'Yes');
+            $lowDoc['$20k-$150k - must be property owner'] = $inputs->isPropertyOwner();
         }
 
         $lowDoc['Must be GST over 2 years for cars'] = true;

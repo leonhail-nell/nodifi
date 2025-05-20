@@ -2,46 +2,20 @@
 
 namespace App\Quotes\Institutions;
 
-use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\FinanceOneCommercial\Calculations;
+use App\Quotes\Institutions\FinanceOneCommercial\Definitions;
 use App\Quotes\Institutions\FinanceOneCommercial\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class FinanceOneCommercial
+class FinanceOneCommercial extends Institution implements Definitions
 {
-    const MONTHLY_ACCOUNT_FEE = 27;
-
-    const MAX_AGE_EOT_IF_SILVER = 25;
-
-    const MAX_ALLOWABLE_LTV = 160;
-
-    const PPSR = 0;
-
-    protected $name = 'Finance One Commercial';
-
-    protected $logo = 'lender-logo-financeone';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
+    public static function name(): string
     {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['max_age_eot_if_silver'] = self::MAX_AGE_EOT_IF_SILVER;
-        $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
-    }
-
-    public function getModel()
-    {
-        return $this->model;
+        return 'Finance One';
     }
 
     public function getOutput()
     {
-        $calc = new Calculations($this->input, $this->constants);
+        $calc = new Calculations($this->input);
         $knockouts = new KnockOuts();
 
         /**
@@ -53,14 +27,14 @@ class FinanceOneCommercial
         $knockouts->assessStartUpABN($this->input['abn_registered_term'], $calc->depositPercentage(), $calc->isPlusProduct());
         $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->maxLoanAmountRules(), $calc->isPlusProduct(), $calc->getMaxLoanPlus());
         $knockouts->assessTermKnockout($calc->getMaxTermBasedOnAge());
-        $knockouts->assessLTVKnockout($this->input['asset_type'], $calc->getLTVOffRetail(), self::MAX_ALLOWABLE_LTV);
+        $knockouts->assessLTVKnockout($this->input['asset_type'], $calc->getLTVOffRetail(), static::MAX_ALLOWABLE_LTV);
         $knockouts->assessEquipmentKnockout($this->input['sub_asset_type']);
         $knockouts->assessSaleBuyBackKnockout($this->input['vendor_type'], $this->input['sub_asset_type']);
         $knockouts->assessSelfDec($this->input['business_income_verification_method'], $calc->isPlusProduct(), $calc->incomeVerification());
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         if ($knockouts->proceed()) {
@@ -109,15 +83,13 @@ class FinanceOneCommercial
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => $this->constants['monthly_account_fee'],
-                'setup_risk_fee' => $calc->getTotalActualLenderFees() - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->getTotalActualLenderFees() - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';
         }
-
-        // dd($knockouts->summary(), $output);
 
         return $output;
     }

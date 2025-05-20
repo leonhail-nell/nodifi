@@ -105,7 +105,7 @@ class KnockOuts
 
     public function assessSaleBuyBackKnockout($vendorType, $subAssetType)
     {
-        $this->saleBuyback = ! ($vendorType == 'Sale & Buy Back' && in_array($subAssetType, ['POS Systems', 'Office Equipment - Copiers, Printers, etc', 'Solar Equipment']));
+        $this->saleBuyback = ! ($vendorType == 'Sale & Buyback' && in_array($subAssetType, ['POS Systems', 'Office Equipment - Copiers, Printers, etc', 'Solar Equipment']));
     }
 
     public function assessSelfDec($incomeVerification, $isPlusProduct, $incomeVerificationPlus)

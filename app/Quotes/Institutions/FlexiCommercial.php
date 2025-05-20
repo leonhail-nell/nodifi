@@ -2,75 +2,15 @@
 
 namespace App\Quotes\Institutions;
 
-use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\FlexiCommercial\Calculations;
+use App\Quotes\Institutions\FlexiCommercial\Definitions;
 use App\Quotes\Institutions\FlexiCommercial\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class FlexiCommercial
+class FlexiCommercial extends Institution implements Definitions
 {
-    const CHATTEL_MORTGAGE_LENDER_FEE = 495;
-
-    const PRIVATE_SALE_LEASE_BACK_CHATTEL_MORTGAGE_FEE = 745;
-
-    const PPSR = 0;
-
-    const MONTHLY_ACCOUNT_FEE = 0;
-
-    const MAXIMUM_BROKER_FEE = 0;
-
-    const MINIMUM_BROKER_FEE = 0;
-
-    const MAX_ALLOWABLE_LTV = 180;
-
-    const MAX_TERM_PRIMARY = 84;
-
-    const MAX_TERM_SECONDARY_TERTIARY = 60;
-
-    const MAX_AGE_END_TERM_PRIMARY = 20;
-
-    const MAX_AGE_END_TERM_TRAILERS = 30;
-
-    const PAYMENT_TERMS = 1;
-
-    const MAX_TERM_FLEXIASSIST = 60;
-
-    protected $name = 'Flexi Commercial';
-
-    protected $logo = 'lender-logo-flexicomm';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
-    {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        $this->constants['ppsr'] = self::PPSR;
-        $this->constants['chattel_mortgage'] = self::CHATTEL_MORTGAGE_LENDER_FEE;
-        $this->constants['private_sale_lease_back_chattel_mortgage'] = self::PRIVATE_SALE_LEASE_BACK_CHATTEL_MORTGAGE_FEE;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['maximum_broker_fee'] = self::MAXIMUM_BROKER_FEE;
-        $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
-        $this->constants['max_allowable_ltv'] = self::MAX_ALLOWABLE_LTV;
-        $this->constants['max_term_primary'] = self::MAX_TERM_PRIMARY;
-        $this->constants['max_term_secondary_tertiary'] = self::MAX_TERM_SECONDARY_TERTIARY;
-        $this->constants['max_age_end_term_primary'] = self::MAX_AGE_END_TERM_PRIMARY;
-        $this->constants['max_age_end_term_trailers'] = self::MAX_AGE_END_TERM_TRAILERS;
-        $this->constants['payment_terms'] = self::PAYMENT_TERMS;
-        $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
-        $this->constants['max_term_flexiassist'] = self::MAX_TERM_FLEXIASSIST;
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
-        $calc = new Calculations($this->input, $this->constants);
+        $calc = new Calculations($this->input);
         $knockouts = new KnockOuts();
 
         /**
@@ -92,8 +32,8 @@ class FlexiCommercial
         $knockouts->assessMotorVehicleMaxNaf($this->input['asset_type'], $this->input['amount_required']);
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         $output['quotable'] = 'No';
@@ -116,9 +56,9 @@ class FlexiCommercial
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getActualResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
-                'PPSR Fee' => self::PPSR,
+                'PPSR Fee' => static::PPSR,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $rates['base']['base-rate'],
@@ -130,7 +70,7 @@ class FlexiCommercial
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getActualResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $rates['max']['base-rate'],
@@ -142,17 +82,15 @@ class FlexiCommercial
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getActualResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => $this->constants['monthly_account_fee'],
-                'setup_risk_fee' => $calc->getTotalActualFees() - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->getTotalActualFees() - static::PPSR,
             ];
         }
-
-        // dd($knockouts->summary(),$output);
 
         return $output;
     }

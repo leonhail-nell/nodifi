@@ -21,25 +21,8 @@ describe(Dynamoney::class, function () {
     ) {
         $dynamoney = new Calculations(Input::fromArray([
             'property_owner' => $propertyOwner,
-        ])->toArray(), [
-            'ppsr' => 0,
-            'chattel_mortgage' => 0,
-            'private_sale_lease_back_chattel_mortgage' => 0,
-            'monthly_account_fee' => 0,
-            'maximum_broker_fee' => 0,
-            'minimum_broker_fee' => 0,
-            'payment_terms' => 0,
-            'max_balloon_pecentage' => 0,
-            'vehicle_age' => 0,
-            'rate_loadings' => [
-                'Director Score < 500' => 0,
-                'Private Sale' => 0,
-                'Non-property owner' => 1.25,
-                'ABN/GST age < 24 months' => 0,
-                'Paid adverse' => 0,
-            ],
-        ]);
-        expect($dynamoney->getRateLoadings())->toBe($expected);
+        ]));
+        expect($dynamoney->getRateLoadingsTable())->{'Non-property owner'}->toBe($expected);
     })->with([
         'Non property owner' => ['No', 1.25],
         'A property owner' => ['Yes', 0.0],
@@ -74,24 +57,7 @@ describe(Dynamoney::class, function () {
         $dynamoney = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray(), [
-            'ppsr' => 0,
-            'chattel_mortgage' => 0,
-            'private_sale_lease_back_chattel_mortgage' => 0,
-            'monthly_account_fee' => 0,
-            'maximum_broker_fee' => 0,
-            'minimum_broker_fee' => 0,
-            'payment_terms' => 0,
-            'max_balloon_pecentage' => 0,
-            'vehicle_age' => 0,
-            'rate_loadings' => [
-                'Director Score < 500' => 0,
-                'Private Sale' => 0,
-                'Non-property owner' => 0,
-                'ABN/GST age < 24 months' => 0,
-                'Paid adverse' => 0,
-            ],
-        ]);
+        ]));
         expect($dynamoney->getRateChartSelection())->toBe($expected);
     })->with([
         'Tier 1' => ['Motor Vehicle', '', 5],

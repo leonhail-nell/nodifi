@@ -2,33 +2,15 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Models\QuoteLender;
-use Illuminate\Support\Facades\Cache;
+use App\Quotes\Institutions\ANZEdge\Definitions;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class ANZEdge
+class ANZEdge extends Institution implements Definitions
 {
-    /**
-     * INPUTS SHEET CONSTANTS
-     */
-    const COMMERCIAL_LENDER_FEE = 375; // currency - $
-
-    const CONSUMER_LENDER_FEE = 350; // currency - $
-
-    const MAX_AGE_AT_EOT = 12; // Years
-
-    const MAX_BROKER_FEE = 990; // currency - $
-
-    const MONTHLY_ACCOUNT_FEE = 0; // currency - $
-
-    const OVERS_RATE = 100;
-
-    const PPSR = 6;
-
-    const NEGATIVE_EQUITY = 0.2;
-
     protected $model;
 
     protected $name = 'ANZ Edge';
@@ -53,62 +35,27 @@ class ANZEdge
 
     protected $retail_value;
 
-    public function __construct(protected $input)
+    public static function name(): string
     {
-        $this->input = $input;
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        if (! Cache::has('ANZEdgeBaseRatesTable')) {
-            Cache::put(
-                'ANZEdgeBaseRatesTable',
-                DB::connection('quotes')->table('anz_edge_base_rates')->get(),
-                120
-            );
-        }
-
-        if (! Cache::has('ANZEdgeAllowableResidualsTable')) {
-            Cache::put(
-                'ANZEdgeAllowableResidualsTable',
-                DB::connection('quotes')->table('anz_edge_allowable_residuals')->get(),
-                120
-            );
-        }
-
-        if (! Cache::has('ANZEdgeQuoteLenderVariableTable')) {
-            Cache::put(
-                'ANZEdgeQuoteLenderVariableTable',
-                DB::connection('quotes')->table('quote_lender_variables')->where('quote_lender_id', $this->model->id)->get(),
-                120
-            );
-        }
+        return 'ANZ Edge';
     }
 
-    public function getModel()
+    public function getAnzEdgeBaseRatesTable(): Collection
     {
-        return $this->model;
+        return once(fn () => DB::connection('quotes')->table('anz_edge_base_rates')->get());
     }
 
-    public function getAnzEdgeBaseRatesTable()
+    public function getAnzEdgeAllowableResidualsTable(): Collection
     {
-        return collect(Cache::get('ANZEdgeBaseRatesTable', function () {
-            DB::connection('quotes')->table('anz_edge_base_rates')->get();
-        }));
-    }
-
-    public function getAnzEdgeAllowableResidualsTable()
-    {
-        return collect(Cache::get('ANZEdgeAllowableResidualsTable', function () {
-            DB::connection('quotes')->table('anz_edge_allowable_residuals')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('anz_edge_allowable_residuals')->get());
     }
 
     public function getOutput()
     {
         $input = $this->input; // TODO: refactor - remove the need for this.
 
-        $output['name'] = $this->name;
-        $output['logoClass'] = 'lender-logo-anz';
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs($input);
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -223,7 +170,7 @@ class ANZEdge
     {
         return collect([
             'Max NAF $150K' => ($this->naf <= 150000),
-            'Must be a Property owner?' => $this->isPropertyOwner(),
+            'Must be a Property owner?' => $this->input->isPropertyOwner(),
             'Dealer, Private, or sale and buy back only' => $this->validVendorType(),
             'Motor Vehicles and Motor Bikes (Road Reg) only' => $this->validAssetType(),
             'GST must be over 12 months' => $this->input['gst_registered_term'] >= 1,
@@ -231,15 +178,9 @@ class ANZEdge
         ])->every(fn ($check) => $check);
     }
 
-    public function isPropertyOwner(): bool
-    {
-        return in_array($this->input['residential_status'], ['Own Outright', 'Mortgage'])
-            || $this->input['property_owner'] === 'Yes';
-    }
-
     public function validVendorType(): bool
     {
-        return in_array($this->input['vendor_type'], ['Dealer', 'Private Sale', 'Sale & Buy Back']);
+        return in_array($this->input['vendor_type'], ['Dealer', 'Private Sale', 'Sale & Buyback']);
     }
 
     public function validAssetType(): bool
@@ -546,9 +487,9 @@ class ANZEdge
             return 180;
         } elseif ($input['vehicle_condition'] == 'New') {
             return 140;
-        } elseif ($input['residential_status'] == 'Mortgage' || $input['property_owner'] == 'Yes') {
+        } elseif ($input['residential_status'] == ResidentialSituation::mortgageOwnerOccupied() || $input['property_owner'] == 'Yes') {
             return 140;
-        } elseif ($input['residential_status'] == 'Own Outright') {
+        } elseif ($input['residential_status'] == ResidentialSituation::ownOutright()) {
             return 140;
         } else {
             return 125;

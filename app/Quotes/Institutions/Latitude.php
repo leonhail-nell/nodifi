@@ -4,60 +4,16 @@ namespace App\Quotes\Institutions;
 
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Latitude\Calculations;
+use App\Quotes\Institutions\Latitude\Definitions;
 use App\Quotes\Institutions\Latitude\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class Latitude
+class Latitude extends Institution implements Definitions
 {
-    /*
-     *  Latitude E-Motors SHEET CONSTANTS
-     * */
-
-    const CONSUMER_FEE = 395; // currency - $
-
-    const PPSR = 8.00; // currency - $
-
-    const MONTHLY_ACCOUNT_FEE = 13; // currency - $
-
-    const MINIMUM_BROKER_FEE = 0; // currency - $
-
-    const MAX_ALLOWABLE_LTV = 1.8; // percent
-
-    const MAX_RESIDUAL = 0; // Max Allowable Residual
-
-    protected $name = 'Latitude';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
-    {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-        // Lender Sheet Constants
-        $this->input['client_age'] = (int) (InputHelper::getClientAge($this->input));
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->constants['consumer_fee'] = self::CONSUMER_FEE;
-        $this->constants['ppsr'] = self::PPSR;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
-        $this->constants['max_allowable_ltv'] = self::MAX_ALLOWABLE_LTV;
-        $this->constants['max_residual'] = self::MAX_RESIDUAL;
-        $this->constants['requested_broker_fee'] = (float) ($this->input['requested_broker_fee']);
-        $this->constants['requested_writing_rate'] = (float) ($this->input['requested_writing_rate']);
-        $this->constants['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? (float) ($this->input['customer_discount_rate']) : 0;
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = 'lender-logo-latitude';
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         $isConsumerUnsecured = InputHelper::isQuotableForPersonalLoan($this->input['loan_product']);
@@ -65,20 +21,18 @@ class Latitude
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
 
-        $variables = new Calculations($this->input, $this->constants);
+        $variables = new Calculations($this->input);
         $knockouts = new KnockOuts();
-        // dd($this->inputs);
 
         /**
          * Assess Knockouts
          */
         $knockouts->assessTerm($variables->getActualTerm());
         $knockouts->assessLoanUsage($this->input['loan_product']);
-        $knockouts->assessLTV($variables->getAssetCategory(), $variables->getVehiclePurchasePrice(), $variables->getRetailCarValue(), $variables->getApplicableLTV(), $this->constants['max_allowable_ltv']);
+        $knockouts->assessLTV($variables->getAssetCategory(), $variables->getVehiclePurchasePrice(), $variables->getRetailCarValue(), $variables->getApplicableLTV(), static::MAX_ALLOWABLE_LTV);
         $knockouts->assessPreviousBankrupt($this->input['previous_bankrupt']);
         $knockouts->assessAssetType($this->input['asset_type']);
         $knockouts->assessAssetAge($variables->getActualTerm());
@@ -91,7 +45,6 @@ class Latitude
         if ($knockouts->proceed()) {
             $rates = $variables->getAPR();
 
-            //    dd($rates);
             $output['quotable'] = 'Yes';
             $output['actual_payment'] = [
                 'Base Rate' => $rates['base']['rate'],
@@ -143,8 +96,6 @@ class Latitude
         } else {
             $output['quotable'] = 'No';
         }
-
-        // dd($knockouts->summary(),$output);
 
         return $output;
     }

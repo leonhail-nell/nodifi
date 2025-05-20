@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Quotes\Institutions\AutopayCommercial;
+
+interface Definitions
+{
+    public const float MAXIMUM_BROKER_FEE = 1490;
+
+    public const float MAX_ALLOWABLE_LTV = 130;
+
+    public const float MINIMUM_TERM = 36;
+
+    public const float MONTHLY_ACCOUNT_FEE = 12.50;
+
+    public const float PAYMENT_TERMS = 0;
+
+    public const float PPSR = 0;
+
+    /** @var array<string, float> */
+    public const array RATE_LOADINGS = [
+        'Age of Vehicle' => 1.5,
+        'Non property owner' => 1.5,
+        'Full Electric' => -1.0,
+    ];
+}

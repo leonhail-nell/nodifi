@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Quotes\Data\Output;
 
 use App\Enums\YesNo;
+use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use Spatie\LaravelData\Attributes\MapOutputName;
 use Spatie\LaravelData\Mappers\SnakeCaseMapper;
@@ -16,12 +19,12 @@ final class Inputs extends Input
     {
         return new self(
             quoteType: $input['quote_type'] ?? '',
-            loanProduct: $input['loan_product'] ?? '',
+            loanProduct: LoanProduct::tryFrom($input['loan_product'] ?? ''),
             amountRequired: (float) ($input['amount_required'] ?? 0),
             termRequested: (int) ($input['term_requested'] ?? 0),
             balloonRequested: (int) ($input['balloon_requested'] ?? 0),
             paymentTerms: $input['payment_terms'] ?? '',
-            residentialStatus: $input['residential_status'] ?? '',
+            residentialStatus: ResidentialSituation::tryFrom($input['residential_status'] ?? ''),
             employmentType: $input['employment_type'] ?? '',
             creditHistory: $input['credit_history'] ?? '',
             businessIncomeVerificationMethod: $input['business_income_verification_method'] ?? '',
@@ -29,7 +32,7 @@ final class Inputs extends Input
             creditScoreRange: ($input['has_credit_score'] ?? false) ? (int) ($input['credit_score_range'] ?? 0) : 0,
             assetType: $input['asset_type'] ?? '',
             subAssetType: $input['sub_asset_type'] ?? '',
-            vendorType: $input['vendor_type'] ?? '',
+            vendorType: SaleType::tryFrom($input['vendor_type'] ?? ''),
             vehicleCondition: $input['vehicle_condition'] ?? '',
             vehicleYear: (int) ($input['vehicle_year'] ?? 0),
             nvic: $input['nvic'] ?? '',

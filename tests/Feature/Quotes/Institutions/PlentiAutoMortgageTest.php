@@ -24,19 +24,7 @@ describe(PlentiAutoMortgage::class, function () {
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
             'property_owner' => $propertyOwner,
-        ])->toArray(), [
-            'monthly_account_fee' => 0,
-            'vehicle_age' => 0,
-            'ppsr' => 0,
-            'client_age' => 0,
-            'rateLoadings' => [
-                'caravanNonAssetBacked' => .75,
-                'motorbike' => 1.0,
-                'assetAgeEot15years' => 2.0,
-                'sevenYearTerm' => .5,
-                'electricVehicleDiscount' => -.50,
-            ],
-        ]);
+        ]));
 
         expect($plentiAutoMortgage->getRateLoadings())->{'Caravan (non asset backed)'}->toBe($expected);
     })->with([
@@ -57,19 +45,7 @@ describe(PlentiAutoMortgage::class, function () {
         $plentiAutoMortgage = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray(), [
-            'monthly_account_fee' => 0,
-            'vehicle_age' => 0,
-            'ppsr' => 0,
-            'client_age' => 0,
-            'rateLoadings' => [
-                'caravanNonAssetBacked' => .75,
-                'motorbike' => 1.0,
-                'assetAgeEot15years' => 2.0,
-                'sevenYearTerm' => .5,
-                'electricVehicleDiscount' => -.50,
-            ],
-        ]);
+        ]));
 
         expect($plentiAutoMortgage->getRateLoadings())->{'Motorbike'}->toBe($expected);
     })->with([
@@ -87,19 +63,7 @@ describe(PlentiAutoMortgage::class, function () {
     ) {
         $plentiAutoMortgage = new Calculations(Input::fromArray([
             'electric_vehicle' => $electricVehicle,
-        ])->toArray(), [
-            'monthly_account_fee' => 0,
-            'vehicle_age' => 0,
-            'ppsr' => 0,
-            'client_age' => 0,
-            'rateLoadings' => [
-                'caravanNonAssetBacked' => .75,
-                'motorbike' => 1.0,
-                'assetAgeEot15years' => 2.0,
-                'sevenYearTerm' => .5,
-                'electricVehicleDiscount' => -.50,
-            ],
-        ]);
+        ]));
 
         expect($plentiAutoMortgage->getRateLoadings())->{'Electric Vehicle Discount'}->toBe($expected);
     })->with([
@@ -107,34 +71,5 @@ describe(PlentiAutoMortgage::class, function () {
         'Not Electric Vehicle' => ['No', 0.0],
         'Plug-in Hybrid' => ['Plug-in Hybrid', 0.0],
         'No inputs' => ['', 0.0],
-    ]);
-
-    it('correctly identifies property ownership', function (string $residentialStatus, string $propertyOwner, bool $expected) {
-        $calculations = new Calculations(Input::fromArray([
-            'residential_status' => $residentialStatus,
-            'property_owner' => $propertyOwner,
-        ])->toArray(), [
-            'monthly_account_fee' => 0,
-            'vehicle_age' => 0,
-            'ppsr' => 0,
-            'client_age' => 0,
-            'rateLoadings' => [
-                'caravanNonAssetBacked' => .75,
-                'motorbike' => 1.0,
-                'assetAgeEot15years' => 2.0,
-                'sevenYearTerm' => .5,
-                'electricVehicleDiscount' => -.50,
-            ],
-        ]);
-
-        expect($calculations->isPropertyOwner())->toBe($expected);
-    })->with([
-        'Mortgage' => ['Mortgage', '', true],
-        'Own Outright' => ['Own Outright', '', true],
-        'Renter Agent' => ['Renter Agent', '', false],
-        'Renter Agent with explicit property owner' => ['Renter Agent', 'Yes', true],
-        'Explicit property owner' => ['', 'Yes', true],
-        'Explicit non-property owner' => ['', 'No', false],
-        'Not specified' => ['', '', false],
     ]);
 });

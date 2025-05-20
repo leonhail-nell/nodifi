@@ -4,38 +4,12 @@ namespace App\Quotes\Institutions;
 
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Models\QuoteLender;
-use Illuminate\Support\Facades\Cache;
+use App\Quotes\Institutions\Metro\Definitions;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class Metro
+class Metro extends Institution implements Definitions
 {
-    const PPSR = 0;
-
-    const MONTHLY_ACCOUNT_FEE = 0;
-
-    const PRIVATE_SALE_FEE = 110;
-
-    const MAX_ALLOWABLE_LTV = 110;
-
-    const RATE_LOADINGS = [
-        'Asset older than 5 years at beginning of term' => 0.75,
-        'Asset older than 10 years at end of term' => 0.75,
-        'Private Sale' => 0.75,
-        'Sale / Hire back < 90 Days' => 0.75,
-        'Other Equipment' => 2.0,
-        'Non-Property Owner' => 1.0,
-    ];
-
-    const RATE_DISCOUNTS = [
-        'Electric Vehicle' => -1.0,
-        'Solar Equipment' => -1.0,
-    ];
-
-    protected $model;
-
-    protected $name = 'Metro';
-
     protected $naf;
 
     protected $base_rate;
@@ -60,62 +34,25 @@ class Metro
 
     protected $brokerage_loading;
 
-    public function __construct(protected $input)
+    public function getMetroBaseRatesTable(): Collection
     {
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        Cache::put(
-            'MetroBaseRatesTable',
-            DB::connection('quotes')->table('metro_base_rates')->get(),
-            120
-        );
-        Cache::put(
-            'MetroAllowableResidualsTable',
-            DB::connection('quotes')->table('metro_allowable_residuals')->get(),
-            120
-        );
-        Cache::put(
-            'MetroBrokerageLoadingTable',
-            DB::connection('quotes')->table('metro_brokerage_loading')->get(),
-            120
-        );
-
-        if (! Cache::has('MetroQuoteLenderVariableTable')) {
-            Cache::put('MetroQuoteLenderVariableTable', DB::connection('quotes')->table('quote_lender_variables')->where('quote_lender_id', $this->model->id)->get(), 120);
-        }
+        return once(fn () => DB::connection('quotes')->table('metro_base_rates')->get());
     }
 
-    public function getModel()
+    public function getMetroAllowableResidualsTable(): Collection
     {
-        return $this->model;
+        return once(fn () => DB::connection('quotes')->table('metro_allowable_residuals')->get());
     }
 
-    public function getMetroBaseRatesTable()
+    public function getMetroBrokerageLoadingTable(): Collection
     {
-        return collect(Cache::get('MetroBaseRatesTable', function () {
-            DB::connection('quotes')->table('metro_base_rates')->get();
-        }));
-    }
-
-    public function getMetroAllowableResidualsTable()
-    {
-        return collect(Cache::get('MetroAllowableResidualsTable', function () {
-            DB::connection('quotes')->table('metro_allowable_residuals')->get();
-        }));
-    }
-
-    public function getMetroBrokerageLoadingTable()
-    {
-        return collect(Cache::get('MetroBrokerageLoadingTable', function () {
-            DB::connection('quotes')->table('metro_brokerage_loading')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('metro_brokerage_loading')->get());
     }
 
     public function getOutput()
     {
-        $output['name'] = $this->model->name;
-        $output['logoClass'] = $this->model->logo_class;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -131,7 +68,6 @@ class Metro
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
         $this->calculateForKnockouts();
@@ -158,7 +94,7 @@ class Metro
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             'Risk Fee' => 0,
             'PPSR Fee' => 0,
         ];
@@ -174,7 +110,7 @@ class Metro
             'Broker Fee' => $this->maximum_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         // Max Rate Payment
@@ -188,16 +124,14 @@ class Metro
             'Broker Fee' => $this->maximum_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         $output['variables'] = [
-            'ppsr' => self::PPSR,
-            'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
-            'setup_risk_fee' => $this->total_actual_lender_fees - self::PPSR,
+            'ppsr' => static::PPSR,
+            'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+            'setup_risk_fee' => $this->total_actual_lender_fees - static::PPSR,
         ];
-
-        // dd($output);
 
         return $output;
     }
@@ -276,46 +210,40 @@ class Metro
         $rate = 0.0;
 
         if (InputHelper::getVehicleAge($this->input) > 5) {
-            $rate += self::RATE_LOADINGS['Asset older than 5 years at beginning of term'];
+            $rate += static::RATE_LOADINGS['Asset older than 5 years at beginning of term'];
         }
 
         if ($this->getActualAgeAtEOT() > 10) {
-            $rate += self::RATE_LOADINGS['Asset older than 10 years at end of term'];
+            $rate += static::RATE_LOADINGS['Asset older than 10 years at end of term'];
         }
 
         if (in_array($this->input['vendor_type'], ['Private Sale', 'Refinance'])) {
-            $rate += self::RATE_LOADINGS['Private Sale'];
+            $rate += static::RATE_LOADINGS['Private Sale'];
         }
 
-        if ($this->input['vendor_type'] === 'Sale & Buy Back') {
-            $rate += self::RATE_LOADINGS['Sale / Hire back < 90 Days'];
+        if ($this->input['vendor_type'] === 'Sale & Buyback') {
+            $rate += static::RATE_LOADINGS['Sale / Hire back < 90 Days'];
         }
 
         if ($this->input['asset_type'] === 'Other Equipment') {
-            $rate += self::RATE_LOADINGS['Other Equipment'];
+            $rate += static::RATE_LOADINGS['Other Equipment'];
         }
 
-        if ($this->isPropertyOwner() === false) {
-            $rate += self::RATE_LOADINGS['Non-Property Owner'];
+        if ($this->input->isPropertyOwner() === false) {
+            $rate += static::RATE_LOADINGS['Non-Property Owner'];
         }
 
         if ($this->input['amount_required'] < 90000) {
             if ($this->input['vehicle_condition'] === 'New' && $this->input['electric_vehicle'] === 'Full Electric') {
-                $rate += self::RATE_DISCOUNTS['Electric Vehicle'];
+                $rate += static::RATE_DISCOUNTS['Electric Vehicle'];
             }
         }
 
         if ($this->input['sub_asset_type'] === 'Solar Equipment') {
-            $rate += self::RATE_DISCOUNTS['Solar Equipment'];
+            $rate += static::RATE_DISCOUNTS['Solar Equipment'];
         }
 
         return $rate;
-    }
-
-    public function isPropertyOwner(): bool
-    {
-        return in_array($this->input['residential_status'], ['Mortgage', 'Own Outright'])
-            || $this->input['property_owner'] === 'Yes';
     }
 
     private function calculateForKnockouts()
@@ -636,7 +564,7 @@ class Metro
         }
 
         // Asset backed - OR Dealer Car and Heavy Vehicle Deals 30% Deposit
-        if ($this->isPropertyOwner()) {
+        if ($this->input->isPropertyOwner()) {
             array_push($result, 'Pass');
         } elseif ($this->input['deposit'] > ($this->input['vehicle_purchase_price'] * 0.3)) {
             array_push($result, 'Pass');
@@ -645,7 +573,7 @@ class Metro
         }
 
         // No sale & buy back
-        if ($this->input['vendor_type'] == 'Sale & Buy Back' || $this->input['vendor_type'] == 'Refinance') {
+        if ($this->input['vendor_type'] == 'Sale & Buyback' || $this->input['vendor_type'] == 'Refinance') {
             array_push($result, 'Fail');
         }
 
@@ -664,7 +592,7 @@ class Metro
         }
 
         if ($this->input['asset_type'] == 'Motor Vehicle' &&
-            (self::MAX_ALLOWABLE_LTV + 1) <= $this->getLTVApplicable()) {
+            (static::MAX_ALLOWABLE_LTV + 1) <= $this->getLTVApplicable()) {
             return 'Fail';
         }
 
@@ -745,7 +673,7 @@ class Metro
 
     private function getTotalActualFees()
     {
-        return ($this->input['vendor_type'] != 'Dealer') ? (self::PPSR + self::PRIVATE_SALE_FEE + $this->getLenderFee()) : $this->getLenderFee();
+        return ($this->input['vendor_type'] != 'Dealer') ? (static::PPSR + static::PRIVATE_SALE_FEE + $this->getLenderFee()) : $this->getLenderFee();
     }
 
     private function getLenderFee()
@@ -876,8 +804,6 @@ class Metro
         } else {
             $term = '60';
         }
-
-        // dd($amount_financed_from,$amount_financed_to, $term, $category );
 
         // Get Rate
         $result = $this->getMetroBaseRatesTable()

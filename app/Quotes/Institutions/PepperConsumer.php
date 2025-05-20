@@ -2,37 +2,22 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Models\QuoteLender;
+use App\Quotes\Institutions\PepperConsumer\Definitions;
 use App\Quotes\Models\Rates\PepperConsumerBaseRate;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class PepperConsumer
+class PepperConsumer extends Institution implements Definitions
 {
-    const ESTABLISHMENT_FEE = 499;
-
-    const PPSR = 6.00;
-
-    const MONTHLY_ACCOUNT_FEE = 8.90;
-
-    const OVERS_RATES = [
-        'A' => .90,
-        'B' => .85,
-        'C' => .80,
-        'Non Asset Broker' => .45,
-    ];
-
     public static $minimum_broker_fee = 0;
 
     public static $maximum_broker_fee = 1500;
 
     public static $private_sale_fee = 600;
-
-    protected $model;
-
-    protected $name = 'Pepper Consumer';
 
     protected $naf;
 
@@ -80,54 +65,33 @@ class PepperConsumer
 
     protected $max_age_eot;
 
-    public function __construct(protected $input)
+    public function __construct(protected Input $input)
     {
+        parent::__construct($input);
+
         $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
         $this->input['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? $this->input['customer_discount_rate'] : 0;
         $this->asset_category = $this->getAssetCategory();
 
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
         $this->retail_value = $this->getRetailValue();
         $this->rates = $this->getRates();
         $this->row = $this->getRow();
-
-        if (! Cache::has('PepperConsumerBaseRatesTable')) {
-            Cache::put(
-                'PepperConsumerBaseRatesTable', DB::connection('quotes')->table('pepper_consumer_base_rates')->get(), 120
-            );
-        }
-
-        if (! Cache::has('PepperConsumerAllowableResidualsTable')) {
-            Cache::put(
-                'PepperConsumerAllowableResidualsTable', DB::connection('quotes')->table('pepper_consumer_allowable_residuals')->get(), 120
-            );
-        }
     }
 
-    public function getModel()
+    public function getPepperConsumerBaseRatesTable(): Collection
     {
-        return $this->model;
+        return once(fn () => DB::connection('quotes')->table('pepper_consumer_base_rates')->get());
     }
 
-    public function getPepperConsumerBaseRatesTable()
+    public function getPepperConsumerAllowableResidualsTable(): Collection
     {
-        return collect(Cache::get('PepperConsumerBaseRatesTable', function () {
-            DB::connection('quotes')->table('pepper_consumer_base_rates')->get();
-        }));
-    }
-
-    public function getPepperConsumerAllowableResidualsTable()
-    {
-        return collect(Cache::get('PepperConsumerAllowableResidualsTable', function () {
-            DB::connection('quotes')->table('pepper_consumer_allowable_residuals')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('pepper_consumer_allowable_residuals')->get());
     }
 
     public function getOutput()
     {
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->model->logo_class;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -143,7 +107,6 @@ class PepperConsumer
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
 
@@ -180,9 +143,9 @@ class PepperConsumer
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             'Risk Fee' => 0,
-            'PPSR Fee' => self::PPSR,
+            'PPSR Fee' => static::PPSR,
         ];
 
         // Base Rate Payment
@@ -196,13 +159,13 @@ class PepperConsumer
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         // Max Rate Payment
         $output['max_rate_payment'] = [
             'Base Rate' => $this->base_rate,
-            'Customer Rate' => ($this->input['asset_broker'] == 'Yes') ? $this->maximum_rate : $this->base_rate,
+            'Customer Rate' => $this->input->isAssetBroker() ? $this->maximum_rate : $this->base_rate,
             'Term in Months' => $this->actual_term,
             'Monthly Payment' => $this->getMonthlyPayment($this->maximum_rate),
             'Commission Inc GST' => $this->getCommissionIncGST($this->maximum_rate),
@@ -210,7 +173,7 @@ class PepperConsumer
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         $output['comparison_rate'] = [
@@ -218,9 +181,9 @@ class PepperConsumer
         ];
 
         $output['variables'] = [
-            'ppsr' => self::PPSR,
-            'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
-            'setup_risk_fee' => $this->total_actual_lender_fees - self::PPSR,
+            'ppsr' => static::PPSR,
+            'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+            'setup_risk_fee' => $this->total_actual_lender_fees - static::PPSR,
         ];
 
         return $output;
@@ -258,11 +221,6 @@ class PepperConsumer
         };
     }
 
-    public function isAssetBroker(): bool
-    {
-        return $this->input['asset_broker'] === 'Yes';
-    }
-
     public function getBidCommission(): float
     {
         if ($this->commission_term_calc === 0) {
@@ -290,14 +248,14 @@ class PepperConsumer
 
     public function getOversRate(): float
     {
-        if (! $this->isAssetBroker()) {
-            return self::OVERS_RATES['Non Asset Broker'];
+        if (! $this->input->isAssetBroker()) {
+            return static::OVERS_RATES['Non Asset Broker'];
         }
 
         return match ($this->row) {
-            'A' => self::OVERS_RATES['A'],
-            'B' => self::OVERS_RATES['B'],
-            default => self::OVERS_RATES['C'],
+            'A' => static::OVERS_RATES['A'],
+            'B' => static::OVERS_RATES['B'],
+            default => static::OVERS_RATES['C'],
         };
     }
 
@@ -319,7 +277,10 @@ class PepperConsumer
 
         // Residential Detailed
         $rate['Residence Detailed'] = match (true) {
-            in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) => 'Mortgage',
+            in_array($this->input->residentialStatus, [
+                ResidentialSituation::mortgageOwnerOccupied(),
+                ResidentialSituation::ownOutright(),
+            ]) => 'Mortgage',
             $this->input['property_owner'] == 'Yes' => 'Mortgage',
             $this->isPrivate() => 'Renter',
             default => 'Boarder',
@@ -403,7 +364,7 @@ class PepperConsumer
 
     private function getBaseRate()
     {
-        return ($this->isAssetBroker()) ? $this->maximum_rate - 2 : $this->maximum_rate;
+        return $this->input->isAssetBroker() ? $this->maximum_rate - 2 : $this->maximum_rate;
     }
 
     private function getRetailValue()
@@ -415,7 +376,7 @@ class PepperConsumer
     {
         $rate_loading = $this->getRateLoadings();
 
-        if ($this->isAssetBroker()) {
+        if ($this->input->isAssetBroker()) {
             return match ($this->asset_category) {
                 1 => $this->getBaseMotors() + $rate_loading,
                 3 => $this->getBaseCaravans() + $rate_loading,
@@ -443,7 +404,7 @@ class PepperConsumer
 
         $rateLoadings['Motorbike discount'] = 0;
 
-        if (! ($this->isAssetBroker()) && $this->row === 'A' && $this->getColumn() === 'New' && $this->input['sub_asset_type'] === 'Motorbike - Road Registered') {
+        if (! ($this->input->isAssetBroker()) && $this->row === 'A' && $this->getColumn() === 'New' && $this->input['sub_asset_type'] === 'Motorbike - Road Registered') {
             $rateLoadings['Motorbike discount'] = -2.7;
         }
 
@@ -452,7 +413,7 @@ class PepperConsumer
 
     private function getRequestedRate()
     {
-        return ($this->input['asset_broker'] == 'Yes')
+        return $this->input->isAssetBroker()
                 ? $this->maximum_rate - $this->input['customer_discount_rate']
                 : $this->maximum_rate - 2;
     }
@@ -494,7 +455,7 @@ class PepperConsumer
         $nper = $this->actual_term;
         $pv = $this->naf;
         $fv = $this->residual_amount;
-        $fee = self::MONTHLY_ACCOUNT_FEE;
+        $fee = static::MONTHLY_ACCOUNT_FEE;
 
         return CommonHelper::pmt($rate / 12, $nper, $pv, $fv, CommonHelper::getPaymentTermsType($this->input['payment_terms'])) + $fee;
     }
@@ -808,32 +769,20 @@ class PepperConsumer
         if ($this->input['vendor_type'] == 'Private Sale') {
             $lf = self::$private_sale_fee;
         } else {
-            $lf = self::ESTABLISHMENT_FEE;
+            $lf = static::ESTABLISHMENT_FEE;
         }
 
-        return (float) $lf + (float) (self::PPSR);
+        return (float) $lf + (float) (static::PPSR);
     }
 
     private function getApplicableCommissionScale()
     {
-        /* switch ($this->actual_term)
-         {
-             case 24:
-                 return 0.4;
-             case 36:
-                 return 0.6;
-             case 60:
-                 return 1;
-             default:
-                 return 0.8;
-         }*/
-
         return 1;
     }
 
     private function getCommissionIncGST($rate)
     {
-        if (! $this->isAssetBroker()) {
+        if (! $this->input->isAssetBroker()) {
             return $this->getBidCommission() * 1.1 * $this->applicable_commission_scale;
         }
 
@@ -969,6 +918,6 @@ class PepperConsumer
     {
         $pv = -30000 - $this->total_actual_lender_fees;
 
-        return CommonHelper::pmt($this->writing_rate / 12, 60, -$pv, 0, 0) + self::MONTHLY_ACCOUNT_FEE;
+        return CommonHelper::pmt($this->writing_rate / 12, 60, -$pv, 0, 0) + static::MONTHLY_ACCOUNT_FEE;
     }
 }

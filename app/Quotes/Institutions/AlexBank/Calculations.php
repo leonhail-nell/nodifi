@@ -2,72 +2,65 @@
 
 namespace App\Quotes\Institutions\AlexBank;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use Illuminate\Support\Facades\DB;
 
-class Calculations
+class Calculations implements Definitions
 {
-    protected $inputs;
-
-    protected $constants;
-
-    public function __construct($inputs, $constants)
-    {
-        $this->inputs = $inputs;
-        $this->constants = $constants;
-    }
+    public function __construct(protected Input $input) {}
 
     public function getTotalActualFees()
     {
-        return $this->constants['lender_fee'] + $this->constants['ppsr'];
+        return static::LENDER_FEE + static::PPSR;
     }
 
     public function getActualTerm()
     {
-        return min($this->inputs['term_requested'], $this->getMaxAllowableTerm());
+        return min($this->input['term_requested'], $this->getMaxAllowableTerm());
     }
 
     public function getActualBrokerFee()
     {
-        return min($this->getMaximumBrokerFee(), $this->inputs['requested_broker_fee']);
+        return min($this->getMaximumBrokerFee(), $this->input['requested_broker_fee']);
     }
 
     public function getActualResidualAmount()
     {
-        return min($this->inputs['balloon_requested'], $this->constants['max_allowable_residual']);
+        return min($this->input['balloon_requested'], static::MAX_ALLOWABLE_RESIDUAL);
     }
 
     public function getNAF()
     {
-        return $this->getTotalActualFees() + $this->getActualBrokerFee() + $this->inputs['amount_required'];
+        return $this->getTotalActualFees() + $this->getActualBrokerFee() + $this->input['amount_required'];
     }
 
     public function getLTVApplicable()
     {
-        return ($this->inputs['vehicle_condition'] == 'New') ? $this->getLTVOffRetail() : $this->getLTVOffRRP();
+        return ($this->input['vehicle_condition'] == 'New') ? $this->getLTVOffRetail() : $this->getLTVOffRRP();
     }
 
     public function getBaseRate()
     {
         $comprehensive_credit_score = null;
 
-        if ($this->inputs['credit_score_range'] > 950) {
+        if ($this->input['credit_score_range'] > 950) {
             $comprehensive_credit_score = '951 - PLUS';
-        } elseif ($this->inputs['credit_score_range'] > 900 && $this->inputs['credit_score_range'] < 951) {
+        } elseif ($this->input['credit_score_range'] > 900 && $this->input['credit_score_range'] < 951) {
             $comprehensive_credit_score = '901 - 950';
-        } elseif ($this->inputs['credit_score_range'] > 850 && $this->inputs['credit_score_range'] < 901) {
+        } elseif ($this->input['credit_score_range'] > 850 && $this->input['credit_score_range'] < 901) {
             $comprehensive_credit_score = '851 - 900';
-        } elseif ($this->inputs['credit_score_range'] > 800 && $this->inputs['credit_score_range'] < 851) {
+        } elseif ($this->input['credit_score_range'] > 800 && $this->input['credit_score_range'] < 851) {
             $comprehensive_credit_score = '801 - 850';
-        } elseif ($this->inputs['credit_score_range'] > 750 && $this->inputs['credit_score_range'] < 801) {
+        } elseif ($this->input['credit_score_range'] > 750 && $this->input['credit_score_range'] < 801) {
             $comprehensive_credit_score = '751 - 800';
-        } elseif ($this->inputs['credit_score_range'] > 700 && $this->inputs['credit_score_range'] < 751) {
+        } elseif ($this->input['credit_score_range'] > 700 && $this->input['credit_score_range'] < 751) {
             $comprehensive_credit_score = '701 - 750';
-        } elseif ($this->inputs['credit_score_range'] > 650 && $this->inputs['credit_score_range'] < 701) {
+        } elseif ($this->input['credit_score_range'] > 650 && $this->input['credit_score_range'] < 701) {
             $comprehensive_credit_score = '651 - 700';
-        } elseif ($this->inputs['credit_score_range'] > 600 && $this->inputs['credit_score_range'] < 651) {
+        } elseif ($this->input['credit_score_range'] > 600 && $this->input['credit_score_range'] < 651) {
             $comprehensive_credit_score = '601 - 650';
-        } elseif ($this->inputs['credit_score_range'] == 0) {
+        } elseif ($this->input['credit_score_range'] == 0) {
             $comprehensive_credit_score = '651 - 700';
         }
 
@@ -106,14 +99,14 @@ class Calculations
 
     public function getMonthlyPayment($baseRate)
     {
-        $paymentTerms = ($this->inputs['payment_terms'] == 'In Arrears') ? 0 : 1;
+        $paymentTerms = ($this->input['payment_terms'] == 'In Arrears') ? 0 : 1;
 
-        return CommonHelper::pmt($baseRate / 12, $this->getActualTerm(), $this->getNAF(), $this->getActualResidualAmount(), $paymentTerms) + $this->constants['monthly_account_fee'];
+        return CommonHelper::pmt($baseRate / 12, $this->getActualTerm(), $this->getNAF(), $this->getActualResidualAmount(), $paymentTerms) + static::MONTHLY_ACCOUNT_FEE;
     }
 
     public function getCommissionIncGst()
     {
-        return ($this->inputs['amount_required'] * 2.5) / 100;
+        return ($this->input['amount_required'] * 2.5) / 100;
     }
 
     public function getComparisonRate()
@@ -123,14 +116,16 @@ class Calculations
 
     public function getMaxAllowableTerm(): int
     {
+        $age = $this->input->securityAge();
+
         return match (true) {
-            $this->constants['vehicle_age'] <= 8 => 84,
-            $this->constants['vehicle_age'] <= 9 => 72,
-            $this->constants['vehicle_age'] <= 10 => 60,
-            $this->constants['vehicle_age'] <= 11 => 48,
-            $this->constants['vehicle_age'] <= 12 => 36,
-            $this->constants['vehicle_age'] <= 13 => 24,
-            $this->constants['vehicle_age'] <= 14 => 12,
+            $age <= 8 => 84,
+            $age <= 9 => 72,
+            $age <= 10 => 60,
+            $age <= 11 => 48,
+            $age <= 12 => 36,
+            $age <= 13 => 24,
+            $age <= 14 => 12,
             default => 0
         };
     }
@@ -145,39 +140,43 @@ class Calculations
 
     public function greenVehicleDiscountAddOn(): float
     {
-        return $this->inputs['electric_vehicle'] === 'Full Electric' ? $this->constants['rateAddOns']['green vehicle discount'] : 0.0;
+        return $this->input['electric_vehicle'] === 'Full Electric'
+            ? static::RATE_ADD_ONS['green vehicle discount']
+            : 0.0;
     }
 
     public function sixAndSevenYearTermAddOn(): float
     {
-        return $this->getActualTerm() > 60 ? $this->constants['rateAddOns']['6 and 7 year term loading'] : 0.0;
+        return $this->getActualTerm() > 60
+            ? static::RATE_ADD_ONS['6 and 7 year term loading']
+            : 0.0;
     }
 
     private function getMaximumBrokerFee()
     {
-        if ($this->inputs['amount_required'] >= 50000) {
+        if ($this->input['amount_required'] >= 50000) {
             return 1990;
-        } elseif ($this->inputs['amount_required'] >= 30000) {
+        } elseif ($this->input['amount_required'] >= 30000) {
             return 1490;
-        } elseif ($this->inputs['amount_required'] >= 2100) {
+        } elseif ($this->input['amount_required'] >= 2100) {
             return 990;
         }
     }
 
     private function getLTVOffRRP()
     {
-        return ($this->inputs['dealer_retail'] > 0) ? $this->getNAF() / $this->inputs['dealer_retail'] : 0;
+        return ($this->input['dealer_retail'] > 0) ? $this->getNAF() / $this->input['dealer_retail'] : 0;
     }
 
     private function getLTVOffRetail()
     {
-        return ($this->inputs['retail_value'] > 0) ? $this->getNAF() / $this->inputs['retail_value'] : 0;
+        return ($this->input['retail_value'] > 0) ? $this->getNAF() / $this->input['retail_value'] : 0;
     }
 
     private function getComparisonRatePMT()
     {
         $pv = -30000 - $this->getTotalActualFees();
 
-        return CommonHelper::pmt($this->getRates()['actual']['customer-rate'] / 12, 60, -$pv, 0, 0) + $this->constants['monthly_account_fee'];
+        return CommonHelper::pmt($this->getRates()['actual']['customer-rate'] / 12, 60, -$pv, 0, 0) + static::MONTHLY_ACCOUNT_FEE;
     }
 }

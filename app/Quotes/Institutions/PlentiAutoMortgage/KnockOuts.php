@@ -101,9 +101,9 @@ class KnockOuts
         $this->assetType = in_array($assetType, $assetGroup) || in_array($subAssetType, $assetGroup);
     }
 
-    public function assessBrokerType($assetBroker)
+    public function assessBrokerType(bool $assetBroker)
     {
-        $this->brokerType = ($assetBroker == 'No');
+        $this->brokerType = ($assetBroker === false);
     }
 
     public function assessMaxLoanSize($naf, $maxAllowableLend)
@@ -118,7 +118,7 @@ class KnockOuts
 
     public function assessSaleBuyBack($vendorType)
     {
-        $this->saleBuyBack = ($vendorType != 'Sale & Buy Back');
+        $this->saleBuyBack = ($vendorType != 'Sale & Buyback');
     }
 
     public function assessTier3($assetType, $tier)

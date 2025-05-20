@@ -2,20 +2,13 @@
 
 namespace App\Quotes\Institutions\NowFinance;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use Illuminate\Support\Facades\DB;
 
-class Calculations
+class Calculations implements Definitions
 {
-    protected $input;
-
-    protected $constants;
-
-    public function __construct($inputs, $constants)
-    {
-        $this->input = $inputs;
-        $this->constants = $constants;
-    }
+    public function __construct(protected Input $input) {}
 
     public function getActualBrokerFee()
     {
@@ -24,7 +17,7 @@ class Calculations
 
     public function getTotalActualFees()
     {
-        return $this->constants['lender_fee'] + $this->constants['ppsr'];
+        return static::LENDER_FEE + static::PPSR;
     }
 
     public function getAssetType()
@@ -61,7 +54,7 @@ class Calculations
 
     public function getVehicleAgeAtEOT()
     {
-        return $this->constants['vehicle_age'] + ($this->getActualTerm() / 12);
+        return $this->input->securityAge() + ($this->getActualTerm() / 12);
     }
 
     public function getResidualAmount()
@@ -198,26 +191,26 @@ class Calculations
     {
         return [
             'actual' => [
-                'base-rate' => (float) ((! $this->constants['is_asset_broker']) ? $this->getChartRate() - 1 : $this->getBaseRate()),
+                'base-rate' => (float) ((! $this->input->isAssetBroker()) ? $this->getChartRate() - 1 : $this->getBaseRate()),
                 'customer-rate' => (float) $this->getWritingRate(),
                 'commission-inc-gst' => (float) $this->getBrokerageWithDiscount(),
             ],
             'base' => [
-                'base-rate' => (float) ((! $this->constants['is_asset_broker']) ? $this->getChartRate() - 1 : $this->getBaseRate()),
-                'customer-rate' => (float) ((! $this->constants['is_asset_broker']) ? $this->getChartRate() - 1 : $this->getBaseRate()),
-                'commission-inc-gst' => (float) ((! $this->constants['is_asset_broker']) ? $this->getDiscountBrokerageBy() : 0),
+                'base-rate' => (float) ((! $this->input->isAssetBroker()) ? $this->getChartRate() - 1 : $this->getBaseRate()),
+                'customer-rate' => (float) ((! $this->input->isAssetBroker()) ? $this->getChartRate() - 1 : $this->getBaseRate()),
+                'commission-inc-gst' => (float) ((! $this->input->isAssetBroker()) ? $this->getDiscountBrokerageBy() : 0),
             ],
             'max' => [
-                'base-rate' => (float) ((! $this->constants['is_asset_broker']) ? $this->getChartRate() - 1 : $this->getChartRate()),
-                'customer-rate' => (float) ((! $this->constants['is_asset_broker']) ? $this->getChartRate() - 1 : $this->getChartRate()),
-                'commission-inc-gst' => (float) ((! $this->constants['is_asset_broker']) ? $this->getDiscountBrokerageBy() : $this->getMaxBrokerage()),
+                'base-rate' => (float) ((! $this->input->isAssetBroker()) ? $this->getChartRate() - 1 : $this->getChartRate()),
+                'customer-rate' => (float) ((! $this->input->isAssetBroker()) ? $this->getChartRate() - 1 : $this->getChartRate()),
+                'commission-inc-gst' => (float) ((! $this->input->isAssetBroker()) ? $this->getDiscountBrokerageBy() : $this->getMaxBrokerage()),
             ],
         ];
     }
 
     public function getMonthlyPayment($baseRate)
     {
-        return CommonHelper::pmt($baseRate / 12, $this->getActualTerm(), $this->getNAF(), $this->getResidualAmount(), 0) + $this->constants['monthly_account_fee'];
+        return CommonHelper::pmt($baseRate / 12, $this->getActualTerm(), $this->getNAF(), $this->getResidualAmount(), 0) + static::MONTHLY_ACCOUNT_FEE;
     }
 
     public function getComparisonRate()
@@ -242,52 +235,53 @@ class Calculations
 
     private function getMaxAllowableTermVehicle()
     {
+        $age = $this->input->securityAge();
         $assetType = $this->getAssetType();
 
         if (! in_array($assetType, [4, 5])) {
-            if ($this->constants['vehicle_age'] <= 13) {
+            if ($age <= 13) {
                 return 84;
-            } elseif ($this->constants['vehicle_age'] <= 14) {
+            } elseif ($age <= 14) {
                 return 72;
-            } elseif ($this->constants['vehicle_age'] <= 15) {
+            } elseif ($age <= 15) {
                 return 60;
-            } elseif ($this->constants['vehicle_age'] <= 16) {
+            } elseif ($age <= 16) {
                 return 48;
-            } elseif ($this->constants['vehicle_age'] <= 17) {
+            } elseif ($age <= 17) {
                 return 36;
-            } elseif ($this->constants['vehicle_age'] <= 18) {
+            } elseif ($age <= 18) {
                 return 24;
-            } elseif ($this->constants['vehicle_age'] <= 19) {
+            } elseif ($age <= 19) {
                 return 12;
             }
         }
 
         if ($assetType == 4) {
-            if ($this->constants['vehicle_age'] <= 5) {
+            if ($age <= 5) {
                 return 84;
-            } elseif ($this->constants['vehicle_age'] <= 6) {
+            } elseif ($age <= 6) {
                 return 72;
-            } elseif ($this->constants['vehicle_age'] <= 7) {
+            } elseif ($age <= 7) {
                 return 60;
-            } elseif ($this->constants['vehicle_age'] <= 8) {
+            } elseif ($age <= 8) {
                 return 48;
-            } elseif ($this->constants['vehicle_age'] <= 9) {
+            } elseif ($age <= 9) {
                 return 36;
-            } elseif ($this->constants['vehicle_age'] <= 10) {
+            } elseif ($age <= 10) {
                 return 24;
-            } elseif ($this->constants['vehicle_age'] <= 11) {
+            } elseif ($age <= 11) {
                 return 12;
             }
         }
 
         if ($assetType == 4) {
-            if ($this->constants['vehicle_age'] <= 3) {
+            if ($age <= 3) {
                 return 48;
-            } elseif ($this->constants['vehicle_age'] <= 4) {
+            } elseif ($age <= 4) {
                 return 36;
-            } elseif ($this->constants['vehicle_age'] <= 5) {
+            } elseif ($age <= 5) {
                 return 24;
-            } elseif ($this->constants['vehicle_age'] <= 6) {
+            } elseif ($age <= 6) {
                 return 12;
             }
         }
@@ -347,7 +341,7 @@ class Calculations
     {
         $discount = ($this->input['customer_discount_rate'] > 2) ? 2 : $this->input['customer_discount_rate'];
 
-        return (! $this->constants['is_asset_broker']) ? 1 : $discount;
+        return (! $this->input->isAssetBroker()) ? 1 : $discount;
     }
 
     private function getDiscountPercent()
@@ -417,11 +411,13 @@ class Calculations
 
     private function getRatesColumn()
     {
-        if ($this->input['vehicle_condition'] == 'New') {
+        $age = $this->input->securityAge();
+
+        if ($age == 'New') {
             return 'New';
-        } elseif ($this->constants['vehicle_age'] < 2) {
+        } elseif ($age < 2) {
             return '<2 Years';
-        } elseif ($this->constants['vehicle_age'] < 5) {
+        } elseif ($age < 5) {
             return '2-4 Years';
         }
 
@@ -432,6 +428,6 @@ class Calculations
     {
         $pv = -30000 - $this->getTotalActualFees();
 
-        return CommonHelper::pmt($this->getRates()['actual']['customer-rate'] / 12, 60, -$pv, 0, 0) + $this->constants['monthly_account_fee'];
+        return CommonHelper::pmt($this->getRates()['actual']['customer-rate'] / 12, 60, -$pv, 0, 0) + static::MONTHLY_ACCOUNT_FEE;
     }
 }

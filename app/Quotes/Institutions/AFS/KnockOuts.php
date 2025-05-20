@@ -65,13 +65,18 @@ class KnockOuts
         $this->ltv = $retailValue > 100 ? (($ltvOffRetailNaf > $maxAllowedLTVNaf) ? false : true) : true;
     }
 
-    // public function assessAssetBacking($residentialSituation)
-    // {
-    //     $this->asset_backing = ($residentialSituation == "Own Outright" || $residentialSituation == "Mortgage") ? true : false;
-    // }
-
-    public function assessCommercialFastTrack($loanProduct, $abnRegisteredTerm, $residentialSituation, $vehiclePurchasePrice, $deposit, $creditHistory, $gstRegisteredTerm, $incomeVerification, $naf, $propertyOwner)
-    {
+    public function assessCommercialFastTrack(
+        $loanProduct,
+        $abnRegisteredTerm,
+        $residentialSituation,
+        $vehiclePurchasePrice,
+        $deposit,
+        $creditHistory,
+        $gstRegisteredTerm,
+        $incomeVerification,
+        $naf,
+        $propertyOwner,
+    ) {
         if ($loanProduct == 'Consumer Asset') {
             $this->commercial_fast_track = true;
         } else {
@@ -128,7 +133,7 @@ class KnockOuts
 
     public function assessRefinanceAndSaleBuyBack($vendorType)
     {
-        $this->refinance = ! in_array($vendorType, ['Refinance', 'Sale & Buy Back']);
+        $this->refinance = ! in_array($vendorType, ['Refinance', 'Sale & Buyback']);
     }
 
     public function assessCommercialAssetType($loanProduct, $assetType)

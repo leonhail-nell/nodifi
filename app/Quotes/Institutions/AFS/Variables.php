@@ -2,41 +2,34 @@
 
 namespace App\Quotes\Institutions\AFS;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
-class Variables
+class Variables implements Definitions
 {
     public $generatedCommercialRatesTable = [];
 
-    protected $inputs;
-
-    protected $constants;
-
     private $goldClubFinalRatesCount = 11;
 
-    public function __construct($inputs, $constants)
-    {
-        $this->inputs = $inputs;
-        $this->constants = $constants;
-    }
+    public function __construct(protected Input $input) {}
 
     // Q49
     public function getAcceptableTerm()
     {
-        if ($this->inputs['loan_product'] == 'Consumer Asset') {
-            if (in_array($this->inputs['asset_type'], ['Motor Vehicle', 'Leisure Goods'])) {
-                if ($this->inputs['credit_history'] == 'No Infringements' && $this->inputs['previous_bankrupt'] == 'No') {
+        if ($this->input['loan_product'] == 'Consumer Asset') {
+            if (in_array($this->input['asset_type'], ['Motor Vehicle', 'Leisure Goods'])) {
+                if ($this->input['credit_history'] == 'No Infringements' && $this->input['previous_bankrupt'] == 'No') {
                     return 84;
                 }
             }
         }
 
-        if ($this->inputs['loan_product'] == 'Commercial Asset') {
-            if ($this->inputs['credit_history'] == 'No Infringements' && $this->inputs['previous_bankrupt'] == 'No') {
+        if ($this->input['loan_product'] == 'Commercial Asset') {
+            if ($this->input['credit_history'] == 'No Infringements' && $this->input['previous_bankrupt'] == 'No') {
                 return 84;
             }
         }
@@ -47,7 +40,7 @@ class Variables
     // D39
     public function getResidentialSituation()
     {
-        switch ($this->inputs['residential_status']) {
+        switch ($this->input['residential_status']) {
             case 'Mortgage':
             case 'Own Outright':
                 $result = 'Property Owner';
@@ -66,27 +59,27 @@ class Variables
                 break;
         }
 
-        $result = ($this->inputs['property_owner'] == 'Yes') ? 'Property Owner' : $result;
+        $result = ($this->input['property_owner'] == 'Yes') ? 'Property Owner' : $result;
 
-        return (data_get($this->inputs, 'asset_type') == 'Agricultural Machinery') ? 'Consumer Tractors' : $result;
+        return (data_get($this->input, 'asset_type') == 'Agricultural Machinery') ? 'Consumer Tractors' : $result;
     }
 
     // Inputs - F15
     public function getVehicleAge()
     {
-        return (int) (Carbon::now()->format('Y')) - (int) ($this->inputs['vehicle_year']);
+        return (int) (Carbon::now()->format('Y')) - (int) ($this->input['vehicle_year']);
     }
 
     // Q39
     public function getNAFBeforeFees()
     {
-        return (float) ($this->inputs['amount_required']);
+        return (float) ($this->input['amount_required']);
     }
 
     // Q26
     public function getTotalActualLenderFees()
     {
-        return (float) ($this->constants['ppsr']) + (float) ($this->constants['lender_establishment']) + (float) ($this->constants['credit_search_fee']);
+        return static::PPSR + static::ESTABLISHMENT_FEE + static::CREDIT_SEARCH_FEE;
     }
 
     // Q41
@@ -98,7 +91,7 @@ class Variables
     // Q33
     public function getActualBrokerFee()
     {
-        return (float) (min($this->constants['requested_broker_fee'], $this->getMaximumBrokerFee()));
+        return (float) (min(static::REQUESTED_BROKER_FEE, $this->getMaximumBrokerFee()));
     }
 
     // Q31
@@ -110,7 +103,7 @@ class Variables
     // Q48
     public function getRetailValue()
     {
-        return $this->inputs['vehicle_condition'] == 'New' ? ($this->inputs['dealer_retail'] ?: 0) : ($this->inputs['retail_value'] ?: 0);
+        return $this->input['vehicle_condition'] == 'New' ? ($this->input['dealer_retail'] ?: 0) : ($this->input['retail_value'] ?: 0);
     }
 
     // Q55
@@ -122,7 +115,7 @@ class Variables
     // Q55
     public function getMaxAllowedLTV()
     {
-        if ($this->inputs['credit_history'] == 'No Infringements' && $this->inputs['previous_bankrupt'] == 'No') {
+        if ($this->input['credit_history'] == 'No Infringements' && $this->input['previous_bankrupt'] == 'No') {
             return 180;
         }
 
@@ -132,7 +125,7 @@ class Variables
     // D43
     public function getCommercialDeal()
     {
-        return $this->inputs['loan_product'] == 'Commercial Asset' ? 'Pass' : 'Fail';
+        return $this->input['loan_product'] == 'Commercial Asset' ? 'Pass' : 'Fail';
     }
 
     // D44 = H13
@@ -156,14 +149,14 @@ class Variables
     // D14
     public function getRequestedRate($ratesTable)
     {
-        if (data_get($this->inputs, 'loan_product') == 'Commercial Asset') {
-            return data_get($this->inputs, 'requested_writing_rate');
+        if (data_get($this->input, 'loan_product') == 'Commercial Asset') {
+            return data_get($this->input, 'requested_writing_rate');
         }
 
         $rates = $this->getBaseMaxRates($ratesTable);
 
-        return ($this->inputs['asset_broker'] == 'Yes')
-            ? (($rates['max']['apr'] * 100) - $this->inputs['customer_discount_rate'])
+        return $this->input->isAssetBroker()
+            ? (($rates['max']['apr'] * 100) - $this->input['customer_discount_rate'])
             : ($rates['base']['apr'] * 100);
     }
 
@@ -232,7 +225,7 @@ class Variables
     // D38
     public function getActualConsumerRow()
     {
-        return $this->inputs['vehicle_condition'] == 'New' || $this->inputs['vehicle_condition'] == 'Demo' ? $this->getNewDemoRow() : $this->getUsedRow();
+        return $this->input['vehicle_condition'] == 'New' || $this->input['vehicle_condition'] == 'Demo' ? $this->getNewDemoRow() : $this->getUsedRow();
     }
 
     // D40
@@ -263,7 +256,7 @@ class Variables
         }
 
         // Credit Impaired = add 2.5%
-        $consumerRateLoadings += ($this->inputs['previous_bankrupt'] === 'Yes') ? 0.025 : (($this->inputs['credit_history'] === 'No Infringements') ? 0 : 0.025);
+        $consumerRateLoadings += ($this->input['previous_bankrupt'] === 'Yes') ? 0.025 : (($this->input['credit_history'] === 'No Infringements') ? 0 : 0.025);
 
         // 72 or 84 month term
         if ($this->getActualTerm() > 60) {
@@ -275,13 +268,13 @@ class Variables
         }
 
         // Private Sale
-        if ($this->inputs['vendor_type'] == 'Private Sale') {
+        if ($this->input['vendor_type'] == 'Private Sale') {
             $consumerRateLoadings += 0.007;
         }
 
         // Casual under 1 year 2%, over 1 year 1%
-        if ($this->inputs['employment_type'] === 'Casual') {
-            if (empty($this->inputs['term_current_employment']) || $this->inputs['term_current_employment'] < 12) {
+        if ($this->input['employment_type'] === 'Casual') {
+            if (empty($this->input['term_current_employment']) || $this->input['term_current_employment'] < 12) {
                 $consumerRateLoadings += 0.02;
             } else {
                 $consumerRateLoadings += 0.01;
@@ -315,8 +308,8 @@ class Variables
 
     public function getColumn()
     {
-        $assetType = data_get($this->inputs, 'asset_type');
-        $subAssetType = data_get($this->inputs, 'sub_asset_type');
+        $assetType = data_get($this->input, 'asset_type');
+        $subAssetType = data_get($this->input, 'sub_asset_type');
 
         if ($subAssetType == 'Motorbike - Road Registered') {
             return 'Motorbikes';
@@ -361,7 +354,7 @@ class Variables
     public function generateCommercialRatesTable()
     {
         $rates = [];
-        $age = ($this->getAssetAge() < 7 && $this->inputs['vehicle_condition'] == 'New') ? 'New to 6' : 'Used 7 Yrs Plus';
+        $age = ($this->getAssetAge() < 7 && $this->input['vehicle_condition'] == 'New') ? 'New to 6' : 'Used 7 Yrs Plus';
 
         $result = DB::connection('quotes')->table('afs_base_rates')
             ->where('category', 'Commercial')
@@ -418,7 +411,7 @@ class Variables
     // Q50
     public function getActualTerm()
     {
-        return min((int) ($this->inputs['term_requested']), $this->getAcceptableTerm());
+        return min((int) ($this->input['term_requested']), $this->getAcceptableTerm());
     }
 
     // Q37
@@ -430,7 +423,7 @@ class Variables
     // for Output Variable - `Monthly Payment`
     public function getMonthlyPayment($rate)
     {
-        $monthly_payment = CommonHelper::pmt(($rate * 100) / 12, $this->getActualTerm(), $this->getNAF(), $this->getResidualAmount(), $this->getPaymentTermsType()) + $this->constants['monthly_account_fee'];
+        $monthly_payment = CommonHelper::pmt(($rate * 100) / 12, $this->getActualTerm(), $this->getNAF(), $this->getResidualAmount(), $this->getPaymentTermsType()) + static::MONTHLY_ACCOUNT_FEE;
 
         return number_format((float) $monthly_payment, 2, '.', '');
     }
@@ -438,7 +431,7 @@ class Variables
     // general sub function
     public function getPaymentTermsType()
     {
-        switch ($this->inputs['payment_terms']) {
+        switch ($this->input['payment_terms']) {
             case 'In Arrears':
                 return 0;
 
@@ -450,7 +443,7 @@ class Variables
     // Q35
     public function getRequestedResidual()
     {
-        return (float) ($this->inputs['balloon_requested'] ? $this->inputs['balloon_requested'] : 0);
+        return (float) ($this->input['balloon_requested'] ? $this->input['balloon_requested'] : 0);
     }
 
     // Q36
@@ -485,10 +478,10 @@ class Variables
     // R76
     public function canProductHaveBaloon()
     {
-        if ($this->inputs['asset_type'] == 'Motor Vehicle'
+        if ($this->input['asset_type'] == 'Motor Vehicle'
             && $this->getVehicleAge() <= 7
-            && $this->inputs['credit_history'] == 'No Infringements'
-            && $this->inputs['previous_bankrupt'] == 'No'
+            && $this->input['credit_history'] == 'No Infringements'
+            && $this->input['previous_bankrupt'] == 'No'
         ) {
             return 'Yes';
         }
@@ -555,10 +548,10 @@ class Variables
     {
         switch ($type) {
             case 'actual':
-                if ($this->inputs['loan_product'] == 'Commercial Asset') {
+                if ($this->input['loan_product'] == 'Commercial Asset') {
                     $gst = 0;
 
-                    if (InputHelper::checkInputValue($this->inputs, 'requested_writing_rate')) {
+                    if (InputHelper::checkInputValue($this->input, 'requested_writing_rate')) {
                         $gst = ($this->getNAF() * $naf) * $this->getComissionPercentage();
                     } else {
                         $gst = $this->getAsPercentageB()['brokerage'];
@@ -573,7 +566,7 @@ class Variables
                 return (($this->getNAF() * $naf) * $this->getComissionPercentage()) * 1.1;
 
             case 'max':
-                return ($this->inputs['asset_broker'] == 'Yes' || $this->inputs['loan_product'] == 'Commercial Asset')
+                return ($this->input->isAssetBroker() || $this->input['loan_product'] == 'Commercial Asset')
                     ? (($this->getNAF() * $naf) * $this->getComissionPercentage()) * 1.1
                     : 0;
 
@@ -612,11 +605,11 @@ class Variables
 
     public function getMaxCustomerRate($rates)
     {
-        if ($this->inputs['loan_product'] == 'Commercial Asset') {
+        if ($this->input['loan_product'] == 'Commercial Asset') {
             return $rates['max']['apr'] * 100;
         } else {
-            return ($this->inputs['asset_broker'] == 'Yes')
-                ? ($rates['max']['apr'] * 100) - $this->inputs['customer_discount_rate']
+            return $this->input->isAssetBroker()
+                ? ($rates['max']['apr'] * 100) - $this->input['customer_discount_rate']
                 : ($rates['base']['apr'] * 100);
         }
     }
@@ -625,7 +618,7 @@ class Variables
     {
         $variables = [];
 
-        $ratesTable = ($this->inputs['loan_product'] == 'Consumer Asset')
+        $ratesTable = ($this->input['loan_product'] == 'Consumer Asset')
             ? $this->generateGoldClubFinalRatesTable()
             : $this->generatedCommercialRatesTable;
 
@@ -633,7 +626,7 @@ class Variables
 
         $variables['max_brokerage'] = $maxBaseTable['max']['naf'];
 
-        $variables['requested'] = ((InputHelper::checkInputValue($this->inputs, 'brokerage_amount')) ? $this->inputs['brokerage_amount'] / $this->getNAF() : 0) * 100;
+        $variables['requested'] = ((InputHelper::checkInputValue($this->input, 'brokerage_amount')) ? $this->input['brokerage_amount'] / $this->getNAF() : 0) * 100;
 
         $actual = $this->getActual($variables['requested'], $this->generatedCommercialRatesTable)['comms'];
 
@@ -676,17 +669,17 @@ class Variables
     {
         $commercialRateLoadings = 0;
 
-        $commercialRateLoadings += ($this->inputs['previous_bankrupt'] === 'Yes' || $this->inputs['credit_history'] != 'No Infringements') ? 0.025 : 0;
+        $commercialRateLoadings += ($this->input['previous_bankrupt'] === 'Yes' || $this->input['credit_history'] != 'No Infringements') ? 0.025 : 0;
 
-        $commercialRateLoadings += ($this->inputs['vendor_type'] === 'Private Sale') ? 0.007 : 0;
+        $commercialRateLoadings += ($this->input['vendor_type'] === 'Private Sale') ? 0.007 : 0;
 
         return $commercialRateLoadings;
     }
 
     public function getActualBaseRate($rates)
     {
-        if ($this->inputs['loan_product'] == 'Consumer Asset'
-            || InputHelper::checkInputValue($this->inputs, 'requested_writing_rate')
+        if ($this->input['loan_product'] == 'Consumer Asset'
+            || InputHelper::checkInputValue($this->input, 'requested_writing_rate')
         ) {
             return $rates['base']['apr'];
         } else {
@@ -696,8 +689,8 @@ class Variables
 
     public function getActualCustomerRate($rates)
     {
-        if ($this->inputs['loan_product'] == 'Consumer Asset'
-            || InputHelper::checkInputValue($this->inputs, 'requested_writing_rate')
+        if ($this->input['loan_product'] == 'Consumer Asset'
+            || InputHelper::checkInputValue($this->input, 'requested_writing_rate')
         ) {
             return $rates['actual']['apr'];
         } else {
@@ -752,7 +745,7 @@ class Variables
             return is_array($item) ? array_reverse($item) : $item;
         })->toArray();
 
-        $rate = $this->getActual($this->inputs['requested_writing_rate'], $reversedTable);
+        $rate = $this->getActual($this->input['requested_writing_rate'], $reversedTable);
 
         return [
             'actual' => [
@@ -796,11 +789,11 @@ class Variables
 
     private function getLenderRate($ratesTable)
     {
-        if ($this->getResidentialSituation() == 'Property Owner' && $this->inputs['gst_registered_term'] >= .5) {
+        if ($this->getResidentialSituation() == 'Property Owner' && $this->input['gst_registered_term'] >= .5) {
             return Arr::last($ratesTable['rate']);
         }
 
-        if ($this->getResidentialSituation() == 'Property Owner' && $this->inputs['gst_registered_term'] >= .5) {
+        if ($this->getResidentialSituation() == 'Property Owner' && $this->input['gst_registered_term'] >= .5) {
             if ($this->getVehicleAge() < 7) {
                 return $ratesTable['rate'][6];
             } else {
@@ -808,7 +801,7 @@ class Variables
             }
         }
 
-        if ($this->getResidentialSituation() != 'Property Owner' && $this->inputs['gst_registered_term'] >= .5) {
+        if ($this->getResidentialSituation() != 'Property Owner' && $this->input['gst_registered_term'] >= .5) {
             if ($this->getVehicleAge() < 7) {
                 return $ratesTable['rate'][6];
             } else {
@@ -816,7 +809,7 @@ class Variables
             }
         }
 
-        if ($this->getResidentialSituation() != 'Property Owner' && $this->inputs['gst_registered_term'] < .5) {
+        if ($this->getResidentialSituation() != 'Property Owner' && $this->input['gst_registered_term'] < .5) {
             return $ratesTable['rate'][6];
         }
 
@@ -825,14 +818,14 @@ class Variables
 
     private function getActual($requested, $ratesTable)
     {
-        if ($this->getResidentialSituation() == 'Property Owner' && $this->inputs['gst_registered_term'] >= .5) {
+        if ($this->getResidentialSituation() == 'Property Owner' && $this->input['gst_registered_term'] >= .5) {
             return [
                 'comms' => $this->calculateRow(0, $requested, $ratesTable['comms']),
                 'rate' => $this->calculateRow(0, $requested, $ratesTable['rate']),
             ];
         }
 
-        if ($this->getResidentialSituation() == 'Property Owner' && $this->inputs['gst_registered_term'] < .5) {
+        if ($this->getResidentialSituation() == 'Property Owner' && $this->input['gst_registered_term'] < .5) {
             if ($this->getVehicleAge() < 7) {
                 return [
                     'comms' => $this->calculateRow(4, $requested, $ratesTable['comms']),
@@ -848,7 +841,7 @@ class Variables
             }
         }
 
-        if ($this->getResidentialSituation() != 'Property Owner' && $this->inputs['gst_registered_term'] >= .5) {
+        if ($this->getResidentialSituation() != 'Property Owner' && $this->input['gst_registered_term'] >= .5) {
             if ($this->getVehicleAge() < 7) {
                 return [
                     'comms' => $this->calculateRow(4, $requested, $ratesTable['comms']),
@@ -864,7 +857,7 @@ class Variables
             }
         }
 
-        if ($this->getResidentialSituation() != 'Property Owner' && $this->inputs['gst_registered_term'] < 0.5) {
+        if ($this->getResidentialSituation() != 'Property Owner' && $this->input['gst_registered_term'] < 0.5) {
             return [
                 'comms' => $this->calculateRow(5, $requested, $ratesTable['comms']),
                 'rate' => $this->calculateRow(5, $requested, $ratesTable['rate']),
@@ -887,7 +880,7 @@ class Variables
     {
         $pv = -30000 - $this->getTotalActualLenderFees();
 
-        return CommonHelper::pmt($this->getFinalRates()['actual']['apr'] * 100 / 12, 60, -$pv, 0, 0) + $this->constants['monthly_account_fee'];
+        return CommonHelper::pmt($this->getFinalRates()['actual']['apr'] * 100 / 12, 60, -$pv, 0, 0) + static::MONTHLY_ACCOUNT_FEE;
     }
 
     private function extraRateTable()
@@ -922,7 +915,7 @@ class Variables
 
         for ($i = 16; $i > 0; $i--) {
             switch (true) {
-                case $this->getResidentialSituation() == 'Property Owner' && $this->inputs['gst_registered_term'] >= .5:
+                case $this->getResidentialSituation() == 'Property Owner' && $this->input['gst_registered_term'] >= .5:
                     if ($this->getVehicleAge() < 7) {
                         if ($i - 1 > 10) {
                             continue 2;
@@ -937,7 +930,7 @@ class Variables
 
                     break;
 
-                case $this->getResidentialSituation() == 'Property Owner' && $this->inputs['gst_registered_term'] < .5:
+                case $this->getResidentialSituation() == 'Property Owner' && $this->input['gst_registered_term'] < .5:
                     if ($i - 1 > 10) {
                         continue 2;
                     } else {
@@ -956,7 +949,7 @@ class Variables
 
                     break;
 
-                case $this->getResidentialSituation() != 'Property Owner' && $this->inputs['gst_registered_term'] >= 0.5:
+                case $this->getResidentialSituation() != 'Property Owner' && $this->input['gst_registered_term'] >= 0.5:
                     if ($this->getVehicleAge() < 7) {
                         if ($i - 1 > 6) {
                             continue 2;
@@ -976,7 +969,7 @@ class Variables
 
                     break;
 
-                case $this->getResidentialSituation() != 'Property Owner' && $this->inputs['gst_registered_term'] < .5:
+                case $this->getResidentialSituation() != 'Property Owner' && $this->input['gst_registered_term'] < .5:
                     if ($i - 1 > 10) {
                         continue 2;
                     } else {

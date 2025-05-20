@@ -4,28 +4,12 @@ namespace App\Quotes\Institutions;
 
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Models\QuoteLender;
-use Illuminate\Support\Facades\Cache;
+use App\Quotes\Institutions\Capital\Definitions;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class Capital
+class Capital extends Institution implements Definitions
 {
-    const PRIVATE_CHATTEL_MORTGAGE = 500;
-
-    const ppsr = 0;
-
-    const MONTHLY_ACCOUNT_FEE = 0;
-
-    const MAX_ALLOWABLE_LTV = 130;
-
-    const BANK_SETUP_FEE = 281;
-
-    const CHATTEL_MORTGAGE_LENDER_FEE = 500;
-
-    protected $model;
-
-    protected $name = 'Capital';
-
     protected $naf;
 
     protected $base_rate;
@@ -46,37 +30,10 @@ class Capital
 
     protected $total_actual_lender_fees;
 
-    public function __construct(protected $input)
-    {
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        if (! Cache::has('CapitalBaseRatesTable')) {
-            Cache::put('CapitalBaseRatesTable', DB::connection('quotes')->table('capital_base_rates')->get(), 120);
-        }
-
-        if (! Cache::has('CapitalAllowableResidualsTable')) {
-            Cache::put('CapitalAllowableResidualsTable', DB::connection('quotes')->table('capital_allowable_residuals')->get(), 120);
-        }
-
-        if (! Cache::has('CapitalBrokerageLoadingTable')) {
-            Cache::put('CapitalBrokerageLoadingTable', DB::connection('quotes')->table('capital_brokerage_loading')->get(), 120);
-        }
-
-        if (! Cache::has('CapitalQuoteLenderVariableTable')) {
-            Cache::put('CapitalQuoteLenderVariableTable', DB::connection('quotes')->table('quote_lender_variables')->where('quote_lender_id', $this->model->id)->get(), 120);
-        }
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
-        $output['name'] = $this->model->name;
-        $output['logoClass'] = $this->model->logo_class;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -92,7 +49,6 @@ class Capital
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
         $this->calculateForKnockouts();
@@ -118,9 +74,9 @@ class Capital
             'Broker Fee' => $this->maximum_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             'Risk Fee' => 0,
-            'PPSR Fee' => self::ppsr,
+            'PPSR Fee' => static::PPSR,
         ];
 
         // Base Rate Payment
@@ -134,7 +90,7 @@ class Capital
             'Broker Fee' => $this->maximum_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         // Max Rate Payment
@@ -148,16 +104,15 @@ class Capital
             'Broker Fee' => $this->maximum_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         $output['variables'] = [
-            'ppsr' => self::ppsr,
-            'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
-            'setup_risk_fee' => $this->total_actual_lender_fees - self::ppsr,
+            'ppsr' => static::PPSR,
+            'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+            'setup_risk_fee' => $this->total_actual_lender_fees - static::PPSR,
         ];
 
-        //  dd($this->getKnockOuts(),$output);
         return $output;
     }
 
@@ -210,25 +165,19 @@ class Capital
         return $knockOuts;
     }
 
-    private function getCapitalBaseRatesTable()
+    private function getCapitalBaseRatesTable(): Collection
     {
-        return collect(Cache::get('CapitalBaseRatesTable', function () {
-            DB::connection('quotes')->table('capital_base_rates')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('capital_base_rates')->get());
     }
 
-    private function getCapitalAllowableResidualsTable()
+    private function getCapitalAllowableResidualsTable(): Collection
     {
-        return collect(Cache::get('CapitalAllowableResidualsTable', function () {
-            DB::connection('quotes')->table('capital_allowable_residuals')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('capital_allowable_residuals')->get());
     }
 
-    private function getCapitalBrokerageLoadingTable()
+    private function getCapitalBrokerageLoadingTable(): Collection
     {
-        return collect(Cache::get('CapitalBrokerageLoadingTable', function () {
-            DB::connection('quotes')->table('capital_brokerage_loading')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('capital_brokerage_loading')->get());
     }
 
     private function calculateForKnockouts()
@@ -296,7 +245,7 @@ class Capital
         $nper = $this->actual_term;
         $pv = $this->naf;
         $fv = ($this->residual_amount) ? $this->residual_amount : 0;
-        $fee = self::MONTHLY_ACCOUNT_FEE;
+        $fee = static::MONTHLY_ACCOUNT_FEE;
 
         return CommonHelper::pmt($rate / 12, $nper, $pv, $fv, CommonHelper::getPaymentTermsType($this->input['payment_terms'])) + $fee;
     }
@@ -486,12 +435,11 @@ class Capital
     private function getLowDocLoans()
     {
         $lowDocRequested = $this->getLowDocRequested();
-        $isResidentialOwner = $this->isResidentialOwner();
         $lowDocLoanSizeByChart = $this->getLowDocLoanSizeByChart();
         $abnMustBeGreaterThanTwoYrs = $this->getAbnMustBeGreaterThanTwoYrs();
 
         if ($lowDocRequested == 'Yes') {
-            return ($isResidentialOwner && $lowDocLoanSizeByChart && $abnMustBeGreaterThanTwoYrs) ? 'Pass' : 'Fail';
+            return ($this->input->isPropertyOwner() && $lowDocLoanSizeByChart && $abnMustBeGreaterThanTwoYrs) ? 'Pass' : 'Fail';
         } else {
             return 'Pass';
         }
@@ -511,12 +459,6 @@ class Capital
         }
 
         return 'Pass';
-    }
-
-    private function isResidentialOwner()
-    {
-        return in_array($this->input['residential_status'], ['Mortgage', 'Own Outright'])
-                    || $this->input['property_owner'] == 'Yes';
     }
 
     private function getLowDocLoanSizeByChart()
@@ -544,7 +486,7 @@ class Capital
             return 'Pass';
         } elseif ($this->input['asset_type'] == 'Motor Vehicle') {
             if (
-                (self::MAX_ALLOWABLE_LTV + 1) <= $this->getLTVApplicable()
+                (static::MAX_ALLOWABLE_LTV + 1) <= $this->getLTVApplicable()
             ) {
                 return 'Fail';
             } else {
@@ -626,15 +568,6 @@ class Capital
 
     private function getActualBrokerFee()
     {
-        // $maximumBrokerFee = $this->getQuoteLenderVariableTable()
-        //     ->where('variable_name', "Maximum Broker Fee")
-        //     ->first()
-        //     ->value;
-
-        // if ( $this->input['requested_broker_fee'] === "" ) {
-        // 	return $maximumBrokerFee;
-        // }
-
         return (float) min(
             $this->input['requested_broker_fee'],
             $this->maximum_broker_fee
@@ -645,10 +578,10 @@ class Capital
     {
         $totalActualFee = 0;
 
-        if (in_array($this->input['vendor_type'], ['Sale & Buy Back', 'Private Sale'])) {
-            $totalActualFee = self::PRIVATE_CHATTEL_MORTGAGE + self::ppsr;
+        if (in_array($this->input['vendor_type'], ['Sale & Buyback', 'Private Sale'])) {
+            $totalActualFee = static::PRIVATE_CHATTEL_MORTGAGE + static::PPSR;
         } else {
-            $totalActualFee = self::CHATTEL_MORTGAGE_LENDER_FEE + self::ppsr;
+            $totalActualFee = static::CHATTEL_MORTGAGE_LENDER_FEE + static::PPSR;
         }
 
         return $totalActualFee - $this->getActualBrokerFee();
@@ -781,7 +714,7 @@ class Capital
         $rate = 0.0;
 
         // Private Sale Sale / Hire back
-        if (in_array($this->input['vendor_type'], ['Private Sale', 'Sale & Buy Back'])) {
+        if (in_array($this->input['vendor_type'], ['Private Sale', 'Sale & Buyback'])) {
             $rate += 0.5;
         }
 

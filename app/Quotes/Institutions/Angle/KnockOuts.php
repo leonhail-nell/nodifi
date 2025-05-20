@@ -2,6 +2,8 @@
 
 namespace App\Quotes\Institutions\Angle;
 
+use App\Nodifi\Enum\Values\ResidentialSituation;
+
 class KnockOuts
 {
     protected $ageEOT = false;
@@ -128,7 +130,10 @@ class KnockOuts
 
     public function assesDepositNotAssetBacked($depositPercent, $residentialStatus, $propertyOwner)
     {
-        if (! in_array($residentialStatus, ['Own Outright', 'Mortgage']) && $propertyOwner == 'No') {
+        if (! in_array($residentialStatus, [
+            ResidentialSituation::mortgageOwnerOccupied(),
+            ResidentialSituation::ownOutright(),
+        ]) && $propertyOwner == 'No') {
             $this->assesDepositNotAssetBacked = ($depositPercent >= 0.2) ? true : false;
         } else {
             $this->assesDepositNotAssetBacked = true;
@@ -145,7 +150,10 @@ class KnockOuts
         $this->assessCantDoUnderLowDoc = true;
 
         if ($propertyOwner != 'Yes') {
-            if (in_array($residentialStatus, ['Boarder', 'Living With Parents']) && $incomeVerification == 'Self Declaration') {
+            if (in_array($residentialStatus, [
+                ResidentialSituation::boarder(),
+                ResidentialSituation::livingWithParents(),
+            ]) && $incomeVerification == 'Self Declaration') {
                 $this->assessCantDoUnderLowDoc = false;
             }
         }
@@ -158,7 +166,7 @@ class KnockOuts
 
     public function assessVendorType($vendorType)
     {
-        $this->assessVendorType = ($vendorType != 'Sale & Buy Back');
+        $this->assessVendorType = ($vendorType != 'Sale & Buyback');
     }
 
     public function assessIncomeVerification($incomeVerification, $abn, $naf, $residenceDetailed)

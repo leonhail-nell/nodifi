@@ -2,26 +2,21 @@
 
 namespace App\Quotes\Institutions\Dynamoney;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use Illuminate\Support\Facades\DB;
 
-class Calculations
+class Calculations implements Definitions
 {
-    protected $inputs;
-
-    protected $constants;
-
     protected $tiers;
 
     protected $rateChartSelection;
 
     protected $brokerageLoading;
 
-    public function __construct($inputs, $constants)
+    public function __construct(protected Input $input)
     {
-        $this->inputs = $inputs;
-        $this->constants = $constants;
         $this->rateChartSelection = [
             'Tier 1' => 5,
             'Tier 2' => 1,
@@ -51,13 +46,13 @@ class Calculations
 
     public function getTotalActualFees()
     {
-        if ($this->inputs['vendor_type'] == 'Private Sale'
-            || $this->inputs['vendor_type'] == 'Sale & Buy Back'
-            || $this->inputs['vendor_type'] == 'Refinance') {
-            return $this->constants['private_sale_lease_back_chattel_mortgage'] + $this->constants['ppsr'];
+        if ($this->input['vendor_type'] == 'Private Sale'
+            || $this->input['vendor_type'] == 'Sale & Buyback'
+            || $this->input['vendor_type'] == 'Refinance') {
+            return static::PRIVATE_SALE_LEASE_BACK_CHATTEL_MORTGAGE_FEE + static::PPSR;
         }
 
-        return $this->constants['chattel_mortgage'] + $this->constants['ppsr'];
+        return static::CHATTEL_MORTGAGE_LENDER_FEE + static::PPSR;
     }
 
     public function getMaxTerm()
@@ -84,14 +79,14 @@ class Calculations
 
         if ($rateChart == 5) {
             return 15;
-        } elseif (in_array($this->inputs['sub_asset_type'], ['Rigid Truck (> 4.5t)', 'Prime Mover', 'Trailer (truck)'])) {
+        } elseif (in_array($this->input['sub_asset_type'], ['Rigid Truck (> 4.5t)', 'Prime Mover', 'Trailer (truck)'])) {
             return 25;
-        } elseif (in_array($this->inputs['sub_asset_type'], ['Crane', 'Material Handling - Fork Lifts, Scissor Lifts, etc', 'Bus'])
-            || in_array($this->inputs['asset_type'], ['Yellow Goods', 'Agricultural Machinery'])) {
+        } elseif (in_array($this->input['sub_asset_type'], ['Crane', 'Material Handling - Fork Lifts, Scissor Lifts, etc', 'Bus'])
+            || in_array($this->input['asset_type'], ['Yellow Goods', 'Agricultural Machinery'])) {
             return 20;
-        } elseif (in_array($this->inputs['sub_asset_type'], ['Caravan', 'Camper Trailer', 'Industrial Plant - Lathes, Presses, etc', 'Medical Equipment'])) {
+        } elseif (in_array($this->input['sub_asset_type'], ['Caravan', 'Camper Trailer', 'Industrial Plant - Lathes, Presses, etc', 'Medical Equipment'])) {
             return 15;
-        } elseif ($this->inputs['sub_asset_type'] == 'Solar Equipment') {
+        } elseif ($this->input['sub_asset_type'] == 'Solar Equipment') {
             return 7;
         } elseif ($rateChart == 3 || $rateChart == 4) {
             return 5;
@@ -102,24 +97,24 @@ class Calculations
 
     public function getCurrentAssetAge()
     {
-        return $this->constants['vehicle_age'];
+        return $this->input->securityAge();
     }
 
     public function getRequestedAgeEOT()
     {
-        $termYears = $this->inputs['term_requested'] / 12;
+        $termYears = $this->input['term_requested'] / 12;
 
-        return $this->constants['vehicle_age'] + $termYears;
+        return $this->input->securityAge() + $termYears;
     }
 
     public function getAdjustedAcceptableTerm()
     {
         $requestedAgeAtEot = $this->getRequestedAgeEOT();
         $maxAgeAtEndOfTerm = $this->getMaxAgeAtEndOfTerm();
-        $termYears = $this->inputs['term_requested'] / 12;
+        $termYears = $this->input['term_requested'] / 12;
 
         if ($requestedAgeAtEot <= $maxAgeAtEndOfTerm) {
-            return $this->inputs['term_requested'];
+            return $this->input['term_requested'];
         } else {
             return ($termYears - ($requestedAgeAtEot - $maxAgeAtEndOfTerm)) * 12;
         }
@@ -139,30 +134,30 @@ class Calculations
 
     public function getPaymentTerms()
     {
-        return $this->constants['payment_terms'];
+        return static::PAYMENT_TERMS;
     }
 
     public function getMinimumBrokerFee()
     {
-        return $this->constants['minimum_broker_fee'];
+        return static::MINIMUM_BROKER_FEE;
     }
 
     public function getMaximumBrokerFee()
     {
-        return $this->constants['maximum_broker_fee'];
+        return static::MAXIMUM_BROKER_FEE;
     }
 
     public function getRequestedBrokerFee()
     {
-        return $this->inputs['requested_broker_fee'];
+        return $this->input['requested_broker_fee'];
     }
 
     public function getDepositPercentage()
     {
-        if ($this->inputs['vehicle_purchase_price'] == 0) {
+        if ($this->input['vehicle_purchase_price'] == 0) {
             return -1;
         } else {
-            return ($this->inputs['deposit'] + $this->inputs['trade_in_amount'] - $this->inputs['payout_amount']) / $this->inputs['vehicle_purchase_price'];
+            return ($this->input['deposit'] + $this->input['trade_in_amount'] - $this->input['payout_amount']) / $this->input['vehicle_purchase_price'];
         }
     }
 
@@ -171,11 +166,11 @@ class Calculations
         $rateChartNumber = $this->getRateChartSelection();
 
         if ($rateChartNumber == 1) {
-            return ($this->isPropertyOwner() == 'Yes') ? 1000000 : 250000;
+            return ($this->input->isPropertyOwner()) ? 1000000 : 250000;
         } elseif (in_array($rateChartNumber, [2, 3, 4])) {
-            return ($this->isPropertyOwner() == 'Yes') ? 500000 : 250000;
+            return ($this->input->isPropertyOwner()) ? 500000 : 250000;
         } else {
-            return ($this->isPropertyOwner() == 'Yes') ? 1000000 : 250000;
+            return ($this->input->isPropertyOwner()) ? 1000000 : 250000;
         }
     }
 
@@ -186,7 +181,7 @@ class Calculations
 
     public function getRequestedResidual()
     {
-        return $this->inputs['balloon_requested'];
+        return $this->input['balloon_requested'];
     }
 
     public function getMaxAllowableResidual()
@@ -205,7 +200,7 @@ class Calculations
 
     public function getNafBeforeFees()
     {
-        return $this->inputs['amount_required'];
+        return $this->input['amount_required'];
     }
 
     public function getNaf()
@@ -215,7 +210,7 @@ class Calculations
 
     public function getRetailValue()
     {
-        return ($this->inputs['vehicle_condition'] == 'New') ? $this->inputs['dealer_retail'] : $this->inputs['retail_value'];
+        return ($this->input['vehicle_condition'] == 'New') ? $this->input['dealer_retail'] : $this->input['retail_value'];
     }
 
     public function getLtvOffRetail()
@@ -228,35 +223,35 @@ class Calculations
 
     public function getMaxAllowableLtv()
     {
-        return ($this->inputs['vendor_type'] == 'Dealer') ? 125 : 100;
+        return ($this->input['vendor_type'] == 'Dealer') ? 125 : 100;
     }
 
     public function getRateChartSelection()
     {
         $selections = [
-            'Tier 2' => (in_array($this->inputs['asset_type'], [
+            'Tier 2' => (in_array($this->input['asset_type'], [
                 'Heavy Vehicles',
                 'Yellow Goods',
                 'Agricultural Machinery',
-            ]) || in_array($this->inputs['sub_asset_type'], [
+            ]) || in_array($this->input['sub_asset_type'], [
                 'Material Handling - Fork Lifts, Scissor Lifts, etc',
                 'Caravan',
                 'Camper Trailer',
             ])) ? $this->rateChartSelection['Tier 2'] : 0,
 
-            'Tier 3' => in_array($this->inputs['sub_asset_type'], [
+            'Tier 3' => in_array($this->input['sub_asset_type'], [
                 'Industrial Plant - Lathes, Presses, etc',
                 'Solar Equipment',
                 'Medical Equipment',
             ]) ? $this->rateChartSelection['Tier 3'] : 0,
 
-            'Tier 4' => in_array($this->inputs['sub_asset_type'], [
+            'Tier 4' => in_array($this->input['sub_asset_type'], [
                 'Office Equipment - Copiers, Printers, etc',
                 'Computer Hardware',
                 'Other - Not listed',
             ]) ? $this->rateChartSelection['Tier 4'] : 0,
 
-            'Tier 1' => $this->inputs['asset_type'] === 'Motor Vehicle' ? $this->rateChartSelection['Tier 1'] : 0,
+            'Tier 1' => $this->input['asset_type'] === 'Motor Vehicle' ? $this->rateChartSelection['Tier 1'] : 0,
         ];
 
         return array_sum($selections);
@@ -296,7 +291,7 @@ class Calculations
     {
         $rateChartNumber = $this->getRateChartSelection();
         $category = array_search($rateChartNumber, $this->rateChartSelection);
-        $rateColumn = $this->inputs['vehicle_condition'];
+        $rateColumn = $this->input['vehicle_condition'];
 
         switch ($category) {
             case 'Tier 1':
@@ -340,7 +335,7 @@ class Calculations
 
     public function getRequestedRate()
     {
-        return $this->inputs['requested_writing_rate'];
+        return $this->input['requested_writing_rate'];
     }
 
     public function getWritingRate()
@@ -438,33 +433,34 @@ class Calculations
 
     public function getRateLoadings(): float
     {
-        $creditScore = $this->inputs['credit_score_range'] ?? 0;
-
-        $rateLoadings = [
-            'Director Score < 500' => ($creditScore > 0 && $creditScore < 500)
-                ? $this->constants['rate_loadings']['Director Score < 500']
-                : 0,
-            'Private Sale' => in_array($this->inputs['vendor_type'], ['Private Sale', 'Sale & Buy Back'])
-                ? $this->constants['rate_loadings']['Private Sale']
-                : 0,
-            'Non-property owner' => $this->isPropertyOwner() === 'No'
-                ? $this->constants['rate_loadings']['Non-property owner']
-                : 0,
-            'ABN/GST age < 24 months' => ($this->inputs['abn_registered_term'] < 2 || $this->inputs['gst_registered_term'] < 2)
-                ? $this->constants['rate_loadings']['ABN/GST age < 24 months']
-                : 0,
-            'Paid adverse' => ($this->inputs['credit_history'] != 'No Infringements')
-                ? $this->constants['rate_loadings']['Paid adverse']
-                : 0,
-            'Tier 1 and 2 Age Loadings' => $this->tierOneAndTwoLoading(),
-        ];
-
-        return array_sum($rateLoadings);
+        return array_sum($this->getRateLoadingsTable());
     }
 
-    public function isPropertyOwner()
+    /**
+     * @return array<string, float>
+     */
+    public function getRateLoadingsTable(): array
     {
-        return (in_array($this->inputs['residential_status'], ['Own Outright', 'Mortgage']) || $this->inputs['property_owner'] == 'Yes') ? 'Yes' : 'No';
+        $creditScore = $this->input->creditScoreRange;
+
+        return [
+            'Director Score < 500' => ($creditScore > 0 && $creditScore < 500)
+                ? static::RATE_LOADINGS['Director Score < 500']
+                : 0.0,
+            'Private Sale' => in_array($this->input['vendor_type'], ['Private Sale', 'Sale & Buyback'])
+                ? static::RATE_LOADINGS['Private Sale']
+                : 0.0,
+            'Non-property owner' => $this->input->isPropertyOwner() === false
+                ? static::RATE_LOADINGS['Non-property owner']
+                : 0.0,
+            'ABN/GST age < 24 months' => ($this->input['abn_registered_term'] < 2 || $this->input['gst_registered_term'] < 2)
+                ? static::RATE_LOADINGS['ABN/GST age < 24 months']
+                : 0.0,
+            'Paid adverse' => ($this->input['credit_history'] != 'No Infringements')
+                ? static::RATE_LOADINGS['Paid adverse']
+                : 0.0,
+            'Tier 1 and 2 Age Loadings' => $this->tierOneAndTwoLoading(),
+        ];
     }
 
     public function getRates()
@@ -473,7 +469,7 @@ class Calculations
 
         $earnRateKeys = array_keys($this->brokerageLoading);
         $lastKey = count($this->brokerageLoading) - 1;
-        $requestedWritingRate = InputHelper::checkInputValue($this->inputs, 'requested_writing_rate');
+        $requestedWritingRate = InputHelper::checkInputValue($this->input, 'requested_writing_rate');
         $percentageB = $this->getAsPercentageB();
 
         return [
@@ -498,7 +494,7 @@ class Calculations
 
         switch ($type) {
             case 'actual':
-                return (InputHelper::checkInputValue($this->inputs, 'requested_writing_rate')) ? $this->getActualBrokerageExGst() * 1.1 : $percentageA['brokerage'] * 1.1;
+                return (InputHelper::checkInputValue($this->input, 'requested_writing_rate')) ? $this->getActualBrokerageExGst() * 1.1 : $percentageA['brokerage'] * 1.1;
 
             case 'max':
                 $earnRateKeys = array_keys($this->brokerageLoading);
@@ -515,7 +511,7 @@ class Calculations
     {
         $pv = 0;
 
-        if (! InputHelper::checkInputValue($this->inputs, 'requested_writing_rate')) {
+        if (! InputHelper::checkInputValue($this->input, 'requested_writing_rate')) {
             $percentageB = $this->getAsPercentageB();
 
             if ($type == 'actual') {
@@ -545,7 +541,7 @@ class Calculations
                 break;
         }
 
-        return round((CommonHelper::pmt($rate / 12, $nper, -$pv, $fv, $paymentTerms) + $this->constants['monthly_account_fee']), 2);
+        return round((CommonHelper::pmt($rate / 12, $nper, -$pv, $fv, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE), 2);
     }
 
     public function getBalloonAllowableRate()
@@ -564,7 +560,7 @@ class Calculations
 
     public function getActualAgeAndTerm()
     {
-        return $this->constants['vehicle_age'] + ($this->getActualTerm() / 12);
+        return $this->input->securityAge() + ($this->getActualTerm() / 12);
     }
 
     private function tierOneAndTwoLoading()
@@ -593,11 +589,11 @@ class Calculations
     private function getAsPercentageA()
     {
         $variables = [];
-        $nafBeforeFees = $this->inputs['amount_required'];
+        $nafBeforeFees = $this->input['amount_required'];
 
         $variables['max_brokerage'] = .08;
 
-        $variables['requested'] = (InputHelper::checkInputValue($this->inputs, 'brokerage_amount')) ? $this->inputs['brokerage_amount'] / $nafBeforeFees : 0;
+        $variables['requested'] = (InputHelper::checkInputValue($this->input, 'brokerage_amount')) ? $this->input['brokerage_amount'] / $nafBeforeFees : 0;
 
         $variables['actual'] = min($variables['max_brokerage'], $variables['requested']);
 
@@ -637,7 +633,7 @@ class Calculations
 
         $variables['naf_inc_brokerage'] = ($naf + $percentage['brokerage']) - ($actualBrokerFee / 11);
 
-        $variables['payment'] = CommonHelper::pmt($variables['lender_rate'] / 12, $actualTerm, $variables['naf_inc_brokerage'], $residualAmount, $paymentTerms) + $this->constants['monthly_account_fee'];
+        $variables['payment'] = CommonHelper::pmt($variables['lender_rate'] / 12, $actualTerm, $variables['naf_inc_brokerage'], $residualAmount, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE;
 
         $variables['customer_rate'] = CommonHelper::rate($actualTerm, $variables['payment'], -$pv, $residualAmount, $paymentTerms) * 12;
 

@@ -75,7 +75,7 @@ class KnockOuts
         }
     }
 
-    public function assessLowDocLoans($inputs, $naf, $rateChartNumber, $depositPercentage, $isPropertyOwner)
+    public function assessLowDocLoans($inputs, $naf, $rateChartNumber, $depositPercentage, bool $isPropertyOwner)
     {
         if ($inputs['business_income_verification_method'] == 'Self Declaration') {
             $this->lowDocLoans = ! in_array(false, $this->getLowDocRulesSelfDec($inputs, $naf, $rateChartNumber, $depositPercentage, $isPropertyOwner));
@@ -137,10 +137,10 @@ class KnockOuts
         }
     }
 
-    public function assessAssetAndPropertyOwner($assetType, $isPropertyOwner)
+    public function assessAssetAndPropertyOwner($assetType, bool $isPropertyOwner)
     {
         if ($assetType == 'Agricultural Machinery') {
-            $this->assetPropertyOwner = ($isPropertyOwner == 'Yes');
+            $this->assetPropertyOwner = $isPropertyOwner;
         } else {
             $this->assetPropertyOwner = true;
         }
@@ -155,19 +155,19 @@ class KnockOuts
         }
     }
 
-    private function getLowDocRulesSelfDec($inputs, $naf, $rateChartNumber, $depositPercentage, $isPropertyOwner)
+    private function getLowDocRulesSelfDec($inputs, $naf, $rateChartNumber, $depositPercentage, bool $isPropertyOwner)
     {
         $lowDoc = [];
 
         $lowDoc['Max NAF Non Motor Vehicle Non Property'] = true;
 
-        if ($rateChartNumber != 5 && $isPropertyOwner == 'No') {
+        if ($rateChartNumber != 5 && $isPropertyOwner === false) {
             $lowDoc['Max NAF Non Motor Vehicle Non Property'] = (($rateChartNumber != 1 && $naf <= 150000) || ($rateChartNumber == 1 && $naf <= 150000));
         }
 
         $lowDoc['Max NAF Non Motor Vehicle Property'] = true;
 
-        if ($rateChartNumber != 5 && $isPropertyOwner == 'Yes') {
+        if ($rateChartNumber != 5 && $isPropertyOwner === true) {
             if ($rateChartNumber != 1 && $naf <= 200000) {
                 $lowDoc['Max NAF Non Motor Vehicle Property'] = true;
             } else {
@@ -181,19 +181,19 @@ class KnockOuts
 
         $lowDoc['Max NAF Motor Vehicle 180k Property Owner'] = true;
 
-        if ($rateChartNumber == 5 && $isPropertyOwner == 'Yes') {
+        if ($rateChartNumber == 5 && $isPropertyOwner === true) {
             $lowDoc['Max NAF Motor Vehicle 180k Property Owner'] = ($naf <= 180000);
         }
 
         $lowDoc['Max NAF Motor Vehicle 150k Non Property Owner'] = true;
 
-        if ($rateChartNumber == 5 && $isPropertyOwner == 'No') {
+        if ($rateChartNumber == 5 && $isPropertyOwner === false) {
             $lowDoc['Max NAF Motor Vehicle 150k Non Property Owner'] = ($naf <= 150000);
         }
 
         $lowDoc['ABN and GST over 2 years'] = ($inputs['abn_registered_term'] >= 2 && $inputs['gst_registered_term'] >= 2);
 
-        if ($isPropertyOwner === 'No') {
+        if ($isPropertyOwner === false) {
             $lowDoc['Non property owner requires 20% deposit'] = ($depositPercentage >= 0.20);
         } else {
             $lowDoc['Non property owner requires 20% deposit'] = true;
@@ -204,19 +204,19 @@ class KnockOuts
         return $lowDoc;
     }
 
-    private function getLowDocRulesLiteDoc($inputs, $naf, $rateChartNumber, $depositPercentage, $isPropertyOwner)
+    private function getLowDocRulesLiteDoc($inputs, $naf, $rateChartNumber, $depositPercentage, bool $isPropertyOwner)
     {
         $lowDoc = [];
 
         $lowDoc['Max NAF Non Motor Vehicle Non Property'] = true;
 
-        if ($rateChartNumber != 5 && $isPropertyOwner == 'No') {
+        if ($rateChartNumber != 5 && $isPropertyOwner === false) {
             $lowDoc['Max NAF Non Motor Vehicle Non Property'] = ($naf <= 150000);
         }
 
         $lowDoc['Max NAF Non Motor Vehicle Property'] = true;
 
-        if ($rateChartNumber != 5 && $isPropertyOwner == 'Yes') {
+        if ($rateChartNumber != 5 && $isPropertyOwner === true) {
             if ($rateChartNumber == 1 && $naf <= 500000) {
                 $lowDoc['Max NAF Non Motor Vehicle Property'] = true;
             } elseif ($rateChartNumber == 2 && $naf <= 300000) {
@@ -228,13 +228,13 @@ class KnockOuts
 
         $lowDoc['Max NAF Motor Vehicle 180k Property Owner'] = true;
 
-        if ($rateChartNumber == 5 && $isPropertyOwner == 'Yes') {
+        if ($rateChartNumber == 5 && $isPropertyOwner === true) {
             $lowDoc['Max NAF Motor Vehicle 180k Property Owner'] = ($naf <= 180000);
         }
 
         $lowDoc['Max NAF Motor Vehicle 150k Non Property Owner'] = true;
 
-        if ($rateChartNumber == 5 && $isPropertyOwner == 'No') {
+        if ($rateChartNumber == 5 && $isPropertyOwner === false) {
             $lowDoc['Max NAF Motor Vehicle 150k Non Property Owner'] = ($naf <= 150000);
         }
 
@@ -243,7 +243,7 @@ class KnockOuts
         $lowDoc['Non property owner requires 20% deposit'] = true;
 
         if ($rateChartNumber == 5) {
-            if ($isPropertyOwner == 'No' && $inputs['credit_score_range'] < 600) {
+            if ($isPropertyOwner === false && $inputs['credit_score_range'] < 600) {
                 $lowDoc['Non property owner requires 20% deposit'] = ($depositPercentage >= 0.20);
             }
         }

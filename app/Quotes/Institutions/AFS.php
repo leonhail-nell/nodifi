@@ -3,83 +3,17 @@
 namespace App\Quotes\Institutions;
 
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Institutions\AFS\Definitions;
 use App\Quotes\Institutions\AFS\KnockOuts;
 use App\Quotes\Institutions\AFS\Variables;
-use App\Quotes\Models\QuoteLender;
 
-class AFS
+class AFS extends Institution implements Definitions
 {
-    /*
-     *  AFSv2 SHEET CONSTANTS
-     * */
-
-    const ESTABLISHMENT_FEE = 495; // currency - $
-
-    const PPSR = 9.85; // currency - $
-
-    const CREDIT_SEARCH_FEE = 7.75; // currency - $
-
-    const MONTHLY_ACCOUNT_FEE = 15; // currency - $
-
-    const MINIMUM_BROKER_FEE = 0; // currency - $
-
-    const MAX_ALLOWABLE_LTV_NAF = 1.8; // percent
-
-    const MAX_ALLOWABLE_LTV_ASSET_ONLY = 1.8; // percent
-
-    /*
-     * INPUTS SHEET CONSTANTS
-     * */
-
-    const REQUESTED_BROKER_FEE = 2500; // currency - $
-
-    const REQUESTED_WRITING_RATE = 0.15; // percent
-
-    const MAX_AGE_AT_EOT = 15; // Years
-
-    const RATE_LOADINGS = 0; // percent
-
-    const APPLICABLE_COMISSION_SCALE = 1; // percent
-
-    protected $name = 'AFS';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
-    {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-        // Lender Sheet Constants
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->constants['lender_establishment'] = self::ESTABLISHMENT_FEE;
-        $this->constants['ppsr'] = self::PPSR;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
-        $this->constants['credit_search_fee'] = self::CREDIT_SEARCH_FEE;
-        $this->constants['max_allowable_ltv_naf'] = self::MAX_ALLOWABLE_LTV_NAF;
-        $this->constants['max_allowable_ltv_asset_only'] = self::MAX_ALLOWABLE_LTV_ASSET_ONLY;
-        // Input Sheet Constants
-        $this->constants['requested_broker_fee'] = (float) ($this->input['requested_broker_fee']);
-        $this->constants['requested_writing_rate'] = (float) ($this->input['requested_writing_rate']) / 100;
-        $this->constants['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? (float) ($this->input['customer_discount_rate']) / 100 : 0;
-        //        $this->constants['requested_broker_fee']       = 1000;
-        //        $this->constants['requested_writing_rate']     = 0.1345;
-        $this->constants['max_age_at_eot'] = self::MAX_AGE_AT_EOT;
-        $this->constants['rate_loadings'] = self::RATE_LOADINGS;
-        $this->constants['applicable_comission_scale'] = self::APPLICABLE_COMISSION_SCALE;
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = 'lender-logo-afs';
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         $isConsumerUnsecured = InputHelper::isQuotableForPersonalLoan($this->input['loan_product']);
@@ -87,11 +21,10 @@ class AFS
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
 
-        $variables = new Variables($this->input, $this->constants);
+        $variables = new Variables($this->input);
         $knockouts = new KnockOuts();
 
         /*
@@ -123,7 +56,6 @@ class AFS
 
         if ($knockouts->proceed()) {
             $rates = $variables->getFinalRates();
-            //            dd($rates);
             $output['quotable'] = 'Yes';
             $output['actual_payment'] = [
                 'Base Rate' => $variables->getActualBaseRate($rates) * 100,
@@ -176,7 +108,6 @@ class AFS
             $output['quotable'] = 'No';
         }
 
-        // dd($knockouts->summary(),$output);
         return $output;
     }
 }

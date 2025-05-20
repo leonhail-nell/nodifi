@@ -39,21 +39,12 @@ describe(LibertyCommercial::class, function () {
         array $inputs,
         float $expected,
     ) {
+        test()->travelTo('2025-05-09');
+
         LibertyCommercialBaseRate::truncate();
         LibertyCommercialBaseRate::create($dbRate);
 
-        $liberty = new Calculations(Input::fromArray($inputs)->toArray(), [
-            'ppsr' => 0,
-            'lender_establishment_fee' => 0,
-            'monthly_account_fee' => 0,
-            'minimum_broker_fee' => 0,
-            'max_age_eot' => 0,
-            'maximumRateAddons' => [
-                'A tiers' => 6,
-                'Non A tiers' => 10,
-            ],
-            'vehicle_age' => 0,
-        ]);
+        $liberty = new Calculations(Input::fromArray($inputs));
 
         expect(round($liberty->getMaximumRate(), 2))->toBe($expected);
     })->with([
@@ -66,8 +57,8 @@ describe(LibertyCommercial::class, function () {
             ],
             [
                 'vehicle_condition' => 'Used',
-                'vehicle_year' => '2015',
-                'residential_status' => 'Renter Agent',
+                'vehicle_year' => '2025',
+                'residential_status' => 'Renter - Agent',
                 'credit_history' => 'No Infringements',
                 'credit_score_range' => '600',
                 'abn_registered_term' => 5.250269792045281,
@@ -86,7 +77,7 @@ describe(LibertyCommercial::class, function () {
             [
                 'vehicle_condition' => 'New',
                 'vehicle_year' => '2025',
-                'residential_status' => 'Renter Agent',
+                'residential_status' => 'Renter - Agent',
                 'credit_history' => 'No Infringements',
                 'credit_score_range' => '600',
                 'abn_registered_term' => 1,

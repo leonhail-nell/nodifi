@@ -4,20 +4,12 @@ namespace App\Quotes\Institutions;
 
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Models\QuoteLender;
-use Illuminate\Support\Facades\Cache;
+use App\Quotes\Institutions\ANZOtherWheels\Definitions;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class ANZOtherWheels
+class ANZOtherWheels extends Institution implements Definitions
 {
-    const PPSR = 6;
-
-    const MAXIMUM_BROKER_FEE = 0;
-
-    protected $model;
-
-    protected $name = 'ANZ Other Wheels';
-
     protected $naf;
 
     protected $base_rate;
@@ -36,70 +28,30 @@ class ANZOtherWheels
 
     protected $total_actual_lender_fees;
 
-    public function __construct(protected $input)
+    public static function name(): string
     {
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        if (! Cache::has('ANZOtherWheelsBaseRatesTable')) {
-            Cache::put(
-                'ANZOtherWheelsBaseRatesTable',
-                DB::connection('quotes')->table('anz_other_wheels_base_rates')->get(),
-                120
-            );
-        }
-
-        if (! Cache::has('ANZOtherWheelsAllowableResidualsTable')) {
-            Cache::put(
-                'ANZOtherWheelsAllowableResidualsTable',
-                DB::connection('quotes')->table('anz_other_wheels_allowable_residuals')->get(),
-                120
-            );
-        }
-
-        if (! Cache::has('ANZOtherWheelsBrokerageLoadingTable')) {
-            Cache::put(
-                'ANZOtherWheelsBrokerageLoadingTable',
-                DB::connection('quotes')->table('anz_other_wheels_brokerage_loading')->get(),
-                120
-            );
-        }
-
-        if (! Cache::has('AnzOtherWheelsQuoteLenderVariableTable')) {
-            Cache::put('AnzOtherWheelsQuoteLenderVariableTable', DB::connection('quotes')->table('quote_lender_variables')->where('quote_lender_id', $this->model->id)->get(), 120);
-        }
+        return 'ANZ Other Wheels';
     }
 
-    public function getModel()
+    public function getAnzOtherWheelsBaseRatesTable(): Collection
     {
-        return $this->model;
+        return once(fn () => DB::connection('quotes')->table('anz_other_wheels_base_rates')->get());
     }
 
-    public function getAnzOtherWheelsBaseRatesTable()
+    public function getAnzOtherWheelsAllowableResidualsTable(): Collection
     {
-        return collect(Cache::get('ANZOtherWheelsBaseRatesTable', function () {
-            DB::connection('quotes')->table('anz_other_wheels_base_rates')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('anz_other_wheels_allowable_residuals')->get());
     }
 
-    public function getAnzOtherWheelsAllowableResidualsTable()
+    public function getAnzOtherWheelsBrokerageLoadingTable(): Collection
     {
-        return collect(Cache::get('ANZOtherWheelsAllowableResidualsTable', function () {
-            DB::connection('quotes')->table('anz_other_wheels_allowable_residuals')->get();
-        }));
-    }
-
-    public function getAnzOtherWheelsBrokerageLoadingTable()
-    {
-        return collect(Cache::get('ANZOtherWheelsBrokerageLoadingTable', function () {
-            DB::connection('quotes')->table('anz_other_wheels_brokerage_loading')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('anz_other_wheels_brokerage_loading')->get());
     }
 
     public function getOutput()
     {
-        $output['name'] = $this->model->name;
-        $output['logoClass'] = $this->model->logo_class;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -199,9 +151,7 @@ class ANZOtherWheels
 
     private function getQuoteLenderVariableTable()
     {
-        return collect(Cache::get('AnzOtherWheelsQuoteLenderVariableTable', function () {
-            DB::connection('quotes')->table('quote_lender_variable')->where('quote_lender_id', $this->model->id)->get();
-        }));
+        return $this->lender->quoteLenderVariables;
     }
 
     private function calculateForKnockouts()

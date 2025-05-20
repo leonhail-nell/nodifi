@@ -2,22 +2,15 @@
 
 namespace App\Quotes\Institutions\Resimac;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Models\Rates\ResimacBaseRate;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
-class Calculations
+class Calculations implements Definitions
 {
-    const RESIDUAL_TABLE = [
-        '12' => 50, '24' => 50, '36' => 50, '48' => 40, '60' => 30, '>60' => 0,
-    ];
-
-    protected $input;
-
-    protected $constant;
-
     protected $requested_age_eot;
 
     protected $actual_term;
@@ -36,13 +29,11 @@ class Calculations
 
     protected $term_years;
 
-    public function __construct($input, $constant)
+    public function __construct(protected Input $input)
     {
-        $this->input = $input;
-        $this->constant = $constant;
         $this->requested_age_eot = $this->getRequestedAgeEOT();
         $this->payment_terms = $this->getPaymentTerms();
-        $this->vehicle_age = InputHelper::getVehicleAge($this->input);
+        $this->vehicle_age = $this->input->securityAge();
         $this->term_years = InputHelper::getTermYears($this->input);
         $this->actual_term = $this->getActualTerm();
         $this->actual_age_eot = $this->getActualAgeEOT();
@@ -98,10 +89,10 @@ class Calculations
     public function getTotalActualFees()
     {
         if ($this->input['vendor_type'] == 'Dealer') {
-            return $this->constant['consumer_fee'] + $this->constant['ppsr'];
+            return static::CONSUMER_FEE + static::PPSR;
         }
 
-        return $this->constant['consumer_fee'] + $this->constant['ppsr'] + $this->constant['private_sale_lease'];
+        return static::CONSUMER_FEE + static::PPSR + static::PRIVATE_SALE_LEASE_BACK;
     }
 
     public function getRequestedAgeEOT()
@@ -292,7 +283,6 @@ class Calculations
             }
 
             $earn = CommonHelper::pmt($lenderRate / 12, $nper, $pv, $fv, 1);
-            // $arr[] = number_format((float)$earn, 2, '.', '');
             $arr[] = (float) $earn;
         }
 
@@ -340,7 +330,6 @@ class Calculations
             $fv = $this->residual_amount;
 
             $rate = CommonHelper::rate($nper, $pmt, $pv, $fv, 1) * 12;
-            // $arr[] = number_format((float)$rate, 2, '.', '');
             $arr[] = (float) $rate;
         }
 
@@ -394,7 +383,7 @@ class Calculations
             return $this->getAsPercentageB()['customer_rate'];
         }
 
-        $pv = -($monthlyRate - $this->constant['monthly_account_fee']);
+        $pv = -($monthlyRate - static::MONTHLY_ACCOUNT_FEE);
 
         return CommonHelper::rate($this->actual_term, -$pv, $this->getNAF(), $this->residual_amount, 1) * 12;
     }
@@ -442,7 +431,7 @@ class Calculations
         $pv = $this->naf;
         $fv = $this->residual_amount;
 
-        $monthly_payment = CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->payment_terms) + $this->constant['monthly_account_fee'];
+        $monthly_payment = CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->payment_terms) + static::MONTHLY_ACCOUNT_FEE;
 
         return number_format((float) $monthly_payment, 2, '.', '');
     }
@@ -577,12 +566,6 @@ class Calculations
         return ($this->input['amount_required'] < 50000) ? Arr::last($this->getMaxEarnPaymentTable()) : $this->getMaxEarnPaymentTable()[16];
     }
 
-    public function isPropertyOwner()
-    {
-        return (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes')
-                ? 'Yes' : 'No';
-    }
-
     // RATE formula in excel
     public function pmt($rate, $nper, $pv, $fv = 0, $type = 0)
     {
@@ -645,9 +628,9 @@ class Calculations
 
     public function getClientProfile()
     {
-        if ($this->isPropertyOwner() == 'Yes' && $this->input['abn_registered_term'] >= 6 && $this->input['gst_registered_term'] >= 3) {
+        if ($this->input->isPropertyOwner() && $this->input['abn_registered_term'] >= 6 && $this->input['gst_registered_term'] >= 3) {
             return 'Premium Plus';
-        } elseif ($this->isPropertyOwner() == 'Yes' && $this->input['abn_registered_term'] >= 4 && $this->input['gst_registered_term'] >= 2) {
+        } elseif ($this->input->isPropertyOwner() && $this->input['abn_registered_term'] >= 4 && $this->input['gst_registered_term'] >= 2) {
             return 'Premium';
         } elseif ($this->input['abn_registered_term'] >= 2 && $this->input['gst_registered_term'] >= 1 && ! in_array($this->input['residential_status'], ['Employer Provided', 'Boarder', 'Living With Parents'])) {
             return 'Standard';
@@ -661,19 +644,17 @@ class Calculations
     public function getRateLoadings(): float
     {
         $clientProfile = $this->getClientProfile();
-        $loadings = $this->constant['rate_loadings'];
-        $discounts = $this->constant['rate_discounts'];
 
         $rateLoadings = [
-            'Private Sale' => $this->input['vendor_type'] === 'Private Sale' ? $loadings['Private Sale'] : 0,
-            'Premium Plus' => $clientProfile === 'Premium Plus' ? $discounts['Premium Plus'] : 0,
-            'Asset Age > 15yrs EOT' => $this->actual_age_eot > 15 ? $loadings['Asset Age > 15yrs EOT'] : 0,
-            'EV Discount' => $this->input['electric_vehicle'] === 'Full Electric' ? $discounts['EV Discount'] : 0,
-            'Prime Mover' => $this->input['sub_asset_type'] === 'Prime Mover' ? $loadings['Prime Mover'] : 0,
-            'Classic Cars' => $this->vehicle_age >= 30 ? $loadings['Classic Cars'] : 0,
+            'Private Sale' => $this->input['vendor_type'] === 'Private Sale' ? static::RATE_LOADINGS['Private Sale'] : 0,
+            'Premium Plus' => $clientProfile === 'Premium Plus' ? static::RATE_DISCOUNTS['Premium Plus'] : 0,
+            'Asset Age > 15yrs EOT' => $this->actual_age_eot > 15 ? static::RATE_LOADINGS['Asset Age > 15yrs EOT'] : 0,
+            'EV Discount' => $this->input['electric_vehicle'] === 'Full Electric' ? static::RATE_DISCOUNTS['EV Discount'] : 0,
+            'Prime Mover' => $this->input['sub_asset_type'] === 'Prime Mover' ? static::RATE_LOADINGS['Prime Mover'] : 0,
+            'Classic Cars' => $this->vehicle_age >= 30 ? static::RATE_LOADINGS['Classic Cars'] : 0,
         ];
 
-        return min($this->constant['max_rate_loading'], array_sum($rateLoadings));
+        return min(static::MAX_RATE_LOADING, array_sum($rateLoadings));
     }
 
     private function productCanHaveBalloon()

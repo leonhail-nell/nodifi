@@ -26,7 +26,7 @@ describe(PepperCalculations::class, function () {
         $pepper = new PepperCalculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray(), []);
+        ]));
 
         expect($pepper)->getAssetCategory()->toBe($expected);
     })->with([
@@ -44,7 +44,7 @@ describe(PepperCalculations::class, function () {
         $pepper = new PepperCalculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray(), []);
+        ]));
 
         expect($pepper)->getRateChart()->toBe($expected);
     })->with([

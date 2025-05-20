@@ -286,7 +286,7 @@ $dropdown = [
         'Self-Employed - Other' => 'Self Employed - Company',
     ],
     'sale_type' => [
-        'Sale & Buyback' => 'Sale & Buy Back',
+        'Sale & Buyback' => 'Sale & Buyback',
         'Refinance' => 'Refinance',
         'Private Sale' => 'Private Sale',
     ],
@@ -300,11 +300,6 @@ $dropdown = [
         'Boat (Trailered)' => 'Boat - Trailered',
         'Camper Trailer' => 'Camper Trailer',
         'Motorbike (Road Registered)' => 'Motorbike - Road Registered',
-    ],
-    'residential_status' => [
-        'Living With Parents' => 'Living with Parents',
-        'Mortgage - Owner Occupied' => 'Mortgage',
-        'Renter - Agent' => 'Renter Agent',
     ],
 ];
 

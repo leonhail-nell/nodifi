@@ -13,38 +13,19 @@ uses(
 )->group('Quotes');
 
 describe(ANZEdge::class, function () {
-    it('correctly checks streamline property owner', function (
-        string $residentialStatus,
-        string $propertyOwner,
-        bool $expected,
-    ) {
-        $anzEdge = new ANZEdge(Input::fromArray([
-            'residential_status' => $residentialStatus,
-            'property_owner' => $propertyOwner,
-        ])->toArray());
-
-        expect($anzEdge->isPropertyOwner())->toBe($expected);
-    })->with([
-        'Explicit property owner' => ['', 'Yes', true],
-        'Explicit property non-owner' => ['', 'No', false],
-        'Implicit property owner with mortgage' => ['Mortgage', '', true],
-        'Implicit property owner with outright ownership' => ['Own Outright', '', true],
-        'No input' => ['', '', false],
-    ]);
-
     it('correctly checks streamline vendor type', function (
         string $vendorType,
         bool $expected,
     ) {
         $anzEdge = new ANZEdge(Input::fromArray([
             'vendor_type' => $vendorType,
-        ])->toArray());
+        ]));
 
         expect($anzEdge->validVendorType())->toBe($expected);
     })->with([
         'Dealer' => ['Dealer', true],
         'Private Sale' => ['Private Sale', true],
-        'Sale & Buy Back' => ['Sale & Buy Back', true],
+        'Sale & Buy Back' => ['Sale & Buyback', true],
         'Refinance' => ['Refinance', false],
         'No Vendor Type' => ['', false],
     ]);
@@ -57,7 +38,7 @@ describe(ANZEdge::class, function () {
         $anzEdge = new ANZEdge(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray());
+        ]));
 
         expect($anzEdge->validAssetType())->toBe($expected);
     })->with([
@@ -82,7 +63,7 @@ describe(ANZEdge::class, function () {
             'trade_in_amount' => $tradeInAmount,
             'deposit' => $deposit,
             'vehicle_purchase_price' => $vehiclePurchasePrice,
-        ])->toArray());
+        ]));
 
         expect($anzEdge->validNegativeEquity())->toBe($expected);
     })->with([

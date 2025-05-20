@@ -2,69 +2,15 @@
 
 namespace App\Quotes\Institutions;
 
-use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Dynamoney\Calculations;
+use App\Quotes\Institutions\Dynamoney\Definitions;
 use App\Quotes\Institutions\Dynamoney\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class Dynamoney
+class Dynamoney extends Institution implements Definitions
 {
-    const CHATTEL_MORTGAGE_LENDER_FEE = 495;
-
-    const PRIVATE_SALE_LEASE_BACK_CHATTEL_MORTGAGE_FEE = 790;
-
-    const PPSR = 10;
-
-    const MONTHLY_ACCOUNT_FEE = 0;
-
-    const MAXIMUM_BROKER_FEE = 990;
-
-    const MINIMUM_BROKER_FEE = 0;
-
-    const PAYMENT_TERMS = 1;
-
-    const MAX_BALLOON_PERCENTAGE = 30;
-
-    const RATE_LOADINGS = [
-        'Director Score < 500' => 2.0,
-        'Private Sale' => 1.0,
-        'Non-property owner' => 1.25,
-        'ABN/GST age < 24 months' => 2.0,
-        'Paid adverse' => 1.0,
-    ];
-
-    protected $name = 'Dynamoney';
-
-    protected $logo = 'lender-logo-dynamoney';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
-    {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        $this->constants['ppsr'] = self::PPSR;
-        $this->constants['chattel_mortgage'] = self::CHATTEL_MORTGAGE_LENDER_FEE;
-        $this->constants['private_sale_lease_back_chattel_mortgage'] = self::PRIVATE_SALE_LEASE_BACK_CHATTEL_MORTGAGE_FEE;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['maximum_broker_fee'] = self::MAXIMUM_BROKER_FEE;
-        $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
-        $this->constants['payment_terms'] = self::PAYMENT_TERMS;
-        $this->constants['max_balloon_pecentage'] = self::MAX_BALLOON_PERCENTAGE;
-        $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
-        $this->constants['rate_loadings'] = self::RATE_LOADINGS;
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
-        $calc = new Calculations($this->input, $this->constants);
+        $calc = new Calculations($this->input);
         $knockouts = new KnockOuts();
 
         /**
@@ -73,7 +19,7 @@ class Dynamoney
         $knockouts->assessMinimumLend($calc->getNaf());
         $knockouts->assessLoanType($this->input['loan_product']);
         $knockouts->assessBankrupt($this->input['previous_bankrupt']);
-        $knockouts->assessLowDocLoans($this->input, $calc->getNaf(), $calc->getRateChartSelection(), $calc->getDepositPercentage(), $calc->isPropertyOwner());
+        $knockouts->assessLowDocLoans($this->input, $calc->getNaf(), $calc->getRateChartSelection(), $calc->getDepositPercentage(), $this->input->isPropertyOwner());
         $knockouts->assessCreditHistory($this->input['credit_history']);
         $knockouts->assessCreditScore($this->input['credit_score_range']);
         $knockouts->assesAssetTypeAgeKnockout($calc->getActualTerm());
@@ -82,11 +28,11 @@ class Dynamoney
         $knockouts->assessUsedAssetKnockout($this->input['sub_asset_type'], $this->input['vehicle_condition']);
         $knockouts->assessFullDoc($this->input['business_income_verification_method'], $this->input['credit_score_range'] ?: 0, $calc->getDepositPercentage());
         $knockouts->assessFullDocABN($this->input['business_income_verification_method'], $this->input['abn_registered_term'], $this->input['gst_registered_term'], $this->input['asset_type']);
-        $knockouts->assessAssetAndPropertyOwner($this->input['asset_type'], $calc->isPropertyOwner());
+        $knockouts->assessAssetAndPropertyOwner($this->input['asset_type'], $this->input->isPropertyOwner());
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         if ($knockouts->proceed()) {
@@ -103,9 +49,9 @@ class Dynamoney
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getActualResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
-                'PPSR Fee' => self::PPSR,
+                'PPSR Fee' => static::PPSR,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $rates['base']['base-rate'],
@@ -117,7 +63,7 @@ class Dynamoney
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getActualResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $rates['max']['base-rate'],
@@ -129,13 +75,13 @@ class Dynamoney
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getActualResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => $this->constants['monthly_account_fee'],
-                'setup_risk_fee' => $calc->getTotalActualFees() - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->getTotalActualFees() - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';

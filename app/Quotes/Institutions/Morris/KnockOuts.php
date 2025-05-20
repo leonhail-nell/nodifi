@@ -2,7 +2,9 @@
 
 namespace App\Quotes\Institutions\Morris;
 
-class KnockOuts extends Calculations
+use App\Quotes\Data\Input;
+
+class KnockOuts
 {
     protected $product_ok = false;
 
@@ -11,8 +13,6 @@ class KnockOuts extends Calculations
     protected $loan_amount = false;
 
     protected $vehicle_age;
-
-    protected $product;
 
     protected $lender_fee;
 
@@ -26,10 +26,10 @@ class KnockOuts extends Calculations
 
     protected $residual_amount;
 
-    public function __construct($input, $constant)
-    {
-        parent::__construct($input, $constant);
-    }
+    public function __construct(
+        protected Input $input,
+        protected array $product,
+    ) {}
 
     public function proceed()
     {

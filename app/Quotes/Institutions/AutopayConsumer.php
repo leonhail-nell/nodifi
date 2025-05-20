@@ -3,35 +3,11 @@
 namespace App\Quotes\Institutions;
 
 use App\Quotes\Institutions\AutopayConsumer\Calculations;
+use App\Quotes\Institutions\AutopayConsumer\Definitions;
 use App\Quotes\Institutions\AutopayConsumer\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class AutopayConsumer
+class AutopayConsumer extends Institution implements Definitions
 {
-    const PPSR = 0;
-
-    const MAX_ALLOWABLE_LTV = 130;
-
-    const MONTHLY_ACCOUNT_FEE = 12.50;
-
-    protected $name = 'Autopay Consumer';
-
-    protected $logo = 'lender-logo-moneyme-autopay';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
-    {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
         $calc = new Calculations($this->input);
@@ -47,15 +23,15 @@ class AutopayConsumer
         $knockouts->assessCreditHistory($this->input['credit_history']);
         $knockouts->assessCreditScore($this->input['credit_score_range']);
         $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->getMaxLend());
-        $knockouts->assessLtv($calc->getLtvOffRetail(), self::MAX_ALLOWABLE_LTV);
+        $knockouts->assessLtv($calc->getLtvOffRetail(), static::MAX_ALLOWABLE_LTV);
         $knockouts->assessEmployment($this->input['term_current_employment'], $this->input['employment_type']);
         $knockouts->assessAgeAndTier($this->input['credit_score_range'], $calc->getClientAge());
         $knockouts->assessSaleType($this->input['vendor_type']);
         $knockouts->assessAcceptableAssets($this->input['asset_type']);
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         if ($knockouts->proceed()) {
@@ -70,9 +46,9 @@ class AutopayConsumer
                 'Broker Fee' => $actualBrokerFee = $calc->getActualBrokerFee(),
                 'NAF' => $naf = $calc->getNaf(),
                 'Balloon' => $residualAmount = $calc->getActualResidualAmount(),
-                'Account Fee' => Calculations::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
-                'PPSR Fee' => self::PPSR,
+                'PPSR Fee' => static::PPSR,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $baseRate,
@@ -84,7 +60,7 @@ class AutopayConsumer
                 'Broker Fee' => $actualBrokerFee,
                 'NAF' => $naf,
                 'Balloon' => $residualAmount,
-                'Account Fee' => Calculations::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $maxRate = $calc->getMaxRate(),
@@ -96,13 +72,13 @@ class AutopayConsumer
                 'Broker Fee' => $actualBrokerFee,
                 'NAF' => $naf,
                 'Balloon' => $residualAmount,
-                'Account Fee' => Calculations::MONTHLY_ACCOUNT_FEE,
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => Calculations::MONTHLY_ACCOUNT_FEE,
-                'setup_risk_fee' => $lenderFee - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $lenderFee - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';

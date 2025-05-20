@@ -3,45 +3,19 @@
 namespace App\Quotes\Institutions;
 
 use App\Quotes\Institutions\WisrPL\Calculations;
+use App\Quotes\Institutions\WisrPL\Definitions;
 use App\Quotes\Institutions\WisrPL\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class WisrPL
+class WisrPL extends Institution implements Definitions
 {
-    const RISK_FEE = 0;
-
-    const MONTHLY_ACCOUNT_FEE = 0;
-
-    const MINIMUM_BROKER_FEE = 0;
-
-    const PPSR = 0;
-
-    protected $name = 'Wisr';
-
-    protected $logo = 'lender-logo-wisr';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
+    public static function name(): string
     {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        $this->constants['risk_fee'] = self::RISK_FEE;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
-        $this->input['term_previous_employment'] = (isset($this->input['term_previous_employment'])) ? $this->input['term_previous_employment'] : 0;
-    }
-
-    public function getModel()
-    {
-        return $this->model;
+        return 'Wisr PL';
     }
 
     public function getOutput()
     {
-        $calc = new Calculations($this->input, $this->constants);
+        $calc = new Calculations($this->input);
         $knockouts = new KnockOuts();
 
         /**
@@ -55,8 +29,8 @@ class WisrPL
         $knockouts->assessCreditScore2($calc->getRow());
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         if ($knockouts->proceed()) {
@@ -67,48 +41,48 @@ class WisrPL
                 'Base Rate' => $rates['actual']['base_rate'],
                 'Customer Rate' => $rates['actual']['customer_rate'],
                 'Term in Months' => $calc->getActualTerm(),
-                'Monthly Payment' => $calc->getMonthlyPayment($rates['actual']['customer_rate'], $this->constants['monthly_account_fee']),
+                'Monthly Payment' => $calc->getMonthlyPayment($rates['actual']['customer_rate']),
                 'Commission Inc GST' => $calc->getBrokeragePayableInGST(),
                 'Bank Fees' => $calc->getTotalActualFees(),
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => 0,
-                'Account Fee' => $this->constants['monthly_account_fee'],
-                'Risk Fee' => self::RISK_FEE,
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
+                'Risk Fee' => static::RISK_FEE,
                 'PPSR Fee' => 0,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $rates['base']['base_rate'],
                 'Customer Rate' => $rates['base']['customer_rate'],
                 'Term in Months' => $calc->getActualTerm(),
-                'Monthly Payment' => $calc->getMonthlyPayment($rates['base']['customer_rate'], $this->constants['monthly_account_fee']),
+                'Monthly Payment' => $calc->getMonthlyPayment($rates['base']['customer_rate']),
                 'Commission Inc GST' => $calc->getBrokeragePayableInGST(),
                 'Bank Fees' => $calc->getTotalActualFees(),
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => 0,
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $rates['max']['base_rate'],
                 'Customer Rate' => $rates['max']['customer_rate'],
                 'Term in Months' => $calc->getActualTerm(),
-                'Monthly Payment' => $calc->getMonthlyPayment($rates['max']['customer_rate'], $this->constants['monthly_account_fee']),
+                'Monthly Payment' => $calc->getMonthlyPayment($rates['max']['customer_rate']),
                 'Commission Inc GST' => $calc->getBrokeragePayableInGST(),
                 'Bank Fees' => $calc->getTotalActualFees(),
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => 0,
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['comparison_rate'] = [
                 'Customer Rate' => $calc->getComparisonRate(),
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => $this->constants['monthly_account_fee'],
-                'setup_risk_fee' => $calc->getTotalActualFees() - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->getTotalActualFees() - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';

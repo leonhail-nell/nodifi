@@ -2,59 +2,20 @@
 
 namespace App\Quotes\Institutions;
 
-use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\MetroConsumer\Calculations;
+use App\Quotes\Institutions\MetroConsumer\Definitions;
 use App\Quotes\Institutions\MetroConsumer\KnockOut;
-use App\Quotes\Models\QuoteLender;
 
-class MetroConsumer
+class MetroConsumer extends Institution implements Definitions
 {
-    const MIN_BROKER_FEE = 0;
-
-    const MAX_BROKER_FEE = 1760;
-
-    const PPSR = 6;
-
-    const MONTHLY_ACCOUNT_FEE = 8.8;
-
-    const RATE_ADD_ONS = [
-        'Non property owner' => [
-            'Tier 1' => 1.0,
-            'Tier 2' => 1.5,
-            'Tier 3' => 2.0,
-        ],
-        'Electric Vehicle' => -1.0,
-    ];
-
-    protected $name = 'Metro';
-
-    protected $logo = 'lender-logo-metro';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
+    public static function name(): string
     {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        $this->constants['client_age'] = (int) (InputHelper::getClientAge($this->input));
-        $this->constants['min_broker_fee'] = self::MIN_BROKER_FEE;
-        $this->constants['max_broker_fee'] = self::MAX_BROKER_FEE;
-        $this->constants['ppsr'] = self::PPSR;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
-        $this->constants['rate_add_ons'] = self::RATE_ADD_ONS;
-    }
-
-    public function getModel()
-    {
-        return $this->model;
+        return 'Metro';
     }
 
     public function getOutput()
     {
-        $calc = new Calculations($this->input, $this->constants);
+        $calc = new Calculations($this->input);
         $knockouts = new KnockOut();
 
         // /**
@@ -70,13 +31,13 @@ class MetroConsumer
         $knockouts->assessNegativeEquity($calc->getNegativeEquity());
         $knockouts->assessMinLoanSize($calc->getNAF());
         $knockouts->assessSaleAndBuyBack($this->input['vendor_type']);
-        $knockouts->assessClientAge($this->constants['client_age']);
+        $knockouts->assessClientAge($this->input->applicantAge());
         $knockouts->assessCreditCutOff($this->input['credit_score_range']);
         $knockouts->assessMaxLoanSize($calc->getNAF(), $calc->getMaxLend());
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         if ($knockouts->proceed()) {
@@ -93,9 +54,9 @@ class MetroConsumer
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
-                'PPSR Fee' => self::PPSR,
+                'PPSR Fee' => static::PPSR,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $rates['base']['base-rate'],
@@ -107,7 +68,7 @@ class MetroConsumer
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $rates['max']['base-rate'],
@@ -119,22 +80,20 @@ class MetroConsumer
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['comparison_rate'] = [
                 'Customer Rate' => $calc->getComparisonRate(),
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => $this->constants['monthly_account_fee'],
-                'setup_risk_fee' => $calc->getTotalActualFees() - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->getTotalActualFees() - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';
         }
-
-        // dd($knockouts->summary(), $output);
 
         return $output;
     }

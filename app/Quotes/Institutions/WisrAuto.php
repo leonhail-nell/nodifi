@@ -2,22 +2,17 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\WisrAuto\Calculations;
+use App\Quotes\Institutions\WisrAuto\Definitions;
 use App\Quotes\Institutions\WisrAuto\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class WisrAuto
+class WisrAuto extends Institution implements Definitions
 {
-    protected $name = 'Wisr Auto';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
+    public function __construct(protected Input $input)
     {
-        $this->model = QuoteLender::where('name', $this->name)->first();
+        parent::__construct($input);
         // Lender Sheet Constants
 
         $this->input['client_age'] = (int) (InputHelper::getClientAge($this->input));
@@ -25,20 +20,13 @@ class WisrAuto
         $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
 
         $this->input['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? (float) ($this->input['customer_discount_rate']) : 0;
-
-        $this->constants['requested_broker_fee'] = (float) ($this->input['requested_broker_fee']);
-    }
-
-    public function getModel()
-    {
-        return $this->model;
     }
 
     public function getOutput()
     {
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = 'lender-logo-wisr';
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         $isConsumerUnsecured = InputHelper::isQuotableForPersonalLoan($this->input['loan_product']);
@@ -46,11 +34,10 @@ class WisrAuto
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
 
-        $calc = new Calculations($this->input, $this->constants);
+        $calc = new Calculations($this->input);
         $knockouts = new KnockOuts();
 
         /*
@@ -82,9 +69,9 @@ class WisrAuto
                 'Broker Fee' => $calc->actual_broker_fee,
                 'NAF' => $calc->naf,
                 'Balloon' => $calc->residual_amount,
-                'Account Fee' => $calc->getMonthlyAccountFee(),
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
-                'PPSR Fee' => Calculations::ppsr,
+                'PPSR Fee' => static::PPSR,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $calc->base_rate,
@@ -96,7 +83,7 @@ class WisrAuto
                 'Broker Fee' => $calc->actual_broker_fee,
                 'NAF' => $calc->naf,
                 'Balloon' => $calc->residual_amount,
-                'Account Fee' => $calc->getMonthlyAccountFee(),
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $calc->base_rate,
@@ -108,22 +95,20 @@ class WisrAuto
                 'Broker Fee' => $calc->actual_broker_fee,
                 'NAF' => $calc->naf,
                 'Balloon' => $calc->residual_amount,
-                'Account Fee' => $calc->getMonthlyAccountFee(),
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['comparison_rate'] = [
                 'Customer Rate' => $calc->getComparisonRate(),
             ];
 
             $output['variables'] = [
-                'ppsr' => Calculations::ppsr,
-                'monthly_account_fee' => $calc->getMonthlyAccountFee(),
-                'setup_risk_fee' => $calc->total_actual_fee - Calculations::ppsr,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->total_actual_fee - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';
         }
-
-        // dd($knockouts->summary(),$output);
 
         return $output;
     }

@@ -2,26 +2,15 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Models\QuoteLender;
-use Illuminate\Support\Facades\Cache;
+use App\Quotes\Institutions\Plenti\Definitions;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class Plenti
+class Plenti extends Institution implements Definitions
 {
-    const PPSR = 0;
-
-    const MONTHLY_ACCOUNT_FEE = 9.9;
-
-    const RATE_LOADINGS = [
-        '7 year term' => .50,
-        'Caravan (non asset backed)' => .75,
-        'MotorBike' => 1.0,
-        'Asset Age at EOT over 15 years' => 2.0,
-        'Electric Vehicle Disount' => -.50,
-    ];
-
     public static $commercial_lender_fee = 395;
 
     public static $min_allowable_term = 36;
@@ -31,10 +20,6 @@ class Plenti
     public static $applicable_commission_scale = 100; // percentage
 
     public static $max_allowable_term_tier_3 = 60;
-
-    protected $model;
-
-    protected $name = 'Plenti';
 
     protected $naf;
 
@@ -82,27 +67,9 @@ class Plenti
 
     protected $requested_writing_rate;
 
-    public function __construct(protected $input)
+    public function getPlentiBaseRatesTable(): Collection
     {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        if (! Cache::has('PlentiBaseRatesTable')) {
-            Cache::put(
-                'PlentiBaseRatesTable', DB::connection('quotes')->table('plenti_base_rates')->get(), 120
-            );
-        }
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
-    public function getPlentiBaseRatesTable()
-    {
-        return collect(Cache::get('PlentiBaseRatesTable', function () {
-            DB::connection('quotes')->table('plenti_base_rates')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('plenti_base_rates')->get());
     }
 
     public function getOutput()
@@ -111,8 +78,8 @@ class Plenti
         $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
         $input = $this->input; // TODO: refactor - remove the need for this.
 
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->model->logo_class;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -128,7 +95,6 @@ class Plenti
         if ($isConsumerUnsecured) {
             $output['quotable'] = 'No';
 
-            // dd($output);
             return $output;
         }
 
@@ -152,8 +118,6 @@ class Plenti
         $output['quotable'] = 'No';
         $knockOuts = $this->getKnockOuts();
 
-        // dd($knockOuts);
-
         if (! in_array('Fail', $knockOuts)) {
             $output['quotable'] = 'Yes';
             $this->calculateVariables();
@@ -173,9 +137,9 @@ class Plenti
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             'Risk Fee' => 0,
-            'PPSR Fee' => self::PPSR,
+            'PPSR Fee' => static::PPSR,
         ];
 
         // Base Rate Payment
@@ -189,7 +153,7 @@ class Plenti
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         // Max Rate Payment
@@ -203,7 +167,7 @@ class Plenti
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         // Max Rate Payment
@@ -212,12 +176,11 @@ class Plenti
         ];
 
         $output['variables'] = [
-            'ppsr' => self::PPSR,
-            'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
-            'setup_risk_fee' => $this->total_actual_fees - self::PPSR,
+            'ppsr' => static::PPSR,
+            'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+            'setup_risk_fee' => $this->total_actual_fees - static::PPSR,
         ];
 
-        // dd($knockOuts, $output);
         return $output;
     }
 
@@ -234,7 +197,6 @@ class Plenti
         $knockOuts['Max Loan Size'] = $this->getMaxLoanSizeKnockOutStatus();
         $knockOuts['Min Loan Size'] = $this->getMinLoanSizeKnockOutStatus();
         $knockOuts['Buy Back'] = $this->getBuybackKnockoutStatus();
-        // $knockOuts['Caravan Age'] = $this->getCaravanAgeKnockoutStatus();
         $knockOuts['Tier 3 Fails'] = $this->getTier3KnockoutStatus();
         $knockOuts['Tier'] = $this->getTierKnockoutStatus();
         $knockOuts['Max Loan Size Property Owner'] = $this->getMaxLoanSizePropertyOwnerKnockOutStatus();
@@ -360,7 +322,7 @@ class Plenti
 
     public function sevenYearTermRateAddOn(): float
     {
-        return $this->actual_term > 60 ? self::RATE_LOADINGS['7 year term'] : 0.0;
+        return $this->actual_term > 60 ? static::RATE_LOADINGS['7 year term'] : 0.0;
     }
 
     public function caravanRateAddOn(): float
@@ -369,26 +331,26 @@ class Plenti
             return 0.0;
         }
 
-        if ($this->isPropertyOwner() === false) {
+        if ($this->input->isPropertyOwner() === false) {
             return 0.0;
         }
 
-        return $this->getAssetType() === 'Caravan' ? self::RATE_LOADINGS['Caravan (non asset backed)'] : 0.0;
+        return $this->getAssetType() === 'Caravan' ? static::RATE_LOADINGS['Caravan (non asset backed)'] : 0.0;
     }
 
     public function motorbikeRateAddOn(): float
     {
-        return $this->getAssetType() === 'Caravan' ? self::RATE_LOADINGS['MotorBike'] : 0.0;
+        return $this->getAssetType() === 'Caravan' ? static::RATE_LOADINGS['MotorBike'] : 0.0;
     }
 
     public function assetAgeEOTRateAddOn(): float
     {
-        return $this->getVehicleAgeAtEOT() > 15 ? self::RATE_LOADINGS['Asset Age at EOT over 15 years'] : 0.0;
+        return $this->getVehicleAgeAtEOT() > 15 ? static::RATE_LOADINGS['Asset Age at EOT over 15 years'] : 0.0;
     }
 
     public function electricVehicleRateAddOn(): float
     {
-        return $this->input['electric_vehicle'] === 'Full Electric' ? self::RATE_LOADINGS['Electric Vehicle Disount'] : 0.0;
+        return $this->input['electric_vehicle'] === 'Full Electric' ? static::RATE_LOADINGS['Electric Vehicle Disount'] : 0.0;
     }
 
     private function getActualRates()
@@ -485,10 +447,10 @@ class Plenti
 
     private function getResidentialStatusTier($deposit_percentage)
     {
-        if ($this->isPropertyOwner()) {
+        if ($this->input->isPropertyOwner()) {
             return 1;
         } else {
-            if ($this->input['residential_status'] == 'Renter - Agent' || $this->input['residential_status'] == 'Renter Private') {
+            if ($this->input->isRenter()) {
                 return ($deposit_percentage > 0.2) ? 1 : 2;
             } else {
                 return 3;
@@ -515,7 +477,7 @@ class Plenti
         // echo $rate; echo "<br>";
         $nper = $this->actual_term;
         $fv = ($this->residual_amount) ? $this->residual_amount : 0;
-        $fee = self::MONTHLY_ACCOUNT_FEE;
+        $fee = static::MONTHLY_ACCOUNT_FEE;
         $pv = $this->naf;
         $paymentTerms = CommonHelper::getPaymentTermsType($this->input['payment_terms']);
 
@@ -530,8 +492,6 @@ class Plenti
 
             return round((CommonHelper::pmt($actualRates['customer-rate'] / 12, $nper, $pv, $fv, 0)) + $fee, 2);
         }
-
-        // dd($nper, $pv, $fv, $fee);
 
         return round((CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $paymentTerms)) + $fee, 2);
     }
@@ -589,7 +549,7 @@ class Plenti
     private function getCommercialMaxAllowableTerm()
     {
         if ($this->input['abn_registered_term'] < 2) {
-            return self::$max_allowable_term_tier_3;
+            return static::$max_allowable_term_tier_3;
         }
 
         return min($this->getCommercialAdjustedTermRequest(), $this->getCommercialActualTerm(), $this->getCommMaxAllowableTermBasedAge());
@@ -612,7 +572,6 @@ class Plenti
 
     private function getLoanAmountKnockoutStatus()
     {
-        // dd($this->naf, $this->maxAllowableLoanSizeDealer());
         if ($this->input['loan_product'] == 'Commercial Asset' && ($this->naf > $this->maxAllowableLoan())) {
             return 'Fail';
         }
@@ -661,7 +620,7 @@ class Plenti
 
         if ($this->input['loan_product'] != 'Commercial Asset') {
             return 'Pass';
-        } elseif ($this->isPropertyOwner()) {
+        } elseif ($this->input->isPropertyOwner()) {
             return 'Pass';
         } elseif ($deposit_percentage >= 0.2) {
             return 'Pass';
@@ -720,7 +679,7 @@ class Plenti
 
     private function getBuybackKnockoutStatus()
     {
-        if ($this->input['vendor_type'] == 'Sale & Buy Back') {
+        if ($this->input['vendor_type'] == 'Sale & Buyback') {
             return 'Fail';
         }
 
@@ -835,7 +794,7 @@ class Plenti
 
     private function getAssetBrokerKnockOutStatus()
     {
-        return ($this->input['loan_product'] == 'Consumer Asset' && $this->input['asset_broker'] == 'No') ? 'Fail' : 'Pass';
+        return ($this->input['loan_product'] == 'Consumer Asset' && ! $this->input->isAssetBroker()) ? 'Fail' : 'Pass';
     }
 
     private function getMinLoanSizeKnockOutStatus()
@@ -895,7 +854,7 @@ class Plenti
 
     private function getTotalActualFees()
     {
-        return $this->lender_fee + self::PPSR;
+        return $this->lender_fee + static::PPSR;
     }
 
     private function getLenderFee()
@@ -927,7 +886,7 @@ class Plenti
     private function getChartRate()
     {
         $tier_row = 'Tier '.$this->getApplicableTier();
-        $category = ($this->isPropertyOwner()) ? 'asset backed rates' : 'non asset backed rates';
+        $category = ($this->input->isPropertyOwner()) ? 'asset backed rates' : 'non asset backed rates';
 
         switch ($this->getRateColumn()) {
             case 4:
@@ -987,10 +946,6 @@ class Plenti
     private function getRequestedRate()
     {
         $chartRate = $this->getChartRate();
-
-        // dd($chartRate);
-
-        // dd($this->input['customer_discount_rate']);
 
         if ($this->input['loan_product'] == 'Commercial Asset') {
             return $this->input['requested_writing_rate'];
@@ -1432,7 +1387,7 @@ class Plenti
             $vehicleAgeColumn = '8 - 12 Years';
         }
 
-        $category = $this->isPropertyOwner() ? 'asset backed rates' : 'non asset backed rates';
+        $category = $this->input->isPropertyOwner() ? 'asset backed rates' : 'non asset backed rates';
 
         $rate_info = $this->getPlentiBaseRatesTable()
             ->where('vehicle_age', $vehicleAgeColumn)
@@ -1441,7 +1396,6 @@ class Plenti
             ->where('tier', 'Tier '.$this->commercialTier)
             ->first();
 
-        // dd($this->commercialTier, $vehicleAgeColumn, $rate_info);
         if (! empty($rate_info)) {
             return $rate_info->rate + array_sum($this->getRateLoadings());
         }
@@ -1452,11 +1406,6 @@ class Plenti
         if (is_array($this->earn_rates)) {
             return max($this->earn_rates);
         }
-    }
-
-    private function isPropertyOwner()
-    {
-        return (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes') ? true : false;
     }
 
     private function getLTV()
@@ -1649,7 +1598,7 @@ class Plenti
     {
         $pv = -30000 - $this->total_actual_fees;
 
-        return CommonHelper::pmt($this->getActualRates()['customer-rate'] / 12, 60, -$pv, 0, 0) + self::MONTHLY_ACCOUNT_FEE;
+        return CommonHelper::pmt($this->getActualRates()['customer-rate'] / 12, 60, -$pv, 0, 0) + static::MONTHLY_ACCOUNT_FEE;
     }
 
     private function getComparisonRate()

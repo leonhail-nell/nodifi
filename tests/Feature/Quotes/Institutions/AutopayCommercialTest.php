@@ -19,15 +19,7 @@ describe(Calculations::class, function () {
     ) {
         $autopay = new Calculations(Input::fromArray([
             'property_owner' => $propertyOwner,
-        ])->toArray(), [
-            'ppsr' => 0,
-            'monthly_account_fee' => 0,
-            'maximum_broker_fee' => 0,
-            'minimum_term' => 0,
-            'payment_terms' => 0,
-            'vehicle_age' => 0,
-            'client_age' => 0,
-        ]);
+        ]));
         expect($autopay->rateLoadings())->toBe($expected);
     })->with([
         'Non property owner' => ['No', 1.5],

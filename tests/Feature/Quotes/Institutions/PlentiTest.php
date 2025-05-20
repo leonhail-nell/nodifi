@@ -19,7 +19,7 @@ describe(Plenti::class, function () {
     ) {
         $plenti = new Plenti(Input::fromArray([
             'electric_vehicle' => $electricVehicle,
-        ])->toArray());
+        ]));
 
         expect($plenti->getRateLoadings())->{'Electric Vehicle Disount'}->toBe($expected);
     })->with([

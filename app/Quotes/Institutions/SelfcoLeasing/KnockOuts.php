@@ -2,7 +2,7 @@
 
 namespace App\Quotes\Institutions\SelfcoLeasing;
 
-class KnockOuts
+class KnockOuts implements Definitions
 {
     protected $minimumLend = false;
 
@@ -67,12 +67,12 @@ class KnockOuts
         }
     }
 
-    public function assessLtv($assetType, $ltvOffRetail, $maxAllowableLtv)
+    public function assessLtv($assetType, $ltvOffRetail)
     {
         if ($assetType == 'Motor Vehicle') {
             $this->ltv = true;
         }
-        $this->ltv = ($ltvOffRetail <= $maxAllowableLtv);
+        $this->ltv = ($ltvOffRetail <= static::MAX_ALLOWABLE_LTV);
     }
 
     public function assessCreditHistory($creditHistory)

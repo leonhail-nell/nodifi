@@ -125,11 +125,6 @@ class Input
         return false;
     }
 
-    public static function isAssetBroker($input)
-    {
-        return $input['asset_broker'] === 'Yes';
-    }
-
     public static function checkInputValue($input, $field)
     {
         if (! isset($input[$field])) {

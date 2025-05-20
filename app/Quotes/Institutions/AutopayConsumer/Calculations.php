@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions\AutopayConsumer;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Enums\BrokerType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
@@ -9,29 +10,8 @@ use App\Quotes\Models\Rates\AutopayBaseRate;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
-class Calculations
+class Calculations implements Definitions
 {
-    const MAX_BROKERAGE_PERCENT = [
-        'Asset Broker' => 5,
-        'Mortgage Broker' => 2,
-    ];
-
-    const MAXIMUM_BROKER_FEE = 1490;
-
-    const MAXIMUM_RATE = 2.0;
-
-    const MINIMUM_TERM = 36;
-
-    const MONTHLY_ACCOUNT_FEE = 12.50;
-
-    const RATE_LOADINGS = [
-        'Age of Vehicle' => 1.5,
-        'Non property owner' => 1.5,
-        'Full Electric' => -1.0,
-    ];
-
-    protected $inputs;
-
     protected $actualBrokerFee;
 
     protected $brokerType;
@@ -42,24 +22,23 @@ class Calculations
 
     protected $maxBrokerage;
 
-    public function __construct($inputs)
+    public function __construct(protected Input $input)
     {
-        $this->inputs = $inputs;
         $this->actualBrokerFee = $this->getActualBrokerFee();
         $this->naf = $this->getNaf();
         $this->actualTerm = $this->getActualTerm();
         $this->maxBrokerage = $this->getMaxBrokerage();
-        $this->brokerType = $this->inputs['asset_broker'] === 'Yes' ? BrokerType::AssetBroker : BrokerType::MortgageBroker;
+        $this->brokerType = $this->input->isAssetBroker() ? BrokerType::AssetBroker : BrokerType::MortgageBroker;
     }
 
     public function getClientAge(): int
     {
-        return (int) (InputHelper::getClientAge($this->inputs));
+        return (int) (InputHelper::getClientAge($this->input));
     }
 
     public function getVehicleAge(): float
     {
-        return InputHelper::getVehicleAge($this->inputs);
+        return InputHelper::getVehicleAge($this->input);
     }
 
     public function getTotalActualFees()
@@ -80,12 +59,12 @@ class Calculations
 
     public function getActualBrokerFee()
     {
-        return min(self::MAXIMUM_BROKER_FEE, $this->inputs['requested_broker_fee']);
+        return min(static::MAXIMUM_BROKER_FEE, $this->input['requested_broker_fee']);
     }
 
     public function getNafBeforeFees()
     {
-        return $this->inputs['amount_required'];
+        return $this->input['amount_required'];
     }
 
     public function getNaf()
@@ -110,7 +89,7 @@ class Calculations
     public function getActualTerm()
     {
         return min(
-            max(self::MINIMUM_TERM, $this->inputs['term_requested']),
+            max(static::MINIMUM_TERM, $this->input['term_requested']),
             $this->getMaxTerm()
         );
     }
@@ -134,15 +113,15 @@ class Calculations
 
         $maxLend['creditScore'] = 150000;
 
-        if ($this->inputs['credit_score_range'] < 650) {
+        if ($this->input['credit_score_range'] < 650) {
             $maxLend['creditScore'] = 50000;
-        } elseif ($this->inputs['credit_score_range'] >= 650 && $this->inputs['credit_score_range'] < 750) {
+        } elseif ($this->input['credit_score_range'] >= 650 && $this->input['credit_score_range'] < 750) {
             $maxLend['creditScore'] = 75000;
         }
 
         $maxLend['propOwner'] = 150000;
 
-        if ($this->inputs['property_owner'] === 'No') {
+        if ($this->input['property_owner'] === 'No') {
             $maxLend['propOwner'] = 100000;
         }
 
@@ -154,7 +133,7 @@ class Calculations
 
         $maxLend['employment'] = 100000;
 
-        if ($this->inputs['term_current_employment'] == 0 || $this->inputs['term_current_employment'] >= 24) {
+        if ($this->input['term_current_employment'] == 0 || $this->input['term_current_employment'] >= 24) {
             $maxLend['employment'] = 150000;
         }
 
@@ -163,7 +142,7 @@ class Calculations
 
     public function getRetailValue()
     {
-        return ($this->inputs['vehicle_condition'] == 'New') ? $this->inputs['dealer_retail'] : $this->inputs['retail_value'];
+        return ($this->input['vehicle_condition'] == 'New') ? $this->input['dealer_retail'] : $this->input['retail_value'];
     }
 
     public function getLtvOffRetail()
@@ -175,7 +154,9 @@ class Calculations
 
     public function getMaxBrokerage()
     {
-        $maxBrokeragePecentage = $this->isAssetBroker() ? self::MAX_BROKERAGE_PERCENT['Asset Broker'] : self::MAX_BROKERAGE_PERCENT['Mortgage Broker'];
+        $maxBrokeragePecentage = $this->input->isAssetBroker()
+            ? static::MAX_BROKERAGE_PERCENT['Asset Broker']
+            : static::MAX_BROKERAGE_PERCENT['Mortgage Broker'];
 
         return ($this->naf * $maxBrokeragePecentage) / 100;
     }
@@ -187,22 +168,22 @@ class Calculations
 
     public function getMaxRate(): float
     {
-        return $this->isAssetBroker()
-            ? $this->getRate() + $this->rateLoadings() + self::MAXIMUM_RATE
+        return $this->input->isAssetBroker()
+            ? $this->getRate() + $this->rateLoadings() + static::MAXIMUM_RATE
             : $this->getRate();
     }
 
     public function getBaseRate(): float
     {
-        return $this->isAssetBroker()
-            ? $this->getMaxRate() - self::MAXIMUM_RATE
+        return $this->input->isAssetBroker()
+            ? $this->getMaxRate() - static::MAXIMUM_RATE
             : $this->getMaxRate();
     }
 
     public function getMonthlyPayment($rate)
     {
         return round(CommonHelper::pmt($rate / 12, $this->actualTerm, $this->naf, $this->getActualResidualAmount(),
-            CommonHelper::getPaymentTermsType($this->inputs['payment_terms'])) + self::MONTHLY_ACCOUNT_FEE, 2);
+            CommonHelper::getPaymentTermsType($this->input['payment_terms'])) + static::MONTHLY_ACCOUNT_FEE, 2);
     }
 
     public function getWritingRateAfterDiscount()
@@ -212,17 +193,12 @@ class Calculations
 
     public function getActualResidualAmount()
     {
-        return min($this->getMaxAllowableResidual(), $this->inputs['balloon_requested']);
-    }
-
-    public function isAssetBroker(): bool
-    {
-        return $this->brokerType === BrokerType::AssetBroker;
+        return min($this->getMaxAllowableResidual(), $this->input['balloon_requested']);
     }
 
     public function getDiscount(): float
     {
-        if (! $this->isAssetBroker()) {
+        if (! $this->input->isAssetBroker()) {
             return 0.0;
         }
 
@@ -233,20 +209,20 @@ class Calculations
             0.8,
             0.4,
             0.0,
-        ], fn ($value) => (float) $this->inputs['customer_discount_rate'] >= $value) ?: 0.0;
+        ], fn ($value) => (float) $this->input['customer_discount_rate'] >= $value) ?: 0.0;
     }
 
     public function rateLoadings(): float
     {
         return array_sum([
             'Age of Vehicle' => ($this->getActualAgeEOT() > 15)
-                ? self::RATE_LOADINGS['Age of Vehicle']
+                ? static::RATE_LOADINGS['Age of Vehicle']
                 : 0.0,
-            'Non property owner' => (! $this->isPropertyOwner())
-                ? self::RATE_LOADINGS['Non property owner']
+            'Non property owner' => (! $this->input->isPropertyOwner())
+                ? static::RATE_LOADINGS['Non property owner']
                 : 0.0,
-            'Full Electric' => ($this->inputs['electric_vehicle'] === 'Full Electric')
-                ? self::RATE_LOADINGS['Full Electric']
+            'Full Electric' => ($this->input['electric_vehicle'] === 'Full Electric')
+                ? static::RATE_LOADINGS['Full Electric']
                 : 0.0,
         ]);
     }
@@ -267,7 +243,7 @@ class Calculations
         $vehicleAge = $this->getVehicleAge();
 
         return match (true) {
-            $this->inputs['vehicle_condition'] === 'New' => 'New',
+            $this->input['vehicle_condition'] === 'New' => 'New',
             $vehicleAge <= 5 => '0-5',
             $vehicleAge <= 9 => '0-9',
             default => '10+',
@@ -279,7 +255,7 @@ class Calculations
         $vehicleAge = $this->getVehicleAge();
 
         return match (true) {
-            $this->inputs['vehicle_condition'] === 'New' => 'New',
+            $this->input['vehicle_condition'] === 'New' => 'New',
             $vehicleAge <= 3 => '0-3',
             $vehicleAge >= 8 => '8+',
             default => (string) $vehicleAge,
@@ -303,7 +279,7 @@ class Calculations
 
     private function getCreditScoreSearch()
     {
-        $creditScore = $this->inputs['credit_score_range'];
+        $creditScore = $this->input['credit_score_range'];
 
         if ($creditScore >= 850) {
             return '850+';
@@ -326,13 +302,6 @@ class Calculations
     private function getDiscountBrokerageBy()
     {
         return ($this->getDiscountPercentage() * $this->maxBrokerage) / 100;
-    }
-
-    private function isPropertyOwner()
-    {
-        return $this->inputs['residential_status'] === 'Mortgage'
-            || $this->inputs['residential_status'] === 'Own Outright'
-            || $this->inputs['property_owner'] === 'Yes';
     }
 
     private function getBalloonColumn()

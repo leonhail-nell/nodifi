@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Quotes\Institutions\FirstMac;
+
+interface Definitions
+{
+    public const float COST_CAPITAL = 0.1;
+
+    public const float ESTABLISHMENT_FEE = 400;
+
+    public const float MAXIMUM_BROKER_FEE = 1210;
+
+    public const float MAX_ALLOWABLE_LTV = 1.3;
+
+    public const float MINIMUM_BROKER_FEE = 0;
+
+    public const float MONTHLY_ACCOUNT_FEE = 8;
+
+    public const float PPSR = 0;
+
+    public const float PRIVATE_SALE_ESTABLISHMENT_FEE = 500;
+}

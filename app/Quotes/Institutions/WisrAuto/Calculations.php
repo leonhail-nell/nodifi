@@ -2,25 +2,13 @@
 
 namespace App\Quotes\Institutions\WisrAuto;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
-use App\Quotes\Helpers\Input as InputHelper;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class Calculations
+class Calculations implements Definitions
 {
-    const minimum_broker_fee = 0;
-
-    const max_allowable_residual = 0;
-
-    const monthly_account_fee = 10;
-
-    const ppsr = 10.00;
-
-    const lender_fee = 525;
-
-    const DEFAULT_DISCOUNT_RATE = 2.0;
-
     public $total_actual_fee;
 
     public $actual_term;
@@ -37,8 +25,6 @@ class Calculations
 
     protected $inputs;
 
-    protected $constants;
-
     protected $vehicle_age;
 
     protected $lender_fee;
@@ -49,20 +35,14 @@ class Calculations
 
     protected $writing_rate;
 
-    protected $is_asset_broker;
-
     protected $max_lend;
-
-    protected $input;
 
     protected $payment_terms;
 
-    public function __construct($inputs, $constants)
+    public function __construct(protected Input $input)
     {
-        $this->input = $inputs;
-        $this->constants = $constants;
         $this->payment_terms = $this->getPaymentTerms();
-        $this->vehicle_age = InputHelper::getVehicleAge($this->input);
+        $this->vehicle_age = $this->input->securityAge();
         $this->lender_fee = $this->getLenderFee();
         $this->total_actual_fee = $this->getTotalActualFees();
         $this->residual_amount = $this->getActualResidualAmount();
@@ -72,24 +52,13 @@ class Calculations
         $this->earn_rates = $this->getEarnRates(); // column D
         $this->max_earn_rate = $this->getMaxEarnRate();
         $this->rates = $this->getRates(); // column C
-        $this->is_asset_broker = InputHelper::isAssetBroker($this->input);
         $this->writing_rate = $this->getWritingRate();
         $this->base_rate = $this->getBaseRate();
-
-        if (! Cache::has('WisrAutoBaseRatesTable')) {
-            Cache::put(
-                'WisrAutoBaseRatesTable',
-                DB::connection('quotes')->table('wisrauto_base_rates')->get(),
-                120
-            );
-        }
     }
 
-    public function getWisrAutoBaseRatesTable()
+    public function getWisrAutoBaseRatesTable(): Collection
     {
-        return collect(Cache::get('WisrAutoBaseRatesTable', function () {
-            DB::connection('quotes')->table('wisrauto_base_rates')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('wisrauto_base_rates')->get());
     }
 
     public function getPrivateSaleFee()
@@ -114,7 +83,7 @@ class Calculations
     {
         return (float) $this->getPrivateSaleFee() +
         (float) $this->getLenderFee() +
-        (float) self::ppsr;
+        (float) static::PPSR;
     }
 
     public function getInitialAcceptableTerm()
@@ -168,7 +137,7 @@ class Calculations
 
     public function getActualResidualAmount()
     {
-        return min(self::max_allowable_residual, $this->input['balloon_requested']);
+        return min(static::MAX_ALLOWABLE_RESIDUAL, $this->input['balloon_requested']);
     }
 
     public function getNAF()
@@ -279,12 +248,11 @@ class Calculations
 
     public function getRateChart()
     {
-        if (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright'])
-                || $this->input['property_owner'] === 'Yes') {
+        if ($this->input->isPropertyOwner()) {
             return 'Home Owner';
         }
 
-        if (in_array($this->input['residential_status'], ['Renter Agent', 'Renter Private'])) {
+        if ($this->input->isRenter()) {
             return 'Renters';
         }
 
@@ -348,7 +316,7 @@ class Calculations
 
     public function getBaseRate()
     {
-        return (! $this->is_asset_broker) ? $this->writing_rate : $this->getCardedRate() - 2;
+        return (! $this->input->isAssetBroker()) ? $this->writing_rate : $this->getCardedRate() - 2;
     }
 
     public function getWritingRate()
@@ -378,11 +346,11 @@ class Calculations
 
     public function getDiscountApplied(): float
     {
-        if (! InputHelper::isAssetBroker($this->input)) {
+        if (! $this->input->isAssetBroker()) {
             return 2.0;
         }
 
-        return (float) ($this->input['customer_discount_rate'] > 2) ? self::DEFAULT_DISCOUNT_RATE : $this->input['customer_discount_rate'];
+        return (float) ($this->input['customer_discount_rate'] > 2) ? static::DEFAULT_DISCOUNT_RATE : $this->input['customer_discount_rate'];
     }
 
     public function getCommissionRate()
@@ -413,19 +381,14 @@ class Calculations
                 return $this->writing_rate;
 
             case 'base':
-                return (! $this->is_asset_broker) ? $this->writing_rate : $this->getCardedRate() - 2;
+                return (! $this->input->isAssetBroker()) ? $this->writing_rate : $this->getCardedRate() - 2;
 
             case 'max':
-                return (! $this->is_asset_broker) ? $this->writing_rate : $this->getCardedRate();
+                return (! $this->input->isAssetBroker()) ? $this->writing_rate : $this->getCardedRate();
 
             default:
                 return 0;
         }
-    }
-
-    public function getMonthlyAccountFee()
-    {
-        return self::monthly_account_fee;
     }
 
     public function getMonthlyPayment($rate)
@@ -433,7 +396,7 @@ class Calculations
         $nper = $this->actual_term;
         $pv = $this->naf;
         $fv = ($this->residual_amount) ? $this->residual_amount : 0;
-        $fee = self::monthly_account_fee;
+        $fee = static::MONTHLY_ACCOUNT_FEE;
 
         return CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->payment_terms) + $fee;
     }
@@ -445,10 +408,10 @@ class Calculations
                 return $this->getActualBrokerageInc();
 
             case 'base':
-                return (! $this->is_asset_broker) ? $this->getActualBrokerageInc() : 0;
+                return (! $this->input->isAssetBroker()) ? $this->getActualBrokerageInc() : 0;
 
             case 'max':
-                return (! $this->is_asset_broker) ? $this->getActualBrokerageInc() : $this->getMaxBrokerageIncGST();
+                return (! $this->input->isAssetBroker()) ? $this->getActualBrokerageInc() : $this->getMaxBrokerageIncGST();
 
             default:
                 return 0;
@@ -483,7 +446,7 @@ class Calculations
 
     private function getRequestedRate()
     {
-        return $this->getCardedRate() - (($this->input['asset_broker'] === 'Yes') ? $this->getDiscountApplied() : self::DEFAULT_DISCOUNT_RATE);
+        return $this->getCardedRate() - ($this->input->isAssetBroker() ? $this->getDiscountApplied() : static::DEFAULT_DISCOUNT_RATE);
     }
 
     private function getPaymentTerms()
@@ -495,6 +458,6 @@ class Calculations
     {
         $pv = -30000 - $this->total_actual_fee;
 
-        return CommonHelper::pmt($this->getCustomerRate('actual') / 12, 60, -$pv, 0, 0) + $this->getMonthlyAccountFee();
+        return CommonHelper::pmt($this->getCustomerRate('actual') / 12, 60, -$pv, 0, 0) + static::MONTHLY_ACCOUNT_FEE;
     }
 }

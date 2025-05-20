@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\YesNo;
 use App\Quotes\Data\Input;
 use Tests\TestCase;
 
@@ -84,4 +85,69 @@ describe(Input::class, function () {
             'gst_registered_term' => 4.019283746,
         ]))->gstRegisteredTerm->toBe(4.019283746);
     });
+
+    it('identifies client age', function () {
+        test()->travelTo('2025-05-14');
+
+        expect(Input::fromArray([
+            'date_of_birth' => '1995-05-14',
+        ]))->applicantAge()->toBe(30);
+    });
+
+    it('uses explicit applicant age when set', function () {
+        test()->travelTo('2025-05-14');
+
+        expect(Input::fromArray([
+            'client_age' => 35,
+        ]))->applicantAge()->toBe(35);
+    });
+
+    it('identifies a property owner implicitly from residential status', function (
+        string $residentialStatus,
+        bool $expected,
+    ) {
+        expect(Input::fromArray([
+            'residential_status' => $residentialStatus,
+        ]))->isPropertyOwner()->toBe($expected);
+    })->with([
+        'Mortgage' => ['Mortgage - Owner Occupied', true],
+        'Outright ownership' => ['Own Outright', true],
+        'Renter' => ['Renter - Agent', false],
+        'No input' => ['', false],
+    ]);
+
+    it('identifies a property owner explicitly', function (
+        string $propertyOwner,
+        bool $expected,
+    ) {
+        expect(Input::fromArray([
+            'property_owner' => $propertyOwner,
+        ]))->isPropertyOwner()->toBe($expected);
+    })->with([
+        'Yes' => [YesNo::Yes->value, true],
+        'No' => [YesNo::No->value, false],
+        'No input' => ['', false],
+    ]);
+
+    it('identifies a renter', function (string $residentialStatus, bool $expected) {
+        expect(Input::fromArray([
+            'residential_status' => $residentialStatus,
+        ]))->isRenter()->toBe($expected);
+    })->with([
+        'Agent' => ['Renter - Agent', true],
+        'Private' => ['Renter - Private', true],
+        'Mortgage' => ['Mortgage - Owner Occupied', false],
+        'No input' => ['', false],
+    ]);
+
+    it('identifies input for an asset broker', function (string|bool|null $assetBroker, bool $expected) {
+        expect(Input::fromArray([
+            'asset_broker' => $assetBroker,
+        ]))->isAssetBroker()->toBe($expected);
+    })->with([
+        'Yes' => ['Yes', true],
+        'No' => ['No', false],
+        'No input' => ['', false],
+        'Null' => [null, false],
+    ]);
 });

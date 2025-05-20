@@ -57,11 +57,7 @@ describe(FinanceOneCommercial::class, function (
             'use_defaults' => 'No',
             'asset_broker' => 'No',
             'electric_vehicle' => 'No',
-        ])->toArray(), [
-            'monthly_account_fee' => 27,
-            'max_age_eot_if_silver' => 25,
-            'vehicle_age' => 0,
-        ]);
+        ]));
 
         expect($financeOneCommercial->isPlusProduct())->toBe($expected);
     })->with([

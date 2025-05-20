@@ -73,7 +73,7 @@ describe(SelfcoLeasing::class, function () {
         float $actual,
         float $expected,
     ) {
-        $selfco = new Calculations([], []);
+        $selfco = new Calculations(Input::fromArray([]), []);
         expect($selfco->getRateAddOn($actual))->toBe($expected);
     })->with([
         'Actual rate is more than 7' => [8.0, 1.5],
@@ -91,7 +91,7 @@ describe(SelfcoLeasing::class, function () {
         $selfco = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray(), []);
+        ]), []);
         expect($selfco->getMaxAgeEotAsset())->toBe($expected);
     })->with([
         'Other Equipment - Solar Equipment' => ['Other Equipment', 'Solar Equipment', 5],
@@ -112,7 +112,7 @@ describe(SelfcoLeasing::class, function () {
         $selfco = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray(), []);
+        ]), []);
         expect($selfco->getAssetCategories())->toBe($expected);
     })->with([
         'Primary - Motor Vehicle' => ['Motor Vehicle', '', 1],
@@ -128,23 +128,25 @@ describe(SelfcoLeasing::class, function () {
         string $assetType,
         string $subAssetType,
         string $propertyOwner,
-        int $vehicleAge,
+        int $vehicleYear,
         int $expected,
     ) {
+        test()->travelTo('2025-05-15');
+
         $selfco = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
             'property_owner' => $propertyOwner,
-        ])->toArray(), [
-            'vehicle_age' => $vehicleAge,
-        ]);
+            'vehicle_year' => $vehicleYear,
+        ]));
+
         expect($selfco->getMaxTerm())->toBe($expected);
     })->with([
-        'Primary asset category with vehicle age lt 11 and a property owner' => ['Motor Vehicle', '', 'Yes', 5, 84],
-        'Primary asset category with vehicle age lt 11 and a non property owner' => ['Motor Vehicle', '', 'No', 5, 60],
-        'Primary asset category with vehicle age gt 11 and a property owner' => ['Motor Vehicle', '', 'Yes', 15, 60],
-        'Secondary asset category' => ['Other Equipment', 'Solar Equipment', 'Yes', 5, 60],
-        'Tertiary asset category' => ['Other Equipment', 'Other - Not listed', 'Yes', 5, 60],
+        'Primary asset category with vehicle age lt 11 and a property owner' => ['Motor Vehicle', '', 'Yes', 2020, 84],
+        'Primary asset category with vehicle age lt 11 and a non property owner' => ['Motor Vehicle', '', 'No', 2020, 60],
+        'Primary asset category with vehicle age gt 11 and a property owner' => ['Motor Vehicle', '', 'Yes', 2010, 60],
+        'Secondary asset category' => ['Other Equipment', 'Solar Equipment', 'Yes', 2020, 60],
+        'Tertiary asset category' => ['Other Equipment', 'Other - Not listed', 'Yes', 2020, 60],
         'No inputs' => ['', '', '', 0, 60],
     ]);
 });

@@ -2,23 +2,14 @@
 
 namespace App\Quotes\Institutions\AutopayCommercial;
 
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Models\Rates\AutopayBaseRate;
 use Illuminate\Support\Facades\DB;
 
-class Calculations
+class Calculations implements Definitions
 {
-    const RATE_LOADINGS = [
-        'Age of Vehicle' => 1.5,
-        'Non property owner' => 1.5,
-        'Full Electric' => -1.0,
-    ];
-
-    protected $inputs;
-
-    protected $constants;
-
     protected $actualBrokerFee;
 
     protected $naf;
@@ -27,10 +18,8 @@ class Calculations
 
     protected $maxBrokerage;
 
-    public function __construct($inputs, $constants)
+    public function __construct(protected Input $input)
     {
-        $this->inputs = $inputs;
-        $this->constants = $constants;
         $this->actualBrokerFee = $this->getActualBrokerFee();
         $this->naf = $this->getNaf();
         $this->actualTerm = $this->getActualTerm();
@@ -44,9 +33,9 @@ class Calculations
 
     public function isSelfDeclaration()
     {
-        return (in_array($this->inputs['residential_status'], ['Mortgage', 'Own Outright']) || $this->inputs['property_owner'] === 'Yes')
-            && $this->inputs['abn_registered_term'] >= 2
-            && $this->inputs['credit_score_range'] >= 650;
+        return (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] === 'Yes')
+            && $this->input['abn_registered_term'] >= 2
+            && $this->input['credit_score_range'] >= 650;
     }
 
     public function lenderFee()
@@ -62,12 +51,12 @@ class Calculations
 
     public function getActualBrokerFee()
     {
-        return min($this->constants['maximum_broker_fee'], $this->inputs['requested_broker_fee']);
+        return min(static::MAXIMUM_BROKER_FEE, $this->input['requested_broker_fee']);
     }
 
     public function getNafBeforeFees()
     {
-        return $this->inputs['amount_required'];
+        return $this->input['amount_required'];
     }
 
     public function getNaf()
@@ -77,57 +66,55 @@ class Calculations
 
     public function getMaxTerm()
     {
-        if ($this->constants['vehicle_age'] <= 13) {
-            return 84;
-        } elseif ($this->constants['vehicle_age'] == 14) {
-            return 72;
-        } elseif ($this->constants['vehicle_age'] <= 15) {
-            return 60;
-        } elseif ($this->constants['vehicle_age'] <= 16) {
-            return 48;
-        } elseif ($this->constants['vehicle_age'] <= 17) {
-            return 36;
-        }
+        $age = $this->input->securityAge();
 
-        return 0;
+        return match (true) {
+            $age <= 13 => 84,
+            $age == 14 => 72,
+            $age <= 15 => 60,
+            $age <= 16 => 48,
+            $age <= 17 => 36,
+            default => 0,
+        };
     }
 
     public function getActualTerm()
     {
         return min(
-            max($this->constants['minimum_term'], $this->inputs['term_requested']),
+            max(static::MINIMUM_TERM, $this->input['term_requested']),
             $this->getMaxTerm()
         );
     }
 
     public function getActualAgeEOT()
     {
-        return $this->constants['vehicle_age'] + ($this->actualTerm / 12);
+        return $this->input->securityAge() + ($this->actualTerm / 12);
     }
 
     public function getMaxLend()
     {
+        $age = $this->input->applicantAge();
         $maxLend = [];
 
         $maxLend['age'] = 150000;
 
-        if ($this->constants['client_age'] > 0 && $this->constants['client_age'] < 22) {
+        if ($age > 0 && $age < 22) {
             $maxLend['age'] = 20000;
-        } elseif ($this->constants['client_age'] > 0 && $this->constants['client_age'] < 26) {
+        } elseif ($age > 0 && $age < 26) {
             $maxLend['age'] = 50000;
         }
 
         $maxLend['creditScore'] = 150000;
 
-        if ($this->inputs['credit_score_range'] > 0 && $this->inputs['credit_score_range'] < 650) {
+        if ($this->input['credit_score_range'] > 0 && $this->input['credit_score_range'] < 650) {
             $maxLend['creditScore'] = 50000;
-        } elseif ($this->inputs['credit_score_range'] >= 650 && $this->inputs['credit_score_range'] < 750) {
+        } elseif ($this->input['credit_score_range'] >= 650 && $this->input['credit_score_range'] < 750) {
             $maxLend['creditScore'] = 75000;
         }
 
         $maxLend['propOwner'] = 150000;
 
-        if ($this->inputs['property_owner'] === 'No') {
+        if ($this->input['property_owner'] === 'No') {
             $maxLend['propOwner'] = 100000;
         }
 
@@ -139,13 +126,13 @@ class Calculations
 
         $maxLend['abnAndGSTMaxLend'] = 100000;
 
-        if ($this->inputs['abn_registered_term'] >= 2 && $this->inputs['gst_registered_term'] >= 2) {
+        if ($this->input['abn_registered_term'] >= 2 && $this->input['gst_registered_term'] >= 2) {
             $maxLend['abnAndGSTMaxLend'] = 150000;
         }
 
         $maxLend['incomeVerification'] = 150000;
 
-        if ($this->inputs['business_income_verification_method'] === 'Self Declaration') {
+        if ($this->input['business_income_verification_method'] === 'Self Declaration') {
             $maxLend['incomeVerification'] = 100000;
         }
 
@@ -154,7 +141,7 @@ class Calculations
 
     public function getRetailValue()
     {
-        return ($this->inputs['vehicle_condition'] == 'New') ? $this->inputs['dealer_retail'] : $this->inputs['retail_value'];
+        return ($this->input['vehicle_condition'] == 'New') ? $this->input['dealer_retail'] : $this->input['retail_value'];
     }
 
     public function getLtvOffRetail()
@@ -182,12 +169,12 @@ class Calculations
     public function getMonthlyPayment($rate)
     {
         return round(CommonHelper::pmt($rate / 12, $this->actualTerm, $this->naf, $this->getActualResidualAmount(), 0)
-        + $this->constants['monthly_account_fee'], 2);
+            + static::MONTHLY_ACCOUNT_FEE, 2);
     }
 
     public function getActualResidualAmount()
     {
-        return min($this->getMaxAllowableResidual(), $this->inputs['balloon_requested']);
+        return min($this->getMaxAllowableResidual(), $this->input['balloon_requested']);
     }
 
     public function getActualRateWithBrokerage()
@@ -197,12 +184,12 @@ class Calculations
 
     public function getCommissionIncGST()
     {
-        return ! empty($this->inputs['requested_writing_rate']) ? $this->getBrokerageAmount() : $this->getBrokerage();
+        return ! empty($this->input['requested_writing_rate']) ? $this->getBrokerageAmount() : $this->getBrokerage();
     }
 
     public function getCustomerRate()
     {
-        $customerRate = ! empty($this->inputs['requested_writing_rate']) ? $this->getActualRateWithBrokerage() : $this->getCustomerRateAsPercentage();
+        $customerRate = ! empty($this->input['requested_writing_rate']) ? $this->getActualRateWithBrokerage() : $this->getCustomerRateAsPercentage();
 
         return round($customerRate ?: 0, 2);
     }
@@ -213,10 +200,10 @@ class Calculations
             'Age of Vehicle' => ($this->getActualAgeEOT() > 15)
                 ? self::RATE_LOADINGS['Age of Vehicle']
                 : 0.0,
-            'Non property owner' => (! $this->isPropertyOwner())
+            'Non property owner' => (! $this->input->isPropertyOwner())
                 ? self::RATE_LOADINGS['Non property owner']
                 : 0.0,
-            'Full Electric' => ($this->inputs['electric_vehicle'] === 'Full Electric')
+            'Full Electric' => ($this->input['electric_vehicle'] === 'Full Electric')
                 ? self::RATE_LOADINGS['Full Electric']
                 : 0.0,
         ]);
@@ -239,11 +226,13 @@ class Calculations
 
     private function getRateRow()
     {
-        if ($this->inputs['vehicle_condition'] === 'New') {
+        $age = $this->input->securityAge();
+
+        if ($this->input['vehicle_condition'] === 'New') {
             return 'New';
-        } elseif ($this->constants['vehicle_age'] <= 5) {
+        } elseif ($age <= 5) {
             return '0-5';
-        } elseif ($this->constants['vehicle_age'] <= 9) {
+        } elseif ($age <= 9) {
             return '0-9';
         }
 
@@ -252,7 +241,7 @@ class Calculations
 
     private function getCreditScoreSearch()
     {
-        $creditScore = $this->inputs['credit_score_range'];
+        $creditScore = $this->input['credit_score_range'];
 
         if ($creditScore >= 850) {
             return '850+';
@@ -277,13 +266,6 @@ class Calculations
             ])->value('rate') ?: 0;
     }
 
-    private function isPropertyOwner()
-    {
-        return $this->inputs['residential_status'] === 'Mortgage'
-            || $this->inputs['residential_status'] === 'Own Outright'
-            || $this->inputs['property_owner'] === 'Yes';
-    }
-
     private function getBalloonColumn()
     {
         return $this->actualTerm / 12;
@@ -291,9 +273,9 @@ class Calculations
 
     private function getBalloonRow()
     {
-        $vehicleAge = $this->constants['vehicle_age'];
+        $vehicleAge = $this->input->securityAge();
 
-        if ($this->inputs['vehicle_condition'] === 'New') {
+        if ($this->input['vehicle_condition'] === 'New') {
             return 'New';
         } elseif ($vehicleAge <= 3) {
             return '0-3';
@@ -325,7 +307,7 @@ class Calculations
 
     private function getRequestedRateAddOn()
     {
-        return $this->inputs['requested_writing_rate'] - $this->getBaseRate();
+        return $this->input['requested_writing_rate'] - $this->getBaseRate();
     }
 
     private function getActualRateAddOn()
@@ -356,10 +338,10 @@ class Calculations
 
     private function getAdjustedRequested()
     {
-        if (! InputHelper::checkInputValue($this->inputs, 'brokerage_amount')) {
+        if (! InputHelper::checkInputValue($this->input, 'brokerage_amount')) {
             return 0;
         }
-        $requested = (($this->inputs['brokerage_amount'] * 1.1) / $this->inputs['amount_required']) * 100;
+        $requested = (($this->input['brokerage_amount'] * 1.1) / $this->input['amount_required']) * 100;
 
         if ($requested > 5) {
             return 5;

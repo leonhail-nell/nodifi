@@ -51,23 +51,11 @@ describe(PepperConsumer::class, function () {
             ->lenders->{'nod-asset-pepper-consumer'}->{'actual-payment'}->{'base-rate'}->toBe(14.19);
     });
 
-    it('correctly identifies asset broker', function (string $assetBroker, bool $expected) {
-        $pepperConsumer = new PepperConsumer(Input::fromArray([
-            'asset_broker' => $assetBroker,
-        ])->toArray());
-
-        expect($pepperConsumer->isAssetBroker())->toBe($expected);
-    })->with([
-        'Asset broker' => ['Yes', true],
-        'Not asset broker' => ['No', false],
-        'Unspecified' => ['', false],
-    ]);
-
     it('correctly identifies bid broker category', function (string $assetType, ?string $subAssetType, string $category) {
         $pepperConsumer = new PepperConsumer(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer->getBidBrokerCategory())->toBe($category);
     })->with([
@@ -81,7 +69,7 @@ describe(PepperConsumer::class, function () {
         $pepperConsumer = new PepperConsumer(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer->getAssetCategory())->toBe($category);
     })->with([
@@ -93,7 +81,7 @@ describe(PepperConsumer::class, function () {
     ]);
 
     it('correctly identifies overs rate', function (array $input, float $expected) {
-        $pepperConsumer = new PepperConsumer(Input::fromArray($input)->toArray());
+        $pepperConsumer = new PepperConsumer(Input::fromArray($input));
 
         expect($pepperConsumer)->getOversRate()->toBe($expected);
     })->with([
@@ -109,7 +97,7 @@ describe(PepperConsumer::class, function () {
         'Asset broker - Mortgage - Casual - No Infringements' => [
             [
                 'asset_broker' => 'Yes',
-                'residential_status' => 'Mortgage',
+                'residential_status' => 'Mortgage - Owner Occupied',
                 'employment_type' => 'Casual',
                 'credit_history' => 'No Infringements',
             ],
@@ -167,7 +155,7 @@ describe(PepperConsumer::class, function () {
         string $expectedResidenceDetailed,
         string $expectedResidential,
     ) {
-        $pepperConsumer = new PepperConsumer(Input::fromArray($input)->toArray());
+        $pepperConsumer = new PepperConsumer(Input::fromArray($input));
 
         expect($pepperConsumer->getRates())
             ->{'Residence Detailed'}->toBe($expectedResidenceDetailed)
@@ -175,7 +163,7 @@ describe(PepperConsumer::class, function () {
     })->with([
         'Residential status mortgage' => [
             [
-                'residential_status' => 'Mortgage',
+                'residential_status' => 'Mortgage - Owner Occupied',
             ],
             'Mortgage',
             'A',
@@ -196,14 +184,14 @@ describe(PepperConsumer::class, function () {
         ],
         'Renter - Private' => [
             [
-                'residential_status' => 'Renter Private',
+                'residential_status' => 'Renter - Private',
             ],
             'Renter',
             'B',
         ],
         'Renter - Agent' => [
             [
-                'residential_status' => 'Renter Agent',
+                'residential_status' => 'Renter - Agent',
             ],
             'Renter',
             'B',
@@ -232,7 +220,7 @@ describe(PepperConsumer::class, function () {
         $pepperConsumer = new PepperConsumer(Input::fromArray([
             'deposit' => $deposit,
             'vehicle_purchase_price' => $vehiclePurchasePrice,
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer)->getRates()->{'Deposit Percentage'}->toEqual($expected);
     })->with([
@@ -247,7 +235,7 @@ describe(PepperConsumer::class, function () {
     ) {
         $pepperConsumer = new PepperConsumer(Input::fromArray([
             'employment_type' => $employmentType,
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer)->getRates()->{'Employment'}->toBe($expected);
     })->with([
@@ -267,15 +255,15 @@ describe(PepperConsumer::class, function () {
         $pepperConsumer = new PepperConsumer(Input::fromArray([
             'employment_type' => $employmentType,
             'residential_status' => $residentialStatus,
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer)->getRates()->{'Before Infringements'}->toBe($expected);
     })->with([
-        'Casual - Mortgage' => ['Casual', 'Mortgage', 2],
+        'Casual - Mortgage' => ['Casual', 'Mortgage - Owner Occupied', 2],
         'Casual - Boarder' => ['Casual', 'Boarder', 1],
-        'Full Time - Renter Private' => ['Full Time', 'Renter Private', 2],
-        'Full Time - Renter Agent' => ['Full Time', 'Renter Agent', 2],
-        'Full Time - Mortgage' => ['Full Time', 'Mortgage', 3],
+        'Full Time - Renter Private' => ['Full Time', 'Renter - Private', 2],
+        'Full Time - Renter Agent' => ['Full Time', 'Renter - Agent', 2],
+        'Full Time - Mortgage' => ['Full Time', 'Mortgage - Owner Occupied', 3],
         'Unspecified - Unspecified' => ['', '', 1],
     ]);
 
@@ -285,7 +273,7 @@ describe(PepperConsumer::class, function () {
     ) {
         $pepperConsumer = new PepperConsumer(Input::fromArray([
             'credit_history' => $creditHistory,
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer)->getRates()->{'Infringements'}->toBe($expected);
     })->with([
@@ -304,25 +292,25 @@ describe(PepperConsumer::class, function () {
             'employment_type' => $employmentType,
             'residential_status' => $residentialStatus,
             'credit_history' => $creditHistory,
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer)->getRates()
             ->{'Result (Before infringements - infringements)'}->toBe($expected);
     })->with([
-        'Casual - Mortgage - No Infringements' => ['Casual', 'Mortgage', 'No Infringements', 2],
-        'Casual - Boarder - No Infringements' => ['Casual', 'Boarder', 'No Infringements', 1],
-        'Part Time - Renter Private - No Infringements' => ['Part', 'Renter Private', 'No Infringements', 2],
-        'Full Time - Mortgage - No Infringements' => ['Full Time', 'Mortgage', 'No Infringements', 3],
+        'Casual - Mortgage - No Infringements' => ['Casual', 'Mortgage - Owner Occupied', 'No Infringements', 2],
+        'Casual - oarder - No Infringements' => ['Casual', 'Boarder', 'No Infringements', 1],
+        'Part Time - Renter Private - No Infringements' => ['Part', 'Renter - Private', 'No Infringements', 2],
+        'Full Time - Mortgage - No Infringements' => ['Full Time', 'Mortgage - Owner Occupied', 'No Infringements', 3],
 
-        'Casual - Mortgage - Paid Infringements' => ['Casual', 'Mortgage', 'Paid Infringements', 1],
+        'Casual - Mortgage - Paid Infringements' => ['Casual', 'Mortgage - Owner Occupied', 'Paid Infringements', 1],
         'Casual - Boarder - Paid Infringements' => ['Casual', 'Boarder', 'Paid Infringements', 1],
-        'Part Time - Renter Private - Paid Infringements' => ['Part Time', 'Renter Private', 'Paid Infringements', 1],
-        'Full Time - Mortgage - Paid Infringements' => ['Full Time', 'Mortgage', 'Paid Infringements', 2],
+        'Part Time - Renter Private - Paid Infringements' => ['Part Time', 'Renter - Private', 'Paid Infringements', 1],
+        'Full Time - Mortgage - Paid Infringements' => ['Full Time', 'Mortgage - Owner Occupied', 'Paid Infringements', 2],
 
-        'Casual - Mortgage - Unknown Infringements' => ['Casual', 'Mortgage', '', 1],
+        'Casual - Mortgage - Unknown Infringements' => ['Casual', 'Mortgage - Owner Occupied', '', 1],
         'Casual - Boarder - Unknown Infringements' => ['Casual', 'Boarder', '', 1],
-        'Part Time - Renter Private - Unknown Infringements' => ['Part Time', 'Renter Private', '', 1],
-        'Full Time - Mortgage - Unknown Infringements' => ['Full Time', 'Mortgage', '', 1],
+        'Part Time - Renter Private - Unknown Infringements' => ['Part Time', 'Renter - Private', '', 1],
+        'Full Time - Mortgage - Unknown Infringements' => ['Full Time', 'Mortgage - Owner Occupied', '', 1],
     ]);
 
     it('correctly identifies risk grades', function (
@@ -336,35 +324,35 @@ describe(PepperConsumer::class, function () {
             'employment_type' => $employmentType,
             'residential_status' => $residentialStatus,
             'credit_history' => $creditHistory,
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer->getRates())
             ->{'Motor Vehicle and Caravans Risk Grade'}->toBe($expectedMotorVehicleCaravanRiskGrade)
             ->{'Risk Grade'}->toBe($expectedRiskGrade);
     })->with([
-        'Casual - Mortgage - No Infringements' => ['Casual', 'Mortgage', 'No Infringements', 'B', 'B'],
+        'Casual - Mortgage - No Infringements' => ['Casual', 'Mortgage - Owner Occupied', 'No Infringements', 'B', 'B'],
         'Casual - Boarder - No Infringements' => ['Casual', 'Boarder', 'No Infringements', 'C', 'C'],
-        'Part Time - Renter Private - No Infringements' => ['Part', 'Renter Private', 'No Infringements', 'B', 'B'],
-        'Full Time - Mortgage - No Infringements' => ['Full Time', 'Mortgage', 'No Infringements', 'A', 'A'],
+        'Part Time - Renter Private - No Infringements' => ['Part', 'Renter - Private', 'No Infringements', 'B', 'B'],
+        'Full Time - Mortgage - No Infringements' => ['Full Time', 'Mortgage - Owner Occupied', 'No Infringements', 'A', 'A'],
 
-        'Casual - Mortgage - Paid Infringements' => ['Casual', 'Mortgage', 'Paid Infringements', 'C', 'C'],
+        'Casual - Mortgage - Paid Infringements' => ['Casual', 'Mortgage - Owner Occupied', 'Paid Infringements', 'C', 'C'],
         'Casual - Boarder - Paid Infringements' => ['Casual', 'Boarder', 'Paid Infringements', 'C', 'C'],
-        'Part Time - Renter Private - Paid Infringements' => ['Part Time', 'Renter Private', 'Paid Infringements', 'C', 'C'],
-        'Full Time - Mortgage - Paid Infringements' => ['Full Time', 'Mortgage', 'Paid Infringements', 'B', 'B'],
+        'Part Time - Renter Private - Paid Infringements' => ['Part Time', 'Renter - Private', 'Paid Infringements', 'C', 'C'],
+        'Full Time - Mortgage - Paid Infringements' => ['Full Time', 'Mortgage - Owner Occupied', 'Paid Infringements', 'B', 'B'],
 
-        'Casual - Mortgage - Unknown Infringements' => ['Casual', 'Mortgage', '', 'C', 'C'],
+        'Casual - Mortgage - Unknown Infringements' => ['Casual', 'Mortgage - Owner Occupied', '', 'C', 'C'],
         'Casual - Boarder - Unknown Infringements' => ['Casual', 'Boarder', '', 'C', 'C'],
-        'Part Time - Renter Private - Unknown Infringements' => ['Part Time', 'Renter Private', '', 'C', 'C'],
-        'Full Time - Mortgage - Unknown Infringements' => ['Full Time', 'Mortgage', '', 'C', 'C'],
+        'Part Time - Renter Private - Unknown Infringements' => ['Part Time', 'Renter - Private', '', 'C', 'C'],
+        'Full Time - Mortgage - Unknown Infringements' => ['Full Time', 'Mortgage - Owner Occupied', '', 'C', 'C'],
     ]);
 
     it('correctly identifies motorhome risk grades', function () {
         $pepperConsumer = new PepperConsumer(Input::fromArray([
             'sub_asset_type' => 'Caravan',
             'employment_type' => 'Part Time',
-            'residential_status' => 'Renter Private',
+            'residential_status' => 'Renter - Private',
             'credit_history' => 'Paid Infringements',
-        ])->toArray());
+        ]));
 
         expect($pepperConsumer->getRates())
             ->{'Motor Vehicle and Caravans Risk Grade'}->toBe('N/A')

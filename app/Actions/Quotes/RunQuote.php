@@ -133,10 +133,7 @@ class RunQuote
 
     public function saleType(SaleType $saleType): string
     {
-        return match ($saleType) {
-            SaleType::saleBuyback() => 'Sale & Buy Back',
-            default => $saleType->value
-        };
+        return $saleType->value;
     }
 
     public function residentialSituation(ResidentialSituation $residentialSituation): string

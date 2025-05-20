@@ -141,7 +141,7 @@ class KnockOut
 
     public function assessSaleBuyBack($vendorType)
     {
-        $this->vendorType = ($vendorType != 'Sale & Buy Back');
+        $this->vendorType = ($vendorType != 'Sale & Buyback');
     }
 
     public function assessCreditScore($creditScore)

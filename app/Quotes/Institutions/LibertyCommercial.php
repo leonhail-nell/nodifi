@@ -2,57 +2,15 @@
 
 namespace App\Quotes\Institutions;
 
-use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\LibertyCommercial\Calculations;
+use App\Quotes\Institutions\LibertyCommercial\Definitions;
 use App\Quotes\Institutions\LibertyCommercial\KnockOuts;
-use App\Quotes\Models\QuoteLender;
 
-class LibertyCommercial
+class LibertyCommercial extends Institution implements Definitions
 {
-    const LENDER_ESTABLISHMENT_FEE = 545;
-
-    const PPSR = 8;
-
-    const MONTHLY_ACCOUNT_FEE = 10;
-
-    const MINIMUM_BROKER_FEE = 0;
-
-    const MAX_AGE_EOT = 20;
-
-    const MAXIMUM_RATE_ADDONS = [
-        'A tiers' => 6,
-        'Non A tiers' => 10,
-    ];
-
-    protected $name = 'Liberty Commercial';
-
-    protected $logo = 'lender-logo-liberty';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
-    {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        $this->constants['ppsr'] = self::PPSR;
-        $this->constants['lender_establishment_fee'] = self::LENDER_ESTABLISHMENT_FEE;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
-        $this->constants['max_age_eot'] = self::MAX_AGE_EOT;
-        $this->constants['maximumRateAddons'] = self::MAXIMUM_RATE_ADDONS;
-        $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
-        $calc = new Calculations($this->input, $this->constants);
+        $calc = new Calculations($this->input);
         $knockouts = new KnockOuts();
 
         /**
@@ -73,8 +31,8 @@ class LibertyCommercial
         $knockouts->assessVendorType($this->input['vendor_type']);
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         if ($knockouts->proceed()) {
@@ -91,9 +49,9 @@ class LibertyCommercial
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => $calc->getEQFee(),
-                'PPSR Fee' => self::PPSR,
+                'PPSR Fee' => static::PPSR,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $rates['base']['base-rate'],
@@ -105,7 +63,7 @@ class LibertyCommercial
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $rates['max']['base-rate'],
@@ -117,19 +75,17 @@ class LibertyCommercial
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNaf(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => $this->constants['monthly_account_fee'],
-                'setup_risk_fee' => $calc->getTotalActualLenderFees() - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->getTotalActualLenderFees() - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';
         }
-
-        // dd($knockouts->summary(),$output);
 
         return $output;
     }

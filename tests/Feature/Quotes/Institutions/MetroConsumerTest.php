@@ -23,28 +23,13 @@ describe(MetroConsumer::class, function () {
             'residential_status' => $residentialStatus,
             'has_credit_score' => true,
             'credit_score_range' => $creditScore,
-        ])->toArray(), [
-            'client_age' => 0,
-            'min_broker_fee' => 0,
-            'max_broker_fee' => 0,
-            'ppsr' => 0,
-            'monthly_account_fee' => 0,
-            'vehicle_age' => 0,
-            'rate_add_ons' => [
-                'Non property owner' => [
-                    'Tier 1' => 1.0,
-                    'Tier 2' => 1.5,
-                    'Tier 3' => 2.0,
-                ],
-                'Electric Vehicle' => 0,
-            ],
-        ]);
+        ]));
 
         expect($metro->rateAddOns())->toBe($expected);
     })->with([
-        'Boarding or Living with Parents' => ['Boarding', 0, 2.0],
-        'Renter with low credit score' => ['Renter Agent', 600, 1.5],
-        'Renter with high credit score' => ['Renter Agent', 800, 1.0],
+        'Boarding or Living with Parents' => ['Boarder', 0, 2.0],
+        'Renter with low credit score' => ['Renter - Agent', 600, 1.5],
+        'Renter with high credit score' => ['Renter - Agent', 800, 1.0],
         'No input' => ['', 0, 1.5],
     ]);
 
@@ -59,22 +44,7 @@ describe(MetroConsumer::class, function () {
             'amount_required' => $amountRequired,
             'vehicle_condition' => $vehicleCondition,
             'property_owner' => 'Yes',
-        ])->toArray(), [
-            'client_age' => 0,
-            'min_broker_fee' => 0,
-            'max_broker_fee' => 0,
-            'ppsr' => 0,
-            'monthly_account_fee' => 0,
-            'vehicle_age' => 0,
-            'rate_add_ons' => [
-                'Non property owner' => [
-                    'Tier 1' => 0,
-                    'Tier 2' => 0,
-                    'Tier 3' => 0,
-                ],
-                'Electric Vehicle' => -1.0,
-            ],
-        ]);
+        ]));
 
         expect($metro->rateAddOns())->toBe($expected);
     })->with([
@@ -87,36 +57,24 @@ describe(MetroConsumer::class, function () {
     ]);
 
     it('correctly gets the rate collumn', function (
-        int $vehicleAge,
+        string $vehicleYear,
         string $vehicleCondition,
         string $expected,
     ) {
+        test()->travelTo('2025-05-09');
+
         $metro = new Calculations(Input::fromArray([
             'vehicle_condition' => $vehicleCondition,
-        ])->toArray(), [
-            'client_age' => 0,
-            'min_broker_fee' => 0,
-            'max_broker_fee' => 0,
-            'ppsr' => 0,
-            'monthly_account_fee' => 0,
-            'vehicle_age' => $vehicleAge,
-            'rate_add_ons' => [
-                'Non property owner' => [
-                    'Tier 1' => 0,
-                    'Tier 2' => 0,
-                    'Tier 3' => 0,
-                ],
-                'Electric Vehicle' => 0.0,
-            ],
-        ]);
+            'vehicle_year' => $vehicleYear,
+        ]));
 
         expect($metro->getRatesColumn())->toBe($expected);
     })->with([
-        'New vehicle condition' => [1, 'New', 'New'],
-        '0-2 years vehicle age' => [2, 'Used', '0-2 years'],
-        '3-5 years vehicle age' => [4, 'Used', '3-5 years'],
-        '6+ years vehicle age' => [8, 'Used', '6+'],
-        'No input' => [0, '', '0-2 years'],
+        'New vehicle condition' => ['2024', 'New', 'New'],
+        '0-2 years vehicle age' => ['2023', 'Used', '0-2 years'],
+        '3-5 years vehicle age' => ['2021', 'Used', '3-5 years'],
+        '6+ years vehicle age' => ['2017', 'Used', '6+'],
+        'No input' => ['', '', '0-2 years'],
     ]);
 
     it('correctly gets the over rate', function (
@@ -128,28 +86,13 @@ describe(MetroConsumer::class, function () {
             'residential_status' => $residentialStatus,
             'has_credit_score' => true,
             'credit_score_range' => $creditScore,
-        ])->toArray(), [
-            'client_age' => 0,
-            'min_broker_fee' => 0,
-            'max_broker_fee' => 0,
-            'ppsr' => 0,
-            'monthly_account_fee' => 0,
-            'vehicle_age' => 0,
-            'rate_add_ons' => [
-                'Non property owner' => [
-                    'Tier 1' => 0,
-                    'Tier 2' => 0,
-                    'Tier 3' => 0,
-                ],
-                'Electric Vehicle' => 0.0,
-            ],
-        ]);
+        ]));
 
         expect($metro->oversRate())->toBe($expected);
     })->with([
-        'Tier 1' => ['Renter Agent', 800, .95],
-        'Tier 2' => ['Renter Agent', 600, .90],
-        'Tier 3' => ['Boarding', 0, .90],
+        'Tier 1' => ['Renter - Agent', 800, .95],
+        'Tier 2' => ['Renter - Agent', 600, .90],
+        'Tier 3' => ['Boarder', 0, .90],
         'No input' => ['', 0, .90],
     ]);
 });

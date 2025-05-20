@@ -147,6 +147,6 @@ class KnockOuts
 
     public function assessVendorType($vendorType)
     {
-        $this->noSaleAndBuyBack = ($vendorType !== 'Sale & Buy Back');
+        $this->noSaleAndBuyBack = ($vendorType !== 'Sale & Buyback');
     }
 }

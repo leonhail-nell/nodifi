@@ -44,7 +44,7 @@ describe(WisrAuto::class, function () {
         $wisr = new Calculations(Input::fromArray([
             'asset_broker' => $assetBroker,
             'customer_discount_rate' => $customerDiscountRate,
-        ])->toArray(), ['requested_broker_fee' => 100]);
+        ]), ['requested_broker_fee' => 100]);
 
         expect($wisr->getDiscountApplied())->toBe($discountApplied);
     })->with([

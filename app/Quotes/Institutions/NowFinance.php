@@ -2,49 +2,15 @@
 
 namespace App\Quotes\Institutions;
 
-use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\NowFinance\Calculations;
+use App\Quotes\Institutions\NowFinance\Definitions;
 use App\Quotes\Institutions\NowFinance\KnockOut;
-use App\Quotes\Models\QuoteLender;
 
-class NowFinance
+class NowFinance extends Institution implements Definitions
 {
-    const MINIMUM_BROKER_FEE = 0;
-
-    const LENDER_FEE = 495;
-
-    const PPSR = 0;
-
-    const MONTHLY_ACCOUNT_FEE = 0;
-
-    protected $name = 'Now Finance';
-
-    protected $logo = 'lender-logo-now-finance';
-
-    protected $model;
-
-    protected $constants;
-
-    public function __construct(protected $input)
-    {
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        $this->constants['minimum_broker_fee'] = self::MINIMUM_BROKER_FEE;
-        $this->constants['lender_fee'] = self::LENDER_FEE;
-        $this->constants['ppsr'] = self::PPSR;
-        $this->constants['monthly_account_fee'] = self::MONTHLY_ACCOUNT_FEE;
-        $this->constants['vehicle_age'] = InputHelper::getVehicleAge($this->input);
-        $this->constants['is_asset_broker'] = InputHelper::isAssetBroker($this->input);
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
     public function getOutput()
     {
-        $calc = new Calculations($this->input, $this->constants);
+        $calc = new Calculations($this->input);
         $knockouts = new KnockOut();
 
         // /**
@@ -61,13 +27,13 @@ class NowFinance
         $knockouts->assessMinLoanSize($calc->getNAF(), $calc->getMinimumLoanAmount());
         $knockouts->assessSaleBuyBack($this->input['vendor_type']);
         $knockouts->assessCreditScore($this->input['credit_score_range']);
-        $knockouts->assessAgeEOT($this->constants['vehicle_age'], $calc->getMaxAgeEOT());
-        $knockouts->assessAgeSOT($this->constants['vehicle_age'], $calc->getMaxAgeSOT());
+        $knockouts->assessAgeEOT($this->input->securityAge(), $calc->getMaxAgeEOT());
+        $knockouts->assessAgeSOT($this->input->securityAge(), $calc->getMaxAgeSOT());
         $knockouts->assessMinLoanTerm($calc->getActualTerm(), $calc->getNAF());
 
         $output = [];
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->logo;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = ['Please check with lender.'];
 
         if ($knockouts->proceed()) {
@@ -84,9 +50,9 @@ class NowFinance
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
                 'Risk Fee' => 0,
-                'PPSR Fee' => self::PPSR,
+                'PPSR Fee' => static::PPSR,
             ];
             $output['base_rate_payment'] = [
                 'Base Rate' => $rates['base']['base-rate'],
@@ -98,7 +64,7 @@ class NowFinance
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['max_rate_payment'] = [
                 'Base Rate' => $rates['max']['base-rate'],
@@ -110,22 +76,20 @@ class NowFinance
                 'Broker Fee' => $calc->getActualBrokerFee(),
                 'NAF' => $calc->getNAF(),
                 'Balloon' => $calc->getResidualAmount(),
-                'Account Fee' => $this->constants['monthly_account_fee'],
+                'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             ];
             $output['comparison_rate'] = [
                 'Customer Rate' => $calc->getComparisonRate(),
             ];
 
             $output['variables'] = [
-                'ppsr' => self::PPSR,
-                'monthly_account_fee' => $this->constants['monthly_account_fee'],
-                'setup_risk_fee' => $calc->getTotalActualFees() - self::PPSR,
+                'ppsr' => static::PPSR,
+                'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+                'setup_risk_fee' => $calc->getTotalActualFees() - static::PPSR,
             ];
         } else {
             $output['quotable'] = 'No';
         }
-
-        // dd($knockouts->summary(), $output);
 
         return $output;
     }

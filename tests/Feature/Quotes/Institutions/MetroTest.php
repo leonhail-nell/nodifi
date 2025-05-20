@@ -23,7 +23,7 @@ describe(Metro::class, function () {
     ) {
         $metro = new Metro(Input::fromArray([
             'amount_required' => $amountRequired,
-        ])->toArray());
+        ]));
 
         expect($metro->getKnockOuts())->{'Loan Size'}->toBe($expected);
     })->with([
@@ -52,7 +52,7 @@ describe(Metro::class, function () {
             'vehicle_condition' => $vehicleCondition,
             'electric_vehicle' => $electricVehicle,
             'property_owner' => $propertyOwner,
-        ])->toArray());
+        ]));
 
         expect($metro->getRateLoadings())->toBe($expected);
     })->with([

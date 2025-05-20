@@ -2,25 +2,16 @@
 
 namespace App\Quotes\Institutions;
 
-use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Helpers\Quote;
-use App\Quotes\Models\QuoteLender;
+use App\Quotes\Institutions\AMMF\Definitions;
 use App\Quotes\Models\QuoteLenderVariable;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class AMMF
+class AMMF extends Institution implements Definitions
 {
-    const MONTHLY_ACCOUNT_FEE = 5;
-
-    const PPSR = 6;
-
-    const ESTABLISHMENT_FEE = 495;
-
-    const ESTABLISHMENT_FEE_BOAT_TRAILERED = 495;
-
     protected $model;
 
     protected $name = 'AMMF';
@@ -67,35 +58,15 @@ class AMMF
 
     protected $base_rate_per;
 
-    public function __construct(protected Input $input)
+    public function getAMMFAllowableResidualsTable(): Collection
     {
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->input['customer_discount_rate'] = (isset($this->input['customer_discount_rate'])) ? $this->input['customer_discount_rate'] : 0;
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        Cache::put(
-            'AMMFAllowableResidualsTable',
-            DB::connection('quotes')->table('ammf_allowable_residuals')->get(),
-            120
-        );
-    }
-
-    public function getModel()
-    {
-        return $this->model;
-    }
-
-    public function getAMMFAllowableResidualsTable()
-    {
-        return collect(Cache::get('AMMFAllowableResidualsTable', function () {
-            DB::connection('quotes')->table('ammf_allowable_residuals')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('ammf_allowable_residuals')->get());
     }
 
     public function getOutput()
     {
-        $output['name'] = $this->name;
-        $output['logoClass'] = QuoteLender::where('name', $this->name)->value('logo_class');
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -218,7 +189,7 @@ class AMMF
             $rules += 1;
         }
 
-        if ((! in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) && $this->input['property_owner'] != 'Yes') && ($this->getDeposit() * 100) < 25) { // If non-prop owner - 25% deposit
+        if ($this->input->isPropertyOwner() === false && ($this->getDeposit() * 100) < 25) { // If non-prop owner - 25% deposit
             $rules += 1;
         }
 
@@ -286,7 +257,7 @@ class AMMF
 
         $maxTerm = match (true) {
             $naf >= 35000
-                && $this->isPropertyOwner()
+                && $this->input->isPropertyOwner()
                 && in_array($this->input['sub_asset_type'], ['Jetski', 'Boat - Trailered']) => 84,
 
             $naf >= 10000
@@ -424,7 +395,7 @@ class AMMF
         } else {
             switch ($type) {
                 case 'max':
-                    return ($this->input['asset_broker'] == 'Yes') ? 1.1 * $this->max_comm_ex_gst : 0;
+                    return $this->input->isAssetBroker() ? 1.1 * $this->max_comm_ex_gst : 0;
 
                 case 'actual':
                     return 1.1 * $this->actual_comm_ex_gst;
@@ -450,7 +421,7 @@ class AMMF
         if ($this->input['loan_product'] == 'Commercial Asset') {
             return $this->maximum_rate;
         } else {
-            return ($this->input['asset_broker'] == 'Yes')
+            return $this->input->isAssetBroker()
                 ? $this->maximum_rate
                 : $this->maximum_rate - 2;
         }
@@ -571,11 +542,6 @@ class AMMF
         return (in_array($this->input['sub_asset_type'], ['Jetski', 'Boat - Trailered', 'Boat - Moarded']))
                 ? 30
                 : 15;
-    }
-
-    private function isPropertyOwner(): bool
-    {
-        return in_array($this->input['residential_status'], ['Own Outright', 'Mortgage']) || $this->input['property_owner'] === 'Yes';
     }
 
     private function getEmploymentRequirementsStatus(int $threshold)
@@ -814,7 +780,7 @@ class AMMF
         if ($this->input['loan_product'] == 'Commercial Asset') {
             return (float) ($this->input['requested_writing_rate']);
         } else {
-            return ($this->input['asset_broker'] == 'Yes')
+            return ($this->input->isAssetBroker())
                 ? ($this->maximum_rate - (float) ($this->input['customer_discount_rate']))
                 : $this->maximum_rate - 2;
         }

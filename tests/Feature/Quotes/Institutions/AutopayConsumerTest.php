@@ -22,27 +22,13 @@ describe(Calculations::class, function () {
     ) {
         $autopay = new Calculations(Input::fromArray([
             'property_owner' => $propertyOwner,
-        ])->toArray());
+        ]));
 
         expect($autopay->rateLoadings())->toBe($expected);
     })->with([
         'Non property owner' => ['No', 3.0],
         'A property owner' => ['Yes', 1.5],
         'No inputs' => ['', 3.0],
-    ]);
-
-    it('identifies an asset broker', function (
-        string $assetBroker,
-        bool $expected,
-    ) {
-        $autopay = new Calculations(Input::fromArray([
-            'asset_broker' => $assetBroker,
-        ])->toArray());
-        expect($autopay->isAssetBroker())->toBe($expected);
-    })->with([
-        'An Asset Broker' => ['Yes', true],
-        'Non Asset Broker' => ['No', false],
-        'No inputs' => ['', false],
     ]);
 
     it('gets the correct discount for an asset broker', function (
@@ -53,7 +39,7 @@ describe(Calculations::class, function () {
         $autopay = new Calculations(Input::fromArray([
             'asset_broker' => $assetBroker,
             'customer_discount_rate' => $discount,
-        ])->toArray());
+        ]));
         expect($autopay->getDiscount())->toBe($expected);
     })->with([
         'An asset broker with 3 customer discount' => ['Yes', 3, 2.0],
@@ -76,7 +62,7 @@ describe(Calculations::class, function () {
 
         $autopay = new Calculations(Input::fromArray([
             'asset_broker' => 'Yes',
-        ])->toArray());
+        ]));
 
         expect($autopay->getMaxRate())->toBe(6.23);
     });
@@ -94,7 +80,7 @@ describe(Calculations::class, function () {
 
         $autopay = new Calculations(Input::fromArray([
             'asset_broker' => 'Yes',
-        ])->toArray());
+        ]));
 
         expect($autopay->getBaseRate())->toBe(4.23);
     });
@@ -112,7 +98,7 @@ describe(Calculations::class, function () {
 
         $autopay = new Calculations(Input::fromArray([
             'asset_broker' => 'No',
-        ])->toArray());
+        ]));
 
         expect($autopay->getMaxRate())->toBe(1.23);
         expect($autopay->getBaseRate())->toBe(1.23);

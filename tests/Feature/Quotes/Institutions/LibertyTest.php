@@ -24,7 +24,7 @@ describe(Liberty::class, function () {
     });
 
     it('correctly identifies equalisation fee', function (array $input, float $expected) {
-        $liberty = new Liberty(Input::fromArray($input)->toArray());
+        $liberty = new Liberty(Input::fromArray($input));
 
         $liberty->getOutput();
 
@@ -38,7 +38,7 @@ describe(Liberty::class, function () {
                 'term_current_employment' => 5,
                 'term_previous_employment' => 20,
                 'credit_history' => 'No Infringements',
-                'residential_status' => 'Mortgage',
+                'residential_status' => 'Mortgage - Owner Occupied',
                 'term_current_residential' => 12,
             ],
             1000.0,
@@ -51,7 +51,7 @@ describe(Liberty::class, function () {
                 'term_current_employment' => 6,
                 'term_previous_employment' => 30,
                 'credit_history' => 'No Infringements',
-                'residential_status' => 'Renter Private',
+                'residential_status' => 'Renter - Private',
                 'term_current_residential' => 1,
             ],
             4500.0,
@@ -64,7 +64,7 @@ describe(Liberty::class, function () {
                 'term_current_employment' => 1,
                 'term_previous_employment' => 10,
                 'credit_history' => 'Paid Infringements',
-                'residential_status' => 'Mortagage',
+                'residential_status' => 'Mortagage - Owner Occupied',
                 'term_current_residential' => 27,
             ],
             5000.0,

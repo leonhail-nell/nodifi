@@ -4,10 +4,8 @@ namespace App\Quotes\Institutions\FirstMac;
 
 use App\Quotes\Helpers\Common as CommonHelper;
 
-class MaxComms
+class MaxComms implements Definitions
 {
-    const COST_CAPITAL = 0.1;
-
     protected $loan_amount;
 
     protected $term;
@@ -19,8 +17,6 @@ class MaxComms
     protected $payment_terms;
 
     protected $num_months;
-
-    protected $cost_capital;
 
     protected $naf;
 
@@ -50,7 +46,7 @@ class MaxComms
     {
         $diffInPayment = $this->paymentAtCustomerRate() - $this->paymentAtBaseRate();
 
-        return round(-CommonHelper::pv(self::COST_CAPITAL / 12, $this->term, $diffInPayment, 0, 0), 2);
+        return round(-CommonHelper::pv(static::COST_CAPITAL / 12, $this->term, $diffInPayment, 0, 0), 2);
     }
 
     public function getCommissionSplitExGST()

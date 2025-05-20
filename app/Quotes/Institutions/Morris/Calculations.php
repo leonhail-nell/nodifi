@@ -3,17 +3,14 @@
 namespace App\Quotes\Institutions\Morris;
 
 use AllowDynamicProperties;
+use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use Illuminate\Support\Facades\DB;
 
 #[AllowDynamicProperties]
-class Calculations
+class Calculations implements Definitions
 {
-    protected $input;
-
-    protected $constant;
-
     protected $vehicle_age;
 
     protected $product;
@@ -30,10 +27,9 @@ class Calculations
 
     protected $residual_amount;
 
-    public function __construct($input, $constant)
+    public function __construct(protected Input $input)
     {
         $this->input = $input;
-        $this->constant = $constant;
 
         $this->vehicle_age = InputHelper::getVehicleAge($this->input);
         $this->product = $this->getProductTable();
@@ -53,12 +49,12 @@ class Calculations
 
     public function getTotalActualFees()
     {
-        return $this->lender_fee + $this->constant['ppsr'];
+        return $this->lender_fee + static::PPSR;
     }
 
     public function getActualBrokerFee()
     {
-        return min($this->constant['maximum_broker_fee'], $this->input['requested_broker_fee']);
+        return min(static::MAX_BROKER_FEE, $this->input['requested_broker_fee']);
     }
 
     public function getActualTerm()
@@ -139,7 +135,6 @@ class Calculations
 
     public function getMaxEarnNetOfGst($index)
     {
-        // echo $this->input['amount_required'] .' * ' .$this->getBrokerageLoadingRates()[$index]; echo "<br>";
         return $this->input['amount_required'] * $this->getBrokerageLoadingRates()[$index] / 100;
     }
 
@@ -206,7 +201,7 @@ class Calculations
             $pv = $this->input['amount_required'];
         }
 
-        $monthly_payment = CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->payment_terms) + $this->constant['monthly_account_fee'];
+        $monthly_payment = CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->payment_terms) + static::MONTHLY_ACCOUNT_FEE;
 
         return number_format((float) $monthly_payment, 2, '.', '');
     }
@@ -262,13 +257,12 @@ class Calculations
         $applicableRow = ($this->product === 'Streamline' || $this->product === 'Primary') ? 'Streamline and Primary' : 'Prem and Prem Plus';
 
         if ($productCanHaveBaloon == 'Yes') {
-            return $this->constant['residual_table'][$applicableRow][$termColumn];
+            return static::RESIDUAL_TABLE[$applicableRow][$termColumn];
         }
     }
 
     private function getMaxAllowableResidual()
     {
-        // dd("here",$this->input['amount_required'], $this->getResidualAmount());
         return ($this->input['amount_required'] * $this->getResidualAmount()) / 100;
     }
 
@@ -294,7 +288,6 @@ class Calculations
 
     private function getMaxEarnNaf($index)
     {
-        // echo $this->getMaxEarnNetOfGst($index); echo "<br>";
         return $this->input['amount_required'] + $this->getMaxEarnNetOfGst($index);
     }
 

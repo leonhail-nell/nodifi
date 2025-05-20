@@ -4,27 +4,17 @@ namespace App\Quotes\Institutions;
 
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Models\QuoteLender;
-use Illuminate\Support\Facades\Cache;
+use App\Quotes\Institutions\Westpac\Definitions;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class Westpac
+class Westpac extends Institution implements Definitions
 {
-    const PPSR = 0;
-
-    const MONTHLY_ACCOUNT_FEE = 0;
-
-    const MAX_ALLOWABLE_LTV = 130;
-
     public static $private_sale_fee = 0;
 
     public static $maximum_broker_fee = 0;
 
     public static $lender_fee = 500;
-
-    protected $model;
-
-    protected $name = 'Westpac';
 
     protected $naf;
 
@@ -60,47 +50,20 @@ class Westpac
 
     protected $payment_terms;
 
-    public function __construct(protected $input)
+    public function getWestpacBaseRatesTable(): Collection
     {
-        $this->input['nvic'] = (isset($this->input['nvic'])) ? $this->input['nvic'] : '';
-        $this->model = QuoteLender::where('name', $this->name)->first();
-
-        if (! Cache::has('WestpacBaseRatesTable')) {
-            Cache::put(
-                'WestpacBaseRatesTable', DB::connection('quotes')->table('westpac_base_rates')->get(), 120
-            );
-        }
-
-        if (! Cache::has('WestpacResidualsAmountTable')) {
-            Cache::put(
-                'WestpacResidualsAmountTable', DB::connection('quotes')->table('westpac_residuals_amount')->get(), 120
-            );
-        }
+        return once(fn () => DB::connection('quotes')->table('westpac_base_rates')->get());
     }
 
-    public function getModel()
+    public function getWestpacResidualsAmountTable(): Collection
     {
-        return $this->model;
-    }
-
-    public function getWestpacBaseRatesTable()
-    {
-        return collect(Cache::get('WestpacBaseRatesTable', function () {
-            DB::connection('quotes')->table('westpac_base_rates')->get();
-        }));
-    }
-
-    public function getWestpacResidualsAmountTable()
-    {
-        return collect(Cache::get('WestpacResidualsAmountTable', function () {
-            DB::connection('quotes')->table('westpac_residuals_amount')->get();
-        }));
+        return once(fn () => DB::connection('quotes')->table('westpac_residuals_amount')->get());
     }
 
     public function getOutput()
     {
-        $output['name'] = $this->name;
-        $output['logoClass'] = $this->model->logo_class;
+        $output['name'] = $this->lender->name;
+        $output['logoClass'] = $this->lender->logo_class;
         $output['supportingDocs'] = $this->getSupportingDocs();
 
         $globalKnockOuts = InputHelper::getGlobalKnockOuts($this->input);
@@ -133,14 +96,6 @@ class Westpac
         // Quotable?
         $output['quotable'] = 'No';
 
-        /**
-         * Uncomment below 2 lines of code if we encountered again the issue about Westpac not being quoted when the asset_type is Heavy Vehicle or Other Equipment
-         *
-         * by: vianca
-         */
-        // $exclude_knockout = $this->isNotQuoted(["Heavy Vehicles","Other Equipment"]);
-        // $knockouts = ($exclude_knockout) ? ['Fail'] : $this->getKnockOuts();
-
         $knockouts = $this->getKnockOuts();
 
         if (! in_array('Fail', $knockouts)) {
@@ -161,7 +116,7 @@ class Westpac
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
             'Risk Fee' => 0,
             'PPSR Fee' => 0,
         ];
@@ -177,7 +132,7 @@ class Westpac
             'Broker Fee' => $this->actual_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         // Max Rate Payment
@@ -191,16 +146,15 @@ class Westpac
             'Broker Fee' => self::$maximum_broker_fee,
             'NAF' => $this->naf,
             'Balloon' => $this->residual_amount,
-            'Account Fee' => self::MONTHLY_ACCOUNT_FEE,
+            'Account Fee' => static::MONTHLY_ACCOUNT_FEE,
         ];
 
         $output['variables'] = [
-            'ppsr' => self::PPSR,
-            'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
-            'setup_risk_fee' => $this->total_actual_lender_fees - self::PPSR,
+            'ppsr' => static::PPSR,
+            'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
+            'setup_risk_fee' => $this->total_actual_lender_fees - static::PPSR,
         ];
 
-        // dd($knockouts, $output);
         return $output;
     }
 
@@ -239,7 +193,7 @@ class Westpac
         $nper = $this->actual_term;
         $pv = $this->naf;
         $fv = ($this->residual_amount) ? $this->residual_amount : 0;
-        $fee = self::MONTHLY_ACCOUNT_FEE;
+        $fee = static::MONTHLY_ACCOUNT_FEE;
 
         return CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->payment_terms) + $fee;
     }
@@ -353,7 +307,7 @@ class Westpac
 
     private function getLTVKnockoutStatus()
     {
-        return ($this->getLTVApplicable() > self::MAX_ALLOWABLE_LTV) ? 'Fail' : 'Pass';
+        return ($this->getLTVApplicable() > static::MAX_ALLOWABLE_LTV) ? 'Fail' : 'Pass';
     }
 
     private function getLeisureGoodsKnockOutStatus()
@@ -442,7 +396,7 @@ class Westpac
                 $U33 = 'Pass';
             }
 
-            if ($this->input['vendor_type'] === 'Sale & Buy Back' || $this->input['vendor_type'] === 'Refinance') {
+            if ($this->input['vendor_type'] === 'Sale & Buyback' || $this->input['vendor_type'] === 'Refinance') {
                 $U34 = 'Fail';
             } else {
                 $U34 = 'Pass';
@@ -583,15 +537,6 @@ class Westpac
 
     private function getActualBrokerFee()
     {
-        /* if ($this->input['requested_broker_fee'] < 385)
-         {
-             return 385;
-         }
-         if ($this->input['requested_broker_fee'] > self::$maximum_broker_fee)
-         {
-             return self::$maximum_broker_fee;
-         }*/
-
         if ($this->isSelfDec() == 'Yes') {
             return 350;
         }
@@ -602,10 +547,10 @@ class Westpac
     private function getTotalActualFees()
     {
         if ($this->input['vendor_type'] == 'Dealer') {
-            return (self::$lender_fee + self::PPSR) - $this->actual_broker_fee;
+            return (self::$lender_fee + static::PPSR) - $this->actual_broker_fee;
         }
 
-        return (self::$lender_fee + self::$private_sale_fee + self::PPSR) - $this->actual_broker_fee;
+        return (self::$lender_fee + self::$private_sale_fee + static::PPSR) - $this->actual_broker_fee;
     }
 
     private function getBaseRate()
@@ -668,8 +613,6 @@ class Westpac
             }
         }
 
-        // dd($asset_type,$amount,$column);
-
         $rate_row = $this->getWestpacBaseRatesTable()->where('asset_type', $asset_type)
             ->where('amount', $amount)
             ->where('column', $column)
@@ -677,9 +620,9 @@ class Westpac
 
         if (! empty($rate_row)) {
             return $rate_row->rate + $this->getRateLoadings();
-        } else {
-            exit('Error Ref: Westpac cannot find base rate in database');
         }
+
+        return 0;
     }
 
     private function getBrokerageLoadingRates()
