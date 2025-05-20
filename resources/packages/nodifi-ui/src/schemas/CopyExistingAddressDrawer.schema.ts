@@ -6,6 +6,7 @@ export const copyExistingAddressDrawerSchema = z
   .object({
     type: z.string().or(z.null()),
     situation: z.string().or(z.null()),
+    sharedOwnership: z.boolean().or(z.null()),
     addressId: z.string(),
     startDate: z.date().or(z.null()),
     endDate: z.date().or(z.null()),

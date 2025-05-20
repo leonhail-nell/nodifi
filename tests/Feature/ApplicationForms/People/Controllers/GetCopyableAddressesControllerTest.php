@@ -79,3 +79,45 @@ it('handles addresses with no occupancy associated to it', function () {
                 ->toHaveCount(1);
         });
 });
+
+it('excludes addresses that are already occupied by the person', function () {
+    $actor = $this->resolveActor('user');
+
+    Passport::actingAs($actor);
+
+    $application = Application::factory()->withPeople()->create([
+        'owner_user_id' => $actor->id,
+    ]);
+
+    Address::factory()
+        ->for($application)
+        ->has(Occupancy::factory()
+            ->for($application)
+            ->for($application->people->first())
+        )
+        ->create();
+
+    Address::factory()
+        ->for($application)
+        ->has(Occupancy::factory()
+            ->for($application)
+        )
+        ->create();
+
+    Address::factory()
+        ->for($application)
+        ->has(Occupancy::factory()
+            ->for($application)
+        )
+        ->create();
+
+    getJson(route('api.v2.applications.forms.people.copyable-addresses', [
+        'application' => $application->guid,
+        'person' => $application->people->first()->id,
+    ]))
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response->json())
+                ->toHaveCount(2);
+        });
+});

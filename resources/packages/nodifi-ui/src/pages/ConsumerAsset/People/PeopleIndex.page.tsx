@@ -347,7 +347,7 @@ export const PeopleIndex = () => {
             hasCurrentAddress={hasCurrentAddress}
             prefilledEndDate={earliestOccupancyStartDate}
           />
-          <CopyExistingAddressDrawer personId={personId} />
+          <CopyExistingAddressDrawer personId={personId} hasCurrentAddress={hasCurrentAddress} />
           <CopyApplicantAddressHistoryDrawer personId={personId} />
         </FormProvider>
       </PageContent>

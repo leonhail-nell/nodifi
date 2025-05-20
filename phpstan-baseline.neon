@@ -1356,16 +1356,6 @@ parameters:
 			path: app/ApplicationForms/People/Controllers/ChangeRoleController.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Occupancy\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Occupancy\\>\\:\\:\\$address\\.$#"
-			count: 1
-			path: app/ApplicationForms/People/Controllers/CopyAddressController.php
-
-		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Person\\>\\:\\:\\$occupancies\\.$#"
-			count: 1
-			path: app/ApplicationForms/People/Controllers/CopyAddressHistoryController.php
-
-		-
 			message: "#^Parameter \\$content of function response expects array\\|Illuminate\\\\Contracts\\\\View\\\\View\\|string\\|null, App\\\\ApplicationForms\\\\People\\\\Data\\\\Responses\\\\OccupancyData given\\.$#"
 			count: 1
 			path: app/ApplicationForms/People/Controllers/CreateAddressController.php

@@ -19,6 +19,9 @@ export const useCopyExistingAddress = () => {
       queryClient.invalidateQueries({
         queryKey: QueryKeys.applications.forms.people.show(application, people),
       });
+      queryClient.invalidateQueries({
+        queryKey: QueryKeys.applications.forms.assetAndLiabilities.all(application),
+      });
     },
   });
 };

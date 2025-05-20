@@ -1,8 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, Stack, TextField } from '@mui/material';
+import { Autocomplete, Stack, TextField, ToggleButton } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { NodifiEnumValuesOccupancySituation, NodifiEnumValuesResidentialSituation } from '@nodifi/types';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { DateFormat, Modal } from '../../../constants';
@@ -11,12 +11,14 @@ import { useNotifications } from '../../../providers/NotificationsProvider';
 import { CopyExistingAddressDrawerSchemaType, copyExistingAddressDrawerSchema } from '../../../schemas';
 import { BaseDrawer } from '../../common/BaseDrawer/BaseDrawer.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
+import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
 interface CopyExistingAddressDrawerProps {
   personId?: string;
+  hasCurrentAddress?: boolean;
 }
 
-export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawerProps) => {
+export const CopyExistingAddressDrawer = ({ personId, hasCurrentAddress = false }: CopyExistingAddressDrawerProps) => {
   const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.PeopleCopyExistingAddress);
   const addresses = useCopyableAddresses(application, personId);
@@ -27,6 +29,7 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
     defaultValues: {
       type: null,
       situation: null,
+      sharedOwnership: null,
       addressId: '',
       startDate: null,
       endDate: null,
@@ -37,14 +40,29 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
     control,
     watch,
     reset,
+    setValue,
     formState: { errors },
     handleSubmit,
   } = methods;
 
-  const startDate = watch('startDate');
-  const type = watch('type');
+  const { startDate, addressId, type, sharedOwnership } = watch();
 
   const hideEndDate = type === NodifiEnumValuesOccupancySituation.Current || type === null;
+
+  const selectedAddress = useMemo(
+    () => addresses.data?.find((address) => address.id === addressId),
+    [addresses.data, addressId]
+  );
+
+  const occupancySituationOptions = useMemo(
+    () =>
+      hasCurrentAddress
+        ? Object.values(NodifiEnumValuesOccupancySituation).filter(
+            (o) => o !== NodifiEnumValuesOccupancySituation.Current
+          )
+        : Object.values(NodifiEnumValuesOccupancySituation),
+    [hasCurrentAddress]
+  );
 
   const handleCopyExistingAddress = useCallback(() => {
     if (!application || !personId) {
@@ -84,6 +102,22 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
     close();
   };
 
+  const handleChangeSharedOwnership = useCallback(
+    (_: React.MouseEvent<HTMLElement>, value: boolean) => {
+      if (!value) {
+        setValue('situation', null);
+        setValue('endDate', null);
+        setValue('startDate', null);
+        return;
+      }
+
+      setValue('situation', selectedAddress?.situation ?? null);
+      setValue('endDate', selectedAddress?.endDate ? new Date(selectedAddress?.endDate) : null);
+      setValue('startDate', selectedAddress?.startDate ? new Date(selectedAddress?.startDate) : null);
+    },
+    [setValue, selectedAddress]
+  );
+
   return (
     <BaseDrawer
       title={'Copy Existing Address'}
@@ -120,7 +154,7 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
                       onChange(data);
                     }}
                     value={value ?? null}
-                    options={Object.values(NodifiEnumValuesOccupancySituation)}
+                    options={occupancySituationOptions}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                   />
                 )}
@@ -155,29 +189,51 @@ export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawe
             )}
           />
 
-          <FieldWrapper
-            label="Situation"
-            fieldId="situation"
-            error={!!errors.situation}
-            errorMessage={errors.situation?.message}
-            renderField={(error) => (
-              <Controller
-                control={control}
-                name="situation"
-                render={({ field: { ref, onChange, value, ...field } }) => (
-                  <Autocomplete
-                    id="situation"
-                    onChange={(_, data) => {
-                      onChange(data);
-                    }}
-                    value={value ?? null}
-                    options={Object.values(NodifiEnumValuesResidentialSituation)}
-                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                  />
-                )}
-              />
-            )}
-          />
+          {type === NodifiEnumValuesOccupancySituation.Current && (
+            <FieldWrapper
+              label="Does the individual own this asset and expense with the other individual?"
+              fieldId="sharedOwnership"
+              error={!!errors.sharedOwnership}
+              errorMessage={errors.sharedOwnership?.message}
+              renderField={(_, id) => (
+                <ToggleButtonField
+                  control={control}
+                  name={'sharedOwnership'}
+                  id={id}
+                  onChange={handleChangeSharedOwnership}
+                >
+                  <ToggleButton value={true}>Yes</ToggleButton>
+                  <ToggleButton value={false}>No</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+          )}
+
+          {!sharedOwnership && (
+            <FieldWrapper
+              label="Situation"
+              fieldId="situation"
+              error={!!errors.situation}
+              errorMessage={errors.situation?.message}
+              renderField={(error) => (
+                <Controller
+                  control={control}
+                  name="situation"
+                  render={({ field: { ref, onChange, value, ...field } }) => (
+                    <Autocomplete
+                      id="situation"
+                      onChange={(_, data) => {
+                        onChange(data);
+                      }}
+                      value={value ?? null}
+                      options={Object.values(NodifiEnumValuesResidentialSituation)}
+                      renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                    />
+                  )}
+                />
+              )}
+            />
+          )}
 
           <FieldWrapper
             label="Start Date"

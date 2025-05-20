@@ -33,6 +33,13 @@ beforeEach(function () {
             ->create()
     );
 
+    $this->personToCopy->occupancies()->save(
+        Occupancy::factory()
+            ->for($this->application)
+            ->withInvestmentPropertyFinancials()
+            ->create()
+    );
+
     $this->application->people()->save(
         $this->personToCopyTo = Person::factory()->create()
     );
@@ -72,7 +79,7 @@ describe(CopyAddressHistoryController::class, function () {
         )
             ->assertOk();
 
-        expect($this->personToCopyTo->occupancies)->toHaveCount(2);
+        expect($this->personToCopyTo->occupancies)->toHaveCount(3);
 
         expect($this->personToCopyTo->occupancies->first())
             ->occupancy_situation->toBe(OccupancySituation::current()->value)
@@ -82,13 +89,32 @@ describe(CopyAddressHistoryController::class, function () {
             ->id->not->toBe($this->personToCopy->occupancies->first()->id)
             ->address->id->toBe($this->personToCopy->occupancies->first()->address->id);
 
-        expect($this->personToCopyTo->occupancies->last())
+        expect($this->personToCopyTo->occupancies[1])
             ->occupancy_situation->toBe(OccupancySituation::previous()->value)
             ->residential_situation->toBe(ResidentialSituation::mortgageOwnerOccupied()->value)
-            ->start_date->timestamp->toBe($this->personToCopy->occupancies->last()->start_date->timestamp)
-            ->end_date->timestamp->toBe($this->personToCopy->occupancies->last()->end_date->timestamp)
-            ->id->not->toBe($this->personToCopy->occupancies->last()->id)
-            ->address->id->toBe($this->personToCopy->occupancies->last()->address->id);
+            ->start_date->timestamp->toBe($this->personToCopy->occupancies[1]->start_date->timestamp)
+            ->end_date->timestamp->toBe($this->personToCopy->occupancies[1]->end_date->timestamp)
+            ->id->not->toBe($this->personToCopy->occupancies[1]->id)
+            ->address->id->toBe($this->personToCopy->occupancies[1]->address->id);
+    });
+
+    it('copies address history assets and expenses', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.copy-address-history', [
+                'application' => $this->application->guid,
+                'person' => $this->personToCopyTo->id,
+            ]),
+            data: [
+                'personId' => $this->personToCopy->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->personToCopyTo->occupancies)->toHaveCount(3);
+
+        expect($this->personToCopyTo->assets)->toHaveCount(1);
+        expect($this->personToCopyTo->assets->first()->expenses)->toHaveCount(1);
     });
 
     it('validates the request', function () {
@@ -165,6 +191,6 @@ describe(CopyAddressHistoryController::class, function () {
         )
             ->assertOk();
 
-        expect($this->personToCopyTo->occupancies)->toHaveCount(3);
+        expect($this->personToCopyTo->occupancies)->toHaveCount(4);
     });
 });

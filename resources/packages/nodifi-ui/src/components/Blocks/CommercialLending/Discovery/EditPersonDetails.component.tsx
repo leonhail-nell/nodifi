@@ -80,7 +80,7 @@ export const EditPersonDetails = ({ addresses, onDeleteAddress }: EditPersonDeta
         prefilledEndDate={earliestOccupancyStartDate}
         hasCurrentAddress={hasCurrentAddress}
       />
-      <CopyExistingAddressDrawer personId={personId} />
+      <CopyExistingAddressDrawer personId={personId} hasCurrentAddress={hasCurrentAddress} />
       <CopyApplicantAddressHistoryDrawer personId={personId} />
     </>
   );

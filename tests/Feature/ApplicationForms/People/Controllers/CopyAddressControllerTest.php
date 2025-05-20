@@ -21,12 +21,22 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
-    $this->application = Application::factory()->withLoan()->create([
-        'owner_user_id' => $this->actor,
+    $this->application = Application::factory()
+        ->withLoan()
+        ->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+    $this->application->people()->saveMany([
+        $this->personToCopy = Person::factory()->create(),
+        $this->personToCopyTo = Person::factory()->create(),
     ]);
 
-    $this->application->people()->save(
-        $this->person = Person::factory()->make()
+    $this->occupancyToCopy = $this->personToCopy->occupancies()->save(
+        Occupancy::factory()
+            ->for($this->application)
+            ->withInvestmentPropertyFinancials()
+            ->create()
     );
 });
 
@@ -36,19 +46,15 @@ describe(CopyAddressController::class, function () {
             'owner_user_id' => $this->resolveActor('admin')->id,
         ]);
 
-        $this->application->occupancies()->save(
-            $address = Occupancy::factory()->withInvestmentPropertyFinancials()->make()
-        );
-
         $this->application->save();
 
         postJson(
             uri: route('api.v2.applications.forms.people.copy-address', [
                 'application' => $this->application->guid,
-                'person' => $this->person->id,
+                'person' => $this->personToCopyTo->id,
             ]),
             data: [
-                'addressId' => $address->id,
+                'addressId' => $this->occupancyToCopy->id,
             ],
             headers: $this->authenticateAsActor()
         )
@@ -56,17 +62,13 @@ describe(CopyAddressController::class, function () {
     });
 
     it('copies an address', function () {
-        $this->application->occupancies()->save(
-            $address = Occupancy::factory()->withInvestmentPropertyFinancials()->make()
-        );
-
         postJson(
             uri: route('api.v2.applications.forms.people.copy-address', [
                 'application' => $this->application->guid,
-                'person' => $this->person->id,
+                'person' => $this->personToCopyTo->id,
             ]),
             data: [
-                'addressId' => $address->id,
+                'addressId' => $this->occupancyToCopy->id,
                 'type' => OccupancySituation::previous()->value,
                 'situation' => ResidentialSituation::renterAgent()->value,
                 'startDate' => '2019-01-02',
@@ -76,16 +78,66 @@ describe(CopyAddressController::class, function () {
         )
             ->assertOk();
 
-        expect($this->person->occupancies)
+        expect($this->personToCopyTo->occupancies)
             ->toHaveCount(1);
 
-        expect($this->person->occupancies->first())
+        expect($this->personToCopyTo->occupancies->first())
             ->address->not->toBeNull()
-            ->address->id->toBe($address->address->id)
+            ->address->id->toBe($this->occupancyToCopy->address->id)
             ->occupancy_situation->toBe(OccupancySituation::previous()->value)
             ->residential_situation->toBe(ResidentialSituation::renterAgent()->value)
             ->start_date->timestamp->toBe(Date::parse('2019-01-02')->timestamp)
             ->end_date->timestamp->toBe(Date::parse('2020-01-02')->timestamp);
+    });
+
+    it('copies an address with corresponding assets and expenses', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.copy-address', [
+                'application' => $this->application->guid,
+                'person' => $this->personToCopyTo->id,
+            ]),
+            data: [
+                'addressId' => $this->occupancyToCopy->id,
+                'type' => OccupancySituation::current()->value,
+                'sharedOwnership' => true,
+                'situation' => $this->occupancyToCopy->residential_situation,
+                'startDate' => '2019-01-02',
+                'endDate' => '2020-01-02',
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->personToCopyTo->occupancies)
+            ->toHaveCount(1);
+
+        expect($this->personToCopyTo->assets)->toHaveCount(1);
+        expect($this->personToCopyTo->assets->first()->expenses)->toHaveCount(1);
+    });
+
+    it('cannot copy address asset and expense when asset and expense is not own by the copier', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.copy-address', [
+                'application' => $this->application->guid,
+                'person' => $this->personToCopyTo->id,
+            ]),
+            data: [
+                'addressId' => $this->occupancyToCopy->id,
+                'type' => OccupancySituation::current()->value,
+                'sharedOwnership' => false,
+                'situation' => $this->occupancyToCopy->residential_situation,
+                'startDate' => '2019-01-02',
+                'endDate' => '2020-01-02',
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->personToCopyTo->occupancies)
+            ->toHaveCount(1);
+
+        expect($this->personToCopyTo->assets)->toHaveCount(0);
+        expect($this->personToCopyTo->expenses)->toHaveCount(0);
     });
 
     it('forbids copying an address from another application', function () {
@@ -97,7 +149,7 @@ describe(CopyAddressController::class, function () {
         postJson(
             uri: route('api.v2.applications.forms.people.copy-address', [
                 'application' => $this->application->guid,
-                'person' => $this->person->id,
+                'person' => $this->personToCopyTo->id,
             ]),
             data: [
                 'addressId' => $address->id,
@@ -106,7 +158,7 @@ describe(CopyAddressController::class, function () {
         )
             ->assertUnprocessable();
 
-        expect($this->person->occupancies)
+        expect($this->personToCopyTo->occupancies)
             ->toHaveCount(0);
     });
 
@@ -118,7 +170,7 @@ describe(CopyAddressController::class, function () {
         postJson(
             uri: route('api.v2.applications.forms.people.copy-address', [
                 'application' => $this->application->guid,
-                'person' => $this->person->id,
+                'person' => $this->personToCopyTo->id,
             ]),
             data: [
                 'addressId' => $address->id,
@@ -127,7 +179,7 @@ describe(CopyAddressController::class, function () {
         )
             ->assertUnprocessable();
 
-        expect($this->person->occupancies)
+        expect($this->personToCopyTo->occupancies)
             ->toHaveCount(0);
     });
 
@@ -137,7 +189,7 @@ describe(CopyAddressController::class, function () {
         postJson(
             uri: route('api.v2.applications.forms.people.copy-address', [
                 'application' => $this->application->guid,
-                'person' => $this->person->id,
+                'person' => $this->personToCopyTo->id,
             ]),
             data: [
                 'addressId' => $address->id,
@@ -146,7 +198,7 @@ describe(CopyAddressController::class, function () {
         )
             ->assertUnprocessable();
 
-        expect($this->person->occupancies)
+        expect($this->personToCopyTo->occupancies)
             ->toHaveCount(0);
     });
 
@@ -158,7 +210,7 @@ describe(CopyAddressController::class, function () {
         postJson(
             uri: route('api.v2.applications.forms.people.copy-address', [
                 'application' => $this->application->guid,
-                'person' => $this->person->id,
+                'person' => $this->personToCopyTo->id,
             ]),
             data: [
                 'addressId' => $address->id,
@@ -177,7 +229,7 @@ describe(CopyAddressController::class, function () {
                 'endDate'
             );
 
-        expect($this->person->occupancies)
+        expect($this->personToCopyTo->occupancies)
             ->toHaveCount(0);
     });
 });

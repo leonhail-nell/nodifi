@@ -18,6 +18,7 @@ class GetCopyableAddressesController
             $application
                 ->load('addresses.occupancies')
                 ->addresses
+                ->filter(fn ($address) => ! $address->occupancies->contains('person_id', $person->id))
                 ->map(fn ($address) => $address->occupancies->first())
                 ->filter()
                 ->values()

@@ -29,6 +29,10 @@ export const QueryKeys = {
       income: {
         all: (application: string) => [...QueryKeys.applications.show(application), 'forms', 'incomes'] as const,
       },
+      assetAndLiabilities: {
+        all: (application: string) =>
+          [...QueryKeys.applications.show(application), 'forms', 'assets-liabilities'] as const,
+      },
     },
   },
 };

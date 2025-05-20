@@ -187,6 +187,10 @@ class Ruleset
                 'nullable',
                 new AcceptedEnum(OccupancySituation::class),
             ],
+            "{$prefix}sharedOwnership" => [
+                'nullable',
+                'boolean',
+            ],
             "{$prefix}situation" => [
                 'nullable',
                 new AcceptedEnum(ResidentialSituation::class),
