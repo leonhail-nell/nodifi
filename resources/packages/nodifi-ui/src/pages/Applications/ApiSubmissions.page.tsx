@@ -1,5 +1,5 @@
 import Sync from '@mui/icons-material/Sync';
-import { Box, Chip, Stack, Table, TableBody, TableCell, TableContainer, TableHead } from '@mui/material';
+import { Box, Chip, Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 import { NodifiEnumValuesLenderSubmissionStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useCallback, useState } from 'react';
@@ -30,10 +30,12 @@ export const ApiSubmissions = () => {
           <TableHead>
             <StyledTableRow noCursor noHover>
               <TableCell>Lender</TableCell>
-              <TableCell>Submitted By</TableCell>
-              <TableCell>Lender Application ID</TableCell>
+              <TableCell sx={{ whiteSpace: 'nowrap' }}>Submitted By</TableCell>
+              <TableCell sx={{ whiteSpace: 'nowrap' }}>Lender Application ID</TableCell>
               <TableCell>Date</TableCell>
-              <TableCell align="right">Submission Status</TableCell>
+              <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+                Submission Status
+              </TableCell>
             </StyledTableRow>
           </TableHead>
           <TableBody>
@@ -53,7 +55,9 @@ export const ApiSubmissions = () => {
                       {!!submission.externalReference ? submission.externalReference : '-'}
                     </TableCell>
                     <TableCell width={'25%'}>
-                      {submission.createdAt && format(submission.createdAt, DateFormat.DAY_MONTH_YEAR_TIME)}
+                      <Typography variant="small" color="text.secondary">
+                        {submission.createdAt && format(submission.createdAt, DateFormat.DAY_MONTH_YEAR_TIME)}
+                      </Typography>
                     </TableCell>
                     <TableCell align="right" width={'10%'}>
                       <Chip

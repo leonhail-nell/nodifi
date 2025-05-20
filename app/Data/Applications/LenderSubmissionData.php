@@ -32,7 +32,7 @@ class LenderSubmissionData extends Data
         public ?string $lenderPortalLink,
         public array $submissionResponse,
         public LenderData $lender,
-        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
     ) {}
