@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use App\Features\BankStatements;
 use App\Features\NewSubmitViaApi;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -21,6 +22,7 @@ class UserFeatureData
         public bool $integrations,
         public bool $internalUserFeatures,
         public bool $newSubmitViaApi,
+        public bool $bankStatements,
     ) {}
 
     public static function fromUser(User $user): self
@@ -34,7 +36,8 @@ class UserFeatureData
             equifax: (bool) $user->defaultGroup?->isEquifaxEnabled() === true,
             integrations: (bool) $user->userSetting?->can_select_integrations,
             internalUserFeatures: (bool) $user->isInternal(),
-            newSubmitViaApi: $user->features()->active(NewSubmitViaApi::class)
+            newSubmitViaApi: $user->features()->active(NewSubmitViaApi::class),
+            bankStatements: $user->features()->active(BankStatements::class),
         );
     }
 }
