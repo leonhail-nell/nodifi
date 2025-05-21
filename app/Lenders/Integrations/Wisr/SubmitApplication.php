@@ -70,7 +70,9 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
             if ($e instanceof WisrSubmissionException) {
                 $this->failed('Unable to submit Wisr application', $e->getErrorData());
             } else {
-                $this->failed("Unable to submit Wisr application: {$e->getMessage()}");
+                $this->failed('Unable to submit Wisr application', [
+                    'exception' => $e->getMessage(),
+                ]);
             }
 
             return null;

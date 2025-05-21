@@ -65,7 +65,9 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
             if ($e instanceof MoneyPlaceException) {
                 $this->failed('Unable to submit Money Place application', $e->getErrorData());
             } else {
-                $this->failed("Unable to submit Money Place application: {$e->getMessage()}");
+                $this->failed('Unable to submit Money Place application', [
+                    'exception' => $e->getMessage(),
+                ]);
             }
 
             return null;

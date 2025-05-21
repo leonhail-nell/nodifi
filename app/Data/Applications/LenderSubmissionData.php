@@ -32,6 +32,7 @@ class LenderSubmissionData extends Data
         public ?string $lenderPortalLink,
         public array $submissionResponse,
         public LenderData $lender,
+        public ?string $failureReason,
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
@@ -53,6 +54,7 @@ class LenderSubmissionData extends Data
             $lenderSubmission->direct_application_link ?? $lenderSubmission->lender_portal_link,
             $lenderSubmission->submission_response,
             LenderData::from($lenderSubmission->lender),
+            $lenderSubmission->failure_reason,
             $lenderSubmission->created_at,
             $lenderSubmission->updated_at,
         );

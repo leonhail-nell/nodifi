@@ -60,7 +60,9 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
             if ($e instanceof DocumentSubmissionException) {
                 $this->failed('Unable to submit Finance One application', $e->getErrorData());
             } else {
-                $this->failed("Unable to submit Finance One application: {$e->getMessage()}");
+                $this->failed('Unable to submit Finance One application', [
+                    'exception' => $e->getMessage(),
+                ]);
             }
 
             return null;

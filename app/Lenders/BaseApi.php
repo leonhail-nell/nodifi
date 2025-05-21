@@ -113,6 +113,7 @@ abstract class BaseApi
             $this->lenderSubmission->update([
                 'status' => LenderSubmissionStatus::lenderSubmissionFailed(),
                 'external_data' => $externalData,
+                'failure_reason' => $reason,
             ]);
 
             if ($this->application->target?->equals(ApplicationTarget::lender()) ?: false) {
@@ -222,7 +223,7 @@ abstract class BaseApi
             $response = $response->getBody()->getContents();
         } catch (Exception $exception) {
             $this->failed('Lender GET request has failed.', [
-                'error' => $exception->getMessage(),
+                'errors' => $exception->getMessage(),
             ]);
 
             return [

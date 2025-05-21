@@ -54,6 +54,10 @@ class LenderSubmission extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'lender_submission_id';
 
+    public static array $excludeFromSchemaAttributes = [
+        'failure_reason',
+    ];
+
     // default `type`
     public $type = 'lender_submissions';
 
@@ -68,6 +72,7 @@ class LenderSubmission extends Model
         'active',
         'status',
         'external_data',
+        'failure_reason',
         'lender_quote_algorithm_slug',
     ];
 
@@ -85,6 +90,7 @@ class LenderSubmission extends Model
         'status' => 'string',
         'external_reference' => 'string',
         'external_data' => 'array',
+        'failure_reason' => 'string',
         'lender_quote_algorithm_slug' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

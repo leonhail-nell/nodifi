@@ -18,7 +18,7 @@ abstract class RunQuote extends BaseApi
             $request = $this->makeRequest();
         } catch (ValidationException $e) {
             $this->failed('Unable to prepare quote request to send.', [
-                'error' => $e->validator->errors()->messages(),
+                'errors' => $e->validator->errors()->messages(),
             ]);
 
             return false;

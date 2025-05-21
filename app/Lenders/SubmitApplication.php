@@ -51,7 +51,7 @@ abstract class SubmitApplication extends BaseApi
                 $this->checkLenderSubmission?->__invoke($this->application);
             } catch (LenderSubmissionValidationException $e) {
                 $this->failed('Unable to build application submission request.', [
-                    'errors' => $e->validator->errors(),
+                    'exception' => $e->getPrevious()?->getMessage() ?: '',
                 ]);
 
                 $this->lenderSubmission?->update([
@@ -65,8 +65,9 @@ abstract class SubmitApplication extends BaseApi
         try {
             $request = $this->makeRequest();
         } catch (ValidationException $e) {
-            $this->failed('Unable to build application submission request.', [
-                'error' => $e->validator->errors()->messages(),
+            $this->failed('Unable to validate application submission request.', [
+                'errors' => $e->validator->errors()->messages(),
+                'exception' => $e->getMessage(),
             ]);
 
             // Reset the application stage as we won't be submitting
@@ -77,7 +78,9 @@ abstract class SubmitApplication extends BaseApi
 
             throw $e;
         } catch (Throwable $e) {
-            $this->failed("Unable to submit application to lender: {$e->getMessage()}");
+            $this->failed('Unable to submit application to lender', [
+                'exception' => $e->getMessage(),
+            ]);
 
             $this->application->update([
                 'stage' => ApplicationStage::active(),

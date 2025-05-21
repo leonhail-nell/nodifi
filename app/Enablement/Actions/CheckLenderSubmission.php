@@ -36,7 +36,7 @@ final readonly class CheckLenderSubmission
                 default => [],
             };
         } catch (Throwable $e) {
-            throw LenderSubmissionValidationException::unableToPrepareSubmission();
+            throw LenderSubmissionValidationException::unableToPrepareSubmission($e);
         }
     }
 }

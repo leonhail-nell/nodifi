@@ -55,7 +55,9 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 ),
             ];
 
-            $this->failed("Unable to submit Macquarie application: {$e->getMessage()}");
+            $this->failed('Unable to submit Macquarie application', [
+                'exception' => $e->getMessage(),
+            ]);
 
             return null;
         }

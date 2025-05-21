@@ -70,7 +70,9 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
             if ($e instanceof LoanApplicationException) {
                 $this->failed('Unable to submit Money 3 application', $e->getErrorData());
             } else {
-                $this->failed("Unable to submit Money 3 application: {$e->getMessage()}");
+                $this->failed('Unable to submit Money 3 application', [
+                    'exception' => $e->getMessage(),
+                ]);
             }
 
             return null;
