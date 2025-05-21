@@ -543,8 +543,6 @@ describe(GetReferralHubs::class, function () {
                 'created_by_id' => $this->user->id,
             ]);
 
-
-
         expect(app(GetReferralHubs::class)->__invoke($this->user, hasAgreement: true))
             ->toBeInstanceOf(Paginator::class)
             ->toHaveCount(1)
@@ -567,5 +565,21 @@ describe(GetReferralHubs::class, function () {
             ->toHaveCount(1)
             ->first()
             ->id->toBe($coPilot->id);
+    });
+
+    it('orders hubs by priority order then name', function () {
+        ReferralHub::factory()->open()->create(['name' => 'A']);
+        ReferralHub::factory()->open()->create(['name' => 'B']);
+        ReferralHub::factory()->open()->create(['name' => 'C']);
+        ReferralHub::factory()->open()->create(['name' => 'D', 'priority' => 1]);
+        ReferralHub::factory()->open()->create(['name' => 'E']);
+
+        $hubs = (app(GetReferralHubs::class)->__invoke(
+            user: $this->user,
+            state: null
+        ));
+
+        expect($hubs)->toHaveCount(5)
+            ->and(collect($hubs->items())->pluck('name')->toArray())->toBe(['D', 'A', 'B', 'C', 'E']);
     });
 });

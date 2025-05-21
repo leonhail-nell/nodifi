@@ -30,13 +30,14 @@ class GetReferralHubs
             UserException::hasNoDefaultGroup($user)
         );
 
-        if($supportsCoPilot === true) {
+        if ($supportsCoPilot === true) {
             return ReferralHub::orderBy('name')
                 ->supportsCoPilot()
                 ->paginate();
         }
 
-        return ReferralHub::orderBy('name')
+        return ReferralHub::orderBy('priority', 'desc')
+            ->orderBy('name')
             // By default, only show referral hubs that are open to receiving referrals
             ->acceptingReferrals()
             // Only show referral hubs that are in your "strategic partner group" for example MoneyQuest brokers
