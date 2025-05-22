@@ -12,6 +12,7 @@ use App\Webhooks\Enums\ReferralResource;
 use App\Webhooks\Enums\ReferralType;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\URL;
 use Ramsey\Uuid\UuidInterface;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Attributes\WithTransformer;
@@ -39,7 +40,9 @@ final class ReferralChanged extends Data
             createdAt: Date::now(),
             data: [
                 'id' => $application->guid,
-                'url' => route('client.referrals.get', ['referral' => $application->guid]),
+                'url' => self::forceAppSubdomain(
+                    route('client.referrals.get', ['referral' => $application->guid]),
+                ),
             ]
         );
     }
@@ -54,10 +57,12 @@ final class ReferralChanged extends Data
             data: [
                 'id' => $note->id,
                 'referral_id' => $note->application->guid,
-                'url' => route('client.referrals.notes.show', [
-                    'referral' => $note->application->guid,
-                    'brokerNote' => $note->id,
-                ]),
+                'url' => self::forceAppSubdomain(
+                    route('client.referrals.notes.show', [
+                        'referral' => $note->application->guid,
+                        'brokerNote' => $note->id,
+                    ]),
+                ),
             ]
         );
     }
@@ -97,6 +102,19 @@ final class ReferralChanged extends Data
                 'nodificrm_finance_log_id' => $nodifiCrmFinanceLogId,
                 'nodificrm_opportunity_id' => $nodifiCrmOpportunityId,
             ]
+        );
+    }
+
+    private static function forceAppSubdomain(string $url): string
+    {
+        if (str_contains($url, URL::formatScheme().'app.')) {
+            return $url;
+        }
+
+        return str_replace(
+            URL::formatScheme(),
+            URL::formatScheme().'app.',
+            $url,
         );
     }
 }
