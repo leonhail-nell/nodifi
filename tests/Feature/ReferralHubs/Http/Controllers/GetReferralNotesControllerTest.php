@@ -123,12 +123,14 @@ describe(GetReferralNotesController::class, function () {
                 'id' => '1',
                 'created_by_id' => $user->id,
                 'content' => 'A really important note',
+                'subject' => 'A really important note',
                 'public' => true,
             ],
             [
                 'id' => '2',
                 'created_by_id' => $user->id,
                 'content' => 'Another really important note',
+                'subject' => 'Another really important note',
                 'public' => true,
             ],
         ]);
@@ -150,6 +152,7 @@ describe(GetReferralNotesController::class, function () {
                     ->where('created_by_email', 'referrer@nodifi.test')
                     ->where('created_at', '2025-01-01T00:00:00+00:00')
                     ->where('content', 'A really important note')
+                    ->where('subject', 'A really important note')
                 )
                 ->has('data.1', fn (AssertableJson $json) => $json
                     ->where('id', '2')
@@ -158,6 +161,7 @@ describe(GetReferralNotesController::class, function () {
                     ->where('created_by_email', 'referrer@nodifi.test')
                     ->where('created_at', '2025-01-01T00:00:00+00:00')
                     ->where('content', 'Another really important note')
+                    ->where('subject', 'Another really important note')
                 )
             );
     });
@@ -220,6 +224,7 @@ describe(GetReferralNotesController::class, function () {
                     ->where('created_by_email', 'referrer@nodifi.test')
                     ->where('created_at', '2025-01-01T00:00:00+00:00')
                     ->where('content', 'A really important note')
+                    ->where('subject', '')
                 )
                 ->has('data.1', fn (AssertableJson $json) => $json
                     ->where('id', '3')
@@ -228,6 +233,7 @@ describe(GetReferralNotesController::class, function () {
                     ->where('created_by_email', 'referrer@nodifi.test')
                     ->where('created_at', '2025-01-01T00:00:00+00:00')
                     ->where('content', 'Another really important note')
+                    ->where('subject', '')
                 )
             );
     });

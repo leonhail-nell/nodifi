@@ -142,7 +142,8 @@ describe(GetReferralNoteController::class, function () {
                     ->where('created_by', 'test referrer')
                     ->where('created_by_email', 'referrer@nodifi.test')
                     ->where('created_at', '2025-01-01T00:00:00+00:00')
-                    ->where('content', 'Another really important note'))
+                    ->where('content', 'Another really important note')
+                    ->where('subject', ''))
             );
     });
 
@@ -183,5 +184,65 @@ describe(GetReferralNoteController::class, function () {
                 RequestHeader::NodifiUserId->value => $user->id,
             ]
         )->assertForbidden();
+    });
+
+    it('will return the subject if one is set', function () {
+        Date::setTestNow('2025-01-01 00:00:00');
+
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'first_name' => 'test',
+            'last_name' => 'referrer',
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
+
+        $application = Application::factory()->approved()->create([
+            'guid' => '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98',
+            'referred_by_id' => $user->id,
+        ]);
+
+        $application->brokerNotes()->createMany([
+            [
+                'id' => '8f8e8478-9035-4d23-b9a7-62f4d2612ce4',
+                'created_by_id' => $user->id,
+                'content' => 'A really important note',
+                'public' => true,
+                'subject' => 'A really important subject',
+            ],
+            [
+                'id' => '8f8e8478-9035-4d23-b9a7-62f4d2612ce5',
+                'created_by_id' => $user->id,
+                'content' => 'Another really important note',
+                'public' => true,
+                'subject' => 'A really important subject',
+            ],
+        ]);
+
+        getJson(
+            uri: route('client.referrals.notes.show', [
+                'referral' => $application->guid,
+                'brokerNote' => '8f8e8478-9035-4d23-b9a7-62f4d2612ce5',
+            ]),
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ]
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('data', fn (AssertableJson $json) => $json
+                    ->where('id', '8f8e8478-9035-4d23-b9a7-62f4d2612ce5')
+                    ->where('application_id', '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98')
+                    ->where('created_by', 'test referrer')
+                    ->where('created_by_email', 'referrer@nodifi.test')
+                    ->where('created_at', '2025-01-01T00:00:00+00:00')
+                    ->where('content', 'Another really important note')
+                    ->where('subject', 'A really important subject'))
+            );
     });
 });

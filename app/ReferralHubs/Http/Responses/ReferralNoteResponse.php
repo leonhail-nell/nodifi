@@ -64,8 +64,19 @@ final class ReferralNoteResponse extends JsonResource
              * The content of the note
              *
              * @var string
+             *
+             * @example The client would like to be contacted between 10am and 12pm
              */
             'content' => (string) $this->content,
+
+            /**
+             * The content of the note
+             *
+             * @var string
+             *
+             * @example Client Contacted
+             */
+            'subject' => (string) $this->subject,
         ];
     }
 }

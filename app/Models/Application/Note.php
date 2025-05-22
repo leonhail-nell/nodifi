@@ -15,6 +15,7 @@ use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -48,12 +49,22 @@ class Note extends Model implements FamResource
         'application_id',
         'created_by_id',
         'content',
+        'subject',
         'public',
     ];
 
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
+    }
+
+    public function content(): Attribute
+    {
+        // Strips emojis and surrogate pairs out due to field not supported with the utf8mb3 character set
+        return Attribute::set(fn ($value): ?string => is_string($value)
+            ? preg_replace('/[\x{10000}-\x{10FFFF}]/u', '', $value)
+            : $value
+        );
     }
 
     public function createdBy(): BelongsTo

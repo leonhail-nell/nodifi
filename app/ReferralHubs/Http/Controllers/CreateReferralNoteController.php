@@ -54,7 +54,8 @@ final class CreateReferralNoteController extends Controller
             $createNote(
                 referral: $referral,
                 creator: $request->referrer(),
-                content: $request->input('content')
+                content: $request->input('content', ''),
+                subject: $request->input('subject'),
             )
         );
     }

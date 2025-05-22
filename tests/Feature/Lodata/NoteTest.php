@@ -30,3 +30,23 @@ it('can create a note', function () {
         'content' => 'OData is cool!',
     ]);
 });
+
+it('can create a note with super call emojis', function () {
+    $this->actingAs($this->resolveActor('admin'));
+
+    $application = Application::factory()->owned()->create();
+
+    $this->postJson('/odata/Notes', [
+        'application_id' => $application->id,
+        'public' => true,
+        'created_by_id' => $application->owner_user_id,
+        'content' => '😊 😀 OData 😁 is 😅 cool! 😊 But 😜 not 😟 really 😡',
+    ])->assertCreated();
+
+    assertDatabaseHas('notes', [
+        'application_id' => $application->id,
+        'public' => true,
+        'created_by_id' => $application->owner_user_id,
+        'content' => '  OData  is  cool!  But  not  really ',
+    ]);
+});
