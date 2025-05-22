@@ -31,7 +31,7 @@ it('can create a note', function () {
     ]);
 });
 
-it('can create a note with super call emojis', function () {
+it('can create a note with super cool emojis', function () {
     $this->actingAs($this->resolveActor('admin'));
 
     $application = Application::factory()->owned()->create();
@@ -48,5 +48,27 @@ it('can create a note with super call emojis', function () {
         'public' => true,
         'created_by_id' => $application->owner_user_id,
         'content' => '  OData  is  cool!  But  not  really ',
+    ]);
+});
+
+it('can will handle subject set in lodata too', function () {
+    $this->actingAs($this->resolveActor('admin'));
+
+    $application = Application::factory()->owned()->create();
+
+    $this->postJson('/odata/Notes', [
+        'application_id' => $application->id,
+        'public' => true,
+        'created_by_id' => $application->owner_user_id,
+        'content' => 'OData is cool!',
+        'subject' => 'This is a test subject',
+    ])->assertCreated();
+
+    assertDatabaseHas('notes', [
+        'application_id' => $application->id,
+        'public' => true,
+        'created_by_id' => $application->owner_user_id,
+        'content' => 'OData is cool!',
+        'subject' => 'This is a test subject',
     ]);
 });

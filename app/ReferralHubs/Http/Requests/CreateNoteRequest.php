@@ -24,15 +24,14 @@ final class CreateNoteRequest extends ClientGroupFormRequest
             ],
 
             /**
-             * The subject of the note (Optional)
+             * The subject of the note
              *
              * @var string
              *
              * @example Client Contacted
              */
             'subject' => [
-                'sometimes',
-                'nullable',
+                'required',
                 'string',
             ],
         ];

@@ -31,6 +31,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[LodataString(name: 'id', key: true, computed: true)]
 #[LodataInt64(name: 'application_id', source: 'application_id')]
 #[LodataInt64(name: 'created_by_id', source: 'created_by_id')]
+#[LodataString(name: 'subject', source: 'subject')]
 #[LodataString(name: 'content', source: 'content')]
 #[LodataBoolean(name: 'public', source: 'public')]
 class Note extends Model implements FamResource
