@@ -64,4 +64,7 @@ export const Modal = {
   EditPurchasesPromptDialog: 'edit-purchases-prompt-dialog',
   QuoteDeleteDialog: 'quote-delete-dialog',
   SubmissionDetailsDrawer: 'submission-details-drawer',
+  EquifaxPersonReportDrawer: 'equifax-person-report-drawer',
+  EquifaxBusinessReportDrawer: 'equifax-business-report-drawer',
+  EquifaxPPSRDrawer: 'equifax-ppsr-drawer',
 } as const;

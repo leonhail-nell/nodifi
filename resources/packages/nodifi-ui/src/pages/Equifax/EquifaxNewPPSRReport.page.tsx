@@ -23,6 +23,7 @@ export const EquifaxNewPPSRReportPage = () => {
   const navigate = useNavigate();
   const params = useParams();
   const { data: reportData } = useEquifaxGetPPSRDetails(params?.id);
+  const { mutate: equifaxPPSRSearch, isLoading } = useEquifaxRunPPSRSearch();
 
   const methods = useForm<EquifaxPPSRSearchSchemaType>({
     resolver: zodResolver(EquifaxPPSRSearchSchema),
@@ -31,6 +32,7 @@ export const EquifaxNewPPSRReportPage = () => {
       collateralClass: EquifaxEnumsCollateralClass.MotorVehicle,
       numberType: EquifaxEnumsSerialNumberType.Vin,
       validateVIN: false,
+      searchTerm: '',
     },
     mode: 'onSubmit',
     values: {
@@ -42,26 +44,29 @@ export const EquifaxNewPPSRReportPage = () => {
     },
   });
 
-  const { handleSubmit, watch } = methods;
+  const { handleSubmit } = methods;
 
-  const equifaxPPSRSearch = useEquifaxRunPPSRSearch();
-  const searchMethod = watch('searchMethod');
-
-  const handleRunReport = (values: EquifaxPPSRSearchSchemaType) => {
-    equifaxPPSRSearch.mutate(
-      searchMethod === EquifaxEnumsSearchMethod.SerialNumber
-        ? values
-        : {
-            searchMethod: values.searchMethod,
-            searchTerm: values.searchTerm,
-          },
-      {
-        onSuccess: (response) => {
-          navigate(`/equifax/ppsr/${response?.id}`);
-        },
-        onError: (error) => setRequestError(error?.response),
+  const handleRunReport = () => {
+    handleSubmit(
+      (values) =>
+        equifaxPPSRSearch(
+          values.searchMethod === EquifaxEnumsSearchMethod.SerialNumber
+            ? { ...values }
+            : {
+                searchMethod: values.searchMethod,
+                searchTerm: values.searchTerm,
+              },
+          {
+            onSuccess: (response) => {
+              navigate(`/equifax/ppsr/${response?.id}`);
+            },
+            onError: (error) => setRequestError(error?.response),
+          }
+        ),
+      (errors) => {
+        console.error('Form errors: ', errors);
       }
-    );
+    )();
   };
 
   return (
@@ -71,7 +76,7 @@ export const EquifaxNewPPSRReportPage = () => {
         <PageTitle title={`PPSR Search`} />
       </PageHeader>
 
-      {!equifaxPPSRSearch.isLoading && requestError && (
+      {!isLoading && requestError && (
         <EquifaxReportError
           title={requestError.statusText}
           message={requestError?.data?.message.toString() ?? ''}
@@ -84,9 +89,9 @@ export const EquifaxNewPPSRReportPage = () => {
         />
       )}
 
-      {equifaxPPSRSearch.isLoading && !requestError && <EquifaxReportRunning title={`Running PPSR Search.`} />}
+      {isLoading && !requestError && <EquifaxReportRunning title={`Running PPSR Search.`} />}
 
-      {!equifaxPPSRSearch.isLoading && !requestError && (
+      {!isLoading && !requestError && (
         <>
           <PageContent spacing={4}>
             <FormProvider {...methods}>
@@ -96,7 +101,7 @@ export const EquifaxNewPPSRReportPage = () => {
           <PageActions
             primaryAction={{
               text: 'Run Report',
-              onClick: () => handleSubmit(handleRunReport, (errors) => console.error('Form errors: ', errors))(),
+              onClick: handleRunReport,
             }}
           />
         </>

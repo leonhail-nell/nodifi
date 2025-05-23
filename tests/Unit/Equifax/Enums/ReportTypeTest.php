@@ -25,9 +25,11 @@ it('identifies report type of equifax apply', function (
     PermissionType $permissionType,
     $expected,
 ) {
-    expect(ReportType::fromPermissionType($permissionType))->toBe($expected);
+    expect($permissionType->toReportType())->toBe($expected);
 })->with([
     [PermissionType::Consumer, ReportType::Apply],
+    [PermissionType::CommercialConsumer, ReportType::ScoreSeeker],
+    [PermissionType::ConsumerCommercial, ReportType::ScoreSeeker],
     [PermissionType::Commercial, ReportType::CommercialApply],
 ]);
 

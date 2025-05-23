@@ -1,5 +1,5 @@
 {
-  "get": {
+  "initial": {
     "id": "267795914378002432",
     "entityType": {
       "id": "5-2",
@@ -28,6 +28,59 @@
       "addressLine1": "",
       "addressLine2": ""
     },
-    "financialScorecardId": "271792137483694080"
+    "financialScorecardId": "271792137483694080",
+    "availableReports": []
+  },
+  "get": {
+    "withAvailableReports": {
+      "id": "267865377362276352",
+      "entityType": {
+        "id": "5-2",
+        "name": "Company"
+      },
+      "industry": null,
+      "abn": "",
+      "acn": "",
+      "name": "Bobs test co",
+      "legalEntityName": "Bobs legal name test co",
+      "businessName": "",
+      "website": "",
+      "abnRegistrationDate": null,
+      "gstRegistrationDate": null,
+      "businessNotes": "",
+      "address": {
+        "id": "277662321061720064",
+        "streetNumber": "",
+        "streetName": "",
+        "streetType": "",
+        "suburb": "",
+        "postcode": "",
+        "state": null,
+        "country": null,
+        "fullAddress": "",
+        "addressLine1": "",
+        "addressLine2": ""
+      },
+      "financialScorecardId": "271792137483694080",
+      "availableReports": [
+        {
+            "title": "Company File (Current)",
+            "description": "Retrieve detailed company details to understand a company you are working with.",
+            "price": {
+                "value": "21.29",
+                "currency": "$21.29"
+            }
+        },
+        {
+            "title": "Company Beneficial Ownership",
+            "description": "Identify individuals and people with a > 25% ownership in a company.",
+            "price": {
+                "value": "42.00",
+                "currency": "$42.00"
+            }
+        }
+      ]
+    }
   }
+
 }

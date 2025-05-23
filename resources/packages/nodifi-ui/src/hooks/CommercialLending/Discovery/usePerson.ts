@@ -6,7 +6,7 @@ import { QueryKeys } from '../../../utils';
 
 const transformResponse = (
   data: App.ApplicationForms.People.Data.Responses.PersonData
-): EditPersonDetailsSchemaType & { id: string | null } => {
+): EditPersonDetailsSchemaType & { id: string | null; availableReports: App.Equifax.Data.ProductData[] } => {
   return {
     id: data.id,
     personalDetails: {
@@ -87,6 +87,7 @@ const transformResponse = (
         ? new Date(data.creditInformation.bankruptcyDischargedDate)
         : null,
     },
+    availableReports: data.availableReports,
   };
 };
 

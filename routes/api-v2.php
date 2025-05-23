@@ -55,16 +55,23 @@ use App\Enablement\Http\Controllers as Enablement;
 use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\BeneficialOwnerController;
-use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\CompanyFileCurrentController;
 use App\Equifax\Controllers\DownloadReportsCsvController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
 use App\Equifax\Controllers\EquifaxApplyController;
+use App\Equifax\Controllers\GetApplicationApplyReportController;
+use App\Equifax\Controllers\GetApplicationBusinessReportController;
+use App\Equifax\Controllers\GetApplicationEquifaxReportsController;
+use App\Equifax\Controllers\GetApplicationPpsrReportController;
 use App\Equifax\Controllers\GetEquifaxProductController;
 use App\Equifax\Controllers\GetEquifaxReportController;
+use App\Equifax\Controllers\GetOrganisationsController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
 use App\Equifax\Controllers\PpsrController;
 use App\Equifax\Controllers\ScoreSeekerController;
+use App\Equifax\Controllers\SubmitApplicationApplyController;
+use App\Equifax\Controllers\SubmitApplicationBusinessReportController;
+use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Features\Equifax;
 use App\Features\Integration;
@@ -550,10 +557,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
     Route::prefix('equifax')->name('equifax-reports.')->group(function () {
         Route::get('products', GetEquifaxProductController::class)->name('products.index');
+        Route::patch('/group/enable', EnableGroupEquifaxReportingController::class)->name('group.enable');
 
         Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
             Route::get('/', ListEquifaxReportsController::class)->name('index');
             Route::get('/download-reports', DownloadReportsCsvController::class)->name('download-reports');
+            Route::get('/organisations', GetOrganisationsController::class)->name('organisations.index');
             Route::get('/summary', SummaryEquifaxReportsController::class)->name('summary');
             Route::get('/{equifax}', GetEquifaxReportController::class)->name('show');
             Route::post('score-seeker', ScoreSeekerController::class)->name('score-seeker')->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
@@ -563,9 +572,20 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::post('company-file-current', CompanyFileCurrentController::class)->name('company-file-current');
         });
 
-        Route::prefix('group')->group(function () {
-            Route::get('/check', CheckGroupEquifaxStatusController::class)->name('check');
-            Route::patch('/enable', EnableGroupEquifaxReportingController::class)->name('enable');
+        Route::prefix('{application:guid}/reports')->middleware([
+            AuthorizeApplicationForms::class,
+            EnsureFeaturesAreActive::using(Equifax::class),
+        ])->name('reports.')->group(function () {
+            Route::get('/', GetApplicationEquifaxReportsController::class)->name('index');
+
+            Route::post('/ppsr', SubmitApplicationPpsrController::class)->name('ppsr.create');
+            Route::get('/ppsr/{equifaxReport}', GetApplicationPpsrReportController::class)->name('ppsr.show');
+
+            Route::post('/apply/{person:id}', SubmitApplicationApplyController::class)->name('apply.create');
+            Route::get('/apply/{equifaxReport}', GetApplicationApplyReportController::class)->name('apply.show');
+
+            Route::post('/business', SubmitApplicationBusinessReportController::class)->name('business.create');
+            Route::get('/business/{equifaxReport}', GetApplicationBusinessReportController::class)->name('business.show');
         });
     });
 

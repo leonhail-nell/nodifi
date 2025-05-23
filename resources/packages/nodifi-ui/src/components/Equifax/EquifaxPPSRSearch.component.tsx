@@ -1,4 +1,4 @@
-import { Autocomplete, Checkbox, Divider, FormControlLabel, Stack, TextField } from '@mui/material';
+import { Autocomplete, Button, Checkbox, Divider, FormControlLabel, Stack, TextField } from '@mui/material';
 import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@nodifi/types';
 import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -12,18 +12,18 @@ import {
   EquifaxPPSRSearchMethodOptions,
 } from '../../constants';
 import { EquifaxPPSRSearchSchemaType } from '../../schemas';
-import { LayoutGrid, LayoutGridProps } from '../common/LayoutGrid/LayoutGrid';
-import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface EquifaxPPSRSearchProps {
-  breakPoints?: LayoutGridProps['breakPoints'];
+interface EquifaxPPSRSearchProps {
+  onClick?: (formValues: EquifaxPPSRSearchSchemaType) => void;
 }
 
-export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: EquifaxPPSRSearchProps) => {
+export const EquifaxPPSRSearch = ({ onClick }: EquifaxPPSRSearchProps) => {
   const {
     formState: { errors },
     control,
+    handleSubmit,
     register,
     setValue,
     watch,
@@ -65,9 +65,20 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
     [getSerialNumberTypeOptions]
   );
 
+  const handleRunReport = useCallback(() => {
+    handleSubmit(
+      (values) => {
+        onClick?.(values);
+      },
+      (error) => {
+        console.error('Error', error);
+      }
+    )();
+  }, [handleSubmit, onClick]);
+
   return (
     <Stack spacing={2}>
-      <LayoutGrid spacing={2} breakPoints={breakPoints}>
+      <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: 3 }}>
         <FieldWrapper
           fieldId="searchMethod"
           label="Search Method"
@@ -80,7 +91,7 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'searchMethod'}
-                  onChange={(_, data) => onChange(data.value)}
+                  onChange={(_, data) => onChange(data?.value)}
                   disableClearable
                   value={EquifaxPPSRSearchMethodOptions.find((o) => o.value === value)}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -98,7 +109,7 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
       <Divider />
 
       {searchMethod === EquifaxEnumsSearchMethod.SerialNumber && (
-        <LayoutGrid spacing={2} breakPoints={breakPoints}>
+        <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: 3 }} alignItems={'flex-end'}>
           <FieldWrapper
             fieldId="collateralClass"
             label="Collateral Class"
@@ -112,11 +123,12 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
                   <Autocomplete
                     id={'collateralClass'}
                     onChange={(_, data) => {
-                      onChange(data.value);
-                      setValue('numberType', getSerialNumberTypeDefault(data.value)?.value, {
+                      onChange(data?.value);
+                      setValue('numberType', getSerialNumberTypeDefault(value)?.value, {
                         shouldValidate: true,
                       });
                     }}
+                    disabled={!!onClick}
                     disableClearable
                     value={EquifaxEnumsCollateralClassOptions.find((o) => o.value === value)}
                     isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -142,7 +154,7 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
                     id={'numberType'}
-                    onChange={(_, data) => onChange(data.value)}
+                    onChange={(_, data) => onChange(data?.value)}
                     disableClearable
                     value={
                       getSerialNumberTypeOptions(collateralClass).find((o) => o.value === value) ??
@@ -173,9 +185,6 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
                   render={({ field: { onChange, ...field } }) => (
                     <FormControlLabel
                       label={'Validate VIN'}
-                      sx={{
-                        mt: { md: 2 },
-                      }}
                       control={
                         <Checkbox {...field} checked={validateVIN} value={true} onChange={(_e, d) => onChange(d)} />
                       }
@@ -188,17 +197,23 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
         </LayoutGrid>
       )}
 
-      <LayoutGrid spacing={2} breakPoints={breakPoints}>
-        <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <FieldWrapper
-            fieldId={'searchTerm'}
-            label={searchMethod === EquifaxEnumsSearchMethod.SerialNumber ? 'Serial Number' : 'Registration Number'}
-            error={!!errors?.searchTerm}
-            errorMessage={errors?.searchTerm?.message}
-            renderField={(error) => <TextField {...register('searchTerm')} error={error} id={'searchTerm'} />}
-          />
-        </LayoutGridItem>
+      <LayoutGrid spacing={2} breakPoints={{ xs: 12 }}>
+        <FieldWrapper
+          fieldId={'searchTerm'}
+          label={searchMethod === EquifaxEnumsSearchMethod.SerialNumber ? 'Serial Number' : 'Registration Number'}
+          error={!!errors?.searchTerm}
+          errorMessage={errors?.searchTerm?.message}
+          renderField={(error) => <TextField {...register('searchTerm')} error={error} id={'searchTerm'} />}
+        />
       </LayoutGrid>
+
+      {onClick && (
+        <Stack direction={'row'} justifyContent={'flex-end'}>
+          <Button variant={'contained'} onClick={handleRunReport}>
+            Run Report
+          </Button>
+        </Stack>
+      )}
     </Stack>
   );
 };

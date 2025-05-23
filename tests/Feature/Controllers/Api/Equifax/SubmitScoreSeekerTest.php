@@ -115,7 +115,6 @@ it('stores the returned score seeker response', function () {
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
-        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([
@@ -151,7 +150,6 @@ it('it handles score seeker not found', function () {
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
-        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([
@@ -189,7 +187,6 @@ it('handles unsupported scorecard error', function () {
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
-        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([

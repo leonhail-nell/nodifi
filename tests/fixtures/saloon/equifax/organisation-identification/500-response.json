@@ -1,0 +1,10 @@
+{
+    "statusCode": 500,
+    "headers": {
+        "Date": "Fri, 29 Nov 2024 10:01:39 GMT",
+        "Content-Type": "application\/soap+xml;charset=utf-8",
+        "Content-Length": "767",
+        "Connection": "close"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+}

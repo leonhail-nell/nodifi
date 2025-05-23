@@ -17,7 +17,7 @@
   <soap:Body>
     <v:registrationNumberSearchRequest>
       <data:SearchByRegistrationNumberRequestType>
-        <data:CustomersRequestMessageId>123</data:CustomersRequestMessageId>
+        <data:CustomersRequestMessageId>920851623269249024</data:CustomersRequestMessageId>
         <data:CustomersUserDefinedFields/>
         <data:SearchCriteria>
           <data:RegistrationNumber>test-registration-number</data:RegistrationNumber>

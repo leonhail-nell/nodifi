@@ -26,7 +26,7 @@ class ScoreSeekerRequest extends EquifaxSoapRequest
 
     public function resolveEndpoint(): string
     {
-        return '/soap11/score-seeker-v1-0';
+        return '/sys2/soap11/score-seeker-v1-0';
     }
 
     public function defaultData(): array

@@ -25,6 +25,7 @@ export { useApplicationQuotes } from './Applications/useApplicationQuotes';
 export { useCalculatedLoanFields } from './Applications/useCalculatedLoanFields';
 export { useChangeApplicationStatus } from './Applications/useChangeApplicationStatus';
 export { useChangeApplicationType } from './Applications/useChangeApplicationType';
+export { useCheckPpsrAccess } from './Applications/useCheckPpsrAccess';
 export { useCreateApplicationQuote } from './Applications/useCreateApplicationQuote';
 export { useCreateSubmissionAcknowledgements } from './Applications/useCreateSubmissionAcknowledgements';
 export { useDeleteApplicationQuote } from './Applications/useDeleteApplicationQuote';
@@ -265,8 +266,10 @@ export { useReferences } from './ConsumerAsset/References/useReferences';
 export { useUpdateReference } from './ConsumerAsset/References/useUpdateReference';
 
 // Equifax
+export { useCreateApplicationApplyReport } from './Equifax/useCreateApplicationApplyReport';
+export { useCreateApplicationBusinessReport } from './Equifax/useCreateApplicationBusinessReport';
+export { useCreateApplicationPpsrReport } from './Equifax/useCreateApplicationPpsrReport';
 export { useEquifaxApplyReport } from './Equifax/useEquifaxApplyReport';
-export { useEquifaxCheck } from './Equifax/useEquifaxCheck';
 export { useEquifaxDownloadReportsCsv } from './Equifax/useEquifaxDownloadReportsCsv';
 export { useEquifaxEnable } from './Equifax/useEquifaxEnable';
 export { useEquifaxGetApplyReport } from './Equifax/useEquifaxGetApplyReport';
@@ -279,6 +282,11 @@ export { useEquifaxRunCompanyFileCurrent } from './Equifax/useEquifaxRunCompanyF
 export { useEquifaxRunPPSRSearch } from './Equifax/useEquifaxRunPPSRSearch';
 export { useEquifaxRunScoreSeeker } from './Equifax/useEquifaxRunScoreSeeker';
 export { useEquifaxSummary } from './Equifax/useEquifaxSummary';
+export { useGetApplicationApplyReport } from './Equifax/useGetApplicationApplyReport';
+export { useGetApplicationBusinessReport } from './Equifax/useGetApplicationBusinessReport';
+export { useGetApplicationEquifaxReports } from './Equifax/useGetApplicationEquifaxReports';
+export { useGetApplicationPpsrReport } from './Equifax/useGetApplicationPpsrReport';
+export { useGetOrganisations } from './Equifax/useGetOrganisations';
 
 // Financial Scorecard
 export { useAnnualiseFinancialScorecard } from './FinancialScorecard/useAnnualiseFinancialScorecard';

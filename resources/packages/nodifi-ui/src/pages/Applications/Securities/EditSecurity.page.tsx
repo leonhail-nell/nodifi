@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
 import { t } from '@nodifi/i18n';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   DeleteDialog,
+  EquifaxPPSRDrawer,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -16,9 +17,10 @@ import {
   SecuritiesEditForm,
 } from '../../../components';
 import { Modal } from '../../../constants';
-import { useDeleteSecurity, useGetSecurity, useModal, useUpdateSecurity } from '../../../hooks';
+import { useCheckPpsrAccess, useDeleteSecurity, useGetSecurity, useModal, useUpdateSecurity } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '../../../schemas';
+import { EquifaxThemeProvider } from '../../../themes';
 
 export const EditSecurity = () => {
   const { application, security } = useParams();
@@ -31,6 +33,7 @@ export const EditSecurity = () => {
   const { mutate: deleteSecurity, isLoading: isDeletingSecurity } = useDeleteSecurity();
   const { addNotification } = useNotifications();
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
+  const [openPpsr] = useModal(Modal.EquifaxPPSRDrawer);
   const navigate = useNavigate();
 
   const methods = useForm<SecuritiesEditFormSchemaType>({
@@ -93,7 +96,31 @@ export const EditSecurity = () => {
     mode: 'onBlur',
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, watch } = methods;
+
+  const { vin, hin, serialNumber, engineNumber } = watch('additionalInformation');
+
+  const { accessPpsrReports, collateralClass, identifierType, identifier } = useCheckPpsrAccess({
+    kind: securityData?.kindId,
+    vin,
+    hin,
+    serialNumber,
+    engineNumber,
+  });
+
+  const securityActionsMap = useMemo(
+    () => [
+      ...(accessPpsrReports
+        ? [
+            {
+              label: 'Equifax PPSR',
+              onClick: openPpsr,
+            },
+          ]
+        : []),
+    ],
+    [accessPpsrReports, openPpsr]
+  );
 
   const handleDelete = useCallback(() => {
     if (!application || !security) return;
@@ -147,7 +174,9 @@ export const EditSecurity = () => {
       <PageHeader>
         <NavigationBack label="Purchases" to={'../'} />
 
-        <PageTitle title="Asset Details" subtitle={t(`kinds:${securityData?.kindId}`)}></PageTitle>
+        <EquifaxThemeProvider>
+          <PageTitle title="Asset Details" subtitle={t(`kinds:${securityData?.kindId}`)} actions={securityActionsMap} />
+        </EquifaxThemeProvider>
       </PageHeader>
 
       <PageContent>
@@ -155,6 +184,15 @@ export const EditSecurity = () => {
           <SecuritiesEditForm parentKindId={securityData?.parentKindId} kindId={securityData?.kindId} />
         </FormProvider>
       </PageContent>
+
+      {accessPpsrReports && collateralClass && (
+        <EquifaxPPSRDrawer
+          application={application}
+          collateralClass={collateralClass}
+          identifier={identifier}
+          identifierType={identifierType}
+        />
+      )}
 
       <PageActions
         primaryAction={{

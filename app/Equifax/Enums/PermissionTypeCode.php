@@ -30,4 +30,13 @@ enum PermissionTypeCode: string
             default => self::Consumer,
         };
     }
+
+    public static function fromConsentAndPermissionType(ConsentAndReport $consent, PermissionType $permissionType): self
+    {
+        return match (true) {
+            $permissionType === PermissionType::Commercial => self::CommercialConsumer,
+            $consent === ConsentAndReport::ConsumerCommercial => self::ConsumerCommercial,
+            default => self::Consumer,
+        };
+    }
 }

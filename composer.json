@@ -76,6 +76,7 @@
     "saloonphp/cache-plugin": "^3.0",
     "saloonphp/laravel-plugin": "^3.5",
     "saloonphp/saloon": "^3.10.1",
+    "saloonphp/xml-wrangler": "^1.4",
     "setasign/fpdf": "^1.8.6",
     "setasign/fpdi": "^2.6.3",
     "socialiteproviders/okta": "^4.4.0",

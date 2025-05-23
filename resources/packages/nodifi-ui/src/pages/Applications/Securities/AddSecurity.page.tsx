@@ -1,11 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumKindsPurchase } from '@nodifi/types';
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelectorItem,
+  EquifaxPPSRDrawer,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -16,9 +17,11 @@ import {
   SecuritiesTypeSelector,
   TypeSelectorValue,
 } from '../../../components';
-import { useAddSecurity } from '../../../hooks';
+import { Modal } from '../../../constants';
+import { useAddSecurity, useCheckPpsrAccess, useModal } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '../../../schemas';
+import { EquifaxThemeProvider } from '../../../themes';
 import { PurchaseParentKind } from '../../../types';
 import { getKindById } from '../../../utils';
 
@@ -28,7 +31,9 @@ export const AddSecurity = () => {
   const { addNotification } = useNotifications();
   const [kind, setKind] = useState<App.Data.KindData>();
   const [parentKindId, setParentKindId] = useState<PurchaseParentKind>();
+
   const navigate = useNavigate();
+  const [open] = useModal(Modal.EquifaxPPSRDrawer);
 
   const methods = useForm<SecuritiesEditFormSchemaType>({
     resolver: zodResolver(securitiesEditFormSchema),
@@ -89,7 +94,30 @@ export const AddSecurity = () => {
     mode: 'onBlur',
   });
 
-  const { handleSubmit, setValue, reset } = methods;
+  const { handleSubmit, setValue, reset, watch } = methods;
+  const { vin, hin, serialNumber, engineNumber } = watch('additionalInformation');
+
+  const { accessPpsrReports, collateralClass, identifierType, identifier } = useCheckPpsrAccess({
+    kind: kind?.id,
+    vin,
+    hin,
+    serialNumber,
+    engineNumber,
+  });
+
+  const securityActionsMap = useMemo(
+    () => [
+      ...(accessPpsrReports
+        ? [
+            {
+              label: 'Equifax PPSR',
+              onClick: open,
+            },
+          ]
+        : []),
+    ],
+    [accessPpsrReports, open]
+  );
 
   const handleTypeSelected = useCallback(
     (item: AccordionSelectorItem<TypeSelectorValue>) => {
@@ -147,10 +175,13 @@ export const AddSecurity = () => {
       <PageHeader>
         <NavigationBack label="Purchases" to={'../'} />
 
-        <PageTitle
-          title={kind?.id ? 'Asset Details' : 'Add Asset'}
-          subtitle={kind?.id ? t(`kinds:${kind.id}`) : ''}
-        ></PageTitle>
+        <EquifaxThemeProvider>
+          <PageTitle
+            title={kind?.id ? 'Asset Details' : 'Add Asset'}
+            subtitle={kind?.id ? t(`kinds:${kind.id}`) : ''}
+            actions={securityActionsMap}
+          />
+        </EquifaxThemeProvider>
       </PageHeader>
 
       <PageContent>
@@ -162,6 +193,15 @@ export const AddSecurity = () => {
           </FormProvider>
         )}
       </PageContent>
+
+      {accessPpsrReports && collateralClass && (
+        <EquifaxPPSRDrawer
+          application={application}
+          collateralClass={collateralClass}
+          identifier={identifier}
+          identifierType={identifierType}
+        />
+      )}
 
       {!!parentKindId && (
         <>

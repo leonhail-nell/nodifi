@@ -4,22 +4,28 @@ declare(strict_types=1);
 
 namespace App\Equifax\CompanyFileCurrent\Data;
 
-use App\Data\Data;
-use App\Equifax\CompanyFileCurrent\Mapper\CompanyFileCurrentCaseMapper;
-use App\Equifax\CompanyFileCurrent\Requests\CompanyFileCurrentFormRequest;
-use Spatie\LaravelData\Attributes\MapOutputName;
+use App\Models\Application\EquifaxReport;
+use Illuminate\Contracts\Support\Arrayable;
 
-#[MapOutputName(CompanyFileCurrentCaseMapper::class)]
-class CompanyFileCurrentData extends Data
+final readonly class CompanyFileCurrentData implements Arrayable
 {
     public function __construct(
-        public RequestData $request,
+        public string $acn,
     ) {}
 
-    public static function fromRequest(CompanyFileCurrentFormRequest $request): self
+    public static function fromEquifaxReport(EquifaxReport $report): self
     {
         return new self(
-            request: RequestData::fromRequest($request),
+            acn: data_get($report->form_request, 'acn', ''),
         );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'cfc:request' => [
+                'cfc:organisation-number' => $this->acn,
+            ],
+        ];
     }
 }

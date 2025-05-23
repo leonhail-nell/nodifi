@@ -5,7 +5,7 @@ import {
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsInterfaceScoreCard,
 } from '@nodifi/types';
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
@@ -36,7 +36,7 @@ export const EquifaxNewCommercialApplyReportPage = () => {
   const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);
   const navigate = useNavigate();
   const params = useParams();
-  const { data: reportData, isFetched } = useEquifaxGetApplyReport(params?.id);
+  const { data: reportData, isSuccess } = useEquifaxGetApplyReport(params?.id);
 
   const methods = useForm<EquifaxReportsApplyOptions & EquifaxReportRequestDetails>({
     resolver: zodResolver(newScoreSeekerReportSchema),
@@ -58,9 +58,43 @@ export const EquifaxNewCommercialApplyReportPage = () => {
       },
     },
     mode: 'onSubmit',
+
+    ...(isSuccess && {
+      values: {
+        reportsApplyOptions: {
+          accountTypeCode:
+            reportData?.formRequest.accountTypeCode ?? EquifaxEnumsCommercialAccountTypeCode.BridgingFinance,
+          enquiryAmount: reportData?.formRequest.enquiryAmount ?? '',
+          scorecardId: reportData?.formRequest.scorecardId ?? [],
+          consentAndReport: reportData?.formRequest.consentAndReport ?? [],
+          permissionType: reportData?.formRequest.permissionType ?? EquifaxEnumsFormRequestPermissionType.Consumer,
+        },
+        reportRequestDetails: {
+          reportMethod: reportData?.formRequest.reportMethod ?? EquifaxReportMethodEnum.PersonalDetails,
+          fileNumber: reportData?.formRequest.fileNumber,
+          firstGivenName: reportData?.formRequest.firstGivenName,
+          familyName: reportData?.formRequest.familyName,
+          otherGivenName: reportData?.formRequest.otherGivenName,
+          gender: reportData?.formRequest.gender,
+          driversLicenceNumber: reportData?.formRequest.driversLicenceNumber,
+          dateOfBirth: new Date(reportData?.formRequest.dateOfBirth ?? ''),
+          employerName: reportData?.formRequest.employerName,
+          currentAddress: {
+            placeId: '',
+            ...(reportData?.formRequest.currentAddress ??
+              getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Current)),
+          },
+          previousAddress: {
+            placeId: '',
+            ...(reportData?.formRequest.previousAddress ??
+              getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Current)),
+          },
+        },
+      },
+    }),
   });
 
-  const { handleSubmit, setValue, watch, getValues } = methods;
+  const { handleSubmit, watch, getValues } = methods;
 
   const applyEquifaxReport = useEquifaxApplyReport();
 
@@ -96,43 +130,6 @@ export const EquifaxNewCommercialApplyReportPage = () => {
         setRequestError(error.response);
       });
   };
-
-  const setFormValues = useCallback(() => {
-    if (reportData) {
-      setValue('reportsApplyOptions', {
-        ...getValues('reportsApplyOptions'),
-        accountTypeCode: reportData.formRequest.accountTypeCode,
-        enquiryAmount: reportData.formRequest.enquiryAmount ?? '',
-        consentAndReport: reportData.formRequest.consentAndReport ?? [],
-      });
-
-      setValue('reportRequestDetails', {
-        ...getValues('reportRequestDetails'),
-        reportMethod: reportData.formRequest.reportMethod,
-        ...(reportData.formRequest.reportMethod === EquifaxReportMethodEnum.FileNumber
-          ? {
-              fileNumber: reportData.formRequest.fileNumber,
-            }
-          : {
-              firstGivenName: reportData.formRequest.firstGivenName,
-              familyName: reportData.formRequest.familyName,
-              otherGivenName: reportData.formRequest.otherGivenName,
-              gender: reportData.formRequest.gender,
-              driversLicenceNumber: reportData.formRequest.driversLicenceNumber,
-              dateOfBirth: new Date(reportData.formRequest.dateOfBirth ?? ''),
-              employerName: reportData.formRequest.employerName,
-              currentAddress: reportData.formRequest.currentAddress,
-            }),
-        ...(reportData.formRequest.previousAddress && {
-          previousAddress: reportData.formRequest.previousAddress,
-        }),
-      });
-    }
-  }, [reportData, setValue, getValues]);
-
-  useEffect(() => {
-    if (params?.id && isFetched) setFormValues();
-  }, [params?.id, isFetched, setFormValues]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

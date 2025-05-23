@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Equifax\SaloonRequests;
 
-use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Data\EquifaxApply\Responses\EquifaxApplyData as EquifaxApplyDataResponse;
 use App\Equifax\Exceptions\EquifaxClientException;
+use Illuminate\Contracts\Support\Arrayable;
 use Saloon\Http\Response as SaloonResponse;
 
 class EquifaxApplyRequest extends EquifaxSoapRequest
@@ -18,7 +18,7 @@ class EquifaxApplyRequest extends EquifaxSoapRequest
     public const NS_APPLY = 'http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd';
 
     public function __construct(
-        public EquifaxApplyData $request,
+        public Arrayable $requestBody,
         bool $isInternalUser = false,
     ) {
         parent::__construct($isInternalUser);
@@ -26,12 +26,12 @@ class EquifaxApplyRequest extends EquifaxSoapRequest
 
     public function resolveEndpoint(): string
     {
-        return '/soap11/vedascore-apply-v2-0';
+        return '/sys2/soap11/vedascore-apply-v2-0';
     }
 
     public function defaultData(): array
     {
-        return $this->request->toArray();
+        return $this->requestBody->toArray();
     }
 
     public function soapAction(): string

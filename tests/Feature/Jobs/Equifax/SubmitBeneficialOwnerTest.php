@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Equifax\BeneficialOwner\Data\BeneficialOwnerData;
-use App\Equifax\BeneficialOwner\Requests\BeneficialOwnerFormRequest;
 use App\Equifax\BeneficialOwner\SaloonRequests\BeneficialOwnerRequest;
 use App\Equifax\Data\EquifaxReportData;
 use App\Equifax\Data\Responses\FailedEquifaxData;
@@ -12,8 +10,10 @@ use App\Equifax\Enums\Status;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Jobs\SubmitBeneficialOwner;
 use App\Jobs\SubmitPreviousEnquiry;
+use App\Models\Application\Application;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Storage;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
@@ -34,15 +34,13 @@ it('can generate company beneficial owner pdf', function () {
         'description' => 'ACN: 000 425 865',
         'report_type' => ReportType::CompanyBeneficialOwnership,
         'status' => Status::Pending,
-    ]);
-
-    $formRequest = BeneficialOwnerFormRequest::create('/', 'POST', [
-        'acn' => '000425865',
+        'form_request' => [
+            'acn' => '000425865',
+        ],
     ]);
 
     SubmitBeneficialOwner::dispatch(
-        $equifaxReport,
-        BeneficialOwnerData::fromRequest($formRequest)
+        $equifaxReport
     );
 
     expect($equifaxReport->fresh())
@@ -67,15 +65,13 @@ it('fails the status if acn is invalid', function () {
         'description' => 'ACN: 123 456',
         'report_type' => ReportType::CompanyBeneficialOwnership,
         'status' => Status::Pending,
-    ]);
-
-    $formRequest = BeneficialOwnerFormRequest::create('/', 'POST', [
-        'acn' => '123456',
+        'form_request' => [
+            'acn' => '123456',
+        ],
     ]);
 
     SubmitBeneficialOwner::dispatch(
-        $equifaxReport,
-        BeneficialOwnerData::fromRequest($formRequest)
+        $equifaxReport
     );
 
     expect(EquifaxReportData::fromModel($equifaxReport->fresh()))
@@ -102,15 +98,13 @@ it('handles error if pdf is not generated', function () {
         'description' => 'ACN: 000 400 000',
         'report_type' => ReportType::CompanyBeneficialOwnership,
         'status' => Status::Pending,
-    ]);
-
-    $formRequest = BeneficialOwnerFormRequest::create('/', 'POST', [
-        'acn' => '000400000',
+        'form_request' => [
+            'acn' => '000400000',
+        ],
     ]);
 
     SubmitBeneficialOwner::dispatch(
-        $equifaxReport,
-        BeneficialOwnerData::fromRequest($formRequest)
+        $equifaxReport
     );
 
     expect(EquifaxReportData::fromModel($equifaxReport->fresh()))
@@ -135,15 +129,13 @@ it('handles error if unauthorized request', function () {
         'description' => 'ACN: 000 425 865',
         'report_type' => ReportType::CompanyBeneficialOwnership,
         'status' => Status::Pending,
-    ]);
-
-    $formRequest = BeneficialOwnerFormRequest::create('/', 'POST', [
-        'acn' => '000425865',
+        'form_request' => [
+            'acn' => '000425865',
+        ],
     ]);
 
     SubmitBeneficialOwner::dispatch(
-        $equifaxReport,
-        BeneficialOwnerData::fromRequest($formRequest)
+        $equifaxReport
     );
 
     expect(EquifaxReportData::fromModel($equifaxReport->fresh()))
@@ -168,19 +160,51 @@ it('display the organisation name if company name is not available', function ()
         'description' => 'ACN: 550 589 047',
         'report_type' => ReportType::CompanyBeneficialOwnership,
         'status' => Status::Pending,
+        'form_request' => [
+            'acn' => '550589047',
+        ],
     ]);
 
     SubmitBeneficialOwner::dispatch(
-        $equifaxReport,
-        BeneficialOwnerData::fromRequest(BeneficialOwnerFormRequest::create('/', 'POST', [
-            'acn' => '550589047',
-        ]))
+        $equifaxReport
     );
 
     expect($equifaxReport->fresh())
         ->status->toBe(Status::Complete)
         ->equifax_id->toBe('241204-AN0TQ-0007L')
         ->description->toBe('ACN: 550 589 047 | ***TEST DATABASE*** SUPER COMPANY PTY LTD')
+        ->request->not->toBeNull()
+        ->response->not->toBeNull();
+
+    Storage::assertExists('equifax/cbo/241204-AN0TQ-0007L.pdf');
+});
+
+it('does not update the description if associated to an application', function () {
+    Storage::fake();
+    Saloon::fake([
+        BeneficialOwnerRequest::class => MockResponse::fixture('equifax/beneficial-owner-no-company-name-response'),
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/previous-enquiry-no-company-name-response'),
+    ]);
+
+    $equifaxReport = EquifaxReport::factory()
+        ->for(Application::factory()->create())
+        ->create([
+            'description' => 'ACN: 550 589 047',
+            'report_type' => ReportType::CompanyBeneficialOwnership,
+            'status' => Status::Pending,
+            'form_request' => [
+                'acn' => '550589047',
+            ],
+        ]);
+
+    SubmitBeneficialOwner::dispatch(
+        $equifaxReport
+    );
+
+    expect($equifaxReport->fresh())
+        ->status->toBe(Status::Complete)
+        ->equifax_id->toBe('241204-AN0TQ-0007L')
+        ->description->toBe('ACN: 550 589 047')
         ->request->not->toBeNull()
         ->response->not->toBeNull();
 

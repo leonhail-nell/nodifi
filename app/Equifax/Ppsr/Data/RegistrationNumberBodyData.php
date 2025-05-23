@@ -4,21 +4,37 @@ declare(strict_types=1);
 
 namespace App\Equifax\Ppsr\Data;
 
-use App\Equifax\Ppsr\Data\Mapper\ShortVedaCaseMapper;
-use App\Equifax\Requests\PpsrFormRequest;
-use Spatie\LaravelData\Attributes\MapOutputName;
+use App\Models\Application\EquifaxReport;
+use Illuminate\Contracts\Support\Arrayable;
 
-#[MapOutputName(ShortVedaCaseMapper::class)]
-class RegistrationNumberBodyData extends BodyData
+final readonly class RegistrationNumberBodyData implements Arrayable
 {
     public function __construct(
-        public RegistrationNumberSearchData $registrationNumberSearchRequest,
+        public string $registrationNumber,
+        public string $reportId,
     ) {}
 
-    public static function fromPpsrFormRequest(PpsrFormRequest $request): self
+    public static function fromEquifaxReport(EquifaxReport $equifaxReport): self
     {
         return new self(
-            registrationNumberSearchRequest: RegistrationNumberSearchData::fromPpsrFormRequest($request)
+            registrationNumber: $equifaxReport->form_request['searchTerm'] ?? '',
+            reportId: $equifaxReport->id,
         );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'v:registrationNumberSearchRequest' => [
+                'data:SearchByRegistrationNumberRequestType' => [
+                    'data:CustomersRequestMessageId' => $this->reportId,
+                    'data:CustomersUserDefinedFields' => [],
+                    'data:SearchCriteria' => [
+                        'data:RegistrationNumber' => $this->registrationNumber,
+                    ],
+                ],
+                'veda:searchCertificateRequired' => 'true',
+            ],
+        ];
     }
 }

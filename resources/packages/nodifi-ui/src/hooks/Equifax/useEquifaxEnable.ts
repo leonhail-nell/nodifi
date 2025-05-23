@@ -9,8 +9,8 @@ export const useEquifaxEnable = () => {
     mutationFn: () => {
       return clientApi.patch<App.Data.FeatureStatusData, null>(`equifax/group/enable`);
     },
-    onSuccess: (data) => {
-      queryClient.setQueryData(['equifax', 'group', 'check'], data);
+    onSuccess: () => {
+      queryClient.invalidateQueries(['users', 'current-user']);
     },
   });
 };

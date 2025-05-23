@@ -4,27 +4,76 @@ declare(strict_types=1);
 
 namespace App\Equifax\Data\EquifaxApply;
 
-use App\Equifax\Data\EquifaxApply\Address\AddressesData;
-use App\Equifax\Data\EquifaxApply\Mapper\EquifaxApplyCaseMapper;
-use App\Equifax\Data\IndividualData as BaseIndividualData;
 use App\Equifax\Enums\Gender;
-use App\Equifax\Requests\EquifaxApplyFormRequest;
-use Illuminate\Support\Facades\Date;
-use Spatie\LaravelData\Attributes\MapOutputName;
-use Spatie\LaravelData\Optional;
+use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Support\Arrayable;
 
-#[MapOutputName(EquifaxApplyCaseMapper::class)]
-class IndividualData extends BaseIndividualData
+final readonly class IndividualData implements Arrayable
 {
-    public static function fromRequest(EquifaxApplyFormRequest $request): static
+    public function __construct(
+        public string $firstName,
+        public ?string $middleName,
+        public string $lastName,
+        public Gender $gender,
+        public CarbonImmutable $dateOfBirth,
+        public ?string $driversLicenceNumber,
+        public ?string $employerName,
+        public AddressData $currentAddress,
+        public ?AddressData $previousAddress,
+    ) {}
+
+    public static function fromArray(array $array): self
     {
-        return new static(
-            currentName: CurrentNameData::from($request),
-            addresses: AddressesData::from($request),
-            driversLicence: DriversLicenseData::from($request->only('driversLicenceNumber')),
-            genderCode: Gender::from($request->input('gender')),
-            dateOfBirth: Date::parse($request->input('dateOfBirth')),
-            employment: $request->input('employerName') ? EmploymentData::from($request) : Optional::create()
+        return new self(
+            firstName: $array['firstGivenName'] ?? '',
+            middleName: $array['otherGivenName'] ?? null,
+            lastName: $array['familyName'] ?? '',
+            gender: Gender::tryFrom($array['gender']) ?: Gender::Unknown,
+            dateOfBirth: CarbonImmutable::parse($array['dateOfBirth'] ?? ''),
+            driversLicenceNumber: $array['driversLicenceNumber'] ?? null,
+            employerName: $array['employerName'] ?? null,
+            currentAddress: AddressData::fromArray($array['currentAddress'] ?? [], isCurrentAddress: true),
+            previousAddress: isset($array['previousAddress'])
+                ? AddressData::fromArray($array['previousAddress'])
+                : null,
         );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'ved:current-name' => array_filter([
+                'ved:family-name' => $this->lastName,
+                'ved:first-given-name' => $this->firstName,
+                'ved:other-given-name' => $this->middleName,
+            ]),
+            'ved:addresses' => [
+                'ved:address' => array_filter([
+                    $this->currentAddress->toArray(),
+                    $this->previousAddress?->toArray(),
+                ]),
+            ],
+            ...filled($this->driversLicenceNumber)
+                ? [
+                    'ved:drivers-licence' => [
+                        'ved:number' => $this->driversLicenceNumber,
+                    ],
+                ]
+                : [],
+            'ved:gender-code' => $this->gender->value,
+            'ved:date-of-birth' => $this->dateOfBirth->format('Y-m-d'),
+            ...filled($this->employerName)
+                ? [
+                    'ved:employment' => [
+                        'ved:employer' => [
+                            'ved:name' => $this->employerName,
+                            '_attributes' => [
+                                'type' => 'C',
+                            ],
+                        ],
+                    ],
+                ]
+                : [],
+        ];
     }
 }

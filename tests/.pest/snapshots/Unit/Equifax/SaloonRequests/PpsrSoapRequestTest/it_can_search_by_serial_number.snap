@@ -19,7 +19,7 @@
       <veda:validateVIN>false</veda:validateVIN>
       <veda:continueUponVINValidationFailureOrServiceNotAvailable>true</veda:continueUponVINValidationFailureOrServiceNotAvailable>
       <data:SearchBySerialNumberRequestType>
-        <data:CustomersRequestMessageId>123</data:CustomersRequestMessageId>
+        <data:CustomersRequestMessageId>920851622443114496</data:CustomersRequestMessageId>
         <data:CustomersUserDefinedFields/>
         <data:SearchCriteria>
           <data:IncludeArchived>false</data:IncludeArchived>

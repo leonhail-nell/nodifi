@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
-use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
+use App\Equifax\Data\EquifaxApply\EquifaxApplyFileData;
+use App\Equifax\Data\EquifaxApply\EquifaxApplyPersonData;
 use App\Equifax\Enums\Status;
 use App\Equifax\Exceptions\EquifaxClientException;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
@@ -23,12 +24,11 @@ class SubmitEquifaxApply implements ShouldQueue
 
     public function __construct(
         public EquifaxReport $report,
-        public EquifaxApplyData $data,
     ) {}
 
     public function handle(): void
     {
-        $request = new EquifaxApplyRequest($this->data, $this->report->user->isInternal());
+        $request = $this->createEquifaxApplyRequest($this->report);
 
         $this->report->update([
             'status' => Status::Running,
@@ -66,5 +66,18 @@ class SubmitEquifaxApply implements ShouldQueue
         }
 
         $this->report->save();
+    }
+
+    private function createEquifaxApplyRequest(EquifaxReport $report): EquifaxApplyRequest
+    {
+        $requestBody = match (true) {
+            filled($report->form_request['fileNumber'] ?? null) => EquifaxApplyFileData::fromEquifaxReport($report),
+            default => EquifaxApplyPersonData::fromEquifaxReport($report),
+        };
+
+        return new EquifaxApplyRequest(
+            requestBody: $requestBody,
+            isInternalUser: $this->report->user->isInternal()
+        );
     }
 }

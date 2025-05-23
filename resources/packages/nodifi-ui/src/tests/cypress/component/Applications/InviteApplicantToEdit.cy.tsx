@@ -40,7 +40,7 @@ describe('Send Privacy Policy and Credit Guide & Quote', () => {
     cy.get('body').click(0, 0);
     cy.clickButton('Cancel');
 
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/people/${person.get.id}`);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/people/${person.initial.id}`);
     cy.getByName('personalDetails.phone').clear().type('0423232326');
     cy.getByName('personalDetails.email').clear().type('test@gmail.co');
     cy.clickButton('Save & Exit');

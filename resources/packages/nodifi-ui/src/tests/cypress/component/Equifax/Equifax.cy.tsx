@@ -1,4 +1,6 @@
+import { currentUser } from '@cy/fixtures';
 import { EquifaxEnumsFormRequestPermissionType } from '@nodifi/types';
+import { http, HttpResponse } from 'msw';
 import {
   EquifaxConsumerAccountTypeOptions,
   EquifaxGenderOptions,
@@ -7,7 +9,24 @@ import {
 } from '../../../../constants';
 
 describe('Equifax', () => {
-  beforeEach(() => cy.navigateTo('/equifax'));
+  beforeEach(() => {
+    cy.navigateTo('/equifax');
+
+    cy.worker([
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json({
+          ...currentUser.initial,
+          user: {
+            ...currentUser.initial.user,
+            defaultGroup: {
+              ...currentUser.initial.user.defaultGroup,
+              canUseEquifax: true,
+            },
+          },
+        });
+      }),
+    ]);
+  });
 
   const enableEquifax = () => {
     cy.clickButton('Enable Equifax');

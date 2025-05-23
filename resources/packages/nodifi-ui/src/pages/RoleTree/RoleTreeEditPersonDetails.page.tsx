@@ -1,9 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
+import { useCallback, useMemo } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   EditPersonDetails,
+  EquifaxPersonReportDrawer,
   PageActions,
   PageContainer,
   PageContent,
@@ -12,10 +14,19 @@ import {
   PageTitle,
   UnsavedChangesDialog,
 } from '../../components';
-import { IdInformationDefaultValues } from '../../constants';
-import { useDeleteAddress, useNode, usePerson, usePersonAddresses, useUpdatePerson } from '../../hooks';
+import { IdInformationDefaultValues, Modal } from '../../constants';
+import {
+  useCurrentUser,
+  useDeleteAddress,
+  useModal,
+  useNode,
+  usePerson,
+  usePersonAddresses,
+  useUpdatePerson,
+} from '../../hooks';
 import { useNotifications } from '../../providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../schemas';
+import { EquifaxThemeProvider } from '../../themes';
 import { ApplicationFormNavigationButtonProps } from '../../types';
 
 type RoleTreeEditPersonDetailsPageProps = {
@@ -33,7 +44,10 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   const node = useNode(application, nodeId);
   const addresses = usePersonAddresses(application, node.data?.entity.id);
   const deleteAddress = useDeleteAddress();
-  const person = usePerson(application, node.data?.entity.id);
+  const { data: person, isSuccess, isFetching } = usePerson(application, node.data?.entity.id);
+  const { data: currentUser } = useCurrentUser();
+
+  const [open] = useModal(Modal.EquifaxPersonReportDrawer);
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: {
@@ -71,12 +85,13 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
         bankruptcyDischargedDate: null,
       },
     },
-    ...(person.isSuccess ? { values: person.data } : {}),
+    ...(isSuccess ? { values: person } : {}),
     mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
   });
 
   const {
+    control,
     handleSubmit,
     trigger,
     formState: { isValid, isDirty },
@@ -107,6 +122,24 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     );
   };
 
+  const hasAvailableReports = useMemo(() => {
+    return (person?.availableReports?.length ?? 0) > 0 && currentUser?.user?.features?.equifaxForApplications;
+  }, [currentUser?.user?.features?.equifaxForApplications, person?.availableReports?.length]);
+
+  const peopleActionsMap = useMemo(
+    () => [
+      ...(hasAvailableReports
+        ? [
+            {
+              label: 'Equifax Reports',
+              onClick: open,
+            },
+          ]
+        : []),
+    ],
+    [hasAvailableReports, open]
+  );
+
   const getIdInformation = useCallback(
     (data: EditPersonDetailsSchemaType): EditPersonDetailsSchemaType['idInformation'] => {
       return {
@@ -134,6 +167,41 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     },
     []
   );
+
+  const [firstName, middleName, lastName, dateOfBirth, gender] = useWatch({
+    control,
+    name: [
+      'personalDetails.firstName',
+      'personalDetails.middleName',
+      'personalDetails.lastName',
+      'personalDetails.dateOfBirth',
+      'personalDetails.gender',
+    ],
+    disabled: !hasAvailableReports,
+  });
+
+  const applyReportData = useMemo(() => {
+    const currentAddress = addresses.data?.find(
+      (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
+        address.type === NodifiEnumValuesOccupancySituation.Current
+    );
+
+    return {
+      id: node.data?.entity.id,
+      firstName: firstName,
+      middleName: middleName,
+      lastName: lastName,
+      fullName: [firstName, middleName, lastName].filter(Boolean).join(' '),
+      dateOfBirth: dateOfBirth,
+      gender: gender,
+      currentAddress: {
+        streetName: currentAddress?.address?.streetName ?? '',
+        streetType: currentAddress?.address?.streetType ?? '',
+        state: currentAddress?.address?.state ?? '',
+        fullAddress: currentAddress?.address?.fullAddress ?? '',
+      },
+    };
+  }, [addresses.data, dateOfBirth, firstName, gender, lastName, middleName, node.data?.entity.id]);
 
   const handleUpdate = () => {
     if (!isDirty) {
@@ -165,11 +233,13 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title="Edit Person Details" />
+        <EquifaxThemeProvider>
+          <PageTitle title={'Details'} actions={peopleActionsMap} />
+        </EquifaxThemeProvider>
       </PageHeader>
 
       <PageContent>
-        <PageLoader isLoading={!!person.isFetching} />
+        <PageLoader isLoading={!!isFetching} />
 
         <UnsavedChangesDialog shouldBlock={!isValid} onBlocked={trigger} onNavigate={handleUpdate} />
 
@@ -177,6 +247,14 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
           <EditPersonDetails addresses={addresses.data} onDeleteAddress={handleDeleteAddress} />
         </FormProvider>
       </PageContent>
+
+      {hasAvailableReports && (
+        <EquifaxPersonReportDrawer
+          application={application}
+          availableProducts={person?.availableReports ?? []}
+          personData={applyReportData}
+        />
+      )}
 
       <PageActions
         primaryAction={{

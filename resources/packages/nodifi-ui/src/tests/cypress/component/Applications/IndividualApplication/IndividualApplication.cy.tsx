@@ -223,9 +223,12 @@ describe('Individual application', () => {
     cy.clickButton('Address');
 
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/people/${person.get.id}/addresses`, () => {
-        return HttpResponse.json(addresses.patch);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/people/${person.initial.id}/addresses`,
+        () => {
+          return HttpResponse.json(addresses.patch);
+        }
+      ),
     ]);
 
     cy.contains('Add Address').should('be.visible');
@@ -272,12 +275,15 @@ describe('Individual application', () => {
   it('can complete the income step', () => {
     // STEP: INCOME STEP
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json({
-          ...incomes.get,
-          currentIncomes: [],
-        });
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json({
+            ...incomes.get,
+            currentIncomes: [],
+          });
+        }
+      ),
     ]);
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/individual/income`);
@@ -400,9 +406,12 @@ describe('Individual application', () => {
     cy.getByName('individualIncomeAdditionalPackage.workAllowance').should('have.value', '100');
 
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json(incomes.get);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json(incomes.get);
+        }
+      ),
     ]);
 
     cy.clickByData('primaryAction');
@@ -496,9 +505,12 @@ describe('Individual application', () => {
     cy.getByName('individualIncomeEmployerDetails.address.state').should('have.value', stateOptions.at(-1)?.label);
 
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json({ ...incomes.get, previousIncomes: [incomes.incomes[1]] });
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json({ ...incomes.get, previousIncomes: [incomes.incomes[1]] });
+        }
+      ),
     ]);
 
     cy.clickByData('primaryAction');

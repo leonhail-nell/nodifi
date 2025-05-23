@@ -10,7 +10,7 @@ import { HttpResponse, http } from 'msw';
 
 describe('Assets and Liabilities', () => {
   beforeEach(() => {
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
   });
 
   it('can add an asset', () => {
@@ -170,7 +170,7 @@ describe('Assets and Liabilities', () => {
   });
 
   it('can add unsecured liability', () => {
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
 
     cy.getByData('page-loader').should('not.exist');
 
@@ -354,7 +354,7 @@ describe('Assets and Liabilities', () => {
   });
 
   it('can add asset and reset form for new entry', () => {
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
 
     cy.getByData('page-loader').should('not.exist');
 
@@ -396,7 +396,7 @@ describe('Assets and Liabilities', () => {
   });
 
   it('can update asset and reset form for new entry', () => {
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
 
     cy.getByData('page-loader').should('not.exist');
 
@@ -524,7 +524,7 @@ describe('Assets and Liabilities', () => {
   });
 
   it('can see the generate statement of position button disabled when no individuals assets & liabilities', () => {
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
 
     cy.getByData('page-loader').should('not.exist');
 
@@ -538,7 +538,7 @@ describe('Assets and Liabilities', () => {
   });
 
   it('can see the generate statement of position button active when at least one individual assets & liabilities set but throws an error', () => {
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
 
     cy.getByData('page-loader').should('not.exist');
 
@@ -553,7 +553,7 @@ describe('Assets and Liabilities', () => {
   });
 
   it('can navigate back to type selector when adding asset', () => {
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.get.id}`);
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
 
     cy.getByData('page-loader').should('not.exist');
 

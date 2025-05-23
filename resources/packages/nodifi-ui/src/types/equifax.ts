@@ -1,7 +1,9 @@
 import {
+  EquifaxEnumsOrganisationSearchMethod,
   TypeOfEquifaxEnumsCommercialAccountTypeCode,
   TypeOfEquifaxEnumsConsumerAccountTypeCode,
   TypeOfEquifaxEnumsReportType,
+  TypeOfNodifiEnumValuesGender,
 } from '@nodifi/types';
 
 export interface EquifaxBaseProps {
@@ -69,3 +71,48 @@ export type PpsrAttachmentsType = {
   registrationNumber: string;
   restrictionDetail: string;
 };
+
+export type EquifaxApplyPersonData = {
+  id?: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  fullName: string;
+  dateOfBirth: Date | null;
+  gender: TypeOfNodifiEnumValuesGender | null;
+  currentAddress: {
+    streetName: string;
+    streetType: string;
+    state: string;
+    fullAddress: string;
+  };
+};
+
+export type EquifaxApplyBusinessData = {
+  legalEntityName?: string;
+  businessName: string;
+  abn?: string;
+  acn?: string;
+};
+
+export interface BaseEquifaxReportDrawer {
+  application?: string;
+  availableProducts: App.Equifax.Data.ProductData[];
+}
+
+export const EquifaxSearchTypeOptions = [
+  {
+    value: EquifaxEnumsOrganisationSearchMethod.EntityName,
+    label: 'Name',
+  },
+  {
+    value: EquifaxEnumsOrganisationSearchMethod.Abn,
+    label: 'ABN',
+  },
+  {
+    value: EquifaxEnumsOrganisationSearchMethod.Acn,
+    label: 'ACN',
+  },
+];
+export type KeyOfEquifaxSearchTypeOptions = keyof typeof EquifaxSearchTypeOptions;
+export type TypeOfEquifaxSearchTypeOptions = (typeof EquifaxSearchTypeOptions)[KeyOfEquifaxSearchTypeOptions];

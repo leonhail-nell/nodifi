@@ -1,0 +1,19 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Date": "Wed, 14 May 2025 22:41:11 GMT",
+        "Content-Type": "text\/xml;charset=utf-8",
+        "Content-Length": "3066",
+        "Connection": "keep-alive",
+        "HTTP": "",
+        "Set-Cookie": [
+            "ssnid=a05dc271a3b04669a290dd4a63323cfb; Path=\/cta; HttpOnly; Domain=ctaau.vedaxml.com",
+            "TS01e4bc99=01832fa6b9098134841f441b6965ccef5141fe2f61564209551a5d02e6bd86a8510953f0689ab99726148ee467d08e9a37f20937c7; Path=\/; Domain=.ctaau.apiconnect.equifax.com.au;",
+            "TS01399da2=01832fa6b9098134841f441b6965ccef5141fe2f61564209551a5d02e6bd86a8510953f0689ab99726148ee467d08e9a37f20937c7; path=\/cta"
+        ],
+        "cf-cache-status": "DYNAMIC",
+        "Server": "cloudflare",
+        "CF-RAY": "93fde6c87a13ec83-ADL"
+    },
+    "data": "<?xml version=\"1.0\"?><BCAmessage service-request-id=\"10989391432\" type=\"RESPONSE\"><BCAservices><BCAservice><BCAservice-code>BCA020<\/BCAservice-code><BCAservice-code-version>V00<\/BCAservice-code-version><BCAservice-client-ref\/><BCAservice-data><response version=\"1-36-1\"><org-id-result><match-name>BALL BLUE BUTTE COFFEE BUR OAK PTY LTD<\/match-name><organisation-number>600819001<\/organisation-number><organisation-type>LTD<\/organisation-type><australian-business-number>40600819001<\/australian-business-number><organisation-number-heading>ACN<\/organisation-number-heading><asic-report><asic-name>BALL BLUE BUTTE COFFEE BUR OAK PTY LTD<\/asic-name><asic-organisation-number>600819001<\/asic-organisation-number><asic-a-b-n>40600819001<\/asic-a-b-n><asic-organisation-number-heading>ACN<\/asic-organisation-number-heading><asic-type>APTY<\/asic-type><asic-status>EXAD<\/asic-status><asic-jurisdiction>ASIC<\/asic-jurisdiction><asic-locality>LEUMEAH<\/asic-locality><asic-address-state>NSW<\/asic-address-state><asic-postcode>2560<\/asic-postcode><\/asic-report><australian-business-register-report><ASICNumber>600819001<\/ASICNumber><ASICNumberType>undetermined<\/ASICNumberType><ABN>40600819001<\/ABN><ABNStatus>ACT<\/ABNStatus><ABNStatusFromDate>2022-10-17<\/ABNStatusFromDate><EntityTypeInd>PUB<\/EntityTypeInd><EntityTypeText>Australian Public Company<\/EntityTypeText><Non-IndividualName>BALL BLUE BUTTE COFFEE BUR OAK PTY LTD<\/Non-IndividualName><BusinessAddressState>NSW<\/BusinessAddressState><BusinessAddressPostcode>2560<\/BusinessAddressPostcode><GSTStatus>ACT<\/GSTStatus><GSTStatusFromDate>2022-10-19<\/GSTStatusFromDate><\/australian-business-register-report><bureau-report><address first-reported=\"2025-04-23\" type=\"trading-address\"><unit-number>7<\/unit-number><street-number>100<\/street-number><street-name>LEUMEAH<\/street-name><street-type code=\"RD\"\/><suburb>LEUMEAH<\/suburb><state>NSW<\/state><postcode>2560<\/postcode><\/address><last-search-date>2025-05-14<\/last-search-date><bureau-reference>312690880<\/bureau-reference><bca-company-type>P\/L<\/bca-company-type><bca-name>BALL BLUE BUTTE COFFEE BUR OAK<\/bca-name><\/bureau-report><asic-bnr-report><ErrorMsg>No match returned from the Business Names Register.<\/ErrorMsg><\/asic-bnr-report><\/org-id-result><\/response><\/BCAservice-data><\/BCAservice><\/BCAservices><\/BCAmessage>"
+}

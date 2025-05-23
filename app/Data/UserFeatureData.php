@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Features\BankStatements;
+use App\Features\EquifaxForApplications;
 use App\Features\NewSubmitViaApi;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -23,6 +24,7 @@ class UserFeatureData
         public bool $internalUserFeatures,
         public bool $newSubmitViaApi,
         public bool $bankStatements,
+        public bool $equifaxForApplications,
     ) {}
 
     public static function fromUser(User $user): self
@@ -38,6 +40,7 @@ class UserFeatureData
             internalUserFeatures: (bool) $user->isInternal(),
             newSubmitViaApi: $user->features()->active(NewSubmitViaApi::class),
             bankStatements: $user->features()->active(BankStatements::class),
+            equifaxForApplications: $user->features()->active(EquifaxForApplications::class)
         );
     }
 }

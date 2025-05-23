@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 use App\Equifax\CompanyFileCurrent\Data\CompanyFileCurrentData;
-use App\Equifax\CompanyFileCurrent\Data\RequestData;
-use App\Equifax\CompanyFileCurrent\Requests\CompanyFileCurrentFormRequest;
+use App\Models\Application\EquifaxReport;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-CompanyFileCurrent');
 
 it('maps body data correctly', function () {
-    expect($dto = CompanyFileCurrentData::fromRequest(
-        CompanyFileCurrentFormRequest::create('/', 'POST', [
-            'acn' => '000425865',
-        ])))
-        ->request->toBeInstanceOf(RequestData::class)
-        ->request->organisationNumber->toBe('000425865')
+    $equifaxReport = EquifaxReport::factory()
+        ->create([
+            'form_request' => [
+                'acn' => '000425865',
+            ],
+        ]);
+
+    expect($dto = CompanyFileCurrentData::fromEquifaxReport($equifaxReport))
+        ->toBeInstanceOf(CompanyFileCurrentData::class)
+        ->acn->toBe('000425865')
         ->and($dto->toArray())
         ->toMatchArray([
             'cfc:request' => [

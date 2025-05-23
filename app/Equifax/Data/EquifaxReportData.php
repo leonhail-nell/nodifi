@@ -9,7 +9,6 @@ use App\Equifax\Data\Responses\FailedEquifaxData;
 use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
-use App\Equifax\Ppsr\Data\Responses\FailedPpsrData;
 use App\Equifax\Ppsr\Data\Responses\PpsrDetailData;
 use App\Models\Application as Models;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
@@ -69,7 +68,9 @@ class EquifaxReportData extends Data
                 ]) : null,
             ],
             success: self::success($equifax),
-            failure: self::failed($equifax),
+            failure: $equifax->status === Status::Failed
+                ? FailedEquifaxData::fromReportTypeXml($equifax->report_type, $equifax->response)
+                : null,
             createdAt: $equifax->created_at,
         );
     }
@@ -84,18 +85,6 @@ class EquifaxReportData extends Data
             ReportType::ScoreSeeker => ScoreSeekerData::from($equifax),
             ReportType::PpsrSearch => PpsrDetailData::from($equifax),
             default => null
-        };
-    }
-
-    private static function failed($equifax): ?Data
-    {
-        if ($equifax->status !== Status::Failed) {
-            return null;
-        }
-
-        return match ($equifax->report_type) {
-            ReportType::PpsrSearch => FailedPpsrData::from($equifax),
-            default => FailedEquifaxData::from($equifax)
         };
     }
 }

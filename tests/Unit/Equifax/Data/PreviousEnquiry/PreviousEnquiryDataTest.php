@@ -19,8 +19,6 @@ it('returns previous enquiry request data correctly', function () {
     $equifaxReport = EquifaxReport::factory()->success()->create([
         'user_id' => $actor->id,
         'group_id' => $actor->defaultGroup->id,
-        'enquiry_amount' => 1500,
-        'file_number' => null,
         'response' => $this->xmlFixture('equifax/multiple-score-responses'),
         'equifax_id' => 'equi-001',
     ]);

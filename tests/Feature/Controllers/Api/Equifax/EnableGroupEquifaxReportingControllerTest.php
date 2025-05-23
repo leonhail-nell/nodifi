@@ -13,12 +13,12 @@ uses(TenantedTestCase::class)
     ->group('Equifax');
 
 it('authenticates the endpoint', function () {
-    patchJson(route('api.v2.equifax-reports.enable'))->assertUnauthorized();
+    patchJson(route('api.v2.equifax-reports.group.enable'))->assertUnauthorized();
 });
 
 it('authorises the endpoint', function () {
     patchJson(
-        uri: route('api.v2.equifax-reports.enable'),
+        uri: route('api.v2.equifax-reports.group.enable'),
         headers: $this->authenticateAs($this->resolveActor('user'))
     )->assertForbidden();
 });
@@ -27,7 +27,7 @@ it('disallows a group user to enable equifax setting of a group', function () {
     Event::fake(EquifaxEnabled::class);
 
     patchJson(
-        uri: route('api.v2.equifax-reports.enable'),
+        uri: route('api.v2.equifax-reports.group.enable'),
         headers: $this->authenticateAs($this->resolveActor('user'))
     )->assertForbidden();
 
@@ -40,7 +40,7 @@ it('disallows access if the user does not have a default group', function () {
     $actor->defaultGroup()->dissociate()->save();
 
     patchJson(
-        uri: route('api.v2.equifax-reports.enable'),
+        uri: route('api.v2.equifax-reports.group.enable'),
         headers: $this->authenticateAs($actor)
     )->assertForbidden();
 });
@@ -53,7 +53,7 @@ it('allows a group app manager to enable equifax setting of a group', function (
     $actor->defaultGroup->save();
 
     patchJson(
-        uri: route('api.v2.equifax-reports.enable'),
+        uri: route('api.v2.equifax-reports.group.enable'),
         headers: $this->authenticateAs($actor)
     )
         ->assertOk()
@@ -81,7 +81,7 @@ it('allows a tenant app manager to enable equifax setting of a group', function 
     $actor->defaultGroup->save();
 
     patchJson(
-        uri: route('api.v2.equifax-reports.enable'),
+        uri: route('api.v2.equifax-reports.group.enable'),
         headers: $this->authenticateAs($actor)
     )
         ->assertOk()
@@ -105,7 +105,7 @@ it('disallows an admin to enable equifax setting of a group', function () {
     Event::fake(EquifaxEnabled::class);
 
     patchJson(
-        uri: route('api.v2.equifax-reports.enable'),
+        uri: route('api.v2.equifax-reports.group.enable'),
         headers: $this->authenticateAs($this->resolveActor('admin'))
     )->assertForbidden();
 

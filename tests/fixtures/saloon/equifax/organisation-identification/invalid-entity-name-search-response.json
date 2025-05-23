@@ -1,0 +1,19 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Date": "Wed, 14 May 2025 22:41:13 GMT",
+        "Content-Type": "text\/xml;charset=utf-8",
+        "Content-Length": "592",
+        "Connection": "keep-alive",
+        "HTTP": "",
+        "Set-Cookie": [
+            "ssnid=c42bfbee423e41848be92aab639c732b; Path=\/cta; HttpOnly; Domain=ctaau.vedaxml.com",
+            "TS01e4bc99=01832fa6b9f442a6732544626b8a2d87695c5b6c1bb02460906ddefcd81db8223e7d3bc45a80ec5c7964d002e7d915c438bf61a82a; Path=\/; Domain=.ctaau.apiconnect.equifax.com.au;",
+            "TS01399da2=01832fa6b9f442a6732544626b8a2d87695c5b6c1bb02460906ddefcd81db8223e7d3bc45a80ec5c7964d002e7d915c438bf61a82a; path=\/cta"
+        ],
+        "cf-cache-status": "DYNAMIC",
+        "Server": "cloudflare",
+        "CF-RAY": "93fde6d319cf2748-ADL"
+    },
+    "data": "<?xml version=\"1.0\"?><BCAmessage service-request-id=\"10989391427\" type=\"RESPONSE\"><BCAservices><BCAservice><BCAservice-code>BCA020<\/BCAservice-code><BCAservice-code-version>V00<\/BCAservice-code-version><BCAservice-client-ref\/><BCAservice-data><response version=\"1-36-1\"><error><error-type code=\"XX\">APP<\/error-type><input-container>XX<\/input-container><error-description code=\"BCA.0002\">Subject of your enquiry was not found.<\/error-description><\/error><\/response><\/BCAservice-data><\/BCAservice><\/BCAservices><\/BCAmessage>"
+}

@@ -1,0 +1,19 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Date": "Wed, 14 May 2025 22:41:12 GMT",
+        "Content-Type": "text\/xml;charset=utf-8",
+        "Content-Length": "2939",
+        "Connection": "keep-alive",
+        "HTTP": "",
+        "Set-Cookie": [
+            "ssnid=05f0e15b9db44acba890f477d4ed7c7b; Path=\/cta; HttpOnly; Domain=ctaau.vedaxml.com",
+            "TS01e4bc99=01832fa6b9465b4a517a7644f836bcb46d93bedc69e9f0befb65cd45e2267a612b3feacf151c17ae5eff90579b3363d01f8330e1ff; Path=\/; Domain=.ctaau.apiconnect.equifax.com.au;",
+            "TS01399da2=01832fa6b9465b4a517a7644f836bcb46d93bedc69e9f0befb65cd45e2267a612b3feacf151c17ae5eff90579b3363d01f8330e1ff; path=\/cta"
+        ],
+        "cf-cache-status": "DYNAMIC",
+        "Server": "cloudflare",
+        "CF-RAY": "93fde6cf9e52ed6c-ADL"
+    },
+    "data": "<?xml version=\"1.0\"?><BCAmessage service-request-id=\"01625454809\" type=\"RESPONSE\"><BCAservices><BCAservice><BCAservice-code>BCA020<\/BCAservice-code><BCAservice-code-version>V00<\/BCAservice-code-version><BCAservice-client-ref\/><BCAservice-data><response version=\"1-36-1\"><org-id-result><match-name>CELADON BLUE HARBOR ELECTRIC BLUE LEMON LTD<\/match-name><organisation-number>600818899<\/organisation-number><organisation-type>LTD<\/organisation-type><australian-business-number>73600818899<\/australian-business-number><organisation-number-heading>ACN<\/organisation-number-heading><state>NSW<\/state><asic-report><asic-name>CELADON BLUE HARBOR ELECTRIC BLUE LEMON LTD<\/asic-name><asic-organisation-number>600818899<\/asic-organisation-number><asic-a-b-n>73600818899<\/asic-a-b-n><asic-organisation-number-heading>ACN<\/asic-organisation-number-heading><asic-type>APUB<\/asic-type><asic-status>EXAD<\/asic-status><asic-jurisdiction>ASIC<\/asic-jurisdiction><asic-locality>PORT MACQUARIE<\/asic-locality><asic-address-state>NSW<\/asic-address-state><asic-postcode>2444<\/asic-postcode><\/asic-report><australian-business-register-report><ASICNumber>600818899<\/ASICNumber><ASICNumberType>undetermined<\/ASICNumberType><ABN>73600818899<\/ABN><ABNStatus>ACT<\/ABNStatus><ABNStatusFromDate>2022-10-15<\/ABNStatusFromDate><EntityTypeInd>PRV<\/EntityTypeInd><EntityTypeText>Australian Private Company<\/EntityTypeText><Non-IndividualName>CELADON BLUE HARBOR ELECTRIC BLUE LEMON LTD<\/Non-IndividualName><BusinessAddressState>NSW<\/BusinessAddressState><BusinessAddressPostcode>2444<\/BusinessAddressPostcode><GSTStatus>ACT<\/GSTStatus><GSTStatusFromDate>2022-10-21<\/GSTStatusFromDate><\/australian-business-register-report><bureau-report><address first-reported=\"2025-04-23\" type=\"trading-address\"><street-number>8<\/street-number><street-name>SHORT<\/street-name><street-type code=\"ST\"\/><suburb>PORT MACQUARIE<\/suburb><state>NSW<\/state><postcode>2444<\/postcode><\/address><last-search-date>2025-05-09<\/last-search-date><bureau-reference>312698347<\/bureau-reference><bca-company-type>LTD<\/bca-company-type><bca-name>CELADON BLUE HARBOR ELECTRIC BLUE LEMON<\/bca-name><\/bureau-report><\/org-id-result><\/response><\/BCAservice-data><\/BCAservice><\/BCAservices><\/BCAmessage>"
+}

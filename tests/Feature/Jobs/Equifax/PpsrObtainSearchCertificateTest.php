@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Enums\Status;
-use App\Equifax\SaloonRequests\PpsrObtainSearchCertificateRequest;
+use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Jobs\PpsrObtainSearchCertificate;
 use App\Jobs\PpsrRetrieveSearchCertificate;
 use App\Models\Application\EquifaxReport;
@@ -19,7 +19,7 @@ uses(TenantedTestCase::class)
 
 it('can obtain search certificate', function () {
     Saloon::fake([
-        PpsrObtainSearchCertificateRequest::class => MockResponse::fixture('equifax/ppsr-obtain-search-cert-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-obtain-search-cert-response'),
     ]);
 
     $ppsrDetail = PpsrDetail::factory()->withEquifaxReport()->create([
@@ -46,7 +46,7 @@ it('can obtain search certificate', function () {
 it('dispatches retrieve search certificate job if search cert file is not available', function () {
     Bus::fake(PpsrRetrieveSearchCertificate::class);
     Saloon::fake([
-        PpsrObtainSearchCertificateRequest::class => MockResponse::fixture('equifax/ppsr-obtain-search-cert-response-without-search-cert'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-obtain-search-cert-response-without-search-cert'),
     ]);
 
     $ppsrDetail = PpsrDetail::factory()->withEquifaxReport()->create([
@@ -64,7 +64,7 @@ it('dispatches retrieve search certificate job if search cert file is not availa
 
 it('ensures it updates all the related ppsr detail records', function () {
     Saloon::fake([
-        PpsrObtainSearchCertificateRequest::class => MockResponse::fixture('equifax/ppsr-obtain-search-cert-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-obtain-search-cert-response'),
     ]);
 
     $equifaxReport = EquifaxReport::factory()->create();

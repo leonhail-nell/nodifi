@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Equifax\BeneficialOwner\SaloonRequests;
 
-use App\Equifax\BeneficialOwner\Data\BeneficialOwnerData;
 use App\Equifax\BeneficialOwner\Data\Responses\BeneficialOwnerData as BeneficialOwnerDataResponse;
 use App\Equifax\Exceptions\BeneficialOwnerException;
 use App\Equifax\SaloonRequests\EquifaxSoapRequest;
+use App\User;
+use Illuminate\Contracts\Support\Arrayable;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Http\Response;
 
@@ -22,15 +23,15 @@ class BeneficialOwnerRequest extends EquifaxSoapRequest implements HasBody
     public const NS_ADDRESSING = 'http://www.w3.org/2005/08/addressing';
 
     public function __construct(
-        public BeneficialOwnerData $request,
-        bool $isInternalUser = false,
+        public Arrayable $request,
+        public User $user,
     ) {
-        parent::__construct($isInternalUser);
+        parent::__construct($this->user->isInternal() ?: false);
     }
 
     public function resolveEndpoint(): string
     {
-        return '/company-beneficial-ownership-v1-2';
+        return '/sys2/company-beneficial-ownership-v1-2';
     }
 
     public function defaultData(): array

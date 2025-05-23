@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Equifax\Ppsr\Data\Responses\PpsrDetailData;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\PpsrDetail;
-use Spatie\LaravelData\DataCollection;
+use Illuminate\Support\Collection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -51,7 +51,7 @@ it('correctly maps ppsr details with or without search certificate', function ()
     expect($dto = PpsrDetailData::from($equifax))
         ->toMatchSnapshot()
         ->and($dto)
-        ->ppsrAttachments->toBeInstanceOf(DataCollection::class)
+        ->ppsrAttachments->toBeInstanceOf(Collection::class)
         ->each(function ($detail) {
             return expect($detail->value)
                 ->toHaveKeys([
@@ -80,7 +80,7 @@ it('returns search certificate even if there is no registration result', functio
     expect($dto = PpsrDetailData::from($equifax))
         ->toMatchSnapshot()
         ->and($dto)
-        ->ppsrAttachments->toBeInstanceOf(DataCollection::class)
+        ->ppsrAttachments->toBeInstanceOf(Collection::class)
         ->each(function ($detail) {
             return expect($detail->value)
                 ->toHaveKeys([
@@ -98,7 +98,7 @@ it('returns search certificate even if there is no registration result', functio
 it('returns empty if no related ppsr detail', function () {
     expect(PpsrDetailData::from(EquifaxReport::factory()->create()))
         ->ppsrAttachments
-        ->toBeInstanceOf(DataCollection::class)
+        ->toBeInstanceOf(Collection::class)
         ->toBeEmpty();
 });
 

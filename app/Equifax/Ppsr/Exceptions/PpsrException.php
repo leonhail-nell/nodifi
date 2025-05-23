@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Ppsr\Exceptions;
 
-use App\Equifax\Enums\PpsrError;
+use App\Equifax\Enums\ErrorType;
 use Illuminate\Support\Arr;
 use InvalidArgumentException;
 use Throwable;
@@ -29,7 +29,7 @@ class PpsrException extends InvalidArgumentException
         $message = match (true) {
             ! empty($message = Arr::get($error, 'env:Fault.Detail.ns11:VedaValidationFaultDetail.ns11:additionalDetails')) => $message,
             ! empty($message = Arr::get($error, 'env:Fault.Detail.ns11:VedaValidationFaultDetail.ns11:message')) => $message,
-            default => PpsrError::InvalidRequest->value
+            default => ErrorType::InvalidRequest->value
         };
 
         return new self(

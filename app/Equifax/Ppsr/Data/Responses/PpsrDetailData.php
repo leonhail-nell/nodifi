@@ -6,22 +6,24 @@ namespace App\Equifax\Ppsr\Data\Responses;
 
 use App\Equifax\Data\EquifaxResponseData;
 use App\Models\Application\EquifaxReport;
-use Spatie\LaravelData\Attributes\DataCollectionOf;
-use Spatie\LaravelData\DataCollection;
+use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class PpsrDetailData extends EquifaxResponseData
+final class PpsrDetailData extends EquifaxResponseData
 {
     public function __construct(
-        #[DataCollectionOf(PpsrAttachmentData::class)]
-        public DataCollection $ppsrAttachments,
+        /** @var \Illuminate\Support\Collection<\App\Equifax\Ppsr\Data\Responses\PpsrAttachmentData> */
+        public Collection $ppsrAttachments,
     ) {}
 
-    public static function fromModel(EquifaxReport $equifax): self
+    public static function fromEquifaxReport(EquifaxReport $equifax): self
     {
-        return new static(
-            ppsrAttachments: PpsrAttachmentData::fromArray($equifax)
+        return new self(
+            ppsrAttachments: $equifax->ppsrDetails
+                ->filter()
+                ->map(PpsrAttachmentData::fromPpsrDetail(...))
+                ->values(),
         );
     }
 }

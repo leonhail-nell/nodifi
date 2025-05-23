@@ -11,7 +11,7 @@ import { HttpResponse, http } from 'msw';
 import { EmploymentJobStatusOptions, PeopleFrequencyOptions, stateOptions } from '../../../../../constants';
 
 describe('Income Step', () => {
-  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/income/${person.get.id}`));
+  beforeEach(() => cy.navigateTo(`/v2/applications/${application.get.guid}/individual/income/${person.initial.id}`));
 
   it('can load the income step', () => {
     cy.contains('Income').should('exist');
@@ -111,9 +111,12 @@ describe('Income Step', () => {
     cy.getByName('individualIncomeAdditionalPackage.workAllowance').should('have.value', '100');
 
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json(incomes.get);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json(incomes.get);
+        }
+      ),
     ]);
 
     cy.clickByData('primaryAction');
@@ -247,9 +250,12 @@ describe('Income Step', () => {
     cy.getByName('individualIncomeAdditionalPackage.workAllowance').should('have.value', '100');
 
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json(incomes.get);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json(incomes.get);
+        }
+      ),
     ]);
 
     cy.clickByData('quaternaryAction');
@@ -261,9 +267,12 @@ describe('Income Step', () => {
 
   it('can update income and reset form for new entry', () => {
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json(incomes.get);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json(incomes.get);
+        }
+      ),
     ]);
 
     cy.contains('PAYG Employment').click();
@@ -281,9 +290,12 @@ describe('Income Step', () => {
 
   it('can add a previous PAYG employment income', () => {
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json(incomes.get);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json(incomes.get);
+        }
+      ),
     ]);
 
     cy.clickButton('Employment');
@@ -333,12 +345,15 @@ describe('Income Step', () => {
     cy.getByName('individualIncomeEmployerDetails.address.state').should('have.value', stateOptions.at(-1)?.label);
 
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json({
-          ...incomes.get,
-          previousIncomes: [{ ...incomes.incomes[1], endDate: '2022-06-21' }],
-        });
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json({
+            ...incomes.get,
+            previousIncomes: [{ ...incomes.incomes[1], endDate: '2022-06-21' }],
+          });
+        }
+      ),
     ]);
 
     cy.clickByData('primaryAction');
@@ -385,12 +400,15 @@ describe('Income Step', () => {
 
   it('will not validate the on-probation field if the person is self-employed', () => {
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json({
-          ...incomes.get,
-          currentIncomes: [{ ...incomes.incomes[0], kind: { id: '12-29', name: 'Self-Employed' } }],
-        });
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json({
+            ...incomes.get,
+            currentIncomes: [{ ...incomes.incomes[0], kind: { id: '12-29', name: 'Self-Employed' } }],
+          });
+        }
+      ),
     ]);
 
     cy.clickButton('Income');
@@ -512,9 +530,12 @@ describe('Income Step', () => {
 
   it('can update a primary income and to a previous income and hides the appropriate fields', () => {
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json(incomes.get);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json(incomes.get);
+        }
+      ),
     ]);
 
     cy.contains('PAYG Employment').click();
@@ -538,9 +559,12 @@ describe('Income Step', () => {
 
   it('will show rental income on the page when not a previous rental income', () => {
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.get.id}`, () => {
-        return HttpResponse.json(incomes.get);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
+        () => {
+          return HttpResponse.json(incomes.get);
+        }
+      ),
     ]);
 
     cy.clickButton('Income');

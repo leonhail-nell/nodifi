@@ -2,34 +2,85 @@
 
 declare(strict_types=1);
 
-use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
+use App\Equifax\Data\EquifaxApply\EquifaxApplyFileData;
+use App\Equifax\Data\EquifaxApply\EquifaxApplyPersonData;
+use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ReportMethod;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
-use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
+use App\Models\Application\EquifaxReport;
 use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-SaloonRequest');
+
+beforeEach(function () {
+    $this->equifaxReport = EquifaxReport::factory()->create([
+        'id' => '123',
+        'user_id' => '1',
+        'form_request' => [
+            'familyName' => 'Hunt',
+            'firstGivenName' => 'Anne',
+            'otherGivenName' => 'Smith',
+            'currentAddress' => [
+                'unitNumber' => '12',
+                'streetNumber' => '4',
+                'streetName' => 'Hunstman',
+                'streetType' => 'CTR',
+                'suburb' => 'Pyrmont',
+                'state' => 'NSW',
+                'postcode' => '2011',
+                'countryCode' => CountryCodeType::Australia->value,
+                'type' => AddressType::Current->value,
+            ],
+            'previousAddress' => [
+                'unitNumber' => '1',
+                'streetNumber' => '85',
+                'streetName' => 'Walker',
+                'streetType' => 'ACCS',
+                'suburb' => 'Ultimo',
+                'state' => 'NSW',
+                'postcode' => '2031',
+                'countryCode' => CountryCodeType::Australia->value,
+                'type' => AddressType::Previous->value,
+            ],
+            'driversLicenceNumber' => '758811G',
+            'gender' => Gender::Male->value,
+            'dateOfBirth' => '1970-01-26',
+            'employerName' => 'DATA FISH PTY LTD',
+            'scorecardId' => [
+                InterfaceScoreCard::Comprehensive->value,
+            ],
+            'consentAndReport' => [
+                ConsentAndReport::Default->value,
+            ],
+            'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
+            'enquiryAmount' => 1500,
+            'permissionType' => PermissionType::Consumer->value,
+            'reportMethod' => ReportMethod::PersonalDetails->value,
+        ],
+    ]);
+});
 
 it('returns the equifax apply response correctly', function () {
     Saloon::fake([
         EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response'),
     ]);
 
+    $this->equifaxReport->forceFill([
+        'id' => '892612274473336832',
+    ])->save();
+
     $request = new EquifaxApplyRequest(
-        EquifaxApplyData::from(new FakeEquifaxApplyRequest([
-            'operatorId' => '1',
-            'clientReference' => '123',
-        ])),
+        EquifaxApplyPersonData::fromEquifaxReport($this->equifaxReport),
     );
     $response = $request->send();
 
@@ -37,34 +88,32 @@ it('returns the equifax apply response correctly', function () {
 });
 
 it('ensures matches the equifax apply xml request', function (
-    /** @var \App\Equifax\Enums\ConsentAndReport $consentAndReport */
-    string $consentAndReport,
+    bool $isCommercial,
     InterfaceScoreCard $scorecardId,
 ) {
-    $consent = match ($consentAndReport) {
-        ConsentAndReport::ConsumerCommercial->name => ConsentAndReport::ConsumerCommercial->value,
-        'Consumer' => ConsentAndReport::Default->value,
-    };
-
-    $request = new FakeEquifaxApplyRequest([
-        'operatorId' => '1',
-        'clientReference' => '123',
-        'consentAndReport' => [$consent],
-        'scorecardId' => [
-            $scorecardId->value,
+    $this->equifaxReport->update([
+        'form_request' => [
+            ...$this->equifaxReport->form_request,
+            'consentAndReport' => [
+                $isCommercial ? ConsentAndReport::ConsumerCommercial->value : ConsentAndReport::Default->value,
+            ],
+            'scorecardId' => [
+                $scorecardId->value,
+            ],
         ],
     ]);
 
     expect(
-        new EquifaxApplyRequest(EquifaxApplyData::from($request)),
+        new EquifaxApplyRequest(
+            EquifaxApplyPersonData::fromEquifaxReport($this->equifaxReport)),
     )->body()->toMatchSnapshot();
 })->with([
     'Consumer' => [
-        'Consumer',
+        false,
         InterfaceScoreCard::Comprehensive,
     ],
     'ConsumerCommercial' => [
-        ConsentAndReport::ConsumerCommercial->name,
+        true,
         InterfaceScoreCard::Comprehensive,
     ],
 ]);
@@ -74,26 +123,27 @@ it('throws an error if score card id is not supported', function () {
         EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-not-supported'),
     ]);
 
-    $request = new FakeEquifaxApplyRequest([
-        'familyName' => 'Orlando',
-        'firstGivenName' => 'Ruth',
-        'otherGivenName' => 'Grace',
-        'consentAndReport' => [ConsentAndReport::ConsumerCommercial->value],
-        'scorecardId' => [
-            InterfaceScoreCard::OneScore->value,
-            InterfaceScoreCard::Negative->value,
-            InterfaceScoreCard::Veda->value,
+    $this->equifaxReport->forceFill([
+        'form_request' => [
+            ...$this->equifaxReport->form_request,
+            'familyName' => 'Orlando',
+            'firstGivenName' => 'Ruth',
+            'otherGivenName' => 'Grace',
+            'consentAndReport' => [ConsentAndReport::ConsumerCommercial->value],
+            'scorecardId' => [
+                InterfaceScoreCard::OneScore->value,
+                InterfaceScoreCard::Negative->value,
+                InterfaceScoreCard::Veda->value,
+            ],
+            'driversLicenceNumber' => 'DL8518',
+            'dateOfBirth' => '1987-05-04',
+            'gender' => Gender::Female->value,
+            'previousAddress' => null,
         ],
-        'operatorId' => '1',
-        'clientReference' => '123',
-        'driversLicenceNumber' => 'DL8518',
-        'dateOfBirth' => '1987-05-04',
-        'gender' => Gender::Female->value,
-        'previousAddress' => null,
-    ]);
+    ])->save();
 
     (new EquifaxApplyRequest(
-        EquifaxApplyData::from($request),
+        EquifaxApplyPersonData::fromEquifaxReport($this->equifaxReport)
     ))->send()->dto();
 })->throws(RequestException::class);
 
@@ -102,10 +152,8 @@ it('can submit to equifax apply with file number', function () {
         EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response-with-file'),
     ]);
 
-    $request = new EquifaxApplyRequest(
-        EquifaxApplyData::from(new EquifaxApplyFormRequest([
-            'operatorId' => '1',
-            'clientReference' => '123',
+    $this->equifaxReport->update([
+        'form_request' => [
             'fileNumber' => '203220818',
             'scorecardId' => [
                 InterfaceScoreCard::Comprehensive->value,
@@ -117,10 +165,13 @@ it('can submit to equifax apply with file number', function () {
             'enquiryAmount' => 1500,
             'permissionType' => PermissionType::Consumer->value,
             'reportMethod' => ReportMethod::FileNumber->value,
-        ])),
-    );
+        ],
+    ]);
 
-    $response = $request->send();
+    $response = (new EquifaxApplyRequest(
+        EquifaxApplyFileData::fromEquifaxReport($this->equifaxReport)
+    ))->send();
+
     expect($response->dto()->equifaxId)->toBe('240403-4C258-04D2C');
 });
 
@@ -129,25 +180,25 @@ it('throws error if file is banned', function () {
         EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response-banned-file'),
     ]);
 
-    $request = (new EquifaxApplyRequest(
-        EquifaxApplyData::from(new FakeEquifaxApplyRequest([
-            'operatorId' => '1',
-            'clientReference' => '123',
+    $this->equifaxReport->update([
+        'form_request' => [
+            ...$this->equifaxReport->form_request,
             'fileNumber' => '168893508',
-        ])),
+        ],
+    ]);
+
+    (new EquifaxApplyRequest(
+        EquifaxApplyFileData::fromEquifaxReport($this->equifaxReport)
     ))->send()->dto();
 })->throws(RequestException::class);
 
 it('ensures it uses the correct credentials', function (
-    bool $isInteralUser,
+    bool $isInternalUser,
     array $expected,
 ) {
     $request = new EquifaxApplyRequest(
-        EquifaxApplyData::from(new FakeEquifaxApplyRequest([
-            'operatorId' => '1',
-            'clientReference' => '123',
-        ])),
-        $isInteralUser
+        EquifaxApplyFileData::fromEquifaxReport($this->equifaxReport),
+        $isInternalUser
     );
 
     expect($request->soapHeaders()['wsse:Security']['wsse:UsernameToken'])

@@ -29,6 +29,7 @@ it('returns_the_user', function () {
                 'internalUserFeatures' => true,
                 'newSubmitViaApi' => false,
                 'bankStatements' => false,
+                'equifaxForApplications' => false,
             ],
         ]);
 });
@@ -98,5 +99,20 @@ it('returns whether the user default group is associated to a referral hub', fun
         ->tap(function (TestResponse $response) {
             expect($response->json())
                 ->user->defaultGroup->isHubOwner->toBeTrue();
+        });
+});
+
+it('returns whether the user default group has equifax access enabled', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $user->defaultGroup->settings->canUseEquifax = true;
+    $user->defaultGroup->save();
+
+    $this
+        ->getJson(route('api.v2.users.current-user'), $this->authenticateAs($user->refresh()))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->user->defaultGroup->canUseEquifax->toBeTrue();
         });
 });

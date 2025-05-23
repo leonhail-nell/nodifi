@@ -3,8 +3,9 @@
 declare(strict_types=1);
 
 use App\Equifax\BeneficialOwner\Data\BeneficialOwnerData;
-use App\Equifax\BeneficialOwner\Requests\BeneficialOwnerFormRequest;
 use App\Equifax\BeneficialOwner\SaloonRequests\BeneficialOwnerRequest;
+use App\Models\Application\EquifaxReport;
+use App\User;
 use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
@@ -18,13 +19,15 @@ it('can request for beneficial owner data', function () {
         BeneficialOwnerRequest::class => MockResponse::fixture('equifax/beneficial-owner-response'),
     ]);
 
-    $formRequest = BeneficialOwnerFormRequest::create('/', 'POST', [
-        'acn' => '000425865',
-    ]);
+    $equifaxReport = EquifaxReport::factory()
+        ->for(User::factory()->create())
+        ->create([
+            'form_request' => [
+                'acn' => '000425865',
+            ],
+        ]);
 
-    $response = (new BeneficialOwnerRequest(
-        BeneficialOwnerData::fromRequest($formRequest),
-    ))->send();
+    $response = BeneficialOwnerRequest::make(BeneficialOwnerData::fromEquifaxReport($equifaxReport), $equifaxReport->user)->send();
 
     $this->assertTrue($response->ok());
 });
@@ -34,11 +37,13 @@ it('fails the status if acn is invalid', function () {
         BeneficialOwnerRequest::class => MockResponse::fixture('equifax/beneficial-owner-invalid-acn-response'),
     ]);
 
-    $formRequest = BeneficialOwnerFormRequest::create('/', 'POST', [
-        'acn' => '123456',
-    ]);
+    $equifaxReport = EquifaxReport::factory()
+        ->for(User::factory()->create())
+        ->create([
+            'form_request' => [
+                'acn' => '123456',
+            ],
+        ]);
 
-    $response = (new BeneficialOwnerRequest(
-        BeneficialOwnerData::fromRequest($formRequest),
-    ))->send();
+    BeneficialOwnerRequest::make(BeneficialOwnerData::fromEquifaxReport($equifaxReport), $equifaxReport->user)->send();
 })->throws(RequestException::class);

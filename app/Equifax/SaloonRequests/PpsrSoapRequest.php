@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\Equifax\SaloonRequests;
 
-use App\Equifax\Ppsr\Data\BodyData;
 use App\Equifax\Ppsr\Data\IdentityData;
 use App\Equifax\Ppsr\Data\Responses\SearchResultData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
-use App\Models\Application\EquifaxReport;
+use App\User;
+use Illuminate\Contracts\Support\Arrayable;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Http\Response;
 use Saloon\Traits\Body\HasXmlBody;
 use Saloon\Traits\Request\HasConnector;
 use Spatie\ArrayToXml\ArrayToXml;
 
-abstract class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
+final class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
 {
     use HasConnector;
     use HasXmlBody;
@@ -35,10 +35,11 @@ abstract class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
     protected string $securityCode;
 
     public function __construct(
-        public BodyData $request,
-        public EquifaxReport $equifaxReport,
+        public Arrayable $requestBody,
+        public string $clientReference,
+        public User $user,
     ) {
-        parent::__construct($this->equifaxReport->user->isInternal());
+        parent::__construct($this->user->isInternal());
 
         [
             'client_code' => $this->clientCode,
@@ -49,12 +50,12 @@ abstract class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/ppsr';
+        return '/sys2/ppsr';
     }
 
     public function defaultData(): array
     {
-        return $this->request->toArray();
+        return $this->requestBody->toArray();
     }
 
     public function defaultHeaders(): array
@@ -75,7 +76,7 @@ abstract class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
                 ],
             ],
             'v:identity' => (new IdentityData(
-                clientReference: $this->equifaxReport->id,
+                clientReference: $this->clientReference,
                 clientCode: $this->clientCode,
                 businessUnitCode: $this->businessUnitCode,
                 securityCode: $this->securityCode,

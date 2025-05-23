@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace App\Equifax\Ppsr\Data;
 
-use App\Data\Data;
-use App\Equifax\Ppsr\Data\Mapper\ShortVedaCaseMapper;
-use Spatie\LaravelData\Attributes\MapOutputName;
+use Illuminate\Contracts\Support\Arrayable;
 
-#[MapOutputName(ShortVedaCaseMapper::class)]
-class IdentityData extends Data
+final readonly class IdentityData implements Arrayable
 {
     public function __construct(
         public string $clientReference,
@@ -18,4 +15,15 @@ class IdentityData extends Data
         public string $securityCode,
         public int $version = 1,
     ) {}
+
+    public function toArray(): array
+    {
+        return [
+            'v:clientReference' => $this->clientReference,
+            'v:clientCode' => $this->clientCode,
+            'v:businessUnitCode' => $this->businessUnitCode,
+            'v:securityCode' => $this->securityCode,
+            'v:version' => $this->version,
+        ];
+    }
 }

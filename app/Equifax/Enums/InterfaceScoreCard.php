@@ -34,4 +34,24 @@ enum InterfaceScoreCard: string
             default => self::Comprehensive,
         };
     }
+
+    public function toConsumerId(): EquifaxApplyScorecardId
+    {
+        return match ($this) {
+            self::OneScore => EquifaxApplyScorecardId::ConsumerOneScore,
+            self::Comprehensive => EquifaxApplyScorecardId::ConsumerComprehensive,
+            self::Negative => EquifaxApplyScorecardId::ConsumerNegative,
+            self::Veda => EquifaxApplyScorecardId::ConsumerVeda,
+        };
+    }
+
+    public function toConsumerCommercialId(): EquifaxApplyScorecardId
+    {
+        return match ($this) {
+            self::OneScore => EquifaxApplyScorecardId::ConsumerCommercialOneScore,
+            self::Comprehensive => EquifaxApplyScorecardId::ConsumerCommercialComprehensive,
+            self::Negative => EquifaxApplyScorecardId::ConsumerCommercialNegative,
+            self::Veda => EquifaxApplyScorecardId::ConsumerCommercialVeda,
+        };
+    }
 }

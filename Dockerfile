@@ -12,8 +12,8 @@ WORKDIR /var/www/html
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && \
-    apt-get install git unzip libzip-dev libxml2-dev --yes --no-install-recommends && \
-    docker-php-ext-install zip soap
+    apt-get install git unzip libzip-dev libxml2-dev libxslt1-dev --yes --no-install-recommends && \
+    docker-php-ext-install zip soap xsl
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock /var/www/html/
@@ -75,12 +75,12 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && \
-    apt-get install git unzip bc fontconfig libjpeg62-turbo libx11-dev libxext-dev libxrender-dev xfonts-75dpi xfonts-base xfonts-utils xfonts-encodings libzip-dev libpng-dev libxml2-dev nodejs mariadb-client --yes --no-install-recommends && \
+    apt-get install git unzip bc fontconfig libjpeg62-turbo libx11-dev libxext-dev libxrender-dev xfonts-75dpi xfonts-base xfonts-utils xfonts-encodings libzip-dev libpng-dev libxml2-dev libxslt1-dev nodejs mariadb-client --yes --no-install-recommends && \
     curl -sLO https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     dpkg -i wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     rm wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     a2enmod rewrite headers && \
-    docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl && \
+    docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl xsl && \
     curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.8.3/datadog-setup.php && \
     php datadog-setup.php --php-bin=all && \
     rm datadog-setup.php && \
@@ -94,9 +94,9 @@ COPY --chown=www-data:www-data composer.json composer.lock /var/www/html/
 
 RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
     if [ "$COMPOSER_NO_DEV_PACKAGES" == "false" ]; then \
-      composer install --no-progress --prefer-dist --no-cache --no-autoloader; \
+    composer install --no-progress --prefer-dist --no-cache --no-autoloader; \
     else \
-      composer install --no-dev --no-progress --prefer-dist --no-cache --no-autoloader; \
+    composer install --no-dev --no-progress --prefer-dist --no-cache --no-autoloader; \
     fi
 
 COPY --chown=www-data:www-data . /var/www/html

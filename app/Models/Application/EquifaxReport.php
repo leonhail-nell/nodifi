@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Equifax\Enums\FormRequest\PermissionType;
-use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Application\Builders\EquifaxReportBuilder;
@@ -33,33 +31,33 @@ class EquifaxReport extends Model
      */
     protected $casts = [
         'id' => 'string',
+        'application_id' => 'string',
         'user_id' => 'string',
         'group_id' => 'string',
-        'report_type' => ReportType::class,
-        'current_address' => 'string',
-        'status' => Status::class,
+        'name' => 'string',
+        'description' => 'string',
         'request' => 'encrypted',
         'response' => 'encrypted',
-        'equifax_id' => 'string',
-        'score_seeker_report_type' => ScoreSeekerReportType::class,
-        'account_type' => 'string',
-        'enquiry_amount' => 'float',
-        'file_number' => 'string',
-        'permission_type' => PermissionType::class,
-        'first_name' => 'string',
-        'last_name' => 'string',
-        'pdf_path' => 'string',
         'form_request' => 'encrypted:array',
+        'report_type' => ReportType::class,
+        'status' => Status::class,
+        'equifax_id' => 'string',
+        'pdf_path' => 'string',
     ];
+
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class);
+    }
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class);
     }
 
     public function group(): BelongsTo
     {
-        return $this->belongsTo(Group::class, 'group_id');
+        return $this->belongsTo(Group::class);
     }
 
     public function ppsrDetails(): HasMany

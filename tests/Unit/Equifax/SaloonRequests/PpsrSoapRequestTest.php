@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Equifax\Enums\CollateralClass;
 use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\SerialNumberType;
 use App\Equifax\Ppsr\Data\ObtainSearchCertificateBodyData;
@@ -9,16 +10,13 @@ use App\Equifax\Ppsr\Data\RegistrationNumberBodyData;
 use App\Equifax\Ppsr\Data\Responses\SearchResultData;
 use App\Equifax\Ppsr\Data\RetrieveSearchCertificateBodyData;
 use App\Equifax\Ppsr\Data\SerialNumberBodyData;
-use App\Equifax\SaloonRequests\PpsrObtainSearchCertificateRequest;
-use App\Equifax\SaloonRequests\PpsrRegistrationNumberRequest;
-use App\Equifax\SaloonRequests\PpsrRetrieveSearchCertificateRequest;
-use App\Equifax\SaloonRequests\PpsrSerialNumberRequest;
+use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\PpsrDetail;
+use App\User;
 use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Fakes\Equifax\FakePpsrRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -26,19 +24,33 @@ uses(TenantedTestCase::class)
 
 it('can search by serial number', function () {
     Saloon::fake([
-        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
     ]);
 
-    $request = new PpsrSerialNumberRequest(
-        SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest([
-            'searchTerm' => 'test-serial-number',
-        ])),
-        EquifaxReport::factory()->create(['id' => '920851622443114496'])
+    $report = EquifaxReport::factory()
+        ->for($user = User::factory()->withDefaultGroup()->create())
+        ->for($user->defaultGroup)
+        ->create([
+            'id' => 920851622443114496,
+            'form_request' => [
+                'searchTerm' => 'test-serial-number',
+                'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
+                'searchMethod' => SearchMethod::SerialNumber->value,
+                'collateralClass' => CollateralClass::MotorVehicle->value,
+                'validateVIN' => false,
+            ],
+        ]);
+
+    $request = new PpsrSoapRequest(
+        SerialNumberBodyData::fromEquifaxReport($report),
+        $report->id,
+        $user
     );
 
     expect($request->body())
-        ->toMatchSnapshot()
-        ->and($request->send()->dto())
+        ->toMatchSnapshot();
+
+    expect($request->send()->dto())
         ->toBeInstanceOf(SearchResultData::class)
         ->searchNumber->not->toBeEmpty()
         ->searchCertificateFile->not->toBeEmpty()
@@ -47,15 +59,24 @@ it('can search by serial number', function () {
 
 it('can search by registration number', function () {
     Saloon::fake([
-        PpsrRegistrationNumberRequest::class => MockResponse::fixture('equifax/ppsr-registration-number-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-registration-number-response'),
     ]);
 
-    $request = new PpsrRegistrationNumberRequest(
-        RegistrationNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest([
-            'searchTerm' => 'test-registration-number',
-            'searchMethod' => SearchMethod::RegistrationNumber->value,
-        ])),
-        EquifaxReport::factory()->create(['id' => '920851623269249024'])
+    $report = EquifaxReport::factory()
+        ->for($user = User::factory()->withDefaultGroup()->create())
+        ->for($user->defaultGroup)
+        ->create([
+            'id' => 920851623269249024,
+            'form_request' => [
+                'searchTerm' => 'test-registration-number',
+                'searchMethod' => SearchMethod::RegistrationNumber->value,
+            ],
+        ]);
+
+    $request = new PpsrSoapRequest(
+        RegistrationNumberBodyData::fromEquifaxReport($report),
+        $report->id,
+        $user
     );
 
     expect($request->body())
@@ -69,7 +90,7 @@ it('can search by registration number', function () {
 
 it('can retrieve search certificate', function () {
     Saloon::fake([
-        PpsrRetrieveSearchCertificateRequest::class => MockResponse::fixture('equifax/ppsr-retrieve-search-cert-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-retrieve-search-cert-response'),
     ]);
 
     $ppsr = PpsrDetail::factory()->withEquifaxReport()->create([
@@ -80,14 +101,15 @@ it('can retrieve search certificate', function () {
         'id' => '916211498125385728',
     ]);
 
-    $request = new PpsrRetrieveSearchCertificateRequest(
+    $request = new PpsrSoapRequest(
         RetrieveSearchCertificateBodyData::fromPpsrDetailModel($ppsr->refresh()),
-        $ppsr->equifaxReport
+        $ppsr->equifaxReport->id,
+        $ppsr->equifaxReport->user
     );
 
     expect($request->body())
         ->toMatchSnapshot()
-        ->and($response = $request->send()->dto())
+        ->and($request->send()->dto())
         ->toBeInstanceOf(SearchResultData::class)
         ->searchCertificateFile->not->toBeEmpty()
         ->searchCertificateNumber->not->toBeEmpty();
@@ -95,7 +117,7 @@ it('can retrieve search certificate', function () {
 
 it('can obtain search certificate', function () {
     Saloon::fake([
-        PpsrObtainSearchCertificateRequest::class => MockResponse::fixture('equifax/ppsr-obtain-search-cert-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-obtain-search-cert-response'),
     ]);
 
     $ppsr = PpsrDetail::factory()->withEquifaxReport()->create([
@@ -106,9 +128,10 @@ it('can obtain search certificate', function () {
         'id' => '916211498125385729',
     ]);
 
-    $request = new PpsrObtainSearchCertificateRequest(
+    $request = new PpsrSoapRequest(
         ObtainSearchCertificateBodyData::fromPpsrDetailModel($ppsr->refresh()),
-        $ppsr->equifaxReport
+        $ppsr->equifaxReport->id,
+        $ppsr->equifaxReport->user
     );
 
     expect($request->body())
@@ -120,33 +143,41 @@ it('can obtain search certificate', function () {
 });
 
 it('ensures it uses the correct credentials', function (
-    string $email,
+    User $user,
     array $expected,
 ) {
-    $equifaxReport = EquifaxReport::factory()->create();
-    $equifaxReport->user->update([
-        'email' => $email,
-    ]);
+    $report = EquifaxReport::factory()
+        ->for($user)
+        ->for($user->defaultGroup)
+        ->create([
+            'id' => 123,
+            'form_request' => [
+                'searchTerm' => 'test-serial-number',
+                'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
+                'searchMethod' => SearchMethod::SerialNumber->value,
+                'collateralClass' => CollateralClass::MotorVehicle->value,
+                'validateVIN' => false,
+            ],
+        ]);
 
-    $request = new PpsrSerialNumberRequest(
-        SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest([
-            'searchTerm' => 'test-serial-number',
-        ])),
-        $equifaxReport
+    $request = new PpsrSoapRequest(
+        SerialNumberBodyData::fromEquifaxReport($report),
+        $report->id,
+        $user
     );
 
     expect($request->soapHeaders()['wsse:Security']['wsse:UsernameToken'])
         ->toMatchArray($expected);
 })->with([
     'Internal User' => [
-        'test@nodifi.com.au',
+        fn () => $this->resolveActor('group_app_manager'),
         [
             'wsse:Username' => 'equifaxInternalUsername',
             'wsse:Password' => 'equifaxInternalPassword',
         ],
     ],
     'External User' => [
-        'test@test.com',
+        fn () => User::factory()->withDefaultGroup()->create(),
         [
             'wsse:Username' => 'equifaxUsername',
             'wsse:Password' => 'equifaxPassword',
@@ -156,14 +187,26 @@ it('ensures it uses the correct credentials', function (
 
 it('throws error if invalid search term', function () {
     Saloon::fake([
-        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-validation-error-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-validation-error-response'),
     ]);
-    (new PpsrSerialNumberRequest(
-        SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest([
-            'searchTerm' => 'KP',
-            'searchMethod' => SearchMethod::SerialNumber->value,
-            'numberType' => SerialNumberType::Vin->value,
-        ])),
-        EquifaxReport::factory()->create()
-    ))->send()->dto();
+
+    $report = EquifaxReport::factory()
+        ->for($user = $this->resolveActor('group_app_manager'))
+        ->for($user->defaultGroup)
+        ->create([
+            'id' => 123,
+            'form_request' => [
+                'searchTerm' => 'KP',
+                'searchMethod' => SearchMethod::SerialNumber->value,
+                'numberType' => SerialNumberType::Vin->value,
+                'collateralClass' => CollateralClass::MotorVehicle->value,
+                'validateVIN' => false,
+            ],
+        ]);
+
+    new PpsrSoapRequest(
+        SerialNumberBodyData::fromEquifaxReport($report),
+        $report->id,
+        $user
+    )->send()->dto();
 })->throws(RequestException::class);

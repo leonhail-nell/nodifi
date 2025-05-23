@@ -40,6 +40,30 @@ enum EquifaxApplyScorecardId: string
 
     case CommercialConsumerVeda = 'VS_1.1_YX_NR';
 
+    /**
+     * @param  \Illuminate\Support\Collection<int, \App\Equifax\Enums\InterfaceScoreCard>  $scorecards
+     * @return \App\Equifax\Enums\EquifaxApplyScorecardId[]
+     */
+    public static function fromScorecardsPermissionTypeAndConsent(
+        Collection $scorecards,
+        PermissionType $permissionType,
+        ConsentAndReport $consentAndReport,
+    ): array {
+        return match (true) {
+            $permissionType === PermissionType::Commercial => [
+                self::CommercialConsumerComprehensive->value,
+                self::CommercialConsumerNegative->value,
+                self::CommercialConsumerVeda->value,
+            ],
+            $consentAndReport === ConsentAndReport::ConsumerCommercial => $scorecards->map(
+                fn (InterfaceScoreCard $scorecard) => $scorecard->toConsumerCommercialId()->value
+            )->toArray(),
+            default => $scorecards->map(
+                fn (InterfaceScoreCard $scorecard) => $scorecard->toConsumerId()->value
+            )->toArray(),
+        };
+    }
+
     public static function resolvePermissionType(
         InterfaceScoreCard $scorecard,
         ConsentAndReport $consentAndReport,

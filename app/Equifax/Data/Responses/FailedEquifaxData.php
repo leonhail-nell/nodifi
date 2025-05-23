@@ -4,89 +4,62 @@ declare(strict_types=1);
 
 namespace App\Equifax\Data\Responses;
 
+use App\Equifax\BeneficialOwner\Data\BeneficialOwnerErrorResponse;
+use App\Equifax\CompanyFileCurrent\Data\CompanyFileCurrentErrorResponse;
+use App\Equifax\Data\EquifaxApply\ApplyErrorResponse;
 use App\Equifax\Data\EquifaxResponseData;
-use App\Equifax\Enums\ScoreSeekerError;
-use App\Equifax\Exceptions\BeneficialOwnerException;
-use App\Equifax\Exceptions\CompanyFileCurrentException;
-use App\Equifax\Exceptions\EquifaxClientException;
-use App\Models\Application\EquifaxReport;
+use App\Equifax\Data\ErrorResponse;
+use App\Equifax\Enums\ErrorType;
+use App\Equifax\Enums\ReportType;
+use App\Equifax\Ppsr\Data\PpsrErrorResponse;
 use Illuminate\Http\Response;
-use Illuminate\Support\Arr;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
-use Vyuldashev\XmlToArray\XmlToArray;
 
 #[TypeScript]
 class FailedEquifaxData extends EquifaxResponseData
 {
     public function __construct(
-        public ScoreSeekerError $title,
+        public string $title,
         public string $message,
         public int $code,
     ) {}
 
-    public static function fromModel(EquifaxReport $equifax): self
+    public static function fromErrorResponse(ErrorResponse $errorResponse): self
     {
-        if (blank($equifax->response)) {
-            return new self(
-                title: ScoreSeekerError::InvalidRequest,
-                message: ScoreSeekerError::InvalidRequest->value,
-                code: Response::HTTP_BAD_REQUEST
-            );
+        return new self(
+            title: $errorResponse->title->value,
+            message: $errorResponse->message,
+            code: $errorResponse->code
+        );
+    }
+
+    public static function fromReportTypeXml(ReportType $reportType, ?string $xml): self
+    {
+        if (is_null($xml)) {
+            return self::defaultInvalidResponse();
         }
 
-        $xmlArray = XmlToArray::convert(
-            preg_replace("/>[\\s\r\n]*</", '><', $equifax->response)
-        )['soapenv:Envelope'] ?? [];
-
-        $result = $xmlArray['soapenv:Body'] ?? $xmlArray['soap:Body'];
-
-        [$title, $message, $code] = match (true) {
-            Arr::exists($result['vs:response'] ?? [], 'vs:general-messages') => [
-                ScoreSeekerError::NoReportReturned,
-                EquifaxClientException::notFound($result, Response::HTTP_NOT_FOUND, $equifax->response)->getMessage(),
-                Response::HTTP_NOT_FOUND,
-            ],
-            Arr::exists($result['soapenv:Fault']['soapenv:Detail'] ?? [], 'l7:policyResult') => [
-                ScoreSeekerError::Unauthorized,
-                BeneficialOwnerException::unauthorized($result, Response::HTTP_UNAUTHORIZED, $equifax->response)->getMessage(),
-                Response::HTTP_UNAUTHORIZED,
-            ],
-            Arr::exists($result, 'soapenv:Fault') => [
-                ScoreSeekerError::InvalidRequest,
-                EquifaxClientException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
-                Response::HTTP_BAD_REQUEST,
-            ],
-            Arr::exists($result['vs:response'] ?? [], 'vs:errors') => [
-                ScoreSeekerError::UnsupportedScorecard,
-                EquifaxClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
-                Response::HTTP_BAD_REQUEST,
-            ],
-            Arr::exists($result['vs:response']['vs:product-data'] ?? [], 'vs:file-ban-report') => [
-                ScoreSeekerError::BannedFile,
-                EquifaxClientException::bannedFile($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
-                Response::HTTP_BAD_REQUEST,
-            ],
-            Arr::exists($result['cbo:response'] ?? [], 'cbo:error') => [
-                ScoreSeekerError::InvalidRequest,
-                BeneficialOwnerException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
-                Response::HTTP_BAD_REQUEST,
-            ],
-            Arr::exists($result['company-file-current-response'] ?? [], 'error') => [
-                ScoreSeekerError::InvalidRequest,
-                CompanyFileCurrentException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
-                Response::HTTP_BAD_REQUEST,
-            ],
-            default => [
-                ScoreSeekerError::InvalidRequest,
-                ScoreSeekerError::InvalidRequest->value,
-                Response::HTTP_BAD_REQUEST,
-            ]
+        $errorResponse = match ($reportType) {
+            ReportType::Apply,
+            ReportType::CommercialApply,
+            ReportType::ScoreSeeker => ApplyErrorResponse::fromXml($xml),
+            ReportType::CompanyBeneficialOwnership => BeneficialOwnerErrorResponse::fromXml($xml),
+            ReportType::CompanyFileCurrent => CompanyFileCurrentErrorResponse::fromXml($xml),
+            ReportType::PpsrSearch => PpsrErrorResponse::fromXml($xml),
+            default => null,
         };
 
+        return filled($errorResponse)
+            ? self::fromErrorResponse($errorResponse)
+            : self::defaultInvalidResponse();
+    }
+
+    public static function defaultInvalidResponse(): self
+    {
         return new self(
-            title: $title,
-            message: $message,
-            code: $code
+            title: ErrorType::InvalidRequest->value,
+            message: ErrorType::InvalidRequest->value,
+            code: Response::HTTP_BAD_REQUEST
         );
     }
 }

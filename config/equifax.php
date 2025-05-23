@@ -9,6 +9,8 @@ return [
 
     'data_ttl' => env('EQUIFAX_DATA_TTL', 120), // seconds
 
+    'cache_ttl' => env('EQUIFAX_CACHE_TTL', 86400),
+
     'credentials' => [
         'internal' => [
             'username' => env('EQUIFAX_INTERNAL_USERNAME') ?: 'equifaxInternalUsername',

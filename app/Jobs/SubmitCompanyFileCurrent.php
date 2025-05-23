@@ -7,6 +7,7 @@ namespace App\Jobs;
 use App\Documents\CompanyFileCurrent;
 use App\Documents\Documents;
 use App\Equifax\CompanyFileCurrent\Data\CompanyFileCurrentData;
+use App\Equifax\CompanyFileCurrent\Data\Responses\CompanyFileCurrentData as CompanyFileCurrentDataResponse;
 use App\Equifax\CompanyFileCurrent\SaloonRequests\CompanyFileCurrentRequest;
 use App\Equifax\Enums\Status;
 use App\Jobs\Concerns\TagsJobs;
@@ -24,12 +25,11 @@ class SubmitCompanyFileCurrent implements ShouldQueue
 
     public function __construct(
         public EquifaxReport $report,
-        public CompanyFileCurrentData $data,
     ) {}
 
     public function handle(Documents $documents)
     {
-        $request = new CompanyFileCurrentRequest($this->data, $this->report->user?->isInternal() ?: false);
+        $request = CompanyFileCurrentRequest::make(CompanyFileCurrentData::fromEquifaxReport($this->report), $this->report->user);
 
         $this->report->update([
             'status' => Status::Running,
@@ -44,10 +44,7 @@ class SubmitCompanyFileCurrent implements ShouldQueue
                 'status' => Status::Complete,
                 'equifax_id' => $dto->equifaxId,
                 'response' => $response->body(),
-                'description' => filled($name = $dto->company->name ?: $dto->organisation->name) ? vsprintf('%s | %s', [
-                    $this->report->description,
-                    $name,
-                ]) : $this->report->description,
+                'description' => $this->updateDescription($dto, $this->report),
             ]);
 
             $this->report->pdf_path = $documents->generatePdf(new CompanyFileCurrent(
@@ -66,5 +63,17 @@ class SubmitCompanyFileCurrent implements ShouldQueue
         }
 
         $this->report->save();
+    }
+
+    protected function updateDescription(CompanyFileCurrentDataResponse $dto, EquifaxReport $report): string
+    {
+        if (filled($dto->company->name ?: $dto->organisation->name) && is_null($report->application)) {
+            return vsprintf('%s | %s', [
+                $report->description,
+                $dto->company->name ?: $dto->organisation->name,
+            ]);
+        }
+
+        return $report->description ?: '';
     }
 }

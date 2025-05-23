@@ -1,0 +1,27 @@
+{
+    "ved:request": {
+        "ved:enquiry-header": {
+            "ved:client-reference": "892612274473336832",
+            "ved:operator-id": "1",
+            "ved:permission-type-code": "X",
+            "ved:product-data-level-code": "C",
+            "ved:requested-scores": {
+                "ved:scorecard-id": [
+                    "VSA_2.0_X_CR"
+                ]
+            }
+        },
+        "ved:enquiry-data": {
+            "ved:bureau-reference": "203220818",
+            "ved:enquiry": {
+                "ved:account-type-code": "BF",
+                "ved:enquiry-amount": {
+                    "_attributes": {
+                        "currency-code": "AUD"
+                    },
+                    "_value": "1500"
+                }
+            }
+        }
+    }
+}

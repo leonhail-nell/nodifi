@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Equifax\Enums;
 
-use App\Equifax\Enums\FormRequest\PermissionType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -26,14 +25,6 @@ enum ReportType: string
     case CompanyFileComprehensive = 'Company File Comprehensive';
 
     case CompanyBeneficialOwnership = 'Company Beneficial Ownership';
-
-    public static function fromPermissionType(PermissionType $permissionType): self
-    {
-        return match ($permissionType) {
-            PermissionType::Commercial => self::CommercialApply,
-            default => self::Apply,
-        };
-    }
 
     public function toProduct(): Product
     {

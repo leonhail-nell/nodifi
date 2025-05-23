@@ -4,22 +4,28 @@ declare(strict_types=1);
 
 namespace App\Equifax\BeneficialOwner\Data;
 
-use App\Data\Data;
-use App\Equifax\BeneficialOwner\Mapper\BeneficialOwnerCaseMapper;
-use App\Equifax\BeneficialOwner\Requests\BeneficialOwnerFormRequest;
-use Spatie\LaravelData\Attributes\MapOutputName;
+use App\Models\Application\EquifaxReport;
+use Illuminate\Contracts\Support\Arrayable;
 
-#[MapOutputName(BeneficialOwnerCaseMapper::class)]
-class BeneficialOwnerData extends Data
+final readonly class BeneficialOwnerData implements Arrayable
 {
     public function __construct(
-        public RequestData $request,
+        public string $acn,
     ) {}
 
-    public static function fromRequest(BeneficialOwnerFormRequest $request): self
+    public static function fromEquifaxReport(EquifaxReport $report): self
     {
         return new self(
-            request: RequestData::fromRequest($request),
+            acn: data_get($report->form_request, 'acn', ''),
         );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'com:request' => [
+                'com:organisation-number' => $this->acn,
+            ],
+        ];
     }
 }

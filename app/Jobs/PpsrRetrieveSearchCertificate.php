@@ -8,7 +8,7 @@ use App\Equifax\Enums\PpsrFileDescription;
 use App\Equifax\Enums\Status;
 use App\Equifax\Ppsr\Data\RetrieveSearchCertificateBodyData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
-use App\Equifax\SaloonRequests\PpsrRetrieveSearchCertificateRequest;
+use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\PpsrDetail;
 use Illuminate\Bus\Queueable;
@@ -29,49 +29,56 @@ class PpsrRetrieveSearchCertificate implements ShouldQueue
 
     public function handle(): void
     {
+        throw_unless(filled($equifaxReport = $this->ppsrDetail->equifaxReport) && filled($user = $equifaxReport->user));
+
         try {
-            $response = (new PpsrRetrieveSearchCertificateRequest(
+            $response = (new PpsrSoapRequest(
                 RetrieveSearchCertificateBodyData::fromPpsrDetailModel($this->ppsrDetail),
-                $this->ppsrDetail->equifaxReport
+                $equifaxReport->id,
+                $user,
             ))->send()->dto();
 
             if (blank($response->searchCertificateFile)) {
                 return;
             }
 
-            $filePath = "equifax/ppsr/{$this->ppsrDetail->equifaxReport->id}/{$response->searchCertificateFileName}";
+            $filePath = "equifax/ppsr/{$equifaxReport->id}/{$response->searchCertificateFileName}";
 
-            $this->ensureFilePathExists($filePath, base64_decode($response->searchCertificateFile));
+            $this->ensureFilePathExists(
+                directoryPath: "equifax/ppsr/{$equifaxReport->id}",
+                filePath: $filePath,
+                fileContents: base64_decode($response->searchCertificateFile)
+            );
 
-            $this->ppsrDetail->equifaxReport->ppsrDetails()->update([
+            $equifaxReport->ppsrDetails()->update([
                 'description' => PpsrFileDescription::SearchCertificate->value,
                 'file_path' => $filePath,
                 'file_size' => Storage::size($filePath),
                 'search_certificate_number' => $response->searchCertificateNumber,
             ]);
 
-            $this->ppsrDetail->equifaxReport->fill([
+            $equifaxReport->fill([
                 'status' => Status::Complete,
             ]);
         } catch (RequestException $e) {
-            $this->ppsrDetail->equifaxReport->fill([
+            $equifaxReport->fill([
                 'status' => Status::Failed,
                 'response' => $e->getResponse(),
             ]);
         } catch (PpsrException $e) {
-            $this->ppsrDetail->equifaxReport->fill([
+            $equifaxReport->fill([
                 'status' => Status::Failed,
                 'response' => $e->getResponse(),
             ]);
         }
 
-        $this->ppsrDetail->equifaxReport->save();
+        $equifaxReport->save();
     }
 
-    public function ensureFilePathExists($filePath, $fileContents)
+    private function ensureFilePathExists(string $directoryPath, string $filePath, string $fileContents): void
     {
-        if (Storage::directoryMissing("equifax/ppsr/{$this->ppsrDetail->equifaxReport->id}")) {
-            Storage::makeDirectory("equifax/ppsr/{$this->ppsrDetail->equifaxReport->id}");
+        if (Storage::directoryMissing($directoryPath)) {
+            Storage::makeDirectory($directoryPath);
         }
 
         if (Storage::fileMissing($filePath)) {

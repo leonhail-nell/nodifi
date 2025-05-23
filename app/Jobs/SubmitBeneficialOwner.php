@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Equifax\BeneficialOwner\Data\BeneficialOwnerData;
+use App\Equifax\BeneficialOwner\Data\Responses\BeneficialOwnerData as BeneficialOwnerDataResponse;
 use App\Equifax\BeneficialOwner\SaloonRequests\BeneficialOwnerRequest;
 use App\Equifax\Enums\Status;
 use App\Jobs\Concerns\TagsJobs;
@@ -22,12 +23,13 @@ class SubmitBeneficialOwner implements ShouldQueue
 
     public function __construct(
         public EquifaxReport $report,
-        public BeneficialOwnerData $data,
     ) {}
 
     public function handle()
     {
-        $request = new BeneficialOwnerRequest($this->data, $this->report->user?->isInternal() ?: false);
+        $request = BeneficialOwnerRequest::make(
+            BeneficialOwnerData::fromEquifaxReport($this->report), $this->report->user
+        );
 
         $this->report->update([
             'status' => Status::Running,
@@ -41,10 +43,7 @@ class SubmitBeneficialOwner implements ShouldQueue
             $this->report->fill([
                 'equifax_id' => $dto->equifaxId,
                 'response' => $response->body(),
-                'description' => filled($dto->companyName) ? vsprintf('%s | %s', [
-                    $this->report->description,
-                    $dto->companyName,
-                ]) : $this->report->description,
+                'description' => $this->updateDescription($dto, $this->report),
             ]);
 
             $this->report->save();
@@ -60,5 +59,17 @@ class SubmitBeneficialOwner implements ShouldQueue
         }
 
         $this->report->save();
+    }
+
+    protected function updateDescription(BeneficialOwnerDataResponse $dto, EquifaxReport $report): string
+    {
+        if (filled($dto->companyName) && is_null($report->application)) {
+            return vsprintf('%s | %s', [
+                $report->description,
+                $dto->companyName,
+            ]);
+        }
+
+        return $report->description ?: '';
     }
 }

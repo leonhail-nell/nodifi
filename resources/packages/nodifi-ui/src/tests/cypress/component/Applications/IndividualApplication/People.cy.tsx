@@ -99,9 +99,12 @@ describe('People Step', () => {
     cy.autocomplete('expenseDetails.paymentFrequency', PeopleFrequencyOptions);
 
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/people/${person.get.id}/addresses`, () => {
-        return HttpResponse.json(addresses.patch);
-      }),
+      http.get(
+        `http://localhost/applications/${application.get.guid}/forms/people/${person.initial.id}/addresses`,
+        () => {
+          return HttpResponse.json(addresses.patch);
+        }
+      ),
     ]);
 
     cy.getByData('base-drawer-actions').within(() => {
@@ -207,9 +210,9 @@ describe('People Step', () => {
     cy.contains('Saved people details').should('exist');
 
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/people/${person.get.id}`, () => {
+      http.get(`http://localhost/applications/${application.get.guid}/forms/people/${person.initial.id}`, () => {
         return HttpResponse.json({
-          ...person.get,
+          ...person.initial,
           dependants: {
             numberOfDependants: '2',
             ageOfDependants: ['0', '7'],
@@ -226,11 +229,11 @@ describe('People Step', () => {
 
   it('renders id information if they are partially filled out', () => {
     cy.worker([
-      http.get(`http://localhost/applications/${application.get.guid}/forms/people/${person.get.id}`, () => {
+      http.get(`http://localhost/applications/${application.get.guid}/forms/people/${person.initial.id}`, () => {
         return HttpResponse.json({
-          ...person.get,
+          ...person.initial,
           idInformation: {
-            ...person.get.idInformation,
+            ...person.initial.idInformation,
             medicare: {
               number: '123456',
               expiryDate: null,

@@ -3,17 +3,41 @@ import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';
 import { PageContainer, PageHeader, PageTitle } from '../../../components';
-import { useApplicants, useApplication } from '../../../hooks';
+import { Modal } from '../../../constants';
+import { useApplicants, useApplication, useCurrentUser, useModal, usePerson } from '../../../hooks';
+import { EquifaxThemeProvider } from '../../../themes';
 
 export const PeopleLayout = () => {
   const { application, person } = useParams();
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
   const { data: applicants, isSuccess, isFetching } = useApplicants(application);
   const { data: applicationData } = useApplication(application);
+  const { data: personData } = usePerson(application, person);
+  const { data: currentUser } = useCurrentUser();
+
+  const [open] = useModal(Modal.EquifaxPersonReportDrawer);
 
   const canAddApplicant = useMemo(
     () => applicants && applicants?.length < 2 && !applicationData?.isCommercial,
     [applicants, applicationData?.isCommercial]
+  );
+
+  const hasAvailableReports = useMemo(() => {
+    return (personData?.availableReports?.length ?? 0) > 0 && currentUser?.user?.features?.equifaxForApplications;
+  }, [currentUser?.user?.features?.equifaxForApplications, personData?.availableReports?.length]);
+
+  const peopleActionsMap = useMemo(
+    () => [
+      ...(hasAvailableReports
+        ? [
+            {
+              label: 'Equifax Reports',
+              onClick: open,
+            },
+          ]
+        : []),
+    ],
+    [hasAvailableReports, open]
   );
 
   const checkApplicantExists = useCallback(
@@ -38,7 +62,9 @@ export const PeopleLayout = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
-        <PageTitle title="People" />
+        <EquifaxThemeProvider>
+          <PageTitle title={'People'} actions={peopleActionsMap} />
+        </EquifaxThemeProvider>
       </PageHeader>
 
       <Stack height={'auto'} spacing={3}>

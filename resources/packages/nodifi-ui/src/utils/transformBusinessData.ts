@@ -3,7 +3,7 @@ import { CommercialEntitySchemaType } from '../schemas';
 
 export const transformBusinessDataResponse = (
   data: App.ApplicationForms.Data.Responses.BusinessData
-): CommercialEntitySchemaType => {
+): CommercialEntitySchemaType & { availableReports: App.Equifax.Data.ProductData[] } => {
   return {
     id: data.id,
     entityType: data.entityType?.id ? (data.entityType.id as TypeOfNodifiEnumKindsBusiness) : null,
@@ -41,5 +41,6 @@ export const transformBusinessDataResponse = (
     purpose: '',
     selectExisting: false,
     financialScorecardId: data.financialScorecardId,
+    availableReports: data.availableReports,
   };
 };

@@ -2,12 +2,20 @@ import CancelOutlined from '@mui/icons-material/CancelOutlined';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import { Button, ButtonProps, Stack, Typography } from '@mui/material';
 
-export interface EquifaxReportErrorProps extends App.Equifax.Data.Responses.FailedEquifaxData {
+interface EquifaxReportErrorProps extends App.Equifax.Data.Responses.FailedEquifaxData {
   equifaxId?: string;
+  hideEditButton?: boolean;
   buttonProps?: ButtonProps;
 }
 
-export const EquifaxReportError = ({ title, message, code, equifaxId, buttonProps }: EquifaxReportErrorProps) => {
+export const EquifaxReportError = ({
+  title,
+  message,
+  code,
+  equifaxId,
+  buttonProps,
+  hideEditButton,
+}: EquifaxReportErrorProps) => {
   return (
     <Stack spacing={3} justifyContent="center" alignItems="center" flexGrow={1} alignSelf="center">
       <CancelOutlined color="error" sx={{ fontSize: '44px' }} />
@@ -18,13 +26,15 @@ export const EquifaxReportError = ({ title, message, code, equifaxId, buttonProp
         </Typography>
       </Stack>
       <Stack alignItems="center" spacing={1}>
-        <Typography variant="small">{code}</Typography>
+        <Typography variant="small">Error {code}</Typography>
         {equifaxId && <Typography variant="small">Request ID: {equifaxId}</Typography>}
       </Stack>
-      <Button variant="contained" sx={{ gap: 1 }} {...buttonProps}>
-        <EditOutlined fontSize="small" />
-        <Typography variant="button">Edit Request</Typography>
-      </Button>
+      {!hideEditButton && (
+        <Button variant="contained" sx={{ gap: 1 }} {...buttonProps}>
+          <EditOutlined fontSize="small" />
+          <Typography variant="button">Edit Request</Typography>
+        </Button>
+      )}
     </Stack>
   );
 };

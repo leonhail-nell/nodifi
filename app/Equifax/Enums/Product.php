@@ -4,8 +4,15 @@ declare(strict_types=1);
 
 namespace App\Equifax\Enums;
 
+use App\Enums\Applications\ApplicationFormType;
+use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum Product: string
 {
     case ScoreSeeker = 'Score Seeker';
@@ -21,6 +28,27 @@ enum Product: string
     case PPSRSearch = 'PPSR Search';
 
     case CompanyBeneficialOwnership = 'Company Beneficial Ownership';
+
+    /**
+     * @return \App\Equifax\Enums\Product[]
+     */
+    public static function availableProductsForApplication(Application $application, bool $isPerson = false): array
+    {
+        return match (true) {
+            $application->isCommercial() && ($application->application_form_type === ApplicationFormType::Individual || $isPerson) => [
+                self::EquifaxApply,
+                self::EquifaxCommercialApply,
+            ],
+            $application->application_form_type === ApplicationFormType::Individual || $isPerson => [
+                self::EquifaxApply,
+            ],
+            $application->application_form_type === ApplicationFormType::Business,
+            $application->application_form_type === ApplicationFormType::Commercial => [
+                self::CompanyFileCurrent,
+                self::CompanyBeneficialOwnership,
+            ]
+        };
+    }
 
     public function description(): string
     {
@@ -45,6 +73,19 @@ enum Product: string
             self::CompanyFileComprehensive => Money::make(33.99),
             self::PPSRSearch => Money::make(9.99),
             self::CompanyBeneficialOwnership => Money::make(42.00),
+        };
+    }
+
+    public function toReportType(): ReportType
+    {
+        return match ($this) {
+            self::EquifaxCommercialApply => ReportType::CommercialApply,
+            self::EquifaxApply => ReportType::Apply,
+            self::PPSRSearch => ReportType::PpsrSearch,
+            self::CompanyFileCurrent => ReportType::CompanyFileCurrent,
+            self::CompanyFileComprehensive => ReportType::CompanyFileComprehensive,
+            self::CompanyBeneficialOwnership => ReportType::CompanyBeneficialOwnership,
+            default => ReportType::ScoreSeeker,
         };
     }
 }

@@ -26,7 +26,7 @@ class PreviousEnquiryRequest extends EquifaxSoapRequest
 
     public function resolveEndpoint(): string
     {
-        return '/previous-enquiry-v1';
+        return '/sys2/previous-enquiry-v1';
     }
 
     public function defaultData(): array

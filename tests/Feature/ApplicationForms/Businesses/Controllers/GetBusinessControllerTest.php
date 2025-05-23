@@ -6,6 +6,8 @@ namespace Tests\Feature\ApplicationForms\Businesses\Controllers;
 
 use App\ApplicationForms\Businesses\Controllers\GetBusinessController;
 use App\ApplicationForms\Data\Responses\BusinessData;
+use App\Equifax\Data\ProductData;
+use App\Equifax\Enums\Product;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use Illuminate\Testing\TestResponse;
@@ -64,4 +66,40 @@ describe(GetBusinessController::class, function () {
                 expect($response)->toHaveDataStructure(BusinessData::class);
             });
     });
+
+    it('returns available equifax reports where appropriate', function (Application $application, array $expectedReports): void {
+        $this->actor->defaultGroup->settings->canUseEquifax = true;
+        $this->actor->defaultGroup->save();
+
+        getJson(
+            route('api.v2.applications.forms.businesses.show', [
+                'application' => $application->guid,
+                'business' => $application->businesses->first()->id,
+            ]),
+            $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('availableReports'))
+                ->toMatchArray($expectedReports)
+            );
+    })->with([
+        'Business Application' => [
+            fn () => Application::factory()->commercialEntity()->create([
+                'owner_user_id' => $this->actor->id,
+            ]),
+            fn () => [
+                ProductData::fromProduct(Product::CompanyFileCurrent)->toArray(),
+                ProductData::fromProduct(Product::CompanyBeneficialOwnership)->toArray(),
+            ],
+        ],
+        'Commercial Application' => [
+            fn () => Application::factory()->commercialEntity()->commercialLending()->create([
+                'owner_user_id' => $this->actor->id,
+            ]),
+            fn () => [
+                ProductData::fromProduct(Product::CompanyFileCurrent)->toArray(),
+                ProductData::fromProduct(Product::CompanyBeneficialOwnership)->toArray(),
+            ],
+        ],
+    ]);
 });

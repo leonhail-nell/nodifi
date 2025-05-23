@@ -4,7 +4,7 @@ import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
 import { Box, Button, Stack } from '@mui/material';
 import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   AddressHistory,
@@ -14,6 +14,7 @@ import {
   CreditInformation,
   Dependants,
   EditAddressDrawer,
+  EquifaxPersonReportDrawer,
   IdInformation,
   PageActions,
   PageContent,
@@ -34,6 +35,7 @@ import {
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../../schemas';
+import { EquifaxApplyPersonData } from '../../../types';
 
 interface PeopleActionsProps {
   onClickRemoveFromApplication: () => void;
@@ -149,6 +151,7 @@ export const PeopleIndex = () => {
   });
 
   const {
+    control,
     handleSubmit,
     trigger,
     formState: { isDirty, isValid },
@@ -297,6 +300,45 @@ export const PeopleIndex = () => {
   const canRemoveFromApplication =
     applicants.isSuccess && greaterThanOneApplicant && allPeopleAreApplicants ? true : applicantIsNonBorrowingSpouse;
 
+  const hasAvailableReports = useMemo(() => {
+    return (person.data?.availableReports?.length ?? 0) > 0;
+  }, [person.data?.availableReports?.length]);
+
+  const [firstName, middleName, lastName, dateOfBirth, gender] = useWatch({
+    control,
+    name: [
+      'personalDetails.firstName',
+      'personalDetails.middleName',
+      'personalDetails.lastName',
+      'personalDetails.dateOfBirth',
+      'personalDetails.gender',
+    ],
+    disabled: !hasAvailableReports,
+  });
+
+  const applyReportData = useMemo<EquifaxApplyPersonData>(() => {
+    const currentAddress = addresses.data?.find(
+      (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
+        address.type === NodifiEnumValuesOccupancySituation.Current
+    );
+
+    return {
+      id: personId,
+      firstName: firstName,
+      middleName: middleName,
+      lastName: lastName,
+      fullName: [firstName, middleName, lastName].filter(Boolean).join(' '),
+      dateOfBirth: dateOfBirth,
+      gender: gender,
+      currentAddress: {
+        streetName: currentAddress?.address?.streetName ?? '',
+        streetType: currentAddress?.address?.streetType ?? '',
+        state: currentAddress?.address?.state ?? '',
+        fullAddress: currentAddress?.address?.fullAddress ?? '',
+      },
+    };
+  }, [addresses.data, dateOfBirth, firstName, gender, lastName, middleName, personId]);
+
   return (
     <>
       <PageContent isLoading={person.isLoading}>
@@ -366,6 +408,13 @@ export const PeopleIndex = () => {
               }
         }
       />
+      {hasAvailableReports && (
+        <EquifaxPersonReportDrawer
+          application={application}
+          availableProducts={person.data?.availableReports ?? []}
+          personData={applyReportData}
+        />
+      )}
     </>
   );
 };

@@ -1,0 +1,19 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Date": "Thu, 15 May 2025 01:04:23 GMT",
+        "Content-Type": "text\/xml;charset=utf-8",
+        "Content-Length": "21",
+        "Connection": "keep-alive",
+        "HTTP": "",
+        "Set-Cookie": [
+            "ssnid=247f935f48d14cd78b152a0eb3e2dc5d; Path=\/cta; HttpOnly; Domain=ctaau.vedaxml.com",
+            "TS01e4bc99=01832fa6b9675bc90fdef62eec12aef3da2614e7cc6faa7aa58e8b9cfff0c766840dfe3f37f3118906dfe75f41e4d185bbd9b7bdbe; Path=\/; Domain=.ctaau.apiconnect.equifax.com.au;",
+            "TS01399da2=01832fa6b9675bc90fdef62eec12aef3da2614e7cc6faa7aa58e8b9cfff0c766840dfe3f37f3118906dfe75f41e4d185bbd9b7bdbe; path=\/cta"
+        ],
+        "cf-cache-status": "DYNAMIC",
+        "Server": "cloudflare",
+        "CF-RAY": "93feb892e97155f0-ADL"
+    },
+    "data": "<?xml version=\"1.0\"?>"
+}

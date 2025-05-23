@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\Enums;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use ArchTech\Enums\From;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -12,6 +13,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum StreetType: string
 {
+    use From;
+
     case Access = 'ACCS';
 
     case Alley = 'ALLY';

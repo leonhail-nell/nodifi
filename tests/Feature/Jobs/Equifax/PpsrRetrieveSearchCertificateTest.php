@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Enums\Status;
-use App\Equifax\SaloonRequests\PpsrRetrieveSearchCertificateRequest;
+use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Jobs\PpsrRetrieveSearchCertificate;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\PpsrDetail;
@@ -17,7 +17,7 @@ uses(TenantedTestCase::class)
 
 it('can retrieve search certificate', function () {
     Saloon::fake([
-        PpsrRetrieveSearchCertificateRequest::class => MockResponse::fixture('equifax/ppsr-retrieve-search-cert-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-retrieve-search-cert-response'),
     ]);
 
     $ppsrDetail = PpsrDetail::factory()->withEquifaxReport()->create([
@@ -44,7 +44,7 @@ it('can retrieve search certificate', function () {
 
 it('ensures it updates all the related ppsr detail records', function () {
     Saloon::fake([
-        PpsrRetrieveSearchCertificateRequest::class => MockResponse::fixture('equifax/ppsr-retrieve-search-cert-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-retrieve-search-cert-response'),
     ]);
 
     $equifaxReport = EquifaxReport::factory()->create();

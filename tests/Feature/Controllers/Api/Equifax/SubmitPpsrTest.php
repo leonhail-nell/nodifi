@@ -8,8 +8,7 @@ use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\SerialNumberType;
 use App\Equifax\Enums\Status;
-use App\Equifax\Ppsr\Data\SerialNumberBodyData;
-use App\Equifax\SaloonRequests\PpsrSerialNumberRequest;
+use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Jobs\PpsrObtainSearchCertificate;
 use App\Jobs\SubmitPpsr;
 use App\Models\Application\EquifaxReport;
@@ -57,7 +56,7 @@ it('returns ppsr record correctly', function () {
     Bus::fake(SubmitPpsr::class);
 
     Saloon::fake([
-        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
     ]);
 
     $response = postJson(
@@ -88,19 +87,24 @@ it('returns ppsr record correctly', function () {
 it('stores pdf and updates ppsr detail resource', function () {
     Storage::fake();
     Saloon::fake([
-        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
     ]);
 
-    $equifaxReport = EquifaxReport::factory()->create();
+    $equifaxReport = EquifaxReport::factory()
+        ->for($this->user)
+        ->for($this->user->defaultGroup)
+        ->create([
+            'form_request' => [
+                'searchTerm' => 'JDAG100S000732580',
+                'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
+                'searchMethod' => SearchMethod::SerialNumber->value,
+                'collateralClass' => CollateralClass::MotorVehicle->value,
+                'validateVIN' => false,
+            ],
+        ]);
 
     SubmitPpsr::dispatch(
         $equifaxReport,
-        new PpsrSerialNumberRequest(
-            SerialNumberBodyData::fromPpsrFormRequest(
-                new FakePpsrRequest(['searchTerm' => 'test-serial-number'])
-            ),
-            $equifaxReport
-        )
     );
 
     $filePath = "equifax/ppsr/{$equifaxReport->id}/PPSR Search Certificate 1784300956400001.pdf";
@@ -117,7 +121,7 @@ it('stores pdf and updates ppsr detail resource', function () {
 it('dispatches obtain search certificate job if search cert file is not available', function () {
     Bus::fake(PpsrObtainSearchCertificate::class);
     Saloon::fake([
-        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response-without-search-cert'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response-without-search-cert'),
     ]);
 
     $response = postJson(
@@ -131,14 +135,13 @@ it('dispatches obtain search certificate job if search cert file is not availabl
         ->tap(function ($response) {
             expect($response)
                 ->toHaveDataStructure(EquifaxReportData::class)
-                ->and($body = $response->json())
+                ->and($response->json())
                 ->description->toBe('Serial: MotorVehicle, MotorVehicleManufacturersNumber, test-serial-number')
-                ->reportType->toBe(ReportType::PpsrSearch->value)
-                ->success->toBeNull();
+                ->reportType->toBe(ReportType::PpsrSearch->value);
         });
 
     Bus::assertDispatched(function (PpsrObtainSearchCertificate $job) use ($response) {
-        return $job->ppsrDetail->equifaxReport->id === $response->json()['id'];
+        return $job->ppsrDetail->equifaxReport->id === $response->json('id');
     });
 });
 
@@ -168,25 +171,24 @@ it('requires fields if search method is serial number', function () {
 
 it('handles multiple registration numbers', function () {
     Saloon::fake([
-        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-multiple-registration-number-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-multiple-registration-number-response'),
     ]);
 
-    $equifaxReport = EquifaxReport::factory()->create();
+    $equifaxReport = EquifaxReport::factory()
+        ->for($this->user)
+        ->for($this->user->defaultGroup)
+        ->create([
+            'form_request' => [
+                'searchTerm' => 'JDAG100S000732580',
+                'searchMethod' => SearchMethod::SerialNumber->value,
+                'numberType' => SerialNumberType::Vin->value,
+                'collateralClass' => CollateralClass::MotorVehicle->value,
+                'validateVIN' => true,
+            ],
+        ]);
 
     SubmitPpsr::dispatch(
-        $equifaxReport,
-        new PpsrSerialNumberRequest(
-            SerialNumberBodyData::fromPpsrFormRequest(
-                new FakePpsrRequest([
-                    'searchTerm' => 'JDAG100S000732580',
-                    'searchMethod' => SearchMethod::SerialNumber->value,
-                    'numberType' => SerialNumberType::Vin->value,
-                    'collateralClass' => CollateralClass::MotorVehicle->value,
-                    'validateVIN' => true,
-                ])
-            ),
-            $equifaxReport
-        )
+        $equifaxReport
     );
 
     expect($equifaxReport->refresh()->ppsrDetails->toArray())
@@ -200,25 +202,24 @@ it('handles multiple registration numbers', function () {
 
 it('it handles single registration number', function () {
     Saloon::fake([
-        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/single-registration-number'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/single-registration-number'),
     ]);
 
-    $equifaxReport = EquifaxReport::factory()->create();
+    $equifaxReport = EquifaxReport::factory()
+        ->for($this->user)
+        ->for($this->user->defaultGroup)
+        ->create([
+            'form_request' => [
+                'searchTerm' => '123123123',
+                'searchMethod' => SearchMethod::SerialNumber->value,
+                'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
+                'collateralClass' => CollateralClass::MotorVehicle->value,
+                'validateVIN' => false,
+            ],
+        ]);
 
     SubmitPpsr::dispatch(
-        $equifaxReport,
-        new PpsrSerialNumberRequest(
-            SerialNumberBodyData::fromPpsrFormRequest(
-                new FakePpsrRequest([
-                    'searchTerm' => '123123123',
-                    'searchMethod' => SearchMethod::SerialNumber->value,
-                    'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
-                    'collateralClass' => CollateralClass::MotorVehicle->value,
-                    'validateVIN' => false,
-                ])
-            ),
-            $equifaxReport
-        )
+        $equifaxReport
     );
 
     expect($equifaxReport->ppsrDetails)

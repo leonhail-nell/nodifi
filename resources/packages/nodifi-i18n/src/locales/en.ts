@@ -231,6 +231,8 @@ export default {
       mobileNumber: "Invalid mobile number",
       bsb: "BSB must be valid",
       accountNumber: "Account Number must be valid",
+      abn: "ABN number can not be validated",
+      acn: "ACN number can not be validated",
     },
     number: {
       greaterThanZero: "{{field}} must be greater than 0",
@@ -239,6 +241,7 @@ export default {
     common: {
       required: "{{field}} is required",
       alreadySelected: "{{field}} is already selected",
+      maximumSelected: "Can only select a maximum of {{max}} options",
       invalidFormat: "Invalid {{field}} format",
     },
   },

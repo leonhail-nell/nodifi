@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Equifax\Enums\CollateralClass;
+use App\Equifax\Enums\SearchMethod;
+use App\Equifax\Enums\SerialNumberType;
 use App\Equifax\Ppsr\Data\SerialNumberBodyData;
-use App\Equifax\SaloonRequests\PpsrSerialNumberRequest;
+use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Models\Application\EquifaxReport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Fakes\Equifax\FakePpsrRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -15,14 +17,27 @@ uses(TenantedTestCase::class)
 
 it('can fetch the transaction reference id from ppsr response', function () {
     Saloon::fake([
-        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
+        PpsrSoapRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
     ]);
 
-    $request = new PpsrSerialNumberRequest(
-        SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest([
-            'searchTerm' => 'test-serial-number',
-        ])),
-        EquifaxReport::factory()->create()
+    $report = EquifaxReport::factory()
+        ->for($user = $this->resolveActor('group_app_manager'))
+        ->for($user->defaultGroup)
+        ->create([
+            'id' => 123,
+            'form_request' => [
+                'searchTerm' => 'test-serial-number',
+                'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
+                'searchMethod' => SearchMethod::SerialNumber->value,
+                'collateralClass' => CollateralClass::MotorVehicle->value,
+                'validateVIN' => false,
+            ],
+        ]);
+
+    $request = new PpsrSoapRequest(
+        SerialNumberBodyData::fromEquifaxReport($report),
+        $report->id,
+        $user
     );
-    expect($request->send()->transactionReferenceId())->tobe('240521-239D0-0DC4A');
+    expect($request->send()->transactionReferenceId())->toBe('240521-239D0-0DC4A');
 });

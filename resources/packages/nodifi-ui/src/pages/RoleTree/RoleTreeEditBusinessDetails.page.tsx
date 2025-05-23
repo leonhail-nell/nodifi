@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { useCallback, useMemo } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   AbnLookupDrawer,
@@ -14,10 +14,12 @@ import {
   UnsavedChangesDialog,
 } from '../../components';
 import { AbnLookupDrawerProps } from '../../components/AbnLookup/AbnLookupDrawer.component';
+import { EquifaxBusinessReportDrawer } from '../../components/Equifax/EquifaxBusinessReportDrawer.component';
 import { Modal } from '../../constants';
-import { useBusiness, useModal, useNode, useUpdateBusiness } from '../../hooks';
+import { useBusiness, useCurrentUser, useModal, useNode, useUpdateBusiness } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../schemas';
+import { EquifaxThemeProvider } from '../../themes';
 import { ApplicationFormNavigationButtonProps } from '../../types';
 
 type RoleTreeEditBusinessDetailsProps = {
@@ -33,7 +35,9 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved business details' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save business details' }),
   });
-  const business = useBusiness(application, node.data?.entity.id);
+  const { data: business, isSuccess, isFetching } = useBusiness(application, node.data?.entity.id);
+  const { data: currentUser } = useCurrentUser();
+
   const methods = useForm<CommercialEntitySchemaType>({
     resolver: zodResolver(commercialEntityFormSchema),
     defaultValues: {
@@ -62,15 +66,22 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
       businessNotes: '',
     },
     mode: 'onBlur',
-    ...(business.isSuccess ? { values: business.data } : {}),
+    ...(isSuccess ? { values: business } : {}),
   });
   const {
     handleSubmit,
     setValue,
     formState: { isValid, isDirty },
+    control,
   } = methods;
 
   const [open, close] = useModal(Modal.SearchAbnDrawer);
+  const [openEquifax] = useModal(Modal.EquifaxBusinessReportDrawer);
+
+  const [legalEntityName, businessName, abn, acn] = useWatch({
+    control,
+    name: ['legalEntityName', 'businessName', 'abn', 'acn'],
+  });
 
   const handleSave = useCallback(() => {
     if (!isDirty) {
@@ -101,16 +112,36 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
     [close, setValue]
   );
 
+  const hasAvailableReports = useMemo(() => {
+    return (business?.availableReports?.length ?? 0) > 0 && currentUser?.user?.features?.equifaxForApplications;
+  }, [business?.availableReports?.length, currentUser?.user?.features?.equifaxForApplications]);
+
+  const businessActionsMap = useMemo(
+    () => [
+      ...(hasAvailableReports
+        ? [
+            {
+              label: 'Equifax Reports',
+              onClick: openEquifax,
+            },
+          ]
+        : []),
+    ],
+    [hasAvailableReports, openEquifax]
+  );
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title="Edit Business Details" />
+        <EquifaxThemeProvider>
+          <PageTitle title={'Edit Business Details'} actions={businessActionsMap} />
+        </EquifaxThemeProvider>
       </PageHeader>
 
       <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
 
       <PageContent>
-        <PageLoader isLoading={!!business.isFetching} />
+        <PageLoader isLoading={!!isFetching} />
 
         <FormProvider {...methods}>
           <CommercialEntityForm onClickSearch={open} />
@@ -118,6 +149,14 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
       </PageContent>
 
       <AbnLookupDrawer onSelected={handleSelectAbn} />
+
+      {hasAvailableReports && (
+        <EquifaxBusinessReportDrawer
+          application={application}
+          availableProducts={business?.availableReports ?? []}
+          businessData={{ legalEntityName, businessName, abn, acn }}
+        />
+      )}
 
       <PageActions
         primaryAction={{

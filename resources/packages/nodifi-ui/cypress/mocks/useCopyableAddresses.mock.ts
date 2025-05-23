@@ -3,7 +3,7 @@ import { addresses, application, person } from '../fixtures';
 
 export const useCopyableAddresses = [
   http.get(
-    `http://localhost/applications/${application.get.guid}/forms/people/${person.get.id}/copyable-addresses`,
+    `http://localhost/applications/${application.get.guid}/forms/people/${person.initial.id}/copyable-addresses`,
     () => {
       return HttpResponse.json(addresses.initial);
     }

@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Equifax\Enums\PpsrFileDescription;
+use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\Status;
+use App\Equifax\Ppsr\Data\RegistrationNumberBodyData;
 use App\Equifax\Ppsr\Data\Responses\SearchResultData;
+use App\Equifax\Ppsr\Data\SerialNumberBodyData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
 use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Jobs\Concerns\TagsJobs;
@@ -19,27 +22,29 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
 use Saloon\Exceptions\Request\RequestException;
 
-class SubmitPpsr implements ShouldQueue
+final class SubmitPpsr implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(
         public EquifaxReport $report,
-        public PpsrSoapRequest $request,
     ) {}
 
     public function handle(): void
     {
+        $request = $this->createPpsrRequest($this->report);
+
         $this->report->update([
             'status' => Status::Running,
-            'request' => $this->request->body(),
+            'request' => $request->body(),
         ]);
 
         try {
             /** @var \App\Equifax\Responses\EquifaxResponse */
-            $response = $this->request->send();
+            $response = $request->send();
             $dto = $response->dto();
 
             $this->report->update([
@@ -76,7 +81,7 @@ class SubmitPpsr implements ShouldQueue
         $this->report->save();
     }
 
-    public function ensureFilePathExists($filePath, $fileContents)
+    private function ensureFilePathExists($filePath, $fileContents)
     {
         if (blank($fileContents)) {
             return;
@@ -93,7 +98,7 @@ class SubmitPpsr implements ShouldQueue
         }
     }
 
-    public function ensurePpsrDetailsExists(SearchResultData $dto, string $filePath): PpsrDetail
+    private function ensurePpsrDetailsExists(SearchResultData $dto, string $filePath): PpsrDetail
     {
         // @phpstan-ignore-next-line
         return $this->report->ppsrDetails()->createMany(
@@ -105,7 +110,7 @@ class SubmitPpsr implements ShouldQueue
         )->first();
     }
 
-    public function mapPpsrDetails(SearchResultData $dto, string $filePath, array $registration = []): array
+    private function mapPpsrDetails(SearchResultData $dto, string $filePath, array $registration = []): array
     {
         return [
             'registration_number' => $registration['registrationNumber'] ?? null,
@@ -116,5 +121,24 @@ class SubmitPpsr implements ShouldQueue
             'file_path' => $dto->searchCertificateFile ? $filePath : null,
             'file_size' => $dto->searchCertificateFile ? Storage::size($filePath) : null,
         ];
+    }
+
+    private function createPpsrRequest(EquifaxReport $report): PpsrSoapRequest
+    {
+        throw_unless(
+            filled($search = SearchMethod::tryFromNull($report->form_request['searchMethod'] ?? null)) && filled($user = $report->user),
+            new InvalidArgumentException('Invalid request type')
+        );
+
+        $requestBody = match ($search) {
+            SearchMethod::RegistrationNumber => RegistrationNumberBodyData::fromEquifaxReport($report),
+            SearchMethod::SerialNumber => SerialNumberBodyData::fromEquifaxReport($report),
+        };
+
+        return new PpsrSoapRequest(
+            requestBody: $requestBody,
+            clientReference: $report->id,
+            user: $user,
+        );
     }
 }

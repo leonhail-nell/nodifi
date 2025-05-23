@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
@@ -91,8 +90,7 @@ it('returns equifax apply record correctly', function () {
 
     Bus::assertDispatched(function (SubmitEquifaxApply $job) use ($body) {
         return $job->report->id === $body['id']
-            && $job->data->request->enquiryHeader->operatorId === '5'
-            && $job->data->request->enquiryHeader->clientReference === $body['id'];
+            && $job->report->user_id === '5';
     });
 });
 
@@ -112,14 +110,10 @@ it('stores the returned equifax apply response', function () {
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
-        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
+        'form_request' => $request->all(),
     ]);
 
-    SubmitEquifaxApply::dispatch($report, EquifaxApplyData::from($request->merge([
-        'clientReference' => $report->id,
-        'operatorId' => $this->user->id,
-        'operatorName' => 'testing.admin',
-    ])));
+    SubmitEquifaxApply::dispatch($report);
 
     expect(EquifaxReport::firstWhere([
         'user_id' => $this->user->id,
@@ -163,12 +157,10 @@ it('handles unsupported scorecard error', function () {
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
-        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
+        'form_request' => $request->all(),
     ]);
 
-    SubmitEquifaxApply::dispatch($report, EquifaxApplyData::fromRequest($request->merge([
-        'clientReference' => $report->id,
-    ])));
+    SubmitEquifaxApply::dispatch($report);
 
     expect(EquifaxReport::firstWhere([
         'user_id' => $this->user->id,
@@ -230,8 +222,7 @@ it('returns request fields correctly', function () {
 
     Bus::assertDispatched(function (SubmitEquifaxApply $job) use ($body) {
         return $job->report->id === $body['id']
-            && $job->data->request->enquiryHeader->operatorId === '5'
-            && $job->data->request->enquiryHeader->clientReference === $body['id'];
+            && $job->report->user_id === '5';
     });
 });
 
@@ -254,13 +245,10 @@ it('can submit a commercial consumer apply to Equifax', function () {
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
-        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
+        'form_request' => $request->all(),
     ]);
 
-    SubmitEquifaxApply::dispatch($report, EquifaxApplyData::from($request->merge([
-        'clientReference' => $report->id,
-        'operatorId' => '1',
-    ])));
+    SubmitEquifaxApply::dispatch($report);
 
     expect($report->refresh())
         ->request->not->toBeNull()
@@ -329,7 +317,7 @@ it('requires file number if report method is file number', function () {
         'permissionType' => PermissionType::Consumer->value,
     ]);
 
-    $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
+    postJson(route('api.v2.equifax-reports.apply'), $request->all(),
         $this->authenticateAs($this->user)
     )
         ->assertUnprocessable()
@@ -376,8 +364,7 @@ it('can submit to equifax apply if report method is file number', function () {
 
     Bus::assertDispatched(function (SubmitEquifaxApply $job) use ($body) {
         return $job->report->id === $body['id']
-            && $job->data->request->enquiryHeader->operatorId === '5'
-            && $job->data->request->enquiryHeader->clientReference === $body['id'];
+            && $job->report->user_id === '5';
     });
 });
 
@@ -406,12 +393,10 @@ it('can submit a commercial apply using a file number', function () {
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
+        'form_request' => $request->all(),
     ]);
 
-    SubmitEquifaxApply::dispatch($report, EquifaxApplyData::from($request->merge([
-        'clientReference' => $report->id,
-        'operatorId' => '1',
-    ])));
+    SubmitEquifaxApply::dispatch($report);
 
     expect($report->refresh())
         ->request->not->toBeNull()
@@ -428,7 +413,7 @@ it('validates drivers license number', function () {
         'driversLicenceNumber' => '758811G000',
     ]);
 
-    $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
+    postJson(route('api.v2.equifax-reports.apply'), $request->all(),
         $this->authenticateAs($this->user)
     )->assertUnprocessable()
         ->assertJsonValidationErrors('driversLicenceNumber');

@@ -1,5 +1,5 @@
 {
-  "get": {
+  "initial": {
     "id": "243858675221446656",
     "applicationGuid": "5a8fbe9d-bd0a-4272-ba79-81313280bb0b",
     "personalDetails": {
@@ -64,7 +64,8 @@
       "bankruptcyPart9": false,
       "bankruptcyDeclaredDate": null,
       "bankruptcyDischargedDate": null
-    }
+    },
+    "availableReports": []
   },
   "patch": {
     "personalDetails": {
@@ -129,6 +130,94 @@
       "bankruptcyPart9": true,
       "bankruptcyDeclaredDate": "2024-01-01T00:00:00.000Z",
       "bankruptcyDischargedDate": "2026-01-01T00:00:00.000Z"
+    },
+    "availableReports": []
+  },
+  "get": {
+    "withAvailableCommercialReports": {
+      "id": "267865789716381696",
+      "applicationGuid": "5a8fbe9d-bd0a-4272-ba79-81313280bb0b",
+      "personalDetails": {
+        "firstName": "",
+        "middleName": "",
+        "lastName": "",
+        "dateOfBirth": null,
+        "phone": "",
+        "otherPhone": "",
+        "email": "",
+        "gender": null,
+        "maritalStatus": null,
+        "employmentType": null,
+        "employmentStartDate": null,
+        "employmentJobStatus": null
+      },
+      "dependants": {
+        "numberOfDependants": null,
+        "ageOfDependants": []
+      },
+      "citizenshipInformation": {
+        "primaryCountryOfCitizenship": null,
+        "secondaryCountryOfCitizenship": null,
+        "visaExpiryDate": null,
+        "visaType": null
+      },
+      "idInformation": {
+        "driversLicence": {
+          "licenceNumber": "",
+          "expiryDate": null,
+          "state": null,
+          "cardNumber": "",
+          "hasDriversLicenseInformation": false
+        },
+        "medicare": {
+          "number": "",
+          "expiryDate": null,
+          "cardPosition": "",
+          "cardType": null,
+          "hasMedicareInformation": false
+        },
+        "passport": {
+          "number": "",
+          "countryOfIssue": null,
+          "issueDate": null,
+          "expiryDate": null,
+          "hasPassportInformation": false
+        },
+        "proofOfAge": {
+          "number": "",
+          "state": null,
+          "hasProofOfAgeInformation": false
+        }
+      },
+      "creditInformation": {
+        "comprehensiveCreditScore": "",
+        "oneScore": "",
+        "oneToOneScore": "",
+        "negativeDataScore": "",
+        "creditDefaults": null,
+        "bankruptcyClaimed": null,
+        "bankruptcyPart9": false,
+        "bankruptcyDeclaredDate": null,
+        "bankruptcyDischargedDate": null
+      },
+      "availableReports": [
+        {
+          "title": "Equifax Apply",
+          "description": "In depth report of an individuals credit history.",
+          "price": {
+              "value": "7.95",
+              "currency": "$7.95"
+          }
+        },
+        {
+            "title": "Equifax Commercial Apply",
+            "description": "In depth credit report optimised for commercial customers.",
+            "price": {
+                "value": "14.99",
+                "currency": "$14.99"
+            }
+        }
+      ]
     }
   }
 }

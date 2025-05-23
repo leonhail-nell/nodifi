@@ -35,7 +35,7 @@
         "dateOfBirth": "1970-01-26",
         "employerName": "DATA FISH PTY LTD",
         "fileNumber": null,
-        "enquiryAmount": 1500,
+        "enquiryAmount": "1500",
         "permissionType": "Consumer",
         "accountTypeCode": "BF",
         "consentAndReport": [

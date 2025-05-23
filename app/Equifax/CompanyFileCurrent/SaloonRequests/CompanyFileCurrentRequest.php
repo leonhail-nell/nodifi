@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Equifax\CompanyFileCurrent\SaloonRequests;
 
-use App\Equifax\CompanyFileCurrent\Data\CompanyFileCurrentData;
 use App\Equifax\CompanyFileCurrent\Data\Responses\CompanyFileCurrentData as CompanyFileCurrentDataResponse;
 use App\Equifax\Exceptions\CompanyFileCurrentException;
 use App\Equifax\SaloonRequests\EquifaxSoapRequest;
+use App\User;
+use Illuminate\Contracts\Support\Arrayable;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Http\Response;
 
@@ -20,15 +21,15 @@ class CompanyFileCurrentRequest extends EquifaxSoapRequest implements HasBody
     public const NS_ADDRESSING = 'http://www.w3.org/2005/08/addressing';
 
     public function __construct(
-        public CompanyFileCurrentData $request,
-        bool $isInternalUser = false,
+        public Arrayable $request,
+        public User $user,
     ) {
-        parent::__construct($isInternalUser);
+        parent::__construct($this->user->isInternal() ?: false);
     }
 
     public function resolveEndpoint(): string
     {
-        return '/company-file-current-v1';
+        return '/sys2/company-file-current-v1';
     }
 
     public function defaultData(): array

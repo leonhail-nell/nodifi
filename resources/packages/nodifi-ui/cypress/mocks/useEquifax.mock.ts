@@ -2,9 +2,6 @@ import { HttpResponse, http } from 'msw';
 import { equifax } from '../fixtures';
 
 export const useEquifax = [
-  http.get('http://localhost/equifax/group/check', () => {
-    return HttpResponse.json({ enabled: false });
-  }),
   http.patch('http://localhost/equifax/group/enable', () => {
     return HttpResponse.json({ enabled: true });
   }),

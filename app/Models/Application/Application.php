@@ -653,6 +653,11 @@ class Application extends Model
         return $this->hasMany(SmsMessage::class);
     }
 
+    public function equifaxReports(): HasMany
+    {
+        return $this->hasMany(EquifaxReport::class);
+    }
+
     /**
      * Return all members as a Collection (or just those specified in filter).
      *

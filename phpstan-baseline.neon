@@ -1451,11 +1451,6 @@ parameters:
 			path: app/ApplicationForms/People/Data/Responses/OccupancyData.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/People/Data/Responses/PersonData.php
-
-		-
 			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\Application\\\\Person\\. Use \\-\\> instead\\.$#"
 			count: 2
 			path: app/ApplicationForms/People/Data/Responses/PersonData.php
@@ -3717,16 +3712,6 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/CheckGroupEquifaxStatusController.php
-
-		-
-			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/CheckGroupEquifaxStatusController.php
-
-		-
-			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"
 			count: 3
 			path: app/Equifax/Controllers/EnableGroupEquifaxReportingController.php
 
@@ -3751,31 +3736,6 @@ parameters:
 			path: app/Equifax/Controllers/EnableGroupEquifaxReportingController.php
 
 		-
-			message: "#^Cannot access property \\$default_group_id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/EquifaxApplyController.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/EquifaxApplyController.php
-
-		-
-			message: "#^Cannot call method can\\(\\) on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/EquifaxApplyController.php
-
-		-
-			message: "#^Cannot call method equifaxReports\\(\\) on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/EquifaxApplyController.php
-
-		-
-			message: "#^Parameter \\#1 \\$permissionType of static method App\\\\Equifax\\\\Enums\\\\ReportType\\:\\:fromPermissionType\\(\\) expects App\\\\Equifax\\\\Enums\\\\FormRequest\\\\PermissionType, App\\\\Equifax\\\\Enums\\\\FormRequest\\\\PermissionType\\|null given\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/EquifaxApplyController.php
-
-		-
 			message: "#^Call to an undefined method Illuminate\\\\Database\\\\Eloquent\\\\Relations\\\\HasMany\\<App\\\\Models\\\\Application\\\\EquifaxReport\\>\\:\\:forUser\\(\\)\\.$#"
 			count: 1
 			path: app/Equifax/Controllers/ListEquifaxReportsController.php
@@ -3789,26 +3749,6 @@ parameters:
 			message: "#^Cannot call method equifaxReports\\(\\) on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 1
 			path: app/Equifax/Controllers/ListEquifaxReportsController.php
-
-		-
-			message: "#^Cannot access property \\$default_group_id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/PpsrController.php
-
-		-
-			message: "#^Cannot call method can\\(\\) on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/PpsrController.php
-
-		-
-			message: "#^Cannot call method equifaxReports\\(\\) on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Controllers/PpsrController.php
-
-		-
-			message: "#^Match expression does not handle remaining value\\: null$#"
-			count: 1
-			path: app/Equifax/Controllers/PpsrController.php
 
 		-
 			message: "#^Cannot access property \\$default_group_id on App\\\\User\\|null\\.$#"
@@ -3839,61 +3779,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Equifax/Data/ConsumerAccountType.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/Enquiry/ConsumerEnquiryData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/Address/AddressesData.php
-
-		-
-			message: "#^Match expression does not handle remaining values\\: App\\\\Equifax\\\\Enums\\\\FormRequest\\\\PermissionType\\|null$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/BureauReferenceData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/BureauReferenceData.php
-
-		-
-			message: "#^Match expression does not handle remaining values\\: App\\\\Equifax\\\\Enums\\\\FormRequest\\\\PermissionType\\|null$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/EnquiryData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/EnquiryData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
-			path: app/Equifax/Data/EquifaxApply/EquifaxApplyData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/EquifaxApplyWithFileData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/FileBodyData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/IndividualData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Data/EquifaxApply/NoFileBodyData.php
 
 		-
 			message: "#^Unsafe call to private method App\\\\Equifax\\\\Data\\\\EquifaxApply\\\\Responses\\\\EquifaxApplyData\\:\\:ensureValidResponse\\(\\) through static\\:\\:\\.$#"
@@ -3934,11 +3819,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Equifax/Data/PreviousEnquiry/Responses/PdfData.php
-
-		-
-			message: "#^Parameter \\#1 \\$xml of static method Vyuldashev\\\\XmlToArray\\\\XmlToArray\\:\\:convert\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Equifax/Data/Responses/FailedEquifaxData.php
 
 		-
 			message: "#^Match expression does not handle remaining value\\: null$#"
@@ -4011,31 +3891,6 @@ parameters:
 			path: app/Equifax/Exceptions/ScoreCardException.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Ppsr/Data/RequestSearchCertificateData.php
-
-		-
-			message: "#^Parameter \\$searchNumber of class App\\\\Equifax\\\\Ppsr\\\\Data\\\\RequestSearchCertificateData constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Equifax/Ppsr/Data/RequestSearchCertificateData.php
-
-		-
-			message: "#^Method App\\\\Equifax\\\\Ppsr\\\\Data\\\\Responses\\\\PpsrAttachmentData\\:\\:fromArray\\(\\) should return Spatie\\\\LaravelData\\\\DataCollection\\<\\(int\\|string\\), App\\\\Equifax\\\\Ppsr\\\\Data\\\\Responses\\\\PpsrAttachmentData\\> but returns Spatie\\\\LaravelData\\\\DataCollection\\<\\(int\\|string\\), static\\(App\\\\Equifax\\\\Ppsr\\\\Data\\\\Responses\\\\PpsrAttachmentData\\)\\>\\.$#"
-			count: 1
-			path: app/Equifax/Ppsr/Data/Responses/PpsrAttachmentData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Ppsr/Data/Responses/PpsrAttachmentData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Equifax/Ppsr/Data/Responses/PpsrDetailData.php
-
-		-
 			message: "#^Method App\\\\Equifax\\\\Ppsr\\\\Data\\\\Responses\\\\PpsrRegistrationData\\:\\:fromArray\\(\\) has invalid return type App\\\\Equifax\\\\Ppsr\\\\Data\\\\Responses\\\\RestrictionDetailData\\.$#"
 			count: 1
 			path: app/Equifax/Ppsr/Data/Responses/PpsrRegistrationData.php
@@ -4066,31 +3921,6 @@ parameters:
 			path: app/Equifax/Ppsr/Data/Responses/SearchResultData.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Ppsr/Data/RetrieveSearchCertificateRequestTypeData.php
-
-		-
-			message: "#^Parameter \\$searchCertificateNumber of class App\\\\Equifax\\\\Ppsr\\\\Data\\\\RetrieveSearchCertificateRequestTypeData constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Equifax/Ppsr/Data/RetrieveSearchCertificateRequestTypeData.php
-
-		-
-			message: "#^Match expression does not handle remaining value\\: null$#"
-			count: 1
-			path: app/Equifax/Ppsr/Data/SearchCriteriaData.php
-
-		-
-			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Requests/CheckEquifaxStatusRequest.php
-
-		-
-			message: "#^Cannot call method can\\(\\) on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/Requests/CheckEquifaxStatusRequest.php
-
-		-
 			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Equifax/Requests/EnableGroupEquifaxReportingRequest.php
@@ -4119,11 +3949,6 @@ parameters:
 			message: "#^Readonly property App\\\\Equifax\\\\SaloonRequests\\\\EquifaxSoapRequest\\:\\:\\$credentials is assigned outside of the constructor\\.$#"
 			count: 1
 			path: app/Equifax/SaloonRequests/EquifaxSoapRequest.php
-
-		-
-			message: "#^Cannot call method isInternal\\(\\) on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Equifax/SaloonRequests/PpsrSoapRequest.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -6639,56 +6464,6 @@ parameters:
 			message: "#^Strict comparison using \\=\\=\\= between null and true will always evaluate to false\\.$#"
 			count: 1
 			path: app/Jobs/ParseProductBible.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 3
-			path: app/Jobs/PpsrObtainSearchCertificate.php
-
-		-
-			message: "#^Cannot call method fill\\(\\) on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 3
-			path: app/Jobs/PpsrObtainSearchCertificate.php
-
-		-
-			message: "#^Cannot call method ppsrDetails\\(\\) on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 1
-			path: app/Jobs/PpsrObtainSearchCertificate.php
-
-		-
-			message: "#^Cannot call method save\\(\\) on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 1
-			path: app/Jobs/PpsrObtainSearchCertificate.php
-
-		-
-			message: "#^Parameter \\#2 \\$equifaxReport of class App\\\\Equifax\\\\SaloonRequests\\\\PpsrObtainSearchCertificateRequest constructor expects App\\\\Models\\\\Application\\\\EquifaxReport, App\\\\Models\\\\Application\\\\EquifaxReport\\|null given\\.$#"
-			count: 1
-			path: app/Jobs/PpsrObtainSearchCertificate.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 3
-			path: app/Jobs/PpsrRetrieveSearchCertificate.php
-
-		-
-			message: "#^Cannot call method fill\\(\\) on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 3
-			path: app/Jobs/PpsrRetrieveSearchCertificate.php
-
-		-
-			message: "#^Cannot call method ppsrDetails\\(\\) on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 1
-			path: app/Jobs/PpsrRetrieveSearchCertificate.php
-
-		-
-			message: "#^Cannot call method save\\(\\) on App\\\\Models\\\\Application\\\\EquifaxReport\\|null\\.$#"
-			count: 1
-			path: app/Jobs/PpsrRetrieveSearchCertificate.php
-
-		-
-			message: "#^Parameter \\#2 \\$equifaxReport of class App\\\\Equifax\\\\SaloonRequests\\\\PpsrRetrieveSearchCertificateRequest constructor expects App\\\\Models\\\\Application\\\\EquifaxReport, App\\\\Models\\\\Application\\\\EquifaxReport\\|null given\\.$#"
-			count: 1
-			path: app/Jobs/PpsrRetrieveSearchCertificate.php
 
 		-
 			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"

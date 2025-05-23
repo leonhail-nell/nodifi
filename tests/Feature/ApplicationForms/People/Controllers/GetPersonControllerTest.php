@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\People\Controllers\People;
 
 use App\ApplicationForms\People\Data\Responses\PersonData;
+use App\Equifax\Data\ProductData;
+use App\Equifax\Enums\Product;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -67,9 +70,67 @@ describe('get person controller endpoint', function () {
         )
             ->assertOk()
             ->tap(function ($response) {
-                expect($response->json()['id'])->toBe($this->application->people->first()->id);
-                expect($response->json()['applicationGuid'])->toBe($this->application->guid);
+                expect($response->json('id'))->toBe($this->application->people->first()->id);
+                expect($response->json('applicationGuid'))->toBe($this->application->guid);
+                expect($response->json('availableReports'))->toBeEmpty();
                 expect($response)->toHaveDataStructure(PersonData::class);
             });
     });
+
+    it('returns available equifax reports where appropriate', function (Application $application, array $expectedReports): void {
+        $this->actor->defaultGroup->settings->canUseEquifax = true;
+        $this->actor->defaultGroup->save();
+
+        getJson(
+            route('api.v2.applications.forms.people.show', [
+                'application' => $application,
+                'person' => $application->people->first()->id,
+            ]),
+            $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('availableReports'))
+                ->toMatchArray($expectedReports)
+            );
+    })->with([
+        'Individual Application for Business Use' => [
+            fn () => Application::factory()->commercialIndividual()->create([
+                'owner_user_id' => $this->actor->id,
+                'group_id' => $this->actor->defaultGroup->id,
+            ]),
+            fn () => [
+                ProductData::fromProduct(Product::EquifaxApply)->toArray(),
+                ProductData::fromProduct(Product::EquifaxCommercialApply)->toArray(),
+            ],
+        ],
+        'Individual Application not for Business Use' => [
+            fn () => Application::factory()->consumerIndividual()->create([
+                'owner_user_id' => $this->actor->id,
+                'group_id' => $this->actor->defaultGroup->id,
+            ]),
+            fn () => [
+                ProductData::fromProduct(Product::EquifaxApply)->toArray(),
+            ],
+        ],
+        'Person on Business Application' => [
+            fn (): Application => Application::factory()->commercialEntity()->create([
+                'owner_user_id' => $this->actor->id,
+                'group_id' => $this->actor->defaultGroup->id,
+            ]),
+            fn () => [
+                ProductData::fromProduct(Product::EquifaxApply)->toArray(),
+                ProductData::fromProduct(Product::EquifaxCommercialApply)->toArray(),
+            ],
+        ],
+        'Person on Commercial Application' => [
+            fn () => Application::factory()->commercialEntity()->commercialLending()->create([
+                'owner_user_id' => $this->actor->id,
+                'group_id' => $this->actor->defaultGroup->id,
+            ]),
+            fn () => [
+                ProductData::fromProduct(Product::EquifaxApply)->toArray(),
+                ProductData::fromProduct(Product::EquifaxCommercialApply)->toArray(),
+            ],
+        ],
+    ]);
 });

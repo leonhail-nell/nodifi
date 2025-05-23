@@ -38,7 +38,5 @@ enum SerialNumberType: string
 
     case Unsupported = 'Unsupported';
 
-    case UnknownMotorVehicleIdentifier = 'UnknownMotorVehicleIdentifier';
-
     case Vin = 'VIN';
 }

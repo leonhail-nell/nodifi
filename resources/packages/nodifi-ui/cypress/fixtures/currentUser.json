@@ -116,7 +116,8 @@
         "equifax": true,
         "integrations": true,
         "internalUserFeatures": true,
-        "applicationForms": true
+        "applicationForms": true,
+        "equifaxForApplications": false
       }
     },
     "tenant": {

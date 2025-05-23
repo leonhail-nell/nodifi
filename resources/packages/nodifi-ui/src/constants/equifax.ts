@@ -4,18 +4,22 @@ import FindInPage from '@mui/icons-material/FindInPage';
 import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import LanIcon from '@mui/icons-material/Lan';
 import Star from '@mui/icons-material/Star';
+import SvgIcon from '@mui/material/SvgIcon';
 import {
   EquifaxEnumsCollateralClass,
   EquifaxEnumsCommercialAccountTypeCode,
   EquifaxEnumsConsumerAccountTypeCode,
   EquifaxEnumsFormRequestCountryCodeType,
   EquifaxEnumsGender,
+  EquifaxEnumsProduct,
   EquifaxEnumsReportType,
   EquifaxEnumsSearchMethod,
   EquifaxEnumsSerialNumberType,
   EquifaxEnumsState,
   EquifaxEnumsStreetType,
   KeyOfEquifaxEnumsStreetType,
+  NodifiEnumKindsPurchase,
+  TypeOfEquifaxEnumsProduct,
 } from '@nodifi/types';
 import { endOfMonth, format, startOfMonth } from 'date-fns';
 import { NavigationCardProps } from '../components';
@@ -29,6 +33,69 @@ export const EQUIFAX_DEFAULT_ROWS_PER_PAGE = 20;
 export const EQUIFAX_PPSR_SEARCH_CERTIFICATE = 'Search Certificate';
 export const EQUIFAX_FIRST_DATE_OF_MONTH = format(startOfMonth(new Date()), DateFormat.YEAR_MONTH_DAY);
 export const EQUIFAX_END_DATE_OF_MONTH = format(endOfMonth(new Date()), DateFormat.YEAR_MONTH_DAY);
+
+export const EquifaxReportIconMap: {
+  [key in TypeOfEquifaxEnumsProduct]: typeof SvgIcon;
+} = {
+  [EquifaxEnumsProduct.ScoreSeeker]: Star,
+  [EquifaxEnumsProduct.EquifaxApply]: DirectionsCarOutlined,
+  [EquifaxEnumsProduct.EquifaxCommercialApply]: BusinessOutlined,
+  [EquifaxEnumsProduct.CompanyFileCurrent]: FolderOpenIcon,
+  [EquifaxEnumsProduct.CompanyFileComprehensive]: DirectionsCarOutlined,
+  [EquifaxEnumsProduct.PPSRSearch]: FindInPage,
+  [EquifaxEnumsProduct.CompanyBeneficialOwnership]: LanIcon,
+};
+
+export const EquifaxReportRouteMap: {
+  [key in TypeOfEquifaxEnumsProduct]: string;
+} = {
+  [EquifaxEnumsProduct.ScoreSeeker]: 'score-seeker',
+  [EquifaxEnumsProduct.EquifaxApply]: 'apply',
+  [EquifaxEnumsProduct.EquifaxCommercialApply]: 'commercial-apply',
+  [EquifaxEnumsProduct.CompanyFileCurrent]: 'company-file-current',
+  [EquifaxEnumsProduct.CompanyFileComprehensive]: 'company-file-comprehensive',
+  [EquifaxEnumsProduct.PPSRSearch]: 'ppsr',
+  [EquifaxEnumsProduct.CompanyBeneficialOwnership]: 'beneficial-owner',
+};
+
+export const getEquifaxCollateralClassByKind = (kind?: string) => {
+  switch (kind) {
+    case NodifiEnumKindsPurchase.MotorVehicle:
+    case NodifiEnumKindsPurchase.HeavyVehicles:
+    case NodifiEnumKindsPurchase.Bus:
+    case NodifiEnumKindsPurchase.Crane:
+    case NodifiEnumKindsPurchase.YellowGoods:
+    case NodifiEnumKindsPurchase.PrimeMover:
+    case NodifiEnumKindsPurchase.RigidTruck45t:
+    case NodifiEnumKindsPurchase.AgriculturalMachinery:
+    case NodifiEnumKindsPurchase.TrailBikeUnregistered:
+    case NodifiEnumKindsPurchase.MotorbikeRoadRegistered:
+    case NodifiEnumKindsPurchase.Motorhome:
+    case NodifiEnumKindsPurchase.CamperTrailer:
+    case NodifiEnumKindsPurchase.HorseFloat:
+    case NodifiEnumKindsPurchase.Caravan:
+    case NodifiEnumKindsPurchase.LightTrailer:
+      return EquifaxEnumsCollateralClass.MotorVehicle;
+    case NodifiEnumKindsPurchase.Jetski:
+    case NodifiEnumKindsPurchase.BoatMoared:
+    case NodifiEnumKindsPurchase.BoatTrailered:
+    case NodifiEnumKindsPurchase.MarineEngine:
+      return EquifaxEnumsCollateralClass.Watercraft;
+    case NodifiEnumKindsPurchase.ComputerHardware:
+    case NodifiEnumKindsPurchase.IndustrialPlantLathesEtc:
+    case NodifiEnumKindsPurchase.LeisureGoods:
+    case NodifiEnumKindsPurchase.SolarEquipment:
+    case NodifiEnumKindsPurchase.POSSystems:
+    case NodifiEnumKindsPurchase.OtherNotListed:
+    case NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc:
+    case NodifiEnumKindsPurchase.MedicalEquipment:
+    case NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc:
+    case NodifiEnumKindsPurchase.OtherEquipment:
+      return EquifaxEnumsCollateralClass.OtherGoods;
+    default:
+      return null;
+  }
+};
 
 export const EquifaxReportTypeMap: NavigationCardProps[] = [
   {
@@ -255,7 +322,7 @@ export const EquifaxEnumsSerialNumberTypeOptions = [
   { label: 'Plant Breeders Right Number', value: EquifaxEnumsSerialNumberType.PlantBreedersRightNumber },
   { label: 'Trade Mark Number', value: EquifaxEnumsSerialNumberType.TradeMarkNumber },
   { label: 'Unsupported', value: EquifaxEnumsSerialNumberType.Unsupported },
-  { label: 'Unknown Motor Vehicle Identifier', value: EquifaxEnumsSerialNumberType.UnknownMotorVehicleIdentifier },
+  { label: 'Unknown Motor Vehicle Identifier', value: EquifaxEnumsSerialNumberType.Unsupported },
   { label: 'Vin', value: EquifaxEnumsSerialNumberType.Vin },
 ];
 
@@ -274,7 +341,7 @@ export const EquifaxCollateralClassMotorVehicleOptions = [
   },
   {
     label: 'Unknown Motor Vehicle Identifier',
-    value: EquifaxEnumsSerialNumberType.UnknownMotorVehicleIdentifier,
+    value: EquifaxEnumsSerialNumberType.Unsupported,
   },
 ];
 
@@ -338,3 +405,13 @@ export const EquifaxSummaryDateFilter = {
   startDate: 'startDate',
   endDate: 'endDate',
 } as const;
+
+export const EquifaxIndividualForBusinessUse: TypeOfEquifaxEnumsProduct[] = [
+  EquifaxEnumsProduct.EquifaxApply,
+  EquifaxEnumsProduct.EquifaxCommercialApply,
+];
+
+export const EquifaxBusinessEntity: TypeOfEquifaxEnumsProduct[] = [
+  EquifaxEnumsProduct.CompanyBeneficialOwnership,
+  EquifaxEnumsProduct.CompanyFileCurrent,
+];

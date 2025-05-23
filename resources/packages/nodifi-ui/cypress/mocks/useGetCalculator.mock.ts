@@ -9,7 +9,7 @@ export const useGetCalculator = [
     }
   ),
   http.get(
-    `http://localhost/applications/${application.get.guid}/forms/calculators/${business.get.financialScorecardId}`,
+    `http://localhost/applications/${application.get.guid}/forms/calculators/${business.initial.financialScorecardId}`,
     () => {
       return HttpResponse.json(financialScorecardCalculator.get.default);
     }
