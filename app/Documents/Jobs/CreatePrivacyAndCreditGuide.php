@@ -84,11 +84,8 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
             email: $this->privacyDisclosure->email,
             fileIds: $fileIds,
             destinationFolderId: $this->application->box?->folder ?: $this->tempFolderId,
-            externalId: $this->application->guid,
-            recipients: array_filter([
-                $this->application->loan_writer->email,
-                $this->application->creditOfficer ? 'asset.support@loanmarketgroup.com' : null,
-            ])
+            recipients: [$this->application->loan_writer->email],
+            externalId: $this->application->guid
         );
 
         $this->privacyDisclosure->update([
