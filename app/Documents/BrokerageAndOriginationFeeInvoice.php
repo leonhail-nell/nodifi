@@ -144,7 +144,7 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
     private function clientName(): string
     {
         if ($this->primaryApplicant instanceof Business) {
-            return $this->primaryApplicant->registered_business_name ?: '';
+            return $this->primaryApplicant->business_legal_name ?: $this->primaryApplicant->registered_business_name ?: '';
         }
 
         if ($this->primaryApplicant instanceof Person && $this->application->type === ApplicationType::consumerJoint()) {

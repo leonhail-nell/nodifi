@@ -37,6 +37,10 @@ it('maps data for many application types', function (
     $application->group()->associate(Group::factory()->canOwnApplications()->withBankDetails()->create());
     $application->save();
 
+    $application->primaryBusiness()?->update([
+        'business_legal_name' => null,
+    ]);
+
     $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
         application: $application,
         invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
@@ -191,6 +195,10 @@ it('correctly sets client name', function (
             'middle_name' => 'Test',
         ]);
     }
+
+    $application->primaryBusiness()?->update([
+        'business_legal_name' => null,
+    ]);
 
     $application->group()->associate(Group::factory()->canOwnApplications()->withBrokerDetails()->create());
     $application->save();
@@ -401,6 +409,39 @@ it('correctly computes total ex GST', function (
     'With decimal values 896.88' => [896.88, '$815.35', '$81.53', '$896.88'],
     'With whole number 123' => [123, '$111.82', '$11.18', '$123.00'],
     'With zero 0' => [0, '$0.00', '$0.00', '$0.00'],
+]);
+
+it('sets the business client name correctly', function (
+    ?string $businessLegalName,
+    ?string $registeredBusinessName,
+    string $expected,
+): void {
+    $application = test()->seedScenario(CompanyWithPrivateMotorVehicleSale::class);
+    $application->primaryBusiness()?->update([
+        'business_legal_name' => $businessLegalName,
+        'registered_business_name' => $registeredBusinessName,
+    ]);
+
+    $brokerageForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
+        application: $application,
+        invoiceType: BrokerageAndOriginationInvoiceType::Brokerage,
+        lenderSlug: LenderSlug::Westpac,
+        invoiceTo: BrokerageAndOriginationInvoiceTarget::Customer,
+        invoiceDate: Date::now(),
+        invoiceReference: '#REF-123',
+        lineItemDescription: 'Brokerage Fee - Customer Invoice',
+        priceIncGst: Money::make(123.45),
+        accountName: 'TRUST OF THE TESTY TEST',
+        accountBsb: '123 456',
+        accountNumber: '1234 5678'
+    );
+
+    expect($brokerageForCustomerDocument->data())->clientName->toBe($expected);
+})->with([
+    'Legal entity name' => ['This is Entity Name', null, 'This is Entity Name'],
+    'Business registered name' => [null, 'This is Registered Business', 'This is Registered Business'],
+    'Has legal and registed names' => ['This is Entity Name', 'This is Registered Business', 'This is Entity Name'],
+    'Both null' => [null, null, ''],
 ]);
 
 function removeEnvironmentData(array $data)
