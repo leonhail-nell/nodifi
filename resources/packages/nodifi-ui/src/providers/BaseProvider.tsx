@@ -12,8 +12,10 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactNode, createContext, useState } from 'react';
-import { ThemeProvider } from '../themes';
+import { ReactNode, createContext, useMemo, useState } from 'react';
+import { NodifiIntegrations } from '..';
+import { useEmbed } from '../hooks';
+import { ThemeProvider, afxPalette, mycrmPalette, salesforcePalette } from '../themes';
 import { LayoutProvider } from './LayoutProvider';
 import { NotificationsProvider } from './NotificationsProvider';
 
@@ -25,7 +27,8 @@ interface BaseProvidersInterface {
 
 export const BaseProvidersContext = createContext<BaseProvidersInterface | null>(null);
 
-export const BaseProvider = ({ token, children }: BaseProvidersInterface) => {
+export const BaseProvider = ({ token, children, afx }: BaseProvidersInterface) => {
+  const { isContext } = useEmbed();
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -43,12 +46,26 @@ export const BaseProvider = ({ token, children }: BaseProvidersInterface) => {
       })
   );
 
+  const paletteOverride = useMemo(() => {
+    if (afx) {
+      return afxPalette['light'];
+    }
+
+    if (isContext(NodifiIntegrations.mycrm)) {
+      return mycrmPalette['light'];
+    }
+
+    if (isContext(NodifiIntegrations.salesforce)) {
+      return salesforcePalette['light'];
+    }
+  }, [afx, isContext]);
+
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <QueryClientProvider client={queryClient}>
         <AuthProvider token={token}>
           <I18nextProvider i18n={i18next}>
-            <ThemeProvider>
+            <ThemeProvider paletteOverride={paletteOverride}>
               <NotificationsProvider>
                 <LayoutProvider>{children}</LayoutProvider>
               </NotificationsProvider>

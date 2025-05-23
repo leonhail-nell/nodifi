@@ -53,8 +53,10 @@ declare module '@mui/material' {
   }
 }
 
-const PRIMARY = getColorSwatches('#1128B2');
-const SECONDARY = getColorSwatches('#6A1B9A');
+export type ThemeMode = 'light' | 'dark';
+
+const PRIMARY = getColorSwatches('#327E73');
+const SECONDARY = getColorSwatches('#416A9F');
 const TERTIARY = getColorSwatches('#EA9B7B');
 const INFO = getColorSwatches('#0288D1');
 const SUCCESS = getColorSwatches('#2E7D32');
@@ -104,11 +106,11 @@ export const palette = {
   light: {
     ...COMMON,
     mode: 'light',
-    background: { paper: '#fff', default: '#fff', neutral: GREY[200] },
+    background: { paper: '#fff', default: '#fff' },
   },
   dark: {
     ...COMMON,
     mode: 'dark',
-    background: { paper: GREY[800], default: GREY[900] },
+    background: { paper: GREY[800], default: GREY[900], neutral: GREY[200] },
   },
 } as const;

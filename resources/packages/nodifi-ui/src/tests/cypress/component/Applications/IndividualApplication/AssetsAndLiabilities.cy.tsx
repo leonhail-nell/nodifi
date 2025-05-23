@@ -524,15 +524,15 @@ describe('Assets and Liabilities', () => {
   });
 
   it('can see the generate statement of position button disabled when no individuals assets & liabilities', () => {
-    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
-
-    cy.getByData('page-loader').should('not.exist');
-
     cy.worker([
       http.get(`http://localhost/applications/${application.get.guid}/forms/assets-liabilities`, () => {
         return HttpResponse.json(assetsAndLiabilities.empty);
       }),
     ]);
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/individual/assets-and-liabilities/${person.initial.id}`);
+
+    cy.getByData('page-loader').should('not.exist');
 
     cy.contains('button', 'Generate SOP').should('be.disabled');
   });

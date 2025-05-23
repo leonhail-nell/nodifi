@@ -1,2 +1,5 @@
+export { palette as afxPalette } from './assetFinanceExchange/palette';
 export { EquifaxThemeProvider } from './equifax/EquifaxThemeProvider';
+export { palette as mycrmPalette } from './mycrm/palette';
+export { palette as salesforcePalette } from './salesforce/palette';
 export { ThemeProvider } from './ThemeProvider';

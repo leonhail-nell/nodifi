@@ -1,15 +1,12 @@
 import {
-  CircularProgress,
   CssBaseline,
   ThemeProvider as MUIThemeProvider,
+  SimplePaletteColorOptions,
   ThemeOptions,
   createTheme,
 } from '@mui/material';
 import { ReactNode, useMemo } from 'react';
 import '../globals.css?url';
-import { useGetTheme } from '../hooks';
-import { getColorSwatches } from '../utils';
-import { palette as afxPalette } from './assetFinanceExchange/palette';
 import { breakpoints } from './breakpoints';
 import { componentsOverride } from './components';
 import { palette } from './palette';
@@ -18,49 +15,34 @@ import { typography } from './typography';
 
 export type ThemeMode = 'light' | 'dark';
 
-interface ThemeProps {
+interface ThemeProviderProps {
   children: ReactNode;
-  afx?: boolean;
+  paletteOverride?: {
+    primary: SimplePaletteColorOptions;
+    secondary: SimplePaletteColorOptions;
+    tertiary: SimplePaletteColorOptions;
+  };
 }
 
-export const ThemeProvider = ({ children, afx }: ThemeProps) => {
-  const { data: currentTheme, isFetching } = useGetTheme(!afx);
-
+export const ThemeProvider = ({ children, paletteOverride }: ThemeProviderProps) => {
   const mode: ThemeMode = 'light';
-
-  const paletteOverrides = useMemo(
-    () =>
-      currentTheme
-        ? {
-            primary: getColorSwatches(currentTheme.primaryColour),
-            secondary: getColorSwatches(currentTheme.secondaryColour),
-            tertiary: getColorSwatches(currentTheme.tertiaryColour),
-          }
-        : {},
-    [currentTheme]
-  );
 
   const themeOptions: ThemeOptions = useMemo(
     () => ({
       palette: {
-        ...palette['light'],
-        ...(afx && { ...afxPalette['light'] }),
-        ...paletteOverrides,
+        ...palette[mode],
+        ...(paletteOverride && paletteOverride),
       },
       typography,
       breakpoints,
       shadows: shadows[mode],
     }),
-    [paletteOverrides, mode, afx]
+    [paletteOverride]
   );
 
   const defaultTheme = createTheme(themeOptions);
 
   defaultTheme.components = componentsOverride(defaultTheme);
-
-  if (isFetching) {
-    return <CircularProgress sx={{ position: 'absolute', top: '50%', left: '50%' }} />;
-  }
 
   return (
     <MUIThemeProvider theme={defaultTheme}>
