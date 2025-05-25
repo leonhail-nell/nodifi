@@ -1,0 +1,51 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\BankStatements\Data;
+
+use App\BankStatements\Enums\RequestType;
+use App\BankStatements\Enums\StatementPeriod;
+use App\Data\Data;
+use App\Models\Application\BankStatementRequest;
+use Illuminate\Support\Collection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+final class ExistingRequestData extends Data
+{
+    public function __construct(
+        public string $id,
+        public string $link,
+        public StatementPeriod $statementPeriod,
+        public RequestType $requestType,
+        public bool $isRevoked,
+        public bool $isExpired,
+        /** @var \Illuminate\Support\Collection<array-key, \App\BankStatements\Data\SubjectData> $subjects */
+        public Collection $subjects,
+    ) {}
+
+    public static function fromBankStatementRequest(BankStatementRequest $bankStatementRequest): self
+    {
+        return new self(
+            id: $bankStatementRequest->id,
+            link: $bankStatementRequest->link,
+            statementPeriod: $bankStatementRequest->statement_period,
+            requestType: $bankStatementRequest->request_type,
+            isRevoked: $bankStatementRequest->is_revoked,
+            isExpired: $bankStatementRequest->is_expired,
+            subjects: self::mapSubjects($bankStatementRequest),
+        );
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<int, SubjectData>
+     */
+    private static function mapSubjects(BankStatementRequest $bankStatementRequest): Collection
+    {
+        return match ($bankStatementRequest->request_type) {
+            RequestType::Individual => $bankStatementRequest->individuals->map(SubjectData::fromPerson(...)),
+            RequestType::BusinessEntity => collect([SubjectData::fromBusiness($bankStatementRequest->business)]),
+        };
+    }
+}

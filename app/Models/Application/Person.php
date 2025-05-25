@@ -436,6 +436,11 @@ class Person extends Model implements FamResource, Nameable
         return $this->hasMany(BrokerAcknowledgement::class);
     }
 
+    public function bankStatementRequests(): HasMany
+    {
+        return $this->hasMany(BankStatementRequest::class, 'recipient_id');
+    }
+
     public function scopeOrphaned(Builder $query)
     {
         $query->whereDoesntHave('parentParts');

@@ -659,6 +659,14 @@ class Application extends Model
     }
 
     /**
+     * @return HasMany<\App\Models\Application\BankStatementRequest>
+     */
+    public function bankStatementRequests(): HasMany
+    {
+        return $this->hasMany(BankStatementRequest::class);
+    }
+
+    /**
      * Return all members as a Collection (or just those specified in filter).
      *
      * usage:

@@ -103,6 +103,7 @@ Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->n
 
 Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
 Route::get('broker-acknowledgement/{hashId}', BrokerAcknowledgementController::class)->name('broker-acknowledgement');
+Route::get('b/{hashId}', fn () => throw new RuntimeException('Not yet implemented.'))->name('bank-statements');
 
 // This is for the old SF org and will be removed
 Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');

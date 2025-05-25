@@ -1,0 +1,152 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\BankStatements\Enums\RequestType;
+use App\BankStatements\Enums\StatementPeriod;
+use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
+use Vinkla\Hashids\Facades\Hashids;
+
+/**
+ * @property-read string $link
+ * @property-read bool $is_expired
+ * @property-read \App\Models\Application\Business $business
+ */
+class BankStatementRequest extends Model
+{
+    /** @use HasFactory<\Database\Factories\Application\BankStatementRequestFactory> */
+    use HasFactory;
+
+    use HasSnowflakes;
+    use SoftDeletes;
+
+    private const int DEFAULT_EXPIRATION_DAYS = 7;
+
+    protected $fillable = [
+        'recipient_id',
+        'application_id',
+        'is_revoked',
+        'statement_period',
+        'request_type',
+        'expires_at',
+    ];
+
+    protected $casts = [
+        'id' => 'string',
+        'is_revoked' => 'boolean',
+        'statement_period' => StatementPeriod::class,
+        'request_type' => RequestType::class,
+        'expires_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    public static function sendToIndividualOnApplication(Person $recipient, Application $application): self
+    {
+        return self::make([
+            'application_id' => $application->id,
+            'recipient_id' => $recipient->id,
+            'expires_at' => Date::now()->addDays(self::DEFAULT_EXPIRATION_DAYS),
+        ]);
+    }
+
+    public function forPeriod(StatementPeriod $statementPeriod): self
+    {
+        return $this->fill([
+            'statement_period' => $statementPeriod,
+        ]);
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<\App\Models\Application\Person>  $individuals
+     */
+    public function withIndividualSubjects(Collection $individuals): self
+    {
+        // Ensure the model is saved and has an ID
+        $this->fill([
+            'request_type' => RequestType::Individual,
+        ])->save();
+
+        $this->individuals()->sync($individuals);
+
+        return $this;
+    }
+
+    public function withBusinessSubject(Business $business): self
+    {
+        // Ensure the model is saved and has an ID
+        $this->fill([
+            'request_type' => RequestType::BusinessEntity,
+        ])->save();
+
+        $this->businesses()->sync([$business->id]);
+
+        return $this;
+    }
+
+    /**
+     * @return BelongsTo<\App\Models\Application\Application, \App\Models\Application\BankStatementRequest>
+     */
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class);
+    }
+
+    /**
+     * @return BelongsTo<\App\Models\Application\Person, \App\Models\Application\BankStatementRequest>
+     */
+    public function recipient(): BelongsTo
+    {
+        return $this->belongsTo(Person::class, 'recipient_id');
+    }
+
+    /**
+     * @return BelongsToMany<\App\Models\Application\Person>
+     */
+    public function individuals(): BelongsToMany
+    {
+        return $this->belongsToMany(Person::class, 'bank_statement_request_individual_subjects');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Models\Application\Business, never>
+     */
+    protected function business(): Attribute
+    {
+        return Attribute::get(fn () => $this->businesses()->sole());
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<string, never>
+     */
+    protected function link(): Attribute
+    {
+        return Attribute::get(fn () => route('bank-statements', ['hashId' => Hashids::encode($this->id)]));
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     */
+    protected function isExpired(): Attribute
+    {
+        return Attribute::get(fn () => $this->expires_at && Date::now()->isAfter($this->expires_at));
+    }
+
+    /**
+     * @return BelongsToMany<\App\Models\Application\Business>
+     */
+    private function businesses(): BelongsToMany
+    {
+        return $this->belongsToMany(Business::class, 'bank_statement_request_business_subjects');
+    }
+}

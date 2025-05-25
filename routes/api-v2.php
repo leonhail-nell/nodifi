@@ -27,6 +27,7 @@ use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\PreferencesAndPriorities\Controllers as PreferencesAndPriorities;
 use App\ApplicationForms\References\Controllers as References;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
+use App\BankStatements\Controllers as BankStatements;
 use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasController;
 use App\Calculators\BusinessActivityStatements\Controllers\DownloadBasController;
 use App\Calculators\Controllers\CalculatorApplicantsController;
@@ -496,6 +497,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::prefix('lender-submissions')->name('lender-submissions.')->group(function () {
                     Route::get('/', Enablement\GetLenderSubmissionsController::class)->name('index');
                     Route::get('{lenderSubmission:id}', Enablement\GetLenderSubmissionController::class)->name('show');
+                });
+
+                Route::prefix('bank-statements')->name('bank-statements.')->group(function () {
+                    Route::get('/', BankStatements\GetBankStatementRequestsController::class)->name('index');
                 });
             });
         });
