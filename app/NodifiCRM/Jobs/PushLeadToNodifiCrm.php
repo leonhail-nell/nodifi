@@ -8,6 +8,7 @@ use App\Enums\YesNo;
 use App\Leads\Data\IntroducerData;
 use App\Leads\Data\UtmData;
 use App\Models\Application\Lead;
+use App\Models\Application\Note;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
 use Exception;
@@ -113,24 +114,20 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                     'nodifi_crm_reference' => data_get($response, 'id'),
                 ]);
 
-                $notes = $this->formatNotes($this->lead->notes, Purchase::tryFrom($this->lead->purchase_1_kind)).UtmData::fromLead($this->lead)->asNotesString();
+                $noteContent = $this->formatNotes(
+                    $this->lead->notes,
+                    Purchase::tryFrom($this->lead->purchase_1_kind)
+                ).UtmData::fromLead($this->lead)->asNotesString();
 
-                $noteResponse = $salesforce->sobjects('ContentNote', [
-                    'method' => 'POST',
-                    'body' => [
-                        'Title' => 'Submission Notes',
-                        'Content' => base64_encode(
-                            $notes
-                        ),
-                    ]]);
+                $note = Note::create([
+                    'application_id' => $this->lead->application->id,
+                    'content' => $noteContent,
+                    'subject' => 'Submission Notes',
+                    'public' => true,
+                    'created_by_id' => $introducer?->id ?: $this->lead->application->owner->id,
+                ]);
 
-                $salesforce->sobjects('ContentDocumentLink', [
-                    'method' => 'POST',
-                    'body' => [
-                        'ShareType' => 'V',
-                        'LinkedEntityId' => data_get($response, 'id'),
-                        'ContentDocumentId' => data_get($noteResponse, 'id'),
-                    ]]);
+                SyncNoteToNodifiCrm::dispatch($this->lead->application, $note);
             } else {
                 Log::info('Lead not pushed to NodifiCRM', ['response' => $response]);
             }

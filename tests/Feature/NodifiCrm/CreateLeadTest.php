@@ -7,10 +7,13 @@ use App\Enums\AuState;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
+use App\Models\Application\Note;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncIntroducer;
+use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Illuminate\Support\Facades\Queue;
@@ -38,6 +41,7 @@ it('pushes a lead into salesforce', function () {
         SyncTRODataToNodifiCrm::class,
         SyncApplicationToNodifiCrm::class,
         CreateFoldersForApplication::class,
+        SyncNoteToNodifiCrm::class,
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
@@ -229,6 +233,10 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
 ]);
 
 it('will use the lead purchase price if there is not loan amount on the loan resource for Asset Finance Exchange', function () {
+    Queue::fake([
+        SyncNoteToNodifiCrm::class,
+    ]);
+
     $this->mockForrest(function (MockInterface $mock) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
             'totalSize' => 1,
@@ -309,6 +317,10 @@ it('will use the lead purchase price if there is not loan amount on the loan res
 });
 
 it('will set the state value from the introducer for both the Account & Contact when from Asset Finance Exchange', function (?AuState $expectedAccountState, ?AuState $expectedContactState) {
+    Queue::fake([
+        SyncNoteToNodifiCrm::class,
+    ]);
+
     $this->mockForrest(function (MockInterface $mock) use ($expectedAccountState, $expectedContactState) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
             'totalSize' => 1,
@@ -520,8 +532,13 @@ it('will set the state value from the introducer for both the Account & Contact 
 ]);
 
 it('will append the purchase kind to the notes if the notes do not exists', function () {
+    Queue::fake([
+        SyncNoteToNodifiCrm::class,
+        SyncIntroducer::class,
+    ]);
+
     $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135172'")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -531,6 +548,34 @@ it('will append the purchase kind to the notes if the notes do not exists', func
                         'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
                     ],
                     'Id' => '0059200000B4ZbxAAF',
+                ],
+            ],
+        ])->once();
+
+        $mock->shouldReceive('query')->with("SELECT Id FROM Account WHERE NodifiID__c = '885043016017580032' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Account/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
+                ],
+            ],
+        ])->once();
+
+        $mock->shouldReceive('query')->with("SELECT Id FROM Contact WHERE NodifiID__c = '885043203943370752' AND OwnerId = '0059200000B4ZbxAAF'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/Contact/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAG',
                 ],
             ],
         ])->once();
@@ -557,31 +602,11 @@ it('will append the purchase kind to the notes if the notes do not exists', func
                 'LeadSource' => 'Referral - Asset Finance Exchange',
                 'ReferralType__c' => 'Tick n Flick',
                 'IsIntegration__c' => true,
+                'IntroducerAccount__c' => '0059200000B4ZbxAAG',
+                'Introducer__c' => '0059200000B4ZbxAAG',
             ],
         ])->once()->andReturn([
             'id' => 'abc123DEf',
-            'success' => true,
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('ContentNote', [
-            'method' => 'POST',
-            'body' => [
-                'Title' => 'Submission Notes',
-                'Content' => base64_encode(sprintf('Loan Purpose: %s', Purchase::horseFloat()->label)),
-            ],
-        ])->once()->andReturn([
-            'id' => 'abc123DE4',
-            'success' => true,
-        ]);
-
-        $mock->shouldReceive('sobjects')->with('ContentDocumentLink', [
-            'method' => 'POST',
-            'body' => [
-                'ShareType' => 'V',
-                'LinkedEntityId' => 'abc123DEf',
-                'ContentDocumentId' => 'abc123DE4',
-            ],
-        ])->once()->andReturn([
             'success' => true,
         ]);
     });
@@ -594,7 +619,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
         'state' => AuState::VIC->value,
     ]);
 
-    User::factory()
+    $hubOwner = User::factory()
         ->hasAttached($group)
         ->groupAppManager()
         ->referralAgreementExecutor()
@@ -606,7 +631,7 @@ it('will append the purchase kind to the notes if the notes do not exists', func
             'default_group_id' => $group->id,
         ]);
 
-    $owner = User::factory()
+    $introducer = User::factory()
         ->hasAttached($group)
         ->create([
             'id' => '885043203943370752',
@@ -621,8 +646,9 @@ it('will append the purchase kind to the notes if the notes do not exists', func
     $application = Application::factory()
         ->create([
             'id' => '885042140821524480',
-            'owner_user_id' => $owner->id,
+            'owner_user_id' => $hubOwner->id,
             'group_id' => $group->id,
+            'referred_by_id' => $introducer->id,
         ]);
 
     Lead::factory()->withoutApplication()->create([
@@ -643,6 +669,19 @@ it('will append the purchase kind to the notes if the notes do not exists', func
     assertDatabaseHas(Lead::class, [
         'nodifi_crm_reference' => 'abc123DEf',
     ]);
+
+    assertDatabaseHas(Note::class, [
+        'application_id' => $application->id,
+        'subject' => 'Submission Notes',
+        'content' => sprintf('Loan Purpose: %s', Purchase::horseFloat()->label),
+        'created_by_id' => $introducer->id,
+    ]);
+
+    Queue::assertPushed(SyncNoteToNodifiCrm::class, function (SyncNoteToNodifiCrm $job) {
+        return $job->application->lead->nodifi_crm_reference === 'abc123DEf'
+            && $job->brokerNote->subject === 'Submission Notes'
+            && $job->brokerNote->content === sprintf('Loan Purpose: %s', Purchase::horseFloat()->label);
+    });
 });
 
 it('does not create the lead in NodifiCRM when from an assister submission hub', function () {
@@ -684,6 +723,10 @@ it('does not create the lead in NodifiCRM when from an assister submission hub',
 });
 
 it('will not throw an undefined error if introducer default group has no referral agreement executor', function () {
+    Queue::fake([
+        SyncNoteToNodifiCrm::class,
+    ]);
+
     $this->mockForrest(function (MockInterface $mock) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
             'totalSize' => 1,

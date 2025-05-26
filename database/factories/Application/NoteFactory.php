@@ -15,4 +15,11 @@ class NoteFactory extends Factory
             'public' => false,
         ];
     }
+
+    public function public(): static
+    {
+        return $this->state(fn (): array => [
+            'public' => true,
+        ]);
+    }
 }

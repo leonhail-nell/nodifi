@@ -7,8 +7,10 @@ use App\Enums\RequestHeader;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 
+use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\ReferralHubs\Http\Controllers\CreateReferralNoteController;
 use App\User;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -178,5 +180,106 @@ describe(CreateReferralNoteController::class, function () {
                 RequestHeader::NodifiUserId->value => $user->id,
             ])->assertUnprocessable()
             ->assertValidationFields('content', 'subject');
+    });
+
+    it('will dispatch the note to NodifiCRM if the group uses it and not the creator of the note', function () {
+        Date::setTestNow('2025-01-01 00:00:00');
+
+        Queue::fake();
+
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'first_name' => 'test',
+            'last_name' => 'referrer',
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
+
+        $application = Application::factory()
+            ->for(Group::factory()->nodifiCrm()->create())
+            ->approved()
+            ->create([
+                'guid' => '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98',
+                'referred_by_id' => $user->id,
+                'source_external_reference' => 'NODIFICRM-12345',
+            ]);
+
+        postJson(route('client.referrals.notes.create', [
+            'content' => 'This is a test to NodifiCRM',
+            'subject' => 'This is a test subject to NodifiCRM',
+            'referral' => $application->guid,
+        ]),
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ])->assertCreated();
+
+        assertDatabaseHas('notes', [
+            'created_by_id' => $user->id,
+            'application_id' => $application->id,
+            'public' => true,
+            'content' => 'This is a test to NodifiCRM',
+            'subject' => 'This is a test subject to NodifiCRM',
+        ]);
+
+        Queue::assertPushed(SyncNoteToNodifiCrm::class, function ($job) use ($application, $user) {
+            return $job->application->is($application)
+                && $job->brokerNote->content === 'This is a test to NodifiCRM'
+                && $job->brokerNote->subject === 'This is a test subject to NodifiCRM'
+                && $job->brokerNote->created_by_id === $user->id;
+        });
+    });
+
+    it('will not dispatch the note to NodifiCRM if the creator is a part of the owning group', function () {
+        Date::setTestNow('2025-01-01 00:00:00');
+
+        Queue::fake();
+
+        Passport::actingAsClient(client: $client = test()->createClient(), scopes: [
+            Scope::SubmitReferral->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'first_name' => 'test',
+            'last_name' => 'referrer',
+            'email' => 'referrer@nodifi.test',
+            'default_group_id' => $group->id,
+        ]);
+
+        $application = Application::factory()
+            ->for($hub = Group::factory()->nodifiCrm()->create())
+            ->approved()
+            ->create([
+                'guid' => '21fd0eb0-74b2-497e-9ef9-eae8bdcb2b98',
+                'referred_by_id' => $user->id,
+                'source_external_reference' => 'NODIFICRM-12345',
+            ]);
+
+        $user->groups()->attach($hub);
+
+        postJson(route('client.referrals.notes.create', [
+            'content' => 'This is a test to NodifiCRM',
+            'subject' => 'This is a test subject to NodifiCRM',
+            'referral' => $application->guid,
+        ]),
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+            ])->assertCreated();
+
+        assertDatabaseHas('notes', [
+            'created_by_id' => $user->id,
+            'application_id' => $application->id,
+            'public' => true,
+            'content' => 'This is a test to NodifiCRM',
+            'subject' => 'This is a test subject to NodifiCRM',
+        ]);
+
+        Queue::assertNotPushed(SyncNoteToNodifiCrm::class);
     });
 });

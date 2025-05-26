@@ -9,7 +9,9 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
+use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\User;
+use Illuminate\Support\Facades\Queue;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksForrest;
 use Tests\Concerns\MocksSnowflakes;
@@ -90,7 +92,7 @@ Submission Date: 2024-03-18 16:11:00
 Submission Ip: 127.0.0.1
 NOTES;
 
-    test()->mockForrest(function ($mock) use ($user, $notes) {
+    test()->mockForrest(function ($mock) use ($user) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135168'")->andReturn([
             'totalSize' => 1,
             'done' => true,
@@ -134,28 +136,11 @@ NOTES;
             'id' => 'abc123DEf',
             'success' => true,
         ]);
-        $mock->shouldReceive('sobjects')->with('ContentNote', [
-            'method' => 'POST',
-            'body' => [
-                'Title' => 'Submission Notes',
-                'Content' => base64_encode($notes),
-            ],
-        ])->once()->andReturn([
-            'id' => '567hjk',
-            'success' => true,
-        ]);
-        $mock->shouldReceive('sobjects')->with('ContentDocumentLink', [
-            'method' => 'POST',
-            'body' => [
-                'ShareType' => 'V',
-                'LinkedEntityId' => 'abc123DEf',
-                'ContentDocumentId' => '567hjk',
-            ],
-        ])->once()->andReturn([
-            'id' => 'lmno987',
-            'success' => true,
-        ]);
     });
+
+    Queue::fake([
+        SyncNoteToNodifiCrm::class,
+    ]);
 
     postJson(
         uri: route('api.v2.client.embr.leads.create'),
@@ -198,7 +183,8 @@ NOTES;
         'purchase_1_model' => 'Monte Carlo',
         'purchase_1_variant' => null,
         'purchase_1_purchase_price' => '50000.00',
-        'notes' => $notes]);
+        'notes' => $notes,
+    ]);
 
     assertDatabaseHas(Application::class, [
         'owner_user_id' => $user->id,
@@ -206,6 +192,8 @@ NOTES;
         'status' => ApplicationStatus::draft()->value,
         'stage' => ApplicationStage::active()->value,
     ]);
+
+    Queue::assertPushed(SyncNoteToNodifiCrm::class);
 });
 
 it('can create a lead with owner user not found in SF', function (array $query, ?string $ownerId) {
