@@ -120,4 +120,31 @@ describe(GetOrganisationsController::class, function () {
 
         Saloon::assertNotSent(OrganisationIdentificationRequest::class);
     });
+
+    it('returns correct DTO collection with a unique generated id for each item', function () {
+        Saloon::fake([
+            OrganisationIdentificationRequest::class => MockResponse::fixture('equifax/organisation-identification/response'),
+        ]);
+
+        Passport::actingAs(User::factory()->active()->withDefaultGroup([
+            'settings' => [
+                'canUseEquifax' => true,
+            ],
+        ])->create());
+
+        getJson(
+            uri: route('api.v2.equifax-reports.organisations.index', [
+                'searchMethod' => OrganisationSearchMethod::EntityName->value,
+                'searchValue' => 'Computer',
+            ]),
+        )->assertOk()
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->toHaveCount(7)
+                    ->and(collect($response->json()))
+                    ->pluck('id')->unique()->count()->toBe(7)
+                    ->and($response)
+                    ->toHaveDataStructureInCollection(OrganisationData::class)
+            );
+    });
 });

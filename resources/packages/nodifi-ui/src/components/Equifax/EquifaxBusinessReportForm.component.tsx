@@ -89,14 +89,14 @@ export const EquifaxBusinessReportForm = ({
 
   const handleSelected = useCallback(
     (organisation: App.Equifax.OrganisationIdentification.DTO.OrganisationData) => {
-      if (activeOrganisation?.acn === organisation.acn) {
+      if (activeOrganisation?.id === organisation.id) {
         setActiveOrganisation(null);
         return;
       }
 
       setActiveOrganisation(organisation);
     },
-    [activeOrganisation?.acn]
+    [activeOrganisation?.id]
   );
 
   const handleRunReport = useCallback(() => {
@@ -191,11 +191,11 @@ export const EquifaxBusinessReportForm = ({
         <Stack divider={<Divider />} spacing={1}>
           {organisationData?.map((organisation: App.Equifax.OrganisationIdentification.DTO.OrganisationData) => (
             <EquifaxOrganisationListItem
-              key={organisation.acn}
+              key={organisation.id}
               organisation={organisation}
               onSelect={handleSelected}
               onRunReport={handleRunReport}
-              selected={activeOrganisation?.acn === organisation.acn}
+              selected={activeOrganisation?.id === organisation.id}
             />
           ))}
         </Stack>

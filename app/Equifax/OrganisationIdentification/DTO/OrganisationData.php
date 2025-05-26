@@ -13,6 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 final class OrganisationData extends Data
 {
     public function __construct(
+        public string $id,
         public string $organisationName,
         public string $organisationType,
         public string $abn,
@@ -23,6 +24,7 @@ final class OrganisationData extends Data
     public static function fromOrganisationResult(OrganisationResult $organisationResult): self
     {
         return new self(
+            id: Str::uuid()->toString(),
             organisationName: Str::title($organisationResult->entityName ?: $organisationResult->australianBusinessRegisterReport?->tradingName ?: ''),
             organisationType: $organisationResult->organisationType?->toDisplayName() ?: '-',
             abn: $organisationResult->abn
