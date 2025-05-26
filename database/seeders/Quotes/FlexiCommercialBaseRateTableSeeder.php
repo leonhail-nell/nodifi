@@ -14,62 +14,62 @@ class FlexiCommercialBaseRateTableSeeder extends Seeder
             [
                 'category' => 'Primary',
                 'amount_financed_range' => '$10,000 - $20,000',
-                'rate' => 13.65,
+                'rate' => 12.90,
             ],
             [
                 'category' => 'Primary',
                 'amount_financed_range' => '$20,001.00 - $50,000',
-                'rate' => 11.15,
+                'rate' => 10.40,
             ],
             [
                 'category' => 'Primary',
                 'amount_financed_range' => '$50,001.00 - $150,000',
-                'rate' => 9.40,
+                'rate' => 8.65,
             ],
             [
                 'category' => 'Primary',
+                'amount_financed_range' => '$150,001.00 Plus',
+                'rate' => 8.15,
+            ],
+            [
+                'category' => 'Secondary',
+                'amount_financed_range' => '$10,000 - $20,000',
+                'rate' => 13.40,
+            ],
+            [
+                'category' => 'Secondary',
+                'amount_financed_range' => '$20,001.00 - $50,000',
+                'rate' => 10.65,
+            ],
+            [
+                'category' => 'Secondary',
+                'amount_financed_range' => '$50,001.00 - $150,000',
+                'rate' => 8.90,
+            ],
+            [
+                'category' => 'Secondary',
                 'amount_financed_range' => '$150,001.00 Plus',
                 'rate' => 8.40,
             ],
             [
-                'category' => 'Secondary',
-                'amount_financed_range' => '$10,000 - $20,000',
-                'rate' => 14.15,
-            ],
-            [
-                'category' => 'Secondary',
-                'amount_financed_range' => '$20,001.00 - $50,000',
-                'rate' => 11.40,
-            ],
-            [
-                'category' => 'Secondary',
-                'amount_financed_range' => '$50,001.00 - $150,000',
-                'rate' => 9.65,
-            ],
-            [
-                'category' => 'Secondary',
-                'amount_financed_range' => '$150,001.00 Plus',
-                'rate' => 9.15,
-            ],
-            [
                 'category' => 'Tertiary',
                 'amount_financed_range' => '$10,000 - $20,000',
-                'rate' => 16.65,
+                'rate' => 15.90,
             ],
             [
                 'category' => 'Tertiary',
                 'amount_financed_range' => '$20,001.00 - $50,000',
-                'rate' => 15.95,
+                'rate' => 14.90,
             ],
             [
                 'category' => 'Tertiary',
                 'amount_financed_range' => '$50,001.00 - $150,000',
-                'rate' => 14.65,
+                'rate' => 13.90,
             ],
             [
                 'category' => 'Tertiary',
                 'amount_financed_range' => '$150,001.00 Plus',
-                'rate' => 13.65,
+                'rate' => 12.90,
             ],
             [
                 'category' => 'Flexi Assist',
@@ -84,22 +84,22 @@ class FlexiCommercialBaseRateTableSeeder extends Seeder
             [
                 'category' => 'Flexi Premium',
                 'amount_financed_range' => 'Primary - 50k-100k',
-                'rate' => 8.34,
+                'rate' => 6.65,
             ],
             [
                 'category' => 'Flexi Premium',
                 'amount_financed_range' => 'Primary - 100k Plus',
-                'rate' => 7.84,
+                'rate' => 6.65,
             ],
             [
                 'category' => 'Flexi Premium',
                 'amount_financed_range' => 'Secondary - 50k-100k',
-                'rate' => 8.34,
+                'rate' => 8.04,
             ],
             [
                 'category' => 'Flexi Premium',
                 'amount_financed_range' => 'Secondary - 100k Plus',
-                'rate' => 7.84,
+                'rate' => 7.54,
             ],
         ]);
     }

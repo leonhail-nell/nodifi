@@ -2,6 +2,8 @@
 
 namespace App\Quotes\Institutions\AutopayCommercial;
 
+use App\Nodifi\Enum\Values\SaleType;
+
 class KnockOuts
 {
     protected $minimumLend = false;
@@ -116,9 +118,12 @@ class KnockOuts
         }
     }
 
-    public function assessSaleType($vendorType)
+    public function assessSaleType(?SaleType $vendorType)
     {
-        $this->saleType = $vendorType === 'Dealer';
+        $this->saleType = in_array($vendorType, [
+            SaleType::dealer(),
+            SaleType::refinance(),
+        ]);
     }
 
     public function assessAcceptableAssets($assetType)

@@ -14,7 +14,7 @@ class NowFinanceBaseRatesTableSeeder extends Seeder
             [
                 'tier' => 'Premium',
                 'vehicle_age' => 'New',
-                'rate' => '10.29',
+                'rate' => '9.79',
             ],
             [
                 'tier' => 'Premium',
@@ -35,64 +35,64 @@ class NowFinanceBaseRatesTableSeeder extends Seeder
             [
                 'tier' => 'Tier 1',
                 'vehicle_age' => 'New',
-                'rate' => '10.79',
+                'rate' => '9.89',
             ],
             [
                 'tier' => 'Tier 1',
                 'vehicle_age' => '<2 Years',
-                'rate' => '10.79',
+                'rate' => '9.89',
             ],
             [
                 'tier' => 'Tier 1',
                 'vehicle_age' => '2-4 Years',
-                'rate' => '11.49',
+                'rate' => '10.99',
             ],
             [
                 'tier' => 'Tier 1',
                 'vehicle_age' => '5+ Years',
-                'rate' => '12.69',
+                'rate' => '11.99',
             ],
 
             [
                 'tier' => 'Tier 2',
                 'vehicle_age' => 'New',
-                'rate' => '12.09',
+                'rate' => '11.59',
             ],
             [
                 'tier' => 'Tier 2',
                 'vehicle_age' => '<2 Years',
-                'rate' => '12.09',
+                'rate' => '11.59',
             ],
             [
                 'tier' => 'Tier 2',
                 'vehicle_age' => '2-4 Years',
-                'rate' => '12.49',
+                'rate' => '11.79',
             ],
             [
                 'tier' => 'Tier 2',
                 'vehicle_age' => '5+ Years',
-                'rate' => '13.49',
+                'rate' => '12.99',
             ],
 
             [
                 'tier' => 'Tier 3',
                 'vehicle_age' => 'New',
-                'rate' => '13.79',
+                'rate' => '12.99',
             ],
             [
                 'tier' => 'Tier 3',
                 'vehicle_age' => '<2 Years',
-                'rate' => '13.79',
+                'rate' => '12.99',
             ],
             [
                 'tier' => 'Tier 3',
                 'vehicle_age' => '2-4 Years',
-                'rate' => '14.69',
+                'rate' => '13.99',
             ],
             [
                 'tier' => 'Tier 3',
                 'vehicle_age' => '5+ Years',
-                'rate' => '15.99',
+                'rate' => '15.59',
             ],
 
             [

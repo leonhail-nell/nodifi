@@ -33,9 +33,12 @@ class Calculations implements Definitions
 
     public function isSelfDeclaration()
     {
-        return (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] === 'Yes')
-            && $this->input['abn_registered_term'] >= 2
-            && $this->input['credit_score_range'] >= 650;
+        if (! $this->input->isPropertyOwner() || $this->input->abnRegisteredTerm < 2) {
+            return false;
+        }
+
+        return $this->input->creditScoreRange >= 650
+            || $this->input->creditScoreRange === 0;
     }
 
     public function lenderFee()

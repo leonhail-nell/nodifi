@@ -21,7 +21,7 @@ class FinanceOneCommercialBaseRatesTableSeeder extends Seeder
             ],
             [
                 'category' => 'Platinum',
-                'rate' => '14.45',
+                'rate' => '13.95',
             ],
             [
                 'category' => 'Plus',

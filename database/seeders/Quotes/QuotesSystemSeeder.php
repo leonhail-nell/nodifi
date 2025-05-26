@@ -37,6 +37,7 @@ class QuotesSystemSeeder extends Seeder
         $this->call(FirstMacGreenCarsTableSeeder::class);
         $this->call(FlexiCommercialBaseRateTableSeeder::class);
         $this->call(GrowBaseRateTableSeeder::class);
+        $this->call(DynamoneyAllowableBalloonSeeder::class);
         $this->call(LatitudeBaseRateTableSeeder::class);
         $this->call(LatitudeAprTableSeeder::class);
         $this->call(LibertyCommercialBaseRateTableSeeder::class);

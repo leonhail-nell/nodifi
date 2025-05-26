@@ -45,7 +45,6 @@ class Quote
             'Plenti',
             'Pepper Consumer',
             'AMMF',
-            'AFS',
             'Wisr Auto',
             'Wisr PL',
             'Resimac',

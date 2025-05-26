@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Tenant;
+use Database\Seeders\Quotes\QuotesSystemSeeder;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\ParallelTesting;
@@ -24,6 +25,15 @@ class ParallelTestingProvider extends ServiceProvider
             $quotesDatabase = "test_quotes_test_{$token}";
             Schema::dropDatabaseIfExists($quotesDatabase);
             Schema::createDatabase($quotesDatabase);
+
+            config()->set('database.connections.quotes.database', "test_quotes_test_{$token}");
+
+            Artisan::call('migrate:fresh', [
+                '--database' => 'quotes',
+                '--path' => 'database/migrations/quotes',
+                '--seed' => true,
+                '--seeder' => QuotesSystemSeeder::class,
+            ]);
         });
 
         // Migrate the tokenised databases.

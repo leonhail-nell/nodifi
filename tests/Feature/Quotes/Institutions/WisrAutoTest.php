@@ -52,4 +52,18 @@ describe(WisrAuto::class, function () {
         'Asset broker with customer discount rate lt 2' => ['Yes', 1.0, 1.0],
         'Asset broker with customer discount rate gt 2' => ['Yes', 5.0, 2.0],
     ]);
+
+    it('correctly determines initial allowable term age', function (string $year, int $expected) {
+        test()->travelTo('2025-05-20');
+
+        expect(new Calculations(Input::fromArray([
+            'vehicle_year' => $year,
+        ])))->getInitialAllowableTermAge()->toBe($expected);
+    })->with([
+        'New car' => ['2025', 84],
+        'Older car' => ['2015', 84],
+        '14 years old' => ['2011', 60],
+        '16 years old' => ['2009', 36],
+        '18 years old' => ['2007', 0],
+    ]);
 });

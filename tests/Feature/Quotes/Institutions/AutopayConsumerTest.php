@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use App\Quotes\Enums\BrokerType;
 use App\Quotes\Enums\LoanType;
 use App\Quotes\Institutions\AutopayConsumer\Calculations;
+use App\Quotes\Institutions\AutopayConsumer\KnockOuts;
 use App\Quotes\Models\Rates\AutopayBaseRate;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
@@ -103,4 +105,18 @@ describe(Calculations::class, function () {
         expect($autopay->getMaxRate())->toBe(1.23);
         expect($autopay->getBaseRate())->toBe(1.23);
     });
+});
+
+describe(KnockOuts::class, function () {
+    it('correctly assesses sale type', function (string $saleType, string $expected) {
+        $knockouts = new KnockOuts();
+        $knockouts->assessSaleType(SaleType::tryFrom($saleType));
+
+        expect($knockouts->summary())->{'saleType'}->toBe($expected);
+    })->with([
+        'Dealer' => ['Dealer', 'Pass'],
+        'Refinance' => ['Refinance', 'Pass'],
+        'Private Sale' => ['Private Sale', 'Fail'],
+        'No input' => ['', 'Fail'],
+    ]);
 });

@@ -6,25 +6,39 @@ namespace App\Quotes\Data\Output\Lenders;
 
 use App\Data\Data;
 use App\Data\Mappers\KebabCaseMapper;
+use App\Data\Transformers\RoundingTransformer;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use Spatie\LaravelData\Attributes\MapOutputName;
+use Spatie\LaravelData\Attributes\WithTransformer;
 
 #[MapOutputName(KebabCaseMapper::class)]
 final class Payment extends Data
 {
     public function __construct(
+        #[WithTransformer(RoundingTransformer::class)]
         public float $baseRate,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $customerRate,
         public int $termInMonths,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $monthlyPayment,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $commissionIncGst,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $bankFees,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $brokerFee,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $naf,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $balloon,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $accountFee,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $riskFee,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $ppsrFee,
+        #[WithTransformer(RoundingTransformer::class)]
         public float $comparisonRate,
     ) {}
 

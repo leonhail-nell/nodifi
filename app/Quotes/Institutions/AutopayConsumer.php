@@ -26,7 +26,7 @@ class AutopayConsumer extends Institution implements Definitions
         $knockouts->assessLtv($calc->getLtvOffRetail(), static::MAX_ALLOWABLE_LTV);
         $knockouts->assessEmployment($this->input['term_current_employment'], $this->input['employment_type']);
         $knockouts->assessAgeAndTier($this->input['credit_score_range'], $calc->getClientAge());
-        $knockouts->assessSaleType($this->input['vendor_type']);
+        $knockouts->assessSaleType($this->input->vendorType);
         $knockouts->assessAcceptableAssets($this->input['asset_type']);
 
         $output = [];

@@ -424,15 +424,16 @@ class Calculations implements Definitions
         $assetAgeEot = $this->getCurrentAssetAge() + ($this->getActualTerm() / 12);
 
         return collect([
-            'Private Sales' => $this->input['vendor_type'] === 'Private Sale' ? 'Private Sales' : null,
-            'Sale and Buyback' => $this->input['vendor_type'] === 'Sale & Buyback' ? 'Sale/Hireback' : null,
+            'Non Property Owner' => ! $this->input->isPropertyOwner() ? 'Non Property Owner' : null,
             'Over 20 years EOT' => ($assetAgeEot > 20 && $this->input['sub_asset_type'] !== 'Trailer (truck)') ? 'Asset > 20 years EOT' : null,
-            'Over 15 years EOT' => ($assetAgeEot > 15 && $assetAgeEot <= 20) ? 'Asset > 15 Years EOT' : null,
-            'Over 10 years EOT' => ($assetAgeEot > 10 && $assetAgeEot <= 15) ? 'Asset > 10 years EOT' : null,
+            'Private Sales' => $this->input->vendorType?->isPrivateSale() ? 'Private Sales' : null,
+            'Sale and Buyback' => $this->input->vendorType?->isSaleBuyback() ? 'Sale/Hireback' : null,
+            'Over 15 years EOT' => ($assetAgeEot > 15 && $assetAgeEot < 21) ? 'Asset > 15 Years EOT' : null,
+            'Over 10 years EOT' => ($assetAgeEot > 10 && $assetAgeEot < 16) ? 'Asset > 10 years EOT' : null,
+            'ABN < 24 months' => $this->input['abn_registered_term'] < 2 ? 'ABN & GST < 24 months' : null,
+            'Loan Amount <= $25,000' => $this->getNaf() <= 25_000 ? 'Loan Amount <= $25,000' : null,
             'Loan Term > 60 months' => $this->getActualTerm() > 60 ? 'Loan Term > 60 months' : null,
             'Prime Mover' => $this->input['sub_asset_type'] === 'Prime Mover' ? 'Prime Movers' : null,
-            'ABN < 24 months' => $this->input['abn_registered_term'] < 2 ? 'ABN & GST < 24 months' : null,
-            'Non Property Owner' => ! $this->input->isPropertyOwner() ? 'Non Property Owner' : null,
         ])
             ->filter()
             ->map(fn ($key) => static::REFERENCE_RATE_LOADINGS[$key] ?? 0)
@@ -508,14 +509,7 @@ class Calculations implements Definitions
 
     public function getRateRow(): string
     {
-        $naf = $this->getNaf();
-
-        return match (true) {
-            $naf < 25001 => '$5,000 - $25,000',
-            $naf < 50001 => '$25,001 - $50,000',
-            $naf < 150001 => '$50,001 - $150,000',
-            default => '> $150,000',
-        };
+        return 'All';
     }
 
     public function getMaxLendProfile(): int

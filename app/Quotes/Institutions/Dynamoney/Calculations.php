@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions\Dynamoney;
 
+use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
@@ -9,40 +10,35 @@ use Illuminate\Support\Facades\DB;
 
 class Calculations implements Definitions
 {
-    protected $tiers;
+    /** @var array<string, int> */
+    protected array $rateChartSelection = [
+        'Tier 1' => 5,
+        'Tier 2' => 1,
+        'Tier 3' => 2,
+        'Tier 4' => 3,
+    ];
 
-    protected $rateChartSelection;
+    protected array $brokerageLoading = [
+        '0.00' => [],
+        '0.50' => [],
+        '1.00' => [],
+        '1.50' => [],
+        '2.00' => [],
+        '2.50' => [],
+        '3.00' => [],
+        '3.50' => [],
+        '4.00' => [],
+        '4.50' => [],
+        '5.00' => [],
+        '5.50' => [],
+        '6.00' => [],
+        '6.50' => [],
+        '7.00' => [],
+        '7.50' => [],
+        '8.00' => [],
+    ];
 
-    protected $brokerageLoading;
-
-    public function __construct(protected Input $input)
-    {
-        $this->rateChartSelection = [
-            'Tier 1' => 5,
-            'Tier 2' => 1,
-            'Tier 3' => 2,
-            'Tier 4' => 3,
-        ];
-        $this->brokerageLoading = [
-            '0.00' => [],
-            '0.50' => [],
-            '1.00' => [],
-            '1.50' => [],
-            '2.00' => [],
-            '2.50' => [],
-            '3.00' => [],
-            '3.50' => [],
-            '4.00' => [],
-            '4.50' => [],
-            '5.00' => [],
-            '5.50' => [],
-            '6.00' => [],
-            '6.50' => [],
-            '7.00' => [],
-            '7.50' => [],
-            '8.00' => [],
-        ];
-    }
+    public function __construct(protected Input $input) {}
 
     public function getTotalActualFees()
     {
@@ -392,20 +388,20 @@ class Calculations implements Definitions
         $actualTerm = $this->getActualTerm();
         $paymentTerms = $this->getPaymentTerms();
         $actualResidualAmount = $this->getActualResidualAmount();
-        $actualBrokerFee = $this->getActualBrokerFee();
         $naf = $this->getNaf();
         $earnRateList = [];
-        $pv = -$naf + ($actualBrokerFee / 11);
+        $pv = -$naf;
 
-        foreach ($this->brokerageLoading as $key => $value) {
+        foreach (array_keys($this->brokerageLoading) as $key) {
             $earnRate = (float) $key;
 
-            $this->brokerageLoading[$key]['max_earn_net_gst'] = ($nafBeforeFees * $earnRate) / 100;
-            $this->brokerageLoading[$key]['lender_rate'] = ($this->getLenderRateTable($key) + $baseRate);
-
-            $this->brokerageLoading[$key]['max_earn_naf'] = $naf + $this->brokerageLoading[$key]['max_earn_net_gst'] - $actualBrokerFee / 11;
-            $this->brokerageLoading[$key]['max_earn_payment'] = CommonHelper::pmt($this->brokerageLoading[$key]['lender_rate'] / 12, $actualTerm, $this->brokerageLoading[$key]['max_earn_naf'], $actualResidualAmount, $paymentTerms);
-            $this->brokerageLoading[$key]['max_rate_to_customer'] = round(CommonHelper::rate($actualTerm, $this->brokerageLoading[$key]['max_earn_payment'], -$pv, $actualResidualAmount, $paymentTerms) * 12, 2);
+            $this->brokerageLoading[$key] = [
+                'max_earn_net_gst' => $maxEarnNetGst = ($nafBeforeFees * $earnRate) / 100,
+                'lender_rate' => $lenderRate = $this->getLenderRateTable($key) + $baseRate,
+                'max_earn_naf' => $maxEarnNaf = $naf + $maxEarnNetGst,
+                'max_earn_payment' => $maxEarnPayment = CommonHelper::pmt($lenderRate / 12, $actualTerm, $maxEarnNaf, $actualResidualAmount, $paymentTerms),
+                'max_rate_to_customer' => round(CommonHelper::rate($actualTerm, $maxEarnPayment, -$pv, $actualResidualAmount, $paymentTerms) * 12, 2),
+            ];
 
             if ($earnRate != 0) {
                 $earnRateList[$key.'% Earn Rate'] = $this->brokerageLoading[$key]['max_rate_to_customer'];
@@ -447,7 +443,7 @@ class Calculations implements Definitions
             'Director Score < 500' => ($creditScore > 0 && $creditScore < 500)
                 ? static::RATE_LOADINGS['Director Score < 500']
                 : 0.0,
-            'Private Sale' => in_array($this->input['vendor_type'], ['Private Sale', 'Sale & Buyback'])
+            'Private Sale' => in_array($this->input->vendorType, [SaleType::privateSale(), SaleType::refinance(), SaleType::saleBuyback()])
                 ? static::RATE_LOADINGS['Private Sale']
                 : 0.0,
             'Non-property owner' => $this->input->isPropertyOwner() === false
@@ -511,7 +507,7 @@ class Calculations implements Definitions
     {
         $pv = 0;
 
-        if (! InputHelper::checkInputValue($this->input, 'requested_writing_rate')) {
+        if ($this->input->requestedWritingRate === 0.0) {
             $percentageB = $this->getAsPercentageB();
 
             if ($type == 'actual') {
@@ -525,7 +521,7 @@ class Calculations implements Definitions
 
         switch ($type) {
             case 'actual':
-                $pv = -$this->getNaf() - ($this->getCommisionIncGST($type) / 1.1) + ($this->getActualBrokerFee() / 11);
+                $pv = -$this->getNaf() - ($this->getCommisionIncGST($type) / 1.1);
                 $paymentTerms = $this->getPaymentTerms();
 
                 break;
@@ -541,7 +537,7 @@ class Calculations implements Definitions
                 break;
         }
 
-        return round((CommonHelper::pmt($rate / 12, $nper, -$pv, $fv, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE), 2);
+        return CommonHelper::pmt($rate / 12, $nper, -$pv, $fv, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE;
     }
 
     public function getBalloonAllowableRate()
@@ -588,20 +584,17 @@ class Calculations implements Definitions
 
     private function getAsPercentageA()
     {
-        $variables = [];
         $nafBeforeFees = $this->input['amount_required'];
 
-        $variables['max_brokerage'] = .08;
-
-        $variables['requested'] = (InputHelper::checkInputValue($this->input, 'brokerage_amount')) ? $this->input['brokerage_amount'] / $nafBeforeFees : 0;
-
-        $variables['actual'] = min($variables['max_brokerage'], $variables['requested']);
-
-        $variables['rate_addon'] = $this->getRateAddOn($variables['actual'] * 100);
-
-        $variables['brokerage'] = ($variables['actual'] * $nafBeforeFees);
-
-        return $variables;
+        return [
+            'max_brokerage' => $maxBrokerage = 0.08,
+            'requested' => $requested = (InputHelper::checkInputValue($this->input, 'brokerage_amount'))
+                ? $this->input['brokerage_amount'] / $nafBeforeFees
+                : 0,
+            'actual' => $actual = min($maxBrokerage, $requested),
+            'rate_addon' => $this->getRateAddOn($actual * 100),
+            'brokerage' => ($actual * $nafBeforeFees),
+        ];
     }
 
     private function getRateAddOn($actual)
@@ -619,7 +612,6 @@ class Calculations implements Definitions
 
     private function getAsPercentageB()
     {
-        $variables = [];
         $baseRate = $this->getBaseRate();
         $percentage = $this->getAsPercentageA();
         $actualTerm = $this->getActualTerm();
@@ -629,15 +621,12 @@ class Calculations implements Definitions
         $actualBrokerFee = $this->getActualBrokerFee();
         $pv = -$naf + ($actualBrokerFee / 11);
 
-        $variables['lender_rate'] = $baseRate + $percentage['rate_addon'];
-
-        $variables['naf_inc_brokerage'] = ($naf + $percentage['brokerage']) - ($actualBrokerFee / 11);
-
-        $variables['payment'] = CommonHelper::pmt($variables['lender_rate'] / 12, $actualTerm, $variables['naf_inc_brokerage'], $residualAmount, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE;
-
-        $variables['customer_rate'] = CommonHelper::rate($actualTerm, $variables['payment'], -$pv, $residualAmount, $paymentTerms) * 12;
-
-        return $variables;
+        return [
+            'lender_rate' => $lenderRate = $baseRate + $percentage['rate_addon'],
+            'naf_inc_brokerage' => $nafIncBrokerage = ($naf + $percentage['brokerage']),
+            'payment' => $payment = CommonHelper::pmt($lenderRate / 12, $actualTerm, $nafIncBrokerage, $residualAmount, $paymentTerms) + static::MONTHLY_ACCOUNT_FEE,
+            'customer_rate' => CommonHelper::rate($actualTerm, $payment, -$pv, $residualAmount, $paymentTerms) * 12,
+        ];
     }
 
     private function getBalloonRow()

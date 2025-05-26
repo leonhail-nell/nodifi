@@ -24,7 +24,7 @@ describe(SelfcoLeasing::class, function () {
         SelfcoBaseRate::create([
             'category' => 'Property Owner',
             'asset_type' => 'Primary and Auto',
-            'naf_range' => '$50,001 - $150,000',
+            'naf_range' => 'All',
             'rate' => 7.99,
         ]);
 
@@ -73,7 +73,7 @@ describe(SelfcoLeasing::class, function () {
         float $actual,
         float $expected,
     ) {
-        $selfco = new Calculations(Input::fromArray([]), []);
+        $selfco = new Calculations(Input::fromArray([]));
         expect($selfco->getRateAddOn($actual))->toBe($expected);
     })->with([
         'Actual rate is more than 7' => [8.0, 1.5],
@@ -91,7 +91,7 @@ describe(SelfcoLeasing::class, function () {
         $selfco = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ]), []);
+        ]));
         expect($selfco->getMaxAgeEotAsset())->toBe($expected);
     })->with([
         'Other Equipment - Solar Equipment' => ['Other Equipment', 'Solar Equipment', 5],
@@ -112,7 +112,7 @@ describe(SelfcoLeasing::class, function () {
         $selfco = new Calculations(Input::fromArray([
             'asset_type' => $assetType,
             'sub_asset_type' => $subAssetType,
-        ]), []);
+        ]));
         expect($selfco->getAssetCategories())->toBe($expected);
     })->with([
         'Primary - Motor Vehicle' => ['Motor Vehicle', '', 1],

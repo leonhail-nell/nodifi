@@ -18,7 +18,7 @@
   "employment_type": "Self Employed - Company",
   "credit_history": "No Infringements",
   "previous_bankrupt": "No",
-  "has_credit_score": false,
+  "has_credit_score": true,
   "credit_score_range": "0",
   "business_income_verification_method": "Full Documentation",
   "abn_registered_term": "01/01/2020",

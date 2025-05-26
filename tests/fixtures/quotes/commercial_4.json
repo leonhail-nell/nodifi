@@ -3,7 +3,7 @@
   "loan_product": "Commercial Asset",
   "asset_type": "Heavy Vehicles",
   "sub_asset_type": "Prime Mover",
-  "vendor_type": "Private Sale",
+  "vendor_type": "Dealer Sale",
   "vehicle_condition": "Used",
   "vehicle_year": "2012",
   "vehicle_purchase_price": "100000",

@@ -13,9 +13,9 @@ class NowFinance extends Institution implements Definitions
         $calc = new Calculations($this->input);
         $knockouts = new KnockOut();
 
-        // /**
-        //  * Assess Knockouts
-        //  */
+        /**
+         * Assess Knockouts
+         */
         $knockouts->assessTerm($calc->getActualTerm());
         $knockouts->assessCreditHistory($this->input['credit_history']);
         $knockouts->assessEmployment($this->input['term_current_employment'], $this->input['employment_type']);

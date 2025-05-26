@@ -4,6 +4,7 @@ namespace App\Quotes\Institutions\NowFinance;
 
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 class Calculations implements Definitions
@@ -218,19 +219,15 @@ class Calculations implements Definitions
         return CommonHelper::rate(60, $this->getComparisonRatePMT(), 30000, 0, 0) * 12;
     }
 
-    private function getMaximumBrokerFee()
+    public function getMaximumBrokerFee(): float
     {
-        if ($this->input['amount_required'] < 5000) {
-            return 350;
-        } elseif ($this->input['amount_required'] < 8000) {
-            return 550;
-        } elseif ($this->input['amount_required'] < 10000) {
-            return 880;
-        } elseif ($this->input['amount_required'] < 20000) {
-            return 990;
-        }
-
-        return 1990;
+        return (float) Arr::first([
+            5_000 => 350,
+            8_000 => 550,
+            10_000 => 880,
+            20_000 => 990,
+            40_000 => 1990,
+        ], fn ($_, $threshold) => $this->input->amountRequired < $threshold) ?: 2_500;
     }
 
     private function getMaxAllowableTermVehicle()

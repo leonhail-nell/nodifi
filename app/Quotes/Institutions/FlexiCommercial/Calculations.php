@@ -5,6 +5,7 @@ namespace App\Quotes\Institutions\FlexiCommercial;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 class Calculations implements Definitions
@@ -292,13 +293,7 @@ class Calculations implements Definitions
         $earnRates = array_reverse($earnRateList);
         $requestedRate = $this->getRequestedRate();
 
-        foreach ($earnRates as $rate) {
-            if ($requestedRate >= $rate) {
-                return $rate;
-            }
-        }
-
-        return $baseRate;
+        return Arr::first($earnRates, fn ($rate) => $rate < $requestedRate) ?: $baseRate;
     }
 
     public function getBrokerageLoading($category, $columnName)
@@ -309,8 +304,6 @@ class Calculations implements Definitions
         $writingRate = $this->getWritingRate($category);
         $key = array_search($writingRate, array_column($this->brokerageLoading, 'max_rate_to_customer'));
         $earnRates = array_keys($this->brokerageLoading);
-
-        // dd($this->brokerageLoading);
 
         return $this->brokerageLoading[$earnRates[$key]][$columnName];
     }

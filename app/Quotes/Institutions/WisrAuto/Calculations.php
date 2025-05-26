@@ -97,27 +97,14 @@ class Calculations implements Definitions
         return 36;
     }
 
-    public function getInitialAllowableTermAge()
+    public function getInitialAllowableTermAge(): int
     {
-        if ($this->input['credit_score_range'] > 640) {
-            if ($this->vehicle_age <= 13) {
-                return 84;
-            } elseif ($this->vehicle_age <= 15) {
-                return 60;
-            } elseif ($this->vehicle_age <= 17) {
-                return 36;
-            }
-        }
-
-        if ($this->vehicle_age <= 8) {
-            return 84;
-        } elseif ($this->vehicle_age <= 10) {
-            return 60;
-        } elseif ($this->vehicle_age <= 12) {
-            return 36;
-        }
-
-        return 0;
+        return match (true) {
+            $this->vehicle_age <= 13 => 84,
+            $this->vehicle_age <= 15 => 60,
+            $this->vehicle_age <= 17 => 36,
+            default => 0,
+        };
     }
 
     public function getActualTerm()

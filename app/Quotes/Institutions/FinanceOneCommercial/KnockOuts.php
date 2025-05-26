@@ -8,8 +8,6 @@ class KnockOuts
 
     protected $commercialOnly = false;
 
-    protected $maxLoanAmount = false;
-
     protected $startUpABN = false;
 
     protected $totalLoanAmount = false;
@@ -26,9 +24,9 @@ class KnockOuts
 
     public function proceed()
     {
-        if ($this->minimumLend && $this->commercialOnly && $this->maxLoanAmount
-            && $this->startUpABN && $this->totalLoanAmount && $this->termKnockout
-            && $this->ltvKnockout & $this->equipment & $this->saleBuyback & $this->selfDec) {
+        if ($this->minimumLend && $this->commercialOnly && $this->startUpABN
+            && $this->totalLoanAmount && $this->termKnockout && $this->ltvKnockout
+            & $this->equipment & $this->saleBuyback & $this->selfDec) {
             return true;
         }
 
@@ -40,7 +38,6 @@ class KnockOuts
         return [
             'minimumLend' => $this->minimumLend ? 'Pass' : 'Fail',
             'commercialOnly' => $this->commercialOnly ? 'Pass' : 'Fail',
-            'maxLoanAmount' => $this->maxLoanAmount ? 'Pass' : 'Fail',
             'startUpABN' => $this->startUpABN ? 'Pass' : 'Fail',
             'totalLoanAmount' => $this->totalLoanAmount ? 'Pass' : 'Fail',
             'termKnockout' => $this->termKnockout ? 'Pass' : 'Fail',
@@ -59,11 +56,6 @@ class KnockOuts
     public function assessCommercialOnly($loanProduct)
     {
         $this->commercialOnly = ($loanProduct == 'Commercial Asset');
-    }
-
-    public function assessMaxLoanAmount($nafBeforeFees, $maxLoanAmount)
-    {
-        $this->maxLoanAmount = ($nafBeforeFees < $maxLoanAmount);
     }
 
     public function assessStartUpABN($abn, $depositPercentage, $isPlusProduct)

@@ -23,7 +23,6 @@ class FinanceOneCommercial extends Institution implements Definitions
          */
         $knockouts->assessMinimumLend($calc->getNaf());
         $knockouts->assessCommercialOnly($this->input['loan_product']);
-        $knockouts->assessMaxLoanAmount($calc->getNafBeforeFees(), $calc->maxLoanAmountRules());
         $knockouts->assessStartUpABN($this->input['abn_registered_term'], $calc->depositPercentage(), $calc->isPlusProduct());
         $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->maxLoanAmountRules(), $calc->isPlusProduct(), $calc->getMaxLoanPlus());
         $knockouts->assessTermKnockout($calc->getMaxTermBasedOnAge());

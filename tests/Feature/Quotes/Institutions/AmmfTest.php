@@ -31,7 +31,7 @@ describe(AMMF::class, function () {
 
         expect($output)
             ->lenders->toHaveKey('nod-asset-ammf')
-            ->lenders->{'nod-asset-ammf'}->{'actual-payment'}->{'base-rate'}->toBe(10.950000000000006);
+            ->lenders->{'nod-asset-ammf'}->{'actual-payment'}->{'base-rate'}->toBe(10.95);
     });
 
     it('correctly identifies the criteria rate', function (?int $creditScoreRange, string $criteria) {

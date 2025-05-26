@@ -18,7 +18,7 @@ interface Definitions
 
     public const int PAYMENT_TERMS = 1;
 
-    public const float PPSR = 10;
+    public const float PPSR = 0;
 
     public const float PRIVATE_SALE_LEASE_BACK_CHATTEL_MORTGAGE_FEE = 790;
 
