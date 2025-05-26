@@ -29,7 +29,7 @@ final readonly class AddressData implements Arrayable
             unitNumber: $array['unitNumber'] ?? null,
             streetNumber: $array['streetNumber'] ?? null,
             streetName: $array['streetName'] ?? '',
-            streetType: StreetType::tryFrom($array['streetType']),
+            streetType: StreetType::tryFrom($array['streetType'] ?? ''),
             suburb: $array['suburb'] ?? '',
             state: State::tryFromNull($array['state']),
             postcode: $array['postcode'] ?? null,

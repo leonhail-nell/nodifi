@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Equifax\Data\EquifaxApply\AddressData;
 use App\Equifax\Data\EquifaxApply\EquifaxApplyPersonData;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\ConsentAndReport;
@@ -11,6 +12,7 @@ use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ReportMethod;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
+use App\Equifax\Enums\StreetType;
 use App\Models\Application\EquifaxReport;
 use Tests\TenantedTestCase;
 
@@ -68,3 +70,27 @@ it('maps correctly to old snapshot from equifax report', function () {
     expect(EquifaxApplyPersonData::fromEquifaxReport($equifaxReport))
         ->toMatchSnapshot();
 });
+
+it('maps address street type correctly', function (
+    ?string $streetType,
+    ?StreetType $expected,
+) {
+    $address = [
+        'unitNumber' => '12',
+        'streetNumber' => '4',
+        'streetName' => 'Hunstman',
+        'streetType' => $streetType,
+        'suburb' => 'Pyrmont',
+        'state' => 'NSW',
+        'postcode' => '2011',
+        'countryCode' => CountryCodeType::Australia->value,
+        'type' => AddressType::Current->value,
+        'placeId' => '12ADFSE',
+    ];
+
+    expect(AddressData::fromArray($address)->streetType)->toBe($expected);
+})->with([
+    'Not Empty' => ['CTR', fn () => StreetType::Centre],
+    'Null' => [null, null],
+    'Empty String' => ['', null],
+]);
