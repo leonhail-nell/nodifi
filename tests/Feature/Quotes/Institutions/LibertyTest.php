@@ -41,7 +41,7 @@ describe(Liberty::class, function () {
                 'residential_status' => 'Mortgage - Owner Occupied',
                 'term_current_residential' => 12,
             ],
-            1000.0,
+            0.0,
         ],
         '3 yrs Renter Private - Casual - No Infringements' => [
             [
@@ -54,7 +54,7 @@ describe(Liberty::class, function () {
                 'residential_status' => 'Renter - Private',
                 'term_current_residential' => 1,
             ],
-            4500.0,
+            1000.0,
         ],
         'Property Owner - Casual - Paid Infringements' => [
             [
@@ -64,10 +64,10 @@ describe(Liberty::class, function () {
                 'term_current_employment' => 1,
                 'term_previous_employment' => 10,
                 'credit_history' => 'Paid Infringements',
-                'residential_status' => 'Mortagage - Owner Occupied',
+                'residential_status' => 'Mortgage - Owner Occupied',
                 'term_current_residential' => 27,
             ],
-            5000.0,
+            0.0,
         ],
         'No inputs' => [
             [

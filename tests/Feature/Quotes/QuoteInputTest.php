@@ -6,7 +6,7 @@ use App\Enums\YesNo;
 use App\Quotes\Data\Input;
 use Tests\TestCase;
 
-uses(TestCase::class);
+uses(TestCase::class)->group('Quotes');
 
 describe(Input::class, function () {
     it('accepts date of birth in Y-m-d format', function () {
@@ -34,24 +34,18 @@ describe(Input::class, function () {
     });
 
     it('handles credit score', function (
-        bool $hasCreditScore,
         mixed $creditScore,
-        bool $expectedHasCreditScore,
         int $expectedCreditScore,
     ) {
         expect(Input::fromArray([
-            'has_credit_score' => $hasCreditScore,
             'credit_score_range' => $creditScore,
-        ]))
-            ->hasCreditScore->toBe($expectedHasCreditScore)
-            ->creditScoreRange->toBe($expectedCreditScore);
+        ]))->creditScoreRange->toBe($expectedCreditScore);
     })->with([
-        'Has credit score' => [true, 800, true, 800],
-        'Has no credit score' => [false, 123, false, 0],
-        'Valid string value' => [true, '123', true, 123],
-        'Zero value' => [true, 0, true, 0],
-        'Null value' => [true, null, true, 0],
-        'Empty string value' => [true, '', true, 0],
+        'Has credit score' => [800, 800],
+        'Valid string value' => ['123', 123],
+        'Zero value' => [0, 0],
+        'Null value' => [null, 0],
+        'Empty string value' => ['', 0],
     ]);
 
     it('calculates abn registered term when date is provided', function () {

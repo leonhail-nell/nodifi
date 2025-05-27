@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Enums\YesNo;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
@@ -990,103 +991,89 @@ class Liberty extends Institution implements Definitions
     {
         $risk = [];
 
-        // employment type
+        // employment type=IF(Inputs!C85="Casual",IF(Inputs!C27<700,4,3),1)
         if ($this->input['employment_type'] == 'Casual') {
-            if ($this->input['credit_score_range'] < 700) {
-                $risk['employment_type'] = 4;
-            } else {
-                $risk['employment_type'] = 3;
-            }
+            $risk['employment_type'] = $this->input->creditScoreRange < 700 ? 4 : 3;
         } else {
             $risk['employment_type'] = 1;
         }
 
-        // employment term
-        if (isset($this->input['term_current_employment']) && isset($this->input['term_previous_employment'])) {
-            $total_employment_term = (float) ($this->input['term_current_employment'] ?: 0) + ($this->input['term_previous_employment'] ?: 0);
-
-            if (($this->input['term_current_employment'] == 0 && $this->input['term_previous_employment'] == 0) ||
-                ($this->input['term_current_employment'] == '' && $this->input['term_previous_employment'] == '')
-            ) {
-                $risk['employment_term'] = 1;
-            } elseif ($this->input['term_current_employment'] >= 6 && $total_employment_term >= 36) {
-                $risk['employment_term'] = 1;
-            } elseif ($total_employment_term >= 36) {
-                $risk['employment_term'] = 2;
-            } else {
-                $risk['employment_term'] = 4;
-            }
-        } else {
+        // employment term=IF(AND(Inputs!I20=0,Inputs!K20=0),1,IF(AND(Inputs!I20>=6,(Inputs!I20+Inputs!K20)>=36),1,IF((Inputs!I20+Inputs!K20)>=36,2,4)))
+        if ($this->input->termCurrentEmployment === 0 && $this->input->termPreviousEmployment === 0) {
             $risk['employment_term'] = 1;
-        }
-
-        if ($this->input['credit_score_range'] >= 741) {
-            $risk['credit_score_range'] = 1;
-        } elseif ($this->input['credit_score_range'] >= 621 || $this->input['credit_score_range'] == 0) {
-            $risk['credit_score_range'] = 2;
-        } elseif ($this->input['credit_score_range'] >= 461) {
-            $risk['credit_score_range'] = 3;
         } else {
-            $risk['credit_score_range'] = 4;
+            $total_employment_term = $this->input->termCurrentEmployment + $this->input->termPreviousEmployment;
+
+            $risk['employment_term'] = match (true) {
+                $this->input->termCurrentEmployment >= 6 && $total_employment_term >= 36 => 1,
+                $total_employment_term >= 36 => 2,
+                default => 4,
+            };
         }
 
-        // credit history=IF(Inputs!C86="No Infringements",1,IF(Inputs!C86="Paid Infringements",3,4))
-        if ($this->input['previous_bankrupt'] == 'Yes') {
-            $risk['credit_history'] = 4;
-        } elseif ($this->input['credit_history'] == 'No Infringements') {
-            $risk['credit_history'] = 0;
-        } elseif ($this->input['credit_history'] == 'Paid Infringements') {
-            $risk['credit_history'] = 3;
-        } else {
-            $risk['credit_history'] = 4;
-        }
+        // credit score=IF(Inputs!C27>=741,1,IF(OR(Inputs!C27>=621,Inputs!C27=0),2,IF(Inputs!C27>=461,3,4)))
+        $risk['credit_score_range'] = match (true) {
+            $this->input->creditScoreRange >= 741 => 1,
+            $this->input->creditScoreRange >= 621 || $this->input->creditScoreRange == 0 => 2,
+            $this->input->creditScoreRange >= 461 => 3,
+            default => 4,
+        };
 
-        // SCORE BEFORE RESIDENCE
-        $risk['score_before_residence_type'] = min($risk['employment_type'], $risk['employment_term'], $risk['credit_score_range']) + $risk['credit_history'];
+        // credit history=IF(Inputs!C22="Yes",4,IF(Inputs!C21="No Infringements",0,IF(Inputs!C21="Paid Infringements",3,4)))
+        $risk['credit_history'] = match (true) {
+            $this->input->previousBankrupt === YesNo::Yes => 4,
+            $this->input->creditHistory == 'No Infringements' => 0,
+            $this->input->creditHistory == 'Paid Infringements' => 3,
+            default => 4,
+        };
 
-        // Residence Type
+        // score before residence=MIN(Q93,Q94,Q95)+Q96
+        $risk['score_before_residence_type'] = min(
+            $risk['employment_type'],
+            $risk['employment_term'],
+            $risk['credit_score_range']
+        ) + $risk['credit_history'];
+
+        // residence type=IF(OR(Inputs!C19="Mortgage",Inputs!C19="Own Outright",Inputs!C30="Yes"),IF(OR(Inputs!I19=0,Inputs!I19>=24),0,1),IF(Inputs!C19="Renter Agent", 1,IF(OR(Inputs!C19="Renter Private",Inputs!C19="Employer Provided"),2,3)))
         if ($this->input->isPropertyOwner()) {
-            if (isset($this->input['term_current_residential']) && $this->input['term_current_residential'] <= 24) {
-                $risk['residence_type'] = ($this->input['term_current_residential'] != 0) ? 1 : 0;
-            } else {
-                $risk['residence_type'] = 0;
-            }
-        } elseif ($this->input->residentialStatus?->isRenterAgent()) {
-            $risk['residence_type'] = 1;
-        } elseif ($this->input->residentialStatus?->isRenterPrivate() || $this->input->residentialStatus?->employerProvided()) {
-            $risk['residence_type'] = 2;
+            $risk['residence_type'] = match (true) {
+                $this->input->termCurrentResidential === 0 || $this->input->termCurrentResidential >= 24 => 0,
+                default => 1,
+            };
         } else {
-            $risk['residence_type'] = 3;
+            $risk['residence_type'] = match (true) {
+                $this->input->residentialStatus?->isRenterAgent() === true => 1,
+                in_array($this->input->residentialStatus, [
+                    ResidentialSituation::renterPrivate(),
+                    ResidentialSituation::employerProvided(),
+                ]) => 2,
+                default => 3,
+            };
         }
 
-        // Credit Score Add on
-        if ($risk['residence_type'] == 0) {
-            $risk['credit_score_add_on'] = $risk['credit_score_range'];
-        } else {
-            $risk['credit_score_add_on'] = $risk['credit_score_range'] + 1;
-        }
+        // Credit Score Add on=IF(Q99=0,Q95,Q95+1)
+        $risk['credit_score_add_on'] = match (true) {
+            $risk['residence_type'] === 0 => $risk['credit_score_range'],
+            default => $risk['credit_score_range'] + 1,
+        };
 
-        // SCORE AFTER RESIDENCE
+        // score after residence=Q98+Q99
         $risk['score_after_residence_type'] = $risk['credit_score_add_on'] + $risk['residence_type'];
 
-        // Risk Grade Lookup
+        // risk grade lookup=IF(Q100>6,6,Q100)
         $risk['risk_grade_lookup'] = min($risk['score_after_residence_type'], 6);
 
-        // Risk Grade =VLOOKUP(Q97,P101:Q106,2,FALSE)
+        // risk grade=VLOOKUP(Q101,P105:Q110,2,FALSE)
         $lookup = [1 => 'AAA', 2 => 'AA', 3 => 'A+', 4 => 'A', 5 => 'B', 6 => 'C'];
 
         $risk['risk_grade'] = $lookup[$risk['risk_grade_lookup']];
 
         return $risk;
-    }// end of risk table
+    }
 
     private function getApplicableColumn()
     {
         $risk = $this->getConsumerRiskTable();
-
-        // print_r($risk['score_after_residence_type']);
-
-        // die();
 
         $risk_grade = $risk['score_after_residence_type'] + 2;
 
