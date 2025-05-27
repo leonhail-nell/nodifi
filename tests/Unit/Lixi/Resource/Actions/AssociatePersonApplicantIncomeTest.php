@@ -71,3 +71,37 @@ it('does not associate income with no kind', function () {
 
     expect($person->incomes()->count())->toBe(0);
 });
+
+it('associates gross annual income correctly', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-28047-asset-finance')));
+
+    $traveler->setFamResource(
+        'Family_10851178',
+        ($person = $application->people()->save(Person::factory()->make()))->getKey()
+    );
+
+    $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
+
+    expect($person->incomes->first())
+        ->net_income->toBeNull()
+        ->gross_annual_income->toBe(151_000.0);
+});
+
+it('associates gross annual income when frequency is not annual correctly', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/engagement-28109-asset-finance')));
+
+    $traveler->setFamResource(
+        'Family_10875324',
+        ($person = $application->people()->save(Person::factory()->make()))->getKey()
+    );
+
+    $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
+
+    expect($person->incomes->first())
+        ->net_income->toBeNull()
+        ->gross_annual_income->toBe(60_000.0);
+});

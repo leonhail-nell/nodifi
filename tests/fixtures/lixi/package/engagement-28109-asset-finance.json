@@ -1,0 +1,272 @@
+{
+  "Package": {
+    "@ProductionData": "Yes",
+    "@UniqueID": "Engagement-28109-AssetFinance",
+    "Content": {
+      "Application": {
+        "@UniqueID": "Engagement-28109-AssetFinance",
+        "Address": [
+          {
+            "@AustralianPostCode": "3020",
+            "@AustralianState": "VIC",
+            "@City": "Sunshine",
+            "@Country": "AU",
+            "@Latitude": -37.7875356,
+            "@Longitude": 144.8444464,
+            "@Suburb": "Sunshine",
+            "@Type": "Standard",
+            "@UniqueID": "Address_14512315",
+            "Standard": {
+              "@StreetName": "Nixon",
+              "@StreetNumber": "23",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3020",
+            "@AustralianState": "VIC",
+            "@City": "Sunshine",
+            "@Country": "AU",
+            "@Latitude": -37.7875356,
+            "@Longitude": 144.8444464,
+            "@Suburb": "Sunshine",
+            "@Type": "Standard",
+            "@UniqueID": "Address_14512315",
+            "Standard": {
+              "@StreetName": "Nixon",
+              "@StreetNumber": "23",
+              "@StreetType": "Street"
+            }
+          },
+          {
+            "@AustralianPostCode": "3128",
+            "@AustralianState": "VIC",
+            "@City": "Box Hill",
+            "@Country": "AU",
+            "@Latitude": -37.8190429,
+            "@Longitude": 145.1247372,
+            "@Suburb": "Box Hill",
+            "@Type": "Standard",
+            "@UniqueID": "Address_10192227",
+            "Standard": {
+              "@StreetNumber": "990"
+            }
+          },
+          {
+            "@AustralianPostCode": "3000",
+            "@AustralianState": "VIC",
+            "@City": "Melbourne",
+            "@Country": "AU",
+            "@Latitude": -37.8152065,
+            "@Longitude": 144.963937,
+            "@Suburb": "Melbourne",
+            "@UniqueID": "Address_3385910"
+          },
+          {
+            "@AustralianPostCode": "4000",
+            "@AustralianState": "QLD",
+            "@City": "BRISBANE CITY",
+            "@Country": "AU",
+            "@Latitude": -27.4676885,
+            "@Longitude": 153.0303725,
+            "@Suburb": "BRISBANE CITY",
+            "@Type": "Standard",
+            "@UniqueID": "Address_807535",
+            "Standard": {
+              "@Level": "26",
+              "@StreetName": "EAGLE",
+              "@StreetNumber": "111",
+              "@StreetType": "Street"
+            }
+          }
+        ],
+        "BusinessChannel": {},
+        "Household": [
+          {
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 0,
+            "@UniqueID": "Family_8690275",
+            "ExpenseDetails": {}
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@AmountRequested": 0,
+            "@LoanType": "Term Loan",
+            "@LVR": 0,
+            "@Secured": "Yes",
+            "@TaxDeductible": "No",
+            "Borrowers": {},
+            "FeaturesSelected": {
+              "@ChequeBook": "No",
+              "@CreditCard": "No",
+              "@RateLock": "No",
+              "@Redraw": "No"
+            },
+            "ProposedRepayment": {
+              "RegularRepayment": [
+                {
+                  "@Frequency": "Monthly"
+                }
+              ]
+            },
+            "Term": {
+              "@PaymentType": "Principal and Interest",
+              "@TotalTermType": "Total Term",
+              "@TotalTermUnits": "Years"
+            }
+          }
+        ],
+        "Overview": {
+          "@ApplicationType": "Loan",
+          "@BrokerApplicationReferenceNumber": "28109",
+          "@IsBridgingFinance": "No"
+        },
+        "PersonApplicant": [
+          {
+            "@ApplicantType": "Borrower",
+            "@CRMReferenceNumber": "10875324",
+            "@DateOfBirth": "1975-02-02",
+            "@FirstHomeBuyer": "No",
+            "@Gender": "Female",
+            "@HasPreviousName": "No",
+            "@IsExistingCustomer": "No",
+            "@MaritalStatus": "Single",
+            "@MonthsInCurrentProfession": 1,
+            "@PrimaryApplicant": "Yes",
+            "@ResidencyStatus": "Non Resident",
+            "@UnderstandApplication": "Yes",
+            "@UniqueID": "Family_10875324",
+            "@x_Household": "Family_8690275",
+            "@YearsInCurrentProfession": 7,
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "CurrentAddress": {
+                "@x_MailingAddress": "Address_14512315",
+                "@x_ResidentialAddress": "Address_14512315",
+                "Duration": {
+                  "@Length": 0,
+                  "@Units": "Months"
+                }
+              },
+              "EmailAddress": [
+                {
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@AustralianDialingCode": "04",
+                "@CountryCode": "61",
+                "@Number": "0499999999"
+              }
+            },
+            "Employment": [
+              {
+                "PAYG": {
+                  "@Basis": "Full Time",
+                  "@Occupation": "Firefighter",
+                  "@OnProbation": "No",
+                  "@PositionTitle": "Firefighter",
+                  "@StartDate": "2018-04-07",
+                  "@Status": "Primary",
+                  "@UniqueID": "Employment_6175072",
+                  "@x_Employer": "EmployerCompany_6175072",
+                  "Duration": {
+                    "@Length": 85,
+                    "@Units": "Months"
+                  },
+                  "Income": {
+                    "@GrossRegularOvertimeAmountConditionOfEmployment": "No",
+                    "@GrossSalaryAmount": 5000,
+                    "@GrossSalaryFrequency": "Monthly",
+                    "@WorkAllowanceAmountConditionOfEmployment": "No"
+                  }
+                }
+              }
+            ],
+            "PersonName": {
+              "@FirstName": "Maria",
+              "@KnownAs": "Maria",
+              "@MiddleNames": "",
+              "@Surname": "Bourne"
+            },
+            "Privacy": {
+              "@AllowCreditBureauIdentityCheck": "Yes",
+              "@AllowCreditCheck": "No",
+              "@AllowElectronicIdentityCheck": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "ResponsibleLending": {
+              "@AnticipatedChanges": "No"
+            }
+          }
+        ],
+        "SalesChannel": {
+          "@Type": "Mortgage Broker",
+          "Aggregator": {
+            "@ABN": "67632405504",
+            "@LicenceNumber": "517192",
+            "@LicenceType": "ACL",
+            "@UniqueID": "Aggregator_2",
+            "Contact": {
+              "@Email": "customerservice@loanmarket.test",
+              "@x_Address": "Address_807535",
+              "OfficePhone": {
+                "@Number": "1800 763 486 (free call)"
+              }
+            }
+          },
+          "Company": {
+            "@ABN": "22222222222",
+            "@CompanyName": "Ultimo Finance Pty Ltd",
+            "@LicenceNumber": "517192"
+          },
+          "LoanWriter": {
+            "@FirstName": "Sandra",
+            "@Surname": "Ultimo",
+            "@UniqueID": "Family_8110073",
+            "Contact": {
+              "@Email": "sandra@ultimo.test",
+              "@x_Address": "Address_3385910",
+              "Fax": {
+                "@Number": ""
+              },
+              "Mobile": {
+                "@Number": "0000000000"
+              },
+              "OfficePhone": {
+                "@Number": ""
+              }
+            }
+          }
+        },
+        "Summary": {
+          "Fee": [
+            {
+              "@CapitaliseFee": "No",
+              "@PayFeesFrom": "Account",
+              "@Type": "LMI"
+            }
+          ],
+          "LoanToValuationRatio": {}
+        }
+      },
+      "NeedsAnalysis": {}
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Publisher": {},
+    "Recipient": [
+      {}
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.81"
+    }
+  }
+}

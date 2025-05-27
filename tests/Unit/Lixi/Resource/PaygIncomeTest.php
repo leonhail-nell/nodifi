@@ -26,7 +26,7 @@ it('calculates net monthly work allowance', function () {
     ], $income->toNodifi());
 });
 
-it('calculates net monthly salary', function () {
+it('calculates net monthly salary but does not include it when mapping to nodifi', function () {
     $income = new Income([
         '@GrossSalaryAmount' => 500.00,
         '@GrossSalaryFrequency' => 'Weekly',
@@ -34,9 +34,7 @@ it('calculates net monthly salary', function () {
 
     expect($income->netMonthlyAmount())->toBe(2166.67);
 
-    Assert::assertArraySubset([
-        'net_monthly_amount' => 2166.00,
-    ], $income->toNodifi());
+    expect($income->toNodifi())->not->toHaveKey('net_monthly_amount');
 });
 
 it('calculates net monthly bonus', function () {
@@ -86,9 +84,7 @@ it('calculates net income', function () {
 
     expect($income->netAnnualIncome())->toBe(57026.10);
 
-    Assert::assertArraySubset([
-        'net_income' => 57026.00,
-    ], $income->toNodifi());
+    expect($income->toNodifi())->not->toHaveKey('net_income');
 });
 
 it('calculates bonus income', function () {
@@ -122,7 +118,7 @@ it('handles null income inputs', function (string $method, string $field) {
 dataset('nullIncomeInputProvider', function () {
     yield 'Work allowance' => ['netMonthlyWorkAllowance', 'work_allowance_net_monthly'];
 
-    yield 'Salary' => ['netMonthlyAmount', 'net_monthly_amount'];
+    yield 'Salary' => ['grossAnnualIncome', 'gross_annual_income'];
 
     yield 'Bonus' => ['netMonthlyBonus', 'bonus_monthly_net'];
 
