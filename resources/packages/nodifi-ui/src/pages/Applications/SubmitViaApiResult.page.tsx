@@ -1,9 +1,5 @@
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
   Alert,
   AlertTitle,
   Box,
@@ -201,18 +197,12 @@ export const SubmitViaApiResult = (): ReactElement => {
                     ))}
                   </List>
                 ) : lenderSubmission.failureReason ? (
-                  <Accordion>
-                    <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                      {lenderSubmission.failureReason}
-                    </AccordionSummary>
-                    <AccordionDetails>
-                      <Box p={2} bgcolor={'grey.50'} borderRadius={1}>
-                        <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
-                          {JSON.stringify(lenderSubmission?.submissionResponse)}
-                        </Typography>
-                      </Box>
-                    </AccordionDetails>
-                  </Accordion>
+                  <Stack spacing={1}>
+                    <Typography>{lenderSubmission.failureReason}</Typography>
+                    <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
+                      {JSON.stringify(lenderSubmission?.submissionResponse)}
+                    </Typography>
+                  </Stack>
                 ) : (
                   <Box p={2} bgcolor={'grey.50'} borderRadius={1}>
                     <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>

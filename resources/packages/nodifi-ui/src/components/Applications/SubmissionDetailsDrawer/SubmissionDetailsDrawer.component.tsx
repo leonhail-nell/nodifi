@@ -1,18 +1,6 @@
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import Sync from '@mui/icons-material/Sync';
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Box,
-  Chip,
-  List,
-  ListItem,
-  ListItemText,
-  Stack,
-  Typography,
-} from '@mui/material';
+import { Box, Chip, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
 import { NodifiEnumValuesLenderSubmissionStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
@@ -142,16 +130,12 @@ export const SubmissionDetailsDrawer = ({ submission }: SubmissionDetailsDrawerP
                   ))}
                 </List>
               ) : submission.failureReason ? (
-                <Accordion>
-                  <AccordionSummary expandIcon={<ExpandMoreIcon />}>{submission.failureReason}</AccordionSummary>
-                  <AccordionDetails>
-                    <Box p={2} bgcolor={'grey.50'} borderRadius={1}>
-                      <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
-                        {JSON.stringify(submission?.submissionResponse)}
-                      </Typography>
-                    </Box>
-                  </AccordionDetails>
-                </Accordion>
+                <Stack spacing={1}>
+                  <Typography>{submission.failureReason}</Typography>
+                  <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
+                    {JSON.stringify(submission?.submissionResponse)}
+                  </Typography>
+                </Stack>
               ) : (
                 <Box p={2} bgcolor={'grey.50'} borderRadius={1}>
                   <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
