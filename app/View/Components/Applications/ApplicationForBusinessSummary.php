@@ -19,10 +19,11 @@ class ApplicationForBusinessSummary extends BaseLoanDetailsSummary
     public function render(): View|Closure|string
     {
         $primaryApplicant = $this->application->primaryBusiness();
+        $applicantName = ($this->application->primaryBusiness()?->name() ?? $this->application->primaryApplicant()?->name()) ?: 'Unknown Applicant';
         $loan = $this->application->loan;
 
         return view('components.applications.application-for-business-summary', [
-            'applicantName' => $primaryApplicant?->name() ?? 'Applicant Name Not Provided',
+            'applicantName' => $applicantName,
             'applicantAbn' => filled($primaryApplicant?->abn_number)
                 ? Abn::make($primaryApplicant->abn_number)->formatted
                 : '',

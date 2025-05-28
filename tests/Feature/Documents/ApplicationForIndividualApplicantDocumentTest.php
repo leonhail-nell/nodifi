@@ -7,6 +7,7 @@ use App\Documents\Documents;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\View\Components\Applications\ApplicationForBusinessSummary;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)->group('Documents');
@@ -62,3 +63,13 @@ it('generates a pdf with an empty application', function () {
         conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
+
+it('uses the correct name for a sole trader application', function () {
+    $application = Application::factory()->commercialSoleTrader()->create()->refresh();
+
+    $data = app(ApplicationForBusinessSummary::class, [
+        'application' => $application,
+    ])->render()->getData();
+
+    expect($data['applicantName'])->toBe($application->primaryApplicant()->name);
+});
