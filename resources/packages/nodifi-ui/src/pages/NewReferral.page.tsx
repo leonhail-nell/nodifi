@@ -1,5 +1,4 @@
 import PostAddOutlined from '@mui/icons-material/PostAddOutlined';
-import SendOutlined from '@mui/icons-material/SendOutlined';
 import { Link } from 'react-router-dom';
 import { LayoutGrid, NavigationCard, PageContainer, PageContent, PageHeader, PageTitle } from '../components';
 
@@ -21,15 +20,6 @@ export const NewReferral = () => {
               sx={{ height: '100%' }}
             />
           </Link>
-          <NavigationCard
-            id={'lmgAssetFinanceReferral'}
-            icon={SendOutlined}
-            onClick={() => (window.location.href = '/tickflick')}
-            type="vertical"
-            title="Send Referral to LMG Asset Finance"
-            description="Let LMG asset finance handle a referral."
-            sx={{ height: '100%' }}
-          />
         </LayoutGrid>
       </PageContent>
     </PageContainer>
