@@ -37,6 +37,7 @@ use App\Calculators\FinancialScorecards\Controllers\CalculateFinancialScorecardC
 use App\Calculators\FinancialScorecards\Controllers\CalculateIndicativeValuation;
 use App\Calculators\FinancialScorecards\Controllers\FinancialAnalysisController;
 use App\Calculators\LoanCalculators\Controllers as LoanCalculators;
+use App\Calculators\LoanCalculators\Controllers\DownloadAmortisationScheduleCsvController;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\CalculatePropertyDevelopmentFundingWorksheetController;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\DownloadPropertyDevelopmentFundingWorksheetController;
 use App\Calculators\StatementsOfPosition\Controllers\CalculateStatementOfPositionController;
@@ -634,6 +635,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::prefix('loan-calculators')->name('loan-calculators.')->group(function () {
         Route::post('/', LoanCalculators\StoreLoanCalculatorController::class)->name('store');
         Route::get('/{calculator}', LoanCalculators\GetLoanCalculatorController::class)->name('show');
+        Route::get('/{calculator}/download', DownloadAmortisationScheduleCsvController::class)->name('download');
         Route::patch('/{calculator}', LoanCalculators\UpdateLoanCalculatorController::class)->name('update');
         Route::delete('/{calculator}', LoanCalculators\DeleteLoanCalculatorController::class)->name('delete');
     });
