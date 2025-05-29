@@ -58,6 +58,8 @@ class CompanyFileCurrentData extends EquifaxResponseData
         public DataCollection $charges,
 
         public Collection $generalMessages,
+
+        public bool $adversePresent,
     ) {}
 
     public static function fromCompanyFileCurrent(string $xml): self
@@ -128,6 +130,7 @@ class CompanyFileCurrentData extends EquifaxResponseData
             generalMessages: collect(self::toInnerArrayItem($generalMessages))->map(
                 fn ($generalMessage) => trim(Arr::get($generalMessage, 'cfc:message-string', ''))
             ),
+            adversePresent: filter_var(Arr::get($company, 'ns5:credit-data.ns5:adverse-present') ?: false, FILTER_VALIDATE_BOOLEAN),
         );
     }
 

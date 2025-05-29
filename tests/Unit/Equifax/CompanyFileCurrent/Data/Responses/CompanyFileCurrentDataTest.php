@@ -33,7 +33,8 @@ it('maps company file current data correctly', function () {
         ->financialReports->toHaveCount(1)
         ->annualReturns->toHaveCount(1)
         ->charges->toHaveCount(1)
-        ->generalMessages->toHaveCount(1);
+        ->generalMessages->toHaveCount(1)
+        ->adversePresent->toBeTrue();
 });
 
 it('maps general messages correctly', function (

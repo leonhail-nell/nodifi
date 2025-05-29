@@ -10,6 +10,8 @@
 <body>
     @include('pdf.equifax.company-file-current.business-details', ['details' => $companyFileCurrentData])
 
+    @include('pdf.equifax.company-file-current.credit-data', ['adversePresent' => $companyFileCurrentData->adversePresent])
+
     @include('pdf.equifax.company-file-current.directors', ['officers' => $companyFileCurrentData->officers])
 
     @include('pdf.equifax.company-file-current.shares', ['shareHoldings' => $companyFileCurrentData->shareHoldings])
