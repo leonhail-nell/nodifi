@@ -214,7 +214,6 @@ class AssociateLead extends LixiAction
     {
         Created::dispatch($lead);
 
-
         if (filled($lead->application) && $lead->application->group?->usesNodifiCrm() && $lead->form?->isMyCrmTickFlick()) {
             defer(fn () => match (in_array($this->traveler->getReferralHub()?->id ?: '', config('referral-hubs.hub_ids_direct_opportunity_creation'))) {
                 true => PushApplicationToNodifiCrm::dispatch($lead->application),
@@ -226,11 +225,11 @@ class AssociateLead extends LixiAction
     /**
      * @return array{'introducer_first_name': ?string, 'introducer_last_name': ?string, 'introducer_email': ?string, 'introducer_phone': ?string, 'introducer_business_name': ?string, 'introducer_business_abn': ?string}
      */
-    private function nodifiIntroducer(string $email): array
+    private function nodifiIntroducer(string $identifier): array
     {
         $introducer = User::query()
             ->with('defaultGroup:id,name,abn')
-            ->where('email', $email)
+            ->where('email', $identifier)->orWhere('id', $identifier)
             ->select('default_group_id', 'first_name', 'last_name', 'email', 'phone')
             ->firstOrFail();
 

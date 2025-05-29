@@ -1127,7 +1127,7 @@ class ApplicationFactory extends Factory
             $income->save();
 
             $application->purchases()->save(
-                Purchase::factory()->make()
+                Purchase::factory()->heavyVehicle()->make()
             );
 
             $application->box()->save(

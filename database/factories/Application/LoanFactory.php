@@ -299,6 +299,7 @@ class LoanFactory extends Factory
             'actual_lender_quote_algorithm_slug' => 'nod-asset-angle',
             'lender_pepper_risk_tier' => 'A',
             'actual_writing_rate' => 9.39,
+            'regular_repayment' => 900.00,
         ]);
     }
 

@@ -8,14 +8,17 @@ use App\Http\Controllers\Api\Integrations\CreateLixiApplicationController;
 use App\Http\Requests\Api\Integrations\ClientGroupFormRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use App\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\postJson;
 
 uses(
@@ -197,5 +200,55 @@ describe(CreateLixiApplicationController::class, function () {
             ->and($application->people->first()->currentIncome())
             ->business_name->toBe('TEST')
             ->contact_person_direct_mobile->toBe('0451111111');
+    });
+
+    it('handles introducer correctly', function () {
+        Storage::fake();
+
+        /** @var \App\Models\Passport\Client */
+        $client = test()->createClient();
+
+        Passport::actingAsClient(client: $client, scopes: [
+            Scope::LoanOptionsIntegration->value,
+        ]);
+
+        $group = Group::factory()->hasAttached($client)->create();
+        $user = User::factory()->active()->hasAttached($group)->create([
+            'email' => 'loan.options@nodifi.test',
+        ]);
+
+        $introducer = User::factory()->active()->withDefaultGroup([
+            'name' => 'John Deere Limited',
+            'abn' => '21008671725',
+        ])->create([
+            'first_name' => 'John',
+            'last_name' => 'Deere',
+            'email' => 'john.deere@loanoptions.test',
+            'phone' => '1800533373', // 1800JDEERE
+        ]);
+
+        $fixture = $this->fixture('lixi/package/loan-options-minimal-package');
+        Arr::set($fixture, 'Package.Content.Application.SalesChannel.Introducer.@ContactName', $introducer->name);
+        Arr::set($fixture, 'Package.Content.Application.SalesChannel.Introducer.@IntroducerID', $introducer->id);
+
+        postJson(
+            uri: route('client.integrations.lixi.applications.create'),
+            data: [
+                'data' => $fixture,
+            ],
+            headers: [
+                RequestHeader::NodifiGroupId->value => $group->id,
+                RequestHeader::NodifiUserId->value => $user->id,
+                RequestHeader::RequestId->value => '1CMjP3WQ8fQ8t2pHBRGMvn',
+            ])->assertCreated();
+
+        assertDatabaseHas(Lead::class, [
+            'introducer_first_name' => 'John',
+            'introducer_last_name' => 'Deere',
+            'introducer_email' => 'john.deere@loanoptions.test',
+            'introducer_phone' => '1800533373',
+            'introducer_business_name' => 'John Deere Limited',
+            'introducer_business_abn' => '21008671725',
+        ]);
     });
 });
