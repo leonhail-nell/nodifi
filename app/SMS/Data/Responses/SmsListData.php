@@ -6,6 +6,7 @@ namespace App\SMS\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\Application;
+use App\SMS\Enums\SmsStatus;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\PaginatedDataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -18,6 +19,7 @@ class SmsListData extends Data
     public function __construct(
         public string $defaultRecipientId,
         public string $smsSender,
+        public bool $hasMessageSending,
         #[DataCollectionOf(SmsData::class)]
         public PaginatedDataCollection $messages,
     ) {}
@@ -32,6 +34,7 @@ class SmsListData extends Data
         return new static(
             defaultRecipientId: $application->primaryApplicant()?->id ?: $availableRecipients->first()?->id ?: '',
             smsSender: $application->sms_sender ?: self::DEFAULT_SMS_SENDER,
+            hasMessageSending: $application->smsMessages()->where('status', SmsStatus::Sending->value)->exists(),
             messages: $smsCollection,
         );
     }

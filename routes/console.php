@@ -1,6 +1,7 @@
 <?php
 
 use App\Console\Commands\BidDocumentReport;
+use App\Console\Commands\CheckSMSStatus;
 use App\Console\Commands\ExpirePrivacyDisclosures;
 use App\Console\Commands\SynchroniseProductBible;
 use Illuminate\Foundation\Inspiring;
@@ -31,3 +32,9 @@ Schedule::command('tenants:run "app:nodificrm:sync" --tenants=386db926-eb40-433a
 Schedule::command('tenants:run "report:equifax-billing-report" --tenants=386db926-eb40-433a-8b5f-9db690056e41')
     ->environments(['production'])
     ->monthlyOn(1, '05:00')->timezone('Australia/Adelaide');
+
+// Check SMS Magic status five seconds for production tenant
+Schedule::command(CheckSMSStatus::class, ['386db926-eb40-433a-8b5f-9db690056e41'])
+    ->environments(['production'])
+    ->everyFiveSeconds()
+    ->timezone('Australia/Adelaide');

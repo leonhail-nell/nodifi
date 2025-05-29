@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\SMS\SaloonRequests;
 
 use App\SMS\Connector\MagicSMSConnector;
-use App\SMS\Data\SaloonResponses\SmsMagicSendData;
+use App\SMS\Data\SaloonResponses\SmsMagicSend;
 use Illuminate\Support\Str;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
@@ -41,9 +41,9 @@ class SendSMSRequest extends Request implements HasBody
         return '/sms/send';
     }
 
-    public function createDtoFromResponse(SaloonResponse $response): SmsMagicSendData
+    public function createDtoFromResponse(SaloonResponse $response): SmsMagicSend
     {
-        return SmsMagicSendData::fromSmsMagicSendResponse($response->json());
+        return SmsMagicSend::fromSmsMagicSendResponse($response->json());
     }
 
     protected function defaultBody(): array

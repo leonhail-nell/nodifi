@@ -1,0 +1,16 @@
+{
+    "statusCode": 200,
+    "headers": {
+      "Date": ["Tue, 6 Jun 2024 09:16:01 GMT"],
+      "Content-Type": ["application/json"],
+      "Content-Length": ["105"],
+      "Connection": ["keep-alive"],
+      "Server": ["nginx/1.10.3 (Ubuntu)"],
+      "X-XSS-Protection": ["1; mode=block"],
+      "X-Content-Type-Options": ["nosniff"],
+      "Content-Security-Policy": ["default-src 'self'"],
+      "Access-Control-Allow-Origin": ["*"]
+    },
+    "data": "[\n{\n    \"status\": \"Delivered\",\n    \"delivered_on\": \"2024-06-05 22:50:19\",\n    \"sms_id\": \"021d4910-658a-4d5c-b253-f8ee5c78e252\"\n}, {\n    \"status\": \"Delivered\",\n    \"delivered_on\": \"2024-06-05 22:50:19\",\n    \"sms_id\": \"021d4910-658a-4d5c-b253-f8ee5c78e253\"\n}, {\n    \"status\": \"Delivered\",\n    \"delivered_on\": \"2024-06-05 22:50:19\",\n    \"sms_id\": \"021d4910-658a-4d5c-b253-f8ee5c78e254\"\n}\n]"
+  }
+  

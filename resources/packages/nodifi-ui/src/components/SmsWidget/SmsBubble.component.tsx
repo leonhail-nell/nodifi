@@ -11,6 +11,7 @@ export interface SmsBubbleProps {
 export const SmsBubble = ({ sms }: SmsBubbleProps) => {
   const showStatusLabel = useMemo(
     () =>
+      sms.status === SMSEnumsSmsStatus.NoCredits ||
       sms.status === SMSEnumsSmsStatus.FailedToSend ||
       sms.status === SMSEnumsSmsStatus.Sending ||
       sms.status === SMSEnumsSmsStatus.WrongNumber,

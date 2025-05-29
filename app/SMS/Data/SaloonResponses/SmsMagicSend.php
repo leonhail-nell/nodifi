@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\SMS\Data\SaloonResponses;
 
-use App\Data\Data;
-
-class SmsMagicSendData extends Data
+final readonly class SmsMagicSend
 {
     public function __construct(
         public string $id,

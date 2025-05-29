@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\SMS\SaloonRequests;
 
 use App\SMS\Connector\MagicSMSConnector;
-use App\SMS\Data\SaloonResponses\SmsMagicStatusData;
-use App\SMS\Enums\SmsStatus;
+use App\SMS\Data\SaloonResponses\SmsMagicStatus;
+use Illuminate\Support\Collection;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
@@ -15,7 +15,6 @@ use Saloon\Traits\Body\HasJsonBody;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 use Saloon\Traits\Request\HasConnector;
 use Saloon\Traits\RequestProperties\HasDelay;
-use Spatie\LaravelData\DataCollection;
 
 class SMSStatusRequest extends Request implements HasBody
 {
@@ -29,7 +28,7 @@ class SMSStatusRequest extends Request implements HasBody
     protected Method $method = Method::POST;
 
     public function __construct(
-        private readonly string $id,
+        private readonly array $ids,
     ) {}
 
     public function defaultHeaders(): array
@@ -45,27 +44,18 @@ class SMSStatusRequest extends Request implements HasBody
     }
 
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\SMS\Data\SaloonResponses\SmsMagicStatusData>
+     * @return \Illuminate\Support\Collection<array-key, \App\SMS\Data\SaloonResponses\SmsMagicStatus>
      */
-    public function createDtoFromResponse(SaloonResponse $response): DataCollection
+    public function createDtoFromResponse(SaloonResponse $response): Collection
     {
-        return SmsMagicStatusData::collection(
-            collect($response->json())
-                ->map(fn (array $smsMagicStatus) => SmsMagicStatusData::fromSmsMagicStatus($smsMagicStatus))
-        );
-    }
-
-    public function hasRequestFailed(SaloonResponse $response): ?bool
-    {
-        $smsMagicResponse = $response->dto()[0];
-
-        return $smsMagicResponse->smsStatus() === SmsStatus::Sending;
+        return collect($response->json())
+            ->map(SmsMagicStatus::fromSmsMagicStatus(...));
     }
 
     protected function defaultBody(): array
     {
         return [
-            'sms_id_list' => [$this->id],
+            'sms_id_list' => $this->ids,
         ];
     }
 

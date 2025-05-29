@@ -8,6 +8,7 @@ use App\Models\Application\Person;
 use App\Models\Application\SmsMessage;
 use App\SMS\Controllers\GetSmsMessagesController;
 use App\SMS\Data\Responses\SmsListData;
+use App\SMS\Enums\SmsStatus;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -186,6 +187,26 @@ describe(GetSmsMessagesController::class, function () {
                     ->and($response->json()['messages']['meta'])
                     ->total->toBe(57)
                     ->current_page->toBe(1);
+            });
+    });
+
+    it('returns a flag for the SMS messages when one is still in a sending state so the FE knows to refetch', function () {
+        SmsMessage::factory()
+            ->for($this->recipient, 'recipient')
+            ->for($this->application, 'application')
+            ->create([
+                'status' => SmsStatus::Sending->value,
+            ]);
+        getJson(
+            route('api.v2.applications.sms.index', $this->application->guid),
+            $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function ($response) {
+                expect($response)
+                    ->toHaveDataStructure(SmsListData::class)
+                    ->and($response->json())
+                    ->hasMessageSending->toBeTrue();
             });
     });
 });

@@ -9,14 +9,14 @@ use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Application\SmsMessage;
 use App\SMS\Enums\SmsStatus;
-use App\SMS\SMS;
+use App\SMS\SMSMagic;
 use Illuminate\Support\Str;
 use RuntimeException;
 
 class SendAndSaveSmsMessage
 {
     public function __construct(
-        private SMS $sms,
+        private SMSMagic $sms,
     ) {}
 
     public function __invoke(
@@ -35,7 +35,7 @@ class SendAndSaveSmsMessage
             new RuntimeException('Person does not have a mobile phone number.')
         );
 
-        $success = $this->sms->send(
+        $smsMagicResponse = $this->sms->queue(
             to: Str::of($person?->mobile_phone ?: $mobileNumber)
                 ->toMobileNumber(true)
                 ->__toString(),
@@ -47,9 +47,10 @@ class SendAndSaveSmsMessage
             SmsMessage::make([
                 'message' => $message,
                 'mobile_number' => $person?->mobile_phone ?: $mobileNumber,
-                'status' => $success ? SmsStatus::Delivered : SmsStatus::FailedToSend,
-                'delivered_on' => $success ? now() : null,
+                'status' => SmsStatus::Sending,
+                'delivered_on' => null,
                 'sms_from_name' => $application->smsSender ?: 'Nodifi',
+                'external_id' => $smsMagicResponse->id,
             ])->recipient()->associate($person)
         );
     }

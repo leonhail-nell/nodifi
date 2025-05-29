@@ -9,7 +9,6 @@ use App\Models\Application\SmsMessage;
 use App\SMS\Actions\SendAndSaveSmsMessage;
 use App\SMS\Enums\SmsStatus;
 use App\SMS\SaloonRequests\SendSMSRequest;
-use App\SMS\SaloonRequests\SMSStatusRequest;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Saloon;
 use Tests\TenantedTestCase;
@@ -22,10 +21,9 @@ beforeEach(function () {
 });
 
 describe(SendAndSaveSmsMessage::class, function () {
-    it('can send an SMS to an arbitrary number SMS Magic and persist it in the database with an external id', function () {
+    it('can send an SMS to an arbitrary number SMS Magic and persist it in the database with an external id set', function () {
         Saloon::fake([
             SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/successful_sms_status'),
         ]);
 
         $application = Application::factory()->create();
@@ -41,17 +39,17 @@ describe(SendAndSaveSmsMessage::class, function () {
             ->and($persistedSms)
             ->toBeInstanceOf(SmsMessage::class)
             ->message->toBe('This is a test of the computers navigational systems.')
-            ->status->toBe(SmsStatus::Delivered)
+            ->status->toBe(SmsStatus::Sending)
+            ->external_id->toBe('021d4910-658a-4d5c-b253-f8ee5c78e252')
             ->mobile_number->toBe('0423350768')
             ->recipient->toBeNull();
 
-        Saloon::assertSentCount(2);
+        Saloon::assertSentCount(1);
     });
 
     it('can send and persist an sms to the recipient if they are associated to the application', function () {
         Saloon::fake([
             SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/successful_sms_status'),
         ]);
 
         $application = Application::factory()->create();
@@ -70,11 +68,12 @@ describe(SendAndSaveSmsMessage::class, function () {
             ->and($persistedSms)
             ->toBeInstanceOf(SmsMessage::class)
             ->message->toBe('This is a test of the computers navigational systems.')
-            ->status->toBe(SmsStatus::Delivered)
+            ->status->toBe(SmsStatus::Sending)
+            ->external_id->toBe('021d4910-658a-4d5c-b253-f8ee5c78e252')
             ->mobile_number->toBe($person->mobile_phone)
             ->recipient->id->toBe($person->id);
 
-        Saloon::assertSentCount(2);
+        Saloon::assertSentCount(1);
     });
 
     it('can handle a person who does not have a mobile number', function () {
@@ -92,38 +91,9 @@ describe(SendAndSaveSmsMessage::class, function () {
         );
     })->throws(RuntimeException::class);
 
-    it('will continue to check the status until it hits the set attempts', function () {
-        Saloon::fake([
-            SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/sending_sms_status'),
-        ]);
-
-        $application = Application::factory()->create();
-        $application->people()->save(
-            $person = Person::factory()->create()
-        );
-
-        $persistedSms = $this->action->__invoke(
-            application: $application,
-            person: $person,
-            message: 'This is a test of the computers navigational systems.'
-        );
-
-        expect($application->refresh()->smsMessages)
-            ->toHaveCount(1)
-            ->and($persistedSms)
-            ->toBeInstanceOf(SmsMessage::class)
-            ->message->toBe('This is a test of the computers navigational systems.')
-            ->mobile_number->toBe($person->mobile_phone)
-            ->recipient->id->toBe($person->id);
-
-        Saloon::assertSentCount(6);
-    });
-
     it('it will handle a mobile with an Australian country code prefix', function () {
         Saloon::fake([
             SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/successful_sms_status'),
         ]);
 
         $application = Application::factory()->create();
@@ -141,13 +111,12 @@ describe(SendAndSaveSmsMessage::class, function () {
             ->toBeInstanceOf(SmsMessage::class)
             ->mobile_number->toBe('+61423350768');
 
-        Saloon::assertSentCount(2);
+        Saloon::assertSentCount(1);
     });
 
     it('it will use the persons mobile number if both are provided', function () {
         Saloon::fake([
             SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/failed_sms_status'),
         ]);
 
         $application = Application::factory()->create();
@@ -170,36 +139,7 @@ describe(SendAndSaveSmsMessage::class, function () {
             ->toBeInstanceOf(SmsMessage::class)
             ->mobile_number->toBe($person->mobile_phone);
 
-        Saloon::assertSentCount(2);
-    });
-
-    it('will handle an failed status response', function () {
-        Saloon::fake([
-            SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/failed_sms_status'),
-        ]);
-
-        $application = Application::factory()->create();
-        $application->people()->save(
-            $person = Person::factory()->create()
-        );
-
-        $persistedSms = $this->action->__invoke(
-            application: $application,
-            person: $person,
-            message: 'This is a test of the computers navigational systems.'
-        );
-
-        expect($application->refresh()->smsMessages)
-            ->toHaveCount(1)
-            ->and($persistedSms)
-            ->toBeInstanceOf(SmsMessage::class)
-            ->message->toBe('This is a test of the computers navigational systems.')
-            ->status->toBe(SmsStatus::FailedToSend)
-            ->mobile_number->toBe($person->mobile_phone)
-            ->recipient->id->toBe($person->id);
-
-        Saloon::assertSentCount(2);
+        Saloon::assertSentCount(1);
     });
 
     it('rejects the recipient if they are not associated to the application.', function () {

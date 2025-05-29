@@ -6,6 +6,7 @@ export const SmsStatusText = {
   [SMSEnumsSmsStatus.FailedToSend]: 'Failed To Send',
   [SMSEnumsSmsStatus.WrongNumber]: 'Wrong Number',
   [SMSEnumsSmsStatus.Delivered]: 'Delivered',
+  [SMSEnumsSmsStatus.NoCredits]: 'No Credits Available',
 };
 
 export const SMS_MAGIC_MAX_CHARACTERS_PER_SMS = 160;

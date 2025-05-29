@@ -7,6 +7,7 @@ namespace App\Models\Application;
 use App\Models\Model;
 use App\SMS\Enums\SmsStatus;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -49,5 +50,11 @@ class SmsMessage extends Model
     public function recipient(): BelongsTo
     {
         return $this->belongsTo(Person::class);
+    }
+
+    public function scopeSending(Builder $query): void
+    {
+        $query->where('status', SmsStatus::Sending)
+            ->whereNotNull('external_id');
     }
 }

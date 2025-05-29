@@ -11,6 +11,7 @@ export interface CreateSmsProps extends StackProps {
   senderId?: string;
   onClickSend?: () => void;
   onClickTemplate?: () => void;
+  isSending?: boolean;
 }
 
 export const CreateSms = ({
@@ -18,6 +19,7 @@ export const CreateSms = ({
   senderId = 'Nodifi',
   onClickSend,
   onClickTemplate,
+  isSending,
   ...rest
 }: CreateSmsProps) => {
   const { register, watch } = useFormContext<CreateSmsSchemaType>();
@@ -49,7 +51,12 @@ export const CreateSms = ({
         {...register('message')}
       />
 
-      <CreateSmsFooter onClickSend={onClickSend} onClickTemplate={onClickTemplate} messageContent={messageWatch} />
+      <CreateSmsFooter
+        onClickSend={onClickSend}
+        onClickTemplate={onClickTemplate}
+        messageContent={messageWatch}
+        isSending={isSending}
+      />
     </Stack>
   );
 };

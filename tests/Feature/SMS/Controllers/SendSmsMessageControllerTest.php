@@ -8,7 +8,6 @@ use App\Models\Application\SmsMessage;
 use App\SMS\Controllers\SendSmsMessageController;
 use App\SMS\Enums\SmsStatus;
 use App\SMS\SaloonRequests\SendSMSRequest;
-use App\SMS\SaloonRequests\SMSStatusRequest;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Saloon;
 use Tests\TenantedTestCase;
@@ -43,7 +42,6 @@ describe(SendSmsMessageController::class, function () {
     it('returns json in the correct format', function () {
         Saloon::fake([
             SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/successful_sms_status'),
         ]);
 
         postJson(
@@ -58,20 +56,19 @@ describe(SendSmsMessageController::class, function () {
             ->tap(function ($response) {
                 expect($response->json())
                     ->message->toBe('Hello, World!')
-                    ->status->toBe(SmsStatus::Delivered->value);
+                    ->status->toBe(SmsStatus::Sending->value);
             });
 
         expect(SmsMessage::first())
             ->recipient->toBeNull()
             ->mobile_number->toBe('0431111111');
 
-        Saloon::assertSentCount(2);
+        Saloon::assertSentCount(1);
     });
 
     it('requires a recipient if a mobile number is not present', function () {
         Saloon::fake([
             SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/successful_sms_status'),
         ]);
 
         $this->application->people()->save(
@@ -90,12 +87,12 @@ describe(SendSmsMessageController::class, function () {
             ->tap(function ($response) {
                 expect($response->json())
                     ->message->toBe('Hello, World!')
-                    ->status->toBe(SmsStatus::Delivered->value);
+                    ->status->toBe(SmsStatus::Sending->value);
             });
 
         expect(SmsMessage::first()->recipient->id)->toBe($person->id);
 
-        Saloon::assertSentCount(2);
+        Saloon::assertSentCount(1);
     });
 
     it('rejects invalid data within the request', function () {
@@ -132,7 +129,6 @@ describe(SendSmsMessageController::class, function () {
     it('takes priority using the person mobile number if both the recipient id and mobile number are provided', function () {
         Saloon::fake([
             SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-            SMSStatusRequest::class => MockResponse::fixture('sms/successful_sms_status'),
         ]);
 
         $this->application->people()->save(
@@ -152,11 +148,11 @@ describe(SendSmsMessageController::class, function () {
             ->tap(function ($response) {
                 expect($response->json())
                     ->message->toBe('Hello, World!')
-                    ->status->toBe(SmsStatus::Delivered->value);
+                    ->status->toBe(SmsStatus::Sending->value);
             });
 
         expect(SmsMessage::first()->recipient->id)->toBe($person->id);
 
-        Saloon::assertSentCount(2);
+        Saloon::assertSentCount(1);
     });
 });

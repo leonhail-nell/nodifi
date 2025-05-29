@@ -16,6 +16,8 @@ enum SmsStatus: string
 
     case FailedToSend = 'Failed to Send';
 
+    case NoCredits = 'No Credits';
+
     case Sending = 'Sending';
 
     case Sent = 'Sent';

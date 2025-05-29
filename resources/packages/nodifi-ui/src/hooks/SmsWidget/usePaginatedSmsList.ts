@@ -19,6 +19,14 @@ export const usePaginatedSmsList = (
       return clientApi.get(`applications/${application}/sms?${params.toString()}`);
     },
     enabled: !!application,
+    refetchInterval: (data?: App.SMS.Data.Responses.SmsListData) => {
+      if (data?.hasMessageSending) {
+        return 5000;
+      }
+
+      return false;
+    },
+    refetchIntervalInBackground: true,
     ...options,
   });
 
