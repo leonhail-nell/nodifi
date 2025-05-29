@@ -21,7 +21,7 @@ class Incomes extends Component
         return view('components.applications.incomes', [
             'person' => $this->person,
             'totalMonthlyIncome' => $this->person->total_monthly_income,
-            'currentIncomes' => $this->person->incomes->filter(fn (Income $income) => $income->isCurrent()),
+            'currentIncomes' => $this->person->incomes->reject(fn (Income $income) => $income->isPrevious()),
             'previousIncomes' => $this->person->incomes->filter(fn (Income $income) => $income->isPrevious()),
         ]);
     }
