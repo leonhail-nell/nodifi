@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Enablement\Http\Controllers;
 
 use App\Actions\Applications\SubmitToLender;
-use App\Data\Applications\ApplicationData;
+use App\Data\Applications\LenderSubmissionData;
 use App\Models\Application\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -19,11 +19,14 @@ class SubmitToLenderController
     ) {
         Gate::denyIf($application->isClosed());
 
-        return ApplicationData::fromApplication(
-            $submitToLender(
-                request: $request,
-                application: $application
-            )
+        $application = $submitToLender(
+            request: $request,
+            application: $application
         );
+
+        /** @var \App\Models\Application\LenderSubmission $lenderSubmission */
+        $lenderSubmission = $application->lenderSubmission;
+
+        return LenderSubmissionData::fromLenderSubmission($lenderSubmission);
     }
 }
