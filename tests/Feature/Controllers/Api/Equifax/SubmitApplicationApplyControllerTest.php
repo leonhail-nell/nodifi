@@ -135,6 +135,7 @@ describe(SubmitApplicationApplyController::class, function () {
                 'lastName' => 'Smith',
                 'dateOfBirth' => '1980-01-01',
                 'gender' => Gender::male()->value,
+                'driversLicenceNumber' => '123456789',
                 'scorecardId' => [
                     InterfaceScoreCard::OneScore->value,
                     InterfaceScoreCard::Comprehensive->value,
@@ -159,6 +160,7 @@ describe(SubmitApplicationApplyController::class, function () {
                 ->lastName->toBe('Smith')
                 ->dateOfBirth->toBe('1980-01-01')
                 ->gender->toBe(Gender::male()->value)
+                ->driversLicenceNumber->toBe('123456789')
                 ->and($response->json('currentAddress'))
                 ->unitNumber->toBe('1A')
                 ->streetNumber->toBe('123')

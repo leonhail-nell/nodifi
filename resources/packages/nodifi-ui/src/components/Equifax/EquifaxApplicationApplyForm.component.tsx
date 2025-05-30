@@ -116,9 +116,10 @@ export const EquifaxApplicationApplyForm = ({
               keyText={'Date of Birth'}
               valueText={personData.dateOfBirth ? format(personData.dateOfBirth, DateFormat.DAY_MONTH_YEAR) : '-'}
             />
-            <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <LayoutGridItem breakPoints={{ xs: 12, md: 9 }}>
               <KeyValue keyText={'Address'} valueText={personData.currentAddress.fullAddress ?? '-'} />
             </LayoutGridItem>
+            <KeyValue keyText={'Drivers Licence'} valueText={personData.driversLicenceNumber ?? '-'} />
           </LayoutGrid>
           {errorList && (
             <Alert severity={'warning'}>

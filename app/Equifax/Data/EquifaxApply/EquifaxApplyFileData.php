@@ -39,7 +39,9 @@ final readonly class EquifaxApplyFileData implements Arrayable
             reportId: $equifaxReport->id,
             ownerId: $equifaxReport->user?->id ?: '',
             bureauReference: $equifaxReport->form_request['fileNumber'] ?? '',
-            loanAmount: Money::make($equifaxReport->form_request['enquiryAmount'] ?? $equifaxReport->application?->loan?->actual_required_loan_amount),
+            loanAmount: filled($equifaxReport->form_request['enquiryAmount'])
+                ? Money::make($equifaxReport->form_request['enquiryAmount'])
+                : Money::make(0),
             consentAndReport: in_array(ConsentAndReport::ConsumerCommercial->value, $equifaxReport->form_request['consentAndReport'] ?? [])
                 ? ConsentAndReport::ConsumerCommercial
                 : ConsentAndReport::Default,

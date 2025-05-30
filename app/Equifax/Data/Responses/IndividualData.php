@@ -20,7 +20,7 @@ final class IndividualData extends Data
         public string $lastName,
         public NodifiGender $gender,
         public string $dateOfBirth,
-        public string $driversLicenseNumber,
+        public string $driversLicenceNumber,
         public string $employerName,
         public string $fullName,
     ) {}
@@ -37,7 +37,7 @@ final class IndividualData extends Data
             lastName: $lastName,
             gender: Gender::tryFrom($array['gender'] ?? '')?->toNodifiGender() ?? NodifiGender::other(),
             dateOfBirth: filled($array['dateOfBirth'] ?? '') ? CarbonImmutable::parse($array['dateOfBirth'])->format('Y-m-d') : '',
-            driversLicenseNumber: $array['driversLicenseNumber'] ?? '',
+            driversLicenceNumber: $array['driversLicenceNumber'] ?? '',
             employerName: $array['employerName'] ?? '',
             fullName: Str::of("{$firstName} {$middleName} {$lastName}")
                 ->squish()

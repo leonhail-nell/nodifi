@@ -61,6 +61,11 @@ class ApplicationApplyRequest extends FormRequest
                 'date_format:Y-m-d',
                 'before:today',
             ],
+            'driversLicenceNumber' => [
+                'exclude_if:reportMethod,File Number',
+                'nullable',
+                'string',
+            ],
             'scorecardId' => [
                 'exclude_if:permissionType,Commercial',
                 'requiredIf:permissionType,Consumer',

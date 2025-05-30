@@ -168,7 +168,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     []
   );
 
-  const [firstName, middleName, lastName, dateOfBirth, gender] = useWatch({
+  const [firstName, middleName, lastName, dateOfBirth, gender, driversLicenceNumber] = useWatch({
     control,
     name: [
       'personalDetails.firstName',
@@ -176,6 +176,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
       'personalDetails.lastName',
       'personalDetails.dateOfBirth',
       'personalDetails.gender',
+      'idInformation.driversLicence.licenceNumber',
     ],
     disabled: !hasAvailableReports,
   });
@@ -194,6 +195,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
       fullName: [firstName, middleName, lastName].filter(Boolean).join(' '),
       dateOfBirth: dateOfBirth,
       gender: gender,
+      driversLicenceNumber: driversLicenceNumber ?? '',
       currentAddress: {
         streetName: currentAddress?.address?.streetName ?? '',
         streetType: currentAddress?.address?.streetType ?? '',
@@ -201,7 +203,16 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
         fullAddress: currentAddress?.address?.fullAddress ?? '',
       },
     };
-  }, [addresses.data, dateOfBirth, firstName, gender, lastName, middleName, node.data?.entity.id]);
+  }, [
+    addresses.data,
+    dateOfBirth,
+    driversLicenceNumber,
+    firstName,
+    gender,
+    lastName,
+    middleName,
+    node.data?.entity.id,
+  ]);
 
   const handleUpdate = () => {
     if (!isDirty) {

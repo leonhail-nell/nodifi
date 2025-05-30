@@ -80,6 +80,7 @@ export type EquifaxApplyPersonData = {
   fullName: string;
   dateOfBirth: Date | null;
   gender: TypeOfNodifiEnumValuesGender | null;
+  driversLicenceNumber?: string;
   currentAddress: {
     streetName: string;
     streetType: string;

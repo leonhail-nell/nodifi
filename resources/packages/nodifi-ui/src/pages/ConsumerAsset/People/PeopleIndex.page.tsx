@@ -304,7 +304,7 @@ export const PeopleIndex = () => {
     return (person.data?.availableReports?.length ?? 0) > 0;
   }, [person.data?.availableReports?.length]);
 
-  const [firstName, middleName, lastName, dateOfBirth, gender] = useWatch({
+  const [firstName, middleName, lastName, dateOfBirth, gender, driversLicenceNumber] = useWatch({
     control,
     name: [
       'personalDetails.firstName',
@@ -312,6 +312,7 @@ export const PeopleIndex = () => {
       'personalDetails.lastName',
       'personalDetails.dateOfBirth',
       'personalDetails.gender',
+      'idInformation.driversLicence.licenceNumber',
     ],
     disabled: !hasAvailableReports,
   });
@@ -330,6 +331,7 @@ export const PeopleIndex = () => {
       fullName: [firstName, middleName, lastName].filter(Boolean).join(' '),
       dateOfBirth: dateOfBirth,
       gender: gender,
+      driversLicenceNumber: driversLicenceNumber,
       currentAddress: {
         streetName: currentAddress?.address?.streetName ?? '',
         streetType: currentAddress?.address?.streetType ?? '',
@@ -337,7 +339,7 @@ export const PeopleIndex = () => {
         fullAddress: currentAddress?.address?.fullAddress ?? '',
       },
     };
-  }, [addresses.data, dateOfBirth, firstName, gender, lastName, middleName, personId]);
+  }, [addresses.data, dateOfBirth, driversLicenceNumber, firstName, gender, lastName, middleName, personId]);
 
   return (
     <>

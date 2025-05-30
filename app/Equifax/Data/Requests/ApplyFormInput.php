@@ -16,6 +16,7 @@ use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Gender as NodifiGender;
+use App\Nodifi\Money\Money;
 use Illuminate\Contracts\Support\Arrayable;
 
 final readonly class ApplyFormInput implements Arrayable
@@ -28,7 +29,7 @@ final readonly class ApplyFormInput implements Arrayable
         public ?string $middleName,
         public ?string $lastName,
         public ?string $dateOfBirth,
-        public ?string $driverLicenseNumber,
+        public ?string $driversLicenceNumber,
         public ?string $employerName,
         public ?Gender $gender,
         public ?AddressFormInput $currentAddress,
@@ -48,12 +49,12 @@ final readonly class ApplyFormInput implements Arrayable
         return new self(
             reportMethod: $request->enum('reportMethod', ReportMethod::class) ?: ReportMethod::PersonalDetails,
             fileNumber: $request->input('fileNumber'),
-            enquiryAmount: null,
+            enquiryAmount: Money::make($application->loan?->actual_required_loan_amount)->toInteger(),
             firstName: $request->input('firstName'),
             middleName: $request->input('middleName'),
             lastName: $request->input('lastName'),
             dateOfBirth: $request->input('dateOfBirth'),
-            driverLicenseNumber: null,
+            driversLicenceNumber: $request->input('driversLicenceNumber'),
             employerName: null,
             gender: Gender::fromNodifiGender(
                 NodifiGender::whenFilled($request->input('gender'))
@@ -87,7 +88,7 @@ final readonly class ApplyFormInput implements Arrayable
             reportMethod: $request->enum('reportMethod', ReportMethod::class) ?: ReportMethod::PersonalDetails,
             fileNumber: $request->input('fileNumber'),
             enquiryAmount: $request->integer('enquiryAmount'),
-            driverLicenseNumber: $request->input('driversLicenceNumber'),
+            driversLicenceNumber: $request->input('driversLicenceNumber'),
             employerName: $request->input('employerName'),
             firstName: $request->input('firstGivenName'),
             middleName: $request->input('otherGivenName'),
@@ -115,7 +116,7 @@ final readonly class ApplyFormInput implements Arrayable
             'otherGivenName' => $this->middleName,
             'currentAddress' => $this->currentAddress?->toArray(),
             'previousAddress' => $this->previousAddress?->toArray(),
-            'driversLicenceNumber' => $this->driverLicenseNumber,
+            'driversLicenceNumber' => $this->driversLicenceNumber,
             'gender' => $this->gender?->value,
             'dateOfBirth' => $this->dateOfBirth,
             'employerName' => $this->employerName,

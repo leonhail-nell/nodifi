@@ -32,6 +32,7 @@ export const EquifaxApplicationApplySchema = z
           }
           return val;
         }),
+      driversLicenceNumber: z.string(),
       currentStreetName: z.string().min(1),
       currentStreetType: z.string().min(1),
       currentState: z.string().min(1),
@@ -53,6 +54,7 @@ export const EquifaxApplicationApplySchema = z
       middleName: z.string(),
       lastName: z.string(),
       gender: z.nativeEnum(NodifiEnumValuesGender).nullable(),
+      driversLicenceNumber: z.string(),
       dateOfBirth: z.date({ message: 'Date of Birth' }).nullable(),
       scorecardId: z.array(z.string()).max(3, t('common.maximumSelected', { ns: 'fields', max: '3' })),
       permissionType: z.nativeEnum(EquifaxEnumsFormRequestPermissionType).nullable(),
