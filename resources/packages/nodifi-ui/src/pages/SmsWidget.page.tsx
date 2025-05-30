@@ -109,7 +109,6 @@ export const SmsWidgetPage = () => {
           recipients={recipients}
           onClickSend={handleSendSmsMessage}
           onClickTemplate={open}
-          isSending={isSendSmsLoading}
           senderId={sms?.smsSender}
         />
       </Stack>

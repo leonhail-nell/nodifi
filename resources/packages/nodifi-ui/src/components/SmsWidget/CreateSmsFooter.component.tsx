@@ -8,10 +8,9 @@ export interface CreateSmsFooterProps {
   messageContent: string;
   onClickSend?: () => void;
   onClickTemplate?: () => void;
-  isSending?: boolean;
 }
 
-export const CreateSmsFooter = ({ messageContent, onClickSend, onClickTemplate, isSending }: CreateSmsFooterProps) => {
+export const CreateSmsFooter = ({ messageContent, onClickSend, onClickTemplate }: CreateSmsFooterProps) => {
   const characterCount = useMemo(() => messageContent.length, [messageContent]);
   const smsCount = useMemo(() => Math.ceil(characterCount / SMS_MAGIC_MAX_CHARACTERS_PER_SMS), [characterCount]);
 
@@ -25,8 +24,8 @@ export const CreateSmsFooter = ({ messageContent, onClickSend, onClickTemplate, 
           {characterCount} Char | {smsCount} Msg
         </Typography>
       </Stack>
-      <Button variant={'light'} onClick={onClickSend} sx={{ minWidth: 0, padding: 1 }} loading={isSending}>
-        <Send color={'primary'} fontSize={'small'} sx={{ visibility: isSending ? 'hidden' : 'visible' }} />
+      <Button variant={'light'} onClick={onClickSend} sx={{ minWidth: 0, padding: 1 }}>
+        <Send color={'primary'} fontSize={'small'} />
       </Button>
     </Stack>
   );
