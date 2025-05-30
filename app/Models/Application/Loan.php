@@ -50,6 +50,7 @@ use Illuminate\Support\Str;
  * @property-read FixedPayment $brokerage_inc_gst
  * @property-read FixedPayment $brokerage_ex_gst
  * @property-read \Carbon\CarbonInterface|null $maturity_date
+ * @property-read \Carbon\CarbonInterface|null $final_date
  */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
@@ -681,6 +682,19 @@ class Loan extends Model
     protected function maturityDate(): Attribute
     {
         return Attribute::get(fn () => $this->application ? LoanDetails::fromApplication($this->application)->maturityDate() : null);
+    }
+
+    /**
+     * TODO:
+     * Use the `actual_early_payout_property`
+     * directly once we've removed the Attribute from the `Application`
+     * model that falls back to the calculated version.
+     *
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\Carbon\CarbonInterface|null, never>
+     */
+    protected function finalDate(): Attribute
+    {
+        return Attribute::get(fn () => $this->application?->getAttribute('actual_early_payout_date') ?: $this->maturity_date);
     }
 
     /**

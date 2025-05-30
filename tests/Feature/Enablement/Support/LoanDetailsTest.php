@@ -7,6 +7,7 @@ namespace Tests\Feature\Enablement\Support;
 use App\Enablement\Support\LoanDetails;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds;
@@ -14,6 +15,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -112,19 +114,32 @@ it('calculates the total financed fees with some financed', function () {
     expect($value->totalUpfrontFees()->toFloat())->toBe(666.66);
 });
 
-it('calculates the maturity date', function () {
-    $value = tap(loanDetails(), function ($dto) {
-        $dto->settlementDate = Date::parse('2020-02-01 21:30:58');
+it('calculates the maturity date', function (CarbonInterface $settlementDate, PaymentTerm $paymentTerm, CarbonInterface $expectedMaturityDate) {
+    $value = tap(loanDetails(), function ($dto) use ($settlementDate, $paymentTerm) {
+        $dto->settlementDate = $settlementDate;
+        $dto->paymentTerms = $paymentTerm;
     });
 
-    expect($value->maturityDate())->toEqual(Date::parse('2022-01-29 00:00:00'));
-});
+    expect($value->maturityDate())->toEqual($expectedMaturityDate);
+})->with([
+    'In Arrears (no balloon)' => [
+        fn () => Date::parse('2025-05-28'),
+        fn () => PaymentTerm::inArrears(),
+        fn () => Date::parse('2027-05-26'),
+    ],
+    'In Advance (no balloon)' => [
+        fn () => Date::parse('2025-05-28'),
+        fn () => PaymentTerm::inAdvance(),
+        fn () => Date::parse('2027-05-12'),
+    ],
+]);
 
 it('calculates the maturity date when the frequency is months', function () {
     $value = tap(loanDetails(), function ($dto) {
         $dto->settlementDate = Date::parse('2020-02-01 21:30:58');
         $dto->paymentFrequency = Frequency::monthly();
         $dto->paymentTerm = 7;
+        $dto->paymentTerms = PaymentTerm::inArrears();
     });
 
     expect($value->maturityDate())->toEqual(Date::parse('2020-09-01 00:00:00'));
@@ -473,3 +488,16 @@ it('calculates the financed policies for loans', function (ProductType $productT
         'expected' => 0.0,
     ],
 ]);
+
+it('calculates brokerage percentages for loans', function () {
+    $loan = Loan::factory()->withApplication()->create([
+        'brokerage_method' => FinancialMethod::Percentage,
+        'brokerage_gst_method' => GstMethod::ExGst,
+        'brokerage_percentage' => 2.75,
+        'actual_broker_commission_inc_gst' => 1_536.7,
+    ]);
+
+    expect(LoanDetails::fromApplication($loan->application)->brokerageExGst())
+        ->percentage->toFloat()->toBe(0.025)
+        ->asPercent()->toFloat()->toBe(2.5);
+});

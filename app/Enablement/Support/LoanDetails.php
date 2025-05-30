@@ -184,7 +184,7 @@ final class LoanDetails
             balloonPercentage: $loan->balloon->asPercent()->toFloat(),
             brokerageMethod: $loan->brokerage_method,
             brokerageAmountIncGst: $loan->brokerage_inc_gst->amount,
-            brokeragePercentageIncGst: $loan->brokerage_ex_gst->asPercent(),
+            brokeragePercentageIncGst: $loan->brokerage_inc_gst->asPercent(),
             itcApplies: $loan->itc_applies,
             isEffectiveRateAdjusted: $loan->is_effective_rate_adjusted,
             lender: $loan->actualLender,
@@ -267,8 +267,12 @@ final class LoanDetails
 
     public function maturityDate(): ?CarbonInterface
     {
+        $paymentTerm = ($this->paymentTerms === PaymentTerm::inAdvance()) && ! $this->hasBalloon()
+            ? $this->paymentTerm - 1
+            : $this->paymentTerm;
+
         return $this->settlementDate?->startOfDay()->add(
-            $this->paymentFrequency->interval()->times($this->paymentTerm),
+            $this->paymentFrequency->interval()->times($paymentTerm),
         );
     }
 
@@ -373,5 +377,10 @@ final class LoanDetails
         }
 
         return $this->lenderRebate;
+    }
+
+    private function hasBalloon(): bool
+    {
+        return $this->balloonAmount->isPositive();
     }
 }

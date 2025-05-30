@@ -42,7 +42,7 @@ export const LoanSummaryPanel = ({ onEdit, lenderDetails, bidSent, isSecured = f
 
           <LayoutGridItem breakPoints={{ xs: 6, md: 3 }}>
             <KeyValue
-              keyText={'Regular Repayment (Inc AKF)'}
+              keyText={'Regular Repayment (Ex AKF)'}
               valueText={`${lenderDetails?.regularRepayment?.currency} /${t(lenderDetails?.paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySingularSuffix' })}`}
             />
           </LayoutGridItem>

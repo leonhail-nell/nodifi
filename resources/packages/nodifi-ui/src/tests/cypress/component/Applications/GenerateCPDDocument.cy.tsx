@@ -24,7 +24,7 @@ describe('Generate CPD Document', () => {
     cy.contains('Lender Recommendation').should('exist');
     cy.contains('Lender').should('exist');
     cy.contains('Required Loan Amount').should('exist');
-    cy.contains('Regular Repayment (Inc AKF)').should('exist');
+    cy.contains('Regular Repayment (Ex AKF)').should('exist');
     cy.contains('Term').should('exist');
     cy.contains('Balloon').should('exist');
     cy.contains('Does the client fit the Target Market Determination for the product?').should('exist');

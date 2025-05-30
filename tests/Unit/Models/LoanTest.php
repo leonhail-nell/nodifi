@@ -701,6 +701,7 @@ it('calculates a maturity date', function () {
             'settlement_date' => '2025-04-14',
         ])
     )->create([
+        'actual_payment_terms' => PaymentTerm::inArrears(),
         'actual_payment_frequency' => Frequency::weekly(),
         'actual_term_payments' => 2,
     ]);
@@ -711,6 +712,34 @@ it('calculates a maturity date', function () {
 
     expect($loan->maturity_date?->toDateString())
         ->toBe('2025-04-28');
+});
+
+it('calculates a final date when early payout is not set', function () {
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::factory()->withApplication(Application::create())->create([
+        'estimated_settlement' => '2025-04-14',
+        'actual_payment_frequency' => Frequency::monthly(),
+        'actual_term_payments' => 60,
+        'actual_payment_terms' => PaymentTerm::inArrears(),
+    ]);
+
+    expect($loan->final_date?->toDateString())
+        ->toBe('2030-04-14');
+});
+
+it('calculates a final date when early payout is set', function () {
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::factory()->withApplication(Application::create([
+        'actual_early_payout_date' => '2026-11-28',
+    ]))->create([
+        'estimated_settlement' => '2025-04-14',
+        'actual_payment_frequency' => Frequency::monthly(),
+        'actual_term_payments' => 60,
+        'actual_payment_terms' => PaymentTerm::inArrears(),
+    ]);
+
+    expect($loan->final_date?->toDateString())
+        ->toBe('2026-11-28');
 });
 
 it('defaults the payment terms if not set', function (YesNo $financeForBusinessPurposes, PaymentTerm $expectedPaymentTerm) {

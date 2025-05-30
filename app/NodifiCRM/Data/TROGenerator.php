@@ -81,6 +81,7 @@ class TROGenerator
             'Loan_Type__c' => $application->loan?->loan_type,
             'Monthly_Account_Fee__c' => $application->loan?->actual_account_fee,
             'Monthly_Repayment__c' => $application->loan?->actual_monthly_payments,
+            'Regular_Repayment__c' => $details->regularRepayment->toFloat(),
             'Nodifi_Group_ID__c' => $application->group_id,
             'Nodifi_GUID__c' => $application->guid,
             'Nodifi_Record_ID__c' => $application->id,
@@ -98,12 +99,15 @@ class TROGenerator
             'Risk_Fee__c' => $application->loan?->actual_risk_fee,
             'Risk_Fee_Financed__c' => $application->loan?->risk_fee_financed ?: false,
             'Settlement_Fate__c' => $application->settlement_date?->format('Y-m-d'),
+            'Maturity_Date__c' => $application->loan?->maturity_date?->format('Y-m-d'),
+            'Final_Date__c' => $application->loan?->final_date?->format('Y-m-d'),
             'Stage__c' => $application->stage?->value,
             'Status__c' => $application->status?->value,
             'Submitted_Date__c' => $application->target == 'lender'
                 ? $application->submitted_to_lender_date?->format('Y-m-d')
                 : $application->submitted_to_assister_date?->format('Y-m-d'),
             'Term__c' => $application->loan?->actual_term_months,
+            'Term_Payments__c' => $application->loan?->actual_term_payments,
             'Total_Amount_Financed_ex_Brokerage__c' => $application->loan?->actual_total_amount_financed,
             'Updated_at__c' => $application->updated_at?->toIso8601String(),
             'Frequency__c' => $application->loan?->actual_payment_frequency,
