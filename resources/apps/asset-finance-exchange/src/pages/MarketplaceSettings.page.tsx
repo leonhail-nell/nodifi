@@ -25,7 +25,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { getReferralHubFeesData } from '../utils';
 
-export const MarketplaceSettings = () => {
+const MarketplaceSettingsPage = () => {
   const { addNotification } = useNotifications();
   const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
   const { mutate: updateReferralSettings, isLoading: isUpdating } = useUpdateReferralSettings();
@@ -86,7 +86,7 @@ export const MarketplaceSettings = () => {
   }, [handleSubmit, updateReferralSettings, addNotification]);
 
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
         <NavigationBack
           label="Back"
@@ -130,3 +130,5 @@ export const MarketplaceSettings = () => {
     </PageContainer>
   );
 };
+
+export default MarketplaceSettingsPage;

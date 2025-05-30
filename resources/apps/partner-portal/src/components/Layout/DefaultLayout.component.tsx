@@ -22,8 +22,14 @@ export const DefaultLayout = () => {
         <Stack sx={{ zIndex: 5 }}>
           <MainNavigation
             logos={{
-              small: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
-              large: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-light.svg`,
+              small: {
+                light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
+                dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
+              },
+              large: {
+                light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-light.svg`,
+                dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-dark.svg`,
+              },
             }}
             items={navigationItems}
             onLogout={logout}

@@ -107,6 +107,7 @@ use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\User\DefaultGroupUsersController;
 use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
+use App\Http\Controllers\Auth\SetupTwoFactorAuthenticationController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
@@ -162,6 +163,8 @@ Route::middleware('client')->prefix('client')->name('client.')->group(function (
             ->middleware('client:'.Scope::SubmitLeads->value);
     });
 });
+
+Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
 
 // Authenticated routes.
 Route::middleware('auth:mycrm,api,sanctum')->group(function () {

@@ -23,7 +23,7 @@ import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
-export const MarketplaceEditProfile = () => {
+const MarketplaceEditProfilePage = () => {
   const { addNotification } = useNotifications();
   const { data: referralHub, isSuccess, isLoading: isFetching } = useGetOwnedReferralHub({ useErrorBoundary: true });
   const { mutate: updateReferralHub, isLoading: isUpdating } = useUpdateOwnedReferralHub();
@@ -84,7 +84,7 @@ export const MarketplaceEditProfile = () => {
   }, [handleSubmit, updateReferralHub, addNotification]);
 
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
         <NavigationBack
           label="Back"
@@ -168,3 +168,5 @@ export const MarketplaceEditProfile = () => {
     </PageContainer>
   );
 };
+
+export default MarketplaceEditProfilePage;

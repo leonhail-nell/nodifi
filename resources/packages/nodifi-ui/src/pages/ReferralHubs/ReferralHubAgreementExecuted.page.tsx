@@ -1,6 +1,7 @@
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
+  AgreementExecuted,
   AgreementStatusChip,
   NavigationBack,
   PageContainer,
@@ -39,22 +40,11 @@ export const ReferralHubAgreementExecuted = () => {
       </PageHeader>
 
       <PageContent>
-        <Stack spacing={6} alignItems={'start'} my={2}>
-          <Box
-            component={'img'}
-            maxHeight={40}
-            src={data?.hub.logoPath || ''}
-            alt={`referralHub-${data?.hub.name}`}
-            loading={'lazy'}
-          />
-          <Stack spacing={1}>
-            <Typography variant={'h4'}>Your referral agreement with {data?.hub.name} has been activated.</Typography>
-            This destination is now available when creating a new referral.
-          </Stack>
-          <Button variant={'contained'} color={'primary'} size={'large'} onClick={() => navigate('../agreement')}>
-            View Agreement
-          </Button>
-        </Stack>
+        <AgreementExecuted
+          logoPath={data?.hub?.logoPath ?? ''}
+          hubName={data?.hub.name}
+          onViewAgreement={() => navigate('../agreement')}
+        />
       </PageContent>
     </PageContainer>
   );

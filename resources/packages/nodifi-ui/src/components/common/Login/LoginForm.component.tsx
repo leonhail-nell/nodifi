@@ -4,17 +4,19 @@ import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { loginFormSchema } from '../../../schemas';
+import { errorResponse } from '../../../types';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { AuthContainer } from './AuthContainer.component';
 
 type LoginFormProps = {
   onLogin: (email: string, password: string) => void;
   forgotPasswordPath: string;
-  error?: string;
+  error?: errorResponse;
   brandLogo: string;
+  isLoading?: boolean;
 };
 
-export const LoginForm = ({ onLogin, forgotPasswordPath, error, brandLogo }: LoginFormProps) => {
+export const LoginForm = ({ onLogin, forgotPasswordPath, error, brandLogo, isLoading }: LoginFormProps) => {
   const {
     register,
     handleSubmit,
@@ -48,7 +50,7 @@ export const LoginForm = ({ onLogin, forgotPasswordPath, error, brandLogo }: Log
             label={'Email Address'}
             error={!!errors.email}
             errorMessage={errors.email?.message}
-            renderField={(error, id) => <TextField id={id} {...register('email')} error={error} />}
+            renderField={(error, id) => <TextField id={id} {...register('email')} error={error} type={'email'} />}
           />
 
           <FieldWrapper
@@ -60,19 +62,19 @@ export const LoginForm = ({ onLogin, forgotPasswordPath, error, brandLogo }: Log
           />
         </Box>
 
-        {error && (
+        {error?.isError && (
           <Alert severity={'error'}>
-            <AlertTitle>Login failed</AlertTitle>
-            <Typography width={'100%'}>{error}</Typography>
+            <AlertTitle>Login failed.</AlertTitle>
+            {error?.message && <Typography width={'100%'}>{error.message}</Typography>}
           </Alert>
         )}
 
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Link to={forgotPasswordPath}>
-            <Typography>Forgot password?</Typography>
+            <Typography color={'textSecondary'}>Forgot password?</Typography>
           </Link>
 
-          <Button variant={'contained'} color={'primary'} type={'submit'}>
+          <Button variant={'contained'} color={'primary'} type={'submit'} loading={isLoading}>
             Login
           </Button>
         </Stack>

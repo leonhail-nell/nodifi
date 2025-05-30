@@ -30,6 +30,7 @@ it('returns_the_user', function () {
                 'newSubmitViaApi' => false,
                 'bankStatements' => false,
                 'equifaxForApplications' => false,
+                'canCreateReferral' => false,
             ],
         ]);
 });

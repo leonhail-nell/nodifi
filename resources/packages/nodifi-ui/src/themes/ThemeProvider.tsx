@@ -1,10 +1,5 @@
-import {
-  CssBaseline,
-  ThemeProvider as MUIThemeProvider,
-  SimplePaletteColorOptions,
-  ThemeOptions,
-  createTheme,
-} from '@mui/material';
+import { ThemeProvider as MUIThemeProvider, SimplePaletteColorOptions, ThemeOptions, createTheme } from '@mui/material';
+import CssBaseline from '@mui/material/CssBaseline';
 import { ReactNode, useMemo } from 'react';
 import '../globals.css?url';
 import { breakpoints } from './breakpoints';

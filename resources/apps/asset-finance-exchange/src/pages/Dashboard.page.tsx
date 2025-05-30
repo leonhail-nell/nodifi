@@ -1,4 +1,5 @@
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
+import { Stack } from '@mui/material';
 import {
   PageContainer,
   PageContent,
@@ -9,18 +10,22 @@ import {
   useGetReferralHubs,
 } from '@nodifi/ui';
 
-export const Dashboard = () => {
+const DashboardPage = () => {
   const { items: referralHubs } = useGetReferralHubs({ perPage: 10 });
 
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
         <PageTitleWithIcon title={'Dashboard'} icon={DashboardOutlined} />
       </PageHeader>
       <PageContent>
-        <ReferralOverview referralHubs={referralHubs} />
-        <ReferralsTable referralHubs={referralHubs} />
+        <Stack spacing={2}>
+          <ReferralOverview referralHubs={referralHubs} />
+          <ReferralsTable referralHubs={referralHubs} />
+        </Stack>
       </PageContent>
     </PageContainer>
   );
 };
+
+export default DashboardPage;

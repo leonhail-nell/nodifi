@@ -20,7 +20,7 @@ import {
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-export const CreateReferral = () => {
+const NewReferralPage = () => {
   const { addNotification } = useNotifications();
   const createReferral = useCreateReferral();
   const { data: groupList, isFetching } = useGetReferralPartners({ useErrorBoundary: true });
@@ -78,7 +78,7 @@ export const CreateReferral = () => {
   }, [addNotification, handleSubmit, createReferral]);
 
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
         <PageTitleWithIcon title={'New Referral'} icon={ForwardToInbox} />
       </PageHeader>
@@ -108,3 +108,5 @@ export const CreateReferral = () => {
     </PageContainer>
   );
 };
+
+export default NewReferralPage;

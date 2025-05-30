@@ -10,6 +10,7 @@ import { TwoFactorRecoveryCodesForm } from './TwoFactorRecoveryCodesForm.compone
 
 type TwoFactorSetupFormProps = {
   qrCode?: string;
+  qrSecret?: string;
   recoveryCodes?: string[];
   isLoading: boolean;
   backToLoginPath: string;
@@ -21,6 +22,7 @@ type TwoFactorSetupFormProps = {
 
 export const TwoFactorSetupForm = ({
   qrCode,
+  qrSecret,
   backToLoginPath,
   onVerify,
   error,
@@ -80,9 +82,20 @@ export const TwoFactorSetupForm = ({
       <Box border={1} borderRadius={1} padding={4} borderColor={(theme) => theme.palette.grey[300]}>
         <Stack alignItems={'center'} spacing={2}>
           {qrCode ? (
-            <Box width={128} height={128} sx={{ borderRadius: 1, border: '1px solid #ccc' }}>
-              <img height={'100%'} src={`data:image/svg+xml;utf8,${encodeURIComponent(qrCode)}`} />
-            </Box>
+            <Stack spacing={2} alignItems={'center'}>
+              <Box width={128} height={128}>
+                <img height={'100%'} src={`data:image/svg+xml;utf8,${encodeURIComponent(qrCode)}`} />
+              </Box>
+
+              {qrSecret && (
+                <Stack alignItems={'center'}>
+                  <Typography variant={'body2'} color={'text.secondary'}>
+                    Manual Setup Key:
+                  </Typography>
+                  <Typography color={'text.secondary'}>{qrSecret}</Typography>
+                </Stack>
+              )}
+            </Stack>
           ) : (
             <ContentLoader isLoading />
           )}

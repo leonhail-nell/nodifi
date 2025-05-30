@@ -12,9 +12,9 @@
 
     <script type="application/json" id="__APP_CONFIG__">
     {
-        "authUrl": "{{ config('app.bundle_config.auth_url') }}",
-        "apiUrl": "{{ config('app.bundle_config.api_url') }}",
-        "appName": "{{ config('app.bundle_config.app_name') }}"
+        "authUrl": "{{ config('app.bundle_config.asset_finance_exchange.auth_url') }}",
+        "apiUrl": "{{ config('app.bundle_config.asset_finance_exchange.api_url') }}",
+        "appName": "{{ config('app.bundle_config.asset_finance_exchange.app_name') }}"
     }
     </script>
 
@@ -24,7 +24,7 @@
 
     @viteReactRefresh
 
-    @baseVite('src/main.tsx', 'asset-finance-exchange')
+    @tenantVite('src/main.tsx', 'asset-finance-exchange')
 </head>
 
 <body>

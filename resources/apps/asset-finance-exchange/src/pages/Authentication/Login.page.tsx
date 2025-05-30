@@ -1,14 +1,15 @@
+import { afxLogos } from '@/constants';
 import { paths } from '@/routes/paths';
-import { Box, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { LoginForm, PageTitleMeta } from '@nodifi/ui';
+import { isValidationError, LoginForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const Login = () => {
+const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const { mutate } = useMutation({
+  const { mutate, error, isError, isLoading } = useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) => login(email, password),
   });
 
@@ -28,11 +29,17 @@ const Login = () => {
             return navigate(paths.twoFactorSetup.href());
           }
 
-          navigate(paths.dashboard.href());
+          navigate(paths.home.href());
         },
       }
     );
   };
+
+  const message = useMemo(() => {
+    if (isValidationError(error)) {
+      return error.response?.data.message;
+    }
+  }, [error]);
 
   return (
     <>
@@ -40,20 +47,15 @@ const Login = () => {
         <title>Login</title>
       </PageTitleMeta>
 
-      <Stack direction={'row'} height={'100%'}>
-        <Box flexBasis={493} sx={{ backgroundColor: '#072221' }} />
-
-        <Stack direction={'column'} justifyContent={'center'} alignItems={'center'} flex={1} paddingX={13}>
-          <LoginForm
-            onLogin={handleLogin}
-            forgotPasswordPath={paths.forgotPassword.href()}
-            error={'Error Login Response'}
-            brandLogo={`${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`}
-          />
-        </Stack>
-      </Stack>
+      <LoginForm
+        onLogin={handleLogin}
+        forgotPasswordPath={paths.forgotPassword.href()}
+        error={{ isError, message }}
+        brandLogo={afxLogos.large.dark}
+        isLoading={isLoading}
+      />
     </>
   );
 };
 
-export default Login;
+export default LoginPage;

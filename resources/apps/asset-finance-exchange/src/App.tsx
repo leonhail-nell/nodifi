@@ -7,7 +7,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useMemo, useState } from 'react';
 import './App.css';
-import { AssetFinanceExchangeBrowserRoutes } from './routes';
+import { MainRoutesProvider } from './routes/main.routes';
 
 const App = () => {
   const [queryClient] = useState(
@@ -38,7 +38,7 @@ const App = () => {
             <ThemeProvider paletteOverride={paletteOverride}>
               <NotificationsProvider>
                 <LayoutProvider>
-                  <AssetFinanceExchangeBrowserRoutes />
+                  <MainRoutesProvider queryClient={queryClient} />
                 </LayoutProvider>
               </NotificationsProvider>
             </ThemeProvider>

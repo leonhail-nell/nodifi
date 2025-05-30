@@ -17,6 +17,7 @@ type ForgotPasswordFormProps = {
   error?: boolean;
   showSent?: boolean;
   brandLogo: string;
+  isLoading?: boolean;
 };
 
 export const ForgotPasswordForm = ({
@@ -25,6 +26,7 @@ export const ForgotPasswordForm = ({
   error,
   showSent,
   brandLogo,
+  isLoading,
 }: ForgotPasswordFormProps) => {
   const {
     register,
@@ -58,7 +60,7 @@ export const ForgotPasswordForm = ({
 
   if (showSent) {
     return (
-      <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
+      <AuthContainer brandLogo={brandLogo}>
         <Typography variant="h2">Password Reset Sent</Typography>
 
         <Typography>
@@ -92,13 +94,15 @@ export const ForgotPasswordForm = ({
           label={'Email Address'}
           error={!!errors.email}
           errorMessage={errors.email?.message}
-          renderField={(error, id) => <TextField id={id} fullWidth {...register('email')} error={error} />}
+          renderField={(error, id) => (
+            <TextField id={id} fullWidth {...register('email')} error={error} type={'email'} />
+          )}
         />
 
         {error && <Alert severity={'error'}>Invalid email, please try again.</Alert>}
 
         <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
-          <Button variant={'contained'} color={'primary'} type={'submit'}>
+          <Button variant={'contained'} color={'primary'} type={'submit'} loading={isLoading}>
             Next
           </Button>
         </Stack>

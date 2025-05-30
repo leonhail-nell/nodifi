@@ -81,7 +81,7 @@ export const TwoFactorRecoveryCodesForm = ({
 
       <Box>
         <Tooltip title={'Copied to clipboard'} open={copied} placement={'top'}>
-          <Button variant={'contained'} startIcon={<ContentCopy />} onClick={handleCopy}>
+          <Button variant={'light'} startIcon={<ContentCopy />} onClick={handleCopy}>
             Copy Codes
           </Button>
         </Tooltip>

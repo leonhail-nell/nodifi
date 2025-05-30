@@ -1,9 +1,11 @@
 import {
   Autocomplete,
-  Box,
   Divider,
   FormControlLabel,
   FormHelperText,
+  List,
+  ListItem,
+  ListItemText,
   Stack,
   TextField,
   ToggleButton,
@@ -126,17 +128,20 @@ export const CreateReferralForm = () => {
                     {...field}
                     renderInput={(params) => <TextField {...params} inputRef={ref} />}
                     renderGroup={(params) => (
-                      <li key={params.key}>
+                      <ListItem key={params.key} sx={{ flexDirection: 'column', alignItems: 'stretch', padding: 0 }}>
                         {Array.isArray(params.children) && params.children.length > 1 && (
-                          <>
-                            <Box sx={(theme) => ({ paddingX: 2, paddingY: 1, color: theme.palette.text.secondary })}>
-                              {t(`kinds:${params.group}`)}
-                            </Box>
-                          </>
+                          <ListItem sx={{ paddingX: 2, paddingY: 1 }}>
+                            <ListItemText
+                              primary={t(`kinds:${params.group}`)}
+                              primaryTypographyProps={{
+                                color: 'text.secondary',
+                              }}
+                            />
+                          </ListItem>
                         )}
-                        <ul style={{ paddingBlock: 1 }}>{params.children}</ul>
+                        <List sx={{ paddingBlock: 1 }}>{params.children}</List>
                         <Divider />
-                      </li>
+                      </ListItem>
                     )}
                   />
                 )}

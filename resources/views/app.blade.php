@@ -21,9 +21,9 @@
 
     <script type="application/json" id="__APP_CONFIG__">
     {
-        "authUrl": "{{ config('app.bundle_config.auth_url') }}",
-        "apiUrl": "{{ config('app.bundle_config.api_url') }}",
-        "appName": "{{ config('app.bundle_config.app_name') }}"
+        "authUrl": "{{ config('app.bundle_config.inertia.auth_url') }}",
+        "apiUrl": "{{ config('app.bundle_config.inertia.api_url') }}",
+        "appName": "{{ config('app.bundle_config.inertia.app_name') }}"
     }
     </script>
 

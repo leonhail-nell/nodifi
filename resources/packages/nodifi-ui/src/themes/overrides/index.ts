@@ -1,3 +1,4 @@
+export { Alert } from './Alert';
 export { AppBar } from './AppBar';
 export { Autocomplete } from './Autocomplete';
 export { Button } from './Button';

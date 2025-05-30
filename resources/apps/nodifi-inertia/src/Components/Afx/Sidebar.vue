@@ -21,21 +21,12 @@ defineEmits<{
 </script>
 
 <template>
-  <div
-    id="sideBar"
-    class="fixed z-50 h-full max-w-[448px] overflow-hidden transition-all ease-in-out md:relative"
-    :class="[open ? 'w-1/4 min-w-[256px]' : 'w-0 min-w-0']"
-    style="background: var(--grey, #072221)"
-  >
-    <div
-      class="h-full"
-      :class="[open ? 'overflow-auto' : 'overflow-hidden']"
-      style="background-image: url('../../../../../../assets/img/afx-background-graphic.png')"
-    >
-      <div
-        class="h-full w-full"
-        style="background: linear-gradient(25deg, rgba(0, 0, 0, 0) 15.85%, rgba(0, 0, 0, 0.5) 77.94%)"
-      >
+  <div id="sideBar" class="fixed z-50 h-full max-w-[448px] overflow-hidden transition-all ease-in-out md:relative"
+    :class="[open ? 'w-1/4 min-w-[256px]' : 'w-0 min-w-0']" style="background: var(--grey, #072221)">
+    <div class="h-full" :class="[open ? 'overflow-auto' : 'overflow-hidden']"
+      style="background-image: url('../../../../../../assets/img/x-graphic.svg')">
+      <div class="h-full w-full"
+        style="background: linear-gradient(25deg, rgba(0, 0, 0, 0) 15.85%, rgba(0, 0, 0, 0.5) 77.94%)">
         <div v-if="showNavigation" class="flex h-full flex-col justify-between p-10">
           <div>
             <div class="mb-6 flex place-content-between items-center">
@@ -61,12 +52,9 @@ defineEmits<{
           <div class="flex flex-col gap-y-4 px-0 py-1">
             <Link
               class="p-ripple flex w-full items-center gap-x-3 rounded-md px-3 py-3 text-base text-white hover:bg-afx-tertiary hover:text-black"
-              method="post"
-              href="/logout"
-              as="button"
-            >
-              <component class="h-6 w-6 shrink-0" :is="ArrowRightStartOnRectangleIcon" />
-              <span class="text-sm font-medium">Sign Out</span>
+              method="post" href="/logout" as="button">
+            <component class="h-6 w-6 shrink-0" :is="ArrowRightStartOnRectangleIcon" />
+            <span class="text-sm font-medium">Sign Out</span>
             </Link>
           </div>
         </div>

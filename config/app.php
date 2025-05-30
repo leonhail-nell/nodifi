@@ -28,8 +28,20 @@ return [
     ])->toArray(),
 
     'bundle_config' => [
-        'auth_url' => env('APP_AUTH_URL', ''),
-        'api_url' => env('APP_API_URL', ''),
-        'app_name' => env('APP_PLATFORM_NAME', 'Nodifi'),
+        'inertia' => [
+            'auth_url' => env('APP_AUTH_URL', ''),
+            'api_url' => env('APP_API_URL', ''),
+            'app_name' => env('APP_PLATFORM_NAME', 'Nodifi'),
+        ],
+        'asset_finance_exchange' => [
+            'auth_url' => env('APP_AUTH_URL_AFX', ''),
+            'api_url' => env('APP_API_URL_AFX', ''),
+            'app_name' => env('APP_PLATFORM_NAME_AFX', 'Asset Finance Exchange'),
+        ],
+        'introducer_portal' => [
+            'auth_url' => env('APP_AUTH_URL_IP', ''),
+            'api_url' => env('APP_API_URL_IP', ''),
+            'app_name' => env('APP_PLATFORM_NAME_IP', 'Introducer Portal'),
+        ],
     ],
 ];

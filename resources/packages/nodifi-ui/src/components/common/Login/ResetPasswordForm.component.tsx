@@ -13,6 +13,7 @@ type ResetPasswordFormProps = {
   onPasswordReset: (email: string, password: string, repeatPassword: string) => void;
   error?: boolean;
   brandLogo: string;
+  isLoading?: boolean;
 };
 
 export const ResetPasswordForm = ({
@@ -21,6 +22,7 @@ export const ResetPasswordForm = ({
   onPasswordReset,
   error,
   brandLogo,
+  isLoading,
 }: ResetPasswordFormProps) => {
   const {
     register,
@@ -59,7 +61,9 @@ export const ResetPasswordForm = ({
             label={'Email Address'}
             error={!!errors.email}
             errorMessage={errors.email?.message}
-            renderField={(error, id) => <TextField id={id} error={error} fullWidth {...register('email')} disabled />}
+            renderField={(error, id) => (
+              <TextField id={id} error={error} fullWidth {...register('email')} disabled type={'email'} />
+            )}
           />
 
           <FieldWrapper
@@ -88,7 +92,7 @@ export const ResetPasswordForm = ({
         {error && <Alert severity={'error'}>Password reset failed. Please try again.</Alert>}
 
         <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
-          <Button variant={'contained'} color={'primary'} type={'submit'}>
+          <Button variant={'contained'} color={'primary'} type={'submit'} loading={isLoading}>
             Reset Password
           </Button>
         </Stack>

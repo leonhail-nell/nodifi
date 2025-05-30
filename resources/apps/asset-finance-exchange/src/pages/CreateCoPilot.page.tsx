@@ -1,6 +1,8 @@
+import { NoReferralPartners } from '@/components/NoReferralPartners.component';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ForwardToInboxOutlined from '@mui/icons-material/ForwardToInboxOutlined';
 import { Typography } from '@mui/material';
+import { EnumsReferralHubsReferralHubLoanType } from '@nodifi/types';
 import {
   ApplicationLayoutEvent,
   createCoPilotApplicationSchema,
@@ -9,18 +11,27 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitleWithIcon,
   useCreateCoPilotApplication,
+  useGetReferralHubs,
   useNotifications,
 } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
-export const CreateCoPilot = () => {
+const CreateCoPilotPage = () => {
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const { mutate: createCoPilot, isLoading } = useCreateCoPilotApplication();
+  const { data: referralHubsData, isLoading: isLoadingReferralHubs } = useGetReferralHubs({
+    perPage: 6,
+    hasAgreement: true,
+    loanType: EnumsReferralHubsReferralHubLoanType.CommercialAssetCopilot,
+  });
+
+  const noAvailableHubs = useMemo(() => (referralHubsData?.pages?.at(0)?.data?.length ?? 0) === 0, [referralHubsData]);
 
   const methods = useForm<CreateCoPilotApplicationSchemaType>({
     defaultValues: {
@@ -55,8 +66,22 @@ export const CreateCoPilot = () => {
     )();
   }, [handleSubmit, createCoPilot, navigate, addNotification]);
 
+  if (isLoadingReferralHubs) {
+    return <PageLoader isLoading />;
+  }
+
+  if (noAvailableHubs) {
+    return (
+      <NoReferralPartners
+        description={
+          'There are no partners with an active agreement who support co-pilot applications, please view the marketplace and create an agreement with hub who does support this loan type.'
+        }
+      />
+    );
+  }
+
   return (
-    <PageContainer size={'sm'} disableGutters={false}>
+    <PageContainer size={'sm'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
         <PageTitleWithIcon title={'New Co-Pilot Application'} icon={ForwardToInboxOutlined} />
         <Typography color={'text.secondary'}>Setup a new co-pilot application for business use only.</Typography>
@@ -67,3 +92,5 @@ export const CreateCoPilot = () => {
     </PageContainer>
   );
 };
+
+export default CreateCoPilotPage;

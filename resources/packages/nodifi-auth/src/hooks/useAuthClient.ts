@@ -39,47 +39,6 @@ export const useAuthClient = ({
     return axiosInstance.get(csrfCookieRoute);
   }, [csrfCookieRoute, axiosInstance]);
 
-  const twoFactorGenerateQrCode =
-    useCallback(async (): Promise<App.Actions.Fortify.Data.Responses.SetupTwoFactorAuthenticationData> => {
-      const res =
-        await axiosInstance.get<App.Actions.Fortify.Data.Responses.SetupTwoFactorAuthenticationData>(
-          twoFactorQrCodeRoute,
-          {
-            withCredentials: true,
-          },
-        );
-
-      return res.data;
-    }, [twoFactorQrCodeRoute, axiosInstance]);
-
-  const twoFactorVerifyCode = useCallback(
-    async (code: string) => {
-      await axiosInstance.post(
-        twoFactorConfirmRoute,
-        {
-          code,
-        },
-        {
-          withCredentials: true,
-        },
-      );
-    },
-    [twoFactorConfirmRoute, axiosInstance],
-  );
-
-  const logout = useCallback(async () => {
-    await axiosInstance.post(signOutRoute, null, {
-      withCredentials: true,
-    });
-
-    // Only sign out after the server has successfully responded.
-    setSanctumState({
-      user: undefined,
-      authenticated: false,
-      isLoading: false,
-    });
-  }, [signOutRoute, axiosInstance]);
-
   const setUser = useCallback(
     (user: App.Data.UserData, authenticated: boolean = true) => {
       setSanctumState((prev) => ({ ...prev, user, authenticated }));
@@ -118,6 +77,49 @@ export const useAuthClient = ({
       throw error;
     }
   }, [userObjectRoute, axiosInstance, setUser]);
+
+  const twoFactorGenerateQrCode =
+    useCallback(async (): Promise<App.Actions.Fortify.Data.Responses.SetupTwoFactorAuthenticationData> => {
+      const res =
+        await axiosInstance.get<App.Actions.Fortify.Data.Responses.SetupTwoFactorAuthenticationData>(
+          twoFactorQrCodeRoute,
+          {
+            withCredentials: true,
+          },
+        );
+
+      return res.data;
+    }, [twoFactorQrCodeRoute, axiosInstance]);
+
+  const twoFactorVerifyCode = useCallback(
+    async (code: string) => {
+      await axiosInstance.post(
+        twoFactorConfirmRoute,
+        {
+          code,
+        },
+        {
+          withCredentials: true,
+        },
+      );
+
+      await revalidate();
+    },
+    [twoFactorConfirmRoute, axiosInstance, revalidate],
+  );
+
+  const logout = useCallback(async () => {
+    await axiosInstance.post(signOutRoute, null, {
+      withCredentials: true,
+    });
+
+    // Only sign out after the server has successfully responded.
+    setSanctumState({
+      user: undefined,
+      authenticated: false,
+      isLoading: false,
+    });
+  }, [signOutRoute, axiosInstance]);
 
   const twoFactorChallenge = useCallback(
     async ({

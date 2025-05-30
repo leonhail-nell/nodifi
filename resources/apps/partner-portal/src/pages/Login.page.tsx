@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const { mutate, error } = useMutation({
+  const { mutate, error, isError } = useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) => login(email, password),
   });
 
@@ -34,7 +34,7 @@ const Login = () => {
     );
   };
 
-  const errorMessage = useMemo(() => {
+  const message = useMemo(() => {
     if (isValidationError(error)) {
       return error.response?.data.message;
     }
@@ -44,7 +44,7 @@ const Login = () => {
     <LoginForm
       onLogin={handleLogin}
       forgotPasswordPath={paths.forgotPassword.href()}
-      error={errorMessage}
+      error={{ isError, message }}
       brandLogo={`${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`}
     />
   );

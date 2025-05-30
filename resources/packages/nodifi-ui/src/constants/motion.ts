@@ -43,6 +43,11 @@ export const createStretchMotion = (custom: CustomMotion, duration = 0.2, ease =
   transition: { duration, ease: custom.ease ?? ease },
 });
 
+export const createGrowMotion = (custom: CustomMotion, duration = 0.2, ease = EasingValue.Spring) => ({
+  height: custom.value ?? '100%',
+  transition: { duration, ease: custom.ease ?? ease },
+});
+
 export const createSpinMotion = (custom: CustomMotion, duration = 1) => ({
   transform: `rotate(${custom.value ?? -360}deg)`,
   transition: {
@@ -57,5 +62,6 @@ export const MotionVariants = {
   slide: (custom: CustomMotion) => createSlideMotion(custom, 0.2),
   rotate: (custom: CustomMotion) => createRotateMotion(custom, 0.2),
   stretch: (custom: CustomMotion) => createStretchMotion(custom, 0.2),
+  grow: (custom: CustomMotion) => createGrowMotion(custom, 0.2),
   spin: (custom: CustomMotion) => createSpinMotion(custom, 1),
 };

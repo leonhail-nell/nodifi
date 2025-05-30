@@ -218,3 +218,8 @@ export type ServiceabilityCalculatorRequest = {
   net_monthly_total_income_non_borrowing_spouse?: string;
   new_commitment_monthly_payment?: string;
 };
+
+export interface errorResponse {
+  isError: boolean;
+  message?: string;
+}

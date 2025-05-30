@@ -1,5 +1,6 @@
 import { Theme } from '@mui/material/styles';
 import {
+  Alert,
   AppBar,
   Autocomplete,
   Button,
@@ -22,6 +23,7 @@ import {
 
 export const componentsOverride = (theme: Theme) => {
   return Object.assign(
+    Alert(),
     ToggleButton(theme),
     Typography(),
     Button(theme),

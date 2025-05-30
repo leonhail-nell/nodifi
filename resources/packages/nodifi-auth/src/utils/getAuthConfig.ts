@@ -10,7 +10,7 @@ export const getAuthConfig = (): AuthConfig => {
     resetPasswordRoute: `${window.appConfig.authUrl}/reset-password`,
     userObjectRoute: `${window.appConfig.authUrl}/api/v2/users/current-user`,
     twoFactorChallengeRoute: `${window.appConfig.authUrl}/two-factor-challenge`,
-    twoFactorQrCodeRoute: `${window.appConfig.authUrl}/two-factor-setup`,
+    twoFactorQrCodeRoute: `${window.appConfig.authUrl}/api/v2/two-factor-setup`,
     twoFactorConfirmRoute: `${window.appConfig.authUrl}/two-factor-confirm`,
     forgotPasswordRoute: `${window.appConfig.authUrl}/forgot-password`,
     axiosInstance: axios.create(),

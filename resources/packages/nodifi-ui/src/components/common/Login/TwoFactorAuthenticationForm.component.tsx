@@ -16,6 +16,7 @@ type TwoFactorAuthenticationFormProps = {
   recoveryCodePath: string;
   error: boolean;
   brandLogo: string;
+  isLoading?: boolean;
 };
 
 export const TwoFactorAuthenticationForm = ({
@@ -24,6 +25,7 @@ export const TwoFactorAuthenticationForm = ({
   recoveryCodePath,
   error,
   brandLogo,
+  isLoading,
 }: TwoFactorAuthenticationFormProps) => {
   const {
     register,
@@ -73,7 +75,7 @@ export const TwoFactorAuthenticationForm = ({
             </Link>
           </Stack>
 
-          <Button variant={'contained'} color={'primary'} type={'submit'}>
+          <Button variant={'contained'} color={'primary'} type={'submit'} loading={isLoading}>
             Verify Code
           </Button>
         </Stack>

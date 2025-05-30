@@ -54,21 +54,24 @@ class ApplicationObserver
     {
         $application->name = $application->applicationName();
 
-        if ($application->isDirty('status') &&
+        if (
+            $application->isDirty('status') &&
             $application->status?->isSubmitted() &&
             is_null($application->target)
         ) {
             $application->target = ApplicationTarget::lender();
         }
 
-        if ($application->isDirty('status')
+        if (
+            $application->isDirty('status')
             && $application->status?->isClosedWon()
             && ! filled($application->settlement_date)
         ) {
             $application->settlement_date = $application->loan?->estimated_settlement ?: Date::now()->toImmutable();
         }
 
-        if ($application->isDirty('status')
+        if (
+            $application->isDirty('status')
             && $application->isClosed()
             && ! is_null($application->lead)
         ) {

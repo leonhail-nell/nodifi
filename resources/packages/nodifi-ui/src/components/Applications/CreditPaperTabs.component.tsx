@@ -3,7 +3,7 @@ import FeedOutlined from '@mui/icons-material/FeedOutlined';
 import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { ReactElement, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { useRouteMatch } from '../../hooks';
+import { useRouteMatch } from '../../hooks/useRouteMatch';
 import { ApplicationTab } from '../../types';
 
 export const CreditPaperTabs = (): ReactElement => {

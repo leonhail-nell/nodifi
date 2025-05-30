@@ -66,39 +66,98 @@ If you find you are missing completion of model properties, facade methods, etc.
 
 #### Frontend
 
-You will need to download Bun runtime to install dependencies and run the application.
+You will need to install the Bun runtime to install dependencies and run the frontend applications.
 
 - [`Bun Installation`](https://bun.sh/docs/installation)
 
-##### Build
+##### Install & Build
 
-1. Install dependencies
-   `bun install`
+1. Install all dependencies for every workspace (apps and packages):
 
-2. Build Applications and Packages
-   `bun run build`
+    ```bash
+    bun install
+    ```
 
-##### Local Dev
+2. Build all frontend applications and packages:
+    ```bash
+    bun run build
+    ```
 
-1. Using Herd or Valet link the nodifi-data directory to a domain
+##### Running Applications Locally
 
-    - [`Herd Getting Started`](https://herd.laravel.com/docs/macos/getting-started/sites#creating-your-first-site)
-    - [`Valet Link`](https://laravel.com/docs/13.x/valet#the-link-command)
+Each frontend application can be run independently. Use the following commands from the project root:
 
-2. Start dev server and watch packages
-   `bun run dev`
+- **Asset Finance Exchange**
 
-#### Workspaces
+    ```bash
+    bun run app:asset-finance-exchange
+    ```
 
-You can use workspaces to install new dependencies to each frontend project and yarn will organise and handle where these dependencies get installed.
+- **Nodifi Inertia**
 
-1. Install new dependency
-   `cd resources/packages/nodifi-ui && bun add @mui/material`
-   `cd resources/apps/nodifi-inertia && bun add tailwindcss`
+    ```bash
+    bun run app:inertia
+    ```
 
-2. Run certain scripts using workspaces
-   `bun --filter @nodifi/ui run build`
-   `bun --filter @nodifi/inertia run build`
+- **Partner Portal**
+    ```bash
+    bun run app:partner-portal
+    ```
+
+These commands will start the development server for the selected application.
+
+###### Setting Up Separate Sites in Herd
+
+Add each frontend application as a separate site in Herd. This allows you to access each app via its own local domain. In Herd, add a new site and use the `nodifi-data` directory for each application:
+
+- `nodifi-data`
+
+Assign a unique local domain to each (e.g. `asset-finance-exchange.test`, `nodifi-inertia.test`, `introducer-portal.test`).
+
+Refer to the [Herd documentation](https://herd.laravel.com/docs/macos/getting-started/sites#creating-your-first-site) for details on adding sites.
+
+###### Environment Variables
+
+Add these environment variables to your `.env` file and update values accordingly based on your local setup.
+
+```
+SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.partner-portal.test,*.nodifi-inertia.test
+
+APP_AUTH_URL=https://nodifi.nodifi-inertia.test
+APP_API_URL=https://nodifi.nodifi-inertia.test/api/v2
+APP_PLATFORM_NAME="Nodifi"
+
+APP_AUTH_URL_AFX=https://react.asset-finance-exchange.test
+APP_API_URL_AFX=https://react.asset-finance-exchange.test/api/v2
+APP_PLATFORM_NAME_AFX="Asset Finance Exchange"
+
+APP_AUTH_URL_IP=https://react.introducer-portal.test
+APP_API_URL_IP=https://react.introducer-portal.test/api/v2
+APP_PLATFORM_NAME_IP="Introducer Portal"
+
+VITE_S3_URL=https://nodifi.nodifi-inertia.test/assets
+```
+
+##### Workspaces
+
+You can add dependencies to a specific workspace (app or package) by navigating to its directory and running:
+
+```bash
+bun add <package-name>
+```
+
+You can also run scripts for a specific workspace using:
+
+```bash
+bun --filter <workspace-name> run <script>
+```
+
+For example:
+
+```bash
+bun --filter @nodifi/ui run build
+bun --filter @nodifi/inertia run build
+```
 
 ### Testing
 

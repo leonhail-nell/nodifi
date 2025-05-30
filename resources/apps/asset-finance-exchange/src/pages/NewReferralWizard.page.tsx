@@ -1,3 +1,4 @@
+import { NoReferralPartners } from '@/components/NoReferralPartners.component';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import ChevronRight from '@mui/icons-material/ChevronRight';
@@ -18,6 +19,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitleWithIcon,
   createReferralWizardSchema,
   useCreateReferral,
@@ -30,13 +32,18 @@ import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
-export const CreateReferralWizard = () => {
+const NewReferralWizard = () => {
+  const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
   const { mutate: createReferral, isLoading } = useCreateReferral();
   const { addNotification } = useNotifications();
-  const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
-  const { items: referralHubs } = useGetReferralHubs({ perPage: 6, loanType });
-  const navigate = useNavigate();
+  const {
+    data: referralHubsData,
+    items: referralHubs,
+    isLoading: isLoadingReferralHubs,
+    isSuccess: isReferralHubsSuccess,
+  } = useGetReferralHubs({ perPage: 6, hasAgreement: true, loanType });
   const { isContext } = useEmbed();
+  const navigate = useNavigate();
 
   const methods = useForm<CreateReferralWizardSchemaType>({
     defaultValues: {
@@ -85,6 +92,8 @@ export const CreateReferralWizard = () => {
     () => referralHubs.find((referralHub) => referralHub.id === referralHubId),
     [referralHubId, referralHubs]
   );
+
+  const noAvailableHubs = useMemo(() => (referralHubsData?.pages?.at(0)?.data?.length ?? 0) === 0, [referralHubsData]);
 
   const availableReferralHubs = useMemo(
     () =>
@@ -168,8 +177,18 @@ export const CreateReferralWizard = () => {
     return stepper.isLast && !selectedReferralHub;
   }, [selectedReferralHub, stepper.isLast]);
 
+  if (isLoadingReferralHubs) {
+    return <PageLoader isLoading />;
+  }
+
+  console.log('referralHubsData: ', referralHubsData);
+
+  if (isReferralHubsSuccess && noAvailableHubs) {
+    return <NoReferralPartners />;
+  }
+
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
         {isContext(NodifiIntegrations.salesforce) && (
           <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
@@ -214,3 +233,5 @@ export const CreateReferralWizard = () => {
     </PageContainer>
   );
 };
+
+export default NewReferralWizard;

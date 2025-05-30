@@ -47,6 +47,7 @@ export const NavigationProvider = () => {
             direction="column"
             spacing={2}
             sx={(theme) => ({
+              maxHeight: '100vh',
               paddingX: theme.spacing(2),
               paddingY: theme.spacing(3),
               width: theme.spacing(32),
@@ -56,7 +57,7 @@ export const NavigationProvider = () => {
           />
         )}
 
-        <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>
+        <Stack sx={{ maxHeight: '100vh', flexGrow: 1, overflow: 'auto' }}>
           <Outlet />
         </Stack>
       </Stack>

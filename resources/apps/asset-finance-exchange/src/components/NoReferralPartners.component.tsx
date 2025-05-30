@@ -1,6 +1,7 @@
+import { paths } from '@/routes/paths';
 import { Button, Stack, Typography } from '@mui/material';
 import { PageContainer } from '@nodifi/ui';
-import { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 interface NoReferralPartnersProps {
   title?: string;
@@ -11,9 +12,7 @@ export const NoReferralPartners = ({
   title = 'No referral partners found.',
   description = 'There are no partners with an active referral agreement, please view the marketplace and create an agreement before creating a referral.',
 }: NoReferralPartnersProps) => {
-  const navigateToMarketplace = useCallback(() => {
-    window.location.href = '/marketplace';
-  }, []);
+  const navigate = useNavigate();
 
   return (
     <PageContainer size={'md'}>
@@ -24,7 +23,7 @@ export const NoReferralPartners = ({
             <Typography variant={'body1'} textAlign={'center'} color={'text.secondary'} maxWidth={'568px'}>
               {description}
             </Typography>
-            <Button variant={'contained'} size={'large'} onClick={navigateToMarketplace}>
+            <Button variant={'contained'} size={'large'} onClick={() => navigate(paths.marketplace.href())}>
               Marketplace
             </Button>
           </Stack>

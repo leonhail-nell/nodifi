@@ -246,12 +246,12 @@ if (! function_exists('isNodifi')) {
 if (! function_exists('isAssetFinanceExchange')) {
     function isAssetFinanceExchange()
     {
-        $subdomain = explode('.', request()->getHost())[0];
+        $host = explode('.', request()->getHost())[0];
         /* $domains = config('app.afx_domains', ['']); */
         $domains = ['react'];
 
         foreach ($domains as $domain) {
-            if ($subdomain === $domain) {
+            if (str_contains($host, $domain)) {
                 return true;
             }
         }
@@ -264,14 +264,22 @@ if (! function_exists('isPartnerPortal')) {
     function isPartnerPortal()
     {
         $host = request()->getHost();
-        $domains = config('app.partnert_portal_domains', ['']);
+        /* $domains = config('app.partner_portal_domains', ['']); */
+        $domains = ['portal'];
 
         foreach ($domains as $domain) {
-            if (! empty($domain) && str_contains($host, $domain)) {
+            if (str_contains($host, $domain)) {
                 return true;
             }
         }
 
         return false;
+    }
+}
+
+if (! function_exists('isInertia')) {
+    function isInertia()
+    {
+        return ! isAssetFinanceExchange() && ! isPartnerPortal();
     }
 }

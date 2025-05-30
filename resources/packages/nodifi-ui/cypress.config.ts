@@ -22,6 +22,9 @@ export default defineConfig({
           }),
         },
         plugins: [react()],
+        optimizeDeps: {
+          include: ['@mui/icons-material'],
+        },
         resolve: {
           alias: {
             '@cy': '/cypress',

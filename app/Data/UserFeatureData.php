@@ -25,6 +25,7 @@ class UserFeatureData
         public bool $newSubmitViaApi,
         public bool $bankStatements,
         public bool $equifaxForApplications,
+        public bool $canCreateReferral,
     ) {}
 
     public static function fromUser(User $user): self
@@ -40,7 +41,8 @@ class UserFeatureData
             internalUserFeatures: (bool) $user->isInternal(),
             newSubmitViaApi: $user->features()->active(NewSubmitViaApi::class),
             bankStatements: $user->features()->active(BankStatements::class),
-            equifaxForApplications: $user->features()->active(EquifaxForApplications::class)
+            equifaxForApplications: $user->features()->active(EquifaxForApplications::class),
+            canCreateReferral: $user->canCreateDirectReferral(),
         );
     }
 }

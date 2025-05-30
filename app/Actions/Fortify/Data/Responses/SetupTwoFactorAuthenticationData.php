@@ -14,6 +14,7 @@ final class SetupTwoFactorAuthenticationData extends Data
 {
     public function __construct(
         public string $qrCode,
+        public string $qrSecret,
         #[TypeScriptType('string[]')]
         public array $recoveryCodes,
     ) {}
@@ -26,6 +27,7 @@ final class SetupTwoFactorAuthenticationData extends Data
 
         return new self(
             qrCode: $user->twoFactorQrCodeSvg(),
+            qrSecret: decrypt($user->two_factor_secret ?? ''),
             recoveryCodes: $recoveryCodes ?? []
         );
     }
