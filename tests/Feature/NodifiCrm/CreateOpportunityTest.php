@@ -15,6 +15,7 @@ use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncApplicationEntities;
 use App\NodifiCRM\Jobs\SyncApplicationIndividuals;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
 use Illuminate\Support\Facades\Queue;
@@ -166,6 +167,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
         SyncApplicationToNodifiCrm::class,
         SyncTRODataToNodifiCrm::class,
         SyncApplicationEntities::class,
+        SyncNoteToNodifiCrm::class,
         CreateFoldersForApplication::class,
     ]);
 
@@ -364,6 +366,7 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
         SyncApplicationToNodifiCrm::class,
         SyncTRODataToNodifiCrm::class,
         SyncApplicationEntities::class,
+        SyncNoteToNodifiCrm::class,
         CreateFoldersForApplication::class,
     ]);
 
@@ -565,6 +568,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
         SyncTRODataToNodifiCrm::class,
         SyncApplicationIndividuals::class,
         SyncApplicationEntities::class,
+        SyncNoteToNodifiCrm::class,
         CreateFoldersForApplication::class,
     ]);
 
@@ -761,6 +765,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial
         SyncTRODataToNodifiCrm::class,
         SyncApplicationIndividuals::class,
         SyncApplicationEntities::class,
+        SyncNoteToNodifiCrm::class,
         CreateFoldersForApplication::class,
     ]);
 

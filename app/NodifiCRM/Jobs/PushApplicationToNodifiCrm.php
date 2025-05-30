@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\NodifiCRM\Jobs;
 
+use App\Leads\Data\UtmData;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\Lead;
+use App\Models\Application\Note;
 use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Assister as AssisterEnum;
 use App\NodifiCRM\Data\CoPilot;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -72,6 +75,23 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
                 Log::info('Opportunity pushed to NodifiCRM', ['response' => $response]);
                 $opportunityId = data_get($response, 'id');
 
+                if ($this->application->lead) {
+                    $noteContent = $this->formatNotes(
+                        $this->application->lead->notes,
+                        Purchase::tryFrom($this->application->lead->purchase_1_kind)
+                    ).UtmData::fromLead($this->application->lead)->asNotesString();
+
+                    $note = Note::create([
+                        'application_id' => $this->application->id,
+                        'content' => $noteContent,
+                        'subject' => 'Submission Notes',
+                        'public' => true,
+                        'created_by_id' => $this->application->referredBy->id,
+                    ]);
+
+                    SyncNoteToNodifiCrm::dispatch($this->application, $note);
+                }
+
                 match (true) {
                     $this->application->isCoPilot() => $this->handleCoPilotOpportunity($opportunityId, $assisterId),
                     filled($lead = $this->application->lead) => $this->handleTickFlickOpportunity($lead, $opportunityId),
@@ -116,6 +136,15 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
             ApplicantType::business() => SyncApplicationEntities::dispatch($this->application, $opportunityId),
             ApplicantType::person() => SyncApplicationIndividuals::dispatch($this->application, $opportunityId),
             default => Log::info('Unable to sync relevant Entities from the Application due to unknown applicant type', ['application' => $this->application->id]),
+        };
+    }
+
+    private function formatNotes(?string $notes, ?Purchase $purchaseKind): ?string
+    {
+        return match (true) {
+            filled($notes) && filled($purchaseKind) => sprintf('%s \n\nLoan Purpose: %s', $notes, $purchaseKind->label),
+            is_null($notes) && filled($purchaseKind) => sprintf('Loan Purpose: %s', $purchaseKind->label),
+            default => $notes,
         };
     }
 }
