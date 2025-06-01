@@ -132,7 +132,6 @@
 
                 <p class="text-sm" style="margin-bottom: 12px">We have appointed a number of credit representatives, both people and businesses, to provide credit services. Details of the credit representative you are dealing with are set out below. In some instances, the person assisting you may change during the assistance process. Where this happens, the information set out in this credit guide and quote remains relevant and applicable.</p>
 
-                @if($partnerIsCreditRep)
                     <h2 style="margin-bottom: 8px">Credit representative business details</h2>
 
                     <table style="margin-bottom: 12px;">
@@ -145,10 +144,6 @@
                             <td><p class="text-sm" style="margin-bottom: 4px">{{ $creditRepAbn }}</p></td>
                         </tr>
                         <tr>
-                            <td style="width: 33%;"><p class="text-sm font-bold">Credit Representative Number</p></td>
-                            <td><p class="text-sm" style="margin-bottom: 4px">{{ $creditRepCrn }}</p></td>
-                        </tr>
-                        <tr>
                             <td style="width: 33%;"><p class="text-sm font-bold">Phone Number</p></td>
                             <td><p class="text-sm" style="margin-bottom: 4px">{{ $creditRepPhone }}</p></td>
                         </tr>
@@ -157,7 +152,6 @@
                             <td><p class="text-sm" style="margin-bottom: 12px">{{ $creditRepAddressLine1 }}<br />{{ $creditRepAddressLine2 }}</p></td>
                         </tr>
                     </table>
-                @endif
 
                 <h2 style="margin-bottom: 8px">Credit representative person details</h2>
 
@@ -172,10 +166,6 @@
                             <td><p class="text-sm" style="margin-bottom: 4px">{{ $creditRepEmployeeAbn }}</p></td>
                         </tr>
                     @endif
-                    <tr>
-                        <td style="width: 33%;"><p class="text-sm font-bold">Credit Representative Number</p></td>
-                        <td><p class="text-sm" style="margin-bottom: 4px">{{ $creditRepEmployeeCrn }}</p></td>
-                    </tr>
                     <tr>
                         <td style="width: 33%;"><p class="text-sm font-bold">Phone Number</p></td>
                         <td><p class="text-sm" style="margin-bottom: 4px">{{ $creditRepEmployeePhone }}</p></td>

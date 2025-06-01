@@ -50,7 +50,6 @@ class GetCreditGuideData
         return new CreditGuideData(
             currentDate: Date::now()->format('d-m-Y'),
             customerName: 'Customer Name',
-            partnerIsCreditRep: $creditLicense->isOrgCreditRepresentative,
             userIsCreditRep: $creditLicense->isBrokerCreditRepresentative,
             idrPhone: $creditLicense->idrPhone,
             idrEmail: $creditLicense->idrEmail,
@@ -67,7 +66,6 @@ class GetCreditGuideData
             licenseeLender6: ($licenseTopLenders[5]->name ?? '') ?: null,
             creditRepName: $group->name,
             creditRepAbn: $group->abn,
-            creditRepCrn: $creditLicense->orgCreditRepresentativeNumber,
             creditRepPhone: $group->phone,
             creditRepAddressLine1: $group->address,
             creditRepAddressLine2: $group->formatAddressLocality(),

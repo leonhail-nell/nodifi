@@ -42,7 +42,7 @@ class GetDataForReferralHubAgreementTerms
             'referralHubAddress' => $broker->group->formatAddressLocality(),
             'referralHubEmailAddress' => $broker->group->email,
             'referralHubState' => $broker->group->state?->full(),
-            'isReferralHubCreditLicenseHolder' => $creditLicense ? ! $creditLicense->isOrgCreditRepresentative : null,
+            'isReferralHubCreditLicenseHolder' => ! is_null($creditLicense),
             'referrerEntityName' => $referrer->name,
             'referrerLegalName' => $referrer->legal_name ?: $referrer->name,
             'referrerAbn' => $referrer->abn,

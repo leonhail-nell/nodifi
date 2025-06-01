@@ -1,7 +1,6 @@
 {
     "currentDate": "10-01-2024",
     "customerName": "Jane Smith",
-    "partnerIsCreditRep": false,
     "userIsCreditRep": false,
     "idrPhone": "1800 763 486 (free call)",
     "idrEmail": "resolutions@loanmarketgroup.com",
@@ -18,7 +17,6 @@
     "licenseeLender6": "National Australia Bank",
     "creditRepName": "Bobs Finance House Pty Ltd",
     "creditRepAbn": "22233445566",
-    "creditRepCrn": "",
     "creditRepPhone": "1300 000 000",
     "creditRepAddressLine1": "123 Main Street, ADELAIDE SA 5000 Australia",
     "creditRepAddressLine2": "",

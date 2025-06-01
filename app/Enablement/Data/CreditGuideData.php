@@ -11,7 +11,6 @@ final class CreditGuideData implements Arrayable
     public function __construct(
         public readonly string $currentDate,
         public readonly ?string $customerName,
-        public readonly bool $partnerIsCreditRep,
         public readonly bool $userIsCreditRep,
         public readonly ?string $idrPhone,
         public readonly ?string $idrEmail,
@@ -28,7 +27,6 @@ final class CreditGuideData implements Arrayable
         public readonly ?string $licenseeLender6,
         public readonly ?string $creditRepName,
         public readonly ?string $creditRepAbn,
-        public readonly ?string $creditRepCrn,
         public readonly ?string $creditRepPhone,
         public readonly ?string $creditRepAddressLine1,
         public readonly ?string $creditRepAddressLine2,
@@ -50,7 +48,6 @@ final class CreditGuideData implements Arrayable
         return [
             'currentDate' => $this->currentDate,
             'customerName' => $this->customerName,
-            'partnerIsCreditRep' => $this->partnerIsCreditRep,
             'userIsCreditRep' => $this->userIsCreditRep,
             'idrPhone' => $this->idrPhone,
             'idrEmail' => $this->idrEmail,
@@ -67,7 +64,6 @@ final class CreditGuideData implements Arrayable
             'licenseeLender6' => $this->licenseeLender6,
             'creditRepName' => $this->creditRepName,
             'creditRepAbn' => $this->creditRepAbn,
-            'creditRepCrn' => $this->creditRepCrn,
             'creditRepPhone' => $this->creditRepPhone,
             'creditRepAddressLine1' => $this->creditRepAddressLine1,
             'creditRepAddressLine2' => $this->creditRepAddressLine2,

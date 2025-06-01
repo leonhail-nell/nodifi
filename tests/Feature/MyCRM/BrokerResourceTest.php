@@ -40,9 +40,7 @@ describe('Broker resource', function () {
             ->idrEmail->toBe('resolutions@loanmarketgroup.com')
             ->idrPhone->toBe('1800 763 486 (free call)')
             ->creditRepresentativeNumber->toBe('')
-            ->isBrokerCreditRepresentative->toBeFalse()
-            ->orgCreditRepresentativeNumber->toBe('')
-            ->isOrgCreditRepresentative->toBeFalse();
+            ->isBrokerCreditRepresentative->toBeFalse();
     });
 
     it('can fetch top lenders for a broker', function () {

@@ -8,10 +8,16 @@ use App\Documents\DataTransferObjects\Loan;
 use App\Enums\LenderSlug;
 use App\Models\Application as Models;
 use App\Models\Application\Lender;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
+use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksForrest;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
@@ -21,9 +27,11 @@ uses(
 )->group('Slow', 'DocumentGeneration', 'DocumentGeneration-CreditProposalDisclosure');
 
 it('can download a credit proposal disclosure', function () {
-    $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
-
-    $this->withoutExceptionHandling();
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+    ]);
 
     Passport::actingAs($this->resolveActor('admin'));
 
@@ -32,13 +40,14 @@ it('can download a credit proposal disclosure', function () {
 
     /** @var \App\Models\Application\Application */
     $application = Models\Application::factory()->consumerIndividual()->owned()->targetAssister()->create();
-    $application->owner->update([
+    $owner = $application->owner;
+    $owner->update([
         'username' => 'LMAF.070572',
+        'mycrm_id' => '123456',
     ]);
 
-    $application->owner->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
-    ]);
+    $application->owner->defaultGroup()->associate($group = $application->group);
+    $owner->groups()->attach($group);
 
     $application->loan->forceFill([
         'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),

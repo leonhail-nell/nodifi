@@ -63,14 +63,12 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
             'licenseeAddress' => $this->creditLicense->address,
 
             'partnerName' => $partner->name,
-            'partnerCrn' => $this->creditLicense->orgCreditRepresentativeNumber,
             'partnerAddressLine1' => $partner->address ? strtoupper($partner->address) : null,
             'partnerAddressLine2' => $partner->formatAddressLocality(),
             'partnerAbn' => $partner->abn,
             'partnerPhone' => $partner->phone,
 
             'isCreditRep' => $this->creditLicense->isBrokerCreditRepresentative,
-            'isOrgCreditRep' => $this->creditLicense->isOrgCreditRepresentative,
             'creditRepName' => $creditRep->name,
             'creditRepCrn' => $this->creditLicense->creditRepresentativeNumber,
             'creditRepEmail' => $creditRep->email,
@@ -82,7 +80,7 @@ class MyCRMCreditProposalDisclosureDocument extends CreditProposalDisclosureDocu
                 'email' => $applicant->email,
             ])->all(),
 
-            'financier' => $this->application->loan?->actualLender?->name ?? Str::title($this->application->creditProposalDisclosure?->lender_name),
+            'financier' => $this->application->loan?->actualLender?->name ?? Str::title($this->application->creditProposalDisclosure?->lender_name ?: ''),
             'financedAmount' => $amountFinanced->toDollars(),
             'financeTerm' => $this->application->loan?->loan_term,
             'balloon' => Money::make($this->application->loan?->actual_balloon ?: 0)->toDollars(),

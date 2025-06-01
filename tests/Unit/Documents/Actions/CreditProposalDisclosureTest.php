@@ -13,7 +13,6 @@ use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
-use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\User;
 use Illuminate\Support\Facades\Date;
 use Laravel\Pennant\Feature;
@@ -51,7 +50,6 @@ it('gets data from mycrm and generates a credit proposal disclosure document', f
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-        GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
     ]);
 
     $application = Application::factory()->create([
@@ -109,7 +107,6 @@ it('gets data from mycrm and generates a credit proposal disclosure document', f
         ->licenseePhone->toBe('394211651')
         ->licenseeAddress->toBe('Level 5, 9-11 Cremorne St, Cremorne VIC 3121')
         ->partnerName->toBe('Nodifi')
-        ->partnerCrn->toBe('')
         ->partnerAddressLine1->toBe(null)
         ->partnerAddressLine2->toBe('')
         ->partnerAbn->toBe(null)
@@ -145,7 +142,6 @@ it('add origination fee on finance amount if origination fee financed', function
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
-        GetBrokerLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
     ]);
 
     $application = Application::factory()->create([
@@ -203,7 +199,6 @@ it('add origination fee on finance amount if origination fee financed', function
         ->licenseePhone->toBe('394211651')
         ->licenseeAddress->toBe('Level 5, 9-11 Cremorne St, Cremorne VIC 3121')
         ->partnerName->toBe('Nodifi')
-        ->partnerCrn->toBe('')
         ->partnerAddressLine1->toBe(null)
         ->partnerAddressLine2->toBe('')
         ->partnerAbn->toBe(null)

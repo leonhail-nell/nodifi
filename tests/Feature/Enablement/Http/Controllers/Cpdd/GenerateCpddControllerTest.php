@@ -13,8 +13,10 @@ use Illuminate\Foundation\Testing\WithFaker;
 use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksForrest;
 use Tests\MyCrmFixture;
+
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseCount;
@@ -59,7 +61,11 @@ describe(GenerateCpddController::class, function () {
     });
 
     it('generates cpdd document', function () {
-        $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        ]);
+
         $this->withoutExceptionHandling();
         $this->freezeTime();
 
@@ -69,7 +75,7 @@ describe(GenerateCpddController::class, function () {
 
         $actor->userSetting()->update([
             'bid' => 0,
-            'can_use_document_data_via_mycrm' => false,
+            'can_use_document_data_via_mycrm' => true,
         ]);
 
         $application = Application::factory()
@@ -83,6 +89,8 @@ describe(GenerateCpddController::class, function () {
 
         $application->owner->update([
             'username' => 'LMAF.070572',
+            'mycrm_id' => '123456',
+            'phone' => '0400000000',
         ]);
 
         $application->loan->forceFill([
@@ -90,6 +98,12 @@ describe(GenerateCpddController::class, function () {
             'actual_term_months' => 12,
             'actual_monthly_payments' => 1234,
         ])->save();
+
+        $application->loan_writer->defaultGroup->update([
+            'address' => 'Level 5, 9-11 Cremorne St, Cremorne VIC 3121',
+            'abn' => '9988778899',
+            'phone' => '0400000000',
+        ]);
 
         postJson(
             route('api.v2.applications.enablement.cpdd.generate-pdf', [
@@ -113,7 +127,10 @@ describe(GenerateCpddController::class, function () {
     });
 
     it('generates cpdd document with referral fees when provided', function () {
-        $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        ]);
         $this->withoutExceptionHandling();
         $this->freezeTime();
 
@@ -137,6 +154,14 @@ describe(GenerateCpddController::class, function () {
 
         $application->owner->update([
             'username' => 'LMAF.070572',
+            'mycrm_id' => '123456',
+            'phone' => '0400000000',
+        ]);
+
+        $application->loan_writer->defaultGroup->update([
+            'address' => 'Level 5, 9-11 Cremorne St, Cremorne VIC 3121',
+            'abn' => '9988778899',
+            'phone' => '0400000000',
         ]);
 
         $application->loan->forceFill([
@@ -332,13 +357,16 @@ describe(GenerateCpddController::class, function () {
         $this->freezeTime();
         Date::setTestNow('2023-11-01 09:30:11');
 
-        $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        ]);
 
         Passport::actingAs($actor = $this->resolveActor('user'));
 
         $actor->userSetting()->update([
             'bid' => 0,
-            'can_use_document_data_via_mycrm' => false,
+            'can_use_document_data_via_mycrm' => true,
         ]);
 
         $application = Application::factory()
@@ -352,6 +380,14 @@ describe(GenerateCpddController::class, function () {
 
         $application->owner->update([
             'username' => 'LMAF.070572',
+            'mycrm_id' => '123456',
+            'phone' => '0400000000',
+        ]);
+
+        $application->loan_writer->defaultGroup->update([
+            'address' => 'Level 5, 9-11 Cremorne St, Cremorne VIC 3121',
+            'abn' => '9988778899',
+            'phone' => '0400000000',
         ]);
 
         $application->loan->forceFill([
@@ -382,13 +418,16 @@ describe(GenerateCpddController::class, function () {
         $this->freezeTime();
         Date::setTestNow('2023-11-01 09:30:11');
 
-        $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+        ]);
 
         Passport::actingAs($actor = $this->resolveActor('user'));
 
         $actor->userSetting()->update([
             'bid' => 0,
-            'can_use_document_data_via_mycrm' => false,
+            'can_use_document_data_via_mycrm' => true,
         ]);
 
         $application = Application::factory()
@@ -402,6 +441,14 @@ describe(GenerateCpddController::class, function () {
 
         $application->owner->update([
             'username' => 'LMAF.070572',
+            'mycrm_id' => '123456',
+            'phone' => '0400000000',
+        ]);
+
+        $application->loan_writer->defaultGroup->update([
+            'address' => 'Level 5, 9-11 Cremorne St, Cremorne VIC 3121',
+            'abn' => '9988778899',
+            'phone' => '0400000000',
         ]);
 
         $application->loan->forceFill([

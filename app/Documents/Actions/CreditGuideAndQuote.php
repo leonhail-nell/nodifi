@@ -6,12 +6,8 @@ namespace App\Documents\Actions;
 
 use App\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
-use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Person;
-use App\Models\Salesforce\Partner;
-use App\Models\Salesforce\Relationship;
 use App\MyCRM\MyCrm;
-use Feature;
 use RuntimeException;
 
 class CreditGuideAndQuote
@@ -25,33 +21,7 @@ class CreditGuideAndQuote
             new RuntimeException("Application {$person->application?->guid} has loan writer.")
         );
 
-        return Feature::for($person->application->loan_writer)->active(DocumentDataViaMyCRM::class)
-            ? $this->createWithDataFromMyCRM($person)
-            : $this->createWithDataFromSalesforce($person);
-    }
-
-    protected function createWithDataFromSalesforce(Person $person): Documents\CreditGuideAndQuote
-    {
-        $relationship = Relationship::forApplication($person->application);
-
-        throw_if(
-            is_null($relationship),
-            DocumentGenerationFailed::noAccount($person->application)
-        );
-
-        $partner = Partner::find($relationship->Partner__c);
-
-        throw_if(
-            is_null($partner),
-            DocumentGenerationFailed::noPartner($person->application)
-        );
-
-        return new Documents\SalesforceCreditGuideAndQuote(
-            application: $person->application,
-            applicant: $person,
-            user: $relationship,
-            partner: $partner,
-        );
+        return $this->createWithDataFromMyCRM($person);
     }
 
     protected function createWithDataFromMyCRM(Person $person): Documents\CreditGuideAndQuote

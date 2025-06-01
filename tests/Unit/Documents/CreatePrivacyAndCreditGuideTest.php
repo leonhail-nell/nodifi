@@ -15,16 +15,18 @@ use App\Documents\CreditGuideAndQuote;
 use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
+use App\Documents\MyCRMCreditGuideAndQuote;
 use App\Documents\PrivacyDisclosure as DocumentsPrivacyDisclosure;
-use App\Documents\SalesforceCreditGuideAndQuote;
 use App\Models\Application\Application;
 use App\Models\Application\Group as ApplicationGroup;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
-use App\Models\Salesforce\Partner;
-use App\Models\Salesforce\Relationship;
+use App\MyCRM\Data\Brokers\BrokerInfoData;
+use App\MyCRM\Data\Brokers\BrokerLicenseData;
+use App\MyCRM\Data\Brokers\LicenseeInfoData;
+use App\MyCRM\Data\Brokers\TopLenderData;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
@@ -57,83 +59,40 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
         Storage::fake();
 
-        $relationship = Relationship::make([
-            'Id' => 'asdfqwerty',
-            'Partner__c' => 'asdfqwerty',
-            'Associated_Account__c' => 'asdfqwerty',
-            'Nodifi_Username__c' => '',
-            'Contact_Name__c' => 'Bob Lictest',
-            'Contact_Email__c' => 'elliot.bloem+lictest@nodifi.com.au',
-            'Contact_Email1__c' => 'elliot.bloem+lictest@nodifi.com.au',
-            'Contact_Mobile1__c' => '0412345678',
-            'ACR_Number__c' => '112233',
-            'Credit_Rep_or_Employee__c' => 'Authorised Credit Rep',
-            'Contractor_ABN__c' => '112233442211',
-            'rel_creditrep_lender1__c' => '1',
-            'rel_creditrep_lender2__c' => '2',
-            'rel_creditrep_lender3__c' => '3',
-            'rel_creditrep_lender4__c' => '4',
-            'rel_creditrep_lender5__c' => '5',
-            'rel_creditrep_lender6__c' => '6',
-            'CreatedDate' => '2023-10-17T02:36:33.000000Z',
-            'LastModifiedDate' => '2023-10-20T03:14:57.000000Z',
-            'IsDeleted' => false,
-        ]);
-
-        $partner = Partner::make([
-            'Id' => 'asdfqwerty',
-            'Name' => 'Bobs Asset Finance',
-            'Legal_Entity_Name__c' => 'asdfqwerty',
-            'Legal_Entity_Name_Text__c' => 'Bobs Finance House Pty Ltd',
-            'Partner_ABN1__c' => '22233445566',
-            'Full_Address__c' => '123 Main Street, ADELAIDE SA 5000 Australia',
-            'Partner_Phone__c' => '0400000000',
-            'Authorised_Officer_Email__c' => 'john@doe.com',
-            'Registered_Business_Name__c' => 'Bobs Asset Finance',
-            'Credit_Authority_Type__c' => 'Australian Credit Licence',
-            'Credit_Authority_Number__c' => '22334455',
-            'IDR_Contact_Email__c' => 'thisisidr@nodifi.com.au',
-            'IDR_Contact_Phone__c' => '0881234567',
-            'IDR_Full_Address__c' => '262 Marion Road, Netley, South Australia, 5037',
-            'Licensee__c' => 'a489p0000006G5JAAU',
-            'Licensee_ACL__c' => '43214321',
-            'CR_Licensee_Lender_1__c' => 'Pepper',
-            'CR_Licensee_Lender_2__c' => 'CBA',
-            'CR_Licensee_Lender_3__c' => 'NAB',
-            'CR_Licensee_Lender_4__c' => 'ANZ',
-            'CR_Licensee_Lender_5__c' => 'ING',
-            'CR_Licensee_Lender_6__c' => 'Bluestone',
-            'CR_Licensee_IDR_Phone__c' => '0400000000',
-            'CR_Licensee_IDR_Email__c' => 'licenseeidr@nodifi.com.au',
-            'Partner_Email__c' => null,
-            'InvTo_Address_L1__c' => '123 Main Street',
-            'InvTo_Address_L2__c' => 'ADELAIDE SA 5000',
-            'Top_6_Lender_1__c' => 'Pepper',
-            'Top_6_Lender_2__c' => 'CBA',
-            'Top_6_Lender_3__c' => 'NAB',
-            'Top_6_Lender_4__c' => 'ANZ',
-            'Top_6_Lender_5__c' => 'ING',
-            'Top_6_Lender_6__c' => 'Bluestone',
-            'Licensee_Top_6_1__c' => 'Pepper',
-            'Licensee_Top_6_2__c' => 'CBA',
-            'Licensee_Top_6_3__c' => 'NAB',
-            'Licensee_Top_6_4__c' => 'ANZ',
-            'Licensee_Top_6_5__c' => 'ING',
-            'Licensee_Top_6_6__c' => 'Bluestone',
-            'Licensee_Name__c' => 'Bobs Asset Finance',
-            'Licensee_ABN__c' => '22233445566',
-            'CreatedDate' => '2023-10-16T22:20:57.000000Z',
-            'LastModifiedDate' => '2023-10-17T01:32:58.000000Z',
-            'IsDeleted' => false,
-        ]);
-
         $application = Application::factory()->consumerIndividual()->owned()->create();
 
-        $this->creditGuideAndQuote = new SalesforceCreditGuideAndQuote(
-            $application,
-            $application->primaryApplicant(),
-            $relationship,
-            $partner
+        $application->owner->defaultGroup->settings->lenders->topSix = ['Pepper', 'CBA', 'NAB', 'ANZ', 'ING', 'Bluestone'];
+        $application->owner->defaultGroup->save();
+        $application->group->refresh();
+
+        $this->creditGuideAndQuote = new MyCRMCreditGuideAndQuote(
+            applicantName: 'ACL Holder',
+            creditRep: $application->group->refresh(),
+            loanWriter: $application->owner,
+            creditLicense: new BrokerLicenseData(
+                creditLicenseNumber: '',
+                name: '',
+                companyNumber: '',
+                businessNumber: '',
+                email: '',
+                phone: '',
+                address: '',
+                idrComplaintsOfficer: '',
+                idrAddress: '',
+                idrEmail: '',
+                idrPhone: '',
+                creditRepresentativeNumber : '',
+                isBrokerCreditRepresentative: true
+            ),
+            topLenders: new TopLenderData(
+                brokerInfo: new BrokerInfoData(
+                    topLenderList: ['Pepper', 'CBA', 'NAB', 'ANZ', 'ING', 'Bluestone'],
+                    lastYearLenderCount: 6,
+                    brokerFullName: 'Bobs Jones'
+                ), licenseeInfo: new LicenseeInfoData(
+                    topLenderList: ['Pepper', 'CBA', 'NAB', 'ANZ', 'ING', 'Bluestone'],
+                )
+            )
         );
 
         $this->privacyDisclosure = DocumentsPrivacyDisclosure::forApplicationApplicant(

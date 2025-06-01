@@ -29,11 +29,6 @@
                             {{ $partnerName }}
                         </p>
 
-                        <p class="text-sm" style="margin-bottom: 8px;">
-                            <span class="font-bold">Credit Representative Number</span><br />
-                            {{ $partnerCrn }}
-                        </p>
-
                         <p class="text-sm" style="margin-bottom: 12px;">
                             <span class="font-bold">Address</span><br />
                             {{ $partnerAddressLine1 }}<br/>

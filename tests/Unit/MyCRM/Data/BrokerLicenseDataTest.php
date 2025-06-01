@@ -22,8 +22,6 @@ beforeEach(function () {
         idrPhone: '1800 763 486 (free call)',
         creditRepresentativeNumber: '',
         isBrokerCreditRepresentative: false,
-        orgCreditRepresentativeNumber: '',
-        isOrgCreditRepresentative: false,
     );
 });
 

@@ -38,7 +38,6 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
         return [
             'currentDate' => Date::now()->format('d-m-Y'),
             'customerName' => $this->applicantName,
-            'partnerIsCreditRep' => $this->creditLicense->isOrgCreditRepresentative,
             'userIsCreditRep' => $this->creditLicense->isBrokerCreditRepresentative,
             'idrPhone' => $this->creditLicense->idrPhone,
             'idrEmail' => $this->creditLicense->idrEmail,
@@ -55,7 +54,6 @@ class MyCRMCreditGuideAndQuote extends CreditGuideAndQuote
             'licenseeLender6' => ($licenseeLenders[5]->name ?? '') ?: null,
             'creditRepName' => $this->creditRep->name,
             'creditRepAbn' => $this->creditRep->abn,
-            'creditRepCrn' => $this->creditLicense->orgCreditRepresentativeNumber,
             'creditRepPhone' => $this->creditRep->phone,
             'creditRepAddressLine1' => $this->creditRep->address,
             'creditRepAddressLine2' => $this->creditRep->formatAddressLocality(),

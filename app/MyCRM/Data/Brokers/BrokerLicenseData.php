@@ -22,8 +22,6 @@ final class BrokerLicenseData extends Data
         public string $idrPhone,
         public string $creditRepresentativeNumber,
         public bool $isBrokerCreditRepresentative,
-        public string $orgCreditRepresentativeNumber,
-        public bool $isOrgCreditRepresentative,
     ) {}
 
     public static function fromArray(array $parameters): static
@@ -41,9 +39,7 @@ final class BrokerLicenseData extends Data
             idrEmail: $parameters['idrEmail'] ?? '',
             idrPhone: $parameters['idrPhone'] ?? '',
             creditRepresentativeNumber: $parameters['creditRepresentativeNumber'] ?? '',
-            isBrokerCreditRepresentative: $parameters['isBrokerCreditRepresentative'] ?? false,
-            orgCreditRepresentativeNumber: $parameters['orgCreditRepresentativeNumber'] ?? '',
-            isOrgCreditRepresentative: $parameters['isOrgCreditRepresentative'] ?? false,
+            isBrokerCreditRepresentative: $parameters['isBrokerCreditRepresentative'] ?? false
         );
     }
 

@@ -3,10 +3,15 @@
 declare(strict_types=1);
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Application as Models;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\MocksForrest;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
@@ -15,7 +20,10 @@ uses(
 )->group('Slow', 'DocumentGeneration', 'DocumentGeneration-CreditProposalDisclosure');
 
 it('can generate a credit proposal disclosure for a person', function () {
-    $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+    ]);
 
     Queue::fake();
 
@@ -36,10 +44,11 @@ it('can generate a credit proposal disclosure for a person', function () {
 
     $application->owner->update([
         'username' => 'LMAF.070572',
+        'mycrm_id' => '123456',
     ]);
 
     $application->owner->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
+        'can_use_document_data_via_mycrm' => true,
     ]);
 
     Passport::actingAs($this->resolveActor('admin'));
@@ -59,7 +68,10 @@ it('can generate a credit proposal disclosure for a person', function () {
 });
 
 it('ensures user has access to generate disclosure', function (string $user, int $expected) {
-    $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+    ]);
 
     Queue::fake();
 
@@ -72,10 +84,11 @@ it('ensures user has access to generate disclosure', function (string $user, int
         ->create();
     $application->owner->update([
         'username' => 'LMAF.070572',
+        'mycrm_id' => '123456',
     ]);
 
     $application->owner->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
+        'can_use_document_data_via_mycrm' => true,
     ]);
 
     Passport::actingAs($this->resolveActor($user));
@@ -93,7 +106,10 @@ it('ensures user has access to generate disclosure', function (string $user, int
 ]);
 
 it('allows group app manager with access', function () {
-    $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+    ]);
 
     Queue::fake();
 
@@ -110,10 +126,11 @@ it('allows group app manager with access', function () {
         ]);
     $application->owner->update([
         'username' => 'LMAF.070572',
+        'mycrm_id' => '123456',
     ]);
 
     $application->owner->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
+        'can_use_document_data_via_mycrm' => true,
     ]);
 
     $this
@@ -138,6 +155,7 @@ it('disallows regular group user', function () {
         ]);
     $application->owner->update([
         'username' => 'LMAF.070572',
+        'mycrm_id' => '123456',
     ]);
 
     $application->owner->userSetting->update([
@@ -152,7 +170,10 @@ it('disallows regular group user', function () {
 });
 
 it('allows application owner to update credit proposal disclosure', function () {
-    $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+    ]);
 
     Queue::fake();
 
@@ -169,10 +190,11 @@ it('allows application owner to update credit proposal disclosure', function () 
         ]);
     $application->owner->update([
         'username' => 'LMAF.070572',
+        'mycrm_id' => '123456',
     ]);
 
     $application->owner->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
+        'can_use_document_data_via_mycrm' => true,
     ]);
 
     $this
@@ -185,7 +207,10 @@ it('allows application owner to update credit proposal disclosure', function () 
 });
 
 it('allows application user to update credit proposal disclosure', function () {
-    $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+    ]);
 
     Queue::fake();
 
@@ -201,10 +226,11 @@ it('allows application user to update credit proposal disclosure', function () {
     $application->users()->attach($actor);
     $application->owner->update([
         'username' => 'LMAF.070572',
+        'mycrm_id' => '123456',
     ]);
 
     $application->owner->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
+        'can_use_document_data_via_mycrm' => true,
     ]);
 
     $this
@@ -238,7 +264,10 @@ test('a user cannot update credit proposal disclosure for another application', 
 });
 
 it('does not duplicate a current credit disclosure', function () {
-    $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+    ]);
 
     Queue::fake();
 
@@ -258,10 +287,11 @@ it('does not duplicate a current credit disclosure', function () {
         ->create();
     $application->owner->update([
         'username' => 'LMAF.070572',
+        'mycrm_id' => '123456',
     ]);
 
     $application->owner->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
+        'can_use_document_data_via_mycrm' => true,
     ]);
 
     Passport::actingAs($application->owner);

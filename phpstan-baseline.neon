@@ -3371,26 +3371,6 @@ parameters:
 			path: app/Documents/Actions/BuildBestInterestDutyDocument.php
 
 		-
-			message: "#^Parameter \\#1 \\$application of static method App\\\\Documents\\\\Exceptions\\\\DocumentGenerationFailed\\:\\:noAccount\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
-			message: "#^Parameter \\#1 \\$application of static method App\\\\Documents\\\\Exceptions\\\\DocumentGenerationFailed\\:\\:noPartner\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
-			message: "#^Parameter \\#1 \\$application of static method App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:forApplication\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
-			message: "#^Parameter \\$application of class App\\\\Documents\\\\SalesforceCreditGuideAndQuote constructor expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditGuideAndQuote.php
-
-		-
 			message: "#^Cannot access property \\$id on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Documents/Actions/CreditProposalDisclosure.php
@@ -3402,16 +3382,6 @@ parameters:
 
 		-
 			message: "#^Cannot call method primaryApplicant\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Documents/Actions/CreditProposalDisclosure.php
-
-		-
-			message: "#^Parameter \\#1 \\$application of static method App\\\\Documents\\\\Exceptions\\\\DocumentGenerationFailed\\:\\:noPartner\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditProposalDisclosure.php
-
-		-
-			message: "#^Parameter \\#1 \\$application of static method App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:forApplication\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/CreditProposalDisclosure.php
 
@@ -3421,22 +3391,7 @@ parameters:
 			path: app/Documents/Actions/CreditProposalDisclosure.php
 
 		-
-			message: "#^Parameter \\$applicant of class App\\\\Documents\\\\SalesforceCreditProposalDisclosureDocument constructor expects App\\\\Models\\\\Application\\\\Person, App\\\\Models\\\\Application\\\\Person\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditProposalDisclosure.php
-
-		-
 			message: "#^Parameter \\$application of class App\\\\Documents\\\\MyCRMCreditProposalDisclosureDocument constructor expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditProposalDisclosure.php
-
-		-
-			message: "#^Parameter \\$application of class App\\\\Documents\\\\SalesforceCreditProposalDisclosureDocument constructor expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/CreditProposalDisclosure.php
-
-		-
-			message: "#^Parameter \\$relationship of class App\\\\Documents\\\\SalesforceCreditProposalDisclosureDocument constructor expects App\\\\Models\\\\Salesforce\\\\Relationship, App\\\\Models\\\\Salesforce\\\\Relationship\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Actions/CreditProposalDisclosure.php
 
@@ -3594,21 +3549,6 @@ parameters:
 			message: "#^Parameter \\$sender of method App\\\\SMS\\\\SMS\\:\\:send\\(\\) expects string, string\\|null given\\.$#"
 			count: 1
 			path: app/Documents/Jobs/SendPrivacyAndCreditGuideNotification.php
-
-		-
-			message: "#^Parameter \\#1 \\$value of static method Illuminate\\\\Support\\\\Str\\:\\:title\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Documents/MyCRMCreditProposalDisclosureDocument.php
-
-		-
-			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
-			count: 2
-			path: app/Documents/SalesforceCreditGuideAndQuote.php
-
-		-
-			message: "#^Parameter \\#1 \\$value of static method Illuminate\\\\Support\\\\Str\\:\\:title\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Documents/SalesforceCreditProposalDisclosureDocument.php
 
 		-
 			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\Person\\:\\:\\$displayName\\.$#"
