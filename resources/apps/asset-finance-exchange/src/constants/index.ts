@@ -21,7 +21,7 @@ export const NodifiIntegrations = {
 
 export const navigationItems = [
   { route: 'new-referral', label: 'New Referral', icon: ForwardToInboxOutlinedIcon },
-  { route: 'create-copilot', label: 'Create Copilot', icon: NoteAddOutlinedIcon },
+  { route: 'create-copilot', label: 'Create Co-Pilot', icon: NoteAddOutlinedIcon },
   {
     route: 'dashboard',
     label: 'Dashboard',

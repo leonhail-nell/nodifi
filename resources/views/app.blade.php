@@ -67,7 +67,7 @@
                         id: {{ Auth::user()->defaultGroup?->mycrm_id }}
                     },
                 });
-            })('afef939f-19af-446c-67bc-b5e3acba1e4f');
+            })('ecefe866-1d9e-4a27-70f0-411e72fdf6e4');
         </script>
     @endif
 </body>
