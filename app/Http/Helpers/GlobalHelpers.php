@@ -264,11 +264,10 @@ if (! function_exists('isPartnerPortal')) {
     function isPartnerPortal()
     {
         $host = request()->getHost();
-        /* $domains = config('app.partner_portal_domains', ['']); */
-        $domains = ['portal'];
+        $domains = config('app.partner_portal_domains', ['']);
 
         foreach ($domains as $domain) {
-            if (str_contains($host, $domain)) {
+            if (! empty($domain) && str_contains($host, $domain)) {
                 return true;
             }
         }
