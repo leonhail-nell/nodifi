@@ -7,7 +7,7 @@ const AccountSettings = () => {
   const { user } = useAuth();
 
   return (
-    <PageContainer disableGutters={false} size={'lg'}>
+    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4 }}>
       <PageHeader marginBottom={4}>
         <PageTitleWithIcon title={'My Account'} icon={AccountCircleOutlined}></PageTitleWithIcon>
       </PageHeader>

@@ -12,6 +12,7 @@ class NoteFactory extends Factory
     {
         return [
             'content' => $this->faker->paragraph(),
+            'subject' => $this->faker->title(),
             'public' => false,
         ];
     }

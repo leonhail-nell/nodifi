@@ -116,6 +116,7 @@ use App\Leads\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Leads\Http\Controllers\Api\CreateLeadController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateCoPilotController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
+use App\PartnerPortal\Referrals\Http\Controllers\GetApplicationNotesController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
 use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
@@ -675,6 +676,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::get('/', ListReferralsController::class)->name('index');
             Route::get('/total', GetTotalReferralsController::class)->name('total');
             Route::get('/{application:guid}', GetReferralController::class)->name('show');
+            Route::get('/{application:guid}/notes', GetApplicationNotesController::class)->name('notes');
         });
     });
 

@@ -1,31 +1,26 @@
-import { paths } from '@/routes';
-import { Box, Button, Stack, Typography } from '@mui/material';
-import { useAuth } from '@nodifi/auth';
-import { Link } from 'react-router-dom';
+import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
+import {
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitleWithIcon,
+  ReferralOverview,
+  ReferralsTable,
+} from '@nodifi/ui';
 
 const Dashboard = () => {
-  const { logout } = useAuth();
   return (
-    <>
-      <Typography>Authenticated dashboard page!</Typography>
-      <Stack spacing={2}>
-        <Box>
-          <img src="https://media1.tenor.com/m/x8v1oNUOmg4AAAAd/rickroll-roll.gif" />
-        </Box>
+    <PageContainer size={'lg'} disableGutters={false} sx={{ paddingTop: 4 }}>
+      <PageHeader>
+        <PageTitleWithIcon title={'Dashboard'} icon={DashboardOutlined} />
+      </PageHeader>
 
-        <Box>
-          <Button variant="contained" onClick={logout}>
-            LOGOUT
-          </Button>
-        </Box>
+      <PageContent sx={{ spacing: 2 }}>
+        <ReferralOverview referralHubs={[]} disableUserFilter disablePartnerFilter />
 
-        <Box>
-          <Link to={paths.accountSettings.href()}>
-            <Button variant="contained">Account Settings</Button>
-          </Link>
-        </Box>
-      </Stack>
-    </>
+        <ReferralsTable referralHubs={[]} disablePartnerFilter />
+      </PageContent>
+    </PageContainer>
   );
 };
 

@@ -8,19 +8,23 @@ import { useAccessibleUsers } from '../../hooks';
 import { DashboardFiltersType } from '../../types';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
+type DashboardFiltersProps = {
+  referralHubs: App.ReferralHubs.Data.ReferralHubData[];
+  filter: DashboardFiltersType;
+  onChange: (data: DashboardFiltersType) => void;
+  onClear: () => void;
+  showUserFilter: boolean;
+  disablePartnerFilter?: boolean;
+};
+
 export const DashboardFilters = ({
   referralHubs,
   filter,
   onChange,
   onClear,
   showUserFilter,
-}: {
-  referralHubs: App.ReferralHubs.Data.ReferralHubData[];
-  filter: DashboardFiltersType;
-  onChange: (data: DashboardFiltersType) => void;
-  onClear: () => void;
-  showUserFilter: boolean;
-}): ReactElement => {
+  disablePartnerFilter,
+}: DashboardFiltersProps): ReactElement => {
   const { data: users } = useAccessibleUsers({ enabled: showUserFilter });
 
   const showFilterPopover = useRef(false);
@@ -126,23 +130,25 @@ export const DashboardFilters = ({
               )}
             />
           )}
-          <FieldWrapper
-            fieldId="partner"
-            label="Partner"
-            renderField={() => (
-              <Select
-                value={filter.referralHub.value}
-                onChange={(e) => handleChangeFilter(DashboardFilterFields.referralHub, e.target.value)}
-              >
-                <MenuItem value={'all'}>All</MenuItem>
-                {referralHubs.map((referralHub) => (
-                  <MenuItem key={referralHub.id} value={referralHub.id}>
-                    {referralHub.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            )}
-          />
+          {!disablePartnerFilter && (
+            <FieldWrapper
+              fieldId="partner"
+              label="Partner"
+              renderField={() => (
+                <Select
+                  value={filter.referralHub.value}
+                  onChange={(e) => handleChangeFilter(DashboardFilterFields.referralHub, e.target.value)}
+                >
+                  <MenuItem value={'all'}>All</MenuItem>
+                  {referralHubs.map((referralHub) => (
+                    <MenuItem key={referralHub.id} value={referralHub.id}>
+                      {referralHub.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+          )}
           <FieldWrapper
             fieldId="statuses"
             label="Current Status"

@@ -5,13 +5,19 @@ import { useFeatureAccess, useGetReferralStatistics } from '../../hooks';
 import { OverviewFiltersType } from '../../types';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 
-export const ReferralOverview = ({ referralHubs }: { referralHubs: App.ReferralHubs.Data.ReferralHubData[] }) => {
+type ReferralOverviewProps = {
+  referralHubs: App.ReferralHubs.Data.ReferralHubData[];
+  disableUserFilter?: boolean;
+  disablePartnerFilter?: boolean;
+};
+
+export const ReferralOverview = ({ referralHubs, disableUserFilter, disablePartnerFilter }: ReferralOverviewProps) => {
   const { isAccessible } = useFeatureAccess();
   const [filter, setFilter] = useState<OverviewFiltersType>({
     ...OverviewDefaultFilter,
     showOwnReferrals: {
       active: isAccessible('canSelectAppOwnerOthers'),
-      value: '0',
+      value: disableUserFilter ? '0' : '1',
     },
   });
   const { data } = useGetReferralStatistics(filter);
@@ -34,7 +40,7 @@ export const ReferralOverview = ({ referralHubs }: { referralHubs: App.ReferralH
       <Typography variant={'h2'}>Deal Overview</Typography>
       <Stack spacing={3} width={'100%'}>
         <LayoutGrid breakPoints={{ xs: 12, sm: 4, lg: 3 }} spacing={3}>
-          {isAccessible('canSelectAppOwnerOthers') && (
+          {!disableUserFilter && isAccessible('canSelectAppOwnerOthers') && (
             <ToggleButtonGroup
               value={filter.showOwnReferrals.value}
               onChange={(_, value) => handleChangeFilter(OverviewFilterFields.showOwnReferrals, value)}
@@ -62,18 +68,20 @@ export const ReferralOverview = ({ referralHubs }: { referralHubs: App.ReferralH
             ))}
           </Select>
 
-          <Select
-            value={filter.referralHub.value}
-            onChange={(e) => handleChangeFilter(OverviewFilterFields.referralHub, e.target.value)}
-            fullWidth
-          >
-            <MenuItem value={'all'}>All Partners</MenuItem>
-            {referralHubs.map((referralHub) => (
-              <MenuItem key={referralHub.id} value={referralHub.id}>
-                {referralHub.name}
-              </MenuItem>
-            ))}
-          </Select>
+          {!disablePartnerFilter && (
+            <Select
+              value={filter.referralHub.value}
+              onChange={(e) => handleChangeFilter(OverviewFilterFields.referralHub, e.target.value)}
+              fullWidth
+            >
+              <MenuItem value={'all'}>All Partners</MenuItem>
+              {referralHubs.map((referralHub) => (
+                <MenuItem key={referralHub.id} value={referralHub.id}>
+                  {referralHub.name}
+                </MenuItem>
+              ))}
+            </Select>
+          )}
         </LayoutGrid>
 
         <LayoutGrid breakPoints={{ xs: 12, sm: 4 }} spacing={3}>

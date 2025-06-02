@@ -740,3 +740,6 @@ export { TwoFactorSetupForm } from './common/Login/TwoFactorSetupForm.component'
 export { AccountDetails } from './AccountSettings/AccountDetails.component';
 export { AccountSecurity } from './AccountSettings/AccountSecurity.component';
 export { AccountSettingsLayout } from './AccountSettings/AccountSettingsLayout.component';
+
+export { ApplicationNoteList } from './ApplicationNotes/ApplicationNoteList.component';
+export { DesktopApplicationNotes } from './ApplicationNotes/DesktopApplicationNotes.component';

@@ -427,6 +427,7 @@ export { useMenu } from './useMenu';
 export { useModal } from './useModal';
 export { useNode } from './useNode';
 export { usePaginated } from './usePaginated';
+export { usePaginatedApplicationNotes } from './usePaginatedApplicationNotes';
 export { usePaginatedInfiniteScroll } from './usePaginatedInfiniteScroll';
 export { useRouteMatch } from './useRouteMatch';
 export { useRouter } from './useRouter';

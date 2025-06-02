@@ -22,6 +22,7 @@ export interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer>
   primaryAction?: Action & { buttonProps?: ButtonProps };
   secondaryAction?: Action & { buttonProps?: ButtonProps };
   tertiaryAction?: Action & { buttonProps?: ButtonProps };
+  disableContentContainer?: boolean;
   disableContentPadding?: boolean;
   size?: ResponsiveStyleValue<
     Property.Width<string | number> | readonly NonNullable<Property.Width<string | number> | undefined>[] | undefined
@@ -35,6 +36,7 @@ export const BaseDrawer = ({
   primaryAction,
   secondaryAction,
   tertiaryAction,
+  disableContentContainer = false,
   disableContentPadding = false,
   size,
   ...rest
@@ -57,16 +59,22 @@ export const BaseDrawer = ({
     >
       <Stack height={'100%'} direction={'column'}>
         <BaseDrawerHeader title={title} onClose={onClose} />
-        <Box
-          flex={1}
-          overflow={'auto'}
-          paddingX={disableContentPadding ? 0 : 3}
-          sx={{
-            containerType: 'inline-size',
-          }}
-        >
-          {children}
-        </Box>
+
+        {disableContentContainer ? (
+          children
+        ) : (
+          <Box
+            flex={1}
+            overflow={'auto'}
+            paddingX={disableContentPadding ? 0 : 3}
+            sx={{
+              containerType: 'inline-size',
+            }}
+          >
+            {children}
+          </Box>
+        )}
+
         {hasAction && (
           <Stack
             padding={3}

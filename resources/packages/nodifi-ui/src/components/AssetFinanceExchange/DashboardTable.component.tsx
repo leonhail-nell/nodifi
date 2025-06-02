@@ -1,5 +1,4 @@
 import {
-  Box,
   Chip,
   Table,
   TableBody,
@@ -32,27 +31,27 @@ export const DashboardTable = ({
   const navigate = useNavigate();
 
   return (
-    <TableContainer>
-      {referrals && referrals.length > 0 ? (
-        <Table data-testid={'dashboard-table'} stickyHeader aria-label="sticky table">
-          <TableHead>
-            <TableRow>
-              <TableCell>Name</TableCell>
-              <TableCell width={250}>Business Use</TableCell>
-              <TableCell width={150} align={'right'}>
-                Amount
-              </TableCell>
-              <TableCell width={150} align={'right'}>
-                Date Created
-              </TableCell>
-              <TableCell width={150}>Submitted By</TableCell>
-              <TableCell>Partner</TableCell>
-              <TableCell>Type</TableCell>
-              <TableCell width={200}>Stage</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {referrals.map((referral) => {
+    <TableContainer sx={{ flexGrow: 1, minHeight: 0, width: '100%' }}>
+      <Table data-testid={'dashboard-table'} stickyHeader aria-label="sticky table">
+        <TableHead>
+          <TableRow>
+            <TableCell>Name</TableCell>
+            <TableCell width={250}>Business Use</TableCell>
+            <TableCell width={150} align={'right'}>
+              Amount
+            </TableCell>
+            <TableCell width={150} align={'right'}>
+              Date Created
+            </TableCell>
+            <TableCell width={150}>Submitted By</TableCell>
+            <TableCell>Partner</TableCell>
+            <TableCell>Type</TableCell>
+            <TableCell width={200}>Stage</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {referrals.length > 0 ? (
+            referrals.map((referral) => {
               return (
                 <TableRow
                   hover
@@ -93,12 +92,16 @@ export const DashboardTable = ({
                   </TableCell>
                 </TableRow>
               );
-            })}
-          </TableBody>
-        </Table>
-      ) : (
-        <Box sx={{ width: '100%', textAlign: 'center', p: '20px' }}>No Results Found</Box>
-      )}
+            })
+          ) : (
+            <TableRow>
+              <TableCell colSpan={8}>
+                <Typography>No Results Found</Typography>
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
       <TablePagination
         component="div"
         count={total}

@@ -7,7 +7,12 @@ import { SearchField } from '../Forms/SearchField.component';
 import { DashboardFilters } from './DashboardFilters.component';
 import { DashboardTable } from './DashboardTable.component';
 
-export const ReferralsTable = ({ referralHubs }: { referralHubs: App.ReferralHubs.Data.ReferralHubData[] }) => {
+type ReferralsTableProps = {
+  referralHubs: App.ReferralHubs.Data.ReferralHubData[];
+  disablePartnerFilter?: boolean;
+};
+
+export const ReferralsTable = ({ referralHubs, disablePartnerFilter }: ReferralsTableProps) => {
   const { isAccessible } = useFeatureAccess();
   const [searchTerm, setSearchTerm] = useState('');
   const [page, setPage] = useState(0);
@@ -64,6 +69,7 @@ export const ReferralsTable = ({ referralHubs }: { referralHubs: App.ReferralHub
               onClear={handleClear}
               referralHubs={referralHubs}
               showUserFilter={isAccessible('canSelectAppOwnerOthers')}
+              disablePartnerFilter={disablePartnerFilter}
             />
           </Stack>
         }

@@ -6,10 +6,18 @@ export const paths = {
   dashboard: {
     path: 'dashboard',
     href: () => '/dashboard',
+    referralId: {
+      path: 'referrals/:referralId',
+      href: (referralId: string) => `/dashboard/referrals/${referralId}`,
+    },
   },
   accountSettings: {
     path: 'account-settings',
     href: () => '/account-settings',
+  },
+  newReferral: {
+    path: 'new-referral',
+    href: () => '/new-referral',
   },
   login: {
     path: 'login',

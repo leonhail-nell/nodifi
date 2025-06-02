@@ -25,7 +25,11 @@ import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedPhoneField } from '../Forms/MaskedPhoneField.component';
 import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
-export const CreateReferralForm = () => {
+type CreateReferralFormProps = {
+  disableNovatedLease?: boolean;
+};
+
+export const CreateReferralForm = ({ disableNovatedLease = false }: CreateReferralFormProps) => {
   const {
     register,
     control,
@@ -43,8 +47,9 @@ export const CreateReferralForm = () => {
   );
 
   const showNovatedLeaseField = useMemo(
-    () => loanPurpose === NodifiEnumKindsPurchase.MotorVehicle && isForBusiness === false,
-    [loanPurpose, isForBusiness]
+    () =>
+      disableNovatedLease ? false : isForBusiness === false && loanPurpose === NodifiEnumKindsPurchase.MotorVehicle,
+    [disableNovatedLease, isForBusiness, loanPurpose]
   );
 
   return (

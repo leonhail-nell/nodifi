@@ -42,7 +42,7 @@ export default [
       'prettier/prettier': 'error',
       'no-var': 'error',
       '@typescript-eslint/no-require-imports': 'error',
-      'no-console': ['error'],
+      'no-console': ['error', { allow: ['error', 'warn'] }],
       eqeqeq: ['error', 'always'],
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'error',

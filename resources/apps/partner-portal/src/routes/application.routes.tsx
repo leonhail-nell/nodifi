@@ -1,18 +1,18 @@
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { convertModule } from '@/utils/convertModule';
 import { ProtectedRoute } from '@nodifi/auth';
-import { AuthLayout, PageLoader } from '@nodifi/ui';
-import { Navigate } from 'react-router-dom';
+import { ApplicationErrorBoundary, AuthLayout, PageLoader } from '@nodifi/ui';
+import { Navigate, RouteObject } from 'react-router-dom';
 import { paths } from './paths';
 
-export const applicationRoutes = [
+export const applicationRoutes: RouteObject[] = [
+  {
+    path: paths.home.path,
+    element: <Navigate to={paths.dashboard.path} />,
+  },
   {
     element: <AuthLayout />,
     children: [
-      {
-        path: paths.home.path,
-        element: <Navigate to={paths.dashboard.path} />,
-      },
       {
         path: paths.login.path,
         lazy: async () => await import('@/pages/Login.page').then(convertModule()),
@@ -49,12 +49,30 @@ export const applicationRoutes = [
     ),
     children: [
       {
-        path: paths.dashboard.path,
-        lazy: async () => await import('@/pages/Dashboard.page').then(convertModule()),
-      },
-      {
-        path: paths.accountSettings.path,
-        lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
+        errorElement: <ApplicationErrorBoundary />,
+        children: [
+          {
+            path: paths.dashboard.path,
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/Dashboard.page').then(convertModule()),
+              },
+              {
+                path: paths.dashboard.referralId.path,
+                lazy: async () => await import('@/pages/ViewReferral.page').then(convertModule()),
+              },
+            ],
+          },
+          {
+            path: paths.accountSettings.path,
+            lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
+          },
+          {
+            path: paths.newReferral.path,
+            lazy: async () => await import('@/pages/CreateReferral.page').then(convertModule()),
+          },
+        ],
       },
     ],
   },

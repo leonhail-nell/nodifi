@@ -67,4 +67,7 @@ export const Modal = {
   EquifaxPersonReportDrawer: 'equifax-person-report-drawer',
   EquifaxBusinessReportDrawer: 'equifax-business-report-drawer',
   EquifaxPPSRDrawer: 'equifax-ppsr-drawer',
+  RecentActivityListDrawer: 'recent-activity-list-drawer',
+  ApplicationNoteDrawer: 'application-note-drawer',
+  MobileApplicationNoteDrawer: 'mobile-application-note-drawer',
 } as const;

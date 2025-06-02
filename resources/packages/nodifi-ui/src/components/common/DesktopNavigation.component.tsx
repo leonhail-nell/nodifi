@@ -175,7 +175,6 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout }: MainNavig
                     </Link>
                   ))}
                 </Stack>
-
                 {onLogout && (
                   <Link to={''} onClick={onLogout}>
                     <Stack
