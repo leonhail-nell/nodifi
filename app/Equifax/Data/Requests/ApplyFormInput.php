@@ -70,7 +70,7 @@ final readonly class ApplyFormInput implements Arrayable
                 ]
                 : $request->array('scorecardId'),
             accountCode: match (true) {
-                $permissionType === PermissionType::Commercial && $application->loan?->isSecured() => CommercialAccountTypeCode::LendingProposal,
+                $permissionType === PermissionType::Commercial => CommercialAccountTypeCode::LendingProposal,
                 $permissionType === PermissionType::Consumer && ! $application->loan?->isSecured() => ConsumerAccountTypeCode::PersonalLoanFixedTerm,
                 default => ConsumerAccountTypeCode::AutoLoan,
             },

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Equifax\Data\Requests\ApplyFormInput;
 use App\Equifax\Enums\AddressType;
+use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\FormRequest\PermissionType;
@@ -13,6 +14,8 @@ use App\Equifax\Enums\State;
 use App\Equifax\Enums\StreetType;
 use App\Equifax\Requests\ApplicationApplyRequest;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Kinds\Business;
+use App\Nodifi\Enum\Values\LoanType;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
 use Tests\TenantedTestCase;
 
@@ -93,4 +96,32 @@ it('creates the standardised form input structure from an Equifax apply form req
         ->postcode->toBe('2031')
         ->countryCode->toBe(CountryCodeType::Australia)
         ->addressType->toBe(AddressType::Previous);
+});
+
+it('always set the account type code into lending proposal if commercial apply', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'kind_id' => Business::company()->value,
+            'loan_type' => LoanType::unsecured(),
+        ])->create();
+
+    $input = ApplyFormInput::fromApplicationApplyRequestAndAddress(
+        $application,
+        new ApplicationApplyRequest([
+            'firstName' => 'John',
+            'middleName' => 'A',
+            'lastName' => 'Smith',
+            'dateOfBirth' => '1990-01-01',
+            'driversLicenceNumber' => '123456789',
+            'gender' => 'male',
+            'permissionType' => PermissionType::Commercial->value,
+            'scorecardId' => [InterfaceScoreCard::Comprehensive->value],
+            'creditFileConsent' => true,
+            'consumerCommercialConsent' => false,
+            'reportMethod' => ReportMethod::PersonalDetails->value,
+        ]),
+        null
+    );
+
+    expect($input)->accountCode->toBe(CommercialAccountTypeCode::LendingProposal);
 });
