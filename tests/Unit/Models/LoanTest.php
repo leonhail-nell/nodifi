@@ -720,11 +720,11 @@ it('calculates a final date when early payout is not set', function () {
         'estimated_settlement' => '2025-04-14',
         'actual_payment_frequency' => Frequency::monthly(),
         'actual_term_payments' => 60,
-        'actual_payment_terms' => PaymentTerm::inArrears(),
+        'actual_payment_terms' => PaymentTerm::inAdvance(),
     ]);
 
     expect($loan->final_date?->toDateString())
-        ->toBe('2030-04-14');
+        ->toBe('2030-03-14');
 });
 
 it('calculates a final date when early payout is set', function () {

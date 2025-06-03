@@ -34,6 +34,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
@@ -694,7 +695,10 @@ class Loan extends Model
      */
     protected function finalDate(): Attribute
     {
-        return Attribute::get(fn () => $this->application?->getAttribute('actual_early_payout_date') ?: $this->maturity_date);
+        return Attribute::get(fn () => $this->application?->getRawOriginal('actual_early_payout_date')
+                ? Date::parse($this->application->getRawOriginal('actual_early_payout_date'))
+                : $this->maturity_date
+        );
     }
 
     /**
