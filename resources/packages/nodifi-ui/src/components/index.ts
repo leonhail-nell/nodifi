@@ -381,6 +381,11 @@ export type { NavigationCardProps } from './Cards/NavigationCard.component';
 export { NavigationCardMenu } from './Cards/NavigationCardMenu.component';
 export { StyledCard } from './Cards/StyledCard.component';
 
+// Client Experience Components
+export { ClientExperienceBrandedMessage } from './ClientExperience/ClientExperienceBrandedMessage.component';
+export { ClientExperienceHeroLayout } from './ClientExperience/ClientExperienceHeroLayout.component';
+export { ClientExperiencePageLayout } from './ClientExperience/ClientExperiencePageLayout.component';
+
 // Equifax components
 export { EquifaxAddressField } from './Equifax/EquifaxAddressField.component';
 export { EquifaxApplicationApplyForm } from './Equifax/EquifaxApplicationApplyForm.component';

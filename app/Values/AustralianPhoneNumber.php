@@ -19,6 +19,11 @@ final readonly class AustralianPhoneNumber
         return new self($value);
     }
 
+    public static function format(string $value): string
+    {
+        return (new self($value))->formatted();
+    }
+
     public function isValid(): bool
     {
         return Validator::make(

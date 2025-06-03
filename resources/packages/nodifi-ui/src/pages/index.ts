@@ -65,6 +65,9 @@ export { MarketplaceSettings } from './AssetFinanceExchange/MarketplaceSettings.
 export { NoReferralPartners } from './AssetFinanceExchange/NoReferralPartners.page';
 export { ViewReferral } from './AssetFinanceExchange/ViewReferral.page';
 
+// Bank Statements
+export { BankStatements } from './BankStatements/BankStatements.page';
+
 // Broker Hub
 export { BrokerHubPage } from './BrokerHub/BrokerHub.page';
 export type {

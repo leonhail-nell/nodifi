@@ -30,6 +30,7 @@ resources/packages/nodifi-types/src/enums.ts
 /public/release
 /public/storage
 /public/storybook
+/public/partner-portal
 /public/vendor/xhprof
 /public/widget
 /public/nodifi-modules
@@ -72,3 +73,4 @@ vite.config.ts.timestamp-*
 /.turbo
 resources/**/.turbo
 resources/**/dist
+*.tsbuildinfo

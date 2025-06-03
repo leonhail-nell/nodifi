@@ -8,6 +8,7 @@ export { ApplicationFlow } from './ApplicationFlow/ApplicationFlow.component';
 export { CommercialLendingIndex } from './ApplicationFlow/CommercialLendingIndex.component';
 export { Enquiry } from './ApplicationFlow/Enquiry.component';
 export { AssetFinanceExchange } from './AssetFinanceExchange/AssetFinanceExchange.component';
+export { BankStatements } from './BankStatements/BankStatements.component';
 export { BASCalculator } from './BASCalculator/BASCalculator.component';
 export { BrokerageAndOriginationFeeInvoice } from './BrokerageAndOriginationFeeInvoice/BrokerageAndOriginationFeeInvoice.component';
 export { BrokerHub } from './BrokerHub/BrokerHub.component';

@@ -40,4 +40,5 @@ declare module '@nodifi/features' {
   export const Quotes: any;
   export const ReferralHubs: any;
   export const ServiceabilityCalculator: any;
+  export const BankStatements: any;
 }
