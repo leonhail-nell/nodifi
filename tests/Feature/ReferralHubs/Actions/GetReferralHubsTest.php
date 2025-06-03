@@ -16,6 +16,8 @@ uses(TenantedTestCase::class);
 
 describe(GetReferralHubs::class, function () {
     beforeEach(function () {
+        ReferralHub::query()->delete();
+
         $this->user = User::factory()
             ->withDefaultGroup()
             ->create();

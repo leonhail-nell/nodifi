@@ -44,7 +44,11 @@ describe(GetOwnedGroupReferrersController::class, function () {
     });
 
     it('returns a referral hubs referring partner groups', function () {
-        $actor = $this->resolveActor('user');
+        $actor = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
         $defaultGroup = $actor->defaultGroup;
 
         $referralHub = ReferralHub::factory()
@@ -83,8 +87,9 @@ describe(GetOwnedGroupReferrersController::class, function () {
                 name: 'api.v2.referral-hubs.owned.available-referrers',
                 parameters: ['group' => $userGroup],
             ),
-            headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertOk()
+            headers: $this->authenticateAs($actor),
+        )
+            ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
                 ->toHaveCount(2)
             );

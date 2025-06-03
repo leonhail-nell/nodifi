@@ -180,51 +180,62 @@ it('should be able to list all groups', function () {
             ],
         ], $this->authenticateAs($user))
         ->assertOk()
-        ->assertJsonFragment([
-            'groups' => [
-                'type' => 'groups',
-                'data' => [
-                    [
-                        'type' => 'groups',
-                        'id' => '1',
-                        'attributes' => [
-                            'name' => 'Testing Group',
-                            'slug' => 'testing-group',
-                            'group-type' => null,
-                            'can-own-applications' => 1,
-                            'parent-id' => null,
-                            'organisation-id' => '1',
-                            'active-theme-id' => '1',
-                            'active-email-theme-id' => null,
-                            'settings' => null,
-                            'crm' => 'mycrm',
-                            'address' => null,
-                            'state' => null,
-                            'suburb' => null,
-                            'mycrm-id' => null,
-                        ],
-                    ],
-                    [
-                        'type' => 'groups',
-                        'id' => $group->getKey(),
-                        'attributes' => [
-                            'name' => 'A group test',
-                            'slug' => 'group-test-slug',
-                            'group-type' => null,
-                            'can-own-applications' => 1,
-                            'parent-id' => null,
-                            'organisation-id' => null,
-                            'active-theme-id' => $group->active_theme_id,
-                            'active-email-theme-id' => $group->active_email_theme_id,
-                            'settings' => null,
-                            'crm' => 'mycrm',
-                            'address' => null,
-                            'state' => null,
-                            'suburb' => null,
-                            'mycrm-id' => null,
+        ->assertJsonStructure([
+            'message',
+            'data' => [
+                'type',
+                'output' => [
+                    'groups' => [
+                        'type',
+                        'data' => [
+                            [
+                                'type',
+                                'id',
+                                'attributes',
+                            ],
                         ],
                     ],
                 ],
+            ],
+        ])
+        ->assertJsonFragment([
+            'type' => 'groups',
+            'id' => $group->getKey(),
+            'attributes' => [
+                'name' => 'A group test',
+                'slug' => 'group-test-slug',
+                'group-type' => null,
+                'can-own-applications' => 1,
+                'parent-id' => null,
+                'organisation-id' => null,
+                'active-theme-id' => $group->active_theme_id,
+                'active-email-theme-id' => $group->active_email_theme_id,
+                'settings' => null,
+                'crm' => 'mycrm',
+                'address' => null,
+                'state' => null,
+                'suburb' => null,
+                'mycrm-id' => null,
+            ],
+        ])
+        ->assertJsonFragment([
+            'type' => 'groups',
+            'id' => '1',
+            'attributes' => [
+                'name' => 'Testing Group',
+                'slug' => 'testing-group',
+                'group-type' => null,
+                'can-own-applications' => 1,
+                'parent-id' => null,
+                'organisation-id' => '1',
+                'active-theme-id' => '1',
+                'active-email-theme-id' => null,
+                'settings' => null,
+                'crm' => 'mycrm',
+                'address' => null,
+                'state' => null,
+                'suburb' => null,
+                'mycrm-id' => null,
             ],
         ]);
 });

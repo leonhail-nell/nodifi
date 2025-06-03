@@ -9,6 +9,7 @@ use App\Models\Application\ReferralHubFee;
 use App\Nodifi\Money\Money;
 use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubController;
+use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
 
@@ -22,6 +23,15 @@ describe(GetOwnedReferralHubController::class, function () {
     });
 
     it('returns the owned referral hub', function () {
+        $user = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
+        $user->userSetting->update([
+            'can_execute_referral_hub_agreement' => true,
+        ]);
+
         $hub = ReferralHub::factory()
             ->open()
             ->has(ReferralHubFee::factory([
@@ -39,12 +49,12 @@ describe(GetOwnedReferralHubController::class, function () {
                 ],
             ])->flatFee()->consumerAsset(), 'fees')
             ->create([
-                'group_id' => $this->resolveActor('group_app_manager')->default_group_id,
+                'group_id' => $user->refresh()->default_group_id,
             ]);
 
         getJson(
             uri: route('api.v2.referral-hubs.owned.show'),
-            headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
+            headers: $this->authenticateAs($user),
         )
             ->assertOk()
             ->assertJson(fn (AssertableJson $json) => $json
