@@ -12,9 +12,9 @@
 
     <script type="application/json" id="__APP_CONFIG__">
     {
-        "authUrl": "{{ config('app.bundle_config.asset_finance_exchange.auth_url') }}",
-        "apiUrl": "{{ config('app.bundle_config.asset_finance_exchange.api_url') }}",
-        "appName": "{{ config('app.bundle_config.asset_finance_exchange.app_name') }}"
+        "authUrl": "https://{{ request()->host() }}",
+        "apiUrl": "https://{{ request()->host() }}/api/v2",
+        "appName": "Asset Finance Exchange"
     }
     </script>
 

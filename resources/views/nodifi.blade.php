@@ -12,9 +12,9 @@
 
     <script type="application/json" id="__APP_CONFIG__">
     {
-        "authUrl": "{{ config('app.bundle_config.nodifi.auth_url') }}",
-        "apiUrl": "{{ config('app.bundle_config.nodifi.api_url') }}",
-        "appName": "{{ config('app.bundle_config.nodifi.app_name') }}"
+        "authUrl": "https://{{ request()->host() }}",
+        "apiUrl": "https://{{ request()->host() }}/api/v2",
+        "appName": "Nodifi Portal"
     }
     </script>
 

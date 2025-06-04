@@ -14,9 +14,9 @@
 
     <script type="application/json" id="__APP_CONFIG__">
     {
-        "authUrl": "{{ config('app.bundle_config.introducer_portal.auth_url') }}",
-        "apiUrl": "{{ config('app.bundle_config.introducer_portal.api_url') }}",
-        "appName": "{{ config('app.bundle_config.introducer_portal.app_name') }}"
+        "authUrl": "https://{{ request()->host() }}",
+        "apiUrl": "https://{{ request()->host() }}/api/v2",
+        "appName": "Portal"
     }
     </script>
 

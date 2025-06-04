@@ -21,9 +21,9 @@
 
     <script type="application/json" id="__APP_CONFIG__">
     {
-        "authUrl": "{{ config('app.bundle_config.inertia.auth_url') }}",
-        "apiUrl": "{{ config('app.bundle_config.inertia.api_url') }}",
-        "appName": "{{ config('app.bundle_config.inertia.app_name') }}"
+        "authUrl": "https://{{ request()->host() }}",
+        "apiUrl": "https://{{ request()->host() }}/api/v2",
+        "appName": "Nodifi"
     }
     </script>
 
