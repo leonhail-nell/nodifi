@@ -14,6 +14,7 @@
     "uuid": "^11.1.0"
   },
   "devDependencies": {
+    "@nodifi/eslint": "*",
     "@nodifi/tsconfig": "*",
     "@nodifi/types": "*",
     "typescript": "^5.8.2"

@@ -1,0 +1,67 @@
+import { nodifiLogos } from '@/constants';
+import { paths } from '@/routes/paths';
+import { useAuth } from '@nodifi/auth';
+import { PageTitleMeta, ResetPasswordForm } from '@nodifi/ui';
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+
+const ResetPasswordPage = () => {
+  const { resetPassword } = useAuth();
+  const { token } = useParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const email = searchParams.get('email');
+
+  const { mutate, isError, isLoading } = useMutation({
+    mutationFn: ({
+      email,
+      password,
+      repeatPassword,
+      token,
+    }: {
+      email: string;
+      password: string;
+      repeatPassword: string;
+      token: string;
+    }) => resetPassword(email, password, repeatPassword, token),
+  });
+
+  const handlePasswordReset = async (email: string, password: string, repeatPassword: string) => {
+    if (!token) {
+      throw Error('Token is required');
+    }
+
+    mutate(
+      {
+        email,
+        password,
+        repeatPassword,
+        token,
+      },
+      {
+        onSuccess: () => {
+          navigate(paths.home.href());
+        },
+      }
+    );
+  };
+
+  return (
+    <>
+      <PageTitleMeta>
+        <title>Reset Password</title>
+      </PageTitleMeta>
+
+      <ResetPasswordForm
+        backToLoginPath={paths.home.href()}
+        brandLogo={nodifiLogos.large.dark}
+        email={email}
+        onPasswordReset={handlePasswordReset}
+        error={isError}
+        isLoading={isLoading}
+      />
+    </>
+  );
+};
+
+export default ResetPasswordPage;

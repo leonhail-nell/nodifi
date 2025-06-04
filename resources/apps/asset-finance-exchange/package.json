@@ -18,7 +18,6 @@
     "@nodifi/auth": "*",
     "@nodifi/client-api": "*",
     "@nodifi/i18n": "*",
-    "@nodifi/types": "*",
     "@nodifi/ui": "*",
     "@tanstack/react-query": "^4.36.1",
     "laravel-vite-plugin": "^1.2.0",
@@ -28,6 +27,8 @@
     "react-router-dom": "^6.30.0"
   },
   "devDependencies": {
+    "@nodifi/eslint": "*",
+    "@nodifi/tsconfig": "*",
     "@nodifi/types": "*",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",

@@ -43,5 +43,10 @@ return [
             'api_url' => env('APP_API_URL_IP', ''),
             'app_name' => env('APP_PLATFORM_NAME_IP', 'Introducer Portal'),
         ],
+        'nodifi' => [
+            'auth_url' => env('APP_AUTH_URL_NODIFI', ''),
+            'api_url' => env('APP_API_URL_NODIFI', ''),
+            'app_name' => env('APP_PLATFORM_NAME_NODIFI', 'Nodifi'),
+        ],
     ],
 ];

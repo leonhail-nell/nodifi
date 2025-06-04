@@ -14,8 +14,6 @@ export const ProtectedRoute = ({
 }: ProtectedRouteProps) => {
   const { authenticated, isLoading } = useAuth();
 
-  console.log({ authenticated, isLoading });
-
   if (isLoading) {
     return onLoading;
   }

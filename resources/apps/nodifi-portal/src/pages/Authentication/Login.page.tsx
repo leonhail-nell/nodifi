@@ -1,0 +1,61 @@
+import { nodifiLogos } from '@/constants';
+import { paths } from '@/routes/paths';
+import { useAuth } from '@nodifi/auth';
+import { isValidationError, LoginForm, PageTitleMeta } from '@nodifi/ui';
+import { useMutation } from '@tanstack/react-query';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+const LoginPage = () => {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const { mutate, error, isError, isLoading } = useMutation({
+    mutationFn: ({ email, password }: { email: string; password: string }) => login(email, password),
+  });
+
+  const handleLogin = async (email: string, password: string) => {
+    mutate(
+      {
+        email,
+        password,
+      },
+      {
+        onSuccess: (response) => {
+          if (response.twoFactor) {
+            return navigate(paths.twoFactorAuthentication.href());
+          }
+
+          if (response.twoFactorSetup) {
+            return navigate(paths.twoFactorSetup.href());
+          }
+
+          navigate(paths.home.href());
+        },
+      }
+    );
+  };
+
+  const message = useMemo(() => {
+    if (isValidationError(error)) {
+      return error.response?.data.message;
+    }
+  }, [error]);
+
+  return (
+    <>
+      <PageTitleMeta>
+        <title>Login</title>
+      </PageTitleMeta>
+
+      <LoginForm
+        onLogin={handleLogin}
+        forgotPasswordPath={paths.forgotPassword.href()}
+        error={{ isError, message }}
+        brandLogo={nodifiLogos.large.dark}
+        isLoading={isLoading}
+      />
+    </>
+  );
+};
+
+export default LoginPage;

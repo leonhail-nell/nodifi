@@ -21,7 +21,6 @@
     "@mui/styles": "^6.4.7",
     "@mui/x-date-pickers": "^6.20.2",
     "@nodifi/i18n": "*",
-    "@nodifi/types": "*",
     "@nodifi/ui": "*",
     "@tanstack/react-query": "^4.36.1",
     "react-hook-form": "^7.54.2",
@@ -29,7 +28,9 @@
     "typescript": "^5.8.2"
   },
   "devDependencies": {
+    "@nodifi/eslint": "*",
     "@nodifi/tsconfig": "*",
+    "@nodifi/types": "*",
     "@types/react-router-dom": "^5.3.3"
   }
 }

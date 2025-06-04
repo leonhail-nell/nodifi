@@ -15,7 +15,7 @@ export const useEquifaxGetScoreSeekerReport = (id?: string) => {
     queryKey: ['equifax', id, 'score-seeker-report'],
     queryFn: () => clientApi.get(`equifax/${id}`),
     enabled: !!id,
-    refetchInterval: (data) => {
+    refetchInterval: (data?: App.Equifax.Data.EquifaxReportData) => {
       if (data && (data.status === EquifaxEnumsStatus.Complete || data.status === EquifaxEnumsStatus.Failed)) {
         return false;
       } else {

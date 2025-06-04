@@ -26,6 +26,7 @@ resources/packages/nodifi-types/src/enums.ts
 /public/build
 /public/asset-finance-exchange
 /public/nodifi-inertia
+/public/nodifi-portal
 /public/hot
 /public/release
 /public/storage

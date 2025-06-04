@@ -13,6 +13,7 @@
     "@nodifi/auth": "*"
   },
   "devDependencies": {
+    "@nodifi/eslint": "*",
     "@nodifi/tsconfig": "*",
     "typescript": "^5.8.2"
   }

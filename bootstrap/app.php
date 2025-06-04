@@ -33,6 +33,14 @@ return Application::configure(basePath: dirname(__DIR__))
                 ])->group(__DIR__ . '/../routes/asset-finance-exchange.php');
             }
 
+            if (isNodifiPortal()) {
+                Route::middleware([
+                    'universal',
+                    'tenant',
+                    'web',
+                ])->group(__DIR__ . '/../routes/nodifi-portal.php');
+            }
+
             if (isPartnerPortal()) {
                 Route::middleware([
                     'universal',

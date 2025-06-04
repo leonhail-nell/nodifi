@@ -1,0 +1,52 @@
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
+import { AuthProvider } from '@nodifi/auth';
+import i18next, { I18nextProvider } from '@nodifi/i18n';
+import { afxPalette, LayoutProvider, NotificationsProvider, ThemeProvider } from '@nodifi/ui';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { useMemo, useState } from 'react';
+import './App.css';
+import { MainRoutesProvider } from './routes/main.routes';
+
+const App = () => {
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 1000 * 60,
+            refetchOnWindowFocus: false,
+            retry: false,
+            networkMode: 'always',
+          },
+          mutations: {
+            networkMode: 'always',
+          },
+        },
+      })
+  );
+
+  const paletteOverride = useMemo(() => afxPalette['light'], []);
+
+  return (
+    <LocalizationProvider dateAdapter={AdapterDateFns}>
+      <QueryClientProvider client={queryClient}>
+        <ReactQueryDevtools />
+        <AuthProvider>
+          <I18nextProvider i18n={i18next}>
+            <ThemeProvider paletteOverride={paletteOverride}>
+              <NotificationsProvider>
+                <LayoutProvider>
+                  <MainRoutesProvider queryClient={queryClient} />
+                </LayoutProvider>
+              </NotificationsProvider>
+            </ThemeProvider>
+          </I18nextProvider>
+        </AuthProvider>
+      </QueryClientProvider>
+    </LocalizationProvider>
+  );
+};
+
+export default App;

@@ -15,6 +15,8 @@
     "app:asset-finance-exchange": "turbo dev --filter @nodifi/asset-finance-exchange",
     "app:inertia": "turbo dev --filter @nodifi/inertia",
     "app:partner-portal": "turbo dev --filter @nodifi/partner-portal",
+    "app:nodifi-portal": "turbo dev --filter @nodifi/nodifi-portal",
+    "app:watch": "turbo watch dev --filter",
     "build": "turbo build"
   },
   "dependencies": {
@@ -33,21 +35,10 @@
     "@types/bun": "latest",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",
-    "@typescript-eslint/eslint-plugin": "^8.26.1",
-    "@typescript-eslint/parser": "^8.26.1",
     "@vitejs/plugin-react-swc": "^3.8.0",
-    "eslint": "^9.22.0",
-    "eslint-config-prettier": "^10.1.1",
-    "eslint-plugin-import": "^2.31.0",
-    "eslint-plugin-prettier": "^5.2.3",
-    "eslint-plugin-react": "^7.37.4",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.20",
-    "eslint-plugin-unused-imports": "^4.1.4",
     "globals": "^16.0.0",
     "prettier": "^3.5.3",
-    "vitest": "^3.0.8",
-    "typescript-eslint": "^8.20.0"
+    "vitest": "^3.0.8"
   },
   "peerDependencies": {
     "ajv": "^8.17.1"
