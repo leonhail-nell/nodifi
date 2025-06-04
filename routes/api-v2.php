@@ -28,6 +28,8 @@ use App\ApplicationForms\PreferencesAndPriorities\Controllers as PreferencesAndP
 use App\ApplicationForms\References\Controllers as References;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
 use App\BankStatements\Controllers as BankStatements;
+use App\BankStatements\Http\Controllers\BankStatementsCallbackController;
+use App\BankStatements\Http\Middleware\BankStatementsBasicAuth;
 use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasController;
 use App\Calculators\BusinessActivityStatements\Controllers\DownloadBasController;
 use App\Calculators\Controllers\CalculatorApplicantsController;
@@ -164,6 +166,10 @@ Route::middleware('client')->prefix('client')->name('client.')->group(function (
             ->middleware('client:'.Scope::SubmitLeads->value);
     });
 });
+
+Route::post('/bank-statements/callback', BankStatementsCallbackController::class)
+    ->middleware(BankStatementsBasicAuth::class)
+    ->name('bank-statements.callback');
 
 Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
 

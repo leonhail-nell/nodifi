@@ -88,6 +88,11 @@ trait AuthenticatesApiUsers
         return ['Authorization' => "Bearer {$token}"];
     }
 
+    public function authenticateBasic(string $username = 'username', string $password = 'secret'): array
+    {
+        return ['Authorization' => 'Basic '.base64_encode("{$username}:{$password}")];
+    }
+
     /**
      * Create a new client credentials OAuth Client.
      *
