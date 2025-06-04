@@ -119,6 +119,14 @@ class BankStatementRequest extends Model
     }
 
     /**
+     * @return BelongsToMany<\App\Models\Application\Business>
+     */
+    public function businesses(): BelongsToMany
+    {
+        return $this->belongsToMany(Business::class, 'bank_statement_request_business_subjects');
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Models\Application\Business, never>
      */
     protected function business(): Attribute
@@ -140,13 +148,5 @@ class BankStatementRequest extends Model
     protected function isExpired(): Attribute
     {
         return Attribute::get(fn () => $this->expires_at && Date::now()->isAfter($this->expires_at));
-    }
-
-    /**
-     * @return BelongsToMany<\App\Models\Application\Business>
-     */
-    private function businesses(): BelongsToMany
-    {
-        return $this->belongsToMany(Business::class, 'bank_statement_request_business_subjects');
     }
 }

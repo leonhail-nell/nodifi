@@ -258,4 +258,11 @@ return [
             'contact_account' => '/lightning/r/Account/{accountId}/view',
         ],
     ],
+
+    'bank_statements' => [
+        'iframe_url' => env('BANK_STATEMENTS_IFRAME_URL', ''),
+        'referral_code_90_days' => env('BANK_STATEMENTS_REFERRAL_CODE_90_DAYS', ''),
+        'referral_code_180_days' => env('BANK_STATEMENTS_REFERRAL_CODE_180_DAYS', ''),
+        'referral_code_365_days' => env('BANK_STATEMENTS_REFERRAL_CODE_365_DAYS', ''),
+    ],
 ];

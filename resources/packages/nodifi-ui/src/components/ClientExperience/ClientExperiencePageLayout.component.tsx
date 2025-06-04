@@ -53,7 +53,7 @@ export const ClientExperiencePageLayout = ({
         {brandLogo && <Logo src={brandLogo} alt={'Brand logo'} maxWidth={260} />}
       </Stack>
 
-      <Box height="100%" padding={removePadding ? 0 : 3} margin={0}>
+      <Box height="100%" flex={1} padding={removePadding ? 0 : 3} margin={0}>
         {children}
       </Box>
     </Stack>

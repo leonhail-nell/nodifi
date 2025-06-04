@@ -6,6 +6,7 @@ use App\BankStatements\Enums\StatementPeriod;
 use App\Enums\AuState;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
+use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\User;
 use Inertia\Testing\AssertableInertia;
@@ -35,11 +36,27 @@ it('returns broker and group information with the page', function () {
         ])
         ->create();
 
-    $person = Person::factory()->create();
+    $person = Person::factory()->create([
+        'first_name' => 'One',
+        'middle_name' => 'Two',
+        'last_name' => 'Three',
+    ]);
+
+    $business = Business::factory()->create([
+        'business_legal_name' => 'Four',
+    ]);
 
     $bankStatement = BankStatementRequest::sendToIndividualOnApplication($person, $application)
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
-        ->withIndividualSubjects(collect([$person]));
+        ->withIndividualSubjects(collect([$person]))
+        ->withBusinessSubject($business);
+
+    config(['services.bank_statements' => [
+        'iframe_url' => 'https://testing.test/',
+        'referral_code_90_days' => 'foo',
+        'referral_code_180_days' => 'bar',
+        'referral_code_365_days' => 'baz',
+    ]]);
 
     test()
         ->actingAs($actor)
@@ -47,6 +64,9 @@ it('returns broker and group information with the page', function () {
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('BankStatements')
+            ->where('businesses', ['Four'])
+            ->where('individuals', ['One Two Three'])
+            ->where('iframeUrl', 'https://testing.test/baz')
             ->where('brandColour', '#212121')
             ->where('brandLogo', '')
             ->where('brokerName', 'Happy Lucky')

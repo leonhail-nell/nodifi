@@ -1,6 +1,17 @@
-import { BankStatements as BankStatementsPage, getColorSwatches, ThemeProvider } from '@nodifi/ui';
+import { Stack, Typography } from '@mui/material';
+import {
+  BankStatements as BankStatementsPage,
+  ClientExperienceBrandedMessage,
+  ClientExperienceHeroLayout,
+  ClientExperiencePageLayout,
+  getColorSwatches,
+  ThemeProvider,
+} from '@nodifi/ui';
 
 interface BankStatementsProps {
+  iframeUrl: string;
+  individuals: string[];
+  businesses: string[];
   brandColour: string;
   brandLogo: string;
   brokerName: string;
@@ -14,6 +25,9 @@ interface BankStatementsProps {
 }
 
 export const BankStatements = ({
+  iframeUrl,
+  individuals,
+  businesses,
   brandColour,
   brandLogo,
   brokerName,
@@ -33,17 +47,35 @@ export const BankStatements = ({
         tertiary: getColorSwatches(brandColour),
       }}
     >
-      <BankStatementsPage
-        brandLogo={brandLogo}
-        brokerName={brokerName}
-        brokerEmail={brokerEmail}
-        brokerPhone={brokerPhone}
-        groupName={groupName}
-        groupEmail={groupEmail}
-        groupPhone={groupPhone}
-        groupAddress={groupAddress}
-        isInvalid={isInvalid}
-      />
+      {isInvalid ? (
+        <ClientExperienceHeroLayout>
+          <ClientExperienceBrandedMessage logo={brandLogo} title="Bank Statement Request Not Found">
+            <Typography>The link you are trying to access is no longer available or is invalid.</Typography>
+            <Typography>Please contact your broker for assistance.</Typography>
+          </ClientExperienceBrandedMessage>
+        </ClientExperienceHeroLayout>
+      ) : (
+        <ClientExperiencePageLayout
+          brandLogo={brandLogo}
+          sidebarContent={
+            <Stack spacing={3}>
+              <Stack spacing={0.5}>
+                <Typography variant="body2">{brokerName}</Typography>
+                <Typography>{brokerEmail}</Typography>
+                <Typography>{brokerPhone}</Typography>
+              </Stack>
+              <Stack spacing={0.5}>
+                <Typography variant="body2">{groupName}</Typography>
+                <Typography>{groupEmail}</Typography>
+                <Typography>{groupPhone}</Typography>
+                <Typography>{groupAddress}</Typography>
+              </Stack>
+            </Stack>
+          }
+        >
+          <BankStatementsPage iframeUrl={iframeUrl} individuals={individuals} businesses={businesses} />
+        </ClientExperiencePageLayout>
+      )}
     </ThemeProvider>
   );
 };

@@ -1,58 +1,64 @@
-import { Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
+import { useCallback, useMemo, useState } from 'react';
 import {
-  ClientExperienceBrandedMessage,
-  ClientExperienceHeroLayout,
-  ClientExperiencePageLayout,
+  BankStatementsBegin,
+  BankStatementsCentrelink,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
 } from '../../components';
+import { useStepper } from '../../hooks';
 
 interface BankStatementsProps {
-  brandLogo: string;
-  brokerName: string;
-  brokerEmail: string;
-  brokerPhone: string;
-  groupName: string;
-  groupEmail: string;
-  groupPhone: string;
-  groupAddress: string;
-  isInvalid: boolean;
+  iframeUrl: string;
+  individuals: string[];
+  businesses: string[];
 }
 
-export const BankStatements = ({
-  brandLogo,
-  brokerName,
-  brokerEmail,
-  brokerPhone,
-  groupName,
-  groupEmail,
-  groupPhone,
-  groupAddress,
-  isInvalid,
-}: BankStatementsProps) => {
-  return isInvalid ? (
-    <ClientExperienceHeroLayout>
-      <ClientExperienceBrandedMessage logo={brandLogo} title="Bank Statement Request Not Found">
-        <Typography>The link you are trying to access is no longer available or is invalid.</Typography>
-        <Typography>Please contact your broker for assistance.</Typography>
-      </ClientExperienceBrandedMessage>
-    </ClientExperienceHeroLayout>
-  ) : (
-    <ClientExperiencePageLayout
-      brandLogo={brandLogo}
-      sidebarContent={
-        <Stack spacing={3}>
-          <Stack spacing={0.5}>
-            <Typography variant="body2">{brokerName}</Typography>
-            <Typography>{brokerEmail}</Typography>
-            <Typography>{brokerPhone}</Typography>
-          </Stack>
-          <Stack spacing={0.5}>
-            <Typography variant="body2">{groupName}</Typography>
-            <Typography>{groupEmail}</Typography>
-            <Typography>{groupPhone}</Typography>
-            <Typography>{groupAddress}</Typography>
-          </Stack>
+export const BankStatements = ({ iframeUrl, individuals, businesses }: BankStatementsProps) => {
+  const [withCentrelink, setWithCentrelink] = useState(true);
+
+  const iframeUrlWithCentrelink = useMemo(
+    () => `${iframeUrl}?withCentrelink=${withCentrelink}`,
+    [iframeUrl, withCentrelink]
+  );
+
+  const stepper = useStepper({
+    begin: {},
+    centrelink: {},
+    bankStatements: {},
+  });
+
+  const handleSelection = useCallback(
+    (selection: boolean) => {
+      setWithCentrelink(selection);
+      stepper.goToNext();
+    },
+    [stepper, setWithCentrelink]
+  );
+
+  return (
+    <PageContainer size="sm">
+      <PageHeader mt={0} mb={4}>
+        <PageTitle title="Bank Statements Request" />
+      </PageHeader>
+
+      <PageContent>
+        <Stack spacing={3} height="100%">
+          {stepper.isCurrent('begin') && (
+            <BankStatementsBegin onBegin={() => stepper.goToNext()} individuals={individuals} businesses={businesses} />
+          )}
+
+          {stepper.isCurrent('centrelink') && (
+            <BankStatementsCentrelink onSelection={handleSelection} individuals={individuals} />
+          )}
+
+          {stepper.isCurrent('bankStatements') && (
+            <iframe width="100%" height="100%" src={iframeUrlWithCentrelink}></iframe>
+          )}
         </Stack>
-      }
-    ></ClientExperiencePageLayout>
+      </PageContent>
+    </PageContainer>
   );
 };

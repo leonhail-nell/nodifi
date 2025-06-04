@@ -155,6 +155,10 @@ export { ReferralPartnerCard } from './AssetFinanceExchange/ReferralPartnerCard.
 export { ReferralsTable } from './AssetFinanceExchange/ReferralsTable.component';
 export { SecurityFooter } from './AssetFinanceExchange/SecurityFooter.component';
 
+// Bank Statements components
+export { BankStatementsBegin } from './BankStatements/BankStatementsBegin.component';
+export { BankStatementsCentrelink } from './BankStatements/BankStatementsCentrelink.component';
+
 // BASCalculator components
 export { BASCalculatorDrawer } from './BASCalculator/BASCalculatorDrawer.component';
 export { BASCalculatorForm } from './BASCalculator/BASCalculatorForm.component';

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BankStatements\Http\Controllers;
 
+use App\BankStatements\Enums\StatementPeriod;
 use App\Documents\Concerns\RendersImages;
 use App\Models\Application\BankStatementRequest;
 use App\Values\AustralianPhoneNumber;
@@ -26,7 +27,23 @@ class BankStatementsPageController
 
         $group = $bankStatement->application?->group;
 
+        $iframeUrl = vsprintf('%s%s', [
+            config('services.bank_statements.iframe_url'),
+            match ($bankStatement->statement_period) {
+                StatementPeriod::NinetyDays => config('services.bank_statements.referral_code_90_days'),
+                StatementPeriod::OneHundredAndEightyDays => config('services.bank_statements.referral_code_180_days'),
+                StatementPeriod::ThreeHundredAndSixtyFiveDays => config('services.bank_statements.referral_code_365_days'),
+            },
+        ]);
+
         return Inertia::render('BankStatements', [
+            'iframeUrl' => $iframeUrl,
+            'individuals' => $bankStatement
+                ->individuals
+                ->map->display_name,
+            'businesses' => $bankStatement
+                ->businesses
+                ->map->display_name,
             'brandColour' => $group->settings->theme->primaryColour ?? '#212121',
             'brandLogo' => $this->groupLogoUrl($group),
             'brokerName' => $broker->name ?? '',
