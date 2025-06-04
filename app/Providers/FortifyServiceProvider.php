@@ -136,7 +136,7 @@ class FortifyServiceProvider extends ServiceProvider
 
     private function appView()
     {
-        if (isAssetFinanceExchange()) {
+        if (isAfx()) {
             return view('afx');
         }
 

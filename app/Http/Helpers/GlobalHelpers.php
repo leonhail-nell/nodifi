@@ -83,7 +83,7 @@ if (! function_exists('getNodifiCloudUrl')) {
         $path = ltrim($path ?: '', '/');
 
         // We trim trailing characters in the event we have no path, no query params, or neither.
-        return rtrim("{$protocol}://{$cloudDomain}/{$path}?" . http_build_query($queryParams), '?/');
+        return rtrim("{$protocol}://{$cloudDomain}/{$path}?".http_build_query($queryParams), '?/');
     }
 }
 
@@ -115,7 +115,7 @@ if (! function_exists('getTokenisedUrl')) {
             return null;
         }
 
-        $queryParams = tap([], fn(&$query) => parse_str(parse_url($url, PHP_URL_QUERY), $query));
+        $queryParams = tap([], fn (&$query) => parse_str(parse_url($url, PHP_URL_QUERY), $query));
 
         return Utils::uriFor($url)->withQuery(http_build_query(array_merge($queryParams, [
             'token' => $token,
@@ -156,7 +156,7 @@ if (! function_exists('array_of')) {
      */
     function array_of(string $type, ?array $array = []): array
     {
-        return array_map(fn($value) => new $type($value), array_of_arrays($array));
+        return array_map(fn ($value) => new $type($value), array_of_arrays($array));
     }
 }
 
@@ -176,7 +176,7 @@ if (! function_exists('array_of_strings')) {
         }
 
         return collect($input)
-            ->mapWithKeys(fn(mixed $value, string $key): mixed => [$key => match (true) {
+            ->mapWithKeys(fn (mixed $value, string $key): mixed => [$key => match (true) {
                 ! empty($only) && ! in_array($key, $only) => $value,
                 ! empty($except) && in_array($key, $except) => $value,
                 $value instanceof Money => $value->toDecimal(),
@@ -243,23 +243,6 @@ if (! function_exists('isNodifi')) {
     }
 }
 
-if (! function_exists('isAssetFinanceExchange')) {
-    function isAssetFinanceExchange()
-    {
-        $host = explode('.', request()->getHost())[0];
-        /* $domains = config('app.afx_domains', ['']); */
-        $domains = ['react'];
-
-        foreach ($domains as $domain) {
-            if (str_contains($host, $domain)) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-}
-
 if (! function_exists('isNodifiPortal')) {
     function isNodifiPortal()
     {
@@ -296,6 +279,6 @@ if (! function_exists('isPartnerPortal')) {
 if (! function_exists('isInertia')) {
     function isInertia()
     {
-        return ! isAssetFinanceExchange() && ! isPartnerPortal() && ! isNodifiPortal();
+        return ! isAfx() && ! isPartnerPortal() && ! isNodifiPortal();
     }
 }

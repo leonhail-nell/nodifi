@@ -25,7 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ])->group(__DIR__ . '/../routes/tenant.php');
 
 
-            if (isAssetFinanceExchange()) {
+            if (isAfx()) {
                 Route::middleware([
                     'universal',
                     'tenant',
