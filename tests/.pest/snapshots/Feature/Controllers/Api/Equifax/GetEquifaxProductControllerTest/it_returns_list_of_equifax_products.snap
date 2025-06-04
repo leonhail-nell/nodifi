@@ -32,14 +32,6 @@
         }
     },
     {
-        "title": "Company File (Comprehensive)",
-        "description": "Company File (Current) plus previous places of business and previous key people's details.",
-        "price": {
-            "value": "33.99",
-            "currency": "$33.99"
-        }
-    },
-    {
         "title": "PPSR Search",
         "description": "Retrieve information from the Personal Property Securities Register.",
         "price": {

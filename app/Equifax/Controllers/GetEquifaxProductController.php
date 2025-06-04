@@ -14,6 +14,8 @@ class GetEquifaxProductController
     {
         return ProductData::collection(
             collect(Product::cases())
+                ->reject(fn (Product $product) => $product === Product::CompanyFileComprehensive)
+                ->values()
         );
     }
 }

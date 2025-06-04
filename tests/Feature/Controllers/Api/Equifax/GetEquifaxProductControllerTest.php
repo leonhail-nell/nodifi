@@ -19,15 +19,15 @@ it('returns list of equifax products', function () {
         ->assertOk()
         ->tap(function ($response) {
             expect($data = $response->json())
-                ->toHaveCount(7)
+                ->toHaveCount(6)
                 ->toMatchSnapshot()
                 ->and($data)
                 ->{0}->title->toBe(Product::ScoreSeeker->value)
                 ->{1}->title->toBe(Product::EquifaxApply->value)
                 ->{2}->title->toBe(Product::EquifaxCommercialApply->value)
                 ->{3}->title->toBe(Product::CompanyFileCurrent->value)
-                ->{4}->title->toBe(Product::CompanyFileComprehensive->value)
-                ->{5}->title->toBe(Product::PPSRSearch->value);
+                ->{4}->title->toBe(Product::PPSRSearch->value)
+                ->{5}->title->toBe(Product::CompanyBeneficialOwnership->value);
         });
 });
 
