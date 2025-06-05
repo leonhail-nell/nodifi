@@ -53,18 +53,22 @@ class SyncApplicationsToNodifiCRM extends Command
         foreach ($chunks as $index => $chunk) {
             if ($doCsv) {
                 $oppCsv .= $this->arrayToCsv(
-                    $chunk->map(fn ($a) => [
-                        'NodifiApplicationExternalID__c' => $a->id,
-                        ...OpportunityData::fromApplication($a)->toArray(),
-                    ]),
+                    $chunk
+                        ->reject(fn ($a) => is_null($a->loan))
+                        ->map(fn ($a) => [
+                            'NodifiApplicationExternalID__c' => $a->id,
+                            ...OpportunityData::fromApplication($a)->toArray(),
+                        ]),
                     addHeader: $index === 0
                 );
 
                 $troCsv .= $this->arrayToCsv(
-                    $chunk->map(fn ($a) => [
-                        'Source_Application_ID__c' => $a->id,
-                        ...$this->troGenerator->fromApplication($a),
-                    ]),
+                    $chunk
+                        ->reject(fn ($a) => is_null($a->loan))
+                        ->map(fn ($a) => [
+                            'Source_Application_ID__c' => $a->id,
+                            ...$this->troGenerator->fromApplication($a),
+                        ]),
                     addHeader: $index === 0
                 );
             } else {
@@ -109,10 +113,12 @@ class SyncApplicationsToNodifiCRM extends Command
     private function syncTro(Collection $applications): void
     {
         $csv = $this->arrayToCsv(
-            $applications->map(fn ($a) => [
-                'Source_Application_ID__c' => $a->id,
-                ...$this->troGenerator->fromApplication($a),
-            ]),
+            $applications
+                ->reject(fn ($a) => is_null($a->loan))
+                ->map(fn ($a) => [
+                    'Source_Application_ID__c' => $a->id,
+                    ...$this->troGenerator->fromApplication($a),
+                ]),
         );
 
         $bulkJob = $this->salesforce->jobs('ingest', [
