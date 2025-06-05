@@ -9,6 +9,7 @@ use App\Events\Lead\Created;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\DetailedComment;
@@ -214,7 +215,10 @@ class AssociateLead extends LixiAction
     {
         Created::dispatch($lead);
 
-        if (filled($lead->application) && $lead->application->group?->usesNodifiCrm() && $lead->form?->isMyCrmTickFlick()) {
+        if (filled($lead->application) && $lead->application->group?->usesNodifiCrm() && in_array($lead->form, [
+            Form::myCrmTickFlick(),
+            Form::loanOptions(),
+        ])) {
             defer(fn () => match (in_array($this->traveler->getReferralHub()?->id ?: '', config('referral-hubs.hub_ids_direct_opportunity_creation'))) {
                 true => PushApplicationToNodifiCrm::dispatch($lead->application),
                 default => PushLeadToNodifiCrm::dispatch($lead),
@@ -260,6 +264,14 @@ class AssociateLead extends LixiAction
 
     private function isValidLead(): bool
     {
+        if ($form = Form::tryFrom($this->traveler->getPackage()->package->publisher?->LIXICode)) {
+            $this->traveler->setReferralType($form);
+
+            $this->introducer = $this->traveler->getPackage()->application()->salesChannel?->introducer ?: new Introducer();
+
+            return true;
+        }
+
         $referralHub = $this->traveler->getReferralHub();
 
         if (is_null($salesChannel = $this->traveler->getPackage()->application()->salesChannel)) {

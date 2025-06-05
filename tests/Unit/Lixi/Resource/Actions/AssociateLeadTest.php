@@ -420,4 +420,22 @@ describe(AssociateLead::class, function () {
             ->lead->introducer_business_name->toBeNull()
             ->lead->introducer_business_abn->toBeNull();
     });
+
+    it('creates lead for a valid lead publisher', function () {
+        Queue::fake();
+
+        test()->withoutDefer();
+
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->for(Group::factory()->nodifiCrm())->owned()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-pkg-jt89os6fdd')));
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+
+        expect($traveler->getApplication()->lead)
+            ->not->toBeNull()
+            ->form->toEqual(Form::loanOptions());
+
+        Queue::assertPushed(PushLeadToNodifiCrm::class);
+    });
 });

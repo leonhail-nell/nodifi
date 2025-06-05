@@ -1,0 +1,237 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "pkg-jt89os6fdd",
+    "Publisher": {
+      "@CompanyName": "Loan Options",
+      "@LIXICode": "LOANOPTIONS",
+      "@PublishedDateTime": "2025-06-03T00:43:28.532Z",
+      "Software": {
+        "@LIXICode": "NSMIDO6",
+        "@Name": "Loan Options Platform",
+        "@Version": "1.0"
+      }
+    },
+    "Recipient": [
+      {
+        "@LIXICode": "TARGETLENDER",
+        "@SequenceNumber": 1
+      }
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.60"
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Content": {
+      "Application": {
+        "@UniqueID": "app-zvcalepwfqh",
+        "Address": [
+          {
+            "@UniqueID": "addr-pers-xboecbjfn2",
+            "@SequenceNumber": 1,
+            "@Type": "Standard",
+            "@Country": "AU",
+            "@AustralianState": "VIC",
+            "@Suburb": "Aintree",
+            "@AustralianPostCode": "3336",
+            "Standard": {
+              "@StreetNumber": "55",
+              "@StreetName": "Main"
+            }
+          },
+          {
+            "@UniqueID": "addr-pers-4rgwx7oqfce",
+            "@SequenceNumber": 2,
+            "@Type": "Standard",
+            "@Country": "AU",
+            "@AustralianState": "TAS",
+            "@Suburb": "Kempton",
+            "@AustralianPostCode": "7030",
+            "Standard": {
+              "@StreetNumber": "88",
+              "@StreetName": "Main Street"
+            }
+          }
+        ],
+        "PersonApplicant": [
+          {
+            "@UniqueID": "person-zwfxft9glfs",
+            "@SequenceNumber": 1,
+            "@ApplicantType": "Borrower",
+            "@PrimaryApplicant": "Yes",
+            "PersonName": {
+              "@FirstName": "Chris",
+              "@Surname": "SimsTestingLoanOptions",
+              "@NameTitle": "Mr"
+            },
+            "@DateOfBirth": "1980-01-01",
+            "@Gender": "Male",
+            "@MaritalStatus": "Single",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "EmailAddress": [
+                {
+                  "@UniqueID": "email-kj7mca25ai",
+                  "@SequenceNumber": 1,
+                  "@Email": "no@mail.com",
+                  "@EmailType": "Home"
+                }
+              ],
+              "Mobile": {
+                "@Number": "0419812851",
+                "@CountryCode": "61"
+              },
+              "CurrentAddress": {
+                "@x_ResidentialAddress": "addr-pers-xboecbjfn2",
+                "@HousingStatus": "Own Home",
+                "Duration": {
+                  "@Length": 13,
+                  "@Units": "Months"
+                }
+              },
+              "PriorAddress": []
+            },
+            "Employment": [],
+            "ProofOfIdentity": [
+              {
+                "@UniqueID": "poi-dl-ykcjiofdgma",
+                "@SequenceNumber": 1,
+                "@DocumentType": "Australian Drivers Licence",
+                "@DocumentNumber": "ABC123245",
+                "@AustralianStateOfIssue": "ACT",
+                "@ExpiryDate": "2030-01-31"
+              }
+            ],
+            "Privacy": {
+              "@AllowCreditCheck": "Yes",
+              "@CreditAuthoritySigned": "Yes",
+              "@PrivacyActConsentSigned": "Yes"
+            },
+            "CreditHistory": [
+              {
+                "@UniqueID": "credHist-1y44kkke40u",
+                "@SequenceNumber": 1,
+                "@Issue": "Other",
+                "@Details": "CLEAR_CREDIT"
+              }
+            ],
+            "@x_Household": "household-hvmlqh6459r"
+          }
+        ],
+        "Household": [
+          {
+            "@UniqueID": "household-hvmlqh6459r",
+            "@SequenceNumber": 1,
+            "@NumberOfAdults": 1,
+            "@NumberOfDependants": 2,
+            "ExpenseDetails": {
+              "LivingExpense": []
+            }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@UniqueID": "loan-p0v3ocaeswa",
+            "@SequenceNumber": 1,
+            "@LoanType": "Chattel Mortgage",
+            "@AmountRequested": 65000,
+            "Term": {
+              "@TotalTermDuration": 5,
+              "@TotalTermUnits": "Years",
+              "@PaymentType": "Principal and Interest"
+            },
+            "LoanPurpose": {
+              "@PrimaryPurpose": "Personal",
+              "@NCCPStatus": "Regulated"
+            },
+            "LendingPurpose": [
+              {
+                "@SequenceNumber": 1,
+                "@Description": "Purchase Vehicle",
+                "@PurposeAmount": 65000
+              }
+            ],
+            "ProposedRepayment": {},
+            "Security": [
+              {
+                "@UniqueID": "asset-vehicle-r26y9j8amr",
+                "@SequenceNumber": 1
+              }
+            ]
+          }
+        ],
+        "Liability": [],
+        "RealEstateAsset": [],
+        "NonRealEstateAsset": [
+          {
+            "@UniqueID": "asset-vehicle-r26y9j8amr",
+            "@SequenceNumber": 1,
+            "@Type": "Motor Vehicle and Transport",
+            "@ToBeUsedAsSecurity": "Yes",
+            "EstimatedValue": {
+              "@Value": 68900,
+              "@EstimateBasis": "Price Guide"
+            },
+            "PercentOwned": {
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "person-zwfxft9glfs"
+                }
+              ]
+            },
+            "MotorVehicle": {
+              "@Type": "Car",
+              "@Make": "FORD",
+              "@Model": "RANGER",
+              "@Year": "2025",
+              "@Condition": "Used"
+            }
+          }
+        ],
+        "ContributionFunds": [],
+        "SalesChannel": {
+          "@Type": "Referral Partner",
+          "LoanWriter": {
+            "@FirstName": "John",
+            "@Surname": "Ultimo",
+            "@CompanyName": "Ultimo Finance"
+          }
+        },
+        "RelatedCompany": [],
+        "RelatedPerson": [],
+        "DetailedComment": [],
+        "Summary": {
+          "RolledUpAmounts": {},
+          "Fee": [],
+          "Signature": []
+        }
+      },
+      "CreditReport": []
+    },
+    "Attachment": [
+      {
+        "@UniqueID": "att-86p3o74362o",
+        "@SequenceNumber": 1,
+        "@Filename": "doc-003d2228-c52c-41c4-a7a1-3b29017b741c-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-widget-private-assets-production-479514.s3.ap-southeast-2.amazonaws.com/doc-003d2228-c52c-41c4-a7a1-3b29017b741c-privacy_form_signaturepng.png?AWSAccessKeyId=ASIA3XA2U7ZFJA22THJG&Expires=1748915008&Signature=IpdeAiZPWR5Iq%2FpAMejcmk6tFtY%3D&X-Amzn-Trace-Id=Root%3D1-683e452e-115792e03dbf541a5e717db7%3BParent%3D2598faa438d3e721%3BSampled%3D0%3BLineage%3D1%3A1ccc5acc%3A0&x-amz-security-token=IQoJb3JpZ2luX2VjEDEaDmFwLXNvdXRoZWFzdC0yIkcwRQIgY3ltt2afJqbCsxGR60DEDRp2f9otPKjGh4ePG%2FSOnD0CIQCOkTNWo4xW17S4azbl5Xzvo6470GOprH%2FWQqmIQZFxRCrhAwj6%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAEaDDgwNTM2MjI2OTc3MCIMo3KW%2Bs5MIofW1oJWKrUDbeqA%2BDvLcQQGmWrp4aVWOxVcH%2FkegYNH2VbWjV4wDXTCwJK34QVxzU%2FVHl%2BEwZ596HCXXoshX34dxy%2FjTog4qKP55wIStzV%2BzO5D%2Bc5ymDXxdPnoPMBDgYyyQsJXWuRMwmwEEtyoRvWxkxC0VTXmXi%2FCoWZTNFeMfM%2FSJlsqP20YwJuMarFsfy07cjKLPpfZpdT08NLSonKboIgOIpuhualgsT1BCSgTocR3WU7V0sDUedRR3JAqfQ32C9l%2Bq%2FK%2Fr2JQnvVIJrkUPlw%2BKAq0KOgrPe6UHFyeCRRPrBu20IlmOGlnK8QX1u4N%2BCTCYCNyONkc7Vl6%2F0YggnFNPIp58QIxqijUG%2F4XVbstISj5h%2F%2Bkyo6yZ0tWIdwkFdMIwIfftQTVAvNobr7LhgBthef2LmN3026AwS5Bvh7fl1UUTwv7Lkl80oak7dUqEYoWGT3Zr0RHXvF1erYP8nH1iGqQbIhU6DAKnohay6GuuGegsA7xxsT22cFdpgob9DSrswKwb5xgBO6zIf3ZZmeJBcfJ1nYCsNbm%2BZ0mijMcf3UHsEBZTf0wwhZPery7Bu8Pjw1LT4KTBZEwror5wQY6ngHCj%2B4UlPtwPIWtjs%2F6d%2BCk0ToG7Vlk5f366VIN250oLsyt6zlEwTjwqJDVdvQ4VDxITlHcJlf5L4YXTnpJEgrBbRexcTswvULuJGnV%2FPW5sqzfncABxqCq9NYNacEmbJKXijSxS36EnLQM%2B7l9qkc7eD%2Fx5m23AxBkIAfCwlRfiPhJoBrilQA5u22Glkg3CDflnxxndzKyzF6YSKMpYg%3D%3D",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}
