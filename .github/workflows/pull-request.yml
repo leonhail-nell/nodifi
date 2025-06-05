@@ -26,8 +26,8 @@ jobs:
         uses: tj-actions/changed-files@v41
         with:
           files: |
-            resources/apps/nodifi-inertia/**/*
-            resources/packages/nodifi-ui/**/*
+            resources/apps/**/*
+            resources/packages/**/*
       - name: Get Changed Backend Files
         id: backend-files
         uses: tj-actions/changed-files@v41
@@ -278,8 +278,6 @@ jobs:
         with:
           path: |
             node_modules
-            resources/apps/nodifi-inertia/node_modules
-            resources/packages/nodifi-features/node_modules
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
@@ -315,8 +313,6 @@ jobs:
         with:
           path: |
             node_modules
-            resources/apps/nodifi-inertia/node_modules
-            resources/packages/nodifi-features/node_modules
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - name: Install dependencies
@@ -349,8 +345,6 @@ jobs:
         with:
           path: |
             node_modules
-            resources/apps/nodifi-inertia/node_modules
-            resources/packages/nodifi-features/node_modules
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-node-modules-
       - uses: oven-sh/setup-bun@v2
@@ -390,8 +384,6 @@ jobs:
           path: |
             /home/runner/.cache/Cypress
             node_modules
-            resources/apps/nodifi-inertia/node_modules
-            resources/packages/nodifi-ui/node_modules
           key: ${{ runner.os }}-cypress-node-modules-${{ hashFiles('**/bun.lock') }}
           restore-keys: ${{ runner.os }}-cypress-node-modules-
       - name: Install dependencies
