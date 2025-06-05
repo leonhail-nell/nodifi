@@ -38,7 +38,7 @@ spec:
               memory: {{ .Values.nodifi.memoryRequest }}
             limits:
               memory: {{ .Values.nodifi.memoryLimit }}
-          command: [ "php" ]
+          command: [ "php", "-d", "memory_limit=-1" ]
           args:
             - artisan
             - schedule:work

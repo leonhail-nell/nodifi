@@ -18,7 +18,7 @@ class SyncApplicationsToNodifiCRM extends Command
      *
      * @var string
      */
-    protected $signature = 'app:nodificrm:sync {groupId?} {applicationId?} {--csv}';
+    protected $signature = 'app:nodificrm:sync {groupId?} {applicationId?} {--csv} {--chunk=100}';
 
     private Client $salesforce;
 
@@ -35,6 +35,7 @@ class SyncApplicationsToNodifiCRM extends Command
         $this->troGenerator = new TROGenerator($this->salesforce);
 
         $doCsv = $this->input->getOption('csv');
+        $chunkSize = $this->input->getOption('chunk') ?: 100;
 
         $applications = match (true) {
             $this->input->hasArgument('groupId') => Application::where('group_id', $this->input->getArgument('groupId'))->get(),
@@ -42,7 +43,7 @@ class SyncApplicationsToNodifiCRM extends Command
             default => collect([])
         };
 
-        $chunks = $applications->chunk(100);
+        $chunks = $applications->chunk($chunkSize);
 
         $bar = $this->output->createProgressBar($chunks->count());
 
