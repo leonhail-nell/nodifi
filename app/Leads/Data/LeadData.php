@@ -52,7 +52,7 @@ class LeadData extends Data
                 state: $request->input('state'),
                 postcode: $request->input('postcode'),
             ),
-            form: Form::tryFrom($request->input('form')) ?? Form::lead(),
+            form: $request->form(),
             groupId: (int) ($request->headers->get(RequestHeader::NodifiGroupId->value) ?: Auth::guard('api')->user()?->default_group_id),
             utm: new UtmData(
                 content: $request->input('utm_content'),

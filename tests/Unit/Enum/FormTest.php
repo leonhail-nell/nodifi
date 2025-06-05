@@ -39,7 +39,7 @@ describe(Form::class, function () {
         ],
         'Leadify' => [
             fn () => Form::leadify(),
-            LeadSource::PaidEmailCampaign,
+            LeadSource::Purchased,
         ],
         'Agility' => [
             fn () => Form::agilityReferral(),

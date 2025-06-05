@@ -74,7 +74,7 @@ class Form extends Value
             self::creditCheck() => LeadSource::ReferralEmployee,
             self::dealercell() => LeadSource::PaidGoogle,
             self::embr() => LeadSource::Purchased,
-            self::leadify() => LeadSource::PaidEmailCampaign,
+            self::leadify() => LeadSource::Purchased,
             self::nodifiCRM() => LeadSource::WebformContact,
             self::nodifiCx() => LeadSource::Purchased,
             self::preApproval() => LeadSource::ReferralWordOfMouth,

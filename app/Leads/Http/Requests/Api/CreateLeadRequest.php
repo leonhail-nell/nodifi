@@ -8,6 +8,7 @@ use App\Enums\RequestHeader;
 use App\Leads\Data\LeadData;
 use App\Leads\Enum\LeadSource;
 use App\Leads\Enum\State;
+use App\Nodifi\Enum\Values\Form;
 use App\Rules\Abn;
 use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
@@ -344,5 +345,21 @@ class CreateLeadRequest extends FormRequest
     public function dto(): LeadData
     {
         return LeadData::fromCreateLeadRequest($this);
+    }
+
+    public function form(): Form
+    {
+        /** @var \Laravel\Passport\Guards\TokenGuard */
+        $guard = Auth::guard('api');
+
+        /** @var \App\Models\Passport\Client */
+        $client = $guard->client();
+
+        return match ($client->name) {
+            'embr' => Form::embr(),
+            'leadify' => Form::leadify(),
+            'loanoptions' => Form::loanOptions(),
+            default => Form::lead()
+        };
     }
 }
