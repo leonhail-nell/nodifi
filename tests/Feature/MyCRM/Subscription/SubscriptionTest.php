@@ -292,4 +292,18 @@ describe('it can process subscriptions from mycrm', function () {
 
         expect($user->username)->toBe('APPS.1234');
     });
+
+    it('handles a missing logo', function () {
+        $data = test()->fixture('mycrm/subscription/package');
+
+        data_set($data, 'data.attributes.input.business.logoUrl', 'https://lm-assets.mycrm.finance/BYOB/Traction%20Finance%20-%20#56104b%20%20#dd64d3_23-36-17-97151.jpg');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+
+        expect($group = Group::firstWhere('mycrm_id', '27523'))
+            ->not()->toBeNull()
+            ->settings->theme->logoPath->toBeNull();
+    });
 });

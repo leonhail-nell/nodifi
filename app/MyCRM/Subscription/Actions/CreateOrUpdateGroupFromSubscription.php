@@ -76,12 +76,16 @@ final readonly class CreateOrUpdateGroupFromSubscription
     private function ensureGroupLogoUpdated(Group $group, Business $business): void
     {
         if ($business->logoUrl) {
+
             $basename = basename($business->logoUrl);
             $tempFile = sys_get_temp_dir().DIRECTORY_SEPARATOR.$basename;
 
-            file_put_contents($tempFile, file_get_contents($business->logoUrl));
+            $content = @file_get_contents($business->logoUrl);
 
-            $this->updateGroupLogo->__invoke(new UploadedFile($tempFile, $basename), $group);
+            if ($content) {
+                file_put_contents($tempFile, $content);
+                $this->updateGroupLogo->__invoke(new UploadedFile($tempFile, $basename), $group);
+            }
         }
     }
 }
