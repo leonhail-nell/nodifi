@@ -661,11 +661,6 @@ parameters:
 			path: app/Actions/Quotes/RunQuote.php
 
 		-
-			message: "#^Method App\\\\Actions\\\\Quotes\\\\RunQuote\\:\\:residentialSituation\\(\\) should return string but returns int\\|string\\.$#"
-			count: 1
-			path: app/Actions/Quotes/RunQuote.php
-
-		-
 			message: "#^Method App\\\\Actions\\\\Quotes\\\\RunQuote\\:\\:saleType\\(\\) should return string but returns int\\|string\\.$#"
 			count: 1
 			path: app/Actions/Quotes/RunQuote.php

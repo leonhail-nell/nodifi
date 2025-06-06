@@ -121,6 +121,42 @@ class RunQuoteTest extends TenantedTestCase
 
         Lottery::determineResultsNormally();
     }
+
+    #[Test]
+    public function it_sets_the_residential_status_correctly(): void
+    {
+        config(['features.quotes.fetch_from_lightning' => true]);
+
+        App::make(RunWidgetQuote::class)->__invoke(
+            MockCanRunQuotes::make([
+                'quote_user' => $this->resolveActor('admin'),
+                'name' => 'Test Quote.',
+                'description' => 'quote description',
+                'loan_product' => LoanProduct::consumerAsset(),
+                'amount_required' => 30000,
+                'balloon_requested' => 1052.54,
+                'term_requested' => 48,
+                'asset_type' => AssetTypeLeisure::Jetski->value,
+                'asset_condition' => Condition::new(),
+                'asset_year' => 2022,
+                'sale_type' => SaleType::dealer(),
+                'residential_status' => ResidentialSituation::mortgageOwnerOccupied(),
+                'residential_move_in_date' => Date::parse('2020-01-01'),
+                'employment_status' => EmploymentJobStatus::fullTime(),
+                'employment_start_date' => Date::parse('2016-06-20'),
+                'credit_status' => CreditStatus::noInfringements(),
+                'previously_bankrupt' => false,
+                'date_of_birth' => Date::parse('1994-06-24'),
+                'customer_discount' => '0.2',
+                'requested_broker_fee' => '500',
+                'template' => null,
+            ])
+        );
+
+        with(QuoteSetting::with('quote')->firstWhere('name', 'Test Quote.'), function ($quoteSetting) {
+            expect($quoteSetting->residential_status)->toBe(ResidentialSituation::mortgageOwnerOccupied()->value);
+        });
+    }
 }
 
 class MockCanRunQuotes implements CanRunQuotes

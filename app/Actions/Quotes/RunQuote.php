@@ -12,7 +12,6 @@ use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Requests\Contracts\CanRunQuotes;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
-use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -65,7 +64,7 @@ class RunQuote
                 : $request->brokerageAmount(),
             'requested_broker_fee' => $request->requestedBrokerFee(),
             'requested_writing_rate' => $request->preferredRate() ?? '0',
-            'residential_status' => $this->residentialSituation($request->residentialStatus()),
+            'residential_status' => $request->residentialStatus()->value,
             'retail_value' => $request->assetRetailValue(),
             'dealer_retail' => $request->assetDealerValue(),
             'status' => null,
@@ -134,15 +133,5 @@ class RunQuote
     public function saleType(SaleType $saleType): string
     {
         return $saleType->value;
-    }
-
-    public function residentialSituation(ResidentialSituation $residentialSituation): string
-    {
-        return match ($residentialSituation) {
-            ResidentialSituation::livingWithParents() => 'Living with Parents',
-            ResidentialSituation::mortgageOwnerOccupied() => 'Mortgage',
-            ResidentialSituation::renterAgent() => 'Renter Agent',
-            default => $residentialSituation->value
-        };
     }
 }
