@@ -33571,11 +33571,6 @@ parameters:
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Household/ExpenseDetails/LivingExpense.php
 
 		-
-			message: "#^Cannot call method isMortgage\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Enum\\\\SecurityPriority\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Resources/Package/Content/Application/Liability.php
-
-		-
 			message: "#^Cannot access property \\$accountNumber on App\\\\Nodifi\\\\Lixi\\\\Resources\\\\Package\\\\Content\\\\Application\\\\NonRealEstateAsset\\\\FinancialAsset\\|null\\.$#"
 			count: 2
 			path: app/Nodifi/Lixi/Resources/Package/Content/Application/NonRealEstateAsset.php

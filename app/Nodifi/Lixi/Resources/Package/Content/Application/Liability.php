@@ -288,7 +288,7 @@ class Liability extends LixiDataTransferObject implements IdentifiesOwnership
     public function isSecuredMortgage(): bool
     {
         return collect($this->security ?: [])
-            ->filter(fn (Security $security) => $security->priority->isMortgage())
+            ->filter(fn (Security $security) => $security->priority?->isMortgage() ?: false)
             ->isNotEmpty();
     }
 
