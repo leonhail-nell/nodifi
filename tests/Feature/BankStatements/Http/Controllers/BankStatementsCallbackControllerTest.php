@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\BankStatements\Http\Controllers;
 
+use App\BankStatements\Data\BankStatementsPayload\Payload;
 use App\BankStatements\Enums\StatementPeriod;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementCallback;
@@ -78,9 +79,10 @@ it('stores the raw data in the database as encrypted json', function () {
         ])
         ->assertNoContent();
 
-    expect($bankStatement->refresh()->callback->raw_data)
-        ->not->toBeNull()
-        ->toBe(test()->fixture('bank-statements/lmaa-lee-testing-bank-of-statements', false));
+    expect($bankStatement->refresh()->callback)
+        ->raw_data->not->toBeNull()
+        ->raw_data->toBe(test()->fixture('bank-statements/lmaa-lee-testing-bank-of-statements', false))
+        ->asDto()->toBeInstanceOf(Payload::class);
 });
 
 it('does not override data if the same bank statement request callback is recieved a second time', function () {
@@ -190,7 +192,8 @@ it('does not store malformed json', function () {
 
     expect(BankStatementCallback::first())
         ->created_at->timestamp->toBe(Date::parse('2025-02-28 02:34:56')->timestamp)
-        ->raw_data->toBeNull();
+        ->raw_data->toBeNull()
+        ->asDto()->toBeNull();
 });
 
 it('blocks standard users', function () {
