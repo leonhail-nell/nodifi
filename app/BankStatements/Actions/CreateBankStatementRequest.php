@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\BankStatements\Actions;
+
+use App\BankStatements\Enums\RequestType;
+use App\BankStatements\Enums\StatementPeriod;
+use App\Models\Application\Application;
+use App\Models\Application\BankStatementRequest;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
+use Illuminate\Support\Collection;
+
+class CreateBankStatementRequest
+{
+    /**
+     * @param  \Illuminate\Support\Collection<\App\Models\Application\Person>  $individuals
+     */
+    public function __invoke(
+        Person $recipient,
+        StatementPeriod $statementPeriod,
+        RequestType $requestType,
+        Application $application,
+        Collection $individuals,
+        ?Business $business = null,
+    ): BankStatementRequest {
+        $bankStatementRequest = BankStatementRequest::sendToIndividualOnApplication(
+            $recipient,
+            $application
+        )->forPeriod($statementPeriod);
+
+        if ($requestType === RequestType::BusinessEntity && filled($business)) {
+            return $bankStatementRequest->withBusinessSubject($business)->refresh();
+        }
+
+        return $bankStatementRequest->withIndividualSubjects($individuals)->refresh();
+    }
+}

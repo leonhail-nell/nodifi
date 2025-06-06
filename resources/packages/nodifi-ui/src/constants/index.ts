@@ -5,6 +5,7 @@ export * from './apiSubmissions';
 export * from './applicationOwner';
 export * from './assetFinanceExchange';
 export * from './assetsAndLiabilities';
+export * from './bankStatements';
 export * from './basedrawer';
 export * from './businessActivityStatement';
 export * from './commercialLending';

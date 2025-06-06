@@ -1,6 +1,9 @@
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
+import PrivacyTipOutlinedIcon from '@mui/icons-material/PrivacyTipOutlined';
+import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined';
 import SwapHoriz from '@mui/icons-material/SwapHoriz';
 import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, MenuItemProps } from '@mui/material';
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
@@ -19,6 +22,7 @@ import { ChangeApplicationStatusDialog } from './ChangeApplicationStatusDialog.c
 import { ChangeApplicationTypeDialog } from './ChangeApplicationTypeDialog.component';
 import { ConfigurePrintApplicationForBusinessApplicant } from './ConfigurePrintApplicationForBusinessApplicantDialog.component';
 import { GenerateBrokerAcknowledgementDialog } from './GenerateBrokerAcknowledgementDialog.component';
+import { SendBankStatementRequestDrawer } from './SendBankStatementRequestDrawer/SendBankStatementRequestDrawer.component';
 import { SendFactFindDialog } from './SendFactFindDialog.component';
 import { SendPrivacyPolicyAndCreditGuideDialog } from './SendPrivacyPolicyAndCreditGuideDialog.component';
 import { SubmitCoPilotDialog } from './SubmitCoPilotDialog.component';
@@ -46,6 +50,7 @@ export const ApplicationHeaderMenu = ({
   const [openFactFind] = useModal(Modal.SendFactFindDialog);
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
   const [openBrokerAcknowledgement] = useModal(Modal.GenerateBrokerAcknowledgementDialog);
+  const [openBankStatementRequest] = useModal(Modal.SendBankStatementRequestDrawer);
 
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openConfigurePrintApplicationPdfForBusinessApplicantDialog] = useModal(
@@ -121,6 +126,14 @@ export const ApplicationHeaderMenu = ({
     [openBrokerAcknowledgement, handleClose]
   );
 
+  const handleSendBankStatementRequest = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openBankStatementRequest();
+      handleClose(e);
+    },
+    [openBankStatementRequest, handleClose]
+  );
+
   const handleGenerateCpdd = useCallback(
     (e: MouseEvent<HTMLElement>) => {
       navigate('./cpdd');
@@ -143,8 +156,17 @@ export const ApplicationHeaderMenu = ({
         {
           label: applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q',
           onClick: handleSendPrivacyAndCreditGuide,
-          icon: <DescriptionOutlined />,
+          icon: <PrivacyTipOutlinedIcon />,
         },
+        ...(currentUser?.user?.features?.bankStatements
+          ? [
+              {
+                label: 'Bank Statements',
+                onClick: handleSendBankStatementRequest,
+                icon: <AccountBalanceIcon />,
+              },
+            ]
+          : []),
         ...(currentUser?.user?.defaultGroup?.showBrokerAcknowledgement
           ? [
               {
@@ -179,16 +201,25 @@ export const ApplicationHeaderMenu = ({
 
     return [
       {
-        disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
-        label: 'Send Fact Find',
-        onClick: handleSendFactFind,
-        icon: <DescriptionOutlined />,
-      },
-      {
         label: applicationData?.isCommercial ? 'Send Privacy' : 'Send Privacy and CG&Q',
         disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
         onClick: handleSendPrivacyAndCreditGuide,
-        icon: <DescriptionOutlined />,
+        icon: <PrivacyTipOutlinedIcon />,
+      },
+      ...(currentUser?.user?.features?.bankStatements
+        ? [
+            {
+              label: 'Bank Statements',
+              onClick: handleSendBankStatementRequest,
+              icon: <AccountBalanceIcon />,
+            },
+          ]
+        : []),
+      {
+        disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
+        label: 'Send Fact Find',
+        onClick: handleSendFactFind,
+        icon: <QuizOutlinedIcon />,
       },
       ...(currentUser?.user?.defaultGroup?.showBrokerAcknowledgement && applicationData?.isCommercial
         ? [
@@ -279,6 +310,8 @@ export const ApplicationHeaderMenu = ({
     handleSubmitCoPilotApplication,
     currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
     handleRedirectBugReport,
+    currentUser?.user?.features?.bankStatements,
+    handleSendBankStatementRequest,
   ]);
 
   return (
@@ -297,7 +330,7 @@ export const ApplicationHeaderMenu = ({
       >
         {applicationHeaderMenuActions.map((action, index) => (
           <MenuItem key={index} onClick={action.onClick} disabled={action.disabled} divider={action.divider}>
-            <ListItemIcon>{action.icon}</ListItemIcon>
+            <ListItemIcon sx={{ color: 'text.secondary' }}>{action.icon}</ListItemIcon>
             <ListItemText sx={action.listItemSx}>{action.label}</ListItemText>
           </MenuItem>
         ))}
@@ -309,6 +342,7 @@ export const ApplicationHeaderMenu = ({
         open={isChangeApplicationTypeOpen}
       />
       <ChangeApplicationStatusDialog />
+      <SendBankStatementRequestDrawer />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />
       <GenerateBrokerAcknowledgementDialog application={application} />

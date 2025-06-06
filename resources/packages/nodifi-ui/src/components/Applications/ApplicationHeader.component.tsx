@@ -212,7 +212,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
         onClick: handleEditApplication,
       },
       {
-        label: 'More',
+        label: 'Actions',
         endIcon: ArrowDropDown,
         onClick: handleOpenMenu,
       },

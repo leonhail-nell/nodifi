@@ -6,7 +6,7 @@ describe('Send Privacy Policy and Credit Guide & Quote', () => {
 
   it('can invite applicant to edit', () => {
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send Fact Find').click();
 
     cy.contains('Invite Applicant to Edit').should('exist');
@@ -33,7 +33,7 @@ describe('Send Privacy Policy and Credit Guide & Quote', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send Fact Find').click();
     cy.getByName('email').click();
     cy.contains('Person 243858675221446656 - No Email Set').should('have.attr', 'aria-disabled', 'true');
@@ -60,7 +60,7 @@ describe('Send Privacy Policy and Credit Guide & Quote', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send Fact Find').click();
     cy.getByName('email').click();
     cy.contains('test test - test@gmail.co').should('exist');

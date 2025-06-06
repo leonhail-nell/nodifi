@@ -28,7 +28,7 @@ describe('Send BID Document', () => {
   it('can render bid document', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send BID Document').click();
 
     cy.contains('Application Summary').should('exist');
@@ -74,7 +74,7 @@ describe('Send BID Document', () => {
   it('show alert modal for unsaved changes', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send BID Document').click();
 
     cy.contains('Client Preferences and Priorities').should('exist');
@@ -122,7 +122,7 @@ describe('Send BID Document', () => {
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send BID Document').click();
 
     cy.contains('Application Summary').should('exist');
@@ -134,7 +134,7 @@ describe('Send BID Document', () => {
   it('can update primary lender details', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send BID Document').click();
 
     cy.clickByData('editLoanSummaryPanel');
@@ -208,7 +208,7 @@ describe('Send BID Document', () => {
   it('can update secondary lender details', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send BID Document').click();
 
     cy.getByData('secondary-lender-edit').click();
@@ -255,7 +255,7 @@ describe('Send BID Document', () => {
   it('save bid document', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send BID Document').click();
 
     cy.getByName('cost').clear();
@@ -284,7 +284,7 @@ describe('Send BID Document', () => {
   it('save bid document with incomplete data', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send BID Document').click();
 
     cy.getByName('cost').clear();
@@ -300,7 +300,7 @@ describe('Send BID Document', () => {
   it('send bid document', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send BID Document').click();
 
     cy.clickButton('BID Document');

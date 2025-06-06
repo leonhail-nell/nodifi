@@ -70,4 +70,5 @@ export const Modal = {
   RecentActivityListDrawer: 'recent-activity-list-drawer',
   ApplicationNoteDrawer: 'application-note-drawer',
   MobileApplicationNoteDrawer: 'mobile-application-note-drawer',
+  SendBankStatementRequestDrawer: 'send-bank-statement-request-drawer',
 } as const;

@@ -167,7 +167,7 @@ describe('Business application details', () => {
 
     cy.contains('This application is locked and can not been edited at this time.').should('exist');
 
-    cy.clickButton('More').letItCook();
+    cy.clickButton('Actions').letItCook();
 
     cy.contains('Bug Report').should('exist');
 

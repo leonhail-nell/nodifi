@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\BankStatements\Controllers;
+namespace App\BankStatements\Http\Controllers;
 
 use App\BankStatements\Data\RecipientData;
 use App\Models\Application\Application;
@@ -19,6 +19,8 @@ final readonly class GetBankStatementRequestsController
     ): Collection {
         return $application
             ->peopleOnPartTree()
-            ->map(fn (Person $person) => RecipientData::fromPerson($person));
+            ->map(fn (Person $person) => RecipientData::fromPerson($person))
+            ->sortBy('name')
+            ->values();
     }
 }

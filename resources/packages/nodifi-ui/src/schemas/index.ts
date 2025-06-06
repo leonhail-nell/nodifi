@@ -110,6 +110,7 @@ export * from './ReferralHubAvailabilityForm.schema';
 export * from './SaveScenarioFacility.schema';
 export * from './SecuritiesEditForm.schema';
 export * from './SecurityDetails.schema';
+export * from './SendBankStatementRequest.schema';
 export * from './SendFactFind.schema';
 export * from './ServiceabilityCalculator.schema';
 export * from './SetPeople.schema';

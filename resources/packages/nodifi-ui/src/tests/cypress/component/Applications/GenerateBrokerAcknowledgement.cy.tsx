@@ -27,7 +27,7 @@ describe('Send Broker Acknowledgement', () => {
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send Broker Acknowledgement').click();
 
     cy.contains('Send Broker Acknowledgement').should('exist');

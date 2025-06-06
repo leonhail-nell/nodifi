@@ -86,6 +86,12 @@ export { useGetReferralStatistics } from './AssetFinanceExchange/useGetReferralS
 export { usePaginatedReferrals } from './AssetFinanceExchange/usePaginatedReferrals';
 export { useUpdateReferralSettings } from './AssetFinanceExchange/useUpdateReferralSettings';
 
+// Bank Statements
+export { useGetBankStatement } from './BankStatements/useGetBankStatement';
+export { useRevokeBankStatement } from './BankStatements/useRevokeBankStatement';
+export { useSendBankStatement } from './BankStatements/useSendBankStatement';
+export { useUpdateBankStatement } from './BankStatements/useUpdateBankStatement';
+
 // Broker Hub
 export { useLenderResources } from './BrokerHub/useLenderResources';
 

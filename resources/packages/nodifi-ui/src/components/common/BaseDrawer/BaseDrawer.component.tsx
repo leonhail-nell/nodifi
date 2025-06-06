@@ -1,5 +1,5 @@
 import { Theme } from '@emotion/react';
-import { Box, Button, ButtonProps, Drawer, Stack, SxProps } from '@mui/material';
+import { Alert, AlertProps, Box, Button, ButtonProps, Drawer, Stack, SxProps } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ResponsiveStyleValue } from '@mui/system';
 import { Property } from 'csstype';
@@ -27,6 +27,7 @@ export interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer>
   size?: ResponsiveStyleValue<
     Property.Width<string | number> | readonly NonNullable<Property.Width<string | number> | undefined>[] | undefined
   >;
+  alertProps?: AlertProps;
 }
 
 export const BaseDrawer = ({
@@ -39,6 +40,7 @@ export const BaseDrawer = ({
   disableContentContainer = false,
   disableContentPadding = false,
   size,
+  alertProps,
   ...rest
 }: BaseDrawerProps) => {
   const hasAction = primaryAction || secondaryAction || tertiaryAction;
@@ -72,6 +74,12 @@ export const BaseDrawer = ({
             }}
           >
             {children}
+          </Box>
+        )}
+
+        {alertProps && (
+          <Box paddingX={disableContentPadding ? 0 : 3}>
+            <Alert severity={alertProps.severity}>{alertProps.children}</Alert>
           </Box>
         )}
 

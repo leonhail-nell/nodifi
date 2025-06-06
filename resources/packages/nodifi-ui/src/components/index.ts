@@ -68,6 +68,7 @@ export { SecuritiesEditForm } from './Applications/SecuritiesEditForm.component'
 export { SecuritiesTypeSelector } from './Applications/SecuritiesTypeSelector.component';
 export type { SecuritiesTypeSelectorProps, TypeSelectorValue } from './Applications/SecuritiesTypeSelector.component';
 export { SecurityInformation } from './Applications/SecurityInformation.component';
+export { SendBankStatementRequestDrawer } from './Applications/SendBankStatementRequestDrawer/SendBankStatementRequestDrawer.component';
 export { SendBIDOrCPDDocumentDrawer } from './Applications/SendBIDOrCPDDocumentDrawer.component';
 export { SendDocumentsDialog } from './Applications/SendDocumentsDialog.component';
 export { SendDocumentsIndividualDetails } from './Applications/SendDocumentsIndividualDetails.component';

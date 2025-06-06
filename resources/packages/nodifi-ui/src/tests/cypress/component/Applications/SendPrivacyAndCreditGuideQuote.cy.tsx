@@ -6,7 +6,7 @@ describe('Send Privacy Policy and Credit Guide & Quote', () => {
 
   it('can send privacy policy and credit guide quote', () => {
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send Privacy and CG&Q').click();
 
     cy.contains('Send Privacy Policy and Credit Guide & Quote').should('exist');
@@ -38,7 +38,7 @@ describe('Send Privacy Policy and Credit Guide & Quote', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send Privacy and CG&Q').click();
 
     cy.getByData('person').click();
@@ -70,7 +70,7 @@ describe('Send Privacy Policy and Credit Guide & Quote', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Send Privacy and CG&Q').click();
     cy.getByData('person').click();
     cy.contains('test test - 0423 232 326').should('exist');

@@ -9,6 +9,7 @@ import application from './application.json';
 import applicationQuote from './applicationQuote.json';
 import applicationType from './applicationType.json';
 import assetsAndLiabilities from './assetsAndLiabilities.json';
+import bankStatements from './bankStatements.json';
 import basCalculator from './basCalculator.json';
 import bid from './bid.json';
 import brokerHub from './brokerHub.json';
@@ -83,12 +84,14 @@ export {
   applicationQuote,
   applicationType,
   assetsAndLiabilities,
+  bankStatements,
   basCalculator,
   bid,
   brokerHub,
   business,
   businessEntities,
-  businesses, calculator,
+  businesses,
+  calculator,
   calculatorApplicants,
   connectors,
   cpdd,
@@ -110,7 +113,9 @@ export {
   incomes,
   individualDetails,
   lenderFlow,
-  lenders, loanCalculator, loanDetails,
+  lenders,
+  loanCalculator,
+  loanDetails,
   node,
   people,
   person,
@@ -132,7 +137,9 @@ export {
   secondaryLender,
   securities,
   servicing,
-  simpleKYC, standaloneQuotes, statementOfPosition,
+  simpleKYC,
+  standaloneQuotes,
+  statementOfPosition,
   structure,
   submissionAcknowledgements,
   submitApiStatus,

@@ -27,7 +27,7 @@ use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\PreferencesAndPriorities\Controllers as PreferencesAndPriorities;
 use App\ApplicationForms\References\Controllers as References;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
-use App\BankStatements\Controllers as BankStatements;
+use App\BankStatements\Http\Controllers as BankStatements;
 use App\BankStatements\Http\Controllers\BankStatementsCallbackController;
 use App\BankStatements\Http\Middleware\BankStatementsBasicAuth;
 use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasController;
@@ -512,6 +512,9 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                 Route::prefix('bank-statements')->name('bank-statements.')->group(function () {
                     Route::get('/', BankStatements\GetBankStatementRequestsController::class)->name('index');
+                    Route::post('/', BankStatements\SendBankStatementRequestController::class)->name('send');
+                    Route::patch('/{bankStatementRequest}', BankStatements\UpdateBankStatementRequestController::class)->name('update');
+                    Route::post('/{bankStatementRequest}/revoke', BankStatements\RevokeBankStatementRequestController::class)->name('revoke');
                 });
             });
         });

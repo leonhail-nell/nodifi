@@ -3,6 +3,7 @@
 export * from './abn';
 export * from './apiSubmissions';
 export * from './assetFinanceExchange';
+export * from './bankStatements';
 export * from './bas';
 export * from './calculators';
 export * from './common';

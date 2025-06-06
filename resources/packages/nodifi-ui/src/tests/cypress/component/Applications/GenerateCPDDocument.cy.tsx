@@ -6,7 +6,7 @@ describe('Generate CPD Document', () => {
   it('can render cpd document', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Generate CPD Document').click();
 
     cy.contains('Application Summary').should('exist');
@@ -54,7 +54,7 @@ describe('Generate CPD Document', () => {
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Generate CPD Document').click();
 
     cy.contains('Application Summary').should('exist');
@@ -66,7 +66,7 @@ describe('Generate CPD Document', () => {
   it('show alert modal for unsaved changes', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Generate CPD Document').click();
 
     cy.contains('Client Preferences and Priorities').should('exist');
@@ -87,7 +87,7 @@ describe('Generate CPD Document', () => {
   it('can update loan details', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Generate CPD Document').click();
 
     cy.clickByData('editLoanSummaryPanel');
@@ -161,7 +161,7 @@ describe('Generate CPD Document', () => {
   it('can update cpd document', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Generate CPD Document').click();
 
     cy.contains('Client Preferences and Priorities').should('exist');
@@ -194,7 +194,7 @@ describe('Generate CPD Document', () => {
   it('can update cpd document with incomplete data', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Generate CPD Document').click();
 
     cy.contains('Client Preferences and Priorities').should('exist');
@@ -234,7 +234,7 @@ describe('Generate CPD Document', () => {
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Generate CPD Document').click();
 
     cy.contains('Client Preferences and Priorities').should('exist');

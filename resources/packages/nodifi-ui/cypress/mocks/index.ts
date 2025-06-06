@@ -55,6 +55,7 @@ import { useFormulas } from './useFormulas';
 import { useGetAmortisationCalculator } from './useGetAmortisationCalculator.mock';
 import { useGetApplicationQuote } from './useGetApplicationQuote.mock';
 import { useGetApplicationType } from './useGetApplicationType.mock';
+import { useGetBankStatements } from './useGetBankStatements.mock';
 import { useGetBidDetails } from './useGetBidDetails.mock';
 import { useGetBidSecondaryLender } from './useGetBidSecondaryLender.mock';
 import { useGetBusinessesAttached } from './useGetBusinessesAttached.mock';
@@ -157,6 +158,7 @@ export const handlers = [
   ...useEditFinancialScorecardCalculator,
   ...useGetBusinessesAttached,
   ...useBusiness,
+  ...useGetBankStatements,
   ...useGetBidDetails,
   ...useLenders,
   ...useSuggestedTarget,

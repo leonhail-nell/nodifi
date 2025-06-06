@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\BankStatements\Controllers\GetBankStatementRequestsController;
 use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
+use App\BankStatements\Http\Controllers\GetBankStatementRequestsController;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\Business;
@@ -171,6 +171,14 @@ describe(GetBankStatementRequestsController::class, function () {
                 )
                 ->has('1', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('name', 'Director Three')
+                    ->where('phone', '0400000003')
+                    ->where('email', 'director.three@business.dev')
+                    ->where('hasValidPrivacyStatement', true)
+                    ->where('existingRequests', [])
+                )
+                ->has('2', fn (AssertableJson $json) => $json
+                    ->has('id')
                     ->where('name', 'Director Two')
                     ->where('phone', '0400000002')
                     ->where('email', 'director.two@business.dev')
@@ -192,14 +200,6 @@ describe(GetBankStatementRequestsController::class, function () {
                                 ->where('name', 'Director Three')
                             ))
                     )
-                )
-                ->has('2', fn (AssertableJson $json) => $json
-                    ->has('id')
-                    ->where('name', 'Director Three')
-                    ->where('phone', '0400000003')
-                    ->where('email', 'director.three@business.dev')
-                    ->where('hasValidPrivacyStatement', true)
-                    ->where('existingRequests', [])
                 )
             );
     });

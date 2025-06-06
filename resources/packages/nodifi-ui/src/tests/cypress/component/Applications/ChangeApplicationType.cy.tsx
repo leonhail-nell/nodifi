@@ -13,7 +13,7 @@ describe('Change Application Type', () => {
     ]);
 
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -33,7 +33,7 @@ describe('Change Application Type', () => {
     ]);
 
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -53,7 +53,7 @@ describe('Change Application Type', () => {
     ]);
 
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -73,7 +73,7 @@ describe('Change Application Type', () => {
     ]);
 
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -105,7 +105,7 @@ describe('Change Application Type', () => {
     ]);
 
     cy.contains('Business Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -133,7 +133,7 @@ describe('Change Application Type', () => {
     ]);
 
     cy.contains('Business Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -148,7 +148,7 @@ describe('Change Application Type', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -182,7 +182,7 @@ describe('Change Application Type', () => {
     cy.wait(500);
 
     cy.contains('Business Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -197,7 +197,7 @@ describe('Change Application Type', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -231,7 +231,7 @@ describe('Change Application Type', () => {
     cy.wait(500);
 
     cy.contains('Commercial Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -246,7 +246,7 @@ describe('Change Application Type', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -280,7 +280,7 @@ describe('Change Application Type', () => {
     cy.wait(500);
 
     cy.contains('Commercial Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -315,7 +315,7 @@ describe('Change Application Type', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -350,7 +350,7 @@ describe('Change Application Type', () => {
     cy.wait(500);
 
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType-container').within(() => {
@@ -391,7 +391,7 @@ describe('Change Application Type', () => {
       }),
     ]);
 
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.clickByData('applicationType').within(() => {
@@ -430,7 +430,7 @@ describe('Change Application Type', () => {
     cy.letItCook();
 
     cy.contains('Individual Application').should('exist');
-    cy.clickButton('More');
+    cy.clickButton('Actions');
     cy.contains('Change Application Type').click();
 
     cy.getByData('applicationType').within(() => {

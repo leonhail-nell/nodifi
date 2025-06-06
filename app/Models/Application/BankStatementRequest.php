@@ -73,6 +73,15 @@ class BankStatementRequest extends Model
         ]);
     }
 
+    public function revoke(): self
+    {
+        $this->update([
+            'is_revoked' => true,
+        ]);
+
+        return $this;
+    }
+
     /**
      * @param  \Illuminate\Support\Collection<\App\Models\Application\Person>  $individuals
      */
