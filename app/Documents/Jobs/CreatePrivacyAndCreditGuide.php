@@ -62,7 +62,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
         $fileIds = [$privacyFile->id];
 
-        if ($this->application->isConsumer()) {
+        if ($this->application->isConsumer() && $this->person->isApplicant()) {
             $creditGuide = $creditGuideAndQuote($this->person);
 
             $creditGuideAndQuoteFile = $box->uploadFromContent(

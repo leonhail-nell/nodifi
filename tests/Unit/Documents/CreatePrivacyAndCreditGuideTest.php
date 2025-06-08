@@ -422,4 +422,58 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             ->{'signature'}->toBe('APPLICANT_SIGNATURE')
             ->{'currentDate'}->toBe('2025-05-01');
     }
+
+    #[Test]
+    public function it_generates_privacy_template_only_for_nbs_applicant(): void
+    {
+        $this->freezeTime();
+
+        /** @var Application $application */
+        $application = Application::factory()->consumerNonBorrowingSpouse()->targetAssister()->owned()->create();
+
+        $nbsApplicant = $application->people->filter->isNonBorrower()->first();
+
+        $privacyDisclosure = $nbsApplicant->privacyDisclosures()->save(
+            PrivacyDisclosure::factory()->current()->make()
+        );
+
+        $nbsApplicant = $nbsApplicant->refresh();
+
+        $signRequest = new SignRequest(
+            id: $this->faker->uuid(),
+            url: $this->faker->url(),
+            status: 'successful'
+        );
+
+        $this->mock(Box::class, function (MockInterface $mock) use ($application, $nbsApplicant, $signRequest, $privacyDisclosure) {
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs(
+                ($privacyFilename = vsprintf('Privacy-%s-%s-%s-%s.pdf', [
+                    $nbsApplicant->name(),
+                    $application->id,
+                    $nbsApplicant->id,
+                    $privacyDisclosure->id,
+                ])),
+            )->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => $privacyFilename]));
+            $mock->shouldNotReceive('uploadFromContent')->withSomeOfArgs(
+                vsprintf('CreditGuideAndQuote-%s-%s-%s-%s.pdf', [
+                    $nbsApplicant->name(),
+                    $application->id,
+                    $nbsApplicant->id,
+                    $privacyDisclosure->id,
+                ])
+            );
+
+            $mock->shouldReceive('createSignRequest')->once()->withSomeOfArgs($nbsApplicant->privacyDisclosure->email, ['privacy-file-id'])->andReturn($signRequest);
+        });
+
+        CreatePrivacyAndCreditGuide::dispatch($nbsApplicant);
+
+        tap($privacyDisclosure->fresh(), function (PrivacyDisclosure $privacyDisclosure) use ($signRequest) {
+            $this->assertEquals($signRequest->id, $privacyDisclosure->document_id);
+            $this->assertEquals($signRequest->url, $privacyDisclosure->url);
+
+            $this->assertNull($privacyDisclosure->signed_at);
+            $this->assertFalse($privacyDisclosure->isSigned());
+        });
+    }
 }
