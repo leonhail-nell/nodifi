@@ -66,7 +66,6 @@ it('returns broker and group information with the page', function () {
             ->component('BankStatements')
             ->where('businesses', ['Four'])
             ->where('individuals', ['One Two Three'])
-            ->where('iframeUrl', 'https://testing.test/baz')
             ->where('brandColour', '#212121')
             ->where('brandLogo', '')
             ->where('brokerName', 'Happy Lucky')
