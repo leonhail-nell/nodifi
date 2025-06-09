@@ -20,6 +20,7 @@
     groupPhone: string,
     groupAddress: string,
     isInvalid: boolean,
+    isComplete: boolean,
   }>();
 </script>
 
@@ -42,6 +43,7 @@
       groupPhone,
       groupAddress,
       isInvalid,
+      isComplete,
     }"
   />
 </template>

@@ -54,6 +54,7 @@ class BankStatementsPageController
             'groupPhone' => AustralianPhoneNumber::format($group->phone ?? ''),
             'groupAddress' => $group->full_address ?? '',
             'isInvalid' => $bankStatement->is_expired || $bankStatement->is_revoked,
+            'isComplete' => filled($bankStatement->callback),
         ]);
     }
 }

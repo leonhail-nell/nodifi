@@ -17,7 +17,7 @@ interface BankStatementsProps {
 }
 
 export const BankStatements = ({ iframeUrl, individuals, businesses }: BankStatementsProps) => {
-  const [withCentrelink, setWithCentrelink] = useState(true);
+  const [withCentrelink, setWithCentrelink] = useState(false);
 
   const iframeUrlWithCentrelink = useMemo(
     () => `${iframeUrl}?withCentrelink=${withCentrelink}`,
@@ -29,6 +29,10 @@ export const BankStatements = ({ iframeUrl, individuals, businesses }: BankState
     centrelink: {},
     bankStatements: {},
   });
+
+  const handleBegin = useCallback(() => {
+    stepper.goTo(individuals.length ? 'centrelink' : 'bankStatements');
+  }, [individuals, stepper]);
 
   const handleSelection = useCallback(
     (selection: boolean) => {
@@ -47,7 +51,7 @@ export const BankStatements = ({ iframeUrl, individuals, businesses }: BankState
       <PageContent>
         <Stack spacing={3} height="100%">
           {stepper.isCurrent('begin') && (
-            <BankStatementsBegin onBegin={() => stepper.goToNext()} individuals={individuals} businesses={businesses} />
+            <BankStatementsBegin onBegin={handleBegin} individuals={individuals} businesses={businesses} />
           )}
 
           {stepper.isCurrent('centrelink') && (

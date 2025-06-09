@@ -77,5 +77,6 @@ it('returns broker and group information with the page', function () {
             ->where('groupPhone', '8123 4567')
             ->where('groupAddress', '123 Fake Street, Springfield, South Australia 1234')
             ->where('isInvalid', false)
+            ->where('isComplete', false)
         );
 });
