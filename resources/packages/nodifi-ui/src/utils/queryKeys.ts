@@ -34,5 +34,15 @@ export const QueryKeys = {
           [...QueryKeys.applications.show(application), 'forms', 'assets-liabilities'] as const,
       },
     },
+    enablement: {
+      all: (application: string) => [...QueryKeys.applications.show(application), 'enablement'] as const,
+      index: (application: string) => [...QueryKeys.applications.enablement.all(application)] as const,
+      privacyPolicyRecipients: (application: string) =>
+        [...QueryKeys.applications.enablement.all(application), 'privacy-policy-recipients'] as const,
+      bankStatements: (application: string) =>
+        [...QueryKeys.applications.enablement.all(application), 'bank-statements'] as const,
+      individualDetails: (application: string) =>
+        [...QueryKeys.applications.enablement.all(application), 'individual-details'] as const,
+    },
   },
 };

@@ -104,6 +104,7 @@ describe(SendBankStatementRequestController::class, function () {
         ]), data: [
             'recipient' => $this->director->id,
             'statementPeriod' => 365,
+            'sendToPhone' => true,
             'requestType' => 'Individual',
             'individuals' => [
                 $anotherDirector->id,
@@ -115,6 +116,7 @@ describe(SendBankStatementRequestController::class, function () {
             ->tap(function (TestResponse $response) {
                 expect($response->json())
                     ->statementPeriod->toBe(365)
+                    ->sentViaSms->toBe(true)
                     ->requestType->toBe('Individual')
                     ->subjects->toHaveCount(2);
             });

@@ -29,8 +29,10 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.people.all(application) });
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.details(application) });
       queryClient.invalidateQueries({
-        queryKey: ['applications', application, 'enablement', 'privacy-policy-recipients'],
+        queryKey: QueryKeys.applications.enablement.privacyPolicyRecipients(application),
       });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.bankStatements(application) });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.individualDetails(application) });
       onSuccess?.();
     },
     onError: () => onError?.(),

@@ -98,7 +98,7 @@ describe('Send Bank Statement Request', () => {
     });
 
     cy.contains('180 Days').should('have.attr', 'aria-pressed', 'true');
-    cy.contains('Business Entity').should('have.attr', 'aria-pressed', 'true');
+    cy.contains('Business Entity').should('not.exist');
     cy.contains('Re-Send Request').should('exist').should('be.disabled');
     cy.contains('I have manually received privacy consent for this request.').click();
     cy.contains('Re-Send Request').should('not.be.disabled');

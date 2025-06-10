@@ -23,12 +23,13 @@ class CreateBankStatementRequest
         RequestType $requestType,
         Application $application,
         Collection $individuals,
-        ?Business $business = null,
+        ?Business $business,
+        bool $sendToPhone,
     ): BankStatementRequest {
         $bankStatementRequest = BankStatementRequest::sendToIndividualOnApplication(
             $recipient,
             $application
-        )->forPeriod($statementPeriod);
+        )->forPeriod($statementPeriod)->sendViaSms($sendToPhone);
 
         if ($requestType === RequestType::BusinessEntity && filled($business)) {
             return $bankStatementRequest->withBusinessSubject($business)->refresh();

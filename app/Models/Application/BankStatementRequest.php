@@ -37,6 +37,7 @@ class BankStatementRequest extends Model
         'recipient_id',
         'application_id',
         'is_revoked',
+        'via_sms',
         'statement_period',
         'request_type',
         'expires_at',
@@ -45,6 +46,7 @@ class BankStatementRequest extends Model
     protected $casts = [
         'id' => 'string',
         'is_revoked' => 'boolean',
+        'via_sms' => 'boolean',
         'statement_period' => StatementPeriod::class,
         'request_type' => RequestType::class,
         'expires_at' => 'datetime',
@@ -78,6 +80,15 @@ class BankStatementRequest extends Model
         $this->update([
             'is_revoked' => true,
         ]);
+
+        return $this;
+    }
+
+    public function sendViaSms(bool $viaSms): self
+    {
+        $this->fill([
+            'via_sms' => $viaSms,
+        ])->save();
 
         return $this;
     }

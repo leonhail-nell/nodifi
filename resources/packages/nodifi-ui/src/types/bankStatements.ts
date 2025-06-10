@@ -3,4 +3,5 @@ export interface BankStatementSendToOptionsType {
   name: string;
   phone?: string;
   email?: string;
+  sent?: boolean;
 }

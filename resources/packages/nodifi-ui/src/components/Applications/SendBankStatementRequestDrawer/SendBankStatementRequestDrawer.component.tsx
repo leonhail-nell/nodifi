@@ -25,6 +25,7 @@ import { useParams } from 'react-router-dom';
 import { CheckboxField } from '../../../components';
 import { BaseDrawerSizes, MAX_SELECTED_INDIVIDUALS, Modal } from '../../../constants';
 import {
+  useApplicationType,
   useBusinesses,
   useGetBankStatement,
   useModal,
@@ -42,6 +43,7 @@ import { SendBankStatementRequestRecipientListItem } from './SendBankStatementRe
 
 export const SendBankStatementRequestDrawer = () => {
   const { application } = useParams();
+  const { isBusiness } = useApplicationType();
   const [, close, isOpen] = useModal(Modal.SendBankStatementRequestDrawer);
   const { data: businesses } = useBusinesses(application, { useErrorBoundary: true, enabled: !!application && isOpen });
   const { data: recipientData } = useGetBankStatement(application, !!application && isOpen);
@@ -102,6 +104,9 @@ export const SendBankStatementRequestDrawer = () => {
             id: person.id,
             name: person.name,
             email: person.email,
+            sent: Object.values(person.existingRequests).some(
+              (request) => !request.sentViaSms && !request.isExpired && !request.isRevoked
+            ),
           });
         }
         if (person.phone) {
@@ -109,6 +114,9 @@ export const SendBankStatementRequestDrawer = () => {
             id: person.id,
             name: person.name,
             phone: person.phone,
+            sent: Object.values(person.existingRequests).some(
+              (request) => request.sentViaSms && !request.isExpired && !request.isRevoked
+            ),
           });
         }
         if (!person.phone && !person.email) {
@@ -147,7 +155,7 @@ export const SendBankStatementRequestDrawer = () => {
     [selectedRecipient]
   );
 
-  const isSelectionMissing = useMemo(
+  const isSubjectsMissing = useMemo(
     () =>
       requestTypeValue === BankStatementsEnumsRequestType.Individual
         ? selectedIndividuals.length === 0
@@ -307,7 +315,7 @@ export const SendBankStatementRequestDrawer = () => {
         text: !!selectedExisitingAccess ? 'Re-Send Request' : 'Send Request',
         onClick: handleSendRequest,
         buttonProps: {
-          disabled: isSelectionMissing || isPrivacyConsentRequiredAndMissing || isOperationLoading,
+          disabled: !selectedRecipient || isSubjectsMissing || isPrivacyConsentRequiredAndMissing || isOperationLoading,
           loading: isOperationLoading,
         },
       }}
@@ -320,7 +328,8 @@ export const SendBankStatementRequestDrawer = () => {
           text: 'Save Configuration',
           onClick: handleSaveConfiguration,
           buttonProps: {
-            disabled: isSelectionMissing || isPrivacyConsentRequiredAndMissing || isOperationLoading,
+            disabled:
+              !selectedRecipient || isSubjectsMissing || isPrivacyConsentRequiredAndMissing || isOperationLoading,
             loading: isLoadingSendBankStatement || isLoadingUpdateBankStatement,
           },
         },
@@ -376,6 +385,7 @@ export const SendBankStatementRequestDrawer = () => {
                         props={props}
                         phone={option.phone}
                         email={option.email}
+                        sent={option.sent}
                       />
                     )}
                     renderGroup={(params) => (
@@ -430,7 +440,7 @@ export const SendBankStatementRequestDrawer = () => {
                     {existingAccessOptions.map((request) => (
                       <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} pl={2}>
                         <FormControlLabel key={request.id} value={request.id} control={<Radio />} label={''} />
-                        <Stack flex={1}>
+                        <Stack flex={2} mr={2}>
                           <Typography variant="small" color="textPrimary" fontWeight="strong">
                             {Object.values(request.subjects)
                               .map((subject) => subject.name)
@@ -440,12 +450,13 @@ export const SendBankStatementRequestDrawer = () => {
                             <Stack
                               direction={'row'}
                               alignItems={'center'}
-                              spacing={2}
                               onClick={() => handleCopy(request.link)}
                               sx={{ cursor: 'pointer' }}
                             >
-                              <Typography color="info">{request.link}</Typography>
-                              <ContentCopyIcon color="info" fontSize="small" />
+                              <Typography color="info" sx={{ wordBreak: 'break-all' }}>
+                                {request.link}
+                                <ContentCopyIcon color="info" fontSize="small" sx={{ ml: 1 }} />
+                              </Typography>
                             </Stack>
                           </Tooltip>
                         </Stack>
@@ -488,16 +499,18 @@ export const SendBankStatementRequestDrawer = () => {
             )}
           />
 
-          <FieldWrapper
-            fieldId={'requestType'}
-            label={'Request Type'}
-            renderField={(_, id) => (
-              <ToggleButtonField control={control} name={'requestType'} id={id}>
-                <ToggleButton value={BankStatementsEnumsRequestType.Individual}>Individual</ToggleButton>
-                <ToggleButton value={BankStatementsEnumsRequestType.BusinessEntity}>Business Entity</ToggleButton>
-              </ToggleButtonField>
-            )}
-          />
+          {isBusiness && (
+            <FieldWrapper
+              fieldId={'requestType'}
+              label={'Request Type'}
+              renderField={(_, id) => (
+                <ToggleButtonField control={control} name={'requestType'} id={id}>
+                  <ToggleButton value={BankStatementsEnumsRequestType.Individual}>Individual</ToggleButton>
+                  <ToggleButton value={BankStatementsEnumsRequestType.BusinessEntity}>Business Entity</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+          )}
 
           {requestTypeValue === BankStatementsEnumsRequestType.Individual && !!recipientData && (
             <Stack spacing={1}>

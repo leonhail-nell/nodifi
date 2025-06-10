@@ -24,6 +24,7 @@ final readonly class SendBankStatementRequestController
             requestType: RequestType::from($request->input('requestType')),
             business: $application->businesses()->find($request->input('business')),
             individuals: $application->people()->whereIn('id', $request->input('individuals', []))->get(),
+            sendToPhone: $request->input('sendToPhone'),
             application: $application,
         ));
     }

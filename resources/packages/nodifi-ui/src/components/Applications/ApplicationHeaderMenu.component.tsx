@@ -1,4 +1,4 @@
-import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
 import BugReportOutlined from '@mui/icons-material/BugReportOutlined';
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import PrintOutlined from '@mui/icons-material/PrintOutlined';
@@ -163,7 +163,7 @@ export const ApplicationHeaderMenu = ({
               {
                 label: 'Bank Statements',
                 onClick: handleSendBankStatementRequest,
-                icon: <AccountBalanceIcon />,
+                icon: <AccountBalanceOutlinedIcon />,
               },
             ]
           : []),
@@ -211,7 +211,7 @@ export const ApplicationHeaderMenu = ({
             {
               label: 'Bank Statements',
               onClick: handleSendBankStatementRequest,
-              icon: <AccountBalanceIcon />,
+              icon: <AccountBalanceOutlinedIcon />,
             },
           ]
         : []),

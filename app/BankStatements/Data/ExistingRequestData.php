@@ -17,6 +17,7 @@ final class ExistingRequestData extends Data
     public function __construct(
         public string $id,
         public string $link,
+        public bool $sentViaSms,
         public StatementPeriod $statementPeriod,
         public RequestType $requestType,
         public bool $isRevoked,
@@ -30,6 +31,7 @@ final class ExistingRequestData extends Data
         return new self(
             id: $bankStatementRequest->id,
             link: $bankStatementRequest->link,
+            sentViaSms: $bankStatementRequest->via_sms,
             statementPeriod: $bankStatementRequest->statement_period,
             requestType: $bankStatementRequest->request_type,
             isRevoked: $bankStatementRequest->is_revoked,

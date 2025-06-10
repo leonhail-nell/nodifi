@@ -8,12 +8,14 @@ interface SendBankStatementRequestRecipientListItemProps {
   props: HTMLAttributes<HTMLLIElement>;
   email?: string;
   phone?: string;
+  sent?: boolean;
 }
 
 export const SendBankStatementRequestRecipientListItem = ({
+  props,
   email,
   phone,
-  props,
+  sent,
 }: SendBankStatementRequestRecipientListItemProps) => {
   return (
     <ListItem {...props} disablePadding>
@@ -35,7 +37,7 @@ export const SendBankStatementRequestRecipientListItem = ({
                   </ListItemIcon>
                   <Typography>{email}</Typography>
                 </Stack>
-                {!email && (
+                {sent && (
                   <ListItemIcon sx={{ minWidth: 'unset' }}>
                     <LinkIcon color="primary" />
                   </ListItemIcon>
@@ -50,7 +52,7 @@ export const SendBankStatementRequestRecipientListItem = ({
                   </ListItemIcon>
                   <Typography>{phone}</Typography>
                 </Stack>
-                {!phone && (
+                {sent && (
                   <ListItemIcon sx={{ minWidth: 'unset' }}>
                     <LinkIcon color="primary" />
                   </ListItemIcon>
