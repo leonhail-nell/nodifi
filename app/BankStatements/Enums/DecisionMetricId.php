@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\BankStatements\Enums;
+
+enum DecisionMetricId: string
+{
+    case WagesMonthly = 'DM001';
+
+    case CentrelinkMonthly = 'DM002';
+
+    case RentDebitsExcludingStrata = 'DM131';
+
+    case RentCreditsSimpleAverage = 'TZ064';
+
+    case DishonoursMonthly = 'DM020';
+
+    case OverdrawnMonthly = 'DM027';
+
+    case DaysInNegative = 'AP001';
+
+    case MonthlyDiscretionarySpendingTotal = 'AV003';
+
+    case MonthlyExpensesSummaryLiving = 'AV007';
+
+    case TotalLivingExpensesMonthly = 'BC001';
+
+    case SACCLoansCountBy30DayPeriods = 'BF016';
+
+    case NumberOfNonSACCLoans = 'BN017';
+
+    case NumberOfBNPLProviders = 'BN020';
+
+    case CentrelinkIrregularPaymentsMonthly = 'CC002';
+
+    case GamblingPercentageOfIncome = 'CF005';
+
+    case CountOfATMWithdrawals = 'CF006';
+
+    case CentrelinkAsAPercentageOfTotalIncome = 'DM003';
+
+    case NumberOfDishonours = 'DM004';
+
+    case GamblingExpenditureMonthly = 'DM007';
+
+    case CreditCardRepaymentsMonthly = 'DM015';
+
+    case DebtCollectionConsolidationAndManagementMonthly = 'DM050';
+}

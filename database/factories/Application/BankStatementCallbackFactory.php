@@ -3,21 +3,26 @@
 namespace Database\Factories\Application;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Tests\Concerns\HasPayloads;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\BankStatementCallback>
  */
 class BankStatementCallbackFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    use HasPayloads;
+
     public function definition(): array
     {
         return [
             //
         ];
+    }
+
+    public function withRawData(string $fixture = ''): self
+    {
+        return $this->state([
+            'raw_data' => $this->fixture($fixture ?: 'bank-statements/lmaa-lee-testing-bank-of-statements', false),
+        ]);
     }
 }

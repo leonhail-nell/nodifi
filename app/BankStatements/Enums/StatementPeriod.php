@@ -17,4 +17,13 @@ enum StatementPeriod: int
     case OneHundredAndEightyDays = 180;
 
     case ThreeHundredAndSixtyFiveDays = 365;
+
+    public function toLabel(): string
+    {
+        return match ($this) {
+            self::NinetyDays => '90 Days',
+            self::OneHundredAndEightyDays => '180 Days',
+            self::ThreeHundredAndSixtyFiveDays => '365 Days',
+        };
+    }
 }

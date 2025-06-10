@@ -1,0 +1,195 @@
+{
+  "dataVersion": 20170401,
+  "reference": "LMDD",
+  "submissionTime": "2025-06-06T14:44:53",
+  "bankData": {
+    "bankName": "Test Centrelink",
+    "bankSlug": "testcentrelink",
+    "bankAccounts": [],
+    "userAddress": { "text": "", "countryCode": "au" }
+  },
+  "decisionMetrics": [
+    {
+      "id": "AP001",
+      "name": "Days In Negative",
+      "descriptor": "",
+      "type": null,
+      "value": "0"
+    },
+    {
+      "id": "AV003",
+      "name": "Monthly Discretionary Spending Total",
+      "descriptor": "",
+      "type": "money",
+      "value": "0.00"
+    },
+    {
+      "id": "AV007",
+      "name": "Monthly Expenses Summary - Living",
+      "descriptor": "",
+      "type": "money",
+      "value": "0.00"
+    },
+    {
+      "id": "BC001",
+      "name": "Total Living Expenses - Monthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "0.00"
+    },
+    {
+      "id": "BF016",
+      "name": "SACC Loans - Count by 30 Day Periods",
+      "descriptor": "",
+      "type": "integer",
+      "value": "Not Available"
+    },
+    {
+      "id": "BN017",
+      "name": "Number of Non-SACC Loans",
+      "descriptor": "",
+      "type": "integer",
+      "value": 0
+    },
+    {
+      "id": "BN020",
+      "name": "Number of BNPL Providers",
+      "descriptor": "",
+      "type": "integer",
+      "value": 0
+    },
+    {
+      "id": "CC002",
+      "name": "Centrelink (Irregular  Payments) - Monthly",
+      "descriptor": "",
+      "type": "string",
+      "value": "N\/A"
+    },
+    {
+      "id": "CF005",
+      "name": "Gambling Percentage of Income",
+      "descriptor": "",
+      "type": "percentage",
+      "value": "0.00"
+    },
+    {
+      "id": "CF006",
+      "name": "Count of ATM Withdrawals",
+      "descriptor": "",
+      "type": "integer",
+      "value": 0
+    },
+    {
+      "id": "DM003",
+      "name": "Centrelink as a Percentage of Total Income",
+      "descriptor": "",
+      "type": "string",
+      "value": "N\/A"
+    },
+    {
+      "id": "DM004",
+      "name": "Number of Dishonours",
+      "descriptor": "",
+      "type": "integer",
+      "value": 0
+    },
+    {
+      "id": "DM007",
+      "name": "Gambling Expenditure - Monthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "0.00"
+    },
+    {
+      "id": "DM015",
+      "name": "Credit Card Repayments - Monthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "0.00"
+    },
+    {
+      "id": "DM050",
+      "name": "Debt Collection, Consolidation and Management - Monthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "0.00"
+    }
+  ],
+  "centrelinkData": {
+    "accountHolder": "Sally Smith",
+    "CRN": "111 222 333S",
+    "address": "107 Adelaide Rd\nGlenelg SA 5045\nAUSTRALIA",
+    "postalAddress": "",
+    "gender": "Female",
+    "payments": [
+      {
+        "date": "2016-03-30",
+        "description": "Family Assistance Office",
+        "amount": "123.90",
+        "netAmount": "123.90",
+        "grossAmount": "123.90",
+        "paymentBreakdown": [
+          {
+            "description": "Energy Supplement Part A",
+            "amount": "2.66",
+            "isDeduction": "false"
+          },
+          {
+            "description": "Family Tax Benefit Part A",
+            "amount": "121.24",
+            "isDeduction": "false"
+          }
+        ]
+      },
+      {
+        "date": "2016-03-16",
+        "description": "Family Assistance Office",
+        "amount": "123.90",
+        "netAmount": "123.90",
+        "grossAmount": "123.90",
+        "paymentBreakdown": [
+          {
+            "description": "Energy Supplement Part A",
+            "amount": "2.66",
+            "isDeduction": "false"
+          },
+          {
+            "description": "Family Tax Benefit Part A",
+            "amount": "121.24",
+            "isDeduction": "false"
+          }
+        ]
+      },
+      {
+        "date": "2016-01-19",
+        "description": "Family Assistance Office",
+        "amount": "215.00",
+        "netAmount": "215.00",
+        "grossAmount": "215.00",
+        "paymentBreakdown": [
+          {
+            "description": "A one time payment of Schoolkids Bonus",
+            "amount": "215.00",
+            "isDeduction": "false"
+          }
+        ]
+      }
+    ],
+    "summaries": [
+      {
+        "type": "FamilyAssistanceOffice",
+        "minValue": "123.90",
+        "maxValue": "215.00",
+        "transactionCount": 3,
+        "totalValue": "462.80",
+        "monthAvg": "462.80",
+        "periodIsRegular": "true",
+        "firstTransaction": "2016-03-30",
+        "period": 14,
+        "lastTransaction": "2016-03-02",
+        "avgValue": "462.80",
+        "paymentDay": "Wednesday"
+      }
+    ]
+  }
+}

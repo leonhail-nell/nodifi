@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\BankStatements\Data\BankStatementsPayload;
 
+use App\BankStatements\Enums\DecisionMetricId;
+use App\Nodifi\Money\Money;
+use Brick\Math\BigDecimal;
 use Illuminate\Support\Collection;
 
 class Payload
@@ -24,5 +27,33 @@ class Payload
                 ->map(DecisionMetric::fromPayloadDecisionMetric(...))
                 ->values(),
         );
+    }
+
+    public function findMetric(DecisionMetricId $id): ?DecisionMetric
+    {
+        return $this
+            ->decisionMetrics
+            ->first(fn ($metric) => $metric->id === $id->value);
+    }
+
+    public function findMetricAsMoney(DecisionMetricId $id): Money
+    {
+        return $this
+            ->findMetric($id)
+            ?->asMoney() ?: new Money();
+    }
+
+    public function findMetricAsPercentage(DecisionMetricId $id): BigDecimal
+    {
+        return $this
+            ->findMetric($id)
+            ?->asPercentage() ?: BigDecimal::zero();
+    }
+
+    public function findMetricAsInt(DecisionMetricId $id): int
+    {
+        return (int) $this
+            ->findMetric($id)
+            ?->asFloat() ?: 0;
     }
 }
