@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { DateFormat } from '../../constants';
 import { useDownload } from '../useDownload';
 
-type DownloadAmortisationCalculatorRequest = {
+type DownloadAmortisationCalculatorCsvRequest = {
   calculator?: string;
 };
 
@@ -12,15 +12,11 @@ export const useDownloadLoanCalculatorCsv = () => {
   const { download } = useDownload();
 
   return useMutation({
-    mutationKey: ['useDownloadAmortisationCalculator'],
-    mutationFn: async ({ calculator }: DownloadAmortisationCalculatorRequest) => {
-      const data = await clientApi.get<Blob>(
-        `/calculators/structured-payments/${calculator ?? 'for-loan'}/download-csv`,
-        undefined,
-        {
-          responseType: 'blob',
-        }
-      );
+    mutationKey: ['useDownloadAmortisationCalculatorCsv'],
+    mutationFn: async ({ calculator }: DownloadAmortisationCalculatorCsvRequest) => {
+      const data = await clientApi.get<Blob>(`/loan-calculators/${calculator}/download`, undefined, {
+        responseType: 'blob',
+      });
 
       return data;
     },

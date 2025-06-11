@@ -1,5 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback, useState } from 'react';
+import { LoadingButton } from '@mui/lab';
+import { Stack } from '@mui/material';
+import { useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -15,6 +17,7 @@ import { AmortisationCalculatorDefaultFormValues } from '../../constants';
 import {
   useAmortisationCalculator,
   useCreateLoanCalculator,
+  useDownloadLoanCalculatorCsv,
   useGetLoanCalculator,
   useSaveLoanCalculator,
   useStructuredPaymentPeriods,
@@ -38,6 +41,7 @@ export const EditQuoteLoanCalculator = () => {
     isFetching: storedCalculatorIsFetching,
   } = useGetLoanCalculator(id);
   const { addNotification } = useNotifications();
+  const { mutate: downloadCsv, isLoading: downloadCalculatorIsLoading } = useDownloadLoanCalculatorCsv();
   const navigate = useNavigate();
 
   const methods = useForm<AmortisationCalculatorFormSchemaType>({
@@ -59,6 +63,20 @@ export const EditQuoteLoanCalculator = () => {
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),
   });
   const { setValue, reset, handleSubmit, getValues } = methods;
+
+  const isLoading = useMemo(
+    () =>
+      updateAmortisationCalculatorIsLoading ||
+      storeAmortisationCalculatorIsLoading ||
+      downloadCalculatorIsLoading ||
+      storedCalculatorIsFetching,
+    [
+      updateAmortisationCalculatorIsLoading,
+      storeAmortisationCalculatorIsLoading,
+      downloadCalculatorIsLoading,
+      storedCalculatorIsFetching,
+    ]
+  );
 
   const handleCalculate = useCallback(() => {
     handleSubmit(
@@ -144,15 +162,66 @@ export const EditQuoteLoanCalculator = () => {
     [handleSubmit, handleSave, reset, setValue]
   );
 
+  const handleExportCsv = useCallback(() => {
+    if (!id) {
+      createLoanCalculator(
+        {
+          input: getValues(),
+        },
+        {
+          onSuccess: (data) => {
+            downloadCsv(
+              { calculator: data?.id },
+              {
+                onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
+              }
+            );
+            navigate(`../loan-calculators/${data.id}`);
+          },
+          onError: () =>
+            addNotification({
+              title: 'Failed to save loan calculator',
+              severity: 'error',
+            }),
+        }
+      );
+
+      return;
+    }
+
+    downloadCsv(
+      { calculator: id },
+      {
+        onError: () => addNotification({ title: 'Failed to download CSV', severity: 'error' }),
+      }
+    );
+  }, [downloadCsv, id, addNotification, createLoanCalculator, navigate, getValues]);
+
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
         <NavigationBack onClick={() => navigate('../')} label={'Quotes'} />
 
-        <PageTitle title={'Loan Calculator'} />
+        <PageTitle
+          title={'Loan Calculator'}
+          actions={
+            <Stack direction="row" spacing={1}>
+              <LoadingButton
+                data-testid={'exportCsv'}
+                disabled={!results?.schedule}
+                variant={'light'}
+                color={'primary'}
+                loading={isLoading}
+                onClick={handleExportCsv}
+              >
+                Export CSV
+              </LoadingButton>
+            </Stack>
+          }
+        />
       </PageHeader>
 
-      <PageContent isLoading={storedCalculatorIsFetching}>
+      <PageContent isLoading={isLoading}>
         <AmortisationCalculatorComponent
           results={results}
           onCalculate={handleCalculate}
@@ -172,7 +241,7 @@ export const EditQuoteLoanCalculator = () => {
           text: 'Save',
           onClick: handleSave,
           buttonProps: {
-            loading: updateAmortisationCalculatorIsLoading || storeAmortisationCalculatorIsLoading,
+            loading: isLoading,
           },
         }}
         secondaryAction={{
