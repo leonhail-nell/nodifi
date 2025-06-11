@@ -54,7 +54,7 @@ export const IndividualDetails = ({ application, applicantType }: IndividualDeta
               label={`Privacy Statement: ${person.privacyStatementStatus}`}
             />
 
-            {person.creditGuideStatus && (
+            {person.creditGuideStatus && person.role !== 'Non-Borrowing Spouse' && (
               <Chip
                 size="small"
                 variant={IndividualDetailsStatusVariant[person.creditGuideStatus]}
