@@ -1,7 +1,5 @@
 import { Alert, Stack } from '@mui/material';
 import { EnumsApplicationsApplicationFormType } from '@nodifi/types';
-import { ReactElement, useMemo } from 'react';
-import { Outlet, useParams } from 'react-router-dom';
 import {
   ApplicationHeader,
   ApplicationTabs,
@@ -10,8 +8,12 @@ import {
   PageHeader,
   PageLoader,
   PrimaryEntityRequiredPrompt,
-} from '../../components';
-import { useApplication, useBusinessOrCommercialLayoutRoute, useRoleTree } from '../../hooks';
+  useApplication,
+  useBusinessOrCommercialLayoutRoute,
+  useRoleTree,
+} from '@nodifi/ui';
+import { ReactElement, useMemo } from 'react';
+import { Outlet, useParams } from 'react-router-dom';
 
 export const ApplicationLayout = (): ReactElement => {
   const { application } = useParams();

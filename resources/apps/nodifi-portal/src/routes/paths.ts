@@ -31,6 +31,10 @@ export const paths = {
     path: 'reset-password/:token',
     href: (token: string, email: string) => `/reset-password/${token}?email=${encodeURIComponent(email)}`,
   },
+  marketplace: {
+    path: 'marketplace',
+    href: () => '/marketplace',
+  },
   applications: {
     path: 'applications',
     href: () => 'applications',
