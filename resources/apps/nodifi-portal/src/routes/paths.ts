@@ -33,23 +33,290 @@ export const paths = {
   },
   applications: {
     path: 'applications',
-    href: () => '/applications',
+    href: () => 'applications',
+
+    application: {
+      path: 'v2/applications/:application',
+      href: (application: string) => `/v2/applications/${application}`,
+
+      loanDetails: {
+        path: 'loan-details',
+        href: (application: string) => `/v2/applications/${application}/loan-details`,
+      },
+      servicing: {
+        path: 'servicing',
+        href: (application: string) => `/v2/applications/${application}/servicing`,
+      },
+      applicationDetails: {
+        path: 'application',
+        href: (application: string) => `/v2/applications/${application}/application`,
+      },
+      documents: {
+        path: 'documents',
+        href: (application: string) => `/v2/applications/${application}/documents`,
+      },
+
+      amortisation: {
+        path: 'amortisation',
+        href: (application: string) => `/v2/applications/${application}/amortisation`,
+      },
+      apiSubmissions: {
+        path: 'api-submissions',
+        href: (application: string) => `/v2/applications/${application}/api-submissions`,
+      },
+      entities: {
+        path: 'entities',
+        href: (application: string) => `/v2/applications/${application}/entities`,
+
+        structure: {
+          path: ':structure',
+          href: (application: string, structure: string) => `/v2/applications/${application}/entities/${structure}`,
+
+          node: {
+            path: ':node',
+            href: (application: string, structure: string, node: string) =>
+              `/v2/applications/${application}/entities/${structure}/${node}`,
+
+            details: {
+              path: 'details',
+              href: (application: string, structure: string, node: string) =>
+                `/v2/applications/${application}/entities/${structure}/${node}/details`,
+            },
+          },
+        },
+      },
+      feasibility: {
+        path: 'feasibility',
+        href: (application: string) => `/v2/applications/${application}/feasibility`,
+      },
+      creditPapers: {
+        path: 'credit-papers',
+        href: (application: string) => `/v2/applications/${application}/credit-papers`,
+      },
+      loanCalculator: {
+        path: 'loan-calculator',
+        href: (application: string) => `/v2/applications/${application}/loan-calculator`,
+      },
+      cpdd: {
+        path: 'cpdd',
+        href: (application: string) => `/v2/applications/${application}/cpdd`,
+      },
+      bid: {
+        path: 'bid',
+        href: (application: string) => `/v2/applications/${application}/bid`,
+      },
+      generateDocuments: {
+        path: 'generate-documents',
+        href: (application: string) => `/v2/applications/${application}/generate-documents`,
+
+        taxInvoiceRequest: {
+          path: 'tax-invoice-request',
+          href: (application: string) => `/v2/applications/${application}/generate-documents/tax-invoice-request`,
+        },
+        brokerageOriginationFeeInvoice: {
+          path: 'brokerage-origination-fee-invoice',
+          href: (application: string) =>
+            `/v2/applications/${application}/generate-documents/brokerage-origination-fee-invoice`,
+        },
+      },
+      purchases: {
+        path: 'purchases',
+        href: (application: string) => `/v2/applications/${application}/purchases`,
+
+        create: {
+          path: 'create',
+          href: (application: string) => `/v2/applications/${application}/purchases/create`,
+        },
+        security: {
+          path: ':security',
+          href: (application: string, security: string) => `/v2/applications/${application}/purchases/${security}`,
+        },
+        policy: {
+          path: 'policy',
+          href: (application: string) => `/v2/applications/${application}/purchases/policy`,
+
+          create: {
+            path: 'create',
+            href: (application: string) => `/v2/applications/${application}/purchases/policy/create`,
+          },
+          policy: {
+            path: ':policy',
+            href: (application: string, policy: string) => `/v2/applications/${application}/purchases/policy/${policy}`,
+          },
+        },
+      },
+      quotes: {
+        path: 'quotes',
+        href: (application: string) => `/v2/applications/${application}/quotes`,
+
+        new: {
+          path: 'new',
+          href: (application: string) => `/v2/applications/${application}/quotes/new`,
+        },
+        quote: {
+          path: ':quote',
+          href: (application: string, quote: string) => `/v2/applications/${application}/quotes/${quote}`,
+        },
+      },
+      submitToLender: {
+        path: 'submit-to-lender',
+        href: (application: string) => `/v2/applications/${application}/submit-to-lender`,
+      },
+      submissionAcknowledgements: {
+        path: 'submission-acknowledgements',
+        href: (application: string) => `/v2/applications/${application}/submission-acknowledgements`,
+      },
+      submitViaApi: {
+        path: 'submit-via-api',
+        href: (application: string) => `/v2/applications/${application}/submit-via-api`,
+
+        submission: {
+          path: ':submission',
+          href: (application: string, submission: string) =>
+            `/v2/applications/${application}/submit-via-api/${submission}`,
+        },
+      },
+    },
   },
-  afxReferral: {
-    path: 'afx-referral',
-    href: () => '/afx-referral',
+  creditPaper: {
+    path: 'credit-paper',
+    href: (application: string) => `/v2/applications/${application}/credit-paper`,
+
+    create: {
+      path: 'create',
+      href: (application: string) => `/v2/applications/${application}/credit-paper/create`,
+    },
+  },
+  afxReferrals: {
+    path: 'afx-referrals',
+    href: () => '/afx-referrals',
+
+    referrals: {
+      path: 'referrals',
+      href: () => '/referrals',
+
+      referral: {
+        path: 'referrals/:referralId',
+        href: (referralId: string) => `/afx-referrals/referrals/${referralId}`,
+      },
+    },
+  },
+  newReferral: {
+    path: 'new-referral',
+    href: () => '/new-referral',
   },
   quotes: {
     path: 'quotes',
     href: () => '/quotes',
+
+    create: {
+      path: 'create',
+      href: () => '/quotes/create',
+    },
+    addQuote: {
+      path: 'add-quote',
+      href: () => '/quotes/add-quote',
+    },
+    wizard: {
+      path: 'wizard',
+      href: () => '/quotes/wizard',
+    },
+    createTemplate: {
+      path: 'create/template',
+      href: () => '/quotes/create/template',
+    },
+    loanCalculators: {
+      path: 'loan-calculators',
+      href: () => '/quotes/loan-calculators',
+
+      calculator: {
+        path: ':id',
+        href: (id: string) => `/quotes/loan-calculators/${id}`,
+      },
+    },
+
+    quote: {
+      path: ':id',
+      href: (id: string) => `/quotes/${id}`,
+
+      edit: {
+        path: 'edit',
+        href: (id: string) => `/quotes/${id}/edit`,
+      },
+    },
   },
   brokerHub: {
     path: 'broker-hub',
     href: () => '/broker-hub',
+
+    lmgAssetFinanceKnowledge: {
+      path: 'lmg-asset-finance-knowledge',
+      href: () => '/broker-hub/lmg-asset-finance-knowledge',
+    },
+    lmgCommercialFinanceKnowledge: {
+      path: 'lmg-commercial-finance-knowledge',
+      href: () => '/broker-hub/lmg-commercial-finance-knowledge',
+
+      lmgAssetFinanceKnowledgeIndustry: {
+        path: 'lmg-commercial-finance-industry',
+        href: () => '/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry',
+
+        industry: {
+          path: ':industry',
+          href: (industry: string) => `/broker-hub/lmg-commercial-finance-knowledge/${industry}`,
+        },
+      },
+    },
+    lenderResources: {
+      path: 'lender-resources',
+      href: () => '/broker-hub/lender-resources',
+
+      lender: {
+        path: ':lender',
+        href: (lender: string) => `/broker-hub/lender-resources/${lender}`,
+      },
+    },
+    brokerResources: {
+      path: 'broker-resources',
+      href: () => '/broker-hub/broker-resources',
+    },
   },
   tools: {
     path: 'tools',
     href: () => '/tools',
+
+    glassGuide: {
+      path: 'glass-guide',
+      href: () => '/tools/glass-guide',
+    },
+    abnLookup: {
+      path: 'abr/search/abn',
+      href: () => '/tools/abr/search/abn',
+    },
+    servicingCalculator: {
+      path: 'servicing-calculator',
+      href: () => '/tools/servicing-calculator',
+    },
+    ytdPayCalculator: {
+      path: 'ytd-calculator',
+      href: () => '/tools/ytd-calculator',
+    },
+    propertyDevelopmentFundingWorksheet: {
+      path: 'property-development-funding-worksheet',
+      href: () => '/tools/property-development-funding-worksheet',
+    },
+    weightedAverageLeaseExpiry: {
+      path: 'weighted-average-lease-expiry',
+      href: () => '/tools/weighted-average-lease-expiry',
+    },
+    statementOfPosition: {
+      path: 'statement-of-position',
+      href: () => '/tools/statement-of-position',
+    },
+    basCalculator: {
+      path: 'bas-calculator',
+      href: () => '/tools/bas-calculator',
+    },
   },
   systemManagement: {
     path: 'system-management',

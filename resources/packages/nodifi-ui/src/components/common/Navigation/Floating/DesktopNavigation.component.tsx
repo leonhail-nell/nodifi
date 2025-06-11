@@ -3,10 +3,10 @@ import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import { Box, IconButton, Stack, styled, Typography, useMediaQuery } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { EasingValue } from '../../constants';
-import { useRouteMatch } from '../../hooks/useRouteMatch';
-import { MainNavigationProps } from './MainNavigation.component';
-import { Motion } from './Motion';
+import { EasingValue } from '../../../../constants';
+import { useRouteMatch } from '../../../../hooks/useRouteMatch';
+import { NavigationProps } from '../../../../types/navigation';
+import { Motion } from '../../Motion';
 
 interface StyledIconButtonProps {
   isLargeOrLarger?: boolean;
@@ -30,15 +30,73 @@ const StyledIconButton = styled(IconButton, {
   },
 }));
 
-export const DesktopNavigation = ({ logos, pattern, items, onLogout }: MainNavigationProps) => {
+interface StyledFloatingNavigationProps {
+  pattern?: string;
+  width?: number;
+}
+
+const StyledFloatingNavigation = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== 'pattern' && prop !== 'width',
+})<StyledFloatingNavigationProps>(({ pattern, width }) => ({
+  background: `url(${pattern})`,
+  position: 'relative',
+  width: width,
+  transition: 'width 0.1s ease-in-out',
+  height: '100%',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    background: 'linear-gradient(to bottom, #041817, #073433)',
+    borderRadius: 'inherit',
+    zIndex: -1,
+  },
+}));
+
+interface StyledFloatingNavigationItem {
+  currentPage?: string;
+  route?: string;
+}
+
+const StyledFloatingNavigationItem = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== 'currentPage' && prop !== 'route',
+})<StyledFloatingNavigationItem>(({ theme, currentPage, route }) => ({
+  backgroundColor: currentPage && currentPage === route ? theme.palette.primary.main : 'transparent',
+  color: currentPage && currentPage === route ? theme.palette.primary.contrastText : '#ffffff',
+  alignItems: 'center',
+  justifyContent: 'start',
+  transition: 'all 0.1s ease-in-out',
+  '&:hover': {
+    backgroundColor: theme.palette.primary.main,
+    color: theme.palette.primary.contrastText,
+  },
+}));
+
+export const DesktopNavigation = ({ logos, pattern, items, onLogout }: NavigationProps) => {
   const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   const [isOpen, setIsOpen] = useState(isLargeOrLarger ? true : false);
   const { routeMatch: currentPage } = useRouteMatch(items.map((item) => item.route));
 
-  const navigationWidth = useMemo(() => (isLargeOrLarger ? 340 : 230), [isLargeOrLarger]);
-  const navigationSlideAnimation = useMemo(() => (isOpen ? 385 : 0), [isOpen]);
-  const navigationPadding = useMemo(() => (isLargeOrLarger ? { x: 5, y: 8 } : { x: 2, y: 4.5 }), [isLargeOrLarger]);
-  const sidebarWidth = useMemo(() => (isLargeOrLarger ? 78 : 43), [isLargeOrLarger]);
+  const LARGE_WIDTH = 340;
+  const LARGE_SIDEBAR_WIDTH = 78;
+  const LARGE_PADDING_X = 5;
+  const LARGE_PADDING_Y = 8;
+  const LARGE_FONT_SIZE = 16;
+  const SMALL_WIDTH = 230;
+  const SMALL_SIDEBAR_WIDTH = 43;
+  const SMALL_PADDING_X = 2;
+  const SMALL_PADDING_Y = 4.5;
+  const SMALL_FONT_SIZE = 14;
+  const OFFSET = 340 + 45;
+
+  const navigationWidth = useMemo(() => (isLargeOrLarger ? LARGE_WIDTH : SMALL_WIDTH), [isLargeOrLarger]);
+  const navigationSlideAnimation = useMemo(() => (isOpen ? OFFSET : 0), [isOpen, OFFSET]);
+  const navigationPaddingX = useMemo(() => (isLargeOrLarger ? LARGE_PADDING_X : SMALL_PADDING_X), [isLargeOrLarger]);
+  const navigationPaddingY = useMemo(() => (isLargeOrLarger ? LARGE_PADDING_Y : SMALL_PADDING_Y), [isLargeOrLarger]);
+  const sidebarWidth = useMemo(() => (isLargeOrLarger ? LARGE_SIDEBAR_WIDTH : SMALL_SIDEBAR_WIDTH), [isLargeOrLarger]);
   const navigationBuffer = useMemo(() => (isLargeOrLarger ? '-440px' : '-425px'), [isLargeOrLarger]);
   const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? 380 : 43), [isLargeOrLarger]);
 
@@ -114,29 +172,13 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout }: MainNavig
             initial={{ x: '0px' }}
           >
             <Stack sx={{ p: 2, marginLeft: navigationBuffer, height: '100%' }}>
-              <Stack
-                sx={{
-                  background: `url(${pattern})`,
-                  position: 'relative',
-                  width: navigationWidth,
-                  transition: 'width 0.1s ease-in-out',
-                  height: '100%',
-                  borderRadius: 2,
-                  px: navigationPadding.x,
-                  py: navigationPadding.y,
-                  '&::before': {
-                    content: '""',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    background: 'linear-gradient(to bottom, #041817, #073433)',
-                    borderRadius: 'inherit',
-                    zIndex: -1,
-                  },
-                }}
+              <StyledFloatingNavigation
+                px={navigationPaddingX}
+                py={navigationPaddingY}
                 spacing={isLargeOrLarger ? 8 : 4}
+                borderRadius={2}
+                width={navigationWidth}
+                pattern={pattern}
               >
                 <Box
                   component="img"
@@ -150,28 +192,22 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout }: MainNavig
                 <Stack spacing={1.5} flexGrow={1} sx={{ overflowY: 'auto' }}>
                   {items?.map((item) => (
                     <Link key={item.label} to={item.route} onClick={() => !isLargeOrLarger && setIsOpen(false)}>
-                      <Stack
+                      <StyledFloatingNavigationItem
                         direction={'row'}
                         spacing={2}
-                        sx={(theme) => ({
-                          p: 2,
-                          borderRadius: 1,
-                          backgroundColor: currentPage === item.route ? theme.palette.primary.main : 'transparent',
-                          color: currentPage === item.route ? theme.palette.primary.contrastText : '#ffffff',
-                          alignItems: 'center',
-                          justifyContent: 'start',
-                          transition: 'all 0.1s ease-in-out',
-                          '&:hover': {
-                            backgroundColor: theme.palette.primary.main,
-                            color: theme.palette.primary.contrastText,
-                          },
-                        })}
+                        p={2}
+                        borderRadius={1}
+                        currentPage={currentPage}
+                        route={item.route}
                       >
                         <item.icon />
-                        <Typography variant={'h6'} sx={{ fontSize: isLargeOrLarger ? 16 : 14, lineHeight: 0 }}>
+                        <Typography
+                          variant={'h6'}
+                          sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE, lineHeight: 0 }}
+                        >
                           {item.label}
                         </Typography>
-                      </Stack>
+                      </StyledFloatingNavigationItem>
                     </Link>
                   ))}
                 </Stack>
@@ -193,14 +229,14 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout }: MainNavig
                       <Typography
                         variant={'h6'}
                         color={'#ffffff'}
-                        sx={{ fontSize: isLargeOrLarger ? 16 : 14, lineHeight: 0 }}
+                        sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE, lineHeight: 0 }}
                       >
                         Sign Out
                       </Typography>
                     </Stack>
                   </Link>
                 )}
-              </Stack>
+              </StyledFloatingNavigation>
             </Stack>
           </Motion>
         </Stack>

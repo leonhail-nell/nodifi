@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { Modal } from '../../../constants';
 import { useModal } from '../../../hooks';
 import { QuoteFormSchemaType } from '../../../schemas';
-import { NavigationBack } from '../../common/NavigationBack.component';
+import { NavigationBack } from '../../common/Navigation/NavigationBack.component';
 import { PageHeader } from '../../common/Page/PageHeader.component';
 import { PageTitle, PageTitleProps } from '../../common/Page/PageTitle.component';
 import { ApplicantSituationCard } from './ApplicantSituationCard.component';

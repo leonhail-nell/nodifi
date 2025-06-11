@@ -3,7 +3,7 @@ import { PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
 const ApplicationsPage = () => {
   return (
-    <PageContainer>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitle title={'Applications'} />
       </PageHeader>

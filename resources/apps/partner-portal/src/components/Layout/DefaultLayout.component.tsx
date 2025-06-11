@@ -4,7 +4,7 @@ import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
 import ForwardToInboxOutlined from '@mui/icons-material/ForwardToInboxOutlined';
 import { Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { MainNavigation } from '@nodifi/ui';
+import { FloatingNavigation } from '@nodifi/ui';
 import { Outlet } from 'react-router-dom';
 
 // Todo: these will come via the partner portal config endpoint in a follow up PR
@@ -44,40 +44,24 @@ export const DefaultLayout = () => {
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
       <Stack direction={'row'} flexGrow={1}>
         <Stack sx={{ zIndex: 5 }}>
-          <MainNavigation
+          <FloatingNavigation
             logos={{
               small: {
-                light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
-                dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
+                light: logos.small.light,
+                dark: logos.small.dark,
               },
               large: {
-                light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-light.svg`,
-                dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-dark.svg`,
+                light: logos.large.light,
+                dark: logos.large.dark,
               },
             }}
             items={navigationItems}
             onLogout={logout}
           />
-          <Stack sx={{ zIndex: 5 }}>
-            <MainNavigation
-              logos={{
-                small: {
-                  light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
-                  dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
-                },
-                large: {
-                  light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-light.svg`,
-                  dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-dark.svg`,
-                },
-              }}
-              items={navigationItems}
-              onLogout={logout}
-            />
-          </Stack>
+        </Stack>
 
-          <Stack spacing={2} sx={{ flexGrow: 1, zIndex: 4 }}>
-            <Outlet />
-          </Stack>
+        <Stack spacing={2} sx={{ flexGrow: 1, zIndex: 4 }}>
+          <Outlet />
         </Stack>
       </Stack>
     </Stack>

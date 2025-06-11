@@ -7,7 +7,7 @@ import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 
 export const navigationItems = [
   { route: 'applications', label: 'Applications', icon: FolderOutlinedIcon },
-  { route: 'afx-referral', label: 'AFX Referral', icon: ForwardToInboxOutlinedIcon },
+  { route: 'afx-referrals', label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
   {
     route: 'quotes',
     label: 'Quotes',
@@ -30,13 +30,31 @@ export const navigationItems = [
   },
 ];
 
+export const actionItems = [
+  {
+    route: 'application',
+    label: 'Application',
+    icon: FolderOutlinedIcon,
+  },
+  {
+    route: 'quote',
+    label: 'Quote',
+    icon: RequestQuoteOutlinedIcon,
+  },
+  {
+    route: 'new-referral',
+    label: "New Tick'n'Flick Referral",
+    icon: ForwardToInboxOutlinedIcon,
+  },
+];
+
 export const nodifiLogos = {
   small: {
-    light: `${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`,
-    dark: `${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`,
+    light: `${import.meta.env.VITE_S3_URL}/img/nodifi-logo.svg`,
+    dark: `${import.meta.env.VITE_S3_URL}/img/nodifi-logo.svg`,
   },
   large: {
-    light: `${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`,
-    dark: `${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`,
+    light: `${import.meta.env.VITE_S3_URL}/img/nodifi-logo.svg`,
+    dark: `${import.meta.env.VITE_S3_URL}/img/nodifi-logo.svg`,
   },
 } as const;

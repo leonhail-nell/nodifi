@@ -1,22 +1,6 @@
-import { Box, Stack, styled, Typography } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { AuthFooter } from '@nodifi/ui';
 import { Outlet } from 'react-router-dom';
-
-const HighlightedLineTypography = styled(Typography)(() => ({
-  display: 'inline',
-  backgroundColor: 'transparent',
-  boxDecorationBreak: 'clone',
-  WebkitBoxDecorationBreak: 'clone',
-  '& .highlight': {
-    backgroundColor: '#53BC77',
-    lineHeight: '78px',
-    padding: '8px 20px',
-    borderRadius: '4px',
-    fontSize: '48px',
-    fontWeight: '700',
-    boxDecorationBreak: 'clone',
-  },
-}));
 
 export const AuthenticationLayout = () => {
   return (
@@ -24,7 +8,7 @@ export const AuthenticationLayout = () => {
       <Box
         width={'30%'}
         sx={{
-          backgroundColor: '#072221',
+          backgroundColor: '#009CDE',
           display: {
             md: 'block',
             xs: 'none',
@@ -52,30 +36,12 @@ export const AuthenticationLayout = () => {
           sx={{
             height: '100%',
             width: '100%',
-            background: 'url(/assets/img/afx-login-image.png)',
+            background: 'url(/assets/img/simsy-roll.gif)',
             backgroundRepeat: 'no-repeat',
             backgroundColor: '#414141',
-            backgroundPosition: 'bottom',
+            backgroundSize: 'cover',
           }}
-        >
-          <Stack
-            direction={'column'}
-            justifyContent={'center'}
-            alignItems={'flex-start'}
-            height={'50%'}
-            padding={10}
-            spacing={2}
-          >
-            <Typography color={'#fff'} sx={{ fontSize: '56px', fontWeight: '700', lineHeight: '56px' }}>
-              One platform to connect you with
-            </Typography>
-            <div>
-              <HighlightedLineTypography>
-                <span className={'highlight'}>trusted referral partners.</span>
-              </HighlightedLineTypography>
-            </div>
-          </Stack>
-        </Box>
+        />
       </Box>
 
       <Box

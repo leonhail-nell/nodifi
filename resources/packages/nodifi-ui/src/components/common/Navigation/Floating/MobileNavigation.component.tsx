@@ -1,15 +1,58 @@
-import { Close } from '@mui/icons-material';
+import Close from '@mui/icons-material/Close';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import Menu from '@mui/icons-material/Menu';
-import { Box, IconButton, Stack, Typography } from '@mui/material';
+import { Box, IconButton, Stack, styled, Typography } from '@mui/material';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { EasingValue } from '../../constants';
-import { useRouteMatch } from '../../hooks/useRouteMatch';
-import { MainNavigationProps } from './MainNavigation.component';
-import { Motion } from './Motion';
+import { EasingValue } from '../../../../constants';
+import { useRouteMatch } from '../../../../hooks/useRouteMatch';
+import { NavigationProps } from '../../../../types/navigation';
+import { Motion } from '../../Motion';
 
-export const MobileNavigation = ({ logos, pattern, items, onLogout }: MainNavigationProps) => {
+interface StyledMobileNavigationProps {
+  pattern?: string;
+}
+
+interface StyledMobileNavigationItem {
+  currentPage?: string;
+  route?: string;
+}
+
+const StyledMobileNavigation = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== 'pattern',
+})<StyledMobileNavigationProps>(({ pattern }) => ({
+  background: `url(${pattern})`,
+  position: 'relative',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    background: 'linear-gradient(to bottom, #041817, #073433)',
+    borderRadius: 'inherit',
+    zIndex: -1,
+  },
+}));
+
+const StyledMobileNavigationItem = styled(Stack, {
+  shouldForwardProp: (prop) => prop !== 'currentPage' && prop !== 'route',
+})<StyledMobileNavigationItem>(({ theme, currentPage, route }) => ({
+  p: 2,
+  borderRadius: 1,
+  backgroundColor: currentPage && currentPage === route ? theme.palette.primary.main : 'transparent',
+  color: currentPage && currentPage === route ? theme.palette.primary.contrastText : '#ffffff',
+  alignItems: 'center',
+  justifyContent: 'start',
+  transition: 'all 0.1s ease-in-out',
+  '&:hover': {
+    backgroundColor: theme.palette.primary.main,
+    color: theme.palette.primary.contrastText,
+  },
+}));
+
+export const MobileNavigation = ({ logos, pattern, items, onLogout }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const { routeMatch: currentPage } = useRouteMatch(items.map((item) => item.route));
 
@@ -48,25 +91,7 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout }: MainNaviga
           zIndex: 1050,
         }}
       >
-        <Stack
-          height={'100vh'}
-          width={'100%'}
-          sx={{
-            background: `url(${pattern})`,
-            position: 'relative',
-            '&::before': {
-              content: '""',
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: 'linear-gradient(to bottom, #041817, #073433)',
-              borderRadius: 'inherit',
-              zIndex: -1,
-            },
-          }}
-        >
+        <StyledMobileNavigation height={'100vh'} width={'100%'} pattern={pattern}>
           <Stack direction={'row'} alignItems={'center'} paddingY={4} paddingX={1.5}>
             <IconButton onClick={() => setIsOpen((prev) => !prev)}>
               <Close fontSize={'large'} sx={{ color: 'mistyrose' }} />
@@ -88,65 +113,36 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout }: MainNaviga
             <Stack spacing={2} flexGrow={1}>
               {items?.map((item) => (
                 <Link key={item.label} to={item.route} onClick={() => setIsOpen(false)}>
-                  <Stack
+                  <StyledMobileNavigationItem
                     direction={'row'}
                     spacing={2}
-                    sx={(theme) => ({
-                      p: 2,
-                      borderRadius: 1,
-                      backgroundColor: currentPage === item.route ? theme.palette.primary.main : 'transparent',
-                      color: currentPage === item.route ? theme.palette.primary.contrastText : '#ffffff',
-                      alignItems: 'center',
-                      justifyContent: 'start',
-                      transition: 'all 0.1s ease-in-out',
-                      '&:hover': {
-                        backgroundColor: theme.palette.primary.main,
-                        color: theme.palette.primary.contrastText,
-                      },
-                    })}
+                    p={2}
+                    currentPage={currentPage}
+                    route={item.route}
                   >
                     <item.icon />
 
                     <Typography variant={'h6'} sx={{ lineHeight: 0 }}>
                       {item.label}
                     </Typography>
-                  </Stack>
+                  </StyledMobileNavigationItem>
                 </Link>
               ))}
             </Stack>
 
             {onLogout && (
               <Link to={''} onClick={onLogout}>
-                <Stack
-                  component={'div'}
-                  spacing={2}
-                  padding={2}
-                  direction={'row'}
-                  sx={(theme) => ({
-                    p: 2,
-                    borderRadius: 1,
-                    backgroundColor: 'transparent',
-                    color: '#ffffff',
-                    alignItems: 'center',
-                    justifyContent: 'start',
-                    transition: 'all 0.1s ease-in-out',
-                    '&:hover': {
-                      backgroundColor: theme.palette.primary.main,
-                      color: theme.palette.primary.contrastText,
-                    },
-                  })}
-                  onClick={onLogout}
-                >
+                <StyledMobileNavigationItem spacing={2} padding={2} direction={'row'}>
                   <LogoutOutlinedIcon />
 
                   <Typography variant={'h6'} color={'#ffffff'}>
                     Sign Out
                   </Typography>
-                </Stack>
+                </StyledMobileNavigationItem>
               </Link>
             )}
           </Stack>
-        </Stack>
+        </StyledMobileNavigation>
       </Motion>
     </Stack>
   );

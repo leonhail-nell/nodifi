@@ -1,7 +1,7 @@
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import { AppBar, Box, Button, Toolbar } from '@mui/material';
 import { ComponentPropsWithoutRef } from 'react';
-import { LenderResultsLogo } from '../../constants';
+import { LenderResultsLogo } from '../../../constants';
 
 interface NavigationMobileProps extends ComponentPropsWithoutRef<typeof AppBar> {
   onClick?: () => void;

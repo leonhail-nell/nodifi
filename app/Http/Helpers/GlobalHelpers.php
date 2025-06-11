@@ -232,7 +232,7 @@ if (! function_exists('getCurrentTenantDomain')) {
 if (! function_exists('isAfx')) {
     function isAfx(): bool
     {
-        return Str::of(request()->header('host'))->contains(config('app.afx_domains'));
+        return Str::of(request()->header('host') ?? '')->contains(config('app.afx_domains'));
     }
 }
 
@@ -246,17 +246,7 @@ if (! function_exists('isNodifi')) {
 if (! function_exists('isNodifiPortal')) {
     function isNodifiPortal()
     {
-        $host = explode('.', request()->getHost())[0];
-        /* $domains = config('app.afx_domains', ['']); */
-        $domains = ['nodifiportal'];
-
-        foreach ($domains as $domain) {
-            if (str_contains($host, $domain)) {
-                return true;
-            }
-        }
-
-        return false;
+        return Str::of(request()->header('host') ?? '')->contains(config('app.nodifi_domains'));
     }
 }
 

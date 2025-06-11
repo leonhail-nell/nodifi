@@ -17,6 +17,8 @@ return [
 
     'afx_domains' => array_merge(explode(',', env('AFX_DOMAINS') ?: ''), ['assetfinanceexchange.com.au', 'assetfinance.exchange']),
 
+    'nodifi_domains' => array_merge(explode(',', env('NODIFI_DOMAINS') ?: ''), ['nodifiportal']),
+
     'partner_portal_domains' => array_merge(explode(',', env('PARTNER_PORTAL_DOMAINS') ?: ''), ['partner-portal.test']),
 
     'aliases' => Facade::defaultAliases()->merge([

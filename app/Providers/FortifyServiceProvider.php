@@ -143,5 +143,9 @@ class FortifyServiceProvider extends ServiceProvider
         if (isPartnerPortal()) {
             return view('partner-portal');
         }
+
+        if (isNodifiPortal()) {
+            return view('nodifi');
+        }
     }
 }

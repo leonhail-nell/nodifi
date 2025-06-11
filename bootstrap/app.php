@@ -13,24 +13,23 @@ return Application::configure(basePath: dirname(__DIR__))
         \SocialiteProviders\Manager\ServiceProvider::class,
     ])
     ->withRouting(
-        web: __DIR__ . '/../routes/web.php',
-        api: __DIR__ . '/../routes/api.php',
-        commands: __DIR__ . '/../routes/console.php',
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function () {
             Route::middleware([
                 'universal',
                 'tenant',
                 'web',
-            ])->group(__DIR__ . '/../routes/tenant.php');
-
+            ])->group(__DIR__.'/../routes/tenant.php');
 
             if (isAfx()) {
                 Route::middleware([
                     'universal',
                     'tenant',
                     'web',
-                ])->group(__DIR__ . '/../routes/asset-finance-exchange.php');
+                ])->group(__DIR__.'/../routes/asset-finance-exchange.php');
             }
 
             if (isNodifiPortal()) {
@@ -38,7 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'universal',
                     'tenant',
                     'web',
-                ])->group(__DIR__ . '/../routes/nodifi-portal.php');
+                ])->group(__DIR__.'/../routes/nodifi-portal.php');
             }
 
             if (isPartnerPortal()) {
@@ -46,7 +45,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'universal',
                     'tenant',
                     'web',
-                ])->group(__DIR__ . '/../routes/partner-portal.php');
+                ])->group(__DIR__.'/../routes/partner-portal.php');
             }
 
             if (isInertia()) {
@@ -54,7 +53,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'universal',
                     'tenant',
                     'web',
-                ])->group(__DIR__ . '/../routes/inertia.php');
+                ])->group(__DIR__.'/../routes/inertia.php');
             }
 
             Route::middleware([
@@ -67,7 +66,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 'resource.links',
                 'nodifi.services',
                 'wildcard.include',
-            ])->group(__DIR__ . '/../routes/json-api.php');
+            ])->group(__DIR__.'/../routes/json-api.php');
 
             Route::name('passport.')
                 ->middleware([
@@ -76,11 +75,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 ])
                 ->namespace('Laravel\Passport\Http\Controllers')
                 ->prefix(config('passport.path', 'oauth'))
-                ->group(__DIR__ . '/../vendor/laravel/passport/routes/web.php');
+                ->group(__DIR__.'/../vendor/laravel/passport/routes/web.php');
         }
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->redirectGuestsTo(fn() => route('login'));
+        $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(AppServiceProvider::HOME);
 
         $middleware->throttleApi();
@@ -150,8 +149,8 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withCommands([
-        __DIR__ . '/../app/OpenApi/Commands',
-        __DIR__ . '/../app/Console/Commands/Tenants',
+        __DIR__.'/../app/OpenApi/Commands',
+        __DIR__.'/../app/Console/Commands/Tenants',
     ])
     ->withExceptions(function (Exceptions $exceptions) {
         //

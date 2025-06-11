@@ -16,7 +16,7 @@ export const NodifiCRMEmbeddedToolsPage = () => {
   const isHubOwner = useMemo(() => !!currentUser?.user?.defaultGroup?.isHubOwner, [currentUser]);
 
   return (
-    <PageContainer>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitle title="System Management" />
       </PageHeader>

@@ -5306,11 +5306,6 @@ parameters:
 			path: app/Http/Helpers/GlobalHelpers.php
 
 		-
-			message: "#^Parameter \\#1 \\$string of static method Illuminate\\\\Support\\\\Str\\:\\:of\\(\\) expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Http/Helpers/GlobalHelpers.php
-
-		-
 			message: "#^Cannot access property \\$id on App\\\\Role\\|null\\.$#"
 			count: 1
 			path: app/Http/Helpers/GroupTenantHelpers.php

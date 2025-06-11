@@ -661,6 +661,7 @@ export { WaleNameAndDescription } from './WeightedAverageLeaseExpiry/WaleNameAnd
 export { WeightedAverageLeaseExpiryForm } from './WeightedAverageLeaseExpiry/WeightedAverageLeaseExpiryForm.component';
 
 // common components
+export { ActionBar } from './common/ActionBar.component';
 export { ActionsMenu } from './common/ActionsMenu.component';
 export { ApplicationErrorBoundary } from './common/ApplicationErrorBoundary.component';
 export { CalculatorTableContainer } from './common/CalculatorTableContainer.component';
@@ -674,15 +675,9 @@ export { IconTile } from './common/IconTile.component';
 export { ItemSelector } from './common/ItemSelector.component';
 export { KeyValue } from './common/KeyValue.component';
 export { Logo } from './common/Logo.component';
-export { MainNavigation } from './common/MainNavigation.component';
 export { MasterScaleRange } from './common/MasterScaleRange.component';
 export { MenuToggleButton } from './common/MenuToggleButton.component';
-export { MobileNavigation } from './common/MobileNavigation.component';
 export { Motion } from './common/Motion';
-export { NavigationBack } from './common/NavigationBack.component';
-export { NavigationItem } from './common/NavigationItem.component';
-export { NavigationMobile } from './common/NavigationMobile.component';
-export { NavigationSidebar } from './common/NavigationSidebar.component';
 export { Node } from './common/Node.component';
 export { PdfEmbed } from './common/PdfEmbed.component';
 export { SortableTableHead } from './common/SortableTableHead.component';
@@ -690,6 +685,18 @@ export { SplitButton } from './common/SplitButton.component';
 export { Steps } from './common/Steps.component';
 export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
+
+// common > Navigation
+export { DesktopNavigation as BlockDesktopNavigation } from './common/Navigation/Block/DesktopNavigation.component';
+export { MobileNavigation as BlockMobileNavigation } from './common/Navigation/Block/MobileNavigation.component';
+export { Navigation as BlockNavigation } from './common/Navigation/Block/Navigation.component';
+export { DesktopNavigation as FloatDesktopNavigation } from './common/Navigation/Floating/DesktopNavigation.component';
+export { MobileNavigation as FloatMobileNavigation } from './common/Navigation/Floating/MobileNavigation.component';
+export { Navigation as FloatingNavigation } from './common/Navigation/Floating/Navigation.component';
+export { NavigationBack } from './common/Navigation/NavigationBack.component';
+export { NavigationItem } from './common/Navigation/NavigationItem.component';
+export { NavigationMobile } from './common/Navigation/NavigationMobile.component';
+export { NavigationSidebar } from './common/Navigation/NavigationSidebar.component';
 
 // common > AccordionSelector components
 export { AccordionSelector } from './common/AccordionSelector/AccordionSelector.component';

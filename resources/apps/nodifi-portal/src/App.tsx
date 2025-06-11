@@ -2,10 +2,10 @@ import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
-import { afxPalette, LayoutProvider, NotificationsProvider, ThemeProvider } from '@nodifi/ui';
+import { LayoutProvider, NotificationsProvider, ThemeProvider } from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import './App.css';
 import { MainRoutesProvider } from './routes/main.routes';
 
@@ -27,15 +27,13 @@ const App = () => {
       })
   );
 
-  const paletteOverride = useMemo(() => afxPalette['light'], []);
-
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <QueryClientProvider client={queryClient}>
         <ReactQueryDevtools />
         <AuthProvider>
           <I18nextProvider i18n={i18next}>
-            <ThemeProvider paletteOverride={paletteOverride}>
+            <ThemeProvider>
               <NotificationsProvider>
                 <LayoutProvider>
                   <MainRoutesProvider queryClient={queryClient} />

@@ -14,13 +14,13 @@ import {
   CommercialLendingNodePeopleNavigationItems,
   ConsolidatedGroupNavigationItems,
   IndividualNavigationItems,
-} from '../../constants';
-import { useApplicationType, useFeatureAccess } from '../../hooks';
-import { useNavigationContext } from '../../providers';
-import { ensurePersonOrBusinessKindId } from '../../utils';
-import { BugReportButton } from './BugReportButton.component';
+} from '../../../constants';
+import { useApplicationType, useFeatureAccess } from '../../../hooks';
+import { useNavigationContext } from '../../../providers';
+import { ensurePersonOrBusinessKindId } from '../../../utils';
+import { BugReportButton } from '../BugReportButton.component';
+import { Node } from '../Node.component';
 import { NavigationItem } from './NavigationItem.component';
-import { Node } from './Node.component';
 
 type NodeListProps = {
   applicantType?: TypeOfNodifiEnumApplicantType | null;

@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { useNavigate, useRouteError } from 'react-router-dom';
 import { HTTP_STATUS } from '../../constants';
 import { ValidationErrorResponse } from '../../types';
-import { NavigationBack } from '../common/NavigationBack.component';
+import { NavigationBack } from '../common/Navigation/NavigationBack.component';
 import { PageContainer } from '../common/Page/PageContainer.component';
 import { PageContent } from '../common/Page/PageContent.component';
 

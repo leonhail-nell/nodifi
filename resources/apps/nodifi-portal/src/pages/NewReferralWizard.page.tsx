@@ -1,0 +1,237 @@
+import { NoReferralPartners } from '@/components/NoReferralPartners.component';
+import { zodResolver } from '@hookform/resolvers/zod';
+import ChevronLeft from '@mui/icons-material/ChevronLeft';
+import ChevronRight from '@mui/icons-material/ChevronRight';
+import ForwardToInbox from '@mui/icons-material/ForwardToInbox';
+import Send from '@mui/icons-material/Send';
+import {
+  EnumsReferralHubsReferralHubAgreementStatus,
+  EnumsReferralHubsReferralHubLoanType,
+  TypeOfEnumsReferralHubsReferralHubLoanType,
+} from '@nodifi/types';
+import {
+  CreateReferralForm,
+  CreateReferralSummaryForm,
+  CreateReferralWizardSchemaType,
+  NavigationBack,
+  NodifiIntegrations,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitleWithIcon,
+  createReferralWizardSchema,
+  useCreateReferral,
+  useEmbed,
+  useGetReferralHubs,
+  useNotifications,
+  useStepper,
+} from '@nodifi/ui';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
+
+const NewReferralWizard = () => {
+  const [loanType, setLoanType] = useState<TypeOfEnumsReferralHubsReferralHubLoanType | undefined>();
+  const { mutate: createReferral, isLoading } = useCreateReferral();
+  const { addNotification } = useNotifications();
+  const {
+    data: referralHubsData,
+    items: referralHubs,
+    isLoading: isLoadingReferralHubs,
+    isSuccess: isReferralHubsSuccess,
+  } = useGetReferralHubs({ perPage: 6, hasAgreement: true, loanType });
+  const { isContext } = useEmbed();
+  const navigate = useNavigate();
+
+  const methods = useForm<CreateReferralWizardSchemaType>({
+    defaultValues: {
+      createReferralForm: {
+        loanAmount: '',
+        isForBusiness: undefined,
+        loanPurpose: '',
+        isNovatedLease: false,
+        employerName: '',
+        submissionNotes: '',
+        firstName: '',
+        lastName: '',
+        mobileNumber: '',
+        email: '',
+        hasClientsConsent: false,
+      },
+      createReferralFormSummary: {
+        referralHubId: '',
+      },
+    },
+    resolver: zodResolver(createReferralWizardSchema),
+    mode: 'onBlur',
+  });
+
+  type Step = {
+    stepName: CreateReferralWizardStepsType;
+  };
+
+  const CreateReferralWizardSteps = {
+    createReferralForm: 'createReferralForm',
+    createReferralSummaryForm: 'createReferralSummaryForm',
+  } as const;
+
+  type CreateReferralWizardStepsType = keyof typeof CreateReferralWizardSteps;
+
+  type CreateReferralWizardStepper = {
+    [Key in CreateReferralWizardStepsType]: Step;
+  };
+
+  const { handleSubmit, trigger, watch } = methods;
+
+  const { isForBusiness, isNovatedLease, loanPurpose } = watch('createReferralForm');
+  const { referralHubId } = watch('createReferralFormSummary');
+
+  const selectedReferralHub = useMemo(
+    () => referralHubs.find((referralHub) => referralHub.id === referralHubId),
+    [referralHubId, referralHubs]
+  );
+
+  const noAvailableHubs = useMemo(() => (referralHubsData?.pages?.at(0)?.data?.length ?? 0) === 0, [referralHubsData]);
+
+  const availableReferralHubs = useMemo(
+    () =>
+      referralHubs.filter(
+        (referralHub) => referralHub?.agreementStatus === EnumsReferralHubsReferralHubAgreementStatus.AgreementActive
+      ),
+    [referralHubs]
+  );
+
+  const otherReferralHubs = useMemo(
+    () =>
+      referralHubs.filter(
+        (referralHub) =>
+          referralHub?.agreementStatus === undefined ||
+          referralHub?.agreementStatus !== EnumsReferralHubsReferralHubAgreementStatus.AgreementActive
+      ),
+    [referralHubs]
+  );
+
+  const handleSubmitWizard = useCallback(async () => {
+    handleSubmit(
+      (data) => {
+        createReferral(
+          { ...data.createReferralForm, ...data.createReferralFormSummary },
+          {
+            onSuccess: (data) => (window.location.href = `/dashboard/referrals/${data.applicationGuid}`),
+            onError: () =>
+              addNotification({
+                title: 'Failed to create referral',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [addNotification, createReferral, handleSubmit]);
+
+  const stepper = useStepper<CreateReferralWizardStepper>({
+    createReferralForm: {
+      stepName: CreateReferralWizardSteps.createReferralForm,
+    },
+    createReferralSummaryForm: {
+      stepName: CreateReferralWizardSteps.createReferralSummaryForm,
+    },
+  });
+
+  const updateLoanType = useCallback(() => {
+    switch (true) {
+      case isNovatedLease:
+        setLoanType(EnumsReferralHubsReferralHubLoanType.NovatedLease);
+        break;
+      case isForBusiness && loanPurpose !== '':
+        setLoanType(EnumsReferralHubsReferralHubLoanType.CommercialAsset);
+        break;
+      case isForBusiness:
+        setLoanType(EnumsReferralHubsReferralHubLoanType.BusinessFunding);
+        break;
+      case loanPurpose !== '':
+        setLoanType(EnumsReferralHubsReferralHubLoanType.ConsumerAsset);
+        break;
+      default:
+        setLoanType(EnumsReferralHubsReferralHubLoanType.PersonalLoan);
+        break;
+    }
+  }, [isForBusiness, isNovatedLease, loanPurpose]);
+
+  const handleNextStep = useCallback(async () => {
+    if (stepper.isLast) {
+      handleSubmitWizard();
+      return;
+    }
+
+    if (await trigger('createReferralForm')) {
+      updateLoanType();
+      stepper.goToNext();
+    }
+  }, [handleSubmitWizard, stepper, trigger, updateLoanType]);
+
+  const disableSubmitButton = useMemo(() => {
+    return stepper.isLast && !selectedReferralHub;
+  }, [selectedReferralHub, stepper.isLast]);
+
+  if (isLoadingReferralHubs) {
+    return <PageLoader isLoading />;
+  }
+
+  console.log('referralHubsData: ', referralHubsData);
+
+  if (isReferralHubsSuccess && noAvailableHubs) {
+    return <NoReferralPartners />;
+  }
+
+  return (
+    <PageContainer size={'lg'} disableGutters={false}>
+      <PageHeader>
+        {isContext(NodifiIntegrations.salesforce) && (
+          <NavigationBack label="Back" buttonProps={{ onClick: () => navigate(-1) }} />
+        )}
+        <PageTitleWithIcon title={'New Tick n Flick Referral'} icon={ForwardToInbox} />
+      </PageHeader>
+
+      <PageContent>
+        <FormProvider {...methods}>
+          {stepper.isCurrent(CreateReferralWizardSteps.createReferralForm) && <CreateReferralForm />}
+          {stepper.isCurrent(CreateReferralWizardSteps.createReferralSummaryForm) && (
+            <CreateReferralSummaryForm
+              selectedReferralHub={selectedReferralHub}
+              referralHubsList={availableReferralHubs ?? []}
+              otherReferralHubsList={otherReferralHubs ?? []}
+            />
+          )}
+        </FormProvider>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: stepper.isLast ? 'Submit Referral' : 'Next',
+          onClick: handleNextStep,
+          buttonProps: {
+            disabled: disableSubmitButton,
+            loading: isLoading,
+            endIcon: stepper.isFirst && <ChevronRight />,
+            startIcon: stepper.isLast && <Send />,
+          },
+        }}
+        {...(!stepper.isFirst && {
+          tertiaryAction: {
+            text: 'Back',
+            onClick: () => stepper.goToPrevious(),
+            buttonProps: {
+              startIcon: <ChevronLeft />,
+            },
+          },
+        })}
+      />
+    </PageContainer>
+  );
+};
+
+export default NewReferralWizard;

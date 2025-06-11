@@ -1,25 +1,38 @@
-import { Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { MainNavigation } from '@nodifi/ui';
+import { ActionBar, BlockNavigation } from '@nodifi/ui';
+import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { navigationItems, nodifiLogos } from '../../constants';
+import { actionItems, navigationItems, nodifiLogos } from '../../constants';
 
 export const DefaultLayout = () => {
   const { logout } = useAuth();
+  const [open, setOpen] = useState(true);
 
   return (
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
       <Stack direction={'row'} flexGrow={1}>
         <Stack sx={{ zIndex: 5 }}>
-          <MainNavigation
+          <BlockNavigation
             logos={nodifiLogos}
-            pattern={`${import.meta.env.VITE_S3_URL}/img/x-graphic.svg`}
             items={navigationItems}
+            footer={
+              <Box
+                component="img"
+                src={`${import.meta.env.VITE_S3_URL}/img/powered-by-nodifi.svg`}
+                alt={'sidebar-logo'}
+                alignSelf={'flex-start'}
+              />
+            }
+            open={open}
             onLogout={() => logout()}
           />
         </Stack>
-        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>
-          <Outlet />
+        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden', height: '100vh' }}>
+          <ActionBar items={actionItems} navigationControl={() => setOpen(!open)} />
+          <Stack sx={{ overflowY: 'auto', height: '100%' }}>
+            <Outlet />
+          </Stack>
         </Stack>
       </Stack>
     </Stack>

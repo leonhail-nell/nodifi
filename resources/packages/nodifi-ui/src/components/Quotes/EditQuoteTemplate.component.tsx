@@ -13,7 +13,7 @@ import { transformQuoteForMutation } from '../../utils';
 import { NavigationCard } from '../Cards/NavigationCard.component';
 import { DeleteDialog } from '../common/DeleteDialog.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
-import { NavigationBack } from '../common/NavigationBack.component';
+import { NavigationBack } from '../common/Navigation/NavigationBack.component';
 import { PageContainer } from '../common/Page/PageContainer.component';
 import { PageHeader } from '../common/Page/PageHeader.component';
 import { PageTitle } from '../common/Page/PageTitle.component';

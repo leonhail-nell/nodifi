@@ -3,40 +3,24 @@ import { DefaultLayout } from '@/components/Layout/Default.component';
 import { convertModule } from '@/utils/convertModule';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
-import { applicationRoutes, ErrorBoundary, PageLoader } from '@nodifi/ui';
+import {
+  applicationRoutes,
+  brokerHubRoutes,
+  ErrorBoundary,
+  nodifiToolsRoutes,
+  PageLoader,
+  quotesRoutes,
+  systemManagementRoutes,
+} from '@nodifi/ui';
 import { QueryClient } from '@tanstack/react-query';
 import { createBrowserRouter, Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
+import { authenticationRoutes } from './authentication.routes';
 import { paths } from './paths';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     element: <AuthenticationLayout />,
-    children: [
-      {
-        path: paths.login.path,
-        lazy: async () => await import('@/pages/Authentication/Login.page').then(convertModule()),
-      },
-      {
-        path: paths.forgotPassword.path,
-        lazy: async () => await import('@/pages/Authentication/ForgotPassword.page').then(convertModule()),
-      },
-      {
-        path: paths.resetPassword.path,
-        lazy: async () => await import('@/pages/Authentication/ResetPassword.page').then(convertModule()),
-      },
-      {
-        path: paths.twoFactorAuthentication.path,
-        lazy: async () => await import('@/pages/Authentication/TwoFactorAuthentication.page').then(convertModule()),
-      },
-      {
-        path: paths.twoFactorRecovery.path,
-        lazy: async () => await import('@/pages/Authentication/TwoFactorRecoveryCode.page').then(convertModule()),
-      },
-      {
-        path: paths.twoFactorSetup.path,
-        lazy: async () => await import('@/pages/Authentication/TwoFactorSetup.page').then(convertModule()),
-      },
-    ],
+    children: [...authenticationRoutes()],
   },
   {
     element: (
@@ -75,26 +59,27 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
           },
           {
-            path: paths.afxReferral.path,
-            lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
+            path: paths.afxReferrals.path,
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/AfxReferrals.page').then(convertModule()),
+              },
+              {
+                path: paths.afxReferrals.referrals.referral.path,
+                lazy: async () => await import('@/pages/ViewReferral.page').then(convertModule()),
+              },
+            ],
           },
           {
-            path: paths.quotes.path,
-            lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
-          },
-          {
-            path: paths.brokerHub.path,
-            lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
-          },
-          {
-            path: paths.tools.path,
-            lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
-          },
-          {
-            path: paths.systemManagement.path,
-            lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
+            path: paths.newReferral.path,
+            lazy: async () => await import('@/pages/NewReferralWizard.page').then(convertModule()),
           },
           ...applicationRoutes(),
+          ...brokerHubRoutes(),
+          ...quotesRoutes(),
+          ...nodifiToolsRoutes(),
+          ...systemManagementRoutes(),
         ],
       },
     ],

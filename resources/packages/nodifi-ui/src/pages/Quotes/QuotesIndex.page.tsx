@@ -191,7 +191,7 @@ export const QuotesIndex = () => {
   );
 
   return (
-    <PageContainer>
+    <PageContainer disableGutters={false} size={'lg'}>
       <PageHeader>
         <NavigationBack
           label="Tools"

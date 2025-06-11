@@ -9,7 +9,7 @@ export const MyCRMEmbeddedToolsPage = () => {
   const { isAccessible } = useFeatureAccess();
 
   return (
-    <PageContainer>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitle title={'Asset Settings'} />
       </PageHeader>
