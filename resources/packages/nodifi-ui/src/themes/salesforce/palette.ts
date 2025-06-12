@@ -8,11 +8,6 @@ const COMMON = {
   primary: { ...PRIMARY },
   secondary: { ...SECONDARY },
   tertiary: { ...TERTIARY },
-  sidebar: {
-    main: '',
-    contrast: '',
-    contrastText: '',
-  },
   branding: {
     logos: {
       small: {
