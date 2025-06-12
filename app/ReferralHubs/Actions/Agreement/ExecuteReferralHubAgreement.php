@@ -64,7 +64,7 @@ class ExecuteReferralHubAgreement
                 'executed_at' => Date::now(),
             ]);
 
-            $referralHub?->fees->map(fn($fee) => $referralHubAgreement->fees()->create([
+            $referralHub?->fees->map(fn ($fee) => $referralHubAgreement->fees()->create([
                 'referral_hub_agreement_id' => $referralHubAgreement->id,
                 'loan_type' => $fee->loan_type,
                 'fee_type' => $fee->fee_type,
@@ -115,7 +115,7 @@ class ExecuteReferralHubAgreement
         ]);
 
         $referralHub->group->referralAgreementExecutors()->each(
-            fn(User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
+            fn (User $executor) => Mail::to(new MailAddress($executor->email, $executor->name))
                 ->queue(new NewReferralAgreementAcceptedMailable($referralHub, $user->defaultGroup, $executor, $referralHubAgreement))
         );
     }

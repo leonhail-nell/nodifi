@@ -210,5 +210,10 @@ class LenderQuoteAlgorithmBaseData
             'lender_slug' => 'moneyme-autopay',
             'lender_submission_connector_type_id' => null,
         ],
+        [
+            'slug' => 'nod-asset-azora-commercial',
+            'lender_slug' => 'azora',
+            'lender_submission_connector_type_id' => null,
+        ],
     ];
 }

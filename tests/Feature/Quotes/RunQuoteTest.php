@@ -46,15 +46,15 @@ describe(RunQuote::class, function () {
         ]);
     })->with([
         // Commercial lending quotes
-        'Commercial - Quote 1' => ['commercial_1', ['dynamoney', 'resimac', 'flexi-commercial', 'selfco-leasing']],
+        'Commercial - Quote 1' => ['commercial_1', ['dynamoney', 'resimac', 'flexi-commercial', 'selfco-leasing', 'azora-commercial']],
         'Commercial - Quote 2' => ['commercial_2', ['dynamoney', 'capital', 'metro', 'westpac', 'flexi-commercial', 'anz-other-wheels']],
-        'Commercial - Quote 3' => ['commercial_3', ['angle', 'dynamoney', 'capital', 'resimac', 'liberty-commercial', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'morris']],
-        'Commercial - Quote 4' => ['commercial_4', []],
-        'Commercial - Quote 5' => ['commercial_5', ['angle', 'pepper', 'dynamoney', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'selfco-leasing']],
+        'Commercial - Quote 3' => ['commercial_3', ['angle', 'dynamoney', 'capital', 'resimac', 'liberty-commercial', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'morris', 'azora-commercial']],
+        'Commercial - Quote 4' => ['commercial_4', ['azora-commercial']],
+        'Commercial - Quote 5' => ['commercial_5', ['angle', 'pepper', 'dynamoney', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'selfco-leasing', 'azora-commercial']],
         'Commercial - Quote 6' => ['commercial_6', ['dynamoney', 'anz-other-wheels']],
         'Commercial - Quote 7' => ['commercial_7', ['dynamoney', 'resimac', 'anz-other-wheels']],
         'Commercial - Quote 8' => ['commercial_8', ['pepper', 'dynamoney', 'capital', 'flexi-commercial', 'selfco-leasing', 'morris']],
-        'Commercial - Quote 9' => ['commercial_9', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'selfco-leasing', 'finance-one-commercial', 'anz-other-wheels', 'morris']],
+        'Commercial - Quote 9' => ['commercial_9', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'selfco-leasing', 'finance-one-commercial', 'anz-other-wheels', 'morris', 'azora-commercial']],
         'Commercial - Quote 10' => ['commercial_10', ['angle', 'pepper', 'dynamoney', 'capital', 'resimac', 'selfco-leasing', 'finance-one-commercial', 'morris']],
 
         // Consumer lending quotes

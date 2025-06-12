@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Quotes\Data\Output;
 
 use App\Enums\YesNo;
+use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
@@ -32,7 +33,7 @@ final class Inputs extends Input
             assetType: $input['asset_type'] ?? '',
             subAssetType: $input['sub_asset_type'] ?? '',
             vendorType: SaleType::tryFrom($input['vendor_type'] ?? ''),
-            vehicleCondition: $input['vehicle_condition'] ?? '',
+            vehicleCondition: Condition::tryFrom($input['vehicle_condition'] ?? ''),
             vehicleYear: (int) ($input['vehicle_year'] ?? 0),
             nvic: $input['nvic'] ?? '',
             tradeLow: (float) ($input['trade_low'] ?? 0),

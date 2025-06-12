@@ -63,6 +63,7 @@ class Quote
             'Autopay Consumer',
             'Autopay Commercial',
             'Liberty',
+            'Azora Commercial',
         ];
     }
 

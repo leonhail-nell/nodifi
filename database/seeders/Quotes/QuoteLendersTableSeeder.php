@@ -510,6 +510,14 @@ class QuoteLendersTableSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
+            [
+                'id' => 67,
+                'name' => 'Azora Commercial',
+                'logo_class' => 'lender-logo-azora',
+                'sf_lender_name' => 'Azora',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
         ]);
     }
 }

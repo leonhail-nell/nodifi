@@ -6,6 +6,7 @@ namespace App\Quotes\Data;
 
 use App\Data\Data;
 use App\Enums\YesNo;
+use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
@@ -34,7 +35,7 @@ class Input extends Data implements ArrayAccess
         public string $assetType,
         public string $subAssetType,
         public ?SaleType $vendorType,
-        public string $vehicleCondition,
+        public ?Condition $vehicleCondition,
         public int $vehicleYear,
         public string $nvic,
         public float $tradeLow,
@@ -96,7 +97,7 @@ class Input extends Data implements ArrayAccess
             assetType: $input['asset_type'] ?? '',
             subAssetType: $input['sub_asset_type'] ?? '',
             vendorType: SaleType::tryFrom($input['vendor_type'] ?? ''),
-            vehicleCondition: $input['vehicle_condition'] ?? '',
+            vehicleCondition: Condition::tryFrom($input['vehicle_condition'] ?? ''),
             vehicleYear: (int) ($input['vehicle_year'] ?? 0),
             nvic: $input['nvic'] ?? '',
             tradeLow: (float) ($input['trade_low'] ?? 0),
@@ -270,5 +271,20 @@ class Input extends Data implements ArrayAccess
         return collect(parent::toArray())
             ->mapWithKeys(fn ($value, $key) => [Str::of($key)->snake()->toString() => $value])
             ->toArray();
+    }
+
+    public function hasRequestedWritingRate(): bool
+    {
+        return $this->requestedWritingRate > 0;
+    }
+
+    public function ageAtEndOfTerm(): float
+    {
+        return $this->termInYears() + $this->securityAge();
+    }
+
+    public function termInYears(): int
+    {
+        return $this->termRequested / 12;
     }
 }
