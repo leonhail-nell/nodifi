@@ -105,6 +105,25 @@ describe(Calculations::class, function () {
         expect($autopay->getMaxRate())->toBe(1.23);
         expect($autopay->getBaseRate())->toBe(1.23);
     });
+
+    it('correctly gets the max lend for credit score', function (
+        ?int $creditScore,
+        int $expected,
+    ) {
+        $autopay = new Calculations(Input::fromArray([
+            'client_age' => 35,
+            'credit_score_range' => $creditScore,
+            'vehicle_year' => 2025,
+            'property_owner' => 'Yes',
+        ]));
+
+        expect($autopay->getMaxLend())->toBe($expected);
+    })->with([
+        'A credit score with more than 650' => [700, 75000],
+        'Negative numbers' => [-600, 50000],
+        'Zero inputs' => [0, 150000],
+        'Null inputs' => [null, 150000],
+    ]);
 });
 
 describe(KnockOuts::class, function () {

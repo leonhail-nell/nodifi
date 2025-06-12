@@ -101,41 +101,25 @@ class Calculations implements Definitions
 
     public function getMaxLend()
     {
-        $maxLend = [];
+        $maxLend = [
+            'age' => match (true) {
+                $this->input->applicantAge() < 22 => 20000,
+                $this->input->applicantAge() < 26 => 50000,
+                default => 150000,
+            },
 
-        $maxLend['age'] = 150000;
+            'creditScore' => match (true) {
+                $this->input->creditScoreRange != 0 && $this->input->creditScoreRange < 650 => 50000,
+                $this->input->creditScoreRange >= 650 && $this->input->creditScoreRange < 750 => 75000,
+                default => 150000,
+            },
 
-        if ($this->getClientAge() < 22) {
-            $maxLend['age'] = 20000;
-        } elseif ($this->getClientAge() < 26) {
-            $maxLend['age'] = 50000;
-        }
+            'propOwner' => $this->input->isPropertyOwner() ? 150000 : 100000,
 
-        $maxLend['creditScore'] = 150000;
+            'ageVehicle' => $this->getActualAgeEOT() <= 10 ? 150000 : 100000,
 
-        if ($this->input['credit_score_range'] < 650) {
-            $maxLend['creditScore'] = 50000;
-        } elseif ($this->input['credit_score_range'] >= 650 && $this->input['credit_score_range'] < 750) {
-            $maxLend['creditScore'] = 75000;
-        }
-
-        $maxLend['propOwner'] = 150000;
-
-        if ($this->input['property_owner'] === 'No') {
-            $maxLend['propOwner'] = 100000;
-        }
-
-        $maxLend['ageVehicle'] = 100000;
-
-        if ($this->getActualAgeEOT() <= 10) {
-            $maxLend['ageVehicle'] = 150000;
-        }
-
-        $maxLend['employment'] = 100000;
-
-        if ($this->input['term_current_employment'] == 0 || $this->input['term_current_employment'] >= 24) {
-            $maxLend['employment'] = 150000;
-        }
+            'employment' => ($this->input->termCurrentEmployment === 0 || $this->input->termCurrentEmployment >= 24) ? 150000 : 100000,
+        ];
 
         return min($maxLend);
     }
