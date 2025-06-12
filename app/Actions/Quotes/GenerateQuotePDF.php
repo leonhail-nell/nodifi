@@ -77,6 +77,7 @@ class GenerateQuotePDF
             'api-westpac' => 'Westpac',
             'api-capital' => 'Capital',
             'nod-asset-autopay-consumer' => 'Autopay Consumer',
+            'nod-asset-autopay-commercial' => 'Autopay Commercial',
             default => throw new InvalidArgumentException("Unknown lender quote algorithm `{$lenderAlgoSlug}`."),
         };
     }
