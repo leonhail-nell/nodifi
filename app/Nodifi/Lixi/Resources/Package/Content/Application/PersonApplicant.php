@@ -309,6 +309,11 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
         ]));
     }
 
+    public function hasRelatedPerson(): bool
+    {
+        return false;
+    }
+
     public function isPrimaryApplicant(): bool
     {
         return $this->primaryApplicant?->equals(YesNo::yes()) ?: false;
@@ -388,6 +393,11 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
     public function contactOther(): ?string
     {
         return $this->contactHome();
+    }
+
+    public function relatedPerson(): string
+    {
+        return '';
     }
 
     public function toNodifi(): array

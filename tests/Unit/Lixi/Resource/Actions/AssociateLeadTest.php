@@ -438,4 +438,26 @@ describe(AssociateLead::class, function () {
 
         Queue::assertPushed(PushLeadToNodifiCrm::class);
     });
+
+    it('supports company lead with referenced contact', function () {
+        Queue::fake();
+
+        test()->withoutDefer();
+
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->for(Group::factory()->nodifiCrm())->owned()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-pkg-rni63ycz4q')));
+
+        $this->invokeAction(AssociateLead::class, $traveler);
+
+        expect($traveler->getApplication()->lead)
+            ->not->toBeNull()
+            ->form->toEqual(Form::loanOptions())
+            ->person_1_first_name->toBe('Chris')
+            ->person_1_last_name->toBe('SimsTesting1206')
+            ->person_1_email->toBe('chris.sims@lmg.test')
+            ->person_1_mobile->toBe('0498765432');
+
+        Queue::assertPushed(PushLeadToNodifiCrm::class);
+    });
 });

@@ -1,0 +1,207 @@
+{
+  "Package": {
+    "@ProductionData": "No",
+    "@UniqueID": "pkg-rni63ycz4q",
+    "Publisher": {
+      "@CompanyName": "Loan Options",
+      "@LIXICode": "LOANOPTIONS",
+      "@PublishedDateTime": "2025-06-12T05:02:41.436Z",
+      "Software": {
+        "@LIXICode": "NSMIDO6",
+        "@Name": "Loan Options Platform",
+        "@Version": "1.0"
+      }
+    },
+    "Recipient": [
+      {
+        "@LIXICode": "TARGETLENDER",
+        "@SequenceNumber": 1
+      }
+    ],
+    "SchemaVersion": {
+      "@LIXITransactionType": "CAL",
+      "@LIXIVersion": "2.6.60"
+    },
+    "Instructions": {
+      "ApplicationInstructions": {
+        "Submit": {
+          "@AssessmentType": "Full"
+        }
+      }
+    },
+    "Content": {
+      "Application": {
+        "@UniqueID": "app-h0r5h37xv8r",
+        "@ProductionData": "No",
+        "Address": [],
+        "CompanyApplicant": [
+          {
+            "@UniqueID": "company-k6f3ms1x0pj",
+            "@SequenceNumber": 1,
+            "@ABN": "00000000000",
+            "@CompanyName": "Company Name",
+            "@BusinessName": "Business Name",
+            "@BusinessStructure": "Company",
+            "@PrimaryApplicant": "Yes",
+            "@ApplicantType": "Borrower",
+            "@GSTRegisteredDate": "",
+            "@ABNActiveFrom": "",
+            "Business": {
+              "@Industry": "Industry"
+            },
+            "Contact": {
+              "@Email": "chris.sims@lmg.broker",
+              "ContactPerson": {
+                "@x_ContactPerson": "COMPANYAPPLICANT1-sb6y31i4hwp"
+              }
+            },
+            "Director": [
+              {
+                "@x_Director": "COMPANYAPPLICANT1-sb6y31i4hwp",
+                "@SequenceNumber": 1
+              }
+            ],
+            "TaxDeclarationDetails": {
+              "@ReasonNotProvided": "TFN Not Disclosed"
+            },
+            "ForeignTaxAssociation": {
+              "@Status": "None"
+            },
+            "CreditHistory": [
+              {
+                "@Details": "PAID_DEFAULTS",
+                "@SequenceNumber": 1,
+                "@Issue": "Default"
+              }
+            ]
+          }
+        ],
+        "RelatedPerson": [
+          {
+            "@UniqueID": "COMPANYAPPLICANT1-sb6y31i4hwp",
+            "@SequenceNumber": 1,
+            "PersonName": {
+              "@FirstName": "Chris",
+              "@Surname": "SimsTesting1206"
+            },
+            "@DateOfBirth": "1990-01-01",
+            "Contact": {
+              "@PreferredContact": "Mobile",
+              "@Email": "chris.sims@lmg.test",
+              "Mobile": {
+                "@Number": "0498765432",
+                "@CountryCode": "61",
+                "@AustralianDialingCode": "04"
+              }
+            }
+          }
+        ],
+        "LoanDetails": [
+          {
+            "@UniqueID": "loan-a81v7bfc8ta",
+            "@SequenceNumber": 1,
+            "@LoanType": "Chattel Mortgage",
+            "@AmountRequested": 50000,
+            "Term": {
+              "@TotalTermDuration": 5,
+              "@TotalTermUnits": "Years",
+              "@PaymentType": "Principal and Interest"
+            },
+            "LoanPurpose": {
+              "@PrimaryPurpose": "Business",
+              "@NCCPStatus": "Unregulated"
+            },
+            "LendingPurpose": [
+              {
+                "@SequenceNumber": 1,
+                "@Description": "Purchase Vehicle",
+                "@PurposeAmount": 50000
+              }
+            ],
+            "Borrowers": {
+              "@Proportions": "Equal",
+              "Owner": [
+                {
+                  "@Percent": 100,
+                  "@x_Party": "company-k6f3ms1x0pj"
+                }
+              ]
+            },
+            "Guarantor": [
+              {
+                "@x_Guarantor": "COMPANYAPPLICANT1-sb6y31i4hwp"
+              }
+            ],
+            "Security": []
+          }
+        ],
+        "Liability": [],
+        "RealEstateAsset": [],
+        "NonRealEstateAsset": [],
+        "SalesChannel": {
+          "@Type": "Referral Partner",
+          "LoanWriter": {
+            "@FirstName": "John",
+            "@Surname": "Ultimo",
+            "Company": {
+              "@CompanyName": "Ultimo Finance"
+            }
+          }
+        },
+        "Summary": {
+          "RolledUpAmounts": {},
+          "Fee": [],
+          "Signature": []
+        }
+      },
+      "CreditReport": []
+    },
+    "Attachment": [
+      {
+        "@UniqueID": "att-fn9vfuny0fi",
+        "@SequenceNumber": 1,
+        "@Filename": "doc-48634b69-1d2b-4371-bc6d-0d11ddf7e430-privacy_form_signaturepng.png",
+        "@URI": "https://loanoptions-widget-private-assets-production-479514.s3.ap-southeast-2.amazonaws.com/doc-48634b69-1d2b-4371-bc6d-0d11ddf7e430-privacy_form_signaturepng.png?AWSAccessKeyId=ASIA3XA2U7ZFLZTHFGDZ&Expires=1749708161&Signature=8OMXq7msA0FyvjES6lZ3zkhpA1k%3D&X-Amzn-Trace-Id=Root%3D1-684a5f71-0f65ba78bfd515ee8f38276a%3BParent%3D77cb1db63b58a157%3BSampled%3D0%3BLineage%3D2%3A1ccc5acc%3A1&x-amz-security-token=IQoJb3JpZ2luX2VjEA0aDmFwLXNvdXRoZWFzdC0yIkcwRQIgB94GBKJBVz0iIkv8YIbbOlPYcc7%2FLODjLKLlc7cqiE0CIQDmkQxDxjIvMTdmsUvhS%2FAvB1VMIMcTZwvN2bB%2F5CSaZirhAwjm%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAEaDDgwNTM2MjI2OTc3MCIMFGbPyfQo62vagfMLKrUD%2FvNmwM6fJ4E8mhaMbZef1rjKfX6M509zw6DlUFO4GDFCDWKQsFgLtE1yFpy8s2aIUcVj01RBDsHgQWj4AKWf8TNU%2FucEk5mINb%2FdmkI4InnMz6F4cm3Jw56SeFOKG2v%2FuH93VQzUuAzPRwm7MfodhRE5SfVMg%2BGyd9ZRmd1hxufRvdv9h%2FSGNbcwvilc%2B4lW9LL1ig1JaNwJ7bYSpDbvoupuAlJZwitj0NOH%2BuwU2OtSzivoc%2BjKlo1MTKNYehHZcCw6sd6pcbgHhY6i5htut8BnKDlEb8CjSCDcl94kSDN0H9WXydam9NkLXsAuXorKCrag84ufZAPyRQPXdL%2BNpImuuCNxWQpU5ooSqP8lmAseugHjfwP12o3V4Fa8i1Hik74YhSLnhhXlbVBoJqNs7J9pwcIROO0aHT01k5eJMPQo%2F%2BUYrb0OLgw%2F%2BZ2JcOC7IotjwSzeO%2BaH81CntnXlFWoSvZwjJ6ugqmha4nF40Q2nk8Gpme231Ryk5wBHr79bkNhFoaOTkoShQBLHZFpRniNYYYu2jBE9Zd3l%2FphnxWyyZMLaacWIpSxAyscqt%2FTjF2m4XrkwwrypwgY6ngEDLtSqurDr8%2FeNHTwRt7dbhU2rkmrIYE7gcPsoptbTb0KCBVJzHP9lrVLkvEna5ckZ2kfhkqAiUL3l1GSmYcABEGaD5%2BAEf3eMU6MzHuNLZrUPdL1eCLSoDMz%2BI36RO3i0jK2hxDPOv6KPxMhyAOI15b%2Bb47jR%2BuyUS6RvDcEDgCiv6DTtHYIG9VX%2BrZ0VTnZcggIAfzPhOj2ujY6Aew%3D%3D",
+        "@MediaType": "image/png",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Electronic Signature Certificate of Completion",
+            "@Description": "applicant_signature",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-b3rl9vbbb7",
+        "@SequenceNumber": 2,
+        "@Filename": "creditGuide-doc-684a5bea7b10552290667d09-1749703661505.pdf",
+        "@URI": "https://loanoptions-widget-private-assets-production-479514.s3.ap-southeast-2.amazonaws.com/creditGuide-doc-684a5bea7b10552290667d09-1749703661505.pdf?AWSAccessKeyId=ASIA3XA2U7ZFLZTHFGDZ&Expires=1749708161&Signature=ftJHs6r1uOxbwF%2F8kzjmYFqymWE%3D&X-Amzn-Trace-Id=Root%3D1-684a5f71-0f65ba78bfd515ee8f38276a%3BParent%3D77cb1db63b58a157%3BSampled%3D0%3BLineage%3D2%3A1ccc5acc%3A1&x-amz-security-token=IQoJb3JpZ2luX2VjEA0aDmFwLXNvdXRoZWFzdC0yIkcwRQIgB94GBKJBVz0iIkv8YIbbOlPYcc7%2FLODjLKLlc7cqiE0CIQDmkQxDxjIvMTdmsUvhS%2FAvB1VMIMcTZwvN2bB%2F5CSaZirhAwjm%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAEaDDgwNTM2MjI2OTc3MCIMFGbPyfQo62vagfMLKrUD%2FvNmwM6fJ4E8mhaMbZef1rjKfX6M509zw6DlUFO4GDFCDWKQsFgLtE1yFpy8s2aIUcVj01RBDsHgQWj4AKWf8TNU%2FucEk5mINb%2FdmkI4InnMz6F4cm3Jw56SeFOKG2v%2FuH93VQzUuAzPRwm7MfodhRE5SfVMg%2BGyd9ZRmd1hxufRvdv9h%2FSGNbcwvilc%2B4lW9LL1ig1JaNwJ7bYSpDbvoupuAlJZwitj0NOH%2BuwU2OtSzivoc%2BjKlo1MTKNYehHZcCw6sd6pcbgHhY6i5htut8BnKDlEb8CjSCDcl94kSDN0H9WXydam9NkLXsAuXorKCrag84ufZAPyRQPXdL%2BNpImuuCNxWQpU5ooSqP8lmAseugHjfwP12o3V4Fa8i1Hik74YhSLnhhXlbVBoJqNs7J9pwcIROO0aHT01k5eJMPQo%2F%2BUYrb0OLgw%2F%2BZ2JcOC7IotjwSzeO%2BaH81CntnXlFWoSvZwjJ6ugqmha4nF40Q2nk8Gpme231Ryk5wBHr79bkNhFoaOTkoShQBLHZFpRniNYYYu2jBE9Zd3l%2FphnxWyyZMLaacWIpSxAyscqt%2FTjF2m4XrkwwrypwgY6ngEDLtSqurDr8%2FeNHTwRt7dbhU2rkmrIYE7gcPsoptbTb0KCBVJzHP9lrVLkvEna5ckZ2kfhkqAiUL3l1GSmYcABEGaD5%2BAEf3eMU6MzHuNLZrUPdL1eCLSoDMz%2BI36RO3i0jK2hxDPOv6KPxMhyAOI15b%2Bb47jR%2BuyUS6RvDcEDgCiv6DTtHYIG9VX%2BrZ0VTnZcggIAfzPhOj2ujY6Aew%3D%3D",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "Privacy and Credit Guide",
+            "@SequenceNumber": 1
+          }
+        ]
+      },
+      {
+        "@UniqueID": "att-s2rqg992s49",
+        "@SequenceNumber": 3,
+        "@Filename": "brokerPrivacyDisclosure-doc-684a5bea7b10552290667d09-1749703661641.pdf",
+        "@URI": "https://loanoptions-widget-private-assets-production-479514.s3.ap-southeast-2.amazonaws.com/brokerPrivacyDisclosure-doc-684a5bea7b10552290667d09-1749703661641.pdf?AWSAccessKeyId=ASIA3XA2U7ZFLZTHFGDZ&Expires=1749708161&Signature=AVG%2Bt5FRv%2B5nbtXbPjmrk%2Fg3YB4%3D&X-Amzn-Trace-Id=Root%3D1-684a5f71-0f65ba78bfd515ee8f38276a%3BParent%3D77cb1db63b58a157%3BSampled%3D0%3BLineage%3D2%3A1ccc5acc%3A1&x-amz-security-token=IQoJb3JpZ2luX2VjEA0aDmFwLXNvdXRoZWFzdC0yIkcwRQIgB94GBKJBVz0iIkv8YIbbOlPYcc7%2FLODjLKLlc7cqiE0CIQDmkQxDxjIvMTdmsUvhS%2FAvB1VMIMcTZwvN2bB%2F5CSaZirhAwjm%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAEaDDgwNTM2MjI2OTc3MCIMFGbPyfQo62vagfMLKrUD%2FvNmwM6fJ4E8mhaMbZef1rjKfX6M509zw6DlUFO4GDFCDWKQsFgLtE1yFpy8s2aIUcVj01RBDsHgQWj4AKWf8TNU%2FucEk5mINb%2FdmkI4InnMz6F4cm3Jw56SeFOKG2v%2FuH93VQzUuAzPRwm7MfodhRE5SfVMg%2BGyd9ZRmd1hxufRvdv9h%2FSGNbcwvilc%2B4lW9LL1ig1JaNwJ7bYSpDbvoupuAlJZwitj0NOH%2BuwU2OtSzivoc%2BjKlo1MTKNYehHZcCw6sd6pcbgHhY6i5htut8BnKDlEb8CjSCDcl94kSDN0H9WXydam9NkLXsAuXorKCrag84ufZAPyRQPXdL%2BNpImuuCNxWQpU5ooSqP8lmAseugHjfwP12o3V4Fa8i1Hik74YhSLnhhXlbVBoJqNs7J9pwcIROO0aHT01k5eJMPQo%2F%2BUYrb0OLgw%2F%2BZ2JcOC7IotjwSzeO%2BaH81CntnXlFWoSvZwjJ6ugqmha4nF40Q2nk8Gpme231Ryk5wBHr79bkNhFoaOTkoShQBLHZFpRniNYYYu2jBE9Zd3l%2FphnxWyyZMLaacWIpSxAyscqt%2FTjF2m4XrkwwrypwgY6ngEDLtSqurDr8%2FeNHTwRt7dbhU2rkmrIYE7gcPsoptbTb0KCBVJzHP9lrVLkvEna5ckZ2kfhkqAiUL3l1GSmYcABEGaD5%2BAEf3eMU6MzHuNLZrUPdL1eCLSoDMz%2BI36RO3i0jK2hxDPOv6KPxMhyAOI15b%2Bb47jR%2BuyUS6RvDcEDgCiv6DTtHYIG9VX%2BrZ0VTnZcggIAfzPhOj2ujY6Aew%3D%3D",
+        "@MediaType": "application/pdf",
+        "@DocumentManagementSystem": "LoanOptionsDocuments",
+        "Content": [
+          {
+            "@Type": "Other",
+            "@Description": "Privacy and Credit Guide",
+            "@SequenceNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

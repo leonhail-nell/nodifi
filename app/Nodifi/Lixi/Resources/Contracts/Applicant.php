@@ -26,6 +26,8 @@ interface Applicant
 
     public function contactOther(): ?string;
 
+    public function hasRelatedPerson(): bool;
+
     public function identifier(): ?string;
 
     public function isBusiness(): bool;
@@ -37,4 +39,6 @@ interface Applicant
     public function isSelfEmployed(): bool;
 
     public function isTrust(): bool;
+
+    public function relatedPerson(): string;
 }

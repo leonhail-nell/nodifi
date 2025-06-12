@@ -200,3 +200,9 @@ it('does not identify as trust applicant', function () {
 it('identifies as person applicant', function () {
     expect(new PersonApplicant())->isPerson()->toBeTrue();
 });
+
+it('identifies a person applicant does not have a related person', function () {
+    expect(new PersonApplicant())
+        ->hasRelatedPerson()->toBeFalse()
+        ->relatedPerson()->toBe('');
+});

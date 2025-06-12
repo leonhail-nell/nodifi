@@ -59,10 +59,10 @@ class AssociateLead extends LixiAction
             'form_version' => 1,
             'expanded' => 1,
             'finance_for_business_purposes' => $this->isFinanceForBusinessPurposes($loanType) ? 'Yes' : 'No',
-            'person_1_first_name' => $this->applicant->contactFirstName(),
-            'person_1_last_name' => $this->applicant->contactLastName(),
-            'person_1_email' => $this->applicant->contactEmail(),
-            'person_1_mobile' => $this->applicant->contactMobile(),
+            'person_1_first_name' => $this->contactFirstName(),
+            'person_1_last_name' => $this->contactLastName(),
+            'person_1_email' => $this->contactEmail(),
+            'person_1_mobile' => $this->contactMobile(),
             'person_1_other_phone' => $this->applicant->contactOther(),
             'person_1_part' => $this->applicant->isBusiness() ? Part::director()->value : Part::applicant()->value,
             'purchase_1_purchase_price' => collect(
@@ -78,8 +78,65 @@ class AssociateLead extends LixiAction
         return $this->contactDetailsMissing();
     }
 
+    protected function contactFirstName(): string
+    {
+        if ($this->applicant->hasRelatedPerson()) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
+            $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
+
+            return (string) $contact->personName?->firstName;
+        }
+
+        return (string) $this->applicant->contactFirstName();
+    }
+
+    protected function contactLastName(): string
+    {
+        if ($this->applicant->hasRelatedPerson()) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
+            $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
+
+            return (string) $contact->personName?->surname;
+        }
+
+        return (string) $this->applicant->contactLastName();
+    }
+
+    protected function contactEmail(): string
+    {
+        if ($this->applicant->hasRelatedPerson()) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
+            $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
+
+            return (string) $contact->contact?->email;
+        }
+
+        return (string) $this->applicant->contactEmail();
+    }
+
+    protected function contactMobile(): string
+    {
+        if ($this->applicant->hasRelatedPerson()) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
+            $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
+
+            return (string) $contact->contact?->mobile;
+        }
+
+        return (string) $this->applicant->contactMobile();
+    }
+
     protected function contactEmailMissing(): bool
     {
+        if ($this->applicant->hasRelatedPerson()) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
+            $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
+
+            if (filter_var($contact->contact?->email, FILTER_VALIDATE_EMAIL) !== false) {
+                return false;
+            }
+        }
+
         if (is_null($this->applicant->contactEmail())) {
             return true;
         }
@@ -89,6 +146,15 @@ class AssociateLead extends LixiAction
 
     protected function contactMobileMissing(): bool
     {
+        if ($this->applicant->hasRelatedPerson()) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
+            $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
+
+            if (Str::of((string) $contact->contact?->mobile)->toMobileNumber()->length() === 10) {
+                return false;
+            }
+        }
+
         if (is_null($this->applicant->contactMobile())) {
             return true;
         }
@@ -98,6 +164,15 @@ class AssociateLead extends LixiAction
 
     protected function phoneMissing(?string $phone): bool
     {
+        if ($this->applicant->hasRelatedPerson()) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
+            $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
+
+            if (Str::of((string) $contact->contact?->workPhone)->toAustralianPhoneNumber(disallowMobile: false)->length() === 10) {
+                return false;
+            }
+        }
+
         if (is_null($phone)) {
             return true;
         }
@@ -107,6 +182,15 @@ class AssociateLead extends LixiAction
 
     protected function contactNameMissing(): bool
     {
+        if ($this->applicant->hasRelatedPerson()) {
+            /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
+            $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
+
+            if (filled($contact->personName?->firstName) && filled($contact->personName->surname)) {
+                return false;
+            }
+        }
+
         if (blank($this->applicant->contactFirstName()) || blank($this->applicant->contactLastName())) {
             return true;
         }

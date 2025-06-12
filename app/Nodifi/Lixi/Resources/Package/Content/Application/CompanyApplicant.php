@@ -254,6 +254,11 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
         return $this->applicantType;
     }
 
+    public function hasRelatedPerson(): bool
+    {
+        return filled($this->contact?->contactPerson?->x_ContactPerson);
+    }
+
     public function isBusiness(): bool
     {
         return true;
@@ -312,6 +317,11 @@ class CompanyApplicant extends LixiDataTransferObject implements Applicant
     public function contactOther(): ?string
     {
         return $this->contactOffice();
+    }
+
+    public function relatedPerson(): string
+    {
+        return (string) $this->contact?->contactPerson?->x_ContactPerson;
     }
 
     public function toNodifi(): array

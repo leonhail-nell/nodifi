@@ -130,3 +130,27 @@ it('does not identify as trust applicant', function () {
 it('does not identify as person applicant', function () {
     expect(new CompanyApplicant())->isPerson()->toBeFalse();
 });
+
+it('identifies a company applicant with a related person', function () {
+    expect(new CompanyApplicant([
+        'Contact' => [
+            'ContactPerson' => [
+                '@x_ContactPerson' => 'abc123',
+            ],
+        ],
+    ]))
+        ->hasRelatedPerson()->toBeTrue()
+        ->relatedPerson()->toBe('abc123');
+});
+
+it('identifies a company applicant without a related person', function () {
+    expect(new CompanyApplicant([
+        'Contact' => [
+            'ContactPerson' => [
+                '@x_ContactPerson' => '',
+            ],
+        ],
+    ]))
+        ->hasRelatedPerson()->toBeFalse()
+        ->relatedPerson()->toBe('');
+});

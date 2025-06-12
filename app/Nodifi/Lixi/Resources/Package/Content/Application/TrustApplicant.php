@@ -167,6 +167,11 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
         ];
     }
 
+    public function hasRelatedPerson(): bool
+    {
+        return filled($this->contact?->contactPerson?->x_ContactPerson);
+    }
+
     public function isPrimaryApplicant(): bool
     {
         return $this->primaryApplicant?->equals(YesNo::yes()) ?: false;
@@ -235,6 +240,11 @@ class TrustApplicant extends LixiDataTransferObject implements Applicant
     public function contactOther(): ?string
     {
         return $this->contactOffice();
+    }
+
+    public function relatedPerson(): string
+    {
+        return (string) $this->contact?->contactPerson?->x_ContactPerson;
     }
 
     public function references(): array
