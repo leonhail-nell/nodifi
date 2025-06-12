@@ -2,25 +2,14 @@ import { paths } from '@/routes';
 import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
 import ForwardToInboxOutlined from '@mui/icons-material/ForwardToInboxOutlined';
-import { Stack } from '@mui/material';
+import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { FloatingNavigation } from '@nodifi/ui';
 import { Outlet } from 'react-router-dom';
 
-// Todo: these will come via the partner portal config endpoint in a follow up PR
-export const logos = {
-  small: {
-    light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
-    dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
-  },
-  large: {
-    light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-light.svg`,
-    dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-dark.svg`,
-  },
-} as const;
-
 export const DefaultLayout = () => {
   const { logout } = useAuth();
+  const theme = useTheme();
 
   const navigationItems = [
     {
@@ -44,23 +33,10 @@ export const DefaultLayout = () => {
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
       <Stack direction={'row'} flexGrow={1}>
         <Stack sx={{ zIndex: 5 }}>
-          <FloatingNavigation
-            logos={{
-              small: {
-                light: logos.small.light,
-                dark: logos.small.dark,
-              },
-              large: {
-                light: logos.large.light,
-                dark: logos.large.dark,
-              },
-            }}
-            items={navigationItems}
-            onLogout={logout}
-          />
+          <FloatingNavigation logos={theme.palette.branding.logos} items={navigationItems} onLogout={logout} />
         </Stack>
 
-        <Stack spacing={2} sx={{ flexGrow: 1, zIndex: 4 }}>
+        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>
           <Outlet />
         </Stack>
       </Stack>

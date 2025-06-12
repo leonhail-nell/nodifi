@@ -28,6 +28,30 @@ declare module '@mui/material/styles/createPalette' {
   interface PaletteOptions {
     gradients: IGradientsPaletteOptions;
   }
+  interface TypeBackground {
+    sidebar: string;
+    sidebarContrast: string;
+  }
+
+  interface Palette {
+    sidebar: {
+      main: string;
+      contrast: string;
+      contrastText: string;
+    };
+    branding: {
+      logos: {
+        small: {
+          light: string;
+          dark: string;
+        };
+        large: {
+          light: string;
+          dark: string;
+        };
+      };
+    };
+  }
 }
 
 declare module '@mui/material/styles' {
@@ -106,11 +130,16 @@ export const palette = {
   light: {
     ...COMMON,
     mode: 'light',
-    background: { paper: '#fff', default: '#fff' },
+    sidebar: {
+      background: 'red',
+      contrast: 'blue',
+      contrastText: 'white',
+    },
+    background: { paper: '#fff', default: '#fff', sidebar: 'red', sidebarContrast: 'blue' },
   },
   dark: {
     ...COMMON,
     mode: 'dark',
-    background: { paper: GREY[800], default: GREY[900], neutral: GREY[200] },
+    background: { paper: GREY[800], default: GREY[900], neutral: GREY[200], sidebar: 'red', sidebarContrast: 'blue' },
   },
 } as const;

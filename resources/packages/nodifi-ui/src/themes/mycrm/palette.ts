@@ -8,6 +8,23 @@ const COMMON = {
   primary: { ...PRIMARY },
   secondary: { ...SECONDARY },
   tertiary: { ...TERTIARY },
+  sidebar: {
+    main: '',
+    contrast: '',
+    contrastText: '',
+  },
+  branding: {
+    logos: {
+      small: {
+        light: '',
+        dark: '',
+      },
+      large: {
+        light: '',
+        dark: '',
+      },
+    },
+  },
 };
 
 export const palette = {

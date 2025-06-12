@@ -29,16 +29,20 @@ const StyledIconButton = styled(IconButton, {
     backgroundColor: theme.palette.grey[50],
   },
 }));
-
 interface StyledFloatingNavigationProps {
   pattern?: string;
   width?: number;
+  gradient?: {
+    from: string;
+    to: string;
+  };
 }
 
 const StyledFloatingNavigation = styled(Stack, {
-  shouldForwardProp: (prop) => prop !== 'pattern' && prop !== 'width',
-})<StyledFloatingNavigationProps>(({ pattern, width }) => ({
+  shouldForwardProp: (prop) => prop !== 'pattern' && prop !== 'width' && prop !== 'gradient',
+})<StyledFloatingNavigationProps>(({ theme, pattern, width, gradient }) => ({
   background: `url(${pattern})`,
+  backgroundColor: theme.palette.sidebar.main,
   position: 'relative',
   width: width,
   transition: 'width 0.1s ease-in-out',
@@ -50,7 +54,9 @@ const StyledFloatingNavigation = styled(Stack, {
     left: 0,
     right: 0,
     bottom: 0,
-    background: 'linear-gradient(to bottom, #041817, #073433)',
+    ...(gradient && {
+      background: `linear-gradient(to bottom, ${gradient.to}, ${gradient.from})`,
+    }),
     borderRadius: 'inherit',
     zIndex: -1,
   },
@@ -64,18 +70,18 @@ interface StyledFloatingNavigationItem {
 const StyledFloatingNavigationItem = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'currentPage' && prop !== 'route',
 })<StyledFloatingNavigationItem>(({ theme, currentPage, route }) => ({
-  backgroundColor: currentPage && currentPage === route ? theme.palette.primary.main : 'transparent',
-  color: currentPage && currentPage === route ? theme.palette.primary.contrastText : '#ffffff',
+  backgroundColor: currentPage && currentPage === route ? theme.palette.sidebar.contrast : 'transparent',
+  color: currentPage && currentPage === route ? theme.palette.sidebar.main : theme.palette.sidebar.contrastText,
   alignItems: 'center',
   justifyContent: 'start',
   transition: 'all 0.1s ease-in-out',
   '&:hover': {
-    backgroundColor: theme.palette.primary.main,
-    color: theme.palette.primary.contrastText,
+    backgroundColor: theme.palette.sidebar.contrast,
+    color: theme.palette.sidebar.main,
   },
 }));
 
-export const DesktopNavigation = ({ logos, pattern, items, onLogout }: NavigationProps) => {
+export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }: NavigationProps) => {
   const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   const [isOpen, setIsOpen] = useState(isLargeOrLarger ? true : false);
   const { routeMatch: currentPage } = useRouteMatch(items.map((item) => item.route));
@@ -134,7 +140,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout }: Navigatio
             flexGrow={1}
             sx={(theme) => ({
               p: isLargeOrLarger ? 2 : 1,
-              backgroundColor: theme.palette.primary.main,
+              backgroundColor: theme.palette.tertiary.main,
               alignItems: 'center',
               justifyContent: 'start',
             })}
@@ -143,7 +149,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout }: Navigatio
             <Stack width={'100%'}>
               <Box
                 component="img"
-                src={logos.small.dark}
+                src={logos.small.light}
                 alt={'sidebar-logo'}
                 width={'100%'}
                 sx={{ opacity: isOpen ? 0 : 1, transition: 'all 0.1s ease-in-out' }}
@@ -175,6 +181,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout }: Navigatio
               <StyledFloatingNavigation
                 px={navigationPaddingX}
                 py={navigationPaddingY}
+                gradient={gradient}
                 spacing={isLargeOrLarger ? 8 : 4}
                 borderRadius={2}
                 width={navigationWidth}

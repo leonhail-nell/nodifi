@@ -499,12 +499,14 @@ export { GlassGuideVehicleSelector } from './GlassGuide/GlassGuideVehicleSelecto
 export { GlassGuideVehicleSpecification } from './GlassGuide/GlassGuideVehicleSpecification.component';
 
 // GroupSettings components
-export { GroupSettingColorEdit } from './GroupSettings/GroupSettingColorEdit.component';
 export { GroupSettingEquifax } from './GroupSettings/GroupSettingEquifax.component';
 export { GroupSettingSwitcher } from './GroupSettings/GroupSettingSwitcher.component';
 export { GroupSettingWidgetEdit } from './GroupSettings/GroupSettingWidgetEdit.component';
 export { GroupSettingWidgetEditScript } from './GroupSettings/GroupSettingWidgetEditScript.component';
+export { GroupThemeSettings } from './GroupSettings/GroupThemeSettings.component';
 export { LogoUpload } from './GroupSettings/LogoUpload.component';
+export { LogoUploadField } from './GroupSettings/LogoUploadField.component';
+export { SidebarPreview } from './GroupSettings/SidebarPreview.component';
 export { TopSixLenders } from './GroupSettings/TopSixLenders.component';
 
 // IntegrationSettings components

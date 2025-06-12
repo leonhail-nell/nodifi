@@ -7,10 +7,10 @@
 
     <title>{{ config('app.bundle_config.app_name') }}</title>
 
-    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon/afx-favicon.svg">
-    <link rel="alternate icon" href="/assets/img/favicon/afx-favicon.ico">
-    <link rel="apple-touch-icon" href="/assets/img/favicon/afx-apple-touch-icon.png">
-    <link rel="mask-icon" href="/assets/img/favicon/afx-favicon.svg" color="#201547">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon/favicon.svg">
+    <link rel="alternate icon" href="/assets/img/favicon/favicon.ico">
+    <link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
+    <link rel="mask-icon" href="/assets/img/favicon/favicon.svg" color="#201547">
 
     <script type="application/json" id="__APP_CONFIG__">
     {

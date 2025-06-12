@@ -38,14 +38,3 @@ export const navigationItems = [
     icon: AccountCircleOutlinedIcon,
   },
 ];
-
-export const afxLogos = {
-  small: {
-    light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
-    dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-mini.svg`,
-  },
-  large: {
-    light: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-light.svg`,
-    dark: `${import.meta.env.VITE_S3_URL}/img/asset-finance-exchange-dark.svg`,
-  },
-} as const;

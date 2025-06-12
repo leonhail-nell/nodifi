@@ -17,14 +17,14 @@ describe(DeleteLogoController::class, function () {
 
         Passport::actingAs($user->refresh());
 
-        deleteJson(route('api.v2.account-settings.group.logo.delete'))
+        deleteJson(route('api.v2.account-settings.group.logo.delete', ['type' => 'crm']))
             ->assertForbidden();
     });
 
     it('will prevent a non-authorised user from resetting the logo', function () {
         Passport::actingAs($this->resolveActor('user'));
 
-        deleteJson(route('api.v2.account-settings.group.logo.delete'))
+        deleteJson(route('api.v2.account-settings.group.logo.delete', ['type' => 'crm']))
             ->assertForbidden();
     });
 
@@ -32,7 +32,7 @@ describe(DeleteLogoController::class, function () {
         Passport::actingAs($user = $this->resolveActor('group_app_manager'));
         $user->defaultGroup->settings->theme->logoPath = 'logo.png';
 
-        deleteJson(route('api.v2.account-settings.group.logo.delete'))
+        deleteJson(route('api.v2.account-settings.group.logo.delete', ['type' => 'crm']))
             ->assertNoContent();
 
         expect($user->refresh()->defaultGroup)
@@ -43,7 +43,7 @@ describe(DeleteLogoController::class, function () {
         Passport::actingAs($user = $this->resolveActor('group_app_manager'));
         $user->defaultGroup->settings->theme->logoPath = null;
 
-        deleteJson(route('api.v2.account-settings.group.logo.delete'))
+        deleteJson(route('api.v2.account-settings.group.logo.delete', ['type' => 'crm']))
             ->assertNoContent();
 
         expect($user->refresh()->defaultGroup)

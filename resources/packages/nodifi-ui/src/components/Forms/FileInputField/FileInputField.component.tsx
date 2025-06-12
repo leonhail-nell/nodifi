@@ -15,7 +15,7 @@ interface FileInputFieldProps
   multiple?: boolean;
 }
 
-type FileInputAcceptType = 'image/*' | '.doc' | '.pdf' | 'image/png' | 'image/jpeg' | 'image/jpg';
+type FileInputAcceptType = 'image/*' | '.doc' | '.pdf' | 'image/png' | 'image/jpeg' | 'image/jpg' | 'image/svg+xml';
 
 export const FileInputField = forwardRef<HTMLDivElement | null, FileInputFieldProps>(
   (

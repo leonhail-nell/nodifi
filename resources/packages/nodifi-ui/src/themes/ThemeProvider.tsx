@@ -16,14 +16,31 @@ interface ThemeProviderProps {
     primary: SimplePaletteColorOptions;
     secondary: SimplePaletteColorOptions;
     tertiary: SimplePaletteColorOptions;
+    sidebar?: {
+      main: string;
+      contrast: string;
+      contrastText: string;
+    };
+    branding?: {
+      logos: {
+        small: {
+          light: string;
+          dark: string;
+        };
+        large: {
+          light: string;
+          dark: string;
+        };
+      };
+    };
   };
 }
 
 export const ThemeProvider = ({ children, paletteOverride }: ThemeProviderProps) => {
   const mode: ThemeMode = 'light';
 
-  const themeOptions: ThemeOptions = useMemo(
-    () => ({
+  const themeOptions: ThemeOptions = useMemo(() => {
+    return {
       palette: {
         ...palette[mode],
         ...(paletteOverride && paletteOverride),
@@ -31,9 +48,8 @@ export const ThemeProvider = ({ children, paletteOverride }: ThemeProviderProps)
       typography,
       breakpoints,
       shadows: shadows[mode],
-    }),
-    [paletteOverride]
-  );
+    };
+  }, [paletteOverride]);
 
   const defaultTheme = createTheme(themeOptions);
 
@@ -42,6 +58,7 @@ export const ThemeProvider = ({ children, paletteOverride }: ThemeProviderProps)
   return (
     <MUIThemeProvider theme={defaultTheme}>
       <CssBaseline />
+
       {children}
     </MUIThemeProvider>
   );

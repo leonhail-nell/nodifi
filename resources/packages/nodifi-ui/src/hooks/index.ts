@@ -1,9 +1,11 @@
 // Account Settings
+export { useDeleteGroupLogo } from './AccountSettings/useDeleteGroupLogo';
 export { useDeleteIntegration } from './AccountSettings/useDeleteIntegration';
-export { useDeleteLogo } from './AccountSettings/useDeleteLogo';
 export { useGetIntegration } from './AccountSettings/useGetIntegration';
 export { useGetIntegrations } from './AccountSettings/useGetIntegrations';
+export { useGroupTheme } from './AccountSettings/useGroupTheme';
 export { useSaveIntegration } from './AccountSettings/useSaveIntegration';
+export { useUpdateGroupTheme } from './AccountSettings/useUpdateGroupTheme';
 export { useUpdateTopSixLenders } from './AccountSettings/useUpdateTopSixLenders';
 export { useUploadLogo } from './AccountSettings/useUploadLogo';
 

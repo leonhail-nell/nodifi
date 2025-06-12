@@ -1,5 +1,5 @@
-import { afxLogos } from '@/constants';
 import { paths } from '@/routes/paths';
+import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { ForgotPasswordForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
@@ -7,6 +7,7 @@ import { useCallback } from 'react';
 
 const ForgotPasswordPage = () => {
   const { forgotPassword } = useAuth();
+  const theme = useTheme();
   const { mutate, isError, isSuccess, isLoading } = useMutation({
     mutationFn: ({ email }: { email: string }) => forgotPassword(email),
   });
@@ -27,7 +28,7 @@ const ForgotPasswordPage = () => {
       <ForgotPasswordForm
         backToLoginPath={paths.home.href()}
         onSubmit={handleSubmit}
-        brandLogo={afxLogos.large.dark}
+        brandLogo={theme.palette.branding.logos.large.dark}
         error={isError}
         showSent={isSuccess}
         isLoading={isLoading}

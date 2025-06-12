@@ -1,5 +1,5 @@
-import { afxLogos } from '@/constants';
 import { paths } from '@/routes/paths';
+import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { isValidationError, LoginForm, PageTitleMeta } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const theme = useTheme();
   const { mutate, error, isError, isLoading } = useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) => login(email, password),
   });
@@ -51,7 +52,7 @@ const LoginPage = () => {
         onLogin={handleLogin}
         forgotPasswordPath={paths.forgotPassword.href()}
         error={{ isError, message }}
-        brandLogo={afxLogos.large.dark}
+        brandLogo={theme.palette.branding.logos.large.dark}
         isLoading={isLoading}
       />
     </>

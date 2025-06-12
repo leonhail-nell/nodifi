@@ -72,7 +72,7 @@ export * from './Expenses.schema';
 export * from './FacilitySetup.schema';
 export * from './FinancialScorecard.schema';
 export * from './ForgotPassword.schema';
-export * from './GroupSettingColorEdit.schema';
+export * from './GroupSettingsTheme.schema';
 export * from './GroupSettingWidgetEdit.schema';
 export * from './IdInformation.schema';
 export * from './IncomeExpenseAdjustment.schema';

@@ -2,8 +2,7 @@ import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
-import { LayoutProvider, NotificationsProvider } from '@nodifi/ui';
-import { ThemeProvider } from '@nodifi/ui/src/themes';
+import { BrandThemeProvider, LayoutProvider, NotificationsProvider } from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactNode, useState } from 'react';
@@ -36,11 +35,11 @@ export const AppProvider = ({ children }: AppProviderProps) => {
         <ReactQueryDevtools />
         <AuthProvider>
           <I18nextProvider i18n={i18next}>
-            <ThemeProvider>
+            <BrandThemeProvider>
               <NotificationsProvider>
                 <LayoutProvider>{children}</LayoutProvider>
               </NotificationsProvider>
-            </ThemeProvider>
+            </BrandThemeProvider>
           </I18nextProvider>
         </AuthProvider>
       </QueryClientProvider>

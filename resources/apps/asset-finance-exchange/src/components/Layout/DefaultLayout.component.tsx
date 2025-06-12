@@ -1,23 +1,29 @@
-import { Stack } from '@mui/material';
+import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { FloatingNavigation } from '@nodifi/ui';
 import { Outlet } from 'react-router-dom';
-import { afxLogos, navigationItems } from '../../constants';
+import { navigationItems } from '../../constants';
 
 export const DefaultLayout = () => {
   const { logout } = useAuth();
+  const theme = useTheme();
 
   return (
     <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
       <Stack direction={'row'} flexGrow={1}>
         <Stack sx={{ zIndex: 5 }}>
           <FloatingNavigation
-            logos={afxLogos}
+            logos={theme.palette.branding.logos}
             pattern={`${import.meta.env.VITE_S3_URL}/img/x-graphic.svg`}
+            gradient={{
+              to: '#041817',
+              from: '#073433',
+            }}
             items={navigationItems}
             onLogout={() => logout()}
           />
         </Stack>
+
         <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>
           <Outlet />
         </Stack>

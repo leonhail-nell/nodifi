@@ -1,5 +1,5 @@
-import { afxLogos } from '@/constants';
 import { paths } from '@/routes/paths';
+import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { TwoFactorAuthenticationForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 const TwoFactorAuthenticationPage = () => {
   const { twoFactorChallenge } = useAuth();
+  const theme = useTheme();
   const navigate = useNavigate();
   const { mutateAsync, isError, isLoading } = useMutation({
     mutationFn: (codes: { code?: string; recoveryCode?: string }) => twoFactorChallenge(codes),
@@ -29,7 +30,7 @@ const TwoFactorAuthenticationPage = () => {
         backToLoginPath={paths.login.href()}
         recoveryCodePath={paths.twoFactorRecovery.href()}
         error={isError}
-        brandLogo={afxLogos.large.dark}
+        brandLogo={theme.palette.branding.logos.large.dark}
         isLoading={isLoading}
       />
     </>

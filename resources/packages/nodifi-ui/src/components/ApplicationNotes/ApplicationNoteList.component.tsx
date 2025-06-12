@@ -18,10 +18,10 @@ export const ApplicationNoteList = ({
 }: ApplicationNoteListProps) => {
   return (
     <Stack
+      spacing={1.5}
       sx={{
         paddingLeft: 2,
         paddingRight: 2,
-        spacing: 1.5,
         overflow: 'auto',
         flexDirection: 'column-reverse',
         paddingTop: 2,

@@ -1,4 +1,5 @@
 import { paths } from '@/routes';
+import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { isValidationError, LoginForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
@@ -8,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const theme = useTheme();
   const { mutate, error, isError } = useMutation({
     mutationFn: ({ email, password }: { email: string; password: string }) => login(email, password),
   });
@@ -45,7 +47,7 @@ const Login = () => {
       onLogin={handleLogin}
       forgotPasswordPath={paths.forgotPassword.href()}
       error={{ isError, message }}
-      brandLogo={`${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`}
+      brandLogo={theme.palette.branding.logos.large.dark}
     />
   );
 };

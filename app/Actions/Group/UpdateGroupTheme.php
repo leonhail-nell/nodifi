@@ -4,19 +4,29 @@ declare(strict_types=1);
 
 namespace App\Actions\Group;
 
-use App\Http\Requests\Pages\Settings\UpdateGroupThemeRequest;
+use App\Enums\BrandLogoPreference;
 use App\Models\Application\Group;
 
 class UpdateGroupTheme
 {
-    public function __invoke(UpdateGroupThemeRequest $request, Group $group)
-    {
-        $group->settings->theme->primaryColour = $request->primary_colour;
-        $group->settings->theme->secondaryColour = $request->secondary_colour;
-        $group->settings->theme->tertiaryColour = $request->tertiary_colour;
-        $group->settings->theme->sidebarColour = $request->sidebar_colour;
-        $group->settings->theme->sidebarTextColour = $request->sidebar_text_colour;
+    public function __invoke(
+        Group $group,
+        ?string $primaryColour,
+        ?string $secondaryColour,
+        ?string $tertiaryColour,
+        ?string $sidebarColour,
+        ?string $sidebarTextColour,
+        ?string $sidebarContrastColour,
+        ?BrandLogoPreference $sidebarLogoPreference,
+    ): bool {
+        $group->settings->theme->primaryColour = $primaryColour;
+        $group->settings->theme->secondaryColour = $secondaryColour;
+        $group->settings->theme->tertiaryColour = $tertiaryColour;
+        $group->settings->theme->sidebarColour = $sidebarColour;
+        $group->settings->theme->sidebarTextColour = $sidebarTextColour;
+        $group->settings->theme->sidebarContrastColour = $sidebarContrastColour;
+        $group->settings->theme->sidebarLogoPreference = $sidebarLogoPreference?->value;
 
-        $group->save();
+        return $group->save();
     }
 }

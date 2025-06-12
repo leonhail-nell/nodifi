@@ -238,11 +238,18 @@ export default {
       greaterThanZero: "{{field}} must be greater than 0",
       notEqualToZero: "{{field}} can not be 0",
     },
+    file: {
+      maxSize: "File size must be less than {{maxSize}}",
+      imageType: "File must be a valid image type",
+    },
     common: {
       required: "{{field}} is required",
       alreadySelected: "{{field}} is already selected",
       maximumSelected: "Can only select a maximum of {{max}} options",
       invalidFormat: "Invalid {{field}} format",
+    },
+    colourPicker: {
+      invalidHex: "Invalid hex colour format",
     },
   },
   notification: {

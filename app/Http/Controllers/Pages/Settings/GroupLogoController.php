@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages\Settings;
 
+use App\AccountSettings\Group\Enum\BrandLogoType;
 use App\Actions\Group\DeleteGroupLogo;
 use App\Actions\Group\UpdateGroupLogo;
 use App\Enums\NotificationType;
@@ -38,7 +39,7 @@ class GroupLogoController extends Controller
     {
         $this->authorize('update', $group);
 
-        $result = $deleteGroupLogo($group);
+        $result = $deleteGroupLogo($group, BrandLogoType::Crm);
 
         if (! $result) {
             return back()->withNotification(

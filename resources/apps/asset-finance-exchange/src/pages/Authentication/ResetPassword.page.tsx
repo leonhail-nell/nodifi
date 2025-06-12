@@ -1,5 +1,5 @@
-import { afxLogos } from '@/constants';
 import { paths } from '@/routes/paths';
+import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { PageTitleMeta, ResetPasswordForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
@@ -8,6 +8,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 const ResetPasswordPage = () => {
   const { resetPassword } = useAuth();
   const { token } = useParams();
+  const theme = useTheme();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const email = searchParams.get('email');
@@ -54,7 +55,7 @@ const ResetPasswordPage = () => {
 
       <ResetPasswordForm
         backToLoginPath={paths.home.href()}
-        brandLogo={afxLogos.large.dark}
+        brandLogo={theme.palette.branding.logos.large.dark}
         email={email}
         onPasswordReset={handlePasswordReset}
         error={isError}

@@ -11,6 +11,10 @@ import { Motion } from '../../Motion';
 
 interface StyledMobileNavigationProps {
   pattern?: string;
+  gradient?: {
+    to: string;
+    from: string;
+  };
 }
 
 interface StyledMobileNavigationItem {
@@ -19,8 +23,8 @@ interface StyledMobileNavigationItem {
 }
 
 const StyledMobileNavigation = styled(Stack, {
-  shouldForwardProp: (prop) => prop !== 'pattern',
-})<StyledMobileNavigationProps>(({ pattern }) => ({
+  shouldForwardProp: (prop) => prop !== 'pattern' && prop !== 'gradient',
+})<StyledMobileNavigationProps>(({ pattern, gradient }) => ({
   background: `url(${pattern})`,
   position: 'relative',
   '&::before': {
@@ -31,6 +35,9 @@ const StyledMobileNavigation = styled(Stack, {
     right: 0,
     bottom: 0,
     background: 'linear-gradient(to bottom, #041817, #073433)',
+    ...(gradient && {
+      background: `linear-gradient(to bottom, ${gradient.to}, ${gradient.from})`,
+    }),
     borderRadius: 'inherit',
     zIndex: -1,
   },
@@ -39,20 +46,19 @@ const StyledMobileNavigation = styled(Stack, {
 const StyledMobileNavigationItem = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'currentPage' && prop !== 'route',
 })<StyledMobileNavigationItem>(({ theme, currentPage, route }) => ({
-  p: 2,
   borderRadius: 1,
-  backgroundColor: currentPage && currentPage === route ? theme.palette.primary.main : 'transparent',
-  color: currentPage && currentPage === route ? theme.palette.primary.contrastText : '#ffffff',
+  backgroundColor: currentPage && currentPage === route ? theme.palette.sidebar.contrast : 'transparent',
+  color: currentPage && currentPage === route ? theme.palette.sidebar.main : theme.palette.sidebar.contrastText,
   alignItems: 'center',
   justifyContent: 'start',
   transition: 'all 0.1s ease-in-out',
   '&:hover': {
-    backgroundColor: theme.palette.primary.main,
-    color: theme.palette.primary.contrastText,
+    backgroundColor: theme.palette.sidebar.contrast,
+    color: theme.palette.sidebar.main,
   },
 }));
 
-export const MobileNavigation = ({ logos, pattern, items, onLogout }: NavigationProps) => {
+export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const { routeMatch: currentPage } = useRouteMatch(items.map((item) => item.route));
 
@@ -91,7 +97,7 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout }: Navigation
           zIndex: 1050,
         }}
       >
-        <StyledMobileNavigation height={'100vh'} width={'100%'} pattern={pattern}>
+        <StyledMobileNavigation height={'100vh'} width={'100%'} pattern={pattern} gradient={gradient}>
           <Stack direction={'row'} alignItems={'center'} paddingY={4} paddingX={1.5}>
             <IconButton onClick={() => setIsOpen((prev) => !prev)}>
               <Close fontSize={'large'} sx={{ color: 'mistyrose' }} />

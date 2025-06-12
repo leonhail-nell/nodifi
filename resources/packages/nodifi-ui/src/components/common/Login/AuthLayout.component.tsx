@@ -1,13 +1,15 @@
-import { Box, Stack } from '@mui/material';
+import { Box, Stack, useTheme } from '@mui/material';
 import { Outlet } from 'react-router-dom';
 
 export const AuthLayout = () => {
+  const theme = useTheme();
+
   return (
     <Stack direction={'row'} height={'100%'}>
       <Box
         width={'30%'}
         sx={{
-          backgroundColor: '#072221',
+          backgroundColor: theme.palette.tertiary.main,
           display: {
             md: 'block',
             xs: 'none',

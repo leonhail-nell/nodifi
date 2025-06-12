@@ -1,4 +1,5 @@
 import { paths } from '@/routes';
+import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
 import { ResetPasswordForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
@@ -6,6 +7,7 @@ import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 const ResetPassword = () => {
   const { resetPassword } = useAuth();
+  const theme = useTheme();
   const { token } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -50,7 +52,7 @@ const ResetPassword = () => {
       email={email}
       onPasswordReset={handlePasswordReset}
       error={isError}
-      brandLogo={`${import.meta.env.VITE_S3_URL}/img/lmg-asset-finance.svg`}
+      brandLogo={theme.palette.branding.logos.large.dark}
     />
   );
 };

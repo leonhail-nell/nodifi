@@ -17,4 +17,8 @@ export interface NavigationProps {
   open?: boolean;
   footer?: ReactNode;
   onLogout: () => void;
+  gradient?: {
+    to: string;
+    from: string;
+  };
 }

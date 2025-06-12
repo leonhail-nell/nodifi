@@ -1,5 +1,5 @@
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
-import { DefaultLayout } from '@/components/Layout/Default.component';
+import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { convertModule } from '@/utils';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';

@@ -45,4 +45,9 @@ export const QueryKeys = {
         [...QueryKeys.applications.enablement.all(application), 'individual-details'] as const,
     },
   },
+  accountSettings: {
+    group: {
+      theme: ['account-settings', 'group', 'theme'] as const,
+    },
+  },
 };
