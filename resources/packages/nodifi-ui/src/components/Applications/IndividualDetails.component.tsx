@@ -62,12 +62,6 @@ export const IndividualDetails = ({ application, applicantType }: IndividualDeta
               />
             )}
 
-            <Chip
-              size="small"
-              variant={IndividualDetailsStatusVariant[person.factFindStatus]}
-              label={`Fact Find: ${person.factFindStatus}`}
-            />
-
             {person.bidStatus && (
               <Chip
                 size="small"
