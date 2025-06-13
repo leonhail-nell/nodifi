@@ -1161,11 +1161,6 @@ parameters:
 			path: app/ApplicationForms/Expenses/Actions/UpdateLivingExpenses.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/Expenses/Data/LivingExpense.php
-
-		-
 			message: "#^Parameter \\#1 \\$kind of static method App\\\\Data\\\\KindData\\:\\:fromKind\\(\\) expects App\\\\Models\\\\Application\\\\Kind, App\\\\Models\\\\Application\\\\Kind\\|null given\\.$#"
 			count: 1
 			path: app/ApplicationForms/Expenses/Data/Responses/ExpenseData.php

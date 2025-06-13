@@ -1,0 +1,218 @@
+{
+  "dataVersion": 20190901,
+  "reference": "LMAA",
+  "submissionTime": "2025-05-29T11:27:18",
+  "banks": [],
+  "decisionMetrics": [
+    {
+      "id": "AD010",
+      "name": "AutomotiveMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "23.45"
+    },
+    {
+      "id": "AD011",
+      "name": "ChildrensRetailMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "67.12"
+    },
+    {
+      "id": "AD012",
+      "name": "EducationMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "12.34"
+    },
+    {
+      "id": "AD013",
+      "name": "GovernmentAndCouncilServicesMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "45.67"
+    },
+    {
+      "id": "AD014",
+      "name": "GroceriesMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "89.01"
+    },
+    {
+      "id": "AD015",
+      "name": "GymsAndOtherMembershipsMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "34.56"
+    },
+    {
+      "id": "AD016",
+      "name": "HealthMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "78.90"
+    },
+    {
+      "id": "DM061",
+      "name": "InsuranceDebitsOnlyMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "56.78"
+    },
+    {
+      "id": "AD018",
+      "name": "PersonalCareMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "90.12"
+    },
+    {
+      "id": "AD019",
+      "name": "PetCareMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "11.23"
+    },
+    {
+      "id": "AD021",
+      "name": "TelecommunicationsMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "54.32"
+    },
+    {
+      "id": "AD022",
+      "name": "TransportMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "76.54"
+    },
+    {
+      "id": "AD023",
+      "name": "UtilitiesMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "32.10"
+    },
+    {
+      "id": "AD027",
+      "name": "DiningOutMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "65.43"
+    },
+    {
+      "id": "AD028",
+      "name": "DepartmentStoresMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "21.09"
+    },
+    {
+      "id": "AD029",
+      "name": "EntertainmentMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "87.65"
+    },
+    {
+      "id": "DM143",
+      "name": "GamblingMonthlyDebitOnly",
+      "descriptor": "",
+      "type": "money",
+      "value": "43.21"
+    },
+    {
+      "id": "AD031",
+      "name": "DonationsMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "19.87"
+    },
+    {
+      "id": "AD032",
+      "name": "FinancialServicesMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "98.76"
+    },
+    {
+      "id": "AD033",
+      "name": "TravelMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "10.98"
+    },
+    {
+      "id": "AD034",
+      "name": "HomeImprovementMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "87.01"
+    },
+    {
+      "id": "AD035",
+      "name": "OnlineRetailAndSubscriptionServicesMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "23.09"
+    },
+    {
+      "id": "AD036",
+      "name": "RetailMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "56.01"
+    },
+    {
+      "id": "AD038",
+      "name": "SubscriptionTVMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "34.78"
+    },
+    {
+      "id": "DM001",
+      "name": "WagesMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "99.99"
+    },
+    {
+      "id": "DM002",
+      "name": "CentrelinkMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "88.88"
+    },
+    {
+      "id": "DM131",
+      "name": "RentDebitsExcludingStrata",
+      "descriptor": "",
+      "type": "money",
+      "value": "77.77"
+    },
+    {
+      "id": "TZ064",
+      "name": "RentCreditsSimpleAverage",
+      "descriptor": "",
+      "type": "money",
+      "value": "66.66"
+    },
+    {
+      "id": "DM020",
+      "name": "DishonoursMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "55.55"
+    },
+    {
+      "id": "DM027",
+      "name": "OverdrawnMonthly",
+      "descriptor": "",
+      "type": "money",
+      "value": "44.44"
+    }
+  ]
+}

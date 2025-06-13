@@ -8,6 +8,7 @@ use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,6 +21,7 @@ use Vinkla\Hashids\Facades\Hashids;
 
 /**
  * @property-read string $link
+ * @property-read string $title
  * @property-read bool $is_expired
  * @property-read \App\Models\Application\Business $business
  */
@@ -174,5 +176,31 @@ class BankStatementRequest extends Model
     protected function isExpired(): Attribute
     {
         return Attribute::get(fn () => $this->expires_at && Date::now()->isAfter($this->expires_at));
+    }
+
+    protected function title(): Attribute
+    {
+        return Attribute::get(fn () => vsprintf('%s - %s - %s', [
+            $this->statement_period->toLabel(),
+            $this->callback?->created_at?->format('d/m/Y'),
+            collect()
+                ->merge($this->individuals)
+                ->merge($this->businesses)
+                ->map->display_name
+                ->join(', '),
+        ]));
+    }
+
+    protected function scopeWhereCallbackExists(Builder $query): void
+    {
+        $query->whereHas('callback');
+    }
+
+    protected function scopeWhereHasSubjects(Builder $query, Collection $subjects): void
+    {
+        $query->where(fn (Builder $query2) => $query2
+            ->whereHas('individuals', fn ($query3) => $query3->whereIn('id', $subjects->map->id))
+            ->orWhereHas('businesses', fn ($query3) => $query3->whereIn('id', $subjects->map->id))
+        );
     }
 }

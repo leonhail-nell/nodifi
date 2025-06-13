@@ -45,15 +45,7 @@ class InsightsData extends Data
         );
 
         return new self(
-            title: vsprintf('%s - %s - %s', [
-                $request->statement_period->toLabel(),
-                $request->callback?->created_at?->format('d/m/Y'),
-                collect()
-                    ->merge($request->individuals)
-                    ->merge($request->businesses)
-                    ->map->display_name
-                    ->join(', '),
-            ]),
+            title: $request->title,
             wagesMonthly: $payload->findMetricAsMoney(
                 DecisionMetricId::WagesMonthly
             ),

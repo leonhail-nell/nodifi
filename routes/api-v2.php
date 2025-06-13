@@ -512,6 +512,12 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::prefix('bank-statements')->name('bank-statements.')->group(function () {
                     Route::get('/', BankStatements\GetBankStatementRequestsController::class)->name('index');
                     Route::post('/', BankStatements\SendBankStatementRequestController::class)->name('send');
+
+                    Route::prefix('living')->name('living.')->group(function () {
+                        Route::get('/mapped', BankStatements\GetMappedLivingExpensesController::class)->name('mapped');
+                        Route::post('/auto-apply', BankStatements\AutoApplyMappedLivingExpensesController::class)->name('auto-apply');
+                    });
+
                     Route::patch('/{bankStatementRequest}', BankStatements\UpdateBankStatementRequestController::class)->name('update');
                     Route::post('/{bankStatementRequest}/revoke', BankStatements\RevokeBankStatementRequestController::class)->name('revoke');
                 });

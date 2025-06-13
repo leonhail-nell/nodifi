@@ -25,9 +25,8 @@ class CollectInsights
             'individuals',
             'businesses',
         ])
-            ->whereHas('callback')
-            ->whereHas('individuals', fn ($query) => $query->whereIn('id', $people->map->id))
-            ->orWhereHas('businesses', fn ($query) => $query->whereIn('id', $businesses->map->id))
+            ->whereCallbackExists()
+            ->whereHasSubjects($people->merge($businesses))
             ->get()
             ->map(InsightsData::fromBankStatementRequest(...));
     }
