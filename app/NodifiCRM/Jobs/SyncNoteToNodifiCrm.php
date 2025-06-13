@@ -65,7 +65,6 @@ final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'body' => array_filter([
                 'Subject__c' => $this->brokerNote->subject ?: 'Broker Note',
                 'Note_Body__c' => $this->brokerNote->content ?: 'No text provided',
-                'Created_By__c' => data_get($salesforce->identity(), 'user_id', null),
                 'Related_Lead__c' => $opportunityId ? null : $leadId,
                 'Related_Opportunity__c' => $opportunityId,
                 'Is_Public__c' => $this->brokerNote->public,
