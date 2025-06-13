@@ -511,6 +511,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                 Route::prefix('bank-statements')->name('bank-statements.')->group(function () {
                     Route::get('/', BankStatements\GetBankStatementRequestsController::class)->name('index');
+                    Route::get('/insights', BankStatements\GetBankStatementInsightsController::class)->name('insights');
                     Route::post('/', BankStatements\SendBankStatementRequestController::class)->name('send');
 
                     Route::prefix('living')->name('living.')->group(function () {

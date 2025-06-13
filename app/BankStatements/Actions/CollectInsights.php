@@ -28,7 +28,9 @@ class CollectInsights
             ->whereCallbackExists()
             ->whereHasSubjects($people->merge($businesses))
             ->get()
-            ->map(InsightsData::fromBankStatementRequest(...));
+            ->sortByDesc('created_at')
+            ->map(InsightsData::fromBankStatementRequest(...))
+            ->values();
     }
 
     /**

@@ -90,6 +90,7 @@ export { useUpdateReferralSettings } from './AssetFinanceExchange/useUpdateRefer
 
 // Bank Statements
 export { useGetBankStatement } from './BankStatements/useGetBankStatement';
+export { useGetBankStatementInsights } from './BankStatements/useGetBankStatementInsights';
 export { useRevokeBankStatement } from './BankStatements/useRevokeBankStatement';
 export { useSendBankStatement } from './BankStatements/useSendBankStatement';
 export { useUpdateBankStatement } from './BankStatements/useUpdateBankStatement';

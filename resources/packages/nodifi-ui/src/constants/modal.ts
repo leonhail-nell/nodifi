@@ -71,4 +71,5 @@ export const Modal = {
   ApplicationNoteDrawer: 'application-note-drawer',
   MobileApplicationNoteDrawer: 'mobile-application-note-drawer',
   SendBankStatementRequestDrawer: 'send-bank-statement-request-drawer',
+  IllionInsightsDrawer: 'illion-insights-drawer',
 } as const;

@@ -142,6 +142,7 @@ describe(GetBankStatementRequestsController::class, function () {
                     ->has('existingRequests.0', fn (AssertableJson $json) => $json
                         ->has('id')
                         ->has('link')
+                        ->has('createdAt')
                         ->where('statementPeriod', StatementPeriod::NinetyDays->value)
                         ->where('requestType', RequestType::BusinessEntity->value)
                         ->where('isRevoked', false)
@@ -155,6 +156,7 @@ describe(GetBankStatementRequestsController::class, function () {
                     )->has('existingRequests.1', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->has('link')
+                    ->has('createdAt')
                     ->where('statementPeriod', StatementPeriod::OneHundredAndEightyDays->value)
                     ->where('requestType', RequestType::Individual->value)
                     ->where('isRevoked', false)
@@ -188,6 +190,7 @@ describe(GetBankStatementRequestsController::class, function () {
                     ->has('existingRequests.0', fn (AssertableJson $json) => $json
                         ->has('id')
                         ->has('link')
+                        ->has('createdAt')
                         ->where('statementPeriod', StatementPeriod::ThreeHundredAndSixtyFiveDays->value)
                         ->where('requestType', RequestType::Individual->value)
                         ->where('isRevoked', false)

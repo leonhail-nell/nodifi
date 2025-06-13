@@ -52,6 +52,7 @@ export { EditBidSecondaryLenderDrawer } from './Applications/EditBidSecondaryLen
 export { EditLenderSubmissionNotesDrawer } from './Applications/EditLenderSubmissionNotesDrawer/EditLenderSubmissionNotesDrawer.component';
 export { EmbeddedLoanDetailsDrawer } from './Applications/EditLoanDetailsDrawer/EmbeddedLoanDetailsDrawer.component';
 export { GenerateBrokerAcknowledgementDialog } from './Applications/GenerateBrokerAcknowledgementDialog.component';
+export { IllionInsightsDrawer } from './Applications/IllionInsightsDrawer/IllionInsightsDrawer.component';
 export { IndividualDetails } from './Applications/IndividualDetails.component';
 export { LenderLoanDetails } from './Applications/LenderLoanDetails.component';
 export { LoanPayoutDetails } from './Applications/LoanPayoutDetails.component';
@@ -381,6 +382,7 @@ export { PayeeDetailsForm } from './BrokerageAndOriginationFeeInvoice/PayeeDetai
 // Cards components
 export { ContactCard } from './Cards/ContactCard.component';
 export { EmptyCard } from './Cards/EmptyCard.component';
+export { IllionInsightsCard } from './Cards/IllionInsightsCard.component';
 export { NavigationCard } from './Cards/NavigationCard.component';
 export type { NavigationCardProps } from './Cards/NavigationCard.component';
 export { NavigationCardMenu } from './Cards/NavigationCardMenu.component';

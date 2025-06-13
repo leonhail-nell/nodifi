@@ -1,6 +1,8 @@
 import { Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
 import {
+  IllionInsightsCard,
+  IllionInsightsDrawer,
   PageContainer,
   PageContent,
   PageLoader,
@@ -8,11 +10,12 @@ import {
   ServicingMonthlyIncome,
   ServicingOverview,
 } from '../../components';
-import { useGetServicingDetails } from '../../hooks';
+import { useFeatureAccess, useGetServicingDetails } from '../../hooks';
 
 export const Servicing = () => {
   const { application } = useParams();
   const { isFetching } = useGetServicingDetails(application, { useErrorBoundary: true });
+  const { currentUser } = useFeatureAccess();
 
   if (isFetching) {
     return <PageLoader isLoading />;
@@ -21,6 +24,7 @@ export const Servicing = () => {
   return (
     <PageContainer disableGutters={true}>
       <PageContent spacing={2} marginBlock={2}>
+        {currentUser?.user?.features?.bankStatements && <IllionInsightsCard />}
         <ServicingOverview />
         <Typography variant={'h3'}>Monthly Income</Typography>
         <ServicingMonthlyIncome />
@@ -30,6 +34,7 @@ export const Servicing = () => {
           this opportunity.
         </Typography>
         <ServicingMonthlyExpenses />
+        <IllionInsightsDrawer />
       </PageContent>
     </PageContainer>
   );

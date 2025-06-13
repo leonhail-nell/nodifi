@@ -10,7 +10,9 @@ use App\Models\Application\BankStatementRequest;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use InvalidArgumentException;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class InsightsData extends Data
 {
     public function __construct(

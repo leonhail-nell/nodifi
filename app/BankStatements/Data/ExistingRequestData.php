@@ -8,7 +8,10 @@ use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\Data\Data;
 use App\Models\Application\BankStatementRequest;
+use DateTimeImmutable;
 use Illuminate\Support\Collection;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -24,6 +27,8 @@ final class ExistingRequestData extends Data
         public bool $isExpired,
         /** @var \Illuminate\Support\Collection<array-key, \App\BankStatements\Data\SubjectData> $subjects */
         public Collection $subjects,
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
+        public ?DateTimeImmutable $createdAt,
     ) {}
 
     public static function fromBankStatementRequest(BankStatementRequest $bankStatementRequest): self
@@ -34,6 +39,7 @@ final class ExistingRequestData extends Data
             sentViaSms: $bankStatementRequest->via_sms,
             statementPeriod: $bankStatementRequest->statement_period,
             requestType: $bankStatementRequest->request_type,
+            createdAt: $bankStatementRequest->created_at,
             isRevoked: $bankStatementRequest->is_revoked,
             isExpired: $bankStatementRequest->is_expired,
             subjects: self::mapSubjects($bankStatementRequest),

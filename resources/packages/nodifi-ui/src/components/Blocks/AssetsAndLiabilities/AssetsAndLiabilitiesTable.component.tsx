@@ -13,10 +13,15 @@ import {
 } from '@mui/material';
 import { isEmpty } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
+import {
+  AssetsAndLiabilitiesTableCategory,
+  IllionInsightsCard,
+  IllionInsightsDrawer,
+  KeyValue,
+  StyledTableRow,
+} from '../../../components';
 import { AssetsAndLiabilitiesTableColumnConfig, AssetsAndLiabilitiesTableSections } from '../../../constants';
-import { KeyValue } from '../../common/KeyValue.component';
-import { StyledTableRow } from '../../Tables/StyledTableRow.component';
-import { AssetsAndLiabilitiesTableCategory } from './AssetsAndLiabilitiesTableCategory.component';
+import { useFeatureAccess } from '../../../hooks';
 
 type AssetsAndLiabilitiesTableProps = {
   assetsLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData | null;
@@ -33,6 +38,7 @@ export const AssetsAndLiabilitiesTable = ({
   showHeaderTotals = false,
   showOwners = false,
 }: AssetsAndLiabilitiesTableProps) => {
+  const { currentUser } = useFeatureAccess();
   const sections = useMemo(
     () => [
       { name: AssetsAndLiabilitiesTableSections.Property, data: assetsLiabilities?.property },
@@ -87,7 +93,7 @@ export const AssetsAndLiabilitiesTable = ({
   );
 
   return (
-    <Stack spacing={1} flex={1} marginTop={1}>
+    <Stack spacing={2} flex={1} marginTop={1}>
       <Stack spacing={1} direction={'row'} justifyContent={showHeaderTotals ? 'space-between' : 'flex-end'}>
         {showHeaderTotals && (
           <Stack direction={'row'} spacing={6}>
@@ -111,6 +117,8 @@ export const AssetsAndLiabilitiesTable = ({
           </Button>
         )}
       </Stack>
+
+      <Stack direction={'row'}>{currentUser?.user?.features?.bankStatements && <IllionInsightsCard />}</Stack>
 
       <TableContainer data-testid={'asset-liabilities-table'}>
         <Table sx={{ tableLayout: 'fixed' }}>
@@ -175,6 +183,7 @@ export const AssetsAndLiabilitiesTable = ({
           )}
         </Table>
       </TableContainer>
+      <IllionInsightsDrawer />
     </Stack>
   );
 };
