@@ -54,6 +54,7 @@ it('syncs application information to a single opportunity without referrer group
                 'LoanTerm__c' => 72,
                 'BalloonAmount__c' => 999.99,
                 'ApprovalDate__c' => '2024-04-19',
+                'PartnerSplit__c' => 39000.0,
             ],
         ])->once();
     });
@@ -145,6 +146,7 @@ it('syncs application information to an opportunity with no settlement date', fu
                 'LoanTerm__c' => 60,
                 'BalloonAmount__c' => null,
                 'ApprovalDate__c' => '2024-04-19',
+                'PartnerSplit__c' => 39000.0,
             ],
         ])->once();
     });
@@ -270,6 +272,7 @@ it('maps a stage to valid substages', function () {
                 'LoanTerm__c' => 72,
                 'BalloonAmount__c' => 999.99,
                 'ApprovalDate__c' => null,
+                'PartnerSplit__c' => 39000.0,
             ],
         ])->once();
     });
@@ -460,6 +463,7 @@ it('syncs the a co-pilot application into NodifiCRM when both referrer and hub o
                 'LoanTerm__c' => 72,
                 'BalloonAmount__c' => 999.99,
                 'ApprovalDate__c' => null,
+                'PartnerSplit__c' => 0.0,
             ],
         ])->once();
     });

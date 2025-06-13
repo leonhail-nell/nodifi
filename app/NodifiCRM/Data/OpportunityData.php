@@ -20,6 +20,7 @@ final readonly class OpportunityData implements Arrayable
         public ?int $loanTerm,
         public ?float $balloon,
         public ?string $approvalDate,
+        public ?float $partnerSplit,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -34,6 +35,7 @@ final readonly class OpportunityData implements Arrayable
             loanTerm: $application->loan?->actual_term_months,
             balloon: $application->loan?->actual_balloon,
             approvalDate: $application->approval_date?->format('Y-m-d'),
+            partnerSplit: $application->actual_partner_split,
         );
     }
 
@@ -57,6 +59,7 @@ final readonly class OpportunityData implements Arrayable
             'LoanTerm__c' => $this->loanTerm,
             'BalloonAmount__c' => $this->balloon,
             'ApprovalDate__c' => $this->approvalDate,
+            'PartnerSplit__c' => $this->partnerSplit,
         ];
     }
 }
