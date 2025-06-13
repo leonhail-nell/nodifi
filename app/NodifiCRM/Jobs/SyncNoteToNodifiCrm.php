@@ -35,11 +35,11 @@ final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        $nodifiCrmId = data_get($salesforce->query(sprintf("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '%s'", $this->application->id)), 'records.0.Id')
-            ?: $this->application->lead?->nodifi_crm_reference;
+        $opportunityId = data_get($salesforce->query(sprintf("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '%s'", $this->application->id)), 'records.0.Id');
+        $leadId = $this->application->lead?->nodifi_crm_reference;
 
         throw_if(
-            is_null($nodifiCrmId),
+            is_null($opportunityId) && is_null($leadId),
             new RuntimeException('NodifiCRM ID is not set on the application or lead.'),
         );
 
@@ -56,8 +56,20 @@ final class SyncNoteToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'method' => 'POST',
             'body' => [
                 'ShareType' => 'V',
-                'LinkedEntityId' => $nodifiCrmId,
+                'LinkedEntityId' => $opportunityId ?: $leadId,
                 'ContentDocumentId' => data_get($noteResponse, 'id'),
             ]]);
+
+        $salesforce->sobjects('File_Note__c', [
+            'method' => 'POST',
+            'body' => array_filter([
+                'Subject__c' => $this->brokerNote->subject ?: 'Broker Note',
+                'Note_Body__c' => $this->brokerNote->content ?: 'No text provided',
+                'Created_By__c' => data_get($salesforce->identity(), 'user_id', null),
+                'Related_Lead__c' => $opportunityId ? null : $leadId,
+                'Related_Opportunity__c' => $opportunityId,
+                'Is_Public__c' => $this->brokerNote->public,
+            ]),
+        ]);
     }
 }

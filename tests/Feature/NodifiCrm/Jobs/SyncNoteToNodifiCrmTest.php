@@ -67,6 +67,10 @@ it('throws if no nodifiCrmId is present', function () {
 
 it('syncs note with various subject/content', function (string $subject, string $content) {
     $this->mockForrest(function (MockInterface $mock) use ($subject, $content) {
+        $mock->shouldReceive('identity')->andReturn([
+            'user_id' => 'zxc123',
+        ]);
+
         $mock->shouldReceive('query')->with("SELECT Id FROM Opportunity WHERE NodifiApplicationExternalID__c = '885043203943370752'")->andReturn([
             'totalSize' => 1,
             'done' => true,
@@ -94,6 +98,19 @@ it('syncs note with various subject/content', function (string $subject, string 
                 'ShareType' => 'V',
                 'LinkedEntityId' => 'abc123DEf',
                 'ContentDocumentId' => 'abc123DE4',
+            ],
+        ])->once()->andReturn([
+            'success' => true,
+        ]);
+
+        $mock->shouldReceive('sobjects')->with('File_Note__c', [
+            'method' => 'POST',
+            'body' => [
+                'Subject__c' => $subject ?: 'Broker Note',
+                'Note_Body__c' => $content ?: 'No text provided',
+                'Created_By__c' => 'zxc123',
+                'Related_Opportunity__c' => 'abc123DEf',
+                'Is_Public__c' => true,
             ],
         ])->once()->andReturn([
             'success' => true,
