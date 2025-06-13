@@ -6,7 +6,7 @@ namespace App\Quotes\Enums\Pepper;
 
 enum AssetCategory: string
 {
-    case Prime = 'PRIME';
+    case Primary = 'PRIMARY';
 
     case Secondary = 'SECONDARY';
 
@@ -15,7 +15,7 @@ enum AssetCategory: string
     public function toRateChart(): string
     {
         return match ($this) {
-            self::Prime => 'A',
+            self::Primary => 'A',
             self::Secondary => 'B',
             self::Tertiary => 'C',
         };

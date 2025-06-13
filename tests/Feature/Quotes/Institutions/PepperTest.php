@@ -30,10 +30,10 @@ describe(PepperCalculations::class, function () {
 
         expect($pepper)->getAssetCategory()->toBe($expected);
     })->with([
-        'Prime' => ['Motor Vehicle', '', AssetCategory::Prime],
+        'Prime' => ['Motor Vehicle', '', AssetCategory::Primary],
         'Secondary' => ['Other Equipment', 'Industrial Plant - Lathes, Presses, etc', AssetCategory::Secondary],
         'Tertiary' => ['Other Equipment', 'Medical Equipment', AssetCategory::Tertiary],
-        'No inputs' => ['', '', AssetCategory::Prime],
+        'No inputs' => ['', '', AssetCategory::Primary],
     ]);
 
     it('correctly gets the asset chart', function (

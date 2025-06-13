@@ -319,7 +319,7 @@ class Calculations implements Definitions
         $subAssetType = $this->input['sub_asset_type'];
 
         return match (true) {
-            $assetType !== 'Other Equipment' || $subAssetType === 'Material Handling - Fork Lifts, Scissor Lifts, etc' => AssetCategory::Prime,
+            $assetType !== 'Other Equipment' || $subAssetType === 'Material Handling - Fork Lifts, Scissor Lifts, etc' => AssetCategory::Primary,
             $subAssetType === 'Industrial Plant - Lathes, Presses, etc' => AssetCategory::Secondary,
             default => AssetCategory::Tertiary
         };
@@ -356,17 +356,17 @@ class Calculations implements Definitions
         } else {
             $allowableNaf = [
                 'A' => [
-                    'PRIME' => 250000,
+                    'PRIMARY' => 250000,
                     'SECONDARY' => 150000,
                     'TERTIARY' => 75000,
                 ],
                 'B' => [
-                    'PRIME' => 150000,
+                    'PRIMARY' => 150000,
                     'SECONDARY' => 100000,
                     'TERTIARY' => 55000,
                 ],
                 'C' => [
-                    'PRIME' => 40000,
+                    'PRIMARY' => 40000,
                     'SECONDARY' => 0,
                     'TERTIARY' => 0,
                 ],
@@ -382,7 +382,7 @@ class Calculations implements Definitions
     public function getMaxAllowableNAFPrivateSale()
     {
         switch ($this->getAssetCategory()) {
-            case AssetCategory::Prime:
+            case AssetCategory::Primary:
                 return 150000;
 
             case AssetCategory::Secondary:
@@ -602,7 +602,7 @@ class Calculations implements Definitions
             $this->brokerageLoading[$key]['max_earn_payment'] = CommonHelper::pmt($baseRate / 12, $actualTerm, $this->brokerageLoading[$key]['max_earn_naf'], $residualAmount, $paymentTerms);
             $this->brokerageLoading[$key]['max_rate_to_customer'] = round(CommonHelper::rate($actualTerm, $this->brokerageLoading[$key]['max_earn_payment'], $naf, $residualAmount, $paymentTerms) * 12, 2);
 
-            $earnRateList['Base Rate'] = round($this->brokerageLoading[$key]['max_rate_to_customer'], 4);
+            $earnRateList[] = round($this->brokerageLoading[$key]['max_rate_to_customer'], 4);
         }
 
         return $earnRateList;
