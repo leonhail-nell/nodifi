@@ -95,5 +95,5 @@ return [
         ],
     ],
 
-    'hub_ids_direct_opportunity_creation' => explode(',', env('HUBS_NODIFICRM_OPPORTUNITY_CREATION', '') ?: ''),
+    'hub_ids_direct_opportunity_creation' => array_filter(explode(',', env('HUBS_NODIFICRM_OPPORTUNITY_CREATION', '') ?: '')),
 ];

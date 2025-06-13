@@ -25,6 +25,12 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function handle(Client $salesforce): void
     {
+        if (filled($this->lead->nodifi_crm_reference)) {
+            Log::info('Lead already pushed to NodifiCRM, skipping duplicate push');
+
+            return;
+        }
+
         if ($this->preventLeadCreation($this->lead->form)) {
             return;
         }
