@@ -334,7 +334,7 @@ export const SendBankStatementRequestDrawer = () => {
           },
         },
       })}
-      size={BaseDrawerSizes.lg}
+      size={{ sx: BaseDrawerSizes.sm, md: BaseDrawerSizes.lg }}
       {...(selectedRecipient &&
         (sendBankStatementError || updateBankStatementError || revokeBankStatementError) && {
           alertProps: {
@@ -525,7 +525,7 @@ export const SendBankStatementRequestDrawer = () => {
                 errorMessage={errors.individuals?.message}
                 renderField={() => (
                   <>
-                    {recipientData.map((person) => (
+                    {recipientData.map((person, index) => (
                       <>
                         <Controller
                           name={`individuals`}
@@ -552,7 +552,7 @@ export const SendBankStatementRequestDrawer = () => {
                             />
                           )}
                         />
-                        <Divider />
+                        {index !== recipientData.length - 1 && <Divider />}
                       </>
                     ))}
                   </>
@@ -574,7 +574,7 @@ export const SendBankStatementRequestDrawer = () => {
                     control={control}
                     render={({ field }) => (
                       <RadioGroup {...field}>
-                        {businesses.map((business) => (
+                        {businesses.map((business, index) => (
                           <>
                             <FormControlLabel
                               value={business.id}
@@ -583,7 +583,7 @@ export const SendBankStatementRequestDrawer = () => {
                               key={business.id}
                               sx={{ px: 2 }}
                             />
-                            <Divider />
+                            {index !== businesses.length - 1 && <Divider />}
                           </>
                         ))}
                       </RadioGroup>
