@@ -52,10 +52,16 @@ it('returns broker and group information with the page', function () {
         ->withBusinessSubject($business);
 
     config(['services.bank_statements' => [
-        'iframe_url' => 'https://testing.test/',
-        'referral_code_90_days' => 'foo',
-        'referral_code_180_days' => 'bar',
-        'referral_code_365_days' => 'baz',
+        'multibank' => [
+            'iframe_url' => 'https://testing-multibank.test/',
+            'referral_code_90_days' => 'foo',
+            'referral_code_180_days' => 'bar',
+            'referral_code_365_days' => 'baz',
+        ],
+        'centrelink' => [
+            'iframe_url' => 'https://testing-centrelink.test/',
+            'referral_code' => 'lorem',
+        ],
     ]]);
 
     test()
@@ -64,6 +70,8 @@ it('returns broker and group information with the page', function () {
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('BankStatements')
+            ->where('multibankIframeUrl', fn ($value) => str_contains($value, 'https://testing-multibank.test/baz-'))
+            ->where('centrelinkIframeUrl', fn ($value) => str_contains($value, 'https://testing-centrelink.test/lorem-'))
             ->where('businesses', ['Four'])
             ->where('individuals', ['One Two Three'])
             ->where('brandColour', '#212121')

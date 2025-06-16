@@ -27,18 +27,25 @@ class BankStatementsPageController
 
         $group = $bankStatement->application?->group;
 
-        $iframeUrl = vsprintf('%s%s-%s', [
-            config('services.bank_statements.iframe_url'),
+        $multibankIframeUrl = vsprintf('%s%s-%s', [
+            config('services.bank_statements.multibank.iframe_url'),
             match ($bankStatement->statement_period) {
-                StatementPeriod::NinetyDays => config('services.bank_statements.referral_code_90_days'),
-                StatementPeriod::OneHundredAndEightyDays => config('services.bank_statements.referral_code_180_days'),
-                StatementPeriod::ThreeHundredAndSixtyFiveDays => config('services.bank_statements.referral_code_365_days'),
+                StatementPeriod::NinetyDays => config('services.bank_statements.multibank.referral_code_90_days'),
+                StatementPeriod::OneHundredAndEightyDays => config('services.bank_statements.multibank.referral_code_180_days'),
+                StatementPeriod::ThreeHundredAndSixtyFiveDays => config('services.bank_statements.multibank.referral_code_365_days'),
             },
             $hashId,
         ]);
 
+        $centrelinkIframeUrl = vsprintf('%s%s-%s', [
+            config('services.bank_statements.centrelink.iframe_url'),
+            config('services.bank_statements.centrelink.referral_code'),
+            $hashId,
+        ]);
+
         return Inertia::render('BankStatements', [
-            'iframeUrl' => $iframeUrl,
+            'multibankIframeUrl' => $multibankIframeUrl,
+            'centrelinkIframeUrl' => $centrelinkIframeUrl,
             'individuals' => $bankStatement
                 ->individuals
                 ->map->display_name,

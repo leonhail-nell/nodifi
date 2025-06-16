@@ -89,6 +89,7 @@ export { usePaginatedReferrals } from './AssetFinanceExchange/usePaginatedReferr
 export { useUpdateReferralSettings } from './AssetFinanceExchange/useUpdateReferralSettings';
 
 // Bank Statements
+export { useBankStatementsIframeResizer } from './BankStatements/useBankStatementsIframeResizer';
 export { useGetBankStatement } from './BankStatements/useGetBankStatement';
 export { useGetBankStatementInsights } from './BankStatements/useGetBankStatementInsights';
 export { useRevokeBankStatement } from './BankStatements/useRevokeBankStatement';
@@ -438,6 +439,7 @@ export { useNode } from './useNode';
 export { usePaginated } from './usePaginated';
 export { usePaginatedApplicationNotes } from './usePaginatedApplicationNotes';
 export { usePaginatedInfiniteScroll } from './usePaginatedInfiniteScroll';
+export { usePostMessages } from './usePostMessages';
 export { useRouteMatch } from './useRouteMatch';
 export { useRouter } from './useRouter';
 export { useServiceabilityCalculator } from './useServiceabilityCalculator';

@@ -264,9 +264,15 @@ return [
             'username' => env('BANK_STATEMENTS_AUTH_USERNAME', ''),
             'password' => env('BANK_STATEMENTS_AUTH_PASSWORD', ''),
         ],
-        'iframe_url' => env('BANK_STATEMENTS_IFRAME_URL', ''),
-        'referral_code_90_days' => env('BANK_STATEMENTS_REFERRAL_CODE_90_DAYS', ''),
-        'referral_code_180_days' => env('BANK_STATEMENTS_REFERRAL_CODE_180_DAYS', ''),
-        'referral_code_365_days' => env('BANK_STATEMENTS_REFERRAL_CODE_365_DAYS', ''),
+        'centrelink' => [
+            'iframe_url' => env('BANK_STATEMENTS_CENTRELINK_IFRAME_URL', ''),
+            'referral_code' => env('BANK_STATEMENTS_CENTRELINK_REFERRAL_CODE', ''),
+        ],
+        'multibank' => [
+            'iframe_url' => env('BANK_STATEMENTS_IFRAME_URL', ''),
+            'referral_code_90_days' => env('BANK_STATEMENTS_REFERRAL_CODE_90_DAYS', ''),
+            'referral_code_180_days' => env('BANK_STATEMENTS_REFERRAL_CODE_180_DAYS', ''),
+            'referral_code_365_days' => env('BANK_STATEMENTS_REFERRAL_CODE_365_DAYS', ''),
+        ],
     ],
 ];

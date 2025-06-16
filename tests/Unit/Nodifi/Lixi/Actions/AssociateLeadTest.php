@@ -3,7 +3,7 @@
 namespace Tests\Unit\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Application;
-use App\Models\Group;
+use App\Models\Application\Group;
 use App\Nodifi\Lixi\Actions\AssociateLead;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Content;

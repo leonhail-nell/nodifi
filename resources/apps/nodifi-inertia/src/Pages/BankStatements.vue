@@ -7,7 +7,8 @@
   defineOptions({ layout: PlainLayout });
 
   defineProps<{
-    iframeUrl: string,
+    multibankIframeUrl: string,
+    centrelinkIframeUrl: string,
     individuals: string[];
     businesses: string[];
     brandColour: string,
@@ -30,7 +31,8 @@
   <ReactWrapper
     :component="BankStatements"
     :data="{
-      iframeUrl,
+      multibankIframeUrl,
+      centrelinkIframeUrl,
       individuals,
       businesses,
       brandColour,

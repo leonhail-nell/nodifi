@@ -1,8 +1,11 @@
 import { Stack } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback } from 'react';
 import {
   BankStatementsBegin,
   BankStatementsCentrelink,
+  BankStatementsCentrelinkIframe,
+  BankStatementsComplete,
+  BankStatementsMultibankIframe,
   PageContainer,
   PageContent,
   PageHeader,
@@ -11,35 +14,35 @@ import {
 import { useStepper } from '../../hooks';
 
 interface BankStatementsProps {
-  iframeUrl: string;
+  multibankIframeUrl: string;
+  centrelinkIframeUrl: string;
   individuals: string[];
   businesses: string[];
 }
 
-export const BankStatements = ({ iframeUrl, individuals, businesses }: BankStatementsProps) => {
-  const [withCentrelink, setWithCentrelink] = useState(false);
-
-  const iframeUrlWithCentrelink = useMemo(
-    () => `${iframeUrl}?withCentrelink=${withCentrelink}`,
-    [iframeUrl, withCentrelink]
-  );
-
+export const BankStatements = ({
+  multibankIframeUrl,
+  centrelinkIframeUrl,
+  individuals,
+  businesses,
+}: BankStatementsProps) => {
   const stepper = useStepper({
     begin: {},
+    check: {},
     centrelink: {},
-    bankStatements: {},
+    multibank: {},
+    complete: {},
   });
 
   const handleBegin = useCallback(() => {
-    stepper.goTo(individuals.length ? 'centrelink' : 'bankStatements');
+    stepper.goTo(individuals.length ? 'check' : 'multibank');
   }, [individuals, stepper]);
 
-  const handleSelection = useCallback(
+  const handleCheck = useCallback(
     (selection: boolean) => {
-      setWithCentrelink(selection);
-      stepper.goToNext();
+      stepper.goTo(selection ? 'centrelink' : 'multibank');
     },
-    [stepper, setWithCentrelink]
+    [stepper]
   );
 
   return (
@@ -54,13 +57,28 @@ export const BankStatements = ({ iframeUrl, individuals, businesses }: BankState
             <BankStatementsBegin onBegin={handleBegin} individuals={individuals} businesses={businesses} />
           )}
 
-          {stepper.isCurrent('centrelink') && (
-            <BankStatementsCentrelink onSelection={handleSelection} individuals={individuals} />
+          {stepper.isCurrent('check') && (
+            <BankStatementsCentrelink onSelection={handleCheck} individuals={individuals} />
           )}
 
-          {stepper.isCurrent('bankStatements') && (
-            <iframe width="100%" height="100%" src={iframeUrlWithCentrelink}></iframe>
+          {stepper.isCurrent('centrelink') && (
+            <BankStatementsCentrelinkIframe
+              url={centrelinkIframeUrl}
+              individuals={individuals}
+              onComplete={() => stepper.goToNext()}
+            />
           )}
+
+          {stepper.isCurrent('multibank') && (
+            <BankStatementsMultibankIframe
+              url={multibankIframeUrl}
+              individuals={individuals}
+              businesses={businesses}
+              onComplete={() => stepper.goToNext()}
+            />
+          )}
+
+          {stepper.isCurrent('complete') && <BankStatementsComplete />}
         </Stack>
       </PageContent>
     </PageContainer>

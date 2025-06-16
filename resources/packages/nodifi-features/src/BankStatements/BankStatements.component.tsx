@@ -9,7 +9,8 @@ import {
 } from '@nodifi/ui';
 
 interface BankStatementsProps {
-  iframeUrl: string;
+  multibankIframeUrl: string;
+  centrelinkIframeUrl: string;
   individuals: string[];
   businesses: string[];
   brandColour: string;
@@ -26,7 +27,8 @@ interface BankStatementsProps {
 }
 
 export const BankStatements = ({
-  iframeUrl,
+  multibankIframeUrl,
+  centrelinkIframeUrl,
   individuals,
   businesses,
   brandColour,
@@ -85,7 +87,12 @@ export const BankStatements = ({
             </Stack>
           }
         >
-          <BankStatementsPage iframeUrl={iframeUrl} individuals={individuals} businesses={businesses} />
+          <BankStatementsPage
+            multibankIframeUrl={multibankIframeUrl}
+            centrelinkIframeUrl={centrelinkIframeUrl}
+            individuals={individuals}
+            businesses={businesses}
+          />
         </ClientExperiencePageLayout>
       )}
     </ThemeProvider>
