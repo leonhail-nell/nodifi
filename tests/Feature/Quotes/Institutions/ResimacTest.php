@@ -20,7 +20,7 @@ describe(Resimac::class, function () {
     it('correctly match rates', function () {
         test()->travelTo('2025-03-11');
 
-        ResimacBaseRate::truncate();
+        ResimacBaseRate::query()->delete();
         ResimacBaseRate::create([
             'category' => 'Primary Assets',
             'loan_size' => '$5 - $250k',

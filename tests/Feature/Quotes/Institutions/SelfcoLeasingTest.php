@@ -20,7 +20,7 @@ describe(SelfcoLeasing::class, function () {
     it('correctly match rates', function () {
         test()->travelTo('2025-03-11');
 
-        SelfcoBaseRate::truncate();
+        SelfcoBaseRate::query()->delete();
         SelfcoBaseRate::create([
             'category' => 'Property Owner',
             'asset_type' => 'Primary and Auto',

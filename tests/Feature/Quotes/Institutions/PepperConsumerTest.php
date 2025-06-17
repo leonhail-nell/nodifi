@@ -20,7 +20,7 @@ beforeEach(function () {
 
 describe(PepperConsumer::class, function () {
     it('correctly matches rates', function () {
-        PepperConsumerBaseRate::truncate();
+        PepperConsumerBaseRate::query()->delete();
         PepperConsumerBaseRate::create([
             'category' => 'Motor Vehicles',
             'tier' => 'C',
@@ -36,7 +36,7 @@ describe(PepperConsumer::class, function () {
     });
 
     it('correctly matches rates for Bid Brokers', function () {
-        PepperConsumerBaseRate::truncate();
+        PepperConsumerBaseRate::query()->delete();
         PepperConsumerBaseRate::create([
             'category' => 'Motor Vehicles (BID Broker)',
             'tier' => 'C',

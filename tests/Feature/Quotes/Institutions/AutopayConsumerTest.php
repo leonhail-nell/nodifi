@@ -52,7 +52,7 @@ describe(Calculations::class, function () {
     ]);
 
     it('will calculate the maximum rate and rate loadings for an asset broker', function () {
-        AutopayBaseRate::truncate();
+        AutopayBaseRate::query()->delete();
         AutopayBaseRate::create([
             'loan_type' => LoanType::Consumer,
             'broker_type' => BrokerType::AssetBroker,
@@ -70,7 +70,7 @@ describe(Calculations::class, function () {
     });
 
     it('will calculate the maximum rate for an asset broker', function () {
-        AutopayBaseRate::truncate();
+        AutopayBaseRate::query()->delete();
         AutopayBaseRate::create([
             'loan_type' => LoanType::Consumer,
             'broker_type' => BrokerType::AssetBroker,
@@ -88,7 +88,7 @@ describe(Calculations::class, function () {
     });
 
     it('gets the correct rate for a non-asset broker', function () {
-        AutopayBaseRate::truncate();
+        AutopayBaseRate::query()->delete();
         AutopayBaseRate::create([
             'loan_type' => LoanType::Consumer,
             'broker_type' => BrokerType::MortgageBroker,

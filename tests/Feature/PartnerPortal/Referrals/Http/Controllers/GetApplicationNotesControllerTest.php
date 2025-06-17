@@ -88,7 +88,7 @@ describe(GetApplicationNotesController::class, function () {
     });
 
     it('paginates the results', function () {
-        Note::truncate();
+        Note::query()->delete();
 
         Note::factory()
             ->count(20)
@@ -115,7 +115,7 @@ describe(GetApplicationNotesController::class, function () {
     });
 
     it('allows user to specify custom per_page amount', function () {
-        Note::truncate();
+        Note::query()->delete();
 
         Note::factory()
             ->count(20)

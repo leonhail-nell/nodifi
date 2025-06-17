@@ -12,7 +12,7 @@ uses(
 )->group('Quotes');
 
 beforeEach(function () {
-    AutopayBaseRate::truncate();
+    AutopayBaseRate::query()->delete();
 });
 
 describe(AutopayBaseRate::class, function () {

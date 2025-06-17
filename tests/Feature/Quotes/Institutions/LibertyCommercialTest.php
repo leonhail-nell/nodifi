@@ -19,7 +19,7 @@ describe(LibertyCommercial::class, function () {
     it('correctly matches rate', function () {
         test()->travelTo('2025-03-31');
 
-        LibertyCommercialBaseRate::truncate();
+        LibertyCommercialBaseRate::query()->delete();
         LibertyCommercialBaseRate::create([
             'tier' => 'AA',
             'max_ltv' => 150,
@@ -41,7 +41,7 @@ describe(LibertyCommercial::class, function () {
     ) {
         test()->travelTo('2025-05-09');
 
-        LibertyCommercialBaseRate::truncate();
+        LibertyCommercialBaseRate::query()->delete();
         LibertyCommercialBaseRate::create($dbRate);
 
         $liberty = new Calculations(Input::fromArray($inputs));

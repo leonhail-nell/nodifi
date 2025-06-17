@@ -19,7 +19,7 @@ describe(WisrAuto::class, function () {
     it('correctly handles null credit score range', function () {
         test()->travelTo('2025-03-03');
 
-        WisrAutoBaseRate::truncate();
+        WisrAutoBaseRate::query()->delete();
         WisrAutoBaseRate::create([
             'category' => 'Home Owner',
             'comprehensive' => '450',

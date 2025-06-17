@@ -20,7 +20,7 @@ beforeEach(function () {
 
 describe(AMMF::class, function () {
     it('should be quotable', function () {
-        AmmfBaseRate::truncate();
+        AmmfBaseRate::query()->delete();
         AmmfBaseRate::create([
             'asset_type' => 'Consumer Marine & Motorcycle',
             'criteria' => 'Standard',

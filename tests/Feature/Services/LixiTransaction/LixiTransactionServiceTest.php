@@ -532,7 +532,7 @@ it('identifies a tick n flick company application', function () {
         'person_1_middle_name' => null,
         'person_1_last_name' => 'Miayo',
         'person_1_email' => 'company.1@nodifi.com.au',
-        'person_1_mobile' => null,
+        'person_1_mobile' => '',
         'person_1_other_phone' => '0400000000',
         'person_1_part' => Part::director()->value,
         'purchase_1_purchase_price' => null,
