@@ -195,6 +195,7 @@ const ReferralHubData: App.ReferralHubs.Data.ReferralHubData = {
   ],
   email: null,
   phone: null,
+  priority: null,
 };
 
 describe('getReferralHubFeesData function', () => {

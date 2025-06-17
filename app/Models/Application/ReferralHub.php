@@ -45,6 +45,7 @@ class ReferralHub extends Model
         'description' => 'string',
         'enterprise_ids' => 'array',
         'requires_credit_licensing' => 'boolean',
+        'priority' => 'integer',
     ];
 
     public function agreements(): HasMany

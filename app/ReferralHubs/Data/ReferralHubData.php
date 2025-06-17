@@ -33,6 +33,7 @@ class ReferralHubData extends Data
         public readonly Collection $fees,
         public readonly ?string $email,
         public readonly ?string $phone,
+        public readonly ?int $priority,
     ) {}
 
     public static function fromReferralHub(ReferralHub $referralHub, ?User $user = null): self
@@ -55,6 +56,7 @@ class ReferralHubData extends Data
                     : ReferralFeeData::fromReferralHub($referralHub),
                 email: $referralHub->email ?: $referralHub->group->email,
                 phone: $referralHub->phone ?: $referralHub->group->phone,
+                priority: $referralHub->priority,
             );
         }
 
@@ -71,6 +73,7 @@ class ReferralHubData extends Data
             fees: ReferralFeeData::fromReferralHub($referralHub),
             email: $referralHub->email ?: $referralHub->group->email,
             phone: $referralHub->phone ?: $referralHub->group->phone,
+            priority: $referralHub->priority,
         );
     }
 }
