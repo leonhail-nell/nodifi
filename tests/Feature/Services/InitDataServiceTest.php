@@ -396,7 +396,7 @@ dataset('defaultFlowProvider', function () {
 
     yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-3'];
 
-    yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-1'];
+    yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-2'];
 
     yield 'Money 3' => ['lender-submission-money-3', 'lender-submission-money-3-1'];
 });

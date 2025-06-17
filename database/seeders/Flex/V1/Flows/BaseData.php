@@ -745,6 +745,11 @@ class BaseData
             'config' => 'common/lender-submission-pepper-4.json',
         ],
         [
+            'slug' => 'lender-submission-pepper-5',
+            'description' => 'Lender submission flows for pepper lender. Added listener to Button2',
+            'config' => 'common/lender-submission-pepper-5.json',
+        ],
+        [
             'slug' => 'lender-submission-morris-1',
             'description' => 'Lender submission flows for morris lender',
             'config' => 'common/lender-submission-morris-1.json',
@@ -753,6 +758,11 @@ class BaseData
             'slug' => 'lender-submission-wisr-1',
             'description' => 'Lender submission flows for wisr lender',
             'config' => 'common/lender-submission-wisr-1.json',
+        ],
+        [
+            'slug' => 'lender-submission-wisr-2',
+            'description' => 'Lender submission flows for wisr lender',
+            'config' => 'common/lender-submission-wisr-2.json',
         ],
         [
             'slug' => 'lender-submission-money-place-1',
@@ -878,6 +888,11 @@ class BaseData
             'slug' => 'b2c-consumer-1-finances-1',
             'description' => 'B2C full application for consumer asset loans finances sub flow.',
             'config' => 'b2c/b2c-consumer-1-finances-1.json',
+        ],
+        [
+            'slug' => 'b2c-consumer-1-finances-2',
+            'description' => 'B2C full application for consumer asset loans finances sub flow v2.',
+            'config' => 'b2c/b2c-consumer-1-finances-2.json',
         ],
 
         // version 7 flow

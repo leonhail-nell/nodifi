@@ -83,7 +83,7 @@ return [
         ],
 
         'b2c-consumer-1-finances-1' => [
-            'default' => 'b2c-consumer-1-finances-1',
+            'default' => 'b2c-consumer-1-finances-2',
         ],
 
         'b2c-consumer-personal-6' => [
@@ -139,7 +139,7 @@ return [
         ],
 
         'lender-submission-pepper' => [
-            'default' => 'lender-submission-pepper-4',
+            'default' => 'lender-submission-pepper-5',
         ],
 
         'lender-submission-morris' => [
@@ -147,7 +147,7 @@ return [
         ],
 
         'lender-submission-wisr' => [
-            'default' => 'lender-submission-wisr-1',
+            'default' => 'lender-submission-wisr-2',
         ],
 
         'lender-submission-money-place' => [
