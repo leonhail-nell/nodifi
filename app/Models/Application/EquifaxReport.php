@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property \App\Nodifi\Money\Money|null $price
+ * @property string|null $description
  */
 class EquifaxReport extends Model
 {
@@ -75,6 +76,18 @@ class EquifaxReport extends Model
         return Attribute::make(
             get: fn ($value) => is_null($value) ? $value : Money::make($value / 100),
             set: fn (?Money $value) => is_null($value) ? $value : $value->getMinorAmount()->toInt(),
+        );
+    }
+
+    protected function description(): Attribute
+    {
+        return Attribute::get(
+            fn ($value) => match (true) {
+                is_null($this->application) => $value,
+                $this->report_type === ReportType::Apply,
+                $this->report_type === ReportType::CommercialApply => filled($this->name) ? sprintf('%s - %s', $this->name, $value) : $value,
+                default => $value,
+            },
         );
     }
 }

@@ -36,7 +36,7 @@ final class EquifaxReportRowData extends Data
             id: $report->id,
             reportType: $report->report_type,
             name: $report->name ?: '',
-            description: $report->description ?: '',
+            description: $report->getRawOriginal('description') ?: '',
             status: $report->status,
             downloadLink: self::downloadLink($report),
             createdAt: $report->created_at ?: CarbonImmutable::now(),
