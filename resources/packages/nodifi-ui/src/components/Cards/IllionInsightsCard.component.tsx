@@ -9,9 +9,9 @@ import { Logo } from '../common/Logo.component';
 export const IllionInsightsCard = () => {
   const { application } = useParams();
   const [open] = useModal(Modal.IllionInsightsDrawer);
-  const { data: insightsData } = useGetBankStatementInsights(application, !!application);
+  const { data: insightsData, isLoading, isSuccess } = useGetBankStatementInsights(application, !!application);
 
-  if (insightsData && insightsData.length === 0) return;
+  if (isLoading || (isSuccess && insightsData.length === 0)) return;
 
   return (
     <IllionThemeProvider>
