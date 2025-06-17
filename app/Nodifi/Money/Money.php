@@ -175,10 +175,14 @@ class Money extends AbstractMoney
         );
 
         return static::make(match ($new) {
+            Frequency::daily() => $normaliser->toDaily(),
             Frequency::weekly() => $normaliser->toWeekly(),
             Frequency::fortnightly() => $normaliser->toFortnightly(),
             Frequency::monthly() => $normaliser->toMonthly(),
+            Frequency::quarterly() => $normaliser->toQuarterly(),
+            Frequency::halfYearly() => $normaliser->toHalfYearly(),
             Frequency::annual() => $normaliser->toAnnual(),
+            Frequency::structured() => $normaliser->toStructured(),
             default => new RuntimeException("Cannot normalise unsupported frequency `{$new}`.")
         });
     }

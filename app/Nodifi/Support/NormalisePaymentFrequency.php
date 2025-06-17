@@ -63,4 +63,36 @@ class NormalisePaymentFrequency
 
         return round((float) bcmul((string) $this->amount, (string) $this->frequency->annualMultiplier(), 3), 2);
     }
+
+    public function toQuarterly(): float
+    {
+        if (is_null($this->frequency)) {
+            return 0.00;
+        }
+
+        return round((float) bcdiv((string) $this->toAnnual(), '4', 3), 2);
+    }
+
+    public function toHalfYearly(): float
+    {
+        if (is_null($this->frequency)) {
+            return 0.00;
+        }
+
+        return round((float) bcdiv((string) $this->toAnnual(), '2', 3), 2);
+    }
+
+    public function toDaily(): float
+    {
+        if (is_null($this->frequency)) {
+            return 0.00;
+        }
+
+        return round((float) bcdiv((string) $this->toAnnual(), '365', 3), 2);
+    }
+
+    public function toStructured(): float
+    {
+        return $this->toMonthly();
+    }
 }
