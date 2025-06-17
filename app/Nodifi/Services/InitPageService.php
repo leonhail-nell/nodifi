@@ -162,6 +162,7 @@ class InitPageService extends Service
                     'broker_type',
                     'credit_license_source',
                     'review_link',
+                    'destination_group_id',
                 ],
             ],
             [
@@ -187,6 +188,7 @@ class InitPageService extends Service
                     'broker_type',
                     'credit_license_source',
                     'review_link',
+                    'destination_group_id',
                 ],
             ],
             [

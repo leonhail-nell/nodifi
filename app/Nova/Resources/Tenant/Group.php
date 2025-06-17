@@ -14,6 +14,7 @@ use App\Models\Application\Lender;
 use App\Nova\Actions\Tenants\CreateDefaultAgreements;
 use App\Nova\Resource;
 use App\Rules\Abn;
+use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
@@ -174,6 +175,8 @@ class Group extends Resource
             HasMany::make('ReferralHubAgreements', 'agreements', ReferralHubAgreement::class)
                 ->hideWhenCreating()
                 ->hideWhenUpdating(),
+
+            BelongsTo::make('Destination Group', resource: Group::class)->searchable(),
 
             DateTime::make('Created At')
                 ->readonly()

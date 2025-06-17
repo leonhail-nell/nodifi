@@ -61,9 +61,9 @@ class AssociateLead extends LixiAction
             'finance_for_business_purposes' => $this->isFinanceForBusinessPurposes($loanType) ? 'Yes' : 'No',
             'person_1_first_name' => $this->contactFirstName(),
             'person_1_last_name' => $this->contactLastName(),
-            'person_1_email' => $this->contactEmail(),
-            'person_1_mobile' => $this->contactMobile(),
-            'person_1_other_phone' => $this->applicant->contactOther(),
+            'person_1_email' => $this->contactEmail() ?: null,
+            'person_1_mobile' => $this->contactMobile() ?: null,
+            'person_1_other_phone' => $this->applicant->contactOther() ?: null,
             'person_1_part' => $this->applicant->isBusiness() ? Part::director()->value : Part::applicant()->value,
             'purchase_1_purchase_price' => collect(
                 $this->getPackage()->application()->loanDetails

@@ -44,8 +44,6 @@ class TenantDatabaseState
 
     public static function name(): string
     {
-        $token = (string) ParallelTesting::token();
-
         return 'nodifi';
     }
 

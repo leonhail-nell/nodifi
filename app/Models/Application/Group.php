@@ -72,6 +72,10 @@ class Group extends Model implements LodataReadonly
     // base `route`
     public $baseRoute = 'groups';
 
+    public static $excludeFromSchemaAttributes = [
+        'destination_group_id',
+    ];
+
     protected $fillable = [
         'name',
         'group_type',
@@ -114,6 +118,7 @@ class Group extends Model implements LodataReadonly
         'can_own_applications' => 'integer',
         'parent_id' => 'string',
         'organisation_id' => 'string',
+        'destination_group_id' => 'string',
         'active_theme_id' => 'string',
         'active_email_theme_id' => 'string',
         'created_at' => 'datetime',
@@ -171,6 +176,11 @@ class Group extends Model implements LodataReadonly
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
+    }
+
+    public function destinationGroup(): BelongsTo
+    {
+        return $this->belongsTo(Group::class);
     }
 
     public function themes(): BelongsToMany

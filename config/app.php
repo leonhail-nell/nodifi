@@ -15,11 +15,11 @@ return [
 
     'nodifi_cloud_protocol' => env('APP_NODIFI_CLOUD_PROTOCOL', 'https'),
 
-    'afx_domains' => array_merge(explode(',', env('AFX_DOMAINS') ?: ''), ['assetfinanceexchange.com.au', 'assetfinance.exchange']),
+    'afx_domains' => array_merge(array_filter(explode(',', env('AFX_DOMAINS') ?: '')), ['assetfinanceexchange.com.au', 'assetfinance.exchange', 'asset-finance-exchange.test']),
 
-    'nodifi_domains' => array_merge(explode(',', env('NODIFI_DOMAINS') ?: ''), ['nodifiportal']),
+    'nodifi_domains' => array_merge(array_filter(explode(',', env('NODIFI_DOMAINS') ?: '')), ['nodifi-portal.test']),
 
-    'partner_portal_domains' => array_merge(explode(',', env('PARTNER_PORTAL_DOMAINS') ?: ''), ['partner-portal.test']),
+    'introducer_portal_domains' => array_merge(array_filter(explode(',', env('INTRODUCER_PORTAL_DOMAINS') ?: '')), ['introducer-portal.test']),
 
     'aliases' => Facade::defaultAliases()->merge([
         'NodifiData' => App\Nodifi\Facades\NodifiData::class,

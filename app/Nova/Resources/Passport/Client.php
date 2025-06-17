@@ -52,7 +52,7 @@ class Client extends Resource
 
             BelongsTo::make('User', resource: User::class),
 
-            BelongsToMany::make('Groups', resource: Group::class),
+            BelongsToMany::make('Groups', resource: Group::class)->searchable(),
 
             Text::make('Name'),
 

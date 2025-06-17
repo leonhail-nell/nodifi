@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Models\Application\Platform;
+
+final class PlatformController
+{
+    public function __invoke(Platform $platform)
+    {
+        return match (true) {
+            $platform->isNodifi() => view('nodifi'),
+            $platform->isAfx() => view('afx'),
+            $platform->isIntroducer() => view('partner-portal'),
+            default => abort(404),
+        };
+    }
+}

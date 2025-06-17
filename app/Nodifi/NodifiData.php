@@ -10,4 +10,9 @@ class NodifiData
     {
         return App::isProduction();
     }
+
+    public function isInStaging(): bool
+    {
+        return App::environment('stg') === true;
+    }
 }

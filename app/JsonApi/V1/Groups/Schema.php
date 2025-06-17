@@ -20,6 +20,7 @@ class Schema extends BaseSchema
             'service-plan-name',
             'broker-type',
             'credit-license-source',
+            'destination-group-id',
         ]);
     }
 

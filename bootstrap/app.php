@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\IdentifyRequest;
+use App\Http\Middleware\ResolvePlatformContext;
 use App\Providers\AppServiceProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -22,30 +24,20 @@ return Application::configure(basePath: dirname(__DIR__))
                 'universal',
                 'tenant',
                 'web',
+                ResolvePlatformContext::class,
             ])->group(__DIR__.'/../routes/tenant.php');
 
-            if (isAfx()) {
-                Route::middleware([
+            foreach ([
+                ...array_filter(config('app.nodifi_domains')),
+                ...array_filter(config('app.afx_domains')),
+                ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.introducer_portal_domains') ?: [])),
+            ] as $domain) {
+                Route::domain($domain)->middleware([
                     'universal',
-                    'tenant',
                     'web',
-                ])->group(__DIR__.'/../routes/asset-finance-exchange.php');
-            }
-
-            if (isNodifiPortal()) {
-                Route::middleware([
-                    'universal',
-                    'tenant',
-                    'web',
-                ])->group(__DIR__.'/../routes/nodifi-portal.php');
-            }
-
-            if (isPartnerPortal()) {
-                Route::middleware([
-                    'universal',
-                    'tenant',
-                    'web',
-                ])->group(__DIR__.'/../routes/partner-portal.php');
+                    ResolvePlatformContext::class,
+                    IdentifyRequest::class,
+                ])->group(__DIR__.'/../routes/platform.php');
             }
 
             if (isInertia()) {

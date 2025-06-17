@@ -141,6 +141,8 @@ jobs:
       QUOTES_DB_DATABASE: test_quotes
       DB_USERNAME: root
       DB_PASSWORD: root
+      APP_DB_USERNAME: root
+      APP_DB_PASSWORD: root
       CENTRAL_DB_PASSWORD: root
       QUOTES_DB_USERNAME: root
       QUOTES_DB_PASSWORD: root
@@ -184,6 +186,7 @@ jobs:
           APP_ENV: testing
           BITS_EPOCH: "2017-06-15"
           DB_HOST: 127.0.0.1
+          APP_DB_HOST: 127.0.0.1
           CENTRAL_DB_HOST: 127.0.0.1
           NOWFINANCE_URL: https://nowfinance.lender.test
           NOWFINANCE_TOKEN_KEY: default-token-key

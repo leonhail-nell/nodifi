@@ -28,7 +28,7 @@ return [
         '*.3nodificloud.com',
         '*.dev-nodifi.com.au',
         '*.asset-finance-exchange.test',
-        '*.partner-portal.test',
+        '*.introducer-portal.test',
     ]))->filter()->toArray(),
 
     'excepted_routes' => [

@@ -37,6 +37,8 @@
         <server name="DB_USERNAME" value="root"/>
         <server name="DB_DATABASE" value="test_central"/>
         <server name="CENTRAL_DB_DATABASE" value="test_central"/>
+        <server name="APP_DB_DATABASE" value="test_bd8115f0-0911-4b08-abe4-ffb4e880082c" />
+        <server name="APP_DB_USERNAME" value="root" />
         <server name="QUOTES_DB_DATABASE" value="test_quotes"/>
         <server name="CENTRAL_DOMAIN" value="localhost"/>
         <server name="CENTRAL_DB_USERNAME" value="root"/>

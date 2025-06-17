@@ -19,14 +19,18 @@ class ParallelTestingProvider extends ServiceProvider
     {
         // Migrate the central database connection, before the parallel process split occurs.
         ParallelTesting::setUpProcess(function (int $token) {
-            Artisan::call('migrate');
+            foreach (['central', 'quotes'] as $name) {
+                $database = "test_{$name}_test_{$token}";
 
-            // Ensure that a tokenised quotes database exists.
-            $quotesDatabase = "test_quotes_test_{$token}";
-            Schema::dropDatabaseIfExists($quotesDatabase);
-            Schema::createDatabase($quotesDatabase);
+                DB::purge($name);
 
-            config()->set('database.connections.quotes.database', "test_quotes_test_{$token}");
+                Schema::dropDatabaseIfExists($database);
+                Schema::createDatabase($database);
+
+                config()->set("database.connections.{$name}.database", $database);
+
+                DB::reconnect($name);
+            }
 
             Artisan::call('migrate:fresh', [
                 '--database' => 'quotes',
@@ -34,6 +38,11 @@ class ParallelTestingProvider extends ServiceProvider
                 '--seed' => true,
                 '--seeder' => QuotesSystemSeeder::class,
             ]);
+
+            // The 'app' connection should connect to the tokenised tenant
+            DB::purge('app');
+            config()->set('database.connections.app.database', "test_tenant_{$token}");
+            DB::reconnect('app');
         });
 
         // Migrate the tokenised databases.
@@ -49,19 +58,20 @@ class ParallelTestingProvider extends ServiceProvider
 
             // Make sure we're pointing to the tokenised quotes database
             DB::purge('quotes');
+            DB::purge('app');
 
             config()->set('database.connections.central.database', "test_central_test_{$token}");
             config()->set('database.connections.quotes.database', "test_quotes_test_{$token}");
+            config()->set('database.connections.app.database', "test_tenant_{$token}");
 
             DB::reconnect();
             DB::reconnect('quotes');
+            DB::reconnect('app');
 
             // If this isn't a tenanted test case, don't do crazy things on the central table.
             if (! $testCase instanceof TenantedTestCase) {
                 return;
             }
-
-            DB::beginTransaction();
 
             $tenant = Tenant::firstOrCreate([
                 'id' => TenantDatabaseState::id(),
