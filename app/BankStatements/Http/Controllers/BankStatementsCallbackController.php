@@ -33,6 +33,7 @@ class BankStatementsCallbackController
 
         BankStatementCallback::forceCreate([
             'bank_statement_request_id' => $bankStatement?->id,
+            'referral_code' => $request->referralCode(),
             'raw_data' => $json?->getContent(),
         ]);
 

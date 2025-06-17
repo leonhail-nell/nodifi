@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
@@ -23,7 +23,7 @@ use Vinkla\Hashids\Facades\Hashids;
  * @property-read string $link
  * @property-read string $title
  * @property-read bool $is_expired
- * @property-read \App\Models\Application\Business $business
+ * @property-read \App\Models\Application\BankStatementCallback|null $callback
  */
 class BankStatementRequest extends Model
 {
@@ -65,9 +65,9 @@ class BankStatementRequest extends Model
         ]);
     }
 
-    public function callback(): HasOne
+    public function callbacks(): HasMany
     {
-        return $this->hasOne(BankStatementCallback::class)->oldest();
+        return $this->hasMany(BankStatementCallback::class)->oldest();
     }
 
     public function forPeriod(StatementPeriod $statementPeriod): self
@@ -154,6 +154,15 @@ class BankStatementRequest extends Model
         return $this->belongsToMany(Business::class, 'bank_statement_request_business_subjects');
     }
 
+    protected function callback(): Attribute
+    {
+        return Attribute::get(fn () => $this
+            ->callbacks
+            ->reject(fn ($callback) => is_null($callback->raw_data) || $callback->asDto()?->isCentrelink())
+            ->first()
+        );
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Models\Application\Business, never>
      */
@@ -193,7 +202,10 @@ class BankStatementRequest extends Model
 
     protected function scopeWhereCallbackExists(Builder $query): void
     {
-        $query->whereHas('callback');
+        $query->whereHas('callbacks', fn (Builder $subquery) => $subquery
+            ->whereNot('referral_code', config('services.bank_statements.centrelink.referral_code'))
+            ->whereNotNull('raw_data')
+        );
     }
 
     protected function scopeWhereHasSubjects(Builder $query, Collection $subjects): void

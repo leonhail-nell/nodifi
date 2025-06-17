@@ -27,7 +27,7 @@ it('generates insights for a person', function () {
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person]));
 
-    $bankStatement->callback()->save(BankStatementCallback::factory()
+    $bankStatement->callbacks()->save(BankStatementCallback::factory()
         ->withRawData()
         ->create()
     );
@@ -62,12 +62,12 @@ it('generates insights for an application', function () {
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person2]));
 
-    $bankStatement1->callback()->save(BankStatementCallback::factory()
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
         ->withRawData()
         ->create()
     );
 
-    $bankStatement2->callback()->save(BankStatementCallback::factory()
+    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
         ->withRawData()
         ->create()
     );
@@ -98,12 +98,12 @@ it('generates insights for a business application', function () {
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withBusinessSubject($business);
 
-    $bankStatement1->callback()->save(BankStatementCallback::factory()
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
         ->withRawData()
         ->create()
     );
 
-    $bankStatement2->callback()->save(BankStatementCallback::factory()
+    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
         ->withRawData()
         ->create()
     );
@@ -126,7 +126,7 @@ it('maps the decision metrics to 180 day insights', function () {
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person]));
 
-    $bankStatement->callback()->save(BankStatementCallback::factory()
+    $bankStatement->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/bank-of-statements-180-days')
         ->create()
     );
@@ -167,7 +167,7 @@ it('maps the decision metrics to 90 day insights', function () {
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person]));
 
-    $bankStatement->callback()->save(BankStatementCallback::factory()
+    $bankStatement->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/bank-of-statements-90-days')
         ->create()
     );
@@ -224,7 +224,7 @@ it('genereates a readable title for the insights data', function () {
         ->withIndividualSubjects(collect([$person1, $person2]))
         ->withBusinessSubject($business);
 
-    $bankStatement->callback()->save(BankStatementCallback::factory()
+    $bankStatement->callbacks()->save(BankStatementCallback::factory()
         ->withRawData()
         ->create()
     );

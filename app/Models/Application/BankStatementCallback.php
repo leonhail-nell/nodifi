@@ -13,10 +13,12 @@ class BankStatementCallback extends Model
     use HasFactory;
 
     protected $fillable = [
+        'referral_code',
         'raw_data',
     ];
 
     protected $casts = [
+        'referral_code' => 'string',
         'raw_data' => 'encrypted',
     ];
 

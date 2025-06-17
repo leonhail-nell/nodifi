@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\BankStatements\Enums\StatementPeriod;
 use App\Models\Application\Application;
+use App\Models\Application\BankStatementCallback;
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
@@ -58,5 +59,58 @@ describe(BankStatementRequest::class, function () {
             ->withIndividualSubjects(collect([$person]));
 
         expect($request)->statement_period->toBe(StatementPeriod::ThreeHundredAndSixtyFiveDays);
+    });
+
+    it('returns the first multibank callback that was recieved and excludes other data', function () {
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->create();
+
+        $person = $application->people->first();
+
+        $bankStatement = tap(BankStatementRequest::sendToIndividualOnApplication($person, $application)
+            ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays))
+            ->save();
+
+        Date::setTestNow('2025-04-04');
+
+        // Callbacks that have been recieved since the original callback are omitted.
+        $bankStatement->callbacks()->save(BankStatementCallback::factory()
+            ->withRawData('bank-statements/bank-of-statements-90-days')
+            ->create([
+                'id' => 111,
+            ])
+        );
+
+        Date::setTestNow('2025-03-03');
+
+        $bankStatement->callbacks()->save(BankStatementCallback::factory()
+            ->withRawData('bank-statements/bank-of-statements-90-days')
+            ->create([
+                'id' => 222,
+            ])
+        );
+
+        Date::setTestNow('2025-02-02');
+
+        // Callbacks with no data are omitted.
+        $bankStatement->callbacks()->save(BankStatementCallback::factory()
+            ->create([
+                'id' => 333,
+            ])
+        );
+
+        Date::setTestNow('2025-01-01');
+
+        // Centrelink data is omitted.
+        config(['services.bank_statements.centrelink.referral_code' => 'LMDD']);
+        $bankStatement->callbacks()->save(BankStatementCallback::factory()
+            ->withRawData('bank-statements/centrelink')
+            ->create([
+                'id' => 444,
+            ])
+        );
+
+        expect($bankStatement->callback->id)->toBe(222);
     });
 });

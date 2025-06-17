@@ -68,12 +68,12 @@ it("maps bank statement values to the application's living expenses", function (
         ->forPeriod(StatementPeriod::OneHundredAndEightyDays)
         ->withIndividualSubjects(collect([$person2]));
 
-    $bankStatement1->callback()->save(BankStatementCallback::factory()
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/bank-of-statements-90-days')
         ->create()
     );
 
-    $bankStatement2->callback()->save(BankStatementCallback::factory()
+    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
         ->withRawData()
         ->create()
     );
@@ -153,12 +153,12 @@ it("maps bank statement values to a person's living expenses when a `personId` i
         ->forPeriod(StatementPeriod::OneHundredAndEightyDays)
         ->withIndividualSubjects(collect([$person2]));
 
-    $bankStatement1->callback()->save(BankStatementCallback::factory()
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/bank-of-statements-90-days')
         ->create()
     );
 
-    $bankStatement2->callback()->save(BankStatementCallback::factory()
+    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
         ->withRawData()
         ->create()
     );
@@ -240,7 +240,7 @@ it('maps all decision metrics', function () {
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person1]));
 
-    $bankStatement1->callback()->save(BankStatementCallback::factory()
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/all-monthly-decision-metrics')
         ->create()
     );

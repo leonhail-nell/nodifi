@@ -56,4 +56,9 @@ class Payload
             ->findMetric($id)
             ?->asFloat() ?: 0;
     }
+
+    public function isCentrelink(): bool
+    {
+        return $this->reference === config('services.bank_statements.centrelink.referral_code');
+    }
 }

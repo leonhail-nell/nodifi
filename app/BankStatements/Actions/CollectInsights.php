@@ -21,7 +21,7 @@ class CollectInsights
         Collection $businesses,
     ) {
         return BankStatementRequest::with([
-            'callback',
+            'callbacks',
             'individuals',
             'businesses',
         ])

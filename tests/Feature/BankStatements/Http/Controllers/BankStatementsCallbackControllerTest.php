@@ -51,7 +51,7 @@ it('creates a new callback record when the callback is revieved', function () {
         ])
         ->assertNoContent();
 
-    expect($bankStatement->refresh()->callback->created_at->timestamp)
+    expect($bankStatement->refresh()->callbacks->first()->created_at->timestamp)
         ->not->toBeNull()
         ->toBe(now()->timestamp);
 });
@@ -82,6 +82,7 @@ it('stores the raw data in the database as encrypted json', function () {
     expect($bankStatement->refresh()->callback)
         ->raw_data->not->toBeNull()
         ->raw_data->toBe(test()->fixture('bank-statements/lmaa-lee-testing-bank-of-statements', false))
+        ->referral_code->toBe('TEST')
         ->asDto()->toBeInstanceOf(Payload::class);
 });
 

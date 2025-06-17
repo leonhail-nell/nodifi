@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\BankStatements\Enums\StatementPeriod;
+use App\BankStatements\Http\Controllers\GetBankStatementInsightsController;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementCallback;
 use App\Models\Application\BankStatementRequest;
@@ -17,7 +18,7 @@ use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)->group('BankStatements');
 
-describe(GetBankStatementRequestsController::class, function () {
+describe(GetBankStatementInsightsController::class, function () {
     it('returns a list of insights newest first', function () {
         $actor = $this->resolveActor('user');
 
@@ -67,12 +68,12 @@ describe(GetBankStatementRequestsController::class, function () {
             ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
             ->withIndividualSubjects(collect([$person1]));
 
-        $bankStatement1->callback()->save(BankStatementCallback::factory()
+        $bankStatement1->callbacks()->save(BankStatementCallback::factory()
             ->withRawData()
             ->create()
         );
 
-        $bankStatement2->callback()->save(BankStatementCallback::factory()
+        $bankStatement2->callbacks()->save(BankStatementCallback::factory()
             ->withRawData()
             ->create()
         );

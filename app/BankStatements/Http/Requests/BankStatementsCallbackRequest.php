@@ -22,4 +22,11 @@ class BankStatementsCallbackRequest extends FormRequest
 
         return (string) (Arr::first(Hashids::decode($hash ?? '')) ?? '');
     }
+
+    public function referralCode(): string
+    {
+        return Str::of($this->input(self::REFERRER_CODE))
+            ->explode('-')
+            ->first() ?: '';
+    }
 }

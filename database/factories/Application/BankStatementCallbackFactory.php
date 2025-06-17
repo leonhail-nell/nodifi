@@ -22,6 +22,7 @@ class BankStatementCallbackFactory extends Factory
     public function withRawData(string $fixture = ''): self
     {
         return $this->state([
+            'referral_code' => 'LMAA',
             'raw_data' => $this->fixture($fixture ?: 'bank-statements/lmaa-lee-testing-bank-of-statements', false),
         ]);
     }

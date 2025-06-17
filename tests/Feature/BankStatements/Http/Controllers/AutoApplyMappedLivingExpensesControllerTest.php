@@ -74,12 +74,12 @@ it('applies the latest bank statement data to the living expenses', function () 
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person1, $person2]));
 
-    $bankStatement1->callback()->save(BankStatementCallback::factory()
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/bank-of-statements-90-days')
         ->create()
     );
 
-    $bankStatement2->callback()->save(BankStatementCallback::factory()
+    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/all-monthly-decision-metrics')
         ->create()
     );
@@ -91,64 +91,19 @@ it('applies the latest bank statement data to the living expenses', function () 
     ]))
         ->assertNoContent();
 
-    expect($application->expenses->first->isLivingExpense()->livingExpenses->map(fn ($expense) => [
+    expect($application->expenses->first->isLivingExpense()->livingExpenses->sortBy('type.value')->values()->map(fn ($expense) => [
         'type' => $expense->type,
         'amount' => $expense->amount->toFloat(),
         'frequency' => $expense->frequency->value,
     ])->all())->toEqual([
-        [
-            'type' => LivingExpenseType::Electricity,
-            'amount' => 32.1,
-            'frequency' => Frequency::monthly()->value,
-        ],
-        [
-            'type' => LivingExpenseType::PhoneAndInternet,
-            'amount' => 54.32,
-            'frequency' => Frequency::monthly()->value,
-        ],
-        [
-            'type' => LivingExpenseType::PayTvAndStreamingServices,
-            'amount' => 34.78,
-            'frequency' => Frequency::monthly()->value,
-        ],
-        [
-            'type' => LivingExpenseType::OtherInsurance,
-            'amount' => 56.78,
-            'frequency' => Frequency::monthly()->value,
-        ],
-        [
-            'type' => LivingExpenseType::PrivateSchooling,
-            'amount' => 12.34,
-            'frequency' => Frequency::monthly()->value,
-        ],
-        [
-            'type' => LivingExpenseType::MotorVehicleMaintenance,
-            'amount' => 23.45,
-            'frequency' => Frequency::monthly()->value,
-        ],
-        [
-            'type' => LivingExpenseType::GroceriesFoodAndAlcohol,
-            'amount' => 89.01,
-            'frequency' => Frequency::monthly()->value,
-        ],
         [
             'type' => LivingExpenseType::ClothingAndPersonalCare,
             'amount' => 257.43,
             'frequency' => Frequency::monthly()->value,
         ],
         [
-            'type' => LivingExpenseType::MedicalAndHealth,
-            'amount' => 78.9,
-            'frequency' => Frequency::monthly()->value,
-        ],
-        [
-            'type' => LivingExpenseType::RecreationAndEntertainment,
-            'amount' => 187.64,
-            'frequency' => Frequency::monthly()->value,
-        ],
-        [
-            'type' => LivingExpenseType::HolidaysAndTravel,
-            'amount' => 10.98,
+            'type' => LivingExpenseType::Electricity,
+            'amount' => 32.1,
             'frequency' => Frequency::monthly()->value,
         ],
         [
@@ -157,8 +112,38 @@ it('applies the latest bank statement data to the living expenses', function () 
             'frequency' => Frequency::monthly()->value,
         ],
         [
-            'type' => LivingExpenseType::PublicTransportAndParking,
-            'amount' => 76.54,
+            'type' => LivingExpenseType::GroceriesFoodAndAlcohol,
+            'amount' => 89.01,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::HolidaysAndTravel,
+            'amount' => 10.98,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::MedicalAndHealth,
+            'amount' => 78.9,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::MotorVehicleMaintenance,
+            'amount' => 23.45,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::OtherGeneralLiving,
+            'amount' => 251.31,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::OtherInsurance,
+            'amount' => 56.78,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::PayTvAndStreamingServices,
+            'amount' => 34.78,
             'frequency' => Frequency::monthly()->value,
         ],
         [
@@ -167,8 +152,23 @@ it('applies the latest bank statement data to the living expenses', function () 
             'frequency' => Frequency::monthly()->value,
         ],
         [
-            'type' => LivingExpenseType::OtherGeneralLiving,
-            'amount' => 251.31,
+            'type' => LivingExpenseType::PhoneAndInternet,
+            'amount' => 54.32,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::PrivateSchooling,
+            'amount' => 12.34,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::PublicTransportAndParking,
+            'amount' => 76.54,
+            'frequency' => Frequency::monthly()->value,
+        ],
+        [
+            'type' => LivingExpenseType::RecreationAndEntertainment,
+            'amount' => 187.64,
             'frequency' => Frequency::monthly()->value,
         ],
     ]);
@@ -220,12 +220,12 @@ it("applies the latest bank statement data to a single person's living expenses"
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person1, $person2]));
 
-    $bankStatement1->callback()->save(BankStatementCallback::factory()
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/bank-of-statements-90-days')
         ->create()
     );
 
-    $bankStatement2->callback()->save(BankStatementCallback::factory()
+    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/all-monthly-decision-metrics')
         ->create()
     );
@@ -285,12 +285,12 @@ it('creates living expense records if non exist', function () {
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person1, $person2]));
 
-    $bankStatement1->callback()->save(BankStatementCallback::factory()
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/bank-of-statements-90-days')
         ->create()
     );
 
-    $bankStatement2->callback()->save(BankStatementCallback::factory()
+    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
         ->withRawData('bank-statements/all-monthly-decision-metrics')
         ->create()
     );
