@@ -8,6 +8,7 @@ use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
@@ -228,46 +229,9 @@ trait BidPDF
                     $borrower[$name]['address_history'][] = ['address' => $occupancy->address->complete, 'date' => $date, 'status' => $residential_status];
                 }
 
-                // employment history
-                $incomes = $person->incomes()->orderBy('start_date', 'desc')->get();
-
-                $borrower[$name]['employment_history'] = Helpers::getDataArrayFormat('situation');
-
-                foreach ($incomes as $income) {
-                    // $address = $income->address()->first();
-
-                    $from = null;
-
-                    switch ($income->income_situation) {
-                        case 'Current':
-                        case 'Secondary':
-                            $from = Helpers::getDateFormat($income->start_date).' - '.$income->income_situation;
-
-                            break;
-
-                        default:
-                            $from = Helpers::getDateFormat($income->start_date).' - '.Helpers::getDateFormat($income->end_date);
-
-                            break;
-                    }
-
-                    $borrower[$name]['employment_history'][$income->income_situation][] =
-                        [
-                            'record_type' => Helpers::getKindNames($income),
-                            'job_title' => $income->job_title,
-                            'employer_name' => $income->employer_name,
-                            'from' => $from,
-                            'employment_situation' => $income->income_situation,
-                            'employer_job_status' => $income->employment_job_status,
-                            // 'address' => [
-                            //         (!empty($address)) ? self::getAddress($address) : null // NOTE: PAYG Income has no address
-                            //     ]
-                        ];
-                }
+                $borrower[$name]['employment_history'] = self::mapEmploymentHistory($person);
             }
         }
-
-        // dd($borrower);
 
         return $borrower;
     }
@@ -689,5 +653,30 @@ trait BidPDF
         $kind = $loan->kind()->first();
 
         return ($kind->name == 'Individual' && $loan->personal_loan_reason != null) ? 'Personal Loan' : 'Consumer Asset';
+    }
+
+    private static function mapEmploymentHistory(Person $person): array
+    {
+        return collect($person->incomes)
+            ->sortByDesc('start_date')
+            ->mapToGroups(function ($income) {
+                $isOngoing = in_array($income->income_situation, ['Current', 'Secondary']);
+
+                $from = $isOngoing
+                    ? Helpers::getDateFormat($income->start_date).' - Current'
+                    : Helpers::getDateFormat($income->start_date).' - '.Helpers::getDateFormat($income->end_date);
+
+                return [
+                    $income->income_situation => [
+                        'record_type' => Helpers::getKindNames($income),
+                        'job_title' => $income->job_title,
+                        'employer_name' => $income->entityName(),
+                        'from' => $from,
+                        'employment_situation' => $income->income_situation,
+                        'employer_job_status' => $income->employment_job_status,
+                    ],
+                ];
+            })
+            ->toArray();
     }
 }
