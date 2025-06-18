@@ -32,7 +32,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <QueryClientProvider client={queryClient}>
-        <ReactQueryDevtools />
+        <ReactQueryDevtools position={'bottom-right'} />
         <AuthProvider>
           <I18nextProvider i18n={i18next}>
             <BrandThemeProvider>

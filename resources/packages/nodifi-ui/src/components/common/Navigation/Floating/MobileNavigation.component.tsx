@@ -24,8 +24,9 @@ interface StyledMobileNavigationItem {
 
 const StyledMobileNavigation = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'pattern' && prop !== 'gradient',
-})<StyledMobileNavigationProps>(({ pattern, gradient }) => ({
+})<StyledMobileNavigationProps>(({ theme, pattern, gradient }) => ({
   background: `url(${pattern})`,
+  backgroundColor: theme.palette.sidebar.main,
   position: 'relative',
   '&::before': {
     content: '""',
@@ -34,7 +35,6 @@ const StyledMobileNavigation = styled(Stack, {
     left: 0,
     right: 0,
     bottom: 0,
-    background: 'linear-gradient(to bottom, #041817, #073433)',
     ...(gradient && {
       background: `linear-gradient(to bottom, ${gradient.to}, ${gradient.from})`,
     }),
@@ -46,7 +46,6 @@ const StyledMobileNavigation = styled(Stack, {
 const StyledMobileNavigationItem = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'currentPage' && prop !== 'route',
 })<StyledMobileNavigationItem>(({ theme, currentPage, route }) => ({
-  borderRadius: 1,
   backgroundColor: currentPage && currentPage === route ? theme.palette.sidebar.contrast : 'transparent',
   color: currentPage && currentPage === route ? theme.palette.sidebar.main : theme.palette.sidebar.contrastText,
   alignItems: 'center',
@@ -100,7 +99,12 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
         <StyledMobileNavigation height={'100vh'} width={'100%'} pattern={pattern} gradient={gradient}>
           <Stack direction={'row'} alignItems={'center'} paddingY={4} paddingX={1.5}>
             <IconButton onClick={() => setIsOpen((prev) => !prev)}>
-              <Close fontSize={'large'} sx={{ color: 'mistyrose' }} />
+              <Close
+                fontSize={'large'}
+                sx={(theme) => ({
+                  color: theme.palette.sidebar.contrast,
+                })}
+              />
             </IconButton>
 
             <Stack width={'100%'} alignItems={'center'} marginLeft={'-36px'}>
@@ -123,6 +127,7 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
                     direction={'row'}
                     spacing={2}
                     p={2}
+                    borderRadius={2}
                     currentPage={currentPage}
                     route={item.route}
                   >
@@ -138,12 +143,10 @@ export const MobileNavigation = ({ logos, pattern, items, onLogout, gradient }: 
 
             {onLogout && (
               <Link to={''} onClick={onLogout}>
-                <StyledMobileNavigationItem spacing={2} padding={2} direction={'row'}>
+                <StyledMobileNavigationItem borderRadius={2} spacing={2} padding={2} direction={'row'}>
                   <LogoutOutlinedIcon />
 
-                  <Typography variant={'h6'} color={'#ffffff'}>
-                    Sign Out
-                  </Typography>
+                  <Typography variant={'h6'}>Sign Out</Typography>
                 </StyledMobileNavigationItem>
               </Link>
             )}

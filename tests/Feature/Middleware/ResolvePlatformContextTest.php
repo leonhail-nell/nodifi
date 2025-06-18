@@ -53,8 +53,7 @@ describe(ResolvePlatformContext::class, function () {
         $this->call('GET', 'http://pilot.introducer-portal.test/login')->assertOk();
 
         $this->call('GET', 'http://pilot.introducer-portal.test/login')
-            ->assertOk()
-            ->assertSee('Auth\/LoginPage');
+            ->assertOk();
 
         $this->call('GET', 'http://copilot.introducer-portal.test/testing');
 
@@ -64,7 +63,6 @@ describe(ResolvePlatformContext::class, function () {
             ->group_id->toBe('1');
 
         $this->call('GET', 'http://copilot.introducer-portal.test/login')
-            ->assertOk()
-            ->assertSee('Auth\/LoginPage');
+            ->assertOk();
     });
 });

@@ -19,7 +19,7 @@ return [
 
     'nodifi_domains' => array_merge(array_filter(explode(',', env('NODIFI_DOMAINS') ?: '')), ['nodifi-portal.test']),
 
-    'introducer_portal_domains' => array_merge(array_filter(explode(',', env('INTRODUCER_PORTAL_DOMAINS') ?: '')), ['introducer-portal.test']),
+    'introducer_portal_domains' => array_merge(array_filter(explode(',', env('INTRODUCER_PORTAL_DOMAINS') ?: '')), ['introducer-portal', 'introducer-portal.test']),
 
     'aliases' => Facade::defaultAliases()->merge([
         'NodifiData' => App\Nodifi\Facades\NodifiData::class,

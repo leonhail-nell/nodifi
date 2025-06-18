@@ -52,8 +52,8 @@ const CreateReferral = () => {
     handleSubmit(
       (data) => {
         createReferral(
-          // TODO: Remove this hardcoded ID it will depend on the partner endpoint that Mike is making
-          { ...data.createReferralForm, referralHubId: '315319781522763776' },
+          // TODO: Remove hardcoded ID. Jeff has a PR for this.
+          { ...data.createReferralForm, referralHubId: '2' },
           {
             onSuccess: () => {
               navigate(paths.dashboard.href());

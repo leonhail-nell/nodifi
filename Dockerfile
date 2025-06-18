@@ -107,4 +107,5 @@ COPY --chown=www-data:www-data --from=node_build /app/resources/packages/nodifi-
 COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-inertia /var/www/html/public/nodifi-inertia
 COPY --chown=www-data:www-data --from=node_build /app/public/asset-finance-exchange /var/www/html/public/asset-finance-exchange
 COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-portal /var/www/html/public/nodifi-portal
+COPY --chown=www-data:www-data --from=node_build /app/public/partner-portal /var/www/html/public/partner-portal
 COPY --chown=www-data:www-data --from=node_build /app/public/widget /var/www/html/public/widget

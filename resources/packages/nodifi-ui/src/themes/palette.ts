@@ -1,4 +1,5 @@
 import { SimplePaletteColorOptions, alpha } from '@mui/material';
+import { TypeOfEnumsBrandLogoPreference } from '@nodifi/types';
 import { getColorSwatches } from '../utils/getColorSwatches';
 
 function createGradient(color1?: string, color2?: string) {
@@ -38,6 +39,7 @@ declare module '@mui/material/styles/createPalette' {
       main: string;
       contrast: string;
       contrastText: string;
+      logoPreference: TypeOfEnumsBrandLogoPreference;
     };
     branding: {
       logos: {

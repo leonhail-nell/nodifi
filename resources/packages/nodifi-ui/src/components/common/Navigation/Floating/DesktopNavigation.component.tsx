@@ -1,6 +1,7 @@
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
-import { Box, IconButton, Stack, styled, Typography, useMediaQuery } from '@mui/material';
+import { Box, IconButton, Stack, styled, Typography, useMediaQuery, useTheme } from '@mui/material';
+import { EnumsBrandLogoPreference } from '@nodifi/types';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { EasingValue } from '../../../../constants';
@@ -85,6 +86,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
   const isLargeOrLarger = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   const [isOpen, setIsOpen] = useState(isLargeOrLarger ? true : false);
   const { routeMatch: currentPage } = useRouteMatch(items.map((item) => item.route));
+  const theme = useTheme();
 
   const LARGE_WIDTH = 340;
   const LARGE_SIDEBAR_WIDTH = 78;
@@ -189,7 +191,11 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
               >
                 <Box
                   component="img"
-                  src={logos.large.light}
+                  src={
+                    theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light
+                      ? logos.large.light
+                      : logos.large.dark
+                  }
                   alt={'sidebar-logo'}
                   maxWidth={isLargeOrLarger ? 198 : 155}
                   alignSelf={'flex-start'}

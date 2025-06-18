@@ -103,6 +103,7 @@ use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
 use App\Http\Controllers\Api\Google\AutocompleteController;
 use App\Http\Controllers\Api\Groups\TeamMembersController;
+use App\Http\Controllers\Api\IntroducerPortal\GetIntroducerPortalThemeController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\User\CurrentUser;
@@ -144,6 +145,13 @@ use App\SMS\Controllers\SendSmsMessageController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Http\Controllers\PasswordController;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
+
+// Public unauthenticated routes.
+Route::group([], function () {
+    Route::prefix('introducer-portal')->name('introducer-portal.')->group(function () {
+        Route::get('theme', GetIntroducerPortalThemeController::class)->name('theme');
+    });
+});
 
 // Client credentials routes.
 Route::middleware('client')->prefix('client')->name('client.')->group(function () {

@@ -104,7 +104,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, open, foote
               src={logos.large.light}
               alt={'sidebar-logo'}
               maxWidth={isLargeOrLarger ? 198 : 155}
-              alignSelf={'flex-start'}
+              alignSelf={'center'}
               px={navigationPadding}
             />
 

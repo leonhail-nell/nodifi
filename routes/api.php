@@ -53,6 +53,7 @@ use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\DefaultHeaders;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
+use App\Http\Middleware\ResolvePlatformContext;
 use App\Models\Application\Application;
 use App\Models\Application\Note;
 use App\ReferralHubs\Http\Controllers\CreateReferralController;
@@ -144,6 +145,7 @@ Route::middleware([
 Route::middleware([
     InitializeTenancyByDomain::class,
     PreventAccessFromCentralDomains::class,
+    ResolvePlatformContext::class,
     'throttle:tenant',
 ])->group(function () {
     Route::middleware([
