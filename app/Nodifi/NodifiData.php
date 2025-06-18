@@ -13,6 +13,6 @@ class NodifiData
 
     public function isInStaging(): bool
     {
-        return App::environment('stg') === true;
+        return App::environment('staging') === true;
     }
 }

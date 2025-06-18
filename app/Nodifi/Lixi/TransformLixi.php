@@ -23,6 +23,7 @@ use App\Nodifi\Lixi\Actions\AssociateLoan;
 use App\Nodifi\Lixi\Actions\AssociateNonRealEstateAssets;
 use App\Nodifi\Lixi\Actions\AssociateOccupancies;
 use App\Nodifi\Lixi\Actions\AssociateOtherCommitments;
+use App\Nodifi\Lixi\Actions\AssociateOtherIncome;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicants;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateAssets;
@@ -82,6 +83,7 @@ class TransformLixi
                 AssociateSecurities::class,
                 AssociatePersonApplicantIncome::class,
                 AssociateCompanyApplicantIncome::class,
+                AssociateOtherIncome::class,
                 AssociateLivingExpenses::class,
                 AssociateOtherCommitments::class,
                 AssociateOccupancies::class,

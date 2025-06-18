@@ -128,6 +128,8 @@ class RelatedCompany extends LixiDataTransferObject
             'external_reference' => trim($this->CRMReferenceNumber ?: '') ?: null,
             'abn_number' => $this->ABN,
             'acn_number' => $this->ACN,
+            'date_registered_abn' => $this->ABNActiveFrom?->toDateString(),
+            'date_registered_gst' => $this->GSTRegisteredDate?->toDateString(),
             'business_legal_name' => $this->companyName,
             'registered_business_name' => $this->businessName,
             'business_phone_number' => $this->contact?->officePhone?->number,

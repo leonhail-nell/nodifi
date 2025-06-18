@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -20,6 +22,7 @@ use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Concerns\HasOwners;
 use App\Nodifi\Lixi\Resources\Contracts\IdentifiesOwnership;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use Carbon\CarbonInterface;
 
 class OtherIncome extends LixiDataTransferObject implements IdentifiesOwnership
@@ -99,6 +102,21 @@ class OtherIncome extends LixiDataTransferObject implements IdentifiesOwnership
             'taxed' => YesNo::tryFrom(data_get($parameters, 'taxed')),
             'type' => OtherIncomeType::tryFrom(data_get($parameters, 'type')),
         ]));
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'kind_id' => $this->type?->incomeKind(),
+            'additional_notes' => $this->benefitsDescription,
+            'income_situation' => IncomeSituation::secondary()->value,
+            'income_period' => $this->frequency?->toNodifi(),
+            'employment_job_status' => EmploymentJobStatus::otherIncome()->value,
+            'net_income' => $this->amount && $this->frequency ? ($normalisedNet = NormalisePaymentFrequency::make($this->frequency, $this->amount))->toAnnual() : null,
+            'net_monthly_amount' => isset($normalisedNet) ? $normalisedNet->toMonthly() : null,
+            'start_date' => $this->startDate?->toDateString(),
+            'end_date' => $this->endDate?->toDateString(),
+        ];
     }
 
     public function references(): array

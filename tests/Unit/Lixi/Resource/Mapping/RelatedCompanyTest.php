@@ -32,4 +32,15 @@ describe(RelatedCompany::class, function () {
         'Empty-ish' => ['   '],
         'Null' => [null],
     ]);
+
+    it('maps abn and gst dates when set', function () {
+        $company = new RelatedCompany([
+            '@ABNActiveFrom' => '2000-07-01',
+            '@GSTRegisteredDate' => '2000-08-01',
+        ]);
+
+        expect($company->toNodifi())
+            ->{'date_registered_abn'}->toBe('2000-07-01')
+            ->{'date_registered_gst'}->toBe('2000-08-01');
+    });
 });

@@ -21,6 +21,7 @@ use App\Nodifi\Lixi\Enum\YesNo;
 use App\Nodifi\Lixi\LixiDataTransferObject;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Contact;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\CreditHistory;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\DocumentationInstructions;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\ForeignEmployed;
@@ -400,6 +401,13 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
         return '';
     }
 
+    public function wasPreviouslyBankrupt(): bool
+    {
+        return collect($this->creditHistory)->filter(fn (CreditHistory $history) => $history->isCurrent === YesNo::no()
+            && $history->issue?->isBankruptcy()
+        )->isNotEmpty();
+    }
+
     public function toNodifi(): array
     {
         return [
@@ -413,6 +421,7 @@ class PersonApplicant extends LixiDataTransferObject implements Applicant
             'gender' => $this->gender?->toNodifi(),
             'marital_status' => $this->maritalStatus?->toNodifi(),
             'email' => data_get($this, 'contact.emailAddress.0.email'),
+            'previous_bankrupt' => $this->wasPreviouslyBankrupt() ? YesNo::yes()->value : null,
             'mobile_phone' => Str::of($this->contact?->mobile?->number ?: '')
                 ->toMobileNumber(replaceCountryPrefix: true)
                 ->toString(),
