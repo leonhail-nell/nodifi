@@ -11,5 +11,5 @@ export const BankStatementToggleOptions = {
 } as const;
 
 export const BankStatementLogos = {
-  illion: `${import.meta.env.VITE_S3_URL}/assets/img/illion.png`,
+  illion: `${import.meta.env.VITE_S3_URL}/img/illion.png`,
 } as const;
