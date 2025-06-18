@@ -5,6 +5,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccommodationExpenses,
+  BankStatementDataCard,
   EditAccommodationExpensesDrawer,
   MonthlyLivingExpensesOld,
   PageActions,
@@ -18,6 +19,7 @@ import { Modal } from '../../../constants';
 import {
   useAccommodationExpensesForPerson,
   useEditMonthlyLivingExpensesForPerson,
+  useFeatureAccess,
   useModal,
   useMonthlyLivingExpensesForPerson,
   useNode,
@@ -38,8 +40,10 @@ type ExpensesIndexProps = {
 export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesIndexProps) => {
   const { application, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
+  const { currentUser } = useFeatureAccess();
   const { addNotification } = useNotifications();
   const [open] = useModal(Modal.EditAccommodationExpenses);
+
   const [accommodationExpense, setAccommodationExpense] =
     useState<App.ApplicationForms.Expenses.Data.Responses.ExpenseData>();
   const {
@@ -135,6 +139,8 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps 
             <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
               <Typography variant="h4">Monthly Household Living Expenses</Typography>
             </Stack>
+
+            {currentUser?.user?.features?.bankStatements && <BankStatementDataCard />}
 
             <MonthlyLivingExpensesOld />
           </Stack>

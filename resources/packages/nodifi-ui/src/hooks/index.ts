@@ -89,9 +89,12 @@ export { usePaginatedReferrals } from './AssetFinanceExchange/usePaginatedReferr
 export { useUpdateReferralSettings } from './AssetFinanceExchange/useUpdateReferralSettings';
 
 // Bank Statements
+export { useAutoApplyBankStatement } from './BankStatements/useAutoApplyBankStatement';
 export { useBankStatementsIframeResizer } from './BankStatements/useBankStatementsIframeResizer';
+export { useEditBankStatementMonthlyLivingExpenses } from './BankStatements/useEditBankStatementMonthlyLivingExpenses';
 export { useGetBankStatement } from './BankStatements/useGetBankStatement';
 export { useGetBankStatementInsights } from './BankStatements/useGetBankStatementInsights';
+export { useGetMappedLivingExpenses } from './BankStatements/useGetMappedLivingExpenses';
 export { useRevokeBankStatement } from './BankStatements/useRevokeBankStatement';
 export { useSendBankStatement } from './BankStatements/useSendBankStatement';
 export { useUpdateBankStatement } from './BankStatements/useUpdateBankStatement';

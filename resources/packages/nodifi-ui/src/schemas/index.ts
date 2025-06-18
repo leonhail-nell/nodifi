@@ -14,6 +14,7 @@ export * from './AssetsAndLiabilitiesLiabilityForm.schema';
 export * from './AssetsAndLiabilitiesMortgageOwnerOccupiedForm.schema';
 export * from './AssetsAndLiabilitiesPropertyInvestmentForm.schema';
 export * from './Auth.schema';
+export * from './BankStatementDataLivingExpenses.schema';
 export * from './BASCalculatorForm.schema';
 export * from './BidDocument.schema';
 export * from './BidPreference.schema';

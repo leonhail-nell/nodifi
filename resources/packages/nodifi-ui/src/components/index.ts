@@ -39,6 +39,7 @@ export { ApplicationStatusStage } from './Applications/ApplicationStatusStage.co
 export { ApplicationTabs } from './Applications/ApplicationTabs.component';
 export { ApplicationType } from './Applications/ApplicationType.component';
 export { AssetsAndLiabilitiesReadOnly } from './Applications/AssetsAndLiabilitiesReadOnly.component';
+export { BankStatementDataDrawer } from './Applications/BankStatementDataDrawer/BankStatementDataDrawer.component';
 export { BidDocumentEditorForm } from './Applications/BidDocumentEditorForm.component';
 export { BusinessFinancials } from './Applications/BusinessFinancials.component';
 export { ChangeApplicationStatusDialog } from './Applications/ChangeApplicationStatusDialog.component';
@@ -384,6 +385,7 @@ export { BrokerageAndOriginationFeeInvoiceForm } from './BrokerageAndOrigination
 export { PayeeDetailsForm } from './BrokerageAndOriginationFeeInvoice/PayeeDetailsForm.component';
 
 // Cards components
+export { BankStatementDataCard } from './Cards/BankStatementDataCard.component';
 export { ContactCard } from './Cards/ContactCard.component';
 export { EmptyCard } from './Cards/EmptyCard.component';
 export { IllionInsightsCard } from './Cards/IllionInsightsCard.component';
