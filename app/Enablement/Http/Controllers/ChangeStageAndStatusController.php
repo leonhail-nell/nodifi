@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use Carbon\CarbonImmutable;
 
 class ChangeStageAndStatusController extends Controller
 {
@@ -22,6 +23,7 @@ class ChangeStageAndStatusController extends Controller
             $application,
             ApplicationStatus::from($request->status),
             ApplicationStage::from($request->stage),
+            $request->settlementDate ? new CarbonImmutable($request->settlementDate) : null,
         );
 
         return response()->noContent();

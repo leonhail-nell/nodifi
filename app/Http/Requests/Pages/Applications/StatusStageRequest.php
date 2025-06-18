@@ -27,6 +27,10 @@ class StatusStageRequest extends FormRequest
                 new AcceptedEnum(ApplicationStage::class),
                 'required',
             ],
+            'settlement_date' => [
+                'nullable',
+                'date',
+            ],
         ];
     }
 }

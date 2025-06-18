@@ -7,7 +7,7 @@ import {
   NodifiEnumValuesSaleType,
 } from '@nodifi/types';
 import { z } from 'zod';
-import { dateInUtc } from '../utils';
+import { dateInUtc, isNonFutureDate } from '../utils';
 import { fixedPaymentSchema } from './FixedPayment.schema';
 
 export const feeRequirementsSchema = z.object({
@@ -70,7 +70,11 @@ export const editLoanSpecificDetailsSchema = z.object({
     message: 'The term must be above zero.',
   }),
   estimatedSettlement: z.date().nullable().transform(dateInUtc),
-  settlementDate: z.date().nullable().transform(dateInUtc),
+  settlementDate: z
+    .date()
+    .refine(isNonFutureDate, { message: 'Settlement Date cannot be in the future' })
+    .nullable()
+    .transform(dateInUtc),
   maturityDate: z.date().nullable().transform(dateInUtc),
   paymentTermInMonths: z.string(),
   structuredPayments: z.array(

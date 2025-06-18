@@ -11,6 +11,8 @@ use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
@@ -52,7 +54,7 @@ beforeEach(function () {
         'monthlyAccountFees' => 3000,
         'lenderNotes' => 'This is a lender notes',
         'estimatedSettlement' => '2027-01-01',
-        'settlementDate' => '2027-02-02',
+        'settlementDate' => '2026-03-04',
         'isGstExempt' => false,
         'gstFreeAmount' => '0',
         'isCarLoan' => false,
@@ -482,5 +484,36 @@ describe(UpdateLoanDetailsController::class, function () {
 
         expect($application->loan->fresh())
             ->actual_required_loan_amount->toBe(2000.0);
+    });
+
+    it('rejects future settlement date', function () {
+        $application = Application::factory()->commercialEntity()->withLoan([
+            'finance_for_business_purposes' => YesNo::Yes->value,
+        ])->create([
+            'status' => ApplicationStatus::closedWon(),
+            'stage' => ApplicationStage::closedWon(),
+            'owner_user_id' => $this->resolveActor('user')->id,
+        ]);
+
+        patchJson(
+            uri: route(
+                name: 'api.v2.applications.enablement.loan-details.update',
+                parameters: ['application' => $application->guid]
+            ),
+            data: array_merge($this->data, [
+                'settlementDate' => '2027-02-02',
+            ]),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )
+            ->assertJsonFragment([
+                'settlementDate' => ['The settlement date field must be a date before or equal to today.'],
+            ])
+            ->assertUnprocessable()
+            ->assertValidationFields(
+                'settlementDate'
+            );
+
+        expect($application->fresh())
+            ->settlement_date->toBeNull();
     });
 });

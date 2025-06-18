@@ -22,7 +22,7 @@ class StatusStageController extends Controller
     ) {
         $this->authorize('update', $application);
 
-        $this->statusStage->__invoke($application, ApplicationStatus::from($request->status), ApplicationStage::from($request->stage));
+        $this->statusStage->__invoke($application, ApplicationStatus::from($request->status), ApplicationStage::from($request->stage), $request->settlement_date);
 
         return back()->withNotification(
             NotificationType::Success,

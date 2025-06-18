@@ -138,6 +138,7 @@ export const LoanTermForm = ({ control, isClosedWon }: LoanTermFormProps) => {
                   name={'settlementDate'}
                   format={DateFormat.DAY_MONTH_YEAR}
                   error={error}
+                  disableFuture
                 />
               )}
             />

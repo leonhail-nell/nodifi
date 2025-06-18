@@ -10,7 +10,7 @@ use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
-use Date;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 
 class ApplicationObserver
@@ -67,7 +67,9 @@ class ApplicationObserver
             && $application->status?->isClosedWon()
             && ! filled($application->settlement_date)
         ) {
-            $application->settlement_date = $application->loan?->estimated_settlement ?: Date::now()->toImmutable();
+            $application->settlement_date = filled($date = $application->loan?->estimated_settlement) && $date->lessThanOrEqualTo(Date::now())
+                ? $date
+                : Date::now()->toImmutable();
         }
 
         if (

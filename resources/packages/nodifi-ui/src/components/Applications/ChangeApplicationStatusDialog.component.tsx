@@ -9,12 +9,13 @@ import {
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { EnablementApplicationStatusStageOptions, Modal } from '../../constants';
+import { DateFormat, EnablementApplicationStatusStageOptions, Modal } from '../../constants';
 import { useApplication, useChangeApplicationStatus, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { ChangeApplicationStatusSchemaType, changeApplicationStatusSchema } from '../../schemas';
-import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
+import { DatePickerField } from '../Forms/DatePickerField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export const ChangeApplicationStatusDialog = () => {
   const { application } = useParams();
@@ -27,6 +28,7 @@ export const ChangeApplicationStatusDialog = () => {
     defaultValues: {
       status: NodifiEnumValuesApplicationStatus.Draft,
       stage: NodifiEnumValuesApplicationStage.Active,
+      settlementDate: new Date(),
     },
     mode: 'onChange',
     ...(isSuccess && data
@@ -34,6 +36,7 @@ export const ChangeApplicationStatusDialog = () => {
           values: {
             stage: data.stage,
             status: data.status,
+            settlementDate: data.settledAt ? new Date(data?.settledAt) : null,
           },
         }
       : {}),
@@ -50,6 +53,7 @@ export const ChangeApplicationStatusDialog = () => {
   const [, close, isOpen] = useModal(Modal.ChangeApplicationStatusDialog);
 
   const statusValue: TypeOfNodifiEnumValuesApplicationStatus = watch('status');
+  const stageValue: TypeOfNodifiEnumValuesApplicationStage = watch('stage');
 
   const getApplicationStageDefault = useCallback(
     (value: TypeOfNodifiEnumValuesApplicationStatus): TypeOfNodifiEnumValuesApplicationStage =>
@@ -63,7 +67,7 @@ export const ChangeApplicationStatusDialog = () => {
         changeApplicationStatus.mutate(
           {
             application,
-            data: { status: data.status, stage: data.stage },
+            data: { status: data.status, stage: data.stage, settlementDate: data.settlementDate },
           },
           {
             onSuccess: () => {
@@ -130,8 +134,12 @@ export const ChangeApplicationStatusDialog = () => {
                   defaultValue={data?.status}
                   error={error}
                   {...field}
-                  onChange={(e) => {
-                    onChange(e.target.value);
+                  onChange={({ target: { value: newValue } }) => {
+                    onChange(newValue);
+                    setValue(
+                      'settlementDate',
+                      newValue === NodifiEnumValuesApplicationStatus.ClosedWon ? new Date() : null
+                    );
                   }}
                 >
                   {Object.values(NodifiEnumValuesApplicationStatus).map((status) => (
@@ -180,6 +188,25 @@ export const ChangeApplicationStatusDialog = () => {
             />
           )}
         />
+        {statusValue === NodifiEnumValuesApplicationStatus.ClosedWon &&
+          stageValue === NodifiEnumValuesApplicationStage.ClosedWon && (
+            <FieldWrapper
+              fieldId={'settlementDate'}
+              label={'Settlement Date'}
+              error={!!errors.settlementDate}
+              errorMessage={errors.settlementDate?.message}
+              renderField={(error, id) => (
+                <DatePickerField
+                  id={id}
+                  control={control}
+                  name={'settlementDate'}
+                  format={DateFormat.DAY_MONTH_YEAR}
+                  error={error}
+                  disableFuture
+                />
+              )}
+            />
+          )}
       </Stack>
     </BaseDialog>
   );

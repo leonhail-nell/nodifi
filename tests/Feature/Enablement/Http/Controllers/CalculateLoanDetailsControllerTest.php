@@ -43,7 +43,7 @@ beforeEach(function () {
         'monthlyRepayment' => 1768.50,
         'monthlyAccountFees' => 3000,
         'lenderNotes' => 'This is a lender notes',
-        'settlementDate' => '2027-01-01',
+        'settlementDate' => '2026-03-04',
         'estimatedSettlement' => '2027-02-02',
         'requiredLoanAmount' => 32_000.12,
         'isGstExempt' => false,
