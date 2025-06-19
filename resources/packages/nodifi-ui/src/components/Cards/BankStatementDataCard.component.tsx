@@ -1,29 +1,19 @@
 import { Button, Stack } from '@mui/material';
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { BankStatementDataDrawer, Logo, SendBankStatementRequestDrawer } from '../../components';
 import { BankStatementLogos, Modal } from '../../constants';
-import { useAutoApplyBankStatement, useGetBankStatement, useModal, useNode } from '../../hooks';
+import { useAutoApplyBankStatement, useGetMappedLivingExpenses, useModal, useNode } from '../../hooks';
 import { useNotifications } from '../../providers';
 
 export const BankStatementDataCard = () => {
   const { application, node } = useParams();
   const { data: nodeData } = useNode(application, node);
-  const { data: recipientData } = useGetBankStatement(application, !!application);
   const [openBankStatementDataDrawer] = useModal(Modal.BankStatementDataDrawer);
   const [openSendBankStatementRequestDrawer] = useModal(Modal.SendBankStatementRequestDrawer);
   const { addNotification } = useNotifications();
   const { mutate: autoApplyBankStatement, isLoading: isLoadingAutoApplyBankStatement } = useAutoApplyBankStatement();
-
-  const bankStatements = useMemo(
-    () =>
-      recipientData
-        ? Object.values(recipientData)
-            .flatMap((recipient) => Object.values(recipient.existingRequests))
-            .filter((request) => !request.isExpired && !request.isRevoked)
-        : [],
-    [recipientData]
-  );
+  const { data: mappedLivingExpensesData, isSuccess } = useGetMappedLivingExpenses(application, !!application);
 
   const handleAutoApply = useCallback(() => {
     if (!application) {
@@ -79,9 +69,9 @@ export const BankStatementDataCard = () => {
         maxHeight={32}
       />
 
-      {recipientData && (
+      {isSuccess && (
         <Stack flexDirection={'row'} alignItems={'center'} spacing={2}>
-          {bankStatements.length > 0 ? (
+          {mappedLivingExpensesData.length > 0 ? (
             <>
               <Button
                 variant="light"
