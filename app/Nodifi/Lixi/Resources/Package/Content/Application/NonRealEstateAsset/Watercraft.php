@@ -56,4 +56,12 @@ class Watercraft extends LixiDataTransferObject implements AssetDescriptor
     {
         return Purchase::otherNotListed();
     }
+
+    public function toSecurity(): array
+    {
+        return [
+            'kind_id' => $this->purchaseKind()->value,
+            'condition' => $this->condition?->toNodifi(),
+        ];
+    }
 }

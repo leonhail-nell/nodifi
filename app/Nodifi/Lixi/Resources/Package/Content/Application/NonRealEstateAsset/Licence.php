@@ -31,4 +31,16 @@ class Licence extends LixiDataTransferObject implements AssetDescriptor
     {
         return Purchase::otherNotListed();
     }
+
+    public function toSecurity(): array
+    {
+        return [
+            'kind_id' => $this->purchaseKind()->value,
+            'description' => collect([
+                'Licence',
+                $this->licenceNumber,
+                $this->type?->value,
+            ])->filter()->implode(' - '),
+        ];
+    }
 }

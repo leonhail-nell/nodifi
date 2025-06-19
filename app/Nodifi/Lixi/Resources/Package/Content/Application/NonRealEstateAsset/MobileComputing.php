@@ -54,4 +54,15 @@ class MobileComputing extends LixiDataTransferObject implements AssetDescriptor
     {
         return Purchase::computerHardware();
     }
+
+    public function toSecurity(): array
+    {
+        return [
+            'kind_id' => $this->purchaseKind()->value,
+            'description' => $this->description(),
+            'condition' => $this->condition?->toNodifi(),
+            'make' => $this->make,
+            'model' => $this->model,
+        ];
+    }
 }

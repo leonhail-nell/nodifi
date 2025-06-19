@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application;
 
-use App\Nodifi\Contracts\AsSecurity;
 use App\Nodifi\Enum\Kinds\Asset;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -43,7 +42,7 @@ use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
 use Illuminate\Support\Collection;
 
-class NonRealEstateAsset extends LixiDataTransferObject implements AsSecurity, IdentifiesOwnership
+class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
 {
     use HasOwners {
         ownership as baseOwnership;
@@ -187,11 +186,9 @@ class NonRealEstateAsset extends LixiDataTransferObject implements AsSecurity, I
 
     public function toSecurity(): array
     {
-        return [
-            'kind_id' => $this->asset()?->purchaseKind()->value,
+        return array_merge($this->asset()?->toSecurity() ?: [], [
             'purchase_price' => $this->estimatedValue?->value ?: 0,
-            'description' => $this->asset()?->description(),
-        ];
+        ]);
     }
 
     public function financialInstitution(): ?FinancialInstitution

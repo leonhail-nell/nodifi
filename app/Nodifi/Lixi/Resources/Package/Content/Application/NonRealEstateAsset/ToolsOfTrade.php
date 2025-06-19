@@ -62,4 +62,15 @@ class ToolsOfTrade extends LixiDataTransferObject implements AssetDescriptor
             'model' => $this->model,
         ];
     }
+
+    public function toSecurity(): array
+    {
+        return [
+            'kind_id' => $this->purchaseKind()->value,
+            'description' => $this->description(),
+            'condition' => $this->condition?->toNodifi(),
+            'make' => $this->make,
+            'model' => $this->model,
+        ];
+    }
 }

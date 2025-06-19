@@ -86,4 +86,13 @@ class HospitalityAndLeisure extends LixiDataTransferObject implements AssetDescr
             'x_GoodToBeUsedAddress',
         ];
     }
+
+    public function toSecurity(): array
+    {
+        return [
+            'kind_id' => $this->purchaseKind()->value,
+            'description' => $this->description(),
+            'condition' => $this->condition?->value,
+        ];
+    }
 }

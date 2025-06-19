@@ -33,4 +33,12 @@ class WaterRights extends LixiDataTransferObject implements AssetDescriptor
     {
         return Purchase::otherNotListed();
     }
+
+    public function toSecurity(): array
+    {
+        return [
+            'kind_id' => $this->purchaseKind()->value,
+            'description' => $this->descriptionOfWaterRights,
+        ];
+    }
 }

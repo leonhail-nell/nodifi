@@ -24,4 +24,15 @@ class Business extends LixiDataTransferObject implements AssetDescriptor
     {
         return Purchase::otherNotListed();
     }
+
+    public function toSecurity(): array
+    {
+        return [
+            'kind_id' => $this->purchaseKind()->value,
+            'description' => collect([
+                $this->businessName,
+                $this->mainBusinessActivity,
+            ])->filter()->implode(' - '),
+        ];
+    }
 }
