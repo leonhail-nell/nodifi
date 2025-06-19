@@ -2,16 +2,17 @@ import InsightsIcon from '@mui/icons-material/Insights';
 import { Button, Stack } from '@mui/material';
 import { useParams } from 'react-router-dom';
 import { BankStatementLogos, Modal } from '../../constants';
-import { useGetBankStatementInsights, useModal } from '../../hooks';
+import { useApplicationType, useGetBankStatementInsights, useModal } from '../../hooks';
 import { IllionThemeProvider } from '../../themes';
 import { Logo } from '../common/Logo.component';
 
 export const IllionInsightsCard = () => {
   const { application } = useParams();
   const [open] = useModal(Modal.IllionInsightsDrawer);
+  const { isCommercial } = useApplicationType();
   const { data: insightsData, isLoading, isSuccess } = useGetBankStatementInsights(application, !!application);
 
-  if (isLoading || (isSuccess && insightsData.length === 0)) return;
+  if (isCommercial || isLoading || (isSuccess && insightsData.length === 0)) return;
 
   return (
     <IllionThemeProvider>

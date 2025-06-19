@@ -18,6 +18,7 @@ import {
 import { Modal } from '../../../constants';
 import {
   useAccommodationExpensesForPerson,
+  useApplicationType,
   useEditMonthlyLivingExpensesForPerson,
   useFeatureAccess,
   useModal,
@@ -39,6 +40,7 @@ type ExpensesIndexProps = {
 
 export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesIndexProps) => {
   const { application, node: nodeId } = useParams();
+  const { isCommercial } = useApplicationType();
   const { data: node } = useNode(application, nodeId);
   const { currentUser } = useFeatureAccess();
   const { addNotification } = useNotifications();
@@ -140,7 +142,7 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps 
               <Typography variant="h4">Monthly Household Living Expenses</Typography>
             </Stack>
 
-            {currentUser?.user?.features?.bankStatements && <BankStatementDataCard />}
+            {currentUser?.user?.features?.bankStatements && !isCommercial && <BankStatementDataCard />}
 
             <MonthlyLivingExpensesOld />
           </Stack>

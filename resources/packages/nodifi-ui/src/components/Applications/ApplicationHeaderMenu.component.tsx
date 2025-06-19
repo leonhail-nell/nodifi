@@ -158,15 +158,6 @@ export const ApplicationHeaderMenu = ({
           onClick: handleSendPrivacyAndCreditGuide,
           icon: <PrivacyTipOutlinedIcon />,
         },
-        ...(currentUser?.user?.features?.bankStatements
-          ? [
-              {
-                label: 'Bank Statements',
-                onClick: handleSendBankStatementRequest,
-                icon: <AccountBalanceOutlinedIcon />,
-              },
-            ]
-          : []),
         ...(currentUser?.user?.defaultGroup?.showBrokerAcknowledgement
           ? [
               {
