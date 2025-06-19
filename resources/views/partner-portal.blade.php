@@ -26,7 +26,7 @@
 
     @viteReactRefresh
 
-    @baseVite('src/main.tsx', config('partner-portal'))
+    @tenantVite('src/main.tsx', 'partner-portal')
 </head>
 
 <body>

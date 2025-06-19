@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums;
+use App\Models\Application\Group;
 use App\Models\Application\Platform;
 use App\Models\Application\PlatformDomain;
 use App\Nodifi\Facades\NodifiData;
@@ -39,98 +40,122 @@ class PlatformsSeeder extends Seeder
             ],
         ]);
 
-        PlatformDomain::insertOrIgnore(collect()
-            ->mergeWhen(NodifiData::isInProduction(), [
-                [
-                    'platform_id' => Enums\Platform::Nodifi->id(),
-                    'group_id' => null,
-                    'domain' => 'app.nodifi.cloud',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::Afx->id(),
-                    'group_id' => null,
-                    'domain' => 'portal.assetfinance.exchange',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::Afx->id(),
-                    'group_id' => null,
-                    'domain' => 'portal.assetfinanceexchange.com.au',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::IntroducerPortal->id(),
-                    'group_id' => null,
-                    'domain' => 'portal.broker',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-            ])
-            ->mergeWhen(NodifiData::isInStaging(), [
-                [
-                    'platform_id' => Enums\Platform::Nodifi->id(),
-                    'group_id' => null,
-                    'domain' => 'app.stg.nodifi.cloud',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::Afx->id(),
-                    'group_id' => null,
-                    'domain' => 'portal.stg.assetfinance.exchange',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::Afx->id(),
-                    'group_id' => null,
-                    'domain' => 'portal.stg.assetfinanceexchange.com.au',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::IntroducerPortal->id(),
-                    'group_id' => null,
-                    'domain' => 'stg.portal.broker',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-            ])
-            ->mergeWhen(App::isLocal() || App::runningUnitTests(), [
-                [
-                    'platform_id' => Enums\Platform::Nodifi->id(),
-                    'group_id' => null,
-                    'domain' => 'nodifi-portal.test',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::Afx->id(),
-                    'group_id' => null,
-                    'domain' => 'asset-finance-exchange.test',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::IntroducerPortal->id(),
-                    'group_id' => 1,
-                    'domain' => 'pilot.introducer-portal.test',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-                [
-                    'platform_id' => Enums\Platform::IntroducerPortal->id(),
-                    'group_id' => 1,
-                    'domain' => 'copilot.introducer-portal.test',
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ],
-            ])
-            ->all()
+        PlatformDomain::insertOrIgnore(
+            collect()
+                ->mergeWhen(NodifiData::isInProduction(), [
+                    [
+                        'platform_id' => Enums\Platform::Nodifi->id(),
+                        'group_id' => null,
+                        'domain' => 'app.nodifi.cloud',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::Afx->id(),
+                        'group_id' => null,
+                        'domain' => 'portal.assetfinance.exchange',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::Afx->id(),
+                        'group_id' => null,
+                        'domain' => 'portal.assetfinanceexchange.com.au',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::IntroducerPortal->id(),
+                        'group_id' => null,
+                        'domain' => 'portal.broker',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                ])
+                ->mergeWhen(NodifiData::isInStaging(), [
+                    [
+                        'platform_id' => Enums\Platform::Nodifi->id(),
+                        'group_id' => null,
+                        'domain' => 'app.stg.nodifi.cloud',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::Afx->id(),
+                        'group_id' => null,
+                        'domain' => 'portal.stg.assetfinance.exchange',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::Afx->id(),
+                        'group_id' => null,
+                        'domain' => 'portal.stg.assetfinanceexchange.com.au',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::IntroducerPortal->id(),
+                        'group_id' => null,
+                        'domain' => 'stg.portal.broker',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                ])
+                ->mergeWhen(App::environment('review'), [
+                    [
+                        'platform_id' => Enums\Platform::Nodifi->id(),
+                        'group_id' => null,
+                        'domain' => env('REVIEW_TENANT_DOMAIN'),
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::Afx->id(),
+                        'group_id' => null,
+                        'domain' => env('REVIEW_AFX_DOMAIN'),
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::IntroducerPortal->id(),
+                        'group_id' => Group::firstWhere('slug', 'lmg')?->id,
+                        'domain' => env('REVIEW_INTRODUCER_PORTAL_DOMAIN'),
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                ])
+                ->mergeWhen(App::isLocal() || App::runningUnitTests(), [
+                    [
+                        'platform_id' => Enums\Platform::Nodifi->id(),
+                        'group_id' => null,
+                        'domain' => 'nodifi-portal.test',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::Afx->id(),
+                        'group_id' => null,
+                        'domain' => 'asset-finance-exchange.test',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::IntroducerPortal->id(),
+                        'group_id' => 1,
+                        'domain' => 'pilot.introducer-portal.test',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::IntroducerPortal->id(),
+                        'group_id' => 1,
+                        'domain' => 'copilot.introducer-portal.test',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                ])
+                ->all()
         );
     }
 }

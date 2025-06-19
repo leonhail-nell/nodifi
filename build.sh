@@ -21,13 +21,13 @@ num_tenants=`echo "$(php artisan tenant:list | wc -l)-1" | bc`
 if [ "$num_tenants" -lt 1 ]; then
     echo "# Adding initial tenant #"
 
-    php artisan tinker --execute='$tenant = Tenant::create(['\''name'\'' => '\'${REVIEW_TENANT_NAME}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_TENANT_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_AFX_DOMAIN}\'']);'
+    php artisan tinker --execute='$tenant = Tenant::create(['\''id'\'' => '\'d5a6d348-747c-4c65-83ea-fcda1b724486\'', '\''name'\'' => '\'${REVIEW_TENANT_NAME}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_TENANT_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_INTRODUCER_PORTAL_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_AFX_DOMAIN}\'']);'
 
     echo "# Migrate and Seed Tenant #"
 
     php artisan tenants:migrate
     php artisan tenants:seed
-    php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"  
+    php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"
 
     echo "# Create Quotes DB #"
 
@@ -43,6 +43,7 @@ php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubAgreeme
 php artisan tenants:seed --class="Database\Seeders\Tenant\App\FormulaSeeder"
 php artisan migrate --database="quotes" --path="database/migrations/quotes"
 php artisan db:seed --class="Database\Seeders\Quotes\QuotesSystemSeeder" --database="quotes"
+php artisan tenants:seed --class="Database\Seeders\PlatformsSeeder"
 
 echo "# Fix permissions for Apache #"
 

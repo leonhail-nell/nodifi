@@ -14,6 +14,7 @@ review:
   enabled: false
   centralDomain: dev.nodifi.cloud
   afxDomain: dev.assetfinance.exchange
+  introducerPortalDomain: dev.portal.broker
 
 mailpit:
   enabled: false

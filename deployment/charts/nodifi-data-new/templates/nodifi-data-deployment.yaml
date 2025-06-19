@@ -57,6 +57,10 @@ spec:
               value: mysql
             - name: CENTRAL_DB_HOST
               value: mysql
+            - name: APP_DB_HOST
+              value: mysql
+            - name: APP_DB_DATABASE
+              value: dat_d5a6d348-747c-4c65-83ea-fcda1b724486
             - name: QUOTES_DB_HOST
               value: mysql
             - name: MAIL_HOST
@@ -69,12 +73,14 @@ spec:
               value: {{ .Values.release }}
             - name: REVIEW_TENANT_DOMAIN
               value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
+            - name: REVIEW_INTRODUCER_PORTAL_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.review.introducerPortalDomain | default "dev.portal.broker" }}
             - name: REVIEW_AFX_DOMAIN
               value: {{ printf "%s.%s" .Values.release .Values.review.afxDomain | default "dev.assetfinance.exchange" }}
             - name: APP_NODIFI_CLOUD_DOMAIN
               value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
             - name: SANCTUM_STATEFUL_DOMAINS
-              value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
+              value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }},{{ printf "%s.%s" .Values.release .Values.review.introducerPortalDomain | default "dev.portal.broker" }},{{ printf "%s.%s" .Values.release .Values.review.afxDomain | default "dev.assetfinance.exchange" }}
             - name: APP_AUTH_URL
               value: {{ printf "https://%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
             - name: APP_API_URL

@@ -12,5 +12,5 @@ spec:
       containers:
         - name: sleep
           image: alpine:latest
-          command: ["sleep", "{{ .Values.sleepTime | default 600 }}"]
+          command: ["sleep", "{{ .Values.sleepTime | default 300 }}"]
       restartPolicy: Never

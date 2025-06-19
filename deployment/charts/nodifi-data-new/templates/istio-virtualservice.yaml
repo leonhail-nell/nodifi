@@ -11,6 +11,7 @@ spec:
     {{- if .Values.review.enabled | default false }}
     - {{ .Values.release }}.{{ .Values.review.centralDomain }}
     - {{ .Values.release }}.{{ .Values.review.afxDomain }}
+    - {{ .Values.release }}.{{ .Values.review.introducerPortalDomain }}
     {{- else }}
     {{- range .Values.domains }}
     - {{ . }}
