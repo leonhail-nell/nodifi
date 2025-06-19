@@ -7,6 +7,7 @@ namespace App\Models\Application;
 use App\BankStatements\Data\BankStatementsPayload\Payload;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BankStatementCallback extends Model
 {
@@ -27,5 +28,10 @@ class BankStatementCallback extends Model
         return filled($this->raw_data)
             ? Payload::fromPayload(json_decode($this->raw_data, true))
             : null;
+    }
+
+    public function bankStatementRequest(): BelongsTo
+    {
+        return $this->belongsTo(BankStatementRequest::class);
     }
 }

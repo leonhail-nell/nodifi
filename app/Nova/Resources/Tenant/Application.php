@@ -75,6 +75,7 @@ class Application extends Resource
             DateTime::make('Created At')->readonly()->filterable(),
             DateTime::make('Updated At')->readonly()->filterable(),
             HasMany::make('Lender Submissions'),
+            HasMany::make('Bank Statement Requests'),
         ];
     }
 

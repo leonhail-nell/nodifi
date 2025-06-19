@@ -11,6 +11,8 @@ use App\Nova\Resources\Central\LenderContact;
 use App\Nova\Resources\Central\Tenant;
 use App\Nova\Resources\Passport\Client;
 use App\Nova\Resources\Tenant\Application;
+use App\Nova\Resources\Tenant\BankStatementCallback;
+use App\Nova\Resources\Tenant\BankStatementRequest;
 use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
 use App\Nova\Resources\Tenant\Lender as TenantLender;
@@ -70,6 +72,11 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::resource(Group::class)->icon('user-group'),
                 MenuSection::resource(Application::class)->icon('clipboard-list'),
                 MenuSection::resource(TenantLender::class)->icon('currency-dollar'),
+
+                MenuSection::make('Bank Statements', [
+                    MenuItem::resource(BankStatementRequest::class),
+                    MenuItem::resource(BankStatementCallback::class),
+                ]),
 
                 MenuSection::make('Referral Hubs', [
                     MenuItem::resource(ReferralHub::class)->name('Hubs'),
