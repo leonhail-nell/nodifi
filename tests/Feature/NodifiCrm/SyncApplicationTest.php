@@ -243,8 +243,13 @@ it('throws an error when more then two opportunity are found', function () {
     SyncApplicationToNodifiCrm::dispatch($application);
 })->throws(RuntimeException::class, 'More than 2 opportunities with an application id (25) were found.');
 
-it('maps a stage to valid substages', function () {
-    $this->mockForrest(function ($mock) {
+it('maps a stage to valid substages', function (
+    ApplicationStatus $status,
+    ApplicationStage $stage,
+    string $salesforceStatus,
+    string $salesforceStage,
+) {
+    $this->mockForrest(function ($mock) use ($salesforceStatus, $salesforceStage) {
         $mock->shouldReceive('query')->with("SELECT Id, BrokerGroupID__c FROM Opportunity WHERE NodifiApplicationExternalId__c = '25'")->andReturn([
             'totalSize' => 1,
             'done' => true,
@@ -266,8 +271,8 @@ it('maps a stage to valid substages', function () {
                 'Lender__c' => 'ANZ',
                 'Amount' => 6673.23,
                 'NetAmountFinanced__c' => 39000.0,
-                'StageName' => 'Closed - Won',
-                'SubStage__c' => 'Closed Won',
+                'StageName' => $salesforceStatus,
+                'SubStage__c' => $salesforceStage,
                 'SettlementDate__c' => null,
                 'LoanTerm__c' => 72,
                 'BalloonAmount__c' => 999.99,
@@ -283,8 +288,8 @@ it('maps a stage to valid substages', function () {
     $application = Application::factory()->consumerIndividual()->createQuietly([
         'id' => 25,
         'group_id' => Group::factory()->nodifiCrm()->create(),
-        'status' => ApplicationStatus::closedWon(),
-        'stage' => ApplicationStage::won(),
+        'status' => $status,
+        'stage' => $stage,
     ]);
 
     $application->loan->forceFill([
@@ -296,7 +301,20 @@ it('maps a stage to valid substages', function () {
     ])->saveQuietly();
 
     SyncApplicationToNodifiCrm::dispatch($application);
-});
+})->with([
+    'Closed Won' => [
+        fn () => ApplicationStatus::closedWon(),
+        fn () => ApplicationStage::won(),
+        'Closed - Won',
+        'Closed Won',
+    ],
+    'Committed' => [
+        fn () => ApplicationStatus::committed(),
+        fn () => ApplicationStage::committedReworkRequired(),
+        'Committed',
+        'Settlement Rework Required',
+    ],
+]);
 
 it('syncs the co-pilot relevant application data into NodifiCRM when referred by matches opportunity ID', function () {
     $this->mockForrest(function ($mock) {

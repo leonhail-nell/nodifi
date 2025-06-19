@@ -10,6 +10,8 @@ use Illuminate\Contracts\Support\Arrayable;
 
 final readonly class OpportunityData implements Arrayable
 {
+    private const NODIFICRM_STAGE_SETTLEMENT_REWORK_REQUIRED = 'Settlement Rework Required';
+
     public function __construct(
         public ?string $lender,
         public ?float $amount,
@@ -30,7 +32,7 @@ final readonly class OpportunityData implements Arrayable
             amount: $application->loan?->total_commissions->toFloat(),
             amountFinanced: $application->loan?->actual_total_amount_financed,
             status: (string) $application->status?->value,
-            stage: (string) self::mapStageToSubStage($application->stage)?->value,
+            stage: self::mapStageToSubStage($application->stage),
             settledDate: $application->settlement_date?->format('Y-m-d'),
             loanTerm: $application->loan?->actual_term_months,
             balloon: $application->loan?->actual_balloon,
@@ -39,11 +41,12 @@ final readonly class OpportunityData implements Arrayable
         );
     }
 
-    private static function mapStageToSubStage(?ApplicationStage $status): ?ApplicationStage
+    private static function mapStageToSubStage(?ApplicationStage $status): ?string
     {
         return match ($status) {
-            ApplicationStage::won() => ApplicationStage::closedWon(),
-            default => $status,
+            ApplicationStage::won() => (string) ApplicationStage::closedWon()->value,
+            ApplicationStage::committedReworkRequired() => self::NODIFICRM_STAGE_SETTLEMENT_REWORK_REQUIRED,
+            default => $status ? (string) $status->value : null,
         };
     }
 
