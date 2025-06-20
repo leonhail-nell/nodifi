@@ -44,12 +44,6 @@ data "aws_security_group" "rds_security_group" {
   name = format("%s-rds-primary", var.environment)
 }
 
-data "aws_security_group" "rds_security_group_proxy" {
-  count = contains(["stg", "prod"], var.environment) ? 1 : 0
-
-  name = format("%s-rds-proxy", var.environment)
-}
-
 data "aws_security_group" "eks_security_group" {
   count = contains(["stg", "prod"], var.environment) ? 1 : 0
 
@@ -81,15 +75,4 @@ resource "aws_vpc_security_group_ingress_rule" "allow_eks_traffic_to_redis" {
   ip_protocol                  = "tcp"
   to_port                      = 6379
   from_port                    = 6379
-}
-
-resource "aws_vpc_security_group_ingress_rule" "allow_eks_traffic_to_proxy_mysql" {
-  count = contains(["stg", "prod"], var.environment) ? 1 : 0
-
-  description                  = "MySQL in from EKS"
-  security_group_id            = data.aws_security_group.rds_security_group_proxy[0].id
-  referenced_security_group_id = data.aws_security_group.eks_security_group[0].id
-  ip_protocol                  = "tcp"
-  to_port                      = 3306
-  from_port                    = 3306
 }

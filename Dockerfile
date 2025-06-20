@@ -81,7 +81,7 @@ RUN apt-get update && \
     rm wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     a2enmod rewrite headers && \
     docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl xsl && \
-    curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.8.3/datadog-setup.php && \
+    curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.10.0/datadog-setup.php && \
     php datadog-setup.php --php-bin=all && \
     rm datadog-setup.php && \
     apt-get purge -y $PHPIZE_DEPS && \
