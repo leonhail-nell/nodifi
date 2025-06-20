@@ -10,6 +10,7 @@ use App\Models\Application\BankStatementRequest;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Support\Arr;
 use Inertia\Inertia;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 use Vinkla\Hashids\Facades\Hashids;
 
 class BankStatementsPageController
@@ -21,7 +22,14 @@ class BankStatementsPageController
         $bankStatement = BankStatementRequest::query()
             ->with(['application.owner', 'application.group'])
             ->where(['id' => Arr::first(Hashids::decode($hashId))])
-            ->firstOrFail();
+            ->first();
+
+        if (is_null($bankStatement)
+            || $bankStatement->is_expired
+            || $bankStatement->is_revoked
+            || $bankStatement->is_completed) {
+            return $this->invalidResponse();
+        }
 
         $broker = $bankStatement->application?->owner;
 
@@ -52,7 +60,7 @@ class BankStatementsPageController
             'businesses' => $bankStatement
                 ->businesses
                 ->map->display_name,
-            'brandColour' => $group->settings->theme->primaryColour ?? '#212121',
+            'brandColour' => $group->settings->theme->primaryColour ?? '#009CDE',
             'brandLogo' => $this->groupLogoUrl($group),
             'brokerName' => $broker->name ?? '',
             'brokerEmail' => $broker->email ?? '',
@@ -61,8 +69,29 @@ class BankStatementsPageController
             'groupEmail' => $group->email ?? '',
             'groupPhone' => AustralianPhoneNumber::format($group->phone ?? ''),
             'groupAddress' => $group->full_address ?? '',
-            'isInvalid' => $bankStatement->is_expired || $bankStatement->is_revoked,
-            'isComplete' => filled($bankStatement->callback),
+            'isInvalid' => false,
         ]);
+    }
+
+    private function invalidResponse(): SymfonyResponse
+    {
+        return Inertia::render('BankStatements', [
+            'multibankIframeUrl' => '',
+            'centrelinkIframeUrl' => '',
+            'individuals' => [],
+            'businesses' => [],
+            'brandColour' => '#009CDE',
+            'brandLogo' => '',
+            'brokerName' => '',
+            'brokerEmail' => '',
+            'brokerPhone' => '',
+            'groupName' => '',
+            'groupEmail' => '',
+            'groupPhone' => '',
+            'groupAddress' => '',
+            'isInvalid' => true,
+        ])
+            ->toResponse(request())
+            ->setStatusCode(404);
     }
 }

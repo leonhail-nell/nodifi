@@ -23,7 +23,6 @@ interface BankStatementsProps {
   groupPhone: string;
   groupAddress: string;
   isInvalid: boolean;
-  isComplete: boolean;
 }
 
 export const BankStatements = ({
@@ -41,7 +40,6 @@ export const BankStatements = ({
   groupPhone,
   groupAddress,
   isInvalid,
-  isComplete,
 }: BankStatementsProps) => {
   return (
     <ThemeProvider
@@ -60,15 +58,7 @@ export const BankStatements = ({
         </ClientExperienceHeroLayout>
       )}
 
-      {isComplete && (
-        <ClientExperienceHeroLayout>
-          <ClientExperienceBrandedMessage logo={brandLogo} title="Bank Statement Request Complete">
-            <Typography>The Bank Statements request you are trying to access has been completed.</Typography>
-          </ClientExperienceBrandedMessage>
-        </ClientExperienceHeroLayout>
-      )}
-
-      {!isInvalid && !isComplete && (
+      {!isInvalid && (
         <ClientExperiencePageLayout
           brandLogo={brandLogo}
           sidebarContent={
