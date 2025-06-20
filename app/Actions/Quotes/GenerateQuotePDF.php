@@ -78,6 +78,7 @@ class GenerateQuotePDF
             'api-capital' => 'Capital',
             'nod-asset-autopay-consumer' => 'Autopay Consumer',
             'nod-asset-autopay-commercial' => 'Autopay Commercial',
+            'nod-asset-azora-commercial' => 'Azora Commercial',
             default => throw new InvalidArgumentException("Unknown lender quote algorithm `{$lenderAlgoSlug}`."),
         };
     }
