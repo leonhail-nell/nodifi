@@ -6,11 +6,13 @@ namespace Tests\Feature\BankStatements\Http\Controllers;
 
 use App\BankStatements\Data\BankStatementsPayload\Payload;
 use App\BankStatements\Enums\StatementPeriod;
+use App\BankStatements\Jobs\UploadBankStatementsFilesToBox;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementCallback;
 use App\Models\Application\BankStatementRequest;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
@@ -22,6 +24,7 @@ uses(TenantedTestCase::class, HasPayloads::class);
 
 beforeEach(function () {
     Storage::fake();
+    Queue::fake();
 
     Date::setTestNow('2025-02-28 02:34:56');
 
@@ -246,6 +249,33 @@ it('blocks requests with an incorrect username', function () {
         ->assertUnauthorized();
 
     expect(BankStatementCallback::count())->toBe(0);
+});
+
+it('saves files to storage', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->create();
+
+    $person = $application
+        ->people
+        ->first();
+
+    $bankStatement = BankStatementRequest::sendToIndividualOnApplication($person, $application)
+        ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
+        ->withIndividualSubjects(collect([$person]));
+
+    $hashedId = Hashids::encode($bankStatement->id);
+
+    test()
+        ->withHeaders(test()->authenticateBasic())
+        ->post(route('api.v2.bank-statements.callback'), [
+            'referrerCode' => "TEST-{$hashedId}",
+            ...payloadFiles(),
+        ])
+        ->assertNoContent();
+
+    Storage::assertCount($bankStatement->refresh()->callback->storageDirectory(), 11);
+    Queue::assertPushed(UploadBankStatementsFilesToBox::class);
 });
 
 function payloadFiles()

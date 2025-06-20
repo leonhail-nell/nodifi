@@ -8,6 +8,7 @@ use App\BankStatements\Data\BankStatementsPayload\Payload;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use RuntimeException;
 
 class BankStatementCallback extends Model
 {
@@ -23,6 +24,11 @@ class BankStatementCallback extends Model
         'raw_data' => 'encrypted',
     ];
 
+    public function bankStatementRequest(): BelongsTo
+    {
+        return $this->belongsTo(BankStatementRequest::class);
+    }
+
     public function asDto(): ?Payload
     {
         return filled($this->raw_data)
@@ -30,8 +36,13 @@ class BankStatementCallback extends Model
             : null;
     }
 
-    public function bankStatementRequest(): BelongsTo
+    public function storageDirectory(): string
     {
-        return $this->belongsTo(BankStatementRequest::class);
+        throw_if(
+            is_null($this->getKey()),
+            new RuntimeException('A `BankStatementCallback` must be persisted to resolve a storage directory!'),
+        );
+
+        return "/bank-statement-callbacks/{$this->getKey()}";
     }
 }

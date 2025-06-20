@@ -13,14 +13,11 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class BankStatementRequestFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
-        return [];
+        return [
+            'expires_at' => $this->faker->date,
+        ];
     }
 
     public function sentTo(Person $person): self
@@ -35,5 +32,15 @@ class BankStatementRequestFactory extends Factory
         return $this->state(fn () => [
             'application_id' => $application->id,
         ]);
+    }
+
+    public function withApplication(): self
+    {
+        return $this->forApplication(Application::factory()->create());
+    }
+
+    public function withRecipient(): self
+    {
+        return $this->sentTo(Person::factory()->create());
     }
 }

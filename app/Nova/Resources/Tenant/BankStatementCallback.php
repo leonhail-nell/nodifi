@@ -7,8 +7,9 @@ namespace App\Nova\Resources\Tenant;
 use App\Models\Application;
 use App\Nova\Resource;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Laravel\Nova\Fields\BelongsTo;
-use Laravel\Nova\Fields\Code;
 use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
@@ -41,10 +42,20 @@ class BankStatementCallback extends Resource
             Text::make('Referral Code')
                 ->readonly()
                 ->filterable(),
-            Code::make('Raw Data', fn ($model) => json_encode(json_decode($model->raw_data), JSON_PRETTY_PRINT))
-                ->showOnIndex(false)
+            Text::make('Number of Files', fn ($model) => count(Storage::files($model->storageDirectory())))
+                ->showOnDetail(false)
                 ->readonly()
-                ->json(),
+                ->filterable(),
+            Text::make('Files', fn ($model) => collect(Storage::files($model->storageDirectory()))
+                ->map(fn ($file) => vsprintf('<a target="_blank" href="%s">%s</a>', [
+                    Storage::temporaryUrl($file, now()->addMinutes(1)),
+                    Str::afterLast($file, '/'),
+                ]))
+                ->join('<br />')
+            )
+                ->readonly()
+                ->showOnIndex(false)
+                ->asHtml(),
             Date::make('Created At')
                 ->readonly()
                 ->sortable(),

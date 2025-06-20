@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\BankStatements\Http\Controllers;
 
+use App\BankStatements\Actions\StoreBankStatementsFiles;
 use App\BankStatements\Http\Requests\BankStatementsCallbackRequest;
 use App\Models\Application\BankStatementCallback;
 use App\Models\Application\BankStatementRequest;
@@ -13,6 +14,7 @@ class BankStatementsCallbackController
 {
     public function __invoke(
         BankStatementsCallbackRequest $request,
+        StoreBankStatementsFiles $storeBankStatementsFiles,
     ) {
         Log::info('Recieving Bank Statements callback.', [
             'headers' => $request->header(),
@@ -31,11 +33,16 @@ class BankStatementsCallbackController
             Log::warning('Unable to find JSON data in request');
         }
 
-        BankStatementCallback::forceCreate([
+        $callback = BankStatementCallback::forceCreate([
             'bank_statement_request_id' => $bankStatement?->id,
             'referral_code' => $request->referralCode(),
             'raw_data' => $json?->getContent(),
         ]);
+
+        $storeBankStatementsFiles->__invoke(
+            callback: $callback,
+            files: collect($request->allFiles())
+        );
 
         return response()->noContent();
     }
