@@ -149,7 +149,8 @@ export const SendBankStatementRequestDrawer = () => {
     () =>
       !!selectedRecipient
         ? Object.values(selectedRecipient.existingRequests).filter(
-            (existingRequest) => !existingRequest.isExpired && !existingRequest.isRevoked
+            (existingRequest) =>
+              !existingRequest.isExpired && !existingRequest.isRevoked && !existingRequest.isCompleted
           )
         : [],
     [selectedRecipient]

@@ -23,6 +23,7 @@ use Vinkla\Hashids\Facades\Hashids;
  * @property-read string $link
  * @property-read string $title
  * @property-read bool $is_expired
+ * @property-read bool $is_completed
  * @property-read \App\Models\Application\BankStatementCallback|null $callback
  */
 class BankStatementRequest extends Model
@@ -185,6 +186,14 @@ class BankStatementRequest extends Model
     protected function isExpired(): Attribute
     {
         return Attribute::get(fn () => $this->expires_at && Date::now()->isAfter($this->expires_at));
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<bool, never>
+     */
+    protected function isCompleted(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->callback));
     }
 
     protected function title(): Attribute

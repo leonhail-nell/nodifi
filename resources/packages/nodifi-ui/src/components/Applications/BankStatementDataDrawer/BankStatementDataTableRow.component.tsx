@@ -67,7 +67,7 @@ export const BankStatementDataTableRow = <T extends FieldValues>({
                   disabled={option === BankStatementToggleOptions.bankStatement && !bankStatementValue}
                   sx={(theme) => ({
                     '&.Mui-selected': {
-                      backgroundColor: theme.palette.primary.lighter,
+                      backgroundColor: theme.palette.primary.light,
                     },
                     '&.Mui-selected:hover': {
                       backgroundColor: theme.palette.primary.light,

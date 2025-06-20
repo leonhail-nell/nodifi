@@ -147,6 +147,7 @@ describe(GetBankStatementRequestsController::class, function () {
                         ->where('requestType', RequestType::BusinessEntity->value)
                         ->where('isRevoked', false)
                         ->where('isExpired', false)
+                        ->where('isCompleted', false)
                         ->where('sentViaSms', false)
                         ->has('subjects', fn (AssertableJson $json) => $json
                             ->has('0', fn (AssertableJson $json) => $json
@@ -161,6 +162,7 @@ describe(GetBankStatementRequestsController::class, function () {
                     ->where('requestType', RequestType::Individual->value)
                     ->where('isRevoked', false)
                     ->where('isExpired', false)
+                    ->where('isCompleted', false)
                     ->where('sentViaSms', false)
                     ->has('subjects', fn (AssertableJson $json) => $json
                         ->has('0', fn (AssertableJson $json) => $json
@@ -195,6 +197,7 @@ describe(GetBankStatementRequestsController::class, function () {
                         ->where('requestType', RequestType::Individual->value)
                         ->where('isRevoked', false)
                         ->where('isExpired', false)
+                        ->where('isCompleted', false)
                         ->where('sentViaSms', false)
                         ->has('subjects', fn (AssertableJson $json) => $json
                             ->has('0', fn (AssertableJson $json) => $json

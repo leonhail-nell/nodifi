@@ -25,6 +25,7 @@ final class ExistingRequestData extends Data
         public RequestType $requestType,
         public bool $isRevoked,
         public bool $isExpired,
+        public bool $isCompleted,
         /** @var \Illuminate\Support\Collection<array-key, \App\BankStatements\Data\SubjectData> $subjects */
         public Collection $subjects,
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
@@ -42,6 +43,7 @@ final class ExistingRequestData extends Data
             createdAt: $bankStatementRequest->created_at,
             isRevoked: $bankStatementRequest->is_revoked,
             isExpired: $bankStatementRequest->is_expired,
+            isCompleted: $bankStatementRequest->is_completed,
             subjects: self::mapSubjects($bankStatementRequest),
         );
     }
