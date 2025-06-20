@@ -20,8 +20,12 @@ use Illuminate\Support\Str;
 
 class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
 {
-    use HasDescription;
+    use HasDescription {
+        toSecurity as baseToSecurity;
+    }
     use ParsesDates;
+
+    private const string ADDITIONAL_ID_TYPE_NVIC = 'NVIC';
 
     public ?string $additionalIDType;
 
@@ -117,13 +121,10 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
         ]));
     }
 
-    public function toNodifi(): array
+    public function hasNvic(): bool
     {
-        return [
-            'make' => $this->make,
-            'model' => trim("{$this->model} {$this->variant}"),
-            'year_of_manufacture' => $this->year,
-        ];
+        return $this->additionalIDType === self::ADDITIONAL_ID_TYPE_NVIC
+            && filled($this->additionalIDValue);
     }
 
     public function isMotorcycle(): bool
@@ -150,5 +151,22 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
         return [
             'x_GoodToBeUsedAddress',
         ];
+    }
+
+    public function toNodifi(): array
+    {
+        return [
+            'make' => $this->make,
+            'model' => trim("{$this->model} {$this->variant}"),
+            'year_of_manufacture' => $this->year,
+            'nvic' => $this->hasNvic() ? $this->additionalIDValue : null,
+        ];
+    }
+
+    public function toSecurity(): array
+    {
+        return array_merge($this->baseToSecurity(), [
+            'nvic' => $this->hasNvic() ? $this->additionalIDValue : null,
+        ]);
     }
 }
