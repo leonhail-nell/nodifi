@@ -211,6 +211,11 @@ class LenderQuoteAlgorithmBaseData
             'lender_submission_connector_type_id' => null,
         ],
         [
+            'slug' => 'nod-asset-metro-consumer',
+            'lender_slug' => 'metro',
+            'lender_submission_connector_type_id' => null,
+        ],
+        [
             'slug' => 'nod-asset-azora-commercial',
             'lender_slug' => 'azora',
             'lender_submission_connector_type_id' => null,

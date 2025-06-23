@@ -43,7 +43,7 @@ class GenerateQuotePDF
             'nod-asset-macquarie' => 'Macquarie',
             'nod-asset-pepper' => 'Pepper',
             'nod-asset-metro-consumer',
-            'nod-asset-metro' => 'Metro Consumer',
+            'nod-asset-metro' => 'Metro',
             'nod-asset-capital' => 'Capital',
             'nod-asset-first-mac' => 'First Mac',
             'nod-asset-nab' => 'Nab',
