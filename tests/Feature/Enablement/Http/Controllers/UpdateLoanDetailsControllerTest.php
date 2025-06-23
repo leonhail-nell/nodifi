@@ -517,3 +517,39 @@ describe(UpdateLoanDetailsController::class, function () {
             ->settlement_date->toBeNull();
     });
 });
+
+it('allows today as a settlement date', function () {
+    $originalTz = config('app.timezone');
+
+    date_default_timezone_set('Australia/Adelaide');
+    config(['app.timezone' => 'Australia/Adelaide']);
+    Date::setTestNow('2026-03-04 14:31:00');
+
+    $application = Application::factory()->commercialEntity()->withLoan([
+        'finance_for_business_purposes' => YesNo::Yes->value,
+    ])->create([
+        'owner_user_id' => $this->resolveActor('user')->id,
+    ]);
+
+    $application->update([
+        'status' => ApplicationStatus::closedWon(),
+        'stage' => ApplicationStage::closedWon(),
+    ]);
+
+    patchJson(
+        uri: route(
+            name: 'api.v2.applications.enablement.loan-details.update',
+            parameters: ['application' => $application->guid]
+        ),
+        data: array_merge($this->data, [
+            'settlementDate' => '2026-03-04T00:00:00.000Z',
+        ]),
+        headers: $this->authenticateAs($this->resolveActor('user')),
+    )
+        ->assertOk();
+
+    expect($application->settlement_date->format('Y-m-d'))->toBe('2026-03-04');
+
+    date_default_timezone_set($originalTz);
+    config(['app.timezone' => $originalTz]);
+});

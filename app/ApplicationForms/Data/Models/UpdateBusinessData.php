@@ -119,11 +119,11 @@ class UpdateBusinessData extends Data
             ),
             'date_registered_abn' => $request->optional(
                 'abnRegistrationDate',
-                fn ($date) => Date::parse($date)->startOfDay()
+                fn () => $request->localDate('abnRegistrationDate'),
             ),
             'date_registered_gst' => $request->optional(
                 'gstRegistrationDate',
-                fn ($date) => Date::parse($date)->startOfDay()
+                fn () => $request->localDate('gstRegistrationDate'),
             ),
         ]);
     }

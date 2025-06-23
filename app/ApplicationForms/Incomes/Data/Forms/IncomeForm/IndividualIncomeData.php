@@ -26,8 +26,8 @@ class IndividualIncomeData extends Data
     public static function fromRequest(SaveIncomeRequest $request): self
     {
         return new static(
-            startDate: $request->date('individualIncome.startDate'),
-            endDate: $request->date('individualIncome.endDate'),
+            startDate: $request->localDate('individualIncome.startDate'),
+            endDate: $request->localDate('individualIncome.endDate'),
             onProbation: $request->input('individualIncome.onProbation'),
             employmentStatus: EmploymentJobStatus::whenFilled($request->input('individualIncome.employmentStatus')),
             jobTitle: $request->input('individualIncome.jobTitle') ?: '',

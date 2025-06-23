@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Nodifi\Money\Money;
 use App\User;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
@@ -101,6 +102,14 @@ class MacroServiceProvider extends ServiceProvider
             );
 
             return $user;
+        });
+
+        Request::macro('localDate', function (string $key): ?CarbonInterface {
+            /** @var \Illuminate\Http\Request $this */
+            return $this
+                ->date($key)
+                ?->shiftTimezone(config('app.timezone') ?: 'UTC')
+                ->startOfDay() ?: null;
         });
     }
 

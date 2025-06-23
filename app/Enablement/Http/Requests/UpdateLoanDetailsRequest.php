@@ -232,4 +232,12 @@ class UpdateLoanDetailsRequest extends FormRequest
             ],
         ];
     }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'settlementDate' => $this->localDate('settlementDate'),
+            'estimatedSettlementDate' => $this->localDate('estimatedSettlementDate'),
+        ]);
+    }
 }

@@ -9,7 +9,6 @@ use App\ApplicationForms\People\Requests\UpdatePersonRequest;
 use App\Data\Data;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Money\Money;
-use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Optional;
 
 class UpdateIncomeData extends Data
@@ -27,7 +26,10 @@ class UpdateIncomeData extends Data
     {
         return static::defaultOptional([
             'kind_id' => $request->optional('personalDetails.employmentType'),
-            'start_date' => $request->optional('personalDetails.employmentStartDate'),
+            'start_date' => $request->optional(
+                'personalDetails.employmentStartDate',
+                fn () => $request->localDate('personalDetails.employmentStartDate'),
+            ),
             'employment_job_status' => $request->optional('personalDetails.employmentJobStatus'),
         ]);
     }
@@ -38,7 +40,7 @@ class UpdateIncomeData extends Data
             'kind_id' => (string) Kinds\Income::rentalIncome(),
             'start_date' => $request->optional(
                 'income.start',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('income.start'),
             ),
             'investment_income' => $request->optional(
                 'income.amount',
@@ -59,7 +61,7 @@ class UpdateIncomeData extends Data
             'kind_id' => (string) Kinds\Income::rentalIncome(),
             'start_date' => $request->optional(
                 'income.start',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('income.start'),
             ),
             'investment_income' => $request->optional(
                 'income.amount',

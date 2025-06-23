@@ -14,7 +14,6 @@ use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\YesNo;
 use DateTimeInterface;
-use Illuminate\Support\Facades\Date;
 use RuntimeException;
 use Spatie\LaravelData\Optional;
 
@@ -74,7 +73,7 @@ class UpdatePersonData extends Data
             last_name: $request->optional('personalDetails.lastName'),
             date_of_birth: $request->optional(
                 'personalDetails.dateOfBirth',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('personalDetails.dateOfBirth'),
             ),
             mobile_phone: $request->optional('personalDetails.phone'),
             other_phone: $request->optional('personalDetails.otherPhone'),
@@ -92,20 +91,20 @@ class UpdatePersonData extends Data
             secondary_country_of_citizenship: $request->optional('citizenshipInformation.secondaryCountryOfCitizenship'),
             visa_expiry_date: $request->optional(
                 'citizenshipInformation.visaExpiryDate',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('citizenshipInformation.visaExpiryDate'),
             ),
             visa: $request->optional('citizenshipInformation.visa'),
             drivers_licence_number: $request->optional('idInformation.driversLicence.licenceNumber'),
             drivers_licence_expiry: $request->optional(
                 'idInformation.driversLicence.expiryDate',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('idInformation.driversLicence.expiryDate'),
             ),
             drivers_licence_state: $request->optional('idInformation.driversLicence.state'),
             drivers_licence_card_number: $request->optional('idInformation.driversLicence.cardNumber'),
             medicare_number: $request->optional('idInformation.medicare.number'),
             medicare_expiry: $request->optional(
                 'idInformation.medicare.expiryDate',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('idInformation.medicare.expiryDate'),
             ),
             medicare_position_on_card: $request->optional('idInformation.medicare.cardPosition'),
             medicare_colour_of_card: $request->optional('idInformation.medicare.cardType'),
@@ -113,11 +112,11 @@ class UpdatePersonData extends Data
             passport_country_of_issue: $request->optional('idInformation.passport.countryOfIssue'),
             passport_issue_date: $request->optional(
                 'idInformation.passport.issueDate',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('idInformation.passport.issueDate'),
             ),
             passport_expiry: $request->optional(
                 'idInformation.passport.expiryDate',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('idInformation.passport.expiryDate'),
             ),
             proof_of_age_card_number: $request->optional('idInformation.proofOfAge.number'),
             proof_of_age_card_state: $request->optional('idInformation.proofOfAge.state'),
@@ -140,11 +139,11 @@ class UpdatePersonData extends Data
             credit_status: $request->optional('creditInformation.creditDefaults'),
             bankruptcy_declared_date: $request->optional(
                 'creditInformation.bankruptcyDeclaredDate',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('creditInformation.bankruptcyDeclaredDate'),
             ),
             bankruptcy_discharge_date: $request->optional(
                 'creditInformation.bankruptcyDischargedDate',
-                fn ($value) => Date::parse($value)->startOfDay()
+                fn () => $request->localDate('creditInformation.bankruptcyDischargedDate'),
             ),
             previous_bankrupt: $hasBankruptcyParameters
                 ? YesNo::fromBooleanValue($bankruptcyClaimed?->hasBankruptcy())?->value
