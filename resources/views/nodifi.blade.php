@@ -14,7 +14,12 @@
     {
         "authUrl": "https://{{ request()->host() }}",
         "apiUrl": "https://{{ request()->host() }}/api/v2",
-        "appName": "Nodifi Portal"
+        "appName": "Nodifi Portal",
+        "datadogEnv": "{{app()->environment()}}",
+        "datadogApplicationId": "aceb9b1b-8de6-4a4c-b0f6-af4b13f3e91c",
+        "datadogClientToken": "pub379bda9e626fda74239ac4f775a6bf10",
+        "datadogService": "nodifi",
+        "datadogProxyUrl": "https://proxy.datadoghq.com"
     }
     </script>
 

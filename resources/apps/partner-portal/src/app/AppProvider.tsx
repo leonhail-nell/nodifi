@@ -1,6 +1,7 @@
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { AuthProvider } from '@nodifi/auth';
+import { DatadogRum } from '@nodifi/datadog';
 import i18next, { I18nextProvider } from '@nodifi/i18n';
 import { BrandThemeProvider, LayoutProvider, NotificationsProvider } from '@nodifi/ui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -31,6 +32,7 @@ export const AppProvider = ({ children }: AppProviderProps) => {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
+      <DatadogRum />
       <QueryClientProvider client={queryClient}>
         <ReactQueryDevtools position={'bottom-right'} />
         <AuthProvider>

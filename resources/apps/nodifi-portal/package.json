@@ -17,6 +17,7 @@
     "@mui/styles": "^6.4.7",
     "@nodifi/auth": "*",
     "@nodifi/client-api": "*",
+    "@nodifi/datadog": "*",
     "@nodifi/i18n": "*",
     "@nodifi/ui": "*",
     "@tanstack/react-query": "^4.36.1",

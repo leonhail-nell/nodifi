@@ -1,0 +1,22 @@
+{
+  "name": "@nodifi/datadog",
+  "private": true,
+  "version": "0.0.1",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@datadog/browser-rum": "^6.12.1",
+    "@datadog/browser-rum-react": "^6.12.1"
+  },
+  "devDependencies": {
+    "@nodifi/eslint": "*",
+    "@nodifi/tsconfig": "*",
+    "@nodifi/types": "*",
+    "typescript": "^5.8.2"
+  }
+}

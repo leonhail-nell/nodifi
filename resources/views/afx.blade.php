@@ -14,7 +14,12 @@
     {
         "authUrl": "https://{{ request()->host() }}",
         "apiUrl": "https://{{ request()->host() }}/api/v2",
-        "appName": "Asset Finance Exchange"
+        "appName": "Asset Finance Exchange",
+        "datadogEnv": "{{app()->environment()}}",
+        "datadogApplicationId": "90f4d9c7-404c-4cc1-b7ff-3ecbac076e56",
+        "datadogClientToken": "pubbf3b74b276647c5fc2e5c22d6d11c78b",
+        "datadogService": "asset-finance-exchange",
+        "datadogProxyUrl": "https://proxy.datadoghq.com"
     }
     </script>
 

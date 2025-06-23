@@ -7,6 +7,11 @@ declare global {
       authUrl: string;
       apiUrl: string;
       appName: string;
+      datadogEnv?: "prod" | "staging" | "dev";
+      datadogService?: string;
+      datadogApplicationId?: string;
+      datadogClientToken?: string;
+      datadogProxyUrl?: string;
     };
     auth: {
       authStateManager: {
