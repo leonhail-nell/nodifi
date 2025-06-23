@@ -161,6 +161,7 @@ export { SecurityFooter } from './AssetFinanceExchange/SecurityFooter.component'
 // Bank Statements components
 export { BankStatementsBegin } from './BankStatements/BankStatementsBegin.component';
 export { BankStatementsCentrelink } from './BankStatements/BankStatementsCentrelink.component';
+export { BankStatementsCentrelinkComplete } from './BankStatements/BankStatementsCentrelinkComplete.component';
 export { BankStatementsCentrelinkIframe } from './BankStatements/BankStatementsCentrelinkIframe.component';
 export { BankStatementsComplete } from './BankStatements/BankStatementsComplete.component';
 export { BankStatementsMultibankIframe } from './BankStatements/BankStatementsMultibankIframe.component';

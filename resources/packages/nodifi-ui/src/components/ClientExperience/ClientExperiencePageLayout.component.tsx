@@ -16,26 +16,26 @@ export const ClientExperiencePageLayout = ({
   children = undefined,
 }: ClientExperiencePageLayoutProps) => {
   return (
-    <Stack height="100vh" direction={{ lg: 'row', xs: 'column' }}>
+    <Stack minHeight="100vh" direction={{ md: 'row', xs: 'column' }}>
       <Box
         sx={(theme) => ({
           width: 78,
           height: '100%',
           backgroundColor: theme.palette.primary.main,
-          display: { lg: 'block', xs: 'none' },
+          display: { md: 'block', xs: 'none' },
         })}
       ></Box>
 
       <Box
-        sx={{
+        sx={(theme) => ({
           width: 300,
           height: '100%',
-          backgroundColor: '#F5F5F5',
-          display: { lg: 'block', xs: 'none' },
-        }}
+          backgroundColor: theme.palette.grey[100],
+          display: { md: 'block', xs: 'none' },
+        })}
       >
         <Stack height="100%" sx={{ justifyContent: 'space-between' }}>
-          <Stack spacing={3} margin={3}>
+          <Stack spacing={3} p={3}>
             {brandLogo && <Logo src={brandLogo} alt={'Brand logo'} maxWidth={260} />}
 
             {sidebarContent}
@@ -45,15 +45,15 @@ export const ClientExperiencePageLayout = ({
 
       <Stack
         spacing={3}
-        margin={3}
+        p={3}
         sx={{
-          display: { lg: 'none', xs: 'block' },
+          display: { md: 'none', xs: 'block' },
         }}
       >
         {brandLogo && <Logo src={brandLogo} alt={'Brand logo'} maxWidth={260} />}
       </Stack>
 
-      <Box height="100%" flex={1} padding={removePadding ? 0 : 3} margin={0}>
+      <Box height="100%" flex={1} padding={removePadding ? 0 : 3} margin={0} sx={{ overflowY: 'auto' }}>
         {children}
       </Box>
     </Stack>

@@ -1,8 +1,9 @@
 import { Stack } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import {
   BankStatementsBegin,
   BankStatementsCentrelink,
+  BankStatementsCentrelinkComplete,
   BankStatementsCentrelinkIframe,
   BankStatementsComplete,
   BankStatementsMultibankIframe,
@@ -30,9 +31,12 @@ export const BankStatements = ({
     begin: {},
     check: {},
     centrelink: {},
+    centrelinkComplete: {},
     multibank: {},
     complete: {},
   });
+
+  const [isPrimarySubmitted, setIsPrimarySubmitted] = useState(false);
 
   const handleBegin = useCallback(() => {
     stepper.goTo(individuals.length ? 'check' : 'multibank');
@@ -45,10 +49,18 @@ export const BankStatements = ({
     [stepper]
   );
 
+  const handleCheckCentrelink = useCallback(
+    (selection: boolean) => {
+      setIsPrimarySubmitted(true);
+      handleCheck(selection);
+    },
+    [handleCheck, setIsPrimarySubmitted]
+  );
+
   return (
     <PageContainer size="sm">
       <PageHeader mt={0} mb={4}>
-        <PageTitle title="Bank Statements Request" />
+        <PageTitle title={stepper.isCurrent('complete') ? '' : 'Bank Statements Request'} />
       </PageHeader>
 
       <PageContent>
@@ -66,6 +78,14 @@ export const BankStatements = ({
               url={centrelinkIframeUrl}
               individuals={individuals}
               onComplete={() => stepper.goToNext()}
+            />
+          )}
+
+          {stepper.isCurrent('centrelinkComplete') && (
+            <BankStatementsCentrelinkComplete
+              isPrimarySubmitted={isPrimarySubmitted}
+              individuals={individuals}
+              onSelection={handleCheckCentrelink}
             />
           )}
 
