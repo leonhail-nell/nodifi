@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Attributes\Context;
 use App\Models\Application\Platform;
 
 final class PlatformController
 {
-    public function __invoke(Platform $platform)
+    public function __invoke(#[Context('platform')] Platform $platform)
     {
         return match (true) {
             $platform->isNodifi() => view('nodifi'),
