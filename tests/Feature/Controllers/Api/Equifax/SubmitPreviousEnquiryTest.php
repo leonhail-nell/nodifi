@@ -10,6 +10,7 @@ use App\Jobs\SubmitPreviousEnquiry;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
+use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockResponse;
 
 use Saloon\Laravel\Facades\Saloon;
@@ -72,7 +73,7 @@ it('does not update equifax report data if invalid enquiry id', function () {
     ]))->pdf_path->toBeNull();
 
     Storage::directoryMissing('equifax/apply');
-});
+})->throws(RequestException::class);
 
 it('returns pdf link if previous enquiry request was successful', function () {
     Storage::fake();
@@ -138,12 +139,12 @@ it('returns pdf link null if previous enquiry request was unsuccessful', functio
         ->tap(function ($response) {
             expect($response)
                 ->toHaveDataStructure(EquifaxReportData::class)
-                ->and($body = $response->json())
+                ->and($response->json())
                 ->links->pdf->toBeNull();
         });
 
     Storage::directoryMissing('equifax/apply');
-});
+})->throws(RequestException::class);
 
 it('will not store the pdf path if upload is failed', function () {
     Storage::fake();
@@ -208,3 +209,10 @@ it('stores pdf in the correct file path', function (
     [ReportType::Apply, '240326-DB35B-77291', 'equifax/apply/240326-DB35B-77291.pdf'],
     [ReportType::CompanyBeneficialOwnership, '241127-AN0TB-000FM', 'equifax/cbo/241127-AN0TB-000FM.pdf'],
 ]);
+
+it('has the correct exponential backoff intervals set for the job', function () {
+    $equifaxReport = EquifaxReport::factory()->make();
+    $job = new SubmitPreviousEnquiry($equifaxReport);
+
+    expect($job->backoff())->toBe([5, 30, 120]);
+});

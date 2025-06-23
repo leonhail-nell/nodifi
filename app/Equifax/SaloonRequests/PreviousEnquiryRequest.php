@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Equifax\SaloonRequests;
 
-use App\Equifax\Data\PreviousEnquiry\PreviousEnquiryData;
 use App\Equifax\Data\PreviousEnquiry\Responses\PreviousEnquiryResponse;
-use App\Equifax\Exceptions\EquifaxClientException;
+use Illuminate\Contracts\Support\Arrayable;
 use Saloon\Http\Response as SaloonResponse;
 
 class PreviousEnquiryRequest extends EquifaxSoapRequest
@@ -18,7 +17,7 @@ class PreviousEnquiryRequest extends EquifaxSoapRequest
     public const NS_PREV = 'http://vedaxml.com/vxml2/previous-enquiry-v1-0.xsd';
 
     public function __construct(
-        public PreviousEnquiryData $request,
+        public Arrayable $request,
         bool $isInternalUser = false,
     ) {
         parent::__construct($isInternalUser);
@@ -55,13 +54,7 @@ class PreviousEnquiryRequest extends EquifaxSoapRequest
 
     public function hasRequestFailed(SaloonResponse $response): ?bool
     {
-        try {
-            PreviousEnquiryResponse::from($response->body());
-        } catch (EquifaxClientException $e) {
-            return true;
-        }
-
-        return false;
+        return filled($response->xmlReader()->element('faultstring')->first());
     }
 
     public function createDtoFromResponse(SaloonResponse $response): mixed

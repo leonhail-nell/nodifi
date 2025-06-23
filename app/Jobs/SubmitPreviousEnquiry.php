@@ -6,7 +6,6 @@ namespace App\Jobs;
 
 use App\Equifax\Data\PreviousEnquiry\PreviousEnquiryData;
 use App\Equifax\Enums\Status;
-use App\Equifax\Exceptions\EquifaxClientException;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\EquifaxReport;
@@ -17,48 +16,44 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
 use Saloon\Exceptions\Request\RequestException;
+use Throwable;
 
 class SubmitPreviousEnquiry implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
+    public $tries = 3;
+
     public function __construct(
         public EquifaxReport $equifaxReport,
     ) {}
 
+    public function backoff(): array
+    {
+        return [5, 30, 120];
+    }
+
     public function handle(): void
     {
-        try {
-            $response = (new PreviousEnquiryRequest(
-                PreviousEnquiryData::from($this->equifaxReport),
-                $this->equifaxReport->user->isInternal()
-            ))->send()->dto();
+        $responseDto = PreviousEnquiryRequest::make(
+            PreviousEnquiryData::fromEquifaxReport($this->equifaxReport),
+            $this->equifaxReport->user->isInternal()
+        )->send()->dtoOrFail();
 
-            if (blank($filePath = $this->ensureFilePathExists(base64_decode($response->data->binaryId)))) {
-                $this->equifaxReport->update([
-                    'status' => Status::Failed,
-                ]);
+        if (blank(
+            $filePath = $this->ensureFilePathExists(
+                base64_decode($responseDto->data->binaryId)
+            ))
+        ) {
+            $this->fail('PDF path missing after response');
 
-                return;
-            }
-
-            $this->equifaxReport->fill([
-                'status' => Status::Complete,
-                'pdf_path' => $filePath,
-            ]);
-        } catch (RequestException $e) {
-            $this->equifaxReport->fill([
-                'status' => Status::Failed,
-                'response' => $e->getResponse(),
-            ]);
-        } catch (EquifaxClientException $e) {
-            $this->equifaxReport->fill([
-                'status' => Status::Failed,
-                'response' => $e->getResponse(),
-            ]);
+            return;
         }
 
-        $this->equifaxReport->save();
+        $this->equifaxReport->fill([
+            'status' => Status::Complete,
+            'pdf_path' => $filePath,
+        ])->save();
     }
 
     public function ensureFilePathExists($fileContents): ?string
@@ -82,5 +77,15 @@ class SubmitPreviousEnquiry implements ShouldQueue
         }
 
         return null;
+    }
+
+    public function failed(?Throwable $exception): void
+    {
+        $this->equifaxReport->update([
+            'status' => Status::Failed,
+            'response' => $exception instanceof RequestException
+                ? $exception->getResponse()->body()
+                : null,
+        ]);
     }
 }

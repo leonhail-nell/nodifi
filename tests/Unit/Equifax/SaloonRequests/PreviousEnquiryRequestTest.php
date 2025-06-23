@@ -22,8 +22,8 @@ it('returns the previous enquiry response correctly', function () {
         'equifax_id' => '240327-1B486-92284',
     ]);
 
-    $request = new PreviousEnquiryRequest(
-        PreviousEnquiryData::fromModel($equifaxReport),
+    $request = PreviousEnquiryRequest::make(
+        PreviousEnquiryData::fromEquifaxReport($equifaxReport),
     );
 
     $response = $request->send();
@@ -40,17 +40,17 @@ it('throws an error if invalid enquiry id', function () {
         'equifax_id' => '240327-1B486-22222',
     ]);
 
-    (new PreviousEnquiryRequest(
-        PreviousEnquiryData::fromModel($equifaxReport),
-    ))->send()->dto();
+    PreviousEnquiryRequest::make(
+        PreviousEnquiryData::fromEquifaxReport($equifaxReport),
+    )->send();
 })->throws(RequestException::class);
 
 it('ensures it uses the correct credentials', function (
     bool $isInteralUser,
     array $expected,
 ) {
-    $request = new PreviousEnquiryRequest(
-        PreviousEnquiryData::fromModel(EquifaxReport::factory()->create([
+    $request = PreviousEnquiryRequest::make(
+        PreviousEnquiryData::fromEquifaxReport(EquifaxReport::factory()->create([
             'equifax_id' => '240327-1B486-22222',
         ])),
         $isInteralUser

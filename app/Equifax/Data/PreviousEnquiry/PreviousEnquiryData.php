@@ -4,21 +4,29 @@ declare(strict_types=1);
 
 namespace App\Equifax\Data\PreviousEnquiry;
 
-use App\Data\Data;
 use App\Models\Application\EquifaxReport;
-use Spatie\LaravelData\Attributes\MapOutputName;
+use Illuminate\Contracts\Support\Arrayable;
 
-class PreviousEnquiryData extends Data
+final readonly class PreviousEnquiryData implements Arrayable
 {
     public function __construct(
-        #[MapOutputName('prev:request')]
-        public RequestData $request,
+        public ?string $enquiryId,
     ) {}
 
-    public static function fromModel(EquifaxReport $equifax): self
+    public static function fromEquifaxReport(EquifaxReport $equifax): self
     {
         return new self(
-            request: RequestData::from($equifax),
+            enquiryId: $equifax->equifax_id,
         );
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'prev:request' => [
+                'prev:enquiryId' => $this->enquiryId,
+                'prev:contentType' => 'application/pdf',
+            ],
+        ];
     }
 }

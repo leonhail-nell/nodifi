@@ -23,9 +23,8 @@ it('returns previous enquiry request data correctly', function () {
         'equifax_id' => 'equi-001',
     ]);
 
-    expect($previousEnquiry = PreviousEnquiryData::fromModel($equifaxReport))
+    expect($previousEnquiry = PreviousEnquiryData::fromEquifaxReport($equifaxReport))
         ->toMatchSnapshot()
         ->and($previousEnquiry)
-        ->request->enquiryId->toBe('equi-001')
-        ->request->contentType->toBe('application/pdf');
+        ->enquiryId->toBe('equi-001');
 });
