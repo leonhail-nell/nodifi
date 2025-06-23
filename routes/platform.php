@@ -5,5 +5,5 @@ use App\Http\Controllers\PlatformController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', PlatformController::class);
-Route::get('/{any?}', PlatformController::class);
+Route::get('/{any?}', PlatformController::class)->where('any', '.*');
 Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class);
