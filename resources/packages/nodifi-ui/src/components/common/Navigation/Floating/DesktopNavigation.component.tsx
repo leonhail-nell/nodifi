@@ -43,7 +43,9 @@ const StyledFloatingNavigation = styled(Stack, {
   shouldForwardProp: (prop) => prop !== 'pattern' && prop !== 'width' && prop !== 'gradient',
 })<StyledFloatingNavigationProps>(({ theme, pattern, width, gradient }) => ({
   background: `url(${pattern})`,
-  backgroundColor: theme.palette.sidebar.main,
+  ...(!gradient && {
+    backgroundColor: theme.palette.sidebar.main,
+  }),
   position: 'relative',
   width: width,
   transition: 'width 0.1s ease-in-out',
@@ -230,19 +232,28 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                       component={'div'}
                       direction={'row'}
                       onClick={onLogout}
+                      borderRadius={2}
                       spacing={2}
                       sx={{
                         p: 2,
                         alignItems: 'center',
                         justifyContent: 'start',
                         color: '#ffffff',
+                        '&:hover': {
+                          backgroundColor: theme.palette.sidebar.contrast,
+                          color: theme.palette.sidebar.main,
+                        },
                       }}
                     >
                       <LogoutOutlinedIcon />
                       <Typography
                         variant={'h6'}
                         color={'#ffffff'}
-                        sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE, lineHeight: 0 }}
+                        sx={{
+                          fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE,
+                          lineHeight: 0,
+                          color: 'inherit',
+                        }}
                       >
                         Sign Out
                       </Typography>

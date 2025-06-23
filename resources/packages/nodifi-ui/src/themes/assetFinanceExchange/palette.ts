@@ -10,6 +10,7 @@ const SIDEBAR = {
   main: '#2A2A2A',
   contrast: '#52BC77',
   contrastText: '#FFFFFF',
+  logoPreference: 'light',
 } as const;
 
 const COMMON = {
