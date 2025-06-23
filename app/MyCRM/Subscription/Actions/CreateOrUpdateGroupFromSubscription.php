@@ -76,7 +76,6 @@ final readonly class CreateOrUpdateGroupFromSubscription
     private function ensureGroupLogoUpdated(Group $group, Business $business): void
     {
         if ($business->logoUrl) {
-
             $basename = basename($business->logoUrl);
             $tempFile = sys_get_temp_dir().DIRECTORY_SEPARATOR.$basename;
 

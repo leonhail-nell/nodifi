@@ -77,6 +77,8 @@
         "square_brace_block"
       ]
     },
+    "no_whitespace_in_blank_line": true,
+    "line_ending": true,
     "trailing_comma_in_multiline": {
       "after_heredoc": false,
       "elements": ["arrays", "parameters"]
