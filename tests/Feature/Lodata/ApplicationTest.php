@@ -20,7 +20,7 @@ use function Pest\Laravel\getJson;
 use function Pest\Laravel\patchJson;
 use function Pest\Laravel\postJson;
 
-uses(TenantedTestCase::class)->group('Calculators', 'AmortisationCalculator');
+uses(TenantedTestCase::class);
 
 it('clones an application when a source is specified on creation', function () {
     $this->actingAs($this->resolveActor('admin'));
