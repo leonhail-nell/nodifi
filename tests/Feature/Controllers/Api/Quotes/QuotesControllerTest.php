@@ -21,7 +21,6 @@ use Illuminate\Support\Str;
 use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
-
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseCount;
@@ -572,6 +571,56 @@ it('returns a quote with 0 years employment history', function () {
 
     expect(count($response->json('results')))->toBe(11);
 
+    Lottery::determineResultsNormally();
+});
+
+it('transforms purchase price to integer value', function (): void {
+    Lottery::alwaysWin();
+
+    config(['features.quotes.fetch_from_lightning' => true]);
+
+    $this->mockGuzzle([
+        new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+        new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+    ]);
+    $user = $this->resolveActor('user');
+
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
+
+    $quote = QuoteSetting::factory()->withQuote()->forJetski()->create([
+        'id' => 1,
+        'user_id' => $user->id,
+        'loan_product' => LoanProduct::commercialAsset()->value,
+    ]);
+
+    $result = $this
+        ->patchJson(route('api.v2.quotes.edit', $quote->id), [
+            'name' => 'Basil Fawlty',
+            'description' => 'whatever',
+            'loanProduct' => 'Consumer Asset',
+            'assetType' => AssetType::MotorVehicle->value,
+            'saleType' => SaleType::dealer()->value,
+            'assetCondition' => Condition::new()->value,
+            'purchasePrice' => 20000.75,
+            'amountRequired' => 10000,
+            'deposit' => 0,
+            'vehicleYear' => '2022',
+            'tradeInValue' => 0,
+            'payoutAmount' => 0,
+            'termRequested' => TermRequested::TERM_12_MONTHS->value,
+            'balloonRequested' => 3371.1,
+            'employmentStatus' => EmploymentJobStatus::fullTime()->value,
+            'residentialStatus' => ResidentialSituation::boarder()->value,
+            'previouslyBankrupt' => false,
+            'propertyOwner' => false,
+            'creditStatus' => CreditStatus::noInfringements()->value,
+            'creditScore' => '1200',
+        ], $this->authenticateAs($this->resolveActor('user')))
+        ->assertOk();
+
+    $this->assertSame(20000, $result->json('vehiclePurchasePrice'));
     Lottery::determineResultsNormally();
 });
 

@@ -206,4 +206,11 @@ class EditQuoteRequest extends FormRequest
             ],
         ];
     }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'purchasePrice' => (int) $this->purchasePrice,
+        ]);
+    }
 }

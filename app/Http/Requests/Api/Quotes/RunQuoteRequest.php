@@ -227,4 +227,11 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
             ],
         ];
     }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'purchasePrice' => (int) $this->purchasePrice,
+        ]);
+    }
 }
