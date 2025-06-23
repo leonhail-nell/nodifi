@@ -7,6 +7,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AccommodationExpenses,
   BankStatementDataCard,
+  BankStatementsLoader,
   EditAccommodationExpensesDrawer,
   MonthlyLivingExpenses,
   PageActions,
@@ -21,7 +22,6 @@ import {
   useAccommodationExpenses,
   useApplicants,
   useEditMonthlyLivingExpenses,
-  useFeatureAccess,
   useModal,
   useMonthlyLivingExpenses,
 } from '../../../hooks';
@@ -38,7 +38,6 @@ export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesInde
   const { application } = useParams();
   const { addNotification } = useNotifications();
   const [open] = useModal(Modal.EditAccommodationExpenses);
-  const { currentUser } = useFeatureAccess();
   const [accommodationExpense, setAccommodationExpense] =
     useState<App.ApplicationForms.Expenses.Data.Responses.ExpenseData>();
   const { data: applicants, isLoading: isApplicantsLoading } = useApplicants(application);
@@ -167,7 +166,9 @@ export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesInde
               </Link>
             </Stack>
 
-            {currentUser?.user?.features?.bankStatements && <BankStatementDataCard />}
+            <BankStatementsLoader>
+              <BankStatementDataCard />
+            </BankStatementsLoader>
 
             <MonthlyLivingExpenses />
           </Stack>

@@ -203,6 +203,7 @@ export const ApplicationHeaderMenu = ({
               label: 'Bank Statements',
               onClick: handleSendBankStatementRequest,
               icon: <AccountBalanceOutlinedIcon />,
+              disabled: !applicationData?.applicationUserContext?.isBankStatementsAvailable,
             },
           ]
         : []),
@@ -286,6 +287,7 @@ export const ApplicationHeaderMenu = ({
     applicationData?.isCommercial,
     applicationData?.applicationUserContext?.isEditApplicationDisabled,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    applicationData?.applicationUserContext?.isBankStatementsAvailable,
     applicationData?.complianceDocumentType,
     applicationData?.loan?.financeForBusiness,
     applicationData?.crm,

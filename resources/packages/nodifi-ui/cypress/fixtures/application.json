@@ -57,7 +57,8 @@
     "actualEarlyPayoutDate": null,
     "applicationUserContext": {
       "isCoPilotReferredBy": false,
-      "isEditApplicationDisabled": false
+      "isEditApplicationDisabled": false,
+      "isBankStatementsAvailable": true
     },
     "loan": {
       "id": "242858332650815488",

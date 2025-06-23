@@ -22,6 +22,7 @@ use Vinkla\Hashids\Facades\Hashids;
 /**
  * @property-read string $link
  * @property-read string $title
+ * @property-read string $external_reference
  * @property-read bool $is_expired
  * @property-read bool $is_completed
  * @property-read \App\Models\Application\BankStatementCallback|null $callback
@@ -207,6 +208,18 @@ class BankStatementRequest extends Model
                 ->map->display_name
                 ->join(', '),
         ]));
+    }
+
+    protected function externalReference(): Attribute
+    {
+        return Attribute::get(fn () => collect([
+            Hashids::encode($this->id),
+            $this->application?->group?->mycrm_id,
+        ])
+            ->filter()
+            ->values()
+            ->join('-')
+        );
     }
 
     protected function scopeWhereCallbackExists(Builder $query): void

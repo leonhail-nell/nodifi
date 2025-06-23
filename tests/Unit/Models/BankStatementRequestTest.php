@@ -113,4 +113,28 @@ describe(BankStatementRequest::class, function () {
 
         expect($bankStatement->callback->id)->toBe(222);
     });
+
+    it('creates an external reference', function (?string $mycrmId, string $expected) {
+        config(['hashids.connections.main.salt' => 'foobar']);
+
+        $application = Application::factory()
+            ->grouped([
+                'mycrm_id' => $mycrmId,
+            ])
+            ->create();
+
+        $bankStatement = BankStatementRequest::factory()
+            ->forApplication($application)
+            ->withRecipient()
+            ->create([
+                'id' => '1060005645869875200',
+            ]);
+
+        expect($bankStatement->external_reference)->toBe($expected);
+    })->with([
+        ['9999', 'J3L3KrqNBrD6-9999'],
+        ['motorscout', 'J3L3KrqNBrD6-motorscout'],
+        [null, 'J3L3KrqNBrD6'],
+        ['', 'J3L3KrqNBrD6'],
+    ]);
 });

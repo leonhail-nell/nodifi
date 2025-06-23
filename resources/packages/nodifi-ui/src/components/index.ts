@@ -164,6 +164,7 @@ export { BankStatementsCentrelink } from './BankStatements/BankStatementsCentrel
 export { BankStatementsCentrelinkComplete } from './BankStatements/BankStatementsCentrelinkComplete.component';
 export { BankStatementsCentrelinkIframe } from './BankStatements/BankStatementsCentrelinkIframe.component';
 export { BankStatementsComplete } from './BankStatements/BankStatementsComplete.component';
+export { BankStatementsLoader } from './BankStatements/BankStatementsLoader.component';
 export { BankStatementsMultibankIframe } from './BankStatements/BankStatementsMultibankIframe.component';
 export { BankStatementsSecurityInformation } from './BankStatements/BankStatementsSecurityInformation.component';
 

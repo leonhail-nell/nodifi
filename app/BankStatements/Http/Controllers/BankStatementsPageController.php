@@ -42,13 +42,13 @@ class BankStatementsPageController
                 StatementPeriod::OneHundredAndEightyDays => config('services.bank_statements.multibank.referral_code_180_days'),
                 StatementPeriod::ThreeHundredAndSixtyFiveDays => config('services.bank_statements.multibank.referral_code_365_days'),
             },
-            $hashId,
+            $bankStatement->external_reference,
         ]);
 
         $centrelinkIframeUrl = vsprintf('%s%s-%s', [
             config('services.bank_statements.centrelink.iframe_url'),
             config('services.bank_statements.centrelink.referral_code'),
-            $hashId,
+            $bankStatement->external_reference,
         ]);
 
         return Inertia::render('BankStatements', [

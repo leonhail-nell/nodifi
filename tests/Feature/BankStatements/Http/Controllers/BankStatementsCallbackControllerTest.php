@@ -50,7 +50,7 @@ it('creates a new callback record when the callback is revieved', function () {
     test()
         ->withHeaders(test()->authenticateBasic())
         ->post(route('api.v2.bank-statements.callback'), [
-            'referrerCode' => "TEST-{$hashedId}",
+            'referrerCode' => "TEST-{$hashedId}-mycrmid",
         ])
         ->assertNoContent();
 

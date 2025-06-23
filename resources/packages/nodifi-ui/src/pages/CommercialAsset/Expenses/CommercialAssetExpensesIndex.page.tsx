@@ -6,6 +6,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccommodationExpenses,
   BankStatementDataCard,
+  BankStatementsLoader,
   EditAccommodationExpensesDrawer,
   MonthlyLivingExpensesOld,
   PageActions,
@@ -18,9 +19,7 @@ import {
 import { Modal } from '../../../constants';
 import {
   useAccommodationExpensesForPerson,
-  useApplicationType,
   useEditMonthlyLivingExpensesForPerson,
-  useFeatureAccess,
   useModal,
   useMonthlyLivingExpensesForPerson,
   useNode,
@@ -40,9 +39,7 @@ type ExpensesIndexProps = {
 
 export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesIndexProps) => {
   const { application, node: nodeId } = useParams();
-  const { isCommercial } = useApplicationType();
   const { data: node } = useNode(application, nodeId);
-  const { currentUser } = useFeatureAccess();
   const { addNotification } = useNotifications();
   const [open] = useModal(Modal.EditAccommodationExpenses);
 
@@ -142,7 +139,9 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps 
               <Typography variant="h4">Monthly Household Living Expenses</Typography>
             </Stack>
 
-            {currentUser?.user?.features?.bankStatements && !isCommercial && <BankStatementDataCard />}
+            <BankStatementsLoader>
+              <BankStatementDataCard />
+            </BankStatementsLoader>
 
             <MonthlyLivingExpensesOld />
           </Stack>

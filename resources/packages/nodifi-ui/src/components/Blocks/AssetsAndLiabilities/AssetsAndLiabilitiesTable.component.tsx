@@ -15,13 +15,13 @@ import { isEmpty } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import {
   AssetsAndLiabilitiesTableCategory,
+  BankStatementsLoader,
   IllionInsightsCard,
   IllionInsightsDrawer,
   KeyValue,
   StyledTableRow,
 } from '../../../components';
 import { AssetsAndLiabilitiesTableColumnConfig, AssetsAndLiabilitiesTableSections } from '../../../constants';
-import { useFeatureAccess } from '../../../hooks';
 
 type AssetsAndLiabilitiesTableProps = {
   assetsLiabilities?: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexApplicantData | null;
@@ -38,7 +38,6 @@ export const AssetsAndLiabilitiesTable = ({
   showHeaderTotals = false,
   showOwners = false,
 }: AssetsAndLiabilitiesTableProps) => {
-  const { currentUser } = useFeatureAccess();
   const sections = useMemo(
     () => [
       { name: AssetsAndLiabilitiesTableSections.Property, data: assetsLiabilities?.property },
@@ -118,7 +117,11 @@ export const AssetsAndLiabilitiesTable = ({
         )}
       </Stack>
 
-      <Stack direction={'row'}>{currentUser?.user?.features?.bankStatements && <IllionInsightsCard />}</Stack>
+      <Stack direction={'row'}>
+        <BankStatementsLoader>
+          <IllionInsightsCard />
+        </BankStatementsLoader>
+      </Stack>
 
       <TableContainer data-testid={'asset-liabilities-table'}>
         <Table sx={{ tableLayout: 'fixed' }}>
