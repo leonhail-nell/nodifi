@@ -16,8 +16,12 @@ class Relationship extends Model
 {
     protected static string $table = 'Relationship__c';
 
-    public static function findByNodifiUsername(string $username): ?self
+    public static function findByNodifiUsername(?string $username): ?self
     {
+        if (blank($username)) {
+            return null;
+        }
+
         $data = app('forrest.levin')->query(sprintf("SELECT Id FROM %s WHERE Nodifi_Username__c = '%s'", static::$table, $username));
 
         if (empty($data) || $data['totalSize'] !== 1) {

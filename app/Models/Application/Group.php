@@ -80,7 +80,9 @@ class Group extends Model implements LodataReadonly
         'name',
         'group_type',
         'can_own_applications',
+        'default_group_id',
         'settings',
+        'nodificrm_id',
         'mycrm_id',
         'sms_from_name',
         'enterprise_id',
@@ -98,6 +100,7 @@ class Group extends Model implements LodataReadonly
         'email',
         'phone',
         'credit_license_source',
+        'active',
     ];
 
     protected $hidden = [
@@ -243,6 +246,11 @@ class Group extends Model implements LodataReadonly
         return $this->belongsToMany(Client::class);
     }
 
+    public function introducerUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class)->using(IntroducerUserPivot::class);
+    }
+
     public function canOwnApps()
     {
         return $this->can_own_applications === 1;
@@ -255,6 +263,26 @@ class Group extends Model implements LodataReadonly
         }
 
         $query->whereHas('users', fn ($query) => $query->where('id', $user->id));
+    }
+
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('active', true);
+    }
+
+    public function scopeBroker(Builder $query): void
+    {
+        $query->whereNull('destination_group_id');
+    }
+
+    public function scopeInactive(Builder $query): void
+    {
+        $query->where('active', false);
+    }
+
+    public function scopeIntroducer(Builder $query): void
+    {
+        $query->whereNotNull('destination_group_id');
     }
 
     public function scopeWhereNameLike(Builder $query, string $name): void

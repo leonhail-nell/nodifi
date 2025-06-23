@@ -22,6 +22,7 @@
     </source>
     <php>
         <server name="APP_ENV" value="testing"/>
+        <server name="APP_TENANT_ID" value="bd8115f0-0911-4b08-abe4-ffb4e880082c"/>
         <server name="BITS_EPOCH" value="2017-06-15"/>
         <server name="APP_DEBUG" value="false"/>
         <server name="APP_URL" value="http://localhost"/>

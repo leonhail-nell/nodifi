@@ -23,6 +23,7 @@ describe(ResolvePlatformContext::class, function () {
         expect(Context::get('platform-domain'))
             ->domain->toBe('asset-finance-exchange.test')
             ->group_id->toBe(null);
+        expect(Context::has('platform-group'))->toBeFalse();
 
         $this->call('GET', 'http://asset-finance-exchange.test/login')
             ->assertOk()
@@ -36,6 +37,7 @@ describe(ResolvePlatformContext::class, function () {
         expect(Context::get('platform-domain'))
             ->domain->toBe('nodifi-portal.test')
             ->group_id->toBe(null);
+        expect(Context::has('platform-group'))->toBeFalse();
 
         $this->call('GET', 'http://nodifi-portal.test/login')
             ->assertOk()
@@ -50,6 +52,8 @@ describe(ResolvePlatformContext::class, function () {
             ->domain->toBe('pilot.introducer-portal.test')
             ->group_id->toBe('1');
 
+        expect(Context::get('platform-group'))->id->toBe('1');
+
         $this->call('GET', 'http://pilot.introducer-portal.test/login')->assertOk();
 
         $this->call('GET', 'http://pilot.introducer-portal.test/login')
@@ -61,6 +65,7 @@ describe(ResolvePlatformContext::class, function () {
         expect(Context::get('platform-domain'))
             ->domain->toBe('copilot.introducer-portal.test')
             ->group_id->toBe('1');
+        expect(Context::get('platform-group'))->id->toBe('1');
 
         $this->call('GET', 'http://copilot.introducer-portal.test/login')
             ->assertOk();

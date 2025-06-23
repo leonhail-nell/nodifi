@@ -21,7 +21,7 @@ class UserListData extends Data
         return new self(
             $user->id,
             $user->name,
-            $user->username,
+            (string) $user->username,
             $user->email,
         );
     }

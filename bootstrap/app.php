@@ -1,13 +1,13 @@
 <?php
 
 use App\Http\Middleware\IdentifyRequest;
+use App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain;
 use App\Http\Middleware\ResolvePlatformContext;
 use App\Providers\AppServiceProvider;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Route;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -22,9 +22,9 @@ return Application::configure(basePath: dirname(__DIR__))
         then: function () {
             Route::middleware([
                 'universal',
-                'tenant',
                 'web',
                 ResolvePlatformContext::class,
+                InitializeTenancyByPlatformContextOrDomain::class,
             ])->group(__DIR__.'/../routes/tenant.php');
 
             foreach ([
@@ -49,8 +49,9 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             Route::middleware([
-                InitializeTenancyByDomain::class,
                 PreventAccessFromCentralDomains::class,
+                ResolvePlatformContext::class,
+                InitializeTenancyByPlatformContextOrDomain::class,
                 'throttle:tenant',
                 'auth.token',
                 'store.keys',
@@ -62,7 +63,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             Route::name('passport.')
                 ->middleware([
-                    InitializeTenancyByDomain::class,
+                    InitializeTenancyByPlatformContextOrDomain::class,
                     PreventAccessFromCentralDomains::class,
                 ])
                 ->namespace('Laravel\Passport\Http\Controllers')
@@ -94,7 +95,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->group('universal', []);
 
         $middleware->group('tenant', [
-            \Stancl\Tenancy\Middleware\InitializeTenancyByDomain::class,
+            \App\Http\Middleware\ResolvePlatformContext::class,
+            \App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain::class,
         ]);
 
         $middleware->replace(

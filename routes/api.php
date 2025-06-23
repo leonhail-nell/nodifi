@@ -51,6 +51,7 @@ use App\Http\Controllers\SimpleKycTreeReport;
 use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\DefaultHeaders;
+use App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Http\Middleware\ResolvePlatformContext;
@@ -68,7 +69,6 @@ use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
 use Laravel\Fortify\Http\Controllers\TwoFactorQrCodeController;
 use Laravel\Passport\Http\Middleware\CheckClientCredentials;
 use Spatie\Csp\AddCspHeaders;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 Route::middleware([
@@ -89,8 +89,9 @@ Route::middleware([
 // Client credentials routes.
 Route::middleware([
     'client',
-    InitializeTenancyByDomain::class,
     PreventAccessFromCentralDomains::class,
+    ResolvePlatformContext::class,
+    InitializeTenancyByPlatformContextOrDomain::class,
     'throttle:tenant',
     DefaultHeaders::class,
 ])->prefix('client')->name('client.')->group(function () {
@@ -143,9 +144,9 @@ Route::middleware([
 });
 
 Route::middleware([
-    InitializeTenancyByDomain::class,
     PreventAccessFromCentralDomains::class,
     ResolvePlatformContext::class,
+    InitializeTenancyByPlatformContextOrDomain::class,
     'throttle:tenant',
 ])->group(function () {
     Route::middleware([

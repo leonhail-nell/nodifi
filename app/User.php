@@ -104,6 +104,7 @@ class User extends Authenticatable implements LodataReadonly
         'phone',
         'mycrm_id',
         'is_invited_applicant',
+        'platform',
     ];
 
     /**
@@ -300,6 +301,11 @@ class User extends Authenticatable implements LodataReadonly
         return $this->belongsTo(Group::class);
     }
 
+    public function introducerGroup(): BelongsTo
+    {
+        return $this->belongsTo(Group::class, 'default_group_id');
+    }
+
     public function equifaxReports(): HasMany
     {
         return $this->hasMany(EquifaxReport::class);
@@ -419,6 +425,11 @@ class User extends Authenticatable implements LodataReadonly
     public function scopeInactive(Builder $query): void
     {
         $query->where('active', 0);
+    }
+
+    public function scopeIntroducerUser(Builder $query): void
+    {
+        $query->where('platform', Platform::IntroducerPortal);
     }
 
     public function scopeWhereNameLike(Builder $query, string $name): void

@@ -68,6 +68,8 @@ class ParallelTestingProvider extends ServiceProvider
             DB::reconnect('quotes');
             DB::reconnect('app');
 
+            config()->set('app.app_tenant_id', "tenant_{$token}");
+
             // If this isn't a tenanted test case, don't do crazy things on the central table.
             if (! $testCase instanceof TenantedTestCase) {
                 return;

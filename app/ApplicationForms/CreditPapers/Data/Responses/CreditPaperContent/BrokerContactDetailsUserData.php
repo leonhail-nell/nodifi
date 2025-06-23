@@ -25,7 +25,7 @@ class BrokerContactDetailsUserData extends Data
 
         return new self(
             id: $userId,
-            name: $user->name ?: $user->username,
+            name: (string) ($user->name ?: $user->username),
             phone: AustralianPhoneNumber::make($user->phone ?: '')->formatted(),
             email: $user->email ?? ''
         );
@@ -35,7 +35,7 @@ class BrokerContactDetailsUserData extends Data
     {
         return new self(
             id: $user->id,
-            name: $user->name ?: $user->username,
+            name: (string) ($user->name ?: $user->username),
             phone: AustralianPhoneNumber::make($user->phone ?: '')->formatted(),
             email: $user->email ?? ''
         );

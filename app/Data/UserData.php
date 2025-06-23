@@ -35,10 +35,10 @@ class UserData extends Data
 
         return new self(
             $user->id,
-            $user->name ?: $user->username,
+            (string) ($user->name ?: $user->username),
             $user->first_name,
             $user->last_name,
-            $user->username,
+            (string) $user->username,
             $user->email,
             $user->phone ?? '',
             $groups,

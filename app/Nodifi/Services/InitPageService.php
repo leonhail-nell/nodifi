@@ -114,6 +114,8 @@ class InitPageService extends Service
                     'broker_manager',
                     'birthday',
                     'is_invited_applicant',
+                    'platform',
+                    'nodificrm_id',
                 ],
             ],
             [
@@ -163,6 +165,8 @@ class InitPageService extends Service
                     'credit_license_source',
                     'review_link',
                     'destination_group_id',
+                    'active',
+                    'nodificrm_id',
                 ],
             ],
             [
@@ -189,6 +193,8 @@ class InitPageService extends Service
                     'credit_license_source',
                     'review_link',
                     'destination_group_id',
+                    'active',
+                    'nodificrm_id',
                 ],
             ],
             [

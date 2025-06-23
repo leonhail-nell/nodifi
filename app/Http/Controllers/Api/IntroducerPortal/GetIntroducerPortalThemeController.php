@@ -5,17 +5,15 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api\IntroducerPortal;
 
 use App\AccountSettings\Group\Http\Responses\GroupThemeData;
-use Illuminate\Support\Facades\Context;
-use RuntimeException;
+use App\Attributes\Context;
+use App\Models\Application\Group;
 
 class GetIntroducerPortalThemeController
 {
-    public function __invoke(): GroupThemeData
-    {
-        throw_unless(
-            $group = Context::get('platform-domain')?->load('group')->group,
-            new RuntimeException('No group found for the introducer portal.'),
-        );
+    public function __invoke(
+        #[Context('platform-group')] ?Group $group,
+    ): GroupThemeData {
+        throw_if(is_null($group), 'No group found for the introducer portal.');
 
         return GroupThemeData::fromGroup($group);
     }

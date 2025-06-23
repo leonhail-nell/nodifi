@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Facade;
 
 return [
+    'app_tenant_id' => env('APP_TENANT_ID'),
+
     'processing_platform' => env('PROCESSING_PLATFORM', 'salesforce'),
 
     'requests_per_minute' => env('APP_REQUESTS_PER_MINUTE', 60),

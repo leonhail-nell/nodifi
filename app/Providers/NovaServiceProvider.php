@@ -15,6 +15,8 @@ use App\Nova\Resources\Tenant\BankStatementCallback;
 use App\Nova\Resources\Tenant\BankStatementRequest;
 use App\Nova\Resources\Tenant\Formula;
 use App\Nova\Resources\Tenant\Group;
+use App\Nova\Resources\Tenant\IntroducerGroup;
+use App\Nova\Resources\Tenant\IntroducerUser;
 use App\Nova\Resources\Tenant\Lender as TenantLender;
 use App\Nova\Resources\Tenant\ReferralHub;
 use App\Nova\Resources\Tenant\ReferralHubAgreement;
@@ -87,6 +89,11 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::make('Content', [
                     MenuItem::resource(Formula::class)->name('Formulas'),
                 ])->icon('book-open'),
+
+                MenuSection::make('Introducers', [
+                    MenuItem::resource(IntroducerGroup::class)->name('Groups'),
+                    MenuItem::resource(IntroducerUser::class)->name('Users'),
+                ])->icon('switch-horizontal'),
 
                 MenuSection::make('Passport', [
                     MenuItem::resource(Client::class),

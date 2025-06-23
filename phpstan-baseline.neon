@@ -36156,6 +36156,21 @@ parameters:
 			path: app/Nova/Resources/Tenant/Group.php
 
 		-
+			message: "#^Call to an undefined method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\:\\:active\\(\\)\\.$#"
+			count: 1
+			path: app/Nova/Resources/Tenant/IntroducerGroup.php
+
+		-
+			message: "#^Parameter \\#1 \\$rules of method Laravel\\\\Nova\\\\Fields\\\\Field\\:\\:creationRules\\(\\) expects array\\<int, \\(callable\\(\\)\\: mixed\\)\\|Illuminate\\\\Contracts\\\\Validation\\\\Rule\\|Illuminate\\\\Contracts\\\\Validation\\\\ValidationRule\\|string\\|Stringable\\>\\|\\(callable\\(Laravel\\\\Nova\\\\Http\\\\Requests\\\\NovaRequest\\)\\: \\(array\\<int, callable\\|Illuminate\\\\Contracts\\\\Validation\\\\Rule\\|Illuminate\\\\Contracts\\\\Validation\\\\ValidationRule\\|string\\|Stringable\\>\\|callable\\(string, mixed, Closure\\)\\: void\\|string\\|Stringable\\)\\)\\|\\(callable\\(string, mixed, Closure\\)\\: void\\)\\|string\\|Stringable, array\\{'nullable', Illuminate\\\\Validation\\\\Rules\\\\Password\\|null\\} given\\.$#"
+			count: 1
+			path: app/Nova/Resources/Tenant/IntroducerUser.php
+
+		-
+			message: "#^Parameter \\#1 \\$rules of method Laravel\\\\Nova\\\\Fields\\\\Field\\:\\:updateRules\\(\\) expects array\\<int, \\(callable\\(\\)\\: mixed\\)\\|Illuminate\\\\Contracts\\\\Validation\\\\Rule\\|Illuminate\\\\Contracts\\\\Validation\\\\ValidationRule\\|string\\|Stringable\\>\\|\\(callable\\(Laravel\\\\Nova\\\\Http\\\\Requests\\\\NovaRequest\\)\\: \\(array\\<int, callable\\|Illuminate\\\\Contracts\\\\Validation\\\\Rule\\|Illuminate\\\\Contracts\\\\Validation\\\\ValidationRule\\|string\\|Stringable\\>\\|callable\\(string, mixed, Closure\\)\\: void\\|string\\|Stringable\\)\\)\\|\\(callable\\(string, mixed, Closure\\)\\: void\\)\\|string\\|Stringable, array\\{'nullable', Illuminate\\\\Validation\\\\Rules\\\\Password\\|null\\} given\\.$#"
+			count: 1
+			path: app/Nova/Resources/Tenant/IntroducerUser.php
+
+		-
 			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Lender\\|null\\.$#"
 			count: 1
 			path: app/Nova/Resources/Tenant/LenderSubmission.php

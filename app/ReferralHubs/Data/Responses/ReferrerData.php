@@ -22,7 +22,7 @@ class ReferrerData extends Data
     {
         return new self(
             id: $user->id,
-            name: $user->name ?: $user->username,
+            name: (string) ($user->name ?: $user->username),
             email: $user->email,
             phone: $user->phone,
         );

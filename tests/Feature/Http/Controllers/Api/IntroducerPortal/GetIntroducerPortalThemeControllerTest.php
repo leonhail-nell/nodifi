@@ -6,15 +6,10 @@ use App\AccountSettings\Group\Http\Responses\GroupThemeData;
 use App\Data\Groups as Groups;
 use App\Enums\BrandLogoPreference;
 use App\Http\Controllers\Api\IntroducerPortal\GetIntroducerPortalThemeController;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
-
-beforeEach(function () {
-    tenant()->domains()->firstOrCreate([
-        'domain' => 'pilot.introducer-portal.test',
-    ]);
-});
+uses(TenantedTestCase::class)->group('Platform');
 
 describe(GetIntroducerPortalThemeController::class, function () {
     it('returns ok response with correct structure', function () {
@@ -43,6 +38,20 @@ describe(GetIntroducerPortalThemeController::class, function () {
 
         $this->call('GET', 'https://pilot.introducer-portal.test/api/v2/introducer-portal/theme')
             ->assertOk()
-            ->assertJsonStructure(GroupThemeData::structure());
+            ->assertJsonStructure(GroupThemeData::structure())
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->where('primary', '#000000')
+                ->where('secondary', '#000000')
+                ->where('tertiary', '#000000')
+                ->where('branding.logos.small.light', '/storage/small-light-logo.png')
+                ->where('branding.logos.small.dark', null)
+                ->where('branding.logos.large.light', '/storage/large-light-logo.png')
+                ->where('branding.logos.large.dark', '/storage/large-dark-logo.png')
+                ->where('branding.logos.crmLogo', '/storage/logo.png')
+                ->where('sidebar.main', '#666666')
+                ->where('sidebar.contrast', '#111111')
+                ->where('sidebar.contrastText', '#222222')
+                ->where('sidebar.logoPreference', 'dark')
+            );
     });
 });

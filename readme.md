@@ -30,6 +30,7 @@ The Nodifi Codebase
    `composer install`
 2. Create your .env and from the example
    `cp .env.example .env`
+   - it is important to set a few key [environment variables](#environment-variables) to get started.
 3. Generate app key
    `php artisan key:generate`
 4. Create database in your DB tool of choice or CLI
@@ -49,10 +50,12 @@ $tenant->createDomain([
 ]);
 ```
 
-9. Migrate and seed your newly created tenant (the tenant specific seeder will create some base groups and users for you)
+8. Migrate and seed your newly created tenant (the tenant specific seeder will create some base groups and users for you)
    `php artisan tenants:migrate`
    `php artisan tenants:seed`
    `php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"`
+   `php artisan db:seed --database=app --class="Database\Seeders\PlatformsSeeder"`
+   - In local development, this will seed configuration for Nodifi, AFX, and Introducer Portal platforms, along with a default set of domains that must be configured as your [separate herd sites](#separate-herd-sites).
 
 #### IDE Helpers
 
@@ -106,6 +109,7 @@ Each frontend application can be run independently. Use the following commands f
 
 These commands will start the development server for the selected application.
 
+<a name="separate-herd-sites"></a>
 ###### Setting Up Separate Sites in Herd
 
 Add each frontend application as a separate site in Herd. This allows you to access each app via its own local domain. In Herd, add a new site and use the `nodifi-data` directory for each application:
@@ -116,27 +120,7 @@ Assign a unique local domain to each (e.g. `asset-finance-exchange.test`, `nodif
 
 Refer to the [Herd documentation](https://herd.laravel.com/docs/macos/getting-started/sites#creating-your-first-site) for details on adding sites.
 
-###### Environment Variables
-
-Add these environment variables to your `.env` file and update values accordingly based on your local setup.
-
-```
-SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.partner-portal.test,*.nodifi-inertia.test
-
-APP_AUTH_URL=https://nodifi.nodifi-inertia.test
-APP_API_URL=https://nodifi.nodifi-inertia.test/api/v2
-APP_PLATFORM_NAME="Nodifi"
-
-APP_AUTH_URL_AFX=https://react.asset-finance-exchange.test
-APP_API_URL_AFX=https://react.asset-finance-exchange.test/api/v2
-APP_PLATFORM_NAME_AFX="Asset Finance Exchange"
-
-APP_AUTH_URL_IP=https://react.introducer-portal.test
-APP_API_URL_IP=https://react.introducer-portal.test/api/v2
-APP_PLATFORM_NAME_IP="Introducer Portal"
-
-VITE_S3_URL=https://nodifi.nodifi-inertia.test/assets
-```
+Ensure you have set the relevant [environment variables](#environment-variables).
 
 ##### Workspaces
 
@@ -196,4 +180,53 @@ For example:
 
 ```bash
 LOCAL_NODIFI_DOMAIN=app.nodifi-data.test docker compose up
+```
+
+<a name="environment-variables"></a>
+### Environment Variables
+
+Add these environment variables to your `.env` file and update values accordingly based on your local setup.
+
+```
+SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.partner-portal.test,*.nodifi-inertia.test
+
+APP_AUTH_URL=https://nodifi.nodifi-inertia.test
+APP_API_URL=https://nodifi.nodifi-inertia.test/api/v2
+APP_PLATFORM_NAME="Nodifi"
+
+# Set this to the ID of the app tenant, which is then used for initialising
+# the app tenant when accessing routes for a platform-related context.
+APP_TENANT_ID=
+
+# Default database credentials
+DB_CONNECTION=central
+DB_HOST=
+DB_PORT=
+DB_DATABASE=
+DB_USERNAME=
+DB_PASSWORD=
+
+# Database credentials for the app tenant, used for platform-context
+APP_DB_HOST=
+APP_DB_PORT=
+APP_DB_DATABASE=
+APP_DB_USERNAME=
+APP_DB_PASSWORD=
+
+# Central database credentials
+CENTRAL_DB_HOST=
+CENTRAL_DB_PORT=
+CENTRAL_DB_DATABASE=
+CENTRAL_DB_USERNAME=
+CENTRAL_DB_PASSWORD=
+
+APP_AUTH_URL_AFX=https://react.asset-finance-exchange.test
+APP_API_URL_AFX=https://react.asset-finance-exchange.test/api/v2
+APP_PLATFORM_NAME_AFX="Asset Finance Exchange"
+
+APP_AUTH_URL_IP=https://react.introducer-portal.test
+APP_API_URL_IP=https://react.introducer-portal.test/api/v2
+APP_PLATFORM_NAME_IP="Introducer Portal"
+
+VITE_S3_URL=https://nodifi.nodifi-inertia.test/assets
 ```
