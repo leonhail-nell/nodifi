@@ -473,7 +473,7 @@ class QuoteLendersTableSeeder extends Seeder
             [
                 'id' => 62,
                 'name' => 'Finance One',
-                'logo_class' => 'lender-logo-financeone',
+                'logo_class' => 'lender-logo-finance-one',
                 'sf_lender_name' => 'Finance One',
                 'created_at' => $now,
                 'updated_at' => $now,
@@ -497,7 +497,7 @@ class QuoteLendersTableSeeder extends Seeder
             [
                 'id' => 65,
                 'name' => 'Autopay Consumer',
-                'logo_class' => 'lender-logo-autopay',
+                'logo_class' => 'lender-logo-moneyme-autopay',
                 'sf_lender_name' => 'Autopay',
                 'created_at' => $now,
                 'updated_at' => $now,
@@ -505,7 +505,7 @@ class QuoteLendersTableSeeder extends Seeder
             [
                 'id' => 66,
                 'name' => 'Autopay Commercial',
-                'logo_class' => 'lender-logo-autopay',
+                'logo_class' => 'lender-logo-moneyme-autopay',
                 'sf_lender_name' => 'Autopay',
                 'created_at' => $now,
                 'updated_at' => $now,
