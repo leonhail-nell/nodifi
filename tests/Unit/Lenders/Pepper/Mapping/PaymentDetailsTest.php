@@ -3,18 +3,10 @@
 declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
-use App\Models\Application\Application;
-use Database\Seeders\Tests\Applications\Consumer\PepperSeeder;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
 uses(ApplicationSubmission::class)
     ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
-
-beforeEach(function () {
-    $this->seed(PepperSeeder::class);
-
-    $this->application = Application::firstWhere('guid', PepperSeeder::APPLICATION_SECURED_PEPPER);
-});
 
 it('handles bsb', function () {
     $details = (new PaymentDetails([

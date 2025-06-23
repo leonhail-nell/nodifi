@@ -120,6 +120,7 @@ class AppCloneService extends Service
         $this->clone = $application;
 
         $this->clone->forceFill([
+            'guid' => Str::orderedUuid()->toString(),
             'clone' => 1,
             'source_application_id' => $this->app->id,
             'owner_user_id' => $this->clone->owner_user_id ?: $this->app->owner?->id,

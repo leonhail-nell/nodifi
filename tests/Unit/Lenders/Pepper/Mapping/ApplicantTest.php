@@ -5,19 +5,11 @@ declare(strict_types=1);
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\AdditionalIndividualApplicant;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\PrimaryIndividualApplicant;
 use App\Lenders\Integrations\Pepper\Enum\RelationshipWithPrimaryIndividualApplicant;
-use App\Models\Application\Application;
-use Database\Seeders\Tests\Applications\Consumer\PepperSeeder;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
 uses(ApplicationSubmission::class)
     ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
-
-beforeEach(function () {
-    $this->seed(PepperSeeder::class);
-
-    $this->application = Application::firstWhere('guid', PepperSeeder::APPLICATION_SECURED_PEPPER);
-});
 
 it('does not include country if primary applicant country is aus', function () {
     $applicant = PrimaryIndividualApplicant::fromModel(

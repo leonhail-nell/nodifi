@@ -10,12 +10,14 @@ use App\Events\Lead\Created as LeadCreated;
 use App\Http\Requests\Pages\Scenarios\StoreScenarioRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Form;
+use Illuminate\Support\Str;
 
 class StoreScenario
 {
     public function __invoke(StoreScenarioRequest $request): Application
     {
         $application = Application::forceCreate([
+            'guid' => Str::orderedUuid()->toString(),
             'owner_user_id' => $request->input('owner'),
             'group_id' => $request->input('group'),
         ]);

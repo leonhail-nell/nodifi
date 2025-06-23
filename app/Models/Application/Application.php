@@ -51,7 +51,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * @property-read string $guid
+ * @property string $guid
  * @property \App\Nodifi\Enum\Values\ApplicationType|null $type
  * @property-read \App\Enums\ReferralType $referral_type
  * @property-read \App\User|null $loan_writer
@@ -173,18 +173,6 @@ class Application extends Model
         'actual_early_payout_date' => 'date:Y-m-d',
         'engagement_external_reference' => 'string',
     ];
-
-    public static function boot()
-    {
-        parent::boot();
-
-        self::creating(function ($model) {
-            // Only generate a guid if one has not already been set
-            $model->guid = blank($model->guid) ? (string) Str::uuid() : $model->guid;
-            $model->status = ApplicationStatus::draft();
-            $model->stage = ApplicationStage::active();
-        });
-    }
 
     public static function foreignKeyName()
     {

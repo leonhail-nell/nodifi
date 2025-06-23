@@ -7,6 +7,7 @@ use App\Http\Middleware\IdentifyRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
+use Ramsey\Uuid\Lazy\LazyUuidFromString;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -20,7 +21,7 @@ afterEach(function () {
 });
 
 it('identifies a request', function () {
-    Str::createUuidsUsing(fn () => 'totally-random-string');
+    Str::createUuidsUsing(fn () => new LazyUuidFromString('totally-random-string'));
 
     $this
         ->get('/test-request-identification')
@@ -46,7 +47,7 @@ it('does not override a request id if already set', function () {
 });
 
 it('set the request id on the request', function () {
-    Str::createUuidsUsing(fn () => 'totally-random-id');
+    Str::createUuidsUsing(fn () => new LazyUuidFromString('totally-random-id'));
 
     Route::get('/another-test-request', function (Request $request) {
         return $request->header(RequestHeader::RequestId->value);

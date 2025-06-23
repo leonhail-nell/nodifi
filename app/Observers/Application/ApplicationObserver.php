@@ -7,14 +7,25 @@ namespace App\Observers\Application;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class ApplicationObserver
 {
+    public function creating(Application $application): void
+    {
+        // Only generate a guid if one has not already been set
+        $application->guid = blank($application->guid) ? Str::orderedUuid()->toString() : $application->guid;
+        $application->status = ApplicationStatus::draft();
+        $application->stage = ApplicationStage::active();
+    }
+
     public function created(Application $application): void
     {
         if (is_null($application->box)) {

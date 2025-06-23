@@ -13,7 +13,7 @@ class FlowStepStatusSeeder extends Seeder
 {
     public function run(): void
     {
-        $application = new Application();
+        $application = Application::create();
         $application->group()->associate(Group::factory()->create())->saveQuietly();
 
         $flow = Flow::firstWhere('slug', 'phpunit-test-1');
