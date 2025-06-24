@@ -7,6 +7,7 @@ namespace App;
 use App\Enums\Platform;
 use App\Events\User\Saved;
 use App\Lodata\LodataReadonly;
+use App\Mail\Authentication\ResetPassword;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Commitment;
@@ -15,9 +16,13 @@ use App\Models\Application\EquifaxReport;
 use App\Models\Application\EventLog;
 use App\Models\Application\Group;
 use App\Models\Application\KycLookup;
+use App\Models\Application\PlatformDomain;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
+use App\Notifications\AccountCreatedNotification;
+use App\Notifications\ResetPasswordNotification;
 use App\Observers\UserObserver;
+use Context;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
@@ -33,6 +38,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -43,6 +49,7 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 use Laravel\Pennant\Concerns\HasFeatures;
+use RuntimeException;
 use Visanduma\NovaTwoFactor\ProtectWith2FA;
 
 /**
@@ -546,5 +553,22 @@ class User extends Authenticatable implements LodataReadonly
     public function isRecentlyInvited(): bool
     {
         return is_null($this->password) && $this->is_invited_applicant;
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        /** @var PlatformDomain|null $platformDomain */
+        $platformDomain = Context::get('platform-domain');
+
+        throw_if(
+            is_null($platformDomain),
+            new RuntimeException('Platform domain context is not set.')
+        );
+
+        if (empty($this->password) && $platformDomain->platform->isIntroducer()) {
+            $this->notify(new AccountCreatedNotification($token, $platformDomain));
+        } else {
+            $this->notify(new ResetPasswordNotification($token, $platformDomain));
+        }
     }
 }

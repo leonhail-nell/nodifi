@@ -37,6 +37,10 @@ export const applicationRoutes: RouteObject[] = [
         path: paths.resetPassword.path,
         lazy: async () => await import('@/pages/ResetPassword.page').then(convertModule()),
       },
+      {
+        path: paths.accountSetup.path,
+        lazy: async () => await import('@/pages/AccountSetup.page').then(convertModule()),
+      },
     ],
   },
   {

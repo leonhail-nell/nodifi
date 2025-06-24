@@ -1,7 +1,7 @@
 @props([
     'url',
-    'color',
-    'align' => 'center',
+    'primaryColour',
+    'align' => 'center'
 ])
 
 <table class="action" align="{{ $align }}" width="100%" cellpadding="0" cellspacing="0" role="presentation">
@@ -15,13 +15,13 @@
                                 <td>
                                     <a
                                         href="{{ $url }}"
-                                        class="button button-{{ $color }}"
+                                        class="button button-{{ $primaryColour }}"
                                         @style([
-                                            'background-color: ' . $color,
-                                            'border-bottom: 8px solid ' . $color,
-                                            'border-left: 18px solid ' . $color,
-                                            'border-right: 18px solid ' . $color,
-                                            'border-top: 8px solid ' . $color,
+                                            'background-color: ' . $primaryColour,
+                                            'border-bottom: 8px solid ' . $primaryColour,
+                                            'border-left: 18px solid ' . $primaryColour,
+                                            'border-right: 18px solid ' . $primaryColour,
+                                            'border-top: 8px solid ' . $primaryColour,
                                         ])
                                         target="_blank"
                                         rel="noopener"

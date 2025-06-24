@@ -1,0 +1,51 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Notifications;
+
+use App\Mail\Authentication\ResetPassword;
+use App\Models\Application\PlatformDomain;
+use App\User;
+use Illuminate\Contracts\Mail\Mailable;
+use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Notifications\Notification;
+use Uri;
+
+class ResetPasswordNotification extends Notification
+{
+    public function __construct(private string $token, private PlatformDomain $platformDomain) {}
+
+    public function via(): array
+    {
+        return ['mail'];
+    }
+
+    public function toMail(User $notifiable): Mailable|MailMessage
+    {
+        $url = Uri::to("reset-password/{$this->token}")
+                ->withQuery(['email' => $notifiable->email])
+                ->value();
+
+        if ($this->platformDomain->platform->isAfx()) {
+            return (new MailMessage())
+                ->subject('Reset Account Password | Asset Finance Exchange')
+                ->from(config('mail.from.afx.address'), config('mail.from.afx.name'))
+                ->view('emails.templates.asset-finance-exchange.reset-password', [
+                    'body' => [
+                        'name' => $notifiable->name,
+                        'url' => $url,
+                    ],
+                ]);
+        }
+
+        return (new ResetPassword($notifiable, $url, $this->platformDomain))
+            ->to($notifiable->email)
+            ->subject('Reset Account Password');
+    }
+
+    public function toArray(): array
+    {
+        return [];
+    }
+}

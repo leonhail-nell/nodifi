@@ -1,5 +1,5 @@
 @props([
-'color',
+'accentColour',
 'logo'
 ])
 
@@ -47,7 +47,7 @@
                         <td class="body" width="100%" cellpadding="0" cellspacing="0"
                             style="border: hidden !important;">
                             <table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0"
-                                role="presentation" @style(['border-top: 6px solid ' . $color])>
+                                role="presentation" @style(['border-top: 6px solid ' . $accentColour])>
                                 {{ $messageHeader ?? '' }}
 
                                 <tr>
@@ -58,7 +58,9 @@
                                     </td>
                                 </tr>
 
-                                {{ $messageFooter ?? '' }}
+                                <tr>
+                                    {{ $messageFooter ?? '' }}
+                                </tr>
                             </table>
                         </td>
                     </tr>

@@ -72,20 +72,6 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
 
-        if (isAfx()) {
-            ResetPassword::toMailUsing(function ($user, string $token) {
-                return (new MailMessage())
-                    ->subject('Reset Account Password | Asset Finance Exchange')
-                    ->from(config('mail.from.afx.address'), config('mail.from.afx.name'))
-                    ->view('emails.templates.asset-finance-exchange.reset-password', [
-                        'body' => [
-                            'name' => $user->name,
-                            'url' => route('password.reset', ['token' => $token, 'email' => $user->email]),
-                        ],
-                    ]);
-            });
-        }
-
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);
     }
 

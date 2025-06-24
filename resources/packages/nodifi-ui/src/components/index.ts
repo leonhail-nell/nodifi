@@ -753,6 +753,7 @@ export { RootContainer } from './common/PrioritySelector/RootContainer.component
 export { SortableItem } from './common/PrioritySelector/SortableItem.component';
 
 // common > Login components
+export { AccountSetupForm } from './common/Login/AccountSetupForm.component';
 export { AuthContainer } from './common/Login/AuthContainer.component';
 export { AuthFooter } from './common/Login/AuthFooter.component';
 export { AuthLayout } from './common/Login/AuthLayout.component';

@@ -1,2 +1,1 @@
-{{ $slot }}: {{ $groupEmail }}
-{{ $slot }}: {{ $groupPhone }}
+{{ $slot }}

@@ -1,16 +1,24 @@
-@props(['color', 'name', 'logo', 'url', 'groupName', 'groupEmail', 'groupPhone'])
+@props([
+  'name',
+  'introducerGroupName',
+  'url',
+])
 
-<x-mail::message :$color :$logo :$groupEmail :$groupPhone>
+<x-themed-message>
 # Account Created
 
 Hi {{ $name }},
 
-You are receiving this email as a user account under {{ $groupName }} has been created for this email address.
+You are receiving this email as a user account under {{ $introducerGroupName }} has been created for this email address.
 
 Please use the link below to complete your account setup. Please note this link expires in 48 hours.
 
-<x-mail::button :$url :$color align="left">
+<x-themed-message.button :$url align="left">
 Complete Setup
-</x-mail::button>
+</x-themed-message.button>
 
-</x-mail::message>
+<x-slot:message-footer>
+{{ $messageFooter }}
+</x-slot:message-footer>
+</x-themed-message>
+

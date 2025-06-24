@@ -4,47 +4,35 @@ declare(strict_types=1);
 
 namespace App\Mail\Authentication;
 
+use App\Models\Application\PlatformDomain;
+use App\User;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
-use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
 class AccountCreated extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public string $color;
+    public string $name;
 
     public string $url;
 
-    public string $name;
+    public ?string $messageFooter;
 
-    public string $logo;
+    public string $introducerGroupName;
 
-    public string $groupName;
+    private PlatformDomain $platformDomain;
 
-    public string $groupEmail;
-
-    public string $groupPhone;
-
-    public function __construct($name, $url, $defaultGroup)
+    public function __construct(User $user, string $url, PlatformDomain $platformDomain)
     {
+        $this->name = $user->preferred_name ?? $user->first_name ?? '';
         $this->url = $url;
-        $this->name = $name;
-        $this->logo = global_asset('assets/img/nodifi-logo.svg') ?? $defaultGroup->settings->theme->logoPath;
-        $this->color = $defaultGroup->settings->theme->primaryColour;
-        $this->groupName = $defaultGroup->name;
-        $this->groupEmail = $defaultGroup->email;
-        $this->groupPhone = AustralianPhoneNumber::format($defaultGroup->phone ?? '');
-    }
-
-    public function envelope(): Envelope
-    {
-        return new Envelope(
-            subject: 'Account Created',
-        );
+        $this->platformDomain = $platformDomain;
+        $this->introducerGroupName = $user->defaultGroup->name ?? '';
+        $this->messageFooter = $this->resolveMessageFooter();
     }
 
     public function content(): Content
@@ -54,13 +42,17 @@ class AccountCreated extends Mailable
         );
     }
 
-    /**
-     * Get the attachments for the message.
-     *
-     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
-     */
-    public function attachments(): array
+    private function resolveMessageFooter(): ?string
     {
-        return [];
+        $platform = $this->platformDomain->platform;
+        $group = $this->platformDomain->group;
+
+        return match (true) {
+            $platform->isAfx() => config('mail.from.afx.address'),
+            $platform->isIntroducer() => empty($group->phone)
+                ? $group?->email
+                : sprintf('%s • %s', $group->email, AustralianPhoneNumber::format($group->phone)),
+            default => null
+        };
     }
 }

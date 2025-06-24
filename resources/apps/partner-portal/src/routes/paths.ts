@@ -47,4 +47,8 @@ export const paths = {
     path: 'reset-password/:token',
     href: (token: string, email: string) => `/reset-password/${token}?email=${encodeURIComponent(email)}`,
   },
+  accountSetup: {
+    path: 'account-setup/:token',
+    href: (token: string, email: string) => `/account-setup/${token}?email=${encodeURIComponent(email)}`,
+  },
 } as const;
