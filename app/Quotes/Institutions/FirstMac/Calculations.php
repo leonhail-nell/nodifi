@@ -134,7 +134,7 @@ class Calculations implements Definitions
     // D40
     public function getNonHomeOwner()
     {
-        return (! in_array($this->input['residential_status'], ['Own Outright', 'Mortgage']) && $this->input['property_owner'] != 'Yes') ? 1.2 : 0;
+        return ! $this->input->isPropertyOwner() ? self::NON_HOMEOWNER_LOADING : 0.0;
     }
 
     // D43

@@ -4,6 +4,7 @@ namespace App\Quotes\Institutions\NowFinance;
 
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
+use App\Quotes\Institutions\NowFinance\Enums\VehicleAge;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
@@ -172,7 +173,7 @@ class Calculations implements Definitions
 
         $result = DB::connection('quotes')->table('now_finance_base_rates')
             ->where('tier', $rateRow)
-            ->where('vehicle_age', $ratesColumn)
+            ->where('vehicle_age', $ratesColumn->value)
             ->first();
 
         return ! (empty($result)) ? $result->rate : 0;
@@ -228,6 +229,18 @@ class Calculations implements Definitions
             20_000 => 990,
             40_000 => 1990,
         ], fn ($_, $threshold) => $this->input->amountRequired < $threshold) ?: 2_500;
+    }
+
+    public function getRatesColumn(): VehicleAge
+    {
+        $age = $this->input->securityAge();
+
+        return match (true) {
+            $this->input->vehicleCondition?->isNew() => VehicleAge::New,
+            $age < 2 => VehicleAge::LessThanTwoYears,
+            $age < 5 => VehicleAge::TwoToFourYears,
+            default => VehicleAge::FivePlusYears,
+        };
     }
 
     private function getMaxAllowableTermVehicle()
@@ -404,21 +417,6 @@ class Calculations implements Definitions
         }
 
         return $total;
-    }
-
-    private function getRatesColumn()
-    {
-        $age = $this->input->securityAge();
-
-        if ($age == 'New') {
-            return 'New';
-        } elseif ($age < 2) {
-            return '<2 Years';
-        } elseif ($age < 5) {
-            return '2-4 Years';
-        }
-
-        return '5+ Years';
     }
 
     private function getComparisonRatePMT()

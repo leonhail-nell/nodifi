@@ -256,9 +256,9 @@ class QuoteLendersTableSeeder extends Seeder
             ],
             [
                 'id' => 33,
-                'name' => 'NOW Finance',
+                'name' => 'Now Finance',
                 'logo_class' => 'lender-logo-now-finance',
-                'sf_lender_name' => 'NOW Finance',
+                'sf_lender_name' => 'Now Finance',
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
@@ -489,7 +489,7 @@ class QuoteLendersTableSeeder extends Seeder
             [
                 'id' => 64,
                 'name' => 'Alex Bank',
-                'logo_class' => 'lender-logo-alex-bank',
+                'logo_class' => 'lender-logo-alexbank',
                 'sf_lender_name' => 'Alex Bank',
                 'created_at' => $now,
                 'updated_at' => $now,

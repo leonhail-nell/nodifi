@@ -35,4 +35,21 @@ describe(NowFinance::class, function () {
         '>= 40,000' => ['40000', 2_500],
         'No input' => ['', 350],
     ]);
+
+    it('correctly determines rate column', function (
+        ?int $vehicleYear,
+        ?string $vehileCondition,
+        string $expected,
+    ) {
+        expect(new Calculations(Input::fromArray([
+            'vehicle_year' => $vehicleYear,
+            'vehicle_condition' => $vehileCondition,
+        ])))->getRatesColumn()->value->toBe($expected);
+    })->with([
+        'New' => [2025, 'New', 'New'],
+        'Less than 2 years' => [2024, 'Used', '<2 years'],
+        '2 to 4 years' => [2022, 'Used', '2-4 Years'],
+        '5 years' => [2018, 'Used', '5+ Years'],
+        'No input' => [null, null, '<2 years'],
+    ]);
 });
