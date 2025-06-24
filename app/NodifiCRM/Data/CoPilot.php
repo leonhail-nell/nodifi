@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\NodifiCRM\Data;
 
+use App\Enums\LeadSource;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -28,6 +29,7 @@ final readonly class CoPilot implements Arrayable
         private ?string $referralType,
         private ?string $closeDate,
         private ?string $recordTypeId,
+        private LeadSource $leadSource,
     ) {}
 
     public static function fromApplicationAndIntroducer(Application $application, string $introducerAccountId, string $introducerContactId): self
@@ -48,6 +50,7 @@ final readonly class CoPilot implements Arrayable
             referralType: $application->referral_type->value,
             closeDate: $application->closed_date?->format('Y-m-d') ?? Carbon::now()->addDays(30)->format('Y-m-d'),
             recordTypeId: config('services.salesforce_nodificrm.record_types.finance_opportunity'),
+            leadSource: $application->lead?->form?->toLeadSource() ?? LeadSource::Other,
         );
     }
 
@@ -71,6 +74,7 @@ final readonly class CoPilot implements Arrayable
             'ReferralType__c' => $this->referralType,
             'CloseDate' => $this->closeDate,
             'RecordTypeId' => $this->recordTypeId,
+            'LeadSource' => $this->leadSource->value,
         ];
     }
 }

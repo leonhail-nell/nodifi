@@ -304,6 +304,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
                 'ReferralType__c' => 'Co-Pilot',
                 'CloseDate' => '2024-07-26',
                 'RecordTypeId' => 'finance-opportunity-id',
+                'LeadSource' => 'Referral - Asset Finance Exchange',
             ],
         ])->andReturn([
             'success' => true,
@@ -501,6 +502,7 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
                 'ReferralType__c' => 'Co-Pilot',
                 'CloseDate' => '2024-07-26',
                 'RecordTypeId' => 'finance-opportunity-id',
+                'LeadSource' => 'Referral - Asset Finance Exchange',
             ],
         ])->andReturn([
             'success' => true,
@@ -703,6 +705,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
                 'ReferralType__c' => 'Tick n Flick',
                 'CloseDate' => '2024-07-26',
                 'RecordTypeId' => 'finance-opportunity-id',
+                'LeadSource' => 'Referral - Asset Finance Exchange',
             ],
         ])->andReturn([
             'success' => true,
@@ -900,6 +903,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial
                 'ReferralType__c' => 'Tick n Flick',
                 'CloseDate' => '2024-07-26',
                 'RecordTypeId' => 'finance-opportunity-id',
+                'LeadSource' => 'Referral - Asset Finance Exchange',
             ],
         ])->andReturn([
             'success' => true,
