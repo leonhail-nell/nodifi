@@ -1,19 +1,13 @@
 import { Box, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
-import { useParams } from 'react-router-dom';
 import { DEFAULT_COLUMN_WIDTH } from '../../constants';
-import { useGetFinancialScorecardCalculator, useRoleTree } from '../../hooks';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
-export interface FinancialScorecardReadOnlyProps {
+interface FinancialScorecardReadOnlyProps {
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
 }
 
-export const FinancialScorecardReadOnly = () => {
-  const { application } = useParams();
-  const { data: roleTree } = useRoleTree(application);
-  const { data } = useGetFinancialScorecardCalculator(application, roleTree?.financialScorecardId);
-
-  const periods = data?.input.periods.toSorted((a, b) => b.year.localeCompare(a.year)) ?? [];
+export const FinancialScorecardReadOnly = ({ scorecardData }: FinancialScorecardReadOnlyProps) => {
+  const periods = scorecardData?.periods.toSorted((a, b) => b.year.localeCompare(a.year)) ?? [];
 
   return (
     <Table
@@ -160,7 +154,7 @@ export const FinancialScorecardReadOnly = () => {
           ))}
         </TableRow>
 
-        {data?.input.collectedIncomeExpenseAdjustments?.map((collectedIncomeAdjustment, index) => (
+        {scorecardData?.collectedIncomeExpenseAdjustments?.map((collectedIncomeAdjustment, index) => (
           <TableRow
             key={`adjustment-row-${index}`}
             sx={(theme) => ({

@@ -75,6 +75,14 @@ class UpdateCalculatorRequest extends FormRequest
                 if ($this->calculator->isAggregateRoot() && $this->filled('input')) {
                     $validator->errors()->add('calculator', 'You may not update a Financial Scorecard that is automatically updated.');
                 }
+
+                if (
+                    $this->calculator->isFinancialScorecard() &&
+                    $this->filled('input') &&
+                    empty($this->input('input.periods', []))
+                ) {
+                    $validator->errors()->add('input.periods', 'The Financial Scorecard must have at least one period.');
+                }
             },
         ];
     }

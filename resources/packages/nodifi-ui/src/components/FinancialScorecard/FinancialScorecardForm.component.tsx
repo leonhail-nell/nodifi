@@ -49,23 +49,23 @@ export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsE
       return;
     });
 
-    debouncedHandleSubmit();
-
     return () => formWatch.unsubscribe();
   }, [watch, debouncedHandleSubmit, isOpen]);
 
   return (
     <>
       {method === CalculatorsEnumsAggregationMethod.Automatic ? (
-        <FinancialScorecardReadOnly />
+        <FinancialScorecardReadOnly scorecardData={data} />
       ) : (
         <Stack spacing={2}>
           <FinancialScorecardDescription />
-          <FinancialScorecardTable
-            scorecardData={data}
-            annualisedDrawerMethods={annualisedModal}
-            commentaryDrawerMethods={commentaryModal}
-          />
+          {data && (
+            <FinancialScorecardTable
+              scorecardData={data}
+              annualisedDrawerMethods={annualisedModal}
+              commentaryDrawerMethods={commentaryModal}
+            />
+          )}
           <UnsavedChangesDialog shouldBlock={isDirty} onNavigate={debouncedHandleSubmit} />
         </Stack>
       )}

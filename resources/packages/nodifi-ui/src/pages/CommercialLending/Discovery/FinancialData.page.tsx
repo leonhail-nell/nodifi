@@ -16,7 +16,7 @@ import { Modal } from '../../../constants';
 import { useFinancialScorecardForm, useModal } from '../../../hooks';
 
 export const FinancialData = () => {
-  const { methods, store } = useFinancialScorecardForm();
+  const { methods, store, isLoading } = useFinancialScorecardForm();
 
   const navigate = useNavigate();
 
@@ -51,7 +51,7 @@ export const FinancialData = () => {
       <FormulaDrawer />
 
       <PageActions
-        primaryAction={{ text: 'Save', onClick: store }}
+        primaryAction={{ text: 'Save', onClick: store, buttonProps: { disabled: isLoading } }}
         secondaryAction={{ text: 'Cancel', onClick: () => navigate(-1) }}
       />
     </PageContainer>

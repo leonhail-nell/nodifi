@@ -1734,6 +1734,43 @@ describe('Update application calculators', function () {
             PersistAmortisationSchedule::class,
         );
     });
+
+    it('disallows updating a financial scorecard if periods is empty', function () {
+        Event::fake(ApplicationCalculatorWasUpdated::class);
+
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->for(Models\Application::factory()->for($user, 'owner'))
+            ->create([
+                'type' => CalculatorType::FinancialScorecard,
+            ]);
+
+        patchJson(route('api.v2.applications.forms.calculators.update', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]), [
+            'input' => [
+                'businessName' => "Vianca's Corporation",
+                'businessId' => 'some business id',
+                'numberOfPeriods' => '0',
+                'periodType' => PeriodType::Financial->value,
+                'description' => 'some calculator description',
+                'toYear' => '2025',
+                'periods' => [],
+            ],
+            'dataSource' => DataSource::Manual->value,
+        ])
+            ->assertJsonFragment([
+                'input.periods' => ['The Financial Scorecard must have at least one period.'],
+            ])
+            ->assertUnprocessable()
+            ->assertValidationFields(
+                'input.periods'
+            );
+
+        Event::assertNotDispatched(ApplicationCalculatorWasUpdated::class);
+    });
 });
 
 describe('Delete application calculators', function () {

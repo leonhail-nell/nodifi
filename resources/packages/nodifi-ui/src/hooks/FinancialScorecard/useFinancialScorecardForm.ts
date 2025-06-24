@@ -37,9 +37,9 @@ export const useFinancialScorecardForm = () => {
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
   const { data: business } = useBusiness(application, node?.entity.id);
-  const { data, isSuccess } = useGetFinancialScorecardCalculator(
+  const { data, isSuccess, isLoading } = useGetFinancialScorecardCalculator(
     application,
-    business?.financialScorecardId ?? roleTree?.financialScorecardId
+    nodeId ? business?.financialScorecardId : roleTree?.financialScorecardId
   );
   const { mutate: createCalculatorMutation } = useCreateFinancialScorecardCalculator();
   const { mutate: editCalculatorMutation } = useEditFinancialScorecardCalculator();
@@ -136,5 +136,5 @@ export const useFinancialScorecardForm = () => {
     [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, handleSubmit, addNotification]
   );
 
-  return { methods, store };
+  return { methods, store, isLoading };
 };

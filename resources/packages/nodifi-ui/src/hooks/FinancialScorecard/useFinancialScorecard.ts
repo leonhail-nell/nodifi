@@ -50,7 +50,8 @@ export const useFinancialScorecard = (data?: { input: FinancialScorecardFormSche
     queryKey: ['calculators', 'financial-scorecard', data],
     queryFn: (): Promise<App.Calculators.FinancialScorecards.Data.Scorecard> =>
       clientApi.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
-    enabled: !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear,
+    enabled:
+      !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear && data.input.periods.length > 0,
     keepPreviousData: true,
   });
 };
