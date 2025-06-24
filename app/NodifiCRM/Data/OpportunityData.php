@@ -12,6 +12,8 @@ final readonly class OpportunityData implements Arrayable
 {
     private const NODIFICRM_STAGE_SETTLEMENT_REWORK_REQUIRED = 'Settlement Rework Required';
 
+    private const NODIFICRM_STAGE_LENDER_SUBMISSION_FAILED = 'Lender Submission Failed';
+
     public function __construct(
         public ?string $lender,
         public ?float $amount,
@@ -46,6 +48,7 @@ final readonly class OpportunityData implements Arrayable
         return match ($status) {
             ApplicationStage::won() => (string) ApplicationStage::closedWon()->value,
             ApplicationStage::committedReworkRequired() => self::NODIFICRM_STAGE_SETTLEMENT_REWORK_REQUIRED,
+            ApplicationStage::submissionToTargetFailed() => self::NODIFICRM_STAGE_LENDER_SUBMISSION_FAILED,
             default => $status ? (string) $status->value : null,
         };
     }

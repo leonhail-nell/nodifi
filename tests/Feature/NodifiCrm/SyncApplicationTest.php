@@ -314,6 +314,12 @@ it('maps a stage to valid substages', function (
         'Committed',
         'Settlement Rework Required',
     ],
+    'Submission To Target Failed' => [
+        fn () => ApplicationStatus::review(),
+        fn () => ApplicationStage::submissionToTargetFailed(),
+        'Review',
+        'Lender Submission Failed',
+    ],
 ]);
 
 it('syncs the co-pilot relevant application data into NodifiCRM when referred by matches opportunity ID', function () {
