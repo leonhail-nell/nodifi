@@ -311,7 +311,7 @@ describe(ListReferralsController::class, function () {
         )
             ->assertOk()
             ->tap(
-                fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(2)
+                fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(15)
             );
     });
 

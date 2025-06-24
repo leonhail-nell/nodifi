@@ -29,10 +29,7 @@ class ListReferrals
             ->referrals($user)
             ->when($referralHub, fn (Builder $query) => $query->where('referred_to_id', $referralHub->id))
             ->when($userFilter, fn (Builder $query) => $query->where('referred_by_id', $userFilter->id))
-            ->when($statuses,
-                fn (Builder $query) => $query->whereIn('status', $statuses),
-                fn (Builder $query) => $query->active()
-            )
+            ->when($statuses, fn (Builder $query) => $query->whereIn('status', $statuses))
             ->when($name, fn (Builder $query) => $query->whereNameLike($name))
             ->when($dateTo, fn (Builder $query) => $query->whereDate('created_at', '<=', $dateTo->endOfDay()->toDateString()))
             ->when($dateFrom, fn (Builder $query) => $query->whereDate('created_at', '>=', $dateFrom->startOfDay()->toDateString()))

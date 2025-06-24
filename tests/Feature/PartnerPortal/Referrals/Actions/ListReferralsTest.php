@@ -302,38 +302,6 @@ describe(ListReferrals::class, function () {
             ->lastPage()->toBe(1);
     });
 
-    it('will filter out the closed referrals by default', function () {
-        Application::factory()
-            ->for($this->referralHub, 'referredTo')
-            ->for($this->user, 'referredBy')
-            ->for($this->referralHubOwner, 'owner')
-            ->for($this->referralHub->group)
-            ->lost()
-            ->withReferral()
-            ->createMany(10);
-
-        Application::factory()
-            ->for($this->referralHub, 'referredTo')
-            ->for($this->user, 'referredBy')
-            ->for($this->referralHubOwner, 'owner')
-            ->for($this->referralHub->group)
-            ->settled()
-            ->withReferral()
-            ->createMany(10);
-
-        $referrals = $this->action->__invoke(
-            user: $this->actor,
-            page: 1,
-            perPage: 10,
-        );
-
-        expect($referrals)
-            ->items()->{0}->status->toBe(ApplicationStatus::draft())
-            ->total()->toBe(50)
-            ->currentPage()->toBe(1)
-            ->lastPage()->toBe(5);
-    });
-
     it('will filter after a specific date provided', function () {
         $this->travelTo('2020-01-01 00:00:00');
 
