@@ -1186,7 +1186,6 @@ class Application extends Model
     public function scopeReferrals(Builder $query, User $user): void
     {
         $query
-            ->whereNotNull('referred_to_id')
             ->whereNotNull('referred_by_id')
             ->where(function ($query) use ($user) {
                 $query->whereHas('owner', fn ($query) => $query->active()->accessible($user))
@@ -1255,6 +1254,7 @@ class Application extends Model
             Form::nodifiCx(),
             Form::afxTickFlick(),
             Form::myCrmTickFlick(),
+            Form::introducerPortalTickFlick(),
             Form::unbounce(),
         ])->isNotEmpty()) {
             return 'Tick n Flick';

@@ -17,7 +17,7 @@ final class GetReferralController extends Controller
         $this->authorize('view', $application);
 
         abort_unless(
-            filled($application->referredTo) && filled($application->referredBy),
+            filled($application->referredBy),
             Response::HTTP_NOT_FOUND,
         );
 

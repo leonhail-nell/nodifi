@@ -13,7 +13,8 @@ use Database\Seeders\Tests\TestingSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\App;
-use Queue;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\URL;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\CreatesTenants;
@@ -211,5 +212,11 @@ abstract class TenantedTestCase extends TestCase
         return tap(new $seeder(), function (SubmissionScenarioSeeder $seeder) use ($target) {
             $seeder->__invoke([$target]);
         })->application()->refresh();
+    }
+
+    protected function setupPlatformDomain(string $domain): void
+    {
+        URL::forceRootUrl("http://{$domain}");
+        $this->setTenantDomain($domain);
     }
 }

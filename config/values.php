@@ -669,6 +669,7 @@ return [
         'EMBR',
         'Pre-Approval',
         'Credit Check',
+        'Introducer Portal Tick Flick',
         'AFX Tick Flick',
         'AFX Co-Pilot',
         'MyCRM Tick Flick',

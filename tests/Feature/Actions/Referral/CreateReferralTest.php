@@ -121,7 +121,7 @@ describe(CreateReferral::class, function () {
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
             ])->setUserResolver(fn () => $this->actor),
-            $referralHub
+            $referralHub->group
         );
 
         $this->action->__invoke($payload);
@@ -156,67 +156,6 @@ describe(CreateReferral::class, function () {
         Event::assertDispatched(LeadCreated::class);
     });
 
-    it('creates an application when receiving the correct new referral request for assister submission supported referral hub', function () {
-        Event::fake([
-            ApplicationCreated::class,
-            LeadCreated::class,
-        ]);
-
-        $referralHub = ReferralHub::factory()
-            ->create([
-                'trigger_assister_submission' => true,
-            ]);
-
-        $payload = ReferralData::fromCreateReferralRequest(
-            CreateReferralRequest::create('/', 'POST', [
-                'referralHubId' => $referralHub->id,
-                'isForBusiness' => true,
-                'loanAmount' => 25_000,
-                'loanPurpose' => Purchase::primeMover()->value,
-                'firstName' => 'John',
-                'lastName' => 'Doe',
-                'mobileNumber' => '0412345678',
-                'email' => 'john@doe.com',
-                'submissionNotes' => 'This is a test note',
-                'employerName' => null,
-                'hasClientsConsent' => true,
-                'referralType' => ReferralType::TickFlick->value,
-            ])->setUserResolver(fn () => $this->actor),
-            $referralHub
-        );
-
-        $this->action->__invoke($payload);
-
-        $application = Application::with('leads')->first();
-        $lead = $application->leads->first();
-
-        expect($application)
-            ->group->id->toBe($this->actor->defaultGroup->id)
-            ->owner->id->toBe($this->actor->id)
-            ->referredBy->id->toBe($this->actor->id)
-            ->referredTo->id->toBe($referralHub->id);
-
-        expect($lead)
-            ->application_id->toBe($application->id)
-            ->application_type->toBe(ApplicationType::commercialCompany())
-            ->loan_type->toBe(LoanType::assetFinance()->value)
-            ->form->toBe(Form::afxTickFlick())
-            ->form_version->toBe(1)
-            ->finance_for_business_purposes->toBe('Yes')
-            ->person_1_first_name->toBe('John')
-            ->person_1_last_name->toBe('Doe')
-            ->person_1_email->toBe('john@doe.com')
-            ->person_1_mobile->toBe('0412345678')
-            ->purchase_1_purchase_price->toBe(25_000.0)
-            ->purchase_1_kind->toBe(Purchase::primeMover()->value)
-            ->notes->toBe('This is a test note')
-            ->employer_name->toBe('')
-            ->client_permission_given->toBe(true);
-
-        Event::assertDispatched(ApplicationCreated::class);
-        Event::assertDispatched(LeadCreated::class);
-    });
-
     it('will set the correct loan type from the create referral request', function (YesNo $isForBusiness, ?string $loanPurpose, string $expectedLoanType, callable $expectedApplicationType) {
         Event::fake([
             ApplicationCreated::class,
@@ -224,8 +163,13 @@ describe(CreateReferral::class, function () {
         ]);
 
         $referralHub = ReferralHub::factory()
+            ->create();
+
+        $gam = User::factory()
+            ->groupAppManager()
+            ->hasAttached($referralHub->group)
             ->create([
-                'trigger_assister_submission' => true,
+                'default_group_id' => $referralHub->group_id,
             ]);
 
         $payload = ReferralData::fromCreateReferralRequest(
@@ -243,7 +187,7 @@ describe(CreateReferral::class, function () {
                 'hasClientsConsent' => true,
                 'referralType' => ReferralType::TickFlick->value,
             ])->setUserResolver(fn () => $this->actor),
-            $referralHub
+            $referralHub->group
         );
 
         $this->action->__invoke($payload);
@@ -252,8 +196,8 @@ describe(CreateReferral::class, function () {
         $lead = $application->leads->first();
 
         expect($application)
-            ->group->id->toBe($this->actor->defaultGroup->id)
-            ->owner->id->toBe($this->actor->id)
+            ->group->id->toBe($referralHub->group_id)
+            ->owner->id->toBe($gam->id)
             ->referredBy->id->toBe($this->actor->id)
             ->referredTo->id->toBe($referralHub->id);
 
@@ -378,7 +322,7 @@ describe(CreateReferral::class, function () {
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
             ])->setUserResolver(fn () => $this->actor),
-            $referralHub
+            $referralHub->group
         );
 
         $this->action->__invoke($payload);

@@ -34,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ] as $domain) {
                 Route::domain($domain)->middleware([
                     'universal',
+                    'tenant',
                     'web',
                     ResolvePlatformContext::class,
                     IdentifyRequest::class,

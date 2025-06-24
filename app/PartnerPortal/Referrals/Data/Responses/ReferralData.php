@@ -24,7 +24,7 @@ class ReferralData extends Data
     public function __construct(
         public string $id,
         public string $applicationGuid,
-        public ReferralHubData $submittedTo,
+        public ReferredToData $submittedTo,
         public ReferrerData $submittedBy,
         public ClientData $client,
         public string $employerName,
@@ -50,7 +50,9 @@ class ReferralData extends Data
         return new static(
             id: $application->id,
             applicationGuid: $application->guid,
-            submittedTo: ReferralHubData::fromReferralHub($application->referredTo),
+            submittedTo: filled($application->group?->referralHub)
+                ? ReferredToData::fromReferralHub($application->group->referralHub)
+                : ReferredToData::tryFromGroup($application->group),
             submittedBy: ReferrerData::fromUser($application->referredBy),
             referralType: $application->referral_type,
             isForBusiness: $isForBusiness && ! $isNovatedLease,

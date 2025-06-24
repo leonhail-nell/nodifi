@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace App\PartnerPortal\Referrals\Data\Responses;
 
 use App\Data\Data;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class ReferralHubData extends Data
+class ReferredToData extends Data
 {
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\Enums\ReferralHubs\ReferralHubLoanType>  $loanTypes
@@ -23,10 +24,19 @@ class ReferralHubData extends Data
 
     public static function fromReferralHub(ReferralHub $referralHub): self
     {
-        return new static(
+        return new self(
             id: $referralHub->id,
             name: $referralHub->name,
             loanTypes: $referralHub->loan_types,
+        );
+    }
+
+    public static function tryFromGroup(?Group $group): self
+    {
+        return new self(
+            id: $group?->id ?: '',
+            name: $group?->name ?: '',
+            loanTypes: collect(),
         );
     }
 }

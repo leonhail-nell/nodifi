@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -156,20 +157,22 @@ describe(GetReferralController::class, function () {
             );
     });
 
-    it('will allow the user to view referrals saved using the old owner/group assignment process', function () {
+    it('will return a partner portal submission even if the referredTo does not have a referral hub', function () {
         $application = Application::factory()
-            ->for($this->referralHub, 'referredTo')
             ->for($this->actor, 'referredBy')
-            ->for($this->actor, 'owner')
-            ->for($this->actor->defaultGroup)
-            ->withReferral([
+            ->for($group = Group::factory()->create())
+            ->for(User::factory()
+                ->active()
+                ->hasAttached($group)
+                ->create([
+                    'default_group_id' => $group->id,
+                ]),
+                'owner'
+            )->withReferral([
                 'notes' => 'This is a test note',
-                'employer_name' => 'Joey Joe Joe',
-                'client_permission_given' => true,
+                'employer_name' => 'Fake Company',
             ])
             ->create();
-
-        $lead = $application->leads->first();
 
         getJson(
             route('api.v2.partner-portal.referrals.show', [
@@ -182,33 +185,17 @@ describe(GetReferralController::class, function () {
                 ->toHaveDataStructure(ReferralData::class)
                 ->and($response->json())
                 ->applicationGuid->toBe($application->guid)
-                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedTo->id->toBe($group->id)
                 ->submittedBy->id->toBe($this->actor->id)
-                ->proposedLoanAmount->currency->toBe(Money::make($lead->purchase_1_purchase_price)->toDollars())
+                ->client->fullName->toBe($application->lead?->leadName ?? '')
+                ->proposedLoanAmount->currency->toBe(Money::make($application->lead?->purchase_1_purchase_price ?? 0)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
                 ->stage->toBe(ApplicationStage::active()->value)
                 ->notes->toBe('This is a test note')
-                ->employerName->toBe('Joey Joe Joe')
+                ->employerName->toBe('Fake Company')
                 ->referralType->toBe(ReferralType::TickFlick->value)
                 ->isForBusiness->toBeFalse()
-                ->createdAt->toBe($this->application->created_at->format(DATE_ATOM))
             );
-    });
-
-    it('will return a not found if the submission referredTo does not have a referral hub', function () {
-        $application = Application::factory()
-            ->for($this->referralHub->group)
-            ->for($this->actor, 'referredBy')
-            ->for($this->principal, 'owner')
-            ->create();
-
-        getJson(
-            route('api.v2.partner-portal.referrals.show', [
-                'application' => $application,
-            ]),
-            $this->authenticateAs($this->actor)
-        )
-            ->assertNotFound();
     });
 
     it('displays novated leases as consumer loans as these are not commercial from an AFX user perspective', function () {

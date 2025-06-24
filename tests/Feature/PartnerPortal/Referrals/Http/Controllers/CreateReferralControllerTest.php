@@ -14,7 +14,7 @@ use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\User;
-
+use Illuminate\Support\Facades\Event;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -267,7 +267,6 @@ describe(CreateReferralController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
-                'referralHubId',
                 'loanAmount',
                 'isForBusiness',
                 'firstName',
@@ -286,7 +285,6 @@ describe(CreateReferralController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
-                'referralHubId',
                 'loanAmount',
                 'employerName',
                 'firstName',
@@ -362,12 +360,11 @@ describe(CreateReferralController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
-                'referralHubId',
                 'loanPurpose',
             );
     });
 
-    it('throws a runtime error if the selected hub does not have a group app manager', function () {
+    it('throws a runtime error if the referred to group/hub does not have a group app manager', function () {
         withoutExceptionHandling();
 
         $noPrincipal = ReferralHub::factory()
@@ -390,7 +387,7 @@ describe(CreateReferralController::class, function () {
             ],
             $this->authenticateAs($this->actor)
         );
-    })->throws(RuntimeException::class, 'Referral hub does not have any group app managers.');
+    })->throws(RuntimeException::class, 'Referred to group does not have any group app managers.');
 
     it('will not allow the selected referring person if not belongs to a referring partner', function () {
         Event::fake([
@@ -589,5 +586,59 @@ describe(CreateReferralController::class, function () {
                 'groupId',
                 'referredById',
             );
+    });
+
+    it('will allow the user to send a referral without hub or group provided if on introducer portal domain', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+        $this->setupPlatformDomain('pilot.introducer-portal.test');
+
+        $platformGroup = Group::whereKey('1')->firstOrFail();
+        $platformGroup->referralHub()->delete();
+
+        $referrer = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+                'employerName' => null,
+            ],
+            $this->authenticateAs($referrer),
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($platformGroup->id)
+                ->submittedBy->id->toBe($referrer->id)
+                ->client->fullName->toBe('John Doe')
+                ->client->mobile->toBe('0412345678')
+                ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->notes->toBe('This is a test note')
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->security->toBe(Purchase::motorbikeRoadRegistered()->label)
+                ->isForBusiness->toBeFalse()
+            );
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+
+        $this->setTenantDomain('nodifi.testing.localhost');
+        $this->prepareDomain();
     });
 });

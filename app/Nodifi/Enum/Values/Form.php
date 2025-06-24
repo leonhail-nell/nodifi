@@ -21,6 +21,7 @@ use InvalidArgumentException;
  * @method static self embr()
  * @method static self preApproval()
  * @method static self creditCheck()
+ * @method static self introducerPortalTickFlick()
  * @method static self afxTickFlick()
  * @method static self afxCoPilot()
  * @method static self myCrmTickFlick()
@@ -31,6 +32,7 @@ use InvalidArgumentException;
  * @method static self zapier()
  * @method static self lead()
  * @method static self loanOptions()
+ * @method static bool isIntroducerPortalTickFlick(int|string $value = null)
  * @method static bool isAfxTickFlick(int|string $value = null)
  * @method static bool isAfxCoPilot(int|string $value = null)
  * @method static bool isMyCrmTickFlick(int|string $value = null)
@@ -87,6 +89,7 @@ class Form extends Value
             self::myCrmTickFlick() => LeadSource::AssetFinanceExchange,
             self::myCrmCoPilot() => LeadSource::AssetFinanceExchange,
             self::brokerWebsite() => LeadSource::WebformContact,
+            self::introducerPortalTickFlick() => LeadSource::ReferralPrivateIntroducer,
             default => LeadSource::Other,
         };
     }
@@ -96,6 +99,7 @@ class Form extends Value
         return match ($this) {
             self::tickNFlick() => ReferralType::TickFlick,
             self::afxTickFlick() => ReferralType::TickFlick,
+            self::introducerPortalTickFlick() => ReferralType::TickFlick,
             default => null
         };
     }

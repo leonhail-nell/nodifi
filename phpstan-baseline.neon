@@ -36316,11 +36316,6 @@ parameters:
 			path: app/PartnerPortal/Referrals/Data/Responses/ClientData.php
 
 		-
-			message: "#^Parameter \\#1 \\$referralHub of static method App\\\\PartnerPortal\\\\Referrals\\\\Data\\\\Responses\\\\ReferralHubData\\:\\:fromReferralHub\\(\\) expects App\\\\Models\\\\Application\\\\ReferralHub, App\\\\Models\\\\Application\\\\ReferralHub\\|null given\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Data/Responses/ReferralData.php
-
-		-
 			message: "#^Parameter \\#1 \\$user of static method App\\\\PartnerPortal\\\\Referrals\\\\Data\\\\Responses\\\\ReferrerData\\:\\:fromUser\\(\\) expects App\\\\User, App\\\\User\\|null given\\.$#"
 			count: 1
 			path: app/PartnerPortal/Referrals/Data/Responses/ReferralData.php
@@ -36333,25 +36328,10 @@ parameters:
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
-			path: app/PartnerPortal/Referrals/Data/Responses/ReferralHubData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
 			path: app/PartnerPortal/Referrals/Data/Responses/ReferrerData.php
 
 		-
-			message: "#^Access to an undefined property App\\\\Models\\\\Application\\\\ReferralHub\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\ReferralHub\\>\\:\\:\\$group\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Controllers/CreateReferralController.php
-
-		-
 			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Controllers/CreateReferralController.php
-
-		-
-			message: "#^Parameter \\#2 \\$referralHub of static method App\\\\Data\\\\Referral\\\\ReferralData\\:\\:fromCreateReferralRequest\\(\\) expects App\\\\Models\\\\Application\\\\ReferralHub, App\\\\Models\\\\Application\\\\ReferralHub\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\ReferralHub\\> given\\.$#"
 			count: 1
 			path: app/PartnerPortal/Referrals/Http/Controllers/CreateReferralController.php
 
@@ -36392,11 +36372,6 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Http/Requests/CreateReferralRequest.php
-
-		-
-			message: "#^Cannot call static method withActiveAgreementForGroup\\(\\) on App\\\\Models\\\\Application\\\\ReferralHub\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\ReferralHub\\>\\|null\\.$#"
 			count: 1
 			path: app/PartnerPortal/Referrals/Http/Requests/CreateReferralRequest.php
 

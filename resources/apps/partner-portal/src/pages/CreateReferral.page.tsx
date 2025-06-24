@@ -49,25 +49,18 @@ const CreateReferral = () => {
   const { handleSubmit } = methods;
 
   const handleSubmitForm = useCallback(async () => {
-    handleSubmit(
-      (data) => {
-        createReferral(
-          // TODO: Remove hardcoded ID. Jeff has a PR for this.
-          { ...data.createReferralForm, referralHubId: '2' },
-          {
-            onSuccess: () => {
-              navigate(paths.dashboard.href());
-            },
-            onError: () =>
-              addNotification({
-                title: 'Failed to create referral',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      (errors) => console.error('Form errors: ', errors)
-    )();
+    handleSubmit((data) => {
+      createReferral(data.createReferralForm, {
+        onSuccess: (response: App.PartnerPortal.Referrals.Data.Responses.ReferralData) => {
+          navigate(paths.dashboard.referralId.href(response.applicationGuid));
+        },
+        onError: () =>
+          addNotification({
+            title: 'Failed to create referral',
+            severity: 'error',
+          }),
+      });
+    })();
   }, [addNotification, createReferral, handleSubmit, navigate]);
 
   return (

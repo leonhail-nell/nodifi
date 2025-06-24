@@ -19,14 +19,12 @@ class CreateReferralRequest extends FormRequest
         $isForBusiness = $this->boolean('isForBusiness');
         $referralHub = match (true) {
             $this->has('referredById') && $this->has('groupId') => $this->user()->defaultGroup?->referralHub,
-            default => ReferralHub::find($this->input('referralHubId')),
+            default => ReferralHub::firstWhere('id', $this->input('referralHubId')),
         };
 
         return [
             'referralHubId' => [
-                Rule::requiredIf(
-                    fn () => is_null($this->input('groupId')) || is_null($this->input('referredById'))
-                ),
+                'sometimes',
                 'exists:referral_hubs,id',
             ],
             'isForBusiness' => [
@@ -101,7 +99,7 @@ class CreateReferralRequest extends FormRequest
                         return;
                     }
 
-                    if ($referralHub::withActiveAgreementForGroup($group)->doesntExist()) {
+                    if (is_null($referralHub) || $referralHub::withActiveAgreementForGroup($group)->doesntExist()) {
                         $fail('Referring partner has no agreement with the selected referral hub.');
                     }
                 },

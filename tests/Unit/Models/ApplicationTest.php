@@ -1424,6 +1424,20 @@ it('correctly calculate `actual_early_payout_date` of loan with 60 loan term by 
     'No actual loan term' => [null, '2029-07-01'],
 ]);
 
+it('scope the referrals only when a `referred_by_id` set', function () {
+    $user = User::factory()->active()->create();
+
+    Application::factory()
+        ->createMany([
+            ['referred_by_id' => null],
+            ['referred_by_id' => $user->id],
+            ['referred_to_id' => ReferralHub::factory()->create()->id],
+            ['referred_to_id' => ReferralHub::factory()->create()->id, 'referred_by_id' => $user->id],
+        ]);
+
+    expect(Application::referrals($user)->get())->toHaveCount(2);
+});
+
 dataset('applicationCoPilotProvider', [
     'Co-Pilot' => [
         fn () => Application::factory()->coPilotApplication()->create(),
