@@ -10,17 +10,11 @@ import { LendingRequirements } from './LendingRequirements.component';
 
 export interface ReferralDetailsProps {
   referral: App.PartnerPortal.Referrals.Data.Responses.ReferralData;
-  applicationId?: string;
   hideSubmittedTo?: boolean;
   showRecentActivity?: boolean;
 }
 
-export const ReferralDetails = ({
-  referral,
-  applicationId,
-  hideSubmittedTo,
-  showRecentActivity,
-}: ReferralDetailsProps) => {
+export const ReferralDetails = ({ referral, hideSubmittedTo, showRecentActivity }: ReferralDetailsProps) => {
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const dateCreated = useMemo(() => {
@@ -35,7 +29,7 @@ export const ReferralDetails = ({
         statusChip={{ label: referral.stage ?? '', props: { variant: 'info' } }}
       />
 
-      {isMobile && showRecentActivity && applicationId && <MobileApplicationNotes applicationId={applicationId} />}
+      {isMobile && showRecentActivity && <MobileApplicationNotes applicationId={referral.applicationGuid} />}
 
       <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
         {!hideSubmittedTo && <KeyValue keyText={'Submitted To'} valueText={referral.submittedTo.name} />}

@@ -7,14 +7,14 @@ const ViewReferral = () => {
   const { data: referral, isSuccess } = useGetReferral(referralId, { useErrorBoundary: true });
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
-  if (!isSuccess || !referralId) {
+  if (!isSuccess) {
     return <PageLoader isLoading />;
   }
 
   return (
     <Stack direction={'row'} divider={<Divider orientation="vertical" flexItem />} height={'100%'}>
       <PageContainer size={'lg'} disableGutters={false} sx={{ paddingTop: 4 }}>
-        <ReferralDetails applicationId={referralId} referral={referral} hideSubmittedTo showRecentActivity={isMobile} />
+        <ReferralDetails referral={referral} hideSubmittedTo showRecentActivity={isMobile} />
       </PageContainer>
 
       {!isMobile && (
@@ -23,7 +23,7 @@ const ViewReferral = () => {
             <Typography variant="h3">Recent Activity</Typography>
           </Box>
 
-          <DesktopApplicationNotes applicationId={referralId} />
+          <DesktopApplicationNotes applicationId={referral.applicationGuid} />
         </Stack>
       )}
     </Stack>
