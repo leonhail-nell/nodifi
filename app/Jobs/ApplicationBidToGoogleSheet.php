@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
+use DateTimeInterface;
 use Google\Client;
 use Google\Service\Sheets;
 use Google\Service\Sheets\ValueRange;
@@ -20,12 +21,12 @@ class ApplicationBidToGoogleSheet implements ShouldQueue
 
     public Application $application;
 
-    public ?string $tenantName;
+    public DateTimeInterface $generatedAt;
 
-    public function __construct(Application $application, ?string $tenantName = '')
+    public function __construct(Application $application, DateTimeInterface $generatedAt)
     {
         $this->application = $application;
-        $this->tenantName = $tenantName;
+        $this->generatedAt = $generatedAt;
     }
 
     public function handle(): void
@@ -51,8 +52,8 @@ class ApplicationBidToGoogleSheet implements ShouldQueue
         return new ValueRange([
             'values' => [
                 [
-                    data_get($this->application->eventLogs->first(), 'created_at') ?: '',
-                    $this->tenantName,
+                    $this->generatedAt->format('Y-m-d H:i:s'),
+                    'app',
                     data_get($this->application, 'owner.username') ?: '',
                     $this->application->applicationName(),
                     data_get($this->application, 'bid.client_lender_preference') ?: '',

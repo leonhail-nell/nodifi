@@ -15316,11 +15316,6 @@ parameters:
 			path: app/Listeners/ApplicationEventSubscriber.php
 
 		-
-			message: "#^Cannot access property \\$name on Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Stancl\\\\Tenancy\\\\Contracts\\\\Tenant\\|null\\.$#"
-			count: 1
-			path: app/Listeners/BidSubscriber.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Listeners/BidSubscriber.php
