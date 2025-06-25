@@ -6,6 +6,9 @@ export const useDeleteLoanCalculator = () => {
 
   return useMutation({
     mutationFn: (id?: string) => clientApi.delete(`loan-calculators/${id}`),
-    onSuccess: () => queryClient.resetQueries({ queryKey: ['quotes'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['loan-calculators'] });
+    },
   });
 };

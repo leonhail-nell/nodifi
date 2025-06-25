@@ -65,7 +65,7 @@ export const AmortisationCalculator = () => {
       }),
     ...(storedCalculatorIsSuccess && { values: storedCalculator }),
   });
-  const { setValue, reset, handleSubmit, getValues } = methods;
+  const { reset, handleSubmit, getValues } = methods;
 
   const handleSave = useCallback(() => {
     if (!application) return;
@@ -94,19 +94,8 @@ export const AmortisationCalculator = () => {
   const handleCalculate = useCallback(() => {
     handleSubmit(
       (data) => {
-        // Clear the regular repayment adjustment when we run a new calculation so it doesn't break results
-        setFormData({
-          ...data,
-          regularRepaymentAdjustment: '',
-        });
-
-        reset(
-          {
-            ...data,
-            regularRepaymentAdjustment: '',
-          },
-          { keepValues: false }
-        );
+        setFormData(data);
+        reset(data, { keepValues: false });
       },
       (errors) => console.error('Form errors: ', errors)
     )();
@@ -194,22 +183,6 @@ export const AmortisationCalculator = () => {
 
   const results = calculatedResults || storedCalculator?.results;
 
-  const handleSetRegularRepayment = useCallback(
-    (regularRepayment: string) => {
-      setValue('regularRepaymentAdjustment', regularRepayment);
-
-      handleSubmit(
-        (data) => {
-          setFormData(data);
-          handleSave();
-          reset(data, { keepValues: false });
-        },
-        (errors) => console.error('Form errors: ', errors)
-      )();
-    },
-    [handleSave, handleSubmit, reset, setValue]
-  );
-
   const exportSubActions = useMemo(
     () => [
       {
@@ -252,7 +225,6 @@ export const AmortisationCalculator = () => {
         <AmortisationCalculatorComponent
           results={results}
           onCalculate={handleCalculate}
-          onSetRegularRepayment={handleSetRegularRepayment}
           onSetStructuredPayments={(d) => setStructuredPayments(d)}
           structuredPaymentPeriods={structuredPaymentPeriods}
           isFetching={isFetching}

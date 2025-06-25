@@ -1,13 +1,12 @@
-import CreateOutlined from '@mui/icons-material/CreateOutlined';
-import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
+import { Box, Divider, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid2';
-import { useMemo } from 'react';
+import { TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { KeyValue, LayoutGrid } from '../../components';
-import { ProductType, TypeOfProductType } from '../../constants';
+import { ProductType } from '../../constants';
 import { itemExists } from '../../utils';
 
 interface AmortisationCalculatorSummaryValuesProps {
-  type: TypeOfProductType;
+  type: TypeOfEnumsApplicationsProductType;
   showEffectiveRate?: boolean;
   effectiveRate: string;
   amountFinancedExBrokerage: string;
@@ -26,18 +25,12 @@ interface AmortisationCalculatorSummaryValuesProps {
   nonClaimableGst: string;
   gstAmount: string;
   totalAmountFinanced: string;
-  regularRepayment: string;
   totalRepayments: string;
   totalInterestPayable: string;
-  showRegularRepaymentAdjustment?: boolean;
-  showRegularRepayment?: boolean;
-  onEditRegularRepayment?: () => void;
 }
 
 export const AmortisationCalculatorSummaryValues = ({
   type,
-  showEffectiveRate = true,
-  effectiveRate,
   amountFinancedExBrokerage,
   amountFinancedIncBrokerage,
   totalAmountFinanced,
@@ -54,22 +47,9 @@ export const AmortisationCalculatorSummaryValues = ({
   luxuryCarTax,
   nonClaimableGst,
   gstAmount,
-  regularRepayment,
   totalRepayments,
   totalInterestPayable,
-  onEditRegularRepayment,
-  showRegularRepaymentAdjustment,
-  showRegularRepayment = true,
 }: AmortisationCalculatorSummaryValuesProps) => {
-  const regularRepaymentLabel = useMemo(() => {
-    switch (type) {
-      case ProductType.RentalOperatingLease:
-        return 'Regular Repayment (Ex GST)';
-      default:
-        return 'Regular Repayment';
-    }
-  }, [type]);
-
   return (
     <Box width={'100%'}>
       {itemExists(
@@ -83,16 +63,11 @@ export const AmortisationCalculatorSummaryValues = ({
         type
       ) ? (
         <Grid container columnSpacing={2} rowSpacing={2}>
-          {itemExists(
-            [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
-            type
-          ) &&
-            showEffectiveRate && (
-              <Grid size={{ xs: 4 }}>
-                <KeyValue keyText={'Effective Rate'} valueText={effectiveRate} />
-              </Grid>
-            )}
-
+          {itemExists([ProductType.RentalOperatingLease], type) && (
+            <Grid size={{ xs: 4 }}>
+              <KeyValue keyText={'Regular Repayment (Inc GST)'} valueText={repaymentTotalIncGst} />
+            </Grid>
+          )}
           {itemExists(
             [ProductType.ChattelMortgageSSA, ProductType.RentalOperatingLease, ProductType.InsurancePremiumFunding],
             type
@@ -126,30 +101,6 @@ export const AmortisationCalculatorSummaryValues = ({
               ProductType.InsurancePremiumFunding,
             ],
             type
-          ) &&
-            showRegularRepayment && (
-              <Grid size={{ xs: 4 }}>
-                <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-                  <KeyValue keyText={regularRepaymentLabel} valueText={regularRepayment} />
-
-                  {showRegularRepaymentAdjustment && (
-                    <IconButton size={'small'} onClick={onEditRegularRepayment} color="info">
-                      <CreateOutlined />
-                    </IconButton>
-                  )}
-                </Stack>
-              </Grid>
-            )}
-
-          {itemExists(
-            [
-              ProductType.ChattelMortgageSSA,
-              ProductType.ConsumerLoan,
-              ProductType.PersonalLoan,
-              ProductType.RentalOperatingLease,
-              ProductType.InsurancePremiumFunding,
-            ],
-            type
           ) && (
             <Grid size={{ xs: 4 }}>
               <KeyValue keyText={'Total Repayments'} valueText={totalRepayments} />
@@ -162,6 +113,11 @@ export const AmortisationCalculatorSummaryValues = ({
           ) && (
             <Grid size={{ xs: 4 }}>
               <KeyValue keyText={'Total Interest Payable'} valueText={totalInterestPayable} />
+            </Grid>
+          )}
+          {itemExists([ProductType.RentalOperatingLease], type) && (
+            <Grid size={{ xs: 4 }}>
+              <KeyValue keyText={'Repayment ExGST'} valueText={repaymentExGst} />
             </Grid>
           )}
         </Grid>
@@ -217,16 +173,7 @@ export const AmortisationCalculatorSummaryValues = ({
             <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
               <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} width={'100%'}>
                 <Typography>Repayment (Ex GST)</Typography>
-
-                <Stack direction={'row'} alignItems={'center'}>
-                  {showRegularRepaymentAdjustment && (
-                    <IconButton size={'small'} onClick={onEditRegularRepayment} color="info">
-                      <CreateOutlined />
-                    </IconButton>
-                  )}
-
-                  <Typography>{repaymentExGst}</Typography>
-                </Stack>
+                <Typography>{repaymentExGst}</Typography>
               </Stack>
             </Stack>
 

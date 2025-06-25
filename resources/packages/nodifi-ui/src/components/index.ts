@@ -20,13 +20,14 @@ export { YTDPayCalculatorForm } from './YTDPayCalculatorForm.component';
 // AmortisationCalculator components
 export { AmortisationCalculator } from './AmortisationCalculator/AmortisationCalculator.component';
 export { AmortisationCalculatorAction } from './AmortisationCalculator/AmortisationCalculatorAction.component';
+export { AmortisationCalculatorBalloonDetails } from './AmortisationCalculator/AmortisationCalculatorBalloonDetails.component';
 export { AmortisationCalculatorBrokerage } from './AmortisationCalculator/AmortisationCalculatorBrokerage';
 export { AmortisationCalculatorDisclaimer } from './AmortisationCalculator/AmortisationCalculatorDisclaimer.component';
 export { AmortisationCalculatorFeeDetails } from './AmortisationCalculator/AmortisationCalculatorFeeDetails.component';
+export { AmortisationCalculatorFundingDetails } from './AmortisationCalculator/AmortisationCalculatorFundingDetails.component';
 export { AmortisationCalculatorFundingRequirements } from './AmortisationCalculator/AmortisationCalculatorFundingRequirements.component';
 export { AmortisationCalculatorLoanDetails } from './AmortisationCalculator/AmortisationCalculatorLoanDetails.component';
 export { AmortisationCalculatorProduct } from './AmortisationCalculator/AmortisationCalculatorProduct.component';
-export { AmortisationCalculatorRepaymentRoundingDialog } from './AmortisationCalculator/AmortisationCalculatorRepaymentRoundingDialog.component';
 export { AmortisationCalculatorRepaymentSchedule } from './AmortisationCalculator/AmortisationCalculatorRepaymentSchedule.component';
 export { AmortisationCalculatorSummary } from './AmortisationCalculator/AmortisationCalculatorSummary.component';
 export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/AmortisationCalculatorSummaryValues.component';

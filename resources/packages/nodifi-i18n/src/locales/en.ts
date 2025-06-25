@@ -264,6 +264,42 @@ export default {
       "There was an error calculating the result. Please change your configuration and re-calculate.",
     validationError:
       "There are errors with the configuration, please check the fields.",
+    purchaseAmountLabel: {
+      [EnumsApplicationsProductType.LeaseNovatedLease]:
+        "Cost of Goods (Subject to GST)",
+      [EnumsApplicationsProductType.InsurancePremiumFunding]:
+        "Cost of Goods Inc GST",
+      [EnumsApplicationsProductType.BusinessFunding]: "Cost of Goods Inc GST",
+      [EnumsApplicationsProductType.ChattelMortgageSSA]:
+        "Cost of Goods Inc GST",
+      [EnumsApplicationsProductType.RentalOperatingLease]:
+        "Cost of Goods Inc GST",
+      [EnumsApplicationsProductType.ConsumerLoan]: "Cost of Goods Inc GST",
+      [EnumsApplicationsProductType.PersonalLoan]: "Cost of Goods Inc GST",
+    },
+    regularRepaymentLabel: {
+      [EnumsApplicationsProductType.RentalOperatingLease]:
+        "Regular Repayment (Ex GST & AKF)",
+      [EnumsApplicationsProductType.InsurancePremiumFunding]:
+        "Regular Repayment (Ex AKF)",
+      [EnumsApplicationsProductType.BusinessFunding]:
+        "Regular Repayment (Ex AKF)",
+      [EnumsApplicationsProductType.ChattelMortgageSSA]:
+        "Regular Repayment (Ex AKF)",
+      [EnumsApplicationsProductType.LeaseNovatedLease]:
+        "Regular Repayment (Ex AKF)",
+      [EnumsApplicationsProductType.ConsumerLoan]: "Regular Repayment (Ex AKF)",
+      [EnumsApplicationsProductType.PersonalLoan]: "Regular Repayment (Ex AKF)",
+    },
+    wholesaleRateLabel: {
+      [EnumsApplicationsProductType.LeaseNovatedLease]: "Wholesale Rate",
+      [EnumsApplicationsProductType.InsurancePremiumFunding]: "Wholesale Rate",
+      [EnumsApplicationsProductType.BusinessFunding]: "Wholesale Rate",
+      [EnumsApplicationsProductType.ChattelMortgageSSA]: "Wholesale Rate",
+      [EnumsApplicationsProductType.RentalOperatingLease]: "Wholesale Rate",
+      [EnumsApplicationsProductType.ConsumerLoan]: "Customer Rate",
+      [EnumsApplicationsProductType.PersonalLoan]: "Customer Rate",
+    },
   },
   applicantType: {
     [NodifiEnumApplicantType.Person]: "Individual",

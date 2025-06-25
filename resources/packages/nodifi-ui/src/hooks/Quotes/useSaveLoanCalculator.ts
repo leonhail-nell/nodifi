@@ -14,7 +14,8 @@ export const useSaveLoanCalculator = () => {
     mutationFn: ({ calculator, input }: SaveLoanCalculatorRequest) =>
       clientApi.patch(`loan-calculators/${calculator}`, input),
     onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['loan-calculators'] });
     },
   });
 };

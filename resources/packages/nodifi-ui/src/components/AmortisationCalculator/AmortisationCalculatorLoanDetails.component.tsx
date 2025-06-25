@@ -1,114 +1,69 @@
-import { Autocomplete, Box, InputAdornment, Stack, TextField, ToggleButton } from '@mui/material';
-import { EnumsFinancialMethod } from '@nodifi/types';
-import { useCallback } from 'react';
-import { Control, Controller, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
+import { Autocomplete, Box, InputAdornment, TextField } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { NodifiEnumValuesFrequency, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { useMemo } from 'react';
+import { Control, Controller, useFormState, useWatch } from 'react-hook-form';
 import {
   AmortisationCalculatorPaymentFrequencyOptions,
-  PaymentFrequencyTermMap,
+  DateFormat,
   PaymentTermsOptions,
   ProductType,
-  TypeOfProductType,
-  loanReasonOptions,
 } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
-import { itemExists } from '../../utils';
+import { calculateTermsInMonths, itemExists } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
-import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
-import { CurrencyField } from '../Forms/CurrencyField.component';
+import { DatePickerField } from '../Forms/DatePickerField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../Forms/MaskedNumberField.component';
 import { PercentageField } from '../Forms/PercentageField.component';
-import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 type AmortisationCalculatorLoanDetailsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
-  type: TypeOfProductType;
-  trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
+  type: TypeOfEnumsApplicationsProductType;
 };
 
-export const AmortisationCalculatorLoanDetails = ({
-  control,
-  type,
-  trigger,
-}: AmortisationCalculatorLoanDetailsProps) => {
+export const AmortisationCalculatorLoanDetails = ({ control, type }: AmortisationCalculatorLoanDetailsProps) => {
   const { errors } = useFormState({ control });
-  const balloonMethod = useWatch({ control, name: 'balloon.method' });
-  const paymentFrequency = useWatch({ control, name: 'paymentFrequency' });
+  const [paymentFrequency, term] = useWatch({
+    control,
+    name: ['paymentFrequency', 'term'],
+  });
+  const paymentTermInMonths = useMemo(
+    () => calculateTermsInMonths(Number(term || 0), paymentFrequency),
+    [paymentFrequency, term]
+  );
 
-  const wholesaleRateLabel = useCallback((type: TypeOfProductType) => {
-    switch (type) {
-      case ProductType.ChattelMortgageSSA:
-      case ProductType.LeaseNovatedLease:
-      case ProductType.RentalOperatingLease:
-      case ProductType.InsurancePremiumFunding:
-        return 'Wholesale Rate';
-      case ProductType.ConsumerLoan:
-      case ProductType.PersonalLoan:
-        return 'Customer Rate';
+  const termEndLabel = useMemo(() => {
+    const baseLabel = t(paymentFrequency ?? NodifiEnumValuesFrequency.Monthly, { ns: 'frequencySuffix' });
+    const pluralSuffix = Number(paymentTermInMonths) === 1 ? '' : 's';
+
+    if (
+      paymentFrequency !== NodifiEnumValuesFrequency.Monthly &&
+      paymentFrequency !== NodifiEnumValuesFrequency.Structured
+    ) {
+      return baseLabel + ` (${paymentTermInMonths} Month${pluralSuffix})`;
     }
-  }, []);
+
+    return baseLabel;
+  }, [paymentFrequency, paymentTermInMonths]);
 
   return (
     <Box width={'100%'}>
       <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 4 }}>
-        {itemExists([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], type) && (
+        {itemExists(
+          [ProductType.ChattelMortgageSSA, ProductType.ConsumerLoan, ProductType.RentalOperatingLease],
+          type
+        ) && (
           <FieldWrapper
-            fieldId={'requiredAmount'}
-            label={'Required Amount'}
-            error={!!errors.purchaseAmount}
-            errorMessage={errors.purchaseAmount?.message}
+            fieldId={'wholesaleRate'}
+            label={t(`wholesaleRateLabel.${type}`, { ns: 'amortisationCalculator' })}
+            error={!!errors.wholesaleRate}
+            errorMessage={errors.wholesaleRate?.message}
             renderField={(error, id) => (
-              <CurrencyField
-                id={id}
-                control={control}
-                name={'purchaseAmount'}
-                error={error}
-                decimalScale={2}
-                placeholder={'0.00'}
-                maxValue={799_999_999}
-              />
+              <PercentageField id={id} control={control} name={'wholesaleRate'} error={error} />
             )}
           />
         )}
-
-        {itemExists([ProductType.PersonalLoan], type) && (
-          <LayoutGridItem size={{ xs: 8 }}>
-            <FieldWrapper
-              fieldId={'loanReason'}
-              label={'Personal Loan Reason'}
-              error={!!errors.loanReason}
-              errorMessage={errors.loanReason?.message}
-              renderField={(error, id) => (
-                <Controller
-                  control={control}
-                  name={'loanReason'}
-                  render={({ field: { ref, onChange, value, ...field } }) => (
-                    <Autocomplete
-                      id={id}
-                      onChange={(_, data) => {
-                        onChange(data?.value ?? null);
-                      }}
-                      value={loanReasonOptions?.find((option) => option.value === value) ?? null}
-                      isOptionEqualToValue={(option, value) => option.value === value?.value}
-                      options={loanReasonOptions}
-                      renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                    />
-                  )}
-                />
-              )}
-            />
-          </LayoutGridItem>
-        )}
-
-        <FieldWrapper
-          fieldId={'wholesaleRate'}
-          label={wholesaleRateLabel(type)}
-          error={!!errors.wholesaleRate}
-          errorMessage={errors.wholesaleRate?.message}
-          renderField={(error, id) => (
-            <PercentageField id={id} control={control} name={'wholesaleRate'} error={error} />
-          )}
-        />
 
         <FieldWrapper
           fieldId={'paymentFrequency'}
@@ -149,9 +104,7 @@ export const AmortisationCalculatorLoanDetails = ({
               name={'term'}
               inputProps={{ style: { textAlign: 'right' } }}
               InputProps={{
-                endAdornment: (
-                  <InputAdornment position={'end'}>{PaymentFrequencyTermMap[paymentFrequency]}</InputAdornment>
-                ),
+                endAdornment: <InputAdornment position={'end'}>{termEndLabel}</InputAdornment>,
               }}
             />
           )}
@@ -183,57 +136,19 @@ export const AmortisationCalculatorLoanDetails = ({
           )}
         />
 
-        {itemExists(
-          [
-            ProductType.ChattelMortgageSSA,
-            ProductType.ConsumerLoan,
-            ProductType.LeaseNovatedLease,
-            ProductType.PersonalLoan,
-            ProductType.RentalOperatingLease,
-          ],
-          type
-        ) && (
-          <>
-            <FieldWrapper
-              fieldId={'balloonMethod'}
-              label={'Balloon Method'}
-              renderField={(_, id) => (
-                <ToggleButtonField control={control} name={'balloon.method'} id={id}>
-                  <ToggleButton value={EnumsFinancialMethod.Dollar}>$</ToggleButton>
-                  <ToggleButton value={EnumsFinancialMethod.Percentage}>%</ToggleButton>
-                </ToggleButtonField>
-              )}
+        <FieldWrapper
+          fieldId={'estimatedSettlementDate'}
+          label={'Estimated Settlement'}
+          renderField={(error, id) => (
+            <DatePickerField
+              id={id}
+              control={control}
+              name={'estimatedSettlementDate'}
+              error={error}
+              format={DateFormat.DAY_MONTH_YEAR}
             />
-
-            <FieldWrapper
-              fieldId={'balloonAmount'}
-              label={'Net Balloon'}
-              error={!!errors.balloon?.amount}
-              errorMessage={errors.balloon?.amount?.message}
-              renderField={(error, id) => (
-                <Stack direction={'row'} spacing={2}>
-                  <CurrencyField
-                    id={id}
-                    control={control}
-                    name={'balloon.amount'}
-                    error={error}
-                    disabled={balloonMethod === EnumsFinancialMethod.Percentage}
-                    decimalScale={2}
-                    placeholder={'0.00'}
-                  />
-
-                  <PercentageField
-                    control={control}
-                    name={'balloon.percentage'}
-                    error={error}
-                    disabled={balloonMethod === EnumsFinancialMethod.Dollar}
-                    onBlur={() => trigger('balloon.amount')}
-                  />
-                </Stack>
-              )}
-            />
-          </>
-        )}
+          )}
+        />
       </LayoutGrid>
     </Box>
   );

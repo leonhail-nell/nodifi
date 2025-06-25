@@ -12,6 +12,9 @@ export const useCreateLoanCalculator = () => {
   return useMutation({
     mutationFn: ({ input }: CreateLoanCalculatorRequest) =>
       clientApi.post<App.Calculators.Data.CalculatorData>(`loan-calculators`, input),
-    onSuccess: () => queryClient.resetQueries({ queryKey: ['quotes'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['quotes'] });
+      queryClient.invalidateQueries({ queryKey: ['loan-calculators'] });
+    },
   });
 };

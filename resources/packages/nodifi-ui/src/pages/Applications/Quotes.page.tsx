@@ -112,7 +112,13 @@ export const Quotes = () => {
   return (
     <Stack spacing={2} marginY={2}>
       <PageContentActions>
-        <Button variant="contained" color="primary" startIcon={<Add />} onClick={() => navigate('./new')}>
+        <Button
+          data-testid={'AddApplicationQuotes'}
+          variant="contained"
+          color="primary"
+          startIcon={<Add />}
+          onClick={() => navigate('./new')}
+        >
           Quote
         </Button>
       </PageContentActions>

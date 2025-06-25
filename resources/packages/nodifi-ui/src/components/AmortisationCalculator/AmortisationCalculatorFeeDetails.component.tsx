@@ -154,7 +154,7 @@ export const AmortisationCalculatorFeeDetails = ({
 
             <FieldWrapper
               fieldId={'monthlyFee'}
-              label={'Monthly Fee'}
+              label={'Monthly Account Keeping Fees (AKF)'}
               renderField={(error, id) => (
                 <CurrencyField
                   id={id}

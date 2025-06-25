@@ -229,7 +229,6 @@ export const LoanRepaymentsSummary = ({ control, watch, calculations }: LoanRepa
             }
             amountFinancedExBrokerage={calculations?.amortisationOutput?.amountFinancedExBrokerage.currency ?? '-'}
             amountFinancedIncBrokerage={calculations?.amortisationOutput?.amountFinancedIncBrokerage.currency ?? '-'}
-            regularRepayment={calculations?.amortisationOutput?.regularPayment.currency ?? '-'}
             totalRepayments={calculations?.amortisationOutput?.totalRepayments.currency ?? '-'}
             totalInterestPayable={calculations?.amortisationOutput?.totalInterestPayable.currency ?? '-'}
             totalAmountFinanced={calculations?.amortisationOutput?.totalAmountFinanced.currency ?? '-'}
@@ -254,8 +253,6 @@ export const LoanRepaymentsSummary = ({ control, watch, calculations }: LoanRepa
             luxuryCarTax={calculations?.amortisationOutput?.luxuryCarTax.currency ?? '-'}
             nonClaimableGst={calculations?.amortisationOutput?.nonClaimableGst.currency ?? '-'}
             gstAmount={calculations?.amortisationOutput?.gstAmount.currency ?? '-'}
-            showRegularRepaymentAdjustment={false}
-            showRegularRepayment={false}
           />
         )}
       </Stack>

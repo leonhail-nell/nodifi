@@ -1,8 +1,10 @@
 import { Divider, FormHelperText, Stack, ToggleButton, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import { TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import currency from 'currency.js';
 import { useCallback, useMemo } from 'react';
 import { Control, UseFormSetValue, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
-import { ProductType, TypeOfProductType } from '../../constants';
+import { ProductType } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 import { itemExists } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -12,7 +14,7 @@ import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 export type AmortisationCalculatorFundingRequirementsProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
-  type: TypeOfProductType;
+  type: TypeOfEnumsApplicationsProductType;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
   setValue: UseFormSetValue<AmortisationCalculatorFormSchemaType>;
 };
@@ -25,7 +27,7 @@ export const AmortisationCalculatorFundingRequirements = ({
 }: AmortisationCalculatorFundingRequirementsProps) => {
   const { errors } = useFormState({ control });
 
-  const [purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, financedPolicies, isCarLoan, lctApplies] = useWatch({
+  const [purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, financedPolicies, isCarLoan] = useWatch({
     control,
     name: [
       'purchaseAmount',
@@ -61,9 +63,20 @@ export const AmortisationCalculatorFundingRequirements = ({
     setValue('fuelEfficient', false);
   }, [setValue]);
 
-  const purchaseAmountLabel = useMemo(
-    () => (type === ProductType.LeaseNovatedLease ? 'Cost of Goods (subject to GST)' : 'Cost of Goods Inc GST'),
-    [type]
+  const handleCostOfGoodsExGst = useCallback(
+    (value: string) => {
+      setValue('purchaseAmount', (Number(value || 0) * 1.1).toFixed(2));
+    },
+    [setValue]
+  );
+
+  const handleCostOfGoodsIncGst = useCallback(
+    (value: string) => {
+      if (itemExists([ProductType.RentalOperatingLease], type)) {
+        setValue('purchaseAmountExGst', ((Number(value || 0) / 11) * 10).toFixed(2));
+      }
+    },
+    [setValue, type]
   );
 
   return (
@@ -82,6 +95,7 @@ export const AmortisationCalculatorFundingRequirements = ({
               name={'purchaseAmountExGst'}
               decimalScale={2}
               onBlur={() => handlePurchaseDetailsBlur()}
+              onChange={handleCostOfGoodsExGst}
               error={!!errors.purchaseAmountExGst}
               placeholder={'0.00'}
               maxValue={799_999_999}
@@ -107,7 +121,7 @@ export const AmortisationCalculatorFundingRequirements = ({
 
       <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
         <Typography component={'label'} htmlFor={'purchaseAmount'} variant="body2">
-          {purchaseAmountLabel}
+          {t(`purchaseAmountLabel.${type}`, { ns: 'amortisationCalculator' })}
         </Typography>
 
         <LayoutGridItem breakPoints={{ xs: 4 }}>
@@ -118,6 +132,7 @@ export const AmortisationCalculatorFundingRequirements = ({
             name={'purchaseAmount'}
             decimalScale={2}
             onBlur={() => handlePurchaseDetailsBlur()}
+            onChange={handleCostOfGoodsIncGst}
             placeholder={'0.00'}
             maxValue={799_999_999}
           />
@@ -271,7 +286,7 @@ export const AmortisationCalculatorFundingRequirements = ({
         </LayoutGrid>
       )}
 
-      {itemExists([ProductType.LeaseNovatedLease], type) && lctApplies && (
+      {itemExists([ProductType.LeaseNovatedLease], type) && isCarLoan && (
         <LayoutGrid container columnSpacing={2} alignItems={'center'} breakPoints={{ xs: 8 }}>
           <Typography component={'label'} htmlFor={'fuelEfficient'} variant="body2">
             Fuel Efficient?

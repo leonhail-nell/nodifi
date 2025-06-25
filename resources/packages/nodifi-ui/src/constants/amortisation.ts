@@ -36,11 +36,11 @@ export const fromApplicationProductType = (type: TypeOfEnumsApplicationsProductT
   return type;
 };
 
-export const AmortisationCalculatorPaymentFrequencyOptions = (type: TypeOfProductType) => {
+export const AmortisationCalculatorPaymentFrequencyOptions = (type: TypeOfEnumsApplicationsProductType) => {
   switch (type) {
-    case ProductType.ChattelMortgageSSA:
-    case ProductType.LeaseNovatedLease:
-    case ProductType.RentalOperatingLease:
+    case EnumsApplicationsProductType.ChattelMortgageSSA:
+    case EnumsApplicationsProductType.LeaseNovatedLease:
+    case EnumsApplicationsProductType.RentalOperatingLease:
       return [
         { label: 'Monthly', value: NodifiEnumValuesFrequency.Monthly },
         { label: 'Quarterly', value: NodifiEnumValuesFrequency.Quarterly },
@@ -48,7 +48,7 @@ export const AmortisationCalculatorPaymentFrequencyOptions = (type: TypeOfProduc
         { label: 'Yearly', value: NodifiEnumValuesFrequency.Annual },
         { label: 'Structured', value: 'Structured' },
       ];
-    case ProductType.InsurancePremiumFunding:
+    case EnumsApplicationsProductType.InsurancePremiumFunding:
       return [
         { label: 'Weekly', value: NodifiEnumValuesFrequency.Weekly },
         { label: 'Fortnightly', value: NodifiEnumValuesFrequency.Fortnightly },
@@ -58,8 +58,7 @@ export const AmortisationCalculatorPaymentFrequencyOptions = (type: TypeOfProduc
         { label: 'Yearly', value: NodifiEnumValuesFrequency.Annual },
         { label: 'Structured', value: 'Structured' },
       ];
-    case ProductType.ConsumerLoan:
-    case ProductType.PersonalLoan:
+    default:
       return [
         { label: 'Weekly', value: NodifiEnumValuesFrequency.Weekly },
         { label: 'Fortnightly', value: NodifiEnumValuesFrequency.Fortnightly },

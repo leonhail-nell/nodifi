@@ -29,9 +29,9 @@ import { EnumsFinancialMethod, EnumsLenderSlug, NodifiEnumValuesPaymentTerm } fr
 import currency from 'currency.js';
 import { isNumber } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { UseFormReturn, useFieldArray, useForm } from 'react-hook-form';
-import { AmortisationCalculatorPaymentFrequencyDefault, Modal, ProductType, TypeOfProductType } from '../../constants';
-import { useLenders, useModal } from '../../hooks';
+import { UseFormReturn, useFieldArray, useForm, useWatch } from 'react-hook-form';
+import { AmortisationCalculatorPaymentFrequencyDefault, ProductType, TypeOfProductType } from '../../constants';
+import { useLenders } from '../../hooks';
 import { StructuredPaymentPeriodsRequest } from '../../hooks/AmortisationCalculator/useStructuredPaymentPeriods';
 import {
   AmortisationCalculatorFormSchemaType,
@@ -46,13 +46,14 @@ import { CheckboxField } from '../Forms/CheckboxField.component';
 import { CurrencyField } from '../Forms/CurrencyField.component';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 import { AmortisationCalculatorAction } from './AmortisationCalculatorAction.component';
+import { AmortisationCalculatorBalloonDetails } from './AmortisationCalculatorBalloonDetails.component';
 import { AmortisationCalculatorBrokerage } from './AmortisationCalculatorBrokerage';
 import { AmortisationCalculatorDisclaimer } from './AmortisationCalculatorDisclaimer.component';
 import { AmortisationCalculatorFeeDetails } from './AmortisationCalculatorFeeDetails.component';
+import { AmortisationCalculatorFundingDetails } from './AmortisationCalculatorFundingDetails.component';
 import { AmortisationCalculatorFundingRequirements } from './AmortisationCalculatorFundingRequirements.component';
 import { AmortisationCalculatorLoanDetails } from './AmortisationCalculatorLoanDetails.component';
 import { AmortisationCalculatorProduct } from './AmortisationCalculatorProduct.component';
-import { AmortisationCalculatorRepaymentRoundingDialog } from './AmortisationCalculatorRepaymentRoundingDialog.component';
 import { AmortisationCalculatorRepaymentSchedule } from './AmortisationCalculatorRepaymentSchedule.component';
 import { AmortisationCalculatorSummary } from './AmortisationCalculatorSummary.component';
 
@@ -60,7 +61,6 @@ type AmortisationCalculatorProps = {
   isFetching: boolean;
   isError: boolean;
   onCalculate: () => void;
-  onSetRegularRepayment: (regularRepayment: string) => void;
   results?: App.Calculators.StructuredPayments.Data.Output;
   structuredPaymentPeriods?: App.Calculators.StructuredPayments.Data.Responses.Period[];
   onSetStructuredPayments: (data?: StructuredPaymentPeriodsRequest) => void;
@@ -71,7 +71,6 @@ type AmortisationCalculatorProps = {
 export const AmortisationCalculator = ({
   control,
   onCalculate,
-  onSetRegularRepayment,
   results,
   setValue,
   clearErrors,
@@ -85,7 +84,6 @@ export const AmortisationCalculator = ({
   isQuoteCalculator = false,
   isStandalone = false,
 }: AmortisationCalculatorProps) => {
-  const [open, close, isOpen] = useModal(Modal.AmortisationCalculatorRepaymentRounding);
   const [tab, setTab] = useState<'configuration' | 'repayment-schedule' | 'notes'>('configuration');
   const { data: lenders } = useLenders({ includeOther: true });
 
@@ -113,12 +111,10 @@ export const AmortisationCalculator = ({
     name: 'structuredPayments',
   });
 
-  const [type, wholesaleRate, paymentFrequency, brokerageAmount] = watch([
-    'type',
-    'wholesaleRate',
-    'paymentFrequency',
-    'brokerage.amount',
-  ]);
+  const [type, wholesaleRate, paymentFrequency, brokerageAmount] = useWatch({
+    control,
+    name: ['type', 'wholesaleRate', 'paymentFrequency', 'brokerage.amount'],
+  });
 
   const handleLenderChange = useCallback(
     (slug: string) => {
@@ -254,21 +250,19 @@ export const AmortisationCalculator = ({
     [remove]
   );
 
-  const showRegularRepaymentAdjustment = useMemo(() => {
-    return !!results?.regularPayment.value;
-  }, [results?.regularPayment.value]);
+  const regularRepayment = useMemo(() => {
+    return type === ProductType.LeaseNovatedLease ? results?.repaymentExGst.value : results?.regularPayment.value;
+  }, [results?.regularPayment.value, results?.repaymentExGst.value, type]);
 
   useEffect(() => {
     const formWatch = watch(
       (
         {
-          type: calculatorType,
           paymentFrequency,
           estimatedSettlementDate,
           term,
           purchaseAmount,
           cashDeposit,
-          purchaseAmountExGst,
           tradeInAmount,
           payoutAmount,
           financedPolicies,
@@ -333,22 +327,6 @@ export const AmortisationCalculator = ({
             name === 'gstFreeAmount')
         ) {
           setValue('brokerage.percentage', ((Number(brokerage?.amount || 0) / amount) * 100).toFixed(2));
-        }
-
-        if (calculatorType === ProductType.RentalOperatingLease && name === 'purchaseAmountExGst') {
-          if (purchaseAmountExGst === '') {
-            setValue('purchaseAmount', '');
-          } else {
-            setValue('purchaseAmount', (Number(purchaseAmountExGst || 0) * 1.1).toFixed(2));
-          }
-        }
-
-        if (calculatorType === ProductType.RentalOperatingLease && name === 'purchaseAmount') {
-          if (purchaseAmount === '') {
-            setValue('purchaseAmountExGst', '');
-          } else {
-            setValue('purchaseAmountExGst', ((Number(purchaseAmount || 0) / 11) * 10).toFixed(2));
-          }
         }
 
         if (name === 'paymentFrequency') {
@@ -432,6 +410,7 @@ export const AmortisationCalculator = ({
               <AmortisationCalculatorProduct
                 control={control}
                 lenders={lenders}
+                type={type}
                 onLenderChange={handleLenderChange}
                 onChangeType={handleChangeType}
                 register={register}
@@ -470,36 +449,58 @@ export const AmortisationCalculator = ({
             </Grid>
           )}
 
-          {/* LOAN DETAILS */}
+          {/* FUNDING DETAILS */}
+          {itemExists(
+            [ProductType.PersonalLoan, ProductType.LeaseNovatedLease, ProductType.InsurancePremiumFunding],
+            type
+          ) && (
+            <Grid container spacing={2} marginY={1}>
+              <Grid size={{ xs: 12, md: 3 }}>
+                <Stack>
+                  <Typography variant="h4">Funding</Typography>
+                </Stack>
+              </Grid>
+
+              <Grid size={{ xs: 12, md: 9 }}>
+                <AmortisationCalculatorFundingDetails control={control} type={type} />
+              </Grid>
+            </Grid>
+          )}
+
           <Grid container spacing={2} marginY={1}>
             <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
-                <Typography variant="h4">Loan Details</Typography>
+                <Typography variant="h4">Term</Typography>
               </Stack>
             </Grid>
 
             <Grid size={{ xs: 12, md: 9 }}>
-              <AmortisationCalculatorLoanDetails control={control} type={type} trigger={trigger} />
+              <AmortisationCalculatorLoanDetails control={control} type={type} />
             </Grid>
           </Grid>
 
-          {/* FEE DETAILS */}
-          <Grid container spacing={2} marginY={1}>
-            <Grid size={{ xs: 12, md: 3 }}>
-              <Stack>
-                <Typography variant="h4">Fee Details</Typography>
-                {!isQuoteCalculator && (
-                  <Typography variant="small">
-                    The Fee Details are populated from this application's loan details.
-                  </Typography>
-                )}
-              </Stack>
-            </Grid>
+          {/* BALLOON DETAILS */}
+          {itemExists(
+            [
+              ProductType.ChattelMortgageSSA,
+              ProductType.ConsumerLoan,
+              ProductType.LeaseNovatedLease,
+              ProductType.RentalOperatingLease,
+            ],
+            type
+          ) && (
+            <Grid container spacing={2} marginY={1}>
+              <Grid size={{ xs: 12, md: 3 }}>
+                <Stack>
+                  <Typography variant="h4">Balloon</Typography>
+                </Stack>
+              </Grid>
 
-            <Grid size={{ xs: 12, md: 9 }}>
-              <AmortisationCalculatorFeeDetails control={control} setValue={setValue} watch={watch} />
+              <Grid size={{ xs: 12, md: 9 }}>
+                <AmortisationCalculatorBalloonDetails control={control} trigger={trigger} />
+              </Grid>
             </Grid>
-          </Grid>
+          )}
 
           {/* BROKERAGE */}
           {itemExists(
@@ -524,50 +525,18 @@ export const AmortisationCalculator = ({
             </Grid>
           )}
 
-          {/* SUMMARY */}
+          {/* FEES AND REQUIREMENTS DETAILS */}
           <Grid container spacing={2} marginY={1}>
             <Grid size={{ xs: 12, md: 3 }}>
               <Stack>
-                <Typography variant="h4">Summary</Typography>
+                <Typography variant="h4">Fees and Requirements</Typography>
+                {!isQuoteCalculator && <Typography variant="small">All fees are inclusive of GST</Typography>}
               </Stack>
             </Grid>
 
             <Grid size={{ xs: 12, md: 9 }}>
-              <AmortisationCalculatorSummary
-                type={type}
-                control={control}
-                effectiveRate={isNumber(results?.effectiveRate) ? `${results.effectiveRate.toFixed(2)}%` : '-'}
-                amountFinancedExBrokerage={results?.amountFinancedExBrokerage.currency ?? '-'}
-                amountFinancedIncBrokerage={results?.amountFinancedIncBrokerage.currency ?? '-'}
-                regularRepayment={results?.regularPayment.currency ?? '-'}
-                totalRepayments={results?.totalRepayments.currency ?? '-'}
-                totalInterestPayable={results?.totalInterestPayable.currency ?? '-'}
-                totalAmountFinanced={results?.totalAmountFinanced.currency ?? '-'}
-                totalBalancePayable={results?.totalBalancePayable.currency ?? '-'}
-                claimableGst={results?.claimableGst.currency ?? '-'}
-                totalAmountFinancedExBrokerage={results?.totalAmountFinancedExBrokerage.currency ?? '-'}
-                netBrokerage={currency(brokerageAmount).format()}
-                totalAmountFinancedIncBrokerage={results?.totalAmountFinancedIncBrokerage.currency ?? '-'}
-                baseInterestRate={`${wholesaleRate}%`}
-                effectiveInterestRate={
-                  isNumber(results?.effectiveInterestRate) ? `${results.effectiveInterestRate.toFixed(2)}%` : '-'
-                }
-                repaymentExGst={results?.repaymentExGst.currency ?? '-'}
-                repaymentGstAmount={results?.repaymentGstAmount.currency ?? '-'}
-                repaymentTotalIncGst={results?.repaymentTotalIncGst.currency ?? '-'}
-                luxuryCarTax={results?.luxuryCarTax.currency ?? '-'}
-                nonClaimableGst={results?.nonClaimableGst.currency ?? '-'}
-                gstAmount={results?.gstAmount.currency ?? '-'}
-                onCalculate={onCalculate}
-                onEditRegularRepayment={open}
-                showError={isError}
-                showRegularRepaymentAdjustment={showRegularRepaymentAdjustment}
-                errorMessage={isError ? t('serverError', { ns: 'amortisationCalculator' }) : undefined}
-                isLoading={isFetching}
-              />
+              <AmortisationCalculatorFeeDetails control={control} setValue={setValue} watch={watch} />
             </Grid>
-
-            <Divider />
           </Grid>
 
           {/* STRUCTURED PAYMENTS */}
@@ -717,6 +686,52 @@ export const AmortisationCalculator = ({
             </Grid>
           )}
 
+          {/* SUMMARY */}
+          <Grid container spacing={2} marginY={1}>
+            <Grid size={{ xs: 12, md: 3 }}>
+              <Stack>
+                <Typography variant="h4">Summary</Typography>
+              </Stack>
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 9 }}>
+              <AmortisationCalculatorSummary
+                type={type}
+                control={control}
+                effectiveRate={isNumber(results?.effectiveRate) ? `${results.effectiveRate.toFixed(2)}%` : '-'}
+                amountFinancedExBrokerage={results?.amountFinancedExBrokerage.currency ?? '-'}
+                amountFinancedIncBrokerage={results?.amountFinancedIncBrokerage.currency ?? '-'}
+                regularRepayment={regularRepayment}
+                totalRepayments={results?.totalRepayments.currency ?? '-'}
+                totalInterestPayable={results?.totalInterestPayable.currency ?? '-'}
+                totalAmountFinanced={results?.totalAmountFinanced.currency ?? '-'}
+                totalBalancePayable={results?.totalBalancePayable.currency ?? '-'}
+                claimableGst={results?.claimableGst.currency ?? '-'}
+                totalAmountFinancedExBrokerage={results?.totalAmountFinancedExBrokerage.currency ?? '-'}
+                netBrokerage={currency(brokerageAmount).format()}
+                totalAmountFinancedIncBrokerage={results?.totalAmountFinancedIncBrokerage.currency ?? '-'}
+                baseInterestRate={`${wholesaleRate}%`}
+                effectiveInterestRate={
+                  isNumber(results?.effectiveInterestRate) ? `${results.effectiveInterestRate.toFixed(2)}%` : '-'
+                }
+                repaymentExGst={results?.repaymentExGst.currency ?? '-'}
+                repaymentGstAmount={results?.repaymentGstAmount.currency ?? '-'}
+                repaymentTotalIncGst={results?.repaymentTotalIncGst.currency ?? '-'}
+                luxuryCarTax={results?.luxuryCarTax.currency ?? '-'}
+                nonClaimableGst={results?.nonClaimableGst.currency ?? '-'}
+                gstAmount={results?.gstAmount.currency ?? '-'}
+                paymentFrequency={paymentFrequency}
+                onCalculate={onCalculate}
+                setValue={setValue}
+                showError={isError}
+                errorMessage={isError ? t('serverError', { ns: 'amortisationCalculator' }) : undefined}
+                isLoading={isFetching}
+              />
+            </Grid>
+
+            <Divider />
+          </Grid>
+
           <AmortisationCalculatorDisclaimer />
         </Stack>
       )}
@@ -750,19 +765,6 @@ export const AmortisationCalculator = ({
           </LayoutGrid>
         </Box>
       )}
-
-      <AmortisationCalculatorRepaymentRoundingDialog
-        type={type}
-        regularRepayment={
-          type === ProductType.LeaseNovatedLease ? results?.repaymentExGst.value : results?.regularPayment.value
-        }
-        onClose={close}
-        onSave={(regularPayment) => {
-          onSetRegularRepayment(regularPayment);
-          close();
-        }}
-        open={isOpen}
-      />
     </>
   );
 };

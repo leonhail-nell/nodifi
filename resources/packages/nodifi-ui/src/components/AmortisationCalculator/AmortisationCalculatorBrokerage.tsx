@@ -1,7 +1,7 @@
 import { Box, Stack, ToggleButton } from '@mui/material';
-import { EnumsFinancialMethod } from '@nodifi/types';
+import { EnumsFinancialMethod, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
 import { Control, UseFormTrigger, useFormState, useWatch } from 'react-hook-form';
-import { ProductType, TypeOfProductType } from '../../constants';
+import { ProductType } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
 import { itemExists } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -12,7 +12,7 @@ import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 type AmortisationCalculatorBrokerageProps = {
   control: Control<AmortisationCalculatorFormSchemaType>;
-  type: TypeOfProductType;
+  type: TypeOfEnumsApplicationsProductType;
   trigger: UseFormTrigger<AmortisationCalculatorFormSchemaType>;
 };
 
@@ -35,7 +35,7 @@ export const AmortisationCalculatorBrokerage = ({ control, type, trigger }: Amor
         />
         <FieldWrapper
           fieldId={'netBrokerage'}
-          label={'Net Brokerage'}
+          label={'Brokerage Ex GST'}
           error={!!errors.brokerage?.amount}
           errorMessage={errors.brokerage?.amount?.message}
           renderField={(error, id) => (

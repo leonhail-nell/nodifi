@@ -1,12 +1,25 @@
-import { Stack } from '@mui/material';
-import { Control } from 'react-hook-form';
-import { TypeOfProductType } from '../../constants';
+import Calculate from '@mui/icons-material/Calculate';
+import LockOpen from '@mui/icons-material/LockOpen';
+import { InputAdornment, Stack, TextField } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import {
+  EnumsApplicationsProductType,
+  TypeOfCalculatorsStructuredPaymentsEnumsPaymentFrequency,
+  TypeOfEnumsApplicationsProductType,
+} from '@nodifi/types';
+import { useCallback, useMemo, useState } from 'react';
+import { Control, UseFormSetValue, useWatch } from 'react-hook-form';
+import { ProductType } from '../../constants';
 import { AmortisationCalculatorFormSchemaType } from '../../schemas';
+import { itemExists } from '../../utils';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { AmortisationCalculatorAction } from './AmortisationCalculatorAction.component';
 import { AmortisationCalculatorSummaryValues } from './AmortisationCalculatorSummaryValues.component';
 
 type AmortisationCalculatorSummaryProps = {
-  type: TypeOfProductType;
+  type: TypeOfEnumsApplicationsProductType;
   control: Control<AmortisationCalculatorFormSchemaType>;
   effectiveRate: string;
   amountFinancedExBrokerage: string;
@@ -25,15 +38,15 @@ type AmortisationCalculatorSummaryProps = {
   nonClaimableGst: string;
   gstAmount: string;
   totalAmountFinanced: string;
-  regularRepayment: string;
+  paymentFrequency: TypeOfCalculatorsStructuredPaymentsEnumsPaymentFrequency;
+  regularRepayment?: string;
   totalRepayments: string;
   totalInterestPayable: string;
   onCalculate: () => void;
-  onEditRegularRepayment?: () => void;
+  setValue: UseFormSetValue<AmortisationCalculatorFormSchemaType>;
   showError: boolean;
   errorMessage?: string;
   isLoading?: boolean;
-  showRegularRepaymentAdjustment?: boolean;
 };
 
 export const AmortisationCalculatorSummary = ({
@@ -57,17 +70,109 @@ export const AmortisationCalculatorSummary = ({
   nonClaimableGst,
   gstAmount,
   regularRepayment,
+  paymentFrequency,
   totalRepayments,
   totalInterestPayable,
   onCalculate,
-  onEditRegularRepayment,
+  setValue,
   isLoading,
   errorMessage,
-  showRegularRepaymentAdjustment = false,
   showError = false,
 }: AmortisationCalculatorSummaryProps) => {
+  const [isRepaymentAdjusted, setIsRepaymentAdjusted] = useState<boolean>(false);
+  const regularRepaymentAdjustment = useWatch({
+    control,
+    name: 'regularRepaymentAdjustment',
+  });
+
+  const isRegularRepaymentAdjusted = useMemo(
+    () => Number(regularRepaymentAdjustment) > 0 || isRepaymentAdjusted,
+    [isRepaymentAdjusted, regularRepaymentAdjustment]
+  );
+
+  const handleRegularRepaymentAdjusted = useCallback(() => {
+    if (isRegularRepaymentAdjusted) {
+      setIsRepaymentAdjusted(false);
+      setValue('regularRepaymentAdjustment', '', {
+        shouldDirty: true,
+      });
+      return;
+    }
+    setValue('regularRepaymentAdjustment', regularRepayment ?? '', {
+      shouldDirty: true,
+    });
+    setIsRepaymentAdjusted(true);
+  }, [isRegularRepaymentAdjusted, regularRepayment, setValue]);
+
   return (
     <Stack spacing={2} width={'100%'}>
+      <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 4 }} alignItems={'center'}>
+        <FieldWrapper
+          fieldId={'regularRepaymentAdjustment'}
+          label={t(`regularRepaymentLabel.${type}`, { ns: 'amortisationCalculator' })}
+          tooltip={
+            "Unlock to enter a manual value. When set to 'calculate', the value will automatically populate based on the loan calculator values."
+          }
+          renderField={(error, id) => (
+            <CurrencyField
+              id={id}
+              control={control}
+              name={'regularRepaymentAdjustment'}
+              error={error}
+              decimalScale={2}
+              disabled={!isRegularRepaymentAdjusted}
+              endAdornment={
+                type !== EnumsApplicationsProductType.BusinessFunding && (
+                  <>
+                    <InputAdornment position={'end'}>
+                      &nbsp;/{t(paymentFrequency, { ns: 'frequencySingularSuffix' })}
+                    </InputAdornment>
+                    <InputAdornment position={'end'} onClick={handleRegularRepaymentAdjusted}>
+                      {isRegularRepaymentAdjusted ? (
+                        <>
+                          <Calculate /> Calculate
+                        </>
+                      ) : (
+                        <>
+                          <LockOpen /> Unlock
+                        </>
+                      )}
+                    </InputAdornment>
+                  </>
+                )
+              }
+              value={regularRepayment}
+              placeholder={'0.00'}
+            />
+          )}
+        />
+        {itemExists(
+          [
+            ProductType.ChattelMortgageSSA,
+            ProductType.LeaseNovatedLease,
+            ProductType.RentalOperatingLease,
+            ProductType.InsurancePremiumFunding,
+          ],
+          type
+        ) && (
+          <FieldWrapper
+            fieldId={'effectiveRate'}
+            label={'Effective Rate'}
+            renderField={(_, id) => (
+              <TextField
+                id={id}
+                value={effectiveRate}
+                disabled={true}
+                slotProps={{
+                  htmlInput: {
+                    style: { textAlign: 'right' },
+                  },
+                }}
+              />
+            )}
+          />
+        )}
+      </LayoutGrid>
       <AmortisationCalculatorSummaryValues
         type={type}
         effectiveRate={effectiveRate}
@@ -87,11 +192,8 @@ export const AmortisationCalculatorSummary = ({
         luxuryCarTax={luxuryCarTax}
         nonClaimableGst={nonClaimableGst}
         gstAmount={gstAmount}
-        regularRepayment={regularRepayment}
         totalRepayments={totalRepayments}
         totalInterestPayable={totalInterestPayable}
-        onEditRegularRepayment={onEditRegularRepayment}
-        showRegularRepaymentAdjustment={showRegularRepaymentAdjustment}
       />
 
       <AmortisationCalculatorAction

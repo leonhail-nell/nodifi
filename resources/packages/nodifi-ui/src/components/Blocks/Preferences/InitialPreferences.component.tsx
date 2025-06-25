@@ -56,6 +56,7 @@ export const InitialPreferences = ({ loanType }: InitialPreferencesProps) => {
               control={control}
               error={error}
               decimalScale={2}
+              placeholder={''}
             />
           )}
         />
