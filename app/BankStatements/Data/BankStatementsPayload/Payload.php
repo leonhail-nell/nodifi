@@ -8,6 +8,7 @@ use App\BankStatements\Enums\DecisionMetricId;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 class Payload
 {
@@ -59,6 +60,6 @@ class Payload
 
     public function isCentrelink(): bool
     {
-        return $this->reference === config('services.bank_statements.centrelink.referral_code');
+        return Str::startsWith($this->reference, config('services.bank_statements.centrelink.referral_code'));
     }
 }
