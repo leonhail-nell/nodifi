@@ -19,9 +19,9 @@ class ReferrerData extends Data
 
     public static function fromUser(User $user): self
     {
-        return new static(
+        return new self(
             id: $user->id,
-            name: $user->name,
+            name: $user->name ?? '',
             email: $user->email,
         );
     }

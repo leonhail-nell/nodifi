@@ -6,6 +6,7 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
 use App\Enums\Platform;
+use App\Nova\Actions\Tenants\EmailAccountCreated;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Resource;
 use App\User;
@@ -209,6 +210,7 @@ class IntroducerUser extends Resource
     {
         return [
             new DisableTwoFactor(),
+            new EmailAccountCreated()
         ];
     }
 }

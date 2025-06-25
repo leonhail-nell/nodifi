@@ -36321,11 +36321,6 @@ parameters:
 			path: app/PartnerPortal/Referrals/Data/Responses/ReferralData.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/PartnerPortal/Referrals/Data/Responses/ReferrerData.php
-
-		-
 			message: "#^Cannot access property \\$defaultGroup on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/PartnerPortal/Referrals/Http/Controllers/CreateReferralController.php
