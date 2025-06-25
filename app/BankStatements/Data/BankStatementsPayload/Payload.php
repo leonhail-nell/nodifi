@@ -62,4 +62,9 @@ class Payload
     {
         return Str::startsWith($this->reference, config('services.bank_statements.centrelink.referral_code'));
     }
+
+    public function isNotCentrelink(): bool
+    {
+        return ! $this->isCentrelink();
+    }
 }

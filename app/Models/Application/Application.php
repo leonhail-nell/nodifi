@@ -71,6 +71,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Enums\Applications\ApplicationFormType $application_form_type
  * @property-read float $actual_partner_split
  * @property string|null $name
+ * @property string $display_name
  * @property-read string $file_path
  */
 #[ObservedBy([ApplicationObserver::class, WebhookApplicationObserver::class])]
@@ -1536,6 +1537,11 @@ class Application extends Model
             get: fn ($name) => $name ?: $this->applicationName(),
             set: fn ($name) => $name,
         );
+    }
+
+    protected function displayName(): Attribute
+    {
+        return Attribute::get(fn () => $this->name ?: sprintf('Application %s', $this->id));
     }
 
     protected function filePath(): Attribute

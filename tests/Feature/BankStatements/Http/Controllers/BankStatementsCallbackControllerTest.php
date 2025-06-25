@@ -7,11 +7,13 @@ namespace Tests\Feature\BankStatements\Http\Controllers;
 use App\BankStatements\Data\BankStatementsPayload\Payload;
 use App\BankStatements\Enums\StatementPeriod;
 use App\BankStatements\Jobs\UploadBankStatementsFilesToBox;
+use App\BankStatements\Notifications\BankStatementsReceived;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementCallback;
 use App\Models\Application\BankStatementRequest;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\HasPayloads;
@@ -25,6 +27,7 @@ uses(TenantedTestCase::class, HasPayloads::class);
 beforeEach(function () {
     Storage::fake();
     Queue::fake();
+    Notification::fake();
 
     Date::setTestNow('2025-02-28 02:34:56');
 
@@ -34,6 +37,7 @@ beforeEach(function () {
 
 it('creates a new callback record when the callback is revieved', function () {
     $application = Application::factory()
+        ->owned()
         ->consumerIndividual()
         ->create();
 
@@ -57,10 +61,13 @@ it('creates a new callback record when the callback is revieved', function () {
     expect($bankStatement->refresh()->callbacks->first()->created_at->timestamp)
         ->not->toBeNull()
         ->toBe(now()->timestamp);
+
+    Notification::assertCount(0);
 });
 
 it('stores the raw data in the database as encrypted json', function () {
     $application = Application::factory()
+        ->owned()
         ->consumerIndividual()
         ->create();
 
@@ -87,6 +94,8 @@ it('stores the raw data in the database as encrypted json', function () {
         ->raw_data->toBe(test()->fixture('bank-statements/lmaa-lee-testing-bank-of-statements', false))
         ->referral_code->toBe('TEST')
         ->asDto()->toBeInstanceOf(Payload::class);
+
+    Notification::assertSentTo($application->owner, BankStatementsReceived::class);
 });
 
 it('does not override data if the same bank statement request callback is recieved a second time', function () {
@@ -128,6 +137,8 @@ it('does not override data if the same bank statement request callback is reciev
     expect($bankStatement->refresh()->callback)
         ->created_at->timestamp->toBe(Date::parse('2025-02-28 02:34:56')->timestamp)
         ->raw_data->toBe(test()->fixture('bank-statements/lmaa-lee-testing-bank-of-statements', false));
+
+    Notification::assertNothingSent();
 });
 
 it('records a record even if we fail to find the relevant bank statements request', function () {
@@ -144,6 +155,8 @@ it('records a record even if we fail to find the relevant bank statements reques
     expect(BankStatementCallback::first())
         ->created_at->timestamp->toBe(Date::parse('2025-02-28 02:34:56')->timestamp)
         ->raw_data->toBe(test()->fixture('bank-statements/lmaa-lee-testing-bank-of-statements', false));
+
+    Notification::assertNothingSent();
 });
 
 it('records a record even if we fail to find the relevant JSON data', function () {
@@ -159,6 +172,8 @@ it('records a record even if we fail to find the relevant JSON data', function (
     expect(BankStatementCallback::first())
         ->created_at->timestamp->toBe(Date::parse('2025-02-28 02:34:56')->timestamp)
         ->raw_data->toBeNull();
+
+    Notification::assertNothingSent();
 });
 
 it('creates a record even if no identifier is given', function () {
@@ -174,6 +189,8 @@ it('creates a record even if no identifier is given', function () {
     expect(BankStatementCallback::first())
         ->created_at->timestamp->toBe(Date::parse('2025-02-28 02:34:56')->timestamp)
         ->raw_data->toBe(test()->fixture('bank-statements/lmaa-lee-testing-bank-of-statements', false));
+
+    Notification::assertNothingSent();
 });
 
 it('does not store malformed json', function () {
@@ -198,6 +215,8 @@ it('does not store malformed json', function () {
         ->created_at->timestamp->toBe(Date::parse('2025-02-28 02:34:56')->timestamp)
         ->raw_data->toBeNull()
         ->asDto()->toBeNull();
+
+    Notification::assertNothingSent();
 });
 
 it('blocks standard users', function () {
@@ -209,6 +228,8 @@ it('blocks standard users', function () {
         ->assertUnauthorized();
 
     expect(BankStatementCallback::count())->toBe(0);
+
+    Notification::assertNothingSent();
 });
 
 it('blocks unathenticated requests', function () {
@@ -219,6 +240,8 @@ it('blocks unathenticated requests', function () {
         ->assertUnauthorized();
 
     expect(BankStatementCallback::count())->toBe(0);
+
+    Notification::assertNothingSent();
 });
 
 it('blocks requests with an incorrect password', function () {
@@ -234,6 +257,8 @@ it('blocks requests with an incorrect password', function () {
         ->assertUnauthorized();
 
     expect(BankStatementCallback::count())->toBe(0);
+
+    Notification::assertNothingSent();
 });
 
 it('blocks requests with an incorrect username', function () {
@@ -249,10 +274,13 @@ it('blocks requests with an incorrect username', function () {
         ->assertUnauthorized();
 
     expect(BankStatementCallback::count())->toBe(0);
+
+    Notification::assertNothingSent();
 });
 
 it('saves files to storage', function () {
     $application = Application::factory()
+        ->owned()
         ->consumerIndividual()
         ->create();
 
@@ -276,6 +304,8 @@ it('saves files to storage', function () {
 
     Storage::assertCount($bankStatement->refresh()->callback->storageDirectory(), 11);
     Queue::assertPushed(UploadBankStatementsFilesToBox::class);
+
+    Notification::assertSentTo($application->owner, BankStatementsReceived::class);
 });
 
 function payloadFiles()

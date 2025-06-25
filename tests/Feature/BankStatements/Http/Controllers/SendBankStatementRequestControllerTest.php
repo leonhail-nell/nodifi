@@ -3,12 +3,14 @@
 declare(strict_types=1);
 
 use App\BankStatements\Http\Controllers\SendBankStatementRequestController;
+use App\BankStatements\Notifications\BankStatementsRequested;
 use App\Features\BankStatements;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -18,6 +20,8 @@ use function Pest\Laravel\postJson;
 uses(TenantedTestCase::class)->group('BankStatements');
 
 beforeEach(function () {
+    Notification::fake();
+
     $this->actor = $this->resolveActor('user');
 
     $this->application = Application::factory()
@@ -60,6 +64,8 @@ describe(SendBankStatementRequestController::class, function () {
         postJson(route('api.v2.applications.enablement.bank-statements.send', [
             'application' => $this->application->guid,
         ]))->assertUnauthorized();
+
+        Notification::assertNothingSent();
     });
 
     it('saves bank statement request', function () {
@@ -120,5 +126,7 @@ describe(SendBankStatementRequestController::class, function () {
                     ->requestType->toBe('Individual')
                     ->subjects->toHaveCount(2);
             });
+
+        Notification::assertSentTo($this->director, BankStatementsRequested::class);
     });
 });

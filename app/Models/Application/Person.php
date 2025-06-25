@@ -41,6 +41,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
@@ -90,6 +91,7 @@ class Person extends Model implements FamResource, Nameable
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
+    use Notifiable;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'people_id';
@@ -724,6 +726,16 @@ class Person extends Model implements FamResource, Nameable
         return $this->incomes
             ->filter->isEmployed()
             ->sum(fn ($income) => $income->years) >= 3;
+    }
+
+    public function routeNotificationForMail(): array
+    {
+        return [$this->email ?: '' => $this->display_name];
+    }
+
+    public function routeNotificationForSms(): string
+    {
+        return $this->mobile_phone ?: '';
     }
 
     /**

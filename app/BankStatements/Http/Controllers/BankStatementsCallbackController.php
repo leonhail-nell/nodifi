@@ -6,6 +6,7 @@ namespace App\BankStatements\Http\Controllers;
 
 use App\BankStatements\Actions\StoreBankStatementsFiles;
 use App\BankStatements\Http\Requests\BankStatementsCallbackRequest;
+use App\BankStatements\Notifications\BankStatementsReceived;
 use App\Models\Application\BankStatementCallback;
 use App\Models\Application\BankStatementRequest;
 use Illuminate\Support\Facades\Log;
@@ -43,6 +44,10 @@ class BankStatementsCallbackController
             callback: $callback,
             files: collect($request->allFiles())
         );
+
+        if (filled($bankStatement) && filled($callback->asDto()) && $callback->asDto()->isNotCentrelink()) {
+            $bankStatement->application?->owner?->notify(new BankStatementsReceived($bankStatement));
+        }
 
         return response()->noContent();
     }

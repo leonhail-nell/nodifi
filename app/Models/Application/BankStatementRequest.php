@@ -35,7 +35,7 @@ class BankStatementRequest extends Model
     use HasSnowflakes;
     use SoftDeletes;
 
-    private const int DEFAULT_EXPIRATION_DAYS = 7;
+    public const int DEFAULT_EXPIRATION_DAYS = 7;
 
     protected $fillable = [
         'recipient_id',

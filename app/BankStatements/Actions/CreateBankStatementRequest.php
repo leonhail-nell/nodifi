@@ -6,6 +6,7 @@ namespace App\BankStatements\Actions;
 
 use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
+use App\BankStatements\Notifications\BankStatementsRequested;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\Business;
@@ -29,12 +30,18 @@ class CreateBankStatementRequest
         $bankStatementRequest = BankStatementRequest::sendToIndividualOnApplication(
             $recipient,
             $application
-        )->forPeriod($statementPeriod)->sendViaSms($sendToPhone);
+        )
+            ->forPeriod($statementPeriod)
+            ->sendViaSms($sendToPhone);
 
-        if ($requestType === RequestType::BusinessEntity && filled($business)) {
-            return $bankStatementRequest->withBusinessSubject($business)->refresh();
-        }
+        match (true) {
+            $requestType === RequestType::BusinessEntity && filled($business) => $bankStatementRequest->withBusinessSubject($business),
+            default => $bankStatementRequest->withIndividualSubjects($individuals),
+        };
 
-        return $bankStatementRequest->withIndividualSubjects($individuals)->refresh();
+        return tap(
+            $bankStatementRequest,
+            fn () => $recipient->notify(new BankStatementsRequested($bankStatementRequest->refresh())),
+        );
     }
 }
