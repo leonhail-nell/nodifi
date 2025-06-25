@@ -34,7 +34,7 @@ export const ClientExperiencePageLayout = ({
           display: { md: 'block', xs: 'none' },
         })}
       >
-        <Stack height="100%" sx={{ justifyContent: 'space-between' }}>
+        <Stack height="100%" sx={{ justifyContent: 'space-between', overflowY: 'auto' }}>
           <Stack spacing={3} p={3}>
             {brandLogo && <Logo src={brandLogo} alt={'Brand logo'} maxWidth={260} />}
 
