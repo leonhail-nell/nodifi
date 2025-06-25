@@ -90,7 +90,7 @@ it('ensures failed data is not empty if status is failed', function () {
         ->success->toBeNull()
         ->and($data->failure)
         ->toBeInstanceOf(FailedEquifaxData::class)
-        ->title->toBe(ErrorType::NoReportReturned->value)
-        ->message->toBe('NO EXISTING FILE FOUND FOR THE SUBJECT OF YOUR ENQUIRY')
-        ->code->toBe(Response::HTTP_NOT_FOUND);
+        ->title->toBe(ErrorType::InvalidRequest->value)
+        ->message->toBe('Request invalid')
+        ->code->toBe(Response::HTTP_BAD_REQUEST);
 });

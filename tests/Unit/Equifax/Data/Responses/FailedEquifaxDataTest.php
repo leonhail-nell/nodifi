@@ -41,12 +41,6 @@ it('returns failed data correctly', function (
         'Request invalid',
         Response::HTTP_BAD_REQUEST,
     ],
-    'Not Found' => [
-        'not-found',
-        ErrorType::NoReportReturned->value,
-        'NO EXISTING FILE FOUND FOR THE SUBJECT OF YOUR ENQUIRY',
-        Response::HTTP_NOT_FOUND,
-    ],
     'Unsupported Scorecard' => [
         'unsupported-scorecard',
         ErrorType::UnsupportedScorecard->value,

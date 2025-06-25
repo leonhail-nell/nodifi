@@ -17,18 +17,12 @@ final class ApplyErrorResponse extends ErrorResponse
         $reader->removeNamespaces();
 
         $errorType = match (true) {
-            filled($reader->element('general-messages')->first()) => ErrorType::NoReportReturned,
             filled($reader->element('file-ban-report')->first()) => ErrorType::BannedFile,
             filled($reader->element('errors')->first()) => ErrorType::UnsupportedScorecard,
             default => ErrorType::InvalidRequest,
         };
 
         return match ($errorType) {
-            ErrorType::NoReportReturned => new self(
-                title: ErrorType::NoReportReturned,
-                message: $reader->value('message')->first() ?: 'Score was not found for the provided details.',
-                code: Response::HTTP_NOT_FOUND
-            ),
             ErrorType::BannedFile => new self(
                 title: ErrorType::BannedFile,
                 message: filled($reportedDate = $reader->value('reported-date')->first())

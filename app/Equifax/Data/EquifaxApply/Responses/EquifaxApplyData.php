@@ -38,11 +38,6 @@ class EquifaxApplyData extends Data
         );
 
         throw_if(
-            Arr::exists($result['vs:response'], 'vs:general-messages'),
-            EquifaxClientException::notFound($result, Response::HTTP_NOT_FOUND, $xml)
-        );
-
-        throw_if(
             Arr::exists($result['vs:response'], 'vs:errors'),
             EquifaxClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $xml)
         );

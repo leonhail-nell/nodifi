@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Equifax\SaloonRequests;
 
 use App\Equifax\Data\EquifaxApply\Responses\EquifaxApplyData as EquifaxApplyDataResponse;
-use App\Equifax\Exceptions\EquifaxClientException;
 use Illuminate\Contracts\Support\Arrayable;
 use Saloon\Http\Response as SaloonResponse;
 
@@ -55,13 +54,12 @@ class EquifaxApplyRequest extends EquifaxSoapRequest
 
     public function hasRequestFailed(SaloonResponse $response): ?bool
     {
-        try {
-            EquifaxApplyDataResponse::from($response->body());
-        } catch (EquifaxClientException $e) {
-            return true;
-        }
+        $xmlReader = $response->xmlReader();
+        $xmlReader->removeNamespaces();
 
-        return false;
+        return filled($xmlReader->element('faultstring')->first())
+            || filled($xmlReader->element('file-ban-report')->first())
+            || filled($xmlReader->element('errors')->first());
     }
 
     public function createDtoFromResponse(SaloonResponse $response): mixed

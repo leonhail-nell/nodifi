@@ -420,3 +420,41 @@ it('validates drivers license number', function () {
 
     Bus::assertNotDispatched(SubmitEquifaxApply::class);
 });
+
+it('will return a complete report when the details provided have no associated file', function () {
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/commercial-apply-not-found-response'),
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
+    ]);
+
+    $request = new EquifaxApplyFormRequest([
+        'fileNumber' => '203220818',
+        'scorecardId' => [
+            InterfaceScoreCard::Comprehensive->value,
+        ],
+        'consentAndReport' => [
+            ConsentAndReport::Default->value,
+        ],
+        'accountTypeCode' => CommercialAccountTypeCode::BillOfSale->value,
+        'enquiryAmount' => 1500,
+        'permissionType' => PermissionType::Commercial->value,
+    ]);
+
+    $report = $this->user->equifaxReports()->create([
+        'group_id' => $this->user->default_group_id,
+        'report_type' => ReportType::CommercialApply,
+        'status' => Status::Pending,
+        'request' => null,
+        'response' => null,
+        'form_request' => $request->all(),
+    ]);
+
+    SubmitEquifaxApply::dispatch($report);
+
+    expect($report->refresh())
+        ->request->not->toBeNull()
+        ->equifax_id->toBe('240224-69E4F-C8248')
+        ->status->toBe(Status::Complete)
+        ->pdf_path->toBe('equifax/apply/240224-69E4F-C8248.pdf')
+        ->response->not->toBeNull();
+});
