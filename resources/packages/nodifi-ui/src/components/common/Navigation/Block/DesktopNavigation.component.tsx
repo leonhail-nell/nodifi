@@ -126,34 +126,34 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, open, foote
                   </StyledSidebarNavigationItem>
                 </Link>
               ))}
-            </Stack>
 
-            {onLogout && (
-              <Link to={''} onClick={onLogout}>
-                <Stack
-                  component={'div'}
-                  direction={'row'}
-                  onClick={onLogout}
-                  spacing={2}
-                  sx={{
-                    p: 2,
-                    px: navigationPadding,
-                    alignItems: 'center',
-                    justifyContent: 'start',
-                    color: 'text.disabled',
-                  }}
-                >
-                  <LogoutOutlinedIcon />
-                  <Typography
-                    variant={'h6'}
-                    color={'text.primary'}
-                    sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE, lineHeight: 0 }}
+              {onLogout && (
+                <Link to={''} onClick={onLogout} style={{ marginTop: 'auto' }}>
+                  <Stack
+                    component={'div'}
+                    direction={'row'}
+                    onClick={onLogout}
+                    spacing={2}
+                    sx={{
+                      p: 2,
+                      px: navigationPadding,
+                      alignItems: 'center',
+                      justifyContent: 'start',
+                      color: 'text.disabled',
+                    }}
                   >
-                    Sign Out
-                  </Typography>
-                </Stack>
-              </Link>
-            )}
+                    <LogoutOutlinedIcon />
+                    <Typography
+                      variant={'h6'}
+                      color={'text.primary'}
+                      sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE, lineHeight: 0 }}
+                    >
+                      Sign Out
+                    </Typography>
+                  </Stack>
+                </Link>
+              )}
+            </Stack>
 
             {footer && <Stack sx={{ px: navigationPadding }}>{footer}</Stack>}
           </StyledSidebarNavigation>

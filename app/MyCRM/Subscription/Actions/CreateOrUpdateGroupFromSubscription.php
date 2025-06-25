@@ -39,7 +39,11 @@ final readonly class CreateOrUpdateGroupFromSubscription
         $group = Group::firstOrNew(['mycrm_id' => $subscription->business->inboundPartnerId]);
 
         $group->settings->shouldCreateEngagement = in_array($subscription->business->servicePlanCode, self::SHOULD_CREATE_ENGAGEMENT, true);
-        $group->settings->theme->primaryColour = $subscription->business->brandingColor;
+
+        if (empty($group->settings->theme->primaryColour)) {
+            $group->settings->theme->primaryColour = $subscription->business->brandingColor;
+        }
+
         $group->settings->canSubmitCoPilot = true;
 
         return $group;

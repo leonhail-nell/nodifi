@@ -10,9 +10,16 @@ import { DashboardTable } from './DashboardTable.component';
 type ReferralsTableProps = {
   referralHubs: App.ReferralHubs.Data.ReferralHubData[];
   disablePartnerFilter?: boolean;
+  disablePartnerColumn?: boolean;
+  disableTypeColumn?: boolean;
 };
 
-export const ReferralsTable = ({ referralHubs, disablePartnerFilter }: ReferralsTableProps) => {
+export const ReferralsTable = ({
+  referralHubs,
+  disablePartnerFilter,
+  disablePartnerColumn,
+  disableTypeColumn,
+}: ReferralsTableProps) => {
   const { isAccessible } = useFeatureAccess();
   const [searchTerm, setSearchTerm] = useState('');
   const [page, setPage] = useState(0);
@@ -82,6 +89,8 @@ export const ReferralsTable = ({ referralHubs, disablePartnerFilter }: Referrals
           onChangePerPage={setPerPage}
           total={total}
           referrals={data?.data ?? []}
+          disablePartnerColumn={disablePartnerColumn}
+          disableTypeColumn={disableTypeColumn}
         />
       </Box>
     </Box>

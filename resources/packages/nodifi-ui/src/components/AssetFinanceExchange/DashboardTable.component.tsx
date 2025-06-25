@@ -13,6 +13,17 @@ import { t } from '@nodifi/i18n';
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 
+type DashboardTableProps = {
+  page: number;
+  perPage: number;
+  total: number;
+  onChangePage: (value: number) => void;
+  onChangePerPage: (value: number) => void;
+  referrals: App.PartnerPortal.Referrals.Data.Responses.ReferralData[];
+  disablePartnerColumn?: boolean;
+  disableTypeColumn?: boolean;
+};
+
 export const DashboardTable = ({
   page = 0,
   perPage = 10,
@@ -20,14 +31,9 @@ export const DashboardTable = ({
   onChangePage,
   onChangePerPage,
   referrals,
-}: {
-  page: number;
-  perPage: number;
-  total: number;
-  onChangePage: (value: number) => void;
-  onChangePerPage: (value: number) => void;
-  referrals: App.PartnerPortal.Referrals.Data.Responses.ReferralData[];
-}) => {
+  disablePartnerColumn,
+  disableTypeColumn,
+}: DashboardTableProps) => {
   const navigate = useNavigate();
 
   return (
@@ -44,8 +50,8 @@ export const DashboardTable = ({
               Date Created
             </TableCell>
             <TableCell width={150}>Submitted By</TableCell>
-            <TableCell>Partner</TableCell>
-            <TableCell>Type</TableCell>
+            {!disablePartnerColumn && <TableCell>Partner</TableCell>}
+            {!disableTypeColumn && <TableCell>Type</TableCell>}
             <TableCell width={200}>Stage</TableCell>
           </TableRow>
         </TableHead>
@@ -74,12 +80,16 @@ export const DashboardTable = ({
                   <TableCell sx={{ textWrap: 'nowrap' }}>
                     <Typography>{referral.submittedBy.name}</Typography>
                   </TableCell>
-                  <TableCell sx={{ textWrap: 'nowrap' }}>
-                    <Typography>{referral.submittedTo.name}</Typography>
-                  </TableCell>
-                  <TableCell sx={{ textWrap: 'nowrap' }}>
-                    <Typography>{t(referral.referralType, { ns: 'referralTypeValue' })}</Typography>
-                  </TableCell>
+                  {!disablePartnerColumn && (
+                    <TableCell sx={{ textWrap: 'nowrap' }}>
+                      <Typography>{referral.submittedTo.name}</Typography>
+                    </TableCell>
+                  )}
+                  {!disableTypeColumn && (
+                    <TableCell sx={{ textWrap: 'nowrap' }}>
+                      <Typography>{t(referral.referralType, { ns: 'referralTypeValue' })}</Typography>
+                    </TableCell>
+                  )}
                   <TableCell>
                     <Chip
                       size="small"

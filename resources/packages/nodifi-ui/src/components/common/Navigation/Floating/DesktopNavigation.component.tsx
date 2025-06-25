@@ -152,6 +152,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
           >
             <Stack width={'100%'}>
               <Box
+                borderRadius={2}
                 component="img"
                 src={logos.small.light}
                 alt={'sidebar-logo'}
@@ -191,18 +192,22 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                 width={navigationWidth}
                 pattern={pattern}
               >
-                <Box
-                  component="img"
-                  src={
-                    theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light
-                      ? logos.large.light
-                      : logos.large.dark
-                  }
-                  alt={'sidebar-logo'}
-                  maxWidth={isLargeOrLarger ? 198 : 155}
-                  alignSelf={'flex-start'}
-                  ml={2}
-                />
+                <Stack height={isLargeOrLarger ? '64px' : '42px'} alignItems={'center'} justifyContent={'center'}>
+                  <Box
+                    component="img"
+                    src={
+                      theme.palette.sidebar.logoPreference === EnumsBrandLogoPreference.Light
+                        ? logos.large.light
+                        : logos.large.dark
+                    }
+                    alt={'sidebar-logo'}
+                    height={'auto'}
+                    maxHeight={'100%'}
+                    maxWidth={'80%'}
+                    alignSelf={'flex-start'}
+                    ml={2}
+                  />
+                </Stack>
 
                 <Stack spacing={1.5} flexGrow={1} sx={{ overflowY: 'auto' }}>
                   {items?.map((item) => (
@@ -218,48 +223,49 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                         <item.icon />
                         <Typography
                           variant={'h6'}
-                          sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE, lineHeight: 0 }}
+                          sx={{ fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE }}
                         >
                           {item.label}
                         </Typography>
                       </StyledFloatingNavigationItem>
                     </Link>
                   ))}
-                </Stack>
-                {onLogout && (
-                  <Link to={''} onClick={onLogout}>
-                    <Stack
-                      component={'div'}
-                      direction={'row'}
-                      onClick={onLogout}
-                      borderRadius={2}
-                      spacing={2}
-                      sx={{
-                        p: 2,
-                        alignItems: 'center',
-                        justifyContent: 'start',
-                        color: '#ffffff',
-                        '&:hover': {
-                          backgroundColor: theme.palette.sidebar.contrast,
-                          color: theme.palette.sidebar.main,
-                        },
-                      }}
-                    >
-                      <LogoutOutlinedIcon />
-                      <Typography
-                        variant={'h6'}
-                        color={'#ffffff'}
+
+                  {onLogout && (
+                    <Link to={''} onClick={onLogout} style={{ marginTop: 'auto' }}>
+                      <Stack
+                        component={'div'}
+                        direction={'row'}
+                        onClick={onLogout}
+                        borderRadius={2}
+                        spacing={2}
                         sx={{
-                          fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE,
-                          lineHeight: 0,
-                          color: 'inherit',
+                          p: 2,
+                          alignItems: 'center',
+                          justifyContent: 'start',
+                          color: '#ffffff',
+                          '&:hover': {
+                            backgroundColor: theme.palette.sidebar.contrast,
+                            color: theme.palette.sidebar.main,
+                          },
                         }}
                       >
-                        Sign Out
-                      </Typography>
-                    </Stack>
-                  </Link>
-                )}
+                        <LogoutOutlinedIcon />
+                        <Typography
+                          variant={'h6'}
+                          color={'#ffffff'}
+                          sx={{
+                            fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE,
+                            lineHeight: 0,
+                            color: 'inherit',
+                          }}
+                        >
+                          Sign Out
+                        </Typography>
+                      </Stack>
+                    </Link>
+                  )}
+                </Stack>
               </StyledFloatingNavigation>
             </Stack>
           </Motion>

@@ -263,7 +263,7 @@ export const GroupThemeSettings = () => {
                 onClearLogo={() => handleClearLogo(AccountSettingsGroupEnumBrandLogoType.SmallLight)}
                 onRevertLogo={() => handleRevertLogo('appIcon')}
                 previewCardSx={{ backgroundColor: '#FFFFFF' }}
-                previewImageSx={{ height: '80px', width: '80px' }}
+                previewImageSx={{ height: '80px', width: '80px', borderRadius: '8px' }}
               />
 
               <Stack spacing={2} flexGrow={1}>

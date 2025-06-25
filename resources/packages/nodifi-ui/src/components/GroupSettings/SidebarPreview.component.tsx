@@ -35,7 +35,7 @@ export const SidebarPreview = ({
         <Box
           component={'img'}
           src={logos.small}
-          sx={{ position: 'absolute', top: 17, left: 40, height: '46px', width: '46px' }}
+          sx={{ position: 'absolute', top: 17, left: 40, height: '46px', width: '46px', borderRadius: '8px' }}
         />
       ) : (
         <Box

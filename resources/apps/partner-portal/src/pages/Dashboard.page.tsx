@@ -15,10 +15,10 @@ const Dashboard = () => {
         <PageTitleWithIcon title={'Dashboard'} icon={DashboardOutlined} />
       </PageHeader>
 
-      <PageContent sx={{ spacing: 2 }}>
+      <PageContent sx={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <ReferralOverview referralHubs={[]} disableUserFilter disablePartnerFilter />
 
-        <ReferralsTable referralHubs={[]} disablePartnerFilter />
+        <ReferralsTable referralHubs={[]} disablePartnerFilter disablePartnerColumn disableTypeColumn />
       </PageContent>
     </PageContainer>
   );
