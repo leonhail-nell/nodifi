@@ -47,7 +47,7 @@ class BankStatementsReceived extends Notification
     public function toMail(): MailMessage
     {
         return (new MailMessage())
-            ->subject("Bank Statements Request | {$this->group->name}")
+            ->subject("Bank Statements Received | {$this->group->name}")
             ->markdown(
                 'mail.bank-statements.bank-statements-received',
                 $this->toArray()
