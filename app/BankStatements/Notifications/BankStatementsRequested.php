@@ -11,12 +11,11 @@ use App\Notifications\SmsChannel;
 use App\User;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use InvalidArgumentException;
 
-class BankStatementsRequested extends Notification implements ShouldQueue
+class BankStatementsRequested extends Notification
 {
     use Queueable;
 

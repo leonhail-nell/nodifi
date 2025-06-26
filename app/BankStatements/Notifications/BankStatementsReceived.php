@@ -9,12 +9,11 @@ use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\User;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 use InvalidArgumentException;
 
-class BankStatementsReceived extends Notification implements ShouldQueue
+class BankStatementsReceived extends Notification
 {
     use Queueable;
 
