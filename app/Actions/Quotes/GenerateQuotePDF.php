@@ -59,7 +59,7 @@ class GenerateQuotePDF
             'nod-asset-latitude' => 'Latitude',
             'nod-asset-wisr-auto' => 'Wisr Auto',
             'nod-asset-resimac' => 'Resimac',
-            'nod-asset-morris' => 'Morris',
+            'nod-asset-morris' => 'Morris Finance',
             'nod-personal-wisr' => 'Wisr PL',
             'api-personal-society-one' => 'Society One',
             'api-personal-plenti' => 'Plenti',
