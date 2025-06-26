@@ -2,7 +2,6 @@ import HubOutlined from '@mui/icons-material/HubOutlined';
 import { Box, Stack, Typography } from '@mui/material';
 import { EnumsCrm } from '@nodifi/types';
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   NavigationBack,
   PageContainer,
@@ -16,7 +15,6 @@ import { useCurrentUser } from '../../hooks';
 
 export const ReferralHubsMarketplace = () => {
   const { data: currentUser } = useCurrentUser();
-  const navigate = useNavigate();
 
   const hideBackButton = useMemo(
     () => currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM || !currentUser?.user?.defaultGroup?.crm,
@@ -26,7 +24,7 @@ export const ReferralHubsMarketplace = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Back'} buttonProps={{ onClick: () => navigate(-1) }} hide={hideBackButton} />
+        <NavigationBack to={'/system-management'} label={'Back'} hide={hideBackButton} />
         {currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM ? (
           <Box component={'img'} width={150} src={AssetFinanceExchangeLogo} loading={'lazy'} />
         ) : (
