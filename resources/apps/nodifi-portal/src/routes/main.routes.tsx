@@ -1,6 +1,7 @@
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { DefaultLayout } from '@/components/Layout/Default.component';
 import { convertModule } from '@/utils/convertModule';
+import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
 import {
@@ -13,7 +14,7 @@ import {
   systemManagementRoutes,
 } from '@nodifi/ui';
 import { QueryClient } from '@tanstack/react-query';
-import { createBrowserRouter, Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
+import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { authenticationRoutes } from './authentication.routes';
 import { paths } from './paths';
 

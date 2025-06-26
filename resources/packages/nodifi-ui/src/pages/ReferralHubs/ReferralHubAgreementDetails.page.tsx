@@ -86,7 +86,9 @@ export const ReferralHubAgreementDetails = () => {
           <Stack spacing={1}>
             <Typography variant={'h6'}>Application Types Supported</Typography>
             <Stack direction={'row'} spacing={1}>
-              {data?.hub.loanTypes.map((loanType) => <Chip key={loanType} label={loanType} size={'small'} />)}
+              {data?.hub.loanTypes.map((loanType) => (
+                <Chip key={loanType} label={loanType} size={'small'} />
+              ))}
             </Stack>
           </Stack>
         </Stack>

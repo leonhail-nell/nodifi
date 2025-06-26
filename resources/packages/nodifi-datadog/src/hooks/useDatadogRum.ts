@@ -1,31 +1,12 @@
 import { datadogRum } from "@datadog/browser-rum";
 import { reactPlugin } from "@datadog/browser-rum-react";
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import { DatadogRumConfig } from "../types";
+import { useCallback, useRef } from "react";
+import { defaultConfig } from "../constants";
 
-export const DatadogRum = (config?: Partial<DatadogRumConfig>) => {
-  const datadogInitialised = useRef(false);
+export const useDatadogRum = () => {
+  const isInitialized = useRef(false);
 
-  const defaultConfig: DatadogRumConfig = useMemo(
-    () => ({
-      applicationId: window.appConfig.datadogApplicationId ?? "",
-      clientToken: window.appConfig.datadogClientToken ?? "",
-      service: window.appConfig.datadogService,
-      env: window.appConfig.datadogEnv,
-      site: "datadoghq.com",
-      sessionSampleRate: 100,
-      sessionReplaySampleRate: 100,
-      allowedTracingUrls: [/https:\/\/.*\.nodifi.cloud\/api.+/],
-      ...config,
-    }),
-    [config],
-  );
-
-  const datadogRumInit = useCallback(() => {
-    if (datadogInitialised.current) {
-      return;
-    }
-
+  const init = useCallback(() => {
     try {
       datadogRum.init({
         applicationId: defaultConfig.applicationId,
@@ -40,8 +21,8 @@ export const DatadogRum = (config?: Partial<DatadogRumConfig>) => {
         trackUserInteractions: true,
         trackResources: true,
         trackLongTasks: true,
-        allowedTracingUrls: defaultConfig.allowedTracingUrls,
         usePartitionedCrossSiteSessionCookie: true,
+        allowedTracingUrls: defaultConfig.allowedTracingUrls,
         ...(window.appConfig.datadogProxyUrl
           ? {
               proxy: ({ path, parameters }) =>
@@ -50,7 +31,7 @@ export const DatadogRum = (config?: Partial<DatadogRumConfig>) => {
           : {}),
       });
 
-      datadogInitialised.current = true;
+      isInitialized.current = true;
     } catch (error) {
       if (
         error instanceof Error &&
@@ -58,14 +39,10 @@ export const DatadogRum = (config?: Partial<DatadogRumConfig>) => {
       ) {
         console.warn("Datadog RUM is already initialised");
       } else {
-        console.error("Failed to initialise Datadog RUM: ", error);
+        console.warn("Failed to initialise Datadog RUM: ", error);
       }
     }
-  }, [defaultConfig]);
+  }, []);
 
-  useEffect(() => {
-    datadogRumInit();
-  }, [datadogRumInit]);
-
-  return null;
+  return { isInitialized, init };
 };

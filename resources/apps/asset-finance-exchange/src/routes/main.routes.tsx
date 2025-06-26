@@ -1,11 +1,12 @@
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { convertModule } from '@/utils';
+import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
 import { applicationRoutes, ErrorBoundary, PageLoader, ReferralHubAgreementCreateErrorBoundary } from '@nodifi/ui';
 import { QueryClient } from '@tanstack/react-query';
-import { createBrowserRouter, Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
+import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { paths } from './paths';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [

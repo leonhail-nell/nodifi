@@ -1,5 +1,6 @@
+import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { useMemo } from 'react';
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import { applicationRoutes } from './application.routes';
 
 export const AppRouter = () => {

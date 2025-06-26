@@ -78,7 +78,9 @@ export const AgreementCreate = ({ agreementData }: AgreementCreateProps) => {
         <Stack spacing={1}>
           <Typography variant={'h6'}>Application Types Supported</Typography>
           <Stack direction={'row'} spacing={1}>
-            {agreementData?.hub.loanTypes.map((loanType) => <Chip key={loanType} label={loanType} size={'small'} />)}
+            {agreementData?.hub.loanTypes.map((loanType) => (
+              <Chip key={loanType} label={loanType} size={'small'} />
+            ))}
           </Stack>
         </Stack>
       </Stack>

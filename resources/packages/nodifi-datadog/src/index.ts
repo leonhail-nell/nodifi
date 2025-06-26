@@ -1,1 +1,1 @@
-export { DatadogRum } from "./core/DatadogRum";
+export { Datadog } from "./core/Datadog";
