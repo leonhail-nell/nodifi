@@ -4,6 +4,7 @@ namespace Database\Seeders\Tenant\App;
 
 use App\Enums\AuState;
 use App\Enums\CreditLicenseSource;
+use App\Enums\Platform;
 use Database\Seeders\Tenant\GroupSeeder;
 
 class GroupsTableSeeder extends GroupSeeder
@@ -12,71 +13,55 @@ class GroupsTableSeeder extends GroupSeeder
     {
         return [
             [
-                'name' => 'LMG',
-                'slug' => 'lmg',
+                'name' => 'Nodifi',
+                'slug' => 'nodifi',
+                'themes' => [1],
+                'credit_license_source' => CreditLicenseSource::Other->value,
+            ],
+            [
+                'name' => 'LMGAF',
+                'slug' => 'lmgaf',
                 'themes' => [1],
                 'address' => '111 Eagle Street',
                 'state' => AuState::QLD->value,
                 'abn' => '12345678901',
+                'credit_license_source' => CreditLicenseSource::Other->value,
+                'email' => 'admin@lmgasset.broker',
             ],
             [
-                'name' => 'LMG Asset Finance',
-                'slug' => 'lmg-asset-finance',
+                'name' => 'Ultimo Finance',
+                'slug' => 'ultimo-finance',
                 'themes' => [1],
+                'email' => 'admin@ultimo.finance',
+                'address' => '111 Eagle Street',
+                'suburb' => 'Brisbane City',
+                'state' => AuState::QLD->value,
+                'abn' => '12345678901',
+                'platform' => null,
+                'credit_license_source' => CreditLicenseSource::Other->value,
+            ],
+            [
+                'name' => 'Sadauskas Lending',
+                'slug' => 'sadauskas-lending',
+                'themes' => [1],
+                'email' => 'admin@sadauskas.lending',
                 'address' => '151 Pirie Street',
-                'email' => 'admin@lmg.broker',
+                'suburb' => 'Adelaide',
                 'state' => AuState::SA->value,
-                'abn' => '12345678901',
-                'platform' => null,
-                'settings' => [
-                    'canUseEquifax' => true,
-                ],
-                'credit_license_source' => CreditLicenseSource::Other->value,
-            ],
-            [
-                'name' => 'Agile Finance Co',
-                'slug' => 'agile-finance-co',
-                'themes' => [1],
-                'address' => '3 Fake Street',
-                'email' => 'admin@agile.finance',
-                'state' => AuState::VIC->value,
                 'abn' => '12345678901',
                 'platform' => null,
                 'credit_license_source' => CreditLicenseSource::Other->value,
             ],
             [
-                'name' => 'Magnolia Lane',
-                'slug' => 'magnolia-lane',
+                'name' => 'Ultimo Accounting',
+                'slug' => 'ultimo-accounting',
                 'themes' => [1],
-                'address' => '2 Fake Street',
-                'state' => AuState::NSW->value,
+                'email' => 'admin@ultimo.accounting',
+                'address' => '111 Eagle Street',
+                'suburb' => 'Brisbane City',
+                'state' => AuState::QLD->value,
                 'abn' => '12345678901',
-            ],
-            [
-                'name' => 'ECarz',
-                'slug' => 'ecarz',
-                'themes' => [1],
-                'address' => '1 Fake Street',
-                'state' => AuState::NSW->value,
-                'abn' => '12345678901',
-            ],
-            [
-                'name' => 'Aim Finance',
-                'slug' => 'aim-finance',
-                'themes' => [1],
-                'address' => '33 Fake Street',
-                'state' => AuState::NSW->value,
-                'abn' => '12345678901',
-            ],
-            [
-                'name' => 'Test Finance Company',
-                'slug' => 'test-finance',
-                'themes' => [1],
-                'email' => 'admin@test.finance',
-                'address' => '420 Fake Street',
-                'state' => AuState::SA->value,
-                'abn' => '12345678901',
-                'platform' => null,
+                'platform' => Platform::Afx,
                 'credit_license_source' => CreditLicenseSource::Other->value,
             ],
         ];

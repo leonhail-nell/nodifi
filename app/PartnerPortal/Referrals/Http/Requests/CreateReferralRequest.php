@@ -24,7 +24,9 @@ class CreateReferralRequest extends FormRequest
 
         return [
             'referralHubId' => [
-                'sometimes',
+                Rule::requiredIf(
+                    fn () => is_null($this->authenticatedUser()->introducerGroup?->destinationGroup) && (is_null($this->input('groupId')) || is_null($this->input('referredById')))
+                ),
                 'exists:referral_hubs,id',
             ],
             'isForBusiness' => [

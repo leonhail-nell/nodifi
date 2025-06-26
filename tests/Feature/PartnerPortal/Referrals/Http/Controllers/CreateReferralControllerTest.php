@@ -267,6 +267,7 @@ describe(CreateReferralController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
+                'referralHubId',
                 'loanAmount',
                 'isForBusiness',
                 'firstName',
@@ -285,6 +286,7 @@ describe(CreateReferralController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
+                'referralHubId',
                 'loanAmount',
                 'employerName',
                 'firstName',
@@ -360,6 +362,7 @@ describe(CreateReferralController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
+                'referralHubId',
                 'loanPurpose',
             );
     });
@@ -588,20 +591,27 @@ describe(CreateReferralController::class, function () {
             );
     });
 
-    it('will allow the user to send a referral without hub or group provided if on introducer portal domain', function () {
+    it('will allow the user to send a referral without hub or group provided if they have a destination group associated to them', function () {
         Event::fake([
             ApplicationCreated::class,
             LeadCreated::class,
         ]);
-        $this->setupPlatformDomain('pilot.introducer-portal.test');
 
-        $platformGroup = Group::whereKey('1')->firstOrFail();
-        $platformGroup->referralHub()->delete();
+        $platformGroup = Group::factory()
+            ->withGroupAppManager()
+            ->create([
+                'name' => 'Platform Group',
+            ]);
 
         $referrer = User::factory()
             ->active()
             ->withDefaultGroup()
             ->create();
+
+        $referrer->introducerGroup
+            ->destinationGroup()
+            ->associate($platformGroup)
+            ->save();
 
         postJson(
             route('api.v2.partner-portal.referrals.store'),
@@ -637,8 +647,5 @@ describe(CreateReferralController::class, function () {
 
         Event::assertDispatched(ApplicationCreated::class);
         Event::assertDispatched(LeadCreated::class);
-
-        $this->setTenantDomain('nodifi.testing.localhost');
-        $this->prepareDomain();
     });
 });

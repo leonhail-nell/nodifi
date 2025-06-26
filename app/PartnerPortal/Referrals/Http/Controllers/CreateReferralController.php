@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace App\PartnerPortal\Referrals\Http\Controllers;
 
 use App\Actions\Referral\CreateReferral;
-use App\Attributes\Context;
 use App\Data\Referral\ReferralData as Referral;
 use App\Http\Controllers\Controller;
-use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
@@ -19,10 +17,11 @@ final class CreateReferralController extends Controller
     public function __invoke(
         CreateReferralRequest $request,
         CreateReferral $createReferral,
-        #[Context('platform-group')] ?Group $platformGroup,
     ): ReferralData {
+        $user = $request->authenticatedUser();
+
         $referredToGroup = match (true) {
-            filled($platformGroup) => $platformGroup,
+            filled($user->introducerGroup?->destinationGroup) => $user->introducerGroup->destinationGroup,
             $request->has('referredById') && $request->has('groupId') => $request->user()->defaultGroup,
             $request->filled('referralHubId') => ReferralHub::whereKey($request->input('referralHubId'))->first()?->group,
             default => null,

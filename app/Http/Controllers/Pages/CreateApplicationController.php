@@ -37,7 +37,7 @@ class CreateApplicationController extends Controller
 
         $application = $createApplicationTemplate($request);
 
-        return to_route('inertia.applications.edit', [$application->guid]);
+        return to_route('inertia.applications.v2.show', [$application->guid]);
     }
 
     public function convertQuoteSetting(QuoteSetting $quoteSetting)

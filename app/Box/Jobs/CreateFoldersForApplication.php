@@ -29,6 +29,10 @@ class CreateFoldersForApplication implements ShouldQueue
 
     public function handle(Box $box)
     {
+        if (app()->isLocal()) {
+            return;
+        }
+
         if ($this->application->box?->folder) {
             return;
         }

@@ -9,8 +9,9 @@ use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubFee;
 use App\Nodifi\Money\Money;
-use App\ReferralHubs\Data\ReferralFees\FlatFeeData;
+use App\ReferralHubs\Actions\Agreement\ExecuteReferralHubAgreement;
 use App\ReferralHubs\Data\ReferralFees\PercentageFeeData;
+use App\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -26,73 +27,13 @@ class ReferralHubSeeder extends Seeder
             DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
             $groups = Group::query()->whereIn('slug', [
-                'lmg-asset-finance',
-                'magnolia-lane',
-                'ecarz',
-                'aim-finance',
+                'lmgaf',
+                'ultimo-finance',
+                'sadauskas-lending',
             ])->get();
 
-            ReferralHub::factory()
+            $lmgaf = ReferralHub::factory()
                 ->open()
-                ->has(ReferralHubFee::factory([
-                    'flat_fees' => [
-                        new FlatFeeData(
-                            minimumNaf: Money::make(0),
-                            maximumNaf: Money::make(24_000),
-                            feePaid: Money::make(220)
-                        ),
-                        new FlatFeeData(
-                            minimumNaf: Money::make(24_001),
-                            feePaid: Money::make(330)
-                        ),
-                    ],
-                ])->flatFee()->personalLoan(), 'fees')
-                ->has(ReferralHubFee::factory([
-                    'flat_fees' => [
-                        new FlatFeeData(
-                            minimumNaf: Money::make(0),
-                            maximumNaf: Money::make(24_000),
-                            feePaid: Money::make(220)
-                        ),
-                        new FlatFeeData(
-                            minimumNaf: Money::make(24_001),
-                            maximumNaf: Money::make(49_000),
-                            feePaid: Money::make(330)
-                        ),
-                        new FlatFeeData(
-                            minimumNaf: Money::make(49_001),
-                            maximumNaf: Money::make(99_000),
-                            feePaid: Money::make(440)
-                        ),
-                        new FlatFeeData(
-                            minimumNaf: Money::make(99_001),
-                            feePaid: Money::make(550)
-                        ),
-                    ],
-                ])->flatFee()->consumerAsset(), 'fees')
-                ->has(ReferralHubFee::factory([
-                    'flat_fees' => [
-                        new FlatFeeData(
-                            minimumNaf: Money::make(0),
-                            maximumNaf: Money::make(24_000),
-                            feePaid: Money::make(220)
-                        ),
-                        new FlatFeeData(
-                            minimumNaf: Money::make(24_001),
-                            maximumNaf: Money::make(49_000),
-                            feePaid: Money::make(330)
-                        ),
-                        new FlatFeeData(
-                            minimumNaf: Money::make(49_001),
-                            maximumNaf: Money::make(99_000),
-                            feePaid: Money::make(440)
-                        ),
-                        new FlatFeeData(
-                            minimumNaf: Money::make(99_001),
-                            feePaid: Money::make(550)
-                        ),
-                    ],
-                ])->flatFee()->commercialAsset(), 'fees')
                 ->has(ReferralHubFee::factory([
                     'percentage_fees' => [
                         new PercentageFeeData(
@@ -100,16 +41,15 @@ class ReferralHubSeeder extends Seeder
                             maximum: Money::make(1_000),
                         ),
                     ],
-                ])->percentage()->businessFunding(), 'fees')
+                ])->percentage()->commercialAssetCopilot(), 'fees')
                 ->create([
-                    'group_id' => $groups->firstWhere('slug', 'lmg-asset-finance')->id,
-                    'name' => $groups->firstWhere('slug', 'lmg-asset-finance')->name,
+                    'group_id' => $groups->firstWhere('slug', 'lmgaf')->id,
+                    'name' => $groups->firstWhere('slug', 'lmgaf')->name,
                     'loan_types' => [
-                        'Consumer Asset',
-                        'Commercial Asset',
-                        'Business Funding',
-                        'Personal Loan',
+                        'Commercial Asset - Copilot',
                     ],
+                    'email' => 'admin@lmgasset.broker',
+                    'automatically_create_default_agreement' => true,
                     'states' => [
                         AuState::SA->value,
                         AuState::NSW->value,
@@ -121,11 +61,10 @@ class ReferralHubSeeder extends Seeder
                         AuState::WA->value,
                     ],
                     'supports_co_pilot' => true,
-                    'trigger_assister_submission' => true,
                     'automatically_create_default_agreement' => true,
                 ]);
 
-            ReferralHub::factory()
+            $ultimoFinance = ReferralHub::factory()
                 ->open()
                 ->has(ReferralHubFee::factory([
                     'percentage_fees' => [
@@ -152,8 +91,10 @@ class ReferralHubSeeder extends Seeder
                     ],
                 ])->percentage()->businessFunding(), 'fees')
                 ->create([
-                    'group_id' => $groups->firstWhere('slug', 'magnolia-lane')->id,
-                    'name' => $groups->firstWhere('slug', 'magnolia-lane')->name,
+                    'group_id' => $groups->firstWhere('slug', 'ultimo-finance')->id,
+                    'name' => $groups->firstWhere('slug', 'ultimo-finance')->name,
+                    'email' => 'admin@ultimo.finance',
+                    'automatically_create_default_agreement' => true,
                     'loan_types' => [
                         'Consumer Asset',
                         'Commercial Asset',
@@ -166,6 +107,9 @@ class ReferralHubSeeder extends Seeder
                         AuState::QLD->value,
                     ],
                 ]);
+
+            app(ExecuteReferralHubAgreement::class)->__invoke(User::firstWhere('email', 'nick@ultimo.accounting'), $lmgaf);
+            app(ExecuteReferralHubAgreement::class)->__invoke(User::firstWhere('email', 'nick@ultimo.accounting'), $ultimoFinance);
 
             ReferralHub::factory()
                 ->open()
@@ -194,50 +138,9 @@ class ReferralHubSeeder extends Seeder
                     ],
                 ])->percentage()->businessFunding(), 'fees')
                 ->create([
-                    'group_id' => $groups->firstWhere('slug', 'ecarz')->id,
-                    'name' => $groups->firstWhere('slug', 'ecarz')->name,
-                    'loan_types' => [
-                        'Consumer Asset',
-                        'Commercial Asset',
-                        'Business Funding',
-                    ],
-                    'states' => [
-                        AuState::SA->value,
-                        AuState::NSW->value,
-                        AuState::VIC->value,
-                        AuState::QLD->value,
-                    ],
-                ]);
-
-            ReferralHub::factory()
-                ->open()
-                ->has(ReferralHubFee::factory([
-                    'percentage_fees' => [
-                        new PercentageFeeData(
-                            amount: 2,
-                            maximum: Money::make(1_000),
-                        ),
-                    ],
-                ])->percentage()->consumerAsset(), 'fees')
-                ->has(ReferralHubFee::factory([
-                    'percentage_fees' => [
-                        new PercentageFeeData(
-                            amount: 2,
-                            maximum: Money::make(1_000),
-                        ),
-                    ],
-                ])->percentage()->commercialAsset(), 'fees')
-                ->has(ReferralHubFee::factory([
-                    'percentage_fees' => [
-                        new PercentageFeeData(
-                            amount: 2,
-                            maximum: Money::make(1_000),
-                        ),
-                    ],
-                ])->percentage()->businessFunding(), 'fees')
-                ->create([
-                    'group_id' => $groups->firstWhere('slug', 'aim-finance')->id,
-                    'name' => $groups->firstWhere('slug', 'aim-finance')->name,
+                    'group_id' => $groups->firstWhere('slug', 'sadauskas-lending')->id,
+                    'name' => $groups->firstWhere('slug', 'sadauskas-lending')->name,
+                    'email' => 'admin@sadauskas.lending',
                     'loan_types' => [
                         'Consumer Asset',
                         'Commercial Asset',

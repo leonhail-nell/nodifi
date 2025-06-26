@@ -43,7 +43,7 @@ php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubAgreeme
 php artisan tenants:seed --class="Database\Seeders\Tenant\App\FormulaSeeder"
 php artisan migrate --database="quotes" --path="database/migrations/quotes"
 php artisan db:seed --class="Database\Seeders\Quotes\QuotesSystemSeeder" --database="quotes"
-php artisan tenants:seed --class="Database\Seeders\PlatformsSeeder"
+php artisan tenants:seed --class="Database\Seeders\IntroducerPortalUserSeeder"
 
 echo "# Fix permissions for Apache #"
 

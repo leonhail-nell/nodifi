@@ -60,7 +60,7 @@ it('creates application with permissions and redirect to application page', func
             'template' => ApplicationType::consumerIndividual(),
         ])
         ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ApplicationPage')
+            ->component('ApplicationFlowPage')
         );
 
     expect($user->applications)->toHaveCount(1);
