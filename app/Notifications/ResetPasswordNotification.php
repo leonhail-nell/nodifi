@@ -6,6 +6,7 @@ namespace App\Notifications;
 
 use App\Mail\Authentication\ResetPassword;
 use App\Models\Application\PlatformDomain;
+use App\Notifications\Concerns\NotificationThemes;
 use App\User;
 use Illuminate\Contracts\Mail\Mailable;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -14,6 +15,8 @@ use Uri;
 
 class ResetPasswordNotification extends Notification
 {
+    use NotificationThemes;
+
     public function __construct(private string $token, private PlatformDomain $platformDomain) {}
 
     public function via(): array
@@ -24,8 +27,8 @@ class ResetPasswordNotification extends Notification
     public function toMail(User $notifiable): Mailable|MailMessage
     {
         $url = Uri::to("reset-password/{$this->token}")
-                ->withQuery(['email' => $notifiable->email])
-                ->value();
+            ->withQuery(['email' => $notifiable->email])
+            ->value();
 
         if ($this->platformDomain->platform->isAfx()) {
             return (new MailMessage())
@@ -40,6 +43,7 @@ class ResetPasswordNotification extends Notification
         }
 
         return (new ResetPassword($notifiable, $url, $this->platformDomain))
+            ->with($this->systemTheme($notifiable))
             ->to($notifiable->email)
             ->subject('Reset Account Password');
     }

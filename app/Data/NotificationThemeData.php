@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use App\Enums\Crm;
 use App\Models\Application\Group;
 use App\Models\Application\Platform;
 use Storage;
@@ -33,12 +34,34 @@ class NotificationThemeData
                 accentColour: config('platforms.afx.tertiary_colour'),
                 logo: global_asset('assets/img/asset-finance-exchange-dark.svg'),
             ),
-            default => new self(
+            default => self::default(),
+        };
+    }
+
+    public static function fromCrm(?Crm $crm): self
+    {
+        return match ($crm) {
+            Crm::MyCRM => new self(
+                primaryColour: '#001166',
+                accentColour: '#001166',
+                logo: global_asset('assets/img/mycrm.png'),
+            ),
+            Crm::NodifiCRM => new self(
                 primaryColour: config('platforms.nodifi.primary_colour'),
                 accentColour: config('platforms.nodifi.tertiary_colour'),
-                logo: global_asset('assets/img/defaults/nodifi-logo-dark.svg'),
+                logo: global_asset('assets/img/nodifi_crm.png'),
             ),
+            default => self::default(),
         };
+    }
+
+    public static function default(): self
+    {
+        return new self(
+            primaryColour: config('platforms.nodifi.primary_colour'),
+            accentColour: config('platforms.nodifi.tertiary_colour'),
+            logo: global_asset('assets/img/defaults/nodifi-logo-dark.svg'),
+        );
     }
 
     private static function logo(Group $group): ?string
@@ -52,5 +75,14 @@ class NotificationThemeData
         }
 
         return null;
+    }
+
+    public function toArray(): array
+    {
+        return [
+            'primaryColour' => $this->primaryColour,
+            'accentColour' => $this->accentColour,
+            'logo' => $this->logo,
+        ];
     }
 }

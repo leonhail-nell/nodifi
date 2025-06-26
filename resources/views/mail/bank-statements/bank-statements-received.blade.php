@@ -1,4 +1,8 @@
-<x-themed-message>
+<x-themed-message
+    :primaryColour="$primaryColour"
+    :logo="$logo"
+    :accentColour="$accentColour"
+>
 # Bank Statements Received
 
 Hi {{ $name }},

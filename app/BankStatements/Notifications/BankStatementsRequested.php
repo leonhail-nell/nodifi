@@ -6,6 +6,7 @@ namespace App\BankStatements\Notifications;
 
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\Group;
+use App\Notifications\Concerns\NotificationThemes;
 use App\Notifications\Data\SmsMessage;
 use App\Notifications\SmsChannel;
 use App\User;
@@ -17,6 +18,7 @@ use InvalidArgumentException;
 
 class BankStatementsRequested extends Notification
 {
+    use NotificationThemes;
     use Queueable;
 
     private Group $group;
@@ -65,6 +67,7 @@ class BankStatementsRequested extends Notification
     public function toArray(): array
     {
         return [
+            ...$this->clientTheme($this->broker),
             'bankStatementRequest' => $this->bankStatementRequest->id,
             'name' => $this->bankStatementRequest->recipient->display_name ?? '',
             'url' => $this->bankStatementRequest->link,

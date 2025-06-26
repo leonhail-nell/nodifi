@@ -1,10 +1,8 @@
-@props([
-  'name',
-  'introducerGroupName',
-  'url',
-])
-
-<x-themed-message>
+<x-themed-message
+    :primaryColour="$primaryColour"
+    :logo="$logo"
+    :accentColour="$accentColour"
+>
 # Account Created
 
 Hi {{ $name }},

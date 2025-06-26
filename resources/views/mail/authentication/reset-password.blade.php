@@ -1,10 +1,8 @@
-@props([
-  'name',
-  'groupName',
-  'url',
-])
-
-<x-themed-message>
+<x-themed-message
+    :primaryColour="$primaryColour"
+    :logo="$logo"
+    :accentColour="$accentColour"
+>
 # Reset Account Password
 
 Hi {{ $name }},
