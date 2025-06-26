@@ -250,8 +250,8 @@ if (! function_exists('isNodifiPortal')) {
     }
 }
 
-if (! function_exists('isPartnerPortal')) {
-    function isPartnerPortal()
+if (! function_exists('isIntroducerPortal')) {
+    function isIntroducerPortal()
     {
         return Str::of(request()->header('host') ?? '')->contains(config('app.introducer_portal_domains'));
     }
@@ -260,6 +260,6 @@ if (! function_exists('isPartnerPortal')) {
 if (! function_exists('isInertia')) {
     function isInertia()
     {
-        return ! isAfx() && ! isPartnerPortal() && ! isNodifiPortal();
+        return ! isAfx() && ! isIntroducerPortal() && ! isNodifiPortal();
     }
 }

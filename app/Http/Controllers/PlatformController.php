@@ -14,7 +14,7 @@ final class PlatformController
         return match (true) {
             $platform->isNodifi() => view('nodifi'),
             $platform->isAfx() => view('afx'),
-            $platform->isIntroducer() => view('partner-portal'),
+            $platform->isIntroducer() => view('introducer-portal'),
             default => abort(404),
         };
     }

@@ -19,5 +19,4 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::redirect('/', 'admin/login');
 Route::get('/box/{folder}/{token}', [BoxController::class, 'index']);

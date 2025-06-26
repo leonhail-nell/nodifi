@@ -30,7 +30,7 @@ The Nodifi Codebase
    `composer install`
 2. Create your .env and from the example
    `cp .env.example .env`
-   - it is important to set a few key [environment variables](#environment-variables) to get started.
+    - it is important to set a few key [environment variables](#environment-variables) to get started.
 3. Generate app key
    `php artisan key:generate`
 4. Create database in your DB tool of choice or CLI
@@ -55,7 +55,7 @@ $tenant->createDomain([
    `php artisan tenants:seed`
    `php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"`
    `php artisan db:seed --database=app --class="Database\Seeders\PlatformsSeeder"`
-   - In local development, this will seed configuration for Nodifi, AFX, and Introducer Portal platforms, along with a default set of domains that must be configured as your [separate herd sites](#separate-herd-sites).
+    - In local development, this will seed configuration for Nodifi, AFX, and Introducer Portal platforms, along with a default set of domains that must be configured as your [separate herd sites](#separate-herd-sites).
 
 #### IDE Helpers
 
@@ -104,12 +104,13 @@ Each frontend application can be run independently. Use the following commands f
 
 - **Partner Portal**
     ```bash
-    bun run app:partner-portal
+    bun run app:introducer-portal
     ```
 
 These commands will start the development server for the selected application.
 
 <a name="separate-herd-sites"></a>
+
 ###### Setting Up Separate Sites in Herd
 
 Add each frontend application as a separate site in Herd. This allows you to access each app via its own local domain. In Herd, add a new site and use the `nodifi-data` directory for each application:
@@ -183,12 +184,13 @@ LOCAL_NODIFI_DOMAIN=app.nodifi-data.test docker compose up
 ```
 
 <a name="environment-variables"></a>
+
 ### Environment Variables
 
 Add these environment variables to your `.env` file and update values accordingly based on your local setup.
 
 ```
-SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.partner-portal.test,*.nodifi-inertia.test
+SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.introducer-portal.test,*.nodifi-inertia.test
 
 APP_AUTH_URL=https://nodifi.nodifi-inertia.test
 APP_API_URL=https://nodifi.nodifi-inertia.test/api/v2

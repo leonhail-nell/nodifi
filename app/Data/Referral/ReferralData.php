@@ -91,7 +91,7 @@ final readonly class ReferralData
                 ? ApplicationType::commercialCompany()
                 : ApplicationType::consumerIndividual(),
             loanType: $loanType,
-            formType: isPartnerPortal()
+            formType: isIntroducerPortal()
                 ? Form::introducerPortalTickFlick()
                 : Form::afxTickFlick(),
             notes: $request->input('submissionNotes', ''),

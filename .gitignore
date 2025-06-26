@@ -32,6 +32,7 @@ resources/packages/nodifi-types/src/enums.ts
 /public/storage
 /public/storybook
 /public/partner-portal
+/public/introducer-portal
 /public/vendor/xhprof
 /public/widget
 /public/nodifi-modules

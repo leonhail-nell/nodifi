@@ -20,7 +20,7 @@ const TwoFactorSetup = () => {
       onVerify={mutate}
       qrCode={data?.qrCode}
       recoveryCodes={data?.recoveryCodes}
-      backToLoginPath={paths.home.path}
+      backToLoginPath={paths.login.href()}
       isLoading={isLoading}
       error={isError}
       showRecoveryCodesStep={isSuccess}

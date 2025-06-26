@@ -126,8 +126,8 @@ class FortifyServiceProvider extends ServiceProvider
             return view('afx');
         }
 
-        if (isPartnerPortal()) {
-            return view('partner-portal');
+        if (isIntroducerPortal()) {
+            return view('introducer-portal');
         }
 
         if (isNodifiPortal()) {

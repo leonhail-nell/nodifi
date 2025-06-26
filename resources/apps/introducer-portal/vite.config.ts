@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
         publicDirectory: '../../../public',
         hotFile: '../../../public/hot',
         input: './src/main.tsx',
-        buildDirectory: 'partner-portal',
+        buildDirectory: 'introducer-portal',
         detectTls: true,
         refresh: true,
       }),
@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'esnext',
       sourcemap: env.NODE_ENV === 'development',
-      outDir: '../../../public/partner-portal',
+      outDir: '../../../public/introducer-portal',
       rollupOptions: {
         input: resolve(__dirname, 'src/main.tsx'),
       },

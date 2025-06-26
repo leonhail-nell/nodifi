@@ -17,8 +17,8 @@ describe('PlatformController', function () {
             ->assertViewIs('afx');
     });
 
-    it('returns partner-portal view for introducer platform', function () {
+    it('returns introducer-portal view for introducer platform', function () {
         $this->call('GET', 'http://pilot.introducer-portal.test/testing')
-            ->assertViewIs('partner-portal');
+            ->assertViewIs('introducer-portal');
     });
 });

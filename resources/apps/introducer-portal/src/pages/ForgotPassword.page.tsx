@@ -21,7 +21,7 @@ const ForgotPassword = () => {
 
   return (
     <ForgotPasswordForm
-      backToLoginPath={paths.home.path}
+      backToLoginPath={paths.login.href()}
       onSubmit={handleSubmit}
       error={isError}
       showSent={isSuccess}

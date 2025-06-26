@@ -33,7 +33,7 @@ const TwoFactorRecoveryCode = () => {
   return (
     <TwoFactorRecoveryCodeForm
       onVerify={handleVerifyRecoveryCode}
-      backToLoginPath={paths.home.path}
+      backToLoginPath={paths.login.href()}
       appAuthenticationPath={paths.twoFactorAuthentication.href()}
       error={isError}
       brandLogo={theme.palette.branding.logos.large.dark}

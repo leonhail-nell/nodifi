@@ -20,7 +20,7 @@
         "datadogEnv": "{{app()->environment()}}",
         "datadogApplicationId": "3ced6d31-d024-49aa-bed6-3c5a40610bc4",
         "datadogClientToken": "pub224caaa4a339d4a5afb8fa537e6c81c3",
-        "datadogService": "partner-portal"
+        "datadogService": "introducer-portal"
     }
     </script>
 
@@ -30,7 +30,7 @@
 
     @viteReactRefresh
 
-    @tenantVite('src/main.tsx', 'partner-portal')
+    @tenantVite('src/main.tsx', 'introducer-portal')
 </head>
 
 <body>

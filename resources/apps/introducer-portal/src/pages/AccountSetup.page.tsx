@@ -1,11 +1,11 @@
 import { paths } from '@/routes';
 import { useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { ResetPasswordForm } from '@nodifi/ui';
+import { AccountSetupForm } from '@nodifi/ui';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
-const ResetPassword = () => {
+const AccountSetup = () => {
   const { resetPassword } = useAuth();
   const theme = useTheme();
   const { token } = useParams();
@@ -47,8 +47,8 @@ const ResetPassword = () => {
   };
 
   return (
-    <ResetPasswordForm
-      backToLoginPath={paths.home.path}
+    <AccountSetupForm
+      backToLoginPath={paths.login.href()}
       email={email}
       onPasswordReset={handlePasswordReset}
       error={isError}
@@ -57,4 +57,4 @@ const ResetPassword = () => {
   );
 };
 
-export default ResetPassword;
+export default AccountSetup;

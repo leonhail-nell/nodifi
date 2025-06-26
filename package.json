@@ -14,7 +14,7 @@
     "test:vitest": "turbo test",
     "app:asset-finance-exchange": "turbo dev --filter @nodifi/asset-finance-exchange",
     "app:inertia": "turbo dev --filter @nodifi/inertia",
-    "app:partner-portal": "turbo dev --filter @nodifi/partner-portal",
+    "app:introducer-portal": "turbo dev --filter @nodifi/introducer-portal",
     "app:nodifi-portal": "turbo dev --filter @nodifi/nodifi-portal",
     "app:watch": "turbo watch dev --filter",
     "build": "turbo build"

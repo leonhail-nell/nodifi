@@ -29,7 +29,7 @@ const TwoFactorAuthentication = () => {
   return (
     <TwoFactorAuthenticationForm
       onVerify={handleVerifyCode}
-      backToLoginPath={paths.home.path}
+      backToLoginPath={paths.login.href()}
       recoveryCodePath={paths.twoFactorRecovery.href()}
       error={isError}
       brandLogo={theme.palette.branding.logos.large.dark}
