@@ -315,7 +315,7 @@ describe('Create entity applicant engagement', function () {
 
         expect(CreateEngagementWithEntityData::fromApplication($application)->toArray())
             ->toMatchArray([
-                'title' => ' - ',
+                'title' => 'Application 882774021928599552',
                 'nodifiApplicationId' => '882774021928599552',
                 'nodifiApplicationGuid' => 'a7058e15-674b-439f-ad34-c675c622fd6a',
                 'entity' => [

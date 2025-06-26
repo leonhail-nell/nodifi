@@ -22,7 +22,7 @@ final class CreateEngagementWithEntityData extends Data
     public static function fromApplication(Application $application): static
     {
         return new self(
-            title: sprintf('%s - %s', $application->type, $application->display_name),
+            title: filled($application->type) ? sprintf('%s - %s', $application->type, $application->display_name) : $application->display_name,
             applicationId: (int) $application->id,
             applicationGuid: (string) $application->guid,
             entity: CreateEntityData::fromBusiness($application->primaryBusiness() ?: new Business()),
