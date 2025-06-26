@@ -324,4 +324,16 @@ describe('Create entity applicant engagement', function () {
                 ],
             ]);
     });
+
+    it('maps the title of entity data correctly', function () {
+        $application = Models\Application::factory()->withCompanyApplicant()->create([
+            'id' => '882774021928599552',
+            'guid' => 'a7058e15-674b-439f-ad34-c675c622fd6a',
+        ]);
+
+        expect($application->calculations)->toBeNull();
+
+        expect(CreateEngagementWithEntityData::fromApplication($application))
+            ->title->toBe('Commercial - Company - Collier Mills');
+    });
 });
