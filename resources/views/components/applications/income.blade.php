@@ -429,6 +429,11 @@
                     <div class="small text-muted">Gross Annual Income</div>
                     <div>{{ $grossAnnualIncome }}</div>
                 </dd>
+
+                <dd class="col-2">
+                    <div class="small text-muted">Net Monthly Amount</div>
+                    <div>{{ $netMonthlyAmount }}</div>
+                </dd>
             </dl>
         @endif
     @else

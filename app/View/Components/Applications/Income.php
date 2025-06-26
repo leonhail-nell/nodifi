@@ -25,7 +25,7 @@ class Income extends Component
         return view('components.applications.income', [
             'income' => $this->income,
             'kind' => $this->income->income_kind,
-            'isCurrent' => $this->income->isCurrent(),
+            'isCurrent' => $this->income->isCurrent() || $this->income->isSecondary(),
             'isPrevious' => $this->income->isPrevious(),
             'isBusiness' => $this->income->businesses->isNotEmpty(),
             'title' => $this->income->kind?->name ?: 'Unknown Income',
