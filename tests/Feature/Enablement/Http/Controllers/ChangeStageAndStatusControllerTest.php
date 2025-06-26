@@ -158,3 +158,34 @@ it('wont accept if the application settlement date is a future date', function (
             'settlementDate'
         );
 });
+
+it('allows today as a settlement date', function () {
+    $originalTz = config('app.timezone');
+
+    date_default_timezone_set('Australia/Adelaide');
+    config(['app.timezone' => 'Australia/Adelaide']);
+    Date::setTestNow('2026-03-04 14:31:00');
+
+    $application = Application::factory()->targetNone()->create([
+        'owner_user_id' => ($actor = $this->resolveActor('user'))->id,
+    ]);
+
+    Passport::actingAs($actor);
+
+    patchJson(
+        uri: route('api.v2.applications.enablement.change-stage-and-status', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'status' => (string) ApplicationStatus::closedWon(),
+            'stage' => (string) ApplicationStage::closedWon(),
+            'settlementDate' => '2026-03-04T00:00:00.000Z',
+        ]
+    )
+        ->assertNoContent();
+
+    expect($application->refresh()->settlement_date->format('Y-m-d'))->toBe('2026-03-04');
+
+    date_default_timezone_set($originalTz);
+    config(['app.timezone' => $originalTz]);
+});
