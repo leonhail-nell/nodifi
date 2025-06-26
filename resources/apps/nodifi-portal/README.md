@@ -1,75 +1,100 @@
-# Nodifi Frontend Application
+```
+$$\   $$\                 $$\ $$\  $$$$$$\  $$\       $$$$$$$\                       $$\               $$\ 
+$$$\  $$ |                $$ |\__|$$  __$$\ \__|      $$  __$$\                      $$ |              $$ |
+$$$$\ $$ | $$$$$$\   $$$$$$$ |$$\ $$ /  \__|$$\       $$ |  $$ | $$$$$$\   $$$$$$\ $$$$$$\    $$$$$$\  $$ |
+$$ $$\$$ |$$  __$$\ $$  __$$ |$$ |$$$$\     $$ |      $$$$$$$  |$$  __$$\ $$  __$$\\_$$  _|   \____$$\ $$ |
+$$ \$$$$ |$$ /  $$ |$$ /  $$ |$$ |$$  _|    $$ |      $$  ____/ $$ /  $$ |$$ |  \__| $$ |     $$$$$$$ |$$ |
+$$ |\$$$ |$$ |  $$ |$$ |  $$ |$$ |$$ |      $$ |      $$ |      $$ |  $$ |$$ |       $$ |$$\ $$  __$$ |$$ |
+$$ | \$$ |\$$$$$$  |\$$$$$$$ |$$ |$$ |      $$ |      $$ |      \$$$$$$  |$$ |       \$$$$  |\$$$$$$$ |$$ |
+\__|  \__| \______/  \_______|\__|\__|      \__|      \__|       \______/ \__|        \____/  \_______|\__|
+```                                                                                                        
+A React-based web application for the Nodifi Internal Portal, built with TypeScript and Vite.
 
-This is the main Nodifi web application, built with React, TypeScript, Vite, and Material UI. It provides a modern, responsive interface for Nodifi users, integrating authentication, API access, and a shared UI component library.
+## Overview
+
+The Nodifi Internal Portal is part of a larger Nodifi application ecosystem.
 
 ## Tech Stack
 
-- **React** (with hooks and functional components)
-- **TypeScript**
-- **Vite** (for fast development and builds)
-- **Material UI (MUI)** for design system and components
-- **React Router** for routing
-- **React Query** for data fetching and caching
-- **@nodifi/auth** for authentication
-- **@nodifi/client-api** for API integration
-- **@nodifi/ui** for shared UI components
-- **@nodifi/i18n** for internationalization
+- React + TypeScript
+- Vite for build tooling and development
+- Material-UI components
+- React Router for routing
+- i18n for internationalization
+
+## Project Structure
+
+```
+src/
+  ├── app/             # Main application files
+  ├── pages/           # Pages for routes
+  ├── routes/          # Route definitions and components
+  └── utils/           # Utility functions
+```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js (v18+ recommended)
-- Bun (for dependency management and scripts)
+- Node.js (LTS version recommended)
+- npm or bun package manager
 
 ### Installation
 
 1. Install dependencies:
 
-   ```bash
-   bun install
-   ```
+```bash
+bun install
+```
 
-2. Start the development server:
+### Development
 
-   ```bash
-   bun run dev
-   ```
+Start the development server:
 
-   The app will be available at `http://localhost:5173` by default.
+```bash
+bun run dev
+```
 
-3. To build for production:
+This will start the Vite dev server with HMR (Hot Module Replacement).
 
-   ```bash
-   bun run build
-   ```
+### Building for Production
 
-4. To preview the production build:
+Build the application:
 
-   ```bash
-   bun run preview
-   ```
+```bash
+bun run build
+```
+
+The built files will be in the `dist` directory.
+
+### Type Checking
+
+Run TypeScript type checking:
+
+```bash
+bun run typecheck
+```
 
 ### Linting
 
-Run ESLint to check for code quality issues:
+Run ESLint:
 
 ```bash
 bun run lint
 ```
 
-## Project Structure
+## Integration with Nodifi UI
 
-- `src/` – Main source code
-  - `components/` – Shared React components
-  - `pages/` – Route-based pages (authentication, dashboard, etc.)
-  - `routes/` – Route definitions and providers
-  - `constants/`, `utils/`, `types/` – Helpers and type definitions
-- `public/` – Static assets
-- `index.html` – Main HTML entry point
+This application uses shared components from the @nodifi/ui package, which provides:
 
-## Authentication & API
+- Common UI components
+- HTML Client
+- Authentication
 
-- Uses `@nodifi/auth` for authentication and session management
-- API calls are made via `@nodifi/client-api`
-- UI is standardized with `@nodifi/ui` components
+## Development Guidelines
+
+- Follow TypeScript best practices
+- Use ESLint for code quality
+- Implement proper type definitions
+- Follow the established routing structure
+- Use shared components from @nodifi/ui when available

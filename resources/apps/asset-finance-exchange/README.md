@@ -1,30 +1,103 @@
-# React + TypeScript + Vite
+```
+ $$$$$$\                                 $$\           $$$$$$$$\ $$\                                                         $$$$$$$$\                     $$\                                               
+$$  __$$\                                $$ |          $$  _____|\__|                                                        $$  _____|                    $$ |                                              
+$$ /  $$ | $$$$$$$\  $$$$$$$\  $$$$$$\ $$$$$$\         $$ |      $$\ $$$$$$$\   $$$$$$\  $$$$$$$\   $$$$$$$\  $$$$$$\        $$ |      $$\   $$\  $$$$$$$\ $$$$$$$\   $$$$$$\  $$$$$$$\   $$$$$$\   $$$$$$\  
+$$$$$$$$ |$$  _____|$$  _____|$$  __$$\\_$$  _|        $$$$$\    $$ |$$  __$$\  \____$$\ $$  __$$\ $$  _____|$$  __$$\       $$$$$\    \$$\ $$  |$$  _____|$$  __$$\  \____$$\ $$  __$$\ $$  __$$\ $$  __$$\ 
+$$  __$$ |\$$$$$$\  \$$$$$$\  $$$$$$$$ | $$ |          $$  __|   $$ |$$ |  $$ | $$$$$$$ |$$ |  $$ |$$ /      $$$$$$$$ |      $$  __|    \$$$$  / $$ /      $$ |  $$ | $$$$$$$ |$$ |  $$ |$$ /  $$ |$$$$$$$$ |
+$$ |  $$ | \____$$\  \____$$\ $$   ____| $$ |$$\       $$ |      $$ |$$ |  $$ |$$  __$$ |$$ |  $$ |$$ |      $$   ____|      $$ |       $$  $$<  $$ |      $$ |  $$ |$$  __$$ |$$ |  $$ |$$ |  $$ |$$   ____|
+$$ |  $$ |$$$$$$$  |$$$$$$$  |\$$$$$$$\  \$$$$  |      $$ |      $$ |$$ |  $$ |\$$$$$$$ |$$ |  $$ |\$$$$$$$\ \$$$$$$$\       $$$$$$$$\ $$  /\$$\ \$$$$$$$\ $$ |  $$ |\$$$$$$$ |$$ |  $$ |\$$$$$$$ |\$$$$$$$\ 
+\__|  \__|\_______/ \_______/  \_______|  \____/       \__|      \__|\__|  \__| \_______|\__|  \__| \_______| \_______|      \________|\__/  \__| \_______|\__|  \__| \_______|\__|  \__| \____$$ | \_______|
+                                                                                                                                                                                         $$\   $$ |          
+                                                                                                                                                                                         \$$$$$$  |          
+                                                                                                                                                                                          \______/          
+```
+A React-based web application for the Asset Finance Exchange, built with TypeScript and Vite.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+Asset Finance Exchange is part of a larger Nodifi application ecosystem.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React + TypeScript
+- Vite for build tooling and development
+- Material-UI components
+- React Router for routing
+- i18n for internationalization
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Project Structure
 
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```
+src/
+  ├── app/             # Main application files
+  ├── pages/           # Pages for routes
+  ├── routes/          # Route definitions and components
+  └── utils/           # Utility functions
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Getting Started
+
+### Prerequisites
+
+- Node.js (LTS version recommended)
+- npm or bun package manager
+
+### Installation
+
+1. Install dependencies:
+
+```bash
+bun install
+```
+
+### Development
+
+Start the development server:
+
+```bash
+bun run dev
+```
+
+This will start the Vite dev server with HMR (Hot Module Replacement).
+
+### Building for Production
+
+Build the application:
+
+```bash
+bun run build
+```
+
+The built files will be in the `dist` directory.
+
+### Type Checking
+
+Run TypeScript type checking:
+
+```bash
+bun run typecheck
+```
+
+### Linting
+
+Run ESLint:
+
+```bash
+bun run lint
+```
+
+## Integration with Nodifi UI
+
+This application uses shared components from the @nodifi/ui package, which provides:
+
+- Common UI components
+- HTML Client
+- Authentication
+
+## Development Guidelines
+
+- Follow TypeScript best practices
+- Use ESLint for code quality
+- Implement proper type definitions
+- Follow the established routing structure
+- Use shared components from @nodifi/ui when available

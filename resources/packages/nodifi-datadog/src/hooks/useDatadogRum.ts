@@ -1,7 +1,7 @@
-import { datadogRum } from "@datadog/browser-rum";
-import { reactPlugin } from "@datadog/browser-rum-react";
-import { useCallback, useRef } from "react";
-import { defaultConfig } from "../constants";
+import { datadogRum } from '@datadog/browser-rum';
+import { reactPlugin } from '@datadog/browser-rum-react';
+import { useCallback, useRef } from 'react';
+import { defaultConfig } from '../constants';
 
 export const useDatadogRum = () => {
   const isInitialized = useRef(false);
@@ -16,7 +16,7 @@ export const useDatadogRum = () => {
         env: defaultConfig.env,
         sessionSampleRate: defaultConfig.sessionSampleRate,
         sessionReplaySampleRate: defaultConfig.sessionReplaySampleRate,
-        defaultPrivacyLevel: "mask-user-input",
+        defaultPrivacyLevel: 'mask-user-input',
         plugins: [reactPlugin({ router: true })],
         trackUserInteractions: true,
         trackResources: true,
@@ -25,21 +25,17 @@ export const useDatadogRum = () => {
         allowedTracingUrls: defaultConfig.allowedTracingUrls,
         ...(window.appConfig.datadogProxyUrl
           ? {
-              proxy: ({ path, parameters }) =>
-                `${window.appConfig.datadogProxyUrl}${path}?${parameters}`,
+              proxy: ({ path, parameters }) => `${window.appConfig.datadogProxyUrl}${path}?${parameters}`,
             }
           : {}),
       });
 
       isInitialized.current = true;
     } catch (error) {
-      if (
-        error instanceof Error &&
-        error.message.includes("already initialized")
-      ) {
-        console.warn("Datadog RUM is already initialised");
+      if (error instanceof Error && error.message.includes('already initialized')) {
+        console.warn('Datadog RUM is already initialised');
       } else {
-        console.warn("Failed to initialise Datadog RUM: ", error);
+        console.warn('Failed to initialise Datadog RUM: ', error);
       }
     }
   }, []);

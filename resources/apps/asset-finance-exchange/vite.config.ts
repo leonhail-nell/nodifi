@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
         hotFile: '../../../public/hot',
         input: './src/main.tsx',
         buildDirectory: 'asset-finance-exchange',
-        detectTls: true,
+        detectTls: 'asset-finance-exchange.test',
         refresh: true,
       }),
       react(),

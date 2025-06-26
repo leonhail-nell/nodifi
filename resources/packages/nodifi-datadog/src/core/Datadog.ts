@@ -1,12 +1,10 @@
-import { useEffect } from "react";
-import { useDatadogRum } from "../hooks/useDatadogRum";
-import { useDatadogLogs } from "../hooks/useDatadogLogs";
+import { useEffect } from 'react';
+import { useDatadogLogs } from '../hooks/useDatadogLogs';
+import { useDatadogRum } from '../hooks/useDatadogRum';
 
 export const Datadog = () => {
-  const { init: datadogRumInit, isInitialized: datadogRumInitialised } =
-    useDatadogRum();
-  const { init: datadogLogsInit, isInitialized: datadogLogsInitialised } =
-    useDatadogLogs();
+  const { init: datadogRumInit, isInitialized: datadogRumInitialised } = useDatadogRum();
+  const { init: datadogLogsInit, isInitialized: datadogLogsInitialised } = useDatadogLogs();
 
   useEffect(() => {
     if (datadogRumInitialised.current) {
@@ -20,12 +18,7 @@ export const Datadog = () => {
     } else {
       datadogLogsInit();
     }
-  }, [
-    datadogLogsInitialised,
-    datadogRumInitialised,
-    datadogRumInit,
-    datadogLogsInit,
-  ]);
+  }, [datadogLogsInitialised, datadogRumInitialised, datadogRumInit, datadogLogsInit]);
 
   return null;
 };

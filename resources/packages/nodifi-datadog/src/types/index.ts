@@ -5,7 +5,7 @@ export interface DatadogRumConfig {
   clientToken: string;
   service?: string;
   env?: string;
-  site: "datadoghq.com";
+  site: 'datadoghq.com';
   sessionSampleRate?: number;
   sessionReplaySampleRate?: number;
   allowedTracingUrls?: RegExp[];

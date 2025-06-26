@@ -1,3 +1,3 @@
-import eslint from "@nodifi/eslint/package.config.js";
+import eslint from '@nodifi/eslint/package.config.js';
 
 export default eslint;

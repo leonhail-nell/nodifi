@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
         hotFile: '../../../public/hot',
         input: './src/main.tsx',
         buildDirectory: 'nodifi-portal',
-        detectTls: true,
+        detectTls: 'nodifi-portal.test',
         refresh: true,
       }),
       react(),

@@ -1,3 +1,13 @@
+```
+$$\   $$\                 $$\ $$\  $$$$$$\  $$\       $$$$$$$\             $$\               
+$$$\  $$ |                $$ |\__|$$  __$$\ \__|      $$  __$$\            $$ |              
+$$$$\ $$ | $$$$$$\   $$$$$$$ |$$\ $$ /  \__|$$\       $$ |  $$ | $$$$$$\ $$$$$$\    $$$$$$\  
+$$ $$\$$ |$$  __$$\ $$  __$$ |$$ |$$$$\     $$ |      $$ |  $$ | \____$$\\_$$  _|   \____$$\ 
+$$ \$$$$ |$$ /  $$ |$$ /  $$ |$$ |$$  _|    $$ |      $$ |  $$ | $$$$$$$ | $$ |     $$$$$$$ |
+$$ |\$$$ |$$ |  $$ |$$ |  $$ |$$ |$$ |      $$ |      $$ |  $$ |$$  __$$ | $$ |$$\ $$  __$$ |
+$$ | \$$ |\$$$$$$  |\$$$$$$$ |$$ |$$ |      $$ |      $$$$$$$  |\$$$$$$$ | \$$$$  |\$$$$$$$ |
+\__|  \__| \______/  \_______|\__|\__|      \__|      \_______/  \_______|  \____/  \_______|
+```
 # Getting Started
 
 ## About
@@ -93,18 +103,23 @@ Each frontend application can be run independently. Use the following commands f
 - **Asset Finance Exchange**
 
     ```bash
-    bun run app:asset-finance-exchange
+    bun run app:watch @nodifi/asset-finance-exchange
     ```
 
 - **Nodifi Inertia**
 
     ```bash
-    bun run app:inertia
+    bun run app:watch @nodifi/inertia
     ```
 
-- **Partner Portal**
+- **Introducer Portal**
     ```bash
-    bun run app:introducer-portal
+    bun run app:watch @nodifi/introducer-portal
+    ```
+
+- **Nodifi Portal**
+    ```bash
+    bun run app:watch @nodifi/nodifi-portal
     ```
 
 These commands will start the development server for the selected application.
@@ -117,7 +132,11 @@ Add each frontend application as a separate site in Herd. This allows you to acc
 
 - `nodifi-data`
 
-Assign a unique local domain to each (e.g. `asset-finance-exchange.test`, `nodifi-inertia.test`, `introducer-portal.test`).
+Frontend is setup to use the following domains for TLS:
+- `asset-finance-exchange.test`
+- `nodifi-inertia.test`
+- `introducer-portal.test`
+- `nodifi-portal.test`
 
 Refer to the [Herd documentation](https://herd.laravel.com/docs/macos/getting-started/sites#creating-your-first-site) for details on adding sites.
 
