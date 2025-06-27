@@ -36,7 +36,7 @@ export const ClientExperiencePageLayout = ({
       >
         <Stack height="100%" sx={{ justifyContent: 'space-between', overflowY: 'auto' }}>
           <Stack spacing={3} p={3}>
-            {brandLogo && <Logo src={brandLogo} alt={'Brand logo'} maxWidth={260} />}
+            {brandLogo && <Logo height={64} src={brandLogo} alt={'Brand logo'} maxWidth={'80%'} mr={'auto'} />}
 
             {sidebarContent}
           </Stack>
@@ -50,7 +50,7 @@ export const ClientExperiencePageLayout = ({
           display: { md: 'none', xs: 'block' },
         }}
       >
-        {brandLogo && <Logo src={brandLogo} alt={'Brand logo'} maxWidth={260} />}
+        {brandLogo && <Logo height={64} src={brandLogo} alt={'Brand logo'} maxWidth={'80%'} mr={'auto'} />}
       </Stack>
 
       <Box height="100%" flex={1} padding={removePadding ? 0 : 3} margin={0} sx={{ overflowY: 'auto' }}>
