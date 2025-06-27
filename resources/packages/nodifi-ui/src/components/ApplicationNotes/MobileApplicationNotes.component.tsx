@@ -76,13 +76,15 @@ export const MobileApplicationNotes = ({ applicationId }: MobileApplicationNotes
             <ApplicationNoteDetails note={note} />
           </Stack>
         ) : (
-          <ApplicationNoteList
-            notes={data?.data}
-            onClickMore={handleClickMore}
-            showLoadMoreButton={hasNextPage}
-            loadNextPage={handleLoadNextPage}
-            isLoading={isFetching}
-          />
+          <Box sx={{ height: '100%' }}>
+            <ApplicationNoteList
+              notes={data?.data}
+              onClickMore={handleClickMore}
+              showLoadMoreButton={hasNextPage}
+              loadNextPage={handleLoadNextPage}
+              isLoading={isFetching}
+            />
+          </Box>
         )}
       </BaseDrawer>
     </>

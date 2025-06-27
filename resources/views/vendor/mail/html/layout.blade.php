@@ -29,6 +29,32 @@
             .button {
                 width: 100% !important;
             }
+
+            .content-header {
+                padding: 16px !important;
+            }
+
+            .content-cell {
+                padding: 16px !important;
+            }
+
+            .content-footer {
+                padding-left: 16px !important;
+                padding-right: 16px !important;
+                padding-bottom: 16px !important;
+            }
+
+            .header {
+                display: none !important;
+            }
+
+            .footer {
+                display: none !important;
+            }
+
+            .logo-header {
+                height: 42px !important;
+            }
         }
     </style>
 

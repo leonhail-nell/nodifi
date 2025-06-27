@@ -30,18 +30,12 @@ export const BrandThemeProvider = ({ children }: BrandThemeProviderProps) => {
       branding: {
         logos: {
           small: {
-            light: data.branding.logos.small.light ?? `${import.meta.env.VITE_S3_URL}/img/defaults/nodifi-app-icon.png`,
-            dark: data.branding.logos.small.light ?? `${import.meta.env.VITE_S3_URL}/img/defaults/nodifi-app-icon.png`,
+            light: data.branding.logos.small.light ?? '',
+            dark: data.branding.logos.small.light ?? '',
           },
           large: {
-            light:
-              data.branding.logos.large.light ??
-              data.branding.logos.crmLogo ??
-              `${import.meta.env.VITE_S3_URL}/img/defaults/nodifi-logo-light.svg`,
-            dark:
-              data.branding.logos.large.dark ??
-              data.branding.logos.crmLogo ??
-              `${import.meta.env.VITE_S3_URL}/img/defaults/nodifi-logo-dark.svg`,
+            light: data.branding.logos.large.light ?? data.branding.logos.crmLogo ?? '',
+            dark: data.branding.logos.large.dark ?? data.branding.logos.crmLogo ?? '',
           },
           crmLogo: data.branding.logos.crmLogo ?? '',
         },

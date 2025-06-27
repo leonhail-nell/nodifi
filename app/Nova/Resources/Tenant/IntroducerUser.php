@@ -133,9 +133,11 @@ class IntroducerUser extends Resource
             Text::make('Title', 'title')->onlyOnForms(),
 
             Text::make('First name', 'first_name')
+                ->required()
                 ->sortable(),
 
             Text::make('Last name', 'last_name')
+                ->required()
                 ->sortable(),
 
             Text::make('Phone', 'phone')->onlyOnForms(),

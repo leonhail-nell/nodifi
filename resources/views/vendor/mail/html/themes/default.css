@@ -39,9 +39,9 @@ a img {
 /* Typography */
 
 h1 {
-    color: #3d4852;
-    font-size: 18px;
-    font-weight: bold;
+    color: #212121;
+    font-size: 24px;
+    font-weight: 600;
     margin-top: 0;
     text-align: left;
 }
@@ -136,7 +136,7 @@ img {
     -premailer-cellpadding: 0;
     -premailer-cellspacing: 0;
     -premailer-width: 570px;
-    background-color: #ffffff;
+    background-color: #fafafa;
     border-color: #e8e5ef;
     border-radius: 2px;
     border-width: 1px;
@@ -257,28 +257,28 @@ img {
 .button-blue,
 .button-primary {
     background-color: #2d3748;
-    border-bottom: 8px solid #2d3748;
-    border-left: 18px solid #2d3748;
-    border-right: 18px solid #2d3748;
-    border-top: 8px solid #2d3748;
+    border-bottom: 12px solid #2d3748;
+    border-left: 22px solid #2d3748;
+    border-right: 22px solid #2d3748;
+    border-top: 12px solid #2d3748;
 }
 
 .button-green,
 .button-success {
     background-color: #48bb78;
-    border-bottom: 8px solid #48bb78;
-    border-left: 18px solid #48bb78;
-    border-right: 18px solid #48bb78;
-    border-top: 8px solid #48bb78;
+    border-bottom: 12px solid #48bb78;
+    border-left: 22px solid #48bb78;
+    border-right: 22px solid #48bb78;
+    border-top: 12px solid #48bb78;
 }
 
 .button-red,
 .button-error {
     background-color: #e53e3e;
-    border-bottom: 8px solid #e53e3e;
-    border-left: 18px solid #e53e3e;
-    border-right: 18px solid #e53e3e;
-    border-top: 8px solid #e53e3e;
+    border-bottom: 12px solid #e53e3e;
+    border-left: 22px solid #e53e3e;
+    border-right: 22px solid #e53e3e;
+    border-top: 12px solid #e53e3e;
 }
 
 /* Panels */
@@ -289,13 +289,13 @@ img {
 }
 
 .panel-content {
-    background-color: #edf2f7;
-    color: #718096;
+    background-color: #fafafa;
+    color: #212121;
     padding: 16px;
 }
 
 .panel-content p {
-    color: #718096;
+    color: #212121;
 }
 
 .panel-item {

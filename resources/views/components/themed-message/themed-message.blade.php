@@ -1,11 +1,3 @@
-@props([
-  'primaryColour',
-  'logo',
-  'accentColour',
-  'name',
-  'url',
-])
-
 <x-mail::message :$primaryColour :$logo :$accentColour>
     {{ $slot }}
 

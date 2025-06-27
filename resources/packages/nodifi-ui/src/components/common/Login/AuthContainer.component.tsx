@@ -15,7 +15,7 @@ export const AuthContainer = ({ backToLoginPath, children, brandLogo }: AuthCont
         <Stack direction={'row'} justifyContent={'space-between'} width={'100%'} marginBottom={2}>
           <Box
             sx={{
-              minHeight: 80,
+              height: 80,
               maxWidth: {
                 sm: '50%',
                 xs: '80%',

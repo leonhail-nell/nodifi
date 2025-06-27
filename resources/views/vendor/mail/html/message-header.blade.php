@@ -2,6 +2,8 @@
 
 <tr>
     <td class="content-header">
-        <img src="{{ $logo }}" alt="logo" style="max-width: 180px; height: auto; diaply: block;" />
+        <div class="logo-header" style="height: 64px">
+            <img src="{{ $logo }}" alt="logo" style="max-width: 100%; max-height: 100%;" />
+        </div>
     </td>
 </tr>

@@ -109,6 +109,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
   const sidebarWidth = useMemo(() => (isLargeOrLarger ? LARGE_SIDEBAR_WIDTH : SMALL_SIDEBAR_WIDTH), [isLargeOrLarger]);
   const navigationBuffer = useMemo(() => (isLargeOrLarger ? '-440px' : '-425px'), [isLargeOrLarger]);
   const sidebarStretchAnimationValue = useMemo(() => (isLargeOrLarger ? 380 : 43), [isLargeOrLarger]);
+  const sidebarAppIcon = useMemo(() => (isLargeOrLarger ? 46 : 32), [isLargeOrLarger]);
 
   return (
     <>
@@ -151,14 +152,27 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
             spacing={isLargeOrLarger ? 4 : 2}
           >
             <Stack width={'100%'}>
-              <Box
-                borderRadius={2}
-                component="img"
-                src={logos.small.light}
-                alt={'sidebar-logo'}
-                width={'100%'}
-                sx={{ opacity: isOpen ? 0 : 1, transition: 'all 0.1s ease-in-out' }}
-              />
+              {logos.small.light ? (
+                <Box
+                  borderRadius={2}
+                  component="img"
+                  src={logos.small.light}
+                  alt={'sidebar-logo'}
+                  height={'100%'}
+                  width={'100%'}
+                  sx={{
+                    opacity: isOpen ? 0 : 1,
+                    transition: 'all 0.1s ease-in-out',
+                  }}
+                />
+              ) : (
+                <Box
+                  sx={{
+                    width: sidebarAppIcon,
+                    height: sidebarAppIcon,
+                  }}
+                />
+              )}
             </Stack>
 
             <StyledIconButton onClick={() => setIsOpen((prev) => !prev)} isLargeOrLarger={isLargeOrLarger}>
