@@ -61,9 +61,17 @@ class Note extends Model implements FamResource
 
     public function content(): Attribute
     {
-        // Strips emojis and surrogate pairs out due to field not supported with the utf8mb3 character set
+        // Strips html + emojis and surrogate pairs out due to field not supported with the utf8mb3 character set
         return Attribute::set(fn ($value): ?string => is_string($value)
-            ? preg_replace('/[\x{10000}-\x{10FFFF}]/u', '', $value)
+            ? preg_replace(
+                '/[\x{10000}-\x{10FFFF}]/u',
+                '',
+                str_replace(
+                    ['<br>', '<br/>'],
+                    "\n",
+                    strip_tags($value, ['<br>', '<br/>'])
+                )
+            )
             : $value
         );
     }

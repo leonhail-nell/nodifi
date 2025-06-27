@@ -19,7 +19,7 @@ export const ApplicationNoteDetails = ({ note }: ApplicationNoteExtendedViewProp
 
       {note.subject && <Typography variant={'body2'}>{note.subject}</Typography>}
 
-      <Typography>{note.message}</Typography>
+      <Typography whiteSpace={'pre-line'}>{note.message}</Typography>
     </Stack>
   );
 };

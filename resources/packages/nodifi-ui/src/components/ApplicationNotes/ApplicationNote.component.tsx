@@ -39,7 +39,7 @@ export const ApplicationNote = ({ note, onClickMore }: ApplicationNoteProps) => 
           maxHeight: '130px',
         }}
       >
-        <Typography>{note.message}</Typography>
+        <Typography whiteSpace={'pre-line'}>{note.message}</Typography>
       </Box>
 
       {isOverflowing && (

@@ -12,7 +12,7 @@ final class CreateNoteRequest extends ClientGroupFormRequest
     {
         return [
             /**
-             * The note to send to the system
+             * The note to send to the system - this field only accepts plain text and will remove any special characters or html.
              *
              * @var string
              *
