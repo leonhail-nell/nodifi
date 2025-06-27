@@ -58,6 +58,16 @@ class Payload
             ?->asFloat() ?: 0;
     }
 
+    /**
+     * @return array<\App\BankStatements\Data\BankStatementsPayload\KeyValue>
+     */
+    public function findMetricAsKeyValuePairs(DecisionMetricId $id): array
+    {
+        return $this
+            ->findMetric($id)
+            ?->asKeyValuePairs() ?: [];
+    }
+
     public function isCentrelink(): bool
     {
         return Str::startsWith($this->reference, config('services.bank_statements.centrelink.referral_code'));

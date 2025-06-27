@@ -95,6 +95,11 @@ describe(GetBankStatementInsightsController::class, function () {
                     ->where('monthlyDiscretionarySpendingTotal.value', '1289.87')
                     ->where('monthlyExpensesSummaryLiving.value', '1227.30')
                     ->where('totalLivingExpensesMonthly.value', '2740.91')
+                    ->where('saccLoansCountBy30DayPeriods', [
+                        ['key' => 'Month 1', 'value' => 2],
+                        ['key' => 'Month 2', 'value' => 1],
+                        ['key' => 'Month 3', 'value' => 2],
+                    ])
                     ->where('numberOfNonSACCLoans', 18)
                     ->where('numberOfBNPLProviders', 0)
                     ->where('centrelinkIrregularPaymentsMonthly.value', '567.77')
@@ -118,6 +123,11 @@ describe(GetBankStatementInsightsController::class, function () {
                     ->where('monthlyDiscretionarySpendingTotal.value', '1289.87')
                     ->where('monthlyExpensesSummaryLiving.value', '1227.30')
                     ->where('totalLivingExpensesMonthly.value', '2740.91')
+                    ->where('saccLoansCountBy30DayPeriods', [
+                        ['key' => 'Month 1', 'value' => 2],
+                        ['key' => 'Month 2', 'value' => 1],
+                        ['key' => 'Month 3', 'value' => 2],
+                    ])
                     ->where('numberOfNonSACCLoans', 18)
                     ->where('numberOfBNPLProviders', 0)
                     ->where('centrelinkIrregularPaymentsMonthly.value', '567.77')

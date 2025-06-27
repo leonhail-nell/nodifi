@@ -27,6 +27,8 @@ class InsightsData extends Data
         public Money $monthlyDiscretionarySpendingTotal,
         public Money $monthlyExpensesSummaryLiving,
         public Money $totalLivingExpensesMonthly,
+        /** @var array<\App\BankStatements\Data\BankStatementsPayload\KeyValue> */
+        public array $saccLoansCountBy30DayPeriods,
         public int $numberOfNonSACCLoans,
         public int $numberOfBNPLProviders,
         public Money $centrelinkIrregularPaymentsMonthly,
@@ -77,6 +79,9 @@ class InsightsData extends Data
             ),
             totalLivingExpensesMonthly: $payload->findMetricAsMoney(
                 DecisionMetricId::TotalLivingExpensesMonthly
+            ),
+            saccLoansCountBy30DayPeriods: $payload->findMetricAsKeyValuePairs(
+                DecisionMetricId::SACCLoansCountBy30DayPeriods
             ),
             numberOfNonSACCLoans: $payload->findMetricAsInt(
                 DecisionMetricId::NumberOfNonSACCLoans

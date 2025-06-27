@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
+import { Box, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 
 interface IllionInsightsTableProps {
@@ -74,9 +74,13 @@ export const IllionInsightsTable = ({ insight }: IllionInsightsTableProps) => {
             </TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
-            <TableCell sx={{ pl: 3 }}>SACC Loans - Count by 30 Day Periods</TableCell>
+            <TableCell sx={{ pl: 3, verticalAlign: 'top' }}>SACC Loans - Count by 30 Day Periods</TableCell>
             <TableCell sx={{ pr: 3 }} align={'right'}>
-              {insight.countOfATMWithdrawals}
+              {insight.saccLoansCountBy30DayPeriods.map((period, index) => (
+                <Box key={index}>
+                  {period.key}: {period.value}
+                </Box>
+              ))}
             </TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
@@ -92,7 +96,7 @@ export const IllionInsightsTable = ({ insight }: IllionInsightsTableProps) => {
             </TableCell>
           </StyledTableRow>
           <StyledTableRow noCursor noHover>
-            <TableCell sx={{ pl: 3 }}>Gambling Percentage of Income</TableCell>
+            <TableCell sx={{ pl: 3 }}>Monthly Gambling Expenditure</TableCell>
             <TableCell sx={{ pr: 3 }} align={'right'}>
               {insight?.gamblingExpenditureMonthly.currency ?? '0%'}
             </TableCell>

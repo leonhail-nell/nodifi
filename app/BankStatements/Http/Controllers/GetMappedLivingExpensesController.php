@@ -23,7 +23,9 @@ class GetMappedLivingExpensesController
         $bankStatements = BankStatementRequest::query()
             ->whereCallbackExists()
             ->whereHasSubjects($people)
-            ->get();
+            ->get()
+            ->sortByDesc('created_at')
+            ->values();
 
         return $bankStatements->map(
             MappedLivingExpenseData::fromBankStatementRequest(...)

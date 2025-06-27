@@ -1,6 +1,7 @@
 <?php
 
 use App\BankStatements\Data\BankStatementsPayload\DecisionMetric;
+use App\BankStatements\Data\BankStatementsPayload\KeyValue;
 use App\BankStatements\Data\BankStatementsPayload\Payload;
 use App\BankStatements\Enums\DecisionMetricType;
 use Tests\Concerns\HasPayloads;
@@ -195,5 +196,66 @@ it('returns a decision metric as a number', function (DecisionMetricType $type, 
         'type' => DecisionMetricType::Data,
         'value' => ['foo' => 'bar'],
         'expected' => 0.0,
+    ],
+]);
+
+it('returns a decision metric as an array', function () {
+    $asArray = DecisionMetric::fromPayloadDecisionMetric([
+        'id' => '',
+        'name' => '',
+        'descriptor' => '',
+        'type' => DecisionMetricType::Data->value,
+        'value' => [
+            'Month 1' => 2,
+            'Month 2' => 3,
+            'Month 3' => 4,
+        ],
+    ])->asKeyValuePairs();
+
+    expect($asArray)
+        ->toContainOnlyInstancesOf(KeyValue::class)
+        ->{0}->key->toBe('Month 1')
+        ->{0}->value->toBe(2)
+        ->{1}->key->toBe('Month 2')
+        ->{1}->value->toBe(3)
+        ->{2}->key->toBe('Month 3')
+        ->{2}->value->toBe(4);
+});
+
+it('returns a decision metric as an array for other values', function (DecisionMetricType $type, mixed $value, array $expected) {
+    $asArray = DecisionMetric::fromPayloadDecisionMetric([
+        'id' => '',
+        'name' => '',
+        'descriptor' => '',
+        'type' => $type->value,
+        'value' => $value,
+    ])->asKeyValuePairs();
+
+    expect($asArray)->toBe($expected);
+})->with([
+    'float value' => [
+        'type' => DecisionMetricType::Percentage,
+        'value' => 123.45,
+        'expected' => [],
+    ],
+    'string value' => [
+        'type' => DecisionMetricType::String,
+        'value' => 'foobar',
+        'expected' => [],
+    ],
+    'string type with a non-string value' => [
+        'type' => DecisionMetricType::String,
+        'value' => 44.55,
+        'expected' => [],
+    ],
+    'int value' => [
+        'type' => DecisionMetricType::Percentage,
+        'value' => 123,
+        'expected' => [],
+    ],
+    'null value' => [
+        'type' => DecisionMetricType::Data,
+        'value' => null,
+        'expected' => [],
     ],
 ]);

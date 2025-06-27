@@ -70,4 +70,20 @@ class DecisionMetric
 
         return BigDecimal::zero();
     }
+
+    /**
+     * @return array<\App\BankStatements\Data\BankStatementsPayload\KeyValue>
+     */
+    public function asKeyValuePairs(): array
+    {
+        if (! is_array($this->value)) {
+            return [];
+        }
+
+        return array_map(
+            fn ($key, $value) => KeyValue::make($key, $value),
+            array_keys($this->value),
+            array_values($this->value)
+        );
+    }
 }

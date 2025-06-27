@@ -272,3 +272,50 @@ it('maps all decision metrics', function () {
             ->{0}->otherGeneralLiving->value->toBe('251.31')
         );
 });
+
+it('returns bank statements most recent first', function () {
+    Date::setTestNow('2025-01-01');
+
+    $application = Application::factory()
+        ->owned($actor = User::factory()->create())
+        ->create();
+
+    $person1 = $application->people()->save(Person::factory()->create([
+        'first_name' => 'Person',
+        'middle_name' => '',
+        'last_name' => 'One',
+    ]));
+
+    $bankStatement1 = BankStatementRequest::sendToIndividualOnApplication($person1, $application)
+        ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
+        ->withIndividualSubjects(collect([$person1]));
+
+    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
+        ->withRawData('bank-statements/bank-of-statements-90-days')
+        ->create()
+    );
+
+    Date::setTestNow('2026-01-01');
+
+    $bankStatement2 = BankStatementRequest::sendToIndividualOnApplication($person1, $application)
+        ->forPeriod(StatementPeriod::OneHundredAndEightyDays)
+        ->withIndividualSubjects(collect([$person1]));
+
+    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
+        ->withRawData()
+        ->create()
+    );
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.enablement.bank-statements.living.mapped', [
+        'application' => $application->guid,
+        'personId' => $person1->id,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json())
+            ->toHaveCount(2)
+            ->{0}->title->toBe('180 Days - 01/01/2026 - Person One')
+            ->{1}->title->toBe('365 Days - 01/01/2025 - Person One')
+        );
+});
