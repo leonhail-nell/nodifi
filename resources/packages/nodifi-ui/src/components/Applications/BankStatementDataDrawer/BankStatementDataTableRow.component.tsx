@@ -79,7 +79,7 @@ export const BankStatementDataTableRow = <T extends FieldValues>({
                       <Typography variant={'small'} sx={{ fontSize: '10px', lineHeight: '12px' }}>
                         {option}
                       </Typography>
-                      <Typography whiteSpace={'nowrap'}>{formatCurrency(currentValue)}</Typography>
+                      <Typography whiteSpace={'nowrap'}>{formatCurrency(currentValue, 0)}</Typography>
                     </Stack>
                   )}
 
@@ -89,7 +89,7 @@ export const BankStatementDataTableRow = <T extends FieldValues>({
                         {option}
                       </Typography>
                       <Typography whiteSpace={'nowrap'}>
-                        {bankStatementValue ? formatCurrency(bankStatementValue) : '-'}
+                        {bankStatementValue ? formatCurrency(bankStatementValue, 0) : '-'}
                       </Typography>
                     </Stack>
                   )}

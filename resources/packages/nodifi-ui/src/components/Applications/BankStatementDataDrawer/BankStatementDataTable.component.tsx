@@ -25,7 +25,7 @@ export const BankStatementDataTable = ({
           <TableHead>
             <StyledTableRow noCursor noHover>
               <TableCell colSpan={2}>Total</TableCell>
-              <TableCell align={'right'}>{formatCurrency(monthlyLivingExpensesData?.total)}</TableCell>
+              <TableCell align={'right'}>{formatCurrency(monthlyLivingExpensesData?.total, 0)}</TableCell>
             </StyledTableRow>
             <StyledTableRow noCursor noHover>
               <TableCell colSpan={2}>Type</TableCell>
@@ -61,7 +61,7 @@ export const BankStatementDataTable = ({
           <TableFooter>
             <StyledTableRow noCursor noHover>
               <TableCell colSpan={2}>Total</TableCell>
-              <TableCell align={'right'}>{formatCurrency(monthlyLivingExpensesData?.total)}</TableCell>
+              <TableCell align={'right'}>{formatCurrency(monthlyLivingExpensesData?.total, 0)}</TableCell>
             </StyledTableRow>
           </TableFooter>
         </Table>

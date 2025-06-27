@@ -38,7 +38,7 @@ export const BankStatementDataOtherGeneralLivingSection = ({
           <Typography variant={'body2'}>Other General Living</Typography>
         </TableCell>
         <TableCell sx={{ pr: 3 }} align={'right'}>
-          {formatCurrency(otherGeneralLivingTotal)}
+          {formatCurrency(otherGeneralLivingTotal, 0)}
         </TableCell>
       </StyledTableRow>
       <BankStatementDataTableRow

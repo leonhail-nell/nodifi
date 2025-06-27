@@ -31,7 +31,7 @@ export const BankStatementDataPropertyExpensesSection = ({ data }: BankStatement
           <Typography variant={'body2'}>Property Expenses</Typography>
         </TableCell>
         <TableCell sx={{ pr: 3 }} align={'right'}>
-          {formatCurrency(propertyExpensesTotal)}
+          {formatCurrency(propertyExpensesTotal, 0)}
         </TableCell>
       </StyledTableRow>
       <BankStatementDataTableRow

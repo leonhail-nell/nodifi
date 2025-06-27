@@ -32,7 +32,7 @@ export const BankStatementDataEducationSection = ({
           <Typography variant={'body2'}>Education</Typography>
         </TableCell>
         <TableCell sx={{ pr: 3 }} align={'right'}>
-          {formatCurrency(educationTotal)}
+          {formatCurrency(educationTotal, 0)}
         </TableCell>
       </StyledTableRow>
       <BankStatementDataTableRow

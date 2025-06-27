@@ -34,7 +34,7 @@ export const BankStatementDataVehicleRunningCostsSection = ({
           <Typography variant={'body2'}>Vehicle Running Costs</Typography>
         </TableCell>
         <TableCell sx={{ pr: 3 }} align={'right'}>
-          {formatCurrency(vehicleRunningCostsTotal)}
+          {formatCurrency(vehicleRunningCostsTotal, 0)}
         </TableCell>
       </StyledTableRow>
       <BankStatementDataTableRow
