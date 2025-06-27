@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
+use App\User;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
 
@@ -146,6 +147,20 @@ it('returns validation error for per page', function () {
         ->assertOk()
         ->assertInertiaHasPagination($this->paginatedDataKey)
         ->assertInertiaHasErrors('per_page');
+});
+
+it('returns users with no name', function () {
+    User::factory()->active()->create([
+        'username' => null,
+        'first_name' => null,
+        'last_name' => null,
+    ]);
+
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->followingRedirects()
+        ->get(route('inertia.applications.drafts'))
+        ->assertOk();
 });
 
 it('doesnt display for unauthorised users', function (string $route, string $component) {

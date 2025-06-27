@@ -3271,11 +3271,6 @@ parameters:
 			path: app/Data/UserListData.php
 
 		-
-			message: "#^Parameter \\#2 \\$name of class App\\\\Data\\\\UserListData constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Data/UserListData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Data/Users/TeamMember.php
