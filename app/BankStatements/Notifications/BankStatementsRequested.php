@@ -58,7 +58,7 @@ class BankStatementsRequested extends Notification
     public function toSms(): SmsMessage
     {
         return (new SmsMessage())
-            ->from($this->group->name ?: '')
+            ->from($this->bankStatementRequest->application?->sms_sender ?: '')
             ->view('sms.bank-statements.bank-statements-requested', [
                 'url' => $this->bankStatementRequest->link,
             ]);
