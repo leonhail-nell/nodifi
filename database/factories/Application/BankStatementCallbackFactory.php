@@ -26,4 +26,9 @@ class BankStatementCallbackFactory extends Factory
             'raw_data' => $this->fixture($fixture ?: 'bank-statements/lmaa-lee-testing-bank-of-statements', false),
         ]);
     }
+
+    public function withRawCentrelinkData(): self
+    {
+        return $this->withRawData('bank-statements/centrelink');
+    }
 }

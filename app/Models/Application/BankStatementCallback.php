@@ -6,10 +6,16 @@ namespace App\Models\Application;
 
 use App\BankStatements\Data\BankStatementsPayload\Payload;
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 use RuntimeException;
 
+/**
+ * @property-read string $number
+ * @property-read string $title
+ */
 class BankStatementCallback extends Model
 {
     use HasFactory;
@@ -44,5 +50,40 @@ class BankStatementCallback extends Model
         );
 
         return "/bank-statement-callbacks/{$this->getKey()}";
+    }
+
+    protected function number(): Attribute
+    {
+        return Attribute::get(fn () => Str::padLeft(
+            value: (string) (($this
+                ->load('bankStatementRequest.application.bankStatementRequests.callbacks')
+                ->bankStatementRequest
+                ?->application
+                ?->bankStatementRequests
+                ->flatMap->callbacks
+                ->sortBy->createdAt
+                ->map->id
+                ->search($this->id) ?: 0) + 1),
+            length: 2,
+            pad: '0',
+        )
+        );
+    }
+
+    protected function title(): Attribute
+    {
+        return Attribute::get(fn () => collect([
+            $this->number,
+            $this->asDto()?->isCentrelink() ? 'Centrelink' : null,
+            collect()
+                ->merge($this->bankStatementRequest?->individuals ?: [])
+                ->merge($this->bankStatementRequest?->businesses ?: [])
+                ->map->display_name
+                ->join(', ', ' and '),
+        ])
+            ->filter()
+            ->values()
+            ->join(' - ')
+        );
     }
 }

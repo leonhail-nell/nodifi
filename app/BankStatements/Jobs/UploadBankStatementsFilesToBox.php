@@ -33,7 +33,7 @@ class UploadBankStatementsFilesToBox implements ShouldQueue
             return;
         }
 
-        $folder = $this->createFolders($application);
+        $folder = $this->createFolders($application, $box);
 
         $files = collect(Storage::files($this->callback->storageDirectory()));
 
@@ -60,12 +60,24 @@ class UploadBankStatementsFilesToBox implements ShouldQueue
         });
     }
 
-    private function createFolders(Application $application): int
-    {
+    private function createFolders(
+        Application $application,
+        Box $box,
+    ): int {
         CreateFoldersForApplication::dispatchSync($application);
 
         throw_unless(
-            filled($folder = $application->refresh()->box?->folder),
+            filled($parentFolder = $application->refresh()->box?->folder),
+            new InvalidArgumentException('The provided bank statements callback does not have a Box folder.'),
+        );
+
+        $folder = $box->createFolder(
+            folderName: $this->callback->title,
+            parentFolderId: $parentFolder,
+        )?->id;
+
+        throw_unless(
+            filled($folder),
             new InvalidArgumentException('The provided bank statements callback does not have a Box folder.'),
         );
 

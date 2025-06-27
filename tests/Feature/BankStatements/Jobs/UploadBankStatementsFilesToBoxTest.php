@@ -35,6 +35,7 @@ beforeEach(function () {
 it('stores files for a bank statements callback', function () {
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('upload_testfile'),
         MockResponse::fixture('upload_testfile'),
         MockResponse::fixture('upload_testfile'),
@@ -73,12 +74,13 @@ it('stores files for a bank statements callback', function () {
 
     UploadBankStatementsFilesToBox::dispatchSync($callback);
 
-    Saloon::assertSentCount(12);
+    Saloon::assertSentCount(13);
 });
 
 it('stores remaining files when a single file fails to upload', function () {
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('upload_testfile'),
         MockResponse::fixture('upload_testfile'),
         MockResponse::fixture('upload_testfile'),
@@ -117,7 +119,7 @@ it('stores remaining files when a single file fails to upload', function () {
 
     UploadBankStatementsFilesToBox::dispatchSync($callback);
 
-    Saloon::assertSentCount(12);
+    Saloon::assertSentCount(13);
 });
 
 it('does not upload any files if there is no application', function () {
@@ -148,6 +150,7 @@ it('creates a box folder if the application does not have one', function () {
         MockResponse::fixture('create_box_folder_applications'),
         MockResponse::fixture('create_box_folder_partner'),
         MockResponse::fixture('create_box_folder_group'),
+        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('upload_testfile'),
         MockResponse::fixture('upload_testfile'),
@@ -187,7 +190,7 @@ it('creates a box folder if the application does not have one', function () {
 
     UploadBankStatementsFilesToBox::dispatchSync($callback);
 
-    Saloon::assertSentCount(17);
+    Saloon::assertSentCount(18);
 
     expect($request->application->refresh()->box)->not->toBeNull();
 });

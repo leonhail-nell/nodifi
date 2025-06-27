@@ -13,7 +13,7 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)->group('Models', 'BankStatements');
 
-describe(BankStatementRequest::class, function () {
+describe(class_basename(BankStatementRequest::class), function () {
     it('calculates a request has expired', function () {
         $bsr = BankStatementRequest::factory()
             ->sentTo(Person::factory()->create())
@@ -137,4 +137,43 @@ describe(BankStatementRequest::class, function () {
         [null, 'J3L3KrqNBrD6'],
         ['', 'J3L3KrqNBrD6'],
     ]);
+
+    it('generates a title for a callback', function () {
+        config(['services.bank_statements.centrelink.referral_code' => 'LMDD']);
+
+        $bankStatement = BankStatementRequest::factory()
+            ->withApplication()
+            ->withRecipient()
+            ->create([
+                'id' => '1060005645869875200',
+            ]);
+
+        $bankStatement->withIndividualSubjects(collect([
+            Person::factory()->create([
+                'first_name' => 'John',
+                'middle_name' => null,
+                'last_name' => 'Doe',
+            ]),
+        ]));
+
+        $bankStatement->withBusinessSubject(Business::factory()->create([
+            'business_legal_name' => 'My Business',
+        ]));
+
+        $bankStatement->callbacks()->saveMany([
+            $one = BankStatementCallback::factory()->withRawData()->create([
+                'created_at' => Date::parse('2020-01-03'),
+            ]),
+            $two = BankStatementCallback::factory()->withRawCentrelinkData()->create([
+                'created_at' => Date::parse('2020-01-01'),
+            ]),
+            $three = BankStatementCallback::factory()->withRawData()->create([
+                'created_at' => Date::parse('2020-01-02'),
+            ]),
+        ]);
+
+        expect($one->fresh()->title)->toBe('03 - John Doe and My Business');
+        expect($two->title)->toBe('01 - Centrelink - John Doe and My Business');
+        expect($three->title)->toBe('02 - John Doe and My Business');
+    });
 });
