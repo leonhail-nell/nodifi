@@ -30,7 +30,7 @@ const Login = () => {
             return navigate(paths.twoFactorSetup.href());
           }
 
-          navigate(paths.dashboard.href());
+          navigate(paths.newReferral.href());
         },
       }
     );

@@ -246,38 +246,38 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                   ))}
 
                   {onLogout && (
-                    <Link to={''} onClick={onLogout} style={{ marginTop: 'auto' }}>
-                      <Stack
-                        component={'div'}
-                        direction={'row'}
-                        onClick={onLogout}
-                        borderRadius={2}
-                        spacing={2}
+                    <Stack
+                      component={'div'}
+                      direction={'row'}
+                      onClick={onLogout}
+                      borderRadius={2}
+                      spacing={2}
+                      sx={{
+                        p: 2,
+                        marginTop: 'auto',
+                        alignItems: 'center',
+                        justifyContent: 'start',
+                        cursor: 'pointer',
+                        color: '#ffffff',
+                        '&:hover': {
+                          backgroundColor: theme.palette.sidebar.contrast,
+                          color: theme.palette.sidebar.main,
+                        },
+                      }}
+                    >
+                      <LogoutOutlinedIcon />
+                      <Typography
+                        variant={'h6'}
+                        color={'#ffffff'}
                         sx={{
-                          p: 2,
-                          alignItems: 'center',
-                          justifyContent: 'start',
-                          color: '#ffffff',
-                          '&:hover': {
-                            backgroundColor: theme.palette.sidebar.contrast,
-                            color: theme.palette.sidebar.main,
-                          },
+                          fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE,
+                          lineHeight: 0,
+                          color: 'inherit',
                         }}
                       >
-                        <LogoutOutlinedIcon />
-                        <Typography
-                          variant={'h6'}
-                          color={'#ffffff'}
-                          sx={{
-                            fontSize: isLargeOrLarger ? LARGE_FONT_SIZE : SMALL_FONT_SIZE,
-                            lineHeight: 0,
-                            color: 'inherit',
-                          }}
-                        >
-                          Sign Out
-                        </Typography>
-                      </Stack>
-                    </Link>
+                        Sign Out
+                      </Typography>
+                    </Stack>
                   )}
                 </Stack>
               </StyledFloatingNavigation>
