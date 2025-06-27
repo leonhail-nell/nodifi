@@ -48,6 +48,7 @@ class BankStatementsRequested extends Notification
     public function toMail(): MailMessage
     {
         return (new MailMessage())
+            ->from(config('mail.from.nodifi.address'), 'Bank Statement Request')
             ->subject("Bank Statements Request | {$this->group->name}")
             ->markdown(
                 'mail.bank-statements.bank-statements-requested',
