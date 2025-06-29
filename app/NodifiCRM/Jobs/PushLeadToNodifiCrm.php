@@ -84,11 +84,22 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
         $ownerId = data_get($salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->lead->application->owner->id)), 'records.0.Id');
 
-        if ($introducer = $this->lead->application->referredBy) {
-            SyncIntroducer::dispatchSync($introducer, $this->lead->application->owner);
+        if (filled($introducer = $this->lead->application->referredBy)) {
+            $shouldSyncIntroducer = is_null($introducer->nodificrm_id) && is_null($introducer->defaultGroup?->nodificrm_id);
 
-            $data['IntroducerAccount__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup->id, $ownerId)), 'records.0.Id');
-            $data['Introducer__c'] = data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id');
+            if ($shouldSyncIntroducer) {
+                SyncIntroducer::dispatchSync(
+                    $introducer,
+                    $this->lead->application->owner
+                );
+            }
+
+            $data['IntroducerAccount__c'] = $shouldSyncIntroducer
+                ? data_get($salesforce->query(sprintf("SELECT Id FROM Account WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->defaultGroup->id, $ownerId)), 'records.0.Id')
+                : $introducer->defaultGroup?->nodificrm_id;
+            $data['Introducer__c'] = $shouldSyncIntroducer
+                ? data_get($salesforce->query(sprintf("SELECT Id FROM Contact WHERE NodifiID__c = '%s' AND OwnerId = '%s'", $introducer->id, $ownerId)), 'records.0.Id')
+                : $introducer->nodificrm_id;
         }
 
         $privateIntroducer = IntroducerData::fromLead($this->lead);

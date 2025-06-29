@@ -926,3 +926,115 @@ it('will not throw an undefined error if introducer default group has no referra
         'nodifi_crm_reference' => 'abc123DEf',
     ]);
 });
+
+it('will use the nodificrm_id on an introducer user and group without triggering the sync introducer job if explicitly set in Nodifi', function () {
+    Queue::fake([
+        SyncNoteToNodifiCrm::class,
+        SyncIntroducer::class,
+    ]);
+
+    $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAF',
+                ],
+            ],
+        ])->once();
+
+        $mock->shouldReceive('sobjects')->with('Lead', [
+            'method' => 'POST',
+            'body' => [
+                'NodifiLead__c' => '135174',
+                'NodifiApplication__c' => '885042140821524480',
+                'BrokerGroupId__c' => '885043016017580032',
+                'LoanType__c' => 'Asset Finance',
+                'Email' => 'lorenza.ruecker@example.net',
+                'FinanceForBusinessUse__c' => 'No',
+                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
+                'FirstName' => 'Lorenza',
+                'LastName' => 'Ruecker',
+                'MobilePhone' => '0400000000',
+                'IndividualFirstName__c' => 'Lorenza',
+                'IndividualLastName__c' => 'Ruecker',
+                'IndividualMobilePhone__c' => '0400000000',
+                'LeadType__c' => 'Individual',
+                'PreferredLoanAmount__c' => '32000.0',
+                'NodifiApplicationExternalID__c' => '885042140821524480',
+                'LeadSource' => 'Referral - Private Introducer',
+                'ReferralType__c' => 'Tick n Flick',
+                'IsIntegration__c' => true,
+                'IntroducerAccount__c' => '0059200000B4ZbxAAF',
+                'Introducer__c' => '0059200000B4ZbxAAF',
+            ],
+        ])->once()->andReturn([
+            'id' => 'abc123DEf',
+            'success' => true,
+        ]);
+    });
+
+    $introducer = User::factory()
+        ->withDefaultGroup([
+            'id' => '885043016017580033',
+            'nodificrm_id' => '0059200000B4ZbxAAF',
+        ])
+        ->create([
+            'id' => '885043203943370753',
+            'first_name' => 'Distinguished',
+            'last_name' => 'Introducer',
+            'email' => 'distinguished.introducer@ultimo.finance',
+            'nodificrm_id' => '0059200000B4ZbxAAF',
+        ]);
+
+    $referralHub = ReferralHub::factory()
+        ->for($group = Group::factory()->nodifiCrm()->create([
+            'id' => '885043016017580032',
+            'name' => 'Default Group',
+        ]))
+        ->create();
+
+    $owner = User::factory()
+        ->hasAttached($group)
+        ->groupAppManager()
+        ->create([
+            'id' => '885043203943370752',
+            'first_name' => 'Hub',
+            'last_name' => 'Manager',
+            'email' => 'hub@manager.com',
+            'default_group_id' => $group->id,
+        ]);
+
+    $application = Application::factory()
+        ->create([
+            'id' => '885042140821524480',
+            'owner_user_id' => $owner->id,
+            'group_id' => $referralHub->group_id,
+            'referred_by_id' => $introducer->id,
+            'referred_to_id' => $referralHub->id,
+        ]);
+
+    Lead::factory()->withoutApplication()->create([
+        'id' => '135174',
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'lorenza.ruecker@example.net',
+        'person_1_first_name' => 'Lorenza',
+        'person_1_last_name' => 'Ruecker',
+        'person_1_mobile' => '0400000000',
+        'purchase_1_purchase_price' => 32000,
+        'form' => Form::introducerPortalTickFlick()->value,
+        'person_1_address_1_state' => null,
+        'application_id' => $application->id,
+    ]);
+
+    assertDatabaseHas(Lead::class, [
+        'nodifi_crm_reference' => 'abc123DEf',
+    ]);
+
+    Queue::assertNotPushed(SyncIntroducer::class);
+});
