@@ -5,7 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import {
   AddressHistoryDetails,
   AssetsAndLiabilitiesTable,
-  ExpensesTableOld,
+  ExpensesTable,
   IncomeTable,
   KeyValue,
   NavigationBack,
@@ -140,7 +140,9 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
                     />
                   </Stack>
 
-                  <ExpensesTableOld generalExpenses={individualPersonData?.generalExpenses} />
+                  {individualPersonData?.generalExpenses && (
+                    <ExpensesTable data={individualPersonData.generalExpenses} />
+                  )}
                 </Stack>
               </Stack>
 

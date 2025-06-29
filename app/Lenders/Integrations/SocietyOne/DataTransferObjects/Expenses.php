@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\SocietyOne\DataTransferObjects;
 
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Str;
 
 class Expenses extends SubmitApplicationRequest
 {
@@ -29,12 +29,12 @@ class Expenses extends SubmitApplicationRequest
         ]));
     }
 
-    public static function fromModel(Collection $expenses, Application $application)
+    public static function fromModel(Application $application)
     {
         return new static([
-            'rentAmount' => static::sumRental($expenses, $application),
+            'rentAmount' => static::sumRental($application->expenses, $application),
             'rentFrequency' => Frequency::monthly(),
-            'livingExpenses' => static::sumLivingExpenses($expenses, $application),
+            'livingExpenses' => static::sumLivingExpenses($application),
         ]);
     }
 
@@ -50,17 +50,19 @@ class Expenses extends SubmitApplicationRequest
         return $application->isNonBorrowingSpouse() ? Money::make($amount)->dividedBy(2) : Money::make($amount);
     }
 
-    private static function sumLivingExpenses(Collection $expenses, Application $application): Money
+    private static function sumLivingExpenses(Application $application): Money
     {
-        $amount = Money::make(
-            $expenses
-                ->sum(fn ($expense) => collect($expense->toArray())
-                    ->filter(fn ($value, $attribute) => Str::startsWith($attribute, 'living_') !== false && is_numeric($value))
-                    ->sum()
-                )
-        );
+        $livingExpenses = $application
+            ->expenses
+            ->first(fn (Expense $expense) => $expense->isLivingExpense());
 
-        return $application->isNonBorrowingSpouse() ? Money::make($amount)->dividedBy(2) : Money::make($amount);
+        if (is_null($livingExpenses)) {
+            return Money::make(0);
+        }
+
+        return $application->isNonBorrowingSpouse()
+            ? $livingExpenses->sumLivingExpenseTypes()->dividedBy(2)
+            : $livingExpenses->sumLivingExpenseTypes();
     }
 
     public function toArray(): array

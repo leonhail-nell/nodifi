@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Enum\Consumer;
 
+use App\Enums\LivingExpenseType;
 use Spatie\Enum\Enum;
 
 /**
@@ -41,6 +42,40 @@ class BasicExpenseType extends Enum
             'lender_pepper_living_home_insurance' => static::homeInsurance(),
             'lender_pepper_living_vehicle_insurance' => static::vehicleInsurance(),
         ][$field] ?? static::basic();
+    }
+
+    public static function toLivingExpenseTypes(): array
+    {
+        return [
+            self::basic()->value => [
+                LivingExpenseType::RecreationAndEntertainment,
+            ],
+            self::clothing()->value => [
+                LivingExpenseType::ClothingAndPersonalCare,
+            ],
+            self::utilities()->value => [
+                LivingExpenseType::Electricity,
+                LivingExpenseType::Gas,
+                LivingExpenseType::Water,
+            ],
+            self::homeInsurance()->value => [
+                LivingExpenseType::HomeAndContentsInsurance,
+            ],
+            self::vehicleInsurance()->value => [
+                LivingExpenseType::MotorVehicleInsurance,
+                LivingExpenseType::OtherVehicleInsurance,
+            ],
+            self::travel()->value => [
+                LivingExpenseType::HolidaysAndTravel,
+                LivingExpenseType::PublicTransportAndParking,
+            ],
+            self::fees()->value => [
+                LivingExpenseType::EarlyChildhoodEducation,
+                LivingExpenseType::PublicSchooling,
+                LivingExpenseType::HigherEducationAndCourses,
+            ],
+            self::entertainment()->value => [],
+        ];
     }
 
     protected static function values(): array

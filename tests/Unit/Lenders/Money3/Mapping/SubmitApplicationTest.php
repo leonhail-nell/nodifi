@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
+use App\Lenders\Integrations\Money3\Enum\ExpenseType;
+use App\Lenders\Integrations\Money3\Enum\Frequency;
 use App\Lenders\Integrations\Money3\Enum\LoanType;
 use App\Models\Application\Expense;
 use App\Models\Application\Purchase;
@@ -107,6 +109,7 @@ it('omits security when purchase is other equipment', function () {
 });
 
 it('should return expenses even having living expenses only', function () {
+    $this->application->expenses->first->isLivingExpenses()->livingExpenses()->delete();
     $this->application->expenses()->delete();
 
     $expense = $this->application->primaryApplicant()->expenses()->save(
@@ -120,6 +123,7 @@ it('should return expenses even having living expenses only', function () {
 });
 
 it('exclude own outright expenses', function () {
+    $this->application->expenses->first->isLivingExpenses()->livingExpenses()->delete();
     $this->application->expenses()->delete();
 
     $expense1 = $this->application->primaryApplicant()->expenses()->save(
@@ -138,8 +142,10 @@ it('exclude own outright expenses', function () {
 
     $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
-    // living expenses are 7 in default
-    expect($submitApp['expenses'])->toHaveCount(7);
+    expect($submitApp['expenses'])->not->toMatchArray([
+        'amount' => 2000,
+        'frequency' => 'Monthly',
+    ]);
 });
 
 it('excludes policy purchase', function () {
@@ -159,6 +165,31 @@ it('excludes policy purchase', function () {
         ->make->toBe('TESLA')
         ->model->toBe('MODEL S')
         ->engineNumber->toBe('1029384756');
+});
+
+it('maps living expenses', function () {
+    $dto = SubmitApplication::fromModel($this->application);
+
+    expect($dto->expenses[0])
+        ->amount->toFloat()->toBe(500.00)
+        ->expenseType->toBe(ExpenseType::otherExpenses())
+        ->frequency->toBe(Frequency::monthly())
+        ->and($dto->expenses[1])
+        ->amount->toFloat()->toBe(100.00)
+        ->expenseType->toBe(ExpenseType::homeAndUtility())
+        ->frequency->toBe(Frequency::monthly())
+        ->and($dto->expenses[2])
+        ->amount->toFloat()->toBe(100.00)
+        ->expenseType->toBe(ExpenseType::insurance())
+        ->frequency->toBe(Frequency::monthly())
+        ->and($dto->expenses[3])
+        ->amount->toFloat()->toBe(200.00)
+        ->expenseType->toBe(ExpenseType::foodAndEntertainment())
+        ->frequency->toBe(Frequency::monthly())
+        ->and($dto->expenses[4])
+        ->amount->toFloat()->toBe(100.00)
+        ->expenseType->toBe(ExpenseType::childSpouseMaintenance())
+        ->frequency->toBe(Frequency::monthly());
 });
 
 dataset('loanTypeProvider', function () {

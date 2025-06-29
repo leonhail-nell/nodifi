@@ -298,7 +298,7 @@
 
     @if ($generalExpenses)
         <div class="mt-4 avoid-break">
-            <h3 class="mt-0 mb-3">General Household Expenses</h3>
+            <h3 class="mt-0 mb-3">Monthly Household Living Expenses</h3>
 
             <x-applications.expenses :person="$person" />
         </div>

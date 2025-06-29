@@ -34,7 +34,7 @@ it('applies the latest bank statement data to the living expenses', function () 
     );
 
     $expense->livingExpenses()->save(LivingExpense::factory()
-        ->electricityBill()
+        ->electricity()
         ->make()
     );
 

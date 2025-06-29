@@ -163,7 +163,7 @@ it('does split shared payment amount to the sum of related businesses and people
 
 it('can retrieve casted living expense information', function () {
     $expense = Expense::factory()
-        ->has(LivingExpense::factory()->electricityBill())
+        ->has(LivingExpense::factory()->quarterlyElectricity())
         ->create();
 
     expect($expense->livingExpenses)
@@ -238,6 +238,23 @@ it('will not create a living expense record if feature is disabled', function ()
 
     expect($expense->livingExpenses)->toHaveCount(0);
 });
+
+it('can sum living expenses of different types in the new format', function (?array $expenseTypes, float $expected) {
+    $expense = Expense::factory()
+        ->livingExpenses()
+        ->has(LivingExpense::factory()->electricity())
+        ->has(LivingExpense::factory()->gas())
+        ->has(LivingExpense::factory()->water())
+        ->has(LivingExpense::factory()->gambling())
+        ->create();
+
+    expect($expense->sumLivingExpenseTypes($expenseTypes)->toFloat())->toBe($expected);
+})->with([
+    'no specific type' => [null, 800.00],
+    'empty types' => [[], 800.00],
+    'only utilities' => [[LivingExpenseType::Electricity, LivingExpenseType::Gas, LivingExpenseType::Water], 300.00],
+    'gambling' => [[LivingExpenseType::Gambling], 500.00],
+]);
 
 dataset('livingExpensesProvider', function () {
     return [

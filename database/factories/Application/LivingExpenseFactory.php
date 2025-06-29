@@ -14,7 +14,7 @@ class LivingExpenseFactory extends Factory
     public function definition(): array
     {
         return [
-            'type' => $this->faker->unique()->randomElement(LivingExpenseType::cases()),
+            'type' => $this->faker->randomElement(LivingExpenseType::cases()),
             'amount' => $this->faker->randomFloat(2, 0, 10000),
             'frequency' => Frequency::from(
                 $this->faker->randomElement(Frequency::toValues())
@@ -29,12 +29,129 @@ class LivingExpenseFactory extends Factory
         ]);
     }
 
-    public function electricityBill()
+    public function quarterlyElectricity(): self
     {
         return $this->state([
             'type' => LivingExpenseType::Electricity,
             'amount' => 356.82,
             'frequency' => Frequency::quarterly(),
+        ]);
+    }
+
+    public function electricity(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::Electricity,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function water(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::Water,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function gas(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::Gas,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function gambling(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::Gambling,
+            'amount' => 500.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function groceriesFoodAndAlcohol(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::GroceriesFoodAndAlcohol,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function motorVehicleMaintenance(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::MotorVehicleMaintenance,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function recreationAndEntertainment(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::RecreationAndEntertainment,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function phoneAndInternet(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::PhoneAndInternet,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function earlyChildhoodEducation(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::EarlyChildhoodEducation,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function familyMaintenance(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::FamilyMaintenance,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function homeAndContentsInsurance(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::HomeAndContentsInsurance,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function publicSchooling(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::PublicSchooling,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
+        ]);
+    }
+
+    public function otherGeneralLiving(): self
+    {
+        return $this->state([
+            'type' => LivingExpenseType::OtherGeneralLiving,
+            'amount' => 100.00,
+            'frequency' => Frequency::monthly(),
         ]);
     }
 }

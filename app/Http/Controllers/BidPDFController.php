@@ -56,7 +56,8 @@ class BidPDFController extends Controller
         $pdfData['borrower_summary'] = self::getBorrowerSummary($application);
 
         // page 19
-        $pdfData['expenses'] = self::getExpenses($application);
+        $pdfData['living_expenses'] = self::getLivingExpenses($application);
+        $pdfData['all_expenses'] = self::getAllExpenses($application);
         $pdfData['incomes'] = self::getIncomes($application);
         $pdfData['assets'] = self::getAssets($application);
         $pdfData['liabilities'] = self::getLiabilities($application);

@@ -13,6 +13,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Liability as NodifiLiability;
+use App\Models\Application\LivingExpense;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
@@ -730,22 +731,24 @@ it('correctly gets the shared amount for living expenses', function () {
     $application = Application::factory()->consumerNonBorrowingSpouse()->create();
 
     $application->expenses()->saveMany([
-        $livingExpense = Expense::factory()->livingExpenses()->create([
-            'living_food_and_clothing' => 100,
-            'living_transport' => 100,
-            'living_utilities_and_rates' => 100,
-            'living_lifestyle' => 100,
-            'living_tv_and_communications' => 100,
-            'living_child_care_fees' => 100,
-            'living_family_maintenance' => 100,
-            'living_insurance' => 100,
-            'living_education' => 100,
-            'living_other_living_expenses' => 100,
-        ]),
+        $livingExpense = tap(Expense::factory()->livingExpenses()->create(), fn (Expense $expense) => $expense->livingExpenses()->saveMany([
+            LivingExpense::factory()->groceriesFoodAndAlcohol()->make(),
+            LivingExpense::factory()->motorVehicleMaintenance()->make(),
+            LivingExpense::factory()->electricity()->make(),
+            LivingExpense::factory()->recreationAndEntertainment()->make(),
+            LivingExpense::factory()->phoneAndInternet()->make(),
+            LivingExpense::factory()->earlyChildhoodEducation()->make(),
+            LivingExpense::factory()->familyMaintenance()->make(),
+            LivingExpense::factory()->homeAndContentsInsurance()->make(),
+            LivingExpense::factory()->publicSchooling()->make(),
+            LivingExpense::factory()->otherGeneralLiving()->make(),
+        ])),
+
         $rentalExpense = Expense::factory()->renterAgent()->create([
             'payment_amount' => 800,
         ]),
     ]);
+
     $livingExpense->people()->attach($application->getNonBorrower());
     $livingExpense->people()->attach($application->primaryApplicant());
     $rentalExpense->people()->attach($application->getNonBorrower());
@@ -754,9 +757,9 @@ it('correctly gets the shared amount for living expenses', function () {
     $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
 
     expect($expense)->toEqualCanonicalizing([
-        'general_wellbeing' => 150,
+        'general_wellbeing' => 100,
         'residence_cost' => 100,
-        'transport_insurance' => 50,
+        'transport_insurance' => 100,
         'other_living_expenses' => 200,
         'monthly_rental_repayments' => 800,
     ]);
@@ -764,34 +767,35 @@ it('correctly gets the shared amount for living expenses', function () {
 
 it('correctly gets living expenses without shared amount', function () {
     $application = Application::factory()->consumerIndividual()->create();
-    $application->expenses()->delete();
 
     $application->expenses()->saveMany([
-        $livingExpense = Expense::factory()->livingExpenses()->create([
-            'living_food_and_clothing' => 100,
-            'living_transport' => 100,
-            'living_utilities_and_rates' => 100,
-            'living_lifestyle' => 100,
-            'living_tv_and_communications' => 100,
-            'living_child_care_fees' => 100,
-            'living_family_maintenance' => 100,
-            'living_insurance' => 100,
-            'living_education' => 100,
-            'living_other_living_expenses' => 100,
-        ]),
+        $livingExpense = tap(Expense::factory()->livingExpenses()->create(), fn (Expense $expense) => $expense->livingExpenses()->saveMany([
+            LivingExpense::factory()->groceriesFoodAndAlcohol()->make(),
+            LivingExpense::factory()->motorVehicleMaintenance()->make(),
+            LivingExpense::factory()->electricity()->make(),
+            LivingExpense::factory()->recreationAndEntertainment()->make(),
+            LivingExpense::factory()->phoneAndInternet()->make(),
+            LivingExpense::factory()->earlyChildhoodEducation()->make(),
+            LivingExpense::factory()->familyMaintenance()->make(),
+            LivingExpense::factory()->homeAndContentsInsurance()->make(),
+            LivingExpense::factory()->publicSchooling()->make(),
+            LivingExpense::factory()->otherGeneralLiving()->make(),
+        ])),
+
         $rentalExpense = Expense::factory()->renterAgent()->create([
             'payment_amount' => 800,
         ]),
     ]);
+
     $livingExpense->people()->attach($application->primaryApplicant());
     $rentalExpense->people()->attach($application->primaryApplicant());
 
     $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
 
     expect($expense)->toEqualCanonicalizing([
-        'general_wellbeing' => 300,
+        'general_wellbeing' => 200,
         'residence_cost' => 200,
-        'transport_insurance' => 100,
+        'transport_insurance' => 200,
         'other_living_expenses' => 400,
         'monthly_rental_repayments' => 800,
     ]);
@@ -833,7 +837,8 @@ it('correctly correctly round up the amount for living expenses', function () {
     $application = Application::factory()->consumerNonBorrowingSpouse()->create();
 
     $application->expenses()->saveMany([
-        $livingExpense = Expense::factory()->livingExpenses()->create([
+        /** @var Expense $livingExpense */
+        $livingExpense = tap(Expense::factory()->livingExpenses()->create([
             'living_food_and_clothing' => 591.67,
             'living_transport' => 500,
             'living_utilities_and_rates' => 233,
@@ -844,11 +849,23 @@ it('correctly correctly round up the amount for living expenses', function () {
             'living_insurance' => 80.17,
             'living_education' => 17,
             'living_other_living_expenses' => 100,
-        ]),
+        ]), fn (Expense $expense) => $expense->livingExpenses()->saveMany([
+            LivingExpense::factory()->groceriesFoodAndAlcohol()->make(['amount' => 591.67]),
+            LivingExpense::factory()->motorVehicleMaintenance()->make(['amount' => 500]),
+            LivingExpense::factory()->electricity()->make(['amount' => 233]),
+            LivingExpense::factory()->recreationAndEntertainment()->make(['amount' => 552.67]),
+            LivingExpense::factory()->phoneAndInternet()->make(['amount' => 552.67]),
+            LivingExpense::factory()->earlyChildhoodEducation()->make(['amount' => 100]),
+            LivingExpense::factory()->familyMaintenance()->make(['amount' => 100]),
+            LivingExpense::factory()->homeAndContentsInsurance()->make(['amount' => 80.17]),
+            LivingExpense::factory()->publicSchooling()->make(['amount' => 17]),
+            LivingExpense::factory()->otherGeneralLiving()->make(['amount' => 100]),
+        ])),
         $rentalExpense = Expense::factory()->renterAgent()->create([
             'payment_amount' => 800,
         ]),
     ]);
+
     $livingExpense->people()->attach($application->getNonBorrower());
     $livingExpense->people()->attach($application->primaryApplicant());
     $rentalExpense->people()->attach($application->getNonBorrower());
@@ -857,9 +874,9 @@ it('correctly correctly round up the amount for living expenses', function () {
     $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
 
     expect($expense)->toEqualCanonicalizing([
-        'general_wellbeing' => 613,
-        'residence_cost' => 264,
-        'transport_insurance' => 250,
+        'general_wellbeing' => 573,
+        'residence_cost' => 393,
+        'transport_insurance' => 291,
         'other_living_expenses' => 159,
         'monthly_rental_repayments' => 800,
     ]);
@@ -920,19 +937,32 @@ it('correctly combine debt details for 2 persons to be paid out', function () {
 it('returns full amount of monthly_rental_repayments', function () {
     $application = Application::factory()->consumerNonBorrowingSpouse()->create();
 
-    $application->expenses()->save(
-        $rentalExpense = Expense::factory()->renterAgent()->create([
+    $application->expenses()->saveMany([
+        tap(Expense::factory()->livingExpenses()->create(), fn (Expense $expense) => $expense->livingExpenses()->saveMany([
+            LivingExpense::factory()->groceriesFoodAndAlcohol()->make(),
+            LivingExpense::factory()->motorVehicleMaintenance()->make(),
+            LivingExpense::factory()->electricity()->make(),
+            LivingExpense::factory()->recreationAndEntertainment()->make(),
+            LivingExpense::factory()->phoneAndInternet()->make(),
+            LivingExpense::factory()->earlyChildhoodEducation()->make(),
+            LivingExpense::factory()->familyMaintenance()->make(),
+            LivingExpense::factory()->homeAndContentsInsurance()->make(),
+            LivingExpense::factory()->publicSchooling()->make(),
+            LivingExpense::factory()->otherGeneralLiving()->make(),
+        ])),
+
+        Expense::factory()->renterAgent()->create([
             'payment_amount' => 800,
-        ])
-    );
+        ]),
+    ]);
 
     $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
 
     expect($expense)->toEqualCanonicalizing([
-        'general_wellbeing' => 150,
-        'residence_cost' => 100,
-        'transport_insurance' => 50,
-        'other_living_expenses' => 200,
+        'general_wellbeing' => 200,
+        'residence_cost' => 200,
+        'transport_insurance' => 200,
+        'other_living_expenses' => 400,
         'monthly_rental_repayments' => 800,
     ]);
 });

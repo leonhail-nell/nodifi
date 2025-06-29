@@ -206,7 +206,7 @@ class SubmitApplication extends DataTransferObject
                 ? $purchase?->vendor_email
                 : null,
             'dependants' => $applicant->number_of_dependants,
-            'expensesFixed' => self::sumLivingExpenses($applicant->expenses->first->isLivingExpenses()),
+            'expensesFixed' => $applicant->expenses->first(fn (Expense $e) => $e->isLivingExpenses())?->sumLivingExpenseTypes() ?: Money::make(0),
             'rentFrequency' => Frequency::fromNodifi($applicant->expenses->first->isRental()?->payment_frequency),
             'rent' => $applicant->expenses->first->isRental()?->payment_amount,
             'loans' => self::mapLoans($applicant),
@@ -224,16 +224,6 @@ class SubmitApplication extends DataTransferObject
             ->map(fn (NodifiIncome $income) => Income::fromIncome($income))
             ->values()
             ->toArray();
-    }
-
-    private static function sumLivingExpenses(Expense $expense): Money
-    {
-        return Money::make(
-            collect($expense->toArray())
-                ->filter(
-                    fn ($value, $field) => Str::startsWith($field, 'living_') !== false && is_numeric($value)
-                )->sum()
-        );
     }
 
     private static function mapLoans(Person $person): array

@@ -76,6 +76,7 @@ function money3ApplicationRequestFromApplication(Application $application)
 
 it('correctly sets expense type', function () {
     $application = Application::firstWhere('guid', Money3Seeder::APPLICATION_SECURED_MONEY_3);
+    $application->expenses->first->isLivingExpense()->livingExpenses()->delete();
     $application->expenses()->delete();
 
     $application->primaryApplicant()->expenses()->save(

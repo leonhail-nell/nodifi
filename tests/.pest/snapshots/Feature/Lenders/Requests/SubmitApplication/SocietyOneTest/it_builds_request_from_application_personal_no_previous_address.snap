@@ -40,7 +40,7 @@
         }
     ],
     "expenses": {
-        "livingExpenses": 2000,
+        "livingExpenses": 1000,
         "rentAmount": 1733,
         "rentFrequency": "Monthly"
     },

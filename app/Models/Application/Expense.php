@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Expense as LenderExpense;
+use App\Enums\LivingExpenseType;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Concerns\InteractsWithKinds;
 use App\Models\Concerns\CastsEnums;
@@ -360,6 +361,21 @@ class Expense extends Model
             'living_education',
             'living_other_living_expenses',
         ];
+    }
+
+    /**
+     * @param  array<array-key, \App\Enums\LivingExpenseType>|null  $types
+     */
+    public function sumLivingExpenseTypes(?array $types = null): Money
+    {
+        // If no types are explicitly provided, we want to sum all of them
+        $types = blank($types) ? LivingExpenseType::cases() : $types;
+
+        return Money::make(0)
+            ->add(...$this->livingExpenses
+                ->filter(fn (LivingExpense $livingExpense) => in_array($livingExpense->type, $types, true))
+                ->map->monthly_amount
+            );
     }
 
     protected function lender(): Attribute

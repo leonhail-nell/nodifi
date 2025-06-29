@@ -2,13 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Enums\LivingExpenseType;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceability;
+use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceability\BasicExpense;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceability\OtherExpense;
+use App\Lenders\Integrations\Pepper\Enum\Consumer\BasicExpenseType;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\OtherExpenseType;
 use App\Lenders\Integrations\Pepper\Enum\Frequency;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
+use App\Models\Application\LivingExpense;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\Frequency as NodifiFrequency;
@@ -125,14 +129,12 @@ it('maps private school fees', function () {
         ->withLoanSelectedLenderPepperConsumer()
         ->create();
 
-    $application->expenses->first->isLivingExpenses()->update([
-        'payment_frequency' => (string) NodifiFrequency::monthly(),
-        'lender' => [
-            'pepper' => [
-                'privateSchoolFees' => 100.0,
-            ],
-        ],
-    ]
+    $application->expenses->first->isLivingExpenses()->livingExpenses()->save(
+        LivingExpense::factory()->make([
+            'type' => LivingExpenseType::PrivateSchooling,
+            'amount' => 100.00,
+            'frequency' => NodifiFrequency::monthly(),
+        ])
     );
 
     tap(
@@ -146,3 +148,48 @@ it('maps private school fees', function () {
         }
     );
 });
+
+it('maps new living expenses', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withLoanSelectedLenderPepperConsumer()
+        ->create();
+
+    $application->expenses->first->isLivingExpenses()->livingExpenses()->saveMany([
+        LivingExpense::factory()->groceriesFoodAndAlcohol()->make(),
+        LivingExpense::factory()->motorVehicleMaintenance()->make(),
+        LivingExpense::factory()->electricity()->make(),
+        LivingExpense::factory()->recreationAndEntertainment()->make(),
+        LivingExpense::factory()->phoneAndInternet()->make(),
+        LivingExpense::factory()->earlyChildhoodEducation()->make(),
+        LivingExpense::factory()->familyMaintenance()->make(),
+        LivingExpense::factory()->homeAndContentsInsurance()->make(),
+        LivingExpense::factory()->publicSchooling()->make(),
+        LivingExpense::factory()->otherGeneralLiving()->make(),
+    ]);
+
+    $serviceability = Serviceability::fromModel($application);
+
+    expect(extractExpenseByType(OtherExpenseType::household(), $serviceability->otherExpenses))
+        ->amount->toFloat()->toBe(100.00)
+        ->and(extractExpenseByType(OtherExpenseType::additionalVehicleExpenses(), $serviceability->otherExpenses))
+        ->amount->toFloat()->toBe(100.00)
+        ->and(extractExpenseByType(OtherExpenseType::other(), $serviceability->otherExpenses))
+        ->amount->toFloat()->toBe(200.00)
+        ->and(extractExpenseByType(OtherExpenseType::alimonyPayment(), $serviceability->otherExpenses))
+        ->amount->toFloat()->toBe(100.00)
+        ->and(extractExpenseByType(BasicExpenseType::utilities(), $serviceability->basicExpenses))
+        ->amount->toFloat()->toBe(100.00)
+        ->and(extractExpenseByType(BasicExpenseType::basic(), $serviceability->basicExpenses))
+        ->amount->toFloat()->toBe(100.00)
+        ->and(extractExpenseByType(BasicExpenseType::fees(), $serviceability->basicExpenses))
+        ->amount->toFloat()->toBe(200.00)
+        ->and(extractExpenseByType(BasicExpenseType::homeInsurance(), $serviceability->basicExpenses))
+        ->amount->toFloat()->toBe(100.00);
+});
+
+function extractExpenseByType(OtherExpenseType|BasicExpenseType $type, array $expenses): OtherExpense|BasicExpense
+{
+    return collect($expenses)->first(fn (OtherExpense|BasicExpense $expense) => $expense->type->equals($type));
+}

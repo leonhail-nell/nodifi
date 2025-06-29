@@ -10,6 +10,7 @@ uses(ApplicationSubmission::class)
     ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
 it('correctly maps expenses', function () {
+    $this->application->expenses->first->isLivingExpenses()->livingExpenses()->delete();
     $this->application->primaryApplicant()->expenses()->delete();
 
     $this->application->primaryApplicant()->expenses()->save(

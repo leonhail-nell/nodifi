@@ -1,14 +1,15 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Stack, Typography } from '@mui/material';
+import Map from '@mui/icons-material/Map';
+import { Button, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AccommodationExpenses,
   BankStatementDataCard,
   BankStatementsLoader,
   EditAccommodationExpensesDrawer,
-  MonthlyLivingExpensesOld,
+  MonthlyLivingExpenses,
   PageActions,
   PageContainer,
   PageContent,
@@ -25,7 +26,7 @@ import {
   useNode,
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
-import { MonthlyLivingExpensesOldFormSchemaType, monthlyLivingExpensesOldFormSchema } from '../../../schemas';
+import { ExpensesSchemaType, expensesSchema } from '../../../schemas';
 
 type ButtonProps = {
   label?: string;
@@ -34,10 +35,9 @@ type ButtonProps = {
 
 type ExpensesIndexProps = {
   backButtonProps: ButtonProps;
-  nextButtonProps?: ButtonProps;
 };
 
-export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesIndexProps) => {
+export const CommercialAssetExpensesIndex = ({ backButtonProps }: ExpensesIndexProps) => {
   const { application, node: nodeId } = useParams();
   const { data: node } = useNode(application, nodeId);
   const { addNotification } = useNotifications();
@@ -57,21 +57,60 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps 
   });
   const navigate = useNavigate();
 
-  const methods = useForm<MonthlyLivingExpensesOldFormSchemaType>({
+  const methods = useForm<ExpensesSchemaType>({
     defaultValues: {
-      foodAndClothing: '',
-      transport: '',
-      utilitiesAndRates: '',
-      lifestyle: '',
-      tvAndCommunication: '',
-      childCareFees: '',
-      familyMaintenance: '',
-      insurance: '',
-      education: '',
-      otherLivingExpenses: '',
+      total: '',
+      propertyExpenses: {
+        ownerOccupiedPropertyMaintenance: '',
+        ownerOccupiedCouncilRates: '',
+        investmentPropertyMaintenance: '',
+        investmentPropertyCouncilRates: '',
+        bodyCorporateStrataLandTax: '',
+      },
+      utilitiesAndCommunications: {
+        electricity: '',
+        gas: '',
+        water: '',
+        phoneAndInternet: '',
+        payTvAndStreamingServices: '',
+      },
+      insurances: {
+        homeAndContentsInsurance: '',
+        motorVehicleInsurance: '',
+        otherVehicleInsurance: '',
+        healthInsurance: '',
+        sicknessAccidentIncomeLifeInsurance: '',
+        otherInsurance: '',
+      },
+      education: {
+        earlyChildhoodEducation: '',
+        publicSchooling: '',
+        privateSchooling: '',
+        higherEducationAndCourses: '',
+      },
+      vehicleRunningCosts: {
+        motorVehicleRegistration: '',
+        motorVehicleMaintenance: '',
+        motorVehicleFuel: '',
+        otherVehicleRegistration: '',
+        otherVehicleMaintenance: '',
+        otherVehicleFuel: '',
+      },
+      otherGeneralLiving: {
+        groceriesFoodAndAlcohol: '',
+        clothingAndPersonalCare: '',
+        medicalAndHealth: '',
+        recreationAndEntertainment: '',
+        holidaysAndTravel: '',
+        gambling: '',
+        publicTransportAndParking: '',
+        petCare: '',
+        familyMaintenance: '',
+        otherGeneralLiving: '',
+      },
     },
     mode: 'onBlur',
-    resolver: zodResolver(monthlyLivingExpensesOldFormSchema),
+    resolver: zodResolver(expensesSchema),
     ...(isSuccess && { values: data }),
   });
   const {
@@ -137,24 +176,28 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps, nextButtonProps 
 
             <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
               <Typography variant="h4">Monthly Household Living Expenses</Typography>
+
+              <Link to={'./edit'}>
+                <Button variant="light" startIcon={<Map />}>
+                  Guided Form
+                </Button>
+              </Link>
             </Stack>
 
             <BankStatementsLoader>
               <BankStatementDataCard />
             </BankStatementsLoader>
 
-            <MonthlyLivingExpensesOld />
+            <MonthlyLivingExpenses />
           </Stack>
         </FormProvider>
       </PageContent>
 
       <PageActions
-        primaryAction={
-          nextButtonProps && {
-            text: nextButtonProps.label ?? 'Next',
-            onClick: () => navigate(nextButtonProps.to),
-          }
-        }
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+        }}
         tertiaryAction={{
           text: backButtonProps.label ?? 'Back',
           onClick: () => navigate(backButtonProps.to),

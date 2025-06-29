@@ -66,7 +66,7 @@
             <div class="mb-4 avoid-break">
                 <div class="section-header mb-4">
                     <p>Details</p>
-                    <h1>General Household Expenses</h1>
+                    <h1>Monthly Household Living Expenses</h1>
                 </div>
 
                 <x-applications.expenses :person="$applicant" />

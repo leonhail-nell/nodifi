@@ -10,13 +10,10 @@ use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
-use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Salesforce\SalesforceException;
-use App\Nodifi\Support\NormalisePaymentFrequency;
 use Exception;
 use Illuminate\Support\Facades\App;
-use Illuminate\Support\Str;
 use RuntimeException;
 
 trait BidPDF
@@ -74,23 +71,6 @@ trait BidPDF
         $resultData['Monthly Total'] = '$ '.number_format($totalIncome, 2);
 
         return $resultData;
-    }
-
-    public static function getExpenses($application)
-    {
-        $nonLivingExpenses = self::getNonLivingExpenses($application);
-        $livingExpenses = self::getLivingExpenses($application);
-
-        $returnData = array_merge($livingExpenses, $nonLivingExpenses);
-
-        $returnData['Monthly Total'] = Money::make(
-            collect($returnData)
-                ->pluck('Amount')
-                ->map(fn (string $amount) => Str::replace(['$', ','], '', $amount))
-                ->sum()
-        )->toDollars();
-
-        return $returnData;
     }
 
     public static function getAssets($application)
@@ -522,6 +502,46 @@ trait BidPDF
         );
     }
 
+    /**
+     * @return array{expenses: \Illuminate\Support\Collection<\App\Models\Application\Expense>, total: Money, total_living_expenses: Money}
+     */
+    public static function getAllExpenses(Application $application): array
+    {
+        $livingExpenses = self::getLivingExpenses($application);
+
+        $allExpenses = $application
+            ->expenses
+            ->reject(fn (Expense $expense) => $expense->isLivingExpenses());
+
+        $total = Money::make(
+            $allExpenses
+                ->pluck('monthly_amount')
+                ->map(fn (Money $amount) => $amount->toFloat())
+                ->sum()
+        )->add($livingExpenses['total']);
+
+        return [
+            'expenses' => $allExpenses,
+            'total' => $total,
+            'total_living_expenses' => $livingExpenses['total'],
+        ];
+    }
+
+    /**
+     * @return array{expenses: \Illuminate\Support\Collection<\App\Models\Application\LivingExpense>, total: Money}
+     */
+    public static function getLivingExpenses(Application $application): array
+    {
+        $livingExpense = $application
+            ->expenses
+            ->first(fn (Expense $expense) => $expense->isLivingExpenses());
+
+        return [
+            'expenses' => $livingExpense?->livingExpenses ?: collect(),
+            'total' => $livingExpense?->sumLivingExpenseTypes() ?: Money::make(0),
+        ];
+    }
+
     private static function getAddress($address)
     {
         return $address->street_number.' '.
@@ -547,45 +567,6 @@ trait BidPDF
         }
 
         return $data;
-    }
-
-    private static function getNonLivingExpenses(Application $application): array
-    {
-        return $application->expenses
-            ->reject->isLivingExpenses()
-            ->map(fn (Expense $expense) => [
-                'Type' => $expense->expense_kind?->label,
-                'Amount' => Money::make(NormalisePaymentFrequency::make(
-                    Frequency::tryFrom($expense->payment_frequency),
-                    $expense->payment_amount ?: 0
-                )->toMonthly())->toDollars(),
-            ])
-            ->values()
-            ->toArray();
-    }
-
-    private static function getLivingExpenses(Application $application): array
-    {
-        $expense = $application->expenses->first->isLivingExpenses();
-
-        return collect($expense?->only([
-            'living_food_and_clothing',
-            'living_transport',
-            'living_utilities_and_rates',
-            'living_lifestyle',
-            'living_tv_and_communications',
-            'living_child_care_fees',
-            'living_family_maintenance',
-            'living_insurance',
-            'living_education',
-            'living_other_living_expenses',
-        ]))
-            ->map(fn (?float $amount, string $field) => [
-                'Type' => Helpers::sanitizeKeys($field, true),
-                'Amount' => Money::make($amount)->toDollars(),
-            ])
-            ->values()
-            ->toArray();
     }
 
     private static function getSumMonthlyTotalExpense($liability)

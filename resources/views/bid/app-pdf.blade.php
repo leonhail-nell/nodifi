@@ -1688,77 +1688,18 @@ $base_color = $pdfData['broker']['branding_color'];
 
     <!-- Page 20 -->
     <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
-        <!-- Expenses -->
-        <?php
+        @include('bid.living-expenses', [
+            'livingExpenses' => $pdfData['living_expenses']['expenses'],
+            'total' => $pdfData['living_expenses']['total'],
+        ])
+    </div>
 
-        $body = [];
-        $total = '0';
-        $count = 0;
-        $arrs = [];
-
-        $total = $pdfData['expenses']['Monthly Total'];
-        unset($pdfData['expenses']['Monthly Total']);
-
-        foreach ($pdfData['expenses'] as $key => $expense) {
-
-            $arr = [
-                $expense['Type'],
-                $expense['Amount']
-            ];
-
-            array_push($body, $arr);
-        }
-
-        $expenses = [
-            "size" => [
-                "85%",
-                "15%"
-            ],
-            "header" => [
-                "Type",
-                "Amount",
-            ],
-            "body" => $body
-
-        ];
-
-        ?>
-        <table class="tbl-fancy">
-            <tr>
-                <td colspan="2" class="box light-gray">
-                    <div class="inner">
-                        <h5>Monthly Household Living Expenses</h5>
-                        <table class="tbl-basic">
-                            <tr>
-                                @foreach($expenses['header'] as $key => $item)
-                                <td class="text-gray" style="width: {{ $expenses['size'][$key] }}">
-                                    {{ $item }}
-                                </td>
-                                @endforeach
-                            </tr>
-
-                            @foreach($expenses['body'] as $items)
-                            <tr>
-                                @foreach($items as $key => $item)
-                                <td>
-                                    {{ $item }}
-                                </td>
-                                @endforeach
-                            </tr>
-                            @endforeach
-                            <tr>
-                                <td style="text-align: right;">
-                                    <strong>Monthly total</strong>
-                                </td>
-                                <td>
-                                    <strong>{{$total}}</strong>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </td>
-            </tr>
-        </table>
+    <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">
+        @include('bid.all-expenses', [
+            'allExpenses' => $pdfData['all_expenses']['expenses'],
+            'totalLivingExpenses' => $pdfData['all_expenses']['total_living_expenses'],
+            'total' => $pdfData['all_expenses']['total'],
+        ])
     </div>
 
     <div class="document {{$hideApp ? 'hidden' : ''}}" style="background-color:white;">

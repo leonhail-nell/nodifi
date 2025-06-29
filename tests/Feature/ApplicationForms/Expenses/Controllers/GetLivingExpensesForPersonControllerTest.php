@@ -28,7 +28,7 @@ it('returns living expense data for a person', function () {
 
     $person->expenses()->saveMany([
         Expense::factory()
-            ->has(LivingExpense::factory()->electricityBill())
+            ->has(LivingExpense::factory()->quarterlyElectricity())
             ->livingExpenses()
             ->create(),
     ]);

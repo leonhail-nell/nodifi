@@ -25,7 +25,7 @@ it('returns living expense data', function () {
         Expense::factory()->mortgageOwner()->create(),
         Expense::factory()->renterAgent()->create(),
         Expense::factory()
-            ->has(LivingExpense::factory()->electricityBill())
+            ->has(LivingExpense::factory()->quarterlyElectricity())
             ->livingExpenses()
             ->create(),
     ]);

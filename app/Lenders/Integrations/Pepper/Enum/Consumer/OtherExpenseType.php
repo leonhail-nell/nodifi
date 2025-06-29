@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Enum\Consumer;
 
+use App\Enums\LivingExpenseType;
 use Spatie\Enum\Enum;
 
 /**
@@ -46,6 +47,46 @@ class OtherExpenseType extends Enum
             'lender_pepper_living_medical' => static::medical(),
             'living_other_living_expenses' => static::other(),
         ][$field] ?? static::other();
+    }
+
+    public static function toLivingExpenseTypes(): array
+    {
+        return [
+            self::ownerOccupiedExpenses()->value => [
+                LivingExpenseType::OwnerOccupiedPropertyMaintenance,
+                LivingExpenseType::OwnerOccupiedCouncilRates,
+                LivingExpenseType::BodyCorporateStrataLandTax,
+            ],
+            self::investments()->value => [
+                LivingExpenseType::InvestmentPropertyMaintenance,
+                LivingExpenseType::InvestmentPropertyCouncilRates,
+            ],
+            self::other()->value => [
+                LivingExpenseType::PhoneAndInternet,
+                LivingExpenseType::PayTvAndStreamingServices,
+                LivingExpenseType::OtherInsurance,
+                LivingExpenseType::Gambling,
+                LivingExpenseType::PetCare,
+                LivingExpenseType::OtherGeneralLiving,
+            ],
+            self::medical()->value => [
+                LivingExpenseType::HealthInsurance,
+                LivingExpenseType::MedicalAndHealth,
+            ],
+            self::lifeInsurance()->value => [
+                LivingExpenseType::SicknessAccidentIncomeLifeInsurance,
+            ],
+            self::additionalVehicleExpenses()->value => [
+                ...LivingExpenseType::vehicleRunningCosts(),
+            ],
+            self::household()->value => [
+                LivingExpenseType::GroceriesFoodAndAlcohol,
+            ],
+            self::alimonyPayment()->value => [
+                LivingExpenseType::FamilyMaintenance,
+            ],
+            self::afterPay()->value => [],
+        ];
     }
 
     protected static function values(): array

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Money3\Enum;
 
+use App\Enums\LivingExpenseType;
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
 use App\Nodifi\Enum\Kinds\Expense as NodifiExpense;
@@ -80,6 +81,67 @@ class ExpenseType extends BaseEnum implements Nodifiable
             NodifiExpense::otherExpense()->value => static::otherLoans()->value,
             NodifiExpense::outstandingTaxation()->value => static::otherLoans()->value,
             NodifiExpense::buyNowPayLater()->value => static::otherExpenses()->value,
+        ];
+    }
+
+    /**
+     * @return array<array-key, array<\App\Enums\LivingExpenseType>>
+     */
+    public static function mapToNodifiLivingExpenseTypes(): array
+    {
+        return [
+            self::otherExpenses()->value => [
+                LivingExpenseType::OwnerOccupiedPropertyMaintenance,
+                LivingExpenseType::InvestmentPropertyMaintenance,
+                LivingExpenseType::InvestmentPropertyCouncilRates,
+                LivingExpenseType::BodyCorporateStrataLandTax,
+                LivingExpenseType::PhoneAndInternet,
+                LivingExpenseType::PayTvAndStreamingServices,
+                ...LivingExpenseType::education(),
+                LivingExpenseType::MotorVehicleMaintenance,
+                LivingExpenseType::OtherVehicleRegistration,
+                LivingExpenseType::OtherVehicleMaintenance,
+                LivingExpenseType::OtherVehicleFuel,
+                LivingExpenseType::PetCare,
+                LivingExpenseType::OtherGeneralLiving,
+            ],
+            self::rates()->value => [
+                LivingExpenseType::OwnerOccupiedCouncilRates,
+            ],
+            self::homeAndUtility()->value => [
+                LivingExpenseType::Electricity,
+                LivingExpenseType::Gas,
+                LivingExpenseType::Water,
+            ],
+            self::insurance()->value => [
+                LivingExpenseType::HomeAndContentsInsurance,
+                LivingExpenseType::MotorVehicleInsurance,
+                LivingExpenseType::OtherVehicleInsurance,
+                LivingExpenseType::SicknessAccidentIncomeLifeInsurance,
+                LivingExpenseType::OtherInsurance,
+            ],
+            self::healthInsurance()->value => [
+                LivingExpenseType::HealthInsurance,
+            ],
+            self::travelExpenses()->value => [
+                LivingExpenseType::MotorVehicleRegistration,
+                LivingExpenseType::MotorVehicleFuel,
+                LivingExpenseType::HolidaysAndTravel,
+            ],
+            self::foodAndEntertainment()->value => [
+                LivingExpenseType::GroceriesFoodAndAlcohol,
+                LivingExpenseType::RecreationAndEntertainment,
+            ],
+            self::personalExpenses()->value => [
+                LivingExpenseType::ClothingAndPersonalCare,
+                LivingExpenseType::MedicalAndHealth,
+            ],
+            self::gambling()->value => [
+                LivingExpenseType::Gambling,
+            ],
+            self::childSpouseMaintenance()->value => [
+                LivingExpenseType::FamilyMaintenance,
+            ],
         ];
     }
 

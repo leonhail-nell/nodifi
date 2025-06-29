@@ -1,44 +1,39 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { MonthlyLivingExpensesOldFormSchemaType } from '../../schemas';
+import { ExpensesSchemaType } from '../../schemas';
+import { QueryKeys } from '../../utils';
 
-type EditMonthlyLivingExpensesOldRequest = {
+type EditMonthlyLivingExpensesRequest = {
   application: string;
   person: string;
-  data: MonthlyLivingExpensesOldFormSchemaType;
+  data: ExpensesSchemaType;
 };
 
-type UseEditMonthlyLivingExpensesOld = {
+type UseEditMonthlyLivingExpenses = {
   onSuccess?: () => void;
   onError?: () => void;
 };
 
-export const useEditMonthlyLivingExpensesForPerson = ({ onSuccess, onError }: UseEditMonthlyLivingExpensesOld = {}) => {
+export const useEditMonthlyLivingExpensesForPerson = ({ onSuccess, onError }: UseEditMonthlyLivingExpenses = {}) => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useEditMonthlyLivingExpensesForPerson'],
-    mutationFn: ({ application, person, data }: EditMonthlyLivingExpensesOldRequest) => {
-      // Note we are using the keys that map to the new expenses values. This allows us to use
-      // the old controllers and have backwards compatibility
-      const payload = {
-        groceriesFoodAndAlcohol: data.foodAndClothing,
-        motorVehicleMaintenance: data.transport,
-        electricity: data.utilitiesAndRates,
-        recreationAndEntertainment: data.lifestyle,
-        phoneAndInternet: data.tvAndCommunication,
-        earlyChildhoodEducation: data.childCareFees,
-        familyMaintenance: data.familyMaintenance,
-        homeAndContentsInsurance: data.insurance,
-        publicSchooling: data.education,
-        otherGeneralLiving: data.otherLivingExpenses,
-      };
-
-      return clientApi.patch(`applications/${application}/forms/people/${person}/expenses/living`, payload);
+    mutationFn: ({ application, person, data }: EditMonthlyLivingExpensesRequest) => {
+      return clientApi.patch(`applications/${application}/forms/people/${person}/expenses/living`, {
+        ...data.propertyExpenses,
+        ...data.utilitiesAndCommunications,
+        ...data.insurances,
+        ...data.education,
+        ...data.vehicleRunningCosts,
+        ...data.otherGeneralLiving,
+      });
     },
-    onSuccess: (_, { application }) => {
+    onSuccess: (_, { application, person }) => {
       onSuccess?.();
-      queryClient.resetQueries({ queryKey: ['applications', application] });
+      queryClient.resetQueries({
+        queryKey: QueryKeys.applications.forms.people.expensesLiving(application ?? '', person ?? ''),
+      });
     },
     onError: () => onError?.(),
   });

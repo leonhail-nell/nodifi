@@ -10546,11 +10546,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
 
 		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Expense\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
-
-		-
 			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Kind\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
@@ -10586,11 +10581,6 @@ parameters:
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
 
 		-
-			message: "#^Cannot call method only\\(\\) on App\\\\Models\\\\Application\\\\Expense\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
-
-		-
 			message: "#^Method App\\\\Lenders\\\\Integrations\\\\Money3\\\\DataTransferObjects\\\\SubmitApplication\\:\\:mapLoanType\\(\\) should return App\\\\Lenders\\\\Integrations\\\\Money3\\\\Enum\\\\LoanType but returns Spatie\\\\Enum\\\\Enum\\|UnitEnum\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
@@ -10602,11 +10592,6 @@ parameters:
 
 		-
 			message: "#^Parameter \\#1 \\$lender of method App\\\\Models\\\\Application\\\\Application\\:\\:getActiveLenderSubmissionFromLender\\(\\) expects App\\\\Models\\\\Application\\\\Lender, App\\\\Models\\\\Application\\\\Lender\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$livingExpense of static method App\\\\Lenders\\\\Integrations\\\\Money3\\\\DataTransferObjects\\\\Expense\\:\\:fromLivingExpense\\(\\) expects App\\\\Models\\\\Application\\\\Expense, App\\\\Models\\\\Application\\\\Expense\\|null given\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Money3/DataTransferObjects/SubmitApplication.php
 
@@ -11138,11 +11123,6 @@ parameters:
 		-
 			message: "#^Cannot call method toInteger\\(\\) on App\\\\Nodifi\\\\Money\\\\Money\\|null\\.$#"
 			count: 9
-			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$expense of static method App\\\\Lenders\\\\Integrations\\\\MoneyPlace\\\\DataTransferObjects\\\\SubmitApplication\\:\\:sumLivingExpenses\\(\\) expects App\\\\Models\\\\Application\\\\Expense, App\\\\Models\\\\Application\\\\Expense\\|null given\\.$#"
-			count: 1
 			path: app/Lenders/Integrations/MoneyPlace/DataTransferObjects/SubmitApplication.php
 
 		-
@@ -12416,37 +12396,12 @@ parameters:
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
 
 		-
-			message: "#^Cannot access property \\$kind on App\\\\Models\\\\Application\\\\Expense\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
-
-		-
-			message: "#^Cannot access property \\$lender_pepper_living_description on App\\\\Models\\\\Application\\\\Expense\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Kind\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
-
-		-
 			message: "#^Cannot call method equals\\(\\) on App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationType\\|null\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
 
 		-
 			message: "#^Cannot call method isPrimaryApplicant\\(\\) on App\\\\Models\\\\Application\\\\Person\\|null\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
-
-		-
-			message: "#^Method App\\\\Lenders\\\\Integrations\\\\Pepper\\\\DataTransferObjects\\\\Consumer\\\\Serviceability\\:\\:basicExpenses\\(\\) should return array\\{type\\: string, amount\\: string, frequency\\: App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Frequency\\} but returns array\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
-
-		-
-			message: "#^Method App\\\\Lenders\\\\Integrations\\\\Pepper\\\\DataTransferObjects\\\\Consumer\\\\Serviceability\\:\\:otherExpenses\\(\\) should return array\\{type\\: string, amount\\: string, frequency\\: App\\\\Lenders\\\\Integrations\\\\Pepper\\\\Enum\\\\Frequency, description\\: string\\|null\\} but returns array\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Pepper/DataTransferObjects/Consumer/Serviceability.php
 
@@ -13189,11 +13144,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Plenti/DataTransferObjects/Employment.php
-
-		-
-			message: "#^Unsafe call to private method App\\\\Lenders\\\\Integrations\\\\Plenti\\\\DataTransferObjects\\\\Expenses\\:\\:otherLivingExpenses\\(\\) through static\\:\\:\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Plenti/DataTransferObjects/Expenses.php
 
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"

@@ -8,7 +8,8 @@ import {
   AssetsAndLiabilitiesLayout,
   EditAssetsAndLiabilities,
   EditIncome,
-  ExpensesIndexOld,
+  ExpensesIndex,
+  ExpensesWizard,
   IncomeIndex,
   IncomeLayout,
   PeopleIndex,
@@ -192,11 +193,15 @@ export const individualApplicationRoutes = (): RouteObject[] => {
             {
               index: true,
               element: (
-                <ExpensesIndexOld
+                <ExpensesIndex
                   nextButtonProps={{ to: '../references' }}
                   backButtonProps={{ to: '../assets-and-liabilities' }}
                 />
               ),
+            },
+            {
+              path: 'edit',
+              element: <ExpensesWizard />,
             },
           ],
         },

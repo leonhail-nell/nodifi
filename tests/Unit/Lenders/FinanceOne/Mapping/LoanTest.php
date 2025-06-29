@@ -22,8 +22,8 @@ it('correctly computes repayment capacity', function () {
         'net_monthly_amount' => 25000,
     ]);
 
+    $this->cleanupNewLivingExpenses($this->application);
     $this->application->primaryApplicant()->expenses()->delete();
-
     $this->application->primaryApplicant()->expenses()->save(Expense::factory()->create([
         'payment_amount' => 5000,
         'payment_frequency' => 'Monthly',
@@ -53,6 +53,7 @@ it('correctly computes repayment capacity with shared expense', function () {
         'net_monthly_amount' => 25000,
     ]);
 
+    $this->cleanupNewLivingExpenses($this->application);
     $primary->expenses()->delete();
     ($secondary = $this->application->people->reject->isPrimaryApplicant()->first())->expenses()->delete();
 
@@ -83,6 +84,7 @@ it('correctly computes repayment capacity without shared expense', function () {
         'net_monthly_amount' => 25000,
     ]);
 
+    $this->cleanupNewLivingExpenses($this->application);
     $primary->expenses()->delete();
     ($this->application->people->reject->isPrimaryApplicant()->first())->expenses()->delete();
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Plenti\DataTransferObjects;
 
+use App\Enums\LivingExpenseType;
 use App\Lenders\Integrations\Plenti\Enum\Frequency;
 use App\Lenders\Integrations\Plenti\Requests\PlentiSubmitApplicationRequest;
 use App\Models\Application\Expense as ExpenseModel;
@@ -40,46 +41,63 @@ class Expenses extends PlentiSubmitApplicationRequest
     public static function fromModel(Person $person, ?ExpenseModel $livingExpense): self
     {
         return new static([
-            'netLivingExpenses' => data_get($livingExpense, 'payment_amount'),
+            'netLivingExpenses' => $livingExpense ? $livingExpense->sumLivingExpenseTypes() : 0.0,
             'netLivingExpensesFrequency' => 'Monthly',
             'forseeRepaymentAbilityChange' => (bool) (data_get($person, 'lender_plenti_forsee_repayment')),
             'foodAndGroceries' => [
-                'amount' => data_get($livingExpense, 'living_food_and_clothing'),
+                'amount' => self::safelySumLivingExpenseTypes($livingExpense, [
+                    LivingExpenseType::GroceriesFoodAndAlcohol,
+                ]),
                 'frequency' => 'Monthly',
             ],
             'utilities' => [
-                'amount' => data_get($livingExpense, 'living_utilities_and_rates'),
+                'amount' => self::safelySumLivingExpenseTypes($livingExpense, [
+                    LivingExpenseType::Electricity,
+                    LivingExpenseType::Gas,
+                    LivingExpenseType::Water,
+                    LivingExpenseType::PayTvAndStreamingServices,
+                ]),
                 'frequency' => 'Monthly',
             ],
             'phoneAndInternet' => [
-                'amount' => data_get($livingExpense, 'living_tv_and_communications'),
+                'amount' => self::safelySumLivingExpenseTypes($livingExpense, [
+                    LivingExpenseType::PhoneAndInternet,
+                ]),
                 'frequency' => 'Monthly',
             ],
             'transport' => [
-                'amount' => data_get($livingExpense, 'living_transport'),
+                'amount' => self::safelySumLivingExpenseTypes($livingExpense, [
+                    ...LivingExpenseType::vehicleRunningCosts(),
+                    LivingExpenseType::PublicTransportAndParking,
+                ]),
                 'frequency' => 'Monthly',
             ],
             'others' => [
-                'amount' => static::otherLivingExpenses($livingExpense),
+                'amount' => self::safelySumLivingExpenseTypes($livingExpense, [
+                    ...LivingExpenseType::propertyExpenses(),
+                    ...LivingExpenseType::insurances(),
+                    ...LivingExpenseType::education(),
+                    LivingExpenseType::ClothingAndPersonalCare,
+                    LivingExpenseType::MedicalAndHealth,
+                    LivingExpenseType::RecreationAndEntertainment,
+                    LivingExpenseType::HolidaysAndTravel,
+                    LivingExpenseType::Gambling,
+                    LivingExpenseType::PetCare,
+                    LivingExpenseType::FamilyMaintenance,
+                    LivingExpenseType::OtherGeneralLiving,
+                ]),
                 'frequency' => 'Monthly',
             ],
         ]);
     }
 
-    private static function otherLivingExpenses(?ExpenseModel $livingExpense): int
+    private static function safelySumLivingExpenseTypes(?ExpenseModel $expenseModel, array $types): float
     {
-        if (! $livingExpense) {
-            return 0;
+        if (! $expenseModel) {
+            return 0.0;
         }
 
-        return (int) array_sum($livingExpense->only([
-            'living_lifestyle',
-            'living_child_care_fees',
-            'living_education',
-            'living_family_maintenance',
-            'living_insurance',
-            'living_other_living_expenses',
-        ]));
+        return $expenseModel->sumLivingExpenseTypes($types)->toFloat();
     }
 
     public function toArray(): array

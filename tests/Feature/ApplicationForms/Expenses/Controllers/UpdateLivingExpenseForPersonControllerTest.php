@@ -31,7 +31,7 @@ beforeEach(function () {
 
     $this->person->expenses()->saveMany([
         $this->expense = Expense::factory()
-            ->has(LivingExpense::factory()->electricityBill())
+            ->has(LivingExpense::factory()->quarterlyElectricity())
             ->livingExpenses()
             ->create(),
     ]);

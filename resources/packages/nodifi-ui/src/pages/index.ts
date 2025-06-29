@@ -88,6 +88,7 @@ export { AddPrimaryBorrower } from './CommercialAsset/AddPrimaryBorrower/AddPrim
 export { AssetsAndLiabilitiesOverview } from './CommercialAsset/AssetsAndLiabilities/AssetsAndLiabilitiesOverview.page';
 export { EditBusinessIncome } from './CommercialAsset/EditBusinessIncome.page';
 export { CommercialAssetExpensesIndex } from './CommercialAsset/Expenses/CommercialAssetExpensesIndex.page';
+export { CommercialAssetExpensesWizard } from './CommercialAsset/Expenses/CommercialAssetExpensesWizard.page';
 export { CommercialAssetIncomesIndex } from './CommercialAsset/Incomes/CommercialAssetIncomesIndex.page';
 
 // Commercial Asset > Entity Structure

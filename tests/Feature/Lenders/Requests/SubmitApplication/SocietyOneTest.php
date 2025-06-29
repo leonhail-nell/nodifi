@@ -14,6 +14,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
+use App\Models\Application\LivingExpense;
 use App\Nodifi\Enum\Values\Frequency;
 use Database\Seeders\Tests\Applications\Consumer\SocietyOneSeeder;
 use Illuminate\Support\Facades\Storage;
@@ -146,18 +147,18 @@ it('calculates expenses correctly if application is NBS', function (): void {
     $person = $application->primaryApplicant();
 
     $livingExpense = $application->expenses()->save(
-        Expense::factory()->livingExpenses()->make([
-            'living_food_and_clothing' => 200,
-            'living_transport' => 100,
-            'living_utilities_and_rates' => 50,
-            'living_lifestyle' => 100,
-            'living_tv_and_communications' => 100,
-            'living_child_care_fees' => 100,
-            'living_family_maintenance' => 100,
-            'living_insurance' => 100,
-            'living_education' => 100,
-            'living_other_living_expenses' => 100,
-        ])
+        tap(Expense::factory()->livingExpenses()->create(), fn (Expense $expense) => $expense->livingExpenses()->saveMany([
+            LivingExpense::factory()->groceriesFoodAndAlcohol()->make(['amount' => 200]),
+            LivingExpense::factory()->motorVehicleMaintenance()->make(),
+            LivingExpense::factory()->electricity()->make(['amount' => 50]),
+            LivingExpense::factory()->recreationAndEntertainment()->make(),
+            LivingExpense::factory()->phoneAndInternet()->make(),
+            LivingExpense::factory()->earlyChildhoodEducation()->make(),
+            LivingExpense::factory()->familyMaintenance()->make(),
+            LivingExpense::factory()->homeAndContentsInsurance()->make(),
+            LivingExpense::factory()->publicSchooling()->make(),
+            LivingExpense::factory()->otherGeneralLiving()->make(),
+        ]))
     );
     $livingExpense->people()->attach($person);
     $livingExpense->save();
@@ -168,7 +169,7 @@ it('calculates expenses correctly if application is NBS', function (): void {
     $rentalExpense->people()->attach($person);
     $rentalExpense->save();
 
-    expect(Expenses::fromModel($application->expenses, $application))
+    expect(Expenses::fromModel($application))
         ->toBeInstanceOf(Expenses::class)
         ->livingExpenses->toDecimal()->toBe('525.00')
         ->rentAmount->toDecimal()->toBe('866.66')

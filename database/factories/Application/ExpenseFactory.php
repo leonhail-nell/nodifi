@@ -211,7 +211,9 @@ class ExpenseFactory extends Factory
     {
         return $this->afterCreating(function (Expense $expense) {
             $expense->livingExpenses()->saveMany([
-                ...LivingExpense::factory()->times(3)->make(),
+                LivingExpense::factory()->electricity()->make(),
+                LivingExpense::factory()->gambling()->make(),
+                LivingExpense::factory()->recreationAndEntertainment()->make(),
             ]);
         });
     }

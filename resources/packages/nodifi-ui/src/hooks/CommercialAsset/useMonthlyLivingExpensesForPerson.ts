@@ -1,24 +1,61 @@
 import { clientApi } from '@nodifi/client-api';
 import { useQuery } from '@tanstack/react-query';
-import { MonthlyLivingExpensesOldFormSchemaType } from '../../schemas';
+import { ExpensesSchemaType } from '../../schemas';
 import { QueryKeys } from '../../utils';
 
 const transformLivingExpensesResponse = (
   data: App.ApplicationForms.Expenses.Data.Responses.LivingExpenseData
-): MonthlyLivingExpensesOldFormSchemaType => {
-  // Note we are using the same keys from the edit mutation. This allows us to use
-  // the old controllers and have backwards compatibility
+): ExpensesSchemaType => {
   return {
-    foodAndClothing: data.groceriesFoodAndAlcohol.value,
-    transport: data.motorVehicleMaintenance.value,
-    utilitiesAndRates: data.electricity.value,
-    lifestyle: data.recreationAndEntertainment.value,
-    tvAndCommunication: data.phoneAndInternet.value,
-    childCareFees: data.earlyChildhoodEducation.value,
-    familyMaintenance: data.familyMaintenance.value,
-    insurance: data.homeAndContentsInsurance.value,
-    education: data.publicSchooling.value,
-    otherLivingExpenses: data.otherGeneralLiving.value,
+    total: data.total.currency,
+    propertyExpenses: {
+      ownerOccupiedPropertyMaintenance: data.ownerOccupiedPropertyMaintenance.value,
+      ownerOccupiedCouncilRates: data.ownerOccupiedCouncilRates.value,
+      investmentPropertyMaintenance: data.investmentPropertyMaintenance.value,
+      investmentPropertyCouncilRates: data.investmentPropertyCouncilRates.value,
+      bodyCorporateStrataLandTax: data.bodyCorporateStrataLandTax.value,
+    },
+    utilitiesAndCommunications: {
+      electricity: data.electricity.value,
+      gas: data.gas.value,
+      water: data.water.value,
+      phoneAndInternet: data.phoneAndInternet.value,
+      payTvAndStreamingServices: data.payTvAndStreamingServices.value,
+    },
+    insurances: {
+      homeAndContentsInsurance: data.homeAndContentsInsurance.value,
+      motorVehicleInsurance: data.motorVehicleInsurance.value,
+      otherVehicleInsurance: data.otherVehicleInsurance.value,
+      healthInsurance: data.healthInsurance.value,
+      sicknessAccidentIncomeLifeInsurance: data.sicknessAccidentIncomeLifeInsurance.value,
+      otherInsurance: data.otherInsurance.value,
+    },
+    education: {
+      earlyChildhoodEducation: data.earlyChildhoodEducation.value,
+      publicSchooling: data.publicSchooling.value,
+      privateSchooling: data.privateSchooling.value,
+      higherEducationAndCourses: data.higherEducationAndCourses.value,
+    },
+    vehicleRunningCosts: {
+      motorVehicleRegistration: data.motorVehicleRegistration.value,
+      motorVehicleMaintenance: data.motorVehicleMaintenance.value,
+      motorVehicleFuel: data.motorVehicleFuel.value,
+      otherVehicleRegistration: data.otherVehicleRegistration.value,
+      otherVehicleMaintenance: data.otherVehicleMaintenance.value,
+      otherVehicleFuel: data.otherVehicleFuel.value,
+    },
+    otherGeneralLiving: {
+      groceriesFoodAndAlcohol: data.groceriesFoodAndAlcohol.value,
+      clothingAndPersonalCare: data.clothingAndPersonalCare.value,
+      medicalAndHealth: data.medicalAndHealth.value,
+      recreationAndEntertainment: data.recreationAndEntertainment.value,
+      holidaysAndTravel: data.holidaysAndTravel.value,
+      gambling: data.gambling.value,
+      publicTransportAndParking: data.publicTransportAndParking.value,
+      petCare: data.petCare.value,
+      familyMaintenance: data.familyMaintenance.value,
+      otherGeneralLiving: data.otherGeneralLiving.value,
+    },
   };
 };
 

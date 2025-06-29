@@ -24,6 +24,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Liability;
+use App\Models\Application\LivingExpense;
 use App\Models\Application\Loan;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Part;
@@ -582,6 +583,22 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 ],
             ])
         );
+
+        if ($this->addNewLivingExpenses($lenderSlug)) {
+            $expense1->livingExpenses()->saveMany([
+                LivingExpense::factory()->groceriesFoodAndAlcohol()->make(),
+                LivingExpense::factory()->motorVehicleMaintenance()->make(),
+                LivingExpense::factory()->electricity()->make(),
+                LivingExpense::factory()->recreationAndEntertainment()->make(),
+                LivingExpense::factory()->phoneAndInternet()->make(),
+                LivingExpense::factory()->earlyChildhoodEducation()->make(),
+                LivingExpense::factory()->familyMaintenance()->make(),
+                LivingExpense::factory()->homeAndContentsInsurance()->make(),
+                LivingExpense::factory()->publicSchooling()->make(),
+                LivingExpense::factory()->otherGeneralLiving()->make(),
+            ]);
+        }
+
         $application->expenses()->save($expense1);
         $application->expenses()->save($expense2);
         $application->expenses()->save($expense3);
@@ -804,5 +821,19 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
         Connector::factory()->active()->macquarie()->create([
             'owner_user_id' => $this->user->id,
         ]);
+    }
+
+    private function addNewLivingExpenses(string $lenderSlug): bool
+    {
+        return in_array($lenderSlug, [
+            'api-money-place',
+            'api-finance-one',
+            'api-personal-society-one',
+            'nod-asset-wisr-auto',
+            'nod-personal-wisr',
+            'api-personal-plenti',
+            'nod-asset-plenti',
+            'api-secured-money-3',
+        ], true);
     }
 }

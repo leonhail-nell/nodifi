@@ -32,7 +32,7 @@ class SubmitApplication extends SubmitApplicationRequest
         return new static([
             'quote' => Quote::fromModel($application->loan, $applicationQuoteId),
             'primaryIncome' => PrimaryIncome::fromModel($application),
-            'expenses' => Expenses::fromModel($application->expenses, $application),
+            'expenses' => Expenses::fromModel($application),
             'additionalIncome' => static::mapAdditionalIncome($primaryPerson),
             'debts' => static::mapDebts($primaryPerson),
         ]);

@@ -7,6 +7,7 @@ import {
   AddSpv,
   AssetsAndLiabilitiesOverview,
   CommercialAssetExpensesIndex,
+  CommercialAssetExpensesWizard,
   CommercialAssetIncomesIndex,
   EditAssetsAndLiabilities,
   EditIncome,
@@ -181,6 +182,10 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                               element: (
                                 <CommercialAssetExpensesIndex backButtonProps={{ to: '../assets-and-liabilities' }} />
                               ),
+                            },
+                            {
+                              path: 'edit',
+                              element: <CommercialAssetExpensesWizard />,
                             },
                           ],
                         },

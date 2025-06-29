@@ -268,11 +268,16 @@
         "basicExpenses": [
             {
                 "type": "Basic",
-                "amount": 100,
+                "amount": 0,
                 "frequency": "Monthly"
             },
             {
                 "type": "Clothing",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Utilities",
                 "amount": 0,
                 "frequency": "Monthly"
             },
@@ -282,28 +287,23 @@
                 "frequency": "Monthly"
             },
             {
-                "type": "Travel",
-                "amount": 0,
-                "frequency": "Monthly"
-            },
-            {
-                "type": "Utilities",
-                "amount": 100,
-                "frequency": "Monthly"
-            },
-            {
                 "type": "VehicleInsurance",
                 "amount": 0,
                 "frequency": "Monthly"
             },
             {
+                "type": "Travel",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
                 "type": "Fees",
-                "amount": 200,
+                "amount": 0,
                 "frequency": "Monthly"
             },
             {
                 "type": "Entertainment",
-                "amount": 100,
+                "amount": 0,
                 "frequency": "Monthly"
             }
         ],
@@ -330,6 +330,31 @@
         "liabilities": [],
         "otherExpenses": [
             {
+                "type": "OwnerOccupiedExpenses",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Investments",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Other",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "Medical",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "LifeInsurance",
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
                 "type": "AdditionalVehicleExpenses",
                 "amount": 0,
                 "frequency": "Monthly"
@@ -340,34 +365,13 @@
                 "frequency": "Monthly"
             },
             {
-                "type": "Investments",
-                "amount": 0,
-                "frequency": "Monthly"
-            },
-            {
-                "type": "LifeInsurance",
-                "amount": 0,
-                "frequency": "Monthly"
-            },
-            {
-                "type": "Medical",
-                "amount": 0,
-                "frequency": "Monthly"
-            },
-            {
-                "type": "OwnerOccupiedExpenses",
-                "amount": 0,
-                "frequency": "Monthly"
-            },
-            {
-                "type": "Other",
-                "description": "Test description",
-                "amount": 100,
-                "frequency": "Monthly"
-            },
-            {
                 "type": "AlimonyPayment",
-                "amount": 100,
+                "amount": 0,
+                "frequency": "Monthly"
+            },
+            {
+                "type": "AfterPay",
+                "amount": 0,
                 "frequency": "Monthly"
             },
             {
@@ -382,7 +386,7 @@
             },
             {
                 "type": "PrivateSchoolFees",
-                "amount": 100,
+                "amount": 0,
                 "frequency": "Monthly"
             }
         ]

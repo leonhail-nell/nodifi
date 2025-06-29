@@ -43,17 +43,17 @@ describe('Expenses', () => {
     cy.contains('h2', 'Expenses').should('exist');
     cy.contains('Monthly Household Living Expenses').should('exist');
 
-    cy.getByName('foodAndClothing').clear();
-    cy.getByName('foodAndClothing').type('100');
+    cy.getByName('otherGeneralLiving.groceriesFoodAndAlcohol').clear();
+    cy.getByName('otherGeneralLiving.groceriesFoodAndAlcohol').type('100');
 
-    cy.getByName('transport').clear().type('100');
-    cy.getByName('utilitiesAndRates').clear().type('100');
-    cy.getByName('lifestyle').clear().type('100');
-    cy.getByName('tvAndCommunication').clear().type('100');
-    cy.getByName('childCareFees').clear().type('100');
-    cy.getByName('familyMaintenance').clear().type('100');
-    cy.getByName('insurance').clear().type('100');
-    cy.getByName('education').clear().type('100');
-    cy.getByName('otherLivingExpenses').clear().type('100');
+    cy.getByName('vehicleRunningCosts.motorVehicleMaintenance').clear().type('100');
+    cy.getByName('utilitiesAndCommunications.electricity').clear().type('100');
+    cy.getByName('otherGeneralLiving.recreationAndEntertainment').clear().type('100');
+    cy.getByName('utilitiesAndCommunications.phoneAndInternet').clear().type('100');
+    cy.getByName('education.earlyChildhoodEducation').clear().type('100');
+    cy.getByName('otherGeneralLiving.familyMaintenance').clear().type('100');
+    cy.getByName('insurances.homeAndContentsInsurance').clear().type('100');
+    cy.getByName('education.publicSchooling').clear().type('100');
+    cy.getByName('otherGeneralLiving.otherGeneralLiving').clear().type('100');
   });
 });

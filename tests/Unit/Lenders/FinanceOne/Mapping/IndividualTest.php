@@ -44,6 +44,7 @@ it('correctly maps benefit and income type', function () {
 });
 
 it('excludes expenses that has liabilities', function () {
+    $this->application->expenses->first->isLivingExpenses()->livingExpenses()->delete();
     $this->application->primaryApplicant()->expenses()->delete();
 
     $this->application->primaryApplicant()->expenses()->saveMany([
@@ -66,6 +67,7 @@ it('excludes expenses that has liabilities', function () {
 });
 
 it('doesnt doubled up the expenses in liabilities', function () {
+    $this->application->expenses->first->isLivingExpenses()->livingExpenses()->delete();
     $this->application->primaryApplicant()->expenses()->delete();
     $this->application->primaryApplicant()->liabilities()->delete();
 

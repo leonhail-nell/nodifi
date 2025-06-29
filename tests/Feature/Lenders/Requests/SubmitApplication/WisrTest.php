@@ -131,6 +131,7 @@ it('builds rate estimate request from application personal no expenses', functio
     $application->getPrimaryPerson()->update([
         'first_name' => 'Platinum',
     ]);
+    $application->expenses->first->isLivingExpense()->livingExpenses()->delete();
     $application->expenses()->delete();
 
     wisrRateEstimateRequestFromApplication($application);

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use Illuminate\Support\Collection;
+
 enum LivingExpenseType: string
 {
     case BodyCorporateStrataLandTax = 'Body Corporate, Strata, Land Tax';
@@ -100,5 +102,83 @@ enum LivingExpenseType: string
             'living_education' => self::PublicSchooling,
             default => self::OtherGeneralLiving,
         };
+    }
+
+    /** @return \Illuminate\Support\Collection<self> */
+    public static function propertyExpenses(): Collection
+    {
+        return collect([
+            self::OwnerOccupiedPropertyMaintenance,
+            self::OwnerOccupiedCouncilRates,
+            self::InvestmentPropertyMaintenance,
+            self::InvestmentPropertyCouncilRates,
+            self::BodyCorporateStrataLandTax,
+        ]);
+    }
+
+    /** @return \Illuminate\Support\Collection<self> */
+    public static function utilitiesAndCommunications(): Collection
+    {
+        return collect([
+            self::Electricity,
+            self::Gas,
+            self::Water,
+            self::PhoneAndInternet,
+            self::PayTvAndStreamingServices,
+        ]);
+    }
+
+    /** @return \Illuminate\Support\Collection<self> */
+    public static function insurances(): Collection
+    {
+        return collect([
+            self::HomeAndContentsInsurance,
+            self::MotorVehicleInsurance,
+            self::OtherVehicleInsurance,
+            self::HealthInsurance,
+            self::SicknessAccidentIncomeLifeInsurance,
+            self::OtherInsurance,
+        ]);
+    }
+
+    /** @return \Illuminate\Support\Collection<self> */
+    public static function education(): Collection
+    {
+        return collect([
+            self::EarlyChildhoodEducation,
+            self::PublicSchooling,
+            self::PrivateSchooling,
+            self::HigherEducationAndCourses,
+        ]);
+    }
+
+    /** @return \Illuminate\Support\Collection<self> */
+    public static function vehicleRunningCosts(): Collection
+    {
+        return collect([
+            self::MotorVehicleRegistration,
+            self::MotorVehicleMaintenance,
+            self::MotorVehicleFuel,
+            self::OtherVehicleRegistration,
+            self::OtherVehicleMaintenance,
+            self::OtherVehicleFuel,
+        ]);
+    }
+
+    /** @return \Illuminate\Support\Collection<self> */
+    public static function otherGeneralLiving(): Collection
+    {
+        return collect([
+            self::GroceriesFoodAndAlcohol,
+            self::ClothingAndPersonalCare,
+            self::MedicalAndHealth,
+            self::RecreationAndEntertainment,
+            self::HolidaysAndTravel,
+            self::Gambling,
+            self::PublicTransportAndParking,
+            self::PetCare,
+            self::FamilyMaintenance,
+            self::OtherGeneralLiving,
+        ]);
     }
 }

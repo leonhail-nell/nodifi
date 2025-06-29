@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\LivingExpenseType;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\MoneyPlace\Enum\CovidImpact;
 use App\Lenders\Integrations\MoneyPlace\Enum\Industry;
@@ -12,6 +13,7 @@ use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
+use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
@@ -172,18 +174,36 @@ it('omits the asset seller name and asset seller email when vendor known is yes'
 
 it('correctly computes the sum of expenses fixed', function () {
     $application = $this->traveler->getApplication();
-    $application->primaryApplicant()->expenses->first->isLivingExpenses()->update([
-        'living_food_and_clothing' => 265,
-        'living_transport' => 123,
-        'living_utilities_and_rates' => 200,
-        'living_lifestyle' => 100,
-        'living_tv_and_communications' => 100,
-        'living_child_care_fees' => 100,
-        'living_family_maintenance' => 100,
-        'living_insurance' => 100,
-        'living_education' => 100,
-        'living_other_living_expenses' => 100,
-    ]);
+
+    /** @var \App\Models\Application\Expense $livingExpenses */
+    $livingExpenses = $application->primaryApplicant()->expenses->first(fn (Expense $e) => $e->isLivingExpenses());
+
+    $livingExpenses->livingExpenses()->updateOrCreate(
+        attributes: ['type' => LivingExpenseType::GroceriesFoodAndAlcohol],
+        values: [
+            'type' => LivingExpenseType::GroceriesFoodAndAlcohol,
+            'amount' => Money::make(265.00),
+            'frequency' => App\Nodifi\Enum\Values\Frequency::monthly(),
+        ]
+    );
+
+    $livingExpenses->livingExpenses()->updateOrCreate(
+        attributes: ['type' => LivingExpenseType::MotorVehicleMaintenance],
+        values: [
+            'type' => LivingExpenseType::MotorVehicleMaintenance,
+            'amount' => Money::make(123.00),
+            'frequency' => App\Nodifi\Enum\Values\Frequency::monthly(),
+        ]
+    );
+
+    $livingExpenses->livingExpenses()->updateOrCreate(
+        attributes: ['type' => LivingExpenseType::Electricity],
+        values: [
+            'type' => LivingExpenseType::Electricity,
+            'amount' => Money::make(200.00),
+            'frequency' => App\Nodifi\Enum\Values\Frequency::monthly(),
+        ]
+    );
 
     $submitApp = SubmitApplication::fromApplication($application)->toArray();
 
@@ -270,6 +290,7 @@ it('correctly sets the employment details for self employed', function () {
 it('omits credit cards and loans when application has no liabilities', function () {
     $application = $this->traveler->getApplication();
     $application->primaryApplicant()->liabilities()->delete();
+    $application->primaryApplicant()->expenses->first(fn (Expense $e) => $e->isLivingExpenses())->livingExpenses()->delete();
     $application->primaryApplicant()->expenses()->delete();
 
     $application->primaryApplicant()->expenses()->save(

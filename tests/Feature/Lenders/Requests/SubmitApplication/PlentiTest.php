@@ -96,6 +96,7 @@ it('builds request from application personal no previous address', function (): 
 
 it('builds request from application personal no expenses', function (): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_UNSECURED_PLENTI);
+    $application->expenses->first->isLivingExpenses()->livingExpenses()->delete();
     $application->expenses()->delete();
 
     plentiRequestFromApplication($application);
@@ -192,6 +193,7 @@ it('correctly set housing ownership status with no mortgage investment', functio
 ): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
     $application->primaryApplicant()->liabilities()->delete();
+    $application->expenses->first->isLivingExpenses()->livingExpenses()->delete();
     $application->primaryApplicant()->expenses()->delete();
     $application->primaryApplicant()->occupancies->first->isCurrent()->update([
         'residential_situation' => (string) $residentialSituation(),
@@ -208,6 +210,7 @@ it('correctly set housing ownership status with mortgage investment', function (
 ): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
     $application->primaryApplicant()->liabilities()->delete();
+    $application->expenses->first->isLivingExpenses()->livingExpenses()->delete();
     $application->primaryApplicant()->expenses()->delete();
 
     $application->primaryApplicant()->liabilities()->save(

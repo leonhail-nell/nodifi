@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant\FinancialDetails;
 
+use App\Enums\LivingExpenseType;
 use App\Models\Application\Expense;
 use App\Nodifi\Money\Money;
 use Spatie\DataTransferObject\DataTransferObject;
@@ -64,21 +65,72 @@ final class LivingExpensesMonthly extends DataTransferObject
     public static function fromModel(Expense $expense): self
     {
         return new self([
-            'additionalExpensesOther' => $expense->living_other_living_expenses,
-            'carHomeInsurance' => $expense->lender_wisr_living_car_home_insurance,
-            'carMotorbikeRegistration' => $expense->lender_wisr_living_car_motorbike_registration,
-            'clothing' => $expense->lender_wisr_living_clothing,
-            'councilRates' => $expense->lender_wisr_living_council_rates,
-            'entertainment' => $expense->lender_wisr_living_entertainment,
-            'generalExpensesOther' => $expense->lender_wisr_living_basic,
-            'groceriesAlcoholCigarettes' => $expense->lender_wisr_living_household,
-            'healthInsurance' => $expense->lender_wisr_living_health_insurance,
-            'petrolMaintenance' => $expense->lender_wisr_living_petrol_maintenance,
-            'phoneInternet' => $expense->lender_wisr_living_phone_internet,
-            'privateEducation' => $expense->living_education,
-            'secondCarMotorbike' => $expense->lender_wisr_living_second_car_motorbike,
-            'transportationOther' => $expense->lender_wisr_living_transportation_other,
-            'utilities' => $expense->lender_wisr_living_utilities,
+            'additionalExpensesOther' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::PayTvAndStreamingServices,
+                LivingExpenseType::SicknessAccidentIncomeLifeInsurance,
+                LivingExpenseType::OtherInsurance,
+                LivingExpenseType::Gambling,
+            ]),
+            'carHomeInsurance' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::HomeAndContentsInsurance,
+                LivingExpenseType::MotorVehicleInsurance,
+                LivingExpenseType::OtherVehicleInsurance,
+            ]),
+            'carMotorbikeRegistration' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::MotorVehicleRegistration,
+            ]),
+            'clothing' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::ClothingAndPersonalCare,
+            ]),
+            'councilRates' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::OwnerOccupiedCouncilRates,
+                LivingExpenseType::InvestmentPropertyCouncilRates,
+            ]),
+            'entertainment' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::RecreationAndEntertainment,
+                LivingExpenseType::HolidaysAndTravel,
+            ]),
+            'generalExpensesOther' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::OwnerOccupiedPropertyMaintenance,
+                LivingExpenseType::InvestmentPropertyMaintenance,
+                LivingExpenseType::BodyCorporateStrataLandTax,
+                LivingExpenseType::MedicalAndHealth,
+                LivingExpenseType::PetCare,
+                LivingExpenseType::FamilyMaintenance,
+                LivingExpenseType::OtherGeneralLiving,
+                LivingExpenseType::EarlyChildhoodEducation,
+                LivingExpenseType::PublicSchooling,
+                LivingExpenseType::HigherEducationAndCourses,
+            ]),
+            'groceriesAlcoholCigarettes' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::GroceriesFoodAndAlcohol,
+            ]),
+            'healthInsurance' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::HealthInsurance,
+            ]),
+            'petrolMaintenance' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::MotorVehicleMaintenance,
+                LivingExpenseType::MotorVehicleFuel,
+            ]),
+            'phoneInternet' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::PhoneAndInternet,
+            ]),
+            'privateEducation' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::PrivateSchooling,
+            ]),
+            'secondCarMotorbike' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::OtherVehicleRegistration,
+                LivingExpenseType::OtherVehicleMaintenance,
+                LivingExpenseType::OtherVehicleFuel,
+            ]),
+            'transportationOther' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::PublicTransportAndParking,
+            ]),
+            'utilities' => $expense->sumLivingExpenseTypes([
+                LivingExpenseType::Electricity,
+                LivingExpenseType::Gas,
+                LivingExpenseType::Water,
+            ]),
         ]);
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Lenders\Integrations\NowFinance;
 
+use App\Enums\LivingExpenseType;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\CommonHelper;
 use App\Lenders\Integrations\NowFinance\Enum\StreetType;
@@ -221,21 +222,14 @@ trait NowFinance
 
     public function getLivingExpensesDetails($expenses, $enums)
     {
-        $livingExpenses = $expenses->filter->isLivingExpenses()->mapWithKeys(fn ($expense) => [
-            'general_wellbeing' => $this->getSharedLivingExpenseAmount(
-                $expense->people->count(),
-                $expense->living_food_and_clothing + $expense->living_lifestyle + $expense->living_insurance
-            ),
-            'residence_cost' => $this->getSharedLivingExpenseAmount(
-                $expense->people->count(),
-                $expense->living_utilities_and_rates + $expense->living_tv_and_communications
-            ),
-            'transport_insurance' => $this->getSharedLivingExpenseAmount($expense->people->count(), $expense->living_transport),
-            'other_living_expenses' => $this->getSharedLivingExpenseAmount(
-                $expense->people->count(),
-                $expense->living_child_care_fees + $expense->living_family_maintenance + $expense->living_education + $expense->living_other_living_expenses
-            ),
-        ]);
+        $livingExpenses = $expenses->filter->isLivingExpenses()->mapWithKeys(function (Expense $expense) {
+            return [
+                'general_wellbeing' => $this->getGeneralWellbeingLivingExpenses($expense),
+                'residence_cost' => $this->getResidenceCostLivingExpenses($expense),
+                'transport_insurance' => $this->getTransportInsuranceLivingExpenses($expense),
+                'other_living_expenses' => $this->getOtherLivingExpenses($expense),
+            ];
+        });
 
         $monthlyRentalExpenses = (int) ceil($expenses
             ->filter(fn ($expense) => in_array($expense->kind->name, $enums['monthly_rental_repayments']))
@@ -371,11 +365,11 @@ trait NowFinance
         ];
     }
 
-    private function getSharedLivingExpenseAmount($sharedCount, $sumLivingExpenses): int
+    private function getSharedLivingExpenseAmount(int $sharedCount, Money $sumLivingExpenses): int
     {
-        return (int) ceil(Money::make($sumLivingExpenses)
+        return (int) ceil($sumLivingExpenses
             ->toRational()
-            ->dividedBy($sharedCount)
+            ->dividedBy($sharedCount === 0 ? 1 : $sharedCount)
             ->toMoney()
             ->toFloat());
     }
@@ -387,5 +381,56 @@ trait NowFinance
         }
 
         return data_get($states, $occupancy->address->state);
+    }
+
+    private function getGeneralWellbeingLivingExpenses(Expense $expense): int
+    {
+        return $this->getSharedLivingExpenseAmount(
+            sharedCount: $expense->people->count(),
+            sumLivingExpenses: $expense->sumLivingExpenseTypes([
+                LivingExpenseType::GroceriesFoodAndAlcohol,
+                LivingExpenseType::ClothingAndPersonalCare,
+                LivingExpenseType::MedicalAndHealth,
+                LivingExpenseType::RecreationAndEntertainment,
+                LivingExpenseType::HolidaysAndTravel,
+            ])
+        );
+    }
+
+    private function getResidenceCostLivingExpenses(Expense $expense): int
+    {
+        return $this->getSharedLivingExpenseAmount(
+            sharedCount: $expense->people->count(),
+            sumLivingExpenses: $expense->sumLivingExpenseTypes([
+                ...LivingExpenseType::propertyExpenses(),
+                ...LivingExpenseType::utilitiesAndCommunications(),
+            ])
+        );
+    }
+
+    private function getTransportInsuranceLivingExpenses(Expense $expense): int
+    {
+        return $this->getSharedLivingExpenseAmount(
+            sharedCount: $expense->people->count(),
+            sumLivingExpenses: $expense->sumLivingExpenseTypes([
+                ...LivingExpenseType::insurances(),
+                ...LivingExpenseType::vehicleRunningCosts(),
+                LivingExpenseType::PublicTransportAndParking,
+            ])
+        );
+    }
+
+    private function getOtherLivingExpenses(Expense $expense): int
+    {
+        return $this->getSharedLivingExpenseAmount(
+            sharedCount: $expense->people->count(),
+            sumLivingExpenses: $expense->sumLivingExpenseTypes([
+                ...LivingExpenseType::education(),
+                LivingExpenseType::Gambling,
+                LivingExpenseType::PetCare,
+                LivingExpenseType::FamilyMaintenance,
+                LivingExpenseType::OtherGeneralLiving,
+            ])
+        );
     }
 }

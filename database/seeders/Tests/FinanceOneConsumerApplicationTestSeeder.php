@@ -15,6 +15,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Lender;
 use App\Models\Application\Liability;
+use App\Models\Application\LivingExpense;
 use App\Models\Application\Loan;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Part;
@@ -296,6 +297,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         $currentAddress->incomes()->save($income4);
 
         // Expenses
+        /** @var \App\Models\Application\Expense $expense1 */
         $expense1 = $primary->expenses()->save(
             Expense::factory()->livingExpenses()->create()
         );
@@ -314,6 +316,21 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         $expense6 = $secondary->expenses()->save(
             Expense::factory()->livingExpenses()->create()
         );
+
+        // Attach new format living expenses
+        $expense1->livingExpenses()->saveMany([
+            LivingExpense::factory()->groceriesFoodAndAlcohol()->make(),
+            LivingExpense::factory()->motorVehicleMaintenance()->make(),
+            LivingExpense::factory()->electricity()->make(),
+            LivingExpense::factory()->recreationAndEntertainment()->make(),
+            LivingExpense::factory()->phoneAndInternet()->make(),
+            LivingExpense::factory()->earlyChildhoodEducation()->make(),
+            LivingExpense::factory()->familyMaintenance()->make(),
+            LivingExpense::factory()->homeAndContentsInsurance()->make(),
+            LivingExpense::factory()->publicSchooling()->make(),
+            LivingExpense::factory()->otherGeneralLiving()->make(),
+        ]);
+
         $application->expenses()->save($expense1);
         $application->expenses()->save($expense2);
         $application->expenses()->save($expense3);

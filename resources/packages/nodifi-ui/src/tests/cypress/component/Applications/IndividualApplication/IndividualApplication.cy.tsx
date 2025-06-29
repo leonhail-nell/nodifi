@@ -634,29 +634,29 @@ describe('Individual application', () => {
     cy.contains('h2', 'Expenses').should('exist');
     cy.contains('Monthly Household Living Expenses').should('exist');
 
-    cy.getByName('foodAndClothing').clear();
-    cy.getByName('foodAndClothing').type('100');
+    cy.getByName('otherGeneralLiving.groceriesFoodAndAlcohol').clear();
+    cy.getByName('otherGeneralLiving.groceriesFoodAndAlcohol').type('100');
 
-    cy.getByName('transport').clear().type('100');
-    cy.getByName('utilitiesAndRates').clear().type('100');
-    cy.getByName('lifestyle').clear().type('100');
-    cy.getByName('tvAndCommunication').clear().type('100');
-    cy.getByName('childCareFees').clear().type('100');
-    cy.getByName('familyMaintenance').clear().type('100');
-    cy.getByName('insurance').clear().type('100');
-    cy.getByName('education').clear().type('100');
-    cy.getByName('otherLivingExpenses').clear().type('100');
+    cy.getByName('vehicleRunningCosts.motorVehicleMaintenance').clear().type('100');
+    cy.getByName('utilitiesAndCommunications.electricity').clear().type('100');
+    cy.getByName('otherGeneralLiving.recreationAndEntertainment').clear().type('100');
+    cy.getByName('utilitiesAndCommunications.phoneAndInternet').clear().type('100');
+    cy.getByName('education.earlyChildhoodEducation').clear().type('100');
+    cy.getByName('otherGeneralLiving.familyMaintenance').clear().type('100');
+    cy.getByName('insurances.homeAndContentsInsurance').clear().type('100');
+    cy.getByName('education.publicSchooling').clear().type('100');
+    cy.getByName('otherGeneralLiving.otherGeneralLiving').clear().type('100');
 
-    cy.getByName('foodAndClothing').should('have.value', '100');
-    cy.getByName('transport').should('have.value', '100');
-    cy.getByName('utilitiesAndRates').should('have.value', '100');
-    cy.getByName('lifestyle').should('have.value', '100');
-    cy.getByName('tvAndCommunication').should('have.value', '100');
-    cy.getByName('childCareFees').should('have.value', '100');
-    cy.getByName('familyMaintenance').should('have.value', '100');
-    cy.getByName('insurance').should('have.value', '100');
-    cy.getByName('education').should('have.value', '100');
-    cy.getByName('otherLivingExpenses').should('have.value', '100');
+    cy.getByName('otherGeneralLiving.groceriesFoodAndAlcohol').should('have.value', '100');
+    cy.getByName('vehicleRunningCosts.motorVehicleMaintenance').should('have.value', '100');
+    cy.getByName('utilitiesAndCommunications.electricity').should('have.value', '100');
+    cy.getByName('otherGeneralLiving.recreationAndEntertainment').should('have.value', '100');
+    cy.getByName('utilitiesAndCommunications.phoneAndInternet').should('have.value', '100');
+    cy.getByName('education.earlyChildhoodEducation').should('have.value', '100');
+    cy.getByName('otherGeneralLiving.familyMaintenance').should('have.value', '100');
+    cy.getByName('insurances.homeAndContentsInsurance').should('have.value', '100');
+    cy.getByName('education.publicSchooling').should('have.value', '100');
+    cy.getByName('otherGeneralLiving.otherGeneralLiving').should('have.value', '100');
 
     cy.contains('$ 1,000').should('exist');
 

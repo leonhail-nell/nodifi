@@ -32,7 +32,7 @@ it("maps bank statement values to the application's living expenses", function (
     );
 
     $expense->livingExpenses()->save(LivingExpense::factory()
-        ->electricityBill()
+        ->electricity()
         ->make()
     );
 
@@ -105,7 +105,7 @@ it("maps bank statement values to a person's living expenses when a `personId` i
     );
 
     $expense->livingExpenses()->save(LivingExpense::factory()
-        ->electricityBill()
+        ->electricity()
         ->make()
     );
 
@@ -139,7 +139,7 @@ it("maps bank statement values to a person's living expenses when a `personId` i
     );
 
     $personExpense->livingExpenses()->save(LivingExpense::factory()
-        ->electricityBill()
+        ->electricity()
         ->make([
             'amount' => 400,
         ])

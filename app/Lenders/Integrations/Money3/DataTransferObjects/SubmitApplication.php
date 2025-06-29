@@ -16,7 +16,6 @@ use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Money\Money;
 use App\User;
-use Illuminate\Support\Collection;
 
 final class SubmitApplication extends DataTransferObject
 {
@@ -179,26 +178,29 @@ final class SubmitApplication extends DataTransferObject
      */
     private static function mapLivingExpenses(Application $application)
     {
-        $livingExpense = $application->expenses->first->isLivingExpenses();
+        $livingExpense = $application
+            ->expenses
+            ->first(fn (ExpenseModel $expense) => $expense->isLivingExpenses());
 
-        return collect($livingExpense->only([
-            'living_food_and_clothing',
-            'living_transport',
-            'living_utilities_and_rates',
-            'living_lifestyle',
-            'living_tv_and_communications',
-            'living_child_care_fees',
-            'living_family_maintenance',
-            'living_insurance',
-            'living_education',
-            'living_other_living_expenses',
-        ]))
-            ->groupBy(fn ($_, $field) => ExpenseType::fromFieldNamed($field)->value)
-            ->map(fn (Collection $amounts, $type) => Expense::fromLivingExpense($livingExpense)
-                ->setId($livingExpense->id, (string) $type)
-                ->setAmount($amounts->filter()->bcsum())
-                ->setExpenseType((string) $type))
+        // Even if living expenses are not found we still want to map all the other expenses
+        // such as accomodation expenses.
+        if (blank($livingExpense)) {
+            return self::mapExpenses($application);
+        }
+
+        return collect(ExpenseType::mapToNodifiLivingExpenseTypes())
+            ->map(function (array $livingExpenseTypes, string $type) use ($livingExpense) {
+                $amount = $livingExpense->sumLivingExpenseTypes($livingExpenseTypes);
+
+                return $amount->isPositive()
+                    ? Expense::fromLivingExpense($livingExpense)
+                        ->setId($livingExpense->id, $type)
+                        ->setAmount($livingExpense->sumLivingExpenseTypes($livingExpenseTypes)->toFloat())
+                        ->setExpenseType($type)
+                    : null;
+            })
             ->merge(self::mapExpenses($application))
+            ->filter()
             ->values()
             ->toArray();
     }

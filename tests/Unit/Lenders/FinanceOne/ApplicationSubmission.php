@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lenders\FinanceOne;
 
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
 use Database\Seeders\Tests\FinanceOneConsumerApplicationTestSeeder;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\Concerns\MocksSnowflakes;
@@ -26,5 +27,10 @@ abstract class ApplicationSubmission extends TenantedTestCase
         $this->seed(FinanceOneConsumerApplicationTestSeeder::class);
 
         $this->application = Application::firstWhere('guid', FinanceOneConsumerApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
+    }
+
+    protected function cleanupNewLivingExpenses(Application $application): void
+    {
+        $application->expenses->first(fn (Expense $e) => $e->isLivingExpenses())->livingExpenses()->delete();
     }
 }

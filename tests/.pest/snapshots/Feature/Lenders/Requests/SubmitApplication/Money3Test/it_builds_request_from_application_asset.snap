@@ -247,32 +247,14 @@
     },
     "expenses": [
         {
-            "amount": 300,
-            "expenseType": "Food and Entertainment",
+            "amount": 500,
+            "expenseType": "Other Expenses",
             "frequency": "Monthly",
             "isCurrent": true
         },
         {
             "amount": 100,
-            "expenseType": "Travel Expenses",
-            "frequency": "Monthly",
-            "isCurrent": true
-        },
-        {
-            "amount": 100,
-            "expenseType": "Rates",
-            "frequency": "Monthly",
-            "isCurrent": true
-        },
-        {
-            "amount": 100,
-            "expenseType": "Child Care",
-            "frequency": "Monthly",
-            "isCurrent": true
-        },
-        {
-            "amount": 100,
-            "expenseType": "Child\/Spouse Maintenance",
+            "expenseType": "Home and Utility",
             "frequency": "Monthly",
             "isCurrent": true
         },
@@ -284,7 +266,13 @@
         },
         {
             "amount": 200,
-            "expenseType": "Other Expenses",
+            "expenseType": "Food and Entertainment",
+            "frequency": "Monthly",
+            "isCurrent": true
+        },
+        {
+            "amount": 100,
+            "expenseType": "Child\/Spouse Maintenance",
             "frequency": "Monthly",
             "isCurrent": true
         },

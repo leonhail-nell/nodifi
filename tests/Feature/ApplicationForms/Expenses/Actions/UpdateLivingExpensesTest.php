@@ -45,7 +45,7 @@ it('saves new living expenses', function () {
 it('saves existing living expenses', function () {
     $expense = Application\Expense::factory()
         ->livingExpenses()
-        ->has(Application\LivingExpense::factory()->electricityBill())
+        ->has(Application\LivingExpense::factory()->quarterlyElectricity())
         ->create();
 
     (new UpdateLivingExpenses())->__invoke(
@@ -320,12 +320,12 @@ it('normalises the frequencies of living expenses when updating the total', func
 it('does not update living expenses that are not attached to the expense', function () {
     $expense = Application\Expense::factory()
         ->livingExpenses()
-        ->has(Application\LivingExpense::factory()->electricityBill())
+        ->has(Application\LivingExpense::factory()->quarterlyElectricity())
         ->create();
 
     $otherExpense = Application\Expense::factory()
         ->livingExpenses()
-        ->has(Application\LivingExpense::factory()->electricityBill())
+        ->has(Application\LivingExpense::factory()->quarterlyElectricity())
         ->create();
 
     (new UpdateLivingExpenses())->__invoke(

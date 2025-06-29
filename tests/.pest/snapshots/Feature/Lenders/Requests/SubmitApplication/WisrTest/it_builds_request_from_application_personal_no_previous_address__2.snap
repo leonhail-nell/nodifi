@@ -91,21 +91,21 @@
                     }
                 ],
                 "livingExpensesMonthly": {
-                    "additionalExpensesOther": 100,
-                    "carHomeInsurance": 0,
+                    "additionalExpensesOther": 0,
+                    "carHomeInsurance": 100,
                     "carMotorbikeRegistration": 0,
                     "clothing": 0,
                     "councilRates": 0,
-                    "entertainment": 0,
-                    "generalExpensesOther": 0,
-                    "groceriesAlcoholCigarettes": 0,
+                    "entertainment": 100,
+                    "generalExpensesOther": 400,
+                    "groceriesAlcoholCigarettes": 100,
                     "healthInsurance": 0,
-                    "petrolMaintenance": 0,
-                    "phoneInternet": 0,
-                    "privateEducation": 100,
+                    "petrolMaintenance": 100,
+                    "phoneInternet": 100,
+                    "privateEducation": 0,
                     "secondCarMotorbike": 0,
                     "transportationOther": 0,
-                    "utilities": 0
+                    "utilities": 100
                 },
                 "nonTaxableIncome": {
                     "income": []
@@ -286,7 +286,7 @@
                 },
                 "creditCards": [],
                 "livingExpensesMonthly": {
-                    "additionalExpensesOther": 100,
+                    "additionalExpensesOther": 0,
                     "carHomeInsurance": 0,
                     "carMotorbikeRegistration": 0,
                     "clothing": 0,
@@ -297,7 +297,7 @@
                     "healthInsurance": 0,
                     "petrolMaintenance": 0,
                     "phoneInternet": 0,
-                    "privateEducation": 100,
+                    "privateEducation": 0,
                     "secondCarMotorbike": 0,
                     "transportationOther": 0,
                     "utilities": 0
