@@ -353,6 +353,25 @@ class Plenti extends Institution implements Definitions
         return $this->input['electric_vehicle'] === 'Full Electric' ? static::RATE_LOADINGS['Electric Vehicle Disount'] : 0.0;
     }
 
+    public function maxAllowableLoanSizeDealer(): int
+    {
+        $commercialTier = $this->getCommercialTier();
+
+        return match (true) {
+            $commercialTier === 1 => self::MAX_ALLOWABLE_LOAN_SIZE_TIER_1,
+            $commercialTier === 2 => self::MAX_ALLOWABLE_LOAN_SIZE_TIER_2,
+            $this->input->gstRegisteredTerm > 0 => self::MAX_ALLOWABLE_LOAN_SIZE_GST,
+            default => self::MAX_ALLOWABLE_LOAN_SIZE_DEALER
+        };
+    }
+
+    public function maxAllowableLoanSizePrivate(): int
+    {
+        return ($this->input->vendorType?->isPrivateSale())
+            ? self::MAX_ALLOWABLE_LOAN_SIZE_PRIVATE
+            : self::MAX_ALLOWABLE_LOAN_SIZE_NON_PRIVATE;
+    }
+
     private function getActualRates()
     {
         if ($this->input['loan_product'] == 'Consumer Asset') {
@@ -1284,26 +1303,6 @@ class Plenti extends Institution implements Definitions
         }
 
         return max($tierGST, $tierABN);
-    }
-
-    private function maxAllowableLoanSizeDealer() // G104
-    {
-        // =IF(H103=1,100000,IF(H103=2,75000,IF(H101>0,350000,20000)))
-
-        if ($this->commercialTier == 1) {
-            return 125000;
-        } elseif ($this->commercialTier == 2) {
-            return 100000;
-        } elseif ($this->input['gst_registered_term'] > 0) {
-            return 40000;
-        } else {
-            return 30000;
-        }
-    }
-
-    private function maxAllowableLoanSizePrivate()
-    {
-        return ($this->input['vendor_type'] == 'Private Sale') ? 100000 : 125000;
     }
 
     private function maxAllowableLoan()

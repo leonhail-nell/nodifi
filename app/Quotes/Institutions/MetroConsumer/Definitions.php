@@ -10,7 +10,9 @@ interface Definitions
 
     public const float MIN_BROKER_FEE = 0;
 
-    public const float MONTHLY_ACCOUNT_FEE = 8.8;
+    public const float MONTHLY_ACCOUNT_FEE = 8.0;
+
+    public const float OVERS_RATE = 0.96375;
 
     public const float PPSR = 6;
 

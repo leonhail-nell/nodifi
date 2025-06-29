@@ -4,6 +4,7 @@ namespace App\Quotes\Institutions\AutopayConsumer;
 
 use App\Quotes\Data\Input;
 use App\Quotes\Enums\BrokerType;
+use App\Quotes\Enums\EmploymentType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Models\Rates\AutopayBaseRate;
@@ -119,6 +120,10 @@ class Calculations implements Definitions
             'ageVehicle' => $this->getActualAgeEOT() <= 10 ? 150000 : 100000,
 
             'employment' => ($this->input->termCurrentEmployment === 0 || $this->input->termCurrentEmployment >= 24) ? 150000 : 100000,
+
+            'casuals' => $this->input->employmentType !== EmploymentType::Casual->value
+                ? 150000
+                : ($this->input->isPropertyOwner() ? 100000 : 50000),
         ];
 
         return min($maxLend);

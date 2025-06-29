@@ -76,23 +76,4 @@ describe(MetroConsumer::class, function () {
         '6+ years vehicle age' => ['2017', 'Used', '6+'],
         'No input' => ['', '', '0-2 years'],
     ]);
-
-    it('correctly gets the over rate', function (
-        string $residentialStatus,
-        int $creditScore,
-        float $expected,
-    ) {
-        $metro = new Calculations(Input::fromArray([
-            'residential_status' => $residentialStatus,
-            'has_credit_score' => true,
-            'credit_score_range' => $creditScore,
-        ]));
-
-        expect($metro->oversRate())->toBe($expected);
-    })->with([
-        'Tier 1' => ['Renter - Agent', 800, .95],
-        'Tier 2' => ['Renter - Agent', 600, .90],
-        'Tier 3' => ['Boarder', 0, .90],
-        'No input' => ['', 0, .90],
-    ]);
 });

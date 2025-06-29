@@ -28,4 +28,37 @@ describe(Plenti::class, function () {
         'Plug-in Hybrid' => ['Plug-in Hybrid', 0.0],
         'No inputs' => ['', 0.0],
     ]);
+
+    it('correctly gets max allowable loan size for Private Sale', function (
+        ?string $vendorType,
+        int $expected,
+    ) {
+        $plenti = new Plenti(Input::fromArray([
+            'vendor_type' => $vendorType,
+        ]));
+
+        expect($plenti->maxAllowableLoanSizePrivate())->toBe($expected);
+    })->with([
+        'Private Sale' => ['Private Sale', 100_000],
+        'Non Private Sale' => ['Dealer', 150_000],
+        'No inputs' => [null, 150_000],
+    ]);
+
+    it('correctly gets max allowable loan size for Dealer', function (
+        ?int $abn,
+        ?int $gst,
+        int $expected,
+    ) {
+        $plenti = new Plenti(Input::fromArray([
+            'abn_registered_term' => $abn,
+            'gst_registered_term' => $gst,
+        ]));
+
+        expect($plenti->maxAllowableLoanSizeDealer())->toBe($expected);
+    })->with([
+        'with 5 year ABN registered term' => [5, 3, 150_000],
+        'with 1 year GST registered term' => [3, 1, 100_000],
+        'with just GST registered term' => [null, 3, 40_000],
+        'No inputs' => [null, null, 30_000],
+    ]);
 });

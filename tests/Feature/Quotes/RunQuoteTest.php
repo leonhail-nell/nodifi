@@ -15,7 +15,7 @@ uses(
 beforeEach(function () {
     // Fix time such that all the relative dates, ages, etc. are consistent. This should
     // probably change whenever making updates to calculations from the ultimate calc.
-    test()->travelTo('2025-05-19');
+    test()->travelTo('2025-06-24');
 });
 
 describe(RunQuote::class, function () {
@@ -50,7 +50,7 @@ describe(RunQuote::class, function () {
         'Commercial - Quote 2' => ['commercial_2', ['dynamoney', 'capital', 'metro', 'westpac', 'flexi-commercial', 'anz-other-wheels']],
         'Commercial - Quote 3' => ['commercial_3', ['angle', 'dynamoney', 'capital', 'resimac', 'liberty-commercial', 'flexi-commercial', 'plenti', 'selfco-leasing', 'finance-one-commercial', 'morris', 'azora-commercial']],
         'Commercial - Quote 4' => ['commercial_4', ['azora-commercial']],
-        'Commercial - Quote 5' => ['commercial_5', ['angle', 'pepper', 'dynamoney', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'selfco-leasing', 'azora-commercial']],
+        'Commercial - Quote 5' => ['commercial_5', ['angle', 'pepper', 'dynamoney', 'capital', 'metro', 'resimac', 'westpac', 'flexi-commercial', 'plenti', 'selfco-leasing', 'azora-commercial']],
         'Commercial - Quote 6' => ['commercial_6', ['dynamoney', 'anz-other-wheels']],
         'Commercial - Quote 7' => ['commercial_7', ['dynamoney', 'resimac', 'anz-other-wheels']],
         'Commercial - Quote 8' => ['commercial_8', ['pepper', 'dynamoney', 'capital', 'flexi-commercial', 'selfco-leasing', 'morris']],

@@ -21,10 +21,10 @@ class AutopayConsumer extends Institution implements Definitions
         $knockouts->assessBankrupt($this->input['previous_bankrupt']);
         $knockouts->assessAgeOfAsset($actualTerm = $calc->getActualTerm());
         $knockouts->assessCreditHistory($this->input['credit_history']);
-        $knockouts->assessCreditScore($this->input['credit_score_range']);
+        $knockouts->assessCreditScore($this->input['credit_score_range'], $this->input->employmentType);
         $knockouts->assessTotalLoanAmount($calc->getNaf(), $calc->getMaxLend());
         $knockouts->assessLtv($calc->getLtvOffRetail(), static::MAX_ALLOWABLE_LTV);
-        $knockouts->assessEmployment($this->input['term_current_employment'], $this->input['employment_type']);
+        $knockouts->assessEmployment($this->input->termCurrentEmployment, $this->input->employmentType);
         $knockouts->assessAgeAndTier($this->input['credit_score_range'], $calc->getClientAge());
         $knockouts->assessSaleType($this->input->vendorType);
         $knockouts->assessAcceptableAssets($this->input['asset_type']);

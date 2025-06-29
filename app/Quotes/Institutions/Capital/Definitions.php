@@ -10,7 +10,13 @@ interface Definitions
 
     public const float CHATTEL_MORTGAGE_LENDER_FEE = 500;
 
+    public const float MAX_AGE_AT_EOT_MOTOR_VEHICLE_SECONDARY_ASSET = 15;
+
+    public const float MAX_AGE_AT_EOT_PRIMARY_ASSET = 18;
+
     public const float MAX_ALLOWABLE_LTV = 130;
+
+    public const float MAX_ALLOWABLE_MOTOR_VEHICLE_PRICE = 250_000;
 
     public const float MONTHLY_ACCOUNT_FEE = 0;
 

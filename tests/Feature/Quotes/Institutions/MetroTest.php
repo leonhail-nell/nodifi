@@ -123,4 +123,36 @@ describe(Metro::class, function () {
             2.5,
         ],
     ]);
+
+    it('correctly gets the naf', function (
+        int $amountRequired,
+        int $brokerFee,
+        float $expected,
+    ) {
+        $metro = new Metro(Input::fromArray([
+            'amount_required' => $amountRequired,
+            'requested_broker_fee' => $brokerFee,
+        ]));
+
+        expect($metro->getNAF())->toBe($expected);
+    })->with([
+        'Happy inputs' => [70_000, 990, 70_000.0],
+        'Negative inputs' => [-70_000, -990, -70_000.0],
+        'No inputs' => [0, 0, 0.0],
+    ]);
+
+    it('correctly gets the lender fee', function (
+        int $brokerFee,
+        float $expected,
+    ) {
+        $metro = new Metro(Input::fromArray([
+            'requested_broker_fee' => $brokerFee,
+        ]));
+
+        expect($metro->getLenderFee())->toBe($expected);
+    })->with([
+        'Happy inputs' => [990, 275.0],
+        'Negative inputs' => [-990, 275.0],
+        'No inputs' => [0, 275.0],
+    ]);
 });

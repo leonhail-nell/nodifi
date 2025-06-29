@@ -57,7 +57,13 @@ class Calculations implements Definitions
 
     public function getNAF()
     {
-        return $this->getTotalActualFees() + $this->getActualBrokerFee() + $this->input['amount_required'];
+        $actualBrokerFee = $this->getActualBrokerFee();
+
+        $naf = $this->getTotalActualFees() + $actualBrokerFee + $this->input['amount_required'];
+        $brokerFee = $actualBrokerFee / 11;
+        $discountedBrokerFee = ($actualBrokerFee / 11) * .25;
+
+        return $naf - ($brokerFee + $discountedBrokerFee);
     }
 
     public function getMaxAllowableLTV()
@@ -202,11 +208,6 @@ class Calculations implements Definitions
         };
     }
 
-    public function oversRate(): float
-    {
-        return $this->getRatesRow() === 1 ? .95 : .90;
-    }
-
     private function getRetailValue()
     {
         return (data_get($this->input, 'vehicle_condition') == 'New')
@@ -270,7 +271,7 @@ class Calculations implements Definitions
 
     private function maxRateCommission()
     {
-        return ($this->pvPaymentsMaxRate() - $this->getNAF()) * $this->oversRate();
+        return ($this->pvPaymentsMaxRate() - $this->getNAF()) * self::OVERS_RATE;
     }
 
     private function getMaxPayment()
@@ -285,7 +286,7 @@ class Calculations implements Definitions
 
     private function actualCommission()
     {
-        return (round($this->pvPaymentsActual(), 2) - round($this->getNAF(), 2)) * $this->oversRate();
+        return (round($this->pvPaymentsActual(), 2) - round($this->getNAF(), 2)) * self::OVERS_RATE;
     }
 
     private function actualPayment()
@@ -300,7 +301,7 @@ class Calculations implements Definitions
 
     private function baseRateCommission()
     {
-        return ($this->pvPaymentsMin() - $this->getNAF()) * $this->oversRate();
+        return ($this->pvPaymentsMin() - $this->getNAF()) * self::OVERS_RATE;
     }
 
     private function basePayment()

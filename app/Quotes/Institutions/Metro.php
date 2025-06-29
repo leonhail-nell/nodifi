@@ -246,6 +246,24 @@ class Metro extends Institution implements Definitions
         return $rate;
     }
 
+    public function getNAF(): float
+    {
+        return $this->input['amount_required']
+            + $this->total_actual_lender_fees
+            + ($this->actual_broker_fee / 1.1)
+            + (($this->actual_broker_fee - ($this->actual_broker_fee / 1.1)) * .25);
+    }
+
+    public function getLenderFee(): float
+    {
+        return ($this->actual_broker_fee <= 275)
+            ? self::MINIMUM_LENDER_FEE
+            : min(
+                ($this->actual_broker_fee / 1.1),
+                self::MAXIMUM_LENDER_FEE
+            );
+    }
+
     private function calculateForKnockouts()
     {
         $this->maximum_broker_fee = 495;
@@ -315,33 +333,10 @@ class Metro extends Institution implements Definitions
             $this->brokerage_loading[$key]['earn_rate'] = $earnRate;
             $this->brokerage_loading[$key]['max_earn_net_gst'] = ($naf * ($earnRate / 100));
             $this->brokerage_loading[$key]['lender_rate'] = ($lenderRate * 100 + $baseRate);
-            $this->brokerage_loading[$key]['max_earn_naf'] = ($naf * $this->getMaxEarnNafPercent()[$key] / 100) + $naf + $this->brokerage_loading[$key]['max_earn_net_gst'];
+            $this->brokerage_loading[$key]['max_earn_naf'] = $naf + $this->brokerage_loading[$key]['max_earn_net_gst'] + (($this->brokerage_loading[$key]['max_earn_net_gst'] * .10) * .25);
             $this->brokerage_loading[$key]['max_earn_payment'] = CommonHelper::pmt($this->brokerage_loading[$key]['lender_rate'] / 12, $this->actual_term, $this->brokerage_loading[$key]['max_earn_naf'], $residualAmount, $paymentTerms);
             $this->brokerage_loading[$key]['max_rate_to_customer'] = round(CommonHelper::rate($this->actual_term, $this->brokerage_loading[$key]['max_earn_payment'], $naf, $residualAmount, $paymentTerms) * 12, 2);
         }
-    }
-
-    private function getMaxEarnNafPercent()
-    {
-        return [
-            0,
-            0.0125,
-            0.025,
-            0.0375,
-            0.05,
-            0.0625,
-            0.075,
-            0.0875,
-            0.1,
-            0.1125,
-            0.125,
-            0.1375,
-            0.15,
-            0.1625,
-            0.175,
-            0.1875,
-            0.2,
-        ];
     }
 
     private function getResidualAmount()
@@ -659,13 +654,6 @@ class Metro extends Institution implements Definitions
         return $this->getRetailValue() != 0 ? $this->naf / $this->getRetailValue() : 0;
     }
 
-    private function getNAF()
-    {
-        return $this->input['amount_required'] +
-            $this->actual_broker_fee +
-            $this->total_actual_lender_fees;
-    }
-
     private function getActualBrokerFee()
     {
         return min($this->maximum_broker_fee, $this->input['requested_broker_fee']);
@@ -674,14 +662,6 @@ class Metro extends Institution implements Definitions
     private function getTotalActualFees()
     {
         return ($this->input['vendor_type'] != 'Dealer') ? (static::PPSR + static::PRIVATE_SALE_FEE + $this->getLenderFee()) : $this->getLenderFee();
-    }
-
-    private function getLenderFee()
-    {
-        return max(
-            275,
-            $this->actual_broker_fee
-        );
     }
 
     private function getWritingRateNoMaxEarnRule()
@@ -860,8 +840,6 @@ class Metro extends Institution implements Definitions
 
         $variables['brokerage_gst'] = $variables['actual'];
 
-        $variables['brokerage_multiplier'] = ($variables['brokerage_naf_fee'] * 0.025);
-
         return $variables;
     }
 
@@ -891,7 +869,7 @@ class Metro extends Institution implements Definitions
 
         $variables['lender_rate'] = $baseRate + $percentage['rate_addon'];
 
-        $variables['naf_inc_brokerage'] = ($this->naf * $percentage['brokerage_multiplier'] / 100) + $this->naf + $percentage['brokerage_gst'];
+        $variables['naf_inc_brokerage'] = $this->naf + $percentage['brokerage_gst'] + (($percentage['brokerage_gst'] * .10) * .25);
 
         $variables['payment'] = CommonHelper::pmt($variables['lender_rate'] / 12, $actualTerm, $variables['naf_inc_brokerage'], $residualAmount, $paymentTerms);
 

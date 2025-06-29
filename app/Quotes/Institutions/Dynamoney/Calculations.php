@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions\Dynamoney;
 
+use App\Enums\Quote\AssetType;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
@@ -446,6 +447,9 @@ class Calculations implements Definitions
             'Private Sale' => in_array($this->input->vendorType, [SaleType::privateSale(), SaleType::refinance(), SaleType::saleBuyback()])
                 ? static::RATE_LOADINGS['Private Sale']
                 : 0.0,
+            'Yellow Goods' => $this->input->assetType === AssetType::YellowGoods->value
+                ? static::RATE_LOADINGS['Yellow Goods']
+                : 0.0,
             'Non-property owner' => $this->input->isPropertyOwner() === false
                 ? static::RATE_LOADINGS['Non-property owner']
                 : 0.0,
@@ -465,13 +469,12 @@ class Calculations implements Definitions
 
         $earnRateKeys = array_keys($this->brokerageLoading);
         $lastKey = count($this->brokerageLoading) - 1;
-        $requestedWritingRate = InputHelper::checkInputValue($this->input, 'requested_writing_rate');
         $percentageB = $this->getAsPercentageB();
 
         return [
             'actual' => [
-                'base-rate' => (float) $requestedWritingRate ? $this->getLenderRate() : $percentageB['lender_rate'],
-                'customer-rate' => (float) $requestedWritingRate ? $this->getWritingRate() : $percentageB['customer_rate'],
+                'base-rate' => (float) empty($this->input->brokerageAmount) ? $this->getLenderRate() : $percentageB['lender_rate'],
+                'customer-rate' => (float) empty($this->input->brokerageAmount) ? $this->getWritingRate() : $percentageB['customer_rate'],
             ],
             'base' => [
                 'base-rate' => (float) $this->getBaseRate(),

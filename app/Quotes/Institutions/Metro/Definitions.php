@@ -8,11 +8,15 @@ interface Definitions
 {
     public const float MAX_ALLOWABLE_LTV = 110;
 
+    public const float MINIMUM_LENDER_FEE = 275;
+
+    public const float MAXIMUM_LENDER_FEE = 450;
+
     public const float MONTHLY_ACCOUNT_FEE = 0;
 
     public const float PPSR = 0;
 
-    public const float PRIVATE_SALE_FEE = 110;
+    public const float PRIVATE_SALE_FEE = 100;
 
     /** @var array<string, float> */
     public const array RATE_DISCOUNTS = [

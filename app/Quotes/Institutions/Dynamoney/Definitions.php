@@ -26,6 +26,7 @@ interface Definitions
     public const array RATE_LOADINGS = [
         'Director Score < 500' => 2.0,
         'Private Sale' => 1.0,
+        'Yellow Goods' => 0.5,
         'Non-property owner' => 1.25,
         'ABN/GST age < 24 months' => 2.0,
         'Paid adverse' => 1.0,

@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions;
 
+use App\Enums\Quote\AssetType;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
 use App\Quotes\Institutions\Capital\Definitions;
@@ -163,6 +164,53 @@ class Capital extends Institution implements Definitions
         $knockOuts['Bankrupt'] = $this->getBankruptKnockoutStatus(); // Cant be ex-bankrupt
 
         return $knockOuts;
+    }
+
+    public function getMaxAgeAtEOTAsset(): int
+    {
+        return in_array($this->input->assetType, [
+            AssetType::AgriculturalMachinery->value,
+            AssetType::YellowGoods->value,
+            AssetType::HeavyVehicles->value,
+        ]) ? self::MAX_AGE_AT_EOT_PRIMARY_ASSET : self::MAX_AGE_AT_EOT_MOTOR_VEHICLE_SECONDARY_ASSET;
+    }
+
+    public function getAdjustedAcceptableTermAsset(): float
+    {
+        $ageAtEOT = $this->input->ageAtEndOfTerm();
+        $maxAge = $this->getMaxAgeAtEOTAsset();
+
+        if ($ageAtEOT <= $maxAge) {
+            return min(60, max(0, $this->input->termRequested));
+        }
+
+        $yearsRemaining = $this->input->termInYears() - ($ageAtEOT - $maxAge);
+        $adjustedTerm = $yearsRemaining * 12;
+
+        return min(60, max(0, $adjustedTerm));
+    }
+
+    public function getLowDocLoanSizeByChart(): bool
+    {
+        $assetType = $this->getLenderAssetType();
+        $naf = $this->getNAF();
+
+        return match ($assetType) {
+            'Motor Vehicles',
+            'Primary Assets New' => $naf < 150_000,
+            'Secondary Assets' => $naf < 120_000,
+            'Tertiary Assets' => $naf < 100_000,
+            default => false
+        };
+    }
+
+    public function exceedsMaxAllowedMotorVehiclePrice(): bool
+    {
+        if ($this->input->assetType === AssetType::MotorVehicle->value) {
+            return $this->input->vehiclePurchasePrice <= self::MAX_ALLOWABLE_MOTOR_VEHICLE_PRICE;
+        }
+
+        return true;
     }
 
     private function getCapitalBaseRatesTable(): Collection
@@ -397,31 +445,6 @@ class Capital extends Institution implements Definitions
         return $this->getRateChartNumber() == 5 ? 48 : 60;
     }
 
-    private function getMaxAgeAtEOTAsset($type)
-    {
-        return 15;
-    }
-
-    private function getAdjustedAcceptableTermAsset()
-    {
-        $type = $this->getLenderAssetType();
-
-        $toCompare[] = 0;
-
-        if ((int) InputHelper::getRequestedAgeAtEOT($this->input) <= $this->getMaxAgeAtEOTAsset($type)) {
-            $toCompare[] = $this->input['term_requested'];
-        } else {
-            $toCompare[] = (int) (
-                InputHelper::getTermYears($this->input) - (
-                    InputHelper::getRequestedAgeAtEOT($this->input) -
-                    $this->getMaxAgeAtEOTAsset($type)
-                )
-            ) * 12;
-        }
-
-        return min(60, max($toCompare));
-    }
-
     private function getGSTMinRegistrationStatus()
     {
         // GST reg > 0 or Blank (TODO: Chris to update formula)
@@ -437,9 +460,10 @@ class Capital extends Institution implements Definitions
         $lowDocRequested = $this->getLowDocRequested();
         $lowDocLoanSizeByChart = $this->getLowDocLoanSizeByChart();
         $abnMustBeGreaterThanTwoYrs = $this->getAbnMustBeGreaterThanTwoYrs();
+        $exceedsMaxAllowedMotorVehiclePrice = $this->exceedsMaxAllowedMotorVehiclePrice();
 
         if ($lowDocRequested == 'Yes') {
-            return ($this->input->isPropertyOwner() && $lowDocLoanSizeByChart && $abnMustBeGreaterThanTwoYrs) ? 'Pass' : 'Fail';
+            return ($this->input->isPropertyOwner() && $lowDocLoanSizeByChart && $abnMustBeGreaterThanTwoYrs && $exceedsMaxAllowedMotorVehiclePrice) ? 'Pass' : 'Fail';
         } else {
             return 'Pass';
         }
@@ -459,14 +483,6 @@ class Capital extends Institution implements Definitions
         }
 
         return 'Pass';
-    }
-
-    private function getLowDocLoanSizeByChart()
-    {
-        $asset_type = $this->getLenderAssetType();
-        $naf = $this->getNAF();
-
-        return ($asset_type == 'Motor Vehicles' && $naf < 100000) || $naf < 55000;
     }
 
     private function getAbnMustBeGreaterThanTwoYrs()

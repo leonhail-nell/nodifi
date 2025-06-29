@@ -3,6 +3,7 @@
 namespace App\Quotes\Institutions\AutopayConsumer;
 
 use App\Nodifi\Enum\Values\SaleType;
+use App\Quotes\Enums\EmploymentType;
 
 class KnockOuts
 {
@@ -88,9 +89,15 @@ class KnockOuts
         }
     }
 
-    public function assessCreditScore($creditScore)
+    public function assessCreditScore(int $creditScore, string $employmentType): void
     {
-        $this->creditScore = ($creditScore >= 550 || $creditScore == 0);
+        if ($employmentType === EmploymentType::Casual->value) {
+            $this->creditScore = ($creditScore >= 650 || $creditScore === 0);
+
+            return;
+        }
+
+        $this->creditScore = ($creditScore >= 550 || $creditScore === 0);
     }
 
     public function assessTotalLoanAmount($naf, $maxLend)
@@ -127,21 +134,21 @@ class KnockOuts
         $this->asset = $assetType === 'Motor Vehicle';
     }
 
-    public function assessEmployment($currentEmployment, $employmentType)
+    public function assessEmployment(int $currentEmployment, string $employmentType): void
     {
-        switch ($employmentType) {
-            case 'Full Time':
-                return $this->employment = $currentEmployment > 0 && $currentEmployment < 3 ? false : true;
+        if ($currentEmployment === 0) {
+            $this->employment = true;
 
-            case 'Part Time':
-                return $this->employment = $currentEmployment > 0 && $currentEmployment < 6 ? false : true;
-
-            case 'Self Employed - Sole Trader':
-            case 'Self Employed - Company':
-                return $this->employment = $currentEmployment > 0 && $currentEmployment < 12 ? false : true;
-
-            case 'Casual':
-                return $this->employment;
+            return;
         }
+
+        $this->employment = match ($employmentType) {
+            EmploymentType::FullTime->value => $currentEmployment >= 3,
+            EmploymentType::PartTime->value => $currentEmployment >= 6,
+            EmploymentType::Casual->value,
+            EmploymentType::SelfEmployedCompany->value,
+            EmploymentType::SelfEmployedSoleTrader->value => $currentEmployment >= 12,
+            default => false
+        };
     }
 }

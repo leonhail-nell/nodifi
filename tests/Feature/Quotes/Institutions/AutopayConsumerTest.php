@@ -124,6 +124,27 @@ describe(Calculations::class, function () {
         'Zero inputs' => [0, 150000],
         'Null inputs' => [null, 150000],
     ]);
+
+    it('correctly gets the max lend for casuals', function (
+        ?string $employmentType,
+        ?string $propertyOwner,
+        int $expected,
+    ) {
+        $autopay = new Calculations(Input::fromArray([
+            'client_age' => 35,
+            'employment_type' => $employmentType,
+            'property_owner' => $propertyOwner,
+            'vehicle_year' => 2025,
+            'credit_score_range' => '900',
+        ]));
+
+        expect($autopay->getMaxLend())->toBe($expected);
+    })->with([
+        'A Casual employment with property' => ['Casual', 'Yes', 100000],
+        'A Casual employment but non property owner' => ['Casual', 'No', 50000],
+        'A non casual employment' => ['Full-Time', 'No', 100000],
+        'Null inputs' => [null, null, 100000],
+    ]);
 });
 
 describe(KnockOuts::class, function () {
@@ -137,5 +158,39 @@ describe(KnockOuts::class, function () {
         'Refinance' => ['Refinance', 'Pass'],
         'Private Sale' => ['Private Sale', 'Fail'],
         'No input' => ['', 'Fail'],
+    ]);
+
+    it('correctly assesses credit score', function (
+        ?string $employmentType,
+        int $creditScore,
+        string $expected,
+    ) {
+        $knockouts = new KnockOuts();
+        $knockouts->assessCreditScore($creditScore, $employmentType);
+
+        expect($knockouts->summary())->{'creditScore'}->toBe($expected);
+    })->with([
+        'Casual with minimum 650 credit score' => ['Casual', 650, 'Pass'],
+        'Non casual with minimum 550 credit score' => ['Full-Time', 550, 'Pass'],
+        'Casual with less than 650' => ['Casual', 550, 'Fail'],
+        'Non casual with less than 550 credit score' => ['Full-Time', 500, 'Fail'],
+        'No input' => ['', 0, 'Pass'],
+    ]);
+
+    it('correctly assesses employment', function (
+        ?string $employmentType,
+        int $termCurrentEmployment,
+        string $expected,
+    ) {
+        $knockouts = new KnockOuts();
+        $knockouts->assessEmployment($termCurrentEmployment, $employmentType);
+
+        expect($knockouts->summary())->{'employment'}->toBe($expected);
+    })->with([
+        'Full time with 3 years employment' => ['Full-Time', 3, 'Pass'],
+        'Part time with 6 years employment' => ['Part-Time', 6, 'Pass'],
+        'Casual with 12 years employment' => ['Casual', 12, 'Pass'],
+        'Full time with 1 year employment' => ['Full-Time', 1, 'Fail'],
+        'No input' => ['', 0, 'Pass'],
     ]);
 });

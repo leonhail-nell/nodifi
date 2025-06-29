@@ -87,8 +87,6 @@ class Dynamoney extends Institution implements Definitions
             $output['quotable'] = 'No';
         }
 
-        // dd($knockouts->summary(),$output);
-
         return $output;
     }
 }

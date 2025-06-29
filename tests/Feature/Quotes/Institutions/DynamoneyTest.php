@@ -66,4 +66,18 @@ describe(Dynamoney::class, function () {
         'Tier 4' => ['Other Equipment', 'Computer Hardware', 3],
         'No inputs' => ['', '', 0],
     ]);
+
+    it('correctly include yellow goods asset type in the rate loadings', function (
+        string $assetType,
+        float $expected,
+    ) {
+        $dynamoney = new Calculations(Input::fromArray([
+            'asset_type' => $assetType,
+        ]));
+        expect($dynamoney->getRateLoadingsTable())->{'Yellow Goods'}->toBe($expected);
+    })->with([
+        'Yellow Goods asset' => ['Yellow Goods', 0.5],
+        'Non Yellow Goods asset' => ['Motor Vehicle', 0.0],
+        'No inputs' => ['', 0.0],
+    ]);
 });
