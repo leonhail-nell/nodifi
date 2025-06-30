@@ -7,9 +7,13 @@ namespace App\Models\Application;
 use App\Enums;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property-read \App\Enums\Platform $type
+ */
 class Platform extends Model
 {
     use HasFactory;
@@ -41,5 +45,10 @@ class Platform extends Model
     public function isNodifi(): bool
     {
         return $this->id === Enums\Platform::Nodifi->id();
+    }
+
+    protected function type(): Attribute
+    {
+        return Attribute::get(fn () => Enums\Platform::fromModel($this));
     }
 }

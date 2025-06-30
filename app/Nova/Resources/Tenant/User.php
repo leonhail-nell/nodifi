@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
+use App\Enums\Platform;
 use App\Models\Application\Group;
+use App\Models\Scopes\PlatformUserScope;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Actions\ValidateBrokerSetup;
 use App\Nova\Resource;
@@ -70,6 +72,11 @@ class User extends Resource
         $model->groups()->syncWithoutDetaching($request->group);
     }
 
+    public static function indexQuery(NovaRequest $request, $query)
+    {
+        return $query->withoutGlobalScope(PlatformUserScope::class);
+    }
+
     /**
      * Get the fields displayed by the resource.
      */
@@ -80,6 +87,11 @@ class User extends Resource
 
             Hidden::make('Created By', 'created_by_user_id')
                 ->default(fn ($request) => $request->user()?->id),
+
+            Select::make('Platform')
+                ->required()
+                ->options(array_flip(Platform::options()))
+                ->default(fn () => Platform::Nodifi->value),
 
             Boolean::make('Active')
                 ->filterable()

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Http\Middleware\RedirectTenantNovaLoginToAppLogin;
+use App\Http\Middleware\ResolvePlatformContext;
 use App\Nodifi\Enum\RoleName;
 use App\Nova\Dashboards\Main;
 use App\Nova\Resources\Central\Lender;
@@ -25,6 +26,7 @@ use App\Nova\User;
 use App\Quotes\Nova\Resources\Rates;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Gate;
 use Kaiserkiwi\NovaQueueManagement\Resources\FailedJob;
 use Kaiserkiwi\NovaQueueManagement\Resources\Job;
@@ -149,6 +151,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 InitializeTenancyByDomain::class,
                 RedirectTenantNovaLoginToAppLogin::class,
                 PreventAccessFromTenantDomains::class,
+                ResolvePlatformContext::class,
                 'universal',
                 'web',
                 'nova',
@@ -164,7 +167,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     protected function gate(): void
     {
         Gate::define('viewNova', function ($user) {
-            return tenancy()->initialized ? $user->hasRole('admin') : true;
+            return tenancy()->initialized || Context::has('platform')
+                ? $user->hasRole('admin')
+                : true;
         });
     }
 

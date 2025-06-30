@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
+use App\Enums\Platform;
 use App\Models\Application as Models;
 use App\Nova\Resource;
 use App\Rules\Abn;
@@ -14,6 +15,7 @@ use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
+use Laravel\Nova\Fields\Hidden;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
@@ -70,6 +72,8 @@ class IntroducerGroup extends Resource
                 ->searchable(),
 
             Boolean::make('Active')->filterable()->default(true),
+
+            Hidden::make('Platform')->default(fn () => Platform::IntroducerPortal),
 
             Text::make('SMS Sender Name', 'sms_from_name')
                 ->hideFromIndex()

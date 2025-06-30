@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Platform;
 use App\Models\Application\Connector;
 use App\Models\Application\Group;
 use App\User;
@@ -143,8 +144,7 @@ class UserFactory extends Factory
         return $this->afterCreating(function (User $user) use ($properties) {
             tap(Group::factory()->create($properties), function ($group) use ($user) {
                 $user->groups()->attach($group);
-                $user->defaultGroup()->associate($group);
-                $user->update(['default_group_id' => $group->id]);
+                $user->defaultGroup()->associate($group)->save();
             });
         });
     }
@@ -157,5 +157,29 @@ class UserFactory extends Factory
             ]);
             $user->refresh();
         });
+    }
+
+    public function afx()
+    {
+        return $this->state([
+            'default_group_id' => Group::factory()->afx(),
+            'platform' => Platform::Afx,
+        ]);
+    }
+
+    public function introducer(string $domain = 'pilot.introducer-portal.test')
+    {
+        return $this->state([
+            'default_group_id' => Group::factory()->introducer($domain),
+            'platform' => Platform::IntroducerPortal,
+        ]);
+    }
+
+    public function nodifi()
+    {
+        return $this->state([
+            'default_group_id' => Group::factory()->nodifi(),
+            'platform' => Platform::Nodifi,
+        ]);
     }
 }

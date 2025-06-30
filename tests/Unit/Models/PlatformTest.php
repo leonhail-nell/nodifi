@@ -6,7 +6,7 @@ use App\Enums;
 use App\Models\Application\Platform;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class)->group('Platforms');
+uses(TenantedTestCase::class)->group('Platform');
 
 describe(Platform::class, function () {
     it('identifies configured platforms', function (Enums\Platform $platform, bool $isNodifi, bool $isAfx, bool $isIntroducer) {
@@ -15,7 +15,8 @@ describe(Platform::class, function () {
         ]))
             ->isNodifi()->toBe($isNodifi)
             ->isAfx()->toBe($isAfx)
-            ->isIntroducer()->toBe($isIntroducer);
+            ->isIntroducer()->toBe($isIntroducer)
+            ->type->toBe($platform);
     })->with([
         'Nodifi' => [Enums\Platform::Nodifi, true, false, false],
         'AFX' => [Enums\Platform::Afx, false, true, false],

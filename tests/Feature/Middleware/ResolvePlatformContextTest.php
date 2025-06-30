@@ -3,9 +3,12 @@
 declare(strict_types=1);
 
 use App\Enums\Platform;
+use App\Http\Controllers\PlatformController;
 use App\Http\Middleware\ResolvePlatformContext;
 use Database\Seeders\PlatformsSeeder;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\get;
 
 uses(TenantedTestCase::class)->group('Platform');
 
@@ -69,5 +72,13 @@ describe(ResolvePlatformContext::class, function () {
 
         $this->call('GET', 'http://copilot.introducer-portal.test/login')
             ->assertOk();
+    });
+
+    it('handles an unexpected request to the platform controller', function () {
+        Route::middleware([
+            ResolvePlatformContext::class,
+        ])->get('/invalid-platform', PlatformController::class);
+
+        get('/invalid-platform')->assertNotFound();
     });
 });

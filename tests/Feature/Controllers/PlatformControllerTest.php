@@ -4,7 +4,7 @@ use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
-)->group('Platforms');
+)->group('Platform');
 
 describe('PlatformController', function () {
     it('returns nodifi view for nodifi platform', function () {

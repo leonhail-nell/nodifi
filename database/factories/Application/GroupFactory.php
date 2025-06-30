@@ -7,8 +7,8 @@ use App\Enums\AuState;
 use App\Enums\BrokerType;
 use App\Enums\CreditLicenseSource;
 use App\Enums\Crm;
-use App\Models\Application\Group;
-use App\Models\Application\Theme;
+use App\Enums\Platform;
+use App\Models\Application as Models;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -22,10 +22,36 @@ class GroupFactory extends Factory
         return [
             'name' => $this->faker->name(),
             'slug' => $this->faker->slug(),
-            'active_theme_id' => Theme::factory(),
+            'active_theme_id' => Models\Theme::factory(),
             'broker_type' => BrokerType::Other,
             'credit_license_source' => CreditLicenseSource::Default,
         ];
+    }
+
+    public function afx()
+    {
+        return $this->state([
+            'platform' => Platform::Afx,
+        ]);
+    }
+
+    public function introducer(string $domain = 'pilot.introducer-portal.test')
+    {
+        return $this->state([
+            'crm' => null,
+            'destination_group_id' => Models\Group::factory(),
+            'platform' => Platform::IntroducerPortal,
+        ])->afterCreating(function (Models\Group $group) use ($domain) {
+            Models\PlatformDomain::firstWhere('domain', $domain)->group()->associate($group)->save();
+        });
+    }
+
+    public function nodifi()
+    {
+        return $this->state([
+            'crm' => Crm::NodifiCRM,
+            'platform' => Platform::Nodifi,
+        ]);
     }
 
     public function canOwnApplications()
@@ -63,14 +89,14 @@ class GroupFactory extends Factory
 
     public function withGroupAppManager()
     {
-        return $this->afterCreating(fn (Group $group) => $group->users()->save(
+        return $this->afterCreating(fn (Models\Group $group) => $group->users()->save(
             User::factory()->groupAppManager()->create(['default_group_id' => $group->id])
         ));
     }
 
     public function withReferralAgreementExecutor(array $attributes = [])
     {
-        return $this->afterCreating(fn (Group $group) => $group->users()->save(
+        return $this->afterCreating(fn (Models\Group $group) => $group->users()->save(
             tap(User::factory($attributes)->referralAgreementExecutor()->create(), function (User $user) use ($group) {
                 $user->defaultGroup()->associate($group);
             })
@@ -119,7 +145,7 @@ class GroupFactory extends Factory
     public function withEmailTheme()
     {
         return $this->state(fn () => [
-            'active_email_theme_id' => Theme::factory()->create([
+            'active_email_theme_id' => Models\Theme::factory()->create([
                 'id' => $this->faker->numerify('#######'),
             ]),
         ]);
@@ -160,7 +186,7 @@ class GroupFactory extends Factory
 
     public function withTopSixLenders(): GroupFactory
     {
-        return $this->afterCreating(function (Group $group) {
+        return $this->afterCreating(function (Models\Group $group) {
             $group->settings->lenders->topSix = [
                 'Commonwealth Bank',
                 'ANZ Australia',

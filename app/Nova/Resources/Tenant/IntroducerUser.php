@@ -6,8 +6,9 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
 use App\Enums\Platform;
-use App\Nova\Actions\Tenants\EmailAccountCreated;
+use App\Models\Scopes\PlatformUserScope;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
+use App\Nova\Actions\Tenants\EmailAccountCreated;
 use App\Nova\Resource;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
@@ -21,6 +22,7 @@ use Laravel\Nova\Fields\DateTime;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\Hidden;
 use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\MorphOne;
 use Laravel\Nova\Fields\Password;
 use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
@@ -70,6 +72,7 @@ class IntroducerUser extends Resource
     public static function afterCreate(NovaRequest $request, $model): void
     {
         $model->groups()->sync($request->introducerGroup);
+        $model->userSetting()->create();
     }
 
     /**
@@ -87,7 +90,7 @@ class IntroducerUser extends Resource
      */
     public static function indexQuery(NovaRequest $request, $query)
     {
-        return $query->introducerUser();
+        return $query->introducerUser()->withoutGlobalScope(PlatformUserScope::class);
     }
 
     public function title()
@@ -110,6 +113,8 @@ class IntroducerUser extends Resource
                         ->where('active', true)
                     ),
                 ]),
+
+            MorphOne::make('User Setting'),
 
             Hidden::make('Platform')->default(fn () => Platform::IntroducerPortal),
 
@@ -212,7 +217,7 @@ class IntroducerUser extends Resource
     {
         return [
             new DisableTwoFactor(),
-            new EmailAccountCreated()
+            new EmailAccountCreated(),
         ];
     }
 }

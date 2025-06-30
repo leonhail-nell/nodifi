@@ -7,7 +7,6 @@ namespace App;
 use App\Enums\Platform;
 use App\Events\User\Saved;
 use App\Lodata\LodataReadonly;
-use App\Mail\Authentication\ResetPassword;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Commitment;
@@ -19,6 +18,7 @@ use App\Models\Application\KycLookup;
 use App\Models\Application\PlatformDomain;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
+use App\Models\Scopes\PlatformUserScope;
 use App\Notifications\AccountCreatedNotification;
 use App\Notifications\ResetPasswordNotification;
 use App\Observers\UserObserver;
@@ -30,6 +30,7 @@ use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -38,7 +39,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -68,6 +68,7 @@ use Visanduma\NovaTwoFactor\ProtectWith2FA;
     LodataString(name: 'email', source: 'email'),
 ]
 #[ObservedBy(UserObserver::class)]
+#[ScopedBy(PlatformUserScope::class)]
 class User extends Authenticatable implements LodataReadonly
 {
     use HasApiTokens;

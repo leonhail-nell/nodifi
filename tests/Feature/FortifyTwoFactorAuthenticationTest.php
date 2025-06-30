@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Actions\Fortify\ConfirmTwoFactor;
 use App\Enums\Crm;
-use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\User;
 use Illuminate\Support\Facades\Hash;
@@ -148,91 +147,6 @@ describe('Enforce two-factor using Fortify', function () {
         ])
             ->assertSessionHasErrors([Fortify::username()]);
     });
-
-    it('fails if the user is accessing the incorrect portal', function (Platform $platform, string $host) {
-        config(['app.afx_domains' => [$host]]);
-
-        $user = User::factory()->b2b()->create([
-            'username' => 'testing.2fa',
-            'active' => true,
-            'password' => Hash::make('secret'),
-        ]);
-
-        $user->defaultGroup()->associate(Group::factory()->create([
-            'platform' => $platform,
-        ]))->save();
-
-        post('login', [
-            'email' => 'testing.2fa',
-            'password' => 'secret',
-        ])
-            ->assertSessionHasErrors([Fortify::username()]);
-    })->with([
-        'Nodifi Direct Access' => [Platform::Nodifi, 'nodifi.testing.localhost'],
-        'AFX Direct Access' => [Platform::Afx, ''],
-    ]);
-
-    it('allows access if the user is attempting a login for the correct right platform', function (Platform $platform, string $host) {
-        config(['app.afx_domains' => [$host]]);
-
-        $user = User::factory()->b2b()->create([
-            'username' => 'testing.2fa',
-            'active' => true,
-            'password' => Hash::make('secret'),
-        ]);
-
-        $user->defaultGroup()->associate(Group::factory()->create([
-            'platform' => $platform,
-        ]))->save();
-
-        post('login', [
-            'email' => 'testing.2fa',
-            'password' => 'secret',
-        ])
-            ->assertRedirect(route('inertia.index'));
-    })->with([
-        'Nodifi Direct Access' => [Platform::Nodifi, ''],
-        'AFX Direct Access' => [Platform::Afx, 'nodifi.testing.localhost'],
-    ]);
-
-    it('allows access to both platforms if the user has no platform set', function (string $host) {
-        config(['app.afx_domains' => [$host]]);
-
-        User::factory()->b2b()->withDefaultGroup()->create([
-            'username' => 'testing.2fa',
-            'active' => true,
-            'password' => Hash::make('secret'),
-        ]);
-
-        post('login', [
-            'email' => 'testing.2fa',
-            'password' => 'secret',
-        ])
-            ->assertRedirect(route('inertia.index'));
-    })->with([
-        'Nodifi Direct Access' => '',
-        'AFX Direct Access' => 'nodifi.testing.localhost',
-    ]);
-
-    it('allows access to both platforms if the user has no default group set', function (string $host) {
-        config(['app.afx_domains' => [$host]]);
-
-        User::factory()->b2b()->create([
-            'username' => 'testing.2fa',
-            'active' => true,
-            'password' => Hash::make('secret'),
-            'default_group_id' => null,
-        ]);
-
-        post('login', [
-            'email' => 'testing.2fa',
-            'password' => 'secret',
-        ])
-            ->assertRedirect(route('inertia.index'));
-    })->with([
-        'Nodifi Direct Access' => '',
-        'AFX Direct Access' => 'nodifi.testing.localhost',
-    ]);
 
     function enable2fa(User $user): void
     {

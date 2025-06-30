@@ -7,13 +7,12 @@ use App\Mail\Authentication\ResetPassword;
 use App\Notifications\AccountCreatedNotification;
 use App\Notifications\ResetPasswordNotification;
 use App\User;
-use Database\Seeders\PlatformsSeeder;
-use Tests\TenantedTestCase;
 use Illuminate\Support\Facades\URL;
+use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)->group('Platform');
 
 afterEach(function () {
     $this->setTenantDomain('nodifi.testing.localhost');
@@ -71,7 +70,7 @@ describe(User::class, function () {
         Url::forceRootUrl('http://asset-finance-exchange.test');
 
         /** @var User $user */
-        $user = $this->resolveActor('user');
+        $user = User::factory()->afx()->create();
 
         postJson(route('password.email'), [
             'email' => $user->email,
@@ -92,9 +91,9 @@ describe(User::class, function () {
         Url::forceRootUrl('http://asset-finance-exchange.test');
 
         /** @var User $user */
-        $user = $this->resolveActor('user');
-        $user->password = null;
-        $user->save();
+        $user = User::factory()->afx()->create([
+            'password' => null,
+        ]);
 
         postJson(route('password.email'), [
             'email' => $user->email,
@@ -116,7 +115,7 @@ describe(User::class, function () {
         $this->setTenantDomain('introducer-portal.test');
 
         /** @var User $user */
-        $user = $this->resolveActor('user');
+        $user = User::factory()->introducer()->create();
 
         postJson(route('password.email'), [
             'email' => $user->email,
@@ -138,9 +137,9 @@ describe(User::class, function () {
         $this->setTenantDomain('introducer-portal.test');
 
         /** @var User $user */
-        $user = $this->resolveActor('user');
-        $user->password = null;
-        $user->save();
+        $user = User::factory()->introducer()->create([
+            'password' => null,
+        ]);
 
         postJson(route('password.email'), [
             'email' => $user->email,

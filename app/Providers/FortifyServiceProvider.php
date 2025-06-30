@@ -9,11 +9,12 @@ use App\Actions\Fortify\RedirectIfTwoFactorConfirmed;
 use App\Actions\Fortify\RedirectToTwoFactorSetup;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
+use App\Enums\Platform;
 use App\User;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\RateLimiter;
@@ -34,15 +35,18 @@ class FortifyServiceProvider extends ServiceProvider
         $this->bootViews();
 
         Fortify::authenticateUsing(function (Request $request) {
-            $user = User::where('email', $request->input(Fortify::username()))
-                ->orWhere('username', $request->input(Fortify::username()))
+            $user = User::query()
+                ->where(fn (Builder $query) => $query
+                    ->where('email', $request->input(Fortify::username()))
+                    ->orWhere('username', $request->input(Fortify::username()))
+                )
                 ->active()
                 ->first();
 
             if (
-                $user && filled($user->password)
+                $user
+                && filled($user->password)
                 && Hash::check($request->password, $user->password)
-                && $this->checkPlatformAccess($user)
             ) {
                 return $user;
             }
@@ -114,24 +118,13 @@ class FortifyServiceProvider extends ServiceProvider
         );
     }
 
-    private function checkPlatformAccess(User $user): bool
-    {
-        return ($user->isAfxUser() && isAfx())
-            || ($user->isNodifiUser() && isNodifi());
-    }
-
     private function appView()
     {
-        if (isAfx()) {
-            return view('afx');
-        }
-
-        if (isIntroducerPortal()) {
-            return view('introducer-portal');
-        }
-
-        if (isNodifiPortal()) {
-            return view('nodifi');
-        }
+        return match (Context::get('platform')?->type) {
+            Platform::Afx => view('afx'),
+            Platform::IntroducerPortal => view('introducer-portal'),
+            Platform::Nodifi => view('nodifi'),
+            default => null,
+        };
     }
 }
