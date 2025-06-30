@@ -42,7 +42,7 @@ class GroupFactory extends Factory
             'destination_group_id' => Models\Group::factory(),
             'platform' => Platform::IntroducerPortal,
         ])->afterCreating(function (Models\Group $group) use ($domain) {
-            Models\PlatformDomain::firstWhere('domain', $domain)->group()->associate($group)->save();
+            Models\PlatformDomain::firstWhere('domain', $domain)->group()->associate($group->destination_group_id)->save();
         });
     }
 

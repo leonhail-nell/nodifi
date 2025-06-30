@@ -82,7 +82,8 @@ describe('Platform authentication', function () {
     });
 
     it('can login to introducer portal', function () {
-        User::factory()->active()->introducer()->create([
+        /** @var \App\User */
+        $user = User::factory()->active()->introducer()->create([
             'email' => 'introducer@nodifi.test',
         ]);
 
@@ -94,6 +95,7 @@ describe('Platform authentication', function () {
         expect(Auth::check())->toBeTrue();
         expect(Auth::user())->email->toBe('introducer@nodifi.test');
         expect(Context::get('platform'))->type->toBe(Platform::IntroducerPortal);
+        expect(Context::get('platform-group'))->is($user->defaultGroup->destinationGroup);
     });
 
     it('can login to nodifi portal', function () {
