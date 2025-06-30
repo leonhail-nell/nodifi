@@ -6,6 +6,7 @@ namespace App\Observers\Application;
 
 use App\ApplicationForms\Expenses\Data\LivingExpense;
 use App\Models\Application\Expense;
+use Illuminate\Support\Str;
 
 class ExpenseObserver
 {
@@ -37,6 +38,10 @@ class ExpenseObserver
 
     private function createUpdateLivingExpense(Expense $expense)
     {
+        if (! Str::contains(request()->url(), 'lixi-transaction')) {
+            return;
+        }
+
         collect($expense->only($expense->livingExpenseFields()))
             ->map(fn ($_, $field) => LivingExpense::fromExpense($expense, $field))
             ->each(
