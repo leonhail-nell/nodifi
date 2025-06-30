@@ -36,7 +36,7 @@ export const AuthenticationLayout = () => {
           sx={{
             height: '100%',
             width: '100%',
-            background: 'url(/assets/img/simsy-roll.gif)',
+            background: 'url(/assets/img/login-image.jpg)',
             backgroundRepeat: 'no-repeat',
             backgroundColor: '#414141',
             backgroundSize: 'cover',

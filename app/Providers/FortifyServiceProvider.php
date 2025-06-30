@@ -120,10 +120,12 @@ class FortifyServiceProvider extends ServiceProvider
 
     private function appView()
     {
-        return match (Context::get('platform')?->type) {
-            Platform::Afx => view('afx'),
-            Platform::IntroducerPortal => view('introducer-portal'),
-            Platform::Nodifi => view('nodifi'),
+        $type = Context::get('platform')?->type;
+
+        return match (true) {
+            isAfx() || $type === Platform::Afx => view('afx'),
+            isIntroducerPortal() || $type === Platform::IntroducerPortal => view('introducer-portal'),
+            isNodifiPortal() || $type === Platform::Nodifi => view('nodifi'),
             default => null,
         };
     }
