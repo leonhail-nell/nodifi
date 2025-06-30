@@ -12,6 +12,10 @@ class UpdateBankStatementRequest extends FormRequest
     public function rules()
     {
         return [
+            'notifyRecipient' => [
+                'sometimes',
+                'boolean',
+            ],
             ...Ruleset::type(),
             ...Ruleset::period(),
             ...Ruleset::business(

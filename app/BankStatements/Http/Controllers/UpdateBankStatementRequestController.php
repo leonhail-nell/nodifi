@@ -7,6 +7,7 @@ namespace App\BankStatements\Http\Controllers;
 use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\BankStatements\Http\Requests\UpdateBankStatementRequest;
+use App\BankStatements\Notifications\BankStatementsRequested;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
 
@@ -20,13 +21,21 @@ final readonly class UpdateBankStatementRequestController
         $bankStatementRequest->forPeriod(StatementPeriod::from((int) $request->input('statementPeriod')));
 
         if ($request->input('requestType') === RequestType::BusinessEntity->value) {
-            return $bankStatementRequest
-                ->withBusinessSubject($application->businesses()->findOrFail($request->input('business')))
-                ->refresh();
+            $bankStatementRequest
+                ->withBusinessSubject($application->businesses()->findOrFail($request->input('business')));
         }
 
-        return $bankStatementRequest
-            ->withIndividualSubjects($request->collect('individuals'))
-            ->refresh();
+        if ($request->input('requestType') === RequestType::Individual->value) {
+            $bankStatementRequest
+                ->withIndividualSubjects($request->collect('individuals'));
+        }
+
+        if ($request->boolean('notifyRecipient')) {
+            $bankStatementRequest
+                ->recipient
+                ?->notify(new BankStatementsRequested($bankStatementRequest));
+        }
+
+        return response()->noContent();
     }
 }

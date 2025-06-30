@@ -7,7 +7,9 @@ import { ValidationErrorResponse } from '../../types';
 interface UpdateBankStatementsRequest {
   application?: string;
   bankStatementRequest?: string;
-  data?: Pick<SendBankStatementRequestSchemaType, 'requestType' | 'statementPeriod' | 'business' | 'individuals'>;
+  data?: Pick<SendBankStatementRequestSchemaType, 'requestType' | 'statementPeriod' | 'business' | 'individuals'> & {
+    notifyRecipient?: boolean;
+  };
 }
 
 export const useUpdateBankStatement = () => {

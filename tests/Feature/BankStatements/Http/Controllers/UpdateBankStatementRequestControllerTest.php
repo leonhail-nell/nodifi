@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
+use App\BankStatements\Enums\RequestType;
 use App\BankStatements\Enums\StatementPeriod;
 use App\BankStatements\Http\Controllers\UpdateBankStatementRequestController;
-use App\Features\BankStatements;
+use App\BankStatements\Notifications\BankStatementsRequested;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
-use Illuminate\Testing\TestResponse;
+use Illuminate\Support\Facades\Notification;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -20,6 +21,8 @@ use function Pest\Laravel\patchJson;
 uses(TenantedTestCase::class)->group('BankStatements');
 
 beforeEach(function () {
+    Notification::fake();
+
     $this->actor = $this->resolveActor('user');
 
     $this->application = Application::factory()
@@ -57,18 +60,18 @@ beforeEach(function () {
         ->save();
 });
 
-describe(UpdateBankStatementRequestController::class, function () {
+describe(class_basename(UpdateBankStatementRequestController::class), function () {
     it('authenticates the endpoint', function () {
         patchJson(route('api.v2.applications.enablement.bank-statements.update', [
             'application' => $this->application->guid,
             'bankStatementRequest' => 'dummy-id',
         ]))->assertUnauthorized();
+
+        Notification::assertNothingSent();
     });
 
     it('updates bank statement request', function () {
         Passport::actingAs($this->actor);
-
-        $this->actor->features()->activate(BankStatements::class);
 
         $anotherDirector = Person::factory()
             ->director()
@@ -106,19 +109,46 @@ describe(UpdateBankStatementRequestController::class, function () {
             ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
             ->withIndividualSubjects(collect([$anotherDirector, $thirdDirector]));
 
-        patchJson(route('api.v2.applications.enablement.bank-statements.update', [
-            'application' => $this->application->guid,
-            'bankStatementRequest' => $bankStatementRequest->id,
-        ]), data: [
-            'statementPeriod' => 90,
-            'requestType' => 'BusinessEntity',
-            'business' => $this->business->id,
-        ])
-            ->assertOk()
-            ->tap(function (TestResponse $response) {
-                expect($response->json())
-                    ->statement_period->toBe(90)
-                    ->request_type->toBe('BusinessEntity');
-            });
+        patchJson(
+            uri: route('api.v2.applications.enablement.bank-statements.update', [
+                'application' => $this->application->guid,
+                'bankStatementRequest' => $bankStatementRequest->id,
+            ]),
+            data: [
+                'statementPeriod' => StatementPeriod::NinetyDays,
+                'requestType' => RequestType::BusinessEntity,
+                'business' => $this->business->id,
+            ]
+        )->assertNoContent();
+
+        expect($bankStatementRequest->refresh())
+            ->statement_period->toBe(StatementPeriod::NinetyDays)
+            ->request_type->toBe(RequestType::BusinessEntity)
+            ->businesses->get(0)->id->toBe($this->business->id);
+
+        Notification::assertNothingSent();
+    });
+
+    it('notifies the recipient when requested', function () {
+        Passport::actingAs($this->actor);
+
+        $bankStatementRequest = BankStatementRequest::sendToIndividualOnApplication($this->director, $this->application)
+            ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
+            ->withIndividualSubjects(collect([$this->director]));
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.bank-statements.update', [
+                'application' => $this->application->guid,
+                'bankStatementRequest' => $bankStatementRequest->id,
+            ]),
+            data: [
+                'statementPeriod' => StatementPeriod::NinetyDays,
+                'requestType' => RequestType::BusinessEntity,
+                'business' => $this->business->id,
+                'notifyRecipient' => true,
+            ]
+        )->assertNoContent();
+
+        Notification::assertSentTo([$this->director], BankStatementsRequested::class);
     });
 });

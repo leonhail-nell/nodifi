@@ -273,6 +273,33 @@ export const SendBankStatementRequestDrawer = () => {
     )();
   }, [addNotification, handleSubmit, handleClose, sendBankStatement, application]);
 
+  const handleResendRequest = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        updateBankStatement(
+          {
+            application,
+            bankStatementRequest: selectedExisitingAccess,
+            data: {
+              ...data,
+              notifyRecipient: true,
+            },
+          },
+          {
+            onSuccess: () => {
+              addNotification({
+                severity: 'success',
+                title: `Bank Statement Request Sent`,
+              });
+              handleClose();
+            },
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [addNotification, handleSubmit, handleClose, application, selectedExisitingAccess, updateBankStatement]);
+
   const handleSaveConfiguration = useCallback(() => {
     handleSubmit(
       (data) => {
@@ -314,7 +341,7 @@ export const SendBankStatementRequestDrawer = () => {
       onClose={handleClose}
       primaryAction={{
         text: !!selectedExisitingAccess ? 'Re-Send Request' : 'Send Request',
-        onClick: handleSendRequest,
+        onClick: !!selectedExisitingAccess ? handleResendRequest : handleSendRequest,
         buttonProps: {
           disabled: !selectedRecipient || isSubjectsMissing || isPrivacyConsentRequiredAndMissing || isOperationLoading,
           loading: isOperationLoading,
