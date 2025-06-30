@@ -36,6 +36,7 @@ it('stores files for a bank statements callback', function () {
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
         MockResponse::fixture('create_box_folder_client'),
+        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('upload_testfile'),
         MockResponse::fixture('upload_testfile'),
         MockResponse::fixture('upload_testfile'),
@@ -74,12 +75,13 @@ it('stores files for a bank statements callback', function () {
 
     UploadBankStatementsFilesToBox::dispatchSync($callback);
 
-    Saloon::assertSentCount(13);
+    Saloon::assertSentCount(14);
 });
 
 it('stores remaining files when a single file fails to upload', function () {
     Saloon::fake([
         MockResponse::fixture('box_token_request'),
+        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('upload_testfile'),
         MockResponse::fixture('upload_testfile'),
@@ -119,7 +121,7 @@ it('stores remaining files when a single file fails to upload', function () {
 
     UploadBankStatementsFilesToBox::dispatchSync($callback);
 
-    Saloon::assertSentCount(13);
+    Saloon::assertSentCount(14);
 });
 
 it('does not upload any files if there is no application', function () {
@@ -150,6 +152,7 @@ it('creates a box folder if the application does not have one', function () {
         MockResponse::fixture('create_box_folder_applications'),
         MockResponse::fixture('create_box_folder_partner'),
         MockResponse::fixture('create_box_folder_group'),
+        MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('create_box_folder_client'),
         MockResponse::fixture('upload_testfile'),
@@ -190,7 +193,7 @@ it('creates a box folder if the application does not have one', function () {
 
     UploadBankStatementsFilesToBox::dispatchSync($callback);
 
-    Saloon::assertSentCount(18);
+    Saloon::assertSentCount(19);
 
     expect($request->application->refresh()->box)->not->toBeNull();
 });

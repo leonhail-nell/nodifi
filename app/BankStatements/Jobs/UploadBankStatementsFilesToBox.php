@@ -67,20 +67,30 @@ class UploadBankStatementsFilesToBox implements ShouldQueue
         CreateFoldersForApplication::dispatchSync($application);
 
         throw_unless(
-            filled($parentFolder = $application->refresh()->box?->folder),
-            new InvalidArgumentException('The provided bank statements callback does not have a Box folder.'),
+            filled($applicationFolder = $application->refresh()->box?->folder),
+            new InvalidArgumentException('The provided bank statements callback does not have an application Box folder.'),
         );
 
-        $folder = $box->createFolder(
-            folderName: $this->callback->title,
-            parentFolderId: $parentFolder,
+        $bankStatementsFolder = $box->createFolder(
+            folderName: 'Bank Statements',
+            parentFolderId: $applicationFolder,
         )?->id;
 
         throw_unless(
-            filled($folder),
+            filled($bankStatementsFolder),
+            new InvalidArgumentException('The provided bank statements callback does not have a bank statements Box folder.'),
+        );
+
+        $callbackFolder = $box->createFolder(
+            folderName: $this->callback->title,
+            parentFolderId: $bankStatementsFolder,
+        )?->id;
+
+        throw_unless(
+            filled($callbackFolder),
             new InvalidArgumentException('The provided bank statements callback does not have a Box folder.'),
         );
 
-        return $folder;
+        return $callbackFolder;
     }
 }
