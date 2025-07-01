@@ -611,4 +611,77 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $this->assertEquals($application->owner_user_id, $user->id);
     }
+
+    #[Test]
+    public function it_does_not_allow_an_owner_to_be_set_to_null(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Model::withoutEvents(fn () => Application::factory()
+            ->owned()
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                'status' => ApplicationStatus::review()->value,
+            ]));
+
+        $existingOwner = $application->owner_user_id;
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'owner-user-id' => null,
+            ],
+        ])->assertOk();
+
+        $application->refresh();
+
+        $this->assertEquals($application->owner_user_id, $existingOwner);
+    }
+
+    #[Test]
+    public function it_does_not_allow_owner_to_be_set_to_empty_string(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Model::withoutEvents(fn () => Application::factory()
+            ->owned()
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                'status' => ApplicationStatus::review()->value,
+            ]));
+
+        $existingOwner = $application->owner_user_id;
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'owner-user-id' => '',
+            ],
+        ])->assertOk();
+
+        $application->refresh();
+
+        $this->assertEquals($application->owner_user_id, $existingOwner);
+    }
+
+    #[Test]
+    public function it_does_not_allow_owner_to_a_user_that_does_not_exist(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Model::withoutEvents(fn () => Application::factory()
+            ->owned()
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                'status' => ApplicationStatus::review()->value,
+            ]));
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'owner-user-id' => '902384902384',
+            ],
+        ])->assertJsonValidationErrorFor('data.owner-user-id');
+    }
 }

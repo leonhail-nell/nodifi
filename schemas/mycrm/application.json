@@ -15,9 +15,9 @@
           "readOnly": true
         },
         "owner-user-id": {
-          "type": "string",
+          "type": ["string", "null"],
           "format": "int64",
-          "example": "23",
+          "example": "38492304",
           "readOnly": false
         },
         "guid": {

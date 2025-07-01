@@ -31,4 +31,25 @@ class UpdateApplicationRequest extends FormRequest
 
         return [];
     }
+
+    public function prepareForValidation(): void
+    {
+        if (is_null($this->get('data.owner-user-id'))) {
+            $this->request->remove('data.owner-user-id');
+        }
+    }
+
+    public function rules(): array
+    {
+        return [
+            'data.owner-user-id' => 'exists:users,id|nullable',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'data.owner-user-id' => 'The user it does not exist',
+        ];
+    }
 }

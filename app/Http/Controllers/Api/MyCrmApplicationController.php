@@ -57,14 +57,18 @@ class MyCrmApplicationController
 
         $application->load(['loan', 'purchases']);
 
-        $application->forceFill([
-            'owner_user_id' => $request->json('data.owner-user-id'),
+        $data = collect([
             'approval_date' => $request->json('data.approval-date'),
             'settlement_date' => $request->json('data.settlement-date'),
             'submitted_to_lender_date' => $request->json('data.submitted-date'),
             'closed_reason' => $request->json('data.closed-reason'),
             'status' => $request->json('data.status'),
-        ])->save();
+        ])->mergeWhen(
+            $request->json('data.owner-user-id'),
+            ['owner_user_id' => $request->json('data.owner-user-id')]
+        )->toArray();
+
+        $application->forceFill($data)->save();
 
         $application->loan->forceFill(collect([
             'actual_broker_commission_inc_gst' => $request->json('data.brokerage'),
