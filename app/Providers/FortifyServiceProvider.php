@@ -40,7 +40,7 @@ class FortifyServiceProvider extends ServiceProvider
                     ->where('email', $request->input(Fortify::username()))
                     ->orWhere('username', $request->input(Fortify::username()))
                 )
-                ->active()
+                ->when(tenancy()->initialized, fn ($query) => $query->active())
                 ->first();
 
             if (
