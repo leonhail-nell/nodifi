@@ -378,6 +378,16 @@ class Expense extends Model
             );
     }
 
+    public function livingExpenseByType(LivingExpenseType $type): LivingExpense
+    {
+        return $this->livingExpenses->first(fn (LivingExpense $livingExpense) => $livingExpense->type === $type) ?: LivingExpense::make([
+            'expense_id' => $this->id,
+            'type' => $type,
+            'frequency' => Frequency::monthly(),
+            'amount' => Money::make(0),
+        ]);
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(

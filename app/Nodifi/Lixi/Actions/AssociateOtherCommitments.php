@@ -8,11 +8,14 @@ use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Lixi\Concerns\UpdatesLivingExpenses;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\OtherCommitment;
 use Illuminate\Support\Collection;
 
 class AssociateOtherCommitments extends LixiAction
 {
+    use UpdatesLivingExpenses;
+
     public function execute(): void
     {
         $this->associateOtherExpenses();
@@ -25,12 +28,7 @@ class AssociateOtherCommitments extends LixiAction
         $this->otherExpenses()->each(function (Collection $data, string $people) {
             $expense = $this->createExpenseResource(ExpenseKind::livingExpenses()->value);
 
-            $data
-                ->except(['kind_id', 'payment_frequency', 'payment_amount'])
-                ->each(function ($amount, $field) use ($expense) {
-                    $expense->{$field} = bcadd((string) $expense->{$field}, (string) $amount, 2);
-                    $expense->payment_amount = bcadd((string) $expense->payment_amount, (string) $amount, 2);
-                });
+            $this->updateLivingExpenses($expense, $data);
 
             collect(explode(',', $people))
                 ->filter(fn ($owner) => $this->hasFamResource($owner))

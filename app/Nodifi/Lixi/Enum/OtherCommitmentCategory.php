@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Enum;
 
+use App\Enums\LivingExpenseType;
 use App\Nodifi\Lixi\Enum;
 use App\Nodifi\Lixi\Enum\Concerns\IdentifiesExpenseTypes;
 use App\Nodifi\Lixi\Enum\Contracts\ExpenseIdentifier;
@@ -38,8 +39,8 @@ class OtherCommitmentCategory extends Enum implements ExpenseIdentifier
     public function toNodifi(): ?string
     {
         return [
-            'childMaintenance' => 'living_family_maintenance',
-            'childAndSpousalMaintenance' => 'living_family_maintenance',
+            'childMaintenance' => LivingExpenseType::FamilyMaintenance->value,
+            'childAndSpousalMaintenance' => LivingExpenseType::FamilyMaintenance->value,
             'other' => 'living_other_living_expenses',
         ][$this->label] ?? $this->value;
     }

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\LivingExpenseType;
 use App\Nodifi\Lixi\Enum\LivingExpenseCategory;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails\LivingExpense;
 use Tests\Unit\Lixi\Resource\Mapping;
@@ -9,7 +10,7 @@ use Tests\Unit\Lixi\Resource\Mapping;
 uses(Mapping::class)
     ->group('Lixi', 'Lixi-Resource');
 
-it('calculates monthly expense', function (string $frequency, LivingExpenseCategory $category, float $amount, string $expectedColumn, float $expectedValue) {
+it('calculates monthly expense', function (string $frequency, LivingExpenseCategory $category, float $amount, LivingExpenseType $expectedLivingExpenseType, float $expectedValue) {
     $livingExpense = new LivingExpense([
         '@Amount' => $amount,
         '@Category' => $category,
@@ -17,7 +18,7 @@ it('calculates monthly expense', function (string $frequency, LivingExpenseCateg
     ]);
 
     expect($livingExpense->toNodifi())->toBe([
-        $expectedColumn => $expectedValue,
+        $expectedLivingExpenseType->value => $expectedValue,
     ]);
 
     expect($livingExpense->toMonthly())->toBe($expectedValue);
@@ -39,7 +40,7 @@ dataset('livingExpenseProvider', function () {
         'Daily',
         LivingExpenseCategory::telephoneInternetPayTVAndMediaStreamingSubscriptions(),
         2.00,
-        'living_tv_and_communications',
+        LivingExpenseType::PayTvAndStreamingServices,
         60.83,
     ];
 
@@ -47,7 +48,7 @@ dataset('livingExpenseProvider', function () {
         'Fortnightly',
         LivingExpenseCategory::clothingAndPersonalCare(),
         100.00,
-        'living_food_and_clothing',
+        LivingExpenseType::ClothingAndPersonalCare,
         216.67,
     ];
 
@@ -55,7 +56,7 @@ dataset('livingExpenseProvider', function () {
         'Half Yearly',
         LivingExpenseCategory::petCare(),
         250.00,
-        'living_lifestyle',
+        LivingExpenseType::PetCare,
         41.67,
     ];
 
@@ -63,7 +64,7 @@ dataset('livingExpenseProvider', function () {
         'Monthly',
         LivingExpenseCategory::healthInsurance(),
         425.00,
-        'living_insurance',
+        LivingExpenseType::HealthInsurance,
         425.00,
     ];
 
@@ -71,7 +72,7 @@ dataset('livingExpenseProvider', function () {
         'One Off',
         LivingExpenseCategory::privateSchoolingAndTuition(),
         1000.00,
-        'living_education',
+        LivingExpenseType::PrivateSchooling,
         83.33,
     ];
 
@@ -79,7 +80,7 @@ dataset('livingExpenseProvider', function () {
         'Quarterly',
         LivingExpenseCategory::ownerOccupiedPropertyUtilitiesRatesAndRelatedCosts(),
         400.00,
-        'living_utilities_and_rates',
+        LivingExpenseType::OwnerOccupiedCouncilRates,
         133.33,
     ];
 
@@ -87,7 +88,7 @@ dataset('livingExpenseProvider', function () {
         'Weekly',
         LivingExpenseCategory::groceries(),
         250.00,
-        'living_food_and_clothing',
+        LivingExpenseType::GroceriesFoodAndAlcohol,
         1083.33,
     ];
 
@@ -95,7 +96,7 @@ dataset('livingExpenseProvider', function () {
         'Yearly',
         LivingExpenseCategory::insurance(),
         2100.00,
-        'living_insurance',
+        LivingExpenseType::OtherInsurance,
         175.00,
     ];
 });

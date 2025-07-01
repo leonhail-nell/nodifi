@@ -17581,11 +17581,6 @@ parameters:
 			path: app/Nodifi/Lixi/Actions/AssociateLivingExpenses.php
 
 		-
-			message: "#^Property App\\\\Models\\\\Application\\\\Expense\\:\\:\\$payment_amount \\(float\\|null\\) does not accept string\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Actions/AssociateLivingExpenses.php
-
-		-
 			message: "#^Cannot call method expenseKind\\(\\) on App\\\\Nodifi\\\\Lixi\\\\Enum\\\\OtherCommitmentCategory\\|null\\.$#"
 			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateOtherCommitments.php
@@ -17607,7 +17602,7 @@ parameters:
 
 		-
 			message: "#^Property App\\\\Models\\\\Application\\\\Expense\\:\\:\\$payment_amount \\(float\\|null\\) does not accept string\\.$#"
-			count: 2
+			count: 1
 			path: app/Nodifi/Lixi/Actions/AssociateOtherCommitments.php
 
 		-
@@ -32594,11 +32589,6 @@ parameters:
 			message: "#^PHPDoc tag @method has invalid value \\(static self you\\.insured\\(\\)\\)\\: Unexpected token \"\\.insured\\(\\)\", expected '\\(' at offset 3290$#"
 			count: 1
 			path: app/Nodifi/Lixi/Enum/Insurer.php
-
-		-
-			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Enum\\\\LivingExpenseCategory\\:\\:toNodifi\\(\\) should return string\\|null but returns int\\|string\\.$#"
-			count: 1
-			path: app/Nodifi/Lixi/Enum/LivingExpenseCategory.php
 
 		-
 			message: "#^Method App\\\\Nodifi\\\\Lixi\\\\Enum\\\\MaritalStatus\\:\\:toNodifi\\(\\) should return string\\|null but returns int\\|string\\.$#"

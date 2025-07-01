@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
+use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
+use App\Models\Application\LivingExpense;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Actions\AssociateOtherCommitments;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
+use App\Nodifi\Money\Money;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -21,21 +26,29 @@ it('associates other commitments with an application', function () {
     )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/mycrm-2521440')));
 
     // When associating other commitments, it should add to existing items
-    $traveler->getApplication()->expenses()->create([
+    tap($traveler->getApplication()->expenses()->create([
         'kind_id' => '11-16',
-        'living_family_maintenance' => 50.00,
         'payment_frequency' => 'Monthly',
-        'payment_amount' => 50.00,
-    ]);
+    ]), function (Expense $expense) {
+        $expense->livingExpenses()->save(
+            LivingExpense::factory()->make([
+                'type' => LivingExpenseType::FamilyMaintenance,
+                'amount' => Money::make(50.00),
+                'frequency' => Frequency::monthly(),
+            ])
+        );
+    });
 
     $this->invokeAction(AssociateOtherCommitments::class, $traveler);
 
-    expect($traveler->getApplication()->expenses()->where([
+    $livingExpense = $traveler->getApplication()->expenses()->where([
         'kind_id' => '11-16',
-        'living_family_maintenance' => 100.00,
-        'payment_frequency' => 'Monthly',
-        'payment_amount' => 100.00,
-    ])->count())->toBe(1);
+    ]);
+
+    expect($livingExpense)->count()->toBe(1)
+        ->first()->livingExpenses->count()->toBe(1)
+        ->first()->livingExpenses->first()->type->value->toBe(LivingExpenseType::FamilyMaintenance->value)
+        ->first()->livingExpenses->first()->amount->toFloat()->toBe(100.00);
 });
 
 it('associates other commitments with an applicant', function () {

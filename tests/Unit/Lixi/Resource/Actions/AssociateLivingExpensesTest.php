@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\LivingExpense;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Frequency;
@@ -12,6 +13,7 @@ use App\Nodifi\Lixi\Actions\AssociateLivingExpenses;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -133,7 +135,7 @@ it('handles no category details', function () {
     expect($expenses)->toHaveCount(1);
 
     tap($expenses->first(), function (Expense $expense) {
-        expect($expense->payment_amount)->toBe(null);
+        expect($expense->payment_amount)->toBe(0.00);
     });
 });
 
@@ -162,11 +164,19 @@ it('increments existing living expense records of the same kind', function () {
         ],
     ]));
 
-    $application->expenses()->create([
+    $expense = $application->expenses()->create([
         'kind_id' => '11-16',
         'living_other_living_expenses' => 100.00,
         'payment_amount' => 100.00,
     ]);
+
+    $expense->livingExpenses()->save(
+        LivingExpense::factory()->make([
+            'type' => LivingExpenseType::OtherGeneralLiving,
+            'amount' => Money::make(100.00),
+            'frequency' => Frequency::monthly(),
+        ])
+    );
 
     $this->invokeAction(AssociateLivingExpenses::class, $traveler);
 
@@ -175,9 +185,10 @@ it('increments existing living expense records of the same kind', function () {
     expect($expenses)->toHaveCount(1);
 
     tap($expenses->first(), function (Expense $expense) {
-        expect($expense->living_other_living_expenses)->toBe(200.00);
-        expect($expense->payment_amount)->toBe(200.00);
-        expect($expense->payment_frequency)->toBe('Monthly');
+        expect($expense->livingExpenses)->toHaveCount(1)
+            ->and($expense->livingExpenseByType(LivingExpenseType::OtherGeneralLiving))
+            ->amount->toFloat()->toBe(200.00)
+            ->frequency->toBe(Frequency::monthly());
     });
 });
 
@@ -212,54 +223,59 @@ it('associates multiple living expense records for business applications', funct
     $directorOneExpenses = $directorOne->expenses()->living()->with('livingExpenses:expense_id,type,amount,frequency')->first();
     $directorTwoExpenses = $directorTwo->expenses()->living()->with('livingExpenses:expense_id,type,amount,frequency')->first();
 
-    // Ensure the correctly portioned expenses have been created
-    expect($directorOneExpenses)
-        ->living_lifestyle->toBe(915.0)
-        ->living_other_living_expenses->toBe(592.5)
-        ->living_food_and_clothing->toBe(1_600.0)
-        ->living_tv_and_communications->toBe(85.0)
-        ->living_insurance->toBe(0.0)
-        ->living_transport->toBe(302.50)
-        ->living_utilities_and_rates->toBe(230.0)
-        ->living_education->toBe(875.0)
-        ->payment_amount->toBe(4600.0)
-        ->payment_frequency->toEqual(Frequency::monthly());
+    $directorOneLivingExpenses = $directorOneExpenses->livingExpenses->map->only(['type', 'amount', 'frequency']);
+    $directorTwoLivingExpenses = $directorTwoExpenses->livingExpenses->map->only(['type', 'amount', 'frequency']);
 
-    expect($directorOneExpenses->livingExpenses->map->only(['type', 'amount', 'frequency']))
-        ->toHaveCount(10)
-        ->contains([
-            ['type' => LivingExpenseType::RecreationAndEntertainment, 'amount' => Money::make(915.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::OtherGeneralLiving, 'amount' => Money::make(592.5), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::GroceriesFoodAndAlcohol, 'amount' => Money::make(1_600.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::PhoneAndInternet, 'amount' => Money::make(85.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::HomeAndContentsInsurance, 'amount' => Money::make(0.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::MotorVehicleMaintenance, 'amount' => Money::make(302.50), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::Electricity, 'amount' => Money::make(230.50), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::PublicSchooling, 'amount' => Money::make(875.0), 'frequency' => Frequency::monthly()],
-        ]);
+    expect($directorOneLivingExpenses)->toHaveCount(16);
 
-    expect($directorTwoExpenses)
-        ->living_lifestyle->toBe(700.0)
-        ->living_other_living_expenses->toBe(200.0)
-        ->living_food_and_clothing->toBe(1_175.0)
-        ->living_tv_and_communications->toBe(100.0)
-        ->living_insurance->toBe(245.0)
-        ->living_transport->toBe(232.5)
-        ->living_utilities_and_rates->toBe(225.0)
-        ->living_education->toBe(500.0)
-        ->payment_amount->toBe(3_377.5)
-        ->payment_frequency->toEqual(Frequency::monthly());
+    expectLivingExpenseMatch($directorOneLivingExpenses, [
+        ['type' => LivingExpenseType::ClothingAndPersonalCare, 'amount' => 340.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::Electricity, 'amount' => 87.50, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::GroceriesFoodAndAlcohol, 'amount' => 1_600.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::MedicalAndHealth, 'amount' => 100.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::MotorVehicleFuel, 'amount' => 157.50, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::MotorVehicleMaintenance, 'amount' => 82.50, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::MotorVehicleRegistration, 'amount' => 52.50, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::OtherGeneralLiving, 'amount' => 530.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::OwnerOccupiedCouncilRates, 'amount' => 82.50, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::OwnerOccupiedPropertyMaintenance, 'amount' => 62.50, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::PayTvAndStreamingServices, 'amount' => 20.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::PhoneAndInternet, 'amount' => 65.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::PrivateSchooling, 'amount' => 875.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::PublicTransportAndParking, 'amount' => 10.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::RecreationAndEntertainment, 'amount' => 475.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::Water, 'amount' => 60.00, 'frequency' => Frequency::monthly()],
+    ]);
 
-    expect($directorTwoExpenses->livingExpenses->map->only(['type', 'amount', 'frequency']))
-        ->toHaveCount(10)
-        ->contains([
-            ['type' => LivingExpenseType::RecreationAndEntertainment, 'amount' => Money::make(700.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::OtherGeneralLiving, 'amount' => Money::make(200.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::GroceriesFoodAndAlcohol, 'amount' => Money::make(1_175.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::PhoneAndInternet, 'amount' => Money::make(100.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::HomeAndContentsInsurance, 'amount' => Money::make(245.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::MotorVehicleMaintenance, 'amount' => Money::make(232.50), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::Electricity, 'amount' => Money::make(225.0), 'frequency' => Frequency::monthly()],
-            ['type' => LivingExpenseType::PublicSchooling, 'amount' => Money::make(500.0), 'frequency' => Frequency::monthly()],
-        ]);
+    expect($directorTwoLivingExpenses)->toHaveCount(14);
+
+    expectLivingExpenseMatch($directorTwoLivingExpenses, [
+        ['type' => LivingExpenseType::ClothingAndPersonalCare, 'amount' => 425.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::GroceriesFoodAndAlcohol, 'amount' => 750.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::HealthInsurance, 'amount' => 155.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::HomeAndContentsInsurance, 'amount' => 90.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::MedicalAndHealth, 'amount' => 100.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::MotorVehicleFuel, 'amount' => 150.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::MotorVehicleInsurance, 'amount' => 35.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::MotorVehicleRegistration, 'amount' => 47.50, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::OwnerOccupiedCouncilRates, 'amount' => 175.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::OwnerOccupiedPropertyMaintenance, 'amount' => 200.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::PayTvAndStreamingServices, 'amount' => 100.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::PrivateSchooling, 'amount' => 500.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::RecreationAndEntertainment, 'amount' => 600.00, 'frequency' => Frequency::monthly()],
+        ['type' => LivingExpenseType::Water, 'amount' => 50.00, 'frequency' => Frequency::monthly()],
+    ]);
 });
+
+/**
+ * @param  array{type: \App\Enums\LivingExpenseType, amount: float, frequency: \App\Nodifi\Enum\Values\Frequency}  $expectations
+ */
+function expectLivingExpenseMatch(Collection $expenses, array $expectations): void
+{
+    foreach ($expectations as $expectation) {
+        expect($expenses->firstWhere('type', $expectation['type']))
+            ->not->toBeNull()
+            ->amount->toFloat()->toBe($expectation['amount'])
+            ->frequency->toBe($expectation['frequency']);
+    }
+}

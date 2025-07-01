@@ -21,6 +21,18 @@ class LivingExpense
         public LivingExpenseType $type,
     ) {}
 
+    public static function make(
+        Frequency $frequency,
+        Money $amount,
+        LivingExpenseType $type,
+    ): self {
+        return new self(
+            frequency: $frequency,
+            amount: $amount,
+            type: $type
+        );
+    }
+
     public static function fromLivingExpense(Models\LivingExpense $livingExpense): self
     {
         return new self(

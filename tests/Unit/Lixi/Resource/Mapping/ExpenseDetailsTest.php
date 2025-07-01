@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\LivingExpenseType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Household\ExpenseDetails;
 use Illuminate\Testing\Assert;
 use Tests\Unit\Lixi\Resource\Mapping;
@@ -16,15 +17,30 @@ it('correctly maps expense details', function () {
         'living_expenses' => [
             'Family_5163095' => [
                 'kind_id' => '11-16',
-                'living_child_care_fees' => 100.00,
-                'living_education' => 65.00,
-                'living_food_and_clothing' => 325.00,
-                'living_insurance' => 261.00,
-                'living_lifestyle' => 741.00,
-                'living_other_living_expenses' => 966.33,
-                'living_transport' => 1596.99,
-                'living_tv_and_communications' => 50.00,
-                'living_utilities_and_rates' => 1363.00,
+                LivingExpenseType::OtherGeneralLiving->value => 2_047.00,
+                LivingExpenseType::PublicSchooling->value => 20.00,
+                LivingExpenseType::PrivateSchooling->value => 15.00,
+                LivingExpenseType::HigherEducationAndCourses->value => 30.00,
+                LivingExpenseType::GroceriesFoodAndAlcohol->value => 45.00,
+                LivingExpenseType::Electricity->value => 143.00,
+                LivingExpenseType::OwnerOccupiedCouncilRates->value => 644.00,
+                LivingExpenseType::Water->value => 333.00,
+                LivingExpenseType::BodyCorporateStrataLandTax->value => 243.00,
+                LivingExpenseType::OwnerOccupiedPropertyMaintenance->value => 66.00,
+                LivingExpenseType::HomeAndContentsInsurance->value => 140.00,
+                LivingExpenseType::HealthInsurance->value => 22.00,
+                LivingExpenseType::MedicalAndHealth->value => 77.00,
+                LivingExpenseType::ClothingAndPersonalCare->value => 350.00,
+                LivingExpenseType::PetCare->value => 100.00,
+                LivingExpenseType::RecreationAndEntertainment->value => 215.00,
+                LivingExpenseType::HolidaysAndTravel->value => 90.00,
+                LivingExpenseType::Gambling->value => 9.00,
+                LivingExpenseType::PhoneAndInternet->value => 30.00,
+                LivingExpenseType::PayTvAndStreamingServices->value => 20.00,
+                LivingExpenseType::MotorVehicleFuel->value => 100.00,
+                LivingExpenseType::MotorVehicleRegistration->value => 433.33,
+                LivingExpenseType::MotorVehicleMaintenance->value => 8.33,
+                LivingExpenseType::PublicTransportAndParking->value => 166.66,
                 'payment_amount' => 5468.32,
                 'payment_frequency' => 'Monthly',
             ],
@@ -34,7 +50,7 @@ it('correctly maps expense details', function () {
                 'kind_id' => '11-16',
                 'payment_amount' => 50.00,
                 'payment_frequency' => 'Monthly',
-                'living_family_maintenance' => 50.00,
+                LivingExpenseType::FamilyMaintenance->value => 50.00,
             ],
         ],
     ], $expenseDetails->toNodifi());
@@ -84,14 +100,14 @@ it('correctly aggregates owned and unowned living expenses', function () {
 
     expect($expenseDetails->toNodifi()['living_expenses'])->toMatchArray([
         'Application' => [
-            'living_food_and_clothing' => 1_516.67,
-            'living_tv_and_communications' => 109.0,
+            LivingExpenseType::GroceriesFoodAndAlcohol->value => 1_516.67,
+            LivingExpenseType::PayTvAndStreamingServices->value => 109.0,
             'kind_id' => '11-16',
             'payment_frequency' => 'Monthly',
             'payment_amount' => 1_625.67,
         ],
         '10293837' => [
-            'living_child_care_fees' => 1_083.33,
+            LivingExpenseType::OtherGeneralLiving->value => 1_083.33,
             'kind_id' => '11-16',
             'payment_frequency' => 'Monthly',
             'payment_amount' => 1_083.33,
