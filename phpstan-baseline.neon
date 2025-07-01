@@ -36061,11 +36061,6 @@ parameters:
 			path: app/Nova/Resource.php
 
 		-
-			message: "#^Parameter \\$query of method App\\\\Nova\\\\Resource\\:\\:scoutQuery\\(\\) has invalid type Laravel\\\\Scout\\\\Builder\\.$#"
-			count: 1
-			path: app/Nova/Resource.php
-
-		-
 			message: "#^PHPDoc tag @param references unknown parameter\\: \\$requests$#"
 			count: 1
 			path: app/Nova/Resources/Central/Domain.php
@@ -36091,7 +36086,7 @@ parameters:
 			path: app/Nova/Resources/Tenant/Group.php
 
 		-
-			message: "#^Call to an undefined method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\:\\:active\\(\\)\\.$#"
+			message: "#^Call to an undefined method Illuminate\\\\Contracts\\\\Database\\\\Eloquent\\\\Builder\\:\\:active\\(\\)\\.$#"
 			count: 1
 			path: app/Nova/Resources/Tenant/IntroducerGroup.php
 
@@ -36136,7 +36131,7 @@ parameters:
 			path: app/Nova/Resources/Tenant/User.php
 
 		-
-			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Illuminate\\\\Support\\\\Fluent\\:\\:\\$id\\.$#"
+			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Laravel\\\\Nova\\\\Support\\\\Fluent\\:\\:\\$id\\.$#"
 			count: 1
 			path: app/Nova/Resources/Tenant/User.php
 

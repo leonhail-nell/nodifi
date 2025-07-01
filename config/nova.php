@@ -171,7 +171,7 @@ return [
     */
 
     'brand' => [
-        'logo' => resource_path('/img/logo.svg'),
+        'logo' => public_path('/assets/img/defaults/nodifi-nova.svg'),
 
         'colors' => [
             '400' => '0, 156, 222, 0.5',

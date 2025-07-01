@@ -139,7 +139,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     /**
      * Register any application services.
      */
-    public function register(): void {}
+    public function register(): void
+    {
+        parent::register();
+    }
 
     /**
      * Register the Nova routes.

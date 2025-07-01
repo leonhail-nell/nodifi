@@ -9,7 +9,7 @@ use App\Enums\Platform;
 use App\Models\Application as Models;
 use App\Nova\Resource;
 use App\Rules\Abn;
-use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Boolean;
