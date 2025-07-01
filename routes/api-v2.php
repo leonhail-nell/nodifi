@@ -111,6 +111,7 @@ use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\User\DefaultGroupUsersController;
 use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
 use App\Http\Controllers\Auth\SetupTwoFactorAuthenticationController;
+use App\Http\Controllers\Auth\ValidateResetPasswordTokenController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
@@ -149,6 +150,8 @@ use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
 // Public unauthenticated routes.
 Route::group([], function () {
+    Route::post('reset-password/validate-token', ValidateResetPasswordTokenController::class)->name('reset-password.validate-token');
+
     Route::prefix('introducer-portal')->name('introducer-portal.')->group(function () {
         Route::get('theme', GetIntroducerPortalThemeController::class)->name('theme');
     });

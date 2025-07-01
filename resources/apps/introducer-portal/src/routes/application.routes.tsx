@@ -3,6 +3,7 @@ import { convertModule } from '@/utils/convertModule';
 import { ProtectedRoute } from '@nodifi/auth';
 import { ApplicationErrorBoundary, AuthLayout, GroupSettingsPage, PageLoader } from '@nodifi/ui';
 import { Navigate, RouteObject } from 'react-router-dom';
+import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';
 import { paths } from './paths';
 
 export const applicationRoutes: RouteObject[] = [
@@ -34,10 +35,12 @@ export const applicationRoutes: RouteObject[] = [
         lazy: async () => await import('@/pages/TwoFactorSetup.page').then(convertModule()),
       },
       {
+        loader: validateResetPasswordTokenLoader,
         path: paths.resetPassword.path,
         lazy: async () => await import('@/pages/ResetPassword.page').then(convertModule()),
       },
       {
+        loader: validateResetPasswordTokenLoader,
         path: paths.accountSetup.path,
         lazy: async () => await import('@/pages/AccountSetup.page').then(convertModule()),
       },
