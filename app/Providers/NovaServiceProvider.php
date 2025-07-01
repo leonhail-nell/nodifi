@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Http\Middleware\RedirectTenantNovaLoginToAppLogin;
 use App\Http\Middleware\ResolvePlatformContext;
@@ -34,7 +35,6 @@ use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
 use Laravel\Nova\Nova;
 use Laravel\Nova\NovaApplicationServiceProvider;
-use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Visanduma\NovaTwoFactor\NovaTwoFactor;
 
 class NovaServiceProvider extends NovaApplicationServiceProvider
@@ -148,10 +148,10 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     {
         Nova::routes()
             ->withAuthenticationRoutes([
-                InitializeTenancyByDomain::class,
+                ResolvePlatformContext::class,
+                InitializeTenancyByPlatformContextOrDomain::class,
                 RedirectTenantNovaLoginToAppLogin::class,
                 PreventAccessFromTenantDomains::class,
-                ResolvePlatformContext::class,
                 'universal',
                 'web',
                 'nova',
