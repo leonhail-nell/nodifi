@@ -35,6 +35,8 @@
     "archtechx/enums": "^0.3.2",
     "barryvdh/laravel-snappy": "^1.0.3",
     "based/momentum-trail": "^0.3",
+    "brick/math": "^0.12.1",
+    "brick/money": "^0.10.0",
     "brick/phonenumber": "^0.5.0",
     "cloudcreativity/laravel-json-api": "dev-1.x-php84",
     "dedoc/scramble": "^0.12.8",
