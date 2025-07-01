@@ -45,7 +45,7 @@ class ApplicationListData extends Data
 
     public static function fromApplication(Application $application): self
     {
-        return new static(
+        return new self(
             $application->id,
             $application->guid,
             $application->owner?->username ?: '',

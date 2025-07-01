@@ -11,7 +11,7 @@ import {
   TablePagination,
   TableRow,
 } from '@mui/material';
-import { EnumsApplicationsApplicationList } from '@nodifi/types';
+import { EnumsApplicationsListProduct } from '@nodifi/types';
 import { format } from 'date-fns';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { DeleteDialog, PageContainer, PageHeader, PageTitle, PageTitleProps } from '../../components';
@@ -23,7 +23,7 @@ export const CommercialLendingIndex = () => {
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState(false);
   const [rowsPerPage, setRowsPerPage] = useState(10);
-  const [selectedApplication, setSelectedApplication] = useState<App.Data.Applications.ApplicationListData>();
+  const [selectedApplication, setSelectedApplication] = useState<App.Data.Applications.ApplicationRowData>();
   const { isAccessible } = useFeatureAccess();
 
   const { addNotification } = useNotifications();
@@ -32,11 +32,9 @@ export const CommercialLendingIndex = () => {
 
   const deleteApplication = useArchiveApplication();
 
-  const { data, total, perPage, hasNextPage, hasPreviousPage } = useApplications(
-    page,
-    rowsPerPage,
-    EnumsApplicationsApplicationList.CommercialLending
-  );
+  const { data, total, perPage, hasNextPage, hasPreviousPage } = useApplications(page, rowsPerPage, [
+    EnumsApplicationsListProduct.Commercial,
+  ]);
 
   const handleDeleteApplication = useCallback(() => {
     deleteApplication.mutate(
@@ -60,7 +58,7 @@ export const CommercialLendingIndex = () => {
     );
   }, [selectedApplication, deleteApplication, addNotification]);
 
-  const handleClickOpen = (application: App.Data.Applications.ApplicationListData, event: MouseEvent) => {
+  const handleClickOpen = (application: App.Data.Applications.ApplicationRowData, event: MouseEvent) => {
     event.stopPropagation();
     setOpen(true);
     setSelectedApplication(application);

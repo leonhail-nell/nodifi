@@ -1,0 +1,359 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Actions\Applications\GetApplications;
+use App\Enums\Applications\ProductType;
+use App\Enums\LenderSlug;
+use App\Models\Application\Application;
+use App\Models\Application\Lender;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)
+    ->group('Applications');
+
+beforeEach(function () {
+    $this->action = $this->app->get(GetApplications::class);
+
+    $this->gam = $this->resolveActor('group_app_manager');
+    $this->user = $this->resolveActor('user');
+
+    $this->archivedApplications = Application::factory()
+        ->for($this->gam, 'owner')
+        ->commercialEntity()
+        ->archived()
+        ->createMany(2);
+
+    $this->businessApplications = Application::factory()
+        ->for($this->gam, 'owner')
+        ->commercialEntity()
+        ->draft()
+        ->createMany(5);
+
+    $this->businessApplications->each(function (Application $application) {
+        $application->loan->update([
+            'product_type' => ProductType::ChattelMortgageSSA->value,
+        ]);
+    });
+
+    $this->travel(5)->days(function () {
+        $this->individualConsumerApplications = Application::factory()
+            ->for($this->gam, 'owner')
+            ->consumerIndividual()
+            ->submitted()
+            ->createMany(2);
+
+        $this->individualConsumerApplications->each(function (Application $application) {
+            $application->loan->update([
+                'product_type' => ProductType::ConsumerLoan->value,
+            ]);
+        });
+    });
+
+    $this->travel(10)->days(function () {
+        $this->individualBusinessApplications = Application::factory()
+            ->for($this->user, 'owner')
+            ->commercialSoleTrader()
+            ->approved()
+            ->createMany(5);
+
+        $this->individualBusinessApplications->each(function (Application $application) {
+            $application->loan->update([
+                'product_type' => ProductType::ChattelMortgageSSA->value,
+            ]);
+        });
+    });
+
+    $this->travel(20)->days(function () {
+        $this->commercialApplications = Application::factory()
+            ->for($this->user, 'owner')
+            ->review()
+            ->withLoan()
+            ->commercialLending()
+            ->createMany(3);
+    });
+});
+
+it('returns all applications excluding archived ones', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+    )->count())->toBe(15);
+});
+
+it('returns can get all archived applications ones', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        includeArchived: true,
+    )->count())->toBe(2);
+});
+
+it('returns can get archived applications and statuses', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        includeArchived: true,
+        statuses: [ApplicationStatus::draft()->value],
+    )->count())->toBe(7);
+});
+
+it('will only show self owned applications for user with base permissions', function () {
+    expect($this->action->__invoke(
+        user: $this->user,
+    )->count())->toBe(8);
+});
+
+it('will filter for commercial only applications', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        filterCommercial: true,
+    )->count())->toBe(3);
+});
+
+it('will filter for different product types combinations', function (array $productTypes, int $expectedCount) {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        productTypes: $productTypes,
+    )->count())->toBe($expectedCount);
+})->with([
+    'Individual consumer applications' => [
+        [ProductType::ConsumerLoan],
+        2,
+    ],
+    'Business applications' => [
+        [ProductType::ChattelMortgageSSA],
+        10,
+    ],
+    'Combination of applications product types' => [
+        [ProductType::ChattelMortgageSSA, ProductType::ConsumerLoan],
+        12,
+    ],
+]);
+
+it('will filter for different product types combinations including commercial applications', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        productTypes: [ProductType::ChattelMortgageSSA, ProductType::ConsumerLoan],
+        filterCommercial: true,
+    )->count())->toBe(15);
+});
+
+it('can filter applications by name', function () {
+    expect($this->action->__invoke(
+        user: $this->user,
+        nameFilter: 'Jane Smith',
+    )->count())->toBe(5);
+});
+
+it('can filter applications by different statuses', function (array $statuses, int $expectedCount) {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        statuses: $statuses,
+    )->count())->toBe($expectedCount);
+})->with([
+    'Draft' => [
+        fn () => [ApplicationStatus::draft()->value],
+        5,
+    ],
+    'Review' => [
+        fn () => [ApplicationStatus::review()->value],
+        3,
+    ],
+    'Submitted' => [
+        fn () => [ApplicationStatus::submitted()->value],
+        2,
+    ],
+    'Approved' => [
+        fn () => [ApplicationStatus::approved()->value],
+        5,
+    ],
+    'Submitted, Approved + Review' => [
+        fn () => [ApplicationStatus::submitted()->value, ApplicationStatus::approved()->value, ApplicationStatus::review()->value],
+        10,
+    ],
+    'All statuses' => [
+        fn () => [ApplicationStatus::submitted()->value, ApplicationStatus::approved()->value, ApplicationStatus::review()->value, ApplicationStatus::draft()->value],
+        15,
+    ],
+]);
+
+it('can filter applications by minimum loan amount', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        requiredLoanAmountMin: 30000,
+    )->count())->toBe(12);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        requiredLoanAmountMin: 50000,
+    )->count())->toBe(7);
+});
+
+it('can filter applications by maximum loan amount', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        requiredLoanAmountMax: 40000,
+    )->count())->toBe(5);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        requiredLoanAmountMax: 200000,
+    )->count())->toBe(12);
+});
+
+it('can filter applications by loan amount range', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        requiredLoanAmountMin: 0,
+        requiredLoanAmountMax: 40000,
+    )->count())->toBe(5);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        requiredLoanAmountMin: 30000,
+        requiredLoanAmountMax: 50000,
+    )->count())->toBe(5);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        requiredLoanAmountMin: 60000,
+        requiredLoanAmountMax: 200000,
+    )->count())->toBe(7);
+});
+
+it('can filter applications by lender', function (array $lenders, int $expectedCount) {
+    Application::factory()->for($this->user, 'owner')
+        ->withLoanSelectedLenderPlenti()
+        ->createMany(2);
+
+    Application::factory()->for($this->user, 'owner')
+        ->withLoanSelectedLenderPepperConsumer()
+        ->createMany(3);
+
+    Application::factory()->for($this->user, 'owner')
+        ->withLoan([
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Other)->value('id'),
+            'other_lender_name' => 'Bank of High Charity',
+        ])
+        ->createMany(5);
+
+    expect($this->action->__invoke(
+        user: $this->user,
+        lenders: $lenders,
+    )->count())->toBe($expectedCount);
+})->with([
+    'Filter by Plenti' => [
+        fn () => [Lender::where('slug', LenderSlug::Plenti)->value('id')],
+        2,
+    ],
+    'Filter by Pepper' => [
+        fn () => [Lender::where('slug', LenderSlug::Pepper)->value('id')],
+        3,
+    ],
+    'Filter by Other lender' => [
+        fn () => [Lender::where('slug', LenderSlug::Other)->value('id')],
+        5,
+    ],
+    'Filter by multiple lenders' => [
+        fn () => [
+            Lender::where('slug', LenderSlug::Pepper)->value('id'),
+            Lender::where('slug', LenderSlug::Other)->value('id'),
+        ],
+        8,
+    ],
+]);
+
+it('can filter applications by owner users', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        ownerUsers: [$this->user->id],
+    )->count())->toBe(8);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        ownerUsers: [$this->gam->id],
+    )->count())->toBe(7);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        ownerUsers: [$this->user->id,  $this->gam->id],
+    )->count())->toBe(15);
+});
+
+it('can filter applications by date from', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateFrom: now()->addDays(5),
+    )->count())->toBe(10);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateFrom: now()->addDays(10),
+    )->count())->toBe(8);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateFrom: now()->addDays(15),
+    )->count())->toBe(3);
+});
+
+it('can filter applications by date to', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateTo: now()->addDays(5),
+    )->count())->toBe(7);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateTo: now()->addDays(10),
+    )->count())->toBe(12);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateTo: now()->addDays(30),
+    )->count())->toBe(15);
+});
+
+it('can filter applications by date range', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateTo: now()->addDays(15),
+        dateFrom: now()->addDays(2),
+    )->count())->toBe(7);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateTo: now()->addDays(30),
+        dateFrom: now(),
+    )->count())->toBe(15);
+
+    expect($this->action->__invoke(
+        user: $this->gam,
+        dateTo: now()->addDays(30),
+        dateFrom: now()->addDays(10),
+    )->count())->toBe(8);
+});
+
+it('can combine multiple filters', function () {
+    expect($this->action->__invoke(
+        user: $this->gam,
+        statuses: [ApplicationStatus::approved()->value],
+        requiredLoanAmountMin: 20000,
+        requiredLoanAmountMax: 60000,
+        dateFrom: now()->addDays(7),
+        ownerUsers: [$this->user->id],
+    )->count())->toBe(5);
+});
+
+it('handles pagination correctly', function () {
+    $result = $this->action->__invoke(
+        user: $this->gam,
+        page: 1,
+        perPage: 5,
+    );
+
+    expect($result)
+        ->count()->toBe(5)
+        ->total()->toBe(15)
+        ->currentPage()->toBe(1)
+        ->lastPage()->toBe(3);
+});

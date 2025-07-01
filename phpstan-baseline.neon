@@ -2968,11 +2968,6 @@ parameters:
 		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
-			path: app/Data/Applications/ApplicationListData.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
 			path: app/Data/Applications/ApplicationStatusData.php
 
 		-

@@ -1,0 +1,100 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Api\Applications;
+
+use App\Enums\Applications\ListProduct;
+use App\Enums\Applications\ListStatus;
+use App\Http\Requests\Concerns\Paginatable;
+use App\Http\Requests\Concerns\Sortable;
+use App\Http\Requests\Contracts\HasPagination;
+use App\Http\Requests\Contracts\HasSorting;
+use App\Models\Application\Lender;
+use App\Rules\UserAccessible;
+use App\User;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+final class GetApplicationsRequest extends FormRequest implements HasPagination, HasSorting
+{
+    use Paginatable;
+    use Sortable;
+
+    public function __construct(private UserAccessible $userAccessible) {}
+
+    public function rules(): array
+    {
+        return [
+            'nameFilter' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            'ownerUserFilter' => [
+                'nullable',
+                'array',
+            ],
+            'ownerUserFilter.*' => [
+                'string',
+                Rule::exists(User::class, 'id'),
+                $this->userAccessible,
+            ],
+            'product' => [
+                'nullable',
+                'array',
+            ],
+            'product.*' => [
+                Rule::enum(ListProduct::class),
+            ],
+            'statuses' => [
+                'nullable',
+                'array',
+            ],
+            'statuses.*' => [
+                Rule::enum(ListStatus::class),
+            ],
+            'lenders' => [
+                'nullable',
+                'array',
+                Rule::exists(Lender::class, 'id'),
+            ],
+            'requiredLoanAmountMin' => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'requiredLoanAmountMax' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                'gte:requiredLoanAmountMin',
+            ],
+            'dateFrom' => [
+                'nullable',
+                'before_or_equal:dateTo',
+                'before_or_equal:today',
+            ],
+            'dateTo' => [
+                'nullable',
+                'before_or_equal:today',
+                'after_or_equal:dateFrom',
+            ],
+            ...$this->paginationRules(),
+            ...$this->sortingRules(),
+        ];
+    }
+
+    protected function sortFields(): array
+    {
+        return ['name', 'created_at', 'updated_at'];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'dateFrom' => $this->filled('dateFrom') ? $this->localDate('dateFrom') : null,
+            'dateTo' => $this->filled('dateTo') ? $this->localDate('dateTo') : null,
+        ]);
+    }
+}
