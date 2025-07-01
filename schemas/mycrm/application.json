@@ -14,6 +14,12 @@
           "example": "1",
           "readOnly": true
         },
+        "owner-user-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "23",
+          "readOnly": false
+        },
         "guid": {
           "type": "string",
           "format": "uuid",

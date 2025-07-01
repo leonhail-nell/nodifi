@@ -28,7 +28,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $application = Application::factory()->create([
+        $application = Application::factory()->owned()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
@@ -78,7 +78,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $lender = Lender::firstOrCreate(['name' => 'Pepper', 'slug' => 'pepper']);
 
-        $application = Application::factory()->create([
+        $application = Application::factory()->owned()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
@@ -169,7 +169,7 @@ class ApplicationTransformTest extends TenantedTestCase
     #[Test]
     public function it_needs_authentication(): void
     {
-        $application = Application::factory()->create();
+        $application = Application::factory()->owned()->create();
 
         $this
             ->getJson(route('mycrm.application', $application))
@@ -217,7 +217,7 @@ class ApplicationTransformTest extends TenantedTestCase
     #[Test]
     public function it_errors_when_no_loan(): void
     {
-        $application = Application::factory()->create();
+        $application = Application::factory()->owned()->create();
 
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -230,7 +230,7 @@ class ApplicationTransformTest extends TenantedTestCase
     public function it_doesnt_error_with_no_purchase(): void
     {
         /** @var Application $application */
-        $application = Application::factory()->create();
+        $application = Application::factory()->owned()->create();
         $application->purchases()->delete();
 
         Loan::factory()
@@ -251,7 +251,7 @@ class ApplicationTransformTest extends TenantedTestCase
     public function it_doesnt_error_with_no_lender(): void
     {
         /** @var Application $application */
-        $application = Application::factory()->create();
+        $application = Application::factory()->owned()->create();
 
         Loan::factory()
             ->consumerIndividual()
@@ -269,7 +269,7 @@ class ApplicationTransformTest extends TenantedTestCase
     public function it_doesnt_error_with_no_repayment_information(): void
     {
         /** @var Application $application */
-        $application = Application::factory()->create();
+        $application = Application::factory()->owned()->create();
 
         Loan::factory()
             ->consumerIndividual()
@@ -290,7 +290,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $application = Application::factory()->create([
+        $application = Application::factory()->owned()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
@@ -326,7 +326,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $application = Application::factory()->create([
+        $application = Application::factory()->owned()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
@@ -384,7 +384,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $application = Application::factory()->create([
+        $application = Application::factory()->owned()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
@@ -437,7 +437,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $application = Application::factory()->create([
+        $application = Application::factory()->owned()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
@@ -484,7 +484,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $application = Application::factory()->create([
+        $application = Application::factory()->owned()->create([
             'credit_officer_name' => $user->name,
             'credit_officer_user_id' => $user->id,
             'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
@@ -586,5 +586,29 @@ class ApplicationTransformTest extends TenantedTestCase
         $application->refresh();
 
         $this->assertEquals(ApplicationStatus::review()->value, $application->status);
+    }
+
+    #[Test]
+    public function it_allows_an_owner_to_be_updated(): void
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Model::withoutEvents(fn () => Application::factory()
+            ->has(Loan::factory()->consumerIndividual())
+            ->create([
+                'status' => ApplicationStatus::review()->value,
+            ]));
+
+        $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'owner-user-id' => $user->id,
+            ],
+        ])->assertOk();
+
+        $application->refresh();
+
+        $this->assertEquals($application->owner_user_id, $user->id);
     }
 }

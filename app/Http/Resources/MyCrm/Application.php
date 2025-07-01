@@ -17,6 +17,7 @@ class Application extends JsonResource
         return [
             'id' => $this->id,
             'guid' => $this->guid,
+            'owner-user-id' => $this->owner_user_id,
             'lixi-id' => $this->lixiId(),
             'mycrm-external-id' => $this->myCrmExternalReference(),
             'type' => $this->loan->loan_type,
