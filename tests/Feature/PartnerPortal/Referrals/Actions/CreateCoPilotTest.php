@@ -18,6 +18,10 @@ describe(CreateCoPilot::class, function () {
         $this->action = app(CreateCoPilot::class);
     });
 
+    it('will throw an exception if provided product type is not for business purposes', function () {
+        $this->action->__invoke(ApplicantType::person(), ProductType::PersonalLoan, User::factory()->create());
+    })->throws(RuntimeException::class, 'Unsupported product type for CoPilot application.');
+
     it('will throw an exception if referring user has no default group', function () {
         $this->action->__invoke(ApplicantType::person(), ProductType::BusinessFunding, User::factory()->create());
     })->throws(UserException::class);

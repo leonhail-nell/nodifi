@@ -4,26 +4,44 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Application;
 
-use App\Actions\Applications\CreateApplicationTemplate;
+use App\Actions\Applications\CreateApplication;
 use App\Data\Applications\ApplicationData;
+use App\Enums\Applications\ApplicationFormType;
+use App\Enums\Applications\ProductType;
+use App\Exceptions\UserException;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
+use App\Http\Requests\Api\Applications\CreateApplicationRequest;
 use App\Models\Application\Application;
-use App\Models\Application\Group;
 use App\User;
+use Illuminate\Support\Facades\Gate;
 
-class CreateApplicationController extends Controller
+final class CreateApplicationController extends Controller
 {
     public function __invoke(
-        CreateApplicationTemplateRequest $request,
-        CreateApplicationTemplate $createApplication,
+        CreateApplicationRequest $request,
+        CreateApplication $createApplication,
     ) {
-        $this->authorize('create', [
-            Application::class,
-            User::findOrFail($request->integer('owner_user_id')),
-            Group::findOrFail($request->integer('group_id')),
-        ]);
+        Gate::forUser($request->authenticatedUser())
+            ->authorize('create', [
+                Application::class,
+                $user = User::whereKey($request->input('assignTo'))->firstOrFail(),
+                $user->defaultGroup,
+            ]);
 
-        return ApplicationData::from($createApplication($request));
+        throw_unless(
+            filled($user->defaultGroup),
+            UserException::hasNoDefaultGroup(
+                user: $user,
+            )
+        );
+
+        return ApplicationData::fromApplication(
+            $createApplication->__invoke(
+                applicationType: $request->enum('applicationType', ApplicationFormType::class) ?? ApplicationFormType::Individual,
+                group: $user->defaultGroup,
+                user: $user,
+                productType: $request->enum('productType', ProductType::class)
+            )
+        );
     }
 }

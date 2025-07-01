@@ -4,19 +4,18 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications\Templates;
 
-use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 
-class CreateCommercialLendingApplication extends BaseCreateApplication
+final class CreateCommercialLendingApplication extends BaseCreateApplication
 {
-    public function __invoke(CreateApplicationTemplateRequest $request): Application
+    public function __invoke(string $groupId, string $ownerId): Application
     {
         $application = $this->createEmptyApplication(
-            groupId: $request->group_id,
-            ownerUserId: $request->owner_user_id,
+            groupId: $groupId,
+            ownerUserId: $ownerId,
             type: ApplicationType::commercialLending()
         );
 

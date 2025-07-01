@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Applications;
 
-use App\Actions\Applications\Templates\CreateCommercialCompanyApplication;
+use App\Actions\Applications\Templates\CreateBusinessApplication;
 use App\Actions\Applications\Templates\CreateCommercialLendingApplication;
 use App\Actions\Applications\Templates\CreateCommercialPartnershipApplication;
 use App\Actions\Applications\Templates\CreateCommercialPaygChattelMortgageApplication;
@@ -24,7 +24,7 @@ class CreateApplicationTemplate
         private CreateConsumerIndividualApplication $createConsumerIndividualApplication,
         private CreateConsumerJointApplication $createConsumerJointApplication,
         private CreateConsumerIndividualNonBorrowingSpouseApplication $createConsumerIndividualNonBorrowingSpouseApplication,
-        private CreateCommercialCompanyApplication $createCommercialCompanyApplication,
+        private CreateBusinessApplication $createCommercialCompanyApplication,
         private CreateCommercialPartnershipApplication $createCommercialPartnershipApplication,
         private CreateCommercialPaygChattelMortgageApplication $createCommercialPaygChattelMortgageApplication,
         private CreateCommercialSoleTraderApplication $createCommercialSoleTraderApplication,
@@ -46,7 +46,7 @@ class CreateApplicationTemplate
             ApplicationType::commercialSoleTrader() => $this->createCommercialSoleTraderApplication->__invoke($request->input('group_id'), $request->input('owner_user_id')),
             ApplicationType::commercialTrustCompanyTrustee() => $this->createCommercialTrustCompanyTrusteeApplication->__invoke($request),
             ApplicationType::commercialTrustIndividualTrustee() => $this->createCommercialTrustIndividualTrusteeApplication->__invoke($request),
-            ApplicationType::commercialLending() => $this->createCommercialLendingApplication->__invoke($request),
+            ApplicationType::commercialLending() => $this->createCommercialLendingApplication->__invoke($request->input('group_id'), $request->input('owner_user_id')),
         };
     }
 }

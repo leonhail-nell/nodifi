@@ -348,11 +348,6 @@ parameters:
 		-
 			message: "#^Parameter \\#1 \\$child of method App\\\\Nodifi\\\\Support\\\\AddApplicationPart\\\\AddApplicationPart\\:\\:add\\(\\) expects App\\\\Models\\\\Application\\\\Business\\|App\\\\Models\\\\Application\\\\Person\\|App\\\\Models\\\\Application\\\\Reference, App\\\\Models\\\\Application\\\\Business\\|null given\\.$#"
 			count: 1
-			path: app/Actions/Applications/Templates/CreateCommercialCompanyApplication.php
-
-		-
-			message: "#^Parameter \\#1 \\$child of method App\\\\Nodifi\\\\Support\\\\AddApplicationPart\\\\AddApplicationPart\\:\\:add\\(\\) expects App\\\\Models\\\\Application\\\\Business\\|App\\\\Models\\\\Application\\\\Person\\|App\\\\Models\\\\Application\\\\Reference, App\\\\Models\\\\Application\\\\Business\\|null given\\.$#"
-			count: 1
 			path: app/Actions/Applications/Templates/CreateCommercialPartnershipApplication.php
 
 		-

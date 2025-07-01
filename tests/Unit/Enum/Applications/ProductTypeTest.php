@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\LoanProduct;
@@ -61,6 +62,58 @@ it('can resolve a default for all application types', function () {
     expect(ProductType::defaultForApplication($business))->toBe(ProductType::ChattelMortgageSSA);
     expect(ProductType::defaultForApplication($commercial))->toBeNull();
     expect(ProductType::defaultForApplication($noStructure))->toBeNull();
+});
+
+it('resolves valid product types a application type and whether for business use', function () {
+    expect(ProductType::validFor(
+        applicationFormType: ApplicationFormType::Individual,
+        isForBusinessUse: false,
+    ))->toEqual([
+        ProductType::ConsumerLoan,
+        ProductType::PersonalLoan,
+    ]);
+
+    expect(ProductType::validFor(
+        applicationFormType: ApplicationFormType::Individual,
+        isForBusinessUse: true,
+    ))->toEqual([
+        ProductType::ChattelMortgageSSA,
+        ProductType::RentalOperatingLease,
+        ProductType::BusinessFunding,
+        ProductType::InsurancePremiumFunding,
+        ProductType::LeaseNovatedLease,
+    ]);
+
+    expect(ProductType::validFor(
+        applicationFormType: ApplicationFormType::Business,
+        isForBusinessUse: true,
+    ))->toEqual([
+        ProductType::ChattelMortgageSSA,
+        ProductType::RentalOperatingLease,
+        ProductType::BusinessFunding,
+        ProductType::InsurancePremiumFunding,
+        ProductType::LeaseNovatedLease,
+    ]);
+
+    expect(ProductType::validFor(
+        applicationFormType: ApplicationFormType::Commercial,
+        isForBusinessUse: true,
+    ))->toEqual([]);
+
+    expect(ProductType::validFor(
+        applicationFormType: ApplicationFormType::Commercial,
+        isForBusinessUse: false,
+    ))->toEqual([]);
+
+    expect(ProductType::validFor(
+        applicationFormType: null,
+        isForBusinessUse: true,
+    ))->toEqual([]);
+
+    expect(ProductType::validFor(
+        applicationFormType: null,
+        isForBusinessUse: false,
+    ))->toEqual([]);
 });
 
 it('resolves valid product types for an application', function () {

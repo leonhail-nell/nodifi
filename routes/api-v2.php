@@ -86,6 +86,7 @@ use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\ArchiveApplicationController;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
+use App\Http\Controllers\Api\Application\CreateApplicationTemplateController;
 use App\Http\Controllers\Api\Application\CreateSalesforceApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
@@ -195,6 +196,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::prefix('applications')->name('applications.')->group(function () {
         Route::get('/', GetApplicationsController::class)->name('index');
         Route::post('/', CreateApplicationController::class)->name('store');
+        Route::post('/credit-paper', CreateApplicationTemplateController::class)->name('credit-paper.store');
 
         Route::middleware(AuthorizeApplicationForms::class)->group(function () {
             Route::get('{application:guid}', GetApplicationController::class)->name('show');

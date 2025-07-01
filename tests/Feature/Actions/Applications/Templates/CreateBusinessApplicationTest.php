@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Actions\Applications\Templates\CreateCommercialCompanyApplication;
+use App\Actions\Applications\Templates\CreateBusinessApplication;
 use App\Enums\Applications\ProductType;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
@@ -18,7 +18,7 @@ uses(
     AssertsApplications::class
 )->group('Applications', 'Templates');
 
-describe(CreateCommercialCompanyApplication::class, function () {
+describe(CreateBusinessApplication::class, function () {
     it('creates the application', function () {
         Event::fake([
             ApplicationCreated::class,
@@ -26,7 +26,7 @@ describe(CreateCommercialCompanyApplication::class, function () {
 
         $actor = $this->resolveActor('admin');
 
-        $application = app(CreateCommercialCompanyApplication::class)
+        $application = app(CreateBusinessApplication::class)
             ->__invoke($actor->groups->first()->id, $actor->id);
 
         /** @var Application $application */
@@ -62,7 +62,7 @@ describe(CreateCommercialCompanyApplication::class, function () {
 
         $actor = $this->resolveActor('user');
 
-        $application = app(CreateCommercialCompanyApplication::class)
+        $application = app(CreateBusinessApplication::class)
             ->__invoke($actor->groups->first()->id, $actor->id, productType: $productType);
 
         /** @var Application $application */
@@ -104,7 +104,7 @@ describe(CreateCommercialCompanyApplication::class, function () {
 
         $actor = $this->resolveActor('user');
 
-        $application = app(CreateCommercialCompanyApplication::class)
+        $application = app(CreateBusinessApplication::class)
             ->__invoke($actor->groups->first()->id, $actor->id, productType: $productType);
     })->with([
         'ConsumerLoan' => [ProductType::ConsumerLoan],

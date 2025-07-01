@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\PartnerPortal\Referrals\Actions;
 
-use App\Actions\Applications\Templates\CreateCommercialCompanyApplication;
-use App\Actions\Applications\Templates\CreateCommercialSoleTraderApplication;
+use App\Actions\Applications\Templates\CreateBusinessApplication;
+use App\Actions\Applications\Templates\CreateIndividualApplication;
 use App\Enums\Applications\ProductType;
 use App\Exceptions\UserException;
 use App\Models\Application\Application;
@@ -17,8 +17,8 @@ use RuntimeException;
 final readonly class CreateCoPilot
 {
     public function __construct(
-        private CreateCommercialCompanyApplication $createCorporateEntityCoPilot,
-        private CreateCommercialSoleTraderApplication $createSoleTraderCoPilot,
+        private CreateBusinessApplication $createCorporateEntityCoPilot,
+        private CreateIndividualApplication $createSoleTraderCoPilot,
     ) {}
 
     public function __invoke(
@@ -29,6 +29,11 @@ final readonly class CreateCoPilot
         ?string $lastName = null,
         ?string $legalEntityName = null,
     ): Application {
+        throw_unless(
+            $productType->isForBusinessPurposes(),
+            'Unsupported product type for CoPilot application.'
+        );
+
         throw_unless(
             filled($referrer->defaultGroup),
             UserException::hasNoDefaultGroup($referrer)
@@ -94,7 +99,7 @@ final readonly class CreateCoPilot
 
     private function createCorporateEntity(ProductType $productType, string $groupId, string $ownerId, string $legalEntityName): Application
     {
-        $application = $this->createCorporateEntityCoPilot->__invoke($groupId, $ownerId, productType: $productType);
+        $application = $this->createCorporateEntityCoPilot->__invoke($groupId, $ownerId, $productType);
 
         $application->primaryBusiness()?->update([
             'business_legal_name' => $legalEntityName,

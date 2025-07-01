@@ -2,13 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Api\Applications;
-
 use App\Data\Applications\ApplicationData;
+use App\Enums\Applications\ApplicationFormType;
+use App\Enums\Applications\ProductType;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Models\Application\Application;
-use App\Models\Application\Group;
-use App\Nodifi\Enum\Values\ApplicationType;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -17,16 +15,17 @@ use function Pest\Laravel\postJson;
 uses(TenantedTestCase::class);
 
 describe(CreateApplicationController::class, function () {
-    it('authorises the endpoint', function () {
+    it('shows validation error is user not accessible', function () {
         postJson(
             uri: route('api.v2.applications.store'),
             data: [
-                'template' => ApplicationType::commercialLending()->value,
-                'owner_user_id' => $this->resolveActor('admin')->id,
-                'group_id' => Group::first()->id,
+                'applicationType' => ApplicationFormType::Business->value,
+                'productType' => ProductType::ChattelMortgageSSA->value,
+                'assignTo' => $this->resolveActor('admin')->id,
             ],
             headers: $this->authenticateAs($this->resolveActor('user'))
-        )->assertForbidden();
+        )->assertUnprocessable()
+            ->assertJsonValidationErrors('assignTo');
     });
 
     it('fails with bogus ids', function () {
@@ -35,67 +34,187 @@ describe(CreateApplicationController::class, function () {
         postJson(
             uri: route('api.v2.applications.store'),
             data: [
-                'template' => 'not a template',
-                'owner_user_id' => 'asdf',
-                'group_id' => '-123',
+                'applicationType' => 'not a type',
+                'assignTo' => 'asdf',
             ],
             headers: $this->authenticateAsActor()
         )
             ->assertUnprocessable()
             ->assertValidationFields(
-                'owner_user_id',
-                'group_id',
-                'template'
+                'assignTo',
+                'applicationType'
             );
     });
 
-    it('creates applications of the given type', function (ApplicationType $applicationType) {
+    it('creates commercial applications without product type', function () {
         $this->actor = $this->resolveActor('user');
 
         postJson(
             uri: route('api.v2.applications.store'),
             data: [
-                'template' => $applicationType->value,
-                'owner_user_id' => $this->actor->id,
-                'group_id' => $this->actor->groups->first()->id,
+                'applicationType' => ApplicationFormType::Commercial->value,
+                'assignTo' => $this->actor->id,
             ],
             headers: $this->authenticateAsActor()
         )
             ->assertCreated()
-            ->tap(function (TestResponse $response) use ($applicationType) {
+            ->tap(function (TestResponse $response) {
                 expect($response)->toHaveDataStructure(ApplicationData::class);
                 expect($response->json())
-                    ->applicationType->toBe($applicationType->value);
+                    ->applicationFormType->toBe(ApplicationFormType::Commercial->value)
+                    ->isCommercial->toBeTrue();
+            });
+
+        expect(Application::query()->count())
+            ->toBeOne()
+            ->and(Application::query()->first())
+            ->applicationFormType->toBe(ApplicationFormType::Commercial);
+    });
+
+    it('creates individual applications for personal use', function (ProductType $productType) {
+        $this->actor = $this->resolveActor('user');
+
+        postJson(
+            uri: route('api.v2.applications.store'),
+            data: [
+                'applicationType' => ApplicationFormType::Individual->value,
+                'isForBusiness' => false,
+                'assignTo' => $this->actor->id,
+                'productType' => $productType->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated()
+            ->tap(function (TestResponse $response) {
+                expect($response)->toHaveDataStructure(ApplicationData::class);
+                expect($response->json())
+                    ->applicationFormType->toBe(ApplicationFormType::Individual->value)
+                    ->isCommercial->toBeFalse();
             });
 
         expect(Application::query()->count())->toBeOne();
-    })->with([
-        'Commericial Company' => [
-            fn () => ApplicationType::commercialCompany(),
-        ],
+    })->with('consumerProductTypes');
 
-        'Commericial Partership' => [
-            fn () => ApplicationType::commercialPartnership(),
-        ],
+    it('creates individual applications for business use', function (ProductType $productType) {
+        $this->actor = $this->resolveActor('user');
 
-        'Commericial PAYG' => [
-            fn () => ApplicationType::commercialPAYGChattelMortgage(),
-        ],
+        postJson(
+            uri: route('api.v2.applications.store'),
+            data: [
+                'applicationType' => ApplicationFormType::Individual->value,
+                'isForBusiness' => true,
+                'assignTo' => $this->actor->id,
+                'productType' => $productType->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated()
+            ->tap(function (TestResponse $response) {
+                expect($response)->toHaveDataStructure(ApplicationData::class);
+                expect($response->json())
+                    ->applicationFormType->toBe(ApplicationFormType::Individual->value)
+                    ->isCommercial->toBeTrue();
+            });
 
-        'Commericial Sole Trader' => [
-            fn () => ApplicationType::commercialSoleTrader(),
-        ],
+        expect(Application::query()->count())->toBeOne();
+    })->with('businessProductTypes');
 
-        'Commericial Trust Individual' => [
-            fn () => ApplicationType::commercialTrustIndividualTrustee(),
-        ],
+    it('creates business applications', function (ProductType $productType) {
+        $this->actor = $this->resolveActor('user');
 
-        'Commericial Trust Company' => [
-            fn () => ApplicationType::commercialTrustCompanyTrustee(),
-        ],
+        postJson(
+            uri: route('api.v2.applications.store'),
+            data: [
+                'applicationType' => ApplicationFormType::Business->value,
+                'assignTo' => $this->actor->id,
+                'productType' => $productType->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated()
+            ->tap(function (TestResponse $response) {
+                expect($response)->toHaveDataStructure(ApplicationData::class);
+                expect($response->json())
+                    ->applicationFormType->toBe(ApplicationFormType::Business->value)
+                    ->isCommercial->toBeTrue();
+            });
 
-        'Commericial Lending' => [
-            fn () => ApplicationType::commercialLending(),
-        ],
+        expect(Application::query()->count())->toBeOne();
+    })->with('businessProductTypes');
+
+    it('requires product type for individual applications', function () {
+        $this->actor = $this->resolveActor('user');
+
+        postJson(
+            uri: route('api.v2.applications.store'),
+            data: [
+                'applicationType' => ApplicationFormType::Individual->value,
+                'isForBusiness' => false,
+                'assignTo' => $this->actor->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('productType');
+    });
+
+    it('ensures product type provided is valid for consumer individual applications', function () {
+        $this->actor = $this->resolveActor('user');
+
+        postJson(
+            uri: route('api.v2.applications.store'),
+            data: [
+                'applicationType' => ApplicationFormType::Individual->value,
+                'isForBusiness' => false,
+                'assignTo' => $this->actor->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('productType');
+    })->with('businessProductTypes');
+
+    it('ensures product type provided is valid for commercial individual applications', function () {
+        $this->actor = $this->resolveActor('user');
+
+        postJson(
+            uri: route('api.v2.applications.store'),
+            data: [
+                'applicationType' => ApplicationFormType::Individual->value,
+                'isForBusiness' => true,
+                'assignTo' => $this->actor->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('productType');
+    })->with('consumerProductTypes');
+
+    it('requires product type for business applications', function () {
+        $this->actor = $this->resolveActor('user');
+
+        postJson(
+            uri: route('api.v2.applications.store'),
+            data: [
+                'applicationType' => ApplicationFormType::Business->value,
+                'assignTo' => $this->actor->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertValidationFields('productType');
+    });
+
+    dataset('consumerProductTypes', fn () => [
+        'Consumer Loan' => ProductType::ConsumerLoan,
+        'Personal Loan' => ProductType::PersonalLoan,
+    ]);
+
+    dataset('businessProductTypes', fn () => [
+        'Chattel Mortgage SSA' => ProductType::ChattelMortgageSSA,
+        'Rental Operating Lease' => ProductType::RentalOperatingLease,
+        'Business Funding' => ProductType::BusinessFunding,
+        'Insurance Premium Funding' => ProductType::InsurancePremiumFunding,
+        'Lease Novated Lease' => ProductType::LeaseNovatedLease,
     ]);
 });

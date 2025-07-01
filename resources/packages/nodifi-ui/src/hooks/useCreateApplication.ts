@@ -10,6 +10,9 @@ type CreateApplicationRequest = {
 export const useCreateApplication = () => {
   return useMutation({
     mutationFn: ({ ...data }: CreateApplicationRequest) =>
-      clientApi.post<App.Data.Applications.ApplicationData, CreateApplicationRequest>(`applications`, data),
+      clientApi.post<App.Data.Applications.ApplicationData, CreateApplicationRequest>(
+        `applications/credit-paper`,
+        data
+      ),
   });
 };

@@ -82,9 +82,9 @@ enum ProductType: string
     /**
      * @return \App\Enums\Applications\ProductType[]
      */
-    public static function validForApplication(Application $application): array
+    public static function validFor(?ApplicationFormType $applicationFormType, bool $isForBusinessUse): array
     {
-        return match ([$application->application_form_type, $application->isCommercial()]) {
+        return match ([$applicationFormType, $isForBusinessUse]) {
             [ApplicationFormType::Business, true],
             [ApplicationFormType::Individual, true] => [
                 self::ChattelMortgageSSA,
@@ -99,6 +99,17 @@ enum ProductType: string
             ],
             default => [],
         };
+    }
+
+    /**
+     * @return \App\Enums\Applications\ProductType[]
+     */
+    public static function validForApplication(Application $application): array
+    {
+        return self::validFor(
+            $application->application_form_type,
+            $application->isCommercial()
+        );
     }
 
     public static function fromLoanProduct(?LoanProduct $loanProduct): ?self

@@ -6,13 +6,14 @@ namespace App\Actions\Applications\Templates;
 
 use App\Enums\Applications\ProductType;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use RuntimeException;
 
-final class CreateCommercialCompanyApplication extends BaseCreateApplication
+final class CreateBusinessApplication extends BaseCreateApplication
 {
-    public function __invoke(string $groupId, string $ownerId, bool $triggerCreated = true, ProductType $productType = ProductType::ChattelMortgageSSA): Application
+    public function __invoke(string $groupId, string $ownerId, ProductType $productType = ProductType::ChattelMortgageSSA): Application
     {
         throw_unless(
             $productType->isForBusinessPurposes(),
@@ -28,11 +29,13 @@ final class CreateCommercialCompanyApplication extends BaseCreateApplication
         );
 
         AddApplicationPart::make($application)
-            ->add($this->attachBusiness($application, Kinds\Business::company()))
+            ->add(Business::create([
+                'kind_id' => Kinds\Business::company(),
+            ]))
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();
 
-        return $this->completeApplicationCreation($application, $triggerCreated);
+        return $this->completeApplicationCreation($application);
     }
 }

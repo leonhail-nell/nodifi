@@ -8,7 +8,6 @@ use App\Actions\Applications\Templates\CreateCommercialLendingApplication;
 use App\ApplicationForms\CreditPapers\Actions\SyncReportData;
 use App\Documents\CreditPaperDocument;
 use App\Documents\Documents;
-use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
@@ -45,10 +44,7 @@ describe(CreditPaperDocument::class, function () {
     it('generates from an empty commercial lending application', function () {
         $user = $this->resolveActor('admin');
 
-        $emptyApplication = app(CreateCommercialLendingApplication::class)->__invoke(CreateApplicationTemplateRequest::create('', parameters: [
-            'owner_user_id' => $user->id,
-            'group_id' => $user->groups->first()->id,
-        ]));
+        $emptyApplication = app(CreateCommercialLendingApplication::class)->__invoke($user->groups->first()->id, $user->id);
 
         // Add a valid credit paper.
         $emptyApplication->creditPapers()->save(

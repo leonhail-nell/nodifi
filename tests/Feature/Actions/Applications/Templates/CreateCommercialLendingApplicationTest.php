@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Actions\Applications\Templates\CreateCommercialLendingApplication;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
-use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -24,13 +23,7 @@ describe(CreateCommercialLendingApplication::class, function () {
 
         $actor = $this->resolveActor('admin');
 
-        $request = CreateApplicationTemplateRequest::create('/', 'POST', [
-            'group_id' => $actor->groups->first()->id,
-            'owner_user_id' => $actor->id,
-            'template' => ApplicationType::commercialLending(),
-        ])->setUserResolver(fn () => $actor);
-
-        $application = app(CreateCommercialLendingApplication::class)->__invoke($request);
+        $application = app(CreateCommercialLendingApplication::class)->__invoke($actor->groups->first()->id, $actor->id);
 
         expect($application)
             ->type->value->toBe(ApplicationType::commercialLending()->value)
