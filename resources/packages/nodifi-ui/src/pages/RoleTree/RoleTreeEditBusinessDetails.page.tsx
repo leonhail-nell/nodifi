@@ -3,7 +3,6 @@ import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  AbnLookupDrawer,
   CommercialEntityForm,
   PageActions,
   PageContainer,
@@ -13,7 +12,6 @@ import {
   PageTitle,
   UnsavedChangesDialog,
 } from '../../components';
-import { AbnLookupDrawerProps } from '../../components/AbnLookup/AbnLookupDrawer.component';
 import { EquifaxBusinessReportDrawer } from '../../components/Equifax/EquifaxBusinessReportDrawer.component';
 import { Modal } from '../../constants';
 import { useBusiness, useCurrentUser, useModal, useNode, useUpdateBusiness } from '../../hooks';
@@ -70,12 +68,10 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
   });
   const {
     handleSubmit,
-    setValue,
     formState: { isValid, isDirty },
     control,
   } = methods;
 
-  const [open, close] = useModal(Modal.SearchAbnDrawer);
   const [openEquifax] = useModal(Modal.EquifaxBusinessReportDrawer);
 
   const [legalEntityName, businessName, abn, acn] = useWatch({
@@ -99,18 +95,6 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
       (errors) => console.error('Form errors: ', errors)
     )();
   }, [isDirty, handleSubmit, updateBusiness, application, node.data?.entity.id]);
-
-  const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
-    (selected) => {
-      setValue('abn', selected.abn ?? '');
-      setValue('abnRegistrationDate', selected.abnRegistered ? new Date(selected.abnRegistered) : null);
-      setValue('gstRegistrationDate', selected.gstRegistered ? new Date(selected.gstRegistered) : null);
-      setValue('legalEntityName', selected.legalEntityName ?? '');
-      setValue('acn', selected?.acn ?? '');
-      close();
-    },
-    [close, setValue]
-  );
 
   const hasAvailableReports = useMemo(() => {
     return (business?.availableReports?.length ?? 0) > 0 && currentUser?.user?.features?.equifaxForApplications;
@@ -144,11 +128,9 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
         <PageLoader isLoading={!!isFetching} />
 
         <FormProvider {...methods}>
-          <CommercialEntityForm onClickSearch={open} />
+          <CommercialEntityForm enableSearch />
         </FormProvider>
       </PageContent>
-
-      <AbnLookupDrawer onSelected={handleSelectAbn} />
 
       {hasAvailableReports && (
         <EquifaxBusinessReportDrawer

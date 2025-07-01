@@ -1,5 +1,5 @@
 import { Button, Stack, Typography } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DefaultAbnLookupFilter, Modal, PageRowDefault } from '../../constants';
 import { useAbnNameSearch, useAbnSearch, useModal } from '../../hooks';
 import { abnEntityDetails, isValidABN, parseAbrResults } from '../../utils';
@@ -9,6 +9,7 @@ import { AbnLookupDrawerTable } from './AbnLookupDrawerTable.component';
 import { AbnLookupFilters, FilterType } from './AbnLookupFilters.component';
 
 export type AbnLookupDrawerProps = {
+  value?: string;
   onSelected: (selected: ReturnType<typeof abnEntityDetails>) => void;
 };
 
@@ -18,13 +19,12 @@ interface SearchState {
   abnTerm?: string;
   isSearching: boolean;
 }
-
 interface PaginationState {
   page: number;
   rowsPerPage: number;
 }
 
-export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
+export const AbnLookupDrawer = ({ value, onSelected }: AbnLookupDrawerProps) => {
   const [searchState, setSearchState] = useState<SearchState>({
     field: '',
     term: '',
@@ -68,7 +68,6 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
 
   const handleSearch = useCallback(() => {
     const isAbnNumber = isValidABN(searchState.field);
-
     setSearchState((prev) => ({
       ...prev,
       term: isAbnNumber ? '' : searchState.field,
@@ -98,6 +97,17 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
   const handleAbnSelect = useCallback((value: string) => {
     setSearchState((prev) => ({ ...prev, abnTerm: value }));
   }, []);
+
+  useEffect(() => {
+    if (value && isValidABN(value)) {
+      setSearchState((prev) => ({
+        ...prev,
+        abnTerm: value,
+        field: value,
+        isSearching: true,
+      }));
+    }
+  }, [value]);
 
   const renderSearchAdornment = () => (
     <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
@@ -138,12 +148,13 @@ export const AbnLookupDrawer = ({ onSelected }: AbnLookupDrawerProps) => {
     >
       <Stack>
         <SearchField
+          defaultValue={searchState.field}
           onSearch={handleSearchFieldChange}
           onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
           endInputAdornment={renderSearchAdornment()}
         />
         <AbnLookupDrawerTable
-          isLoading={nameResultsIsFetching}
+          isLoading={nameResultsIsFetching || businessEntityFetching}
           nameResults={parsedResults ?? []}
           onSelect={handleAbnSelect}
           selected={searchState.abnTerm}

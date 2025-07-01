@@ -1,11 +1,7 @@
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { TypeOfNodifiEnumKindsBusiness } from '@nodifi/types';
-import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { Modal } from '../../constants';
-import { useModal } from '../../hooks';
 import { CommercialEntitySchemaType } from '../../schemas';
-import { AbnLookupDrawer, AbnLookupDrawerProps } from '../AbnLookup/AbnLookupDrawer.component';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { LayoutGridItem } from '../common/LayoutGrid/LayoutGridItem';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
@@ -31,21 +27,7 @@ export const AddBusiness = ({
     formState: { errors },
   } = useFormContext<CommercialEntitySchemaType>();
 
-  const [open, close] = useModal(Modal.SearchAbnDrawer);
-
   const selectExisting = watch('selectExisting');
-
-  const handleSelectAbn: AbnLookupDrawerProps['onSelected'] = useCallback(
-    (selected) => {
-      setValue('abn', selected.abn ?? '');
-      setValue('abnRegistrationDate', selected.abnRegistered ? new Date(selected.abnRegistered) : null);
-      setValue('gstRegistrationDate', selected.gstRegistered ? new Date(selected.gstRegistered) : null);
-      setValue('legalEntityName', selected.legalEntityName ?? '');
-      setValue('acn', selected?.acn ?? '');
-      close();
-    },
-    [close, setValue]
-  );
 
   return (
     <Stack spacing={1}>
@@ -119,11 +101,7 @@ export const AddBusiness = ({
           />
         </Stack>
       ) : (
-        <Stack spacing={2}>
-          <CommercialEntityForm isTrust={isTrust} onClickSearch={open} />
-
-          <AbnLookupDrawer onSelected={handleSelectAbn} />
-        </Stack>
+        <CommercialEntityForm isTrust={isTrust} enableSearch />
       )}
     </Stack>
   );

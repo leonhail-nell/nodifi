@@ -3,11 +3,12 @@ import { Box, InputAdornment, Stack, TextField } from '@mui/material';
 import { ChangeEvent, ComponentPropsWithoutRef, ReactElement, useCallback } from 'react';
 
 interface SearchFieldProps extends ComponentPropsWithoutRef<typeof TextField> {
+  defaultValue?: string;
   onSearch?: (value: string) => void;
   endInputAdornment?: ReactElement;
 }
 
-export const SearchField = ({ onSearch, endInputAdornment, ...rest }: SearchFieldProps): ReactElement => {
+export const SearchField = ({ defaultValue, onSearch, endInputAdornment, ...rest }: SearchFieldProps): ReactElement => {
   const handleSearch = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
       onSearch?.(event.target?.value);
@@ -24,6 +25,7 @@ export const SearchField = ({ onSearch, endInputAdornment, ...rest }: SearchFiel
           variant="filled"
           hiddenLabel
           fullWidth
+          defaultValue={defaultValue}
           onChange={handleSearch}
           InputProps={{
             startAdornment: (
