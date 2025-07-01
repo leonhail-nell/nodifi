@@ -22,7 +22,6 @@ use App\Models\Scopes\PlatformUserScope;
 use App\Notifications\AccountCreatedNotification;
 use App\Notifications\ResetPasswordNotification;
 use App\Observers\UserObserver;
-use Context;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
@@ -546,6 +545,11 @@ class User extends Authenticatable implements LodataReadonly
         return is_null($this->defaultGroup?->platform) || $this->defaultGroup->platform === Platform::Nodifi;
     }
 
+    public function isIntroducerUser(): bool
+    {
+        return $this->platform === Platform::IntroducerPortal->value;
+    }
+
     public function isMyCrmUser(): bool
     {
         return filled($this->mycrm_id);
@@ -558,15 +562,18 @@ class User extends Authenticatable implements LodataReadonly
 
     public function sendPasswordResetNotification($token)
     {
-        /** @var PlatformDomain|null $platformDomain */
-        $platformDomain = Context::get('platform-domain');
+        $platformDomain = PlatformDomain::firstWhere(collect(
+            ['platform_id' => $this->defaultGroup?->platform?->id()]
+        )->mergeWhen($this->isIntroducerUser(), [
+            'group_id' => $this->defaultGroup?->destination_group_id,
+        ])->toArray());
 
         throw_if(
             is_null($platformDomain),
-            new RuntimeException('Platform domain context is not set.')
+            new RuntimeException('Platform domain is not able to be resolved.')
         );
 
-        if (empty($this->password) && $platformDomain->platform->isIntroducer()) {
+        if (empty($this->password) && $this->isIntroducerUser()) {
             $this->notify(new AccountCreatedNotification($token, $platformDomain));
         } else {
             $this->notify(new ResetPasswordNotification($token, $platformDomain));

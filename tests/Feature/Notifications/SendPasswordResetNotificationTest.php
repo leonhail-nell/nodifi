@@ -153,4 +153,23 @@ describe(User::class, function () {
             }
         );
     });
+
+    it('sends introducer portal account created notification if no password set with no context set', function () {
+        Notification::fake();
+
+        /** @var User $user */
+        $user = User::factory()->introducer()->create([
+            'password' => null,
+        ]);
+
+        $user->sendPasswordResetNotification('token_goes_here');
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $user,
+            function (AccountCreatedNotification $notification) use ($user) {
+                return $notification->toMail($user) instanceof AccountCreated;
+            }
+        );
+    });
 });

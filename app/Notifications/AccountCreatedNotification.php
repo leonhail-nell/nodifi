@@ -20,7 +20,7 @@ class AccountCreatedNotification extends Notification
 
     public function via(): array
     {
-        return ['mail'];
+        return ['mail', 'database'];
     }
 
     public function toMail(User $notifiable): Mailable
