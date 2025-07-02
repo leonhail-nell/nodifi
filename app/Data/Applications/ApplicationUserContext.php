@@ -18,6 +18,7 @@ class ApplicationUserContext extends Data
         public bool $isCoPilotReferredBy,
         public bool $isEditApplicationDisabled,
         public bool $isBankStatementsAvailable,
+        public bool $canUpdateApplicationOwner = false,
     ) {}
 
     public static function fromApplicationAndUser(Application $application, User $user): self
@@ -31,6 +32,12 @@ class ApplicationUserContext extends Data
                 && $application->application_form_type !== ApplicationFormType::Commercial
                 && filled($application->group?->mycrm_id)
                 && $user->features()->active(BankStatements::class),
+            canUpdateApplicationOwner: is_null($application->group?->crm)
+                && User::query()
+                    ->active()
+                    ->accessible($user)
+                    ->whereKeyNot($user->id)
+                    ->exists()
         );
     }
 }

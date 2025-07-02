@@ -445,6 +445,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');
                 Route::patch('change-stage-and-status', Enablement\ChangeStageAndStatusController::class)->name('change-stage-and-status');
+                Route::patch('change-application-owner', Enablement\ChangeApplicationOwnerController::class)->name('change-application-owner');
                 Route::patch('toggle-application-locked', Enablement\ToggleApplicationLockedController::class)->name('toggle-application-locked');
                 Route::get('individual-details', Enablement\IndividualDetailsController::class)->name('individual-details');
                 Route::post('invite-applicant', Enablement\InviteApplicantController::class)->name('invite-applicant');

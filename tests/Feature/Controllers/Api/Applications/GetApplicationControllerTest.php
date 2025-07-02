@@ -6,6 +6,7 @@ use App\Enablement\Enums\CoPilotStatus;
 use App\Enums\Applications\ProductType;
 use App\Enums\ReferralType;
 use App\Models\Application\Application;
+use App\Models\Application\Group;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -132,6 +133,82 @@ it('returns correct flags set when actor is the referrer for a locked applicatio
             'applicationUserContext' => [
                 'isCoPilotReferredBy' => true,
                 'isEditApplicationDisabled' => true,
+            ],
+        ]);
+});
+
+it('determines whether the application can have its ownership changed by the user', function () {
+    $application = Application::factory()
+        ->coPilotApplication()
+        ->review()
+        ->create([
+            'group_id' => Group::factory()->create([
+                'crm' => null,
+            ]),
+            'owner_user_id' => $actor = $this->resolveActor('group_app_manager'),
+        ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'ownerUsername' => 'testing.group_app_manager',
+            'ownerName' => 'testing.group_app_manager',
+            'type' => (string) AppLoanType::commercialAsset(),
+            'applicationType' => (string) ApplicationType::commercialCompany(),
+            'applicantType' => (string) ApplicantType::business(),
+            'isCommercial' => true,
+            'isCoPilot' => true,
+            'locked' => false,
+            'referralType' => ReferralType::CoPilot->value,
+            'status' => ApplicationStatus::review()->value,
+            'coPilotStatus' => CoPilotStatus::Submitted->value,
+            'applicationUserContext' => [
+                'isCoPilotReferredBy' => false,
+                'isEditApplicationDisabled' => false,
+                'isBankStatementsAvailable' => false,
+                'canUpdateApplicationOwner' => true,
+            ],
+        ]);
+});
+
+it('will not allow the user to update ownership if user does not have accessible users', function () {
+    $application = Application::factory()
+        ->coPilotApplication()
+        ->review()
+        ->create([
+            'group_id' => Group::factory()->create([
+                'crm' => null,
+            ]),
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ]);
+
+    Passport::actingAs($actor);
+
+    getJson(route('api.v2.applications.show', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->assertJson([
+            'ownerUsername' => 'testing.user',
+            'ownerName' => 'testing.user',
+            'type' => (string) AppLoanType::commercialAsset(),
+            'applicationType' => (string) ApplicationType::commercialCompany(),
+            'applicantType' => (string) ApplicantType::business(),
+            'isCommercial' => true,
+            'isCoPilot' => true,
+            'locked' => false,
+            'referralType' => ReferralType::CoPilot->value,
+            'status' => ApplicationStatus::review()->value,
+            'coPilotStatus' => CoPilotStatus::Submitted->value,
+            'applicationUserContext' => [
+                'isCoPilotReferredBy' => false,
+                'isEditApplicationDisabled' => false,
+                'isBankStatementsAvailable' => false,
+                'canUpdateApplicationOwner' => false,
             ],
         ]);
 });

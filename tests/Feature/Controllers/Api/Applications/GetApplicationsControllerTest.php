@@ -337,6 +337,7 @@ describe(GetApplicationsController::class, function () {
             )
             ->create([
                 'owner_user_id' => $this->actor->id,
+                'created_at' => '2027-06-22 9:00:00',
             ]);
 
         Application::factory()
@@ -347,6 +348,7 @@ describe(GetApplicationsController::class, function () {
             )
             ->create([
                 'owner_user_id' => $this->resolveActor('user')->id,
+                'created_at' => '2027-06-21 9:00:00',
             ]);
 
         Application::factory()
@@ -357,6 +359,7 @@ describe(GetApplicationsController::class, function () {
             )
             ->create([
                 'owner_user_id' => $this->actor->id,
+                'created_at' => '2027-06-20 9:00:00',
             ]);
 
         getJson(
