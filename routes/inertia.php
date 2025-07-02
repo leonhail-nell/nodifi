@@ -1,8 +1,6 @@
 <?php
 
 use App\Csp\NodifiPolicy;
-use App\Features\Scenario;
-use App\Features\TickNFlick;
 use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\ApplicationLendersController;
@@ -64,8 +62,9 @@ use App\Http\Controllers\Pages\WeightedAverageLeaseExpiryController;
 use App\Http\Controllers\Pages\YTDPayCalculatorController;
 use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\ValidCreditLicenseController;
+use App\Http\Middleware\Pages\AuthoriseScenarios;
+use App\Http\Middleware\Pages\AuthoriseTickAndFlick;
 use Illuminate\Support\Facades\Route;
-use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Spatie\Csp\AddCspHeaders;
@@ -99,19 +98,19 @@ Route::middleware(
         Route::get('credit-paper/create', CreateCreditPaperController::class)->name('credit-paper');
         Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])
             ->name('scenarios.convert.show')
-            ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+            ->middleware(AuthoriseScenarios::class);
         Route::put('scenarios/{application:guid}/convert', [ScenarioController::class, 'convert'])
             ->name('scenarios.convert.update')
-            ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+            ->middleware(AuthoriseScenarios::class);
         Route::resource('scenarios', ScenarioController::class)->only([
             'index',
             'create',
             'store',
-        ])->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+        ])->middleware(AuthoriseScenarios::class);
         Route::resource('tickflick', TickFlickController::class)->only([
             'index',
             'store',
-        ])->middleware(EnsureFeaturesAreActive::using(TickNFlick::class));
+        ])->middleware(AuthoriseTickAndFlick::class);
 
         /**
          * ======================================================================

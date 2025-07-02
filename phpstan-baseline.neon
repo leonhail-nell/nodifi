@@ -4036,36 +4036,6 @@ parameters:
 			path: app/Exceptions/InviteApplicantException.php
 
 		-
-			message: "#^Cannot access property \\$can_select_application on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/Features/Application.php
-
-		-
-			message: "#^Cannot access property \\$can_use_application_forms on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/Features/ApplicationForms.php
-
-		-
-			message: "#^Cannot access property \\$can_select_integrations on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/Features/Integration.php
-
-		-
-			message: "#^Cannot access property \\$can_select_quote on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/Features/Quote.php
-
-		-
-			message: "#^Cannot access property \\$can_select_scenario on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/Features/Scenario.php
-
-		-
-			message: "#^Cannot access property \\$can_select_tnf on App\\\\Models\\\\Application\\\\UserSetting\\|null\\.$#"
-			count: 1
-			path: app/Features/TickNFlick.php
-
-		-
 			message: "#^Parameter \\#1 \\$search of method Illuminate\\\\Support\\\\Stringable\\:\\:remove\\(\\) expects iterable\\<string\\>\\|string, string\\|null given\\.$#"
 			count: 1
 			path: app/Google/Data/Place.php

@@ -2,6 +2,7 @@
 
 use App\AccountSettings\Group\Http\Controllers as Group;
 use App\AccountSettings\Integrations\Http\Controllers as Integrations;
+use App\AccountSettings\Integrations\Http\Middleware\AuthoriseIntegrations;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers\GetUnmappedLiabilitiesController;
@@ -76,8 +77,7 @@ use App\Equifax\Controllers\SubmitApplicationApplyController;
 use App\Equifax\Controllers\SubmitApplicationBusinessReportController;
 use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
-use App\Features\Equifax;
-use App\Features\Integration;
+use App\Equifax\Http\Middleware\AuthoriseEquifax;
 use App\Features\InternalUser;
 use App\Http\Controllers\Api\Abr\SearchAbnController;
 use App\Http\Controllers\Api\Abr\SearchAcnController;
@@ -598,7 +598,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         Route::get('products', GetEquifaxProductController::class)->name('products.index');
         Route::patch('/group/enable', EnableGroupEquifaxReportingController::class)->name('group.enable');
 
-        Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
+        Route::middleware(AuthoriseEquifax::class)->group(function () {
             Route::get('/', ListEquifaxReportsController::class)->name('index');
             Route::get('/download-reports', DownloadReportsCsvController::class)->name('download-reports');
             Route::get('/organisations', GetOrganisationsController::class)->name('organisations.index');
@@ -613,7 +613,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
         Route::prefix('{application:guid}/reports')->middleware([
             AuthorizeApplicationForms::class,
-            EnsureFeaturesAreActive::using(Equifax::class),
+            AuthoriseEquifax::class,
         ])->name('reports.')->group(function () {
             Route::get('/', GetApplicationEquifaxReportsController::class)->name('index');
 
@@ -732,7 +732,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     });
 
     Route::prefix('account-settings')->name('account-settings.')->group(function () {
-        Route::middleware(EnsureFeaturesAreActive::using(Integration::class))->prefix('integrations')->name('integrations.')->group(function () {
+        Route::middleware(AuthoriseIntegrations::class)->prefix('integrations')->name('integrations.')->group(function () {
             Route::get('/', Integrations\GetIntegrationsController::class)->name('index');
             Route::get('{connectorType:id}', Integrations\GetIntegrationController::class)->name('show');
             Route::patch('{connectorType:id}', Integrations\SaveIntegrationController::class)->name('update');
