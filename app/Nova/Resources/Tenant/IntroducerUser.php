@@ -6,7 +6,6 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Enums\AuState;
 use App\Enums\Platform;
-use App\Models\Scopes\PlatformUserScope;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Actions\Tenants\EmailAccountCreated;
 use App\Nova\Resource;
@@ -90,7 +89,7 @@ class IntroducerUser extends Resource
      */
     public static function indexQuery(NovaRequest $request, $query)
     {
-        return $query->introducerUser()->withoutGlobalScope(PlatformUserScope::class);
+        return $query->introducerUser();
     }
 
     public function title()

@@ -7,7 +7,6 @@ namespace App\Nova\Resources\Tenant;
 use App\Enums\AuState;
 use App\Enums\Platform;
 use App\Models\Application\Group;
-use App\Models\Scopes\PlatformUserScope;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Actions\ValidateBrokerSetup;
 use App\Nova\Resource;
@@ -70,11 +69,6 @@ class User extends Resource
     public static function afterCreate(NovaRequest $request, $model): void
     {
         $model->groups()->syncWithoutDetaching($request->group);
-    }
-
-    public static function indexQuery(NovaRequest $request, $query)
-    {
-        return $query->withoutGlobalScope(PlatformUserScope::class);
     }
 
     /**

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Nova;
 
-use App\Models\Scopes\PlatformUserScope;
 use Illuminate\Validation\Rules;
 use Laravel\Nova\Fields\Gravatar;
 use Laravel\Nova\Fields\ID;
@@ -43,11 +42,6 @@ class User extends Resource
     public static $search = [
         'id', 'username', 'email',
     ];
-
-    public static function indexQuery(NovaRequest $request, $query)
-    {
-        return $query->withoutGlobalScope(PlatformUserScope::class);
-    }
 
     /**
      * Get the fields displayed by the resource.

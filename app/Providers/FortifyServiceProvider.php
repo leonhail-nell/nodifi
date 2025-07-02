@@ -40,6 +40,14 @@ class FortifyServiceProvider extends ServiceProvider
                     ->where('email', $request->input(Fortify::username()))
                     ->orWhere('username', $request->input(Fortify::username()))
                 )
+                ->when(Context::has('platform-group'), function ($query) {
+                    $query->whereHas('defaultGroup', function ($query) {
+                        $query->where('destination_group_id', Context::get('platform-group')?->id);
+                    });
+                })
+                ->when(Context::has('platform') && ! Context::get('platform')->isNodifi(), function ($query) {
+                    $query->where('platform', Context::get('platform')?->type->value);
+                })
                 ->when(tenancy()->initialized, fn ($query) => $query->active())
                 ->first();
 

@@ -14,10 +14,6 @@ class PlatformUserScope implements Scope
 {
     public function apply(Builder $builder, Model $model): void
     {
-        if (! tenancy()->initialized) {
-            return;
-        }
-
         $builder->when(Context::has('platform-group'), function (Builder $builder) {
             $builder->whereHas('defaultGroup', function (Builder $builder) {
                 $builder->where('destination_group_id', Context::get('platform-group')?->id);

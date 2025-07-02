@@ -18,7 +18,6 @@ use App\Models\Application\KycLookup;
 use App\Models\Application\PlatformDomain;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
-use App\Models\Scopes\PlatformUserScope;
 use App\Notifications\AccountCreatedNotification;
 use App\Notifications\ResetPasswordNotification;
 use App\Observers\UserObserver;
@@ -29,7 +28,6 @@ use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
-use Illuminate\Database\Eloquent\Attributes\ScopedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -67,7 +65,6 @@ use Visanduma\NovaTwoFactor\ProtectWith2FA;
     LodataString(name: 'email', source: 'email'),
 ]
 #[ObservedBy(UserObserver::class)]
-#[ScopedBy(PlatformUserScope::class)]
 class User extends Authenticatable implements LodataReadonly
 {
     use HasApiTokens;
