@@ -36,9 +36,6 @@ export const BankStatements = ({
   brokerEmail,
   brokerPhone,
   groupName,
-  groupEmail,
-  groupPhone,
-  groupAddress,
   isInvalid,
 }: BankStatementsProps) => {
   return (
@@ -70,9 +67,6 @@ export const BankStatements = ({
               </Stack>
               <Stack spacing={0.5}>
                 <Typography variant="body2">{groupName}</Typography>
-                <Typography>{groupEmail}</Typography>
-                <Typography>{groupPhone}</Typography>
-                <Typography>{groupAddress}</Typography>
               </Stack>
             </Stack>
           }

@@ -36,7 +36,18 @@ export const ClientExperiencePageLayout = ({
       >
         <Stack height="100%" sx={{ justifyContent: 'space-between' }}>
           <Stack spacing={3} p={3}>
-            {brandLogo && <Logo height={64} src={brandLogo} alt={'Brand logo'} maxWidth={'80%'} mr={'auto'} />}
+            {brandLogo && (
+              <Box height={64}>
+                <Logo
+                  height={'auto'}
+                  src={brandLogo}
+                  alt={'Brand logo'}
+                  maxHeight={'100%'}
+                  maxWidth={'80%'}
+                  mr={'auto'}
+                />
+              </Box>
+            )}
             {sidebarContent}
           </Stack>
         </Stack>

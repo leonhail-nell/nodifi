@@ -60,7 +60,7 @@ export const BankStatements = ({
   return (
     <PageContainer size="sm">
       <PageHeader mt={0} mb={4}>
-        <PageTitle title={stepper.isCurrent('complete') ? '' : 'Bank Statements Request'} />
+        <PageTitle title={'Bank Statements Request'} />
       </PageHeader>
 
       <PageContent>
