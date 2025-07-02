@@ -57,7 +57,7 @@ class FortifyServiceProvider extends ServiceProvider
                 config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
                 PreventLoginIfMyCrmUser::class,
                 PreventLoginIfNodifiCrmUser::class,
-                RedirectToTwoFactorSetup::class,
+                tenancy()->initialized ? RedirectToTwoFactorSetup::class : null,
                 Features::enabled(Features::twoFactorAuthentication()) ? RedirectIfTwoFactorConfirmed::class : null,
                 AttemptToAuthenticate::class,
                 PrepareTokenOrAuthenticatedSession::class,

@@ -29,6 +29,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Route;
 use Kaiserkiwi\NovaQueueManagement\Resources\FailedJob;
 use Kaiserkiwi\NovaQueueManagement\Resources\Job;
 use Laravel\Nova\Menu\MenuItem;
@@ -45,6 +46,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        // Makes Nova tool assets tenant-agnostic.
+        Route::pushMiddlewareToGroup('nova:asset', 'universal');
 
         Nova::mainMenu(function () {
             $admin = [
