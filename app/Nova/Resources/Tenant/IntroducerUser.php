@@ -71,7 +71,9 @@ class IntroducerUser extends Resource
     public static function afterCreate(NovaRequest $request, $model): void
     {
         $model->groups()->sync($request->introducerGroup);
-        $model->userSetting()->create();
+        $model->userSetting()->create([
+            'b2b' => 1,
+        ]);
     }
 
     /**
