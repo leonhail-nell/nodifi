@@ -56,6 +56,8 @@ class IntroducerGroup extends Resource
         return [
             ID::make()->sortable(),
 
+            Hidden::make('CRM', 'crm')->default(fn () => null),
+
             Text::make('NodifiCRM ID')
                 ->required()
                 ->sortable(),
