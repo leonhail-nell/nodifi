@@ -748,7 +748,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
             Route::prefix('logo')->name('logo.')->group(function () {
                 Route::post('/', Group\UploadLogoController::class)->name('upload');
 
-                Route::delete('/{type}', Group\DeleteLogoController::class)->name('delete');
+                Route::delete('/{type}', Group\DeleteImageController::class)->name('delete');
             });
         });
     });

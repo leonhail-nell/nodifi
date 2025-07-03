@@ -2,13 +2,17 @@ import Download from '@mui/icons-material/Download';
 import HideImageOutlined from '@mui/icons-material/HideImageOutlined';
 import Undo from '@mui/icons-material/Undo';
 import { Box, Button, Stack, SxProps, Theme } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import { FieldWrapper, FileInputField, StyledCard } from '@nodifi/ui';
 import { useCallback } from 'react';
 import { Control, Controller, FieldPath, useFormState } from 'react-hook-form';
 import { GroupSettingsThemeSchemaType } from '../../schemas';
 
 type LogoUploadFieldProps = {
-  name: Extract<FieldPath<GroupSettingsThemeSchemaType>, 'darkLogo' | 'lightLogo' | 'appIcon'>;
+  name: Extract<
+    FieldPath<GroupSettingsThemeSchemaType>,
+    'darkLogo' | 'lightLogo' | 'appIcon' | 'introducerPortalHeroImage'
+  >;
   fieldId: string;
   label: string;
   onClearLogo: () => void;
@@ -19,6 +23,7 @@ type LogoUploadFieldProps = {
   currentFile: File | null;
   previewCardSx?: SxProps<Theme>;
   previewImageSx?: SxProps<Theme>;
+  helpText?: string;
 };
 
 export const LogoUploadField = ({
@@ -33,6 +38,7 @@ export const LogoUploadField = ({
   currentFile,
   previewCardSx,
   previewImageSx,
+  helpText = t('logoUpload.helpText', { ns: 'fields', fileTypes: 'JPG, PNG', fileSize: '512KB' }),
 }: LogoUploadFieldProps) => {
   const { errors } = useFormState({ control });
 
@@ -83,7 +89,7 @@ export const LogoUploadField = ({
             render={({ field }) => (
               <FileInputField
                 id={id}
-                acceptedTypes={['image/svg+xml', 'image/jpeg', 'image/jpg', 'image/png']}
+                acceptedTypes={['image/jpeg', 'image/jpg', 'image/png']}
                 placeholder={'Select File'}
                 error={error}
                 {...field}
@@ -91,7 +97,7 @@ export const LogoUploadField = ({
             )}
           />
         )}
-        helpText={'Supported file types: PNG, JPG, SVG. Maximum file size: 512KB.'}
+        helpText={helpText}
       />
 
       <StyledCard sx={{ ...defaultPreviewCardSx, ...previewCardSx }}>

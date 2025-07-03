@@ -10,7 +10,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
-enum BrandLogoType: string
+enum BrandImageType: string
 {
     case LargeLight = 'large-light';
 
@@ -19,4 +19,6 @@ enum BrandLogoType: string
     case SmallLight = 'small-light';
 
     case Crm = 'crm';
+
+    case IntroducerPortalHero = 'introducer-portal-hero';
 }

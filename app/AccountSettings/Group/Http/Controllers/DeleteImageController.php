@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\AccountSettings\Group\Http\Controllers;
 
-use App\AccountSettings\Group\Enum\BrandLogoType;
-use App\Actions\Group\DeleteGroupLogo;
+use App\AccountSettings\Group\Enum\BrandImageType;
+use App\Actions\Group\DeleteGroupImage;
 use App\Exceptions\UserException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
-class DeleteLogoController
+class DeleteImageController
 {
     public function __invoke(
         Request $request,
-        BrandLogoType $type,
-        DeleteGroupLogo $deleteGroupLogo,
+        BrandImageType $type,
+        DeleteGroupImage $deleteGroupImage,
     ) {
         /** @var \App\User $user */
         $user = $request->user();
@@ -27,7 +27,7 @@ class DeleteLogoController
             UserException::hasNoDefaultGroup($user)
         );
 
-        $deleteGroupLogo->__invoke($defaultGroup, $type);
+        $deleteGroupImage->__invoke($defaultGroup, $type);
 
         return response()->noContent();
     }

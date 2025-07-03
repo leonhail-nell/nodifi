@@ -2,42 +2,42 @@ import { t } from '@nodifi/i18n';
 import { EnumsBrandLogoPreference } from '@nodifi/types';
 import z from 'zod';
 
-const MAX_FILE_SIZE_BYTES = 512 * 1024;
-
-export const imageFileSchema = z
-  .instanceof(File, {
-    message: t('common.required', { ns: 'fields', field: 'Image' }),
-  })
-  .nullable()
-  .refine(
-    (file) => {
-      if (!file) {
-        return true;
+export const imageFileSchema = (maxFileSizeKB = 512) =>
+  z
+    .instanceof(File, {
+      message: t('common.required', { ns: 'fields', field: 'Image' }),
+    })
+    .nullable()
+    .refine(
+      (file) => {
+        if (!file) {
+          return true;
+        }
+        return file.type.startsWith('image/');
+      },
+      {
+        message: t('file.imageType', { ns: 'fields' }),
       }
-      return file.type.startsWith('image/');
-    },
-    {
-      message: t('file.imageType', { ns: 'fields' }),
-    }
-  )
-  .refine(
-    (file) => {
-      if (!file) {
-        return true;
+    )
+    .refine(
+      (file) => {
+        if (!file) {
+          return true;
+        }
+        return file.size <= maxFileSizeKB * 1024;
+      },
+      {
+        message: t('file.maxSize', { ns: 'fields', maxSize: `${maxFileSizeKB}KB` }),
       }
-      return file.size <= MAX_FILE_SIZE_BYTES;
-    },
-    {
-      message: t('file.maxSize', { ns: 'fields', maxSize: '512KB' }),
-    }
-  );
+    );
 
 const validHex = (value: string) => /^#[0-9A-F]{6}$/i.test(value);
 
 export const groupSettingsThemeSchema = z.object({
-  lightLogo: imageFileSchema,
-  darkLogo: imageFileSchema,
-  appIcon: imageFileSchema,
+  lightLogo: imageFileSchema(),
+  darkLogo: imageFileSchema(),
+  appIcon: imageFileSchema(),
+  introducerPortalHeroImage: imageFileSchema(2000),
   primaryColour: z
     .string({
       message: t('common.required', { ns: 'fields', field: 'Primary' }),

@@ -28,6 +28,7 @@ export const BrandThemeProvider = ({ children }: BrandThemeProviderProps) => {
         logoPreference: data.sidebar.logoPreference,
       },
       branding: {
+        introducerPortalHeroImage: data.branding.introducerPortalHeroImage ?? '/assets/img/login-image.jpg',
         logos: {
           small: {
             light: data.branding.logos.small.light ?? '',

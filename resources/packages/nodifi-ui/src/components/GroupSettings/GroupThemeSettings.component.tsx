@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Replay from '@mui/icons-material/Replay';
 import { Box, Button, MenuItem, Select, Stack, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
 import {
-  AccountSettingsGroupEnumBrandLogoType,
+  AccountSettingsGroupEnumBrandImageType,
   EnumsBrandLogoPreference,
-  TypeOfAccountSettingsGroupEnumBrandLogoType,
+  TypeOfAccountSettingsGroupEnumBrandImageType,
 } from '@nodifi/types';
 import {
   ColorInputField,
@@ -23,7 +24,11 @@ import { groupSettingsThemeSchema, GroupSettingsThemeSchemaType } from '@nodifi/
 import { useCallback, useMemo } from 'react';
 import { Controller, FieldPath, useForm, useFormState, useWatch } from 'react-hook-form';
 
-export const GroupThemeSettings = () => {
+type GroupThemeSettingsProps = {
+  hideLoginHeroImage?: boolean;
+};
+
+export const GroupThemeSettings = ({ hideLoginHeroImage }: GroupThemeSettingsProps) => {
   const { data: theme } = useGroupTheme();
   const { addNotification } = useNotifications();
   const { mutate: deleteGroupLogo } = useDeleteGroupLogo();
@@ -33,6 +38,7 @@ export const GroupThemeSettings = () => {
       lightLogo: null,
       darkLogo: null,
       appIcon: null,
+      introducerPortalHeroImage: null,
       primaryColour: '',
       secondaryColour: '',
       tertiaryColour: '',
@@ -50,6 +56,7 @@ export const GroupThemeSettings = () => {
         lightLogo: null,
         darkLogo: null,
         appIcon: null,
+        introducerPortalHeroImage: null,
         primaryColour: theme.primary,
         secondaryColour: theme.secondary,
         tertiaryColour: theme.tertiary,
@@ -72,6 +79,7 @@ export const GroupThemeSettings = () => {
     lightLogo,
     darkLogo,
     appIcon,
+    introducerPortalHeroImage,
     tertiaryColour,
     sidebarMain,
     sidebarContrast,
@@ -83,6 +91,7 @@ export const GroupThemeSettings = () => {
       'lightLogo',
       'darkLogo',
       'appIcon',
+      'introducerPortalHeroImage',
       'tertiaryColour',
       'sidebar.main',
       'sidebar.contrast',
@@ -107,7 +116,7 @@ export const GroupThemeSettings = () => {
   );
 
   const handleClearLogo = useCallback(
-    (type: TypeOfAccountSettingsGroupEnumBrandLogoType) => {
+    (type: TypeOfAccountSettingsGroupEnumBrandImageType) => {
       deleteGroupLogo(type);
     },
     [deleteGroupLogo]
@@ -208,6 +217,14 @@ export const GroupThemeSettings = () => {
     return (theme && theme?.branding.logos.crmLogo) || undefined;
   }, [theme]);
 
+  const introducerPortalHeroImageUrl = useMemo(() => {
+    return (
+      (introducerPortalHeroImage && logoPreviewUrl(introducerPortalHeroImage)) ||
+      (theme && theme?.branding.introducerPortalHeroImage) ||
+      undefined
+    );
+  }, [introducerPortalHeroImage, logoPreviewUrl, theme]);
+
   const previewLogo = useMemo(() => {
     return (logoPreference === EnumsBrandLogoPreference.Dark ? darkLogoUrl : lightLogoUrl) || crmLogoUrl;
   }, [crmLogoUrl, darkLogoUrl, lightLogoUrl, logoPreference]);
@@ -235,7 +252,7 @@ export const GroupThemeSettings = () => {
                 currentFile={darkLogo}
                 previewUrl={darkLogoUrl}
                 showClearImageButton={!!theme?.branding.logos.large.dark}
-                onClearLogo={() => handleClearLogo(AccountSettingsGroupEnumBrandLogoType.LargeDark)}
+                onClearLogo={() => handleClearLogo(AccountSettingsGroupEnumBrandImageType.LargeDark)}
                 onRevertLogo={() => handleRevertLogo('darkLogo')}
               />
 
@@ -247,7 +264,7 @@ export const GroupThemeSettings = () => {
                 currentFile={lightLogo}
                 previewUrl={lightLogoUrl}
                 showClearImageButton={!!theme?.branding.logos.large.light}
-                onClearLogo={() => handleClearLogo(AccountSettingsGroupEnumBrandLogoType.LargeLight)}
+                onClearLogo={() => handleClearLogo(AccountSettingsGroupEnumBrandImageType.LargeLight)}
                 onRevertLogo={() => handleRevertLogo('lightLogo')}
                 previewCardSx={{ backgroundColor: '#000000' }}
               />
@@ -260,7 +277,7 @@ export const GroupThemeSettings = () => {
                 currentFile={appIcon}
                 previewUrl={appIconUrl}
                 showClearImageButton={!!theme?.branding.logos.small.light}
-                onClearLogo={() => handleClearLogo(AccountSettingsGroupEnumBrandLogoType.SmallLight)}
+                onClearLogo={() => handleClearLogo(AccountSettingsGroupEnumBrandImageType.SmallLight)}
                 onRevertLogo={() => handleRevertLogo('appIcon')}
                 previewCardSx={{ backgroundColor: '#FFFFFF' }}
                 previewImageSx={{ height: '80px', width: '80px', borderRadius: '8px' }}
@@ -432,12 +449,42 @@ export const GroupThemeSettings = () => {
               sidebarContrastColour={sidebarContrast}
               sidebarContrastTextColour={sidebarContrastText}
             />
+          </Stack>
 
-            <Stack direction={'row-reverse'}>
-              <Button onClick={handleSubmitForm} variant={'contained'} loading={isLoading}>
-                Save Branding
-              </Button>
+          {hideLoginHeroImage && (
+            <Stack spacing={2}>
+              <Stack>
+                <Typography variant={'h6'}>Login Hero Image</Typography>
+
+                <Typography sx={(theme) => ({ color: theme.palette.text.secondary })}>
+                  The hero image is shown on the left hand side of the login form. Please note; if you image contains
+                  text we can not guarantee it will all be shown as the space for this image will change based on the
+                  browser window size.
+                </Typography>
+              </Stack>
+
+              <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={3}>
+                <LogoUploadField
+                  name={'introducerPortalHeroImage'}
+                  fieldId={'introducerPortalHeroImage'}
+                  label={'Introducer Portal'}
+                  control={control}
+                  currentFile={introducerPortalHeroImage}
+                  previewUrl={introducerPortalHeroImageUrl}
+                  showClearImageButton={!!theme?.branding.introducerPortalHeroImage}
+                  onClearLogo={() => handleClearLogo(AccountSettingsGroupEnumBrandImageType.IntroducerPortalHero)}
+                  onRevertLogo={() => handleRevertLogo('introducerPortalHeroImage')}
+                  previewImageSx={{ maxHeight: '100%', maxWidth: '100%' }}
+                  helpText={t('logoUpload.helpText', { ns: 'fields', fileTypes: 'JPG, PNG', fileSize: '2MB' })}
+                />
+              </LayoutGrid>
             </Stack>
+          )}
+
+          <Stack direction={'row-reverse'}>
+            <Button onClick={handleSubmitForm} variant={'contained'} loading={isLoading}>
+              Save Branding
+            </Button>
           </Stack>
         </Stack>
       </LayoutGridItem>

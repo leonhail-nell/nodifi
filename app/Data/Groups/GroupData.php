@@ -6,7 +6,9 @@ namespace App\Data\Groups;
 
 use App\Data\Data;
 use App\Enums\Crm;
+use App\Enums\Platform;
 use App\Models\Application\Group;
+use App\Models\Application\PlatformDomain;
 use Illuminate\Support\Facades\Storage;
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -40,6 +42,7 @@ class GroupData extends Data
         public readonly bool $isHubOwner,
         public readonly bool $canUseEquifax,
         public readonly bool $showBrokerAcknowledgement,
+        public readonly bool $hasIntroducerPlatform,
         public readonly ?string $accountName = '',
         public readonly ?string $bsbNumber = '',
         public readonly ?string $accountNumber = '',
@@ -68,6 +71,7 @@ class GroupData extends Data
             filled($group->referralHub),
             $group->settings->canUseEquifax,
             $group->settings->showBrokerAcknowledgement,
+            PlatformDomain::firstWhere('group_id', $group->id)?->platform->isIntroducer() ?: false,
             $group->account_name,
             $group->bsb_number,
             $group->account_number

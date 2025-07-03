@@ -1,7 +1,7 @@
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { convertModule } from '@/utils/convertModule';
 import { ProtectedRoute } from '@nodifi/auth';
-import { ApplicationErrorBoundary, AuthLayout, GroupSettingsPage, PageLoader } from '@nodifi/ui';
+import { ApplicationErrorBoundary, AuthLayout, PageLoader } from '@nodifi/ui';
 import { Navigate, RouteObject } from 'react-router-dom';
 import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';
 import { paths } from './paths';
@@ -78,10 +78,6 @@ export const applicationRoutes: RouteObject[] = [
           {
             path: paths.newReferral.path,
             lazy: async () => await import('@/pages/CreateReferral.page').then(convertModule()),
-          },
-          {
-            path: 'settings',
-            element: <GroupSettingsPage />,
           },
         ],
       },

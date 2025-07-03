@@ -55,6 +55,7 @@ describe(UpdateThemeController::class, function () {
         $lightLogo = UploadedFile::fake()->image('light_logo.png');
         $darkLogo = UploadedFile::fake()->image('dark_logo.png');
         $appIcon = UploadedFile::fake()->image('app_icon.png');
+        $introducerPortalHeroImage = UploadedFile::fake()->image('hero_image.png');
 
         postJson(route('api.v2.account-settings.group.theme.update'), [
             'primaryColour' => '#ABCDEF',
@@ -69,6 +70,7 @@ describe(UpdateThemeController::class, function () {
                 'contrast' => '#DEF456',
                 'logoPreference' => BrandLogoPreference::Dark->value,
             ],
+            'introducerPortalHeroImage' => $introducerPortalHeroImage,
         ])
             ->assertCreated()
             ->tap(
@@ -101,6 +103,7 @@ describe(UpdateThemeController::class, function () {
         Storage::disk()->assertExists($user->defaultGroup->settings->theme->logoPath);
         Storage::disk()->assertExists($user->defaultGroup->settings->theme->largeLightLogo);
         Storage::disk()->assertExists($user->defaultGroup->settings->theme->largeDarkLogo);
+        Storage::disk()->assertExists($user->defaultGroup->settings->theme->introducerPortalHeroImage);
     });
 
     it('validates theme data for primary colour', function () {
@@ -244,5 +247,31 @@ describe(UpdateThemeController::class, function () {
         expect($theme->largeLightLogo)->not->toEqual($initialLightLogoPath);
         expect($theme->largeDarkLogo)->toEqual($initialDarkLogoPath);
         expect($theme->logoPath)->toEqual('old_logo.png');
+    });
+
+    it('validates introducer portal hero image', function () {
+        /** @var User $user */
+        $user = $this->resolveActor('group_app_manager');
+        Passport::actingAs($user);
+
+        postJson(route('api.v2.account-settings.group.theme.update'), [
+            'primaryColour' => '#111111',
+            'secondaryColour' => '#222222',
+            'tertiaryColour' => '#333333',
+            'introducerPortalHeroImage' => UploadedFile::fake()->create('hero', 2500),
+            'sidebar' => [
+                'main' => '#444444',
+                'contrastText' => '#555555',
+                'contrast' => '#666666',
+                'logoPreference' => BrandLogoPreference::Light->value,
+            ],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'introducerPortalHeroImage' => [
+                    'The introducer portal hero image field must be an image.',
+                    'The introducer portal hero image field must not be greater than 2048 kilobytes.',
+                ],
+            ]);
     });
 });

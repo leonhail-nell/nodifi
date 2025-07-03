@@ -42,6 +42,7 @@ declare module '@mui/material/styles/createPalette' {
       logoPreference: TypeOfEnumsBrandLogoPreference;
     };
     branding: {
+      introducerPortalHeroImage: string;
       logos: {
         small: {
           light: string;

@@ -6,7 +6,7 @@ namespace App\AccountSettings\Group\Http\Controllers;
 
 use App\AccountSettings\Group\Http\Requests\UpdateGroupThemeRequest;
 use App\AccountSettings\Group\Http\Responses\GroupThemeData;
-use App\Actions\Group\UpdateGroupLogos;
+use App\Actions\Group\UpdateGroupImages;
 use App\Actions\Group\UpdateGroupTheme;
 use App\Enums\BrandLogoPreference;
 use App\Exceptions\UserException;
@@ -17,7 +17,7 @@ class UpdateThemeController
     public function __invoke(
         UpdateGroupThemeRequest $request,
         UpdateGroupTheme $updateGroupTheme,
-        UpdateGroupLogos $updateGroupLogos,
+        UpdateGroupImages $updateGroupImages,
     ) {
         /** @var \App\User $user */
         $user = $request->user();
@@ -40,11 +40,12 @@ class UpdateThemeController
             sidebarLogoPreference: BrandLogoPreference::tryFromNull($request->input('sidebar.logoPreference'))
         );
 
-        $updateGroupLogos->__invoke(
+        $updateGroupImages->__invoke(
             group: $defaultGroup,
             lightLogo: $request->validated('lightLogo'),
             darkLogo: $request->validated('darkLogo'),
             appIcon: $request->validated('appIcon'),
+            introducerPortalHeroImage: $request->validated('introducerPortalHeroImage'),
         );
 
         return GroupThemeData::fromGroup($defaultGroup);

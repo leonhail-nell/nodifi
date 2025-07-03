@@ -163,6 +163,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                                 'name' => null,
                                 'slug' => null,
                                 'groupType' => null,
+                                'hasIntroducerPlatform' => null,
                                 'canOwnApplications' => null,
                                 'parentId' => null,
                                 'organisationId' => null,

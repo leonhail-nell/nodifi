@@ -80,7 +80,7 @@ export const GroupSettingsPage = () => {
 
         <Divider />
 
-        <GroupThemeSettings />
+        <GroupThemeSettings hideLoginHeroImage={currentUser?.user.defaultGroup?.hasIntroducerPlatform} />
       </PageContent>
     </PageContainer>
   );

@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-use App\AccountSettings\Group\Http\Controllers\DeleteLogoController;
+use App\AccountSettings\Group\Enum\BrandImageType;
+use App\AccountSettings\Group\Http\Controllers\DeleteImageController;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -10,7 +11,7 @@ use function Pest\Laravel\deleteJson;
 
 uses(TenantedTestCase::class);
 
-describe(DeleteLogoController::class, function () {
+describe(DeleteImageController::class, function () {
     it('will prevent the user from deleting if the have no default group set', function () {
         $user = $this->resolveActor('group_app_manager');
         $user->defaultGroup()->dissociate()->save();
@@ -37,6 +38,17 @@ describe(DeleteLogoController::class, function () {
 
         expect($user->refresh()->defaultGroup)
             ->settings->theme->logoPath->toBeNull();
+    });
+
+    it('can delete introducer portal hero image', function () {
+        Passport::actingAs($user = $this->resolveActor('group_app_manager'));
+        $user->defaultGroup->settings->theme->introducerPortalHeroImage = 'hero.png';
+
+        deleteJson(route('api.v2.account-settings.group.logo.delete', ['type' => BrandImageType::IntroducerPortalHero]))
+            ->assertNoContent();
+
+        expect($user->refresh()->defaultGroup)
+            ->settings->theme->introducerPortalHeroImage->toBeNull();
     });
 
     it('will still succeed if the users default group logo is not set', function () {

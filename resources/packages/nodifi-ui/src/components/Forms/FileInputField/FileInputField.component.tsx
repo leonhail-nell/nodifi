@@ -62,26 +62,34 @@ export const FileInputField = forwardRef<HTMLDivElement | null, FileInputFieldPr
           e.stopPropagation();
           e.preventDefault();
         }}
-        InputProps={{
-          endAdornment: (
-            <InputAdornment position="end" style={{ visibility: fileExists ? 'visible' : 'hidden', cursor: 'pointer' }}>
-              {showFileSize ? (
-                <Typography variant="caption" lineHeight={1}>
-                  {prettyBytes(value?.size || 0)}
-                </Typography>
-              ) : null}
-            </InputAdornment>
-          ),
-          inputProps: {
-            text: inputTextValue,
-            placeholder,
-            value: '',
-            cursor: 'pointer',
-            accept: acceptedTypes?.join(','),
-            ...inputProps,
-            ...InputProps?.inputProps,
+        sx={{
+          overflow: 'hidden',
+        }}
+        slotProps={{
+          input: {
+            endAdornment: (
+              <InputAdornment
+                position="end"
+                style={{ visibility: fileExists ? 'visible' : 'hidden', cursor: 'pointer' }}
+              >
+                {showFileSize ? (
+                  <Typography variant="caption" lineHeight={1}>
+                    {prettyBytes(value?.size || 0)}
+                  </Typography>
+                ) : null}
+              </InputAdornment>
+            ),
+            inputProps: {
+              text: inputTextValue,
+              placeholder,
+              value: '',
+              cursor: 'pointer',
+              accept: acceptedTypes?.join(','),
+              ...inputProps,
+              ...InputProps?.inputProps,
+            },
+            inputComponent: FileInput,
           },
-          inputComponent: FileInput,
         }}
         {...rest}
       />

@@ -60,6 +60,7 @@ it('returns broker group banking details', function () {
                 'name' => 'Testing Group',
                 'slug' => 'testing-group',
                 'groupType' => null,
+                'hasIntroducerPlatform' => true,
                 'canOwnApplications' => true,
                 'parentId' => null,
                 'organisationId' => '1',

@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 namespace App\Actions\Group;
 
-use App\AccountSettings\Group\Enum\BrandLogoType;
+use App\AccountSettings\Group\Enum\BrandImageType;
 use App\Models\Application\Group;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 class UpdateGroupLogo
 {
-    public function __construct(private DeleteGroupLogo $deleteGroupLogo) {}
+    public function __construct(private DeleteGroupImage $deleteGroupImage) {}
 
     public function __invoke(UploadedFile $logo, Group $group): string|false
     {
         if (! is_null($group->settings?->theme->logoPath)) {
-            $this->deleteGroupLogo->__invoke($group, BrandLogoType::Crm);
+            $this->deleteGroupImage->__invoke($group, BrandImageType::Crm);
         }
 
         if ($result = $this->storeLogo($group->slug, $logo)) {

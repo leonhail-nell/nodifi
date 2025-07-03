@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages\Settings;
 
-use App\AccountSettings\Group\Enum\BrandLogoType;
-use App\Actions\Group\DeleteGroupLogo;
+use App\AccountSettings\Group\Enum\BrandImageType;
+use App\Actions\Group\DeleteGroupImage;
 use App\Actions\Group\UpdateGroupLogo;
 use App\Enums\NotificationType;
 use App\Http\Controllers\Controller;
@@ -35,11 +35,11 @@ class GroupLogoController extends Controller
         );
     }
 
-    public function delete(Group $group, DeleteGroupLogo $deleteGroupLogo)
+    public function delete(Group $group, DeleteGroupImage $deleteGroupImage)
     {
         $this->authorize('update', $group);
 
-        $result = $deleteGroupLogo($group, BrandLogoType::Crm);
+        $result = $deleteGroupImage($group, BrandImageType::Crm);
 
         if (! $result) {
             return back()->withNotification(

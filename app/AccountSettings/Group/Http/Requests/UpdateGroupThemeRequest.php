@@ -12,6 +12,8 @@ class UpdateGroupThemeRequest extends FormRequest
 {
     private const MAX_LOGO_SIZE = '512kb';
 
+    private const MAX_HERO_IMAGE_SIZE = '2048kb';
+
     public function rules(): array
     {
         return [
@@ -60,6 +62,10 @@ class UpdateGroupThemeRequest extends FormRequest
             'appIcon' => [
                 'sometimes',
                 File::image()->max(self::MAX_LOGO_SIZE),
+            ],
+            'introducerPortalHeroImage' => [
+                'sometimes',
+                File::image()->max(self::MAX_HERO_IMAGE_SIZE),
             ],
         ];
     }

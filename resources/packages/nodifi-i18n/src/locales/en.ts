@@ -251,6 +251,10 @@ export default {
     colourPicker: {
       invalidHex: "Invalid hex colour format",
     },
+    logoUpload: {
+      helpText:
+        "Supported file types: {{fileTypes}}. Maximum file size: {{fileSize}}.",
+    },
   },
   notification: {
     error: {
