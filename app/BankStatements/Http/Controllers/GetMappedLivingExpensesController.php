@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\BankStatements\Http\Controllers;
 
+use App\BankStatements\Data\Responses\MappableBankStatementRequestData;
 use App\BankStatements\Data\Responses\MappedLivingExpenseData;
+use App\BankStatements\Data\Responses\MappedLivingExpensesData;
 use App\BankStatements\Http\Requests\GetMappedLivingExpensesRequest;
 use App\Models\Application\Application;
-use App\Models\Application\BankStatementRequest;
-use App\Models\Application\Person;
 
 class GetMappedLivingExpensesController
 {
@@ -16,19 +16,22 @@ class GetMappedLivingExpensesController
         GetMappedLivingExpensesRequest $request,
         Application $application,
     ) {
-        $people = $request->has('personId')
-            ? collect([Person::findOrFail($request->input('personId'))])
-            : $application->peopleOnPartTree();
-
-        $bankStatements = BankStatementRequest::query()
+        $mappableBankStatements = $application
+            ->bankStatementRequests()
+            ->with('callbacks')
             ->whereCallbackExists()
-            ->whereHasSubjects($people)
-            ->get()
-            ->sortByDesc('created_at')
+            ->orderByDesc('created_at')
+            ->get();
+
+        $includedInMappedData = $mappableBankStatements
+            ->filter(fn ($bankStatement) => $request->collect('bankStatementRequests')->contains($bankStatement->id))
             ->values();
 
-        return $bankStatements->map(
-            MappedLivingExpenseData::fromBankStatementRequest(...)
+        return new MappedLivingExpensesData(
+            mappableRequests: $mappableBankStatements
+                ->map(MappableBankStatementRequestData::fromBankStatement(...))
+                ->all(),
+            mappedLivingExpenses: MappedLivingExpenseData::fromBankStatementRequests($includedInMappedData),
         );
     }
 }

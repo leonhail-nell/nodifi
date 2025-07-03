@@ -20,6 +20,14 @@ class Payload
         public Collection $decisionMetrics,
     ) {}
 
+    public static function empty(): self
+    {
+        return new self(
+            reference: '',
+            decisionMetrics: collect(),
+        );
+    }
+
     public static function fromPayload(array $payload): self
     {
         return new self(
@@ -27,6 +35,19 @@ class Payload
             decisionMetrics: collect($payload['decisionMetrics'])
                 ->map(DecisionMetric::fromPayloadDecisionMetric(...))
                 ->values(),
+        );
+    }
+
+    public function merge(self $other): self
+    {
+        return new self(
+            reference: sprintf('%s, %s', $this->reference, $other->reference),
+            decisionMetrics: $this
+                ->decisionMetrics
+                ->map(fn ($metric) => ($other->decisionMetrics->contains('id', $metric->id))
+                    ? $metric->merge($other->decisionMetrics->firstWhere('id', $metric->id))
+                    : $metric
+                ),
         );
     }
 

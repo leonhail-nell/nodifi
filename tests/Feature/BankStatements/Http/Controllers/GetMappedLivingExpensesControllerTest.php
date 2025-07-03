@@ -69,12 +69,12 @@ it("maps bank statement values to the application's living expenses", function (
         ->withIndividualSubjects(collect([$person2]));
 
     $bankStatement1->callbacks()->save(BankStatementCallback::factory()
-        ->withRawData('bank-statements/bank-of-statements-90-days')
+        ->withRawData('bank-statements/all-monthly-decision-metrics')
         ->create()
     );
 
     $bankStatement2->callbacks()->save(BankStatementCallback::factory()
-        ->withRawData()
+        ->withRawData('bank-statements/all-monthly-decision-metrics')
         ->create()
     );
 
@@ -82,97 +82,17 @@ it("maps bank statement values to the application's living expenses", function (
 
     getJson(route('api.v2.applications.enablement.bank-statements.living.mapped', [
         'application' => $application->guid,
+        'bankStatementRequests' => [
+            $bankStatement1->id,
+            $bankStatement2->id,
+        ],
     ]))
         ->assertOk()
         ->tap(fn (TestResponse $response) => expect($response->json())
-            ->toHaveCount(2)
-            ->{0}->bankStatementRequestId->toBe($bankStatement1->id)
-            ->{0}->phoneAndInternet->value->toBe('1230.58')
-            ->{1}->bankStatementRequestId->toBe($bankStatement2->id)
-            ->{1}->phoneAndInternet->value->toBe('0.00')
-        );
-});
-
-it("maps bank statement values to a person's living expenses when a `personId` is supplied", function () {
-    $application = Application::factory()
-        ->withLoan()
-        ->owned($actor = User::factory()->create())
-        ->create();
-
-    $expense = $application->expenses()->save(Expense::factory()
-        ->livingExpenses()
-        ->make()
-    );
-
-    $expense->livingExpenses()->save(LivingExpense::factory()
-        ->electricity()
-        ->make()
-    );
-
-    $person1 = $application->people()->save(Person::factory()->create([
-        'first_name' => 'Person',
-        'middle_name' => '',
-        'last_name' => 'One',
-    ]));
-
-    $person2 = $application->people()->save(Person::factory()->create([
-        'first_name' => 'Person',
-        'middle_name' => '',
-        'last_name' => 'Two',
-    ]));
-
-    AddApplicationPart::make($application)
-        ->add($person1)
-        ->toLoan()
-        ->asPrimaryApplicant()
-        ->save();
-
-    AddApplicationPart::make($application)
-        ->add($person2)
-        ->toLoan()
-        ->as(Part::nonBorrowingSpouse())
-        ->save();
-
-    $personExpense = $person1->expenses()->save(Expense::factory()
-        ->livingExpenses()
-        ->make()
-    );
-
-    $personExpense->livingExpenses()->save(LivingExpense::factory()
-        ->electricity()
-        ->make([
-            'amount' => 400,
-        ])
-    );
-
-    $bankStatement1 = BankStatementRequest::sendToIndividualOnApplication($person1, $application)
-        ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
-        ->withIndividualSubjects(collect([$person1, $person2]));
-
-    $bankStatement2 = BankStatementRequest::sendToIndividualOnApplication($person2, $application)
-        ->forPeriod(StatementPeriod::OneHundredAndEightyDays)
-        ->withIndividualSubjects(collect([$person2]));
-
-    $bankStatement1->callbacks()->save(BankStatementCallback::factory()
-        ->withRawData('bank-statements/bank-of-statements-90-days')
-        ->create()
-    );
-
-    $bankStatement2->callbacks()->save(BankStatementCallback::factory()
-        ->withRawData()
-        ->create()
-    );
-
-    Passport::actingAs($actor);
-
-    getJson(route('api.v2.applications.enablement.bank-statements.living.mapped', [
-        'application' => $application->guid,
-        'personId' => $person1->id,
-    ]))
-        ->assertOk()
-        ->tap(fn (TestResponse $response) => expect($response->json())
-            ->{0}->bankStatementRequestId->toBe($bankStatement1->id)
-            ->{0}->phoneAndInternet->value->toBe('1230.58')
+            ->mappableRequests->toHaveCount(2)
+            ->mappableRequests->{0}->id->toBe($bankStatement1->id)
+            ->mappableRequests->{1}->id->toBe($bankStatement2->id)
+            ->mappedLivingExpenses->phoneAndInternet->value->toBe('108.64')
         );
 });
 
@@ -206,11 +126,11 @@ it('does not include bank statement requests without a callback in the response'
         ->as(Part::nonBorrowingSpouse())
         ->save();
 
-    BankStatementRequest::sendToIndividualOnApplication($person1, $application)
+    $bankStatement1 = BankStatementRequest::sendToIndividualOnApplication($person1, $application)
         ->forPeriod(StatementPeriod::ThreeHundredAndSixtyFiveDays)
         ->withIndividualSubjects(collect([$person1, $person2]));
 
-    BankStatementRequest::sendToIndividualOnApplication($person2, $application)
+    $bankStatement2 = BankStatementRequest::sendToIndividualOnApplication($person2, $application)
         ->forPeriod(StatementPeriod::OneHundredAndEightyDays)
         ->withIndividualSubjects(collect([$person2]));
 
@@ -218,10 +138,15 @@ it('does not include bank statement requests without a callback in the response'
 
     getJson(route('api.v2.applications.enablement.bank-statements.living.mapped', [
         'application' => $application->guid,
+        'bankStatementRequests' => [
+            $bankStatement1->id,
+            $bankStatement2->id,
+        ],
     ]))
         ->assertOk()
         ->tap(fn (TestResponse $response) => expect($response->json())
-            ->toHaveCount(0)
+            ->mappableRequests->toHaveCount(0)
+            ->mappedLivingExpenses->phoneAndInternet->value->toBe('0.00')
         );
 });
 
@@ -249,27 +174,28 @@ it('maps all decision metrics', function () {
 
     getJson(route('api.v2.applications.enablement.bank-statements.living.mapped', [
         'application' => $application->guid,
-        'personId' => $person1->id,
+        'bankStatementRequests' => [
+            $bankStatement1->id,
+        ],
     ]))
         ->assertOk()
         ->tap(fn (TestResponse $response) => expect($response->json())
-            ->toHaveCount(1)
-            ->{0}->bankStatementRequestId->toBe($bankStatement1->id)
-            ->{0}->electricity->value->toBe('32.10')
-            ->{0}->phoneAndInternet->value->toBe('54.32')
-            ->{0}->payTvAndStreamingServices->value->toBe('34.78')
-            ->{0}->otherInsurance->value->toBe('56.78')
-            ->{0}->privateSchooling->value->toBe('12.34')
-            ->{0}->motorVehicleMaintenance->value->toBe('23.45')
-            ->{0}->groceriesFoodAndAlcohol->value->toBe('89.01')
-            ->{0}->clothingAndPersonalCare->value->toBe('257.43')
-            ->{0}->medicalAndHealth->value->toBe('78.90')
-            ->{0}->recreationAndEntertainment->value->toBe('187.64')
-            ->{0}->holidaysAndTravel->value->toBe('10.98')
-            ->{0}->gambling->value->toBe('43.21')
-            ->{0}->publicTransportAndParking->value->toBe('76.54')
-            ->{0}->petCare->value->toBe('11.23')
-            ->{0}->otherGeneralLiving->value->toBe('251.31')
+            ->mappableRequests->toHaveCount(1)
+            ->mappedLivingExpenses->electricity->value->toBe('32.10')
+            ->mappedLivingExpenses->phoneAndInternet->value->toBe('54.32')
+            ->mappedLivingExpenses->payTvAndStreamingServices->value->toBe('34.78')
+            ->mappedLivingExpenses->otherInsurance->value->toBe('56.78')
+            ->mappedLivingExpenses->privateSchooling->value->toBe('12.34')
+            ->mappedLivingExpenses->motorVehicleMaintenance->value->toBe('23.45')
+            ->mappedLivingExpenses->groceriesFoodAndAlcohol->value->toBe('89.01')
+            ->mappedLivingExpenses->clothingAndPersonalCare->value->toBe('257.43')
+            ->mappedLivingExpenses->medicalAndHealth->value->toBe('78.90')
+            ->mappedLivingExpenses->recreationAndEntertainment->value->toBe('187.64')
+            ->mappedLivingExpenses->holidaysAndTravel->value->toBe('10.98')
+            ->mappedLivingExpenses->gambling->value->toBe('43.21')
+            ->mappedLivingExpenses->publicTransportAndParking->value->toBe('76.54')
+            ->mappedLivingExpenses->petCare->value->toBe('11.23')
+            ->mappedLivingExpenses->otherGeneralLiving->value->toBe('251.31')
         );
 });
 
@@ -314,8 +240,8 @@ it('returns bank statements most recent first', function () {
     ]))
         ->assertOk()
         ->tap(fn (TestResponse $response) => expect($response->json())
-            ->toHaveCount(2)
-            ->{0}->title->toBe('180 Days - 01/01/2026 - Person One')
-            ->{1}->title->toBe('365 Days - 01/01/2025 - Person One')
+            ->mappableRequests->toHaveCount(2)
+            ->mappableRequests->{0}->title->toBe('180 Days - 01/01/2026 - Person One')
+            ->mappableRequests->{1}->title->toBe('365 Days - 01/01/2025 - Person One')
         );
 });

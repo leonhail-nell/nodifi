@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Expenses\Data;
 
+use App\BankStatements\Data\BankStatementsPayload\Payload;
 use App\BankStatements\Enums\DecisionMetricId;
 use App\Enums\LivingExpenseType;
 use App\Models\Application as Models;
@@ -61,6 +62,37 @@ class LivingExpense
             new InvalidArgumentException("Cannot build living expense objects as the callback `{$request->callback?->id}` has no payload!")
         );
 
+        return self::fromPayload($payload);
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\BankStatementRequest>  $requests
+     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Expenses\Data\LivingExpense>
+     */
+    public static function fromBankStatementRequests(Collection $requests): Collection
+    {
+        return $requests
+            ->map(fn ($request) => $request->callback?->asDto())
+            ->filter()
+            ->values()
+            ->map(self::fromPayload(...))
+            ->reduce(function ($acc, $curr) {
+                $newLivingExpenses = $curr->map(fn ($livingExpense) => $acc->contains->isType($livingExpense->type)
+                    ? $livingExpense->merge($acc->first->isType($livingExpense->type))
+                    : $livingExpense
+                );
+
+                return $acc
+                    ->reject(fn ($livingExpense) => $newLivingExpenses->contains->isType($livingExpense->type))
+                    ->merge($newLivingExpenses);
+            }, collect());
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\ApplicationForms\Expenses\Data\LivingExpense>
+     */
+    public static function fromPayload(Payload $payload): Collection
+    {
         return collect([
             new self(
                 frequency: Frequency::monthly(),
@@ -177,6 +209,32 @@ class LivingExpense
                 type: LivingExpenseType::OtherGeneralLiving,
             ),
         ]);
+    }
+
+    public function merge(LivingExpense $other): self
+    {
+        throw_unless(
+            $this->isType($other->type),
+            new InvalidArgumentException('Cannot merge living expenses of different types.'),
+        );
+
+        return new self(
+            frequency: Frequency::monthly(),
+            amount: $this
+                ->monthlyAmount()
+                ->add($other->monthlyAmount()),
+            type: $this->type,
+        );
+    }
+
+    public function monthlyAmount(): Money
+    {
+        return $this
+            ->amount
+            ->normaliseFrequency(
+                current: $this->frequency,
+                new: Frequency::monthly(),
+            );
     }
 
     public function isType(LivingExpenseType $type): bool

@@ -7,8 +7,8 @@ namespace App\BankStatements\Data\Responses;
 use App\ApplicationForms\Expenses\Data\LivingExpense;
 use App\Data\Data;
 use App\Enums\LivingExpenseType;
-use App\Models\Application\BankStatementRequest;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -34,13 +34,16 @@ final class MappedLivingExpenseData extends Data
         public Money $otherGeneralLiving,
     ) {}
 
-    public static function fromBankStatementRequest(BankStatementRequest $request): self
+    /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\BankStatementRequest>  $requests
+     */
+    public static function fromBankStatementRequests(Collection $requests): self
     {
-        $mapped = LivingExpense::fromBankStatementRequest($request);
+        $mapped = LivingExpense::fromBankStatementRequests($requests);
 
         return new self(
-            bankStatementRequestId: $request->id,
-            title: $request->title,
+            bankStatementRequestId: '',
+            title: '',
             electricity: new Money($mapped->first->isType(LivingExpenseType::Electricity)?->amount),
             phoneAndInternet: new Money($mapped->first->isType(LivingExpenseType::PhoneAndInternet)?->amount),
             payTvAndStreamingServices: new Money($mapped->first->isType(LivingExpenseType::PayTvAndStreamingServices)?->amount),

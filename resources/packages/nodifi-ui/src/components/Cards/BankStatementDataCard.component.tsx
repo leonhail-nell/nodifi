@@ -13,7 +13,7 @@ export const BankStatementDataCard = () => {
   const [openSendBankStatementRequestDrawer] = useModal(Modal.SendBankStatementRequestDrawer);
   const { addNotification } = useNotifications();
   const { mutate: autoApplyBankStatement, isLoading: isLoadingAutoApplyBankStatement } = useAutoApplyBankStatement();
-  const { data: mappedLivingExpensesData, isSuccess } = useGetMappedLivingExpenses(application, !!application);
+  const { data, isSuccess } = useGetMappedLivingExpenses(application);
 
   const handleAutoApply = useCallback(() => {
     if (!application) {
@@ -71,7 +71,7 @@ export const BankStatementDataCard = () => {
 
       {isSuccess && (
         <Stack flexDirection={'row'} alignItems={'center'} spacing={2}>
-          {mappedLivingExpensesData.length > 0 ? (
+          {data.mappableRequests.length > 0 ? (
             <>
               <Button
                 variant="light"

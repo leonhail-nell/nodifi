@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Box, Stack, TextField } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { BaseDrawer, FieldWrapper, PageLoader } from '../../../components';
@@ -20,16 +20,16 @@ export const BankStatementDataDrawer = () => {
   const { application, node } = useParams();
   const { data: nodeData } = useNode(application, node);
   const [, close, isOpen] = useModal(Modal.BankStatementDataDrawer);
-  const { data: mappedLivingExpensesData, isLoading } = useGetMappedLivingExpenses(
+  const [selected, setSelected] = useState<App.BankStatements.Data.Responses.MappableBankStatementRequestData[]>([]);
+  const { addNotification } = useNotifications();
+  const { data: mappedLivingExpensesData } = useGetMappedLivingExpenses(
     application,
+    selected.map((item) => item.id),
     !!application && isOpen
   );
-  const [selected, setSelected] = useState<App.BankStatements.Data.Responses.MappedLivingExpenseData>();
-  const { addNotification } = useNotifications();
   const { data: monthlyLivingExpensesData, isSuccess: isSuccessGetMonthlyLivingExpenses } =
     useMonthlyLivingExpenses(application);
   const { mutate: editMonthlyLivingExpenses } = useEditBankStatementMonthlyLivingExpenses();
-
   const methods = useForm<BankStatementDataLivingExpensesSchemaType>({
     mode: 'onBlur',
     resolver: zodResolver(bankStatementDataLivingExpensesSchema),
@@ -101,7 +101,7 @@ export const BankStatementDataDrawer = () => {
   } = methods;
 
   const handleChange = useCallback(
-    (data: App.BankStatements.Data.Responses.MappedLivingExpenseData) => {
+    (data: App.BankStatements.Data.Responses.MappableBankStatementRequestData[]) => {
       setSelected(data);
       reset();
     },
@@ -134,13 +134,6 @@ export const BankStatementDataDrawer = () => {
     )();
   }, [addNotification, handleSubmit, close, editMonthlyLivingExpenses, application, nodeData?.entity.id]);
 
-  const mappedLivingExpenses = useMemo(
-    () => selected ?? mappedLivingExpensesData?.at(0),
-    [mappedLivingExpensesData, selected]
-  );
-
-  if (!mappedLivingExpenses || isLoading) return;
-
   return (
     <BaseDrawer
       title={'Bank Statement Data'}
@@ -167,10 +160,12 @@ export const BankStatementDataDrawer = () => {
           renderField={() => (
             <Autocomplete
               id={'bank-statement'}
+              multiple
+              filterSelectedOptions
               getOptionLabel={(option) => option.title}
-              onChange={(_, data) => data && handleChange(data)}
-              defaultValue={mappedLivingExpensesData?.at(0)}
-              options={mappedLivingExpensesData ?? []}
+              onChange={(_, data) => handleChange(data)}
+              isOptionEqualToValue={(option, value) => option.id === value.id}
+              options={mappedLivingExpensesData?.mappableRequests ?? []}
               renderInput={(params) => <TextField {...params} />}
             />
           )}
@@ -180,7 +175,7 @@ export const BankStatementDataDrawer = () => {
         <FormProvider {...methods}>
           <BankStatementDataTable
             monthlyLivingExpensesData={monthlyLivingExpensesData}
-            bankStatementLivingExpenses={mappedLivingExpenses}
+            bankStatementLivingExpenses={mappedLivingExpensesData?.mappedLivingExpenses}
           />
         </FormProvider>
       ) : (
