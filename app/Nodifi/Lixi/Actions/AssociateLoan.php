@@ -30,6 +30,7 @@ class AssociateLoan extends LixiAction
             'loan_type' => $this->getLoanType()->value,
             'lead_purpose' => $this->request->input('loans.product'),
             'finance_for_business_purposes' => (YesNo::fromBooleanValue($this->isFinanceForBusinessPurposes()) ?: YesNo::No)->value,
+            'actual_balloon' => $loanDetails->balloonRepaymentAmount,
             'actual_required_loan_amount' => $loanDetails->amountRequested,
             'actual_term_months' => $loanDetails->term?->toMonths(),
         ]));

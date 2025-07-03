@@ -40,6 +40,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\Wat
 use App\Nodifi\Lixi\Resources\Package\Content\Application\NonRealEstateAsset\WaterRights;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned;
 use App\Nodifi\Lixi\Resources\Types\PercentOwned\Owner;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwnership
@@ -187,7 +188,12 @@ class NonRealEstateAsset extends LixiDataTransferObject implements IdentifiesOwn
     public function toSecurity(): array
     {
         return array_merge($this->asset()?->toSecurity() ?: [], [
-            'purchase_price' => $this->estimatedValue?->value ?: 0,
+            'purchase_price' => $this->contractDetails?->totalCost,
+            'cash_deposit' => $this->contractDetails?->depositAmount,
+            'vendor_type' => $this->contractDetails?->supplierType?->toNodifi(),
+            'trade_in_amount' => $this->contractDetails?->tradeInAmount,
+            'payout_amount' => $this->contractDetails?->tradeInExistingFinance,
+            'payout_to' => data_get(Arr::first($this->encumbrance ?: []), 'inFavourOf.0.name'),
         ]);
     }
 

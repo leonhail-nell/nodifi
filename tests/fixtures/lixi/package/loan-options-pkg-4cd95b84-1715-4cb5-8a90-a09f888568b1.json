@@ -411,6 +411,9 @@
             },
             "MotorVehicle": {
               "@Type": "Car"
+            },
+            "ContractDetails": {
+              "@TotalCost": 1000
             }
           },
           {

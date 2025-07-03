@@ -57,3 +57,17 @@ it('correctly maps an other non real estate asset', function () {
         ],
     ], $asset->toNodifi());
 });
+
+it('correctly maps a motor vehicle with balloon, trade in, and payout data', function () {
+    $fixture = $this->fixture('package/loan-options-app-cctj0xq1ofa');
+
+    expect(new NonRealEstateAsset(data_get($fixture, 'Package.Content.Application.NonRealEstateAsset.0')))
+        ->toSecurity()->toMatchArray([
+            'purchase_price' => 50_000,
+            'cash_deposit' => 1_000,
+            'vendor_type' => 'Private',
+            'trade_in_amount' => 1_000,
+            'payout_amount' => 1_000,
+            'payout_to' => 'Plenti',
+        ]);
+});

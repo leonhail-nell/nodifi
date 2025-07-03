@@ -167,6 +167,7 @@ class MotorVehicle extends LixiDataTransferObject implements AssetDescriptor
     {
         return array_merge($this->baseToSecurity(), [
             'nvic' => $this->hasNvic() ? $this->additionalIDValue : null,
+            'variant' => $this->variant,
         ]);
     }
 }

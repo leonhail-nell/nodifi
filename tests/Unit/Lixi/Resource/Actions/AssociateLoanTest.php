@@ -263,4 +263,15 @@ describe(AssociateLoan::class, function () {
             ->finance_for_business_purposes->toBe('No')
             ->loan_type->toEqual(LoanType::unsecured());
     })->group('LoanOptions');
+
+    it('associates balloon when present in the payload', function () {
+        $traveler = LixiTraveler::make()->setApplication(
+            Application::factory()->create()
+        )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-app-cctj0xq1ofa')));
+
+        $this->invokeAction(AssociateLoan::class, $traveler);
+
+        expect($traveler->getApplication()->loan)
+            ->actual_balloon->toBe(2_500.0);
+    });
 });

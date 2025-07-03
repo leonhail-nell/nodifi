@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Enum;
 
+use App\Enums\Purchases\VendorType;
 use App\Nodifi\Lixi\Enum;
 
 /**
@@ -29,5 +30,17 @@ class SupplierType extends Enum
             'privateSale' => 'Private Sale',
             'recognisedSupplier' => 'Recognised Supplier',
         ];
+    }
+
+    public function toNodifi(): ?string
+    {
+        return (match (true) {
+            $this->isLicensedDealer() => VendorType::Dealer,
+            $this->isManufacturer() => VendorType::Dealer,
+            $this->isOther() => VendorType::Private,
+            $this->isPrivateSale() => VendorType::Private,
+            $this->isRecognisedSupplier() => VendorType::Dealer,
+            default => null,
+        })?->value;
     }
 }
