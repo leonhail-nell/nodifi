@@ -387,4 +387,21 @@ describe(UpdateBusinessController::class, function () {
         expect($business->refresh()->kind_id)->toBe(Kinds\Business::trust()->value);
         expect($this->application->loan->kind_id)->toBe(Kinds\Loan::company()->value);
     });
+
+    it('accepts current date for abn and gst registration date', function () {
+        $today = Date::today();
+
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $this->application->businesses->first()->id,
+            ]),
+            data: [
+                'abnRegistrationDate' => $today,
+                'gstRegistrationDate' => $today,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+    });
 });

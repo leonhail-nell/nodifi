@@ -166,12 +166,12 @@ class Ruleset
             "{$prefix}abnRegistrationDate" => [
                 'nullable',
                 'date',
-                'before:'.$today->format('Y-m-d'),
+                'before_or_equal:'.$today->format('Y-m-d'),
             ],
             "{$prefix}gstRegistrationDate" => [
                 'nullable',
                 'date',
-                'before:'.$today->format('Y-m-d'),
+                'before_or_equal:'.$today->format('Y-m-d'),
             ],
             "{$prefix}businessNotes" => [
                 'nullable',
