@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\FinancialMethod;
 use App\Enums\ProductType;
 use App\Enums\QuoteType;
 use App\Enums\YesNo;
@@ -24,6 +25,7 @@ class QuoteSettingFactory extends Factory
     public function definition(): array
     {
         return [
+            'balloon_method' => FinancialMethod::Dollar,
             'user_id' => 1,
             'active' => 1,
         ];

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Quotes;
 
+use App\Enablement\Data\Responses\FixedPayment;
 use App\Enums\Quote\AssetType;
 use App\Enums\YesNo;
 use App\Models\Application\QuoteSetting;
@@ -36,7 +37,7 @@ class QuoteSettingDetailedData extends Data
         public float $tradeValue,
         public float $payoutAmount,
         public float $amountRequired,
-        public float $balloonRequested,
+        public FixedPayment $balloon,
         public string $termRequested,
         public string $paymentTerms,
         public ?string $dateOfBirth,
@@ -58,12 +59,14 @@ class QuoteSettingDetailedData extends Data
         #[DataCollectionOf(ResultData::class)]
         public DataCollection $results,
         public ?int $template,
-        public DateTimeImmutable $createdAt,
-        public DateTimeImmutable $updatedAt,
+        public ?DateTimeImmutable $createdAt,
+        public ?DateTimeImmutable $updatedAt,
     ) {}
 
     public static function fromQuoteSetting(QuoteSetting $quoteSetting): self
     {
+        $details = QuoteSettingData::fromQuoteSetting($quoteSetting);
+
         return new self(
             $quoteSetting->id,
             $quoteSetting->owner?->username ?: '',
@@ -81,7 +84,7 @@ class QuoteSettingDetailedData extends Data
             $quoteSetting->trade_value ?: 0,
             $quoteSetting->payout_amount ?: 0,
             $quoteSetting->amount_required ?: 0,
-            $quoteSetting->balloon_requested ?: 0,
+            FixedPayment::fromFixedPayment($quoteSetting->balloon),
             $quoteSetting->term_requested ?: '',
             $quoteSetting->payment_terms ?: '',
             $quoteSetting->date_of_birth?->format('Y-m-d') ?: '',

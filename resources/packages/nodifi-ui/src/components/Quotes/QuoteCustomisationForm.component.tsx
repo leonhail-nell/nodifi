@@ -1,4 +1,5 @@
 import { Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { EnumsApplicationsProductType } from '@nodifi/types';
 import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 import { BrokerageMethods, MAX_QUOTABLE_VALUE, TypeOfBrokerageMethods } from '../../constants';
 import {
@@ -22,7 +23,7 @@ export const QuoteCustomisationForm = () => {
 
   const brokerageMethod = watch('quoteCustomisation.brokerageMethod');
 
-  const isForBusiness = getValues('type') === 'business';
+  const isForBusiness = getValues('type') === EnumsApplicationsProductType.ChattelMortgageSSA;
 
   const consumerErrors = errors.quoteCustomisation as FieldErrorsImpl<QuoteCustomisationFormSchemaType> | undefined;
   const commercialErrors = errors.quoteCustomisation as

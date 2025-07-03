@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Concerns;
 
+use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\BrokerageMethod;
@@ -268,5 +269,15 @@ trait RunsQuotesFromWidget
     public function hasCreditScore(): bool
     {
         return false;
+    }
+
+    public function balloonMethod(): FinancialMethod
+    {
+        return FinancialMethod::tryFromNull($this->input('balloon.method')) ?: FinancialMethod::Dollar;
+    }
+
+    public function balloonPercentage(): float
+    {
+        return (float) $this->input('balloon.percentage') ?: 0;
     }
 }

@@ -1,4 +1,5 @@
 import { Grid, InputAdornment, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { EnumsApplicationsProductType } from '@nodifi/types';
 import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
 import { BrokerageMethods, TypeOfBrokerageMethods } from '../../../constants';
@@ -19,7 +20,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
     getValues,
   } = useFormContext<QuoteFormSchemaType>();
 
-  const isForBusiness = getValues('type') === 'business';
+  const isForBusiness = getValues('type') === EnumsApplicationsProductType.ChattelMortgageSSA;
 
   const consumerErrors = errors.quoteCustomisation as FieldErrorsImpl<QuoteCustomisationFormSchemaType> | undefined;
   const commercialErrors = errors.quoteCustomisation as

@@ -2,27 +2,23 @@ import { Box, Typography } from '@mui/material';
 import { LenderLogosFromSlug } from '../../constants';
 
 export const LenderLogo = ({
-  lenderDetails,
+  name,
+  slug,
+  maxWidth = 256,
+  maxHeight = 32,
 }: {
-  lenderDetails?:
-    | App.Enablement.Data.Responses.LenderDetailsData
-    | App.Enablement.Data.Responses.BidSecondaryLenderData;
+  name?: string;
+  slug?: string;
+  maxWidth?: number;
+  maxHeight?: number;
 }) => {
-  if (!lenderDetails?.lender?.slug && !lenderDetails?.lender?.name) {
-    return <Typography variant={'body2'}>No Lender Set</Typography>;
+  if (!slug && !name) {
+    return <Typography variant={'body2'}>Other</Typography>;
   }
 
-  return lenderDetails?.lender?.slug &&
-    lenderDetails?.lender?.slug !== 'other' &&
-    LenderLogosFromSlug[lenderDetails?.lender?.slug ?? ''] ? (
-    <Box
-      component={'img'}
-      maxWidth={256}
-      height={32}
-      src={LenderLogosFromSlug[lenderDetails?.lender?.slug ?? '']}
-      alt={lenderDetails?.lender?.name}
-    />
+  return slug && slug !== 'other' && LenderLogosFromSlug[slug] ? (
+    <Box component={'img'} maxWidth={maxWidth} maxHeight={maxHeight} src={LenderLogosFromSlug[slug]} alt={name} />
   ) : (
-    <Typography variant={'body2'}>{lenderDetails?.lender?.name}</Typography>
+    <Typography variant={'body2'}>{name}</Typography>
   );
 };

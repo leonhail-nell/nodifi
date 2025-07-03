@@ -575,7 +575,11 @@ export { TemplateDetailsForm } from './Quotes/TemplateDetailsForm.component';
 export { ApplicantSituationCard } from './Quotes/QuoteResults/ApplicantSituationCard.component';
 export { ApplicantSituationCardCommercial } from './Quotes/QuoteResults/ApplicantSituationCardCommercial.component';
 export { AssetDetailsCard } from './Quotes/QuoteResults/AssetDetailsCard.component';
+export { ChattelMortgageQuoteResultsSummary } from './Quotes/QuoteResults/ChattelMortgageQuoteResultsSummary.component';
+export { ConsumerLoanQuoteResultsSummary } from './Quotes/QuoteResults/ConsumerLoanQuoteResultsSummary.component';
+export { LenderKnowledgeComparisonFilter } from './Quotes/QuoteResults/LenderKnowledgeComparisonFilter.component';
 export { LoanRequirementsCard } from './Quotes/QuoteResults/LoanRequirementsCard.component';
+export { QuotePdfResultsTable } from './Quotes/QuoteResults/QuotePdfResultsTable.component';
 export { QuoteResults } from './Quotes/QuoteResults/QuoteResults.component';
 export { QuoteResultsQuoteCustomisation } from './Quotes/QuoteResults/QuoteResultsQuoteCustomisation.component';
 export { QuoteResultsTable } from './Quotes/QuoteResults/QuoteResultsTable.component';
@@ -584,13 +588,10 @@ export { QuotesResultsTableHeader } from './Quotes/QuoteResults/QuotesResultsTab
 
 // Quotes > QuoteResults > Drawers components
 export { BasicTermsAndFeesDrawer } from './Quotes/QuoteResults/Drawers/BasicTermsAndFeesDrawer.component';
-export { EditApplicantSituationDrawer } from './Quotes/QuoteResults/Drawers/EditApplicantSituationDrawer.component';
-export { EditAssetInformationDrawer } from './Quotes/QuoteResults/Drawers/EditAssetInformationDrawer.component';
-export { EditLoanRequirementsDrawer } from './Quotes/QuoteResults/Drawers/EditLoanRequirementsDrawer.component';
+export { EditQuoteSetupDrawer } from './Quotes/QuoteResults/Drawers/EditQuoteSetupDrawer.component';
 export { GenerateQuotePdfDrawer } from './Quotes/QuoteResults/Drawers/GenerateQuotePdf.component';
 export type { GenerateQuotePdfDrawerProps } from './Quotes/QuoteResults/Drawers/GenerateQuotePdf.component';
-export { SaveAsQuoteDrawer } from './Quotes/QuoteResults/Drawers/SaveAsQuoteDrawer.component';
-export { SaveQuoteDrawer } from './Quotes/QuoteResults/Drawers/SaveQuoteDrawer.component';
+export { LenderKnowledgeComparisonDrawer } from './Quotes/QuoteResults/Drawers/LenderKnowledgeComparisonDrawer.component';
 
 // ReferencesTypeSelector components
 export { ReferencesTypeSelector } from './ReferencesTypeSelector/ReferencesTypeSelector.component';

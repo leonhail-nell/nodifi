@@ -1,7 +1,9 @@
 {
     "loan_product": "Consumer Asset",
     "amount_required": "10000",
-    "balloon_requested": "0",
+    "balloon_requested": "123.45",
+    "balloon_method": "$",
+    "balloon_percentage": "0",
     "term_requested": "12",
     "asset_type": "Motor Vehicle",
     "electric_vehicle": "No",

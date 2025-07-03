@@ -30,6 +30,8 @@ class CreateQuoteSetting
             'loan_product' => $request->loanProduct()->value,
             'amount_required' => $request->amountRequired(),
             'balloon_requested' => $request->balloonRequested(),
+            'balloon_method' => $request->balloonMethod(),
+            'balloon_percentage' => $request->balloonPercentage(),
             'term_requested' => $request->termRequestedInMonths()->value,
             'asset_type' => $request->assetType()->value,
             'sub_asset_type' => $request->subAssetType()?->value,

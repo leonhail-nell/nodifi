@@ -1,4 +1,6 @@
 import {
+  EnumsApplicationsProductType,
+  EnumsFinancialMethod,
   EnumsQuoteAssetType,
   EnumsQuoteAssetTypeHeavyVehicle,
   EnumsQuoteAssetTypeLeisure,
@@ -8,6 +10,8 @@ import {
   NodifiEnumValuesCondition,
   NodifiEnumValuesCreditStatus,
   NodifiEnumValuesEmploymentJobStatus,
+  NodifiEnumValuesIncomeVerificationMethod,
+  NodifiEnumValuesPaymentTerm,
   NodifiEnumValuesResidentialSituation,
   NodifiEnumValuesSaleType,
   TypeOfEnumsQuoteAssetType,
@@ -15,6 +19,23 @@ import {
   TypeOfEnumsQuoteAssetTypeLeisure,
   TypeOfEnumsQuoteAssetTypeOtherEquipment,
 } from '@nodifi/types';
+import { QuoteFormSchemaType } from '../schemas';
+
+export const QuoteType = {
+  business: 'business',
+  personal: 'personal',
+} as const;
+
+export const productTypeOptions = [
+  {
+    label: 'Consumer Asset Finance',
+    value: EnumsApplicationsProductType.ConsumerLoan,
+  },
+  {
+    label: 'Chattel Mortgage SSA',
+    value: EnumsApplicationsProductType.ChattelMortgageSSA,
+  },
+];
 
 export const assetTypeOptions = [
   {
@@ -388,19 +409,14 @@ export const BrokerageMethods = {
 export type KeyOfBrokerageMethods = keyof typeof BrokerageMethods;
 export type TypeOfBrokerageMethods = (typeof BrokerageMethods)[KeyOfBrokerageMethods];
 
-export const QuoteType = {
-  business: 'business',
-  personal: 'personal',
-} as const;
-
 export const loanPurposeOptions = [
   {
     label: 'Consumer Asset Finance',
-    value: QuoteType.personal,
+    value: EnumsApplicationsProductType.ConsumerLoan,
   },
   {
     label: 'Chattel Mortgage / SSA',
-    value: QuoteType.business,
+    value: EnumsApplicationsProductType.ChattelMortgageSSA,
   },
 ] as const;
 
@@ -437,3 +453,110 @@ export const CalculatorProductTypes = {
   consumer: 'consumer',
   commercial: 'commercial',
 } as const;
+
+export const LenderComparisonConsumerDefaultFormValues: QuoteFormSchemaType = {
+  id: '',
+  template: false,
+  results: undefined,
+  templateDetails: {
+    name: 'Lender Comparison',
+    description: '',
+  },
+  type: EnumsApplicationsProductType.ConsumerLoan,
+  assetInformation: {
+    assetType: EnumsQuoteAssetType.MotorVehicle,
+    assetSubtype: '',
+    electricVehicle: EnumsQuoteElectricVehicle.No,
+    vendorType: NodifiEnumValuesSaleType.Dealer,
+    assetCondition: NodifiEnumValuesCondition.New,
+    vehicleKnown: false,
+    assetNvic: '',
+    yearOfManufacture: new Date().getFullYear().toString(),
+  },
+  loanRequirements: {
+    purchasePrice: '50,000',
+    cashDeposit: '0',
+    tradeInValue: '0',
+    payoutAmount: '0',
+    requiredLoanAmount: '50,000',
+    balloon: {
+      amount: '',
+      method: EnumsFinancialMethod.Percentage,
+      percentage: '0',
+    },
+    preferredLoanTerm: '60',
+  },
+  applicantSituation: {
+    dateOfBirth: new Date('2000-01-01'),
+    employmentType: NodifiEnumValuesEmploymentJobStatus.FullTime,
+    residentialStatus: NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied,
+    hasInvestmentProperty: false,
+    creditDefaults: NodifiEnumValuesCreditStatus.NoInfringements,
+    bankruptcyClaimed: false,
+    hasCreditScore: false,
+    creditScore: '',
+  },
+  quoteCustomisation: {
+    originationFee: '1,000',
+    customerRateReduction: '0',
+  },
+};
+
+export const LenderComparisonChattelMortgageDefaultFormValues: QuoteFormSchemaType = {
+  id: '',
+  template: false,
+  results: undefined,
+  templateDetails: {
+    name: 'Lender Comparison',
+    description: '',
+  },
+  type: EnumsApplicationsProductType.ChattelMortgageSSA,
+  assetInformation: {
+    assetType: EnumsQuoteAssetType.MotorVehicle,
+    assetSubtype: undefined,
+    electricVehicle: EnumsQuoteElectricVehicle.No,
+    vendorType: NodifiEnumValuesSaleType.Dealer,
+    assetCondition: NodifiEnumValuesCondition.New,
+    vehicleKnown: false,
+    assetNvic: undefined,
+    yearOfManufacture: new Date().getFullYear().toString(),
+  },
+  loanRequirements: {
+    purchasePrice: '50,000',
+    cashDeposit: '0',
+    tradeInValue: '0',
+    payoutAmount: '0',
+    requiredLoanAmount: '50,000',
+    balloon: {
+      amount: '',
+      method: EnumsFinancialMethod.Percentage,
+      percentage: '30',
+    },
+    preferredLoanTerm: '60',
+    paymentTerms: NodifiEnumValuesPaymentTerm.InAdvance,
+  },
+  applicantSituationCommercial: {
+    abnRegisteredDate: new Date('2000-01-01'),
+    gstRegistrationDate: new Date('2000-01-01'),
+    incomeVerificationMethod: NodifiEnumValuesIncomeVerificationMethod.FullDocumentation,
+    employmentType: NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany,
+    isGstRegistered: false,
+    residentialStatus: NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied,
+    hasInvestmentProperty: false,
+    creditDefaults: NodifiEnumValuesCreditStatus.NoInfringements,
+    bankruptcyClaimed: false,
+    hasCreditScore: false,
+    creditScore: '',
+  },
+  quoteCustomisation: {
+    originationFee: '1,000',
+    preferredRate: '0',
+    brokerageMethod: BrokerageMethods.dollar,
+    brokerageAmount: '1,000',
+  },
+};
+
+export const LenderComparisonDefaultFormValues = {
+  ...LenderComparisonConsumerDefaultFormValues,
+  ...LenderComparisonChattelMortgageDefaultFormValues,
+};

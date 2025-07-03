@@ -3176,16 +3176,6 @@ parameters:
 			path: app/Data/PersonData.php
 
 		-
-			message: "#^Parameter \\#10 \\$updatedAt of class App\\\\Data\\\\Quotes\\\\QuoteSettingData constructor expects DateTimeImmutable, Carbon\\\\CarbonImmutable\\|null given\\.$#"
-			count: 1
-			path: app/Data/Quotes/QuoteSettingData.php
-
-		-
-			message: "#^Parameter \\#9 \\$createdAt of class App\\\\Data\\\\Quotes\\\\QuoteSettingData constructor expects DateTimeImmutable, Carbon\\\\CarbonImmutable\\|null given\\.$#"
-			count: 1
-			path: app/Data/Quotes/QuoteSettingData.php
-
-		-
 			message: "#^Parameter \\#1 \\$value of static method App\\\\Enums\\\\Quote\\\\AssetType\\:\\:from\\(\\) expects int\\|string, string\\|null given\\.$#"
 			count: 1
 			path: app/Data/Quotes/QuoteSettingDetailedData.php
@@ -3193,16 +3183,6 @@ parameters:
 		-
 			message: "#^Parameter \\#1 \\$value of static method Spatie\\\\Enum\\\\Enum\\:\\:from\\(\\) expects int\\|string, string\\|null given\\.$#"
 			count: 3
-			path: app/Data/Quotes/QuoteSettingDetailedData.php
-
-		-
-			message: "#^Parameter \\#38 \\$createdAt of class App\\\\Data\\\\Quotes\\\\QuoteSettingDetailedData constructor expects DateTimeImmutable, Carbon\\\\CarbonImmutable\\|null given\\.$#"
-			count: 1
-			path: app/Data/Quotes/QuoteSettingDetailedData.php
-
-		-
-			message: "#^Parameter \\#39 \\$updatedAt of class App\\\\Data\\\\Quotes\\\\QuoteSettingDetailedData constructor expects DateTimeImmutable, Carbon\\\\CarbonImmutable\\|null given\\.$#"
-			count: 1
 			path: app/Data/Quotes/QuoteSettingDetailedData.php
 
 		-

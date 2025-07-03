@@ -119,23 +119,31 @@ describe(ListStandaloneQuotes::class, function () {
             ->secured()
             ->create([
                 'user_id' => $this->user->id,
+                'created_at' => Date::now(),
             ]);
 
         QuoteSetting::factory()
             ->unsecured()
             ->create([
                 'user_id' => User::factory()->active()->create()->id,
+                'created_at' => Date::now()->subDays(1),
             ]);
 
         $calc = Calculator::factory()
             ->amortisation()
             ->for($this->user)
-            ->create(['application_id' => null]);
+            ->create([
+                'application_id' => null,
+                'created_at' => Date::now()->subDays(2),
+            ]);
 
         Calculator::factory()
             ->amortisation()
             ->for(User::factory()->active()->create())
-            ->create(['application_id' => null]);
+            ->create([
+                'application_id' => null,
+                'created_at' => Date::now()->subDays(3),
+            ]);
 
         expect(app(ListStandaloneQuotes::class)->__invoke($this->user))
             ->toHaveCount(2)

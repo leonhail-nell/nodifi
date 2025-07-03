@@ -1,7 +1,17 @@
 import Add from '@mui/icons-material/Add';
 import Delete from '@mui/icons-material/Delete';
 import Edit from '@mui/icons-material/Edit';
-import { Button, Stack, Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
+import {
+  Button,
+  CircularProgress,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  Typography,
+} from '@mui/material';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ActionsMenu, DeleteDialog, PageContentActions, StyledTableRow } from '../../components';
@@ -12,7 +22,11 @@ import { useNotifications } from '../../providers';
 export const Quotes = () => {
   const navigate = useNavigate();
   const { application } = useParams();
-  const { data: applicationQuotes, isSuccess } = useApplicationQuotes(application, {
+  const {
+    data: applicationQuotes,
+    isSuccess,
+    isLoading,
+  } = useApplicationQuotes(application, {
     useErrorBoundary: true,
   });
 
@@ -122,7 +136,7 @@ export const Quotes = () => {
           Quote
         </Button>
       </PageContentActions>
-      <TableContainer data-testId={'quotes-table'}>
+      <TableContainer data-testid={'quotes-table'}>
         <Table>
           <TableHead>
             <StyledTableRow noCursor noHover>
@@ -138,11 +152,28 @@ export const Quotes = () => {
           </TableHead>
 
           <TableBody>
-            {isSuccess &&
+            {isLoading && (
+              <StyledTableRow noHover noCursor noBorderBottom>
+                <TableCell colSpan={8}>
+                  <Stack flexDirection={'row'} justifyContent={'center'}>
+                    <CircularProgress />
+                  </Stack>
+                </TableCell>
+              </StyledTableRow>
+            )}
+            {!isLoading &&
+              isSuccess &&
               application &&
               applicationQuotes.map((applicationQuote) => (
                 <QuoteRow key={applicationQuote.id} row={applicationQuote} />
               ))}
+            {!isLoading && applicationQuotes?.length === 0 && (
+              <StyledTableRow noHover noCursor noBorderBottom>
+                <TableCell colSpan={8} sx={{ textAlign: 'center' }}>
+                  No quotes found
+                </TableCell>
+              </StyledTableRow>
+            )}
           </TableBody>
         </Table>
       </TableContainer>

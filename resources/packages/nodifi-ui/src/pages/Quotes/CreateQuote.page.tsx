@@ -43,9 +43,9 @@ export const CreateQuote = () => {
   }, [setClose, setSelectedQuoteId, selectedQuoteId, deleteQuote]);
 
   return (
-    <PageContainer size="sm">
+    <PageContainer size="sm" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />
+        <NavigationBack label="Quotes" to={'../'} />
         <PageTitle title="New Lender Comparison Wizard" />
       </PageHeader>
 

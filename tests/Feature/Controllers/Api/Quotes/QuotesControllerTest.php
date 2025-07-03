@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\TermRequested;
 use App\Models\Application\Quote;
@@ -17,7 +18,6 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Lottery;
-use Illuminate\Support\Str;
 use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
@@ -122,6 +122,11 @@ it('can store quote setting', function (): void {
                 'payoutAmount' => 0,
                 'termRequested' => TermRequested::TERM_12_MONTHS->value,
                 'balloonRequested' => 0,
+                'balloon' => [
+                    'amount' => 123.45,
+                    'percentage' => 0,
+                    'method' => FinancialMethod::Dollar->value,
+                ],
                 'employmentStatus' => EmploymentJobStatus::fullTime()->value,
                 'residentialStatus' => ResidentialSituation::boarder()->value,
                 'previouslyBankrupt' => false,
@@ -297,7 +302,11 @@ it('can edit quote setting', function (): void {
             'tradeInValue' => 0,
             'payoutAmount' => 0,
             'termRequested' => TermRequested::TERM_12_MONTHS->value,
-            'balloonRequested' => 3371.1,
+            'balloon' => [
+                'amount' => 123.45,
+                'percentage' => 0,
+                'method' => FinancialMethod::Dollar->value,
+            ],
             'employmentStatus' => EmploymentJobStatus::fullTime()->value,
             'residentialStatus' => ResidentialSituation::boarder()->value,
             'previouslyBankrupt' => false,
@@ -385,15 +394,17 @@ it('can generate a pdf', function (): void {
         'loan_product' => LoanProduct::commercialAsset()->value,
     ]);
 
-    $response = $this
-        ->postJson(
-            route('api.v2.quotes.pdf', $quote->id),
-            ['lenders' => ['nod-asset-metro']],
-            $this->authenticateAs($user)
-        )->assertOk();
-
-    Storage::assertExists(Str::after($response['file-url'], 'assets/'));
-});
+    postJson(
+        route('api.v2.quotes.pdf', $quote->id),
+        ['lenders' => ['nod-asset-metro']],
+        $this->authenticateAs($user)
+    )
+        ->assertOk()
+        ->assertDownload();
+})->skip(
+    conditionOrMessage: fn () => config('puppeteer.skip_pdf_generation') === true,
+    message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
+);
 
 it('validates updating a quote', function ($payload, $fields) {
     $user = $this->resolveActor('admin');
@@ -637,7 +648,7 @@ dataset('modifyQuotesProvider', function () {
             'tradeInValue' => 10000001,
             'payoutAmount' => 10000001,
             'termRequested' => TermRequested::TERM_12_MONTHS->value.'asdf',
-            'balloonRequested' => -100,
+            'balloon' => -100,
             'employmentStatus' => EmploymentJobStatus::fullTime()->value.'asdf',
             'residentialStatus' => ResidentialSituation::boarder()->value.'asdf',
             'previouslyBankrupt' => 'not a boolean',
@@ -655,7 +666,7 @@ dataset('modifyQuotesProvider', function () {
             'tradeInValue',
             'payoutAmount',
             'termRequested',
-            'balloonRequested',
+            'balloon',
             'employmentStatus',
             'residentialStatus',
             'previouslyBankrupt',

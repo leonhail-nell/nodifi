@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Data\Quotes;
 
+use App\Enums\FinancialMethod;
 use App\Models\Application\QuoteSetting;
+use App\Nodifi\Money\Money;
 use DateTimeImmutable;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
@@ -19,13 +21,16 @@ class QuoteSettingData extends Data
         public string $user,
         public string $name,
         public string $description,
-        public string $amountRequired,
+        public Money $amountRequired,
         public string $assetType,
         public string $type,
+        public FinancialMethod $balloonMethod,
+        public Money $balloonAmount,
+        public float $balloonPercentage,
         #[DataCollectionOf(ResultData::class)]
         public DataCollection $results,
-        public DateTimeImmutable $createdAt,
-        public DateTimeImmutable $updatedAt,
+        public ?DateTimeImmutable $createdAt,
+        public ?DateTimeImmutable $updatedAt,
     ) {}
 
     public static function fromQuoteSetting(QuoteSetting $quoteSetting): self
@@ -35,9 +40,12 @@ class QuoteSettingData extends Data
             $quoteSetting->owner?->username ?: '',
             $quoteSetting->name ?: sprintf('Quote #%s', $quoteSetting->id),
             $quoteSetting->description ?: '',
-            (string) $quoteSetting->amount_required ?: '',
+            Money::make($quoteSetting->amount_required),
             $quoteSetting->asset_type ?: '',
             $quoteSetting->loan_product ?: '',
+            $quoteSetting->balloon_method ?? FinancialMethod::Dollar,
+            Money::make($quoteSetting->balloon_requested),
+            $quoteSetting->balloon_percentage ?? 0.0,
             ResultData::fromQuoteSetting($quoteSetting),
             $quoteSetting->created_at,
             $quoteSetting->updated_at

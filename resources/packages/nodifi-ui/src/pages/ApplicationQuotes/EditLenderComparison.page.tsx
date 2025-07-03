@@ -1,39 +1,33 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import Delete from '@mui/icons-material/Delete';
-import Description from '@mui/icons-material/Description';
-import ErrorOutline from '@mui/icons-material/ErrorOutline';
-import { Alert, AlertTitle, Box, Stack, TextField, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import {
   EnablementEnumsComplianceDocumentType,
-  NodifiBrokerBibleEnumsApplicantType,
-  NodifiBrokerBibleEnumsLoanType,
+  EnumsApplicationsProductType,
   TypeOfEnumsLenderSlug,
 } from '@nodifi/types';
-import { useCallback, useEffect, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import currency from 'currency.js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  ApplicationQuotePreferencesAndPriorities,
   ApplicationQuoteSetPreferencesDrawer,
   ApplicationQuoteUpdateLoanDetailsDrawer,
   DeleteDialog,
   GenerateQuotePdfDrawerProps,
-  GroupItem,
-  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
-  PageHeader,
   PageLoader,
-  PageTitle,
   QuoteResults,
   QuoteResultsTableData,
 } from '../../components';
-import { LenderKnowledgeDrawer } from '../../components/Quotes/QuoteResults/Drawers/LenderKnowledgeDrawer.component';
-import { BrokerageMethods, Modal } from '../../constants';
+import { EditPurchasesPromptDialog } from '../../components/Quotes/EditPurchasesPromptDialog.component';
+import { LenderComparisonDefaultFormValues, Modal } from '../../constants';
 import {
   useApplication,
   useApplicationQuote,
+  useApplicationType,
   useDeleteApplicationQuote,
   useEditQuote,
   useGenerateQuotePdf,
@@ -41,7 +35,7 @@ import {
   useModal,
   useRunQuote,
 } from '../../hooks';
-import { useBrokerHubContext, useNotifications } from '../../providers';
+import { useNotifications } from '../../providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '../../schemas';
 import { SelectedApplicationQuote } from '../../types';
 import { getServerError, isLender, transformQuoteForMutation } from '../../utils';
@@ -49,7 +43,6 @@ import { getServerError, isLender, transformQuoteForMutation } from '../../utils
 export const EditLenderComparison = () => {
   const { application: applicationId, quote: id } = useParams();
   const { data: application } = useApplication(applicationId);
-  const { parsedLenders, setLoanType, setApplicantType } = useBrokerHubContext();
   const { data: applicationQuote, isSuccess: isApplicationQuoteSuccess } = useApplicationQuote(applicationId, id, {
     useErrorBoundary: true,
   });
@@ -65,14 +58,11 @@ export const EditLenderComparison = () => {
   const { mutate: generateQuotePdf, isLoading: isGeneratingPdf } = useGenerateQuotePdf();
   const { mutate: deleteApplicationQuote, isLoading: isDeletingApplicationQuote } = useDeleteApplicationQuote();
   const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
-  const [openPdfModal] = useModal(Modal.QuoteResultsGenerateQuotePdf);
   const [openPreferencesModal] = useModal(Modal.ApplicationQuotePreferencesDrawer);
-  const [openLenderKnowledge] = useModal(Modal.QuoteResultsLenderKnowledge);
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>();
-  const [selectedLenderKnowledge, setSelectedLenderKnowledge] = useState<GroupItem>();
   const {
     data: statelessQuote,
     isFetching: isLoadingStatelessQuote,
@@ -81,80 +71,32 @@ export const EditLenderComparison = () => {
   const [lender, setLender] = useState<TypeOfEnumsLenderSlug | null>(null);
   const [selectedQuote, setQuote] = useState<SelectedApplicationQuote | null>(null);
   const [openUpdateLoanDetailsDrawer] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
+  const [, closeEditPurchasesPromptDialog, isEditPurchasesPromptDialogOpen] = useModal(Modal.EditPurchasesPromptDialog);
 
   useEffect(() => {
     setError(getServerError(statelessQuoteError));
-    setApplicantType(
-      application?.isCommercial
-        ? NodifiBrokerBibleEnumsApplicantType.Commercial
-        : NodifiBrokerBibleEnumsApplicantType.Consumer
-    );
-    setLoanType(NodifiBrokerBibleEnumsLoanType.Secured);
-  }, [setError, statelessQuoteError, application, setLoanType, setApplicantType]);
+  }, [setError, statelessQuoteError]);
 
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
-    defaultValues: {
-      type: undefined,
-      assetInformation: {
-        assetType: undefined,
-        assetSubtype: undefined,
-        electricVehicle: undefined,
-        vendorType: undefined,
-        assetCondition: undefined,
-        vehicleKnown: undefined,
-        assetNvic: undefined,
-        yearOfManufacture: undefined,
-      },
-      loanRequirements: {
-        purchasePrice: '',
-        cashDeposit: '0',
-        tradeInValue: '0',
-        payoutAmount: '0',
-        requiredLoanAmount: '',
-        balloonMethod: '$',
-        balloon: '0',
-        preferredLoanTerm: undefined,
-        paymentTerms: undefined,
-      },
-      applicantSituation: {
-        dateOfBirth: undefined,
-        employmentType: undefined,
-        residentialStatus: undefined,
-        hasInvestmentProperty: undefined,
-        creditDefaults: undefined,
-        bankruptcyClaimed: undefined,
-        hasCreditScore: undefined,
-        creditScore: '',
-      },
-      applicantSituationCommercial: {
-        incomeVerificationMethod: undefined,
-        abnRegisteredDate: undefined,
-        gstRegistrationDate: undefined,
-        employmentType: undefined,
-        isGstRegistered: undefined,
-        residentialStatus: undefined,
-        hasInvestmentProperty: undefined,
-        creditDefaults: undefined,
-        bankruptcyClaimed: undefined,
-        hasCreditScore: undefined,
-        creditScore: '',
-      },
-      quoteCustomisation: {
-        originationFee: '',
-        customerRateReduction: '',
-        preferredRate: '0',
-        brokerageMethod: BrokerageMethods.dollar,
-        brokerageAmount: '',
-      },
-    },
-    values: quote,
+    defaultValues: LenderComparisonDefaultFormValues,
+    ...(isSuccess && { values: quote }),
     mode: 'onChange',
   });
-  const { register, watch } = methods;
-
-  const quoteName = watch('templateDetails.name');
-  const paymentTerms = watch('loanRequirements.paymentTerms');
+  const { control } = methods;
+  const [quoteName, paymentTerms, purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, productType] = useWatch({
+    control,
+    name: [
+      'templateDetails.name',
+      'loanRequirements.paymentTerms',
+      'loanRequirements.purchasePrice',
+      'loanRequirements.cashDeposit',
+      'loanRequirements.tradeInValue',
+      'loanRequirements.payoutAmount',
+      'type',
+    ],
+  });
+  const { isIndividualForBusiness, isIndividualNotForBusiness, isBusiness } = useApplicationType();
 
   const handleDelete = useCallback(() => {
     if (application === undefined || id === undefined) {
@@ -168,7 +110,7 @@ export const EditLenderComparison = () => {
 
     deleteApplicationQuote(
       {
-        application: application.id,
+        application: application.guid,
         applicationQuote: id,
       },
       {
@@ -328,6 +270,7 @@ export const EditLenderComparison = () => {
       setQuote({
         ...row,
         paymentTerms: paymentTerms,
+        type: formState?.type || EnumsApplicationsProductType.ConsumerLoan,
       });
 
       if (application?.isCommercial) {
@@ -342,81 +285,56 @@ export const EditLenderComparison = () => {
       addNotification,
       application?.applicationUserContext?.isEditApplicationDisabled,
       application?.isCommercial,
+      formState?.type,
       openPreferencesModal,
       openUpdateLoanDetailsDrawer,
       paymentTerms,
     ]
   );
 
-  const handleClickRowIcon = useCallback(
-    (row: QuoteResultsTableData) => {
-      const filteredLenders = parsedLenders.find((lender) =>
-        row.lenderAlgoSlug.replace(/-/g, '').includes(lender.name.toLowerCase().replace(/ /g, ''))
-      );
+  const isLenderComparisonInvalid = useMemo(() => {
+    return (
+      (formState?.type === EnumsApplicationsProductType.ConsumerLoan && isBusiness) ||
+      (formState?.type === EnumsApplicationsProductType.ConsumerLoan && isIndividualForBusiness) ||
+      (formState?.type === EnumsApplicationsProductType.ChattelMortgageSSA && isIndividualNotForBusiness)
+    );
+  }, [formState?.type, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness]);
 
-      if (filteredLenders) {
-        setSelectedLenderKnowledge(filteredLenders);
-        openLenderKnowledge();
-      }
-    },
-    [parsedLenders, openLenderKnowledge, setSelectedLenderKnowledge]
+  const amountRequired = useMemo(
+    () => currency(Number(purchaseAmount) - Number(cashDeposit) - Number(tradeInAmount) + Number(payoutAmount)),
+    [cashDeposit, payoutAmount, purchaseAmount, tradeInAmount]
   );
+
+  const quotePurchaseValues = useMemo(() => {
+    return {
+      purchaseAmount: currency(Number(purchaseAmount)).format(),
+      cashDeposit: currency(Number(cashDeposit)).format(),
+      tradeInAmount: currency(Number(tradeInAmount)).format(),
+      payoutAmount: currency(Number(payoutAmount)).format(),
+      amountRequired: amountRequired.format(),
+      type: productType,
+    };
+  }, [purchaseAmount, cashDeposit, tradeInAmount, payoutAmount, amountRequired, productType]);
 
   if (!isSuccess || !isApplicationQuoteSuccess) {
     return <PageLoader isLoading={true} />;
   }
 
   return (
-    <PageContainer sx={{ paddingX: 2 }}>
-      <PageHeader>
-        <NavigationBack label="Quotes" to=".." />
-        <PageTitle
-          title="Lender Comparison"
-          actions={[
-            {
-              label: 'PDF',
-              onClick: () => openPdfModal(),
-              icon: Description,
-              disabled: isEditQuoteLoading || isGeneratingPdf,
-            },
-          ]}
-        ></PageTitle>
-      </PageHeader>
+    <PageContainer disableGutters={false}>
       <PageContent>
         <FormProvider {...methods}>
           <Stack spacing={2}>
-            {application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid && (
-              <ApplicationQuotePreferencesAndPriorities applicationQuote={applicationQuote} />
-            )}
-
-            <Box paddingY={1} sx={{ borderTop: 1, borderBottom: 1, borderColor: 'divider' }}>
-              <Stack direction="row" alignItems="center">
-                <Typography width={200} variant="h4">
-                  Name
-                </Typography>
-                <TextField {...register('templateDetails.name')} sx={{ flexGrow: 1 }} />
-              </Stack>
-            </Box>
-
-            {error && (
-              <Alert severity="error" icon={<ErrorOutline />}>
-                <AlertTitle>Unable to Retrieve Quote</AlertTitle>
-                <Typography>{error}</Typography>
-              </Alert>
-            )}
-
             <QuoteResults
               isApplicationQuote
               quote={formState || quote}
               results={statelessQuote?.results || quote.results}
               isLoading={isLoadingQuote || isLoadingStatelessQuote}
-              isForBusiness={quote.type === 'business'}
+              isForBusiness={quote.type === EnumsApplicationsProductType.ChattelMortgageSSA}
+              error={error}
               onChange={handleChange}
               onClickResult={handleClickRowResult}
-              onClickRowIcon={handleClickRowIcon}
               generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
-              saveQuoteDrawerProps={{ onSave: () => {} }}
-              saveAsQuoteDrawerProps={{ onSave: () => {} }}
             />
           </Stack>
         </FormProvider>
@@ -459,19 +377,26 @@ export const EditLenderComparison = () => {
 
       <ApplicationQuoteSetPreferencesDrawer
         lender={lender}
+        isApplicationInvalidForUpdate={isLenderComparisonInvalid}
         selectedQuote={selectedQuote}
-        preferenceFor={
-          application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
-        }
+        preferenceFor={application?.complianceDocumentType ?? EnablementEnumsComplianceDocumentType.Cpdd}
         onSave={handleDrawerSave}
       />
 
       <ApplicationQuoteUpdateLoanDetailsDrawer
         lender={lender}
+        isApplicationInvalidForUpdate={isLenderComparisonInvalid}
         selectedQuote={selectedQuote}
         onSave={handleDrawerSave}
       />
-      <LenderKnowledgeDrawer selectedLenderKnowledge={selectedLenderKnowledge} />
+
+      <EditPurchasesPromptDialog
+        open={isEditPurchasesPromptDialogOpen}
+        purchaseRelevantValues={quotePurchaseValues}
+        title={'Edit Purchases'}
+        onClose={closeEditPurchasesPromptDialog}
+        isForLenderComparison
+      />
     </PageContainer>
   );
 };

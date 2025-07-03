@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Quotes;
 
 use App\Actions\Users\GetAccessibleUsers;
+use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
@@ -34,6 +35,8 @@ class EditQuote
         ?LoanProduct $loanProduct = null,
         ?int $amountRequired = null,
         ?float $balloonRequested = null,
+        ?FinancialMethod $balloonMethod = null,
+        ?float $balloonPercentage = null,
         ?TermRequested $termRequested = null,
         ?AssetType $assetType = null,
         ?string $subAssetType = null,
@@ -72,6 +75,8 @@ class EditQuote
             'loan_product' => $loanProduct,
             'amount_required' => $amountRequired,
             'balloon_requested' => $balloonRequested,
+            'balloon_method' => $balloonMethod,
+            'balloon_percentage' => $balloonPercentage,
             'term_requested' => $termRequested?->value,
             'asset_type' => $assetType?->value,
             'sub_asset_type' => $subAssetType,

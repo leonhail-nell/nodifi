@@ -1,5 +1,5 @@
 import { Theme } from '@emotion/react';
-import { Alert, AlertProps, Box, Button, ButtonProps, Drawer, Stack, SxProps } from '@mui/material';
+import { Alert, AlertProps, Box, Button, ButtonProps, Drawer, Stack, SxProps, Typography } from '@mui/material';
 import SvgIcon from '@mui/material/SvgIcon';
 import { ResponsiveStyleValue } from '@mui/system';
 import { Property } from 'csstype';
@@ -17,6 +17,7 @@ export interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer>
   children?: ReactNode;
   onClose: () => void;
   title?: string;
+  description?: string;
   actionsSx?: SxProps<Theme>;
   actions?: ModalActions[];
   primaryAction?: Action & { buttonProps?: ButtonProps };
@@ -32,6 +33,7 @@ export interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer>
 
 export const BaseDrawer = ({
   title,
+  description,
   onClose,
   children,
   primaryAction,
@@ -54,13 +56,19 @@ export const BaseDrawer = ({
       PaperProps={{
         sx: {
           overflow: 'hidden',
-          width: size ?? { xs: '100%', sm: '95%', md: '80%', lg: '50%', xl: '50%' },
+          width: size ?? { xs: '100%', sm: '95%', md: '80%', lg: '50%', xl: '40%' },
         },
       }}
       {...rest}
     >
       <Stack height={'100%'} direction={'column'}>
         <BaseDrawerHeader title={title} onClose={onClose} />
+
+        {description && (
+          <Stack paddingX={3} paddingBottom={3}>
+            <Typography>{description}</Typography>
+          </Stack>
+        )}
 
         {disableContentContainer ? (
           children

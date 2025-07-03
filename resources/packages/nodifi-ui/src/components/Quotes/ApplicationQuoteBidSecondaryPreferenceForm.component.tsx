@@ -12,8 +12,8 @@ export const ApplicationQuoteBidSecondaryPreferenceForm = () => {
   return (
     <Stack spacing={2}>
       <Box>
-        <Typography marginBottom={1} variant="h4">
-          Secondary Lender Recommendation
+        <Typography marginBottom={1} variant="h5">
+          Alternative Lender Recommendation
         </Typography>
         <Typography>Please provide the rationale for why this is the secondary recommendation.</Typography>
       </Box>
@@ -28,6 +28,7 @@ export const ApplicationQuoteBidSecondaryPreferenceForm = () => {
             multiline
             rows={3}
             {...register(`recommendationReason`)}
+            sx={{ backgroundColor: 'background.paper' }}
             error={error}
             slotProps={{
               htmlInput: {

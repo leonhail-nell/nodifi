@@ -329,7 +329,15 @@
       "tradeValue": 0,
       "payoutAmount": 0,
       "amountRequired": 40000,
-      "balloonRequested": 5000,
+      "balloon": {
+        "method": "$",
+        "amount": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "percentage": 0
+      },
+      "termRequestedMonths": 84,
       "termRequested": "84",
       "paymentTerms": "",
       "dateOfBirth": "1969-12-31",
@@ -559,7 +567,14 @@
       "tradeInValue": 0,
       "payoutAmount": 0,
       "amountRequired": 50000,
-      "balloonRequested": 0,
+      "balloon": {
+        "method": "$",
+        "amount": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "percentage": 0
+      },
       "termRequested": "12",
       "dateOfBirth": "2021-12-31T13:30:00.000Z",
       "employmentStatus": "Full-Time",

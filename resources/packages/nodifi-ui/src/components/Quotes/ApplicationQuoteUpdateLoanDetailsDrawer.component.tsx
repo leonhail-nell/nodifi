@@ -1,18 +1,21 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { CheckCircleOutlineOutlined, ErrorOutline } from '@mui/icons-material';
+import { Alert, AlertTitle, Button, Stack, Typography } from '@mui/material';
 import { TypeOfEnumsLenderSlug } from '@nodifi/types';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
-import { LenderLogosFromSlug, Modal, ProductType } from '../../constants';
+import { Modal, ProductType } from '../../constants';
 import { useModal, useSaveLoanDetails } from '../../hooks';
 import { useNotifications } from '../../providers/NotificationsProvider';
 import { SelectedApplicationQuote } from '../../types';
 import { itemDoesNotExist } from '../../utils';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
+import { LenderLogo } from '../common/LenderLogo.component';
 import { ApplicationQuoteDetails } from './ApplicationQuoteDetails.component';
+import { UnableToSetLenderContent } from './UnableToSetLenderContent.component';
 
 export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
   lender,
-  isCalculatorInvalid,
+  isApplicationInvalidForUpdate,
   productType,
   selectedQuote,
   otherLenderName,
@@ -20,13 +23,13 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
 }: {
   lender: TypeOfEnumsLenderSlug | null;
   productType?: string;
-  isCalculatorInvalid?: boolean;
+  isApplicationInvalidForUpdate?: boolean;
   selectedQuote?: SelectedApplicationQuote | null;
   otherLenderName?: string;
   onSave?: (onSuccess: () => void) => void;
 }) => {
   const { application, quote } = useParams();
-  const { mutate: saveLoanDetails, isLoading } = useSaveLoanDetails();
+  const { mutate: saveLoanDetails, isLoading, isSuccess, isError, reset } = useSaveLoanDetails();
   const [, close, isOpen] = useModal(Modal.QuoteUpdateLoanDetailsDrawer);
   const { addNotification } = useNotifications();
   const [openUnableToSetLenderDialog] = useModal(Modal.UnableToSetLenderDialog);
@@ -49,7 +52,7 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
       return;
     }
 
-    if (isCalculatorInvalid) {
+    if (isApplicationInvalidForUpdate && !selectedQuote) {
       return openUnableToSetLenderDialog();
     }
 
@@ -61,72 +64,102 @@ export const ApplicationQuoteUpdateLoanDetailsDrawer = ({
             if (itemDoesNotExist([ProductType.PersonalLoan, ProductType.InsurancePremiumFunding], productType)) {
               openEditPurchasesPromptDialog();
             }
-
-            addNotification({
-              title: 'Loan details updated',
-              severity: 'success',
-            });
-
-            close();
-          },
-          onError: () => {
-            addNotification({
-              title: 'Failed to update loan details',
-              severity: 'error',
-            });
           },
         }
       )
     );
   }, [
+    application,
+    quote,
+    isApplicationInvalidForUpdate,
+    selectedQuote,
+    onSave,
+    addNotification,
+    openUnableToSetLenderDialog,
+    saveLoanDetails,
+    lender,
+    otherLenderName,
     productType,
     openEditPurchasesPromptDialog,
-    addNotification,
-    application,
-    close,
-    lender,
-    onSave,
-    otherLenderName,
-    quote,
-    saveLoanDetails,
-    openUnableToSetLenderDialog,
-    isCalculatorInvalid,
   ]);
+
+  const handleClose = useCallback(() => {
+    reset();
+    close();
+  }, [close, reset]);
+
+  const invalidLenderComparison = useMemo(() => {
+    return Boolean(isApplicationInvalidForUpdate && selectedQuote);
+  }, [isApplicationInvalidForUpdate, selectedQuote]);
 
   return (
     <BaseDrawer
       open={isOpen}
-      title={'Update Loan Details'}
-      onClose={close}
-      primaryAction={{
-        text: 'Save',
-        onClick: handleSave,
+      title={'Lender Details'}
+      onClose={handleClose}
+      secondaryAction={{
+        text: 'Close',
+        onClick: handleClose,
         buttonProps: {
-          loading: isLoading,
+          variant: 'light',
         },
       }}
-      secondaryAction={{
-        text: 'Cancel',
-        onClick: close,
-      }}
+      size={{ xs: '100%', md: '50%', lg: '35%', xl: '25%' }}
     >
-      <Stack
-        justifyContent={'space-evenly'}
-        spacing={3}
-        sx={{
-          flexDirection: {
-            '@': 'column',
-            '@750': 'row',
-          },
-        }}
-      >
-        <Stack spacing={3}>
-          {lender && (
-            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-              <Box component={'img'} maxWidth={256} height={32} src={LenderLogosFromSlug[lender]} />
+      <Stack spacing={2}>
+        {lender && (
+          <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+            <LenderLogo name={lender} slug={lender} />
+          </Stack>
+        )}
+
+        <Stack
+          spacing={2}
+          padding={3}
+          sx={(theme) => ({ backgroundColor: theme.palette.grey[100], borderRadius: theme.spacing(0.5) })}
+        >
+          <Typography variant={'h4'}>Update Loan</Typography>
+
+          {isSuccess && (
+            <Alert
+              icon={<CheckCircleOutlineOutlined sx={{ color: 'white' }} />}
+              sx={(theme) => ({
+                width: '100%',
+                backgroundColor: theme.palette.success.main,
+                marginBottom: theme.spacing(2),
+                color: 'white',
+              })}
+            >
+              <AlertTitle>Loan details successfully updated.</AlertTitle>
+            </Alert>
+          )}
+
+          {isError && (
+            <Alert icon={<ErrorOutline />} severity={'error'} sx={{ width: '100%' }}>
+              <AlertTitle>Failed to update the loan details</AlertTitle>
+            </Alert>
+          )}
+
+          {!isSuccess && !isError && (
+            <Stack spacing={2}>
+              {invalidLenderComparison && selectedQuote?.type ? (
+                <UnableToSetLenderContent productType={selectedQuote.type} />
+              ) : (
+                <Typography>Update the loan details based on the quoted values.</Typography>
+              )}
+              <Stack direction={'row'} justifyContent={'flex-end'}>
+                <Button
+                  variant={'contained'}
+                  color={'primary'}
+                  onClick={handleSave}
+                  loading={isLoading}
+                  disabled={invalidLenderComparison}
+                >
+                  Update Loan
+                </Button>
+              </Stack>
             </Stack>
           )}
-          <Typography>Would you like to update the loan details based on this quote result?</Typography>
         </Stack>
         {selectedQuote && <ApplicationQuoteDetails quoteDetails={selectedQuote} />}
       </Stack>

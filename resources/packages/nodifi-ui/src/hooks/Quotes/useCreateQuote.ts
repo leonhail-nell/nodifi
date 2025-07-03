@@ -1,4 +1,5 @@
 import { clientApi } from '@nodifi/client-api';
+import { TypeOfEnumsFinancialMethod } from '@nodifi/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export interface CreateQuoteRequest {
@@ -17,7 +18,11 @@ export interface CreateQuoteRequest {
   tradeInValue?: number;
   payoutAmount?: number;
   amountRequired?: number;
-  balloonRequested?: number;
+  balloon: {
+    amount: string;
+    method: TypeOfEnumsFinancialMethod;
+    percentage: string;
+  };
   termRequested?: string;
   paymentTerms?: string;
   dateOfBirth?: string;

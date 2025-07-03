@@ -1,4 +1,4 @@
-import { NodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import { EnumsFinancialMethod, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import z from 'zod';
 
 export const loanRequirementsFormSchema = z.object({
@@ -14,11 +14,14 @@ export const loanRequirementsFormSchema = z.object({
       required_error: 'Required Loan Amount required',
     })
     .min(1),
-  balloonMethod: z.enum(['$', '%'], {
-    invalid_type_error: 'Invalid value',
-    required_error: 'Balloon Method required',
+  balloon: z.object({
+    amount: z.string(),
+    method: z.enum([EnumsFinancialMethod.Dollar, EnumsFinancialMethod.Percentage], {
+      invalid_type_error: 'Invalid value',
+      required_error: 'Balloon Method required',
+    }),
+    percentage: z.string(),
   }),
-  balloon: z.string(),
   preferredLoanTerm: z.enum(['12', '24', '36', '48', '60', '72', '84'], {
     invalid_type_error: 'Invalid value',
     required_error: 'Preferred Loan Term required',

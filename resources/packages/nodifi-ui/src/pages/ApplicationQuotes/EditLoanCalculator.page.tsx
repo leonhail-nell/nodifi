@@ -7,6 +7,7 @@ import {
   EnumsFinancialMethod,
   TypeOfEnumsLenderSlug,
 } from '@nodifi/types';
+import currency from 'currency.js';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -131,10 +132,41 @@ export const EditLoanCalculator = () => {
   });
   const { handleSubmit, reset, getValues, watch, control } = methods;
 
-  const productType = useWatch({
-    control: methods.control,
-    name: 'type',
+  const [
+    gstFreeAmount,
+    purchaseAmount,
+    purchaseAmountExGst,
+    cashDeposit,
+    tradeInAmount,
+    payoutAmount,
+    financedPolicies,
+    productType,
+  ] = useWatch({
+    control,
+    name: [
+      'gstFreeAmount',
+      'purchaseAmount',
+      'purchaseAmountExGst',
+      'cashDeposit',
+      'tradeInAmount',
+      'payoutAmount',
+      'financedPolicies',
+      'type',
+    ],
   });
+
+  const amountRequired = useMemo(
+    () =>
+      currency(
+        Number(purchaseAmount) -
+          Number(cashDeposit) -
+          Number(tradeInAmount) +
+          Number(payoutAmount) +
+          Number(financedPolicies) +
+          Number(gstFreeAmount)
+      ),
+    [cashDeposit, financedPolicies, payoutAmount, purchaseAmount, tradeInAmount, gstFreeAmount]
+  );
 
   const isCalculatorInvalid = useMemo(
     () =>
@@ -143,6 +175,28 @@ export const EditLoanCalculator = () => {
       (calculatorProductType(productType) === CalculatorProductTypes.commercial && isIndividualNotForBusiness),
     [isIndividualForBusiness, isIndividualNotForBusiness, isBusiness, productType]
   );
+
+  const quotePurchaseValues = useMemo(() => {
+    return {
+      gstFreeAmount: currency(Number(gstFreeAmount)).format(),
+      purchaseAmount: currency(Number(purchaseAmount)).format(),
+      purchaseAmountExGst: currency(Number(purchaseAmountExGst)).format(),
+      cashDeposit: currency(Number(cashDeposit)).format(),
+      tradeInAmount: currency(Number(tradeInAmount)).format(),
+      payoutAmount: currency(Number(payoutAmount)).format(),
+      amountRequired: amountRequired.format(),
+      type: productType,
+    };
+  }, [
+    cashDeposit,
+    gstFreeAmount,
+    payoutAmount,
+    purchaseAmount,
+    purchaseAmountExGst,
+    tradeInAmount,
+    amountRequired,
+    productType,
+  ]);
 
   const handleCalculate = useCallback(() => {
     handleSubmit(
@@ -395,19 +449,17 @@ export const EditLoanCalculator = () => {
 
       <ApplicationQuoteSetPreferencesDrawer
         lender={lender}
-        isCalculatorInvalid={isCalculatorInvalid}
+        isApplicationInvalidForUpdate={isCalculatorInvalid}
         productType={productType}
         otherLenderName={otherLenderName}
         preferenceType={preferenceType}
-        preferenceFor={
-          application?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid ? 'bid' : 'cpdd'
-        }
+        preferenceFor={application?.complianceDocumentType ?? EnablementEnumsComplianceDocumentType.Cpdd}
         onSave={handleDrawerSave}
       />
 
       <ApplicationQuoteUpdateLoanDetailsDrawer
         lender={lender}
-        isCalculatorInvalid={isCalculatorInvalid}
+        isApplicationInvalidForUpdate={isCalculatorInvalid}
         productType={productType}
         otherLenderName={otherLenderName}
         onSave={handleDrawerSave}
@@ -422,7 +474,7 @@ export const EditLoanCalculator = () => {
 
       <EditPurchasesPromptDialog
         open={isEditPurchasesPromptDialogOpen}
-        control={control}
+        purchaseRelevantValues={quotePurchaseValues}
         title={'Edit Purchases'}
         onClose={closeEditPurchasesPromptDialog}
       />

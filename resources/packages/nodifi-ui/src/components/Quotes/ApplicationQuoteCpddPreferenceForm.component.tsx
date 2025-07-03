@@ -1,5 +1,5 @@
 import InfoOutlined from '@mui/icons-material/InfoOutlined';
-import { Box, Grid, Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { Link, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 import { TargetMarketDeterminationLink } from '../../constants';
 import { CpddPreferenceSchemaType } from '../../schemas';
@@ -17,39 +17,37 @@ export const ApplicationQuoteCpddPreferenceForm = () => {
   const meetsTargetMarketDetermination = watch('meetsTargetMarketDetermination');
 
   return (
-    <Stack spacing={2}>
-      <Box>
-        <Grid container spacing={2} alignItems={'center'} justifyContent={'space-between'}>
-          <Grid item xs={8}>
-            <Typography>
-              Does the client fit the
-              <Link
-                href={TargetMarketDeterminationLink}
-                target={'_blank'}
-                rel={'noreferrer'}
-                underline={'none'}
-                color={'inherit'}
-              >
-                <strong> Target Market Determination </strong>
-              </Link>
-              for the product?
-            </Typography>
-          </Grid>
-          <Grid item xs={4}>
-            <FieldWrapper
-              fieldId="meetsTargetMarketDetermination"
-              error={!!errors.meetsTargetMarketDetermination}
-              errorMessage={errors.meetsTargetMarketDetermination?.message}
-              renderField={(_, id) => (
-                <ToggleButtonField id={id} name={'meetsTargetMarketDetermination'} control={control}>
-                  <ToggleButton value={true}>Yes</ToggleButton>
-                  <ToggleButton value={false}>No</ToggleButton>
-                </ToggleButtonField>
-              )}
-            />
-          </Grid>
-        </Grid>
-      </Box>
+    <Stack spacing={1}>
+      <Typography variant={'h5'}>Preferred Lender Recommendation</Typography>
+      <Typography>
+        Does the client fit the
+        <Link
+          href={TargetMarketDeterminationLink}
+          target={'_blank'}
+          rel={'noreferrer'}
+          underline={'none'}
+          color={'inherit'}
+        >
+          <strong> Target Market Determination </strong>
+        </Link>
+        for the product?
+      </Typography>
+      <FieldWrapper
+        fieldId="meetsTargetMarketDetermination"
+        error={!!errors.meetsTargetMarketDetermination}
+        errorMessage={errors.meetsTargetMarketDetermination?.message}
+        renderField={(_, id) => (
+          <ToggleButtonField
+            id={id}
+            sx={{ backgroundColor: 'background.paper' }}
+            name={'meetsTargetMarketDetermination'}
+            control={control}
+          >
+            <ToggleButton value={true}>Yes</ToggleButton>
+            <ToggleButton value={false}>No</ToggleButton>
+          </ToggleButtonField>
+        )}
+      />
 
       {meetsTargetMarketDetermination === false && (
         <FieldWrapper
@@ -58,7 +56,13 @@ export const ApplicationQuoteCpddPreferenceForm = () => {
           error={!!errors.whyCustomerDoesNotMeetTargetMarket}
           errorMessage={errors.whyCustomerDoesNotMeetTargetMarket?.message}
           renderField={(error) => (
-            <TextField multiline rows={3} {...register(`whyCustomerDoesNotMeetTargetMarket`)} error={error} />
+            <TextField
+              multiline
+              rows={3}
+              sx={{ backgroundColor: 'background.paper' }}
+              {...register(`whyCustomerDoesNotMeetTargetMarket`)}
+              error={error}
+            />
           )}
         />
       )}

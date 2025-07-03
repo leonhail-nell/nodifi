@@ -17,6 +17,7 @@ import {
   NodifiEnumValuesEmploymentJobStatus,
   NodifiEnumValuesFrequency,
   NodifiEnumValuesIncomeSituation,
+  NodifiEnumValuesPaymentTerm,
 } from "@nodifi/types";
 
 import translation from "zod-i18n-map/locales/en/zod.json";
@@ -434,12 +435,16 @@ export default {
   applicationProductTypes: {
     [EnumsApplicationsProductType.InsurancePremiumFunding]:
       "Insurance Premium Funding",
-    [EnumsApplicationsProductType.ChattelMortgageSSA]: "Chattel Mortgage / SSA",
+    [EnumsApplicationsProductType.ChattelMortgageSSA]: "Chattel Mortgage SSA",
     [EnumsApplicationsProductType.ConsumerLoan]: "Consumer Asset Finance",
     [EnumsApplicationsProductType.LeaseNovatedLease]: "Lease / Novated Lease",
     [EnumsApplicationsProductType.RentalOperatingLease]:
       "Rental / Operating Lease",
     [EnumsApplicationsProductType.PersonalLoan]: "Consumer Personal Loan",
     [EnumsApplicationsProductType.BusinessFunding]: "Business Funding",
+  },
+  paymentTerms: {
+    [NodifiEnumValuesPaymentTerm.InAdvance]: "Advance",
+    [NodifiEnumValuesPaymentTerm.InArrears]: "Arrears",
   },
 } as const;

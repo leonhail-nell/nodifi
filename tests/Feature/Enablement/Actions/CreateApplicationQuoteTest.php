@@ -11,7 +11,6 @@ use App\Enums\Applications\ProductType as ApplicationsProductType;
 use App\Enums\LenderSlug;
 use App\Enums\ProductType;
 use App\Enums\Quote\AssetType;
-use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
@@ -36,6 +35,7 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use Carbon\CarbonImmutable;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
@@ -102,27 +102,27 @@ it('creates a lender comparison from an empty application', function () {
         ->description->toBe('')
         ->product_type->toBe(ProductType::Unsecured)
         ->loan_product->toBe((string) LoanProduct::commercialAsset())
-        ->amount_required->toBe(0.0)
+        ->amount_required->toBe(50_000.0)
         ->balloon_requested->toBe(0.0)
         ->term_requested->toBe((string) TermRequested::TERM_60_MONTHS->value)
-        ->asset_type->toBe(AssetType::OtherEquipment->value)
-        ->sub_asset_type->toBe(AssetTypeOtherEquipment::OtherNotListed->value)
+        ->asset_type->toBe(AssetType::MotorVehicle->value)
+        ->sub_asset_type->toBe(null)
         ->electric_vehicle->toBe(ElectricVehicle::No->value)
         ->vehicle_condition->toBe(Condition::new()->value)
         ->vehicle_year->toBe('2024')
-        ->vehicle_purchase_price->toBe(0.0)
+        ->vehicle_purchase_price->toBe(50_000.0)
         ->nvic->toBeNull()
         ->vendor_type->toBe(SaleType::dealer()->value)
         ->deposit->toBe(0.0)
         ->payout_amount->toBe(0.0)
         ->trade_value->toBe(0.0)
         ->asset_broker->toBe(YesNo::No->value)
-        ->brokerage_amount->toBe(0.0)
+        ->brokerage_amount->toBe(1_000.0)
         ->brokerage_method->toBe(BrokerageMethod::Dollar->value)
         ->requested_writing_rate->toBe('30.00')
-        ->requested_broker_fee->toBe('2500')
+        ->requested_broker_fee->toBe('1000')
         ->customer_discount_rate->toBe('0')
-        ->residential_status->toBe(ResidentialSituation::renterAgent()->value)
+        ->residential_status->toBe(ResidentialSituation::mortgageOwnerOccupied()->value)
         ->term_current_residential->toBe(Date::now()->format('Y-m-d'))
         ->employment_type->toBe(EmploymentJobStatus::selfEmployedCompany()->value)
         ->term_current_employment->toBe(Date::now()->format('Y-m-d'))
@@ -130,7 +130,7 @@ it('creates a lender comparison from an empty application', function () {
         ->credit_score_range->toBe('0')
         ->property_owner->toBe(YesNo::No->value)
         ->previous_bankrupt->toBe(YesNo::No->value)
-        ->date_of_birth->toBeNull()
+        ->date_of_birth->toEqual(CarbonImmutable::createFromDate(2000, 1, 1))
         ->template->toBe(0);
 });
 
@@ -256,6 +256,8 @@ it('correctly maps a quote setting from a commercial application', function (App
         'brokerage_amount',
         'trade_in_amount',
         'trade_value',
+        'balloon_method',
+        'balloon_percentage',
     ]);
     Arr::forget($expectedPayload, [
         'payment_terms',
@@ -263,6 +265,8 @@ it('correctly maps a quote setting from a commercial application', function (App
         'brokerage_amount',
         'trade_in_amount',
         'trade_value',
+        'balloon_method',
+        'balloon_percentage',
     ]);
 
     expect($actualPayload)->toEqual($expectedPayload);

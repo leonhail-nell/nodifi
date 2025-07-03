@@ -7,7 +7,7 @@
     </div>
 
     <div class="col-6">
-        <h1 class="text-right strong mb-0 mt-2 one-line">{{ $title }}</h1>
+        <h1 class="text-right strong mb-0 mt-2 one-line" style="text-transform: none;">{{ $title }}</h1>
     </div>
 </div>
 <!-- END header -->

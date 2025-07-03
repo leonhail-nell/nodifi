@@ -3,21 +3,29 @@
 namespace App\Models\Application;
 
 use App\Enablement\Quotes\Contracts\DetailsQuote;
+use App\Enums\FinancialMethod;
 use App\Enums\ProductType;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\QuoteType;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Money\Money;
+use App\Nodifi\Support\FixedPayment;
 use App\User;
+use Brick\Math\BigDecimal;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
+/**
+ * @property-read FixedPayment $balloon
+ */
 class QuoteSetting extends Model implements DetailsQuote
 {
     use HasFactory;
@@ -32,6 +40,8 @@ class QuoteSetting extends Model implements DetailsQuote
     public static $excludeFromSchemaAttributes = [
         'product_type',
         'quote_type',
+        'balloon_method',
+        'balloon_percentage',
     ];
 
     protected $fillable = [
@@ -43,6 +53,8 @@ class QuoteSetting extends Model implements DetailsQuote
         'amount_required',
         'term_requested',
         'balloon_requested',
+        'balloon_method',
+        'balloon_percentage',
         'asset_type',
         'sub_asset_type',
         'vendor_type',
@@ -111,6 +123,8 @@ class QuoteSetting extends Model implements DetailsQuote
         'amount_required' => 'double',
         'term_requested' => 'string',
         'balloon_requested' => 'double',
+        'balloon_method' => FinancialMethod::class,
+        'balloon_percentage' => 'double',
         'asset_type' => 'string',
         'sub_asset_type' => 'string',
         'vendor_type' => 'string',
@@ -296,11 +310,29 @@ class QuoteSetting extends Model implements DetailsQuote
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Casts\Attribute<\App\Nodifi\Support\FixedPayment, never>
+     */
+    public function balloon(): Attribute
+    {
+        return Attribute::get(fn () => FixedPayment::forMethod(
+            method: $this->balloon_method,
+            amount: Money::make($this->balloon_requested),
+            ofAmount: Money::make($this->amount_required),
+            percentage: BigDecimal::of($this->balloon_percentage ?: 0)
+        ));
+    }
+
+    /**
      * We are return an empty string as a lender comparison is not specific to a single lender.
      */
     public function lenderName(): string
     {
         return '';
+    }
+
+    public function isApplicationQuote(): bool
+    {
+        return $this->quote_type === QuoteType::Application;
     }
 
     protected function calculateBrokeragePercentage(): float

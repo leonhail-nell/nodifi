@@ -1,36 +1,58 @@
-import { Autocomplete, Box, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Autocomplete, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { NodifiEnumValuesResidentialSituation } from '@nodifi/types';
 import { isNull } from 'lodash';
-import { Controller, useFormContext } from 'react-hook-form';
-import { DateFormat, creditHistoryOptions, employmentTypeOptions, residentialStatusOptions } from '../../constants';
-import { ApplicantSituationFormSchemaType } from '../../schemas';
+import { useMemo } from 'react';
+import { Control, Controller, UseFormSetValue, useFormState, useWatch } from 'react-hook-form';
+import {
+  DateFormat,
+  LayoutContext,
+  TypeOfLayoutContext,
+  creditHistoryOptions,
+  employmentTypeOptions,
+  residentialStatusOptions,
+} from '../../constants';
+import { ApplicantSituationFormSchemaType, QuoteFormSchemaType } from '../../schemas';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../Forms/MaskedNumberField.component';
 
-export const ApplicantSituationForm = () => {
-  const {
-    formState: { errors },
-    control,
-    watch,
-    setValue,
-  } = useFormContext<{ applicantSituation: ApplicantSituationFormSchemaType }>();
+export const ApplicantSituationForm = ({
+  layoutContext = LayoutContext.inline,
+  control,
+  setValue,
+}: {
+  layoutContext?: TypeOfLayoutContext;
+  control: Control<QuoteFormSchemaType>;
+  setValue: UseFormSetValue<QuoteFormSchemaType>;
+}) => {
+  const { errors } = useFormState<{ applicantSituation: ApplicantSituationFormSchemaType }>();
 
-  const hasCreditScore = watch('applicantSituation.hasCreditScore');
-  const residentialStatus = watch('applicantSituation.residentialStatus');
+  const [hasCreditScore, residentialStatusConsumer] = useWatch({
+    control,
+    name: ['applicantSituation.hasCreditScore', 'applicantSituation.residentialStatus'],
+  });
+
+  const isDrawerContext = useMemo(() => layoutContext === LayoutContext.drawer, [layoutContext]);
+  const showInvestmentPropertyField = useMemo(() => {
+    return !(
+      residentialStatusConsumer === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
+      residentialStatusConsumer === NodifiEnumValuesResidentialSituation.OwnOutright ||
+      residentialStatusConsumer === undefined
+    );
+  }, [residentialStatusConsumer]);
 
   return (
-    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: isDrawerContext ? 4 : 6 }}>
       <FieldWrapper
-        fieldId="dateOfBirth"
-        label="Primary Applicant Date Of Birth"
+        fieldId={'dateOfBirth'}
+        label={'Primary Applicant Date Of Birth'}
         error={!!errors.applicantSituation?.dateOfBirth}
         errorMessage={errors.applicantSituation?.dateOfBirth?.message}
         renderField={() => (
           <Controller
             control={control}
-            name="applicantSituation.dateOfBirth"
+            name={'applicantSituation.dateOfBirth'}
             render={({ field: { value, onChange, ...field } }) => (
               <DesktopDatePicker
                 format={DateFormat.DAY_MONTH_YEAR}
@@ -47,17 +69,17 @@ export const ApplicantSituationForm = () => {
         )}
       />
       <FieldWrapper
-        fieldId="employmentType"
-        label="Employment Type"
+        fieldId={'employmentType'}
+        label={'Employment Type'}
         error={!!errors.applicantSituation?.employmentType}
         errorMessage={errors.applicantSituation?.employmentType?.message}
         renderField={(error) => (
           <Controller
             control={control}
-            name="applicantSituation.employmentType"
+            name={'applicantSituation.employmentType'}
             render={({ field: { ref, onChange, value, ...field } }) => (
               <Autocomplete
-                id="employmentType"
+                id={'employmentType'}
                 onChange={(_, data) => {
                   onChange(data?.value);
                 }}
@@ -71,17 +93,17 @@ export const ApplicantSituationForm = () => {
         )}
       />
       <FieldWrapper
-        fieldId="residentialStatus"
-        label="Residential Status"
+        fieldId={'residentialStatus'}
+        label={'Residential Status'}
         error={!!errors.applicantSituation?.residentialStatus}
         errorMessage={errors.applicantSituation?.residentialStatus?.message}
         renderField={(error) => (
           <Controller
             control={control}
-            name="applicantSituation.residentialStatus"
+            name={'applicantSituation.residentialStatus'}
             render={({ field: { ref, onChange, value, ...field } }) => (
               <Autocomplete
-                id="residentialStatus"
+                id={'residentialStatus'}
                 onChange={(_, data) => {
                   if (data?.value === 'Mortgage - Owner Occupied' || data?.value === 'Own Outright') {
                     setValue('applicantSituation.hasInvestmentProperty', undefined);
@@ -97,20 +119,16 @@ export const ApplicantSituationForm = () => {
           />
         )}
       />
-      {!(
-        residentialStatus === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
-        residentialStatus === NodifiEnumValuesResidentialSituation.OwnOutright ||
-        residentialStatus === undefined
-      ) ? (
+      {showInvestmentPropertyField && (
         <FieldWrapper
-          fieldId="hasInvestmentProperty"
-          label="Has Investment Property"
+          fieldId={'hasInvestmentProperty'}
+          label={'Has Investment Property'}
           error={!!errors.applicantSituation?.hasInvestmentProperty}
           errorMessage={errors.applicantSituation?.hasInvestmentProperty?.message}
           renderField={() => (
             <Controller
               control={control}
-              name="applicantSituation.hasInvestmentProperty"
+              name={'applicantSituation.hasInvestmentProperty'}
               render={({ field: { onChange, value, ...field } }) => (
                 <ToggleButtonGroup
                   {...field}
@@ -130,18 +148,16 @@ export const ApplicantSituationForm = () => {
             />
           )}
         />
-      ) : (
-        <Box />
       )}
       <FieldWrapper
-        fieldId="creditDefaults"
-        label="Credit Defaults"
+        fieldId={'creditDefaults'}
+        label={'Credit Defaults'}
         error={!!errors.applicantSituation?.creditDefaults}
         errorMessage={errors.applicantSituation?.creditDefaults?.message}
         renderField={() => (
           <Controller
             control={control}
-            name="applicantSituation.creditDefaults"
+            name={'applicantSituation.creditDefaults'}
             render={({ field }) => (
               <ToggleButtonGroup {...field} exclusive fullWidth>
                 {creditHistoryOptions.map((creditHistory) => (
@@ -155,14 +171,14 @@ export const ApplicantSituationForm = () => {
         )}
       />
       <FieldWrapper
-        fieldId="bankruptcyClaimed"
-        label="Bankruptcy Claimed In Past"
+        fieldId={'bankruptcyClaimed'}
+        label={'Bankruptcy Claimed In Past'}
         error={!!errors.applicantSituation?.bankruptcyClaimed}
         errorMessage={errors.applicantSituation?.bankruptcyClaimed?.message}
         renderField={() => (
           <Controller
             control={control}
-            name="applicantSituation.bankruptcyClaimed"
+            name={'applicantSituation.bankruptcyClaimed'}
             render={({ field: { onChange, value, ...field } }) => (
               <ToggleButtonGroup
                 {...field}
@@ -182,15 +198,15 @@ export const ApplicantSituationForm = () => {
         )}
       />
       <FieldWrapper
-        fieldId="hasCreditScore"
-        label="Do you know the client's credit score?"
+        fieldId={'hasCreditScore'}
+        label={"Do you know the client's credit score?"}
         error={!!errors.applicantSituation?.hasCreditScore}
         errorMessage={errors.applicantSituation?.hasCreditScore?.message}
-        helpText="By providing both a comprehensive credit score and one score we can provide a more accurate quote"
+        helpText={'By providing both a comprehensive credit score and one score we can provide a more accurate quote'}
         renderField={() => (
           <Controller
             control={control}
-            name="applicantSituation.hasCreditScore"
+            name={'applicantSituation.hasCreditScore'}
             render={({ field: { onChange, value, ...field } }) => (
               <ToggleButtonGroup
                 {...field}
@@ -215,12 +231,10 @@ export const ApplicantSituationForm = () => {
         )}
       />
 
-      <Box />
-
       {hasCreditScore && (
         <FieldWrapper
-          fieldId="creditScore"
-          label="Comprehensive Credit Score"
+          fieldId={'creditScore'}
+          label={'Comprehensive Credit Score'}
           error={!!errors.applicantSituation?.creditScore}
           errorMessage={errors.applicantSituation?.creditScore?.message}
           renderField={(error) => (
@@ -230,9 +244,10 @@ export const ApplicantSituationForm = () => {
               error={error}
               id={'creditScore'}
               name={'applicantSituation.creditScore'}
-              size={'small'}
+              minValue={-200}
               maxValue={1200}
               thousandSeparator={''}
+              allowNegative
               sx={{ flexGrow: 1 }}
             />
           )}

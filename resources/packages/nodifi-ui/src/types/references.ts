@@ -12,7 +12,7 @@ export type KeyOfReferenceBaseTypes = keyof typeof ReferenceBaseTypes;
 export type TypeOfReferenceBaseTypes = (typeof ReferenceBaseTypes)[KeyOfReferenceBaseTypes];
 
 export interface LoanPurposeStepProps {
-  onClickPersonal: () => void;
+  onClickConsumer: () => void;
   onClickBusiness: () => void;
 }
 

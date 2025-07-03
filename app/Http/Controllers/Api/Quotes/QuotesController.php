@@ -7,11 +7,13 @@ namespace App\Http\Controllers\Api\Quotes;
 use App\Actions\Quotes\CreateQuoteSetting;
 use App\Actions\Quotes\DeleteQuote;
 use App\Actions\Quotes\EditQuote;
-use App\Actions\Quotes\GenerateQuotePDF;
 use App\Actions\Quotes\ListQuotes;
 use App\Actions\Quotes\RunQuote;
-use App\Actions\Users\GetAccessibleUsers;
 use App\Data\Quotes\QuoteSettingDetailedData;
+use App\Documents\DataTransferObjects\Quotes\QuoteSettingData;
+use App\Documents\Documents;
+use App\Documents\IndicativeFinanceQuote;
+use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
@@ -31,11 +33,14 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
 class QuotesController extends Controller
 {
+    use GeneratesPdfUrl;
+
     public function index(ListQuotesRequest $request, ListQuotes $listQuotes)
     {
         $this->authorize('viewAny', QuoteSetting::class);
@@ -60,7 +65,7 @@ class QuotesController extends Controller
     {
         $this->authorize('view', $quoteSetting);
 
-        if ($quoteSetting->template) {
+        if ($quoteSetting->template || $quoteSetting->isApplicationQuote()) {
             $proxy->runQuoteSetting($quoteSetting);
         }
 
@@ -78,7 +83,9 @@ class QuotesController extends Controller
             description: $request->description,
             loanProduct: $request->loanProduct ? LoanProduct::from($request->loanProduct) : null,
             amountRequired: $request->amountRequired,
-            balloonRequested: $request->balloonRequested,
+            balloonRequested: (float) $request->input('balloon.amount'),
+            balloonMethod: FinancialMethod::tryFromNull($request->input('balloon.method')) ?: FinancialMethod::Dollar,
+            balloonPercentage: (float) $request->input('balloon.percentage'),
             termRequested: $request->termRequested ? TermRequested::from((int) $request->termRequested) : null,
             assetType: $request->assetType ? AssetType::from($request->assetType) : null,
             subAssetType: $request->subAssetType,
@@ -119,11 +126,19 @@ class QuotesController extends Controller
         return QuoteSettingDetailedData::fromQuoteSetting($newQuoteSetting);
     }
 
-    public function generatePDF(QuoteSetting $quoteSetting, GenerateQuotePDF $generateQuotePDF, GenerateQuotePDFRequest $request, GetAccessibleUsers $getAccessibleUsers)
+    public function generatePDF(QuoteSetting $quoteSetting, GenerateQuotePDFRequest $request, Documents $documents)
     {
         $this->authorize('view', $quoteSetting);
 
-        return $generateQuotePDF($quoteSetting->id, $request->input('lenders'));
+        $document = new IndicativeFinanceQuote(
+            quoteSetting: $quoteSetting,
+            quoteSettingData: QuoteSettingData::fromQuoteSettingAndLenders($quoteSetting, $request->collect('lenders')),
+            group: $request->authenticatedUser()->defaultGroup,
+        );
+
+        return $documents
+            ->generatePdf($document)
+            ->download();
     }
 
     public function destroy(QuoteSetting $quoteSetting, DeleteQuote $deleteQuote)

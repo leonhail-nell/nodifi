@@ -1,4 +1,4 @@
-import { Stack, Table, TableBody, TableCell, Typography } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { memo } from 'react';
 import { SelectedApplicationQuote } from '../../types';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
@@ -23,8 +23,8 @@ export const ApplicationQuoteDetails = ({ quoteDetails }: { quoteDetails: Select
     term,
     rate,
     customerRate,
-    bankSetupFee,
     commission,
+    bankSetupFee,
     originationFee,
     monthlyPayment,
     monthlyAccountFee,
@@ -35,15 +35,14 @@ export const ApplicationQuoteDetails = ({ quoteDetails }: { quoteDetails: Select
   } = quoteDetails;
 
   return (
-    <Stack spacing={2} minWidth={'50%'}>
-      <Typography variant={'h4'}>Details</Typography>
-
+    <TableContainer>
       <Table>
         <TableBody>
+          <QuoteDetailsRow fieldName={'Repayments (inc AKF)'} value={monthlyPayment} />
           <QuoteDetailsRow fieldName={'Total Amount Financed'} value={amountFinanced} />
           <QuoteDetailsRow fieldName={'Loan Term'} value={`${term} Months`} />
           <QuoteDetailsRow fieldName={'Balloon'} value={balloon} />
-          <QuoteDetailsRow fieldName={'Loan Rate'} value={`${customerRate}%`} />
+          <QuoteDetailsRow fieldName={'Customer Rate'} value={`${customerRate}%`} />
           <QuoteDetailsRow fieldName={'Base Rate'} value={`${rate}%`} />
           <QuoteDetailsRow fieldName={'Brokerage Inc GST'} value={commission} />
           {paymentTerms && <QuoteDetailsRow fieldName={'Payment Terms'} value={paymentTerms} />}
@@ -56,6 +55,6 @@ export const ApplicationQuoteDetails = ({ quoteDetails }: { quoteDetails: Select
           <QuoteDetailsRow fieldName={'PPSR Fee'} value={ppsrFee} noBorderBottom />
         </TableBody>
       </Table>
-    </Stack>
+    </TableContainer>
   );
 };

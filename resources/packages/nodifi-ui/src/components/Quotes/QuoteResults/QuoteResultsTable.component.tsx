@@ -1,7 +1,5 @@
 import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
 import {
-  Box,
-  Checkbox,
   CircularProgress,
   IconButton,
   Stack,
@@ -12,14 +10,120 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { KeyOfLenderLogosFromSlug, LenderLogosFromSlug, tableRowNumberValue } from '../../../constants';
-import { useBrokerHubContext } from '../../../providers';
+import { t } from '@nodifi/i18n';
+import { TypeOfNodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import React, { useCallback, useMemo, useState } from 'react';
+import { useFormContext } from 'react-hook-form';
+import { tableRowNumberValue } from '../../../constants';
+import { QuoteFormSchemaType } from '../../../schemas';
 import { Order } from '../../../types';
 import { removeNonNumeric } from '../../../utils';
+import { LenderLogo } from '../../common/LenderLogo.component';
+import { GroupItem } from '../../Tables/DataGroup.component';
+import { StyledTableRow } from '../../Tables/StyledTableRow.component';
 import { QuotesResultsTableHeader } from './QuotesResultsTableHeader.component';
 
+type QuoteTableRowProps = {
+  row: QuoteResultsTableData;
+  index: number;
+  isBrokerKnowledge: boolean;
+  noBorderBottom: boolean;
+  onClickRow: (row: QuoteResultsTableData) => void;
+  onClickRowIcon?: (row: QuoteResultsTableData) => void;
+};
+
+const QuoteTableRow = ({
+  row,
+  index,
+  isBrokerKnowledge,
+  noBorderBottom,
+  onClickRow,
+  onClickRowIcon,
+}: QuoteTableRowProps) => {
+  const {
+    name,
+    lender,
+    amountFinanced,
+    balloon,
+    term,
+    paymentTerms,
+    customerRate,
+    bankSetupFee,
+    originationFee,
+    totalCommission,
+    repayments,
+  } = row;
+
+  return (
+    <StyledTableRow hover noBorderBottom={noBorderBottom} tabIndex={-1} key={index} onClick={() => onClickRow(row)}>
+      <TableCell
+        component="th"
+        sx={(theme) => ({
+          position: 'sticky',
+          left: 0,
+          zIndex: 3,
+          backgroundColor: 'background.paper',
+          textWrap: 'nowrap',
+          '.MuiTableRow-hover:hover &': {
+            backgroundColor: theme.palette.grey[100],
+          },
+        })}
+      >
+        <LenderLogo name={name} slug={lender} maxWidth={60} maxHeight={30} />
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography noWrap>
+          {repayments} /<Typography variant="small">month</Typography>
+        </Typography>
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography noWrap>
+          {term}&nbsp;
+          <Typography variant="small">mths</Typography>
+        </Typography>
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography noWrap>{t(paymentTerms as TypeOfNodifiEnumValuesPaymentTerm, { ns: 'paymentTerms' })}</Typography>
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography>{balloon}</Typography>
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography>{customerRate} %</Typography>
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography>{bankSetupFee}</Typography>
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography>{originationFee}</Typography>
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography>{totalCommission}</Typography>
+      </TableCell>
+      <TableCell align={'right'}>
+        <Typography noWrap>{amountFinanced}</Typography>
+      </TableCell>
+
+      {isBrokerKnowledge ? (
+        <TableCell align="center">
+          <IconButton
+            data-testid={`knowledge-button-${index}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onClickRowIcon?.(row);
+            }}
+          >
+            <MenuBookOutlinedIcon fontSize={'small'} color={'info'} />
+          </IconButton>
+        </TableCell>
+      ) : (
+        <TableCell />
+      )}
+    </StyledTableRow>
+  );
+};
 export interface QuoteResultsTableData {
+  name: string;
   lender: string;
   lenderAlgoSlug: string;
   repayments: string;
@@ -37,20 +141,20 @@ export interface QuoteResultsTableData {
   customerRate: string;
   riskFee: string;
   ppsrFee: string;
+  paymentTerms: string;
 }
 
 interface QuoteResultsTableProps {
   maxHeight?: string | number;
-  selectable?: boolean;
   onClickRow?: (row: QuoteResultsTableData) => void;
-  onChange?: (value: string[]) => void;
   onClickRowIcon?: (row: QuoteResultsTableData) => void;
   results?: App.Data.Quotes.ResultData[];
   loading?: boolean;
-  isApplicationQuote?: boolean;
+  parsedLenders?: GroupItem[];
 }
 
 function createData(
+  name: string,
   lender: string,
   lenderAlgoSlug: string,
   repayments: string,
@@ -67,9 +171,11 @@ function createData(
   originationFee: string,
   customerRate: string,
   riskFee: string,
-  ppsrFee: string
+  ppsrFee: string,
+  paymentTerms: string
 ): QuoteResultsTableData {
   return {
+    name,
     lender,
     lenderAlgoSlug,
     repayments,
@@ -87,6 +193,7 @@ function createData(
     customerRate,
     riskFee,
     ppsrFee,
+    paymentTerms,
   };
 }
 
@@ -120,17 +227,17 @@ function getComparator<Key extends keyof any>(
 export function QuoteResultsTable({
   results,
   loading,
-  onChange,
   maxHeight,
   onClickRow,
-  selectable = false,
-  isApplicationQuote = false,
+  parsedLenders = [],
   onClickRowIcon,
 }: QuoteResultsTableProps) {
-  const { parsedLenders } = useBrokerHubContext();
   const [order, setOrder] = useState<Order>('asc');
   const [orderBy, setOrderBy] = useState<keyof QuoteResultsTableData>('repayments');
-  const [selected, setSelected] = useState<string[]>([]);
+
+  const methods = useFormContext<QuoteFormSchemaType>();
+
+  const { getValues } = methods;
 
   const handleRequestSort = (_event: React.MouseEvent<unknown>, property: keyof QuoteResultsTableData) => {
     const isAsc = orderBy === property && order === 'asc';
@@ -143,6 +250,7 @@ export function QuoteResultsTable({
     return (
       results?.map((row) => {
         return createData(
+          row.name,
           row.lenderSlug,
           row.lenderQuoteAlgorithmSlug,
           row?.monthlyPayment?.currency || '$0.00',
@@ -159,144 +267,82 @@ export function QuoteResultsTable({
           row?.originationFee?.currency || '$0.00',
           row.customerRate,
           row?.riskFee?.currency || '$0.00',
-          row?.ppsrFee?.currency || '$0.00'
+          row?.ppsrFee?.currency || '$0.00',
+          getValues('loanRequirements.paymentTerms')
         );
       }) ?? []
     );
-  }, [results]);
-
-  const handleSelectAllClick = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.checked) {
-      const newSelected = rows.map((row) => row.lenderAlgoSlug);
-      setSelected(newSelected);
-      return;
-    }
-    setSelected([]);
-  };
-
-  const handleClick = (lender: string) => {
-    const isSelected = selected.includes(lender);
-    if (isSelected) {
-      setSelected((prevSelected) => prevSelected.filter((i) => i !== lender));
-    } else {
-      setSelected((prevSelected) => [...prevSelected, lender]);
-    }
-  };
+  }, [results, getValues]);
 
   const brokerKnowledgeAvailable = useCallback(
     (row: QuoteResultsTableData) => {
       return parsedLenders.some((lender) =>
-        row.lenderAlgoSlug.replace(/-/g, '').includes(lender.name.toLowerCase().replace(/ /g, ''))
+        row.lender.replace(/-/g, '').includes(lender.name.toLowerCase().replace(/ /g, ''))
       );
     },
     [parsedLenders]
   );
 
-  const visibleRows = React.useMemo(() => rows.sort(getComparator(order, orderBy)), [order, orderBy, rows]);
+  const handleClickRow = useCallback(
+    (row: QuoteResultsTableData) => {
+      if (onClickRow) {
+        onClickRow(row);
+      }
+    },
+    [onClickRow]
+  );
 
-  useEffect(() => {
-    if (onChange) {
-      onChange(selected);
-    }
-  }, [selected, onChange]);
+  const visibleRows = useMemo(() => rows.sort(getComparator(order, orderBy)), [order, orderBy, rows]);
 
   return (
-    <Box sx={{ width: '100%' }}>
-      <TableContainer sx={{ maxHeight, minWidth: 700 }}>
-        <Table aria-labelledby="tableTitle" stickyHeader data-testid={'quote-results-table'}>
-          <QuotesResultsTableHeader
-            isApplicationQuote={isApplicationQuote}
-            selectable={selectable}
-            order={order}
-            orderBy={orderBy}
-            onRequestSort={handleRequestSort}
-            onSelectAllClick={handleSelectAllClick}
-            rowCount={rows.length}
-          />
-          <TableBody sx={{ width: '100%' }}>
-            {loading ? (
-              <TableRow>
-                <TableCell colSpan={7}>
-                  <Stack flexDirection={'row'} justifyContent={'center'}>
-                    <CircularProgress />
-                  </Stack>
-                </TableCell>
-              </TableRow>
-            ) : (
-              visibleRows.length > 0 &&
-              visibleRows.map((row, idx) => {
-                const isSelected = selected.includes(row.lenderAlgoSlug);
-                return (
-                  <TableRow
-                    hover
-                    tabIndex={-1}
-                    key={idx}
-                    onClick={() => {
-                      handleClick(row.lenderAlgoSlug || String(idx));
-
-                      if (onClickRow) {
-                        onClickRow(row);
-                      }
-                    }}
-                  >
-                    {selectable && (
-                      <TableCell padding="checkbox">
-                        <Checkbox color="primary" checked={isSelected} />
-                      </TableCell>
-                    )}
-                    <TableCell component="th">
-                      <Box
-                        component="img"
-                        maxWidth={60}
-                        maxHeight={30}
-                        justifySelf={'center'}
-                        src={LenderLogosFromSlug[row.lender as KeyOfLenderLogosFromSlug]}
-                        alt={row.lender}
-                        loading="lazy"
-                      />
-                    </TableCell>
-                    <TableCell align="right">
-                      <Typography noWrap>
-                        {row.repayments} /<Typography variant="small">month</Typography>
-                      </Typography>
-                    </TableCell>
-                    <TableCell align="right">
-                      <Typography>{row.customerRate} %</Typography>
-                    </TableCell>
-                    <TableCell align="right">
-                      <Typography noWrap>
-                        {row.term}&nbsp;
-                        <Typography variant="small">months</Typography>
-                      </Typography>
-                    </TableCell>
-                    <TableCell align="right">
-                      <Typography>{row.balloon}</Typography>
-                    </TableCell>
-                    <TableCell align="right">
-                      <Typography>{row.totalCommission}</Typography>
-                    </TableCell>
-                    {isApplicationQuote && brokerKnowledgeAvailable(row) ? (
-                      <TableCell align="center">
-                        <IconButton
-                          data-testId={`knowledge-button-${idx}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onClickRowIcon?.(row);
-                          }}
-                        >
-                          <MenuBookOutlinedIcon fontSize={'small'} color={'info'} />
-                        </IconButton>
-                      </TableCell>
-                    ) : (
-                      <TableCell />
-                    )}
-                  </TableRow>
-                );
-              })
-            )}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Box>
+    <TableContainer
+      sx={{
+        flexGrow: 1,
+        minHeight: 0,
+        maxHeight,
+        width: '100%',
+        overflowY: 'auto',
+      }}
+    >
+      <Table aria-labelledby="tableTitle" stickyHeader data-testid={'quote-results-table'}>
+        <QuotesResultsTableHeader
+          order={order}
+          orderBy={orderBy}
+          onRequestSort={handleRequestSort}
+          rowCount={rows.length}
+        />
+        <TableBody sx={{ width: '100%' }}>
+          {loading && (
+            <TableRow>
+              <TableCell colSpan={11}>
+                <Stack flexDirection={'row'} justifyContent={'center'}>
+                  <CircularProgress />
+                </Stack>
+              </TableCell>
+            </TableRow>
+          )}
+          {!loading &&
+            visibleRows.length > 0 &&
+            visibleRows.map((row, index) => (
+              <QuoteTableRow
+                row={row}
+                key={index}
+                index={index}
+                onClickRow={handleClickRow}
+                onClickRowIcon={onClickRowIcon}
+                isBrokerKnowledge={brokerKnowledgeAvailable(row)}
+                noBorderBottom={index === visibleRows.length - 1}
+              />
+            ))}
+          {!loading && visibleRows.length === 0 && (
+            <StyledTableRow noHover noCursor>
+              <TableCell colSpan={11} sx={{ textAlign: 'center' }}>
+                No Results Found
+              </TableCell>
+            </StyledTableRow>
+          )}
+        </TableBody>
+      </Table>
+    </TableContainer>
   );
 }

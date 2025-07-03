@@ -15,7 +15,14 @@
     "tradeValue": 0,
     "payoutAmount": 0,
     "amountRequired": 10000,
-    "balloonRequested": 0,
+    "balloon": {
+        "method": "$",
+        "amount": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "percentage": 0
+    },
     "termRequested": "12",
     "paymentTerms": "In Arrears",
     "dateOfBirth": "2020-01-01",

@@ -1,60 +1,88 @@
-import { Box, Checkbox, TableCell, TableHead, TableRow, TableSortLabel } from '@mui/material';
+import { Box, TableCell, TableHead, TableRow, TableSortLabel } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import { MouseEvent } from 'react';
 import { Order } from '../../../types';
 import { QuoteResultsTableData } from './QuoteResultsTable.component';
 
 interface QuoteResultsTableHeaderProps {
-  selectable?: boolean;
   onRequestSort: (event: MouseEvent<unknown>, property: keyof QuoteResultsTableData) => void;
-  onSelectAllClick: (event: React.ChangeEvent<HTMLInputElement>) => void;
   order: Order;
   orderBy: string;
   rowCount: number;
-  isApplicationQuote?: boolean;
 }
 
 interface HeadCell {
   id: keyof QuoteResultsTableData;
   label: string;
-  numeric: boolean;
+  align: 'right' | 'left';
+  width: number;
 }
 
 const headCells: readonly HeadCell[] = [
   {
     id: 'lender',
-    numeric: false,
     label: 'Lender',
+    align: 'left',
+    width: 140,
   },
   {
     id: 'repayments',
-    numeric: true,
     label: 'Repayments',
-  },
-  {
-    id: 'customerRate',
-    numeric: true,
-    label: 'Rate',
+    align: 'right',
+    width: 140,
   },
   {
     id: 'term',
-    numeric: true,
     label: 'Term',
+    align: 'right',
+    width: 60,
+  },
+  {
+    id: 'paymentTerms',
+    label: 'Payments',
+    align: 'right',
+    width: 70,
   },
   {
     id: 'balloon',
-    numeric: true,
     label: 'Balloon',
+    align: 'right',
+    width: 140,
+  },
+  {
+    id: 'customerRate',
+    label: 'Rate',
+    align: 'right',
+    width: 60,
+  },
+  {
+    id: 'bankSetupFee',
+    label: 'Bank Fees',
+    align: 'right',
+    width: 140,
+  },
+  {
+    id: 'originationFee',
+    label: 'Origination',
+    align: 'right',
+    width: 140,
   },
   {
     id: 'totalCommission',
-    numeric: true,
-    label: 'Commission',
+    label: 'Brokerage',
+    align: 'right',
+    width: 140,
+  },
+  {
+    id: 'amountFinanced',
+    label: 'Total Amount Financed',
+    align: 'right',
+    width: 140,
   },
 ];
 
 export function QuotesResultsTableHeader(props: QuoteResultsTableHeaderProps) {
-  const { order, orderBy, onRequestSort, onSelectAllClick, selectable, isApplicationQuote = false } = props;
+  const { order, orderBy, onRequestSort } = props;
   const createSortHandler = (property: keyof QuoteResultsTableData) => (event: React.MouseEvent<unknown>) => {
     onRequestSort(event, property);
   };
@@ -62,21 +90,18 @@ export function QuotesResultsTableHeader(props: QuoteResultsTableHeaderProps) {
   return (
     <TableHead>
       <TableRow>
-        {selectable && (
-          <TableCell padding="checkbox">
-            <Checkbox
-              color="primary"
-              onChange={onSelectAllClick}
-              inputProps={{
-                'aria-label': 'select all desserts',
-              }}
-            />
-          </TableCell>
-        )}
-        {headCells.map((headCell) => (
+        {headCells.map((headCell, index) => (
           <TableCell
             key={headCell.id}
-            align={headCell.numeric ? 'right' : 'left'}
+            align={headCell.align}
+            sx={{
+              minWidth: headCell.width,
+              position: index === 0 ? 'sticky' : undefined,
+              left: index === 0 ? 0 : undefined,
+              top: index === 0 ? 0 : undefined,
+              zIndex: index === 0 ? 4 : 2,
+              whiteSpace: 'nowrap',
+            }}
             sortDirection={orderBy === headCell.id ? order : false}
           >
             <TableSortLabel
@@ -93,7 +118,7 @@ export function QuotesResultsTableHeader(props: QuoteResultsTableHeaderProps) {
             </TableSortLabel>
           </TableCell>
         ))}
-        {isApplicationQuote && <TableCell />}
+        <TableCell width={60} />
       </TableRow>
     </TableHead>
   );

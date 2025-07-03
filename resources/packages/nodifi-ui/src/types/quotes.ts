@@ -1,4 +1,4 @@
-import { TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
+import { TypeOfEnumsApplicationsProductType, TypeOfNodifiEnumValuesAppLoanType } from '@nodifi/types';
 import { QuoteResultsTableData } from '../components';
 import {
   ApplicantSituationFormCommercialSchemaType,
@@ -36,4 +36,18 @@ export type ApplicantSituationCommercial = {
   applicantSituationCommercial: ApplicantSituationFormCommercialSchemaType;
 };
 
-export type SelectedApplicationQuote = QuoteResultsTableData & { paymentTerms?: string };
+export type SelectedApplicationQuote = QuoteResultsTableData & {
+  paymentTerms?: string;
+  type?: TypeOfEnumsApplicationsProductType;
+};
+
+export interface QuotePurchaseTotals {
+  gstFreeAmount?: string;
+  purchaseAmount: string;
+  purchaseAmountExGst?: string;
+  cashDeposit: string;
+  tradeInAmount: string;
+  payoutAmount: string;
+  amountRequired: string;
+  type: TypeOfEnumsApplicationsProductType;
+}

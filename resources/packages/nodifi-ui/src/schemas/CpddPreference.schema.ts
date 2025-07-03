@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const cpddPreferenceSchema = z.object({
-  meetsTargetMarketDetermination: z.boolean().nullable(),
+  meetsTargetMarketDetermination: z.boolean().nullable().optional(),
   whyCustomerDoesNotMeetTargetMarket: z.string().optional(),
 });
 

@@ -1,9 +1,8 @@
-import { maskitoParseNumber } from '@maskito/kit';
 import { Autocomplete, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
-import { NodifiEnumValuesPaymentTerm } from '@nodifi/types';
+import { EnumsFinancialMethod, NodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import { useCallback, useEffect, useMemo } from 'react';
-import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
-import { LoanTermOptions, MAX_QUOTABLE_VALUE } from '../../constants';
+import { Control, Controller, FieldErrorsImpl, UseFormSetValue, useFormState, useWatch } from 'react-hook-form';
+import { LayoutContext, LoanTermOptions, MAX_QUOTABLE_VALUE, TypeOfLayoutContext } from '../../constants';
 import { LoanRequirementsCommercialFormSchemaType, QuoteFormSchemaType } from '../../schemas';
 import { transformNumberToCurrency } from '../../utils';
 import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
@@ -11,56 +10,65 @@ import { CurrencyField } from '../Forms/CurrencyField.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { PercentageField } from '../Forms/PercentageField.component';
 
-export const LoanRequirementsForm = () => {
-  const {
-    formState: { errors },
-    getValues,
+export const LoanRequirementsForm = ({
+  layoutContext = LayoutContext.inline,
+  isCommercial,
+  control,
+  setValue,
+}: {
+  layoutContext?: TypeOfLayoutContext;
+  isCommercial: boolean;
+  control: Control<QuoteFormSchemaType>;
+  setValue: UseFormSetValue<QuoteFormSchemaType>;
+}) => {
+  const { errors } = useFormState({ control });
+  const [balloonMethod, purchasePrice, payoutAmount, tradeInValue, cashDeposit] = useWatch({
     control,
-    setValue,
-    watch,
-    clearErrors,
-  } = useFormContext<QuoteFormSchemaType>();
-  const purchasePrice = watch('loanRequirements.purchasePrice');
-  const cashDeposit = watch('loanRequirements.cashDeposit');
-  const tradeInValue = watch('loanRequirements.tradeInValue');
-  const payoutAmount = watch('loanRequirements.payoutAmount');
-  const balloonMethod = watch('loanRequirements.balloonMethod');
+    name: [
+      'loanRequirements.balloon.method',
+      'loanRequirements.purchasePrice',
+      'loanRequirements.payoutAmount',
+      'loanRequirements.tradeInValue',
+      'loanRequirements.cashDeposit',
+    ],
+  });
 
-  const calculateRequiredLoanAmount = useCallback(
-    (purchasePrice: number, cashDeposit: number, tradeInValue: number, payoutAmount: number) => {
-      return purchasePrice - cashDeposit - tradeInValue + payoutAmount;
-    },
-    []
-  );
-
+  const isDrawerContext = useMemo(() => layoutContext === LayoutContext.drawer, [layoutContext]);
   const commercialErrors = errors.loanRequirements as FieldErrorsImpl<LoanRequirementsCommercialFormSchemaType>;
 
   const requiredLoanAmount = useMemo(
-    () =>
-      calculateRequiredLoanAmount(
-        maskitoParseNumber(purchasePrice || '0'),
-        maskitoParseNumber(cashDeposit || '0'),
-        maskitoParseNumber(tradeInValue || '0'),
-        maskitoParseNumber(payoutAmount || '0')
-      ),
-    [purchasePrice, cashDeposit, tradeInValue, payoutAmount, calculateRequiredLoanAmount]
+    () => Number(purchasePrice) - Number(cashDeposit) - Number(tradeInValue) + Number(payoutAmount),
+    [purchasePrice, cashDeposit, tradeInValue, payoutAmount]
+  );
+
+  const handleClickBalloonMethod = useCallback(() => {
+    setValue('loanRequirements.balloon.amount', '');
+    setValue('loanRequirements.balloon.percentage', '');
+  }, [setValue]);
+
+  const handleChangePercentage = useCallback(
+    (percentage: string) => {
+      const amount = requiredLoanAmount * (Number(percentage) / 100);
+      setValue('loanRequirements.balloon.amount', amount.toFixed(2).toString());
+    },
+    [requiredLoanAmount, setValue]
   );
 
   useEffect(() => {
     setValue('loanRequirements.requiredLoanAmount', transformNumberToCurrency(requiredLoanAmount, { min: -Infinity }));
-  }, [requiredLoanAmount, setValue, clearErrors]);
+  }, [requiredLoanAmount, setValue]);
 
   return (
-    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: isDrawerContext ? 4 : 6 }}>
       <FieldWrapper
-        fieldId="purchasePrice"
-        label="Purchase Price"
+        fieldId={'purchasePrice'}
+        label={'Purchase Price'}
         error={!!errors.loanRequirements?.purchasePrice}
         errorMessage={errors.loanRequirements?.purchasePrice?.message}
         renderField={(error) => (
           <CurrencyField
             fullWidth
-            id="purchasePrice"
+            id={'purchasePrice'}
             error={error}
             placeholder={'0'}
             control={control}
@@ -71,14 +79,14 @@ export const LoanRequirementsForm = () => {
       />
 
       <FieldWrapper
-        fieldId="cashDeposit"
-        label="Cash Deposit"
+        fieldId={'cashDeposit'}
+        label={'Cash Deposit'}
         error={!!errors.loanRequirements?.cashDeposit}
         errorMessage={errors.loanRequirements?.cashDeposit?.message}
         renderField={(error) => (
           <CurrencyField
             fullWidth
-            id="cashDeposit"
+            id={'cashDeposit'}
             name={'loanRequirements.cashDeposit'}
             control={control}
             error={error}
@@ -89,14 +97,14 @@ export const LoanRequirementsForm = () => {
       />
 
       <FieldWrapper
-        fieldId="tradeInValue"
-        label="Trade In Value"
+        fieldId={'tradeInValue'}
+        label={'Trade In Value'}
         error={!!errors.loanRequirements?.tradeInValue}
         errorMessage={errors.loanRequirements?.tradeInValue?.message}
         renderField={(error) => (
           <CurrencyField
             fullWidth
-            id="tradeInValue"
+            id={'tradeInValue'}
             control={control}
             name={'loanRequirements.tradeInValue'}
             error={error}
@@ -107,8 +115,8 @@ export const LoanRequirementsForm = () => {
       />
 
       <FieldWrapper
-        fieldId="payoutAmount"
-        label="Payout Amount"
+        fieldId={'payoutAmount'}
+        label={'Payout Amount'}
         error={!!errors.loanRequirements?.payoutAmount}
         errorMessage={errors.loanRequirements?.payoutAmount?.message}
         renderField={(error) => (
@@ -116,7 +124,7 @@ export const LoanRequirementsForm = () => {
             fullWidth
             control={control}
             name={'loanRequirements.payoutAmount'}
-            id="payoutAmount"
+            id={'payoutAmount'}
             error={error}
             placeholder={'0'}
             maxValue={MAX_QUOTABLE_VALUE}
@@ -125,8 +133,8 @@ export const LoanRequirementsForm = () => {
       />
 
       <FieldWrapper
-        fieldId="requiredLoanAmount"
-        label="Required Loan Amount"
+        fieldId={'requiredLoanAmount'}
+        label={'Required Loan Amount'}
         error={!!errors.loanRequirements?.requiredLoanAmount}
         errorMessage={errors.loanRequirements?.requiredLoanAmount?.message}
         renderField={(error) => (
@@ -134,7 +142,7 @@ export const LoanRequirementsForm = () => {
             fullWidth
             control={control}
             name={'loanRequirements.requiredLoanAmount'}
-            id="requiredLoanAmount"
+            id={'requiredLoanAmount'}
             value={requiredLoanAmount}
             error={error}
             decimalScale={2}
@@ -145,17 +153,17 @@ export const LoanRequirementsForm = () => {
       />
 
       <FieldWrapper
-        fieldId="preferredLoanTerm"
-        label="Preferred Loan Term"
+        fieldId={'preferredLoanTerm'}
+        label={'Preferred Loan Term'}
         error={!!errors.loanRequirements?.preferredLoanTerm}
         errorMessage={errors.loanRequirements?.preferredLoanTerm?.message}
         renderField={(error) => (
           <Controller
             control={control}
-            name="loanRequirements.preferredLoanTerm"
+            name={'loanRequirements.preferredLoanTerm'}
             render={({ field: { ref, onChange, value, ...field } }) => (
               <Autocomplete
-                id="preferredLoanTerm"
+                id={'preferredLoanTerm'}
                 onChange={(_, data) => onChange(data?.value)}
                 value={LoanTermOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -168,21 +176,25 @@ export const LoanRequirementsForm = () => {
       />
 
       <FieldWrapper
-        fieldId="balloonMethod"
-        label="Balloon Method"
-        error={!!errors.loanRequirements?.balloonMethod}
-        errorMessage={errors.loanRequirements?.balloonMethod?.message}
+        fieldId={'balloonMethod'}
+        label={'Balloon Method'}
+        error={!!errors.loanRequirements?.balloon?.method}
+        errorMessage={errors.loanRequirements?.balloon?.method?.message}
         renderField={() => (
           <Controller
             control={control}
-            name="loanRequirements.balloonMethod"
+            name={'loanRequirements.balloon.method'}
             render={({ field }) => (
-              <ToggleButtonGroup fullWidth {...field} exclusive id="balloonMethod">
-                <ToggleButton sx={{ flexGrow: 1 }} value={'$'}>
-                  $
+              <ToggleButtonGroup fullWidth {...field} exclusive id={'balloonMethod'}>
+                <ToggleButton sx={{ flexGrow: 1 }} value={EnumsFinancialMethod.Dollar}>
+                  {EnumsFinancialMethod.Dollar}
                 </ToggleButton>
-                <ToggleButton sx={{ flexGrow: 1 }} value={'%'} onClick={() => setValue('loanRequirements.balloon', '')}>
-                  %
+                <ToggleButton
+                  sx={{ flexGrow: 1 }}
+                  value={EnumsFinancialMethod.Percentage}
+                  onClick={handleClickBalloonMethod}
+                >
+                  {EnumsFinancialMethod.Percentage}
                 </ToggleButton>
               </ToggleButtonGroup>
             )}
@@ -190,47 +202,56 @@ export const LoanRequirementsForm = () => {
         )}
       />
 
-      <FieldWrapper
-        fieldId="balloon"
-        label="Balloon"
-        error={!!errors.loanRequirements?.balloon}
-        errorMessage={errors.loanRequirements?.balloon?.message}
-        renderField={(error) =>
-          balloonMethod === '$' ? (
+      {balloonMethod === EnumsFinancialMethod.Percentage ? (
+        <FieldWrapper
+          fieldId={'balloon'}
+          label={'Balloon'}
+          error={!!errors.loanRequirements?.balloon?.percentage}
+          errorMessage={errors.loanRequirements?.balloon?.percentage?.message}
+          renderField={(error) => (
+            <PercentageField
+              fullWidth
+              id={'balloon'}
+              control={control}
+              onChange={handleChangePercentage}
+              name={'loanRequirements.balloon.percentage'}
+              placeholder={'0'}
+              error={error}
+            />
+          )}
+        />
+      ) : (
+        <FieldWrapper
+          fieldId={'balloon'}
+          label={'Balloon'}
+          error={!!errors.loanRequirements?.balloon?.amount}
+          errorMessage={errors.loanRequirements?.balloon?.amount?.message}
+          renderField={(error) => (
             <CurrencyField
               fullWidth
-              id="balloon"
+              id={'balloon'}
               control={control}
-              name={'loanRequirements.balloon'}
+              name={'loanRequirements.balloon.amount'}
               placeholder={'0'}
               error={error}
               maxValue={MAX_QUOTABLE_VALUE}
             />
-          ) : (
-            <PercentageField
-              fullWidth
-              id="balloon"
-              control={control}
-              name={'loanRequirements.balloon'}
-              placeholder={'0'}
-              error={error}
-            />
-          )
-        }
-      />
+          )}
+        />
+      )}
 
-      {getValues('type') === 'business' && (
+      {isCommercial && (
         <FieldWrapper
-          fieldId="paymentTerms"
-          label="Payment Terms"
+          fieldId={'paymentTerms'}
+          label={'Payment Terms'}
           error={!!commercialErrors?.paymentTerms}
           errorMessage={commercialErrors?.paymentTerms?.message}
           renderField={() => (
             <Controller
               control={control}
-              name="loanRequirements.paymentTerms"
+              name={'loanRequirements.paymentTerms'}
               render={({ field }) => (
-                <ToggleButtonGroup fullWidth {...field} exclusive id="paymentTerms">
+                <ToggleButtonGroup fullWidth {...field} exclusive id={'paymentTerms'}>
                   <ToggleButton sx={{ flexGrow: 1 }} value={NodifiEnumValuesPaymentTerm.InArrears}>
                     {NodifiEnumValuesPaymentTerm.InArrears}
                   </ToggleButton>

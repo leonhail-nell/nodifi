@@ -18,11 +18,7 @@ export const applicantSituationFormSchema = z
     residentialStatus: z.nativeEnum(NodifiEnumValuesResidentialSituation, {
       required_error: 'Residential Status required',
     }),
-    hasInvestmentProperty: z
-      .boolean({
-        required_error: 'Investment Property required',
-      })
-      .optional(),
+    hasInvestmentProperty: z.boolean().optional(),
     creditDefaults: z.nativeEnum(NodifiEnumValuesCreditStatus, {
       required_error: 'Credit Defaults required',
     }),

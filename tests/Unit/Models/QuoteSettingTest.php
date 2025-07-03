@@ -121,3 +121,12 @@ it('handles empty quote details', function () {
         ->loanAmount()->toBeNull()
         ->loanTerm()->toBeNull();
 });
+
+it('identifies whether the quote setting on a lender comparison is scoped to an application', function (QuoteSetting $quoteSetting, bool $expected) {
+    expect($quoteSetting->isApplicationQuote())->toBe($expected);
+})->with([
+    'Application Quote' => [QuoteSetting::factory()->application()->make(), true],
+    'Standalone Quote' => [QuoteSetting::factory()->standalone()->make(), false],
+    'Secured Quote' => [QuoteSetting::factory()->secured()->make(), false],
+    'Unsecured Quote' => [QuoteSetting::factory()->unsecured()->make(), false],
+]);

@@ -1,5 +1,5 @@
 import Search from '@mui/icons-material/Search';
-import { Autocomplete, Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
+import { Autocomplete, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import {
   EnumsQuoteAssetType,
   EnumsQuoteElectricVehicle,
@@ -7,13 +7,24 @@ import {
   TypeOfEnumsQuoteAssetTypeLeisure,
   TypeOfEnumsQuoteAssetTypeOtherEquipment,
 } from '@nodifi/types';
-import { useCallback, useState } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { useCallback, useMemo, useState } from 'react';
+import {
+  Control,
+  Controller,
+  UseFormGetValues,
+  UseFormRegister,
+  UseFormResetField,
+  UseFormSetValue,
+  useFormState,
+  useWatch,
+} from 'react-hook-form';
 import {
   assetConditionOptions,
   assetTypeOptions,
   electricVehicleOptions,
+  LayoutContext,
   subtypeOptions,
+  TypeOfLayoutContext,
   vendorTypeOptions,
 } from '../../constants';
 import { QuoteFormSchemaType } from '../../schemas';
@@ -28,22 +39,33 @@ export type AssetSubTypeOption = {
   value: TypeOfEnumsQuoteAssetTypeLeisure & TypeOfEnumsQuoteAssetPurchaseType & TypeOfEnumsQuoteAssetTypeOtherEquipment;
 };
 
-export const AssetInformationForm = () => {
-  const {
-    formState: { errors },
-    watch,
-    control,
-    register,
-    resetField,
-    getValues,
-    setValue,
-  } = useFormContext<QuoteFormSchemaType>();
+export const AssetInformationForm = ({
+  layoutContext = LayoutContext.inline,
+  control,
+  getValues,
+  register,
+  resetField,
+  setValue,
+}: {
+  layoutContext?: TypeOfLayoutContext;
+  control: Control<QuoteFormSchemaType>;
+  getValues: UseFormGetValues<QuoteFormSchemaType>;
+  register: UseFormRegister<QuoteFormSchemaType>;
+  resetField: UseFormResetField<QuoteFormSchemaType>;
+  setValue: UseFormSetValue<QuoteFormSchemaType>;
+}) => {
   const [glassGuideOpen, setGlassGuideOpen] = useState(false);
   const [glassGuideAutoDetails, setGlassGuideAutoDetails] =
     useState<App.Data.GlassGuide.AutoDetailsSpecificationData | null>();
-  const vehicleKnown = watch('assetInformation.vehicleKnown');
-  const assetType = watch('assetInformation.assetType');
-  const isMotorVehicleAsset = assetType === EnumsQuoteAssetType.MotorVehicle;
+  const { errors } = useFormState({ control });
+
+  const [vehicleKnown, assetType] = useWatch({
+    control,
+    name: ['assetInformation.vehicleKnown', 'assetInformation.assetType'],
+  });
+
+  const isMotorVehicleAsset = useMemo(() => assetType === EnumsQuoteAssetType.MotorVehicle, [assetType]);
+  const isDrawerContext = useMemo(() => layoutContext === LayoutContext.drawer, [layoutContext]);
 
   const handleAssetTypeChange = useCallback(() => {
     setValue('assetInformation.assetSubtype', '');
@@ -66,27 +88,28 @@ export const AssetInformationForm = () => {
   );
 
   return (
-    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+    <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, lg: isDrawerContext ? 4 : 6 }}>
       <FieldWrapper
-        fieldId="assetType"
-        label="Asset Type"
+        fieldId={'assetType'}
+        label={'Asset Type'}
         error={!!errors.assetInformation?.assetType}
         errorMessage={errors.assetInformation?.assetType?.message}
-        renderField={(error) => (
+        renderField={(error, id) => (
           <Controller
             control={control}
-            name="assetInformation.assetType"
+            name={'assetInformation.assetType'}
             render={({ field: { onChange, value, ...field } }) => (
               <Autocomplete
-                id="assetType"
+                id={id}
                 onChange={(_, data) => {
-                  handleAssetTypeChange();
                   onChange(data?.value);
+                  handleAssetTypeChange();
                 }}
-                value={assetTypeOptions.find((o) => o.value === value) ?? null}
+                value={assetTypeOptions.find((o) => o.value === value)}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
                 options={assetTypeOptions}
-                renderInput={(params) => <TextField {...params} {...field} error={error} variant="outlined" />}
+                renderInput={(params) => <TextField {...params} {...field} error={error} variant={'outlined'} />}
+                disableClearable
               />
             )}
           />
@@ -97,70 +120,70 @@ export const AssetInformationForm = () => {
       assetType === EnumsQuoteAssetType.HeavyVehicles ||
       assetType === EnumsQuoteAssetType.OtherEquipment ? (
         <FieldWrapper
-          fieldId="assetSubtype"
-          label="Asset Subtype"
+          fieldId={'assetSubtype'}
+          label={'Asset Subtype'}
           error={!!errors.assetInformation?.assetSubtype}
           errorMessage={errors.assetInformation?.assetSubtype?.message}
-          renderField={() => (
+          renderField={(_, id) => (
             <Controller
               control={control}
-              name="assetInformation.assetSubtype"
+              name={'assetInformation.assetSubtype'}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
-                  id="assetSubtype"
+                  id={id}
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
                   value={(subtypeOptions[assetType].find((o) => o.value === value) as AssetSubTypeOption) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
                   options={subtypeOptions[assetType] as AssetSubTypeOption[]}
-                  renderInput={(params) => <TextField {...params} {...field} inputRef={ref} variant="outlined" />}
+                  renderInput={(params) => <TextField {...params} {...field} inputRef={ref} variant={'outlined'} />}
                 />
               )}
             />
           )}
         />
-      ) : isMotorVehicleAsset ? (
-        <FieldWrapper
-          fieldId="electricVehicle"
-          label="Electric Vehicle"
-          error={!!errors.assetInformation?.electricVehicle}
-          errorMessage={errors.assetInformation?.electricVehicle?.message}
-          renderField={() => (
-            <Controller
-              control={control}
-              name="assetInformation.electricVehicle"
-              render={({ field: { onChange, ...field } }) => (
-                <ToggleButtonGroup {...field} onChange={(_e, v) => onChange(v)} exclusive fullWidth>
-                  {electricVehicleOptions.map((option, idx) => (
-                    <ToggleButton
-                      key={idx}
-                      sx={{ flex: option.value === EnumsQuoteElectricVehicle.FullElectric ? 2 : 1 }}
-                      value={option.value}
-                    >
-                      <Tooltip title={option.value}>
-                        <span>{option.label}</span>
-                      </Tooltip>
-                    </ToggleButton>
-                  ))}
-                </ToggleButtonGroup>
-              )}
-            />
-          )}
-        />
       ) : (
-        <Box />
+        isMotorVehicleAsset && (
+          <FieldWrapper
+            fieldId={'electricVehicle'}
+            label={'Electric Vehicle'}
+            error={!!errors.assetInformation?.electricVehicle}
+            errorMessage={errors.assetInformation?.electricVehicle?.message}
+            renderField={() => (
+              <Controller
+                control={control}
+                name={'assetInformation.electricVehicle'}
+                render={({ field: { onChange, ...field } }) => (
+                  <ToggleButtonGroup {...field} onChange={(_e, v) => onChange(v)} exclusive fullWidth>
+                    {electricVehicleOptions.map((option, idx) => (
+                      <ToggleButton
+                        key={idx}
+                        sx={{ flex: option.value === EnumsQuoteElectricVehicle.FullElectric ? 2 : 1 }}
+                        value={option.value}
+                      >
+                        <Tooltip title={option.value}>
+                          <span>{option.label}</span>
+                        </Tooltip>
+                      </ToggleButton>
+                    ))}
+                  </ToggleButtonGroup>
+                )}
+              />
+            )}
+          />
+        )
       )}
 
       <FieldWrapper
-        fieldId="vendorType"
-        label="Vendor Type"
+        fieldId={'vendorType'}
+        label={'Vendor Type'}
         error={!!errors.assetInformation?.vendorType}
         errorMessage={errors.assetInformation?.vendorType?.message}
         renderField={() => (
           <Controller
             control={control}
-            name="assetInformation.vendorType"
+            name={'assetInformation.vendorType'}
             render={({ field: { onChange, ...field } }) => (
               <ToggleButtonGroup {...field} onChange={(_e, v) => onChange(v)} exclusive fullWidth>
                 {vendorTypeOptions.map((option, idx) => (
@@ -175,14 +198,14 @@ export const AssetInformationForm = () => {
       />
 
       <FieldWrapper
-        fieldId="assetCondition"
-        label="Asset Condition"
+        fieldId={'assetCondition'}
+        label={'Asset Condition'}
         error={!!errors.assetInformation?.assetCondition}
         errorMessage={errors.assetInformation?.assetCondition?.message}
         renderField={() => (
           <Controller
             control={control}
-            name="assetInformation.assetCondition"
+            name={'assetInformation.assetCondition'}
             render={({ field: { onChange, ...field } }) => (
               <ToggleButtonGroup {...field} onChange={(_e, v) => onChange(v)} exclusive fullWidth>
                 {assetConditionOptions.map((option, idx) => (
@@ -198,14 +221,14 @@ export const AssetInformationForm = () => {
 
       {isMotorVehicleAsset && (
         <FieldWrapper
-          fieldId="vehicleKnown"
-          label="Vehicle Known"
+          fieldId={'vehicleKnown'}
+          label={'Vehicle Known'}
           error={!!errors.assetInformation?.vehicleKnown}
           errorMessage={errors.assetInformation?.vehicleKnown?.message}
           renderField={() => (
             <Controller
               control={control}
-              name="assetInformation.vehicleKnown"
+              name={'assetInformation.vehicleKnown'}
               render={({ field: { onChange, ...field } }) => (
                 <ToggleButtonGroup onChange={(_e, d) => onChange(d)} {...field} exclusive fullWidth>
                   <ToggleButton
@@ -231,18 +254,18 @@ export const AssetInformationForm = () => {
 
       {isMotorVehicleAsset && vehicleKnown === true ? (
         <FieldWrapper
-          fieldId="nvicLabel"
-          label="NVIC"
+          fieldId={'nvicLabel'}
+          label={'NVIC'}
           error={!!errors.assetInformation?.assetNvic}
           errorMessage={errors.assetInformation?.assetNvic?.message}
-          renderField={() => (
+          renderField={(error, id) => (
             <Stack display={'flex'} flexDirection={'row'} gap={2}>
               <TextField
                 disabled
-                id="nvic"
+                id={id}
                 sx={{ flexGrow: 1 }}
                 {...register('assetInformation.assetNvic')}
-                error={!!errors.assetInformation?.assetNvic}
+                error={error}
               />
               <Button startIcon={<Search />} variant={'contained'} onClick={handleSearchNvic}>
                 {getValues('assetInformation.assetNvic') ? 'Edit' : 'Search'}
@@ -252,16 +275,16 @@ export const AssetInformationForm = () => {
         />
       ) : (
         <FieldWrapper
-          fieldId="yearOfManufacture"
-          label="Year of Manufacture"
+          fieldId={'yearOfManufacture'}
+          label={'Year of Manufacture'}
           error={!!errors.assetInformation?.yearOfManufacture}
           errorMessage={errors.assetInformation?.yearOfManufacture?.message}
-          renderField={(error) => (
+          renderField={(error, id) => (
             <YearField
               control={control}
               name={'assetInformation.yearOfManufacture'}
               fullWidth
-              id="yearOfManufacture"
+              id={id}
               sx={{ flexGrow: 1 }}
               error={error}
             />

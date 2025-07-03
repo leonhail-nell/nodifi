@@ -27,39 +27,42 @@ describe('Lender Comparison', () => {
 
     const selectedQuote = quotes.get.quote.results.at(0);
 
-    cy.contains('Details').should('exist');
+    cy.contains('td', 'Repayments (inc AKF)')
+      .should('exist')
+      .siblings()
+      .should('have.text', selectedQuote?.monthlyPayment.currency);
+
     cy.contains('td', 'Total Amount Financed')
       .should('exist')
       .siblings()
       .should('have.text', selectedQuote?.amountFinanced.currency);
 
-    cy.contains('td', 'Establishment Fee')
+    cy.contains('td', 'Loan Term')
       .should('exist')
       .siblings()
-      .should('have.text', selectedQuote?.bankSetupFee.currency);
+      .should('have.text', `${selectedQuote?.termInMonths} Months`);
 
-    cy.contains('td', 'Total Commission')
-      .should('exist')
-      .siblings()
-      .should('have.text', selectedQuote?.totalCommission?.currency);
+    cy.contains('td', 'Balloon').should('exist').siblings().should('have.text', selectedQuote?.balloon.currency);
+
+    cy.contains('td', 'Customer Rate').should('exist').siblings().should('contain.text', selectedQuote?.customerRate);
 
     cy.contains('td', 'Base Rate').should('exist').siblings().should('contain.text', selectedQuote?.interestRate);
-
-    cy.contains('td', 'Loan Rate').should('exist').siblings().should('contain.text', selectedQuote?.customerRate);
 
     cy.contains('td', 'Brokerage Inc GST')
       .should('exist')
       .siblings()
       .should('have.text', selectedQuote?.commission?.currency);
 
-    cy.contains('td', 'Origination Fee')
+    cy.contains('td', 'Monthly Account Keeping (AKF)')
       .should('exist')
       .siblings()
       .should('have.text', selectedQuote?.originationFee?.currency);
 
-    cy.contains('td', 'Risk Fee').should('exist').siblings().should('have.text', selectedQuote?.riskFee?.currency);
-
     cy.contains('td', 'PPSR Fee').should('exist').siblings().should('have.text', selectedQuote?.ppsrFee?.currency);
+    cy.contains('td', 'Total Commission')
+      .should('exist')
+      .siblings()
+      .should('have.text', selectedQuote?.totalCommission?.currency);
   });
 
   it('can view lender knowledge drawer', () => {
@@ -77,6 +80,8 @@ describe('Lender Comparison', () => {
         }
       ),
     ]);
+
+    cy.wait(500);
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/quotes`);
 

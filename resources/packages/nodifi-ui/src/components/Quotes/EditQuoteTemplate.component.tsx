@@ -3,8 +3,9 @@ import Business from '@mui/icons-material/Business';
 import DeleteOutline from '@mui/icons-material/DeleteOutline';
 import Person from '@mui/icons-material/Person';
 import { Autocomplete, Box, Button, Stack, TextField, Typography } from '@mui/material';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { EnumsApplicationsProductType, EnumsFinancialMethod, TypeOfEnumsApplicationsProductType } from '@nodifi/types';
+import { useCallback, useMemo, useState } from 'react';
+import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { BrokerageMethods, loanPurposeOptions, Modal } from '../../constants';
 import { useCreateQuote, useDeleteQuote, useEditQuote, useModal } from '../../hooks';
@@ -37,12 +38,13 @@ export const EditQuoteTemplate = ({
   const editQuote = useEditQuote();
   const deleteQuote = useDeleteQuote();
   const [setOpen, setClose, isOpen] = useModal(Modal.QuoteDeleteDialog);
-  const [loanPurpose, setLoanPurpose] = useState<'personal' | 'business'>('personal');
-  const [isForBusiness, setIsForBusiness] = useState(false);
+  const [loanPurpose, setLoanPurpose] = useState<TypeOfEnumsApplicationsProductType>(
+    EnumsApplicationsProductType.ConsumerLoan
+  );
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
-      type: undefined,
+      type: isNewTemplate ? EnumsApplicationsProductType.ConsumerLoan : undefined,
       templateDetails: {
         name: '',
         description: '',
@@ -63,8 +65,11 @@ export const EditQuoteTemplate = ({
         tradeInValue: '0',
         payoutAmount: '0',
         requiredLoanAmount: '',
-        balloonMethod: '$',
-        balloon: '0',
+        balloon: {
+          amount: '',
+          method: EnumsFinancialMethod.Dollar,
+          percentage: '',
+        },
         preferredLoanTerm: undefined,
         paymentTerms: undefined,
       },
@@ -79,7 +84,6 @@ export const EditQuoteTemplate = ({
         creditScore: '',
       },
       applicantSituationCommercial: {
-        incomeVerificationMethod: undefined,
         abnRegisteredDate: undefined,
         gstRegistrationDate: undefined,
         employmentType: undefined,
@@ -102,42 +106,28 @@ export const EditQuoteTemplate = ({
     mode: 'onChange',
     values: quoteTemplate,
   });
-  const { handleSubmit, getValues, setValue, resetField, trigger } = methods;
+  const { control, handleSubmit, getValues, setValue, resetField, register } = methods;
+  const type = useWatch({
+    control,
+    name: 'type',
+  });
 
   const setFormLoanPurpose = useCallback(
     (isForBusiness: boolean) => {
       if (isForBusiness) {
-        setValue('type', 'business');
+        setValue('type', EnumsApplicationsProductType.ChattelMortgageSSA);
         resetField('applicantSituationCommercial');
       } else {
-        setValue('type', 'personal');
+        setValue('type', EnumsApplicationsProductType.ConsumerLoan);
         resetField('applicantSituation');
       }
-
-      setIsForBusiness(isForBusiness);
     },
-    [setValue, resetField, setIsForBusiness]
+    [setValue, resetField]
   );
 
-  useEffect(() => {
-    if (quoteTemplate?.type === 'business') {
-      setIsForBusiness(true);
-      setLoanPurpose('business');
-      return;
-    }
-
-    setLoanPurpose('personal');
-    setIsForBusiness(false);
-  }, [quoteTemplate]);
+  const isForBusiness = useMemo(() => type === EnumsApplicationsProductType.ChattelMortgageSSA, [type]);
 
   const handleSave = async () => {
-    if (isForBusiness) {
-      setValue('type', 'business');
-    } else {
-      setValue('type', 'personal');
-    }
-
-    trigger();
     handleSubmit(saveTemplate, (errors) => console.error('Form errors: ', errors))();
   };
 
@@ -156,16 +146,12 @@ export const EditQuoteTemplate = ({
     navigate(`/quotes/create`);
   };
 
-  const ApplicantSituation = useMemo(() => {
-    return isForBusiness ? ApplicantSituationFormCommercial : ApplicantSituationForm;
-  }, [isForBusiness]);
-
   return (
-    <PageContainer size="md">
+    <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
         <NavigationBack to={'/quotes/create'} />
 
-        <PageTitle title="Edit Template" />
+        <PageTitle title={'Edit Template'} />
       </PageHeader>
 
       <Stack mb={4} flexWrap={{ xs: 'wrap', sm: 'nowrap' }}>
@@ -193,7 +179,7 @@ export const EditQuoteTemplate = ({
                     disableClearable
                     disabled={!!quoteTemplate}
                     onChange={(_, data) => {
-                      setFormLoanPurpose(data.value === 'business');
+                      setFormLoanPurpose(data.value === EnumsApplicationsProductType.ChattelMortgageSSA);
                       setLoanPurpose(data.value);
                     }}
                     value={loanPurposeOptions.find((o) => o.value === loanPurpose)}
@@ -213,19 +199,29 @@ export const EditQuoteTemplate = ({
           <Stack spacing={2}>
             <Typography variant="h3">Asset Information</Typography>
 
-            <AssetInformationForm />
+            <AssetInformationForm
+              control={control}
+              setValue={setValue}
+              register={register}
+              resetField={resetField}
+              getValues={getValues}
+            />
           </Stack>
 
           <Stack spacing={2}>
             <Typography variant="h3">Loan Requirements</Typography>
 
-            <LoanRequirementsForm />
+            <LoanRequirementsForm control={control} setValue={setValue} isCommercial={isForBusiness} />
           </Stack>
 
           <Stack spacing={2}>
             <Typography variant="h3">Applicant Situation</Typography>
 
-            <ApplicantSituation />
+            {isForBusiness ? (
+              <ApplicantSituationFormCommercial control={control} setValue={setValue} />
+            ) : (
+              <ApplicantSituationForm control={control} setValue={setValue} />
+            )}
           </Stack>
 
           <Stack spacing={2}>
@@ -243,9 +239,9 @@ export const EditQuoteTemplate = ({
             {!isNewTemplate && (
               <Button
                 loading={deleteQuote.isLoading}
-                color="error"
+                color={'error'}
                 startIcon={<DeleteOutline />}
-                variant="text"
+                variant={'text'}
                 onClick={setOpen}
                 sx={{ flowDirection: 'row-reverse' }}
               >
@@ -255,7 +251,7 @@ export const EditQuoteTemplate = ({
 
             <Button
               loading={createQuote.isLoading || editQuote.isLoading}
-              variant="contained"
+              variant={'contained'}
               onClick={handleSave}
               sx={{ flowDirection: 'row-reverse' }}
             >

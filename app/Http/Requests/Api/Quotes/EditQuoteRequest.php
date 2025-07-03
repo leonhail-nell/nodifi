@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Api\Quotes;
 
+use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
@@ -110,10 +111,23 @@ class EditQuoteRequest extends FormRequest
                 'integer',
                 new Enum(TermRequested::class),
             ],
-            'balloonRequested' => [
-                'sometimes',
+            'balloon' => [
+                'nullable',
+                'array:method,amount,percentage',
+            ],
+            'balloon.method' => [
+                'nullable',
+                Rule::enum(FinancialMethod::class),
+            ],
+            'balloon.amount' => [
+                'nullable',
                 'numeric',
-                'gte:0',
+                'min:0',
+            ],
+            'balloon.percentage' => [
+                'nullable',
+                'numeric',
+                'min:0',
             ],
             'paymentTerms' => [
                 'sometimes',
@@ -169,7 +183,7 @@ class EditQuoteRequest extends FormRequest
             'creditScore' => [
                 'sometimes',
                 'int',
-                'digits_between:0,1200',
+                'between:-200,1200',
             ],
             'requestedBrokerFee' => [
                 'sometimes',

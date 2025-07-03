@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Contracts;
 
+use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
@@ -107,4 +108,8 @@ interface CanRunQuotes
     public function template(): ?int;
 
     public function hasCreditScore(): bool;
+
+    public function balloonMethod(): FinancialMethod;
+
+    public function balloonPercentage(): float;
 }

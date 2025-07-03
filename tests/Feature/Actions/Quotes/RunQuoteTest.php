@@ -7,6 +7,7 @@ namespace Tests\Feature\Actions\Quotes;
 use App\Actions\Quotes\RunWidgetQuote;
 use App\Data\Quotes\QuoteSettingData;
 use App\Data\Quotes\ResultData;
+use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\BrokerageMethod;
@@ -383,5 +384,15 @@ class MockCanRunQuotes implements CanRunQuotes
     public function hasCreditScore(): bool
     {
         return false;
+    }
+
+    public function balloonMethod(): FinancialMethod
+    {
+        return FinancialMethod::Dollar;
+    }
+
+    public function balloonPercentage(): float
+    {
+        return 0;
     }
 }

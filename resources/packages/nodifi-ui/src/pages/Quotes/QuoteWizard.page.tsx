@@ -1,5 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Button, Stack, Typography } from '@mui/material';
+import {
+  EnumsApplicationsProductType,
+  EnumsFinancialMethod,
+  NodifiEnumValuesIncomeVerificationMethod,
+} from '@nodifi/types';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -11,7 +16,9 @@ import {
   LoanPurposeStep,
   LoanRequirementsForm,
   NavigationBack,
+  PageActions,
   PageContainer,
+  PageContent,
   PageHeader,
   PageTitle,
   QuoteCustomisationForm,
@@ -20,6 +27,7 @@ import {
 } from '../../components';
 import { BrokerageMethods, DateFormat } from '../../constants';
 import { useCreateQuote, useGenerateQuotePdf, useRunQuote, useStepper } from '../../hooks';
+import { useNotifications } from '../../providers';
 import {
   QuoteFormSchemaType,
   applicantSituationFormCommercialSchema,
@@ -34,9 +42,10 @@ import { QuoteWizardStepper, QuoteWizardSteps } from '../../types';
 import { transformQuoteForMutation } from '../../utils';
 
 export const QuoteWizardPage = () => {
+  const { addNotification } = useNotifications();
   const [isForBusiness, setIsForBusiness] = useState<boolean>(false);
-  const generateQuotePdf = useGenerateQuotePdf();
-  const createQuote = useCreateQuote();
+  const { mutate: generateQuotePdf, isLoading: generateQuotePdfIsLoading } = useGenerateQuotePdf();
+  const { mutate: createQuote, isLoading: createQuoteIsLoading } = useCreateQuote();
   const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>(undefined);
   const runQuote = useRunQuote(formState);
   const navigate = useNavigate();
@@ -45,7 +54,7 @@ export const QuoteWizardPage = () => {
     defaultValues: {
       type: undefined,
       templateDetails: {
-        name: 'New Quote',
+        name: 'Lender comparison',
         description: `Created: ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`,
       },
       assetInformation: {
@@ -64,8 +73,11 @@ export const QuoteWizardPage = () => {
         tradeInValue: '0',
         payoutAmount: '0',
         requiredLoanAmount: '',
-        balloonMethod: '$',
-        balloon: '0',
+        balloon: {
+          amount: '',
+          method: EnumsFinancialMethod.Dollar,
+          percentage: '',
+        },
         preferredLoanTerm: undefined,
         paymentTerms: undefined,
       },
@@ -80,7 +92,7 @@ export const QuoteWizardPage = () => {
         creditScore: '',
       },
       applicantSituationCommercial: {
-        incomeVerificationMethod: undefined,
+        incomeVerificationMethod: NodifiEnumValuesIncomeVerificationMethod.FullDocumentation,
         abnRegisteredDate: undefined,
         gstRegistrationDate: undefined,
         employmentType: undefined,
@@ -102,7 +114,7 @@ export const QuoteWizardPage = () => {
     },
     mode: 'onChange',
   });
-  const { getValues, setValue, handleSubmit, reset, trigger } = methods;
+  const { control, getValues, setValue, handleSubmit, reset, trigger, register, resetField } = methods;
 
   const validateAssetInformationStep = () => {
     trigger('assetInformation');
@@ -208,14 +220,14 @@ export const QuoteWizardPage = () => {
     }
   }, [stepper, isForBusiness]);
 
-  const handleClickPersonal = useCallback(() => {
-    setValue('type', 'personal');
+  const handleClickConsumer = useCallback(() => {
+    setValue('type', EnumsApplicationsProductType.ConsumerLoan);
 
     stepper.goToNext();
   }, [stepper, setValue]);
 
   const handleClickBusiness = useCallback(() => {
-    setValue('type', 'business');
+    setValue('type', EnumsApplicationsProductType.ChattelMortgageSSA);
     setIsForBusiness(true);
 
     stepper.goToNext();
@@ -225,19 +237,30 @@ export const QuoteWizardPage = () => {
     return !isForBusiness ? ApplicantSituationForm : ApplicantSituationFormCommercial;
   }, [isForBusiness]);
 
-  const handleGeneratePdf = async (lenders: string[], name?: string, id?: string) => {
-    let quoteSetting;
-
-    if (!id) {
+  const handleGeneratePdf = useCallback(
+    (lenders: string[], name?: string, _?: string, data?: QuoteFormSchemaType) => {
       setValue('templateDetails.name', name ?? `Quote - ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`);
-      quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(getValues()));
-    }
-
-    if (quoteSetting) {
-      await generateQuotePdf.mutateAsync({ id: quoteSetting.id, lenders });
-      navigate(`../${quoteSetting.id}`);
-    }
-  };
+      if (data) {
+        createQuote(transformQuoteForMutation(data), {
+          onSuccess: (quoteSetting) => {
+            generateQuotePdf(
+              { id: quoteSetting.id, lenders },
+              {
+                onSuccess: () => {
+                  addNotification({
+                    severity: 'success',
+                    description: 'Quote PDF generated.',
+                  });
+                },
+              }
+            );
+            navigate(`../${quoteSetting.id}`);
+          },
+        });
+      }
+    },
+    [setValue, createQuote, generateQuotePdf, addNotification, navigate]
+  );
 
   const handleRun = useCallback(
     (quote: QuoteFormSchemaType) => {
@@ -246,91 +269,135 @@ export const QuoteWizardPage = () => {
     [setFormState]
   );
 
-  const handleSave = useCallback(
-    async (quote: QuoteFormSchemaType) => {
-      const quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(quote));
-
-      navigate(`../${quoteSetting.id}`);
-    },
-    [createQuote, navigate]
-  );
+  const handleSave = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        createQuote(
+          transformQuoteForMutation({
+            ...data,
+          }),
+          {
+            onSuccess: (quoteSetting) => {
+              navigate(`../${quoteSetting.id}`);
+              addNotification({
+                severity: 'success',
+                description: 'Lender comparison created.',
+              });
+            },
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+  }, [createQuote, navigate, handleSubmit, addNotification]);
 
   return (
-    <FormProvider {...methods}>
-      {!stepper.isCurrent(QuoteWizardSteps.quoteResults) ? (
-        <PageContainer size="sm">
-          <Stack height="100%">
-            <Stack flex={1}>
-              <PageHeader>
-                <NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />
-                <PageTitle title="Lender Comparison Wizard" />
+    <PageContainer size={!stepper.isCurrent(QuoteWizardSteps.quoteResults) ? 'sm' : 'xl'}>
+      <PageContent>
+        <FormProvider {...methods}>
+          {!stepper.isCurrent(QuoteWizardSteps.quoteResults) ? (
+            <Stack height={'100%'}>
+              <Stack flex={1}>
+                <PageHeader>
+                  <NavigationBack label={'Quotes'} buttonProps={{ onClick: () => navigate('../') }} />
+                  <PageTitle title={'Lender Comparison Wizard'} />
 
-                <Stack direction="row" justifyContent="space-between" alignItems="center">
-                  <Typography variant={'h3'} sx={{ color: (theme) => theme.palette.text.secondary }}>
-                    {stepper.current.name}
+                  <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+                    <Typography variant={'h3'} sx={{ color: (theme) => theme.palette.text.secondary }}>
+                      {stepper.current.name}
+                    </Typography>
+                    <Box width={220}>
+                      <Steps steps={5} index={stepper.index} />
+                    </Box>
+                  </Stack>
+                  <Typography mt={2} variant={'body1'}>
+                    {stepper.current.description}
                   </Typography>
-                  <Box width={220}>
-                    <Steps steps={5} index={stepper.index} />
-                  </Box>
+                </PageHeader>
+
+                <Stack spacing={4}>
+                  {stepper.isCurrent(QuoteWizardSteps.loanPurpose) && (
+                    <LoanPurposeStep onClickConsumer={handleClickConsumer} onClickBusiness={handleClickBusiness} />
+                  )}
+
+                  {stepper.isCurrent(QuoteWizardSteps.assetInformation) && (
+                    <AssetInformationForm
+                      control={control}
+                      getValues={getValues}
+                      setValue={setValue}
+                      register={register}
+                      resetField={resetField}
+                    />
+                  )}
+
+                  {stepper.isCurrent(QuoteWizardSteps.loanRequirements) && (
+                    <LoanRequirementsForm control={control} setValue={setValue} isCommercial={isForBusiness} />
+                  )}
+
+                  {stepper.isCurrent(QuoteWizardSteps.applicantSituation) && (
+                    <ApplicantSituationStep control={control} setValue={setValue} />
+                  )}
+
+                  {stepper.isCurrent(QuoteWizardSteps.quoteCustomisation) && <QuoteCustomisationForm />}
                 </Stack>
-                <Typography mt={2} variant={'body1'}>
-                  {stepper.current.description}
-                </Typography>
-              </PageHeader>
-
-              <Stack spacing={4}>
-                {stepper.isCurrent(QuoteWizardSteps.loanPurpose) && (
-                  <LoanPurposeStep onClickPersonal={handleClickPersonal} onClickBusiness={handleClickBusiness} />
-                )}
-
-                {stepper.isCurrent(QuoteWizardSteps.assetInformation) && <AssetInformationForm />}
-
-                {stepper.isCurrent(QuoteWizardSteps.loanRequirements) && <LoanRequirementsForm />}
-
-                {stepper.isCurrent(QuoteWizardSteps.applicantSituation) && <ApplicantSituationStep />}
-
-                {stepper.isCurrent(QuoteWizardSteps.quoteCustomisation) && <QuoteCustomisationForm />}
               </Stack>
+
+              {!stepper.isCurrent(QuoteWizardSteps.loanPurpose) && (
+                <Stack
+                  sx={{
+                    borderTop: 1,
+                    borderColor: 'divider',
+                  }}
+                  mt={2}
+                  pt={2}
+                  display={'flex'}
+                  direction={'row'}
+                  justifyContent={'space-between'}
+                >
+                  <Button tabIndex={-1} onClick={handleBack} variant={'light'}>
+                    Back
+                  </Button>
+                  <Button onClick={handleNext} variant={'contained'}>
+                    Next
+                  </Button>
+                </Stack>
+              )}
             </Stack>
+          ) : (
+            stepper.isCurrent(QuoteWizardSteps.quoteResults) &&
+            formState && (
+              <QuoteResults
+                quote={runQuote.data}
+                results={runQuote.data?.results}
+                isLoading={runQuote.isFetching}
+                onChange={handleRun}
+                isWizard
+                isForBusiness={isForBusiness}
+                generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
+              />
+            )
+          )}
+        </FormProvider>
+      </PageContent>
 
-            {!stepper.isCurrent(QuoteWizardSteps.loanPurpose) && (
-              <Stack
-                sx={{
-                  borderTop: 1,
-                  borderColor: 'divider',
-                }}
-                mt={2}
-                pt={2}
-                display="flex"
-                direction="row"
-                justifyContent="space-between"
-              >
-                <Button tabIndex={-1} onClick={handleBack} variant={'light'}>
-                  Back
-                </Button>
-                <Button onClick={handleNext} variant={'contained'}>
-                  Next
-                </Button>
-              </Stack>
-            )}
-          </Stack>
-        </PageContainer>
-      ) : (
-        stepper.isCurrent(QuoteWizardSteps.quoteResults) &&
-        formState && (
-          <QuoteResults
-            quote={runQuote.data}
-            results={runQuote.data?.results}
-            isLoading={runQuote.isFetching}
-            onChange={handleRun}
-            isWizard
-            isForBusiness={isForBusiness}
-            generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
-            saveQuoteDrawerProps={{ onSave: handleSave }}
-            saveAsQuoteDrawerProps={{ onSave: () => undefined }}
-          />
-        )
+      {stepper.isCurrent(QuoteWizardSteps.quoteResults) && (
+        <PageActions
+          primaryAction={{
+            text: 'Save',
+            onClick: handleSave,
+            buttonProps: {
+              loading: createQuoteIsLoading || generateQuotePdfIsLoading,
+            },
+          }}
+          secondaryAction={{
+            text: 'Cancel',
+            onClick: () => navigate('../'),
+            buttonProps: {
+              disabled: createQuoteIsLoading || generateQuotePdfIsLoading,
+            },
+          }}
+        />
       )}
-    </FormProvider>
+    </PageContainer>
   );
 };

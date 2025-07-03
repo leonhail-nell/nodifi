@@ -1,6 +1,4 @@
-import Add from '@mui/icons-material/Add';
-import SaveAsOutlined from '@mui/icons-material/SaveAsOutlined';
-import { Box, TextField, Typography } from '@mui/material';
+import { Box, TextField } from '@mui/material';
 import { useIsMutating } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -9,7 +7,7 @@ import { useModal } from '../../../../hooks';
 import { QuoteFormSchemaType } from '../../../../schemas';
 import { BaseDrawer } from '../../../common/BaseDrawer/BaseDrawer.component';
 import { FieldWrapper } from '../../../Forms/FieldWrapper/FieldWrapper.component';
-import { QuoteResultsTable } from '../QuoteResultsTable.component';
+import { QuotePdfResultsTable } from '../QuotePdfResultsTable.component';
 
 export interface GenerateQuotePdfDrawerProps {
   id?: string;
@@ -51,7 +49,7 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
 
   const description = useMemo(() => {
     if (isSaved) {
-      return 'Select your lenders to generate your PDF.';
+      return 'Select the lenders to include in the export.';
     }
     return 'Enter your quote name below to save your quote and select your lenders to generate your PDF.';
   }, [isSaved]);
@@ -59,15 +57,16 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
   return (
     <BaseDrawer
       title={'Generate PDF'}
+      description={description}
       open={generateQuotePdfIsOpen}
       onClose={closeGenerateQuotePdf}
+      disableContentPadding
       primaryAction={{
         text: isSaved ? 'Generate PDF' : 'Save & Generate PDF',
         onClick: handleClickSave,
         buttonProps: {
           loadingPosition: 'start',
           loading: !!isMutating,
-          startIcon: isSaved ? <Add /> : <SaveAsOutlined />,
         },
       }}
       secondaryAction={{
@@ -79,7 +78,6 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
         },
       }}
     >
-      <Typography marginBottom={2}>{description}</Typography>
       {!isSaved && (
         <Box marginBottom={2}>
           <FieldWrapper
@@ -101,7 +99,7 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
           ></FieldWrapper>
         </Box>
       )}
-      <QuoteResultsTable selectable results={results} onChange={setSelectedLenders} />
+      <QuotePdfResultsTable results={results} onChange={setSelectedLenders} />
     </BaseDrawer>
   );
 }

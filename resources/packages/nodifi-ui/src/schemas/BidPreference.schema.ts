@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
 export const bidPreferenceSchema = z.object({
-  cost: z.string(),
-  customerStatedPriorities: z.string(),
-  customerStatedNeedsAndObjectives: z.string(),
-  customerPersonalCircumstances: z.string(),
-  otherRationaleOrComments: z.string(),
-  meetsTargetMarketDetermination: z.boolean().nullable(),
+  cost: z.string().optional(),
+  customerStatedPriorities: z.string().optional(),
+  customerStatedNeedsAndObjectives: z.string().optional(),
+  customerPersonalCircumstances: z.string().optional(),
+  otherRationaleOrComments: z.string().optional(),
+  meetsTargetMarketDetermination: z.boolean().nullable().optional(),
   whyCustomerDoesNotMeetTargetMarket: z.string().optional(),
 });
 

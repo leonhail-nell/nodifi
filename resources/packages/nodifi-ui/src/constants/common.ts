@@ -1,6 +1,14 @@
 import { NodifiEnumValuesState } from '@nodifi/types';
 import { PasswordRequiremetTypes } from '../types';
 
+export const LayoutContext = {
+  inline: 'inline',
+  drawer: 'drawer',
+  modal: 'modal',
+} as const;
+export type KeyOfLayoutContext = keyof typeof LayoutContext;
+export type TypeOfLayoutContext = (typeof LayoutContext)[KeyOfLayoutContext];
+
 export const LoadingStatus = {
   Idle: 'idle',
   Loading: 'loading',

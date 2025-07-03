@@ -1,77 +1,98 @@
-import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
-import Edit from '@mui/icons-material/Edit';
-import InfoOutlined from '@mui/icons-material/InfoOutlined';
-import SaveAsOutlined from '@mui/icons-material/SaveAsOutlined';
-import SaveOutlined from '@mui/icons-material/SaveOutlined';
-import { Box, Button, Stack, Typography, debounce } from '@mui/material';
+import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+import EditOutlined from '@mui/icons-material/EditOutlined';
+import ErrorOutline from '@mui/icons-material/ErrorOutline';
+import MenuBookOutlined from '@mui/icons-material/MenuBookOutlined';
+import { Alert, AlertTitle, Box, Stack, TextField, Typography } from '@mui/material';
+import { t } from '@nodifi/i18n';
+import {
+  EnumsApplicationsProductType,
+  EnumsFinancialMethod,
+  NodifiBrokerBibleEnumsApplicantType,
+  NodifiBrokerBibleEnumsLoanType,
+} from '@nodifi/types';
+import { debounce } from 'lodash';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EventType, useFormContext } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 import { Modal } from '../../../constants';
-import { useModal } from '../../../hooks';
+import { useLenderResources, useModal } from '../../../hooks';
 import { QuoteFormSchemaType } from '../../../schemas';
+import { parseLenders } from '../../../utils';
 import { NavigationBack } from '../../common/Navigation/NavigationBack.component';
 import { PageHeader } from '../../common/Page/PageHeader.component';
 import { PageTitle, PageTitleProps } from '../../common/Page/PageTitle.component';
-import { ApplicantSituationCard } from './ApplicantSituationCard.component';
-import { ApplicantSituationCardCommercial } from './ApplicantSituationCardCommercial.component';
-import { AssetDetailsCard } from './AssetDetailsCard.component';
+import { GroupItem } from '../../Tables/DataGroup.component';
+import { ChattelMortgageQuoteResultsSummary } from './ChattelMortgageQuoteResultsSummary.component';
+import { ConsumerLoanQuoteResultsSummary } from './ConsumerLoanQuoteResultsSummary.component';
 import { BasicTermsAndFeesDrawer } from './Drawers/BasicTermsAndFeesDrawer.component';
-import { EditApplicantSituationDrawer } from './Drawers/EditApplicantSituationDrawer.component';
-import { EditAssetInformationDrawer } from './Drawers/EditAssetInformationDrawer.component';
-import { EditLoanRequirementsDrawer } from './Drawers/EditLoanRequirementsDrawer.component';
+import { EditQuoteSetupDrawer } from './Drawers/EditQuoteSetupDrawer.component';
 import { GenerateQuotePdfDrawer, GenerateQuotePdfDrawerProps } from './Drawers/GenerateQuotePdf.component';
-import { SaveAsQuoteDrawerProps } from './Drawers/LenderKnowledgeDrawer.component';
-import { SaveAsQuoteDrawer, SaveQuoteDrawerProps } from './Drawers/SaveAsQuoteDrawer.component';
-import { SaveQuoteDrawer } from './Drawers/SaveQuoteDrawer.component';
-import { LoanRequirementsCard } from './LoanRequirementsCard.component';
-import { QuoteResultsQuoteCustomisation } from './QuoteResultsQuoteCustomisation.component';
+import { LenderKnowledgeComparisonDrawer } from './Drawers/LenderKnowledgeComparisonDrawer.component';
+import { LenderKnowledgeDrawer } from './Drawers/LenderKnowledgeDrawer.component';
 import { QuoteResultsTable, QuoteResultsTableData } from './QuoteResultsTable.component';
 
 interface QuoteResultsProps {
-  saveQuoteDrawerProps: Pick<SaveQuoteDrawerProps, 'onSave'>;
-  saveAsQuoteDrawerProps: Pick<SaveAsQuoteDrawerProps, 'onSave'>;
   generateQuotePdfDrawerProps: Pick<GenerateQuotePdfDrawerProps, 'onSave'>;
   quote?: QuoteFormSchemaType;
   results?: App.Data.Quotes.ResultData[];
   isLoading?: boolean;
   isForBusiness?: boolean;
-  isSaved?: boolean;
   isWizard?: boolean;
   isApplicationQuote?: boolean;
+  error?: string;
   onChange: (quote: QuoteFormSchemaType) => void;
   onClickResult?: (row: QuoteResultsTableData) => void;
-  onClickRowIcon?: (row: QuoteResultsTableData) => void;
 }
 
 export const QuoteResults = ({
   quote,
-  saveQuoteDrawerProps,
-  saveAsQuoteDrawerProps,
   generateQuotePdfDrawerProps,
-  results,
+  results = [],
+  error,
   onChange,
   onClickResult,
-  onClickRowIcon,
   isLoading = false,
   isApplicationQuote = false,
 }: QuoteResultsProps) => {
-  const methods = useFormContext<QuoteFormSchemaType>();
   const {
-    formState: { isDirty },
-    watch,
+    control,
     handleSubmit,
+    setValue,
+    resetField,
+    reset,
     getValues,
-  } = methods;
+    register,
+    watch,
+    formState: { isDirty },
+  } = useFormContext<QuoteFormSchemaType>();
   const [clickedLender, setClickedLender] = useState<(QuoteResultsTableData & { paymentTerms?: string }) | undefined>();
-  const [openEditAssetInformation, closeEditAssetInformation] = useModal(Modal.QuoteResultsEditAssetInformation);
-  const [openEditLoanRequirements, closeEditLoanRequirements] = useModal(Modal.QuoteResultsEditLoanRequirements);
-  const [openEditApplicantSituation, closeEditApplicantSituation] = useModal(Modal.QuoteResultsEditApplicantSituation);
+  const [selectedLenderKnowledge, setSelectedLenderKnowledge] = useState<GroupItem>();
+  const [openLenderKnowledge] = useModal(Modal.QuoteResultsLenderKnowledge);
   const [openBasicTerms] = useModal(Modal.QuoteResultsBasicTerms);
-  const [openSaveQuote] = useModal(Modal.QuoteResultsSaveQuote);
-  const [openSaveAsQuote] = useModal(Modal.QuoteResultsSaveAsQuote);
   const [openGenerateQuotePdf] = useModal(Modal.QuoteResultsGenerateQuotePdf);
-  const navigate = useNavigate();
+  const [openEditQuoteSetupDrawer, closeEditQuoteSetupDrawer] = useModal(Modal.EditQuoteSetupDrawer);
+  const [openLenderKnowledgeComparison] = useModal(Modal.LenderKnowledgeComparisonDrawer);
+
+  const isCommercial = useMemo(() => quote?.type === EnumsApplicationsProductType.ChattelMortgageSSA, [quote?.type]);
+
+  const { data: lenders } = useLenderResources({
+    type: 'knowledge',
+    applicantType: isCommercial
+      ? NodifiBrokerBibleEnumsApplicantType.Commercial
+      : NodifiBrokerBibleEnumsApplicantType.Consumer,
+    loanType: NodifiBrokerBibleEnumsLoanType.Secured,
+  });
+
+  const parsedLenders = useMemo(
+    () =>
+      parseLenders({
+        lenders: lenders?.data,
+        applicantType: isCommercial
+          ? NodifiBrokerBibleEnumsApplicantType.Commercial
+          : NodifiBrokerBibleEnumsApplicantType.Consumer,
+        loanType: NodifiBrokerBibleEnumsLoanType.Secured,
+      }),
+    [isCommercial, lenders?.data]
+  );
 
   const debouncedHandleSubmit = useMemo(
     () =>
@@ -81,78 +102,113 @@ export const QuoteResults = ({
     [handleSubmit, onChange]
   );
 
+  const handleClickRow = useCallback(
+    (row: QuoteResultsTableData) => {
+      setClickedLender({
+        ...row,
+        paymentTerms: getValues('loanRequirements.paymentTerms'),
+      });
+
+      if (!isApplicationQuote) {
+        openBasicTerms();
+      }
+
+      onClickResult?.(row);
+    },
+    [setClickedLender, isApplicationQuote, onClickResult, getValues, openBasicTerms]
+  );
+
+  const handleClickRowIcon = useCallback(
+    (row: QuoteResultsTableData) => {
+      const filteredLenders = parsedLenders.find((lender) =>
+        row.lender.replace(/-/g, '').includes(lender.name.toLowerCase().replace(/ /g, ''))
+      );
+
+      if (filteredLenders) {
+        setSelectedLenderKnowledge(filteredLenders);
+        openLenderKnowledge();
+      }
+    },
+    [parsedLenders, openLenderKnowledge, setSelectedLenderKnowledge]
+  );
+
+  const quoteResultActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        icon: DescriptionOutlined,
+        label: 'PDF',
+        variant: 'light',
+        disabled: results.length === 0,
+        onClick: openGenerateQuotePdf,
+      },
+      {
+        icon: MenuBookOutlined,
+        label: 'Knowledge',
+        variant: 'light',
+        onClick: openLenderKnowledgeComparison,
+      },
+      {
+        icon: EditOutlined,
+        label: 'Edit',
+        variant: 'contained',
+        onClick: openEditQuoteSetupDrawer,
+      },
+    ];
+  }, [openGenerateQuotePdf, openLenderKnowledgeComparison, openEditQuoteSetupDrawer, results]);
+
+  const handleSaveQuoteSetup = useCallback(
+    (quote: QuoteFormSchemaType) => {
+      handleSubmit(
+        () => {
+          onChange(quote);
+          closeEditQuoteSetupDrawer();
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
+    },
+    [onChange, handleSubmit, closeEditQuoteSetupDrawer]
+  );
+
   useEffect(() => {
     const subscription = watch((_value, { name, type }) => {
       const shouldSubmit =
         (name === 'quoteCustomisation.originationFee' ||
           name === 'quoteCustomisation.customerRateReduction' ||
           name === 'quoteCustomisation.preferredRate' ||
-          name === 'quoteCustomisation.brokerageAmount') &&
+          name === 'quoteCustomisation.brokerageAmount' ||
+          name === 'applicantSituationCommercial.incomeVerificationMethod') &&
         type === ('change' as EventType);
 
-      if (shouldSubmit) {
+      if (shouldSubmit && isDirty) {
         debouncedHandleSubmit();
+      }
+
+      if (name === 'loanRequirements.requiredLoanAmount' && type === ('change' as EventType)) {
+        const requiredLoanAmount = _value.loanRequirements?.requiredLoanAmount ?? {};
+        const { method, percentage } = _value.loanRequirements?.balloon ?? {};
+
+        if (method === EnumsFinancialMethod.Percentage && percentage) {
+          const amount = Number(requiredLoanAmount) * (Number(percentage) / 100);
+          setValue('loanRequirements.balloon.amount', amount.toFixed(2).toString());
+        }
       }
     });
     return () => subscription.unsubscribe();
-  }, [watch, debouncedHandleSubmit, isDirty]);
-
-  const isBusinessQuote = quote?.type === 'business';
-
-  const pageActions = useMemo(() => {
-    const actions: PageTitleProps['actions'] = [
-      {
-        label: 'PDF',
-        icon: ContentCopyOutlined,
-        variant: 'light',
-        onClick: () => openGenerateQuotePdf(),
-      },
-    ];
-
-    if (!quote?.template) {
-      actions.push({
-        label: 'Save',
-        icon: SaveOutlined,
-        variant: 'light',
-        onClick: () => openSaveQuote(),
-      });
-    }
-
-    if (quote?.id) {
-      actions.push({
-        label: 'Save As',
-        icon: SaveAsOutlined,
-        onClick: () => openSaveAsQuote(),
-        variant: 'light',
-      });
-    }
-
-    return actions;
-  }, [quote?.template, quote?.id, openGenerateQuotePdf, openSaveQuote, openSaveAsQuote]);
-
-  const onDrawerChange = useCallback(
-    (quote: QuoteFormSchemaType) => {
-      handleSubmit(
-        () => {
-          onChange(quote);
-          closeEditAssetInformation();
-          closeEditLoanRequirements();
-          closeEditApplicantSituation();
-        },
-        (errors) => console.error('Form errors: ', errors)
-      )();
-    },
-    [onChange, handleSubmit, closeEditApplicantSituation, closeEditLoanRequirements, closeEditAssetInformation]
-  );
+  }, [watch, debouncedHandleSubmit, isDirty, setValue]);
 
   return (
     <>
-      <EditAssetInformationDrawer onSave={onDrawerChange} />
-      <EditLoanRequirementsDrawer onSave={onDrawerChange} />
-      <EditApplicantSituationDrawer onSave={onDrawerChange} isForBusiness={isBusinessQuote} />
       <BasicTermsAndFeesDrawer lender={clickedLender} />
-      <SaveQuoteDrawer onSave={saveQuoteDrawerProps.onSave} />
-      <SaveAsQuoteDrawer onSave={saveAsQuoteDrawerProps.onSave} />
+      <EditQuoteSetupDrawer
+        quote={quote}
+        control={control}
+        getValues={getValues}
+        register={register}
+        reset={reset}
+        resetField={resetField}
+        setValue={setValue}
+        onSave={handleSaveQuoteSetup}
+      />
       <GenerateQuotePdfDrawer
         id={quote?.id}
         name={quote?.templateDetails?.name || ''}
@@ -160,128 +216,56 @@ export const QuoteResults = ({
         results={results}
         {...generateQuotePdfDrawerProps}
       />
+      <LenderKnowledgeDrawer selectedLenderKnowledge={selectedLenderKnowledge} />
+      <LenderKnowledgeComparisonDrawer quoteResults={results} parsedLenders={parsedLenders} />
 
-      {!isApplicationQuote && (
-        <PageHeader>
-          <NavigationBack label="Quotes" buttonProps={{ onClick: () => navigate(`../`) }} />
-          <PageTitle
-            title="Quote Estimate"
-            subtitle={quote?.id ? quote?.templateDetails.name || ' ' : ' '}
-            actions={pageActions}
-          />
-        </PageHeader>
-      )}
+      <PageHeader>
+        <NavigationBack label="Quotes" to={'../'} />
+        <PageTitle
+          title="Lender Comparison"
+          subtitle={quote?.type ? t(quote?.type, { ns: 'applicationProductTypes' }) : ''}
+          actions={quoteResultActions}
+        />
+      </PageHeader>
 
-      <Stack
-        direction={{
-          xs: 'column-reverse',
-          sm: 'row',
-        }}
-        marginBottom={4}
-        spacing={{
-          xs: 4,
-          xl: 0,
-        }}
-      >
-        <Box paddingRight={2} minWidth={300}>
-          <Typography variant={'h4'} marginBottom={2}>
-            Quote Customisation
-          </Typography>
-          <Box marginBottom={2}>
-            <QuoteResultsQuoteCustomisation isLoading={isLoading} />
-          </Box>
-          <Stack marginRight={3} spacing={3} marginBottom={3}>
-            <Box>
-              <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} marginBottom={2}>
-                <Typography variant={'h4'}>Asset Details</Typography>
-                <Button startIcon={<Edit />} onClick={() => openEditAssetInformation()}>
-                  Edit
-                </Button>
-              </Stack>
-              <AssetDetailsCard
-                assetType={quote?.assetInformation.assetType}
-                assetSubType={quote?.assetInformation.assetSubtype}
-                electricVehicle={quote?.assetInformation.electricVehicle}
-                vendorType={quote?.assetInformation.vendorType}
-                assetCondition={quote?.assetInformation.assetCondition}
-                assetYear={quote?.assetInformation.yearOfManufacture}
-                nvic={quote?.assetInformation.assetNvic}
-              />
-            </Box>
-            <Box>
-              <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} marginBottom={2}>
-                <Typography variant={'h4'}>Loan Requirement Details</Typography>
-                <Button startIcon={<Edit />} onClick={() => openEditLoanRequirements()}>
-                  Edit
-                </Button>
-              </Stack>
-              <LoanRequirementsCard
-                purchasePrice={quote?.loanRequirements.purchasePrice}
-                requiredLoanAmount={quote?.loanRequirements.requiredLoanAmount}
-                preferredLoanTerm={quote?.loanRequirements.preferredLoanTerm}
-              />
-            </Box>
-            <Box>
-              <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} marginBottom={2}>
-                <Typography variant={'h4'}>Applicant Situation</Typography>
-                <Button startIcon={<Edit />} onClick={() => openEditApplicantSituation()}>
-                  Edit
-                </Button>
-              </Stack>
-              {isBusinessQuote ? (
-                <ApplicantSituationCardCommercial
-                  verificationMethod={quote?.applicantSituationCommercial.incomeVerificationMethod}
-                  gstRegistration={quote?.applicantSituationCommercial.gstRegistrationDate}
-                  businessType={quote?.applicantSituationCommercial.employmentType}
-                  assetBacked={quote?.applicantSituationCommercial.hasInvestmentProperty ? 'Yes' : 'No'}
-                  creditDefaults={quote?.applicantSituationCommercial.creditDefaults}
-                  previouslyBankrupt={quote?.applicantSituationCommercial.bankruptcyClaimed}
-                  creditScore={quote?.applicantSituationCommercial.creditScore}
-                />
-              ) : (
-                <ApplicantSituationCard
-                  dateOfBirth={quote?.applicantSituation.dateOfBirth}
-                  residentialStatus={quote?.applicantSituation.residentialStatus}
-                  creditHistory={quote?.applicantSituation?.creditDefaults}
-                  previouslyBankrupt={quote?.applicantSituation?.bankruptcyClaimed}
-                  creditScore={quote?.applicantSituation.creditScore}
-                />
-              )}
-            </Box>
-          </Stack>
-          <Stack direction="row" alignItems="start" spacing={2}>
-            <InfoOutlined />
-            <Typography variant={'subtitle2'}>
-              Reminder: If referring a deal to LMG Asset Finance Referral Hub as either a Tick n Flick or Hybrid Full
-              Application, this quote tool and subsequent results are not to be used, should it entail providing
-              financial advice to a customer. If financial advice is given, the deal will need to be processed as a
-              co-pilot Full Application (commercial), or lodged directly to a lender (consumer).
+      <Stack spacing={2}>
+        <Box paddingY={1} sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <Stack direction="row" alignItems="center">
+            <Typography width={200} variant="h4">
+              Quote Name
             </Typography>
+            <TextField {...register('templateDetails.name')} sx={{ flexGrow: 1 }} />
           </Stack>
         </Box>
-        <Box>
-          <Typography variant={'h4'} marginBottom={2}>
-            Results
-          </Typography>
-          <QuoteResultsTable
-            isApplicationQuote={isApplicationQuote}
-            results={results}
-            loading={isLoading}
-            onClickRow={(row) => {
-              setClickedLender({
-                ...row,
-                paymentTerms: getValues('loanRequirements.paymentTerms'),
-              });
 
-              if (!isApplicationQuote) {
-                openBasicTerms();
-              }
+        {error && (
+          <Alert severity="error" icon={<ErrorOutline />}>
+            <AlertTitle>Unable to Retrieve Quote</AlertTitle>
+            <Typography>{error}</Typography>
+          </Alert>
+        )}
 
-              onClickResult?.(row);
-            }}
-            onClickRowIcon={onClickRowIcon}
+        {quote?.type === EnumsApplicationsProductType.ChattelMortgageSSA && (
+          <ChattelMortgageQuoteResultsSummary
+            quote={quote}
+            control={control}
+            setValue={setValue}
+            isLoading={isLoading}
           />
-        </Box>
+        )}
+
+        {quote?.type === EnumsApplicationsProductType.ConsumerLoan && (
+          <ConsumerLoanQuoteResultsSummary quote={quote} control={control} isLoading={isLoading} />
+        )}
+
+        <QuoteResultsTable
+          results={results}
+          loading={isLoading}
+          parsedLenders={parsedLenders}
+          maxHeight={'50vh'}
+          onClickRow={handleClickRow}
+          onClickRowIcon={handleClickRowIcon}
+        />
       </Stack>
     </>
   );

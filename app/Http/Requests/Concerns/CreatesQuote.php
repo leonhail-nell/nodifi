@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Concerns;
 
+use App\Enums\FinancialMethod;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
@@ -19,7 +20,9 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\Nodifi\Support\FixedPayment;
 use App\User;
+use Brick\Math\BigDecimal;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Date;
 
@@ -75,7 +78,12 @@ trait CreatesQuote
 
     public function balloonRequested(): ?float
     {
-        return $this->float('balloonRequested');
+        return FixedPayment::forMethod(
+            method: $this->enum('balloon.method', FinancialMethod::class) ?: FinancialMethod::Dollar,
+            amount: $this->money('balloon.amount'),
+            ofAmount: $this->money('amountRequired'),
+            percentage: BigDecimal::of($this->float('balloon.percentage') ?: 0),
+        )->amount->toFloat();
     }
 
     public function termRequestedInMonths(): TermRequested
@@ -265,6 +273,16 @@ trait CreatesQuote
     public function hasCreditScore(): bool
     {
         return $this->boolean('hasCreditScore');
+    }
+
+    public function balloonMethod(): FinancialMethod
+    {
+        return $this->enum('balloon.method', FinancialMethod::class) ?: FinancialMethod::Dollar;
+    }
+
+    public function balloonPercentage(): float
+    {
+        return $this->float('balloon.percentage');
     }
 
     private function getBrokerageMethod(?string $method): ?BrokerageMethod

@@ -24,7 +24,7 @@ export const SecondaryLenderSummaryCard = ({
     <StyledCard sx={(theme) => ({ backgroundColor: theme.palette.grey[50], width: '100%', padding: theme.spacing(2) })}>
       <Stack spacing={2}>
         <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-          <LenderLogo lenderDetails={lenderDetails} />
+          <LenderLogo name={lenderDetails?.lender?.name} slug={lenderDetails?.lender?.slug} />
 
           {!bidSent && (
             <Button

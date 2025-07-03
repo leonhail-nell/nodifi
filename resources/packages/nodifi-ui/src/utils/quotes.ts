@@ -1,7 +1,9 @@
 import { maskitoParseNumber } from '@maskito/kit';
 import {
+  EnumsApplicationsProductType,
   EnumsQuoteElectricVehicle,
   NodifiEnumValuesAppLoanType,
+  NodifiEnumValuesResidentialSituation,
   TypeOfEnumsQuoteAssetType,
   TypeOfEnumsQuoteElectricVehicle,
   TypeOfEnumsQuoteTermRequested,
@@ -14,7 +16,7 @@ import {
   TypeOfNodifiEnumValuesSaleType,
 } from '@nodifi/types';
 import { format } from 'date-fns';
-import { BalloonMethods, BrokerageMethods, DateFormat, QuoteType, TypeOfBrokerageMethods } from '../constants';
+import { BrokerageMethods, DateFormat, TypeOfBrokerageMethods } from '../constants';
 import { CreateQuoteRequest } from '../hooks/Quotes/useCreateQuote';
 import { QuoteFormSchemaType } from '../schemas';
 import { transformCurrencyToStringNumeric } from './transformNumberToCurrency';
@@ -45,8 +47,7 @@ export const transformRunQuoteResponse = (
       tradeInValue: String(data.tradeInValue),
       payoutAmount: String(data.payoutAmount),
       requiredLoanAmount: String(data.amountRequired),
-      balloonMethod: '$',
-      balloon: String(data.balloonRequested),
+      balloon: data.balloon,
       preferredLoanTerm: (data.termRequested ?? '') as TypeOfEnumsQuoteTermRequested,
       paymentTerms: (data.paymentTerms ?? '') as TypeOfNodifiEnumValuesPaymentTerm,
     },
@@ -54,15 +55,16 @@ export const transformRunQuoteResponse = (
       originationFee: data.requestedBrokerFee ?? '',
       customerRateReduction: data.customerDiscountRate ?? '',
       preferredRate: data.preferredRate ?? '',
-      brokerageAmount: String(data.brokerageAmount) ?? undefined,
-      brokerageMethod: data.brokerageMethod as TypeOfBrokerageMethods,
+      brokerageAmount: String(data.brokerageAmount) ?? '',
+      brokerageMethod: (data.brokerageMethod as TypeOfBrokerageMethods) ?? BrokerageMethods.dollar,
+      incomeVerificationMethod: data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
     },
   } as const;
 
   if (data.loanProduct === NodifiEnumValuesAppLoanType.ConsumerAsset) {
     return {
       ...baseQuoteForm,
-      type: QuoteType.personal,
+      type: EnumsApplicationsProductType.ConsumerLoan,
       templateDetails: {
         name: data.name ?? '',
         description: data.description ?? '',
@@ -81,7 +83,7 @@ export const transformRunQuoteResponse = (
   } else {
     return {
       ...baseQuoteForm,
-      type: QuoteType.business,
+      type: EnumsApplicationsProductType.ChattelMortgageSSA,
       templateDetails: {
         name: data.name || '',
         description: data.description || '',
@@ -94,8 +96,8 @@ export const transformRunQuoteResponse = (
         bankruptcyClaimed: !!data.previouslyBankrupt,
         incomeVerificationMethod:
           data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
-        abnRegisteredDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : (undefined as unknown as Date),
-        gstRegistrationDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : (undefined as unknown as Date),
+        abnRegisteredDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : undefined,
+        gstRegistrationDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : undefined,
         isGstRegistered: !!data.gstRegisteredTerm,
         hasCreditScore: !!data.creditScore,
         creditScore: data.creditScore,
@@ -125,8 +127,11 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       tradeInValue: String(data.tradeValue),
       payoutAmount: String(data.payoutAmount),
       requiredLoanAmount: String(data.amountRequired),
-      balloonMethod: '$',
-      balloon: String(data.balloonRequested),
+      balloon: {
+        method: data.balloon.method,
+        amount: data.balloon.amount.value,
+        percentage: String(data.balloon.percentage),
+      },
       preferredLoanTerm: data.termRequested as TypeOfEnumsQuoteTermRequested,
       paymentTerms: data.paymentTerms as TypeOfNodifiEnumValuesPaymentTerm,
     },
@@ -140,13 +145,14 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
         data.brokerageMethod !== BrokerageMethods.preferredRate && data.brokerageAmount
           ? String(data.brokerageAmount)
           : '',
+      incomeVerificationMethod: data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
     },
   } as const;
 
   if (data.loanProduct === NodifiEnumValuesAppLoanType.ConsumerAsset) {
     return {
       ...baseQuoteForm,
-      type: QuoteType.personal,
+      type: EnumsApplicationsProductType.ConsumerLoan,
       templateDetails: {
         name: data.name ?? 'Quote',
         description: data.description || '',
@@ -165,7 +171,7 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
   } else {
     return {
       ...baseQuoteForm,
-      type: QuoteType.business,
+      type: EnumsApplicationsProductType.ChattelMortgageSSA,
       templateDetails: {
         name: data.name ?? 'Quote',
         description: data.description || '',
@@ -178,8 +184,8 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
         bankruptcyClaimed: !!data.previousBankrupt,
         incomeVerificationMethod:
           data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
-        abnRegisteredDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : (undefined as unknown as Date),
-        gstRegistrationDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : (undefined as unknown as Date),
+        abnRegisteredDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : undefined,
+        gstRegistrationDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : undefined,
         isGstRegistered: !!data.gstRegisteredTerm,
         hasCreditScore: !!data.creditScore,
         creditScore: data.creditScore,
@@ -189,7 +195,12 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
 };
 
 export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate: boolean = false) => {
-  if (data.type === QuoteType.personal) {
+  if (data.type === EnumsApplicationsProductType.ConsumerLoan) {
+    const ownsProperty =
+      data.applicantSituation.residentialStatus === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
+      data.applicantSituation.residentialStatus === NodifiEnumValuesResidentialSituation.OwnOutright ||
+      data.applicantSituation.hasInvestmentProperty;
+
     return {
       id: data.id,
       name: data.templateDetails.name,
@@ -213,22 +224,18 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       amountRequired: data.loanRequirements.requiredLoanAmount
         ? maskitoParseNumber(data.loanRequirements.requiredLoanAmount)
         : 0,
-      balloonRequested:
-        data.loanRequirements.balloonMethod === BalloonMethods.dollar
-          ? data.loanRequirements.balloon
-            ? maskitoParseNumber(data.loanRequirements.balloon)
-            : 0
-          : calculateBalloonFromPercentage(
-              maskitoParseNumber(data.loanRequirements.requiredLoanAmount),
-              maskitoParseNumber(data.loanRequirements.balloon)
-            ),
+      balloon: {
+        method: data.loanRequirements.balloon.method,
+        amount: data.loanRequirements.balloon.amount,
+        percentage: data.loanRequirements.balloon.percentage,
+      },
       termRequested: data.loanRequirements.preferredLoanTerm,
       dateOfBirth: data.applicantSituation.dateOfBirth
         ? format(data.applicantSituation.dateOfBirth, DateFormat.YEAR_MONTH_DAY)
         : undefined,
       employmentStatus: data.applicantSituation.employmentType,
       residentialStatus: data.applicantSituation.residentialStatus,
-      propertyOwner: data.applicantSituation.hasInvestmentProperty ?? false,
+      propertyOwner: ownsProperty,
       creditStatus: data.applicantSituation.creditDefaults,
       previouslyBankrupt: data.applicantSituation.bankruptcyClaimed,
       creditScore: data.applicantSituation.creditScore || undefined,
@@ -237,6 +244,11 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       template: isTemplate,
     };
   }
+  const ownsProperty =
+    data.applicantSituationCommercial.residentialStatus ===
+      NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
+    data.applicantSituationCommercial.residentialStatus === NodifiEnumValuesResidentialSituation.OwnOutright ||
+    data.applicantSituationCommercial.hasInvestmentProperty;
 
   return {
     id: data.id,
@@ -268,22 +280,18 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     amountRequired: data.loanRequirements.requiredLoanAmount
       ? maskitoParseNumber(data.loanRequirements.requiredLoanAmount)
       : 0,
-    balloonRequested:
-      data.loanRequirements.balloonMethod === BalloonMethods.dollar
-        ? data.loanRequirements.balloon
-          ? maskitoParseNumber(data.loanRequirements.balloon)
-          : 0
-        : calculateBalloonFromPercentage(
-            maskitoParseNumber(data.loanRequirements.requiredLoanAmount),
-            maskitoParseNumber(data.loanRequirements.balloon)
-          ),
+    balloon: {
+      method: data.loanRequirements.balloon.method,
+      amount: data.loanRequirements.balloon.amount,
+      percentage: data.loanRequirements.balloon.percentage,
+    },
     termRequested: data.loanRequirements.preferredLoanTerm,
     isGstRegistered: data.applicantSituationCommercial.isGstRegistered,
     brokerageMethod: data.quoteCustomisation.brokerageMethod,
     paymentTerms: data.loanRequirements.paymentTerms,
     employmentStatus: data.applicantSituationCommercial.employmentType,
     residentialStatus: data.applicantSituationCommercial.residentialStatus,
-    propertyOwner: data.applicantSituationCommercial.hasInvestmentProperty,
+    propertyOwner: ownsProperty,
     creditStatus: data.applicantSituationCommercial.creditDefaults,
     previouslyBankrupt: data.applicantSituationCommercial.bankruptcyClaimed,
     hasCreditScore: data.applicantSituationCommercial.hasCreditScore,
@@ -301,10 +309,6 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     customerDiscountRate: '0',
     template: isTemplate,
   };
-};
-
-const calculateBalloonFromPercentage = (requiredLoanAmount: number, balloonAmount: number) => {
-  return requiredLoanAmount * (balloonAmount / 100);
 };
 
 const brokerageMethod = (method?: string | null) => {

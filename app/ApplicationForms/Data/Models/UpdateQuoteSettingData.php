@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\Data\Data;
+use App\Enums\FinancialMethod;
 use App\Enums\ProductType;
+use App\Enums\Purchases\VendorType;
 use App\Enums\Quote\AssetType;
-use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
@@ -39,6 +40,8 @@ final class UpdateQuoteSettingData extends Data
         public readonly Optional|string|null $asset_broker,
         public readonly Optional|string|null $asset_type,
         public readonly Optional|float|null $balloon_requested,
+        public readonly Optional|float|null $balloon_percentage,
+        public readonly Optional|FinancialMethod|null $balloon_method,
         public readonly Optional|float|null $brokerage_amount,
         public readonly Optional|string|null $brokerage_method,
         public readonly Optional|string|null $business_income_verification_method,
@@ -92,7 +95,7 @@ final class UpdateQuoteSettingData extends Data
     {
         $person = $application->primaryApplicant();
         $purchase = $application->purchases
-            ->sortByDesc->created_at
+            ->sortBy->created_at
             ->first();
         $currentIncome = $person?->current_employment;
         $previousEmployment = $person?->employments
@@ -108,10 +111,12 @@ final class UpdateQuoteSettingData extends Data
 
         return new self(
             abn_registered_term: null,
-            amount_required: (int) ($application->loan?->actual_required_loan_amount ?: 0),
+            amount_required: (int) ($application->loan?->actual_required_loan_amount ?: 50000),
             asset_broker: YesNo::fromBooleanValue($application->owner?->userSetting?->asset_broker)?->value ?: YesNo::No->value,
             asset_type: self::assetType($purchase),
-            balloon_requested: $application->loan?->actual_balloon ?: 0.0,
+            balloon_requested: $application->loan?->balloon?->amount?->toFloat() ?: 0.0,
+            balloon_percentage: $application->loan?->balloon?->asPercent()?->toFloat() ?: 0.0,
+            balloon_method: FinancialMethod::Percentage,
             brokerage_amount: 0.0,
             brokerage_method: BrokerageMethod::Dollar->value,
             business_income_verification_method: null,
@@ -119,7 +124,7 @@ final class UpdateQuoteSettingData extends Data
             credit_history: (string) ($person?->credit_status ?: CreditStatus::noInfringements()->value),
             credit_score_range: (string) $person?->comprehensive_credit_score,
             customer_discount_rate: (float) ($application->owner?->userSetting?->locked_discount ?: $application->loan?->customer_discount_rate),
-            date_of_birth: $person?->date_of_birth?->format('Y-m-d'),
+            date_of_birth: $person?->date_of_birth?->format('Y-m-d') ?: Date::createFromDate(2000, 1, 1)->format('Y-m-d'),
             deposit: (string) (int) ($application->purchases->sum('cash_deposit')),
             electric_vehicle: ElectricVehicle::fromFuelType(FuelType::tryFromNull($purchase?->fuel_type))->value,
             employment_type: (string) ($person?->current_employment?->employment_job_status ?: EmploymentJobStatus::fullTime()->value),
@@ -132,9 +137,9 @@ final class UpdateQuoteSettingData extends Data
             previous_bankrupt: $person?->previous_bankrupt ?: YesNo::No->value,
             product_type: ProductType::fromApplication($application),
             property_owner: YesNo::fromBooleanValue($person?->ownsProperty())?->value ?: YesNo::No->value,
-            requested_broker_fee: (string) ($application->loan?->actual_broker_fee ?: 2500),
+            requested_broker_fee: (string) ($application->loan?->actual_broker_fee ?: 1000),
             requested_writing_rate: (string) ($application->loan?->actual_writing_rate ?: 30),
-            residential_status: (string) ($person?->current_occupancy?->residential_situation ?: ResidentialSituation::renterAgent()->value),
+            residential_status: (string) ($person?->current_occupancy?->residential_situation ?: ResidentialSituation::mortgageOwnerOccupied()->value),
             retail_value: (int) ($purchase?->retail_value ?: 0),
             sub_asset_type: self::subAssetType($purchase),
             template: false,
@@ -147,9 +152,9 @@ final class UpdateQuoteSettingData extends Data
             trade_low: (int) ($purchase?->trade_low ?: 0),
             trade_value: (string) (int) ($application->purchases->sum('trade_in_amount')),
             vehicle_condition: (string) ($purchase?->condition ?: Condition::new()->value),
-            vehicle_purchase_price: $application->purchases->sum('purchase_price'),
+            vehicle_purchase_price: $application->purchases->sum('purchase_price') ?: 50000,
             vehicle_year: (string) ($purchase?->year_of_manufacture ?: Date::now()->format('Y')),
-            vendor_type: (string) (SaleType::tryFromNull($application->loan?->sale_type)?->value ?: SaleType::dealer()->value),
+            vendor_type: (string) (SaleType::fromVendorType(VendorType::tryFrom((string) $purchase?->vendor_type))?->value ?: SaleType::dealer()->value),
         );
     }
 
@@ -157,7 +162,7 @@ final class UpdateQuoteSettingData extends Data
     {
         $person = $application->primaryApplicant();
         $purchase = $application->purchases
-            ->sortByDesc->created_at
+            ->sortBy->created_at
             ->first();
         $currentIncome = $person?->current_employment;
         $previousEmployment = $person?->employments
@@ -172,24 +177,26 @@ final class UpdateQuoteSettingData extends Data
         ) * (1 / 7)) ?: 0;
 
         return new self(
-            abn_registered_term: $currentIncome?->self_employed_date_registered_abn?->format('Y-m-d') ?: Date::now()->format('Y-m-d'),
-            amount_required: (int) ($application->loan?->actual_required_loan_amount ?: 0),
+            abn_registered_term: $currentIncome?->self_employed_date_registered_abn?->format('Y-m-d') ?: Date::createFromDate(2000, 1, 1)->format('Y-m-d'),
+            amount_required: (int) ($application->loan?->actual_required_loan_amount ?: 50000),
             asset_broker: YesNo::fromBooleanValue($application->owner?->userSetting?->asset_broker)?->value ?: YesNo::No->value,
             asset_type: self::assetType($purchase),
-            balloon_requested: $application->loan?->actual_balloon ?: 0.0,
-            brokerage_amount: 0.0,
+            balloon_requested: $application->loan?->balloon?->amount?->toFloat() ?: 0.0,
+            balloon_percentage: $application->loan?->balloon?->asPercent()?->toFloat() ?: 30.0,
+            balloon_method: FinancialMethod::Percentage,
+            brokerage_amount: 1000.0,
             brokerage_method: BrokerageMethod::Dollar->value,
             business_income_verification_method: (string) (IncomeVerificationMethod::tryFromNull($person?->current_employment?->income_verification_method)?->value ?: IncomeVerificationMethod::fullDocumentation()->value),
             client_age: $person?->date_of_birth?->age ?: 0,
             credit_history: (string) ($person?->credit_status ?: CreditStatus::noInfringements()->value),
             credit_score_range: (string) $person?->comprehensive_credit_score,
             customer_discount_rate: (float) ($application->owner?->userSetting?->locked_discount ?: $application->loan?->customer_discount_rate),
-            date_of_birth: $person?->date_of_birth?->format('Y-m-d'),
+            date_of_birth: $person?->date_of_birth?->format('Y-m-d') ?: Date::createFromDate(2000, 1, 1)->format('Y-m-d'),
             deposit: (string) (int) ($application->purchases->sum('cash_deposit')),
             electric_vehicle: ElectricVehicle::fromFuelType(FuelType::tryFromNull($purchase?->fuel_type))->value,
             employment_type: (string) EmploymentJobStatus::selfEmployedSoleTrader()->value,
             gap_between_jobs: (string) $gapBetweenJobs,
-            gst_registered_term: $currentIncome?->self_employed_date_registered_gst?->format('Y-m-d') ?: Date::now()->format('Y-m-d'),
+            gst_registered_term: $currentIncome?->self_employed_date_registered_gst?->format('Y-m-d') ?: Date::createFromDate(2000, 1, 1)->format('Y-m-d'),
             loan_product: (string) LoanProduct::commercialAsset(),
             nvic: $purchase?->nvic,
             payment_terms: (string) ($application->loan?->actual_payment_terms ?: PaymentTerm::inArrears()->value),
@@ -197,9 +204,9 @@ final class UpdateQuoteSettingData extends Data
             previous_bankrupt: $person?->previous_bankrupt ?: YesNo::No->value,
             product_type: ProductType::fromApplication($application),
             property_owner: YesNo::fromBooleanValue($person?->ownsProperty())?->value ?: YesNo::No->value,
-            requested_broker_fee: (string) ($application->loan?->actual_broker_fee ?: 2500),
+            requested_broker_fee: (string) ($application->loan?->actual_broker_fee ?: 1000),
             requested_writing_rate: (string) ($application->loan?->actual_writing_rate ?: 30),
-            residential_status: (string) ($person?->current_occupancy?->residential_situation ?: ResidentialSituation::renterAgent()->value),
+            residential_status: (string) ($person?->current_occupancy?->residential_situation ?: ResidentialSituation::mortgageOwnerOccupied()->value),
             retail_value: (int) ($purchase?->retail_value ?: 0),
             sub_asset_type: self::subAssetType($purchase),
             template: false,
@@ -212,9 +219,9 @@ final class UpdateQuoteSettingData extends Data
             trade_low: (int) ($purchase?->trade_low ?: 0),
             trade_value: (string) (int) ($application->purchases->sum('trade_in_amount')),
             vehicle_condition: (string) ($purchase?->condition ?: Condition::new()->value),
-            vehicle_purchase_price: $application->purchases->sum('purchase_price'),
+            vehicle_purchase_price: $application->purchases->sum('purchase_price') ?: 50000,
             vehicle_year: (string) ($purchase?->year_of_manufacture ?: Date::now()->format('Y')),
-            vendor_type: (string) (SaleType::tryFromNull($application->loan?->sale_type)?->value ?: SaleType::dealer()->value),
+            vendor_type: (string) (SaleType::fromVendorType(VendorType::tryFrom((string) $purchase?->vendor_type))?->value ?: SaleType::dealer()->value),
         );
     }
 
@@ -223,7 +230,7 @@ final class UpdateQuoteSettingData extends Data
         $business = $application->primaryBusiness();
         $person = $business?->directors->first()?->child;
         $purchase = $application->purchases
-            ->sortByDesc->created_at
+            ->sortBy->created_at
             ->first();
         $businessIncome = $business?->incomes->first();
         $currentEmployment = $person?->current_employment;
@@ -239,12 +246,14 @@ final class UpdateQuoteSettingData extends Data
         ) * (1 / 7)) ?: 0;
 
         return new self(
-            abn_registered_term: $business?->date_registered_abn?->format('Y-m-d') ?: Date::now()->format('Y-m-d'),
-            amount_required: (int) ($application->loan?->actual_required_loan_amount ?: 0),
+            abn_registered_term: $business?->date_registered_abn?->format('Y-m-d') ?: Date::createFromDate(2000, 1, 1)->format('Y-m-d'),
+            amount_required: (int) ($application->loan?->actual_required_loan_amount ?: 50000),
             asset_broker: YesNo::fromBooleanValue($application->owner?->userSetting?->asset_broker)?->value ?: YesNo::No->value,
             asset_type: self::assetType($purchase),
-            balloon_requested: $application->loan?->actual_balloon ?: 0.0,
-            brokerage_amount: 0.0,
+            balloon_requested: $application->loan?->balloon?->amount?->toFloat() ?: 0.0,
+            balloon_percentage: $application->loan?->balloon?->asPercent()?->toFloat() ?: 30.0,
+            balloon_method: FinancialMethod::Percentage,
+            brokerage_amount: 1000.0,
             brokerage_method: BrokerageMethod::Dollar->value,
             business_income_verification_method: (string) (IncomeVerificationMethod::tryFromNull($businessIncome?->income_verification_method)?->value
                 ?: IncomeVerificationMethod::tryFromNull($currentEmployment?->income_verification_method)?->value
@@ -253,14 +262,14 @@ final class UpdateQuoteSettingData extends Data
             credit_history: $person?->credit_status ?: CreditStatus::noInfringements()->value,
             credit_score_range: (string) ($person?->comprehensive_credit_score ?: 0),
             customer_discount_rate: (float) ($application->owner?->userSetting?->locked_discount ?: $application->loan?->customer_discount_rate),
-            date_of_birth: $person?->date_of_birth?->format('Y-m-d'),
+            date_of_birth: $person?->date_of_birth?->format('Y-m-d') ?: Date::createFromDate(2000, 1, 1)->format('Y-m-d'),
             deposit: (string) (int) ($application->purchases->sum('cash_deposit')),
             electric_vehicle: ElectricVehicle::fromFuelType(FuelType::tryFromNull($purchase?->fuel_type))->value,
             employment_type: (string) ($application->applicant_type?->isPerson()
                 ? EmploymentJobStatus::selfEmployedSoleTrader()->value
                 : EmploymentJobStatus::selfEmployedCompany()->value),
             gap_between_jobs: (string) $gapBetweenJobs,
-            gst_registered_term: $business?->date_registered_gst?->format('Y-m-d') ?: Date::now()->format('Y-m-d'),
+            gst_registered_term: $business?->date_registered_gst?->format('Y-m-d') ?: Date::createFromDate(2000, 1, 1)->format('Y-m-d'),
             loan_product: (string) LoanProduct::commercialAsset(),
             nvic: $purchase?->nvic,
             payment_terms: (string) ($application->loan?->actual_payment_terms ?: PaymentTerm::inArrears()->value),
@@ -268,9 +277,9 @@ final class UpdateQuoteSettingData extends Data
             previous_bankrupt: $person?->previous_bankrupt ?: YesNo::No->value,
             product_type: ProductType::fromApplication($application),
             property_owner: YesNo::fromBooleanValue($person?->ownsProperty())?->value ?: YesNo::No->value,
-            requested_broker_fee: (string) ($application->loan?->actual_broker_fee ?: 2500),
+            requested_broker_fee: (string) ($application->loan?->actual_broker_fee ?: 1000),
             requested_writing_rate: number_format($application->loan?->actual_writing_rate ?: 30, 2, '.', ''),
-            residential_status: $person?->current_occupancy?->residential_situation ?: ResidentialSituation::renterAgent()->value,
+            residential_status: $person?->current_occupancy?->residential_situation ?: ResidentialSituation::mortgageOwnerOccupied()->value,
             retail_value: (int) ($purchase?->retail_value ?: 0),
             sub_asset_type: self::subAssetType($purchase),
             template: false,
@@ -283,9 +292,9 @@ final class UpdateQuoteSettingData extends Data
             trade_low: (int) ($purchase?->trade_low ?: 0),
             trade_value: (string) (int) ($application->purchases->sum('trade_in_amount')),
             vehicle_condition: (string) ($purchase?->condition ?: Condition::new()->value),
-            vehicle_purchase_price: $application->purchases->sum('purchase_price'),
+            vehicle_purchase_price: $application->purchases->sum('purchase_price') ?: 50000,
             vehicle_year: (string) ($purchase?->year_of_manufacture ?: Date::now()->format('Y')),
-            vendor_type: (string) (SaleType::tryFromNull($application->loan?->sale_type)?->value ?: SaleType::dealer()->value),
+            vendor_type: (string) (SaleType::fromVendorType(VendorType::tryFrom((string) $purchase?->vendor_type))?->value ?: SaleType::dealer()->value),
         );
     }
 
@@ -319,14 +328,14 @@ final class UpdateQuoteSettingData extends Data
     private static function assetType(?Purchase $purchase): string
     {
         return Kinds\Purchase::purchase()->value === $purchase?->kind?->parent?->id
-            ? $purchase->kind->name ?? AssetType::OtherEquipment->value
-            : $purchase->kind->parent->name ?? AssetType::OtherEquipment->value;
+            ? $purchase->kind->name ?? AssetType::MotorVehicle->value
+            : $purchase->kind->parent->name ?? AssetType::MotorVehicle->value;
     }
 
     private static function subAssetType(?Purchase $purchase): ?string
     {
         return Kinds\Purchase::purchase()->value === $purchase?->kind?->parent?->id
             ? null
-            : $purchase->kind->name ?? AssetTypeOtherEquipment::OtherNotListed->value;
+            : $purchase->kind->name ?? null;
     }
 }

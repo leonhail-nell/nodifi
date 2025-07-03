@@ -4,10 +4,10 @@ import { Stack } from '@mui/material';
 import { LoanPurposeStepProps } from '../../types';
 import { NavigationCard } from '../Cards/NavigationCard.component';
 
-export const LoanPurposeStep = ({ onClickPersonal, onClickBusiness }: LoanPurposeStepProps) => {
+export const LoanPurposeStep = ({ onClickConsumer, onClickBusiness }: LoanPurposeStepProps) => {
   return (
     <Stack display={'flex'} direction={'row'} spacing={3}>
-      <NavigationCard title={' Consumer Asset Finance'} icon={Person} sx={{ flexGrow: 1 }} onClick={onClickPersonal}>
+      <NavigationCard title={' Consumer Asset Finance'} icon={Person} sx={{ flexGrow: 1 }} onClick={onClickConsumer}>
         Consumer Asset Finance
       </NavigationCard>
       <NavigationCard title={'Chattel Mortgage / SSA'} icon={Business} sx={{ flexGrow: 1 }} onClick={onClickBusiness}>

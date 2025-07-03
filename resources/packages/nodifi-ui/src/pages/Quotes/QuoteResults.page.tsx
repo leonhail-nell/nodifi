@@ -1,25 +1,42 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import Delete from '@mui/icons-material/Delete';
+import {
+  EnumsApplicationsProductType,
+  EnumsFinancialMethod,
+  NodifiEnumValuesIncomeVerificationMethod,
+} from '@nodifi/types';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { GenerateQuotePdfDrawerProps, PageContainer, QuoteResults } from '../../components';
-import { BrokerageMethods } from '../../constants';
-import { useCreateQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useRunQuote } from '../../hooks';
+import {
+  DeleteDialog,
+  GenerateQuotePdfDrawerProps,
+  PageActions,
+  PageContainer,
+  PageContent,
+  QuoteResults,
+} from '../../components';
+import { BrokerageMethods, Modal } from '../../constants';
+import { useDeleteQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useModal, useRunQuote } from '../../hooks';
+import { useNotifications } from '../../providers';
 import { QuoteFormSchemaType, quoteFormSchema } from '../../schemas';
-import { transformQuoteForMutation } from '../../utils';
+import { getServerError, transformQuoteForMutation } from '../../utils';
 
 export const QuoteResultsPage = () => {
   const { id } = useParams();
+  const { addNotification } = useNotifications();
+  const { mutate: deleteQuote, isLoading: deleteQuoteIsLoading } = useDeleteQuote();
   const [saved, setSaved] = useState(true);
   const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>();
-  const quote = useGetQuote(id, {
+  const { data, isSuccess, isLoading } = useGetQuote(id, {
     enabled: saved,
   });
-  const runQuote = useRunQuote(formState);
-  const editQuote = useEditQuote();
-  const createQuote = useCreateQuote();
+  const { data: runQuote, isFetching: runQuoteisFetching, error: runQuoteError } = useRunQuote(formState);
+  const { mutate: saveQuote, isLoading: saveQuoteLoading } = useEditQuote();
   const navigate = useNavigate();
-  const generateQuotePdf = useGenerateQuotePdf();
+  const { mutate: generateQuotePdf, isLoading: isGeneratingPdf } = useGenerateQuotePdf();
+  const [openDeleteModal, closeDeleteModal, isOpen] = useModal(Modal.DeleteDialog);
+
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
@@ -40,8 +57,11 @@ export const QuoteResultsPage = () => {
         tradeInValue: '0',
         payoutAmount: '0',
         requiredLoanAmount: '',
-        balloonMethod: '$',
-        balloon: '0',
+        balloon: {
+          amount: undefined,
+          method: EnumsFinancialMethod.Dollar,
+          percentage: undefined,
+        },
         preferredLoanTerm: undefined,
         paymentTerms: undefined,
       },
@@ -56,7 +76,7 @@ export const QuoteResultsPage = () => {
         creditScore: '',
       },
       applicantSituationCommercial: {
-        incomeVerificationMethod: undefined,
+        incomeVerificationMethod: NodifiEnumValuesIncomeVerificationMethod.FullDocumentation,
         abnRegisteredDate: undefined,
         gstRegistrationDate: undefined,
         employmentType: undefined,
@@ -76,17 +96,19 @@ export const QuoteResultsPage = () => {
         brokerageAmount: '',
       },
     },
-    values: quote.isSuccess ? quote.data : undefined,
+    values: isSuccess ? data : undefined,
     mode: 'onChange',
   });
+
+  const { handleSubmit } = methods;
 
   const handleGeneratePdf: GenerateQuotePdfDrawerProps['onSave'] = useCallback(
     async (lenders: string[], _name, quoteId, data) => {
       if (saved && quoteId) {
-        await generateQuotePdf.mutateAsync({ id: quoteId, lenders });
+        await generateQuotePdf({ id: quoteId, lenders });
       } else if (data && id) {
-        await editQuote.mutateAsync(transformQuoteForMutation({ ...data, id }));
-        await generateQuotePdf.mutateAsync(
+        await saveQuote(transformQuoteForMutation({ ...data, id }));
+        await generateQuotePdf(
           { id, lenders },
           {
             onSuccess: () => setSaved(true),
@@ -94,7 +116,7 @@ export const QuoteResultsPage = () => {
         );
       }
     },
-    [id, saved, generateQuotePdf, editQuote]
+    [id, saved, generateQuotePdf, saveQuote]
   );
 
   const handleChange = useCallback(
@@ -105,49 +127,120 @@ export const QuoteResultsPage = () => {
     [setFormState]
   );
 
-  const handleSave = useCallback(
-    (quote: QuoteFormSchemaType) => {
-      setFormState(quote);
-      if (id) {
-        editQuote.mutate(
-          transformQuoteForMutation({
-            ...quote,
-            id: id,
-          })
-        );
-      }
-      setSaved(true);
-    },
-    [setFormState, setSaved, editQuote, id]
-  );
+  const handleSave = useCallback(() => {
+    if (!id) {
+      addNotification({
+        severity: 'error',
+        description: 'Failed to update lender comparison.',
+      });
 
-  const handleSaveAs = useCallback(
-    async (quote: QuoteFormSchemaType) => {
-      setFormState({ ...quote, template: false });
-      const response = await createQuote.mutateAsync(transformQuoteForMutation(quote));
-      setSaved(true);
-      navigate(`/quotes/${response.id}`);
-    },
-    [setFormState, setSaved, navigate, createQuote]
-  );
+      return;
+    }
+
+    handleSubmit(
+      (data) => {
+        saveQuote(
+          transformQuoteForMutation({
+            ...data,
+            id: id,
+          }),
+          {
+            onSuccess: () =>
+              addNotification({
+                severity: 'success',
+                description: 'Lender comparison updated.',
+              }),
+          }
+        );
+      },
+      (errors) => console.error('Form errors: ', errors)
+    )();
+    setSaved(true);
+  }, [setSaved, saveQuote, id, handleSubmit, addNotification]);
+
+  const handleDelete = useCallback(() => {
+    if (!id) {
+      addNotification({
+        severity: 'error',
+        description: 'Failed to delete lender comparison.',
+      });
+
+      return;
+    }
+
+    deleteQuote(id, {
+      onSuccess: () => {
+        navigate('../');
+        addNotification({
+          severity: 'success',
+          description: 'Lender comparison deleted.',
+        });
+      },
+      onError: () => {
+        closeDeleteModal();
+        addNotification({
+          severity: 'error',
+          description: 'Failed to delete lender comparison.',
+        });
+      },
+    });
+  }, [id, deleteQuote, addNotification, closeDeleteModal, navigate]);
 
   return (
-    <PageContainer>
-      <FormProvider {...methods}>
-        {quote.isSuccess && (
-          <QuoteResults
-            onChange={handleChange}
-            quote={runQuote.data || quote.data}
-            results={runQuote.data?.results || quote.data?.results}
-            isLoading={saved ? quote.isLoading || editQuote.isLoading : runQuote.isFetching}
-            isForBusiness={quote.data.type === 'business'}
-            generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
-            saveQuoteDrawerProps={{ onSave: handleSave }}
-            saveAsQuoteDrawerProps={{ onSave: handleSaveAs }}
-            isSaved={saved}
-          />
-        )}
-      </FormProvider>
+    <PageContainer disableGutters={false}>
+      <PageContent>
+        <FormProvider {...methods}>
+          {isSuccess && (
+            <QuoteResults
+              onChange={handleChange}
+              quote={runQuote || data}
+              results={runQuote?.results || data?.results}
+              isLoading={saved ? isLoading || saveQuoteLoading : runQuoteisFetching}
+              isForBusiness={data.type === EnumsApplicationsProductType.ChattelMortgageSSA}
+              error={getServerError(runQuoteError)}
+              generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
+            />
+          )}
+        </FormProvider>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+          buttonProps: {
+            loading: saveQuoteLoading || isGeneratingPdf,
+          },
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate('../'),
+          buttonProps: {
+            disabled: saveQuoteLoading || isGeneratingPdf,
+          },
+        }}
+        {...(id && {
+          tertiaryAction: {
+            text: 'Delete',
+            onClick: openDeleteModal,
+            buttonProps: {
+              variant: 'text',
+              color: 'error',
+              disabled: saveQuoteLoading || isGeneratingPdf,
+            },
+            icon: Delete,
+          },
+        })}
+      />
+      <DeleteDialog
+        title="Delete"
+        open={!!isOpen}
+        description="Are you sure you want to delete this lender comparison?"
+        isLoading={deleteQuoteIsLoading}
+        onDelete={handleDelete}
+        onClose={() => closeDeleteModal()}
+        onCancel={() => closeDeleteModal()}
+      />
     </PageContainer>
   );
 };

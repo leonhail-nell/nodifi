@@ -1,12 +1,16 @@
+import CheckCircleOutlined from '@mui/icons-material/CheckCircleOutlined';
 import Close from '@mui/icons-material/Close';
-import { Box, BoxProps, Button, Card, Stack } from '@mui/material';
+import DoNotDisturbAltOutlined from '@mui/icons-material/DoNotDisturbAltOutlined';
+import QuestionMarkOutlined from '@mui/icons-material/QuestionMarkOutlined';
+import { Box, BoxProps, Button, Card, Chip, Stack, Typography } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { isNull } from '../../utils';
 import { DataGroupItem } from './DataGroupItem.component';
-
 export interface GroupItem {
   name: string;
   logo: string;
+  quoteStatus?: boolean | null;
   items: {
     [key: string]: {
       label: string;
@@ -19,14 +23,17 @@ export interface DataGroupProps {
   keys: string[];
   data: GroupItem[];
   filter: React.ComponentType<DataGroupFilterType>;
+  isQuote?: boolean;
 }
 
 export interface DataGroupFilterType extends BoxProps {
   hiddenItems: GroupItem[];
   updatedCallback: (item: GroupItem) => void;
+  showQuotedLenders?: (value: boolean) => void;
+  groupData?: GroupItem[];
 }
 
-export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
+export const DataGroup = ({ keys, data, filter, isQuote = false }: DataGroupProps) => {
   const [groupData, setGroupData] = useState<GroupItem[]>(data || []);
   const [hiddenData, setHiddenData] = useState<GroupItem[]>([]);
   const [expandedItem, setExpandedItem] = useState('');
@@ -95,6 +102,17 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
     [hiddenData, groupData, setHiddenData, setGroupData]
   );
 
+  const handleShowQuotedLenders = useCallback(
+    (value: boolean) => {
+      if (value) {
+        return setGroupData(groupData.filter((item) => item.quoteStatus === value));
+      }
+
+      return setGroupData(data.filter((item) => !hiddenData.some((hidden) => hidden.name === item.name)));
+    },
+    [data, setGroupData, groupData, hiddenData]
+  );
+
   useEffect(() => {
     setGroupData(data || []);
     setHiddenData([]);
@@ -109,6 +127,8 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
               <Filter
                 hiddenItems={hiddenData as GroupItem[]}
                 updatedCallback={(item: GroupItem) => handleRestoreData(item)}
+                showQuotedLenders={handleShowQuotedLenders}
+                groupData={groupData}
               />
             </Box>
 
@@ -183,13 +203,56 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
                       justifyContent: 'center',
                       alignItems: 'center',
                       cursor: 'pointer',
-                      p: 3.7,
+                      p: isQuote ? 2.2 : 3.6,
                       borderBottomLeftRadius: 0,
                       borderBottomRightRadius: 0,
                     }}
                     className={['lender-logo', data.logo].join(' ')}
                   >
-                    <img src={data.logo} alt={data.name} style={{ height: '40px' }} />
+                    <Stack spacing={1.5} alignItems={'center'} justifyContent={'center'}>
+                      <Box
+                        component={'img'}
+                        src={data.logo}
+                        alt={data.name}
+                        sx={{ height: '40px', maxWidth: '225px' }}
+                      />
+                      {isQuote && (
+                        <Stack direction={'row'} spacing={1} alignItems={'center'} justifyContent={'center'}>
+                          <Typography variant={'caption'} color={'text.secondary'}>
+                            Quote result
+                          </Typography>
+                          {isNull(data.quoteStatus) ? (
+                            <Chip
+                              size="small"
+                              icon={<QuestionMarkOutlined color={'info'} />}
+                              sx={(theme) => ({
+                                backgroundColor: theme.palette.info.lighter,
+                                color: theme.palette.info.main,
+                              })}
+                              label={'Unknown'}
+                            />
+                          ) : (
+                            <Chip
+                              size="small"
+                              icon={
+                                data?.quoteStatus ? (
+                                  <CheckCircleOutlined color={'success'} />
+                                ) : (
+                                  <DoNotDisturbAltOutlined color={'warning'} />
+                                )
+                              }
+                              sx={(theme) => ({
+                                backgroundColor: data.quoteStatus
+                                  ? theme.palette.success.lighter
+                                  : theme.palette.warning.lighter,
+                                color: data.quoteStatus ? theme.palette.success.main : theme.palette.warning.main,
+                              })}
+                              label={data.quoteStatus ? 'Quoted' : 'Not Quoted'}
+                            />
+                          )}
+                        </Stack>
+                      )}
+                    </Stack>
                   </Card>
                 </Box>
                 <Card

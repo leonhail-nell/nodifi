@@ -15,7 +15,14 @@
     "tradeValue": 0,
     "payoutAmount": 0,
     "amountRequired": 4000,
-    "balloonRequested": 200,
+    "balloon": {
+        "method": "$",
+        "amount": {
+            "value": "200.00",
+            "currency": "$200.00"
+        },
+        "percentage": 5
+    },
     "termRequested": "24",
     "paymentTerms": "",
     "dateOfBirth": "1994-06-24",
