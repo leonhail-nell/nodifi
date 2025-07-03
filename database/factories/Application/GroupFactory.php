@@ -9,6 +9,7 @@ use App\Enums\CreditLicenseSource;
 use App\Enums\Crm;
 use App\Enums\Platform;
 use App\Models\Application as Models;
+use App\Models\Application\Group;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -160,6 +161,14 @@ class GroupFactory extends Factory
                 ],
             ]),
         ]);
+    }
+
+    public function withIntroducerPortalLogo(string $path = ''): self
+    {
+        return $this->afterCreating(function (Group $group) use ($path) {
+            $group->settings->theme->largeDarkLogo = $path ?: fake()->imageUrl();
+            $group->save();
+        });
     }
 
     public function withBrokerDetails()

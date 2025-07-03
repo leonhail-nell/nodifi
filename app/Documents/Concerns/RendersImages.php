@@ -26,4 +26,16 @@ trait RendersImages
             ? Storage::url($uri)
             : '';
     }
+
+    protected function groupPortalLogoUrl(?Group $group): string
+    {
+        $uri = $group
+            ?->settings
+            ?->theme
+            ?->largeDarkLogo;
+
+        return filled($uri)
+            ? Storage::url($uri)
+            : $this->groupLogoUrl($group);
+    }
 }

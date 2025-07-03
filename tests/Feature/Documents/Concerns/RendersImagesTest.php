@@ -29,3 +29,24 @@ it('returns an empty string if the logo cannot be found', function () {
     expect($this->applicationLogoUrl(Application::factory()->create()))->toBe('');
     expect($this->applicationLogoUrl(null))->toBe('');
 });
+
+it('returns the logo for use in an introducer portal', function () {
+    Storage::fake();
+
+    $group = Group::factory()
+        ->withIntroducerPortalLogo('correct/path')
+        ->withThemeLogo('some/path')
+        ->create();
+
+    expect($this->groupPortalLogoUrl($group))->toBe('/storage/correct/path');
+});
+
+it('defaults the introducer portal logo to the mycrm logo', function () {
+    Storage::fake();
+
+    $group = Group::factory()
+        ->withThemeLogo('some/path')
+        ->create();
+
+    expect($this->groupPortalLogoUrl($group))->toBe('/storage/some/path');
+});

@@ -61,7 +61,7 @@ class BankStatementsPageController
                 ->businesses
                 ->map->display_name,
             'brandColour' => $group->settings->theme->primaryColour ?? '#009CDE',
-            'brandLogo' => $this->groupLogoUrl($group),
+            'brandLogo' => $this->groupPortalLogoUrl($group),
             'brokerName' => $broker->name ?? '',
             'brokerEmail' => $broker->email ?? '',
             'brokerPhone' => AustralianPhoneNumber::format($broker->phone ?? ''),
