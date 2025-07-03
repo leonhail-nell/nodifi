@@ -12,7 +12,14 @@ interface BankStatementsBeginProps {
 export const BankStatementsBegin = ({ onBegin, individuals, businesses }: BankStatementsBeginProps) => {
   return (
     <Stack spacing={4}>
-      <Typography>Please include all bank accounts for the individuals and entities listed below.</Typography>
+      {businesses.length > 0 ? (
+        <Typography>Please include all bank accounts for the entity listed below.</Typography>
+      ) : (
+        <Typography>
+          Please include all bank accounts for the individuals listed below, this should include all accounts where they
+          are a joint account holder.
+        </Typography>
+      )}
 
       <Stack>
         {individuals.map((name, index) => (
