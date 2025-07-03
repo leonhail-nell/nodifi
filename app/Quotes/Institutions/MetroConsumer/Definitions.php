@@ -16,6 +16,8 @@ interface Definitions
 
     public const float PPSR = 6;
 
+    public const float RISK_FEE = 0.0;
+
     public const array RATE_ADD_ONS = [
         'Non property owner' => [
             'Tier 1' => 1.0,

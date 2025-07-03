@@ -84,7 +84,7 @@ class ResultData extends Data
             comparisonRate: static::getComparisonRate($quoteResultLender),
             loanAmount: Money::make($amountRequired),
             originationFee: Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
-            bankSetupFee: Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees')),
+            bankSetupFee: self::getBankSetupFee($quoteResultLender),
             amountFinanced: Money::make(Arr::get($quoteResultLender, 'actual-payment.naf')),
             balloon: Money::make(Arr::get($quoteResultLender, 'actual-payment.balloon')),
             commission: Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst')),
@@ -106,5 +106,21 @@ class ResultData extends Data
         }
 
         return (string) (BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.comparison-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP));
+    }
+
+    /**
+     * The quote tool returns the total bank fees which generally already include the PPSR fee and risk fee.
+     *
+     * So to get the Establishment Fee, we need to subtract the PPSR fee and risk fee from the total bank fees.
+     */
+    private static function getBankSetupFee(array $quoteResultLender): Money
+    {
+        $bankFees = Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees'));
+        $ppsrFee = Money::make(Arr::get($quoteResultLender, 'variables.ppsr'));
+        $riskFee = Money::make(Arr::get($quoteResultLender, 'variables.setup-risk-fee'));
+
+        return $bankFees
+            ->minus($ppsrFee)
+            ->minus($riskFee);
     }
 }

@@ -168,7 +168,7 @@ class Liberty extends Institution implements Definitions
         $output['variables'] = [
             'ppsr' => static::PPSR,
             'monthly_account_fee' => $this->monthly_account_fee,
-            'setup_risk_fee' => $this->total_actual_fees - static::PPSR,
+            'setup_risk_fee' => $this->getEqualisationFee(),
         ];
 
         return $output;

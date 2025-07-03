@@ -14,6 +14,8 @@ interface Definitions
 
     const PPSR = 10.00;
 
+    public const float RISK_FEE = 0.0;
+
     const LENDER_FEE = 525;
 
     const DEFAULT_DISCOUNT_RATE = 2.0;

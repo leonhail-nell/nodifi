@@ -16,6 +16,8 @@ interface Definitions
 
     public const float PPSR = 0.0;
 
+    public const float RISK_FEE = 0.0;
+
     /** @var array<string, float> */
     public const array RATE_ADD_ONS = [
         'green vehicle discount' => -1.0,

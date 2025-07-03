@@ -78,7 +78,7 @@ class AlexBank extends Institution implements Definitions
             $output['variables'] = [
                 'ppsr' => self::PPSR,
                 'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
-                'setup_risk_fee' => $calc->getTotalActualFees() - static::PPSR,
+                'setup_risk_fee' => self::RISK_FEE,
             ];
         } else {
             $output['quotable'] = 'No';

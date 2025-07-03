@@ -51,7 +51,7 @@
       "variables": {
         "ppsr": 0,
         "monthly-account-fee": 8.25,
-        "setup-risk-fee": 250
+        "setup-risk-fee": 0
       },
       "model": []
     },
@@ -104,7 +104,7 @@
       "variables": {
         "ppsr": 0,
         "monthly-account-fee": 8,
-        "setup-risk-fee": 400
+        "setup-risk-fee": 0
       },
       "model": {
         "inputs": {
@@ -216,7 +216,7 @@
       "variables": {
         "ppsr": 0,
         "monthly-account-fee": 9.9,
-        "setup-risk-fee": 499
+        "setup-risk-fee": 0
       },
       "model": {
         "earn-rates": [
@@ -291,7 +291,7 @@
       "variables": {
         "ppsr": 8,
         "monthly-account-fee": 8.9,
-        "setup-risk-fee": 499
+        "setup-risk-fee": 0
       },
       "model": []
     },
@@ -344,7 +344,7 @@
       "variables": {
         "ppsr": 9.85,
         "monthly-account-fee": 10,
-        "setup-risk-fee": 502.75
+        "setup-risk-fee": 0
       },
       "model": []
     },
@@ -397,7 +397,7 @@
       "variables": {
         "ppsr": 10,
         "monthly-account-fee": 0,
-        "setup-risk-fee": 525
+        "setup-risk-fee": 0
       },
       "model": []
     },
@@ -453,7 +453,7 @@
       "variables": {
         "ppsr": 10.2,
         "monthly-account-fee": 7.7,
-        "setup-risk-fee": 545
+        "setup-risk-fee": 0
       },
       "model": []
     }

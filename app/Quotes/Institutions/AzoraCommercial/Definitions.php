@@ -86,7 +86,7 @@ interface Definitions
 
     public const int REDUCED_MAX_LOAN_AMOUNT = 150_000;
 
-    public const int RISK_FEE = 0;
+    public const float RISK_FEE = 0.0;
 
     public const int STANDARD_ACTUAL_BROKER_FEE = 1395;
 

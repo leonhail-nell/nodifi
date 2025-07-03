@@ -128,7 +128,7 @@ class ANZOtherWheels extends Institution implements Definitions
         $output['variables'] = [
             'ppsr' => self::PPSR,
             'monthly_account_fee' => $this->monthly_account_fee,
-            'setup_risk_fee' => $this->total_actual_lender_fees - self::PPSR,
+            'setup_risk_fee' => self::RISK_FEE,
         ];
 
         // dd($output);

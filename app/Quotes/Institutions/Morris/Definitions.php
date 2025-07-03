@@ -22,6 +22,8 @@ interface Definitions
 
     public const float PPSR = 55;
 
+    public const float RISK_FEE = 0.0;
+
     /** @var array<string, array<string|int, float>> */
     public const array RESIDUAL_TABLE = [
         'Streamline and Primary' => [

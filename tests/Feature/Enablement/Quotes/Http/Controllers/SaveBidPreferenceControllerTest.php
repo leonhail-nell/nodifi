@@ -331,7 +331,7 @@ it('sets the loan actuals based on selected lender comparison data', function ()
         ->risk_fee_financed->toBe(true)
         ->ppsr_fee_financed->toBe(true)
         ->other_bank_fees_financed->toBe(true)
-        ->actual_risk_fee->toBe(499.00)
+        ->actual_risk_fee->toBe(0.00)
         ->actual_ppsr_fee->toBe(0.00)
         ->actual_payment_terms->toBe(PaymentTerm::inArrears()->value);
 });

@@ -111,7 +111,7 @@ class Capital extends Institution implements Definitions
         $output['variables'] = [
             'ppsr' => static::PPSR,
             'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
-            'setup_risk_fee' => $this->total_actual_lender_fees - static::PPSR,
+            'setup_risk_fee' => self::RISK_FEE,
         ];
 
         return $output;

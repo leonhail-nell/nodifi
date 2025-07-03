@@ -19,4 +19,6 @@ interface Definitions
     public const float MAXIMUM_BROKER_FEE = 1400;
 
     public const float RATE_DISCOUNT = -.5;
+
+    public const float RISK_FEE = 0.0;
 }

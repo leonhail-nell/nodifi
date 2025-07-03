@@ -21,6 +21,74 @@ it('serialises a result', function (callable $quoteResultArray) {
     expect($result)->toMatchSnapshot();
 })->with('quoteResultArrayProvider');
 
+it('minuses other fees off the total bank fees', function () {
+    $result = ResultData::fromQuoteResultArray(
+        'lender-algorithm-slug',
+        'lender-slug',
+        0,
+        [
+            'name' => 'ANZ Edge',
+            'logo-class' => 'lender-logo-anz',
+            'supporting-docs' => [
+                0 => 'Privacy Consent',
+                1 => 'ID & Medicare Card',
+            ],
+            'quotable' => 'Yes',
+            'actual-payment' => [
+                'base-rate' => 8.85,
+                'customer-rate' => 10.38,
+                'term-in-months' => '60',
+                'monthly-payment' => 1079.9589037909,
+                'commission-inc-gst' => 1939.6685,
+                'bank-fees' => 381,
+                'broker-fee' => 182.734,
+                'naf' => 50381,
+                'balloon' => 2349.7856,
+                'account-fee' => 123.456,
+                'risk-fee' => 464.23,
+                'ppsr-fee' => 6,
+                'comparison-rate' => 10.38,
+            ],
+            'base-rate-payment' => [
+                'base-rate' => 8.85,
+                'customer-rate' => 8.85,
+                'term-in-months' => '60',
+                'monthly-payment' => 1042.1627860299,
+                'commission-inc-gst' => 0,
+                'bank-fees' => 381,
+                'broker-fee' => 0,
+                'naf' => 50381,
+                'balloon' => null,
+                'account-fee' => 0,
+                'comparison-rate' => 8.85,
+            ],
+            'max-rate-payment' => [
+                'base-rate' => 8.85,
+                'customer-rate' => 10.38,
+                'term-in-months' => '60',
+                'monthly-payment' => 1079.9589037909,
+                'commission-inc-gst' => 1939.6685,
+                'bank-fees' => 381,
+                'broker-fee' => 0,
+                'naf' => 50381,
+                'balloon' => null,
+                'account-fee' => 0,
+                'comparison-rate' => 10.38,
+            ],
+            'variables' => [
+                'ppsr' => 6,
+                'monthly-account-fee' => 19.2374,
+                'setup-risk-fee' => 10,
+            ],
+            'model' => [],
+        ]
+    );
+
+    expect($result)
+        ->toBeInstanceOf(ResultData::class)
+        ->bankSetupFee->toFloat()->toBe(365.00); // 381 (bank-fees - ppsr - risk)
+});
+
 dataset('quoteResultArrayProvider', function () {
     yield 'happy data' => [
         fn () => [
@@ -37,7 +105,7 @@ dataset('quoteResultArrayProvider', function () {
                 'term-in-months' => '60',
                 'monthly-payment' => 1079.9589037909,
                 'commission-inc-gst' => 1939.6685,
-                'bank-fees' => 381,
+                'bank-fees' => 762,
                 'broker-fee' => 182.734,
                 'naf' => 50381,
                 'balloon' => 2349.7856,

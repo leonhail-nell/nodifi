@@ -196,7 +196,7 @@ it('sets the secondary bid lender actuals based on selected lender comparison da
         ->total_loan_amount->toBe('30499.00')
         ->origination_fee->toBe('0.00')
         ->establishment_fee->toBe('499.00')
-        ->risk_fee->toBe('499.00')
+        ->risk_fee->toBe('0.00')
         ->ppsr_fee->toBe('0.00')
         ->monthly_account_fee->toBe('9.90')
         ->payment_terms->toBe(PaymentTerm::inArrears()->value)

@@ -139,7 +139,7 @@ class ANZEdge extends Institution implements Definitions
         $output['variables'] = [
             'ppsr' => self::PPSR,
             'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
-            'setup_risk_fee' => $this->total_actual_lender_fees - self::PPSR,
+            'setup_risk_fee' => self::RISK_FEE,
         ];
 
         // dd($output);

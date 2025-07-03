@@ -10,6 +10,8 @@ interface Definitions
 
     public const float PPSR = 6.00;
 
+    public const float RISK_FEE = 0.0;
+
     public const float MONTHLY_ACCOUNT_FEE = 8.90;
 
     /** @var array<string, float> */

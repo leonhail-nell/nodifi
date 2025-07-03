@@ -84,7 +84,7 @@ class FinanceOneCommercial extends Institution implements Definitions
             $output['variables'] = [
                 'ppsr' => static::PPSR,
                 'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
-                'setup_risk_fee' => $calc->getTotalActualLenderFees() - static::PPSR,
+                'setup_risk_fee' => $calc->getRiskFee(),
             ];
         } else {
             $output['quotable'] = 'No';

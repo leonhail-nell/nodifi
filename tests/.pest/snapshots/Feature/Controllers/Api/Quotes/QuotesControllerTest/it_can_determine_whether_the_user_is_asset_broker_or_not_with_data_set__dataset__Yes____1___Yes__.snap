@@ -60,8 +60,8 @@
                 "currency": "$1,500.00"
             },
             "bankSetupFee": {
-                "value": "795.00",
-                "currency": "$795.00"
+                "value": "0.00",
+                "currency": "$0.00"
             },
             "amountFinanced": {
                 "value": "44295.00",

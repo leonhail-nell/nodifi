@@ -84,8 +84,8 @@
                 "currency": "$0.00"
             },
             "riskFee": {
-                "value": "250.00",
-                "currency": "$250.00"
+                "value": "0.00",
+                "currency": "$0.00"
             }
         },
         {
@@ -137,8 +137,8 @@
                 "currency": "$0.00"
             },
             "riskFee": {
-                "value": "400.00",
-                "currency": "$400.00"
+                "value": "0.00",
+                "currency": "$0.00"
             }
         },
         {
@@ -190,8 +190,8 @@
                 "currency": "$0.00"
             },
             "riskFee": {
-                "value": "499.00",
-                "currency": "$499.00"
+                "value": "0.00",
+                "currency": "$0.00"
             }
         },
         {
@@ -219,8 +219,8 @@
                 "currency": "$0.00"
             },
             "bankSetupFee": {
-                "value": "507.00",
-                "currency": "$507.00"
+                "value": "499.00",
+                "currency": "$499.00"
             },
             "amountFinanced": {
                 "value": "30507.00",
@@ -243,8 +243,8 @@
                 "currency": "$8.00"
             },
             "riskFee": {
-                "value": "499.00",
-                "currency": "$499.00"
+                "value": "0.00",
+                "currency": "$0.00"
             }
         },
         {
@@ -272,8 +272,8 @@
                 "currency": "$0.00"
             },
             "bankSetupFee": {
-                "value": "512.60",
-                "currency": "$512.60"
+                "value": "502.75",
+                "currency": "$502.75"
             },
             "amountFinanced": {
                 "value": "30512.60",
@@ -296,8 +296,8 @@
                 "currency": "$9.85"
             },
             "riskFee": {
-                "value": "502.75",
-                "currency": "$502.75"
+                "value": "0.00",
+                "currency": "$0.00"
             }
         },
         {
@@ -325,8 +325,8 @@
                 "currency": "$0.00"
             },
             "bankSetupFee": {
-                "value": "535.00",
-                "currency": "$535.00"
+                "value": "525.00",
+                "currency": "$525.00"
             },
             "amountFinanced": {
                 "value": "30535.00",
@@ -349,8 +349,8 @@
                 "currency": "$10.00"
             },
             "riskFee": {
-                "value": "525.00",
-                "currency": "$525.00"
+                "value": "0.00",
+                "currency": "$0.00"
             }
         },
         {
@@ -378,8 +378,8 @@
                 "currency": "$0.00"
             },
             "bankSetupFee": {
-                "value": "555.20",
-                "currency": "$555.20"
+                "value": "545.00",
+                "currency": "$545.00"
             },
             "amountFinanced": {
                 "value": "30555.20",
@@ -402,8 +402,8 @@
                 "currency": "$10.20"
             },
             "riskFee": {
-                "value": "545.00",
-                "currency": "$545.00"
+                "value": "0.00",
+                "currency": "$0.00"
             }
         }
     ],

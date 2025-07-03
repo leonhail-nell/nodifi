@@ -20,6 +20,8 @@ interface Definitions
 
     public const float PPSR = 0;
 
+    public const float RISK_FEE = 0.0;
+
     public const float PRIVATE_SALE_ESTABLISHMENT_FEE = 500;
 
     public const float NON_HOMEOWNER_LOADING = 1.2;

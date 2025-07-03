@@ -11,4 +11,6 @@ interface Definitions
     public const float MONTHLY_ACCOUNT_FEE = 0;
 
     public const float PPSR = 0;
+
+    public const float RISK_FEE = 0.0;
 }

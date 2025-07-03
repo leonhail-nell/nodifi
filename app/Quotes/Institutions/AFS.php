@@ -102,7 +102,7 @@ class AFS extends Institution implements Definitions
             $output['variables'] = [
                 'ppsr' => self::PPSR,
                 'monthly_account_fee' => self::MONTHLY_ACCOUNT_FEE,
-                'setup_risk_fee' => $variables->getTotalActualLenderFees() - self::PPSR,
+                'setup_risk_fee' => self::CREDIT_SEARCH_FEE,
             ];
         } else {
             $output['quotable'] = 'No';

@@ -23,4 +23,6 @@ interface Definitions
     public const float PRIVATE_CHATTEL_MORTGAGE = 500;
 
     public const float PPSR = 0;
+
+    public const float RISK_FEE = 0.0;
 }

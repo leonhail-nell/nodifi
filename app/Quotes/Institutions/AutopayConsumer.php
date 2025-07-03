@@ -78,7 +78,7 @@ class AutopayConsumer extends Institution implements Definitions
             $output['variables'] = [
                 'ppsr' => static::PPSR,
                 'monthly_account_fee' => static::MONTHLY_ACCOUNT_FEE,
-                'setup_risk_fee' => $lenderFee - static::PPSR,
+                'setup_risk_fee' => self::RISK_FEE,
             ];
         } else {
             $output['quotable'] = 'No';

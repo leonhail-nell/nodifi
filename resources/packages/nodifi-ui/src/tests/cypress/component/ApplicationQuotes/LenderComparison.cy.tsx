@@ -59,7 +59,7 @@ describe('Lender Comparison', () => {
 
     cy.contains('td', 'Risk Fee').should('exist').siblings().should('have.text', selectedQuote?.riskFee?.currency);
 
-    cy.contains('td', 'PSSR Fee').should('exist').siblings().should('have.text', selectedQuote?.ppsrFee?.currency);
+    cy.contains('td', 'PPSR Fee').should('exist').siblings().should('have.text', selectedQuote?.ppsrFee?.currency);
   });
 
   it('can view lender knowledge drawer', () => {
