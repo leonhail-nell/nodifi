@@ -90,12 +90,14 @@ describe('Send Bank Statement Request', () => {
     cy.contains('No valid privacy statement.').should('not.exist');
     cy.contains('Existing access').should('not.exist');
     cy.contains('john.doe@test.com').click();
-    cy.contains('No valid privacy statement.').should('exist');
+    cy.contains('No valid privacy statement.').should('not.exist');
     cy.contains('Existing access').should('exist');
 
     cy.getByData('existing-access-radio-group').within(() => {
       cy.get('input').first().click();
     });
+
+    cy.contains('No valid privacy statement.').should('exist');
 
     cy.contains('180 Days').should('have.attr', 'aria-pressed', 'true');
     cy.contains('Business Entity').should('not.exist');

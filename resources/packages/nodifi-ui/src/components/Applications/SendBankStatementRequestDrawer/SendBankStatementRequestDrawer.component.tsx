@@ -334,6 +334,16 @@ export const SendBankStatementRequestDrawer = () => {
     [selectedIndividuals]
   );
 
+  const hasNotRecievedPrivacyConsent = useMemo(
+    () =>
+      requestTypeValue === BankStatementsEnumsRequestType.BusinessEntity
+        ? !selectedRecipient?.hasValidPrivacyStatement
+        : !!selectedIndividuals.filter(
+            (individual) => !recipientData?.find((recipient) => recipient.id === individual)?.hasValidPrivacyStatement
+          ).length,
+    [recipientData, requestTypeValue, selectedIndividuals, selectedRecipient]
+  );
+
   return (
     <BaseDrawer
       title={'Send Bank Statement Request'}
@@ -434,13 +444,19 @@ export const SendBankStatementRequestDrawer = () => {
             )}
           />
 
-          {selectedRecipient && !selectedRecipient.hasValidPrivacyStatement && (
+          {selectedRecipient && hasNotRecievedPrivacyConsent && (
             <Stack spacing={1}>
               <Alert severity="warning">
                 <AlertTitle>No valid privacy statement.</AlertTitle>
-                <Typography>
-                  Bank statement request can not be sent to an individual without a signed privacy statement.
-                </Typography>
+                {requestTypeValue === BankStatementsEnumsRequestType.BusinessEntity ? (
+                  <Typography>
+                    Bank statement request can not be sent to an individual without a signed privacy statement.
+                  </Typography>
+                ) : (
+                  <Typography>
+                    Bank statement request can not be sent for an individual without a signed privacy statement.
+                  </Typography>
+                )}
               </Alert>
               <FormControlLabel
                 sx={{ px: 2 }}
