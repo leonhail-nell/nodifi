@@ -16,6 +16,7 @@ use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FixedPayment;
 use App\Nodifi\Support\NormalisePaymentTerm;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 use InvalidArgumentException;
 
 class UpdateLoanDetails
@@ -115,7 +116,10 @@ class UpdateLoanDetails
 
     private function settlementDate(UpdateLoanDetailsData $data, Application $application): ?CarbonInterface
     {
-        return $application->status?->isClosedWon() ? $data->settlementDate : null;
+        if ($application->status?->isClosedWon()) {
+            return $data->settlementDate ?: Date::today();
+        }
+        return null;
     }
 
     private function requiredLoanAmount(UpdateLoanDetailsData $data, Application $application): float

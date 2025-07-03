@@ -17,6 +17,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -845,6 +847,128 @@ describe(UpdateLoanDetails::class, function () {
             )
         ))
             ->actual_required_loan_amount->toBe(21000.00);
+    });
+
+    it('sets settlement date to today when status is closed won', function () {
+        Date::setTestNow('2025-07-02');
+
+        $application = Loan::factory()->consumer()->withApplication()->create()->application;
+
+        $application->update([
+            'status' => ApplicationStatus::closedWon(),
+            'stage' => ApplicationStage::closedWon(),
+        ]);
+
+        $loan = $this->action->__invoke(
+            application: $application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ConsumerLoan,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
+                baseRate: null,
+                loanRate: null,
+                isEffectiveRateAdjusted: false,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
+                paymentTerms: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                settlementDate: null,
+                estimatedSettlement: null,
+                paymentTerm: 60,
+                paymentFrequency: Frequency::monthly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
+            )
+        );
+
+        expect($loan->application)
+            ->settlement_date->format('Y-m-d')->toBe('2025-07-02');
+    });
+
+    it('ignores settlement date update for non closed won status', function () {
+        Date::setTestNow('2025-07-02');
+
+        $application = Loan::factory()->consumer()->withApplication()->create()->application;
+
+        $application->update([
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::active(),
+        ]);
+
+        $loan = $this->action->__invoke(
+            application: Loan::factory()->consumer()->withApplication()->create()->application,
+            data: new UpdateLoanDetailsData(
+                productType: ProductType::ConsumerLoan,
+                requiredLoanAmount: null,
+                lender: null,
+                otherLender: null,
+                loanReference: null,
+                balloon: FixedPayment::amount(new Money(0), new Money(0)),
+                baseRate: null,
+                loanRate: null,
+                isEffectiveRateAdjusted: false,
+                brokerageMethod: BrokerageMethod::IncGstDollar,
+                brokerageAmountIncGst: new Money(),
+                brokerageAmountExGst: new Money(),
+                brokeragePercentageExGst: BigDecimal::zero(),
+                itcApplies: false,
+                paymentTerms: null,
+                regularRepayment: new Money(),
+                isRegularRepaymentAdjusted: false,
+                monthlyAccountFees: null,
+                saleType: null,
+                personalLoanReason: null,
+                lenderNotes: null,
+                establishmentFee: null,
+                establishmentFeeFinanced: null,
+                ppsrFee: null,
+                ppsrFeeFinanced: null,
+                riskFee: null,
+                riskFeeFinanced: null,
+                originationFee: null,
+                originationFeeFinanced: null,
+                otherBankFees: null,
+                otherBankFeesFinanced: null,
+                lenderRebate: null,
+                settlementDate: null,
+                estimatedSettlement: null,
+                paymentTerm: 60,
+                paymentFrequency: Frequency::monthly(),
+                isGstExempt: false,
+                gstFreeAmount: new Money(0),
+                isCarLoan: false,
+                lctApplies: false,
+                isFuelEfficient: false,
+            )
+        );
+
+        expect($loan->application)
+            ->settlement_date->toBeNull();
     });
 });
 
