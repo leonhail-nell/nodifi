@@ -9,6 +9,7 @@ import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, MenuItemP
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
 import { MouseEvent, ReactElement, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { ChangeApplicationOwnerDialog } from '..';
 import { Modal } from '../../constants';
 import {
   useApplication,
@@ -335,6 +336,7 @@ export const ApplicationHeaderMenu = ({
         open={isChangeApplicationTypeOpen}
       />
       <ChangeApplicationStatusDialog />
+      <ChangeApplicationOwnerDialog application={application} />
       <SendBankStatementRequestDrawer />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />

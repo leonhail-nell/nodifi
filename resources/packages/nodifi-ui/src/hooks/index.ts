@@ -25,6 +25,7 @@ export { useApplicationDetails } from './Applications/useApplicationDetails';
 export { useApplicationQuote } from './Applications/useApplicationQuote';
 export { useApplicationQuotes } from './Applications/useApplicationQuotes';
 export { useCalculatedLoanFields } from './Applications/useCalculatedLoanFields';
+export { useChangeApplicationOwner } from './Applications/useChangeApplicationOwner';
 export { useChangeApplicationStatus } from './Applications/useChangeApplicationStatus';
 export { useChangeApplicationType } from './Applications/useChangeApplicationType';
 export { useCheckPpsrAccess } from './Applications/useCheckPpsrAccess';

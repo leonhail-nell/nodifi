@@ -21,6 +21,7 @@ export * from './BidPreference.schema';
 export * from './BidSecondaryPreference.schema';
 export * from './BrokerageAndOriginationInvoice.schema';
 export * from './BrokerageAndOriginationInvoiceForm.schema';
+export * from './ChangeApplicationOwner.schema';
 export * from './ChangeApplicationStatus.schema';
 export * from './ChangeApplicationType.schema';
 export * from './CitizenshipInformation.schema';

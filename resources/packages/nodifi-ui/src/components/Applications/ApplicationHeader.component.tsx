@@ -51,6 +51,7 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
 
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openChangeApplicationStatus] = useModal(Modal.ChangeApplicationStatusDialog);
+  const [openChangeApplicationOwner] = useModal(Modal.ChangeApplicationOwnerDialog);
 
   const handleOpenMenu = useCallback((e: MouseEvent<HTMLElement>) => {
     e.stopPropagation();
@@ -171,6 +172,26 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
     [applicationData?.applicationUserContext?.isEditApplicationDisabled, handleClose, openChangeApplicationStatus]
   );
 
+  const handleEditOwner = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      if (
+        !!applicationData?.applicationUserContext?.isEditApplicationDisabled ||
+        !applicationData?.applicationUserContext?.canUpdateApplicationOwner
+      ) {
+        return;
+      }
+
+      openChangeApplicationOwner();
+      handleClose(e);
+    },
+    [
+      applicationData?.applicationUserContext?.canUpdateApplicationOwner,
+      applicationData?.applicationUserContext?.isEditApplicationDisabled,
+      handleClose,
+      openChangeApplicationOwner,
+    ]
+  );
+
   const applicationActionsMap = useMemo(
     () => [
       ...(showSubmitViaApiButton
@@ -257,7 +278,13 @@ export const ApplicationHeader = ({ application, ...rest }: ApplicationHeaderPro
           }
           actions={applicationActionsMap}
           subaction={
-            applicationData && <ApplicationStatusStage application={applicationData} onClick={handleEditStatus} />
+            applicationData && (
+              <ApplicationStatusStage
+                application={applicationData}
+                onClick={handleEditStatus}
+                onClickOwner={handleEditOwner}
+              />
+            )
           }
         />
         <ApplicationHeaderMenu anchor={anchorEl} handleClose={handleClose} />

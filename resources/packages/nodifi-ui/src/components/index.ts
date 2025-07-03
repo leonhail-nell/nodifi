@@ -43,6 +43,7 @@ export { AssetsAndLiabilitiesReadOnly } from './Applications/AssetsAndLiabilitie
 export { BankStatementDataDrawer } from './Applications/BankStatementDataDrawer/BankStatementDataDrawer.component';
 export { BidDocumentEditorForm } from './Applications/BidDocumentEditorForm.component';
 export { BusinessFinancials } from './Applications/BusinessFinancials.component';
+export { ChangeApplicationOwnerDialog } from './Applications/ChangeApplicationOwnerDialog.component';
 export { ChangeApplicationStatusDialog } from './Applications/ChangeApplicationStatusDialog.component';
 export { ChangeApplicationTypeDialog } from './Applications/ChangeApplicationTypeDialog.component';
 export { ConfigurePrintApplicationForBusinessApplicant } from './Applications/ConfigurePrintApplicationForBusinessApplicantDialog.component';

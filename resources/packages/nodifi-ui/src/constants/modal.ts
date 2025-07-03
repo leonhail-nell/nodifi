@@ -73,4 +73,5 @@ export const Modal = {
   SendBankStatementRequestDrawer: 'send-bank-statement-request-drawer',
   IllionInsightsDrawer: 'illion-insights-drawer',
   BankStatementDataDrawer: 'bank-statement-data-drawer',
+  ChangeApplicationOwnerDialog: 'change-application-owner-dialog',
 } as const;
