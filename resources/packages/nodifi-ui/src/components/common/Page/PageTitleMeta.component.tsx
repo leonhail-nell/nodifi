@@ -2,6 +2,7 @@ import { Children, ReactElement, ReactNode, useCallback, useEffect } from 'react
 
 interface PageTitleMetaProps {
   children: ReactNode;
+  showAppName?: boolean;
 }
 
 interface MetaProps {
@@ -10,18 +11,21 @@ interface MetaProps {
   [key: string]: string;
 }
 
-export const PageTitleMeta = ({ children }: PageTitleMetaProps) => {
+export const PageTitleMeta = ({ children, showAppName = true }: PageTitleMetaProps) => {
   const isReactElement = (child: ReactNode): child is ReactElement => {
     return child !== null && typeof child === 'object' && 'type' in child;
   };
 
-  const constructAppTitle = useCallback((title: string) => {
-    if (window.appConfig.appName) {
-      return `${title} | ${window.appConfig.appName}`;
-    } else {
-      return title;
-    }
-  }, []);
+  const constructAppTitle = useCallback(
+    (title: string) => {
+      if (window.appConfig.appName && showAppName) {
+        return `${title} | ${window.appConfig.appName}`;
+      } else {
+        return title;
+      }
+    },
+    [showAppName]
+  );
 
   useEffect(() => {
     Children.forEach(children, (child) => {

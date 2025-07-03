@@ -1,4 +1,5 @@
-import { Stack } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
+import { PageTitleMeta } from '@nodifi/ui';
 import { useCallback, useState } from 'react';
 import {
   BankStatementsBegin,
@@ -10,7 +11,6 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
-  PageTitle,
 } from '../../components';
 import { useStepper } from '../../hooks';
 
@@ -19,6 +19,7 @@ interface BankStatementsProps {
   centrelinkIframeUrl: string;
   individuals: string[];
   businesses: string[];
+  groupName?: string;
 }
 
 export const BankStatements = ({
@@ -26,6 +27,7 @@ export const BankStatements = ({
   centrelinkIframeUrl,
   individuals,
   businesses,
+  groupName,
 }: BankStatementsProps) => {
   const stepper = useStepper({
     begin: {},
@@ -60,7 +62,10 @@ export const BankStatements = ({
   return (
     <PageContainer size="sm">
       <PageHeader mt={0} mb={4}>
-        <PageTitle title={'Bank Statements Request'} />
+        <PageTitleMeta showAppName={false}>
+          <title>{`Bank Statements Request | ${groupName}`}</title>
+        </PageTitleMeta>
+        <Typography variant="h2">{'Bank Statements Request'}</Typography>
       </PageHeader>
 
       <PageContent>

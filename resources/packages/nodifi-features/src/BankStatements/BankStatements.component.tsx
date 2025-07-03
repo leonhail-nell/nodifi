@@ -76,6 +76,7 @@ export const BankStatements = ({
             centrelinkIframeUrl={centrelinkIframeUrl}
             individuals={individuals}
             businesses={businesses}
+            groupName={groupName}
           />
         </ClientExperiencePageLayout>
       )}
