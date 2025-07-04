@@ -36366,11 +36366,6 @@ parameters:
 			path: app/Providers/DataDogProvider.php
 
 		-
-			message: "#^Call to an undefined method Mockery\\\\ExpectationInterface\\|Mockery\\\\HigherOrderMessage\\:\\:withAnyArgs\\(\\)\\.$#"
-			count: 3
-			path: app/Providers/DuskServiceProvider.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Providers/EventServiceProvider.php

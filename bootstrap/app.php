@@ -85,7 +85,6 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
 
         $middleware->append([
-            \App\Http\Middleware\HandleBrowserTests::class,
             \App\Http\Middleware\ResolvePlatformContext::class,
         ]);
 

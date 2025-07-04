@@ -46,7 +46,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('nodifi.data', fn () => new NodifiData());
 
         if (! $this->app->environment('production', 'staging', 'review')) {
-            $this->app->register(DuskServiceProvider::class);
             $this->app->register(ParallelTestingProvider::class);
         }
     }
