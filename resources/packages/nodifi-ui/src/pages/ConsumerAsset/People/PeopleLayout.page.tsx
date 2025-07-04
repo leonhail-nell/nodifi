@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';
 import { PageContainer, PageHeader, PageTitle } from '../../../components';
 import { Modal } from '../../../constants';
-import { useApplicants, useApplication, useCurrentUser, useModal, usePerson } from '../../../hooks';
+import { useApplicants, useApplication, useModal, usePerson } from '../../../hooks';
 import { EquifaxThemeProvider } from '../../../themes';
 
 export const PeopleLayout = () => {
@@ -13,7 +13,6 @@ export const PeopleLayout = () => {
   const { data: applicants, isSuccess, isFetching } = useApplicants(application);
   const { data: applicationData } = useApplication(application);
   const { data: personData } = usePerson(application, person);
-  const { data: currentUser } = useCurrentUser();
 
   const [open] = useModal(Modal.EquifaxPersonReportDrawer);
 
@@ -23,8 +22,8 @@ export const PeopleLayout = () => {
   );
 
   const hasAvailableReports = useMemo(() => {
-    return (personData?.availableReports?.length ?? 0) > 0 && currentUser?.user?.features?.equifaxForApplications;
-  }, [currentUser?.user?.features?.equifaxForApplications, personData?.availableReports?.length]);
+    return (personData?.availableReports?.length ?? 0) > 0;
+  }, [personData?.availableReports?.length]);
 
   const peopleActionsMap = useMemo(
     () => [

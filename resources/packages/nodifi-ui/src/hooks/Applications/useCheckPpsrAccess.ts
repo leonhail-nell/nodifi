@@ -46,16 +46,8 @@ export const useCheckPpsrAccess = ({ kind, vin, hin, serialNumber, engineNumber 
   }, [collateralClass, vin, hin]);
 
   const accessPpsrReports = useMemo(() => {
-    return Boolean(
-      currentUser?.user?.defaultGroup?.canUseEquifax &&
-        collateralClass &&
-        currentUser?.user?.features?.equifaxForApplications
-    );
-  }, [
-    collateralClass,
-    currentUser?.user?.defaultGroup?.canUseEquifax,
-    currentUser?.user?.features?.equifaxForApplications,
-  ]);
+    return Boolean(currentUser?.user?.defaultGroup?.canUseEquifax && collateralClass);
+  }, [collateralClass, currentUser?.user?.defaultGroup?.canUseEquifax]);
 
   return {
     accessPpsrReports,

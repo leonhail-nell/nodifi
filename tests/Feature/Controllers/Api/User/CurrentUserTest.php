@@ -29,7 +29,6 @@ it('returns_the_user', function () {
                 'internalUserFeatures' => true,
                 'newSubmitViaApi' => false,
                 'bankStatements' => false,
-                'equifaxForApplications' => false,
                 'canCreateReferral' => false,
             ],
         ]);

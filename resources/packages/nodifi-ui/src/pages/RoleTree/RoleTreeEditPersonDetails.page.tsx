@@ -15,15 +15,7 @@ import {
   UnsavedChangesDialog,
 } from '../../components';
 import { IdInformationDefaultValues, Modal } from '../../constants';
-import {
-  useCurrentUser,
-  useDeleteAddress,
-  useModal,
-  useNode,
-  usePerson,
-  usePersonAddresses,
-  useUpdatePerson,
-} from '../../hooks';
+import { useDeleteAddress, useModal, useNode, usePerson, usePersonAddresses, useUpdatePerson } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../schemas';
 import { EquifaxThemeProvider } from '../../themes';
@@ -45,7 +37,6 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   const addresses = usePersonAddresses(application, node.data?.entity.id);
   const deleteAddress = useDeleteAddress();
   const { data: person, isSuccess, isFetching } = usePerson(application, node.data?.entity.id);
-  const { data: currentUser } = useCurrentUser();
 
   const [open] = useModal(Modal.EquifaxPersonReportDrawer);
 
@@ -123,8 +114,8 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   };
 
   const hasAvailableReports = useMemo(() => {
-    return (person?.availableReports?.length ?? 0) > 0 && currentUser?.user?.features?.equifaxForApplications;
-  }, [currentUser?.user?.features?.equifaxForApplications, person?.availableReports?.length]);
+    return (person?.availableReports?.length ?? 0) > 0;
+  }, [person?.availableReports?.length]);
 
   const peopleActionsMap = useMemo(
     () => [

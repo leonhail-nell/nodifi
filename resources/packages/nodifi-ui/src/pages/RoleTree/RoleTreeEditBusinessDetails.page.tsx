@@ -14,7 +14,7 @@ import {
 } from '../../components';
 import { EquifaxBusinessReportDrawer } from '../../components/Equifax/EquifaxBusinessReportDrawer.component';
 import { Modal } from '../../constants';
-import { useBusiness, useCurrentUser, useModal, useNode, useUpdateBusiness } from '../../hooks';
+import { useBusiness, useModal, useNode, useUpdateBusiness } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../schemas';
 import { EquifaxThemeProvider } from '../../themes';
@@ -34,7 +34,6 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
     onError: () => addNotification({ severity: 'error', title: 'Failed to save business details' }),
   });
   const { data: business, isSuccess, isFetching } = useBusiness(application, node.data?.entity.id);
-  const { data: currentUser } = useCurrentUser();
 
   const methods = useForm<CommercialEntitySchemaType>({
     resolver: zodResolver(commercialEntityFormSchema),
@@ -97,8 +96,8 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
   }, [isDirty, handleSubmit, updateBusiness, application, node.data?.entity.id]);
 
   const hasAvailableReports = useMemo(() => {
-    return (business?.availableReports?.length ?? 0) > 0 && currentUser?.user?.features?.equifaxForApplications;
-  }, [business?.availableReports?.length, currentUser?.user?.features?.equifaxForApplications]);
+    return (business?.availableReports?.length ?? 0) > 0;
+  }, [business?.availableReports?.length]);
 
   const businessActionsMap = useMemo(
     () => [

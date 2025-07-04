@@ -62,8 +62,4 @@ return [
     'bank_statements' => [
         'enabled' => env('FEATURE_BANK_STATEMENTS_ENABLED'),
     ],
-
-    'equifax_application_forms' => [
-        'enabled' => env('FEATURE_EQUIFAX_FOR_APPLICATION_ENABLED'),
-    ],
 ];
