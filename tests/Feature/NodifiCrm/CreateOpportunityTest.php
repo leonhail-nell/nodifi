@@ -12,6 +12,7 @@ use App\Models\Application\Lead;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\Form;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
 use App\NodifiCRM\Jobs\SyncApplicationEntities;
 use App\NodifiCRM\Jobs\SyncApplicationIndividuals;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
@@ -169,6 +170,7 @@ it('pushes a co-pilot application into NodifiCRM', function () {
         SyncApplicationEntities::class,
         SyncNoteToNodifiCrm::class,
         CreateFoldersForApplication::class,
+        PushAttributionToNodifiCRM::class,
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
@@ -359,11 +361,16 @@ it('pushes a co-pilot application into NodifiCRM', function () {
         return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
     });
 
+    Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
+        return $job->data->opportunity === '0059200000B4ZbxAAG';
+    });
+
     expect($application->assisterSubmissions()->count())->toBe(1);
 });
 
 it('creates a co-pilot application into the hubs NodifiCRM and creates a assister submission if done successfully', function () {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
         SyncApplicationToNodifiCrm::class,
         SyncTRODataToNodifiCrm::class,
         SyncApplicationEntities::class,
@@ -558,6 +565,10 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
         return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
     });
 
+    Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
+        return $job->data->opportunity === '0059200000B4ZbxAAG';
+    });
+
     expect($application->assisterSubmissions()->count())
         ->toBe(1)
         ->and($application->assisterSubmissions()->first())
@@ -566,6 +577,7 @@ it('creates a co-pilot application into the hubs NodifiCRM and creates a assiste
 
 it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer tick flick and sync relevant individuals on application', function () {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
         SyncApplicationToNodifiCrm::class,
         SyncTRODataToNodifiCrm::class,
         SyncApplicationIndividuals::class,
@@ -756,6 +768,10 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
     });
     Queue::assertNotPushed(SyncApplicationEntities::class);
 
+    Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
+        return $job->data->opportunity === '0059200000B4ZbxAAG';
+    });
+
     expect($application->assisterSubmissions()->count())
         ->toBe(0);
 
@@ -764,6 +780,7 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM consumer t
 
 it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial tick flick and sync relevant entities on application', function () {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
         SyncApplicationToNodifiCrm::class,
         SyncTRODataToNodifiCrm::class,
         SyncApplicationIndividuals::class,
@@ -953,6 +970,10 @@ it('creates an opportunity in NodifiCRM when comes through as a MyCRM commercial
         return $job->application->is($application) && $job->opportunityId === '0059200000B4ZbxAAG';
     });
     Queue::assertNotPushed(SyncApplicationIndividuals::class);
+
+    Queue::assertPushed(PushAttributionToNodifiCRM::class, function ($job) {
+        return $job->data->opportunity === '0059200000B4ZbxAAG';
+    });
 
     expect($application->assisterSubmissions()->count())
         ->toBe(0);

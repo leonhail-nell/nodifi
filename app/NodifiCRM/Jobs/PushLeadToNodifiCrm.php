@@ -11,6 +11,7 @@ use App\Models\Application\Lead;
 use App\Models\Application\Note;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
+use App\NodifiCRM\Data\AttributionData;
 use Exception;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -145,6 +146,12 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                 ]);
 
                 SyncNoteToNodifiCrm::dispatch($this->lead->application, $note);
+
+                PushAttributionToNodifiCRM::dispatch(AttributionData::fromLeadAndIntroducer(
+                    lead: $this->lead,
+                    introducerAccount: $data['IntroducerAccount__c'] ?? null,
+                    introducerContact: $data['Introducer__c'] ?? null,
+                ));
             } else {
                 Log::info('Lead not pushed to NodifiCRM', ['response' => $response]);
             }

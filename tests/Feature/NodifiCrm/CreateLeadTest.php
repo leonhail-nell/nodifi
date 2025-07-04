@@ -11,6 +11,8 @@ use App\Models\Application\Note;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Form;
+use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
+use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncIntroducer;
 use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
@@ -38,6 +40,7 @@ beforeEach(function () {
 
 it('pushes a lead into salesforce', function () {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
         SyncTRODataToNodifiCrm::class,
         SyncApplicationToNodifiCrm::class,
         CreateFoldersForApplication::class,
@@ -121,6 +124,10 @@ it('pushes a lead into salesforce', function () {
 });
 
 it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
+    Queue::fake([
+        PushLeadToNodifiCrm::class,
+    ]);
+
     $this->mockForrest(function (MockInterface $mock) {
         $mock->shouldNotHaveBeenCalled();
     });
@@ -132,6 +139,8 @@ it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
         'person_1_last_name' => 'Ruecker',
         'person_1_mobile' => '0400000000',
     ]);
+
+    Queue::assertNotPushed(PushLeadToNodifiCrm::class);
 });
 
 it('pushes a lead with no found owner user from SF', function (array $query) {
@@ -234,6 +243,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
 
 it('will use the lead purchase price if there is not loan amount on the loan resource for Asset Finance Exchange', function () {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
     ]);
 
@@ -318,6 +328,7 @@ it('will use the lead purchase price if there is not loan amount on the loan res
 
 it('will set the state value from the introducer for both the Account & Contact when from Asset Finance Exchange', function (?AuState $expectedAccountState, ?AuState $expectedContactState) {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
     ]);
 
@@ -533,6 +544,7 @@ it('will set the state value from the introducer for both the Account & Contact 
 
 it('will append the purchase kind to the notes if the notes do not exists', function () {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
         SyncIntroducer::class,
     ]);
@@ -682,6 +694,10 @@ it('will append the purchase kind to the notes if the notes do not exists', func
             && $job->brokerNote->subject === 'Submission Notes'
             && $job->brokerNote->content === sprintf('Loan Purpose: %s', Purchase::horseFloat()->label);
     });
+
+    Queue::assertPushed(PushAttributionToNodifiCRM::class, function (PushAttributionToNodifiCRM $job) {
+        return $job->data->lead === 'abc123DEf';
+    });
 });
 
 it('does not create the lead in NodifiCRM when from an assister submission hub', function () {
@@ -725,6 +741,7 @@ it('does not create the lead in NodifiCRM when from an assister submission hub',
 it('will not throw an undefined error if introducer default group has no referral agreement executor', function () {
     Queue::fake([
         SyncNoteToNodifiCrm::class,
+        PushAttributionToNodifiCRM::class,
     ]);
 
     $this->mockForrest(function (MockInterface $mock) {
@@ -925,10 +942,15 @@ it('will not throw an undefined error if introducer default group has no referra
     assertDatabaseHas(Lead::class, [
         'nodifi_crm_reference' => 'abc123DEf',
     ]);
+
+    Queue::assertPushed(PushAttributionToNodifiCRM::class, function (PushAttributionToNodifiCRM $job) {
+        return $job->data->lead === 'abc123DEf';
+    });
 });
 
 it('will use the nodificrm_id on an introducer user and group without triggering the sync introducer job if explicitly set in Nodifi', function () {
     Queue::fake([
+        PushAttributionToNodifiCRM::class,
         SyncNoteToNodifiCrm::class,
         SyncIntroducer::class,
     ]);
@@ -1037,4 +1059,7 @@ it('will use the nodificrm_id on an introducer user and group without triggering
     ]);
 
     Queue::assertNotPushed(SyncIntroducer::class);
+    Queue::assertPushed(PushAttributionToNodifiCRM::class, function (PushAttributionToNodifiCRM $job) {
+        return $job->data->lead === 'abc123DEf';
+    });
 });

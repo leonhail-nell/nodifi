@@ -9,6 +9,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
+use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
 use App\NodifiCRM\Jobs\SyncNoteToNodifiCrm;
 use App\User;
 use Illuminate\Support\Facades\Queue;
@@ -140,6 +141,7 @@ NOTES;
 
     Queue::fake([
         SyncNoteToNodifiCrm::class,
+        PushAttributionToNodifiCRM::class,
     ]);
 
     postJson(

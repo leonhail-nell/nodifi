@@ -7,6 +7,7 @@ use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\Salesforce\Salesforce;
 use App\NodifiCRM\Data\TROGenerator;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
+use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
 use App\NodifiCRM\Jobs\PushLeadToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncApplicationEntities;
 use App\NodifiCRM\Jobs\SyncApplicationIndividuals;
@@ -90,6 +91,7 @@ class SalesforceServiceProvider extends ServiceProvider
             SyncApplicationToNodifiCrm::class => 'forrest.nodificrm',
             PushApplicationToNodifiCrm::class => 'forrest.nodificrm',
             PushLeadToNodifiCrm::class => 'forrest.nodificrm',
+            PushAttributionToNodifiCRM::class => 'forrest.nodificrm',
             CreateEngagementForApplication::class => 'forrest.levin',
             PushLeadToPSP::class => 'forrest.psp',
             NodifiCRMSyncIntroducer::class => 'forrest.nodificrm',

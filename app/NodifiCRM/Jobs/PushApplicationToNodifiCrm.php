@@ -12,6 +12,7 @@ use App\Models\Application\Note;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\Nodifi\Enum\Values\Assister as AssisterEnum;
+use App\NodifiCRM\Data\AttributionData;
 use App\NodifiCRM\Data\CoPilot;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
@@ -88,9 +89,16 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
                         'public' => true,
                         'created_by_id' => $this->application->referredBy->id,
                     ]);
-
                     SyncNoteToNodifiCrm::dispatch($this->application, $note);
                 }
+
+                PushAttributionToNodifiCRM::dispatch(
+                    AttributionData::fromApplicationIntroducerAndOpportunity(
+                        application: $this->application,
+                        introducerAccount: $introducerAccountId,
+                        introducerContact: $introducerContactId,
+                        opportunity: $opportunityId,
+                    ));
 
                 match (true) {
                     $this->application->isCoPilot() => $this->handleCoPilotOpportunity($opportunityId, $assisterId),
