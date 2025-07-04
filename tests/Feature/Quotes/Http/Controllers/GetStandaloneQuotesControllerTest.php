@@ -44,12 +44,16 @@ describe(GetStandaloneQuotesController::class, function () {
                 'user_id' => $this->user->id,
             ]);
 
+        Date::setTestNow('2025-04-29');
+
         Calculator::factory()
             ->amortisation()
             ->for($this->user)
             ->create([
                 'application_id' => null,
             ]);
+
+        Date::setTestNow('2025-04-30');
 
         getJson(route('api.v2.standalone-quotes.index', [
             'page' => 0,
@@ -73,7 +77,7 @@ describe(GetStandaloneQuotesController::class, function () {
                     ->loanAmount->value->toBe('67000.00')
                     ->balloon->value->toBe('10000.00')
                     ->term->toBe('60 Months')
-                    ->createdAt->toBe('30/04/2025')
+                    ->createdAt->toBe('29/04/2025')
                     ->source->toBe(QuoteSourceType::LoanCalculator->value);
             });
     });
@@ -152,6 +156,7 @@ describe(GetStandaloneQuotesController::class, function () {
 
     it('returns data accessible to user', function () {
         Passport::actingAs($this->user);
+        Date::setTestNow('2025-02-02');
 
         $quote = QuoteSetting::factory()
             ->secured()
@@ -165,10 +170,14 @@ describe(GetStandaloneQuotesController::class, function () {
                 'user_id' => User::factory()->active()->create()->id,
             ]);
 
+        Date::setTestNow('2025-02-01');
+
         $calc = Calculator::factory()
             ->amortisation()
             ->for($this->user)
             ->create(['application_id' => null]);
+
+        Date::setTestNow('2025-02-02');
 
         Calculator::factory()
             ->amortisation()
