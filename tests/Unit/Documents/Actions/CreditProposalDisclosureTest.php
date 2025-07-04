@@ -6,7 +6,6 @@ namespace Tests\Unit\Documents;
 
 use App\Documents\Actions;
 use App\Enums\LenderSlug;
-use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Lender;
@@ -15,7 +14,6 @@ use App\Models\Application\Person;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\User;
 use Illuminate\Support\Facades\Date;
-use Laravel\Pennant\Feature;
 use RuntimeException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -30,8 +28,6 @@ beforeEach(function () {
 });
 
 it('throws if mycrm_id is missing for the owner of the application', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     $application = Application::factory()->create([
         'owner_user_id' => User::factory()->create(),
     ]);
@@ -45,8 +41,6 @@ it('throws if mycrm_id is missing for the owner of the application', function ()
 })->throws(RuntimeException::class);
 
 it('gets data from mycrm and generates a credit proposal disclosure document', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
@@ -137,8 +131,6 @@ it('gets data from mycrm and generates a credit proposal disclosure document', f
 });
 
 it('add origination fee on finance amount if origination fee financed', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),

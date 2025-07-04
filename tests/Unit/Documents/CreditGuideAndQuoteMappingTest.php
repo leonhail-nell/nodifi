@@ -7,14 +7,12 @@ namespace Tests\Unit\Documents;
 use App\Data\Groups\GroupSettingsData;
 use App\Documents\Actions\CreditGuideAndQuote;
 use App\Documents\Exceptions\DocumentGenerationFailed;
-use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\User;
 use Illuminate\Support\Facades\Date;
-use Laravel\Pennant\Feature;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
@@ -36,8 +34,6 @@ beforeEach(function () {
 });
 
 it('gets data from mycrm and generates a credit guide and quote', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
@@ -76,8 +72,6 @@ it('gets data from mycrm and generates a credit guide and quote', function () {
 });
 
 it('throws if top six lenders not set on user', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
@@ -109,8 +103,6 @@ it('throws if top six lenders not set on user', function () {
 })->expectException(DocumentGenerationFailed::class);
 
 it('throws if not all top six lenders are set', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),

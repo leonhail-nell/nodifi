@@ -4,18 +4,21 @@ declare(strict_types=1);
 
 use App\Events\Application\Updated;
 use App\Events\Bid\GeneratedPdf;
-use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\ApplicationBidToGoogleSheet;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
+use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\User;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Event;
 use Laravel\Passport\Passport;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksGuzzle;
-use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
+use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
 uses(
@@ -27,7 +30,10 @@ uses(
 it('can run the bid pdf service', function () {
     Event::fake([GeneratedPdf::class, Updated::class]);
 
-    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+    Saloon::fake([
+        GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+        GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+    ]);
 
     /** @var \App\User $user */
     Passport::actingAs($user = User::factory()->active()->create([
@@ -37,10 +43,6 @@ it('can run the bid pdf service', function () {
     /** @var \App\Models\Application\Application $application */
     $application = Application::factory()->consumerIndividual()->create([
         'owner_user_id' => $user->id,
-    ]);
-
-    $user->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
     ]);
 
     $bid = $application->bid()->save(
@@ -78,16 +80,10 @@ it('should dispatch application bid to google sheet job', function () {
 
     Bus::fake();
 
-    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
-
     /** @var \App\User $user */
     Passport::actingAs($user = User::factory()->active()->create([
         'username' => 'testing.bidbroker.065099',
     ]));
-
-    $user->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
-    ]);
 
     /** @var \App\Models\Application\Application $application */
     $application = Application::factory()->consumerIndividual()->create([

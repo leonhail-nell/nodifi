@@ -23,7 +23,6 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\User;
 use Laravel\Passport\Passport;
-use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
@@ -53,63 +52,16 @@ describe(SendBidController::class, function () {
     it('dispatches send bid document event and returns uri', function () {
         Queue::fake();
 
-        $this->instance(
-            SalesforceDataController::class,
-            Mockery::mock(SalesforceDataController::class, function (MockInterface $mock) {
-                $mock->shouldReceive('getBrokerId')->andReturn('123');
-                $mock->shouldReceive('fetchBrokerContactById')->andReturn([0 => (object) ['Id' => '123']]);
-                $mock->shouldReceive('fetchReferralCompanyContactById')->andReturn([
-                    (object) [
-                        'Id' => '123',
-                        'Contact_Email1__c' => '123.company@nodifi.test',
-                        'Partner_Name__c' => 'Test Company',
-                        'Contact_First_Name__c' => 'Test',
-                        'Contact_Last_Name__c' => 'Company-Contact',
-                        'Contact_Mobile1__c' => '0400000000',
-                        'Nodifi_Tenancy__c' => 'Nodifi Test',
-                        'Nodifi_User_Role__c' => 'Tester',
-                        'Partner__c' => 'Nodifi Partner',
-                        'Associated_Account__c' => 'Nodifi Associate',
-                        'Active__c' => 1,
-                        'Partner_Contact_Reference_Number1__c' => 'TEST123',
-                        'Credit_Rep_or_Employee__c' => null,
-                        'ACR_Number__c' => '45678',
-                        'Relationship_Type__c' => null,
-                    ],
-                ]);
-                $mock->shouldReceive('fetchPartnerById')->andReturn([
-                    (object) [
-                        'Id' => '123',
-                        'Name' => 'Test Partner',
-                        'Legal_Entity_Name__c' => 'Test Partner Pty Ltd',
-                        'Full_Address__c' => '1/262 Marion Road, Netley SA 5037',
-                        'Credit_Authority_Type__c' => 'Yes',
-                        'Credit_Authority_Number__c' => 'CAN123',
-                        'Partner_ABN1__c' => '12345678901',
-                        'Licensee__c' => 'Yes',
-                        'Licensee_Name__c' => 'Test Partner',
-                        'Licensee_Full_Address__c' => '1/262 Marion Road, Netley SA 5037',
-                        'Licensee_ACL__c' => 'Test License Number',
-                        'Licensee_ABN__c' => null,
-                        'Licensee_Email__c' => null,
-                        'BrandingColour_Primary__c' => null,
-                        'LogoURL__c' => null,
-                    ],
-                ]);
-                $mock->shouldReceive('fetchLegalEntityName')->andReturn([0 => (object) ['Name' => 'Bobs Finance']]);
-                $mock->shouldReceive('fetchAccountById')->andReturn([
-                    (object) [
-                        'Name' => 'Testy Test',
-                        'FirstName' => 'Testy',
-                        'LastName' => 'Test',
-                    ],
-                ]);
-            })
-        );
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
 
         $this->resolveActor('user')->update([
             'first_name' => 'John',
             'last_name' => 'Doe',
+            'mycrm_id' => '123456',
         ]);
 
         $actor = $this->resolveActor('user');
@@ -117,6 +69,10 @@ describe(SendBidController::class, function () {
         $group = tap(Group::factory()->create([
             'abn' => '22233445566',
             'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
         ]), fn (Group $group) => $group->users()->attach($actor));
 
         $application = Application::factory()
@@ -246,10 +202,6 @@ describe(SendBidController::class, function () {
             'actual_monthly_payments' => 1234,
         ]);
 
-        $application->loan_writer->userSetting->update([
-            'can_use_document_data_via_mycrm' => true,
-        ]);
-
         $bid = $application->bid()->save(
             Bid::factory()->make()->forceFill([
                 'application_id' => $application->id,
@@ -318,7 +270,11 @@ describe(SendBidController::class, function () {
     it('returns bad request if no bid exists on application', function () {
         Queue::fake();
 
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
 
         $application = Application::factory()
             ->consumerIndividual()
@@ -336,16 +292,33 @@ describe(SendBidController::class, function () {
     it('returns bad request if no alternative bid lender exists on application', function () {
         Queue::fake();
 
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
+
+        $actor = $this->resolveActor('user');
+
+        $actor->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
+
+        $group = tap(Group::factory()->create([
+            'abn' => '22233445566',
+            'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
+        ]), fn (Group $group) => $group->users()->attach($actor));
 
         $application = Application::factory()
             ->consumerIndividual()
-            ->owned($actor = $this->resolveActor('user'))
+            ->owned($actor)
             ->create();
-
-        $application->loan_writer->userSetting->update([
-            'can_use_document_data_via_mycrm' => false,
-        ]);
 
         $bid = $application->bid()->save(
             Bid::factory()->make()->forceFill([
@@ -365,55 +338,6 @@ describe(SendBidController::class, function () {
             'application' => $application->guid,
         ]))
             ->assertUnprocessable();
-    });
-
-    it('returns errors when data missing via salesforce', function () {
-        Queue::fake();
-
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
-
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->owned($actor = $this->resolveActor('user'))
-            ->create();
-
-        $application->loan_writer->userSetting->update([
-            'can_use_document_data_via_mycrm' => false,
-        ]);
-
-        $bid = $application->bid()->save(
-            Bid::factory()->make()->forceFill([
-                'application_id' => $application->id,
-            ])
-        );
-
-        $bid->bidLenders()->save(
-            BidLender::factory()->make([
-                'lender_name' => 'Plenti',
-            ])
-        );
-
-        $bid->bidLenders()->save(
-            BidLender::factory()->alternative()->make([
-                'lender_name' => 'Macquarie',
-            ])
-        );
-
-        Passport::actingAs($actor);
-
-        postJson(route('api.v2.applications.enablement.bid.send', [
-            'application' => $application->guid,
-        ]))
-            ->assertUnprocessable()
-            ->assertValidationFields(
-                'broker.brokerGroup.creditAuthDetails',
-                'broker.brokerGroup.legalEntityName',
-                'preferencesAndPriorities.preferences.preferredSettlement',
-                'preferencesAndPriorities.preferences.additionalPayments',
-                'primaryLender.lender.name',
-            );
-
-        Queue::assertNotPushed(SendBidDocumentToSign::class);
     });
 
     it('returns errors when data missing via mycrm', function () {
@@ -439,10 +363,6 @@ describe(SendBidController::class, function () {
             ->consumerIndividual()
             ->owned($user)
             ->create();
-
-        $application->loan_writer->userSetting->update([
-            'can_use_document_data_via_mycrm' => true,
-        ]);
 
         $bid = $application->bid()->save(
             Bid::factory()->make()->forceFill([
@@ -480,70 +400,27 @@ describe(SendBidController::class, function () {
     it('returns errors when monthly payment is not set or equal to 0 for both primary and secondary lender', function () {
         Queue::fake();
 
-        $this->instance(
-            SalesforceDataController::class,
-            Mockery::mock(SalesforceDataController::class, function (MockInterface $mock) {
-                $mock->shouldReceive('getBrokerId')->andReturn('123');
-                $mock->shouldReceive('fetchBrokerContactById')->andReturn([0 => (object) ['Id' => '123']]);
-                $mock->shouldReceive('fetchReferralCompanyContactById')->andReturn([
-                    (object) [
-                        'Id' => '123',
-                        'Contact_Email1__c' => '123.company@nodifi.test',
-                        'Partner_Name__c' => 'Test Company',
-                        'Contact_First_Name__c' => 'Test',
-                        'Contact_Last_Name__c' => 'Company-Contact',
-                        'Contact_Mobile1__c' => '0400000000',
-                        'Nodifi_Tenancy__c' => 'Nodifi Test',
-                        'Nodifi_User_Role__c' => 'Tester',
-                        'Partner__c' => 'Nodifi Partner',
-                        'Associated_Account__c' => 'Nodifi Associate',
-                        'Active__c' => 1,
-                        'Partner_Contact_Reference_Number1__c' => 'TEST123',
-                        'Credit_Rep_or_Employee__c' => null,
-                        'ACR_Number__c' => '45678',
-                        'Relationship_Type__c' => null,
-                    ],
-                ]);
-                $mock->shouldReceive('fetchPartnerById')->andReturn([
-                    (object) [
-                        'Id' => '123',
-                        'Name' => 'Test Partner',
-                        'Legal_Entity_Name__c' => 'Test Partner Pty Ltd',
-                        'Full_Address__c' => '1/262 Marion Road, Netley SA 5037',
-                        'Credit_Authority_Type__c' => 'Yes',
-                        'Credit_Authority_Number__c' => 'CAN123',
-                        'Partner_ABN1__c' => '12345678901',
-                        'Licensee__c' => 'Yes',
-                        'Licensee_Name__c' => 'Test Partner',
-                        'Licensee_Full_Address__c' => '1/262 Marion Road, Netley SA 5037',
-                        'Licensee_ACL__c' => 'Test License Number',
-                        'Licensee_ABN__c' => null,
-                        'Licensee_Email__c' => null,
-                        'BrandingColour_Primary__c' => null,
-                        'LogoURL__c' => null,
-                    ],
-                ]);
-                $mock->shouldReceive('fetchLegalEntityName')->andReturn([0 => (object) ['Name' => 'Bobs Finance']]);
-                $mock->shouldReceive('fetchAccountById')->andReturn([
-                    (object) [
-                        'Name' => 'Testy Test',
-                        'FirstName' => 'Testy',
-                        'LastName' => 'Test',
-                    ],
-                ]);
-            })
-        );
-
-        $this->resolveActor('user')->update([
-            'first_name' => 'John',
-            'last_name' => 'Doe',
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
         $actor = $this->resolveActor('user');
 
+        $actor->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
+
         $group = tap(Group::factory()->create([
             'abn' => '22233445566',
             'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
         ]), fn (Group $group) => $group->users()->attach($actor));
 
         $application = Application::factory()
@@ -556,10 +433,6 @@ describe(SendBidController::class, function () {
         $application->loan()->update([
             'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
             'actual_monthly_payments' => null,
-        ]);
-
-        $application->loan_writer->userSetting->update([
-            'can_use_document_data_via_mycrm' => false,
         ]);
 
         $bid = $application->bid()->save(
@@ -617,24 +490,51 @@ describe(SendBidController::class, function () {
     it('requires preferred balloon when not personal loan', function () {
         Queue::fake();
 
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
+
+        $actor = $this->resolveActor('user');
+
+        $actor->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
+
+        $group = tap(Group::factory()->create([
+            'abn' => '22233445566',
+            'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
+        ]), fn (Group $group) => $group->users()->attach($actor));
 
         $application = Application::factory()
             ->consumerIndividual()
-            ->owned($actor = $this->resolveActor('user'))
-            ->create();
+            ->owned($actor)
+            ->create([
+                'group_id' => $group->id,
+            ]);
 
         $application->loan->update([
             'requested_balloon' => null,
         ]);
 
-        $application->loan_writer->userSetting->update([
-            'can_use_document_data_via_mycrm' => false,
+        $application->loan()->update([
+            'actual_term_months' => 27,
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
+            'actual_monthly_payments' => 1234,
         ]);
 
         $bid = $application->bid()->save(
             Bid::factory()->make()->forceFill([
                 'application_id' => $application->id,
+                'client_additional_payments' => YesNo::Yes->value,
+                'client_settlement' => Settlement::Days7->value,
             ])
         );
 
@@ -647,6 +547,7 @@ describe(SendBidController::class, function () {
         $bid->bidLenders()->save(
             BidLender::factory()->alternative()->make([
                 'lender_name' => 'Macquarie',
+                'monthly_payment' => 1234,
             ])
         );
 
@@ -657,12 +558,7 @@ describe(SendBidController::class, function () {
         ]))
             ->assertUnprocessable()
             ->assertValidationFields(
-                'broker.brokerGroup.creditAuthDetails',
-                'broker.brokerGroup.legalEntityName',
-                'preferencesAndPriorities.preferences.preferredSettlement',
-                'preferencesAndPriorities.preferences.additionalPayments',
                 'preferencesAndPriorities.preferences.preferredBalloon',
-                'primaryLender.lender.name',
             );
 
         Queue::assertNotPushed(SendBidDocumentToSign::class);
@@ -671,25 +567,47 @@ describe(SendBidController::class, function () {
     it('does not require preferred balloon when app loan type === personal loan', function () {
         Queue::fake();
 
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
+
+        $actor = $this->resolveActor('user');
+
+        $actor->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
+
+        $group = tap(Group::factory()->create([
+            'abn' => '22233445566',
+            'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
+        ]), fn (Group $group) => $group->users()->attach($actor));
 
         $application = Application::factory()
             ->consumerIndividual()
-            ->owned($actor = $this->resolveActor('user'))
-            ->create();
+            ->owned($actor)
+            ->create([
+                'group_id' => $group->id,
+            ]);
 
-        $application->loan->save([
+        $application->loan->update([
             'loan_type' => LoanType::unsecured()->value,
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
             'requested_balloon' => null,
-        ]);
-
-        $application->loan_writer->userSetting->update([
-            'can_use_document_data_via_mycrm' => false,
         ]);
 
         $bid = $application->bid()->save(
             Bid::factory()->make()->forceFill([
                 'application_id' => $application->id,
+                'client_additional_payments' => YesNo::Yes->value,
+                'client_settlement' => Settlement::Days7->value,
             ])
         );
 
@@ -710,31 +628,35 @@ describe(SendBidController::class, function () {
         postJson(route('api.v2.applications.enablement.bid.send', [
             'application' => $application->guid,
         ]))
-            ->assertUnprocessable()
-            ->assertValidationFields(
-                'broker.brokerGroup.creditAuthDetails',
-                'broker.brokerGroup.legalEntityName',
-                'preferencesAndPriorities.preferences.preferredSettlement',
-                'preferencesAndPriorities.preferences.additionalPayments',
-                'primaryLender.lender.name',
-            );
+            ->assertCreated();
 
-        Queue::assertNotPushed(SendBidDocumentToSign::class);
+        Queue::assertPushed(SendBidDocumentToSign::class);
     });
 
     it('requires all liabilities to have an amount and frequency', function () {
         Queue::fake();
 
-        $this->resolveActor('user')->update([
-            'first_name' => 'John',
-            'last_name' => 'Doe',
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
         ]);
 
         $actor = $this->resolveActor('user');
 
+        $actor->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
+
         $group = tap(Group::factory()->create([
             'abn' => '22233445566',
             'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
         ]), fn (Group $group) => $group->users()->attach($actor));
 
         $application = Application::factory()
@@ -748,10 +670,6 @@ describe(SendBidController::class, function () {
             'actual_term_months' => 27,
             'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
             'actual_monthly_payments' => 1234,
-        ]);
-
-        $application->loan_writer->userSetting->update([
-            'can_use_document_data_via_mycrm' => false,
         ]);
 
         $bid = $application->bid()->save(
@@ -819,24 +737,34 @@ describe(SendBidController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
-                'broker.brokerGroup.creditAuthDetails',
-                'broker.brokerGroup.legalEntityName',
                 'liabilityPaymentFrequencies',
             );
     });
 
     it('validates secondary applicant address', function () {
         Queue::fake();
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->owned($actor = $this->resolveActor('user'))
-            ->create();
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
+
+        $actor = $this->resolveActor('user');
+
+        $actor->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
 
         $group = tap(Group::factory()->create([
             'abn' => '22233445566',
             'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
         ]), fn (Group $group) => $group->users()->attach($actor));
 
         $application = Application::factory()
@@ -845,6 +773,12 @@ describe(SendBidController::class, function () {
             ->create([
                 'group_id' => $group->id,
             ]);
+
+        $application->loan()->update([
+            'actual_term_months' => 27,
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
+            'actual_monthly_payments' => 1234,
+        ]);
 
         $secondaryPerson = $application->people()->save(
             Person::factory()->secondaryPerson()->make()
@@ -915,8 +849,6 @@ describe(SendBidController::class, function () {
         )
             ->assertUnprocessable()
             ->assertValidationFields(
-                'broker.brokerGroup.creditAuthDetails',
-                'broker.brokerGroup.legalEntityName',
                 'applicationParties.1.currentAddress',
             );
 

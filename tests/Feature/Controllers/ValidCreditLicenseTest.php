@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\PrivacyDisclosures;
 
-use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\MyCRM\Requests\Brokers\GetBrokerLicenseRequest;
 use App\User;
-use Feature;
 use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -27,18 +25,6 @@ uses(
 
 beforeEach(fn () => Passport::actingAs($this->resolveActor('admin')));
 
-it('shows the current privacy disclosure for a person', function () {
-    $this->mockPartnerLookup('partner_credit_rep', 'PLAN.070543', 'a4F9p00000b7kqQEAQ', 'a489p0000006G8XAAU');
-
-    $this->travelTo('2023-11-22 16:40:00');
-
-    $this
-        ->getJson(route('applications.valid-credit-license', [
-            createPerson()->application,
-        ]))
-        ->assertOk();
-});
-
 it('handles error if insufficient details', function () {
     $this->travelTo('2023-11-22 16:40:00');
 
@@ -49,19 +35,7 @@ it('handles error if insufficient details', function () {
         ->assertStatus(Response::HTTP_BAD_REQUEST);
 });
 
-it('handles type error with incomplete SF data', function () {
-    $this->mockPartnerLookup('incomplete_credit_license', 'LMAF.069697', 'a4F9p00000V2iw9EAB', 'a489p0000004o4fAAA');
-
-    $this
-        ->getJson(route('applications.valid-credit-license', [
-            createPerson('LMAF.069697')->application,
-        ]))
-        ->assertStatus(Response::HTTP_BAD_REQUEST);
-});
-
 it('throws when no mycrm_id exists', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     $person = tap(createPerson(), function (Person $person) {
         $person->update([
             'mycrm_id' => null,
@@ -76,8 +50,6 @@ it('throws when no mycrm_id exists', function () {
 });
 
 it('handles checking for a valid credit license in mycrm', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
@@ -91,8 +63,6 @@ it('handles checking for a valid credit license in mycrm', function () {
 });
 
 it('throws when the mycrm api returns an error', function () {
-    Feature::define(DocumentDataViaMyCRM::class, true);
-
     Saloon::fake([
         GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
         GetBrokerLicenseRequest::class => MockResponse::make(
@@ -112,10 +82,6 @@ function createPerson(string $username = 'PLAN.070543')
     $user = User::factory()->create([
         'username' => $username,
         'mycrm_id' => '1234567890',
-    ]);
-
-    $user->userSetting->update([
-        'can_use_document_data_via_mycrm' => false,
     ]);
 
     /** @var \App\Models\Application\Person */

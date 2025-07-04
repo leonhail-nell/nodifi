@@ -3,13 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Documents\Actions\BuildBestInterestDutyDocument;
-use App\Features\DocumentDataViaMyCRM;
 use App\Models\Application\Application;
-use App\Models\Salesforce\CreditAuthorityType;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\BidPDF;
-use Feature;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 use PDF;
 use RuntimeException;
@@ -65,8 +61,6 @@ class BidPDFController extends Controller
         $pdfData['broker'] = self::getFromExternal('broker', $application);
         $pdfData['loan_product'] = self::getLoanProductName($application);
 
-        abort_if(self::creditRepresentativeHasNoLicensee($pdfData['broker']['licensee'] ?? [], $pdfData['broker']['creditType']), Response::HTTP_UNPROCESSABLE_ENTITY, 'No licensee configured for Broker');
-
         //    dd($pdfData); // for checking the data
 
         // PDF Generation
@@ -101,28 +95,9 @@ class BidPDFController extends Controller
         $bid->save();
     }
 
-    private static function creditRepresentativeHasNoLicensee(?array $licensee, ?string $creditAuthorityType): bool
-    {
-        return empty($licensee) && ($creditAuthorityType === CreditAuthorityType::CreditRepresentitive);
-    }
-
     private static function getFromExternal(string $data, Application $application): array
     {
-        return Feature::for($application->loan_writer)->active(DocumentDataViaMyCRM::class)
-            ? self::getFromNodifi($data, $application)
-            : self::getFromSalesforce($data, $application);
-    }
-
-    private static function getFromSalesforce(string $data, Application $application): array
-    {
-        return match ($data) {
-            'your_broker' => self::getYourBroker($application),
-            'full_transparency_p1' => self::getFullTransparencyP1($application),
-            'broker' => self::getBrokerDetails($application),
-            'selected_product' => self::getSelectedProduct($application, 'Primary'),
-            'alternative' => self::getSelectedProduct($application, 'Alternative'),
-            default => throw new RuntimeException("Unable to resolve data from Salesforce for `{$data}`")
-        };
+        return self::getFromNodifi($data, $application);
     }
 
     private static function getFromNodifi(string $data, Application $application): array

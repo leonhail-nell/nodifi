@@ -3351,16 +3351,6 @@ parameters:
 			path: app/Documents/Actions/CreditProposalDisclosure.php
 
 		-
-			message: "#^Parameter \\#1 \\$application of static method App\\\\Documents\\\\Exceptions\\\\DocumentGenerationFailed\\:\\:noPartner\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
-			message: "#^Parameter \\#1 \\$application of static method App\\\\Models\\\\Salesforce\\\\Relationship\\:\\:forApplication\\(\\) expects App\\\\Models\\\\Application\\\\Application, App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Documents/Actions/PrivacyForApplicant.php
-
-		-
 			message: "#^Cannot access property \\$settings on App\\\\Models\\\\Application\\\\Group\\|null\\.$#"
 			count: 2
 			path: app/Documents/BrokerageAndOriginationFeeInvoice.php
@@ -4371,16 +4361,6 @@ parameters:
 			path: app/Http/Controllers/BidPDFController.php
 
 		-
-			message: "#^Result of && is always false\\.$#"
-			count: 1
-			path: app/Http/Controllers/BidPDFController.php
-
-		-
-			message: "#^Strict comparison using \\=\\=\\= between string\\|null and App\\\\Models\\\\Salesforce\\\\CreditAuthorityType\\:\\:CreditRepresentitive will always evaluate to false\\.$#"
-			count: 1
-			path: app/Http/Controllers/BidPDFController.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Http/Controllers/BoxController.php
@@ -5069,11 +5049,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Http/Controllers/UsersController.php
-
-		-
-			message: "#^Cannot access property \\$Partner__c on App\\\\Models\\\\Salesforce\\\\Relationship\\|null\\.$#"
-			count: 1
-			path: app/Http/Controllers/ValidCreditLicenseController.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
@@ -16384,31 +16359,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Models/Passport/Token.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Salesforce/CreditAuthorityType.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Models/Salesforce/Model.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Salesforce/Partner.php
-
-		-
-			message: "#^Cannot access property \\$username on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Models/Salesforce/Relationship.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Models/Salesforce/Relationship.php
 
 		-
 			message: "#^Method App\\\\MyCRM\\\\Data\\:\\:normalise\\(\\) should return array\\<string, mixed\\> but returns array\\|ArrayObject\\|bool\\|float\\|int\\|string\\|null\\.$#"
