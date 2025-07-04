@@ -6,7 +6,6 @@ namespace App\Data\Groups;
 
 use App\Data\Data;
 use App\Enums\Crm;
-use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\Models\Application\PlatformDomain;
 use Illuminate\Support\Facades\Storage;

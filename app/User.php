@@ -559,11 +559,7 @@ class User extends Authenticatable implements LodataReadonly
 
     public function sendPasswordResetNotification($token)
     {
-        $platformDomain = PlatformDomain::firstWhere(collect(
-            ['platform_id' => $this->defaultGroup?->platform?->id()]
-        )->mergeWhen($this->isIntroducerUser(), [
-            'group_id' => $this->defaultGroup?->destination_group_id,
-        ])->toArray());
+        $platformDomain = $this->platformDomain();
 
         throw_if(
             is_null($platformDomain),
@@ -575,5 +571,14 @@ class User extends Authenticatable implements LodataReadonly
         } else {
             $this->notify(new ResetPasswordNotification($token, $platformDomain));
         }
+    }
+
+    public function platformDomain(): ?PlatformDomain
+    {
+        return PlatformDomain::firstWhere(collect(
+            ['platform_id' => $this->defaultGroup?->platform?->id()]
+        )->mergeWhen($this->isIntroducerUser(), [
+            'group_id' => $this->defaultGroup?->destination_group_id,
+        ])->toArray());
     }
 }

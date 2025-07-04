@@ -119,6 +119,7 @@ class UpdateLoanDetails
         if ($application->status?->isClosedWon()) {
             return $data->settlementDate ?: Date::today();
         }
+
         return null;
     }
 

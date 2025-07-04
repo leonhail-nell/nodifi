@@ -21,13 +21,14 @@ class ResetPasswordNotification extends Notification
 
     public function via(): array
     {
-        return ['mail'];
+        return ['mail', 'database'];
     }
 
     public function toMail(User $notifiable): Mailable|MailMessage
     {
         $url = Uri::to("reset-password/{$this->token}")
             ->withQuery(['email' => $notifiable->email])
+            ->withHost($this->platformDomain->domain)
             ->value();
 
         if ($this->platformDomain->platform->isAfx()) {

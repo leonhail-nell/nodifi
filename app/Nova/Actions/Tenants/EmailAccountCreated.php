@@ -21,7 +21,7 @@ class EmailAccountCreated extends Action
     {
         foreach ($models as $model) {
             Password::broker(config('fortify.passwords'))->sendResetLink(
-                ['email' => $model->email]
+                ['id' => $model->id]
             );
         }
     }

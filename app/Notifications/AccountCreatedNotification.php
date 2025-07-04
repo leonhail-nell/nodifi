@@ -27,11 +27,12 @@ class AccountCreatedNotification extends Notification
     {
         $url = Uri::to("account-setup/{$this->token}")
             ->withQuery(['email' => $notifiable->email])
+            ->withHost($this->platformDomain->domain)
             ->value();
 
         return (new AccountCreated($notifiable, $url, $this->platformDomain))
             ->to($notifiable->email)
-            ->from('noreply@portal.broker')
+            ->from('noreply@portal.broker', $this->platformDomain->group?->name)
             ->with($this->systemTheme($notifiable))
             ->subject('Portal Account Created');
     }
