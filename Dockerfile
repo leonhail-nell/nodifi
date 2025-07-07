@@ -87,7 +87,9 @@ RUN apt-get update && \
     apt-get purge -y $PHPIZE_DEPS && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /var/cache/* && \
-    echo "memory_limit=${PHP_MEMORY_LIMIT}" > /usr/local/etc/php/conf.d/docker-php-memory-limit.ini
+    echo "memory_limit=${PHP_MEMORY_LIMIT}" > /usr/local/etc/php/conf.d/docker-php-memory-limit.ini && \
+    echo "upload_max_filesize=25M" > /usr/local/etc/php/conf.d/docker-php-upload-max-filesize.ini && \
+    echo "post_max_size=25M" >> /usr/local/etc/php/conf.d/docker-php-upload-max-filesize.ini
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --chown=www-data:www-data composer.json composer.lock /var/www/html/
