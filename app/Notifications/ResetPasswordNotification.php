@@ -44,8 +44,9 @@ class ResetPasswordNotification extends Notification
         }
 
         return (new ResetPassword($notifiable, $url, $this->platformDomain))
-            ->with($this->systemTheme($notifiable))
             ->to($notifiable->email)
+            ->from('noreply@portal.broker', $this->platformDomain->group?->name)
+            ->with($this->systemTheme($notifiable))
             ->subject('Reset Account Password');
     }
 

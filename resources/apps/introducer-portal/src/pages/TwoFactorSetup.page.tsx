@@ -19,6 +19,7 @@ const TwoFactorSetup = () => {
     <TwoFactorSetupForm
       onVerify={mutate}
       qrCode={data?.qrCode}
+      qrSecret={data?.qrSecret}
       recoveryCodes={data?.recoveryCodes}
       backToLoginPath={paths.login.href()}
       isLoading={isLoading}
