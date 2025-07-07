@@ -14,6 +14,7 @@ use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
+use Laravel\Nova\Fields\URL;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
 class BankStatementRequest extends Resource
@@ -45,8 +46,7 @@ class BankStatementRequest extends Resource
                 ->sortable()
                 ->showOnDetail(false),
             Text::make('Recipient', fn ($model) => $model->recipient->display_name)
-                ->readonly()
-                ->showOnIndex(false),
+                ->readonly(),
             Text::make('Statement Period', fn ($model) => sprintf('%s Days', $model->statement_period->value))
                 ->readonly()
                 ->showOnIndex(false),
@@ -64,12 +64,14 @@ class BankStatementRequest extends Resource
                 ->map->display_name
                 ->join(', ')
             )
-                ->readonly()
-                ->showOnIndex(false),
+                ->readonly(),
             Boolean::make('Is Revoked')
                 ->readonly()
                 ->showOnIndex(false),
             Boolean::make('Via SMS')
+                ->readonly()
+                ->showOnIndex(false),
+            URL::make('Client URL', fn ($model) => $model->link)
                 ->readonly()
                 ->showOnIndex(false),
             Date::make('Expires At')

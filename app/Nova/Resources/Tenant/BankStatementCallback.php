@@ -39,6 +39,8 @@ class BankStatementCallback extends Resource
                 ->sortable(),
             BelongsTo::make('Bank Statement Request')
                 ->sortable(),
+            Text::make('Bank Statement Request Recipient', fn ($model) => $model->bankStatementRequest?->recipient->display_name)
+                ->readonly(),
             Text::make('Referral Code')
                 ->readonly()
                 ->filterable(),
