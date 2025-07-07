@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\BankStatements\Enums\StatementPeriod;
 use App\Models\Application as Models;
 use App\Nova\Resource;
 use Illuminate\Http\Request;
@@ -44,6 +45,17 @@ class BankStatementRequest extends Resource
                 ->sortable()
                 ->showOnDetail(false),
             Text::make('Recipient', fn ($model) => $model->recipient->display_name)
+                ->readonly()
+                ->showOnIndex(false),
+            Text::make('Statement Period', fn ($model) => sprintf('%s Days', $model->statement_period->value))
+                ->readonly()
+                ->showOnIndex(false),
+            Text::make('Referral Code', fn ($model) => match ($model->statement_period) {
+                StatementPeriod::NinetyDays => config('services.bank_statements.multibank.referral_code_90_days'),
+                StatementPeriod::OneHundredAndEightyDays => config('services.bank_statements.multibank.referral_code_180_days'),
+                StatementPeriod::ThreeHundredAndSixtyFiveDays => config('services.bank_statements.multibank.referral_code_365_days'),
+                default => 'N/A',
+            })
                 ->readonly()
                 ->showOnIndex(false),
             Text::make('Subjects', fn ($model) => $model
