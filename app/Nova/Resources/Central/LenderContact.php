@@ -47,7 +47,7 @@ class LenderContact extends Resource
     public function fields(NovaRequest $request): array
     {
         return [
-            ID::make()->sortable(),
+            ID::make('id')->sortable(),
             BelongsTo::make('Lender'),
             Select::make('Type')->options([
                 'Individual' => 'Individual',
