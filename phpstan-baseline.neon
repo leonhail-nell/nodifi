@@ -3381,21 +3381,6 @@ parameters:
 			path: app/Documents/Exceptions/DocumentGenerationFailed.php
 
 		-
-			message: "#^Cannot access property \\$creditOfficer on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Documents/Jobs/CreateLevinFileNoteJob.php
-
-		-
-			message: "#^Cannot call method getActiveAssisterSubmission\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Documents/Jobs/CreateLevinFileNoteJob.php
-
-		-
-			message: "#^Cannot call method name\\(\\) on App\\\\Models\\\\Application\\\\Person\\|null\\.$#"
-			count: 1
-			path: app/Documents/Jobs/CreateLevinFileNoteJob.php
-
-		-
 			message: "#^Cannot access property \\$email on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Documents/Jobs/CreatePrivacyAndCreditGuide.php
