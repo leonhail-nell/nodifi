@@ -88,6 +88,7 @@ use App\Http\Controllers\Api\Application\ArchiveApplicationController;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\CreateApplicationTemplateController;
 use App\Http\Controllers\Api\Application\CreateSalesforceApplicationController;
+use App\Http\Controllers\Api\Application\DuplicateApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
@@ -203,6 +204,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
         Route::middleware(AuthorizeApplicationForms::class)->group(function () {
             Route::get('{application:guid}', GetApplicationController::class)->name('show');
+            Route::post('{application:guid}/duplicate', DuplicateApplicationController::class)->name('duplicate');
             Route::patch('{application:guid}/archive', ArchiveApplicationController::class)->name('archive');
             Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
 
