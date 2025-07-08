@@ -20,9 +20,9 @@ class IndividualDetailsData extends Data
         public string $email,
         public string $mobileNumber,
         public ?string $role,
-        public IndividualDetailsStatus $privacyStatementStatus,
+        public ?IndividualDetailsStatus $privacyStatementStatus,
         public ?IndividualDetailsStatus $creditGuideStatus,
-        public IndividualDetailsStatus $factFindStatus,
+        public ?IndividualDetailsStatus $factFindStatus,
         public ?IndividualDetailsStatus $bidStatus,
         public ?IndividualDetailsStatus $brokerAcknowledgementStatus,
     ) {}

@@ -86,4 +86,11 @@ class PrivacyDisclosureFactory extends Factory
             'signed_at' => null,
         ]);
     }
+
+    public function voided()
+    {
+        return $this->state([
+            'status' => PrivacyDisclosureStatus::Void,
+        ]);
+    }
 }

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\AuState;
@@ -23,6 +24,7 @@ use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Kinds as Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\User;
 use Carbon\CarbonInterval;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Collection;
@@ -1192,3 +1194,55 @@ it('includes current incomes that are not the primary current income', function 
         ->and($person->secondaryIncomes->first()->id)
         ->toBe($anotherCurrentIncome->id);
 });
+
+it('resolves the sent status of a privacy policy', function (Person $person, ?IndividualDetailsStatus $expected) {
+    expect($person->privacy_disclosure_status)
+        ->toBe($expected);
+})->with([
+    'no privacy disclosure' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->create(),
+        fn () => IndividualDetailsStatus::NotSigned,
+    ],
+    'sent privacy disclosure' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->has(PrivacyDisclosure::factory()->sent())->create(),
+        fn () => IndividualDetailsStatus::Sent,
+    ],
+    'signed privacy disclosure' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->has(PrivacyDisclosure::factory()->signed())->create(),
+        fn () => IndividualDetailsStatus::Signed,
+    ],
+    'expiring privacy disclosure' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->has(PrivacyDisclosure::factory()->expiring())->create(),
+        fn () => IndividualDetailsStatus::NotSigned,
+    ],
+    'expired privacy disclosure' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->has(PrivacyDisclosure::factory()->expired())->create(),
+        fn () => IndividualDetailsStatus::Expired,
+    ],
+    'void privacy disclosure' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->has(PrivacyDisclosure::factory()->voided())->create(),
+        fn () => IndividualDetailsStatus::Void,
+    ],
+    'commercial application' => [
+        fn () => Person::factory()->for(Application::factory()->commercialLending())->has(PrivacyDisclosure::factory()->signed())->create(),
+        fn () => null,
+    ],
+]);
+
+it('resolves the sent status of a fact find', function (Person $person, ?IndividualDetailsStatus $expected) {
+    expect($person->fact_find_status)
+        ->toBe($expected);
+})->with([
+    'no fact find' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->create(),
+        fn () => IndividualDetailsStatus::NotSent,
+    ],
+    'sent fact find' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual()->hasAttached(User::factory()->create(['email' => 'joe@test.com'])))->create(['email' => 'joe@test.com']),
+        fn () => IndividualDetailsStatus::Sent,
+    ],
+    'commercial application' => [
+        fn () => Person::factory()->for(Application::factory()->commercialLending()->hasAttached(User::factory()->create(['email' => 'joe@test.com'])))->create(['email' => 'joe@test.com']),
+        fn () => null,
+    ],
+]);

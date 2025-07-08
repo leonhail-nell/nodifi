@@ -11,6 +11,7 @@ type RoleTreeNodeType = 'roleTreeNode' | 'readOnlyNode';
 interface RoleTreeProps {
   data?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
   type?: RoleTreeNodeType;
+  showBrokerAcknowledgement?: boolean;
 }
 
 const nodeTypes: NodeTypes = {
@@ -18,7 +19,7 @@ const nodeTypes: NodeTypes = {
   readOnlyNode: ReadOnlyNode,
 };
 
-export const RoleTree = ({ data, type = 'roleTreeNode' }: RoleTreeProps) => {
+export const RoleTree = ({ data, type = 'roleTreeNode', showBrokerAcknowledgement = false }: RoleTreeProps) => {
   const { fitView } = useReactFlow();
   const windowSize = useWindowSize();
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
@@ -30,7 +31,7 @@ export const RoleTree = ({ data, type = 'roleTreeNode' }: RoleTreeProps) => {
 
   useEffect(() => {
     if (data) {
-      const { nodes, edges } = getNodesAndEdgesFromStructure(data, type);
+      const { nodes, edges } = getNodesAndEdgesFromStructure(data, type, showBrokerAcknowledgement);
 
       setNodes(nodes);
       setEdges(edges);
@@ -39,7 +40,7 @@ export const RoleTree = ({ data, type = 'roleTreeNode' }: RoleTreeProps) => {
 
       return () => clearTimeout(fitViewTimeout);
     }
-  }, [data, setEdges, setNodes, fitView, type]);
+  }, [data, setEdges, setNodes, fitView, type, showBrokerAcknowledgement]);
 
   return (
     <ReactFlow

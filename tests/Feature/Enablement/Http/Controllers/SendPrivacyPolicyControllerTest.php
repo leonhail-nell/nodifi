@@ -21,6 +21,7 @@ use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
+use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class);
 
@@ -78,8 +79,10 @@ describe(SendPrivacyPolicyController::class, function () {
             });
     });
 
-    it('will dispatch the privacy policy for commercial lending application', function () {
+    it('will prevent sending a privacy policy for commercial lending application', function () {
         Queue::fake();
+
+        withoutExceptionHandling();
 
         Passport::actingAs($this->actor);
 
@@ -130,24 +133,6 @@ describe(SendPrivacyPolicyController::class, function () {
         postJson(route('api.v2.applications.enablement.send-privacy-policy', [
             'application' => $application->guid,
             'person' => $person->id,
-        ]))
-            ->assertCreated()
-            ->tap(function ($response) use ($person) {
-                expect($response)->toHaveDataStructure(PrivacyAndCreditGuideData::class);
-
-                Queue::assertPushed(function (CreatePrivacyAndCreditGuide $job) use ($person): bool {
-                    expect($job->person)
-                        ->id->toBe($person->id)
-                        ->privacyDisclosure->not->toBeNull();
-
-                    return true;
-                });
-                Queue::assertPushed(function (SendPrivacyAndCreditGuideNotification $job) use ($response): bool {
-                    expect($job->privacyDisclosure)
-                        ->status->name->toBe($response->json('status'));
-
-                    return true;
-                });
-            });
-    });
+        ]));
+    })->throws(RuntimeException::class, 'Cannot send privacy policy on commercial applications.');
 });

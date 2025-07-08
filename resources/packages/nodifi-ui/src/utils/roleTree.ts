@@ -44,12 +44,16 @@ export const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[];
 
 export function getNodesAndEdgesFromStructure(
   structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData,
-  type: string
+  type: string,
+  showBrokerAcknowledgement: boolean
 ): {
   nodes: Node<NodeData>[];
   edges: Edge[];
 } {
-  return getLayoutedElements({ nodes: getRoleTreeNodes(structure, type), edges: createNodeEdges(structure) });
+  return getLayoutedElements({
+    nodes: getRoleTreeNodes(structure, type, showBrokerAcknowledgement),
+    edges: createNodeEdges(structure),
+  });
 }
 
 const getPartKindName = (structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) => {
@@ -66,7 +70,8 @@ const getPartKindName = (structure: App.ApplicationForms.RoleTree.Data.Responses
 
 export function getRoleTreeNodes(
   structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData,
-  type: string
+  type: string,
+  showBrokerAcknowledgement: boolean
 ): Node<NodeData>[] {
   let nodes: Node<NodeData>[] = [
     {
@@ -85,10 +90,13 @@ export function getRoleTreeNodes(
         acn: 'acn' in structure.entity ? structure.entity.acn : undefined,
         mobileNumber: 'phone' in structure.entity ? structure.entity.phone : undefined,
         email: 'email' in structure.entity ? structure.entity.email : undefined,
-        privacyStatus: 'privacyStatus' in structure.entity ? structure.entity.privacyStatus : undefined,
-        factFindStatus: 'factFindStatus' in structure.entity ? structure.entity.factFindStatus : undefined,
+        privacyStatus: 'privacyStatus' in structure.entity ? (structure.entity.privacyStatus ?? undefined) : undefined,
+        factFindStatus:
+          'factFindStatus' in structure.entity ? (structure.entity.factFindStatus ?? undefined) : undefined,
         brokerAcknowledgementStatus:
-          'brokerAcknowledgementStatus' in structure.entity ? structure.entity.brokerAcknowledgementStatus : undefined,
+          'brokerAcknowledgementStatus' in structure.entity && showBrokerAcknowledgement
+            ? structure.entity.brokerAcknowledgementStatus
+            : undefined,
       },
       draggable: false,
     },
@@ -96,7 +104,7 @@ export function getRoleTreeNodes(
 
   if (structure.children) {
     structure.children.forEach((child) => {
-      nodes = [...nodes, ...getRoleTreeNodes(child, type)];
+      nodes = [...nodes, ...getRoleTreeNodes(child, type, showBrokerAcknowledgement)];
     });
   }
 

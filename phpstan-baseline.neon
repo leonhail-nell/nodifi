@@ -1591,11 +1591,6 @@ parameters:
 			path: app/ApplicationForms/RoleTree/Data/Responses/PersonEntityData.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/ApplicationForms/RoleTree/Data/Responses/PersonEntityData.php
-
-		-
 			message: "#^Unsafe call to private method App\\\\ApplicationForms\\\\RoleTree\\\\Data\\\\Responses\\\\RoleTreeData\\:\\:getFinancialScorecardId\\(\\) through static\\:\\:\\.$#"
 			count: 1
 			path: app/ApplicationForms/RoleTree/Data/Responses/RoleTreeData.php
@@ -15882,16 +15877,6 @@ parameters:
 
 		-
 			message: "#^Cannot access property \\$guid on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Models/Application/Person.php
-
-		-
-			message: "#^Cannot access property \\$users on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Models/Application/Person.php
-
-		-
-			message: "#^Cannot call method isCommercial\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Models/Application/Person.php
 

@@ -8,12 +8,15 @@ use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
+use Illuminate\Support\Facades\Gate;
 
-class GetNodeController extends Controller
+final class GetNodeController extends Controller
 {
-    public function __invoke(Application $application, Part $part)
-    {
-        $this->authorize('view', $application);
+    public function __invoke(
+        Application $application,
+        Part $part,
+    ) {
+        Gate::authorize('view', $application);
 
         return NodeData::from($part);
     }

@@ -48,11 +48,13 @@ export const IndividualDetails = ({ application, applicantType }: IndividualDeta
           </Stack>
 
           <Stack direction={'row'} alignItems={'center'} justifyContent={{ md: 'start', lg: 'end' }} spacing={1}>
-            <Chip
-              size="small"
-              variant={IndividualDetailsStatusVariant[person.privacyStatementStatus]}
-              label={`Privacy Statement: ${person.privacyStatementStatus}`}
-            />
+            {person.privacyStatementStatus && (
+              <Chip
+                size="small"
+                variant={IndividualDetailsStatusVariant[person.privacyStatementStatus]}
+                label={`Privacy Statement: ${person.privacyStatementStatus}`}
+              />
+            )}
 
             {person.creditGuideStatus && person.role !== 'Non-Borrowing Spouse' && (
               <Chip

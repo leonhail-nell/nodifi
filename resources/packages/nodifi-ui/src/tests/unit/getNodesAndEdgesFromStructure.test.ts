@@ -3,7 +3,7 @@ import { createNodeEdges, getRoleTreeNodes } from '../../utils';
 
 describe('getRoleTreeNodes & createNodeEdges', () => {
   it('should create correct nodes', () => {
-    expect(getRoleTreeNodes(mockStructure, 'roleTreeNode')).toEqual([
+    expect(getRoleTreeNodes(mockStructure, 'roleTreeNode', true)).toEqual([
       {
         id: '161600741484507136',
         position: {

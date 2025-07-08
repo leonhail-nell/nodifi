@@ -20,14 +20,14 @@ class PersonEntityData extends Data
         public string $name,
         public string $phone,
         public string $email,
-        public IndividualDetailsStatus $privacyStatus,
-        public IndividualDetailsStatus $factFindStatus,
+        public ?IndividualDetailsStatus $privacyStatus,
+        public ?IndividualDetailsStatus $factFindStatus,
         public IndividualDetailsStatus $brokerAcknowledgementStatus,
     ) {}
 
     public static function fromPerson(Person $person): self
     {
-        return new static(
+        return new self(
             id: (string) $person->id,
             kind: KindData::from($person->kind),
             parentKind: KindData::from($person->kind->parent),

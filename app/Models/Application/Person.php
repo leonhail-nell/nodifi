@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Contracts\Nameable;
 use App\DataTransferObjects\Lender\Person as LenderPerson;
 use App\Enablement\Enums\IndividualDetailsStatus;
+use App\Enums\Applications\ApplicationFormType;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\Person\Title;
@@ -55,9 +56,9 @@ use Illuminate\Support\Str;
  * @property-read \Illuminate\Support\Collection<\App\Models\Application\Income> $secondary_incomes
  * @property-read \App\Nodifi\Money\Money $total_monthly_income
  * @property-read string $display_name
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus $privacy_disclosure_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $privacy_disclosure_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $credit_guide_and_quote_status
- * @property-read \App\Enablement\Enums\IndividualDetailsStatus $fact_find_status
+ * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $fact_find_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $broker_acknowledgement_status
  * @property-read string|null $external_link
  */
@@ -975,8 +976,10 @@ class Person extends Model implements FamResource, Nameable
     {
         return Attribute::make(
             get: fn () => match (true) {
+                $this->application?->application_form_type === ApplicationFormType::Commercial => null,
                 $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
-                $this->privacyDisclosure?->isExpiring() => IndividualDetailsStatus::Expired,
+                $this->privacyDisclosure?->isExpiring(),
+                $this->privacyDisclosures()->latest()->first()?->isExpired() => IndividualDetailsStatus::Expired,
                 $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
                 default => IndividualDetailsStatus::NotSigned
@@ -986,9 +989,9 @@ class Person extends Model implements FamResource, Nameable
 
     protected function creditGuideAndQuoteStatus(): Attribute
     {
-        return Attribute::make(
-            get: fn () => match (true) {
-                $this->application->isCommercial() => null,
+        return Attribute::get(
+            fn () => match (true) {
+                $this->application?->isCommercial() => null,
                 $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
                 $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
@@ -999,9 +1002,11 @@ class Person extends Model implements FamResource, Nameable
 
     protected function factFindStatus(): Attribute
     {
-        return Attribute::make(
-            get: function () {
-                return $this->application->users->pluck('email')->contains($this->email) ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
+        return Attribute::get(
+            fn () => match (true) {
+                $this->application?->application_form_type === ApplicationFormType::Commercial => null,
+                $this->application?->users?->pluck('email')->contains($this->email) => IndividualDetailsStatus::Sent,
+                default => IndividualDetailsStatus::NotSent
             }
         );
     }
