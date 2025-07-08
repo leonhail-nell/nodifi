@@ -6376,21 +6376,6 @@ parameters:
 			path: app/Jobs/Salesforce/ScenarioCompleted.php
 
 		-
-			message: "#^Cannot access property \\$assisterSubmissions on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
-			message: "#^Cannot access property \\$guid on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
-			message: "#^Cannot access property \\$slug on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/UpdateSalesforceLeadFields.php
-
-		-
 			message: "#^Cannot access property \\$email on App\\\\User\\|null\\.$#"
 			count: 1
 			path: app/Jobs/SendEmailToApplicationOwner.php
@@ -36019,11 +36004,6 @@ parameters:
 			message: "#^Access to an undefined property Illuminate\\\\Database\\\\Eloquent\\\\Model\\|Laravel\\\\Nova\\\\Support\\\\Fluent\\:\\:\\$id\\.$#"
 			count: 1
 			path: app/Nova/Resources/Tenant/User.php
-
-		-
-			message: "#^Cannot call method isB2CFlow\\(\\) on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
-			count: 1
-			path: app/Observers/Application/FlowStatusObserver.php
 
 		-
 			message: "#^Cannot call method setRelation\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
