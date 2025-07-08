@@ -39,14 +39,6 @@ return [
         'enabled' => env('FEATURE_PROVISION_USERS_VIA_NODIFI', false),
     ],
 
-    'enablementV2' => [
-        'enabled' => env('FEATURE_ENABLEMENT_V2_ENABLED', false),
-    ],
-
-    'commercialEnablement' => [
-        'enabled' => env('FEATURE_COMMERCIAL_ENABLEMENT_ENABLED', false),
-    ],
-
     'quotes' => [
         'fetch_from_lightning' => env('FEATURE_QUOTES_FETCH_FROM_LIGHTNING', false),
     ],

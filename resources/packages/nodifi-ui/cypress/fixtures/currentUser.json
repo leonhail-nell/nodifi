@@ -137,8 +137,7 @@
         "brokerBible": true,
         "serviceabilityCalculator": false,
         "fillApplication": false,
-        "loginWithMyCrm": true,
-        "enablementV2": true
+        "loginWithMyCrm": true
       }
     },
     "name": "Testing Admin",
@@ -284,8 +283,7 @@
           "brokerBible": true,
           "serviceabilityCalculator": false,
           "fillApplication": false,
-          "loginWithMyCrm": true,
-          "enablementV2": true
+          "loginWithMyCrm": true
         }
       },
       "name": "Testing Admin",
@@ -429,8 +427,7 @@
           "brokerBible": true,
           "serviceabilityCalculator": false,
           "fillApplication": false,
-          "loginWithMyCrm": true,
-          "enablementV2": true
+          "loginWithMyCrm": true
         }
       },
       "name": "Testing Admin",
@@ -574,8 +571,7 @@
           "brokerBible": true,
           "serviceabilityCalculator": false,
           "fillApplication": false,
-          "loginWithMyCrm": true,
-          "enablementV2": true
+          "loginWithMyCrm": true
         }
       },
       "name": "Testing Admin",
@@ -720,8 +716,7 @@
           "brokerBible": true,
           "serviceabilityCalculator": false,
           "fillApplication": false,
-          "loginWithMyCrm": true,
-          "enablementV2": true
+          "loginWithMyCrm": true
         }
       },
       "name": "Testing Admin",
@@ -866,8 +861,7 @@
           "brokerBible": true,
           "serviceabilityCalculator": false,
           "fillApplication": false,
-          "loginWithMyCrm": true,
-          "enablementV2": true
+          "loginWithMyCrm": true
         }
       },
       "name": "Testing Admin",

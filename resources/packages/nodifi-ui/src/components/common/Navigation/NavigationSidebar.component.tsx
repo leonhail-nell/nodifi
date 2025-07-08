@@ -15,7 +15,7 @@ import {
   ConsolidatedGroupNavigationItems,
   IndividualNavigationItems,
 } from '../../../constants';
-import { useApplicationType, useFeatureAccess } from '../../../hooks';
+import { useApplicationType } from '../../../hooks';
 import { useNavigationContext } from '../../../providers';
 import { ensurePersonOrBusinessKindId } from '../../../utils';
 import { BugReportButton } from '../BugReportButton.component';
@@ -147,7 +147,6 @@ export const NavigationSidebar = () => {
   const { application, structure, node } = useNavigationContext();
   const { pathname } = useLocation();
   const { isCommercial, isBusiness } = useApplicationType();
-  const { isAccessible } = useFeatureAccess();
 
   const nodeNavigation = useMemo(
     () =>
@@ -174,16 +173,12 @@ export const NavigationSidebar = () => {
   }, [isCommercial, isBusiness]);
 
   const exitApplicationTo = useMemo(() => {
-    if (isCommercial && isAccessible('commercialEnablement')) {
+    if (isCommercial) {
       return `/v2/applications/${application?.guid}/entities`;
     }
 
-    if (isCommercial) {
-      return '/credit-paper';
-    }
-
     return `/v2/applications/${application?.guid}/loan-details`;
-  }, [isCommercial, application?.guid, isAccessible]);
+  }, [isCommercial, application?.guid]);
 
   return (
     <Stack

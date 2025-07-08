@@ -58,7 +58,7 @@ export const ApplicationHeaderMenu = ({
     Modal.ConfigurePrintApplicationForBusinessApplicantDialog
   );
 
-  const { isAccessible, currentUser } = useFeatureAccess();
+  const { currentUser } = useFeatureAccess();
   const navigate = useNavigate();
 
   const handleSubmitCoPilotApplication = useCallback(
@@ -218,8 +218,7 @@ export const ApplicationHeaderMenu = ({
             },
           ]
         : []),
-      ...(isAccessible('enablementV2') &&
-      applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd
+      ...(applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Cpdd
         ? [
             {
               label: 'Generate CPD Document',
@@ -229,8 +228,7 @@ export const ApplicationHeaderMenu = ({
             },
           ]
         : []),
-      ...(isAccessible('enablementV2') &&
-      applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid
+      ...(applicationData?.complianceDocumentType === EnablementEnumsComplianceDocumentType.Bid
         ? [
             {
               label: 'Send BID Document',
@@ -289,7 +287,6 @@ export const ApplicationHeaderMenu = ({
     applicationData?.crm,
     handleSendPrivacyAndCreditGuide,
     handleGenerateBrokerAcknowledgement,
-    isAccessible,
     handleGenerateCpdd,
     handleSendBid,
     handleNewPrintApplication,

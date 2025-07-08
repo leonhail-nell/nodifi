@@ -41,8 +41,6 @@ class FeatureDataTest extends TestCase
                 'serviceabilityCalculator' => false,
                 'fillApplication' => false,
                 'loginWithMyCrm' => false,
-                'enablementV2' => false,
-                'commercialEnablement' => false,
             ],
         ];
 
@@ -72,8 +70,6 @@ class FeatureDataTest extends TestCase
                 'serviceabilityCalculator' => true,
                 'fillApplication' => true,
                 'loginWithMyCrm' => true,
-                'enablementV2' => true,
-                'commercialEnablement' => true,
             ],
         ];
 
@@ -84,8 +80,6 @@ class FeatureDataTest extends TestCase
                 'serviceabilityCalculator' => false,
                 'fillApplication' => false,
                 'loginWithMyCrm' => true,
-                'enablementV2' => false,
-                'commercialEnablement' => false,
             ],
         ];
     }

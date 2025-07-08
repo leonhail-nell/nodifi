@@ -15,8 +15,6 @@ class FeatureData extends Data
         public bool $serviceabilityCalculator,
         public bool $fillApplication,
         public bool $loginWithMyCrm,
-        public bool $enablementV2,
-        public bool $commercialEnablement,
     ) {}
 
     public static function fromConfig(): self
@@ -26,8 +24,6 @@ class FeatureData extends Data
             config('features.serviceability_calculator.enabled', false),
             config('features.fill_application.enabled', false),
             config('features.login_with_mycrm.enabled', true),
-            config('features.enablementV2.enabled', false),
-            config('features.commercialEnablement.enabled', false),
         );
     }
 }
