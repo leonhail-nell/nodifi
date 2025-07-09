@@ -27,15 +27,18 @@ return Application::configure(basePath: dirname(__DIR__))
                 InitializeTenancyByPlatformContextOrDomain::class,
             ])->group(__DIR__.'/../routes/tenant.php');
 
-            foreach ([
-                ...array_filter(config('app.nodifi_domains')),
-                ...array_filter(config('app.afx_domains')),
-                ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.introducer_portal_domains') ?: [])),
-            ] as $domain) {
+            foreach (
+                [
+                    ...array_filter(config('app.nodifi_domains')),
+                    ...array_filter(config('app.afx_domains')),
+                    ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.introducer_portal_domains') ?: [])),
+                ] as $domain
+            ) {
                 Route::domain($domain)->middleware([
                     'universal',
                     'tenant',
                     'web',
+                    'tenant',
                     ResolvePlatformContext::class,
                     IdentifyRequest::class,
                 ])->group(__DIR__.'/../routes/platform.php');

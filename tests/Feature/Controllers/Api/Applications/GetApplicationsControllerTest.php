@@ -108,7 +108,9 @@ describe(GetApplicationsController::class, function () {
             ->product->toBe(ListProduct::Commercial->value)
             ->statusStage->toBe('Draft • Active')
             ->requiredLoanAmount->value->toBe('0.00')
-            ->ownerName->toBe($this->actor->name)
+            ->owner->id->toBe($this->actor->id)
+            ->owner->name->toBe($this->actor->name)
+            ->owner->email->toBe($this->actor->email)
             ->lender->toBeNull()
             ->isCoPilot->toBeFalse()
             ->and($response->json('data.1'))
@@ -117,7 +119,9 @@ describe(GetApplicationsController::class, function () {
             ->product->toBe(ListProduct::ConsumerLoan->value)
             ->statusStage->toBe('Draft • Active')
             ->requiredLoanAmount->value->toBe('35000.00')
-            ->ownerName->toBe($this->actor->name)
+            ->owner->id->toBe($this->actor->id)
+            ->owner->name->toBe($this->actor->name)
+            ->owner->email->toBe($this->actor->email)
             ->lender->slug->toBe('test-lender')
             ->isCoPilot->toBeFalse();
     });

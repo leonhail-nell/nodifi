@@ -1,18 +1,11 @@
+import { EnumsApplicationsApplicationFormType, EnumsApplicationsProductType } from '@nodifi/types';
 import z from 'zod';
-import { applicationOwnerSchema } from './ApplicationOwner.schema';
 
 export const createApplicationSchema = z.object({
-  applicationOwner: applicationOwnerSchema,
-  confirmBusiness: z
-    .boolean({
-      required_error: 'Please confirm the asset being purchased is for more than 50% business use.',
-    })
-    .refine((val) => val === true, {
-      message: 'Please confirm the asset being purchased is for more than 50% business use.',
-    }),
-  loanType: z.string().min(1, {
-    message: 'Loan Type is required',
-  }),
+  assignTo: z.string(),
+  applicationType: z.nativeEnum(EnumsApplicationsApplicationFormType),
+  isForBusiness: z.boolean(),
+  productType: z.nativeEnum(EnumsApplicationsProductType).nullable(),
 });
 
-export type CreateApplicationSchemaSchemaType = z.infer<typeof createApplicationSchema>;
+export type CreateApplicationSchemaType = z.infer<typeof createApplicationSchema>;

@@ -42,8 +42,8 @@ interface PaginationState {
 
 export const QuotesIndex = () => {
   const navigate = useNavigate();
-  const { mutate: deleteCalculator, isLoading: deleteCalculatorLoading } = useDeleteLoanCalculator();
-  const { mutate: deleteQuote, isLoading: deleteQuoteIsLoading } = useDeleteQuote();
+  const { mutate: deleteCalculator, isPending: deleteCalculatorLoading } = useDeleteLoanCalculator();
+  const { mutate: deleteQuote, isPending: deleteQuoteIsLoading } = useDeleteQuote();
   const { addNotification } = useNotifications();
 
   const [nameSearch, setNameSearch] = useState('');
@@ -225,25 +225,24 @@ export const QuotesIndex = () => {
               {isLoading && (
                 <StyledTableRow noCursor noHover>
                   <TableCell colSpan={7}>
-                    <Stack flexDirection={'row'} justifyContent={'center'}>
+                    <Stack flexDirection={'row'}>
                       <CircularProgress />
                     </Stack>
                   </TableCell>
                 </StyledTableRow>
               )}
+
               {isSuccess && data?.data.length > 0 && data?.data.map((item) => <QuoteRow key={item.id} row={item} />)}
+
               {!isLoading && data?.data.length === 0 && (
                 <StyledTableRow noHover noCursor>
-                  <TableCell colSpan={7} sx={{ textAlign: 'center' }}>
-                    No Results Found
-                  </TableCell>
+                  <TableCell colSpan={7}>No Results Found</TableCell>
                 </StyledTableRow>
               )}
+
               {!isLoading && isError && (
                 <StyledTableRow noHover noCursor>
-                  <TableCell colSpan={7} sx={{ textAlign: 'center' }}>
-                    Error fetching quotes. Please try again.
-                  </TableCell>
+                  <TableCell colSpan={7}>Error fetching quotes. Please try again.</TableCell>
                 </StyledTableRow>
               )}
             </TableBody>

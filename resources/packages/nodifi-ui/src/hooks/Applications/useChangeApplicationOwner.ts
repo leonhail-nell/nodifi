@@ -13,8 +13,8 @@ export const useChangeApplicationOwner = () => {
   return useMutation({
     mutationFn: ({ application, data }: useChangeApplicationStatusRequest) =>
       clientApi.patch(`applications/${application}/enablement/change-application-owner`, data),
-    onSuccess: (_, { application }) => {
-      queryClient.invalidateQueries({ queryKey: ['applications', application] });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['applications'] });
     },
   });
 };

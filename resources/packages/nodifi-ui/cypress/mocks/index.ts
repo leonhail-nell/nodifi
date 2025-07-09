@@ -30,7 +30,7 @@ import { useCommercialScenariosFacilityCalculatiuons } from './useCommercialScen
 import { useCommercialScenariosSecurities } from './useCommercialScenariosSecurities';
 import { useCopyableAddressHistories } from './useCopyableAddressHistories.mock';
 import { useCopyableAddresses } from './useCopyableAddresses.mock';
-import { useCreateApplication } from './useCreateApplication.mock';
+import { useCreateCreditPaperApplication } from './useCreateCreditPaperApplication.mock';
 import { useCreateApplicationQuote } from './useCreateApplicationQuote.mock';
 import { useCreateCoPilotApplication } from './useCreateCoPilotApplication.mock';
 import { useCreateLoanCalculator } from './useCreateLoanCalculator.mock';
@@ -185,7 +185,7 @@ export const handlers = [
   ...useAssetsAndLiabilities,
   ...usePeople,
   ...useAccessibleGroups,
-  ...useCreateApplication,
+  ...useCreateCreditPaperApplication,
   ...useEnquiry,
   ...useUpdateFinancialAnalysis,
   ...useUpdateEnquiry,

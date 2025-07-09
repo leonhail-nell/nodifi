@@ -34,6 +34,7 @@ export { useCreateSubmissionAcknowledgements } from './Applications/useCreateSub
 export { useDeleteApplicationQuote } from './Applications/useDeleteApplicationQuote';
 export { useDeleteSecurity } from './Applications/useDeleteSecurity';
 export { useDownloadCpdd } from './Applications/useDownloadCpdd';
+export { useDuplicateApplication } from './Applications/useDuplicateApplication';
 export { useEntitiesLayoutRoute } from './Applications/useEntitiesLayoutRoute';
 export { useGenerateBrokerAcknowledgement } from './Applications/useGenerateBrokerAcknowledgement';
 export { useGetApplicationFiles } from './Applications/useGetApplicationFiles';
@@ -413,6 +414,7 @@ export { useBusinessActivityStatementForm } from './useBusinessActivityStatement
 export { useContentExplorer } from './useContentExplorer';
 export { useCookie } from './useCookie';
 export { useCreateApplication } from './useCreateApplication';
+export { useCreateCreditPaperApplication } from './useCreateCreditPaperApplication';
 export { useCurrentUser } from './useCurrentUser';
 export { useDebounce } from './useDebounce';
 export { useDefaultGroupUsers } from './useDefaultGroupUsers';

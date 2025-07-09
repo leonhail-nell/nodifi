@@ -78,7 +78,11 @@ export const ActionBar = ({ items, navigationControl }: ActionBarProps) => {
           ))}
         </Menu>
 
-        <Avatar variant={'rounded'} sx={{ bgcolor: 'grey.300' }}>
+        <Avatar
+          variant={'rounded'}
+          sx={{ bgcolor: 'grey.300', cursor: 'pointer' }}
+          onClick={() => navigate('/account-settings')}
+        >
           <Typography variant={'body1'} sx={{ color: 'text.primary' }}>
             {userInitials}
           </Typography>

@@ -328,7 +328,7 @@ export const ApplicationHeaderMenu = ({
         open={isChangeApplicationTypeOpen}
       />
       <ChangeApplicationStatusDialog />
-      <ChangeApplicationOwnerDialog application={application} />
+      <ChangeApplicationOwnerDialog application={application} ownerId={applicationData?.ownerId} />
       <SendBankStatementRequestDrawer />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />

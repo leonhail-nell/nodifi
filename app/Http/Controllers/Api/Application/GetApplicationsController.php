@@ -22,7 +22,7 @@ final readonly class GetApplicationsController
             perPage: $request->rowsPerPage(),
             sortField: $request->sortField('created_at'),
             sortOrder: $request->sortOrder(),
-            nameFilter: $request->input('nameFilter', ''),
+            nameFilter: $request->input('filter', ''),
             productTypes: $request->collect('product')
                 ->map(fn ($product) => ListProduct::from($product)->toProductType())
                 ->filter()

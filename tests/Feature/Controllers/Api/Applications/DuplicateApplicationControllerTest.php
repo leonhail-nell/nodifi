@@ -41,7 +41,9 @@ describe(DuplicateApplicationController::class, function () {
         ]))->assertCreated()
             ->tap(fn (TestResponse $response) => expect($response->json())
                 ->name->toBe($this->application->display_name)
-                ->ownerName->toBe($this->application->owner?->name ?: '')
+                ->owner->id->toBe($this->application->owner?->id ?: '')
+                ->owner->name->toBe($this->application->owner?->name ?: '')
+                ->owner->email->toBe($this->application->owner?->email ?: '')
                 ->isCoPilot->toBeFalse()
             );
 

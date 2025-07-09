@@ -1,4 +1,4 @@
-import { Autocomplete, AutocompleteProps, ChipTypeMap, TextField } from '@mui/material';
+import { Autocomplete, AutocompleteProps, AutocompleteValue, ChipTypeMap, TextField } from '@mui/material';
 import { Control, Controller, FieldPath, FieldValues } from 'react-hook-form';
 
 interface AutocompleteFieldProps<
@@ -17,6 +17,7 @@ interface AutocompleteFieldProps<
   options: ReadonlyArray<Value>;
   error?: boolean;
   control: Control<TFieldValues>;
+  onChange?: (value: AutocompleteValue<Value, Multiple, DisableClearable, FreeSolo>) => void;
 }
 
 export const AutocompleteField = <
@@ -31,16 +32,20 @@ export const AutocompleteField = <
   name,
   error,
   control,
+  onChange,
   ...rest
 }: AutocompleteFieldProps<Value, Multiple, DisableClearable, FreeSolo, ChipComponent, TFieldValues, TName>) => {
   return (
     <Controller
       control={control}
       name={name}
-      render={({ field: { ref, onChange, value, ...field } }) => (
+      render={({ field: { ref, onChange: setFormState, value, ...field } }) => (
         <Autocomplete
           value={value}
-          onChange={(_, data) => onChange(data)}
+          onChange={(_, data) => {
+            setFormState(data);
+            onChange?.(data);
+          }}
           renderInput={(params) => <TextField {...params} {...field} error={error} inputRef={ref} />}
           {...rest}
         />

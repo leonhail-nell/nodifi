@@ -1,6 +1,7 @@
 import {
   EnablementQuotesEnumsClientRecommendationReason,
   EnumsApplicationsApplicationFormType,
+  EnumsApplicationsListStatus,
   EnumsApplicationsProductType,
   EnumsCommercialLendingFacilityType,
   EnumsReferralType,
@@ -446,5 +447,17 @@ export default {
   paymentTerms: {
     [NodifiEnumValuesPaymentTerm.InAdvance]: "Advance",
     [NodifiEnumValuesPaymentTerm.InArrears]: "Arrears",
+  },
+  applications: {
+    status: {
+      [EnumsApplicationsListStatus.Draft]: "Draft",
+      [EnumsApplicationsListStatus.Archived]: "Archived",
+      [EnumsApplicationsListStatus.Submitted]: "Submitted",
+      [EnumsApplicationsListStatus.Approved]: "Approved",
+      [EnumsApplicationsListStatus.Review]: "Review",
+      [EnumsApplicationsListStatus.Committed]: "Committed",
+      [EnumsApplicationsListStatus.ClosedLost]: "Closed - Lost",
+      [EnumsApplicationsListStatus.ClosedWon]: "Closed - Won",
+    },
   },
 } as const;

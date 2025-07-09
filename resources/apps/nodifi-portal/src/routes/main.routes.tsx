@@ -56,8 +56,21 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             },
           },
           {
+            path: paths.accountSettings.path,
+            lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
+          },
+          {
             path: paths.applications.path,
-            lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/Applications.page').then(convertModule()),
+              },
+              {
+                path: paths.applications.create.path,
+                lazy: async () => await import('@/pages/NewApplication.page').then(convertModule()),
+              },
+            ],
           },
           {
             path: paths.afxReferrals.path,

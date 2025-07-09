@@ -32,9 +32,9 @@ export const CommercialLendingIndex = () => {
 
   const deleteApplication = useArchiveApplication();
 
-  const { data, total, perPage, hasNextPage, hasPreviousPage } = useApplications(page, rowsPerPage, [
-    EnumsApplicationsListProduct.Commercial,
-  ]);
+  const { data, total, perPage, hasNextPage, hasPreviousPage } = useApplications(page, rowsPerPage, {
+    products: [EnumsApplicationsListProduct.Commercial],
+  });
 
   const handleDeleteApplication = useCallback(() => {
     deleteApplication.mutate(
@@ -110,7 +110,7 @@ export const CommercialLendingIndex = () => {
             {data?.data.map((application) => (
               <TableRow key={application.guid} onClick={() => handleClickCreditPaper(application.guid)}>
                 <TableCell>{application.name}</TableCell>
-                <TableCell>{application.ownerName}</TableCell>
+                <TableCell>{application.owner?.name}</TableCell>
                 <TableCell>
                   {application.createdAt ? format(application.createdAt, DateFormat.DAY_MONTH_YEAR) : ''}
                 </TableCell>

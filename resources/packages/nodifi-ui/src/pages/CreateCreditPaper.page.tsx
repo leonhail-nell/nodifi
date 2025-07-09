@@ -13,12 +13,12 @@ import {
   PageTitle,
 } from '../components';
 import { Owner } from '../constants';
-import { useApplicationOwnerAccess, useCreateApplication } from '../hooks';
+import { useApplicationOwnerAccess, useCreateCreditPaperApplication } from '../hooks';
 import { CreateCreditPaperSchemaType, createCreditPaperSchema } from '../schemas';
 
 export const CreateCreditPaper = () => {
   const applicationOwnerAccess = useApplicationOwnerAccess();
-  const createCreditPaper = useCreateApplication();
+  const createCreditPaper = useCreateCreditPaperApplication();
 
   const methods = useForm<CreateCreditPaperSchemaType>({
     resolver: zodResolver(createCreditPaperSchema),

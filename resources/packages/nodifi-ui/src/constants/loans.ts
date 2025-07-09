@@ -101,9 +101,9 @@ export const ProductTypeOptions: { label: string; value: TypeOfEnumsApplications
 
 export const productTypeOptionsForApplication = (
   applicationFormType?: TypeOfEnumsApplicationsApplicationFormType,
-  isForBusinessPurposes?: boolean
+  isForBusinessPurposes: boolean = false
 ) => {
-  if (applicationFormType === undefined || isForBusinessPurposes === undefined) {
+  if (applicationFormType === undefined) {
     return [];
   }
 

@@ -36,6 +36,7 @@ export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/Am
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
 export { ApplicationHeader } from './Applications/ApplicationHeader.component';
 export { ApplicationHeaderMenu } from './Applications/ApplicationHeaderMenu.component';
+export { ApplicationsList } from './Applications/ApplicationsList.component';
 export { ApplicationStatusStage } from './Applications/ApplicationStatusStage.component';
 export { ApplicationTabs } from './Applications/ApplicationTabs.component';
 export { ApplicationType } from './Applications/ApplicationType.component';
@@ -49,6 +50,7 @@ export { ChangeApplicationTypeDialog } from './Applications/ChangeApplicationTyp
 export { ConfigurePrintApplicationForBusinessApplicant } from './Applications/ConfigurePrintApplicationForBusinessApplicantDialog.component';
 export { ContentSection } from './Applications/ContentSection.component';
 export { CpdDocumentEditorForm } from './Applications/CpdDocumentEditorForm.component';
+export { CreateApplicationForm } from './Applications/CreateApplicationForm.component';
 export { CreditPapersTable } from './Applications/CreditPapersTable.component';
 export { CreditPaperTabs } from './Applications/CreditPaperTabs.component';
 export { EditBidSecondaryLenderDrawer } from './Applications/EditBidSecondaryLenderDrawer.component';
@@ -187,7 +189,6 @@ export { AccountTwoFactorAction } from './Blocks/AccountSettings/AccountTwoFacto
 // Blocks > Application components
 export { ApplicationOwner } from './Blocks/Application/ApplicationOwner.component';
 export type { ApplicationOwnerAccess } from './Blocks/Application/ApplicationOwner.component';
-export { CreateApplication } from './Blocks/Application/CreateApplication.component';
 
 // Blocks > AssetsAndLiabilities components
 export { AddAssetForm } from './Blocks/AssetsAndLiabilities/AddAssetForm.component';

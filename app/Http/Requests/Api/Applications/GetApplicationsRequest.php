@@ -26,7 +26,7 @@ final class GetApplicationsRequest extends FormRequest implements HasPagination,
     public function rules(): array
     {
         return [
-            'nameFilter' => [
+            'filter' => [
                 'nullable',
                 'string',
                 'max:255',

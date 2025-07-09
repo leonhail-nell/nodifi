@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import BuildOutlinedIcon from '@mui/icons-material/BuildOutlined';
 import FolderOutlinedIcon from '@mui/icons-material/FolderOutlined';
 import ForwardToInboxOutlinedIcon from '@mui/icons-material/ForwardToInboxOutlined';
@@ -6,25 +7,25 @@ import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 
 export const navigationItems = [
-  { route: 'applications', label: 'Applications', icon: FolderOutlinedIcon },
-  { route: 'afx-referrals', label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
+  { route: paths.applications.href(), label: 'Applications', icon: FolderOutlinedIcon },
+  { route: paths.afxReferrals.href(), label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
   {
-    route: 'quotes',
+    route: paths.quotes.href(),
     label: 'Quotes',
     icon: RequestQuoteOutlinedIcon,
   },
   {
-    route: 'broker-hub',
+    route: paths.brokerHub.href(),
     label: 'Broker Hub',
     icon: SchoolOutlinedIcon,
   },
   {
-    route: 'tools',
+    route: paths.tools.href(),
     label: 'Tools',
     icon: BuildOutlinedIcon,
   },
   {
-    route: 'system-management',
+    route: paths.systemManagement.href(),
     label: 'System Management',
     icon: SettingsOutlinedIcon,
   },
@@ -32,17 +33,17 @@ export const navigationItems = [
 
 export const actionItems = [
   {
-    route: 'application',
+    route: paths.applications.create.href(),
     label: 'Application',
     icon: FolderOutlinedIcon,
   },
   {
-    route: 'quote',
+    route: paths.quotes.addQuote.href(),
     label: 'Quote',
     icon: RequestQuoteOutlinedIcon,
   },
   {
-    route: 'new-referral',
+    route: paths.newReferral.href(),
     label: "New Tick'n'Flick Referral",
     icon: ForwardToInboxOutlinedIcon,
   },

@@ -3,14 +3,13 @@ import { Autocomplete, Stack, TextField } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { Modal } from '../../constants';
-import { useAccessibleUsers, useApplication, useChangeApplicationOwner, useModal } from '../../hooks';
+import { useAccessibleUsers, useChangeApplicationOwner, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { changeApplicationOwnerSchema, ChangeApplicationOwnerSchemaType } from '../../schemas';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
-export const ChangeApplicationOwnerDialog = ({ application }: { application?: string }) => {
-  const { data, isSuccess } = useApplication(application);
+export const ChangeApplicationOwnerDialog = ({ application, ownerId }: { application?: string; ownerId?: string }) => {
   const { data: assignees, isFetching: isFetchingAssignees } = useAccessibleUsers({});
   const { addNotification } = useNotifications();
   const { mutate: changeApplicationOwner, isPending } = useChangeApplicationOwner();
@@ -21,13 +20,9 @@ export const ChangeApplicationOwnerDialog = ({ application }: { application?: st
       assignTo: '',
     },
     mode: 'onBlur',
-    ...(isSuccess && data
-      ? {
-          values: {
-            assignTo: data.ownerId || '',
-          },
-        }
-      : {}),
+    values: {
+      assignTo: ownerId || '',
+    },
   });
 
   const {
@@ -43,8 +38,8 @@ export const ChangeApplicationOwnerDialog = ({ application }: { application?: st
   });
 
   const isDisabled = useMemo(() => {
-    return isPending || assignedTo === data?.ownerId;
-  }, [isPending, assignedTo, data?.ownerId]);
+    return isPending || assignedTo === ownerId;
+  }, [isPending, assignedTo, ownerId]);
 
   const handleSubmitApplicationOwner = useCallback(() => {
     handleSubmit(

@@ -1,14 +1,29 @@
-import { Typography } from '@mui/material';
-import { PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
+import { paths } from '@/routes/paths';
+import Add from '@mui/icons-material/Add';
+import { ApplicationsList, PageContainer, PageContent, PageHeader, PageTitle, PageTitleProps } from '@nodifi/ui';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const ApplicationsPage = () => {
+  const navigate = useNavigate();
+  const pageActions = useMemo(
+    (): PageTitleProps['actions'] => [
+      {
+        label: 'Application',
+        icon: Add,
+        onClick: () => navigate(paths.applications.create.href()),
+      },
+    ],
+    [navigate]
+  );
+
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
+    <PageContainer disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Applications'} />
+        <PageTitle title={'Applications'} actions={pageActions} />
       </PageHeader>
       <PageContent>
-        <Typography variant="body1">Applications page content goes here.</Typography>
+        <ApplicationsList searchable statusChips />
       </PageContent>
     </PageContainer>
   );

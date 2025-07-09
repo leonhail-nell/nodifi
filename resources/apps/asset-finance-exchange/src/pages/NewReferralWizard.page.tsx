@@ -181,8 +181,6 @@ const NewReferralWizard = () => {
     return <PageLoader isLoading />;
   }
 
-  console.log('referralHubsData: ', referralHubsData);
-
   if (isReferralHubsSuccess && noAvailableHubs) {
     return <NoReferralPartners />;
   }

@@ -35,10 +35,18 @@ export const paths = {
     path: 'marketplace',
     href: () => '/marketplace',
   },
+  accountSettings: {
+    path: 'account-settings',
+    href: () => '/account-settings',
+  },
   applications: {
     path: 'applications',
-    href: () => 'applications',
+    href: () => '/applications',
 
+    create: {
+      path: 'create',
+      href: () => '/applications/create',
+    },
     application: {
       path: 'v2/applications/:application',
       href: (application: string) => `/v2/applications/${application}`,
