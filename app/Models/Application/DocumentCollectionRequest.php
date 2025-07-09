@@ -1,0 +1,145 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Date;
+
+/**
+ * @property-read bool $is_for_custom_recipient
+ * @property-read bool $is_expired
+ * @property-read bool $is_revoked
+ * @property-read bool $is_void
+ */
+class DocumentCollectionRequest extends Model
+{
+    use HasFactory;
+    use Notifiable;
+    use SoftDeletes;
+
+    public const int DEFAULT_EXPIRATION_DAYS = 7;
+
+    protected $guarded = [
+        'id',
+        'created_at',
+        'updated_at',
+        'deleted_at',
+    ];
+
+    protected $casts = [
+        'id' => 'integer',
+        'application_id' => 'string',
+        'recipient_id' => 'string',
+        'recipient_email' => 'string',
+        'recipient_phone' => 'string',
+        'revoked_at' => 'datetime',
+        'expires_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'deleted_at' => 'datetime',
+    ];
+
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(
+            related: Application::class,
+            foreignKey: 'application_id'
+        );
+    }
+
+    public function recipient(): BelongsTo
+    {
+        return $this->belongsTo(
+            related: Person::class,
+            foreignKey: 'recipient_id'
+        );
+    }
+
+    public function subjects(): HasMany
+    {
+        return $this->hasMany(
+            related: DocumentCollectionSubject::class,
+        );
+    }
+
+    public function businesses(): BelongsToMany
+    {
+        return $this
+            ->belongsToMany(
+                related: Business::class,
+                table: DocumentCollectionSubject::class,
+            )
+            ->distinct();
+    }
+
+    public function people(): BelongsToMany
+    {
+        return $this
+            ->belongsToMany(
+                related: Person::class,
+                table: DocumentCollectionSubject::class,
+            )
+            ->distinct();
+    }
+
+    public function documents(): HasManyThrough
+    {
+        return $this->hasManyThrough(
+            related: DocumentCollectionDocument::class,
+            through: DocumentCollectionSubject::class,
+        );
+    }
+
+    public function routeNotificationForMail(): array
+    {
+        if ($this->is_for_custom_recipient) {
+            return [$this->recipient_email ?: ''];
+        }
+
+        return $this->recipient?->routeNotificationForMail() ?: [''];
+    }
+
+    public function routeNotificationForSms(): string
+    {
+        if ($this->is_for_custom_recipient) {
+            return $this->recipient_phone ?: '';
+        }
+
+        return $this->recipient?->routeNotificationForSms() ?: '';
+    }
+
+    protected function isVoid(): Attribute
+    {
+        return Attribute::get(fn () => $this->is_expired
+            || $this->is_revoked
+            || $this->application?->isClosed()
+        );
+    }
+
+    protected function isExpired(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->expires_at)
+            && Date::now()->isAfter($this->expires_at)
+        );
+    }
+
+    protected function isRevoked(): Attribute
+    {
+        return Attribute::get(fn () => filled($this->revoked_at));
+    }
+
+    protected function isForCustomRecipient(): Attribute
+    {
+        return Attribute::get(fn () => is_null($this->recipient));
+    }
+}

@@ -1,0 +1,76 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\Models\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class DocumentCollectionSubject extends Model
+{
+    use HasFactory;
+
+    protected $guarded = [
+        'id',
+        'created_at',
+        'updated_at',
+    ];
+
+    protected $casts = [
+        'id' => 'integer',
+        'business_id' => 'string',
+        'person_id' => 'string',
+        'document_collection_request_id' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    public function person(): BelongsTo
+    {
+        return $this->belongsTo(
+            related: Person::class
+        );
+    }
+
+    public function business(): BelongsTo
+    {
+        return $this->belongsTo(
+            related: Business::class
+        );
+    }
+
+    public function documentCollectionRequest(): BelongsTo
+    {
+        return $this->belongsTo(
+            related: DocumentCollectionRequest::class
+        );
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(
+            related: DocumentCollectionDocument::class
+        );
+    }
+
+    public function isForBusiness(?Business $business = null): bool
+    {
+        if (filled($business)) {
+            return $this->business_id === $business->id;
+        }
+
+        return filled($this->business_id);
+    }
+
+    public function isForPerson(?Person $person = null): bool
+    {
+        if (filled($person)) {
+            return $this->person_id === $person->id;
+        }
+
+        return filled($this->person_id);
+    }
+}
