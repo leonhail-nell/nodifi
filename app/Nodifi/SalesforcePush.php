@@ -12,7 +12,6 @@ use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\Assister as AssisterValue;
-use App\Nodifi\Mapping\Salesforce\FrontendSubmission;
 use App\Traits\EmailData;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
@@ -187,28 +186,6 @@ abstract class SalesforcePush
 
             return;
         }
-
-        $feSubmissionData = App::make(FrontendSubmission::class, [
-            'application' => $this->application,
-            'assisterSub' => $this->assisterSub,
-            'lead' => $this->lead ?? null,
-            'flow' => $this->flow ?? null,
-        ])->mapData();
-
-        if (blank($feSubmissionData)) {
-            $this->failed('Create FE Submission Record Error');
-
-            return;
-        }
-
-        $sf_fe_submission_id = $this->salesforce->insertSalesforceObj('Frontend_Submission__c', $feSubmissionData, $this->application);
-
-        $this->assisterSub->fresh();
-        $this->assisterSub->update([
-            'external_data' => [
-                'sf-frontend-submission' => $sf_fe_submission_id,
-            ],
-        ]);
     }
 
     public function success(?string $sfObjectId, string $salesforceObj = 'Lead')

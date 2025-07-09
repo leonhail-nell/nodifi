@@ -12,7 +12,6 @@ use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
-use App\Nodifi\Services\MappingService;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncReferredByApplication;
 use App\User;
@@ -20,7 +19,6 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\Concerns\MocksGuzzle;
-use Tests\Fakes\Nodifi\Salesforce\FakeMappingService;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
@@ -157,7 +155,6 @@ describe(SubmitCoPilotController::class, function () {
     ]);
 
     it('will just update the application status and locked flag if resubmitting a co-pilot referral', function () {
-        $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         Event::fake(TriggeredService::class);

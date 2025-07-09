@@ -5,9 +5,7 @@ declare(strict_types=1);
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
-use App\Nodifi\Services\MappingService;
 use Illuminate\Support\Facades\Event;
-use Tests\Fakes\Nodifi\Salesforce\FakeMappingService;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
@@ -15,7 +13,6 @@ uses(TenantedTestCase::class)
     ->group('Services');
 
 it('can submit an application to an assister with schema assertion', function () {
-    $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
     $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
     Event::fake(TriggeredService::class);

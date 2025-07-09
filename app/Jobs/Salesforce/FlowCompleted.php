@@ -7,7 +7,6 @@ use App\Http\Controllers\EmailController;
 use App\Http\Helpers\DataHelpers;
 use App\Jobs\Concerns\TagsJobs;
 use App\Nodifi\SalesforcePush;
-use App\Nodifi\Services\MappingService;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\Traits\EmailData;
 use Illuminate\Bus\Queueable;
@@ -38,10 +37,6 @@ class FlowCompleted extends SalesforcePush implements ShouldQueue
 
                 return;
             }
-
-            App::make(MappingService::class, [
-                'data' => [$this->application,  (Str::contains($this->flow->slug, 'flow-')) ? ['1-1', '1-3', '1-4'] : ['1-1', '1-2']],
-            ])->runProcess();
 
             [$leadDataJSON, $fileNoteBody, $finalJSONList] = $this->mappingResult($this->application->mappingResults()->get());
 
