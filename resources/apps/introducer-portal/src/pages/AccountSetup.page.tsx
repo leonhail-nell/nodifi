@@ -6,7 +6,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 
 const AccountSetup = () => {
-  const { resetPassword } = useAuth();
+  const { accountSetup } = useAuth();
   const theme = useTheme();
   const { token } = useParams();
   const navigate = useNavigate();
@@ -18,15 +18,17 @@ const AccountSetup = () => {
       password,
       repeatPassword,
       token,
+      termsOfUse,
     }: {
       email: string;
       password: string;
       repeatPassword: string;
       token: string;
-    }) => resetPassword(email, password, repeatPassword, token),
+      termsOfUse: boolean;
+    }) => accountSetup(email, password, repeatPassword, termsOfUse, token),
   });
 
-  const handlePasswordReset = async (email: string, password: string, repeatPassword: string) => {
+  const handlePasswordReset = async (email: string, password: string, repeatPassword: string, termsOfUse: boolean) => {
     if (!token) {
       throw Error('Token is required');
     }
@@ -37,6 +39,7 @@ const AccountSetup = () => {
         password,
         repeatPassword,
         token,
+        termsOfUse,
       },
       {
         onSuccess: () => {
@@ -53,6 +56,8 @@ const AccountSetup = () => {
       onPasswordReset={handlePasswordReset}
       error={isError}
       brandLogo={theme.palette.branding.logos.large.dark}
+      privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}
+      termsOfUseUrl={'https://lmg.broker/asset/terms-and-conditions'}
     />
   );
 };

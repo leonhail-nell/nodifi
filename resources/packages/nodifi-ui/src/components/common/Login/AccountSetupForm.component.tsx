@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, Button, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Button, FormHelperText, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { resetPasswordFormSchema } from '../../../schemas';
+import { Link } from 'react-router-dom';
+import { accountCreatedFormSchema } from '../../../schemas';
+import { CheckboxField } from '../../Forms/CheckboxField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { AuthContainer } from './AuthContainer.component';
 import { ResetPasswordFormRequirements } from './ResetPasswordFormRequirements.component';
@@ -10,10 +12,12 @@ import { ResetPasswordFormRequirements } from './ResetPasswordFormRequirements.c
 type AccountSetupFormProps = {
   backToLoginPath: string;
   email: string | null;
-  onPasswordReset: (email: string, password: string, repeatPassword: string) => void;
+  onPasswordReset: (email: string, password: string, repeatPassword: string, termsOfUse: boolean) => void;
   error?: boolean;
   brandLogo: string;
   isLoading?: boolean;
+  privacyPolicyUrl?: string;
+  termsOfUseUrl?: string;
 };
 
 export const AccountSetupForm = ({
@@ -23,36 +27,54 @@ export const AccountSetupForm = ({
   error,
   brandLogo,
   isLoading,
+  privacyPolicyUrl,
+  termsOfUseUrl,
 }: AccountSetupFormProps) => {
   const {
     register,
     handleSubmit,
     watch,
+    control,
     formState: { errors },
   } = useForm({
     defaultValues: {
       email: email ?? '',
       password: '',
       repeatPassword: '',
+      termsOfUse: false,
     },
     mode: 'onBlur',
-    resolver: zodResolver(resetPasswordFormSchema),
+    resolver: zodResolver(accountCreatedFormSchema),
   });
 
   const handlePasswordReset = useCallback(
-    ({ email, password, repeatPassword }: { email: string; password: string; repeatPassword: string }) => {
-      onPasswordReset(email, password, repeatPassword);
+    ({
+      email,
+      password,
+      repeatPassword,
+      termsOfUse,
+    }: {
+      email: string;
+      password: string;
+      repeatPassword: string;
+      termsOfUse: boolean;
+    }) => {
+      onPasswordReset(email, password, repeatPassword, termsOfUse);
     },
     [onPasswordReset]
   );
 
-  const [password, repeatPassword] = watch(['password', 'repeatPassword']);
+  const [password, repeatPassword] = watch(['password', 'repeatPassword', 'termsOfUse']);
 
   return (
     <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
       <Typography variant="h2">Account Setup</Typography>
 
-      <Stack component={'form'} onSubmit={handleSubmit(handlePasswordReset)} spacing={2}>
+      <Stack
+        component={'form'}
+        onSubmit={handleSubmit(handlePasswordReset, (errors) => console.log('errors', errors))}
+        spacing={2}
+      >
         <Stack>
           <FieldWrapper
             fieldId={'email'}
@@ -86,6 +108,31 @@ export const AccountSetupForm = ({
         </Stack>
 
         <ResetPasswordFormRequirements password={password} repeatPassword={repeatPassword} />
+
+        {termsOfUseUrl && privacyPolicyUrl && (
+          <Stack>
+            <Stack direction={'row'} alignItems={'center'}>
+              <CheckboxField control={control} name={'termsOfUse'} sx={{ marginLeft: -1 }} />
+
+              <Typography sx={{ mb: 0.25 }}>
+                I agree to the{' '}
+                <Link to={termsOfUseUrl} target="_blank">
+                  <Typography component={'span'} color={'info'}>
+                    Privacy Policy
+                  </Typography>
+                </Link>{' '}
+                and{' '}
+                <Link to={privacyPolicyUrl} target="_blank">
+                  <Typography component={'span'} color={'info'}>
+                    Terms and Conditions of Use
+                  </Typography>
+                </Link>
+              </Typography>
+            </Stack>
+
+            {!!errors.termsOfUse && <FormHelperText error>{errors.termsOfUse.message}</FormHelperText>}
+          </Stack>
+        )}
 
         {error && <Alert severity={'error'}>Password reset failed. Please try again.</Alert>}
 

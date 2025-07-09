@@ -1,0 +1,64 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Auth\Request\AccountSetupRequest;
+use App\Models\Application\Commitment;
+use App\Models\Application\Term;
+use App\User;
+use Illuminate\Contracts\Auth\StatefulGuard;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Validation\ValidationException;
+use Laravel\Fortify\Actions\CompletePasswordReset;
+use Laravel\Fortify\Contracts\ResetsUserPasswords;
+use Laravel\Fortify\Fortify;
+
+class AccountSetupController
+{
+    public function __construct(
+        protected StatefulGuard $guard,
+        protected ResetsUserPasswords $resetsUserPasswords,
+        protected CompletePasswordReset $completePasswordReset,
+    ) {
+        $this->guard = $guard;
+    }
+
+    public function __invoke(
+        AccountSetupRequest $request,
+    ) {
+        $status = Password::broker(config('fortify.passwords'))->reset(
+            $request->only(Fortify::email(), 'password', 'password_confirmation', 'token'),
+            function ($user) use ($request) {
+                $this->resetsUserPasswords->reset($user, $request->all());
+
+                $this->completePasswordReset->__invoke(
+                    $this->guard,
+                    $user
+                );
+            }
+        );
+
+        throw_unless(
+            $status === Password::PASSWORD_RESET,
+            ValidationException::withMessages([
+                'email' => [$status],
+            ])
+        );
+
+        $user = User::where('email', $request->input('email'))->first();
+
+        if ($user) {
+            $commitment = Commitment::create([
+                'committer_user_id' => $user->id,
+            ]);
+
+            $commitment->terms()->attach(
+                Term::where('slug', 'broker-portal-terms-of-use-and-privacy-policy')->firstOrFail()->id,
+            );
+        }
+
+        return ['status' => $status];
+    }
+}

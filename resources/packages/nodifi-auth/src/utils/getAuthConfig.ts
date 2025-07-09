@@ -13,6 +13,7 @@ export const getAuthConfig = (): AuthConfig => {
     twoFactorQrCodeRoute: `${window.appConfig.authUrl}/api/v2/two-factor-setup`,
     twoFactorConfirmRoute: `${window.appConfig.authUrl}/two-factor-confirm`,
     forgotPasswordRoute: `${window.appConfig.authUrl}/forgot-password`,
+    accountSetupRoute: `${window.appConfig.authUrl}/account-setup`,
     axiosInstance: axios.create(),
     usernameKey: "",
   };

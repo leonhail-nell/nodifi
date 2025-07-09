@@ -1,5 +1,5 @@
-import { Box, Stack, useTheme } from '@mui/material';
-import { Outlet } from 'react-router-dom';
+import { Box, Stack, Typography, useTheme } from '@mui/material';
+import { Link, Outlet } from 'react-router-dom';
 
 export const AuthLayout = () => {
   const theme = useTheme();
@@ -66,9 +66,22 @@ export const AuthLayout = () => {
             sm: 8,
             xs: 4,
           },
+          height: '100vh',
         }}
       >
-        <Outlet />
+        <Stack justifyContent={'center'} alignItems={'center'} width={'100%'} flexGrow={1} marginTop={4}>
+          <Outlet />
+        </Stack>
+
+        <Stack marginBottom={4} spacing={2} direction={'row'}>
+          <Link to={'https://lmg.broker/asset/terms-and-conditions'} target="_blank">
+            <Typography sx={(theme) => ({ color: theme.palette.text.secondary })}>Terms of Use</Typography>
+          </Link>
+
+          <Link to={'https://lmg.broker/asset/privacy-policy'} target="_blank">
+            <Typography sx={(theme) => ({ color: theme.palette.text.secondary })}>Privacy Policy</Typography>
+          </Link>
+        </Stack>
       </Stack>
     </Stack>
   );

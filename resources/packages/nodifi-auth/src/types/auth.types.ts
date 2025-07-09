@@ -13,6 +13,7 @@ export type AuthConfig = {
   twoFactorConfirmRoute?: string;
   forgotPasswordRoute: string;
   resetPasswordRoute: string;
+  accountSetupRoute: string;
   axiosInstance: AxiosInstance;
   usernameKey?: string;
 };

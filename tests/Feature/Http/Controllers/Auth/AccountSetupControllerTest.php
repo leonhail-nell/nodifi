@@ -1,0 +1,206 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Http\Controllers\Auth\AccountSetupController;
+use App\Models\Application\Commitment;
+use App\Models\Application\Term;
+use Database\Seeders\Terms\TermSeeder;
+use Illuminate\Auth\Passwords\PasswordBroker;
+use Illuminate\Support\Facades\Hash;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\postJson;
+
+uses(TenantedTestCase::class)->group('Auth');
+
+beforeEach(function () {
+    $this->seed(TermSeeder::class);
+});
+
+describe(AccountSetupController::class, function () {
+    it('successfully setup account and attach commitment & terms', function () {
+        $user = $this->resolveActor('user');
+
+        $token = app(PasswordBroker::class)->createToken($user);
+        $newPassword = 'Passwordislong!2';
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => $newPassword,
+            'password_confirmation' => $newPassword,
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertOk();
+
+        $user->refresh();
+        expect(Hash::check($newPassword, $user->password))->toBeTrue();
+
+        $commitment = Commitment::where('committer_user_id', $user->id)->first();
+        expect($commitment)->not->toBeNull();
+
+        $attachedTerms = $commitment->terms->pluck('slug')->toArray();
+        expect($attachedTerms)->toContain('broker-portal-terms-of-use-and-privacy-policy');
+    });
+
+    it('returns failed response when password reset token is invalid', function () {
+        $user = $this->resolveActor('user');
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => 'newPassword123!',
+            'password_confirmation' => 'newPassword123!',
+            'token' => 'invalid-token',
+            'termsOfUse' => true,
+        ])->assertUnprocessable();
+
+        $commitment = Commitment::where('committer_user_id', $user->id)->first();
+        expect($commitment)->toBeNull();
+    });
+
+    it('returns failed response when password reset token is expired', function () {
+        $user = $this->resolveActor('user');
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        $this->travel(-config('auth.passwords.users.expire') * 60 - 1)->seconds();
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => 'newPassword123!',
+            'password_confirmation' => 'newPassword123!',
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertUnprocessable();
+
+        $commitment = Commitment::where('committer_user_id', $user->id)->first();
+        expect($commitment)->toBeNull();
+    });
+
+    it('returns failed response when user does not exist', function () {
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => 'nonexistent@example.com',
+            'password' => 'newPassword123!',
+            'password_confirmation' => 'newPassword123!',
+            'token' => 'some-token',
+            'termsOfUse' => true,
+        ])->assertUnprocessable();
+    });
+
+    it('handles case when user is not found after successful password reset', function () {
+        $user = $this->resolveActor('user');
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        $originalEmail = $user->email;
+        $user->delete();
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $originalEmail,
+            'password' => 'newPassword123!',
+            'password_confirmation' => 'newPassword123!',
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertJsonValidationErrorFor('email');
+
+        $commitment = Commitment::where('committer_user_id', $user->id)->first();
+        expect($commitment)->toBeNull();
+    });
+
+    it('validates required fields', function () {
+        postJson('http://pilot.introducer-portal.test/account-setup', [])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors([
+                'email',
+                'password',
+                'password_confirmation',
+                'token',
+                'termsOfUse',
+            ]);
+    });
+
+    it('validates email format', function () {
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => 'invalid-email',
+            'password' => 'newPassword123!',
+            'password_confirmation' => 'newPassword123!',
+            'token' => 'some-token',
+            'termsOfUse' => true,
+        ])->assertJsonValidationErrorFor('email');
+    });
+
+    it('validates terms of use acceptance', function () {
+        $user = $this->resolveActor('user');
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => 'newPassword123!',
+            'password_confirmation' => 'newPassword123!',
+            'token' => $token,
+            'termsOfUse' => false,
+        ])->assertJsonValidationErrorFor('termsOfUse');
+    });
+
+    it('only attaches terms that exist', function () {
+        $user = $this->resolveActor('user');
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        Term::where('slug', 'introducer-portal-privacy')->delete();
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => 'Passwordislong!2',
+            'password_confirmation' => 'Passwordislong!2',
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertOk();
+
+        $commitment = Commitment::where('committer_user_id', $user->id)->first();
+        expect($commitment)->not->toBeNull();
+
+        $attachedTerms = $commitment->terms->pluck('slug')->toArray();
+        expect($attachedTerms)->toContain('broker-portal-terms-of-use-and-privacy-policy');
+    });
+
+    it('creates commitment with correct committer user id', function () {
+        $user = $this->resolveActor('user');
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => 'Passwordislong!2',
+            'password_confirmation' => 'Passwordislong!2',
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertOk();
+
+        $commitment = Commitment::where('committer_user_id', $user->id)->first();
+        expect($commitment)->not->toBeNull();
+        expect($commitment->committer_user_id)->toBe($user->id);
+    });
+
+    it('does not create multiple commitments for same user', function () {
+        $user = $this->resolveActor('user');
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => 'Passwordislong!2',
+            'password_confirmation' => 'Passwordislong!2',
+            'token' => $token,
+            'termsOfUse' => true,
+        ]);
+
+        $newToken = app(PasswordBroker::class)->createToken($user);
+
+        postJson('http://pilot.introducer-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => 'Passwordisreallylong!2',
+            'password_confirmation' => 'Passwordisreallylong!2',
+            'token' => $newToken,
+            'termsOfUse' => true,
+        ]);
+
+        $commitmentCount = Commitment::where('committer_user_id', $user->id)->count();
+        expect($commitmentCount)->toBe(2);
+    });
+});

@@ -262,5 +262,13 @@ class TermsBaseData
             'description' => '',
             'content' => 'submission-acknowledgements/bid.jsonc',
         ],
+
+        // Broker portal
+
+        [
+            'slug' => 'broker-portal-terms-of-use-and-privacy-policy',
+            'description' => 'Acknowledgement of the broker portal terms of use and privacy policy',
+            'content' => 'broker-portal/terms-of-use-and-privacy-policy.jsonc',
+        ],
     ];
 }

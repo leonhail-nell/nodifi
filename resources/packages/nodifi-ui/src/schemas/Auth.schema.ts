@@ -24,6 +24,20 @@ export const resetPasswordFormSchema = z
     path: ['repeatPassword'],
   });
 
+export const accountCreatedFormSchema = z
+  .object({
+    email: z.string().email('Invalid email address'),
+    password: passwordSchema,
+    repeatPassword: passwordSchema,
+    termsOfUse: z.boolean().refine((val) => val === true, {
+      message: 'Please agree to the Privacy Policy and Terms and Conditions of Use to continue',
+    }),
+  })
+  .refine((data) => data.password === data.repeatPassword, {
+    message: 'Passwords must match',
+    path: ['repeatPassword'],
+  });
+
 export const verifyCodeSchema = z.object({
   code: z.string().min(1, 'Authentication code is required.'),
 });

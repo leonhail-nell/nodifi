@@ -21,6 +21,7 @@ export const useAuthClient = ({
     twoFactorQrCodeRoute = "",
     forgotPasswordRoute,
     resetPasswordRoute,
+    accountSetupRoute,
     axiosInstance,
     usernameKey,
   } = getAuthConfig();
@@ -243,6 +244,31 @@ export const useAuthClient = ({
     [axiosInstance, resetPasswordRoute],
   );
 
+  const accountSetup = useCallback(
+    async (
+      email: string,
+      password: string,
+      repeatPassword: string,
+      termsOfUse: boolean,
+      token: string,
+    ) => {
+      await axiosInstance.post(
+        accountSetupRoute,
+        {
+          email,
+          password,
+          password_confirmation: repeatPassword,
+          token,
+          termsOfUse,
+        },
+        {
+          withCredentials: true,
+        },
+      );
+    },
+    [accountSetupRoute, axiosInstance],
+  );
+
   const checkAuthentication = useCallback(async (): Promise<boolean> => {
     if (authenticated === false) {
       return authenticated;
@@ -316,5 +342,6 @@ export const useAuthClient = ({
     forgotPassword,
     getAccessToken,
     resetPassword,
+    accountSetup,
   };
 };
