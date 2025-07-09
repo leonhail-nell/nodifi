@@ -6,7 +6,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Reference;
-use App\Nodifi\Enum\Kinds as Kinds;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Relationship;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;

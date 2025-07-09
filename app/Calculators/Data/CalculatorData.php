@@ -8,7 +8,7 @@ use App\Calculators\Enums\AggregationMethod;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Enums\DataSource;
 use App\Data\Data;
-use App\Models as Models;
+use App\Models;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;

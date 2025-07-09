@@ -11,5 +11,5 @@ return [
         'primary_colour' => '#201547',
         'secondary_colour' => '#685BC7',
         'tertiary_colour' => '#009CDE',
-    ]
+    ],
 ];

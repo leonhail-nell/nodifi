@@ -8,6 +8,7 @@ use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 /**
  * @property-read \App\Models\Application\Platform $platform
  * @property-read \App\Models\Application\Group|null $group

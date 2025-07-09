@@ -20,6 +20,7 @@ class BusinessStructure extends Component
     public function render(): View|Closure|string
     {
         $structure = ApexTreeData::fromNodeData(NodeData::fromPart($this->part));
+
         if ($this->part->isApplicant()) {
             $structure = $structure->withRootNodeColours('#7f7f7f', '#ffffff');
         }

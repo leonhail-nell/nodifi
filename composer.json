@@ -115,7 +115,7 @@
     "hammerstone/airdrop": "^0.3.0",
     "laracraft-tech/laravel-xhprof": "^1.1.0",
     "larastan/larastan": "2.9.8",
-    "laravel/pint": "1.20.0",
+    "laravel/pint": "1.23.0",
     "mockery/mockery": "^1.6.12",
     "nunomaduro/collision": "^8.6.1",
     "pestphp/pest": "^3.7.4",
@@ -168,11 +168,11 @@
     ],
     "check-style": [
       "./vendor/bin/pint --version",
-      "./vendor/bin/pint --diff=master --test app database tests config routes"
+      "./vendor/bin/pint --diff=master --parallel --test app database tests config routes"
     ],
     "fix-style": [
       "./vendor/bin/pint --version",
-      "./vendor/bin/pint --diff=master app database tests config routes"
+      "./vendor/bin/pint --diff=master --parallel app database tests config routes"
     ],
     "test": [
       "Composer\\Config::disableProcessTimeout",

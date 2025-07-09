@@ -9,7 +9,7 @@ use App\Enums\YesNo;
 use App\Events\Application\Created;
 use App\Models\Application as Models;
 use App\Models\Application\Loan;
-use App\Nodifi\Enum\Kinds as Kinds;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Services\CalculateService;

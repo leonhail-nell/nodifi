@@ -21,7 +21,7 @@ use App\Models\Application\Occupancy;
 use App\Models\Application\Part as PartModel;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
-use App\Nodifi\Enum\Kinds as Kinds;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\User;

@@ -6,7 +6,7 @@ namespace Tests\Feature\AccountSettings\Groups\Http\Controllers;
 
 use App\AccountSettings\Group\Http\Controllers\UpdateThemeController;
 use App\AccountSettings\Group\Http\Responses\GroupThemeData;
-use App\Data\Groups as Groups;
+use App\Data\Groups;
 use App\Enums\BrandLogoPreference;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;

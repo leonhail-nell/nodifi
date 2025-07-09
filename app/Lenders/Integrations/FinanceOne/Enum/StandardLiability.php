@@ -6,7 +6,7 @@ namespace App\Lenders\Integrations\FinanceOne\Enum;
 
 use App\Nodifi\Enum\Concerns\MapsToLender;
 use App\Nodifi\Enum\Contracts\Nodifiable;
-use App\Nodifi\Enum\Kinds\Liability as Liability;
+use App\Nodifi\Enum\Kinds\Liability;
 use Spatie\Enum\Enum;
 
 /**

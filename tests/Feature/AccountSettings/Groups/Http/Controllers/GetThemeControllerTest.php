@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\AccountSettings\Group\Http\Controllers\GetThemeController;
 use App\AccountSettings\Group\Http\Responses\GroupThemeData;
-use App\Data\Groups as Groups;
+use App\Data\Groups;
 use App\Enums\BrandLogoPreference;
 // use App\AccountSettings\Group\Http\Responses\GroupThemeData;
 use Laravel\Passport\Passport;

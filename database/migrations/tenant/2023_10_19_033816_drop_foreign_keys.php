@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application as Models;
-use App\Models\Flex as Flex;
+use App\Models\Flex;
 use App\Permission;
 use App\Role;
 use App\User;

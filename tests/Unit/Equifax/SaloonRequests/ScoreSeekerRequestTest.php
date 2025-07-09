@@ -9,7 +9,7 @@ use App\Equifax\SaloonRequests\ScoreSeekerRequest;
 use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\Fakes\Equifax\FakeScoreSeekerRequest as FakeScoreSeekerRequest;
+use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)

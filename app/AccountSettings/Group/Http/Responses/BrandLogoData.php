@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\AccountSettings\Group\Http\Responses;
 
 use App\Data\Data;
-use App\Data\Groups as Groups;
+use App\Data\Groups;
 use Illuminate\Support\Facades\Storage;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 

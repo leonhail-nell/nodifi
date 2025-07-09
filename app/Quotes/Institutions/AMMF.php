@@ -4,7 +4,6 @@ namespace App\Quotes\Institutions;
 
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
-use App\Quotes\Helpers\Quote;
 use App\Quotes\Institutions\AMMF\Definitions;
 use App\Quotes\Models\QuoteLenderVariable;
 use Illuminate\Support\Collection;

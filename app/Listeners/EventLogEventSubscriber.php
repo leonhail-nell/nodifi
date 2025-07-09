@@ -16,7 +16,7 @@ use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\FlowStatus\Created as FlowStatusCreated;
 use App\Events\Lead\Created as LeadCreated;
 use App\Events\Lead\Expand as LeadExpanded;
-use App\Events\Services\TriggeredService as TriggeredService;
+use App\Events\Services\TriggeredService;
 use App\Events\SimpleKycRequestSent;
 use App\Events\User\Registered;
 use App\Http\Controllers\EventLogController;

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\AccountSettings\Group\Http\Responses\GroupThemeData;
-use App\Data\Groups as Groups;
+use App\Data\Groups;
 use App\Enums\BrandLogoPreference;
 use App\Http\Controllers\Api\IntroducerPortal\GetIntroducerPortalThemeController;
 use Illuminate\Testing\Fluent\AssertableJson;
