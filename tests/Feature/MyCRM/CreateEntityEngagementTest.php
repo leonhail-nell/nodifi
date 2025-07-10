@@ -86,7 +86,7 @@ describe('Create entity applicant engagement', function () {
                 'nodifiApplicationGuid' => '8c743a8b-d9c5-4535-a901-4ccd0ad34272',
                 'entity' => [
                     'name' => 'Collier Mills',
-                    'partyType' => EntityPartyType::Unknown->value,
+                    'partyType' => EntityPartyType::Partnership->value,
                 ],
             ]);
     });

@@ -10,5 +10,7 @@ enum EntityPartyType: string
 
     case Trust = 'Trust';
 
+    case Partnership = 'Partnership';
+
     case Unknown = 'Unknown';
 }

@@ -27,6 +27,6 @@ it('correctly maps nodifi business to MyCRM entity party type', function (
     ],
     'Partnership' => [
         fn () => Kinds\Business::partnership(),
-        PartyType::Unknown,
+        PartyType::Partnership,
     ],
 ]);

@@ -24,6 +24,7 @@ class Business extends Kind
         return match (true) {
             $this->isCompany() => PartyType::Company,
             $this->isTrust() => PartyType::Trust,
+            $this->isPartnership() => PartyType::Partnership,
             default => PartyType::Unknown,
         };
     }
