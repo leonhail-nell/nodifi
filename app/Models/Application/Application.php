@@ -866,7 +866,7 @@ class Application extends Model
 
     public function consumerAppType(): ?string
     {
-        [$applicants, $nbs] = $this->people->load('parentParts')
+        [$applicants, $nbs] = $this->people->loadMissing('parentParts')
             ->filter(function (Person $person) {
                 return $person->parentParts->pluck('kind_id')->contains(fn (?string $kindId) => in_array($kindId, [
                     Kinds\Part::applicant(),
@@ -931,7 +931,7 @@ class Application extends Model
             // non-primary applicants and non-borrowing-spouses are only appended if primary applicant is found
 
             if ($name) {
-                $people = $this->people()->with('parentParts')->get();
+                $people = $this->people->loadMissing('parentParts');
 
                 foreach ($people as $person) {
                     if (($person->isNonPrimaryApplicant() || $person->isNonBorrower()) && $person->name()) {
@@ -1171,7 +1171,9 @@ class Application extends Model
                         ->where('name', 'like', '%'.$partialName.'%')
                         ->orWhereRaw('CONCAT(`person_1_first_name`, \' \', `person_1_last_name`) like ?', '%'.$partialName.'%')
                 )
-                ->orWhereHas('businesses', fn ($query) => $query->where('registered_business_name', 'like', '%'.$partialName.'%'))
+                ->orWhereHas('businesses', fn ($query) => $query->where('registered_business_name', 'like', '%'.$partialName.'%')
+                    ->orWhere('business_legal_name', 'like', '%'.$partialName.'%')
+                )
                 ->orWhereHas(
                     'people',
                     fn ($query) => $query
@@ -1416,8 +1418,8 @@ class Application extends Model
     public function isCoPilot(): bool
     {
         return $this->referral_type === ReferralType::CoPilot
-            && filled($this->referredTo)
-            && filled($this->referredBy);
+            && filled($this->referred_to_id)
+            && filled($this->referred_by_id);
     }
 
     public function isReferredBy(User $user): bool

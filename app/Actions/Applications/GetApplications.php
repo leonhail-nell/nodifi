@@ -37,9 +37,13 @@ final readonly class GetApplications
         bool $includeArchived = false,
         bool $filterCommercial = false,
     ): LengthAwarePaginator {
-        $applications = Application::with([
+        return Application::with([
             'owner',
             'loan',
+            'loan.actualLender',
+            'people.parentParts',
+            'businesses.parentParts',
+            'leads',
         ])
             ->whereHas('owner', fn ($query) => $query->active()->accessible($user))
             ->when(filled($nameFilter),
@@ -82,9 +86,7 @@ final readonly class GetApplications
                 $loan->when(filled($lenders), fn (Builder $query) => $query->whereIn('actual_lender_id', $lenders))
                     ->when($requiredLoanAmountMin > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '>=', $requiredLoanAmountMin))
                     ->when($requiredLoanAmountMax > 0, fn (Builder $query) => $query->where('actual_required_loan_amount', '<=', $requiredLoanAmountMax));
-            });
-
-        return $applications
+            })
             ->orderBy($sortField, $sortOrder)
             ->paginate(
                 perPage: $perPage,
