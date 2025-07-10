@@ -34,6 +34,7 @@ class DocumentCollectionRequestFactory extends Factory
             fn ($model) => $model
                 ->application()
                 ->associate($application ?: Application::factory()->create())
+                ->save()
         );
     }
 
@@ -48,12 +49,14 @@ class DocumentCollectionRequestFactory extends Factory
                 fn ($model) => $model
                     ->recipient()
                     ->associate($person ?: Person::factory()->create())
+                    ->save()
             );
     }
 
     public function withCustomEmailRecipient(string $email = ''): self
     {
         return $this->state([
+            'via_phone' => false,
             'recipient_email' => $email ?: $this->faker->email(),
             'recipient_phone' => null,
             'recipient_id' => null,
@@ -63,6 +66,7 @@ class DocumentCollectionRequestFactory extends Factory
     public function withCustomPhoneRecipient(string $phone = ''): self
     {
         return $this->state([
+            'via_phone' => true,
             'recipient_email' => null,
             'recipient_phone' => $phone ?: $this->faker->phoneNumber(),
             'recipient_id' => null,

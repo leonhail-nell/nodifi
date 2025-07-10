@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property-read string $display_name
+ */
 class DocumentCollectionSubject extends Model
 {
     use HasFactory;
@@ -72,5 +76,14 @@ class DocumentCollectionSubject extends Model
         }
 
         return filled($this->person_id);
+    }
+
+    protected function displayName(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            $this->isForPerson() => $this->person?->display_name ?: '',
+            $this->isForBusiness() => $this->business?->display_name ?: '',
+            default => '',
+        });
     }
 }

@@ -655,6 +655,11 @@ class Application extends Model
         return $this->hasMany(BankStatementRequest::class);
     }
 
+    public function documentCollectionRequests(): HasMany
+    {
+        return $this->hasMany(DocumentCollectionRequest::class);
+    }
+
     /**
      * Return all members as a Collection (or just those specified in filter).
      *

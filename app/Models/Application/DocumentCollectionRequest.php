@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Date;
  * @property-read bool $is_expired
  * @property-read bool $is_revoked
  * @property-read bool $is_void
+ * @property-read string $recipient_phone_or_email
  */
 class DocumentCollectionRequest extends Model
 {
@@ -118,6 +119,17 @@ class DocumentCollectionRequest extends Model
         return $this->recipient?->routeNotificationForSms() ?: '';
     }
 
+    protected function recipientPhoneOrEmail(): Attribute
+    {
+        return Attribute::get(fn () => match (true) {
+            $this->is_for_custom_recipient && $this->via_phone => $this->recipient_phone ?: '',
+            $this->is_for_custom_recipient && ! $this->via_phone => $this->recipient_email ?: '',
+            $this->recipient_id && $this->via_phone => $this->recipient?->mobile_phone ?: '',
+            $this->recipient_id && ! $this->via_phone => $this->recipient?->email ?: '',
+            default => '',
+        });
+    }
+
     protected function isVoid(): Attribute
     {
         return Attribute::get(fn () => $this->is_expired
@@ -140,6 +152,6 @@ class DocumentCollectionRequest extends Model
 
     protected function isForCustomRecipient(): Attribute
     {
-        return Attribute::get(fn () => is_null($this->recipient));
+        return Attribute::get(fn () => is_null($this->recipient_id));
     }
 }

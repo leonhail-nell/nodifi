@@ -55,6 +55,7 @@ use App\Calculators\StructuredPayments\Controllers\UpdateLoanFromLoanCalculatorC
 use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
+use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\Enablement\Http\Controllers as Enablement;
 use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
 use App\Enums\ClientApi\Scope;
@@ -537,6 +538,10 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                     Route::patch('/{bankStatementRequest}', BankStatements\UpdateBankStatementRequestController::class)->name('update');
                     Route::post('/{bankStatementRequest}/revoke', BankStatements\RevokeBankStatementRequestController::class)->name('revoke');
+                });
+
+                Route::prefix('document-collection')->name('document-collection.')->group(function () {
+                    Route::get('/', DocumentCollection\GetDocumentCollectionRequestsController::class)->name('index');
                 });
             });
         });
