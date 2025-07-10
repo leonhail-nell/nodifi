@@ -13,7 +13,6 @@ class FeatureData extends Data
     public function __construct(
         public bool $brokerBible,
         public bool $serviceabilityCalculator,
-        public bool $fillApplication,
         public bool $loginWithMyCrm,
     ) {}
 
@@ -22,7 +21,6 @@ class FeatureData extends Data
         return new static(
             config('features.broker_bible.enabled', false),
             config('features.serviceability_calculator.enabled', false),
-            config('features.fill_application.enabled', false),
             config('features.login_with_mycrm.enabled', true),
         );
     }

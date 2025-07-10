@@ -39,7 +39,6 @@ class FeatureDataTest extends TestCase
             [
                 'brokerBible' => false,
                 'serviceabilityCalculator' => false,
-                'fillApplication' => false,
                 'loginWithMyCrm' => false,
             ],
         ];
@@ -68,7 +67,6 @@ class FeatureDataTest extends TestCase
             [
                 'brokerBible' => true,
                 'serviceabilityCalculator' => true,
-                'fillApplication' => true,
                 'loginWithMyCrm' => true,
             ],
         ];
@@ -78,7 +76,6 @@ class FeatureDataTest extends TestCase
             [
                 'brokerBible' => false,
                 'serviceabilityCalculator' => false,
-                'fillApplication' => false,
                 'loginWithMyCrm' => true,
             ],
         ];
@@ -94,7 +91,6 @@ class FeatureDataTest extends TestCase
 
         $this->assertEquals($expected['brokerBible'], $data->brokerBible);
         $this->assertEquals($expected['serviceabilityCalculator'], $data->serviceabilityCalculator);
-        $this->assertEquals($expected['fillApplication'], $data->fillApplication);
         $this->assertEquals($expected['loginWithMyCrm'], $data->loginWithMyCrm);
     }
 }

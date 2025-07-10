@@ -21,7 +21,6 @@ describe('fallbackLogo', () => {
         features: {
           brokerBible: false,
           serviceabilityCalculator: false,
-          fillApplication: false,
           loginWithMyCrm: false,
         },
       },
@@ -45,7 +44,6 @@ describe('fallbackLogo', () => {
         features: {
           brokerBible: false,
           serviceabilityCalculator: false,
-          fillApplication: false,
           loginWithMyCrm: false,
         },
       },

@@ -19,7 +19,6 @@ use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
-use App\Http\Controllers\Api\FillApplicationRolesController;
 use App\Http\Controllers\Api\Integrations\CreateCreditGuideAndQuoteController;
 use App\Http\Controllers\Api\Integrations\CreateLixiApplicationController;
 use App\Http\Controllers\Api\Integrations\CreatePrivacyDisclosureController;
@@ -196,10 +195,6 @@ Route::middleware([
                 Route::post('serviceability', ServiceabilityCalculatorController::class)
                     ->name('run-serviceability-calculator')
                     ->middleware('feature:serviceability_calculator');
-
-                Route::post('fill-application-roles', FillApplicationRolesController::class)
-                    ->name('fill-application-roles')
-                    ->middleware('feature:fill_application');
 
                 Route::get('transfer-application/applicable-users', [TransferApplicationController::class, 'applicableUsers'])
                     ->name('transfer-application-applicable-users');

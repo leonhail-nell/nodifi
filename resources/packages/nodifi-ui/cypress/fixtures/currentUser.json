@@ -136,7 +136,6 @@
       "features": {
         "brokerBible": true,
         "serviceabilityCalculator": false,
-        "fillApplication": false,
         "loginWithMyCrm": true
       }
     },
@@ -282,7 +281,6 @@
         "features": {
           "brokerBible": true,
           "serviceabilityCalculator": false,
-          "fillApplication": false,
           "loginWithMyCrm": true
         }
       },
@@ -426,7 +424,6 @@
         "features": {
           "brokerBible": true,
           "serviceabilityCalculator": false,
-          "fillApplication": false,
           "loginWithMyCrm": true
         }
       },
@@ -570,7 +567,6 @@
         "features": {
           "brokerBible": true,
           "serviceabilityCalculator": false,
-          "fillApplication": false,
           "loginWithMyCrm": true
         }
       },
@@ -715,7 +711,6 @@
         "features": {
           "brokerBible": true,
           "serviceabilityCalculator": false,
-          "fillApplication": false,
           "loginWithMyCrm": true
         }
       },
@@ -860,7 +855,6 @@
         "features": {
           "brokerBible": true,
           "serviceabilityCalculator": false,
-          "fillApplication": false,
           "loginWithMyCrm": true
         }
       },
