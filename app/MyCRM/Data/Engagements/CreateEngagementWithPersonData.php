@@ -27,17 +27,19 @@ final class CreateEngagementWithPersonData extends Data
 
     public static function fromApplication(Application $application): static
     {
+        $person = $application->primaryApplicant();
+
         return new self(
-            title: "{$application->lead?->application_type} - {$application->lead?->loan_type}",
+            title: sprintf('%s - %s', $application->type, $application->loan?->loan_type ?: ''),
             applicationId: (int) $application->id,
             applicationGuid: (string) $application->guid,
             people: [
                 new CreatePersonData(
-                    email: $application->lead?->person_1_email ?: '',
-                    firstName: $application->lead?->person_1_first_name ?: '',
-                    middleName: $application->lead?->person_1_middle_name ?: '',
-                    lastName: $application->lead?->person_1_last_name ?: '',
-                    mobilePhone: $application->lead?->person_1_mobile ?: '',
+                    email: $person?->email ?: '',
+                    firstName: $person?->first_name ?: '',
+                    middleName: $person?->middle_name ?: '',
+                    lastName: $person?->last_name ?: '',
+                    mobilePhone: $person?->mobile_phone ?: '',
                 ),
             ]
         );

@@ -25,10 +25,12 @@ uses(
 describe('Create individual applicant engagement', function () {
     it('transforms an individual application to create engagement request', function () {
         /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->withIndividualLead()->create([
-            'id' => '880331743933931520',
-            'guid' => 'ec91cdc0-c63a-4aed-82e0-66e0468fcfc9',
-        ]);
+        $application = Models\Application::factory()
+            ->withPrimaryIndividualApplicant()
+            ->create([
+                'id' => '880331743933931520',
+                'guid' => 'ec91cdc0-c63a-4aed-82e0-66e0468fcfc9',
+            ]);
 
         expect(CreateEngagementWithPersonData::fromApplication($application)->toArray())
             ->toMatchArray([
@@ -67,7 +69,7 @@ describe('Create individual applicant engagement', function () {
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
-        )->withIndividualLead()->create())->group()->associate(
+        )->withPrimaryIndividualApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
@@ -110,7 +112,7 @@ describe('Create individual applicant engagement', function () {
                 'username' => 'test.broker',
                 'mycrm_id' => 'partner-reference',
             ])
-        )->withLoan()->withIndividualLead()->create())->group()->associate(
+        )->withLoan()->withIndividualLead()->withPrimaryIndividualApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->nodifiCrm()->shouldCreateEngagements()->create()
         )->save();
 
@@ -126,12 +128,20 @@ describe('Create individual applicant engagement', function () {
 
     it('transforms a sole trader application to create engagement request', function () {
         /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->withSoleTraderLead()->create([
+        $application = Models\Application::factory()->commercialIndividual()->create([
             'id' => '950197358750326784',
             'guid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
         ]);
 
-        expect(CreateEngagementWithPersonData::fromApplication($application)->toArray())
+        $application->primaryApplicant()->update([
+            'email' => 'johnsmith@emailaddress.com',
+            'first_name' => 'Jane',
+            'last_name' => 'Smith',
+            'middle_name' => '',
+            'mobile_phone' => '0413688492',
+        ]);
+
+        expect(CreateEngagementWithPersonData::fromApplication($application->fresh())->toArray())
             ->toMatchArray([
                 'title' => 'Commercial - Sole Trader - Asset Finance',
                 'nodifiApplicationId' => '950197358750326784',
@@ -168,7 +178,7 @@ describe('Create individual applicant engagement', function () {
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
-        )->withSoleTraderLead()->create())->group()->associate(
+        )->commercialIndividual()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
@@ -186,9 +196,17 @@ describe('Create individual applicant engagement', function () {
 
     it('transforms a PAYG chattel mortgage application to create engagement request', function () {
         /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->withPAYGChattelMortgageLead()->create([
+        $application = Models\Application::factory()->commercialPaygChattelMortgage()->create([
             'id' => '217478947179565056',
             'guid' => 'a96225ed-7042-4630-ad53-c7bebf4adb37',
+        ]);
+
+        $application->primaryApplicant()->update([
+            'email' => 'mickeymousehere@disneytest.com',
+            'first_name' => 'Mickey',
+            'last_name' => 'Mouse',
+            'middle_name' => '',
+            'mobile_phone' => '0412345678',
         ]);
 
         expect(CreateEngagementWithPersonData::fromApplication($application)->toArray())
@@ -228,7 +246,7 @@ describe('Create individual applicant engagement', function () {
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
-        )->withPAYGChattelMortgageLead()->create())->group()->associate(
+        )->commercialPaygChattelMortgage()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
