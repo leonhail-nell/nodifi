@@ -13,7 +13,7 @@ import {
 import { t } from '@nodifi/i18n';
 import { TypeOfNodifiEnumValuesPaymentTerm } from '@nodifi/types';
 import React, { useCallback, useMemo, useState } from 'react';
-import { useFormContext } from 'react-hook-form';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { tableRowNumberValue } from '../../../constants';
 import { QuoteFormSchemaType } from '../../../schemas';
 import { Order } from '../../../types';
@@ -237,7 +237,10 @@ export function QuoteResultsTable({
 
   const methods = useFormContext<QuoteFormSchemaType>();
 
-  const { getValues } = methods;
+  const paymentTerms = useWatch({
+    control: methods.control,
+    name: 'loanRequirements.paymentTerms',
+  });
 
   const handleRequestSort = (_event: React.MouseEvent<unknown>, property: keyof QuoteResultsTableData) => {
     const isAsc = orderBy === property && order === 'asc';
@@ -268,11 +271,11 @@ export function QuoteResultsTable({
           row.customerRate,
           row?.riskFee?.currency || '$0.00',
           row?.ppsrFee?.currency || '$0.00',
-          getValues('loanRequirements.paymentTerms')
+          paymentTerms
         );
       }) ?? []
     );
-  }, [results, getValues]);
+  }, [results, paymentTerms]);
 
   const brokerKnowledgeAvailable = useCallback(
     (row: QuoteResultsTableData) => {
