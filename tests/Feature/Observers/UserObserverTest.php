@@ -7,8 +7,6 @@ namespace Tests\Feature\Observers;
 use App\Nodifi\Enum\RoleName;
 use App\Observers\UserObserver;
 use App\User;
-use Laravel\Nova\Http\Requests\NovaRequest;
-use Queue;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -47,37 +45,7 @@ beforeEach(function () {
 });
 
 describe(UserObserver::class, function () {
-    it('returns early if conditions are not met', function () {
-        config()->set('features.provision_users_via_nodifi.enabled', false);
-
-        Queue::fake();
-
-        // Bind a fake NovaRequest into the container so `Nova::whenServing()` returns `true`
-        app()->bind(NovaRequest::class);
-
-        $this->user->email = 'some_new_email@nodifi.test';
-        $this->user->save();
-
-        Queue::assertNothingPushed();
-    });
-
     it('assigns the `registered` role when the user is created', function () {
         expect($this->user->hasRole(RoleName::Registered))->toBeTrue();
-    });
-
-    it('will not dispatch the job if user has no settings', function () {
-        config()->set('features.provision_users_via_nodifi.enabled', true);
-
-        Queue::fake();
-
-        // Bind a fake NovaRequest into the container so `Nova::whenServing()` returns `true`
-        app()->bind(NovaRequest::class);
-
-        $this->user->userSetting()->delete();
-
-        $this->user->fresh()->email = 'some_new_email@nodifi.test';
-        $this->user->save();
-
-        Queue::assertNothingPushed();
     });
 });

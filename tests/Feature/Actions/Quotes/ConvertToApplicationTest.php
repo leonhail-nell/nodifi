@@ -8,7 +8,6 @@ use App\Actions\Quotes\ConvertToApplication;
 use App\Models\Application\Application;
 use App\Models\Application\QuoteSetting;
 use App\User;
-use Config;
 use Illuminate\Http\Request;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
@@ -69,29 +68,6 @@ class ConvertToApplicationTest extends TenantedTestCase
     #[Test]
     public function it_adds_the_request_user_to_the_application(): void
     {
-        $user = User::factory()->create();
-
-        $user->userSetting->update([
-            'attach_to_users_on_applications_created' => 1,
-        ]);
-
-        $this->action = $this->app->make(ConvertToApplication::class, [
-            'request' => Request::create('')->setUserResolver(fn () => $user),
-        ]);
-
-        $application = $this->action->__invoke(
-            QuoteSetting::factory()->withQuote()->forJetski()->create(),
-            'First Mac',
-        );
-
-        $this->assertEquals(1, $application->users->count());
-        $this->assertTrue($application->users->first()->is($user));
-    }
-
-    public function it_adds_the_request_user_to_the_application_when_provisioned_via_nodifi(): void
-    {
-        Config::set('features.provision_users_via_nodifi.enabled', true);
-
         $user = User::factory()->create();
 
         $user->userSetting->update([

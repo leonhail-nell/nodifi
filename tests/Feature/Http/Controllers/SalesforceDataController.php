@@ -7,7 +7,6 @@ namespace Tests\Feature\Http\Controllers;
 use App\Http\Controllers\SalesforceDataController;
 use App\Nodifi\Facades\SalesforceFacade;
 use App\User;
-use Config;
 use Mockery;
 use stdClass;
 use Str;
@@ -30,8 +29,6 @@ describe(SalesforceDataController::class, function () {
     });
 
     it('can lookup levin relationship for a mycrm user', function () {
-        Config::set('features.provision_users_via_nodifi.enabled', true);
-
         User::factory()->create([
             'username' => 'APPS.123456',
             'mycrm_id' => '123456',
@@ -46,8 +43,6 @@ describe(SalesforceDataController::class, function () {
     });
 
     it('can lookup levin relationship for a nodifi direct partner', function () {
-        Config::set('features.provision_users_via_nodifi.enabled', true);
-
         User::factory()->create([
             'id' => '8765432187654321654',
             'username' => 'APPS.123456',

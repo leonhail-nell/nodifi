@@ -29,10 +29,6 @@ class UserSettingObserver
 
     public function saving(UserSetting $userSetting): void
     {
-        if (! config('features.provision_users_via_nodifi.enabled')) {
-            return;
-        }
-
         $userSetting->forceFill([
             'attach_to_users_on_applications_created' => $this->shouldAttachToUsersOnApplicationsCreated($userSetting),
             'attach_to_users_on_applications_updated' => $this->shouldAttachToUsersOnApplicationsUpdated($userSetting),

@@ -44,7 +44,9 @@ it('can ingest a lixi package', function () {
 
     /** @var \App\User $actor */
     Passport::actingAs($actor = $this->resolveActor('admin'));
-    $actor->userSetting->update(['attach_to_users_on_applications_created' => 1]);
+    $actor->userSetting->update([
+        'introducer_support' => 1,
+    ]);
     $actor->load('groups');
 
     /** @var \App\User $user */

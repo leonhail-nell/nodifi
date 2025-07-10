@@ -322,20 +322,12 @@ class SalesforceDataController extends Controller
      */
     public static function fetchBrokerContactById($username)
     {
-        if (config('features.provision_users_via_nodifi.enabled')) {
-            $user = User::firstWhere('username', $username);
+        $user = User::firstWhere('username', $username);
 
-            $condition = 'Partner_Contact_Reference_Number1__c='.match (true) {
-                $user->isMyCrmUser() => "'{$user->mycrm_id}'",
-                default => "'{$user->id}'"
-            };
-        } else {
-            // * strip username then get the Rel Id
-            $id = substr($username, strpos($username, '.') + 1);
-            $relationshipId = 'rel-'.$id;
-
-            $condition = "Name='{$relationshipId}'";
-        }
+        $condition = 'Partner_Contact_Reference_Number1__c='.match (true) {
+            $user->isMyCrmUser() => "'{$user->mycrm_id}'",
+            default => "'{$user->id}'"
+        };
 
         $query_input_data = [
             'object' => 'Relationship__c',

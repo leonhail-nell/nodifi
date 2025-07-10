@@ -14,8 +14,6 @@ use App\MyCRM\Subscription\Data\Subscription;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
-use GuzzleHttp\Psr7\Response;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\Concerns\HasPayloads;
@@ -29,8 +27,6 @@ uses(
 )->group('MyCRM');
 
 beforeEach(function () {
-    Config::set('features.provision_users_via_nodifi.enabled', true);
-
     Queue::fake();
 });
 
@@ -140,34 +136,6 @@ describe('it can process subscriptions from mycrm', function () {
             ->can_submit_app_others->toBe(1)
             ->can_select_app_owner_own->toBe(1)
             ->can_select_app_owner_others->toBe(1);
-    });
-
-    it('processes subscriptions in levin from the services endpoint', function () {
-        Config::set('features.provision_users_via_nodifi.enabled', false);
-        $data = test()->fixture('mycrm/subscription/package');
-
-        $this->mockGuzzle([
-            new Response(
-                status: 200,
-                body: json_encode([
-                    'access_token' => 'some-access-token',
-                    'instance_url' => 'some-instance-url',
-                ])
-            ),
-            new Response(
-                status: 200,
-                // Need to return a body here otherwise `json_decode` doesn't decode to a `stdClass`
-                body: json_encode([
-                    'test' => 'test',
-                ])
-            ),
-        ]);
-
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $this
-            ->postJson('/api/v1/run/salesforce-account-provision', $data)
-            ->assertOk();
     });
 
     it('processes subscriptions in nodifi from the services endpoint', function () {

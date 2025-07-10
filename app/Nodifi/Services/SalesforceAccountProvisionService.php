@@ -2,7 +2,6 @@
 
 namespace App\Nodifi\Services;
 
-use App\Http\Helpers\DataHelpers;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateGroupFromSubscription;
 use App\MyCRM\Subscription\Actions\CreateOrUpdateUserFromSubscription;
@@ -54,18 +53,6 @@ class SalesforceAccountProvisionService extends Service
         Log::info('Salesforce Account Provision Service Payload : ', $payload);
 
         $this->setClassVars();
-
-        // Send to Salesforce synchronously using legacy code.
-        if (! config('features.provision_users_via_nodifi.enabled')) {
-            $response = $this->callSfAPI($payload);
-
-            DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
-
-            $this->responseData[]['data'] = DataHelpers::arrayKeysToCase((array) $response['data']['data'], 'kebab');
-            $this->responseStatus = $response['status'];
-
-            return;
-        }
 
         $message = 'Group created succesfully. User created succesfully';
 
