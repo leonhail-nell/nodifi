@@ -146,7 +146,7 @@ it('shows credit guide if the application is consumer', function () {
             $jsonResponse = $response->json();
             expect($jsonResponse[0])
                 ->privacyStatementStatus->toBe('Not Signed')
-                ->creditGuideStatus->toBe('Not Sent');
+                ->creditGuideStatus->toBe('Not Signed');
         });
 });
 

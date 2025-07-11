@@ -1000,7 +1000,7 @@ class Person extends Model implements FamResource, Nameable
                 $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
                 $this->privacyDisclosure?->isSigned() => IndividualDetailsStatus::Signed,
                 $this->privacyDisclosure?->isSent() => IndividualDetailsStatus::Sent,
-                default => IndividualDetailsStatus::NotSent
+                default => IndividualDetailsStatus::NotSigned
             }
         );
     }

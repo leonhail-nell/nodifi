@@ -1246,3 +1246,29 @@ it('resolves the sent status of a fact find', function (Person $person, ?Individ
         fn () => null,
     ],
 ]);
+
+it('resolves the sent status of a credit guide and quote', function (Person $person, ?IndividualDetailsStatus $expected) {
+    expect($person->credit_guide_and_quote_status)
+        ->toBe($expected);
+})->with([
+    'no credit guide and quote' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->create(),
+        fn () => IndividualDetailsStatus::NotSigned,
+    ],
+    'sent credit guide and quote' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->has(PrivacyDisclosure::factory()->sent())->create(),
+        fn () => IndividualDetailsStatus::Sent,
+    ],
+    'signed credit guide and quote' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->has(PrivacyDisclosure::factory()->signed())->create(),
+        fn () => IndividualDetailsStatus::Signed,
+    ],
+    'void credit guide and quote' => [
+        fn () => Person::factory()->for(Application::factory()->consumerIndividual())->has(PrivacyDisclosure::factory()->voided())->create(),
+        fn () => IndividualDetailsStatus::Void,
+    ],
+    'commercial application' => [
+        fn () => Person::factory()->for(Application::factory()->commercialEntity())->has(PrivacyDisclosure::factory()->signed())->create(),
+        fn () => null,
+    ],
+]);
