@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Actions\AssociatePersonApplicantIncome;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
@@ -104,4 +105,40 @@ it('associates gross annual income when frequency is not annual correctly', func
     expect($person->incomes->first())
         ->net_income->toBeNull()
         ->gross_annual_income->toBe(60_000.0);
+});
+
+it('associates net income correctly when present', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-app-4qt2vxgb2w7')));
+
+    $traveler->setFamResource(
+        'person-xxi77out63g',
+        ($person = $application->people()->save(Person::factory()->make()))->getKey()
+    );
+
+    $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
+
+    expect($person->incomes->first())
+        ->income_period->toEqual(Frequency::weekly())
+        ->net_income->toBe(5_555.0)
+        ->net_monthly_amount->toBe(24_071.67);
+});
+
+it('handles missing net income correctly', function () {
+    $traveler = LixiTraveler::make()->setApplication(
+        $application = Application::factory()->create()
+    )->setLixiPackage(LixiPackage::make($this->fixture('lixi/package/loan-options-app-b9bmnhrgewn')));
+
+    $traveler->setFamResource(
+        'person-e8cq1c621w9',
+        ($person = $application->people()->save(Person::factory()->make()))->getKey()
+    );
+
+    $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
+
+    expect($person->incomes->first())
+        ->income_period->toBeNull()
+        ->net_income->toBeNull()
+        ->net_monthly_amount->toBeNull();
 });

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Actions;
 
+use App\Enums\Applications\ProductType;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Enums\YesNo;
 use App\Models\Application\Loan as ApplicationLoan;
@@ -28,6 +29,7 @@ class AssociateLoan extends LixiAction
         $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
             'kind_id' => $this->getLoanKind(),
             'loan_type' => $this->getLoanType()->value,
+            'product_type' => ProductType::fromLixiLoanType($this->getPackage()->loanDetails()->loanType, $this->isFinanceForBusinessPurposes()),
             'lead_purpose' => $this->request->input('loans.product'),
             'finance_for_business_purposes' => (YesNo::fromBooleanValue($this->isFinanceForBusinessPurposes()) ?: YesNo::No)->value,
             'actual_balloon' => $loanDetails->balloonRepaymentAmount,

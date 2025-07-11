@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\PAYG;
 
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Enum\FrequencyShort;
 use App\Nodifi\Lixi\Enum\ProofCodePAYG;
 use App\Nodifi\Lixi\Enum\YesNo;
@@ -136,10 +137,15 @@ class Income extends LixiDataTransferObject
             'additional_notes' => $kind->label,
             'bonus_monthly_net' => floor($this->netMonthlyBonus()),
             'commission_monthly_net' => floor($this->netMonthlyCommission()),
-            'income_period' => $this->grossSalaryFrequency?->toNodifi(),
+            'income_period' => $this->netSalaryAmount ? ($this->netSalaryFrequency?->toNodifi() ?: Frequency::monthly()) : null,
             'overtime_pay_monthly_net' => ($amount = $this->netMonthlyOvertime()) ? floor($amount) : null,
             'work_allowance_net_monthly' => ($amount = $this->netMonthlyWorkAllowance()) ? floor($amount) : null,
             'income_verification_method' => $this->proofCode?->toNodifi(),
+            'net_income' => $this->netSalaryAmount,
+            'net_monthly_amount' => $this->netSalaryAmount ? NormalisePaymentFrequency::make(
+                Frequency::tryFromNull($this->netSalaryFrequency?->toNodifi()) ?: Frequency::monthly(),
+                $this->netSalaryAmount,
+            )->toMonthly() : null,
             'gross_annual_income' => $this->grossAnnualIncome(),
         ];
     }

@@ -24,7 +24,7 @@ it('correctly maps employment', function () {
             'additional_notes' => 'PAYG Employment',
             'bonus_monthly_net' => 208.00,
             'commission_monthly_net' => 416.00,
-            'income_period' => 'Weekly',
+            'income_period' => null,
             'overtime_pay_monthly_net' => 2166.00,
             'work_allowance_net_monthly' => 166.00,
         ],

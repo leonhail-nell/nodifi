@@ -33,8 +33,6 @@ it('calculates net monthly salary but does not include it when mapping to nodifi
     ]);
 
     expect($income->netMonthlyAmount())->toBe(2166.67);
-
-    expect($income->toNodifi())->not->toHaveKey('net_monthly_amount');
 });
 
 it('calculates net monthly bonus', function () {
@@ -83,8 +81,6 @@ it('calculates net income', function () {
     ]);
 
     expect($income->netAnnualIncome())->toBe(57026.10);
-
-    expect($income->toNodifi())->not->toHaveKey('net_income');
 });
 
 it('calculates bonus income', function () {
