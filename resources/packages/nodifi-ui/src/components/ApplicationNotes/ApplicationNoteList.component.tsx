@@ -23,9 +23,7 @@ export const ApplicationNoteList = ({
         paddingLeft: 2,
         paddingRight: 2,
         overflow: 'auto',
-        flexDirection: 'column-reverse',
-        paddingTop: 2,
-        '& > div:first-of-type': {
+        '& > div:last-of-type': {
           marginBottom: 2,
         },
       }}

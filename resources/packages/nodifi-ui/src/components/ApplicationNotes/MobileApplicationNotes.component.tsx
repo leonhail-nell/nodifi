@@ -76,7 +76,7 @@ export const MobileApplicationNotes = ({ applicationId }: MobileApplicationNotes
             <ApplicationNoteDetails note={note} />
           </Stack>
         ) : (
-          <Box sx={{ height: '100%' }}>
+          <Box sx={{ height: '100%', overflow: 'auto' }}>
             <ApplicationNoteList
               notes={data?.data}
               onClickMore={handleClickMore}
