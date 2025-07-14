@@ -1,5 +1,7 @@
+import { DocumentCollectionErrorBoundary } from '@/components/DocumentCollectionErrorBoundary.component';
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { DefaultLayout } from '@/components/Layout/Default.component';
+import { DocumentCollectionLayout } from '@/components/Layout/DocumentCollectionLayout.component';
 import { convertModule } from '@/utils/convertModule';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
@@ -16,12 +18,18 @@ import {
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { authenticationRoutes } from './authentication.routes';
+import { documentCollectionRoutes } from './documentCollection.routes';
 import { paths } from './paths';
 
 export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): RouteObject[] => [
   {
     element: <AuthenticationLayout />,
     children: [...authenticationRoutes()],
+  },
+  {
+    element: <DocumentCollectionLayout />,
+    errorElement: <DocumentCollectionErrorBoundary />,
+    children: [...documentCollectionRoutes({ queryClient })],
   },
   {
     element: (

@@ -10,12 +10,12 @@ use Illuminate\Support\Facades\Storage;
 
 trait RendersImages
 {
-    protected function applicationLogoUrl(?Application $application): string
+    protected static function applicationLogoUrl(?Application $application): string
     {
-        return $this->groupLogoUrl($application?->group);
+        return self::groupLogoUrl($application?->group);
     }
 
-    protected function groupLogoUrl(?Group $group): string
+    protected static function groupLogoUrl(?Group $group): string
     {
         $uri = $group
             ?->settings
@@ -27,7 +27,7 @@ trait RendersImages
             : '';
     }
 
-    protected function groupPortalLogoUrl(?Group $group): string
+    protected static function groupPortalLogoUrl(?Group $group): string
     {
         $uri = $group
             ?->settings
@@ -36,6 +36,6 @@ trait RendersImages
 
         return filled($uri)
             ? Storage::url($uri)
-            : $this->groupLogoUrl($group);
+            : self::groupLogoUrl($group);
     }
 }

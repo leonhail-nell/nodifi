@@ -157,6 +157,11 @@ Route::group([], function () {
     Route::prefix('introducer-portal')->name('introducer-portal.')->group(function () {
         Route::get('theme', GetIntroducerPortalThemeController::class)->name('theme');
     });
+
+    Route::prefix('document-collection')->name('document-collection.')->group(function () {
+        Route::get('{hashId}/details', DocumentCollection\GetClientExperienceDetailsController::class)
+            ->name('details');
+    });
 });
 
 // Client credentials routes.

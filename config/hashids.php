@@ -31,5 +31,11 @@ return [
             'length' => 0,
             'alphabet' => 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890',
         ],
+
+        'padded' => [
+            'salt' => env('HASHID_SALT'),
+            'length' => 10,
+            'alphabet' => 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890',
+        ],
     ],
 ];

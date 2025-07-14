@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Models\Concerns\HashesIds;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,6 +26,7 @@ use Illuminate\Support\Facades\Date;
 class DocumentCollectionRequest extends Model
 {
     use HasFactory;
+    use HashesIds;
     use Notifiable;
     use SoftDeletes;
 

@@ -280,6 +280,9 @@ export { useReference } from './ConsumerAsset/References/useReference';
 export { useReferences } from './ConsumerAsset/References/useReferences';
 export { useUpdateReference } from './ConsumerAsset/References/useUpdateReference';
 
+// Document Collection
+export { useDocumentCollectionClientExperienceDetails } from './DocumentCollection/useDocumentCollectionClientExperienceDetails';
+
 // Equifax
 export { useCreateApplicationApplyReport } from './Equifax/useCreateApplicationApplyReport';
 export { useCreateApplicationBusinessReport } from './Equifax/useCreateApplicationBusinessReport';

@@ -334,4 +334,12 @@ export const paths = {
     path: 'system-management',
     href: () => '/system-management',
   },
+  documentCollection: {
+    path: 'document-collection',
+
+    request: {
+      path: ':hashId',
+      href: (hashId: string) => `/document-collection/${hashId}`,
+    },
+  },
 } as const;
