@@ -1637,13 +1637,13 @@ class Application extends Model
     protected function bidStatus(): Attribute
     {
         return Attribute::make(
-            get: function () {
-                if ($this->requiresBid()) {
-                    return $this->bid?->isSent() ? IndividualDetailsStatus::Sent : IndividualDetailsStatus::NotSent;
+            get: fn () => $this->requiresBid()
+                ? match (true) {
+                    $this->bid?->isSigned() => IndividualDetailsStatus::Signed,
+                    $this->bid?->isSent() => IndividualDetailsStatus::Sent,
+                    default => IndividualDetailsStatus::NotSent,
                 }
-
-                return null;
-            }
+            : null,
         );
     }
 

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Calculators\StructuredPayments\AmortisationReport;
+use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ProductType;
 use App\Enums\Crm;
 use App\Enums\PrivacyDisclosureStatus;
@@ -10,6 +11,7 @@ use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Lodata\Models as LodataModels;
 use App\Models\Application\Application;
+use App\Models\Application\Bid;
 use App\Models\Application\Business;
 use App\Models\Application\Calculation;
 use App\Models\Application\Calculator;
@@ -34,6 +36,7 @@ use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\NodifiCRM\Jobs\SyncApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\SyncTRODataToNodifiCrm;
 use App\User;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
@@ -1466,6 +1469,56 @@ dataset('applicationCoPilotProvider', [
     'Commercial application not referred' => [
         fn () => Application::factory()->commercialEntity()->create(),
         false,
+    ],
+]);
+
+it('resolves the sent status of a bid document', function (
+    Factory $bid,
+    string $isBidUser,
+    ?IndividualDetailsStatus $expected,
+) {
+    $actor = $this->resolveActor('user');
+    $actor->userSetting()->update([
+        'bid' => $isBidUser,
+    ]);
+
+    $application = Application::factory()
+        ->owned($actor)
+        ->has($bid)
+        ->create();
+
+    expect($application->bid_status)
+        ->toBe($expected);
+})->with([
+    'non bid user' => [
+        fn () => Bid::factory(),
+        '0',
+        fn () => null,
+    ],
+    'sent BID Document' => [
+        fn () => Bid::factory()->sent(),
+        '1',
+        fn () => IndividualDetailsStatus::Sent,
+    ],
+    'signed BID Document' => [
+        fn () => Bid::factory()->signed(),
+        '1',
+        fn () => IndividualDetailsStatus::Signed,
+    ],
+    'unsent BID Document' => [
+        fn () => Bid::factory()->unsent(),
+        '1',
+        fn () => IndividualDetailsStatus::NotSent,
+    ],
+    'unsigned BID Document' => [
+        fn () => Bid::factory()->sentAndUnsigned(),
+        '1',
+        fn () => IndividualDetailsStatus::Sent,
+    ],
+    'bot sent and signed BID Document' => [
+        fn () => Bid::factory()->sentAndSigned(),
+        '1',
+        fn () => IndividualDetailsStatus::Signed,
     ],
 ]);
 

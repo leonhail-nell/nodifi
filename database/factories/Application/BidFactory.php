@@ -5,6 +5,7 @@ namespace Database\Factories\Application;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Date;
 
 class BidFactory extends Factory
 {
@@ -54,5 +55,42 @@ class BidFactory extends Factory
                 $bid->setAttribute($attribute, null);
             }
         });
+    }
+
+    public function sent()
+    {
+        return $this->state([
+            'document_sent_at' => Date::now(),
+        ]);
+    }
+
+    public function signed()
+    {
+        return $this->state([
+            'document_signed_at' => Date::now(),
+        ]);
+    }
+
+    public function unsent()
+    {
+        return $this->state([
+            'document_sent_at' => null,
+        ]);
+    }
+
+    public function sentAndSigned()
+    {
+        return $this->state([
+            'document_sent_at' => Date::now(),
+            'document_signed_at' => Date::now(),
+        ]);
+    }
+
+    public function sentAndUnsigned()
+    {
+        return $this->state([
+            'document_sent_at' => Date::now(),
+            'document_signed_at' => null,
+        ]);
     }
 }

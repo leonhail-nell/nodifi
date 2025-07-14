@@ -68,6 +68,7 @@ class Bid extends Model
         'changing_circumstances_details',
         'document_id',
         'document_sent_at',
+        'document_signed_at',
     ];
 
     /**
@@ -102,6 +103,7 @@ class Bid extends Model
         'tmd_client_recommendation_reason_other' => 'string',
         'document_id' => 'string',
         'document_sent_at' => 'datetime',
+        'document_signed_at' => 'datetime',
         'has_changing_circumstances' => 'boolean',
         'changing_circumstances_details' => 'string',
         'created_at' => 'datetime',
@@ -180,6 +182,11 @@ class Bid extends Model
     public function isSent(): bool
     {
         return filled($this->document_sent_at);
+    }
+
+    public function isSigned(): bool
+    {
+        return filled($this->document_signed_at);
     }
 
     protected function bidFilename(): Attribute
