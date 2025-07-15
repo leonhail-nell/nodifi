@@ -6,7 +6,6 @@ namespace App\MyCRM\Jobs;
 
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
-use App\Models\Application\Lead;
 use App\MyCRM\Data\Engagements\CreateEngagementWithEntityData;
 use App\MyCRM\Data\Engagements\CreateEngagementWithPersonData;
 use App\MyCRM\MyCrm;
@@ -18,24 +17,16 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 
-class CreateEngagementForApplication implements ShouldQueue
+final class CreateEngagementForApplication implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    private Application $application;
-
     public function __construct(
-        public Lead $lead,
+        private readonly Application $application,
     ) {}
 
-    public function handle()
+    public function handle(): void
     {
-        if (! $this->lead->application) {
-            return;
-        }
-
-        $this->application = $this->lead->application;
-
         if (! $this->application->group?->usesNodifiCrm()) {
             return;
         }
@@ -45,10 +36,6 @@ class CreateEngagementForApplication implements ShouldQueue
         }
 
         if ($this->application->group->settings->shouldCreateEngagement !== true) {
-            return;
-        }
-
-        if ($this->lead->application_type?->isCommercial() && ! config('features.create_engagement.entity.enabled')) {
             return;
         }
 

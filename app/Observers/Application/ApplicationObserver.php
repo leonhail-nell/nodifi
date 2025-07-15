@@ -86,9 +86,8 @@ class ApplicationObserver
         if (
             $application->isDirty('status')
             && $application->isClosed()
-            && ! is_null($application->lead)
         ) {
-            CreateEngagementForApplication::dispatch($application->lead)->afterCommit();
+            CreateEngagementForApplication::dispatch($application)->afterCommit();
         }
     }
 }

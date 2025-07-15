@@ -119,7 +119,7 @@ describe('Create individual applicant engagement', function () {
         $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
         $application->loan->refresh();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 

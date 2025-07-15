@@ -40,7 +40,7 @@ describe('Create engagement for application', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 
@@ -67,7 +67,7 @@ describe('Create engagement for application', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertSent(CreateEngagementWithPersonRequest::class);
 
@@ -79,7 +79,7 @@ describe('Create engagement for application', function () {
             Group::factory()->canOwnApplications()->shouldNotCreateEngagements()->create()
         );
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         expect($application->fresh())->engagement_external_reference->toBeNull();
 
@@ -96,28 +96,6 @@ describe('Create engagement for application', function () {
         ],
         'Partnership' => [
             fn () => Models\Application::factory()->owned()->withPartnershipLead()->create(),
-        ],
-    ]);
-
-    it('does not create engagement if there is no application', function (Models\Lead $lead) {
-        CreateEngagementForApplication::dispatch($lead);
-
-        Saloon::assertNothingSent();
-    })->with([
-        'Individual' => [
-            fn () => Models\Lead::factory()->withoutApplication()->consumerIndividual()->create(),
-        ],
-        'Company' => [
-            fn () => Models\Lead::factory()->withoutApplication()->commercialCompany()->create(),
-        ],
-        'Trust - Individual' => [
-            fn () => Models\Lead::factory()->withoutApplication()->commercialTrustIndividualTrustee()->create(),
-        ],
-        'Trust - Company' => [
-            fn () => Models\Lead::factory()->withoutApplication()->commercialTrustCompanyTrustee()->create(),
-        ],
-        'Partnership' => [
-            fn () => Models\Lead::factory()->withoutApplication()->commercialPartnership()->create(),
         ],
     ]);
 
@@ -141,7 +119,7 @@ describe('Create engagement for application', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertNotSent(CreateEngagementWithPersonRequest::class);
 
@@ -160,7 +138,7 @@ describe('Create engagement for application', function () {
                 ->create()
         )->save();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertNothingSent();
     });
@@ -182,14 +160,12 @@ describe('Create engagement for application', function () {
 
         $application = $application->refresh();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertNothingSent();
     });
 
     it('ensures mycrm id stored in engagement external reference', function () {
-        config(['features.create_engagement.entity.enabled' => true]);
-
         Queue::fake([
             SyncApplicationToNodifiCrm::class,
             SyncTRODataToNodifiCrm::class,
@@ -220,7 +196,7 @@ describe('Create engagement for application', function () {
 
         $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         expect($application->fresh())->engagement_external_reference->toBe('Engagement-1234-AssetFinance');
     });

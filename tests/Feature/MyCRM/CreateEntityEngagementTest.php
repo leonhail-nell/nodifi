@@ -26,8 +26,6 @@ uses(
 )->group('MyCRM', 'AssetFinance-Engagement');
 
 describe('Create entity applicant engagement', function () {
-    beforeEach(fn () => config(['features.create_engagement.entity.enabled' => true]));
-
     it('transforms a company application to create engagement request', function () {
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()->withCompanyApplicant()->create([
@@ -203,7 +201,7 @@ describe('Create entity applicant engagement', function () {
 
         $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertSent(CreateEngagementWithEntityRequest::class);
 
@@ -240,7 +238,7 @@ describe('Create entity applicant engagement', function () {
         $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
         $application->loan->refresh();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertSent(CreateEngagementWithEntityRequest::class);
 
@@ -277,7 +275,7 @@ describe('Create entity applicant engagement', function () {
         $application->loan->actualLender()->associate(Models\Lender::factory()->onPanel()->create())->save();
         $application->loan->refresh();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertSent(CreateEngagementWithEntityRequest::class);
 
@@ -285,8 +283,6 @@ describe('Create entity applicant engagement', function () {
     });
 
     it('creates entity engagements only if enabled to do so', function () {
-        config(['features.create_engagement.entity.enabled' => false]);
-
         Saloon::fake([
             '*' => MockResponse::make(status: 500),
         ]);
@@ -297,7 +293,7 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        CreateEngagementForApplication::dispatch($application->lead);
+        CreateEngagementForApplication::dispatch($application);
 
         Saloon::assertNothingSent();
 
