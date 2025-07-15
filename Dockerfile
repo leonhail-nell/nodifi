@@ -54,6 +54,7 @@ COPY resources/packages/nodifi-i18n/package.json /app/resources/packages/nodifi-
 COPY resources/packages/nodifi-tsconfig/package.json /app/resources/packages/nodifi-tsconfig/
 COPY resources/packages/nodifi-types/package.json /app/resources/packages/nodifi-types/
 COPY resources/packages/nodifi-ui/package.json /app/resources/packages/nodifi-ui/
+COPY resources/packages/nodifi-utils/package.json /app/resources/packages/nodifi-utils/
 COPY --from=php_types_build /var/www/html/resources/apps/nodifi-inertia/src/Types/routes.d.ts /app/resources/apps/nodifi-inertia/src/Types/
 COPY --from=php_types_build /var/www/html/resources/packages/nodifi-types/src/generated.d.ts /var/www/html/resources/packages/nodifi-types/src/enums.ts /app/resources/packages/nodifi-types/src/
 COPY --from=php_types_build /var/www/html/resources/apps/nodifi-inertia/routes.json /app/resources/apps/nodifi-inertia/routes.json
@@ -125,4 +126,5 @@ COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-inertia /var
 COPY --chown=www-data:www-data --from=node_build /app/public/asset-finance-exchange /var/www/html/public/asset-finance-exchange
 COPY --chown=www-data:www-data --from=node_build /app/public/nodifi-portal /var/www/html/public/nodifi-portal
 COPY --chown=www-data:www-data --from=node_build /app/public/introducer-portal /var/www/html/public/introducer-portal
+COPY --chown=www-data:www-data --from=node_build /app/public/customer-portal /var/www/html/public/customer-portal
 COPY --chown=www-data:www-data --from=node_build /app/public/widget /var/www/html/public/widget
