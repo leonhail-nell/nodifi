@@ -60,11 +60,6 @@ export const initializeRum = async (): Promise<boolean> => {
       trackLongTasks: true,
       usePartitionedCrossSiteSessionCookie: true,
       allowedTracingUrls: config.allowedTracingUrls,
-      beforeSend: (event) => {
-        // Add custom logic to filter or modify events before sending
-        console.log('DataDog RUM: Sending event', event.type);
-        return true; // Return true to send the event
-      },
       ...(window.appConfig?.datadogProxyUrl
         ? {
             proxy: ({ path, parameters }) => `${window.appConfig.datadogProxyUrl}${path}?${parameters}`,
@@ -73,7 +68,6 @@ export const initializeRum = async (): Promise<boolean> => {
     });
 
     rumInitialized = true;
-    console.log('DataDog RUM: Successfully initialized');
     return true;
   } catch (error) {
     if (error instanceof Error && error.message.includes('already initialized')) {
@@ -117,7 +111,6 @@ export const initializeLogs = async (): Promise<boolean> => {
     });
 
     logsInitialized = true;
-    console.log('DataDog Logs: Successfully initialized');
     return true;
   } catch (error) {
     if (error instanceof Error && error.message.includes('already initialized')) {

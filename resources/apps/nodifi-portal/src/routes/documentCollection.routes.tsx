@@ -1,4 +1,4 @@
-import { convertModule } from '@/utils/convertModule';
+import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { RouteObject } from 'react-router-dom';
 import { documentCollectionLoader } from './loaders/documentCollectionLoader.loader';

@@ -30,7 +30,6 @@ export const useDatadogLogs = () => {
       });
 
       isInitialized.current = true;
-      console.log('DataDog Logs: Successfully initialized');
     } catch (error) {
       if (error instanceof Error && error.message.includes('already initialized')) {
         console.warn('DataDog Logs: Already initialized by another instance');

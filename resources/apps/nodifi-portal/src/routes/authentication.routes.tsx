@@ -1,4 +1,4 @@
-import { convertModule } from '@/utils/convertModule';
+import { convertModule } from '@nodifi/utils';
 import { paths } from './paths';
 
 export const authenticationRoutes = () => [

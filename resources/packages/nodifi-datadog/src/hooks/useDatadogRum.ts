@@ -43,7 +43,6 @@ export const useDatadogRum = () => {
       });
 
       isInitialized.current = true;
-      console.log('DataDog RUM: Successfully initialized');
     } catch (error) {
       if (error instanceof Error && error.message.includes('already initialized')) {
         console.warn('DataDog RUM: Already initialized by another instance');

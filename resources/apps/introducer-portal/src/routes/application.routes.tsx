@@ -1,7 +1,7 @@
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
-import { convertModule } from '@/utils/convertModule';
 import { ProtectedRoute } from '@nodifi/auth';
 import { ApplicationErrorBoundary, AuthLayout, PageLoader } from '@nodifi/ui';
+import { convertModule } from '@nodifi/utils';
 import { Navigate, RouteObject } from 'react-router-dom';
 import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';
 import { paths } from './paths';

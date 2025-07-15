@@ -24,7 +24,6 @@ export const getDatadogConfig = (): DatadogRumConfig => {
     sessionSampleRate: 100,
     sessionReplaySampleRate: 10,
     allowedTracingUrls: [
-      // Add patterns for your API endpoints that should be traced
       new RegExp(`^${window.appConfig.apiUrl || ''}`),
       new RegExp(`^${window.appConfig.authUrl || ''}`),
     ].filter(Boolean),

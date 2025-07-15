@@ -2,7 +2,6 @@ import { DocumentCollectionErrorBoundary } from '@/components/DocumentCollection
 import { AuthenticationLayout } from '@/components/Layout/AuthenticationLayout.component';
 import { DefaultLayout } from '@/components/Layout/Default.component';
 import { DocumentCollectionLayout } from '@/components/Layout/DocumentCollectionLayout.component';
-import { convertModule } from '@/utils/convertModule';
 import { createBrowserRouter } from '@datadog/browser-rum-react/react-router-v6';
 import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
@@ -15,6 +14,7 @@ import {
   quotesRoutes,
   systemManagementRoutes,
 } from '@nodifi/ui';
+import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
 import { Navigate, redirect, RouteObject, RouterProvider } from 'react-router-dom';
 import { authenticationRoutes } from './authentication.routes';
