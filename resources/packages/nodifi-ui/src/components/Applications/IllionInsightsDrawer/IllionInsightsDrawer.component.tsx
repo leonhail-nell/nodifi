@@ -43,7 +43,7 @@ export const IllionInsightsDrawer = () => {
               id={'bank-statement'}
               getOptionLabel={(option) => option.title}
               onChange={(_, data) => data && handleChange(data)}
-              defaultValue={insightsData?.at(0)}
+              defaultValue={insight}
               options={insightsData ?? []}
               renderInput={(params) => <TextField {...params} />}
             />

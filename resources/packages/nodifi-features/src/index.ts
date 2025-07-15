@@ -17,7 +17,6 @@ export { CreateCreditPaper } from './CreateCreditPaper/CreateCreditPaper.compone
 export { DataRequest } from './DataRequest/DataRequest.component';
 export { EmbeddedLoanDetailsDrawer } from './EmbeddedLoanDetailsDrawer/EmbeddedLoanDetailsDrawer.component';
 export { Equifax } from './Equifax/Equifax.component';
-export { Expenses } from './Expenses/Expenses.component';
 export { FinancialScorecard } from './FinancialScorecard/FinancialScorecard.component';
 export { GlassGuide } from './GlassGuide/GlassGuide.component';
 export { IndividualDetails } from './IndividualDetails/IndividualDetails.component';

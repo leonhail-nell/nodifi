@@ -1,6 +1,9 @@
 import { Table, TableBody, TableCell, TableContainer, TableFooter, TableHead } from '@mui/material';
+import currency from 'currency.js';
+import { useMemo } from 'react';
+import { useFormContext, useWatch } from 'react-hook-form';
 import { StyledTableRow } from '../../../components';
-import { ExpensesSchemaType } from '../../../schemas';
+import { BankStatementDataLivingExpensesSchemaType, ExpensesSchemaType } from '../../../schemas';
 import { formatCurrency } from '../../../utils';
 import { BankStatementDataEducationSection } from './BankStatementDataEducationSection.component';
 import { BankStatementDataInsurancesSection } from './BankStatementDataInsurancesSection.component';
@@ -18,6 +21,36 @@ export const BankStatementDataTable = ({
   monthlyLivingExpensesData,
   bankStatementLivingExpenses,
 }: BankStatementDataTableProps) => {
+  const { control } = useFormContext<BankStatementDataLivingExpensesSchemaType>();
+
+  const values = useWatch({
+    control,
+    name: [
+      'propertyExpenses',
+      'utilitiesAndCommunications',
+      'insurances',
+      'education',
+      'vehicleRunningCosts',
+      'otherGeneralLiving',
+    ],
+  });
+
+  const totalExpenses = useMemo(() => {
+    return formatCurrency(
+      values.reduce(
+        (acc, curr) =>
+          acc.add(
+            currency(
+              Object.values(curr).reduce((acc, curr) => {
+                return acc.add(currency(curr));
+              }, currency(0))
+            )
+          ),
+        currency(0, { precision: 0 })
+      )
+    );
+  }, [values]);
+
   return (
     <TableContainer>
       {monthlyLivingExpensesData && (
@@ -25,7 +58,7 @@ export const BankStatementDataTable = ({
           <TableHead>
             <StyledTableRow noCursor noHover>
               <TableCell colSpan={2}>Total</TableCell>
-              <TableCell align={'right'}>{formatCurrency(monthlyLivingExpensesData?.total, 0)}</TableCell>
+              <TableCell align={'right'}>{formatCurrency(totalExpenses, 0)}</TableCell>
             </StyledTableRow>
             <StyledTableRow noCursor noHover>
               <TableCell colSpan={2}>Type</TableCell>

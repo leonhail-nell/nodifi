@@ -5,8 +5,9 @@ import { BankStatementDataDrawer, Logo, SendBankStatementRequestDrawer } from '.
 import { BankStatementLogos, Modal } from '../../constants';
 import { useAutoApplyBankStatement, useGetMappedLivingExpenses, useModal, useNode } from '../../hooks';
 import { useNotifications } from '../../providers';
+import { ExpensesSchemaType } from '../../schemas';
 
-export const BankStatementDataCard = () => {
+export const BankStatementDataCard = ({ monthlyLivingExpenses }: { monthlyLivingExpenses: ExpensesSchemaType }) => {
   const { application, node } = useParams();
   const { data: nodeData } = useNode(application, node);
   const [openBankStatementDataDrawer] = useModal(Modal.BankStatementDataDrawer);
@@ -107,7 +108,7 @@ export const BankStatementDataCard = () => {
         </Stack>
       )}
 
-      <BankStatementDataDrawer />
+      <BankStatementDataDrawer monthlyLivingExpenses={monthlyLivingExpenses} />
       <SendBankStatementRequestDrawer />
     </Stack>
   );

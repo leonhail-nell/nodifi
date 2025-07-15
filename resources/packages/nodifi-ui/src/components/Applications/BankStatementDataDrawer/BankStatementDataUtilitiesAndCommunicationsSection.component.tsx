@@ -2,12 +2,12 @@ import { TableCell, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { StyledTableRow } from '../..';
-import { BankStatementDataLivingExpensesSchemaType } from '../../../schemas';
+import { BankStatementDataLivingExpensesSchemaType, ExpensesSchemaType } from '../../../schemas';
 import { formatCurrency, totalExpenses } from '../../../utils';
 import { BankStatementDataTableRow } from './BankStatementDataTableRow.component';
 
 type BankStatementDataUtilitiesAndCommunicationsSectionProps = {
-  data: BankStatementDataLivingExpensesSchemaType['utilitiesAndCommunications'];
+  data: ExpensesSchemaType['utilitiesAndCommunications'];
   bankStatementLivingExpenses?: App.BankStatements.Data.Responses.MappedLivingExpenseData;
 };
 

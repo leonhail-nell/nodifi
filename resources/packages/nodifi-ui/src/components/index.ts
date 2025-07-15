@@ -121,7 +121,6 @@ export { EditLoanPayoutDrawer } from './Applications/EditLoanPayoutDrawer.compon
 
 // Applications > ExpensesTable components
 export { ExpensesTable } from './Applications/ExpensesTable/ExpensesTable.component';
-export { ExpensesTableOld } from './Applications/ExpensesTable/ExpensesTableOld.component';
 
 // Applications > FeesRequirements components
 export { FeeFinancedRow } from './Applications/FeesRequirements/FeeFinancedRow.component';
@@ -298,7 +297,6 @@ export { ExpenseHeading } from './Blocks/Expenses/ExpenseHeading.component';
 export { ExpenseItem } from './Blocks/Expenses/ExpenseItem.component';
 export { InsuranceExpenses } from './Blocks/Expenses/InsuranceExpenses.component';
 export { MonthlyLivingExpenses } from './Blocks/Expenses/MonthlyLivingExpenses.component';
-export { MonthlyLivingExpensesOld } from './Blocks/Expenses/MonthlyLivingExpensesOld.component';
 export { OtherGeneralLivingExpenses } from './Blocks/Expenses/OtherGeneralLivingExpenses.component';
 export { PropertyExpenses } from './Blocks/Expenses/PropertyExpenses.component';
 export { UtilitiesAndCommunicationExpenses } from './Blocks/Expenses/UtilitiesAndCommunicationExpenses.component';

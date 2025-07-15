@@ -1,22 +1,25 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, Box, Stack, TextField } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { Autocomplete, Stack, TextField } from '@mui/material';
+import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { BaseDrawer, FieldWrapper, PageLoader } from '../../../components';
+import { BaseDrawer, FieldWrapper } from '../../../components';
 import { BankStatementToggleOptions, Modal } from '../../../constants';
 import {
   useEditBankStatementMonthlyLivingExpenses,
   useGetMappedLivingExpenses,
   useModal,
-  useMonthlyLivingExpenses,
   useNode,
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
-import { BankStatementDataLivingExpensesSchemaType, bankStatementDataLivingExpensesSchema } from '../../../schemas';
+import {
+  bankStatementDataLivingExpensesSchema,
+  BankStatementDataLivingExpensesSchemaType,
+  ExpensesSchemaType,
+} from '../../../schemas';
 import { BankStatementDataTable } from './BankStatementDataTable.component';
 
-export const BankStatementDataDrawer = () => {
+export const BankStatementDataDrawer = ({ monthlyLivingExpenses }: { monthlyLivingExpenses: ExpensesSchemaType }) => {
   const { application, node } = useParams();
   const { data: nodeData } = useNode(application, node);
   const [, close, isOpen] = useModal(Modal.BankStatementDataDrawer);
@@ -27,71 +30,67 @@ export const BankStatementDataDrawer = () => {
     selected.map((item) => item.id),
     !!application && isOpen
   );
-  const { data: monthlyLivingExpensesData, isSuccess: isSuccessGetMonthlyLivingExpenses } =
-    useMonthlyLivingExpenses(application);
   const { mutate: editMonthlyLivingExpenses } = useEditBankStatementMonthlyLivingExpenses();
   const methods = useForm<BankStatementDataLivingExpensesSchemaType>({
     mode: 'onBlur',
     resolver: zodResolver(bankStatementDataLivingExpensesSchema),
-    ...(isSuccessGetMonthlyLivingExpenses && {
-      values: {
-        total: monthlyLivingExpensesData.total,
-        propertyExpenses: {
-          ...monthlyLivingExpensesData.propertyExpenses,
-          ownerOccupiedPropertyMaintenanceToggle: BankStatementToggleOptions.current,
-          ownerOccupiedCouncilRatesToggle: BankStatementToggleOptions.current,
-          investmentPropertyMaintenanceToggle: BankStatementToggleOptions.current,
-          investmentPropertyCouncilRatesToggle: BankStatementToggleOptions.current,
-          bodyCorporateStrataLandTaxToggle: BankStatementToggleOptions.current,
-        },
-        utilitiesAndCommunications: {
-          ...monthlyLivingExpensesData.utilitiesAndCommunications,
-          electricityToggle: BankStatementToggleOptions.current,
-          gasToggle: BankStatementToggleOptions.current,
-          waterToggle: BankStatementToggleOptions.current,
-          phoneAndInternetToggle: BankStatementToggleOptions.current,
-          payTvAndStreamingServicesToggle: BankStatementToggleOptions.current,
-        },
-        insurances: {
-          ...monthlyLivingExpensesData.insurances,
-          homeAndContentsInsuranceToggle: BankStatementToggleOptions.current,
-          motorVehicleInsuranceToggle: BankStatementToggleOptions.current,
-          otherVehicleInsuranceToggle: BankStatementToggleOptions.current,
-          healthInsuranceToggle: BankStatementToggleOptions.current,
-          sicknessAccidentIncomeLifeInsuranceToggle: BankStatementToggleOptions.current,
-          otherInsuranceToggle: BankStatementToggleOptions.current,
-        },
-        education: {
-          ...monthlyLivingExpensesData.education,
-          earlyChildhoodEducationToggle: BankStatementToggleOptions.current,
-          publicSchoolingToggle: BankStatementToggleOptions.current,
-          privateSchoolingToggle: BankStatementToggleOptions.current,
-          higherEducationAndCoursesToggle: BankStatementToggleOptions.current,
-        },
-        vehicleRunningCosts: {
-          ...monthlyLivingExpensesData.vehicleRunningCosts,
-          motorVehicleRegistrationToggle: BankStatementToggleOptions.current,
-          motorVehicleMaintenanceToggle: BankStatementToggleOptions.current,
-          motorVehicleFuelToggle: BankStatementToggleOptions.current,
-          otherVehicleRegistrationToggle: BankStatementToggleOptions.current,
-          otherVehicleMaintenanceToggle: BankStatementToggleOptions.current,
-          otherVehicleFuelToggle: BankStatementToggleOptions.current,
-        },
-        otherGeneralLiving: {
-          ...monthlyLivingExpensesData.otherGeneralLiving,
-          groceriesFoodAndAlcoholToggle: BankStatementToggleOptions.current,
-          clothingAndPersonalCareToggle: BankStatementToggleOptions.current,
-          medicalAndHealthToggle: BankStatementToggleOptions.current,
-          recreationAndEntertainmentToggle: BankStatementToggleOptions.current,
-          holidaysAndTravelToggle: BankStatementToggleOptions.current,
-          gamblingToggle: BankStatementToggleOptions.current,
-          publicTransportAndParkingToggle: BankStatementToggleOptions.current,
-          petCareToggle: BankStatementToggleOptions.current,
-          familyMaintenanceToggle: BankStatementToggleOptions.current,
-          otherGeneralLivingToggle: BankStatementToggleOptions.current,
-        },
+    values: {
+      total: monthlyLivingExpenses.total,
+      propertyExpenses: {
+        ...monthlyLivingExpenses.propertyExpenses,
+        ownerOccupiedPropertyMaintenanceToggle: BankStatementToggleOptions.current,
+        ownerOccupiedCouncilRatesToggle: BankStatementToggleOptions.current,
+        investmentPropertyMaintenanceToggle: BankStatementToggleOptions.current,
+        investmentPropertyCouncilRatesToggle: BankStatementToggleOptions.current,
+        bodyCorporateStrataLandTaxToggle: BankStatementToggleOptions.current,
       },
-    }),
+      utilitiesAndCommunications: {
+        ...monthlyLivingExpenses.utilitiesAndCommunications,
+        electricityToggle: BankStatementToggleOptions.current,
+        gasToggle: BankStatementToggleOptions.current,
+        waterToggle: BankStatementToggleOptions.current,
+        phoneAndInternetToggle: BankStatementToggleOptions.current,
+        payTvAndStreamingServicesToggle: BankStatementToggleOptions.current,
+      },
+      insurances: {
+        ...monthlyLivingExpenses.insurances,
+        homeAndContentsInsuranceToggle: BankStatementToggleOptions.current,
+        motorVehicleInsuranceToggle: BankStatementToggleOptions.current,
+        otherVehicleInsuranceToggle: BankStatementToggleOptions.current,
+        healthInsuranceToggle: BankStatementToggleOptions.current,
+        sicknessAccidentIncomeLifeInsuranceToggle: BankStatementToggleOptions.current,
+        otherInsuranceToggle: BankStatementToggleOptions.current,
+      },
+      education: {
+        ...monthlyLivingExpenses.education,
+        earlyChildhoodEducationToggle: BankStatementToggleOptions.current,
+        publicSchoolingToggle: BankStatementToggleOptions.current,
+        privateSchoolingToggle: BankStatementToggleOptions.current,
+        higherEducationAndCoursesToggle: BankStatementToggleOptions.current,
+      },
+      vehicleRunningCosts: {
+        ...monthlyLivingExpenses.vehicleRunningCosts,
+        motorVehicleRegistrationToggle: BankStatementToggleOptions.current,
+        motorVehicleMaintenanceToggle: BankStatementToggleOptions.current,
+        motorVehicleFuelToggle: BankStatementToggleOptions.current,
+        otherVehicleRegistrationToggle: BankStatementToggleOptions.current,
+        otherVehicleMaintenanceToggle: BankStatementToggleOptions.current,
+        otherVehicleFuelToggle: BankStatementToggleOptions.current,
+      },
+      otherGeneralLiving: {
+        ...monthlyLivingExpenses.otherGeneralLiving,
+        groceriesFoodAndAlcoholToggle: BankStatementToggleOptions.current,
+        clothingAndPersonalCareToggle: BankStatementToggleOptions.current,
+        medicalAndHealthToggle: BankStatementToggleOptions.current,
+        recreationAndEntertainmentToggle: BankStatementToggleOptions.current,
+        holidaysAndTravelToggle: BankStatementToggleOptions.current,
+        gamblingToggle: BankStatementToggleOptions.current,
+        publicTransportAndParkingToggle: BankStatementToggleOptions.current,
+        petCareToggle: BankStatementToggleOptions.current,
+        familyMaintenanceToggle: BankStatementToggleOptions.current,
+        otherGeneralLivingToggle: BankStatementToggleOptions.current,
+      },
+    },
   });
 
   const {
@@ -134,6 +133,12 @@ export const BankStatementDataDrawer = () => {
     )();
   }, [addNotification, handleSubmit, close, editMonthlyLivingExpenses, application, nodeData?.entity.id]);
 
+  useEffect(() => {
+    if (mappedLivingExpensesData?.mappableRequests[0] && !selected.length) {
+      handleChange([mappedLivingExpensesData?.mappableRequests[0]]);
+    }
+  }, [mappedLivingExpensesData, handleChange, selected]);
+
   return (
     <BaseDrawer
       title={'Bank Statement Data'}
@@ -167,24 +172,17 @@ export const BankStatementDataDrawer = () => {
               isOptionEqualToValue={(option, value) => option.id === value.id}
               options={mappedLivingExpensesData?.mappableRequests ?? []}
               renderInput={(params) => <TextField {...params} />}
+              value={selected}
             />
           )}
         />
       </Stack>
-      {isSuccessGetMonthlyLivingExpenses ? (
-        <FormProvider {...methods}>
-          <BankStatementDataTable
-            monthlyLivingExpensesData={monthlyLivingExpensesData}
-            bankStatementLivingExpenses={mappedLivingExpensesData?.mappedLivingExpenses}
-          />
-        </FormProvider>
-      ) : (
-        <Stack alignItems={'center'} justifyContent={'center'}>
-          <Box position={'relative'} height={44}>
-            <PageLoader isLoading />
-          </Box>
-        </Stack>
-      )}
+      <FormProvider {...methods}>
+        <BankStatementDataTable
+          monthlyLivingExpensesData={monthlyLivingExpenses}
+          bankStatementLivingExpenses={mappedLivingExpensesData?.mappedLivingExpenses}
+        />
+      </FormProvider>
     </BaseDrawer>
   );
 };

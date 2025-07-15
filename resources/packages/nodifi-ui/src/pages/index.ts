@@ -152,7 +152,6 @@ export { HouseholdAssetsAndLiabilitiesIndex } from './ConsumerAsset/AssetsAndLia
 
 // Consumer Asset > Expenses
 export { ExpensesIndex } from './ConsumerAsset/Expenses/ExpensesIndex.page';
-export { ExpensesIndexOld } from './ConsumerAsset/Expenses/ExpensesIndexOld.page';
 export { ExpensesWizard } from './ConsumerAsset/Expenses/ExpensesWizard.page';
 
 // Consumer Asset > Income

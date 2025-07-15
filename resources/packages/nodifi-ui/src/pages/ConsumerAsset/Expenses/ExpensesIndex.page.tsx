@@ -111,6 +111,8 @@ export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesInde
     formState: { isValid, isDirty },
   } = methods;
 
+  const monthlyLivingExpenses = methods.watch();
+
   const handleEditAccommodationExpense = useCallback(
     (data: App.ApplicationForms.Expenses.Data.Responses.ExpenseData) => {
       setAccommodationExpense(data);
@@ -162,7 +164,7 @@ export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesInde
             </Stack>
 
             <BankStatementsLoader>
-              <BankStatementDataCard />
+              <BankStatementDataCard monthlyLivingExpenses={monthlyLivingExpenses} />
             </BankStatementsLoader>
 
             <MonthlyLivingExpenses />
