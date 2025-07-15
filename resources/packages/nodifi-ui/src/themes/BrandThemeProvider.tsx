@@ -1,18 +1,14 @@
-import { clientApi } from '@nodifi/client-api';
 import { getColorSwatches, PageLoader } from '@nodifi/ui';
 import { ThemeProvider } from '@nodifi/ui/src/themes';
-import { useQuery } from '@tanstack/react-query';
 import { ReactNode, useMemo } from 'react';
+import { usePortalTheme } from '../hooks/usePortalTheme';
 
 type BrandThemeProviderProps = {
   children: ReactNode;
 };
 
 export const BrandThemeProvider = ({ children }: BrandThemeProviderProps) => {
-  const { data, isLoading, isError } = useQuery<App.AccountSettings.Group.Http.Responses.GroupThemeData>({
-    queryKey: ['introducer-portal', 'theme'],
-    queryFn: () => clientApi.get('introducer-portal/theme'),
-  });
+  const { data, isLoading, isError } = usePortalTheme();
 
   const paletteOverride = useMemo(() => {
     if (!data) return undefined;

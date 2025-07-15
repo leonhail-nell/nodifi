@@ -106,8 +106,8 @@ use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
 use App\Http\Controllers\Api\Google\AutocompleteController;
 use App\Http\Controllers\Api\Groups\TeamMembersController;
-use App\Http\Controllers\Api\IntroducerPortal\GetIntroducerPortalThemeController;
 use App\Http\Controllers\Api\KycSearchController;
+use App\Http\Controllers\Api\Portal\GetPortalThemeController;
 use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\User\DefaultGroupUsersController;
@@ -154,8 +154,8 @@ use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 Route::group([], function () {
     Route::post('reset-password/validate-token', ValidateResetPasswordTokenController::class)->name('reset-password.validate-token');
 
-    Route::prefix('introducer-portal')->name('introducer-portal.')->group(function () {
-        Route::get('theme', GetIntroducerPortalThemeController::class)->name('theme');
+    Route::prefix('portal')->name('portal.')->group(function () {
+        Route::get('theme', GetPortalThemeController::class)->name('theme');
     });
 
     Route::prefix('document-collection')->name('document-collection.')->group(function () {

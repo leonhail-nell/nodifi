@@ -1,0 +1,33 @@
+import { paths } from '@/routes';
+import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
+import { Stack, useTheme } from '@mui/material';
+import { useAuth } from '@nodifi/auth';
+import { FloatingNavigation } from '@nodifi/ui';
+import { Outlet } from 'react-router-dom';
+
+export const DefaultLayout = () => {
+  const { logout } = useAuth();
+  const theme = useTheme();
+
+  const navigationItems = [
+    {
+      route: paths.applications.path,
+      label: 'My Applications',
+      icon: SummarizeOutlined,
+    },
+  ];
+
+  return (
+    <Stack direction={'column'} sx={{ display: 'flex', minHeight: '100vh', width: '100%' }}>
+      <Stack direction={'row'} flexGrow={1}>
+        <Stack sx={{ zIndex: 5 }}>
+          <FloatingNavigation logos={theme.palette.branding.logos} items={navigationItems} onLogout={logout} />
+        </Stack>
+
+        <Stack sx={{ flexGrow: 1, zIndex: 4, overflow: 'hidden' }}>
+          <Outlet />
+        </Stack>
+      </Stack>
+    </Stack>
+  );
+};

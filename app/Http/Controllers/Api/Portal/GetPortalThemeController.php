@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Api\IntroducerPortal;
+namespace App\Http\Controllers\Api\Portal;
 
 use App\AccountSettings\Group\Http\Responses\GroupThemeData;
 use App\Attributes\Context;
 use App\Models\Application\Group;
 
-class GetIntroducerPortalThemeController
+class GetPortalThemeController
 {
     public function __invoke(
         #[Context('platform-group')] ?Group $group,
     ): GroupThemeData {
-        throw_if(is_null($group), 'No group found for the introducer portal.');
+        throw_if(is_null($group), 'No group found for the current portal.');
 
         return GroupThemeData::fromGroup($group);
     }

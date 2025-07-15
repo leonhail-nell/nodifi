@@ -5,13 +5,13 @@ declare(strict_types=1);
 use App\AccountSettings\Group\Http\Responses\GroupThemeData;
 use App\Data\Groups;
 use App\Enums\BrandLogoPreference;
-use App\Http\Controllers\Api\IntroducerPortal\GetIntroducerPortalThemeController;
+use App\Http\Controllers\Api\Portal\GetPortalThemeController;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)->group('Platform');
 
-describe(GetIntroducerPortalThemeController::class, function () {
+describe(GetPortalThemeController::class, function () {
     it('returns ok response with correct structure', function () {
         $user = $this->resolveActor('user');
 
@@ -36,7 +36,7 @@ describe(GetIntroducerPortalThemeController::class, function () {
 
         $user->defaultGroup->save();
 
-        $this->call('GET', 'https://pilot.introducer.test/api/v2/introducer-portal/theme')
+        $this->call('GET', 'https://pilot.introducer.test/api/v2/portal/theme')
             ->assertOk()
             ->assertJsonStructure(GroupThemeData::structure())
             ->assertJson(
