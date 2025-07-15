@@ -39,6 +39,9 @@ return [
             'address' => env('MAIL_FROM_ADDRESS', 'nodifi@nodifi.com.au'),
             'name' => env('MAIL_FROM_NAME', 'Nodifi'),
         ],
+        'introducer-portal' => [
+            'address' => env('MAIL_FROM_ADDRESS', 'noreply@partner.broker'),
+        ],
 
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', 'Example'),

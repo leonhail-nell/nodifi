@@ -32,9 +32,9 @@ class AccountCreatedNotification extends Notification
 
         return (new AccountCreated($notifiable, $url, $this->platformDomain))
             ->to($notifiable->email)
-            ->from('noreply@portal.broker', $this->platformDomain->group?->name)
+            ->from(config('mail.from.introducer-portal.address'), $this->platformDomain->group?->name)
             ->with($this->systemTheme($notifiable))
-            ->subject('Portal Account Created');
+            ->subject('Account Created');
     }
 
     public function toArray(): array
