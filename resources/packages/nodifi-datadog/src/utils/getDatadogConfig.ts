@@ -1,0 +1,38 @@
+import { DatadogRumConfig } from '../types';
+
+export const getDatadogConfig = (): DatadogRumConfig => {
+  if (typeof window === 'undefined' || !window.appConfig) {
+    console.warn('DataDog: window.appConfig is not available');
+    return {
+      applicationId: '',
+      clientToken: '',
+      service: 'unknown',
+      env: 'unknown',
+      site: 'datadoghq.com',
+      sessionSampleRate: 100,
+      sessionReplaySampleRate: 10,
+      allowedTracingUrls: [],
+    };
+  }
+
+  const config: DatadogRumConfig = {
+    applicationId: window.appConfig.datadogApplicationId ?? '',
+    clientToken: window.appConfig.datadogClientToken ?? '',
+    service: window.appConfig.datadogService ?? 'unknown',
+    env: window.appConfig.datadogEnv ?? 'unknown',
+    site: 'datadoghq.com',
+    sessionSampleRate: 100,
+    sessionReplaySampleRate: 10,
+    allowedTracingUrls: [
+      // Add patterns for your API endpoints that should be traced
+      new RegExp(`^${window.appConfig.apiUrl || ''}`),
+      new RegExp(`^${window.appConfig.authUrl || ''}`),
+    ].filter(Boolean),
+  };
+
+  if (!config.applicationId || !config.clientToken) {
+    console.warn('DataDog: Missing required configuration (applicationId or clientToken)');
+  }
+
+  return config;
+};

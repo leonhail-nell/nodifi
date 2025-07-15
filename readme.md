@@ -1,13 +1,14 @@
 ```
-$$\   $$\                 $$\ $$\  $$$$$$\  $$\       $$$$$$$\             $$\               
-$$$\  $$ |                $$ |\__|$$  __$$\ \__|      $$  __$$\            $$ |              
-$$$$\ $$ | $$$$$$\   $$$$$$$ |$$\ $$ /  \__|$$\       $$ |  $$ | $$$$$$\ $$$$$$\    $$$$$$\  
-$$ $$\$$ |$$  __$$\ $$  __$$ |$$ |$$$$\     $$ |      $$ |  $$ | \____$$\\_$$  _|   \____$$\ 
+$$\   $$\                 $$\ $$\  $$$$$$\  $$\       $$$$$$$\             $$\
+$$$\  $$ |                $$ |\__|$$  __$$\ \__|      $$  __$$\            $$ |
+$$$$\ $$ | $$$$$$\   $$$$$$$ |$$\ $$ /  \__|$$\       $$ |  $$ | $$$$$$\ $$$$$$\    $$$$$$\
+$$ $$\$$ |$$  __$$\ $$  __$$ |$$ |$$$$\     $$ |      $$ |  $$ | \____$$\\_$$  _|   \____$$\
 $$ \$$$$ |$$ /  $$ |$$ /  $$ |$$ |$$  _|    $$ |      $$ |  $$ | $$$$$$$ | $$ |     $$$$$$$ |
 $$ |\$$$ |$$ |  $$ |$$ |  $$ |$$ |$$ |      $$ |      $$ |  $$ |$$  __$$ | $$ |$$\ $$  __$$ |
 $$ | \$$ |\$$$$$$  |\$$$$$$$ |$$ |$$ |      $$ |      $$$$$$$  |\$$$$$$$ | \$$$$  |\$$$$$$$ |
 \__|  \__| \______/  \_______|\__|\__|      \__|      \_______/  \_______|  \____/  \_______|
 ```
+
 # Getting Started
 
 ## About
@@ -113,6 +114,7 @@ Each frontend application can be run independently. Use the following commands f
     ```
 
 - **Introducer Portal**
+
     ```bash
     bun run app:watch @nodifi/introducer-portal
     ```
@@ -133,14 +135,23 @@ Add each frontend application as a separate site in Herd. This allows you to acc
 - `nodifi-data`
 
 Frontend is setup to use the following domains for TLS:
+
 - `asset-finance-exchange.test`
 - `nodifi-inertia.test`
-- `introducer-portal.test`
+- `introducer.test`
 - `nodifi-portal.test`
+- `customer.test`
 
 Refer to the [Herd documentation](https://herd.laravel.com/docs/macos/getting-started/sites#creating-your-first-site) for details on adding sites.
 
 Ensure you have set the relevant [environment variables](#environment-variables).
+
+Once the migrations and seeders have been done below, the frontend applications should then be accessible at the following URLs:
+- [Asset Finance Exchange](https://asset-finance-exchange.test)
+- [Nodifi Portal](https://nodifi-portal.test)
+- [Nodifi Inertia](https://nodifi.nodifi-inertia.test)
+- [Introducer Portal](https://portal.introducer.test)
+- [Customer Portal](https://portal.customer.test)
 
 ##### Workspaces
 
@@ -209,7 +220,7 @@ LOCAL_NODIFI_DOMAIN=app.nodifi-data.test docker compose up
 Add these environment variables to your `.env` file and update values accordingly based on your local setup.
 
 ```
-SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.introducer-portal.test,*.nodifi-inertia.test
+SANCTUM_STATEFUL_DOMAINS=*.asset-finance-exchange.test,*.introducer.test,*.customer.test,*.nodifi-inertia.test
 
 APP_AUTH_URL=https://nodifi.nodifi-inertia.test
 APP_API_URL=https://nodifi.nodifi-inertia.test/api/v2

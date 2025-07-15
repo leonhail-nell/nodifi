@@ -32,6 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     ...array_filter(config('app.nodifi_domains')),
                     ...array_filter(config('app.afx_domains')),
                     ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.introducer_portal_domains') ?: [])),
+                    ...array_map(fn (string $domain) => "{group}.{$domain}", array_filter(config('app.customer_portal_domains') ?: [])),
                 ] as $domain
             ) {
                 Route::domain($domain)->middleware([

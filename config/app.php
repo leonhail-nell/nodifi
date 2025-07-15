@@ -19,9 +19,11 @@ return [
 
     'afx_domains' => array_merge(array_filter(explode(',', env('AFX_DOMAINS') ?: '')), ['assetfinanceexchange.com.au', 'assetfinance.exchange', 'asset-finance-exchange.test']),
 
-    'nodifi_domains' => array_merge(array_filter(explode(',', env('NODIFI_DOMAINS') ?: '')), ['nodifi-portal.test']),
+    'nodifi_domains' => array_merge(array_filter(explode(',', env('NODIFI_DOMAINS') ?: '')), ['nodifi-portal', 'nodifi-portal.test']),
 
-    'introducer_portal_domains' => array_merge(array_filter(explode(',', env('INTRODUCER_PORTAL_DOMAINS') ?: '')), ['introducer-portal', 'introducer-portal.test']),
+    'introducer_portal_domains' => array_merge(array_filter(explode(',', env('INTRODUCER_PORTAL_DOMAINS') ?: '')), ['introducer.test']),
+
+    'customer_portal_domains' => array_merge(array_filter(explode(',', env('CUSTOMER_PORTAL_DOMAINS') ?: '')), ['customer.test']),
 
     'aliases' => Facade::defaultAliases()->merge([
         'NodifiData' => App\Nodifi\Facades\NodifiData::class,

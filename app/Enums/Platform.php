@@ -16,6 +16,8 @@ enum Platform: string
 
     case IntroducerPortal = 'Introducer Portal';
 
+    case CustomerPortal = 'Customer Portal';
+
     case Nodifi = 'Nodifi';
 
     private const string AFX_ID = '1052473020231610368';
@@ -24,12 +26,15 @@ enum Platform: string
 
     private const string INTRODUCER_PORTAL_ID = '1052473021523456000';
 
+    private const string CUSTOMER_PORTAL_ID = '1067684405925519360';
+
     public static function fromModel(Models\Platform $platform): static
     {
         return match (true) {
             $platform->id === self::AFX_ID => self::Afx,
             $platform->id === self::NODIFI_ID => self::Nodifi,
             $platform->id === self::INTRODUCER_PORTAL_ID => self::IntroducerPortal,
+            $platform->id === self::CUSTOMER_PORTAL_ID => self::CustomerPortal,
             default => throw new InvalidArgumentException("Unhandled platform `{$platform->id}`")
         };
     }
@@ -40,6 +45,7 @@ enum Platform: string
             self::Afx => self::AFX_ID,
             self::IntroducerPortal => self::INTRODUCER_PORTAL_ID,
             self::Nodifi => self::NODIFI_ID,
+            self::CustomerPortal => self::CUSTOMER_PORTAL_ID,
         };
     }
 }

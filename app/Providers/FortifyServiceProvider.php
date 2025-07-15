@@ -36,9 +36,10 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::authenticateUsing(function (Request $request) {
             $user = User::query()
-                ->where(fn (Builder $query) => $query
-                    ->where('email', $request->input(Fortify::username()))
-                    ->orWhere('username', $request->input(Fortify::username()))
+                ->where(
+                    fn (Builder $query) => $query
+                        ->where('email', $request->input(Fortify::username()))
+                        ->orWhere('username', $request->input(Fortify::username()))
                 )
                 ->when(Context::has('platform-group'), function ($query) {
                     $query->whereHas('defaultGroup', function ($query) {
@@ -134,6 +135,7 @@ class FortifyServiceProvider extends ServiceProvider
             isAfx() || $type === Platform::Afx => view('afx'),
             isIntroducerPortal() || $type === Platform::IntroducerPortal => view('introducer-portal'),
             isNodifiPortal() || $type === Platform::Nodifi => view('nodifi'),
+            isCustomerPortal() || $type === Platform::CustomerPortal => view('customer-portal'),
             default => null,
         };
     }

@@ -15,6 +15,7 @@ final class PlatformController
             $platform?->isNodifi() => view('nodifi'),
             $platform?->isAfx() => view('afx'),
             $platform?->isIntroducer() => view('introducer-portal'),
+            $platform?->isCustomerPortal() => view('customer-portal'),
             default => abort(404),
         };
     }

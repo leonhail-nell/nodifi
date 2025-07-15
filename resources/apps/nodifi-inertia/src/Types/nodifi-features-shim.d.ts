@@ -1,6 +1,4 @@
 declare module '@nodifi/features' {
-  export * from '@nodifi/features';
-
   // Type Exports
   export type BrokerageAndOriginationFeeInvoicePayload = any;
   export type ReactWrapperRoot = any;

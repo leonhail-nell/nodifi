@@ -18,7 +18,12 @@ describe('PlatformController', function () {
     });
 
     it('returns introducer-portal view for introducer platform', function () {
-        $this->call('GET', 'http://pilot.introducer-portal.test/testing')
+        $this->call('GET', 'http://portal.introducer.test/testing')
             ->assertViewIs('introducer-portal');
+    });
+
+    it('returns customer-portal view for customer platform', function () {
+        $this->call('GET', 'http://portal.customer.test/testing')
+            ->assertViewIs('customer-portal');
     });
 });

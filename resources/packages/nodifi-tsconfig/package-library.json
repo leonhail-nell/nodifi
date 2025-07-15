@@ -3,11 +3,21 @@
   "display": "Package Library",
   "extends": "./base.json",
   "compilerOptions": {
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "skipLibCheck": true,
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "target": "ESNext",
     "jsx": "react-jsx",
-    "types": ["cypress", "react", "node", "vite/client"]
+    "types": [
+      "cypress",
+      "react",
+      "node",
+      "vite/client"
+    ]
   }
 }

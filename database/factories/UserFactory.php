@@ -167,7 +167,7 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function introducer(string $domain = 'pilot.introducer-portal.test')
+    public function introducer(string $domain = 'portal.introducer.test')
     {
         return $this->state([
             'default_group_id' => Group::factory()->introducer($domain),
@@ -180,6 +180,14 @@ class UserFactory extends Factory
         return $this->state([
             'default_group_id' => Group::factory()->nodifi(),
             'platform' => Platform::Nodifi,
+        ]);
+    }
+
+    public function customer(string $domain = 'portal.customer.test')
+    {
+        return $this->state([
+            'default_group_id' => Group::factory()->customer($domain),
+            'platform' => Platform::CustomerPortal,
         ]);
     }
 }

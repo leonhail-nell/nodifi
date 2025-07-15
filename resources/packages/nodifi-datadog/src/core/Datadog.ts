@@ -1,24 +1,30 @@
-import { useEffect } from 'react';
-import { useDatadogLogs } from '../hooks/useDatadogLogs';
-import { useDatadogRum } from '../hooks/useDatadogRum';
+import { useEffect, useRef } from 'react';
+import { initializeDatadog } from './DatadogInitializer';
 
 export const Datadog = () => {
-  const { init: datadogRumInit, isInitialized: datadogRumInitialised } = useDatadogRum();
-  const { init: datadogLogsInit, isInitialized: datadogLogsInitialised } = useDatadogLogs();
+  const hasInitialized = useRef(false);
 
   useEffect(() => {
-    if (datadogRumInitialised.current) {
+    if (hasInitialized.current) {
       return;
-    } else {
-      datadogRumInit();
     }
 
-    if (datadogLogsInitialised.current) {
-      return;
-    } else {
-      datadogLogsInit();
-    }
-  }, [datadogLogsInitialised, datadogRumInitialised, datadogRumInit, datadogLogsInit]);
+    const initialize = async () => {
+      try {
+        const { rumSuccess, logsSuccess } = await initializeDatadog();
+
+        if (!rumSuccess && !logsSuccess) {
+          console.warn('DataDog: Partial initialization failure', { rumSuccess, logsSuccess });
+        }
+      } catch (error) {
+        console.error('DataDog: Initialization error:', error);
+      }
+
+      hasInitialized.current = true;
+    };
+
+    initialize();
+  }, []);
 
   return null;
 };

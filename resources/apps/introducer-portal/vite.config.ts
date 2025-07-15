@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => {
         hotFile: '../../../public/hot',
         input: './src/main.tsx',
         buildDirectory: 'introducer-portal',
-        detectTls: 'introducer-portal.test',
+        detectTls: 'introducer.test',
         refresh: true,
       }),
       react(),

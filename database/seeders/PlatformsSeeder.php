@@ -38,6 +38,12 @@ class PlatformsSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
+            [
+                'id' => Enums\Platform::CustomerPortal->id(),
+                'name' => 'Customer Portal',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
         ]);
 
         PlatformDomain::insertOrIgnore(
@@ -143,14 +149,21 @@ class PlatformsSeeder extends Seeder
                     [
                         'platform_id' => Enums\Platform::IntroducerPortal->id(),
                         'group_id' => 1,
-                        'domain' => 'pilot.introducer-portal.test',
+                        'domain' => 'pilot.introducer.test',
                         'created_at' => $now,
                         'updated_at' => $now,
                     ],
                     [
                         'platform_id' => Enums\Platform::IntroducerPortal->id(),
                         'group_id' => 1,
-                        'domain' => 'copilot.introducer-portal.test',
+                        'domain' => 'portal.introducer.test',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::CustomerPortal->id(),
+                        'group_id' => 1,
+                        'domain' => 'portal.customer.test',
                         'created_at' => $now,
                         'updated_at' => $now,
                     ],

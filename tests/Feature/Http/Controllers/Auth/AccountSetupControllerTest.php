@@ -25,7 +25,7 @@ describe(AccountSetupController::class, function () {
         $token = app(PasswordBroker::class)->createToken($user);
         $newPassword = 'Passwordislong!2';
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => $newPassword,
             'password_confirmation' => $newPassword,
@@ -46,7 +46,7 @@ describe(AccountSetupController::class, function () {
     it('returns failed response when password reset token is invalid', function () {
         $user = $this->resolveActor('user');
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -64,7 +64,7 @@ describe(AccountSetupController::class, function () {
 
         $this->travel(-config('auth.passwords.users.expire') * 60 - 1)->seconds();
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -77,7 +77,7 @@ describe(AccountSetupController::class, function () {
     });
 
     it('returns failed response when user does not exist', function () {
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => 'nonexistent@example.com',
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -93,7 +93,7 @@ describe(AccountSetupController::class, function () {
         $originalEmail = $user->email;
         $user->delete();
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $originalEmail,
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -106,7 +106,7 @@ describe(AccountSetupController::class, function () {
     });
 
     it('validates required fields', function () {
-        postJson('http://pilot.introducer-portal.test/account-setup', [])
+        postJson('http://pilot.introducer.test/account-setup', [])
             ->assertUnprocessable()
             ->assertJsonValidationErrors([
                 'email',
@@ -118,7 +118,7 @@ describe(AccountSetupController::class, function () {
     });
 
     it('validates email format', function () {
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => 'invalid-email',
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -131,7 +131,7 @@ describe(AccountSetupController::class, function () {
         $user = $this->resolveActor('user');
         $token = app(PasswordBroker::class)->createToken($user);
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -146,7 +146,7 @@ describe(AccountSetupController::class, function () {
 
         Term::where('slug', 'introducer-portal-privacy')->delete();
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'Passwordislong!2',
             'password_confirmation' => 'Passwordislong!2',
@@ -165,7 +165,7 @@ describe(AccountSetupController::class, function () {
         $user = $this->resolveActor('user');
         $token = app(PasswordBroker::class)->createToken($user);
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'Passwordislong!2',
             'password_confirmation' => 'Passwordislong!2',
@@ -182,7 +182,7 @@ describe(AccountSetupController::class, function () {
         $user = $this->resolveActor('user');
         $token = app(PasswordBroker::class)->createToken($user);
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'Passwordislong!2',
             'password_confirmation' => 'Passwordislong!2',
@@ -192,7 +192,7 @@ describe(AccountSetupController::class, function () {
 
         $newToken = app(PasswordBroker::class)->createToken($user);
 
-        postJson('http://pilot.introducer-portal.test/account-setup', [
+        postJson('http://pilot.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'Passwordisreallylong!2',
             'password_confirmation' => 'Passwordisreallylong!2',

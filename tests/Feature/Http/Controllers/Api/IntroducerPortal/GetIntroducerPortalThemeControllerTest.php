@@ -36,22 +36,23 @@ describe(GetIntroducerPortalThemeController::class, function () {
 
         $user->defaultGroup->save();
 
-        $this->call('GET', 'https://pilot.introducer-portal.test/api/v2/introducer-portal/theme')
+        $this->call('GET', 'https://pilot.introducer.test/api/v2/introducer-portal/theme')
             ->assertOk()
             ->assertJsonStructure(GroupThemeData::structure())
-            ->assertJson(fn (AssertableJson $json) => $json
-                ->where('primary', '#000000')
-                ->where('secondary', '#000000')
-                ->where('tertiary', '#000000')
-                ->where('branding.logos.small.light', '/storage/small-light-logo.png')
-                ->where('branding.logos.small.dark', null)
-                ->where('branding.logos.large.light', '/storage/large-light-logo.png')
-                ->where('branding.logos.large.dark', '/storage/large-dark-logo.png')
-                ->where('branding.logos.crmLogo', '/storage/logo.png')
-                ->where('sidebar.main', '#666666')
-                ->where('sidebar.contrast', '#111111')
-                ->where('sidebar.contrastText', '#222222')
-                ->where('sidebar.logoPreference', 'dark')
+            ->assertJson(
+                fn (AssertableJson $json) => $json
+                    ->where('primary', '#000000')
+                    ->where('secondary', '#000000')
+                    ->where('tertiary', '#000000')
+                    ->where('branding.logos.small.light', '/storage/small-light-logo.png')
+                    ->where('branding.logos.small.dark', null)
+                    ->where('branding.logos.large.light', '/storage/large-light-logo.png')
+                    ->where('branding.logos.large.dark', '/storage/large-dark-logo.png')
+                    ->where('branding.logos.crmLogo', '/storage/logo.png')
+                    ->where('sidebar.main', '#666666')
+                    ->where('sidebar.contrast', '#111111')
+                    ->where('sidebar.contrastText', '#222222')
+                    ->where('sidebar.logoPreference', 'dark')
             );
     });
 });

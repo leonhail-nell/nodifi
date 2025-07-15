@@ -257,9 +257,16 @@ if (! function_exists('isIntroducerPortal')) {
     }
 }
 
+if (! function_exists('isCustomerPortal')) {
+    function isCustomerPortal()
+    {
+        return Str::of(request()->header('host') ?? '')->contains(config('app.customer_portal_domains'));
+    }
+}
+
 if (! function_exists('isInertia')) {
     function isInertia()
     {
-        return ! isAfx() && ! isIntroducerPortal() && ! isNodifiPortal();
+        return ! isAfx() && ! isIntroducerPortal() && ! isNodifiPortal() && ! isCustomerPortal();
     }
 }

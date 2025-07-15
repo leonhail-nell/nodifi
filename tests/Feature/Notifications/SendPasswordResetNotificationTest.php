@@ -7,6 +7,7 @@ use App\Mail\Authentication\ResetPassword;
 use App\Notifications\AccountCreatedNotification;
 use App\Notifications\ResetPasswordNotification;
 use App\User;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 use Tests\TenantedTestCase;
 
@@ -111,8 +112,8 @@ describe(User::class, function () {
     it('sends introducer portal reset password notification', function () {
         Notification::fake();
 
-        Url::forceRootUrl('http://pilot.introducer-portal.test');
-        $this->setTenantDomain('introducer-portal.test');
+        Url::forceRootUrl('http://portal.introducer.test');
+        $this->setTenantDomain('introducer.test');
 
         /** @var User $user */
         $user = User::factory()->introducer()->create();
@@ -133,8 +134,8 @@ describe(User::class, function () {
     it('sends introducer portal account created notification if no password set', function () {
         Notification::fake();
 
-        Url::forceRootUrl('http://pilot.introducer-portal.test');
-        $this->setTenantDomain('introducer-portal.test');
+        Url::forceRootUrl('http://pilot.introducer.test');
+        $this->setTenantDomain('introducer.test');
 
         /** @var User $user */
         $user = User::factory()->introducer()->create([

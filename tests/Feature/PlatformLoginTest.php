@@ -6,6 +6,7 @@ use App\Enums\Platform;
 use App\User;
 use Database\Seeders\PlatformsSeeder;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Context;
 use Laravel\Fortify\Fortify;
 use Tests\TenantedTestCase;
 
@@ -87,7 +88,7 @@ describe('Platform authentication', function () {
             'email' => 'introducer@nodifi.test',
         ]);
 
-        call('POST', 'http://pilot.introducer-portal.test/login', [
+        call('POST', 'http://portal.introducer.test/login', [
             Fortify::username() => 'introducer@nodifi.test',
             'password' => 'secret',
         ])->assertSessionHasNoErrors();
@@ -95,6 +96,23 @@ describe('Platform authentication', function () {
         expect(Auth::check())->toBeTrue();
         expect(Auth::user())->email->toBe('introducer@nodifi.test');
         expect(Context::get('platform'))->type->toBe(Platform::IntroducerPortal);
+        expect(Context::get('platform-group'))->is($user->defaultGroup->destinationGroup);
+    });
+
+    it('can login to customer portal', function () {
+        /** @var \App\User */
+        $user = User::factory()->active()->customer()->create([
+            'email' => 'customer@nodifi.test',
+        ]);
+
+        call('POST', 'http://portal.customer.test/login', [
+            Fortify::username() => 'customer@nodifi.test',
+            'password' => 'secret',
+        ])->assertSessionHasNoErrors();
+
+        expect(Auth::check())->toBeTrue();
+        expect(Auth::user())->email->toBe('customer@nodifi.test');
+        expect(Context::get('platform'))->type->toBe(Platform::CustomerPortal);
         expect(Context::get('platform-group'))->is($user->defaultGroup->destinationGroup);
     });
 
@@ -128,7 +146,10 @@ describe('Platform authentication', function () {
             'http://asset-finance-exchange.test/login',
         ],
         'Introducer Portal' => [
-            'http://pilot.introducer-portal.test/login',
+            'http://portal.introducer.test/login',
+        ],
+        'Customer Portal' => [
+            'http://portal.customer.test/login',
         ],
     ]);
 
@@ -144,13 +165,16 @@ describe('Platform authentication', function () {
         expect(Auth::user())->toBeNull();
     })->with([
         'Introducer Portal' => [
-            'http://pilot.introducer-portal.test/login',
+            'http://portal.introducer.test/login',
         ],
         'Nodifi' => [
-            'http://nodifi.testing.localhost/login',
+            'http://nodifi-inertia.testing.localhost/login',
         ],
         'Nodifi Portal' => [
             'http://nodifi-portal.test/login',
+        ],
+        'Customer Portal' => [
+            'http://portal.customer.test/login',
         ],
     ]);
 
@@ -169,10 +193,13 @@ describe('Platform authentication', function () {
             'http://asset-finance-exchange.test/login',
         ],
         'Introducer Portal' => [
-            'http://pilot.introducer-portal.test/login',
+            'http://portal.introducer.test/login',
         ],
         'Nodifi' => [
             'http://nodifi.testing.localhost/login',
+        ],
+        'Customer Portal' => [
+            'http://portal.customer.test/login',
         ],
     ]);
 
@@ -196,14 +223,17 @@ describe('Platform authentication', function () {
         'Nodifi Portal' => [
             'http://nodifi-portal.test/login',
         ],
+        'Customer Portal' => [
+            'http://portal.customer.test/login',
+        ],
     ]);
 
     it('disallows introducer portal user logging into a different introducer portal', function () {
         $user = User::factory()->active()->introducer()->create();
 
-        User::factory()->active()->introducer('copilot.introducer-portal.test')->create();
+        User::factory()->active()->introducer('pilot.introducer.test')->create();
 
-        call('POST', 'http://copilot.introducer-portal.test/login', [
+        call('POST', 'http://pilot.introducer.test/login', [
             Fortify::username() => $user->email,
             'password' => 'secret',
         ])->assertSessionHasErrors('email');
@@ -231,7 +261,7 @@ describe('Platform authentication', function () {
         ],
         'Introducer Portal' => [
             fn () => User::factory()->active()->introducer(),
-            'http://pilot.introducer-portal.test/login',
+            'http://portal.introducer.test/login',
         ],
         'Nodifi' => [
             fn () => User::factory()->active(),
@@ -240,6 +270,10 @@ describe('Platform authentication', function () {
         'Nodifi Portal' => [
             fn () => User::factory()->active()->nodifi(),
             'http://nodifi-portal.test/login',
+        ],
+        'Customer Portal' => [
+            fn () => User::factory()->active()->customer(),
+            'http://portal.customer.test/login',
         ],
     ]);
 });

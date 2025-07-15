@@ -42,6 +42,11 @@ class Platform extends Model
         return $this->id === Enums\Platform::IntroducerPortal->id();
     }
 
+    public function isCustomerPortal(): bool
+    {
+        return $this->id === Enums\Platform::CustomerPortal->id();
+    }
+
     public function isNodifi(): bool
     {
         return $this->id === Enums\Platform::Nodifi->id();
