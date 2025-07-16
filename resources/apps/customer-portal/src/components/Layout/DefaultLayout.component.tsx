@@ -1,4 +1,5 @@
 import { paths } from '@/routes';
+import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import { Stack, useTheme } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
@@ -14,6 +15,11 @@ export const DefaultLayout = () => {
       route: paths.applications.path,
       label: 'My Applications',
       icon: SummarizeOutlined,
+    },
+    {
+      route: paths.accountSettings.path,
+      label: 'My Account',
+      icon: AccountCircleOutlined,
     },
   ];
 

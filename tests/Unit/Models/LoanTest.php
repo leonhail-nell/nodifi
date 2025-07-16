@@ -12,6 +12,7 @@ use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
+use App\Models\Application\Purchase;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\LenderSubmissionType;
@@ -788,6 +789,81 @@ it('formats a loan term', function (?Frequency $frequency, int $termMonths, int 
         7, // expectedTermMonths
         7, // expectedTermPayments
         '7 Months',
+    ],
+]);
+
+it('formats secured loan description correctly', function (?array $purchases, string $description) {
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::factory()
+        ->secured()
+        ->withApplication($application = Application::create())
+        ->create();
+
+    if ($purchases) {
+        $application->purchases()->saveMany($purchases);
+    }
+
+    expect($loan->description)->toBe($description);
+})->with([
+    'no purchases' => [
+        fn () => null,
+        '',
+    ],
+    'empty purchase' => [
+        fn () => [Purchase::factory()->create([
+            'make' => '',
+            'model' => '',
+            'year_of_manufacture' => null,
+            'variant' => '',
+        ])],
+        '',
+    ],
+    'single purchase' => [
+        fn () => [Purchase::factory()->create([
+            'make' => 'Tesla',
+            'model' => 'Model S',
+            'year_of_manufacture' => 2023,
+            'variant' => 'Long Range',
+        ])],
+        '2023 Tesla Model S Long Range',
+    ],
+    'multiple purchases' => [
+        fn () => [
+            Purchase::factory()->create([
+                'make' => 'Tesla',
+                'model' => 'Model S',
+                'year_of_manufacture' => 2023,
+                'variant' => 'Long Range',
+            ]),
+            Purchase::factory()->create([
+                'make' => 'Jeep',
+                'model' => 'SRT',
+                'year_of_manufacture' => 2020,
+                'variant' => 'Trackhawk',
+            ]),
+        ],
+        '2023 Tesla Model S Long Range,2020 Jeep SRT Trackhawk',
+    ],
+]);
+
+it('formats unsecured loan description correctly', function (?PersonalLoanReason $personalLoanReason, string $description) {
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::factory()
+        ->unsecured()
+        ->withApplication(Application::create())
+        ->create([
+            'personal_loan_reason' => $personalLoanReason,
+        ]);
+
+    expect($loan->description)->toBe($description);
+})->with([
+    'no personal loan reason' => [
+        fn () => null,
+        '',
+    ],
+    'personal loan reason' => [
+        fn () => PersonalLoanReason::homeImprovements(),
+        'Home Improvements',
     ],
 ]);
 

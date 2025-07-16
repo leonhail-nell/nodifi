@@ -74,10 +74,7 @@ class TROGenerator
             'Lender_Business_Name__c' => $application->loan?->actualLender?->business_name,
             'TRO_Lender_Rebate_inc_GST__c' => $application->loan?->actual_lender_rebate,
             'Lender_Reference__c' => $application->loan?->actual_lender_reference,
-            'Loan_Description__c' => Str::substr(
-                $application->purchases->pluck('formatted_description')
-                    ->filter(fn ($description) => filled($description))
-                    ->implode(', ') ?: '', 0, 255),
+            'Loan_Description__c' => Str::limit($application->loan?->description ?: '', 255, ''),
             'Loan_Type__c' => $application->loan?->loan_type,
             'Monthly_Account_Fee__c' => $application->loan?->actual_account_fee,
             'Monthly_Repayment__c' => $application->loan?->actual_monthly_payments,

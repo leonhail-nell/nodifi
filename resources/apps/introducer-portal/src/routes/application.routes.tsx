@@ -16,33 +16,33 @@ export const applicationRoutes: RouteObject[] = [
     children: [
       {
         path: paths.login.path,
-        lazy: async () => await import('@/pages/Login.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Auth/Login.page').then(convertModule()),
       },
       {
         path: paths.forgotPassword.path,
-        lazy: async () => await import('@/pages/ForgotPassword.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Auth/ForgotPassword.page').then(convertModule()),
       },
       {
         path: paths.twoFactorAuthentication.path,
-        lazy: async () => await import('@/pages/TwoFactorAuthentication.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Auth/TwoFactorAuthentication.page').then(convertModule()),
       },
       {
         path: paths.twoFactorRecovery.path,
-        lazy: async () => await import('@/pages/TwoFactorRecoveryCode.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Auth/TwoFactorRecoveryCode.page').then(convertModule()),
       },
       {
         path: paths.twoFactorSetup.path,
-        lazy: async () => await import('@/pages/TwoFactorSetup.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Auth/TwoFactorSetup.page').then(convertModule()),
       },
       {
         loader: validateResetPasswordTokenLoader,
         path: paths.resetPassword.path,
-        lazy: async () => await import('@/pages/ResetPassword.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Auth/ResetPassword.page').then(convertModule()),
       },
       {
         loader: validateResetPasswordTokenLoader,
         path: paths.accountSetup.path,
-        lazy: async () => await import('@/pages/AccountSetup.page').then(convertModule()),
+        lazy: async () => await import('@/pages/Auth/AccountSetup.page').then(convertModule()),
       },
     ],
   },

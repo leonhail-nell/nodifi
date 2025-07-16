@@ -1,0 +1,148 @@
+import { ApplicationHomeNavButton } from '@/components/Application/ApplicationHomeNavButton.component';
+import { paths } from '@/routes';
+import AttachMoney from '@mui/icons-material/AttachMoney';
+import HouseOutlined from '@mui/icons-material/HouseOutlined';
+import Portrait from '@mui/icons-material/Portrait';
+import ReceiptOutlined from '@mui/icons-material/ReceiptOutlined';
+import { alpha, Button, ButtonBase, Divider, Stack, Typography } from '@mui/material';
+import {
+  LayoutGrid,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  StyledCard,
+  useApplicants,
+  useApplication,
+} from '@nodifi/ui';
+import { Link, useParams } from 'react-router-dom';
+
+export const IndividualApplicationHome = () => {
+  const { applicationId } = useParams();
+  const { data: application } = useApplication(applicationId);
+  const { data: applicants } = useApplicants(applicationId);
+
+  if (!application || !applicationId) {
+    return null;
+  }
+
+  return (
+    <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
+      <PageHeader marginBottom={4}>
+        <NavigationBack to={paths.applications.href()} />
+
+        <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+          <PageTitle title={'Application'} />
+
+          <Typography variant={'small'} sx={(theme) => ({ color: theme.palette.text.secondary })}>
+            {application.guid}
+          </Typography>
+        </Stack>
+      </PageHeader>
+
+      <PageContent>
+        <Stack spacing={2}>
+          <LayoutGrid breakPoints={{ xs: 12, md: 6 }} spacing={3} justifyItems={'stretch'}>
+            {applicants?.map((applicant, index) => (
+              <StyledCard key={index}>
+                <Stack mb={2} spacing={2} direction={'row'} alignItems={'center'}>
+                  <Typography variant="h6">{applicant.entity.name}</Typography>
+
+                  <Typography variant={'body2'} color={'textSecondary'} fontWeight={400}>
+                    Applicant
+                  </Typography>
+                </Stack>
+
+                <Typography variant={'small'} fontWeight={600} color={'textSecondary'}>
+                  Applications Details
+                </Typography>
+
+                <Stack divider={<Divider />}>
+                  <ApplicationHomeNavButton
+                    icon={<Portrait />}
+                    label={'Personal Information'}
+                    to={paths.applications.application.individual.people.person.href(applicationId, applicant.id)}
+                  />
+
+                  <ApplicationHomeNavButton
+                    icon={<AttachMoney />}
+                    label={'Income'}
+                    to={paths.applications.application.individual.income.person.href(applicationId, applicant.id)}
+                  />
+                </Stack>
+              </StyledCard>
+            ))}
+
+            {applicants?.length && applicants.length <= 1 && (
+              <ButtonBase
+                to={paths.applications.application.individual.people.create.href(applicationId)}
+                component={Link}
+                sx={(theme) => ({
+                  width: '100%',
+                  height: '100%',
+                  minHeight: 200,
+                  backgroundColor: theme.palette.grey[50],
+                  borderRadius: 2,
+                  '&:hover': {
+                    backgroundColor: alpha(theme.palette.primary.main, 0.04),
+                  },
+                })}
+              >
+                <Stack justifyContent={'center'} alignItems={'center'}>
+                  <Typography fontWeight={500}>Add Applicant</Typography>
+
+                  <Typography fontWeight={500}>Or</Typography>
+
+                  <Typography fontWeight={500}>Non Borrowing Spouse</Typography>
+                </Stack>
+              </ButtonBase>
+            )}
+          </LayoutGrid>
+
+          <Typography variant={'h4'}>Household Details</Typography>
+
+          <Stack direction={'row'} spacing={2} width={'100%'} justifyContent={'stretch'}>
+            <ApplicationHomeNavButton
+              icon={<HouseOutlined />}
+              label={'Assets & Liabilities'}
+              to={paths.applications.application.individual.assetsAndLiabilities.household.href(applicationId)}
+            />
+
+            <ApplicationHomeNavButton
+              icon={<ReceiptOutlined />}
+              label={'Monthly Expenses'}
+              to={paths.applications.application.individual.expenses.href(applicationId)}
+            />
+          </Stack>
+
+          <Typography variant={'h4'}>Bank Statements</Typography>
+
+          <Stack direction={'row'} spacing={3}>
+            <Stack width={'50%'} spacing={1}>
+              <Typography color={'textSecondary'} variant={'small'}>
+                As part of the application process we need to collect bank statements as supporting documents in order
+                to assess your loan application and gain a full picture of your recent finances.
+              </Typography>
+
+              <Typography color={'textSecondary'} variant={'small'}>
+                To upload your statements please select who’s statements you are uploading from the options shown.
+              </Typography>
+
+              <Typography color={'textSecondary'} variant={'small'}>
+                Bank statements are collected through our online portal with this service provided in partnership with
+                Illion Open Banking solutions at no cost to you.
+              </Typography>
+            </Stack>
+          </Stack>
+
+          <Stack alignItems={'center'}>
+            <Button variant={'contained'} sx={{ width: '50%' }}>
+              Submit Application
+            </Button>
+          </Stack>
+        </Stack>
+      </PageContent>
+    </PageContainer>
+  );
+};

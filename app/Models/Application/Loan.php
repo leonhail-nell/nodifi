@@ -46,6 +46,7 @@ use Illuminate\Support\Str;
  * @property-read string $lender_name
  * @property-read \Brick\Math\BigDecimal $brokerage_net_percentage
  * @property-read float $actual_term_partial_months
+ * @property string $description
  * @property string $consolidated_group_name
  * @property-read FixedPayment $balloon
  * @property-read FixedPayment $brokerage_inc_gst
@@ -534,6 +535,14 @@ class Loan extends Model
     public function isPolicyProductType(): bool
     {
         return filled($application = $this->application) && ($this->product_type ?: ProductType::defaultForApplication($application))?->supportsPolicyPurchases();
+    }
+
+    public function description(): Attribute
+    {
+        return Attribute::get(fn () => $this->isSecured()
+            ? $this->application?->purchases->pluck('formatted_description')->implode(',')
+            : ($this->personal_loan_reason ?? '')
+        );
     }
 
     protected function totalNaf(): Attribute
