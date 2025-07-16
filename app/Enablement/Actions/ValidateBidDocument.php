@@ -89,7 +89,7 @@ class ValidateBidDocument
                 'lender' => [
                     'name' => Lender::firstWhere('name', $secondaryLender?->lender_name)?->name,
                 ],
-                'loanTerm' => LoanTerm::tryFromNull((int) $secondaryLender?->loan_term),
+                'loanTerm' => (int) $secondaryLender?->loan_term,
                 'baseRate' => $secondaryLender?->base_rate,
                 'monthlyRepayment' => $secondaryLender?->monthly_payment ?? 0,
             ],

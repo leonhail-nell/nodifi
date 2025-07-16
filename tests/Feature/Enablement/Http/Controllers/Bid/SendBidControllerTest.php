@@ -22,9 +22,12 @@ use App\MyCRM\Requests\Brokers\GetBrokerTopLendersRequest;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\User;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Laravel\Facades\Saloon;
+
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
@@ -853,5 +856,117 @@ describe(SendBidController::class, function () {
             );
 
         Queue::assertNotPushed(SendBidDocumentToSign::class);
+    });
+
+    it('still generates when loan term is not in the standard option', function () {
+        Queue::fake();
+
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new MyCrmFixture('mycrm/nodifi/auth_request'),
+            GetBrokerLicenseRequest::class => MockResponse::fixture('mycrm/nodifi/credit_license'),
+            GetBrokerTopLendersRequest::class => MockResponse::fixture('mycrm/nodifi/top_lenders'),
+        ]);
+
+        $this->resolveActor('user')->update([
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'mycrm_id' => '123456',
+        ]);
+
+        $actor = $this->resolveActor('user');
+
+        $group = tap(Group::factory()->create([
+            'abn' => '22233445566',
+            'email' => 'bobs@finance.com',
+            'address' => '12 Lightsview',
+            'suburb' => 'Lightsview',
+            'state' => 'SA',
+            'postcode' => '5070',
+        ]), fn (Group $group) => $group->users()->attach($actor));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->owned($actor)
+            ->create([
+                'group_id' => $group->id,
+            ]);
+
+        $application->loan()->update([
+            'actual_term_months' => 27,
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
+            'actual_monthly_payments' => 1234,
+        ]);
+
+        $application->loan_writer->userSetting->update([
+            'can_use_document_data_via_mycrm' => false,
+        ]);
+
+        $bid = $application->bid()->save(
+            Bid::factory()->make()->forceFill([
+                'application_id' => $application->id,
+                'client_additional_payments' => YesNo::Yes->value,
+                'client_settlement' => Settlement::Days7->value,
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->make([
+                'lender_name' => 'Plenti',
+                'loan_term' => 58,
+            ])
+        );
+
+        $bid->bidLenders()->save(
+            BidLender::factory()->alternative()->make([
+                'lender_name' => 'Macquarie',
+                'monthly_payment' => 1234,
+                'loan_term' => 42,
+            ])
+        );
+
+        Passport::actingAs($actor);
+
+        postJson(route('api.v2.applications.enablement.bid.send', [
+            'application' => $application->guid,
+        ]),
+            [
+                'cost' => 'A random cost',
+                'customerStatedPriorities' => 'Some priorities',
+                'customerStatedNeedsAndObjectives' => 'Some objectives',
+                'customerPersonalCircumstances' => 'A personal circumstance',
+                'otherRationaleOrComments' => 'Some other comments',
+                'meetsTargetMarketDetermination' => false,
+                'whyCustomerDoesNotMeetTargetMarket' => 'Other',
+                'payingReferralFees' => false,
+                'referralPartnerName' => null,
+                'referralFeeMethod' => null,
+                'referralFeeEstimate' => null,
+                'secondaryLenderReason' => 'secondary lender reason',
+                'hasChangingCircumstances' => true,
+                'changingCircumstancesDetails' => 'Changing job.',
+            ]
+        )
+            ->assertCreated()
+            ->assertJsonPath('uri', fn ($uri) => ! empty($uri));
+
+        assertDatabaseHas('bids', [
+            'application_id' => $application->id,
+            'recommendation_cost' => 'A random cost',
+            'recommendation_priorities' => 'Some priorities',
+            'recommendation_needs_objectives' => 'Some objectives',
+            'recommendation_circumstances' => 'A personal circumstance',
+            'recommendation_other' => 'Some other comments',
+            'tmd_client_fit' => 'No',
+            'tmd_client_recommendation_reason_other' => 'Other',
+            'referral_fee_payment' => 0,
+            'referral_partner_name' => null,
+            'referral_fee_estimate' => null,
+            'referral_fee_method' => null,
+            'alternative_summary' => 'secondary lender reason',
+            'has_changing_circumstances' => true,
+            'changing_circumstances_details' => 'Changing job.',
+        ]);
+
+        Queue::assertPushed(SendBidDocumentToSign::class);
     });
 });
