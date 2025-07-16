@@ -6,7 +6,6 @@ namespace App\Mail\Authentication;
 
 use App\Models\Application\PlatformDomain;
 use App\User;
-use App\Values\AustralianPhoneNumber;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -45,13 +44,9 @@ class AccountCreated extends Mailable
     private function resolveMessageFooter(): ?string
     {
         $platform = $this->platformDomain->platform;
-        $group = $this->platformDomain->group;
 
         return match (true) {
             $platform->isAfx() => config('mail.from.afx.address'),
-            $platform->isIntroducer() => empty($group->phone)
-                ? $group?->email
-                : sprintf('%s • %s', $group->email, AustralianPhoneNumber::format($group->phone)),
             default => null
         };
     }
