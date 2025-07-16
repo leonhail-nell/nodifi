@@ -41,20 +41,10 @@ ARG VITE_BUNDLE
 ENV NODE_OPTIONS="--max-old-space-size=6096"
 
 COPY package.json bun.lock /app/
-COPY resources/apps/asset-finance-exchange/package.json /app/resources/apps/asset-finance-exchange/
-COPY resources/apps/introducer-portal/package.json /app/resources/apps/introducer-portal/
-COPY resources/apps/nodifi-inertia/package.json /app/resources/apps/nodifi-inertia/
-COPY resources/apps/nodifi-portal/package.json /app/resources/apps/nodifi-portal/
-COPY resources/packages/nodifi-auth/package.json /app/resources/packages/nodifi-auth/
-COPY resources/packages/nodifi-client-api/package.json /app/resources/packages/nodifi-client-api/
-COPY resources/packages/nodifi-datadog/package.json /app/resources/packages/nodifi-datadog/
-COPY resources/packages/nodifi-eslint/package.json /app/resources/packages/nodifi-eslint/
-COPY resources/packages/nodifi-features/package.json /app/resources/packages/nodifi-features/
-COPY resources/packages/nodifi-i18n/package.json /app/resources/packages/nodifi-i18n/
-COPY resources/packages/nodifi-tsconfig/package.json /app/resources/packages/nodifi-tsconfig/
-COPY resources/packages/nodifi-types/package.json /app/resources/packages/nodifi-types/
-COPY resources/packages/nodifi-ui/package.json /app/resources/packages/nodifi-ui/
-COPY resources/packages/nodifi-utils/package.json /app/resources/packages/nodifi-utils/
+COPY resources/apps /app/resources/apps
+COPY resources/packages /app/resources/packages
+RUN find /app/resources/apps /app/resources/packages -type f ! -name "package.json" -delete
+
 COPY --from=php_types_build /var/www/html/resources/apps/nodifi-inertia/src/Types/routes.d.ts /app/resources/apps/nodifi-inertia/src/Types/
 COPY --from=php_types_build /var/www/html/resources/packages/nodifi-types/src/generated.d.ts /var/www/html/resources/packages/nodifi-types/src/enums.ts /app/resources/packages/nodifi-types/src/
 COPY --from=php_types_build /var/www/html/resources/apps/nodifi-inertia/routes.json /app/resources/apps/nodifi-inertia/routes.json
