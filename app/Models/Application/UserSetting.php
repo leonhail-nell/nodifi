@@ -157,6 +157,11 @@ class UserSetting extends Model
         return $this->morphTo('settingable');
     }
 
+    public function canSelectForOther(): bool
+    {
+        return $this->can_select_app_owner_others === 1;
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Casts\Attribute<int, never>
      */

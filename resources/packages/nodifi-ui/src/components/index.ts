@@ -34,6 +34,7 @@ export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/Am
 
 // Applications components
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
+export { ApplicationFilters } from './Applications/ApplicationFilters.component';
 export { ApplicationHeader } from './Applications/ApplicationHeader.component';
 export { ApplicationHeaderMenu } from './Applications/ApplicationHeaderMenu.component';
 export { ApplicationsList } from './Applications/ApplicationsList.component';
@@ -656,6 +657,7 @@ export { VehiclesAndEquipmentTable } from './StatementOfPosition/VehiclesAndEqui
 export { DataGroup } from './Tables/DataGroup.component';
 export type { GroupItem } from './Tables/DataGroup.component';
 export { DataGroupItem } from './Tables/DataGroupItem.component';
+export { FiltersPopup } from './Tables/FiltersPopup.component';
 export { StyledTableRow } from './Tables/StyledTableRow.component';
 export { TableRowCollapse } from './Tables/TableRowCollapse.component';
 

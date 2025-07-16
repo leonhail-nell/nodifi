@@ -1,22 +1,22 @@
-import { Box, Checkbox, TableCell, TableHead, TableRow, TableSortLabel } from '@mui/material';
+import { Box, Checkbox, TableCell, TableCellProps, TableHead, TableRow, TableSortLabel } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
-import { Order, PropertyPath } from '../../types';
+import { Order } from '../../types';
 
 interface SortableTableHeadProps<T> {
   selectable?: boolean;
   onSelectAllClick?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   rowCount?: number;
-  onRequestSort: (event: React.MouseEvent<unknown>, property: PropertyPath<T>) => void;
+  onRequestSort: (event: React.MouseEvent<unknown>, property: T) => void;
   order: Order;
   orderKey: string;
   headCells: SortableHeadCell<T>[];
 }
 
 export interface SortableHeadCell<T> {
-  id?: PropertyPath<T>;
+  id?: T;
   label: string;
-  numeric?: boolean;
   sortable?: boolean;
+  props?: Omit<TableCellProps, 'children' | 'key'>;
 }
 
 export const SortableTableHead = <T,>({
@@ -27,7 +27,7 @@ export const SortableTableHead = <T,>({
   onRequestSort,
   headCells,
 }: SortableTableHeadProps<T>) => {
-  const createSortHandler = (property: PropertyPath<T>) => (event: React.MouseEvent<unknown>) => {
+  const createSortHandler = (property: T) => (event: React.MouseEvent<unknown>) => {
     onRequestSort(event, property);
   };
 
@@ -39,8 +39,10 @@ export const SortableTableHead = <T,>({
             <Checkbox
               color={'primary'}
               onChange={onSelectAllClick}
-              inputProps={{
-                'aria-label': 'select all',
+              slotProps={{
+                input: {
+                  'aria-label': 'select all',
+                },
               }}
             />
           </TableCell>
@@ -49,20 +51,25 @@ export const SortableTableHead = <T,>({
           <TableCell
             key={headCell.label}
             sortDirection={orderKey === headCell.id ? order : false}
-            align={headCell.numeric ? 'right' : 'left'}
+            sx={{ cursor: headCell.sortable ? 'pointer' : 'default' }}
+            {...headCell.props}
           >
-            <TableSortLabel
-              active={orderKey === headCell.id}
-              direction={orderKey === headCell.id ? order : 'asc'}
-              onClick={headCell?.id ? createSortHandler(headCell?.id) : () => {}}
-            >
-              {headCell.label}
-              {orderKey === headCell.id ? (
-                <Box component={'span'} sx={visuallyHidden}>
-                  {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
-                </Box>
-              ) : null}
-            </TableSortLabel>
+            {headCell.sortable ? (
+              <TableSortLabel
+                active={orderKey === headCell.id}
+                direction={orderKey === headCell.id ? order : 'asc'}
+                onClick={headCell?.id ? createSortHandler(headCell?.id) : () => {}}
+              >
+                {headCell.label}
+                {orderKey === headCell.id ? (
+                  <Box component={'span'} sx={visuallyHidden}>
+                    {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
+                  </Box>
+                ) : null}
+              </TableSortLabel>
+            ) : (
+              headCell.label
+            )}
           </TableCell>
         ))}
       </TableRow>

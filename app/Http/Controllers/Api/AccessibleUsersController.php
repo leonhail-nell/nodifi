@@ -5,18 +5,20 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Api;
 
 use App\Actions\Users\GetAccessibleUsers;
-use Illuminate\Http\Request;
+use App\Data\UserListData;
+use App\Http\Requests\Api\GetAccessibleUsersRequest;
 
-class AccessibleUsersController
+final readonly class AccessibleUsersController
 {
     public function __invoke(
-        Request $request,
+        GetAccessibleUsersRequest $request,
         GetAccessibleUsers $getAccessibleUsers,
     ) {
-        return $getAccessibleUsers(
-            $request->user(),
-            $request->string('filter')->toString(),
-            $request->has('groupId') ? (int) $request->groupId : null
-        );
+        return $getAccessibleUsers->__invoke(
+            user: $request->authenticatedUser(),
+            canOwnApplications: $request->boolean('canOwnApplications'),
+            nameFilter: $request->input('filter'),
+            groupId: $request->input('groupId')
+        )->map(UserListData::fromUser(...));
     }
 }

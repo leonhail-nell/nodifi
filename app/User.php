@@ -408,9 +408,7 @@ class User extends Authenticatable implements LodataReadonly
                 });
             }
 
-            if ($user->canRead('own', self::TYPE)) {
-                $query->orWhere('id', $user->id);
-            }
+            $query->orWhere('id', $user->id);
         });
     }
 
@@ -442,6 +440,7 @@ class User extends Authenticatable implements LodataReadonly
             fn ($query) => $query
                 ->where('username', 'like', '%'.$name.'%')
                 ->orWhere('email', 'like', '%'.$name.'%')
+                ->orWhere('name', 'like', '%'.$name.'%')
         );
     }
 
@@ -495,9 +494,18 @@ class User extends Authenticatable implements LodataReadonly
         return Str::of($this->email)->contains(['@ultimo.finance']);
     }
 
-    public function scopeForGroup(Builder $query, int $groupId)
+    public function scopeForGroup(Builder $query, string $groupId)
     {
-        $query->whereHas('groups', fn ($q) => $q->where('groups.id', $groupId));
+        $query->whereHas('groups', fn ($q) => $q->where('id', $groupId));
+    }
+
+    public function scopeCanOwnApplications(Builder $query, User $user)
+    {
+        $query
+            ->whereHas('userSetting', fn ($q) => $q->where('b2b', 1))
+            ->when($user->canSelectForOwn() && ! $user->userSetting?->canSelectForOther(),
+                fn ($q) => $q->whereKey($user->id)
+            );
     }
 
     public function canSubmitCoPilot(): bool

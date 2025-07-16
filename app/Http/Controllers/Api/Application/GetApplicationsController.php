@@ -39,7 +39,7 @@ final readonly class GetApplicationsController
             dateTo: $request->date('dateTo'),
             includeArchived: $request->collect('statuses')
                 ->contains(ListStatus::Archived->value),
-            filterCommercial: $request->collect('productTypes')
+            filterCommercial: $request->collect('product')
                 ->contains(ListProduct::Commercial->value)
         ));
     }

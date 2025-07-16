@@ -26,6 +26,7 @@ use App\Data\Applications\ReferenceData;
 use App\Data\Applications\RoleData;
 use App\Data\Applications\TotalExpensesData;
 use App\Data\Applications\TotalIncomesData;
+use App\Data\UserListData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pages\Applications\ListArchivedRequest;
@@ -38,7 +39,6 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Services\LenderFlowService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
@@ -91,7 +91,7 @@ class ApplicationController extends Controller
             'totalSubmittedApplications' => fn () => $getTotalSubmissions($request, ApplicationStatus::submitted()),
             'totalApprovedApplications' => fn () => $getTotalSubmissions($request, ApplicationStatus::approved()),
             'totalCommittedApplications' => fn () => $getTotalSubmissions($request, ApplicationStatus::committed()),
-            'users' => fn () => $getAccessibleUsers(Auth::user()),
+            'users' => fn () => $getAccessibleUsers->__invoke($request->authenticatedUser())->map(UserListData::fromUser(...)),
         ]);
     }
 
@@ -102,7 +102,7 @@ class ApplicationController extends Controller
     ) {
         return Inertia::render('Applications/ListDraftsPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::Drafts),
-            'users' => fn () => $getAccessibleUsers(Auth::user()),
+            'users' => fn () => $getAccessibleUsers->__invoke($request->authenticatedUser())->map(UserListData::fromUser(...)),
         ]);
     }
 
@@ -113,7 +113,7 @@ class ApplicationController extends Controller
     ) {
         return Inertia::render('Applications/ListSettledPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::Settled),
-            'users' => fn () => $getAccessibleUsers(Auth::user()),
+            'users' => fn () => $getAccessibleUsers->__invoke($request->authenticatedUser())->map(UserListData::fromUser(...)),
         ]);
     }
 
@@ -124,7 +124,7 @@ class ApplicationController extends Controller
     ) {
         return Inertia::render('Applications/ListLostPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::Lost),
-            'users' => fn () => $getAccessibleUsers(Auth::user()),
+            'users' => fn () => $getAccessibleUsers->__invoke($request->authenticatedUser())->map(UserListData::fromUser(...)),
         ]);
     }
 
@@ -135,7 +135,7 @@ class ApplicationController extends Controller
     ) {
         return Inertia::render('Applications/ListArchivedPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::Archived),
-            'users' => fn () => $getAccessibleUsers(Auth::user()),
+            'users' => fn () => $getAccessibleUsers->__invoke($request->authenticatedUser())->map(UserListData::fromUser(...)),
         ]);
     }
 

@@ -1,10 +1,77 @@
-import { TypeOfEnumsApplicationsListProduct } from '@nodifi/types';
+import { Order } from '../types';
 import { buildPathWithFilterParameters } from '../utils';
-import { FilterObject } from '../utils/buildPathWithFilterParameters';
 import { usePaginated } from './usePaginated';
 
+export type SortableFields = 'created_at' | 'updated_at';
+
 export type ApplicationFilter = {
-  statuses?: FilterObject;
+  statuses: {
+    active: boolean;
+    value: string[];
+  };
+  product: {
+    active: boolean;
+    value: string[];
+  };
+  ownerUserFilter: {
+    active: boolean;
+    value: string[];
+  };
+  lenders: {
+    active: boolean;
+    value: string[];
+  };
+  requiredLoanAmountMin: {
+    active: boolean;
+    value: string | null;
+  };
+  requiredLoanAmountMax: {
+    active: boolean;
+    value: string | null;
+  };
+  dateFrom: {
+    active: boolean;
+    value: string | null;
+  };
+  dateTo: {
+    active: boolean;
+    value: string | null;
+  };
+};
+
+export const DefaultApplicationFilters = {
+  statuses: {
+    active: false,
+    value: [],
+  },
+  product: {
+    active: false,
+    value: [],
+  },
+  ownerUserFilter: {
+    active: false,
+    value: [],
+  },
+  lenders: {
+    active: false,
+    value: [],
+  },
+  requiredLoanAmountMin: {
+    active: false,
+    value: null,
+  },
+  requiredLoanAmountMax: {
+    active: false,
+    value: null,
+  },
+  dateFrom: {
+    active: false,
+    value: null,
+  },
+  dateTo: {
+    active: false,
+    value: null,
+  },
 };
 
 export const useApplications = (
@@ -13,21 +80,17 @@ export const useApplications = (
   options?: {
     filters?: ApplicationFilter;
     searchTerm?: string;
-    products?: TypeOfEnumsApplicationsListProduct[];
+    order?: Order;
+    orderKey?: SortableFields;
   }
 ) => {
   let path = 'applications';
 
-  const { filters, searchTerm, products } = options || {};
-
-  if (products && products.length > 0) {
-    const productParams = products.map((p) => `productTypes[]=${p}`).join('&');
-    path += `?${productParams}`;
-  }
+  const { filters, searchTerm, order, orderKey } = options || {};
 
   return usePaginated<App.Data.Applications.ApplicationRowData>(
-    buildPathWithFilterParameters(path, filters, searchTerm),
-    ['applications', page, rows, filters, searchTerm, products],
+    buildPathWithFilterParameters(path, filters, searchTerm, order, orderKey),
+    ['applications', page, rows, filters, searchTerm, order, orderKey],
     page,
     rows
   );

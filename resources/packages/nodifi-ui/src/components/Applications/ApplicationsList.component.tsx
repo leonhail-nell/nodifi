@@ -3,12 +3,13 @@ import {
   Button,
   Chip,
   CircularProgress,
+  FormControlLabel,
   Stack,
+  Switch,
   Table,
   TableBody,
   TableCell,
   TableContainer,
-  TableHead,
   TablePagination,
   TableRow,
   Typography,
@@ -19,12 +20,15 @@ import { format } from 'date-fns';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DateFormat, Modal } from '../../constants';
-import { useApplications, useDuplicateApplication, useModal } from '../../hooks';
-import { ApplicationFilter } from '../../hooks/useApplications';
+import { useApplications, useDebounce, useDuplicateApplication, useFeatureAccess, useModal } from '../../hooks';
+import { ApplicationFilter, DefaultApplicationFilters, SortableFields } from '../../hooks/useApplications';
 import { useNotifications } from '../../providers';
+import { Order } from '../../types';
 import { ActionsMenu } from '../common/ActionsMenu.component';
 import { LenderLogo } from '../common/LenderLogo.component';
+import { SortableHeadCell, SortableTableHead } from '../common/SortableTableHead.component';
 import { SearchField } from '../Forms/SearchField.component';
+import { ApplicationFilters } from './ApplicationFilters.component';
 import { ChangeApplicationOwnerDialog } from './ChangeApplicationOwnerDialog.component';
 
 type ApplicationActionsProps = {
@@ -48,51 +52,68 @@ const ApplicationRow = memo(
     }));
 
     return (
-      <>
-        <TableRow key={application.guid} onClick={() => onRowClick(application)}>
-          <TableCell>
-            <Stack direction={'row'} spacing={1} alignItems={'center'}>
-              {application.isCoPilot && (
-                <Box
-                  component={'img'}
-                  maxWidth={16}
-                  maxHeight={16}
-                  src={`${import.meta.env.VITE_S3_URL}/img/copilot-icon.svg`}
-                />
-              )}
-              {application.name}
-            </Stack>
-          </TableCell>
-          <TableCell>{application.owner?.name}</TableCell>
-          <TableCell>{application.product}</TableCell>
-          <TableCell>{application.statusStage}</TableCell>
-          <TableCell>
-            <LenderLogo
-              slug={application.lender?.slug}
-              name={application.lender?.name}
-              maxWidth={100}
-              maxHeight={100}
-            />
-          </TableCell>
-          <TableCell align={'right'}>{application.requiredLoanAmount.currency}</TableCell>
-          <TableCell>{application.createdAt ? format(application.createdAt, DateFormat.DAY_MONTH_YEAR) : ''}</TableCell>
-          <TableCell>{application.updatedAt ? format(application.updatedAt, DateFormat.DAY_MONTH_YEAR) : ''}</TableCell>
-          <TableCell size={'small'} width={60}>
-            <ActionsMenu actions={wrappedApplicationActions} />
-          </TableCell>
-        </TableRow>
-      </>
+      <TableRow onClick={() => onRowClick(application)}>
+        <TableCell>
+          <Stack direction={'row'} spacing={1} alignItems={'center'}>
+            {application.isCoPilot && (
+              <Box
+                component={'img'}
+                maxWidth={16}
+                maxHeight={16}
+                src={`${import.meta.env.VITE_S3_URL}/img/copilot-icon.svg`}
+              />
+            )}
+            {application.name}
+          </Stack>
+        </TableCell>
+        <TableCell>{application.owner?.name}</TableCell>
+        <TableCell>{application.product}</TableCell>
+        <TableCell>{application.statusStage}</TableCell>
+        <TableCell>
+          {application.lender && (
+            <LenderLogo slug={application.lender.slug} name={application.lender.name} maxWidth={100} maxHeight={100} />
+          )}
+        </TableCell>
+        <TableCell align={'right'}>{application.requiredLoanAmount.currency}</TableCell>
+        <TableCell>{application.createdAt ? format(application.createdAt, DateFormat.DAY_MONTH_YEAR) : ''}</TableCell>
+        <TableCell>{application.updatedAt ? format(application.updatedAt, DateFormat.DAY_MONTH_YEAR) : ''}</TableCell>
+        <TableCell size={'small'} width={60}>
+          <ActionsMenu actions={wrappedApplicationActions} />
+        </TableCell>
+      </TableRow>
     );
   }
 );
 
 const SearchAdornment = memo(
-  ({ total, onClick, isLoading = false }: { total?: number; isLoading: boolean; onClick: () => void }) => (
+  ({
+    total,
+    onClick,
+    isLoading = false,
+    onChangeFilters,
+    onClearFilters,
+    filter,
+    showUserFilter = false,
+  }: {
+    total?: number;
+    isLoading: boolean;
+    onClick: () => void;
+    onChangeFilters: (data: ApplicationFilter) => void;
+    onClearFilters: () => void;
+    filter: ApplicationFilter;
+    showUserFilter?: boolean;
+  }) => (
     <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
       <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
         <Typography variant="small" noWrap>
           {total} {total === 1 ? 'Result' : 'Results'}
         </Typography>
+        <ApplicationFilters
+          filter={filter}
+          onChange={onChangeFilters}
+          onClear={onClearFilters}
+          showUserFilter={showUserFilter}
+        />
       </Stack>
       <Button data-testid={'search-abn-button'} variant={'light'} onClick={() => onClick()} loading={isLoading}>
         Search
@@ -108,18 +129,14 @@ export const ApplicationsList = ({
   searchable: boolean;
   statusChips: boolean;
 }) => {
-  const DefaultApplicationFilters: ApplicationFilter = {
-    statuses: {
-      value: [],
-      active: false,
-    },
-  };
-
+  const { currentUser, isAccessible } = useFeatureAccess();
   const navigate = useNavigate();
   const { mutate: duplicateApplication } = useDuplicateApplication();
   const { addNotification } = useNotifications();
   const [openChangeApplicationOwnerDialog] = useModal(Modal.ChangeApplicationOwnerDialog);
   const [selectedApplication, setSelectedApplication] = useState<App.Data.Applications.ApplicationRowData | null>(null);
+  const [order, setOrder] = useState<Order>('asc');
+  const [orderKey, setOrderKey] = useState<SortableFields>('created_at');
 
   const handleClickApplication = useCallback(
     (application: App.Data.Applications.ApplicationRowData) => navigate(`/v2/applications/${application.guid}`),
@@ -179,11 +196,14 @@ export const ApplicationsList = ({
   const [filters, setFilters] = useState<ApplicationFilter>({
     ...DefaultApplicationFilters,
   });
+  const debouncedFilters = useDebounce<ApplicationFilter>(filters, 400);
   const [searchTerm, setSearchTerm] = useState('');
   const [rowsPerPage, setRowsPerPage] = useState(100);
   const { data, total, perPage, hasNextPage, hasPreviousPage, isLoading } = useApplications(page, rowsPerPage, {
-    filters,
+    filters: debouncedFilters,
     searchTerm,
+    order,
+    orderKey,
   });
 
   const isStatusActive = useCallback(
@@ -202,11 +222,95 @@ export const ApplicationsList = ({
         statuses: {
           ...prevFilters.statuses,
           value: newStatuses,
-          active: true,
+          active: newStatuses.length > 0,
         },
       };
     });
   }, []);
+
+  const handleOwnerToggle = useCallback(() => {
+    setFilters((prevFilters) => {
+      const currentUserId = currentUser?.user?.id || '';
+      const newOwner = prevFilters.ownerUserFilter?.value?.includes(currentUserId)
+        ? [...(prevFilters.ownerUserFilter?.value || [])].filter((s) => s !== currentUserId)
+        : [...(prevFilters.ownerUserFilter?.value || []), currentUserId];
+
+      return {
+        ...prevFilters,
+        ownerUserFilter: {
+          ...prevFilters.ownerUserFilter,
+          value: newOwner,
+          active: newOwner.length > 0,
+        },
+      };
+    });
+  }, [currentUser?.user?.id]);
+
+  const handleClear = useCallback(
+    () =>
+      setFilters((prevFilter) => ({
+        ...prevFilter,
+        ...DefaultApplicationFilters,
+      })),
+    []
+  );
+
+  const handleChangeFilter = useCallback(
+    (data: ApplicationFilter) =>
+      setFilters((prevFilter) => ({
+        ...prevFilter,
+        ...data,
+      })),
+    [setFilters]
+  );
+
+  const handleRequestSort = (_event: React.MouseEvent<unknown>, property: SortableFields) => {
+    const sortField = property;
+    const isAsc = orderKey === sortField && order === 'asc';
+    setOrder(isAsc ? 'desc' : 'asc');
+    setOrderKey(sortField);
+  };
+
+  const hasOwner = useMemo(
+    () => filters.ownerUserFilter?.value?.includes(currentUser?.user?.id ?? '') || false,
+    [currentUser?.user?.id, filters.ownerUserFilter?.value]
+  );
+
+  const headCells: SortableHeadCell<SortableFields>[] = [
+    {
+      label: 'App Name',
+      props: { width: 282 },
+    },
+    {
+      label: 'Assigned To',
+    },
+    {
+      label: 'Product',
+    },
+    {
+      label: 'Status & Stage',
+    },
+    {
+      label: 'Lender',
+    },
+    {
+      label: 'Required Amount',
+      props: { align: 'right' },
+    },
+    {
+      id: 'created_at',
+      label: 'Created',
+      sortable: true,
+    },
+    {
+      id: 'updated_at',
+      label: 'Updated',
+      sortable: true,
+    },
+    {
+      label: '',
+    },
+  ];
 
   return (
     <>
@@ -217,53 +321,59 @@ export const ApplicationsList = ({
           endInputAdornment={
             <SearchAdornment
               total={data?.meta?.total}
+              filter={filters}
+              onChangeFilters={handleChangeFilter}
+              onClearFilters={handleClear}
               onClick={() => setSearchTerm(searchValue.trim())}
               isLoading={isLoading}
+              showUserFilter={isAccessible('canSelectAppOwnerOthers')}
             />
           }
         />
       )}
-
-      {statusChips && (
-        <Stack direction="row" spacing={1} py={2} sx={{ width: '100%', overflowX: 'auto' }}>
-          {Object.values(EnumsApplicationsListStatus).map((status: TypeOfEnumsApplicationsListStatus) => (
-            <Chip
-              key={`${status}-chip`}
-              component={'div'}
-              label={t(`status.${status}`, { ns: 'applications' })}
-              sx={(theme) => ({
-                backgroundColor: isStatusActive(status) ? theme.palette.primary.main : theme.palette.primary.lighter,
-                color: isStatusActive(status) ? theme.palette.primary.contrastText : theme.palette.primary.main,
-                '&:hover': {
-                  backgroundColor: theme.palette.primary.main,
-                  color: theme.palette.primary.contrastText,
-                },
-              })}
-              onClick={() => handleChipClick(status)}
-              clickable
-            />
-          ))}
-        </Stack>
-      )}
+      <Stack direction={'row'} spacing={1} justifyContent={'space-between'} alignItems={'center'} py={2}>
+        {statusChips && (
+          <Stack direction="row" spacing={1} sx={{ width: '100%', overflowX: 'auto' }}>
+            {Object.values(EnumsApplicationsListStatus).map((status: TypeOfEnumsApplicationsListStatus) => (
+              <Chip
+                key={`${status}-chip`}
+                component={'div'}
+                label={t(`status.${status}`, { ns: 'applications' })}
+                sx={(theme) => ({
+                  backgroundColor: isStatusActive(status) ? theme.palette.primary.main : theme.palette.primary.lighter,
+                  color: isStatusActive(status) ? theme.palette.primary.contrastText : theme.palette.primary.main,
+                  '&:hover': {
+                    backgroundColor: theme.palette.primary.main,
+                    color: theme.palette.primary.contrastText,
+                  },
+                })}
+                onClick={() => handleChipClick(status)}
+                clickable
+              />
+            ))}
+          </Stack>
+        )}
+        {isAccessible('canSelectAppOwnerOthers') && (
+          <FormControlLabel
+            control={<Switch onChange={handleOwnerToggle} checked={hasOwner} />}
+            label={'My Apps'}
+            sx={{ whiteSpace: 'nowrap' }}
+          />
+        )}
+      </Stack>
 
       <TableContainer sx={{ flex: 1 }}>
-        <Table data-testid="creditPaper-table" stickyHeader>
-          <TableHead>
-            <TableRow>
-              <TableCell width={282}>App Name</TableCell>
-              <TableCell>Assigned To</TableCell>
-              <TableCell>Product</TableCell>
-              <TableCell>Status & Stage</TableCell>
-              <TableCell>Lender</TableCell>
-              <TableCell align="right">Required Amount</TableCell>
-              <TableCell>Created</TableCell>
-              <TableCell>Updated</TableCell>
-              <TableCell />
-            </TableRow>
-          </TableHead>
+        <Table data-testid="application-list-table" stickyHeader>
+          <SortableTableHead
+            order={order}
+            orderKey={orderKey}
+            onRequestSort={handleRequestSort}
+            headCells={headCells}
+            selectable={false}
+          />
           <TableBody>
             {isLoading ? (
-              <TableRow>
+              <TableRow key={'loading-row'}>
                 <TableCell colSpan={9}>
                   <Stack direction={'row'} alignItems={'center'} justifyContent={'center'} width={'100%'} p={1}>
                     <CircularProgress />
@@ -271,7 +381,7 @@ export const ApplicationsList = ({
                 </TableCell>
               </TableRow>
             ) : data?.data.length === 0 ? (
-              <TableRow>
+              <TableRow key={'no-data-row'}>
                 <TableCell colSpan={9}>
                   <Stack direction={'row'} spacing={2} alignItems={'center'} width={'100%'} p={1}>
                     <Typography>No applications found</Typography>
@@ -281,6 +391,7 @@ export const ApplicationsList = ({
             ) : (
               data?.data.map((application) => (
                 <ApplicationRow
+                  key={application.guid}
                   application={application}
                   actions={applicationActions}
                   onRowClick={handleClickApplication}

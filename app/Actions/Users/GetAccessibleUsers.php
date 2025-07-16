@@ -4,30 +4,34 @@ declare(strict_types=1);
 
 namespace App\Actions\Users;
 
-use App\Data\UserListData;
 use App\User;
+use Illuminate\Database\Eloquent\Collection;
 
-class GetAccessibleUsers
+final readonly class GetAccessibleUsers
 {
     /**
-     * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\UserListData>
+     * @return \Illuminate\Database\Eloquent\Collection<array-key, \App\User>
      */
-    public function __invoke(User $user, ?string $nameFilter = null, ?int $groupId = null)
+    public function __invoke(User $user, bool $canOwnApplications = false, ?string $nameFilter = null, ?string $groupId = null): Collection
     {
-        $query = User::query()
+        return User::query()
+            ->with([
+                'groups',
+                'userSetting',
+            ])
             ->active()
             ->accessible($user)
+            ->when(filled($nameFilter),
+                fn ($query) => $query->whereNameLike($nameFilter ?: '')
+            )
+            ->when(filled($groupId),
+                fn ($query) => $query->forGroup($groupId ?: '')
+            )
+            ->when($canOwnApplications,
+                fn ($query) => $query->canOwnApplications($user)
+            )
             ->orderByDesc('updated_at')
-            ->limit(20);
-
-        if (filled($nameFilter)) {
-            $query->whereNameLike($nameFilter);
-        }
-
-        if (filled($groupId)) {
-            $query->forGroup($groupId);
-        }
-
-        return UserListData::collection($query->get());
+            ->limit(20)
+            ->get();
     }
 }

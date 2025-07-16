@@ -9,12 +9,12 @@ use App\Actions\Scenarios\ListScenarios;
 use App\Actions\Scenarios\StoreScenario;
 use App\Actions\Users\GetAccessibleUsers;
 use App\Data\Scenarios\ScenarioData;
+use App\Data\UserListData;
 use App\Enums\NotificationType;
 use App\Http\Requests\Pages\Scenarios\ConvertToApplicationRequest;
 use App\Http\Requests\Pages\Scenarios\ListScenariosRequest;
 use App\Http\Requests\Pages\Scenarios\StoreScenarioRequest;
 use App\Models\Application\Application;
-use Auth;
 use Inertia\Inertia;
 
 class ScenarioController
@@ -26,7 +26,7 @@ class ScenarioController
     ) {
         return Inertia::render('Scenarios/ListScenariosPage', [
             'scenarios' => fn () => $listScenarios($request),
-            'users' => fn () => $getAccessibleUsers(Auth::user()),
+            'users' => fn () => $getAccessibleUsers->__invoke($request->authenticatedUser())->map(UserListData::fromUser(...)),
         ]);
     }
 

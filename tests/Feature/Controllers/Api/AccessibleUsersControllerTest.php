@@ -5,7 +5,10 @@ declare(strict_types=1);
 use App\Models\Application\Group;
 use App\User;
 use Illuminate\Support\Facades\Date;
+use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class);
 
@@ -28,9 +31,9 @@ it('returns accessible users for user', function (string $user) {
         'updated_at' => Date::now()->addMinute(),
     ]);
 
-    $this
-        ->actingAs($this->resolveActor($user))
-        ->getJson(route('api.v2.accessible-users'))
+    Passport::actingAs($this->resolveActor($user));
+
+    getJson(route('api.v2.accessible-users'))
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());
 })->with('itReturnsAccessibleUsersForUserProvider');
@@ -42,11 +45,11 @@ it('can filter accessible users', function () {
         'username' => '\'); drop table users;',
     ]);
 
-    $this
-        ->actingAs($this->resolveActor('admin'))
-        ->getJson(route('api.v2.accessible-users', [
-            'filter' => '\'); drop table users;',
-        ]))
+    Passport::actingAs($this->resolveActor('admin'));
+
+    getJson(route('api.v2.accessible-users', [
+        'filter' => '\'); drop table users;',
+    ]))
         ->assertOk()
         ->tap(fn ($response) => $this->assertCount(1, $response->json()));
 });
@@ -72,11 +75,11 @@ it('can filter accessible users by group', function () {
         'username' => '\'); drop table users 2;',
     ])->groups()->save($group);
 
-    $this
-        ->actingAs($user)
-        ->getJson(route('api.v2.accessible-users', [
-            'groupId' => $group->id,
-        ]))
+    Passport::actingAs($user);
+
+    getJson(route('api.v2.accessible-users', [
+        'groupId' => $group->id,
+    ]))
         ->assertOk()
         ->tap(fn ($response) => $this->assertCount(3, $response->json()));
 });
@@ -116,19 +119,17 @@ it('can filter accessible users with multiple groups', function () {
         'username' => 'jes',
     ])->groups()->save($group2);
 
-    $this
-        ->actingAs($user)
-        ->getJson(route('api.v2.accessible-users', [
-            'groupId' => $group1->id,
-        ]))
+    Passport::actingAs($user);
+
+    getJson(route('api.v2.accessible-users', [
+        'groupId' => $group1->id,
+    ]))
         ->assertOk()
         ->tap(fn ($response) => $this->assertCount(3, $response->json()));
 
-    $this
-        ->actingAs($user)
-        ->getJson(route('api.v2.accessible-users', [
-            'groupId' => $group2->id,
-        ]))
+    getJson(route('api.v2.accessible-users', [
+        'groupId' => $group2->id,
+    ]))
         ->assertOk()
         ->tap(fn ($response) => $this->assertCount(2, $response->json()));
 });
@@ -148,13 +149,66 @@ it('returns empty users for invalid group filter', function () {
         'username' => '\'); drop table users;',
     ])->groups()->save($group);
 
-    $this
-        ->actingAs($user)
-        ->getJson(route('api.v2.accessible-users', [
-            'groupId' => 'absncddfdf',
-        ]))
+    Passport::actingAs($user);
+
+    getJson(route('api.v2.accessible-users', [
+        'groupId' => 'absncddfdf',
+    ]))
         ->assertOk()
         ->tap(fn ($response) => $this->assertCount(0, $response->json()));
+});
+
+it('returns only users who can own applications', function () {
+    $user = $this->resolveActor('admin');
+
+    $group = Group::factory()->create([
+        'name' => 'Another Group',
+    ]);
+    $user->groups()->save($group);
+
+    $user->factory()->active()->b2b()->create([
+        'first_name' => 'bobby',
+        'last_name' => 'tables',
+    ])->groups()->save($group);
+
+    Passport::actingAs($user);
+
+    getJson(route('api.v2.accessible-users', [
+        'showOnlyApplicationOwners' => true,
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toBeArray()
+            ->toHaveCount(9)
+        );
+});
+
+it('returns only users who can own applications for specific group and name', function () {
+    $user = $this->resolveActor('admin');
+
+    $group = Group::factory()->create([
+        'name' => 'Another Group',
+    ]);
+    $user->groups()->save($group);
+
+    $user->factory()->active()->b2b()->create([
+        'first_name' => 'bobby',
+        'last_name' => 'tables',
+        'email' => 'bobby-tables@email.com',
+    ])->groups()->save($group);
+
+    Passport::actingAs($user);
+
+    getJson(route('api.v2.accessible-users', [
+        'showOnlyApplicationOwners' => true,
+        'groupId' => $group->id,
+        'filter' => 'bobby',
+    ]))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())
+            ->toBeArray()
+            ->toHaveCount(1)
+        );
 });
 
 dataset('itReturnsAccessibleUsersForUserProvider', function () {

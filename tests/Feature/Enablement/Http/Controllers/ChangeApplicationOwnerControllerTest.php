@@ -20,6 +20,11 @@ uses(TenantedTestCase::class);
 describe(ChangeApplicationOwnerController::class, function () {
     beforeEach(function () {
         $this->actor = $this->resolveActor('group_app_manager');
+        $this->actor->userSetting->forceFill([
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 1,
+        ])->save();
+
         $this->application = Application::factory()
             ->for(Group::factory()->create(['crm' => null]))
             ->for($this->actor, 'owner')
@@ -38,7 +43,7 @@ describe(ChangeApplicationOwnerController::class, function () {
             ->assertUnauthorized();
     });
 
-    it('successfully changes application owner for an accessible user', function () {
+    it('successfully changes application owner for an accessible b2b user', function () {
         $newOwner = $this->resolveActor('user');
 
         patchJson(
@@ -58,6 +63,41 @@ describe(ChangeApplicationOwnerController::class, function () {
 
         expect($this->application->refresh()->owner_user_id)
             ->toBe($newOwner->id);
+    });
+
+    it('validates assignTo user has correct permission set to assign to other', function () {
+        $newOwner = $this->resolveActor('user');
+
+        $this->actor->userSetting->updateQuietly([
+            'can_select_app_owner_others' => 0,
+        ]);
+
+        Passport::actingAs($this->actor->refresh());
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.change-application-owner', $this->application),
+            data: [
+                'assignTo' => $newOwner->id,
+            ],
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('assignTo');
+    });
+
+    it('validates assignTo user has correct permission set to assign to self', function () {
+        $this->actor->userSetting->updateQuietly([
+            'can_select_app_owner_own' => 0,
+        ]);
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.change-application-owner', $this->application),
+            data: [
+                'assignTo' => $this->actor->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('assignTo');
     });
 
     it('validates assignTo is required', function () {
@@ -91,6 +131,42 @@ describe(ChangeApplicationOwnerController::class, function () {
             uri: route('api.v2.applications.enablement.change-application-owner', $this->application),
             data: [
                 'assignTo' => $inaccessibleUser->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('assignTo');
+    });
+
+    it('prevents user from self assigning if user setting not set', function () {
+        $this->actor = $this->resolveActor('admin');
+        $this->actor->userSetting->forceFill([
+            'can_select_app_owner_own' => 0,
+            'can_select_app_owner_others' => 0,
+        ])->save();
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.change-application-owner', $this->application),
+            data: [
+                'assignTo' => $this->actor->id,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('assignTo');
+    });
+
+    it('prevents user from assigning someone else if user setting not set', function () {
+        $this->actor = $this->resolveActor('admin');
+        $this->actor->userSetting->forceFill([
+            'can_select_app_owner_own' => 1,
+            'can_select_app_owner_others' => 0,
+        ])->save();
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.change-application-owner', $this->application),
+            data: [
+                'assignTo' => $this->resolveActor('user')->id,
             ],
             headers: $this->authenticateAsActor()
         )

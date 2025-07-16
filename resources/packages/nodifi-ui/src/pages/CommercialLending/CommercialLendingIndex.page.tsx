@@ -17,6 +17,7 @@ import { MouseEvent, useCallback, useMemo, useState } from 'react';
 import { DeleteDialog, PageContainer, PageHeader, PageTitle, PageTitleProps } from '../../components';
 import { DateFormat, NodifiIntegrations } from '../../constants';
 import { useApplications, useArchiveApplication, useEmbed, useFeatureAccess } from '../../hooks';
+import { DefaultApplicationFilters } from '../../hooks/useApplications';
 import { useNotifications } from '../../providers';
 
 export const CommercialLendingIndex = () => {
@@ -33,7 +34,13 @@ export const CommercialLendingIndex = () => {
   const deleteApplication = useArchiveApplication();
 
   const { data, total, perPage, hasNextPage, hasPreviousPage } = useApplications(page, rowsPerPage, {
-    products: [EnumsApplicationsListProduct.Commercial],
+    filters: {
+      ...DefaultApplicationFilters,
+      product: {
+        active: true,
+        value: [EnumsApplicationsListProduct.Commercial],
+      },
+    },
   });
 
   const handleDeleteApplication = useCallback(() => {

@@ -4006,11 +4006,6 @@ parameters:
 			path: app/Http/Controllers/Api/AccessibleGroupsController.php
 
 		-
-			message: "#^Parameter \\#1 \\$user of callable App\\\\Actions\\\\Users\\\\GetAccessibleUsers expects App\\\\User, App\\\\User\\|null given\\.$#"
-			count: 1
-			path: app/Http/Controllers/Api/AccessibleUsersController.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Http/Controllers/Api/Auth/AuthenticateController.php
@@ -4074,11 +4069,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$person of static method App\\\\Data\\\\Document\\\\CustomerData\\:\\:fromPerson\\(\\) expects App\\\\Models\\\\Application\\\\Person, App\\\\Models\\\\Application\\\\Person\\|null given\\.$#"
 			count: 1
 			path: app/Http/Controllers/Api/Document/TaxInvoiceRequest/GetCustomerController.php
-
-		-
-			message: "#^Parameter \\#1 \\$groupId of static method Illuminate\\\\Database\\\\Eloquent\\\\Builder\\<App\\\\User\\>\\:\\:forGroup\\(\\) expects int, string given\\.$#"
-			count: 1
-			path: app/Http/Controllers/Api/Groups/TeamMembersController.php
 
 		-
 			message: "#^Cannot call method forceFill\\(\\) on App\\\\Models\\\\Application\\\\Loan\\|null\\.$#"
@@ -4541,11 +4531,6 @@ parameters:
 			path: app/Http/Controllers/Pages/ApplicationController.php
 
 		-
-			message: "#^Parameter \\#1 \\$user of callable App\\\\Actions\\\\Users\\\\GetAccessibleUsers expects App\\\\User, App\\\\User\\|null given\\.$#"
-			count: 5
-			path: app/Http/Controllers/Pages/ApplicationController.php
-
-		-
 			message: "#^Parameter \\#2 \\$value of method Illuminate\\\\Support\\\\Collection\\<string,App\\\\Data\\\\KindData\\|App\\\\Data\\\\MoneyData\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\Country\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\Gender\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\MaritalStatus\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\MedicareColourOfCard\\|array\\|DateTimeImmutable\\|int\\|Spatie\\\\LaravelData\\\\Support\\\\PartialTrees\\|Spatie\\\\LaravelData\\\\Support\\\\Wrapping\\\\Wrap\\|string\\|null\\>\\:\\:put\\(\\) expects App\\\\Data\\\\KindData\\|App\\\\Data\\\\MoneyData\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\Country\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\Gender\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\MaritalStatus\\|App\\\\Nodifi\\\\Enum\\\\Values\\\\MedicareColourOfCard\\|array\\|DateTimeImmutable\\|int\\|Spatie\\\\LaravelData\\\\Support\\\\PartialTrees\\|Spatie\\\\LaravelData\\\\Support\\\\Wrapping\\\\Wrap\\|string\\|null, App\\\\Data\\\\Applications\\\\TotalIncomesData given\\.$#"
 			count: 1
 			path: app/Http/Controllers/Pages/ApplicationController.php
@@ -4798,11 +4783,6 @@ parameters:
 		-
 			message: "#^Method Illuminate\\\\Http\\\\RedirectResponse\\:\\:withNotification\\(\\) invoked with 3 parameters, 1 required\\.$#"
 			count: 2
-			path: app/Http/Controllers/Pages/ScenarioController.php
-
-		-
-			message: "#^Parameter \\#1 \\$user of callable App\\\\Actions\\\\Users\\\\GetAccessibleUsers expects App\\\\User, Illuminate\\\\Contracts\\\\Auth\\\\Authenticatable\\|null given\\.$#"
-			count: 1
 			path: app/Http/Controllers/Pages/ScenarioController.php
 
 		-

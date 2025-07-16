@@ -3,14 +3,14 @@ import { Autocomplete, Stack, TextField } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { Modal } from '../../constants';
-import { useAccessibleUsers, useChangeApplicationOwner, useModal } from '../../hooks';
+import { useChangeApplicationOwner, useGetAvailableOwners, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { changeApplicationOwnerSchema, ChangeApplicationOwnerSchemaType } from '../../schemas';
 import { BaseDialog } from '../common/BaseDialog/BaseDialog.component';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 
 export const ChangeApplicationOwnerDialog = ({ application, ownerId }: { application?: string; ownerId?: string }) => {
-  const { data: assignees, isFetching: isFetchingAssignees } = useAccessibleUsers({});
+  const { data: assignees, isFetching: isFetchingAssignees } = useGetAvailableOwners({ application });
   const { addNotification } = useNotifications();
   const { mutate: changeApplicationOwner, isPending } = useChangeApplicationOwner();
 

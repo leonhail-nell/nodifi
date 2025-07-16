@@ -39,6 +39,7 @@ export { useEntitiesLayoutRoute } from './Applications/useEntitiesLayoutRoute';
 export { useGenerateBrokerAcknowledgement } from './Applications/useGenerateBrokerAcknowledgement';
 export { useGetApplicationFiles } from './Applications/useGetApplicationFiles';
 export { useGetApplicationType } from './Applications/useGetApplicationType';
+export { useGetAvailableOwners } from './Applications/useGetAvailableOwners';
 export { useGetBidDetails } from './Applications/useGetBidDetails';
 export { useGetBidSecondaryLender } from './Applications/useGetBidSecondaryLender';
 export { useGetBrokerAcknowledgementRecipients } from './Applications/useGetBrokerAcknowledgementRecipients';

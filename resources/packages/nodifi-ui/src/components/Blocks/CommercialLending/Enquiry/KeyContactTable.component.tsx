@@ -67,22 +67,26 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
     );
   }, [selectedKeyContact?.id, application, deleteKeyContact, addNotification, setClose]);
 
-  const headCells: SortableHeadCell<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>[] = [
+  const headCells: SortableHeadCell<PropertyPath<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>>[] = [
     {
       id: 'commercialRole',
       label: 'Role',
+      sortable: true,
     },
     {
       id: 'personalDetails.fullName',
       label: 'Name',
+      sortable: true,
     },
     {
       id: 'personalDetails.phone',
       label: 'Mobile',
+      sortable: true,
     },
     {
       id: 'personalDetails.email',
       label: 'Email',
+      sortable: true,
     },
     {
       label: '',

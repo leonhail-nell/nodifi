@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace App\Enablement\Http\Requests;
 
-use App\Rules\UserAccessible;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class ChangeApplicationOwnerRequest extends FormRequest
 {
-    public function __construct(private UserAccessible $userAccessible) {}
-
     public function rules()
     {
         return [
@@ -20,7 +17,15 @@ class ChangeApplicationOwnerRequest extends FormRequest
                 'required',
                 'string',
                 Rule::exists(User::class, 'id'),
-                $this->userAccessible,
+                function ($attribute, $value, $fail) {
+                    $user = $this->authenticatedUser();
+
+                    match (true) {
+                        $user->id === $value && ! $user->canSelectForOwn() => $fail('You cannot assign the application to yourself.'),
+                        ! $user->canSelectForOther($value) => $fail('You are unable to update the application with this user as the owner.'),
+                        default => null,
+                    };
+                },
             ],
         ];
     }

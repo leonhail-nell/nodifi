@@ -1,3 +1,5 @@
+import { Order } from '../types';
+
 export type FilterObject = {
   active: boolean;
   value?: string[] | string | null;
@@ -16,7 +18,9 @@ export type FiltersType = Record<string, FilterObject>;
 export const buildPathWithFilterParameters = <T extends FiltersType>(
   basePath: string,
   filters?: T,
-  searchTerm?: string
+  searchTerm?: string,
+  order?: Order,
+  orderKey?: string
 ) => {
   const params = new URLSearchParams();
 
@@ -40,6 +44,11 @@ export const buildPathWithFilterParameters = <T extends FiltersType>(
         params.set(key, setValue);
       }
     });
+  }
+
+  if (order && orderKey) {
+    params.set('order', order === 'asc' ? '0' : '1');
+    params.set('sort', orderKey);
   }
 
   if (params.size === 0) return basePath;
