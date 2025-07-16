@@ -6,6 +6,7 @@ use App\Quotes\Data\Input;
 use App\Quotes\Institutions\Dynamoney;
 use App\Quotes\Institutions\Dynamoney\Calculations;
 use App\Quotes\Institutions\Dynamoney\KnockOuts;
+use App\Quotes\Models\Rates\DynamoneyBaseRate;
 use Tests\Concerns\HasPayloads;
 use Tests\QuoteTestCase;
 
@@ -80,4 +81,18 @@ describe(Dynamoney::class, function () {
         'Non Yellow Goods asset' => ['Motor Vehicle', 0.0],
         'No inputs' => ['', 0.0],
     ]);
+
+    it('correctly gets the lender rate in the brokerage loading', function () {
+        DynamoneyBaseRate::query()->delete();
+        DynamoneyBaseRate::create([
+            'category' => 'Tier 2',
+            'type' => null,
+            'term' => 'New',
+            'rate' => '7.79',
+        ]);
+
+        $dynamoney = new Calculations(Input::fromArray($this->fixture('quotes/payloads/dynamoney-input-test-20250716')));
+        expect($dynamoney->getBrokerageLoading('lender_rate'))
+            ->toBe(10.04);
+    });
 });

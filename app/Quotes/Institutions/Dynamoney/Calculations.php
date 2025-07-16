@@ -327,7 +327,7 @@ class Calculations implements Definitions
 
     public function getLenderRate()
     {
-        return $this->getBrokerageLoading('lender_rate', $minusStep = true);
+        return $this->getBrokerageLoading('lender_rate');
     }
 
     public function getRequestedRate()
@@ -366,20 +366,15 @@ class Calculations implements Definitions
         return $this->getBrokerageLoading('max_earn_net_gst');
     }
 
-    public function getBrokerageLoading($columnName, $minusStep = false)
+    public function getBrokerageLoading(string $columnName): float
     {
         $this->getBrokerageLoadingTable();
         $writingRate = $this->getWritingRate();
-        $key = array_search($writingRate, array_column($this->brokerageLoading, 'max_rate_to_customer'));
-        $earnRates = array_keys($this->brokerageLoading);
 
-        if ($minusStep) {
-            $rawKey = $key !== 0 ? $key - 1 : 0;
+        $selectedLoading = collect($this->brokerageLoading)
+            ->first(fn (array $row) => $row['max_rate_to_customer'] === $writingRate);
 
-            return $this->brokerageLoading[$earnRates[$rawKey]][$columnName];
-        }
-
-        return $this->brokerageLoading[$earnRates[$key]][$columnName];
+        return $selectedLoading[$columnName] ?? 0.0;
     }
 
     public function getBrokerageLoadingTable()
