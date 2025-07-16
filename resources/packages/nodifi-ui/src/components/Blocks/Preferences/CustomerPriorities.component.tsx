@@ -26,6 +26,10 @@ export const CustomerPriorities = () => {
     () =>
       CustomerPriorityOptions.filter((option) =>
         getValues('customerPriorities.customerPriorities').includes(option.value)
+      ).sort(
+        (a, b) =>
+          getValues('customerPriorities.customerPriorities').indexOf(a.value) -
+          getValues('customerPriorities.customerPriorities').indexOf(b.value)
       ),
     [getValues]
   );
