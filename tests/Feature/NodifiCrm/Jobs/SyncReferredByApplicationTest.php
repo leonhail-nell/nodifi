@@ -29,7 +29,6 @@ beforeEach(function () {
         ->for(Group::factory()->nodifiCrm()->withGroupAppManager()->create(['id' => '196608000000135168']))
         ->create([
             'name' => 'LMGAF Co-Pilot',
-            'trigger_assister_submission' => false,
         ]);
 
     $this->owner = $this->coPilotHub->group->groupAppManagers()->first();

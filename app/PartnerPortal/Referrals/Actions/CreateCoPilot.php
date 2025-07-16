@@ -55,11 +55,6 @@ final readonly class CreateCoPilot
         $groupId = (string) $lmgafReferralHub->group_id;
         $ownerId = $gam->id;
 
-        if ($lmgafReferralHub->trigger_assister_submission) {
-            $groupId = (string) $referrer->default_group_id;
-            $ownerId = $referrer->id;
-        }
-
         $application = match (true) {
             $applicantType->isPerson() && filled($firstName) && filled($lastName) => $this->createSoleTrader(
                 $productType,

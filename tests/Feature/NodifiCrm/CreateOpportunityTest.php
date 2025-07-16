@@ -38,7 +38,6 @@ beforeEach(function () {
         ->for(Group::factory()->nodifiCrm()->withGroupAppManager()->create(['id' => '196608000000135168']))
         ->create([
             'name' => 'LMGAF Co-Pilot',
-            'trigger_assister_submission' => false,
         ]);
 
     $this->owner = $this->coPilotHub->group->groupAppManagers()->first();
@@ -126,42 +125,6 @@ it('throws an exception if unable to create an assister submission for the co-pi
 
     PushApplicationToNodifiCrm::dispatchSync($application);
 })->throws(RuntimeException::class, 'Assister for nodifi referral hub must exist to push co-pilot application.');
-
-it('does not push a opportunity to NodifiCRM if not for a hub with the trigger assister submission set to true', function () {
-    $this->mockForrest(function (MockInterface $mock) {
-        $mock->shouldNotHaveBeenCalled();
-    });
-
-    $this->coPilotHub->update(['trigger_assister_submission' => true]);
-
-    $introducer = User::factory()->create([
-        'id' => '885043203943370752',
-        'first_name' => 'Distinguished',
-        'last_name' => 'Introducer',
-        'email' => 'distinguished.introducer@lmgaf.test',
-    ]);
-
-    $application = Application::factory()->create([
-        'id' => '885042140821524480',
-        'owner_user_id' => $this->owner->id,
-        'group_id' => $this->coPilotHub->group->id,
-        'referred_by_id' => $introducer->id,
-        'referred_to_id' => $this->coPilotHub->id,
-    ]);
-
-    Lead::factory()->withoutApplication()->create([
-        'finance_for_business_purposes' => 'Yes',
-        'person_1_email' => 'lorenza.ruecker@example.net',
-        'person_1_first_name' => 'Lorenza',
-        'person_1_last_name' => 'Ruecker',
-        'person_1_mobile' => '0400000000',
-        'purchase_1_purchase_price' => 32000,
-        'form' => Form::afxCoPilot()->value,
-        'application_id' => $application->id,
-    ]);
-
-    PushApplicationToNodifiCrm::dispatchSync($application);
-});
 
 it('pushes a co-pilot application into NodifiCRM', function () {
     Queue::fake([

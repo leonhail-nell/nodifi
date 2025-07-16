@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Events\EquifaxEnabled;
 use App\Events\SimpleKycRequestSent;
 use App\Models\Application\Application;
-use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Bid;
 use App\Models\Application\Calculation;
 use App\Models\Application\Event;
@@ -44,7 +43,6 @@ class EventLogController extends Controller
             case Application::EVENTS['adopted']:
             case Calculation::createdEvent():
             case Bid::generatedPdfEvent():
-            case AssisterSubmission::EVENTS['submitted']:
             case LenderSubmission::EVENTS['submitted']:
                 $this->store(['application' => $event->application]);
 

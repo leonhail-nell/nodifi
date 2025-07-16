@@ -42,7 +42,6 @@ describe(CreateReferral::class, function () {
         $referralHub = ReferralHub::factory()
             ->open()
             ->create([
-                'trigger_assister_submission' => true,
                 'supports_co_pilot' => true,
             ]);
 

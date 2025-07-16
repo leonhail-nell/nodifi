@@ -30,9 +30,7 @@ describe(SubmitCoPilotController::class, function () {
     beforeEach(function () {
         $this->referralHub = ReferralHub::factory()
             ->supportsCoPilots()
-            ->create([
-                'trigger_assister_submission' => false,
-            ]);
+            ->create();
 
         $this->referralHubOwner = User::factory()
             ->groupAppManager()
@@ -189,10 +187,6 @@ describe(SubmitCoPilotController::class, function () {
         $hub = ReferralHub::supportsCoPilot()
             ->first();
 
-        $hub->update([
-            'trigger_assister_submission' => false,
-        ]);
-
         $hubOwner = User::factory()
             ->groupAppManager()
             ->hasAttached($hub->group)
@@ -230,10 +224,6 @@ describe(SubmitCoPilotController::class, function () {
         $hub = ReferralHub::supportsCoPilot()
             ->first();
 
-        $hub->update([
-            'trigger_assister_submission' => false,
-        ]);
-
         $hubOwner = User::factory()
             ->groupAppManager()
             ->hasAttached($hub->group)
@@ -270,10 +260,6 @@ describe(SubmitCoPilotController::class, function () {
         ]);
         $hub = ReferralHub::supportsCoPilot()
             ->first();
-
-        $hub->update([
-            'trigger_assister_submission' => false,
-        ]);
 
         User::factory()
             ->groupAppManager()

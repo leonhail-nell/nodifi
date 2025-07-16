@@ -45,50 +45,6 @@ beforeEach(function () {
 });
 
 describe(PushLeadToPSP::class, function () {
-    it('does not push a lead if referral hub is still operating via LEVIN', function () {
-        $this->mockPsp(function (MockInterface $mock) {
-            $mock->shouldNotHaveBeenCalled();
-        });
-
-        $this->pspHub->update([
-            'trigger_assister_submission' => true,
-        ]);
-
-        $introducer = User::factory()
-            ->withDefaultGroup()
-            ->create([
-                'id' => '885043203943370752',
-                'first_name' => 'Distinguished',
-                'last_name' => 'Introducer',
-                'phone' => '0411111112',
-                'email' => 'distinguished.introducer@ultimo.finance',
-            ]);
-
-        $application = Application::factory()
-            ->create([
-                'id' => '885042140821524480',
-                'owner_user_id' => $this->owner->id,
-                'group_id' => $this->pspHub->group->id,
-                'referred_by_id' => $introducer->id,
-                'referred_to_id' => $this->pspHub->id,
-            ]);
-
-        Lead::factory()->withoutApplication()->create([
-            'finance_for_business_purposes' => 'No',
-            'person_1_email' => 'brucey.baby@shark.com',
-            'person_1_first_name' => 'Bruce',
-            'person_1_last_name' => 'Shark',
-            'person_1_mobile' => '0400000000',
-            'purchase_1_purchase_price' => 32000,
-            'form' => Form::afxTickFlick()->value,
-            'application_id' => $application->id,
-        ]);
-
-        assertDatabaseHas(Lead::class, [
-            'nodifi_crm_reference' => null,
-        ]);
-    });
-
     it('does not push a lead if hub not using specific PSP crm', function () {
         $this->mockPsp(function (MockInterface $mock) {
             $mock->shouldNotHaveBeenCalled();

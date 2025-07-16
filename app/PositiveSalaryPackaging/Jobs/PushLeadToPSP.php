@@ -25,13 +25,6 @@ class PushLeadToPSP extends PspJob implements ShouldQueue
             return;
         }
 
-        // We prevent leads from being pushed to PSP if they are referred to an assister submission hub
-        if (filled($this->lead->application->referredTo) && $this->lead->application->referredTo->trigger_assister_submission) {
-            Log::info('Referred to is an assister submission, skipping PSP push');
-
-            return;
-        }
-
         if (! $this->lead->application->group?->usesPsp()) {
             return;
         }

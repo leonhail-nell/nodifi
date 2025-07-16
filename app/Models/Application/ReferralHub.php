@@ -35,7 +35,6 @@ class ReferralHub extends Model
         'id' => 'string',
         'available' => 'boolean',
         'supports_co_pilot' => 'boolean',
-        'trigger_assister_submission' => 'boolean',
         'only_enterprise_accessible' => 'boolean',
         'automatically_create_default_agreement' => 'boolean',
         'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
@@ -75,11 +74,6 @@ class ReferralHub extends Model
         ]);
 
         return $this;
-    }
-
-    public function scopeTriggerAssisterSubmission(Builder $query): void
-    {
-        $query->where('trigger_assister_submission', true);
     }
 
     public function scopeSupportsCoPilot(Builder $query): void
@@ -123,14 +117,12 @@ class ReferralHub extends Model
 
     public function usesNodifiCRM(): bool
     {
-        return ! $this->trigger_assister_submission
-            && $this->group->usesNodifiCrm();
+        return $this->group->usesNodifiCrm();
     }
 
     public function usesPsp(): bool
     {
-        return ! $this->trigger_assister_submission
-            && $this->group->usesPsp();
+        return $this->group->usesPsp();
     }
 
     protected function logoPath(): Attribute

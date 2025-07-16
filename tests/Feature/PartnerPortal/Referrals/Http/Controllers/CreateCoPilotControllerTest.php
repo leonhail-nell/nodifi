@@ -26,9 +26,7 @@ beforeEach(function () {
     $this->referralHub = ReferralHub::factory()
         ->supportsCoPilots()
         ->for($this->principal->defaultGroup)
-        ->create([
-            'trigger_assister_submission' => true,
-        ]);
+        ->create();
 });
 
 describe(CreateCoPilotController::class, function () {

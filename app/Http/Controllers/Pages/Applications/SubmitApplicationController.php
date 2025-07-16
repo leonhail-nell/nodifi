@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Pages\Applications;
 
-use App\Actions\Applications\SubmitToAssister;
 use App\Actions\Applications\SubmitToLender;
+use App\Enablement\Actions\SubmitCoPilot;
 use App\Enums\NotificationType;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
@@ -17,11 +17,11 @@ class SubmitApplicationController extends Controller
         Request $request,
         Application $application,
         SubmitToLender $submitToLender,
-        SubmitToAssister $submitToAssister,
+        SubmitCoPilot $submitCoPilot,
     ) {
         $this->authorize('update', $application);
 
-        $result = $request->input('lenderSubmission') ? $submitToLender($request, $application) : $submitToAssister($application);
+        $result = $request->input('lenderSubmission') ? $submitToLender($request, $application) : $submitCoPilot->__invoke($application, referrer: $request->authenticatedUser());
 
         if (! $result) {
             return back()->withNotification(

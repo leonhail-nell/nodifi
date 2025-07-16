@@ -943,7 +943,6 @@ it('will create a co-pilot correctly from MyCRM', function () {
     $referralHubGroup->users()->attach($groupAppManager);
     $hub = ReferralHub::factory()->create([
         'group_id' => $referralHubGroup->id,
-        'trigger_assister_submission' => true,
     ]);
 
     $submittingGroup = Group::factory()->create([
@@ -973,8 +972,8 @@ it('will create a co-pilot correctly from MyCRM', function () {
     $application = Application::firstWhere('guid', $response->json('application.guid'));
 
     expect($application)->not->toBeNull()
-        ->group->id->toBe($submittingGroup->id)
-        ->owner->id->toBe($submittingUser->id)
+        ->group->id->toBe($referralHubGroup->id)
+        ->owner->id->toBe($groupAppManager->id)
         ->referred_by_id->toBe($submittingUser->id)
         ->referred_to_id->toBe($hub->id)
         ->hybrid_tnf->toBe(0)

@@ -34,13 +34,6 @@ final class PushApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQue
             return;
         }
 
-        // We prevent applications from being pushed to NodifiCRM if they are referred to an assister submission hub
-        if (filled($this->application->referredTo) && $this->application->referredTo->trigger_assister_submission) {
-            Log::info('Referred to is an assister submission hub (LEVIN), skipping NodifiCRM push');
-
-            return;
-        }
-
         if (is_null($assisterId = Assister::firstWhere('slug', AssisterEnum::nodifiReferralHub()->value)?->id)) {
             throw new RuntimeException('Assister for nodifi referral hub must exist to push co-pilot application.');
         }

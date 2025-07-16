@@ -11,6 +11,7 @@ use App\Models\Application\Loan as ApplicationLoan;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
+use App\Nodifi\Lixi\Enum\ReferralType;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\CompanyApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\PersonApplicant\Employment\NotEmployed;
@@ -48,9 +49,7 @@ class AssociateLoan extends LixiAction
             return true;
         }
 
-        if ($this->getReferralHub()?->trigger_assister_submission &&
-            $this->request->filled('referralTypeId')
-        ) {
+        if ($this->request->enum('referralTypeId', ReferralType::class) === ReferralType::MyCrmCoPilot) {
             return true;
         }
 

@@ -36,13 +36,6 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        // We prevent leads from being pushed to NodifiCRM if they are referred to an assister submission hub
-        if (filled($this->lead->application?->referredTo) && $this->lead->application->referredTo->trigger_assister_submission) {
-            Log::info('Referred to is an assister submission, skipping NodifiCRM push');
-
-            return;
-        }
-
         if (! $this->lead->application) {
             return;
         }

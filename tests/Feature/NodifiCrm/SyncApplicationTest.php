@@ -370,7 +370,6 @@ it('syncs the co-pilot relevant application data into NodifiCRM when referred by
             ->create())
         ->create([
             'name' => 'LMGAF Co-Pilot',
-            'trigger_assister_submission' => true,
         ]);
 
     $coPilotHub->group->groupAppManagers()->first()?->update([
@@ -503,7 +502,6 @@ it('syncs the a co-pilot application into NodifiCRM when both referrer and hub o
             ->create(['id' => 520]))
         ->create([
             'name' => 'LMGAF Co-Pilot',
-            'trigger_assister_submission' => true,
         ]);
 
     $coPilotHub->group->groupAppManagers()->first()?->update([

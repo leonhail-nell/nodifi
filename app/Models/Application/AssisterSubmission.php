@@ -14,10 +14,6 @@ class AssisterSubmission extends Model
     use HasSnowflakes;
     use PatchesJsonAttribute;
 
-    const EVENTS = [
-        'submitted' => 'run.assisterSubmit',
-    ];
-
     protected const FOREIGN_KEY_NAME = 'assister_submission_id';
 
     protected $fillable = [

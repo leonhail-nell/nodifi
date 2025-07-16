@@ -44,9 +44,7 @@ describe(GetLenderSubmissionsController::class, function () {
     it('will not allow if referring broker', function () {
         $referralHub = ReferralHub::factory()
             ->supportsCoPilots()
-            ->create([
-                'trigger_assister_submission' => true,
-            ]);
+            ->create();
 
         $referralHubOwner = User::factory()
             ->groupAppManager()

@@ -96,7 +96,7 @@ class CreateApplication extends LixiAction
 
     private function assignApplicationGroupAndOwner(Application $application, ?ReferralHub $referralHub): void
     {
-        if (is_null($referralHub) || $referralHub->trigger_assister_submission) {
+        if (is_null($referralHub)) {
             $application->group()->associate($this->traveler->getGroup());
             $application->owner()->associate($this->traveler->getOwner());
 

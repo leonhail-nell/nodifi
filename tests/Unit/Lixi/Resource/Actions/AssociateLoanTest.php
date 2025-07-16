@@ -43,9 +43,7 @@ describe(AssociateLoan::class, function () {
     });
 
     it('handles tick flick application to Sole Trader', function () {
-        $hub = ReferralHub::factory()->create([
-            'trigger_assister_submission' => true,
-        ]);
+        $hub = ReferralHub::factory()->create();
 
         $traveler = LixiTraveler::make()
             ->setApplication(
@@ -56,6 +54,9 @@ describe(AssociateLoan::class, function () {
         $associateLoan = new AssociateLoan(Request::create('', 'POST', [
             'referralHubId' => $hub->id,
             'referralTypeId' => 1,
+            'loans' => [
+                'loanType' => ReferralHubLoanType::BusinessFunding->name,
+            ],
         ]));
         $associateLoan($traveler, fn () => null);
 
@@ -65,9 +66,7 @@ describe(AssociateLoan::class, function () {
     });
 
     it('handles co-pilot application to Sole Trader', function () {
-        $hub = ReferralHub::factory()->create([
-            'trigger_assister_submission' => true,
-        ]);
+        $hub = ReferralHub::factory()->create();
 
         $traveler = LixiTraveler::make()
             ->setApplication(

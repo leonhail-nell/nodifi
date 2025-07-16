@@ -326,16 +326,6 @@ parameters:
 			path: app/Actions/Applications/LoanSpecificDetails.php
 
 		-
-			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\Flex\\\\Flow\\. Use \\-\\> instead\\.$#"
-			count: 1
-			path: app/Actions/Applications/SubmitToAssister.php
-
-		-
-			message: "#^Using nullsafe property access on non\\-nullable type App\\\\Models\\\\Flex\\\\FlowStatus\\. Use \\-\\> instead\\.$#"
-			count: 1
-			path: app/Actions/Applications/SubmitToAssister.php
-
-		-
 			message: "#^Method App\\\\Actions\\\\Applications\\\\SubmitToLender\\:\\:__invoke\\(\\) should return App\\\\Models\\\\Application\\\\Application but returns App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
 			count: 1
 			path: app/Actions/Applications/SubmitToLender.php
@@ -6259,81 +6249,6 @@ parameters:
 			message: "#^Strict comparison using \\=\\=\\= between null and true will always evaluate to false\\.$#"
 			count: 1
 			path: app/Jobs/ParseProductBible.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 4
-			path: app/Jobs/Salesforce/FlowCompleted.php
-
-		-
-			message: "#^Cannot access property \\$slug on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
-			count: 2
-			path: app/Jobs/Salesforce/FlowCompleted.php
-
-		-
-			message: "#^Cannot call method mappingResults\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/FlowCompleted.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/FlowCompleted.php
-
-		-
-			message: "#^Cannot access property \\$business_1_gst_registered on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Cannot access property \\$concerns on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Cannot access property \\$description on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Cannot access property \\$financials_available on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Cannot access property \\$name on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Cannot access property \\$notes on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Cannot access property \\$strengths on App\\\\Models\\\\Application\\\\Lead\\|null\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Expression on left side of \\?\\? is not nullable\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
-
-		-
-			message: "#^Parameter \\#1 \\$string of function strtolower expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/ScenarioCompleted.php
 
 		-
 			message: "#^Cannot access property \\$email on App\\\\User\\|null\\.$#"
@@ -34426,56 +34341,6 @@ parameters:
 			path: app/Nodifi/Services/ApplicationSummaryService.php
 
 		-
-			message: "#^Cannot access property \\$assisterSubmissions on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot access property \\$flow on App\\\\Models\\\\Flex\\\\FlowStatus\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot access property \\$referredTo on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot access property \\$target on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot access property \\$value on App\\\\Nodifi\\\\Enum\\\\Values\\\\ApplicationTarget\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot call method flowStatuses\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot call method hasTickFlick\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Cannot call method tags\\(\\) on App\\\\Models\\\\Flex\\\\Flow\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
-			message: "#^Parameter \\#1 \\$application of job class App\\\\NodifiCRM\\\\Jobs\\\\PushApplicationToNodifiCrm constructor expects App\\\\Models\\\\Application\\\\Application in App\\\\NodifiCRM\\\\Jobs\\\\PushApplicationToNodifiCrm\\:\\:dispatch\\(\\), App\\\\Models\\\\Application\\\\Application\\|null given\\.$#"
-			count: 1
-			path: app/Nodifi/Services/AssisterSubmitService.php
-
-		-
 			message: "#^Cannot access property \\$calculation on App\\\\Models\\\\Application\\\\Application\\|Illuminate\\\\Database\\\\Eloquent\\\\Collection\\<int, App\\\\Models\\\\Application\\\\Application\\>\\|null\\.$#"
 			count: 2
 			path: app/Nodifi/Services/CalculateService.php
@@ -34994,16 +34859,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/Services/SalesforceAccountProvisionService.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Services/SalesforceLeadToCaseService.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Services/SalesforceLeadToLeadService.php
 
 		-
 			message: "#^Cannot access property \\$file_path on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
