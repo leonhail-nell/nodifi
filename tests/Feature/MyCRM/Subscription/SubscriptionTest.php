@@ -14,6 +14,7 @@ use App\MyCRM\Subscription\Data\Subscription;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\Concerns\HasPayloads;
@@ -274,4 +275,26 @@ describe('it can process subscriptions from mycrm', function () {
             ->not()->toBeNull()
             ->settings->theme->logoPath->toBeNull();
     });
+
+    it('updates the active status of the user', function (
+        bool $status,
+        int $expected,
+    ) {
+        Group::factory()->create(['mycrm_id' => '27523', 'crm' => Crm::NodifiCRM]);
+        User::factory()->create(['mycrm_id' => '7018590']);
+
+        $data = test()->fixture('mycrm/subscription/package');
+
+        Arr::set($data, 'data.attributes.input.user.active', $status);
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateUserFromSubscription::class)->__invoke($subscription);
+
+        expect(User::firstWhere('mycrm_id', '7018590'))
+            ->active->toEqual($expected);
+    })->with([
+        'Active User' => [true, 1],
+        'Inactive User' => [false, 0],
+    ]);
 });

@@ -28,6 +28,7 @@
           "servicePlanName": "Member"
         },
         "user": {
+          "active": true,
           "firstName": "Anne",
           "middleName": null,
           "lastName": "SXXXXXXs",

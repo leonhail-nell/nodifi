@@ -24,6 +24,7 @@
           "enterpriseId": null
         },
         "user": {
+          "active": true,
           "firstName": "John",
           "middleName": null,
           "lastName": "Ultimo",

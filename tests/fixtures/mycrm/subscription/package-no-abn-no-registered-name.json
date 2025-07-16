@@ -26,6 +26,7 @@
           "email": "aXXe@oXXXXXXXXXXXX.Xu"
         },
         "user": {
+          "active": true,
           "firstName": "Anne",
           "middleName": null,
           "lastName": "SXXXXXXs",

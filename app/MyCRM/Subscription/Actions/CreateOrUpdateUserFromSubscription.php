@@ -43,7 +43,7 @@ final readonly class CreateOrUpdateUserFromSubscription
             'preferred_name' => $user->preferredName,
             'broker_manager' => $user->brokerManager,
             'birthday' => $user->birthDate,
-            'active' => 1,
+            'active' => $user->active,
         ])->mergeUnless(filled($u->id), [
             'username' => $user->email,
         ])->toArray())
