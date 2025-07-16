@@ -403,6 +403,10 @@ export { ClientExperienceBrandedMessage } from './ClientExperience/ClientExperie
 export { ClientExperienceHeroLayout } from './ClientExperience/ClientExperienceHeroLayout.component';
 export { ClientExperiencePageLayout } from './ClientExperience/ClientExperiencePageLayout.component';
 
+// Document Collection Components
+export { UploadDocument } from './DocumentCollection/UploadDocument.component';
+export type { DocumentCollectionFile } from './DocumentCollection/UploadDocument.component';
+
 // Equifax components
 export { EquifaxAddressField } from './Equifax/EquifaxAddressField.component';
 export { EquifaxApplicationApplyForm } from './Equifax/EquifaxApplicationApplyForm.component';

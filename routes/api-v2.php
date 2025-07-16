@@ -162,6 +162,9 @@ Route::group([], function () {
     Route::prefix('document-collection')->name('document-collection.')->group(function () {
         Route::get('{hashId}/details', DocumentCollection\GetClientExperienceDetailsController::class)
             ->name('details');
+
+        Route::post('{hashId}/upload', DocumentCollection\UploadDocumentController::class)
+            ->name('upload');
     });
 });
 

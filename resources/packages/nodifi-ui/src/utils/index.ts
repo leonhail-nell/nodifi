@@ -16,6 +16,7 @@ export { filterReportRequestDetailsFields } from './filterReportRequestDetailsFi
 export { formatAbn } from './formatAbn';
 export { formatAbnAcn } from './formatAbnAcn';
 export { formatAcn } from './formatAcn';
+export { formatBytes } from './formatBytes';
 export { formatCurrency } from './formatCurrency';
 export { formatNumber } from './formatNumber';
 export { formatPhoneWithPattern } from './formatPhoneWithPattern';
