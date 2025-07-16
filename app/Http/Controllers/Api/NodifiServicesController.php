@@ -28,6 +28,7 @@ class NodifiServicesController extends Controller
         'AdoptApplicationService',
         'InitDataService',
         'LixiTransactionService',
+        'AssisterSubmitService',
         'ApplicationSummaryService',
         'ApplicationSnapshotService',
         'LenderFlowService',
