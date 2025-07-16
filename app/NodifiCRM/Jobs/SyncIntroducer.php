@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\NodifiCRM\Jobs;
 
 use App\User;
+use App\Values\AustralianPhoneNumber;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
@@ -69,13 +70,19 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
             'OwnerId' => $ownerId,
             'FirstName' => $this->introducer->first_name,
             'LastName' => $this->introducer->last_name,
-            'MobilePhone' => $this->introducer->phone,
             'Email' => $this->introducer->email,
             'OtherState' => $this->introducer->state,
             'AccountId' => $introducerAccountId,
             'IsIntroducer__c' => true,
             'NodifiID__c' => $this->introducer->id,
         ];
+
+        $phone = AustralianPhoneNumber::make($this->introducer->phone ?: '');
+
+        $contactData = array_merge($contactData, array_filter([
+            'MobilePhone' => $phone->isMobile() ? $this->introducer->phone : null,
+            'Phone' => $phone->isLandline() ? $this->introducer->phone : null,
+        ]));
 
         Log::info('Syncing Introducer Contact', $contactData);
 
