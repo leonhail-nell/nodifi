@@ -40,7 +40,7 @@ return [
             'name' => env('MAIL_FROM_NAME', 'Nodifi'),
         ],
         'introducer-portal' => [
-            'address' => env('MAIL_FROM_ADDRESS', 'noreply@partner.broker'),
+            'address' => 'noreply@partner.broker',
         ],
 
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
