@@ -36,4 +36,8 @@ return [
     'bank_statements' => [
         'enabled' => env('FEATURE_BANK_STATEMENTS_ENABLED'),
     ],
+
+    'enable_window_token' => [
+        'enabled' => env('FEATURE_WINDOW_TOKEN_ENABLED', false),
+    ],
 ];

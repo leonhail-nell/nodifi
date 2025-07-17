@@ -25,6 +25,7 @@ export const debugDatadogConfig = () => {
     console.log('DataDog Proxy URL:', window.appConfig.datadogProxyUrl || 'Not configured');
     console.log('API URL:', window.appConfig.apiUrl);
     console.log('Auth URL:', window.appConfig.authUrl);
+    console.log('Window Token:', window.appConfig.feature?.enableWindowToken ? 'Enabled' : 'Disabled');
   } else {
     console.warn('window.appConfig is not available');
   }

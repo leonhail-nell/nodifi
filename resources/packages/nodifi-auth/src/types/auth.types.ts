@@ -15,6 +15,7 @@ export type AuthConfig = {
   resetPasswordRoute: string;
   accountSetupRoute: string;
   axiosInstance: AxiosInstance;
+  enableWindowToken: boolean;
   usernameKey?: string;
 };
 

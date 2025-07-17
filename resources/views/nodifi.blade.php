@@ -18,10 +18,12 @@
         "datadogEnv": "{{app()->environment()}}",
         "datadogApplicationId": "aceb9b1b-8de6-4a4c-b0f6-af4b13f3e91c",
         "datadogClientToken": "pub379bda9e626fda74239ac4f775a6bf10",
-        "datadogService": "nodifi"
+        "datadogService": "nodifi",
+        "feature": {
+          "enableWindowToken": {{config('features.enable_window_token.enabled', false) ? "true" : "false"}}
+        }
     }
     </script>
-
     <script>
         window.appConfig = JSON.parse(document.getElementById('__APP_CONFIG__').textContent);
     </script>
