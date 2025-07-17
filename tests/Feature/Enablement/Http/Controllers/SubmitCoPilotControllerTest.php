@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Enablement\Http\Controllers\SubmitCoPilotController;
 use App\Enums\Crm;
 use App\Events\Services\TriggeredService;
-use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\ReferralHub;
@@ -19,7 +18,6 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Passport\Passport;
 use Tests\Concerns\MocksGuzzle;
-use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -153,8 +151,6 @@ describe(SubmitCoPilotController::class, function () {
     ]);
 
     it('will just update the application status and locked flag if resubmitting a co-pilot referral', function () {
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
-
         Event::fake(TriggeredService::class);
 
         $application = Application::factory()

@@ -4306,16 +4306,6 @@ parameters:
 			path: app/Http/Controllers/BidPDFController.php
 
 		-
-			message: "#^Access to an undefined property object\\:\\:\\$FirstName\\.$#"
-			count: 1
-			path: app/Http/Controllers/BidPDFController.php
-
-		-
-			message: "#^Access to an undefined property object\\:\\:\\$LastName\\.$#"
-			count: 1
-			path: app/Http/Controllers/BidPDFController.php
-
-		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Http/Controllers/BidPDFController.php
@@ -4924,31 +4914,6 @@ parameters:
 			message: "#^Parameter \\#1 \\$to of function redirect expects string\\|null, Spatie\\\\Url\\\\Url given\\.$#"
 			count: 1
 			path: app/Http/Controllers/Salesforce/SalesforceCanvasController.php
-
-		-
-			message: "#^Access to an undefined property object\\:\\:\\$id\\.$#"
-			count: 2
-			path: app/Http/Controllers/SalesforceDataController.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Http/Controllers/SalesforceDataController.php
-
-		-
-			message: "#^Cannot access property \\$mycrm_id on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Http/Controllers/SalesforceDataController.php
-
-		-
-			message: "#^Cannot call method isMyCrmUser\\(\\) on App\\\\User\\|null\\.$#"
-			count: 1
-			path: app/Http/Controllers/SalesforceDataController.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Http/Controllers/SalesforceDataController.php
 
 		-
 			message: "#^Parameter \\#1 \\$applicationId of method App\\\\Nodifi\\\\SimpleKyc\\\\Verify\\\\Contracts\\\\Client\\:\\:getAllReports\\(\\) expects string, string\\|null given\\.$#"
@@ -33644,41 +33609,6 @@ parameters:
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 2
 			path: app/Nodifi/Salesforce/SalesforceException.php
-
-		-
-			message: "#^Cannot access property \\$id on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/SalesforcePush.php
-
-		-
-			message: "#^Cannot call method assisterSubmissions\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/SalesforcePush.php
-
-		-
-			message: "#^Cannot call method forceFill\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/SalesforcePush.php
-
-		-
-			message: "#^Cannot call method getChannel\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/SalesforcePush.php
-
-		-
-			message: "#^Cannot call method getPartition\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 1
-			path: app/Nodifi/SalesforcePush.php
-
-		-
-			message: "#^Cannot call method update\\(\\) on App\\\\Models\\\\Application\\\\Application\\|null\\.$#"
-			count: 2
-			path: app/Nodifi/SalesforcePush.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/SalesforcePush.php
 
 		-
 			message: "#^Cannot call method getActionMethod\\(\\) on Illuminate\\\\Routing\\\\Route\\|null\\.$#"

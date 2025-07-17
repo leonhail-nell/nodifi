@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Jobs;
 
-use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\SendEmailToApplicationOwner;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
@@ -12,7 +11,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Laravel\Passport\Passport;
-use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -53,8 +51,6 @@ it('will send notification to app owner if target is null', function () {
 });
 
 it('will send notification to sf app owner and app owner if target is assister', function () {
-    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
-
     Mail::fake();
 
     Passport::actingAs($this->resolveActor('admin'));

@@ -4,16 +4,12 @@ namespace App\Traits;
 
 use App\Enums\BidLenderType;
 use App\Enums\YesNo;
-use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\BidPDFHelpers as Helpers;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Money\Money;
-use App\Nodifi\Salesforce\SalesforceException;
-use Exception;
-use Illuminate\Support\Facades\App;
 use RuntimeException;
 
 trait BidPDF
@@ -216,101 +212,6 @@ trait BidPDF
         return $borrower;
     }
 
-    public static function getBrokerDetails($application)
-    {
-        $salesforce = App::make(SalesforceDataController::class);
-        $brokerId = self::getBrokerId($application);
-
-        $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
-        $tenant = str_replace(' ', '', strtolower(getCurrentTenant()));
-
-        if (! empty($brokerData)) {
-            $accoutName = $brokerData[0]->Contact_First_Name__c.' '.$brokerData[0]->Contact_Last_Name__c;
-
-            $partner = '';
-            $credit_auth_details = null;
-            $licensee = null;
-
-            if (isset($brokerData[0]->Partner__c)) {
-                // get Partner Name
-                $partnerSF = $salesforce->fetchPartnerById($brokerData[0]->Partner__c);
-
-                // get the Legal Entity Name
-                if ($partnerSF) {
-                    $legal_entity_name = $salesforce->fetchLegalEntityName($partnerSF[0]->Legal_Entity_Name__c);
-                }
-
-                $partner = $partnerSF[0];
-            }
-
-            if ($partner) {
-                if (isset($brokerData[0]->Credit_Rep_or_Employee__c) && $brokerData[0]->Credit_Rep_or_Employee__c == 'Employee') {
-                    $credit_auth_details = (isset($partner->Credit_Authority_Number__c)) ? 'Australian Credit License Number: '.$partner->Credit_Authority_Number__c : 'Australian Credit License Number: N/A';
-                } else {
-                    $credit_auth_details = (isset($brokerData[0]->ACR_Number__c)) ? 'Credit Representative Number: '.$brokerData[0]->ACR_Number__c : 'Credit Representative Number: N/A';
-                }
-
-                if (isset($partner->Licensee__c)) {
-                    $licensee = [
-                        'name' => isset($partner->Licensee_Name__c) ? $partner->Licensee_Name__c : null,
-                        'full_address' => isset($partner->Licensee_Full_Address__c) ? $partner->Licensee_Full_Address__c : null,
-                        'abn' => isset($partner->Licensee_ABN__c) ? $partner->Licensee_ABN__c : null,
-                        'email' => isset($partner->Licensee_Email__c) ? $partner->Licensee_Email__c : null,
-                    ];
-
-                    if (isset($partner->Licensee_ACL__c)) {
-                        $licensee['number'] = 'Australian Credit License Number: '.$partner->Licensee_ACL__c;
-                    }
-                }
-
-                // dd($partner);
-
-                return [
-                    'account' => [
-                        'name' => $accoutName,
-                        'partner_name' => isset($partner->Name) ? $partner->Name : null,
-                        'full_address' => isset($partner->Full_Address__c) ? $partner->Full_Address__c : null,
-                        'credit_auth_details' => $credit_auth_details,
-                        'abn' => isset($partner->Partner_ABN1__c) ? $partner->Partner_ABN1__c : null,
-                    ],
-                    'licensee' => $licensee,
-                    'creditType' => data_get($partner, 'Credit_Authority_Type__c'),
-                    'legal_entity_name' => isset($legal_entity_name) ? $legal_entity_name[0]->Name : null,
-                    'branding_color' => isset($partner->BrandingColour_Primary__c) ? $partner->BrandingColour_Primary__c : config("tenants.{$tenant}.bid.primary_color"),
-                    'logo_url' => isset($partner->LogoURL__c) ? $partner->LogoURL__c : config("tenants.{$tenant}.bid.logo_url"),
-                    'document_name' => config("tenants.{$tenant}.bid.document_name") ?? null,
-                ];
-            }
-        }
-    }
-
-    public static function getYourBroker($application)
-    {
-        $people = $application->people()->has('parentParts')->get();
-
-        $return_data = [];
-        $clients = [];
-
-        foreach ($people as $person) {
-            if (! $person->isNonBorrower()) {
-                array_push($clients, $person->first_name);
-            }
-        }
-
-        $return_data['Client Name'] = implode(' and ', $clients);
-
-        $salesforce = App::make(SalesforceDataController::class);
-        $brokerId = self::getBrokerId($application);
-
-        $brokerData = $salesforce->fetchReferralCompanyContactById($brokerId);
-        $associatedAccount = $salesforce->fetchAccountById($brokerData[0]->Associated_Account__c);
-
-        $return_data['Broker Name'] = (isset($associatedAccount[0]->Name)) ? $associatedAccount[0]->FirstName.' '.$associatedAccount[0]->LastName : '';
-        $return_data['Broker Mobile'] = (isset($brokerData[0]->Contact_Mobile1__c)) ? $brokerData[0]->Contact_Mobile1__c : '';
-
-        return $return_data;
-    }
-
     public static function getYourGoals($application)
     {
         $return_data = [];
@@ -411,22 +312,6 @@ trait BidPDF
         $return_data['Private sale/dealership sale'] = $loan->sale_type;
         $return_data['Rate your priorities'] = $bid->customer_priorities_ratings;
         $return_data['Other priorities'] = $bid->other_priorities;
-
-        return $return_data;
-    }
-
-    public static function getFullTransparencyP1($application)
-    {
-        $return_data = [];
-        $bid = $application->bid;
-        $bidLender = $bid->primary_lender;
-
-        $orignation_fee = $bidLender->origination_fee;
-        $return_data['Origination Fee'] = '$ '.number_format($orignation_fee, 2);
-
-        $brokerDetails = self::getBrokerDetails($application);
-
-        $return_data['Business Name'] = $brokerDetails['legal_entity_name'];
 
         return $return_data;
     }
@@ -593,22 +478,6 @@ trait BidPDF
         }
 
         return ($paymentAmount * $frequencyValue[$frequency]) / 12;
-    }
-
-    private static function getBrokerId($application)
-    {
-        $user = $application->owner()->first();
-
-        try {
-            $salesforce = App::make(SalesforceDataController::class);
-
-            $broker = $salesforce::fetchBrokerContactById($user->username);
-            $brokerId = $broker[0]->Id;
-
-            return $brokerId;
-        } catch (Exception $e) {
-            throw SalesforceException::relationshipNotFound();
-        }
     }
 
     private static function mapPurchases(?Purchase $purchase): array

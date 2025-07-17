@@ -7,7 +7,6 @@ use App\Enablement\Http\Controllers\Bid\SendBidController;
 use App\Enums\LenderSlug;
 use App\Enums\Settlement;
 use App\Enums\YesNo;
-use App\Http\Controllers\SalesforceDataController;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
@@ -27,8 +26,6 @@ use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Facades\Saloon;
-
-use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\MyCrmFixture;
 use Tests\TenantedTestCase;
 
@@ -715,8 +712,6 @@ describe(SendBidController::class, function () {
             ->attachApplication($application);
 
         Passport::actingAs($actor);
-
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         postJson(route('api.v2.applications.enablement.bid.send', [
             'application' => $application->guid,

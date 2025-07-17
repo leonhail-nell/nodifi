@@ -9,7 +9,6 @@ use App\Enablement\Enums\IndividualDetailsStatus;
 use App\Enums\Applications\ApplicationFormType;
 use App\Enums\LoanTerm;
 use App\Enums\ReferralType;
-use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
@@ -1358,25 +1357,9 @@ class Application extends Model
         return $this->purchases->first()?->kind->parent?->name;
     }
 
-    public function opportunityOwner(): ?array
-    {
-        if (! $this->target?->equals(ApplicationTarget::assister())) {
-            return null;
-        }
-
-        return App::make(SalesforceDataController::class)
-            ->fetchOpportunityById($this->getActiveAssisterSubmission()?->external_data['sf-opportunity']);
-    }
-
     public function ownerNotificationEmail(): array
     {
-        $emails = [$this->owner?->email];
-
-        if ($this->target?->isAssister()) {
-            array_push($emails, data_get($this->opportunityOwner(), '0.Owner.Email'));
-        }
-
-        return array_filter($emails);
+        return [$this->owner?->email];
     }
 
     public function getActiveAssisterSubmission(): ?AssisterSubmission

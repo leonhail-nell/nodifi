@@ -2,10 +2,7 @@
 
 namespace App\Http\Helpers;
 
-use App\Http\Controllers\SalesforceDataController;
-use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\Form;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 
 class LeadRelatedDataHelpers
@@ -573,48 +570,6 @@ class LeadRelatedDataHelpers
         return $sf_object_id;
     }
 
-    public static function getAddressList($addresses)
-    {
-        $address_list = null;
-
-        if ($addresses != null) {
-            // get the address data
-            foreach ($addresses as $key => $value) {
-                $addresses_arr = [];
-                $attributes = $value['attributes'];
-                $relationships = $value['relationships'];
-
-                foreach ($attributes as $k => $at) {
-                    $ky = str_replace('-', '_', $k);
-                    $addresses_arr[$ky] = $at;
-                }
-
-                $salesforce = new SalesforceDataController();
-                $sf_address_id = $salesforce::fetchAddress($addresses_arr);
-
-                if (empty($sf_address_id)) {
-                    Log::info('Create Address in Salesforce for Application : '.$relationships['application']['data']['id']);
-                    Log::info('Address ID : '.$value['id']);
-
-                    // create a new address
-                    $sf_address_id = $salesforce::insertAddress($addresses_arr);
-                } else {
-                    $sf_address_id = $sf_address_id[0]->Id;
-                }
-
-                // print_r($sf_address_id) ; echo "<br>";
-                // dd($sf_address_id[0]->Id);
-                $address_list[] = ['id' => $value['id'],
-                    'sf_address_id' => ($sf_address_id != null) ? $sf_address_id : null,
-                    'location' => self::getLocation($value['attributes']),
-                    // 'occupancies'   =>  $this->flatOccupancies($relationships['occupancies']['data'])
-                ];
-            }
-        }
-
-        return $address_list;
-    }
-
     public static function getAssetSubAssetType($parent_kind, $child_kind, $mostParent)
     {
         if ($mostParent == $parent_kind) {
@@ -631,114 +586,6 @@ class LeadRelatedDataHelpers
         }
 
         return [$asset_type, $sub_asset_type];
-    }
-
-    public static function setIntroducerAndSupport($application, $sfObject = 'Lead', $eventName = Application::EVENTS['submitted'])
-    {
-        $array = [];
-
-        if (is_null($application)) {
-            return;
-        }
-
-        $group = $application->group;
-
-        if ($application->isGuest() && ! $group->isManheim()) {
-            return [];
-        }
-
-        $eventLogs = $application->eventLogs;
-        $owner = $application->owner()->first()?->username;
-
-        if ($application->owner()->doesntExist() && $group->isManheim()) {
-            $owner = $group->groupAppManagers()->first()?->username;
-            $eventLogs = null;
-        }
-
-        $salesforce = App::make(SalesforceDataController::class);
-        $introducer = $salesforce->fetchBrokerContactById($owner);
-
-        if (! is_null($group) && $sfObject != 'Case') {
-            if ($group->id == 1) {
-                $salesfcGroup = $introducer[0]->Partner__c ?? null;
-            } else {
-                $groupRecord = $salesforce->fetchPartnerByGroupId($group->id, self::TENANT_GROUP_MAPPING[getCurrentTenant()]);
-                $salesfcGroup = $groupRecord[0]->Id ?? null;
-            }
-        }
-        // $owner = 'NODI.056120';
-
-        $key = ($sfObject == 'Case') ? 'Introducer1__c' : 'Introducer__c';
-        $array[$key] = $introducer[0]->Id ?? null;
-        $array['Referral_Partner__c'] = $introducer[0]->Partner__c ?? null;
-        $array['Partner_Group__c'] = $introducer[0]->Partner__r->Partner_Parent__c ?? null;
-
-        if ($sfObject != 'Case') {
-            $array['Nod_Group__c'] = $salesfcGroup ?? null;
-        }
-
-        if (! is_null($eventLogs)) {
-            foreach ($eventLogs as $key => $event) {
-                if ($event->event->name == $eventName) {
-                    $submitter = $event->user?->username;
-
-                    if (! is_null($submitter) && ($submitter != $owner)) {
-                        $introducerSupport = $salesforce->fetchBrokerContactById($submitter);
-
-                        if (! is_null($introducerSupport)) {
-                            $key1 = ($sfObject == 'Case') ? 'Introducer1_Support__c' : 'Introducer_Support__c';
-
-                            $array[$key1] = $introducerSupport[0]->Id ?? null;
-                        }
-                    }
-                }
-            }
-        }
-
-        return $array;
-    }
-
-    // * getIntroducerOLD is deprecated method, please don't use this
-
-    public static function getIntroducerOLD($username, $isSupport = false, $sf_object = 'Leads')
-    {
-        // $username = "NODI.055576";
-        $salesforce = new SalesforceDataController();
-        $broker = $salesforce->fetchBrokerContactById($username);
-
-        if ($broker != null) {
-            if ($isSupport) {
-                if ($sf_object == 'Case') {
-                    return [
-                        'Introducer1_Support__c' => $broker[0]->Id,
-                    ];
-                }
-
-                return [
-                    'Introducer_Support__c' => $broker[0]->Id,
-                ];
-            } else {
-                $parent_partner = '';
-
-                if (isset($broker[0]->Partner__r->Partner_Parent__c)) {
-                    $parent_partner = $broker[0]->Partner__r->Partner_Parent__c;
-                }
-
-                if ($sf_object == 'Case') {
-                    return [
-                        'Introducer1__c' => $broker[0]->Id,
-                        'Referral_Partner__c' => $broker[0]->Partner__c,
-                        'Partner_Group__c' => $parent_partner,
-                    ];
-                }
-
-                return [
-                    'Introducer__c' => $broker[0]->Id,
-                    'Referral_Partner__c' => $broker[0]->Partner__c,
-                    'Partner_Group__c' => $parent_partner,
-                ];
-            }
-        }
     }
 
     public static function getApplicationType($calculations)
