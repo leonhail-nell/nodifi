@@ -12,18 +12,6 @@ declare global {
       datadogApplicationId?: string;
       datadogClientToken?: string;
       datadogProxyUrl?: string;
-      feature?: {
-        enableWindowToken?: boolean;
-      };
-    };
-    auth: {
-      authStateManager: {
-        getAuthState: () => {
-          accessToken: {
-            accessToken: string;
-          };
-        };
-      };
     };
   }
 }

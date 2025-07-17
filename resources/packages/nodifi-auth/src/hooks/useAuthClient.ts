@@ -298,16 +298,6 @@ export const useAuthClient = ({
   }, [authenticated, revalidate]);
 
   const getAccessToken = useCallback(async () => {
-    if (
-      window.appConfig.feature?.enableWindowToken &&
-      window.auth?.authStateManager?.getAuthState()?.accessToken?.accessToken
-    ) {
-      console.log("Using window token for authentication");
-
-      return window.auth.authStateManager.getAuthState().accessToken
-        .accessToken;
-    }
-
     // TODO This is only used for backwards compat for Inertia
     if (window.inertiaToken) {
       return window.inertiaToken;

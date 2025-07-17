@@ -15,7 +15,6 @@ export const getAuthConfig = (): AuthConfig => {
     forgotPasswordRoute: `${window.appConfig.authUrl}/forgot-password`,
     accountSetupRoute: `${window.appConfig.authUrl}/account-setup`,
     axiosInstance: axios.create(),
-    enableWindowToken: window.appConfig.feature?.enableWindowToken ?? false,
     usernameKey: "",
   };
 };
