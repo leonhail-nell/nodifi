@@ -49,6 +49,7 @@ const StyledFloatingNavigation = styled(Stack, {
   position: 'relative',
   width: width,
   transition: 'width 0.1s ease-in-out',
+  boxShadow: theme.shadows[10],
   height: '100%',
   '&::before': {
     content: '""',
@@ -258,7 +259,7 @@ export const DesktopNavigation = ({ logos, pattern, items, onLogout, gradient }:
                         alignItems: 'center',
                         justifyContent: 'start',
                         cursor: 'pointer',
-                        color: '#ffffff',
+                        color: theme.palette.sidebar.contrastText,
                         '&:hover': {
                           backgroundColor: theme.palette.sidebar.contrast,
                           color: theme.palette.sidebar.main,

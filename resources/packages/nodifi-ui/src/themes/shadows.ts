@@ -30,7 +30,7 @@ declare module '@mui/material/styles' {
   }
 }
 
-const LIGHT_MODE = palette.light.grey[500];
+const LIGHT_MODE = '#000000';
 const DARK_MODE = '#000000';
 
 const createShadow = (color: string): Shadows => {
