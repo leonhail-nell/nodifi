@@ -6,7 +6,7 @@ namespace App\DocumentCollection\Data\Responses;
 
 use App\Data\Data;
 use App\Documents\Concerns\RendersImages;
-use App\Models\Application\Application;
+use App\Models\Application\DocumentCollectionRequest;
 use App\Values\AustralianPhoneNumber;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -22,13 +22,14 @@ class ClientExperienceDetailsData extends Data
         public string $brokerEmail,
         public string $brokerPhone,
         public string $groupName,
+        public ExistingRequestData $existingRequest,
     ) {}
 
-    public static function fromApplication(Application $application): self
+    public static function fromDocumentCollectionRequest(DocumentCollectionRequest $request): self
     {
-        $broker = $application->owner;
+        $broker = $request->application?->owner;
 
-        $group = $application->group;
+        $group = $request->application?->group;
 
         return new self(
             brandColour: $group->settings->theme->primaryColour ?? config('platforms.nodifi.tertiary_colour'),
@@ -37,6 +38,7 @@ class ClientExperienceDetailsData extends Data
             brokerEmail: $broker->email ?? '',
             brokerPhone: AustralianPhoneNumber::format($broker->phone ?? ''),
             groupName: $group->name ?? '',
+            existingRequest: ExistingRequestData::fromDocumentCollectionRequest($request),
         );
     }
 }

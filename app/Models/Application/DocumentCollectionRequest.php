@@ -103,6 +103,13 @@ class DocumentCollectionRequest extends Model
         );
     }
 
+    public function files(): HasMany
+    {
+        return $this->hasMany(
+            related: DocumentCollectionFile::class,
+        );
+    }
+
     public function routeNotificationForMail(): array
     {
         if ($this->is_for_custom_recipient) {

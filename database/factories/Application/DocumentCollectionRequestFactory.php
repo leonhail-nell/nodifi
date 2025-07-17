@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
+use App\Models\Application\DocumentCollectionFile;
 use App\Models\Application\DocumentCollectionSubject;
 use App\Models\Application\Person;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -71,6 +72,16 @@ class DocumentCollectionRequestFactory extends Factory
             'recipient_phone' => $phone ?: $this->faker->phoneNumber(),
             'recipient_id' => null,
         ]);
+    }
+
+    public function withFile(?DocumentCollectionFile $file = null): self
+    {
+        return $this
+            ->afterCreating(
+                fn ($model) => $model
+                    ->files()
+                    ->save($file ?: DocumentCollectionFile::factory()->create())
+            );
     }
 
     public function withSubject(?DocumentCollectionSubject $subject = null)

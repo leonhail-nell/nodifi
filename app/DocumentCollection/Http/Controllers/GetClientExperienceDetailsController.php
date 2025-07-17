@@ -6,7 +6,6 @@ namespace App\DocumentCollection\Http\Controllers;
 
 use App\DocumentCollection\Data\Responses\ClientExperienceDetailsData;
 use App\Models\Application\DocumentCollectionRequest;
-use RuntimeException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class GetClientExperienceDetailsController
@@ -22,8 +21,8 @@ class GetClientExperienceDetailsController
             new NotFoundHttpException(),
         );
 
-        return ClientExperienceDetailsData::fromApplication(
-            $documentCollectionRequest->application ?: throw new RuntimeException('Failed to load application.')
+        return ClientExperienceDetailsData::fromDocumentCollectionRequest(
+            $documentCollectionRequest,
         );
     }
 }
