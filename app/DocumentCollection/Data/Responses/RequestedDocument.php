@@ -7,7 +7,9 @@ namespace App\DocumentCollection\Data\Responses;
 use App\Data\Data;
 use App\DocumentCollection\Enums\DocumentType;
 use App\Models\Application\DocumentCollectionDocument;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class RequestedDocument extends Data
 {
     public function __construct(

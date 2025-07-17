@@ -102,6 +102,9 @@ export { useRevokeBankStatement } from './BankStatements/useRevokeBankStatement'
 export { useSendBankStatement } from './BankStatements/useSendBankStatement';
 export { useUpdateBankStatement } from './BankStatements/useUpdateBankStatement';
 
+// Client Document Requests
+export { useGetClientDocumentRequests } from './ClientDocumentRequests/useGetClientDocumentRequests';
+
 // Broker Hub
 export { useLenderResources } from './BrokerHub/useLenderResources';
 

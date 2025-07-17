@@ -49,6 +49,7 @@ export { isValidationError } from './isValidationError';
 export { isValidAustralianMobileNumber, isValidAustralianMobileNumberPrefix } from './isValidAustralianMobileNumber';
 export { isValidAustralianPhoneNumber } from './isValidAustralianPhoneNumber';
 export { isValidBSB } from './isValidBSB';
+export { isValidEmail } from './isValidEmail';
 export { isValidFileType } from './isValidFileType';
 export { isValidVIN } from './isValidVIN';
 export { itemDoesNotExist, itemExists } from './itemExistsDoesNotExist';

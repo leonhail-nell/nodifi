@@ -5,11 +5,23 @@ import PrintOutlined from '@mui/icons-material/PrintOutlined';
 import PrivacyTipOutlinedIcon from '@mui/icons-material/PrivacyTipOutlined';
 import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined';
 import SwapHoriz from '@mui/icons-material/SwapHoriz';
+import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
 import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, MenuItemProps } from '@mui/material';
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
 import { MouseEvent, ReactElement, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ChangeApplicationOwnerDialog } from '..';
+import {
+  ChangeApplicationStatusDialog,
+  ChangeApplicationTypeDialog,
+  ClientDocumentRequestDrawer,
+  ConfigurePrintApplicationForBusinessApplicant,
+  GenerateBrokerAcknowledgementDialog,
+  SendBankStatementRequestDrawer,
+  SendFactFindDialog,
+  SendPrivacyPolicyAndCreditGuideDialog,
+  SubmitCoPilotDialog,
+} from '../../components';
 import { Modal } from '../../constants';
 import {
   useApplication,
@@ -19,14 +31,6 @@ import {
   useModal,
   usePrintIndividualApplication,
 } from '../../hooks';
-import { ChangeApplicationStatusDialog } from './ChangeApplicationStatusDialog.component';
-import { ChangeApplicationTypeDialog } from './ChangeApplicationTypeDialog.component';
-import { ConfigurePrintApplicationForBusinessApplicant } from './ConfigurePrintApplicationForBusinessApplicantDialog.component';
-import { GenerateBrokerAcknowledgementDialog } from './GenerateBrokerAcknowledgementDialog.component';
-import { SendBankStatementRequestDrawer } from './SendBankStatementRequestDrawer/SendBankStatementRequestDrawer.component';
-import { SendFactFindDialog } from './SendFactFindDialog.component';
-import { SendPrivacyPolicyAndCreditGuideDialog } from './SendPrivacyPolicyAndCreditGuideDialog.component';
-import { SubmitCoPilotDialog } from './SubmitCoPilotDialog.component';
 
 type ApplicationHeaderMenuAction = Pick<MenuItemProps, 'onClick' | 'disabled' | 'divider'> & {
   label: string;
@@ -52,6 +56,7 @@ export const ApplicationHeaderMenu = ({
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
   const [openBrokerAcknowledgement] = useModal(Modal.GenerateBrokerAcknowledgementDialog);
   const [openBankStatementRequest] = useModal(Modal.SendBankStatementRequestDrawer);
+  const [openClientDocumentRequest] = useModal(Modal.ClientDocumentRequestDrawer);
 
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openConfigurePrintApplicationPdfForBusinessApplicantDialog] = useModal(
@@ -135,6 +140,14 @@ export const ApplicationHeaderMenu = ({
     [openBankStatementRequest, handleClose]
   );
 
+  const handleClientDocumentRequest = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      openClientDocumentRequest();
+      handleClose(e);
+    },
+    [openClientDocumentRequest, handleClose]
+  );
+
   const handleGenerateCpdd = useCallback(
     (e: MouseEvent<HTMLElement>) => {
       navigate('./cpdd');
@@ -209,6 +222,15 @@ export const ApplicationHeaderMenu = ({
         onClick: handleSendFactFind,
         icon: <QuizOutlinedIcon />,
       },
+      ...(applicationData?.applicationUserContext?.isDocumentCollectionAvailable
+        ? [
+            {
+              label: 'Client Document Request',
+              onClick: handleClientDocumentRequest,
+              icon: <UploadFileOutlinedIcon />,
+            },
+          ]
+        : []),
       ...(currentUser?.user?.defaultGroup?.showBrokerAcknowledgement && applicationData?.isCommercial
         ? [
             {
@@ -282,6 +304,7 @@ export const ApplicationHeaderMenu = ({
     applicationData?.applicationUserContext?.isEditApplicationDisabled,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
     applicationData?.applicationUserContext?.isBankStatementsAvailable,
+    applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
     applicationData?.complianceDocumentType,
     applicationData?.loan?.financeForBusiness,
     applicationData?.crm,
@@ -298,6 +321,7 @@ export const ApplicationHeaderMenu = ({
     handleRedirectBugReport,
     currentUser?.user?.features?.bankStatements,
     handleSendBankStatementRequest,
+    handleClientDocumentRequest,
   ]);
 
   return (
@@ -330,6 +354,7 @@ export const ApplicationHeaderMenu = ({
       <ChangeApplicationStatusDialog />
       <ChangeApplicationOwnerDialog application={application} ownerId={applicationData?.ownerId} />
       <SendBankStatementRequestDrawer />
+      <ClientDocumentRequestDrawer />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />
       <GenerateBrokerAcknowledgementDialog application={application} />

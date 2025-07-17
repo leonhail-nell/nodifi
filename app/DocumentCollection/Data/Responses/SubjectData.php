@@ -6,7 +6,9 @@ namespace App\DocumentCollection\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\DocumentCollectionSubject;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class SubjectData extends Data
 {
     public function __construct(

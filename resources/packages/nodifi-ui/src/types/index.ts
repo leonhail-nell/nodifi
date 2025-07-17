@@ -6,6 +6,7 @@ export * from './assetFinanceExchange';
 export * from './bankStatements';
 export * from './bas';
 export * from './calculators';
+export * from './clientDocumentRequest';
 export * from './common';
 export * from './equifax';
 export * from './filter';

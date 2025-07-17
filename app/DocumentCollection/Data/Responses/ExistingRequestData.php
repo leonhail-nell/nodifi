@@ -6,7 +6,9 @@ namespace App\DocumentCollection\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\DocumentCollectionRequest;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ExistingRequestData extends Data
 {
     public function __construct(

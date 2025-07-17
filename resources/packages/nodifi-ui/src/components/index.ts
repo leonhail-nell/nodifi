@@ -48,6 +48,7 @@ export { BusinessFinancials } from './Applications/BusinessFinancials.component'
 export { ChangeApplicationOwnerDialog } from './Applications/ChangeApplicationOwnerDialog.component';
 export { ChangeApplicationStatusDialog } from './Applications/ChangeApplicationStatusDialog.component';
 export { ChangeApplicationTypeDialog } from './Applications/ChangeApplicationTypeDialog.component';
+export { ClientDocumentRequestDrawer } from './Applications/ClientDocumentRequestDrawer/ClientDocumentRequestDrawer.component';
 export { ConfigurePrintApplicationForBusinessApplicant } from './Applications/ConfigurePrintApplicationForBusinessApplicantDialog.component';
 export { ContentSection } from './Applications/ContentSection.component';
 export { CpdDocumentEditorForm } from './Applications/CpdDocumentEditorForm.component';

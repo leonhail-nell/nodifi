@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Models\Application\Person;
 use App\Values\AustralianPhoneNumber;
 use Illuminate\Support\Collection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class RecipientData extends Data
 {
     public function __construct(

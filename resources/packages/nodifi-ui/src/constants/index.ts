@@ -8,6 +8,7 @@ export * from './assetsAndLiabilities';
 export * from './bankStatements';
 export * from './basedrawer';
 export * from './businessActivityStatement';
+export * from './clientDocumentRequest';
 export * from './commercialLending';
 export * from './common';
 export * from './discovery';
