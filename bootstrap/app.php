@@ -1,5 +1,6 @@
 <?php
 
+use App\Csp\NodifiPolicy;
 use App\Http\Middleware\IdentifyRequest;
 use App\Http\Middleware\InitializeTenancyByPlatformContextOrDomain;
 use App\Http\Middleware\ResolvePlatformContext;
@@ -8,6 +9,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Support\Facades\Route;
+use Spatie\Csp\AddCspHeaders;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -42,6 +44,7 @@ return Application::configure(basePath: dirname(__DIR__))
                     'tenant',
                     ResolvePlatformContext::class,
                     IdentifyRequest::class,
+                    AddCspHeaders::class.':'.NodifiPolicy::class,
                 ])->group(__DIR__.'/../routes/platform.php');
             }
 
