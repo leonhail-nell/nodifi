@@ -78,6 +78,7 @@ describe(GetCustomerApplicationsController::class, function () {
             'kind_id' => Kinds\Purchase::insurance()->value,
             'description' => 'Policy Insurance Purchase',
             'purchase_price' => 3000.00,
+            'is_financed' => true,
         ])->create([
             'owner_user_id' => $this->actor->id,
         ]);
