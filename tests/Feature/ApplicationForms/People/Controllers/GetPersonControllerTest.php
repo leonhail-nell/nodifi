@@ -72,15 +72,11 @@ describe('get person controller endpoint', function () {
             ->tap(function ($response) {
                 expect($response->json('id'))->toBe($this->application->people->first()->id);
                 expect($response->json('applicationGuid'))->toBe($this->application->guid);
-                expect($response->json('availableReports'))->toBeEmpty();
                 expect($response)->toHaveDataStructure(PersonData::class);
             });
     });
 
     it('returns available equifax reports where appropriate', function (Application $application, array $expectedReports): void {
-        $this->actor->defaultGroup->settings->canUseEquifax = true;
-        $this->actor->defaultGroup->save();
-
         getJson(
             route('api.v2.applications.forms.people.show', [
                 'application' => $application,

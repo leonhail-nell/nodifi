@@ -6,6 +6,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelectorItem,
+  EquifaxEnableIntegrationDrawer,
   EquifaxPPSRDrawer,
   NavigationBack,
   PageActions,
@@ -18,7 +19,7 @@ import {
   TypeSelectorValue,
 } from '../../../components';
 import { Modal } from '../../../constants';
-import { useAddSecurity, useCheckPpsrAccess, useModal } from '../../../hooks';
+import { useAddSecurity, useCheckPpsrAccess, useEquifaxIntegration } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '../../../schemas';
 import { EquifaxThemeProvider } from '../../../themes';
@@ -31,9 +32,8 @@ export const AddSecurity = () => {
   const { addNotification } = useNotifications();
   const [kind, setKind] = useState<App.Data.KindData>();
   const [parentKindId, setParentKindId] = useState<PurchaseParentKind>();
-
   const navigate = useNavigate();
-  const [open] = useModal(Modal.EquifaxPPSRDrawer);
+  const { handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(Modal.EquifaxPPSRDrawer);
 
   const methods = useForm<SecuritiesEditFormSchemaType>({
     resolver: zodResolver(securitiesEditFormSchema),
@@ -107,16 +107,16 @@ export const AddSecurity = () => {
 
   const securityActionsMap = useMemo(
     () => [
-      ...(accessPpsrReports
+      ...(collateralClass && showEquifaxButton
         ? [
             {
               label: 'Equifax PPSR',
-              onClick: open,
+              onClick: handleOpenEquifaxDrawer,
             },
           ]
         : []),
     ],
-    [accessPpsrReports, open]
+    [collateralClass, handleOpenEquifaxDrawer, showEquifaxButton]
   );
 
   const handleTypeSelected = useCallback(
@@ -202,6 +202,7 @@ export const AddSecurity = () => {
           identifierType={identifierType}
         />
       )}
+      <EquifaxEnableIntegrationDrawer />
 
       {!!parentKindId && (
         <>

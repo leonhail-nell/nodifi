@@ -14,6 +14,7 @@ import {
   CreditInformation,
   Dependants,
   EditAddressDrawer,
+  EquifaxEnableIntegrationDrawer,
   EquifaxPersonReportDrawer,
   IdInformation,
   PageActions,
@@ -26,6 +27,7 @@ import {
   useApplicants,
   useApplicationType,
   useChangePersonRole,
+  useCurrentUser,
   useDeleteAddress,
   useModal,
   usePerson,
@@ -104,6 +106,7 @@ export const PeopleIndex = () => {
   });
   const { mutate: changePersonRole } = useChangePersonRole();
   const { mutate: deleteAddress } = useDeleteAddress();
+  const { data: currentUser } = useCurrentUser();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const applicants = useApplicants(application);
@@ -300,9 +303,10 @@ export const PeopleIndex = () => {
   const canRemoveFromApplication =
     applicants.isSuccess && greaterThanOneApplicant && allPeopleAreApplicants ? true : applicantIsNonBorrowingSpouse;
 
-  const hasAvailableReports = useMemo(() => {
-    return (person.data?.availableReports?.length ?? 0) > 0;
-  }, [person.data?.availableReports?.length]);
+  const hasEquifaxAccess = useMemo(
+    () => currentUser?.user?.defaultGroup?.canUseEquifax ?? false,
+    [currentUser?.user?.defaultGroup?.canUseEquifax]
+  );
 
   const [firstName, middleName, lastName, dateOfBirth, gender, driversLicenceNumber] = useWatch({
     control,
@@ -314,7 +318,7 @@ export const PeopleIndex = () => {
       'personalDetails.gender',
       'idInformation.driversLicence.licenceNumber',
     ],
-    disabled: !hasAvailableReports,
+    disabled: !hasEquifaxAccess,
   });
 
   const applyReportData = useMemo<EquifaxApplyPersonData>(() => {
@@ -410,13 +414,14 @@ export const PeopleIndex = () => {
               }
         }
       />
-      {hasAvailableReports && (
+      {hasEquifaxAccess && (
         <EquifaxPersonReportDrawer
           application={application}
           availableProducts={person.data?.availableReports ?? []}
           personData={applyReportData}
         />
       )}
+      <EquifaxEnableIntegrationDrawer />
     </>
   );
 };

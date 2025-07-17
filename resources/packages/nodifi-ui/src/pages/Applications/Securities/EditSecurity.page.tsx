@@ -6,6 +6,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   DeleteDialog,
+  EquifaxEnableIntegrationDrawer,
   EquifaxPPSRDrawer,
   NavigationBack,
   PageActions,
@@ -17,7 +18,14 @@ import {
   SecuritiesEditForm,
 } from '../../../components';
 import { Modal } from '../../../constants';
-import { useCheckPpsrAccess, useDeleteSecurity, useGetSecurity, useModal, useUpdateSecurity } from '../../../hooks';
+import {
+  useCheckPpsrAccess,
+  useDeleteSecurity,
+  useEquifaxIntegration,
+  useGetSecurity,
+  useModal,
+  useUpdateSecurity,
+} from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '../../../schemas';
 import { EquifaxThemeProvider } from '../../../themes';
@@ -33,7 +41,8 @@ export const EditSecurity = () => {
   const { mutate: deleteSecurity, isLoading: isDeletingSecurity } = useDeleteSecurity();
   const { addNotification } = useNotifications();
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
-  const [openPpsr] = useModal(Modal.EquifaxPPSRDrawer);
+  const { handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(Modal.EquifaxPPSRDrawer);
+
   const navigate = useNavigate();
 
   const methods = useForm<SecuritiesEditFormSchemaType>({
@@ -110,16 +119,16 @@ export const EditSecurity = () => {
 
   const securityActionsMap = useMemo(
     () => [
-      ...(accessPpsrReports
+      ...(collateralClass && showEquifaxButton
         ? [
             {
               label: 'Equifax PPSR',
-              onClick: openPpsr,
+              onClick: handleOpenEquifaxDrawer,
             },
           ]
         : []),
     ],
-    [accessPpsrReports, openPpsr]
+    [collateralClass, handleOpenEquifaxDrawer, showEquifaxButton]
   );
 
   const handleDelete = useCallback(() => {
@@ -193,6 +202,7 @@ export const EditSecurity = () => {
           identifierType={identifierType}
         />
       )}
+      <EquifaxEnableIntegrationDrawer />
 
       <PageActions
         primaryAction={{

@@ -34,7 +34,7 @@ class UserFeatureData
             quotes: (bool) ($user->userSetting?->can_select_quote),
             scenarios: (bool) $user->userSetting?->can_select_scenario,
             applicationForms: (bool) $user->userSetting?->can_use_application_forms,
-            equifax: (bool) $user->defaultGroup?->isEquifaxEnabled(),
+            equifax: filled($user->defaultGroup?->mycrm_id) || ($user->defaultGroup?->isEquifaxEnabled() ?: false),
             integrations: (bool) $user->userSetting?->can_select_integrations,
             internalUserFeatures: (bool) $user->isInternal(),
             newSubmitViaApi: $user->features()->active(NewSubmitViaApi::class),

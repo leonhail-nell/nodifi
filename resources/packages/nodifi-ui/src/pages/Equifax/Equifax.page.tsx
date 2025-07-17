@@ -18,8 +18,7 @@ import {
   PageTitle,
 } from '../../components';
 import { EquifaxReportRouteMap, EquifaxTabs, LenderResultsLogo, Modal, NodifiIntegrations } from '../../constants';
-import { useCurrentUser, useEmbed, useEquifaxEnable, useEquifaxProducts, useModal } from '../../hooks';
-import { useNotifications } from '../../providers';
+import { useCurrentUser, useEmbed, useEquifaxProducts, useModal } from '../../hooks';
 import { EquifaxThemeProvider } from '../../themes';
 import { palette as equifaxPalette } from '../../themes/equifax/palette';
 
@@ -27,12 +26,9 @@ export const EquifaxPage = () => {
   const location = useLocation();
   const { state } = location;
   const [tabValue, setTabValue] = useState(state?.tab ?? EquifaxTabs.AvailableReports);
-  const [open, close] = useModal(Modal.EquifaxEnableIntegrationModal);
-  const { addNotification } = useNotifications();
+  const [open] = useModal(Modal.EquifaxEnableIntegrationModal);
   const { isContext } = useEmbed();
   const navigate = useNavigate();
-
-  const { mutate: enableEquifax } = useEquifaxEnable();
   const { data: currentUser } = useCurrentUser();
   const { data: products } = useEquifaxProducts();
 
@@ -40,25 +36,6 @@ export const EquifaxPage = () => {
     () => currentUser?.user?.defaultGroup?.canUseEquifax,
     [currentUser?.user?.defaultGroup?.canUseEquifax]
   );
-
-  const handleSave = () => {
-    enableEquifax(undefined, {
-      onSuccess() {
-        addNotification({
-          title: 'Successfully enabled Equifax integration.',
-          severity: 'success',
-        });
-        close();
-      },
-      onError: () => {
-        addNotification({
-          title: 'Unauthorised, please ask a group owner to enable this feature.',
-          severity: 'error',
-        });
-        close();
-      },
-    });
-  };
 
   const handleNavigate = useCallback(
     (product: App.Equifax.Data.ProductData) => {
@@ -153,7 +130,7 @@ export const EquifaxPage = () => {
           </PageContent>
         )}
       </EquifaxThemeProvider>
-      <EquifaxEnableIntegrationDrawer canUseEquifax={canUseEquifax} onSave={handleSave} />
+      <EquifaxEnableIntegrationDrawer canUseEquifax={canUseEquifax} />
     </PageContainer>
   );
 };

@@ -68,7 +68,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Nodifi\Money\Money $purchase_payout_amount
  * @property-read \App\Nodifi\Money\Money $upfront_policies_amount
  * @property-read \App\Nodifi\Money\Money $financed_policies_amount
- * @property-read \App\Enums\Applications\ApplicationFormType $application_form_type
+ * @property-read \App\Enums\Applications\ApplicationFormType|null $application_form_type
  * @property-read float $actual_partner_split
  * @property string|null $name
  * @property string $display_name

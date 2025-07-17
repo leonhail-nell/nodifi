@@ -7,9 +7,7 @@ namespace App\ApplicationForms\People\Data\Responses;
 use App\Data\Data;
 use App\Equifax\Data\ProductData;
 use App\Equifax\Enums\Product;
-use App\Models\Application\Application;
 use App\Models\Application\Person;
-use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
@@ -36,26 +34,8 @@ class PersonData extends Data
             dependants: DependantsData::from($person),
             citizenshipInformation: CitizenshipInformationData::from($person),
             idInformation: IdInformationData::from($person),
-            creditInformation: CreditInformationData::from($person)
-        );
-    }
-
-    public static function fromPersonApplicationAndUser(Person $person, Application $application, User $user): self
-    {
-        return static::fromPerson($person)->withUserContext($application, $user);
-    }
-
-    private function withUserContext(Application $application, User $user): self
-    {
-        return new self(
-            id: $this->id,
-            applicationGuid: $this->applicationGuid,
-            personalDetails: $this->personalDetails,
-            dependants: $this->dependants,
-            citizenshipInformation: $this->citizenshipInformation,
-            idInformation: $this->idInformation,
-            creditInformation: $this->creditInformation,
-            availableReports: ($user->defaultGroup?->settings?->canUseEquifax ?: false)
+            creditInformation: CreditInformationData::from($person),
+            availableReports: filled($application = $person->application)
                 ? collect(Product::availableProductsForApplication($application, isPerson: true))
                     ->map(ProductData::fromProduct(...))
                     ->all()

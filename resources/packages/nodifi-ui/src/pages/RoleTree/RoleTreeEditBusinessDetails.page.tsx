@@ -4,6 +4,7 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   CommercialEntityForm,
+  EquifaxEnableIntegrationDrawer,
   PageActions,
   PageContainer,
   PageContent,
@@ -14,7 +15,7 @@ import {
 } from '../../components';
 import { EquifaxBusinessReportDrawer } from '../../components/Equifax/EquifaxBusinessReportDrawer.component';
 import { Modal } from '../../constants';
-import { useBusiness, useModal, useNode, useUpdateBusiness } from '../../hooks';
+import { useBusiness, useEquifaxIntegration, useNode, useUpdateBusiness } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { CommercialEntitySchemaType, commercialEntityFormSchema } from '../../schemas';
 import { EquifaxThemeProvider } from '../../themes';
@@ -34,6 +35,10 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
     onError: () => addNotification({ severity: 'error', title: 'Failed to save business details' }),
   });
   const { data: business, isSuccess, isFetching } = useBusiness(application, node.data?.entity.id);
+
+  const { hasEquifaxAccess, handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(
+    Modal.EquifaxBusinessReportDrawer
+  );
 
   const methods = useForm<CommercialEntitySchemaType>({
     resolver: zodResolver(commercialEntityFormSchema),
@@ -71,8 +76,6 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
     control,
   } = methods;
 
-  const [openEquifax] = useModal(Modal.EquifaxBusinessReportDrawer);
-
   const [legalEntityName, businessName, abn, acn] = useWatch({
     control,
     name: ['legalEntityName', 'businessName', 'abn', 'acn'],
@@ -95,22 +98,17 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
     )();
   }, [isDirty, handleSubmit, updateBusiness, application, node.data?.entity.id]);
 
-  const hasAvailableReports = useMemo(() => {
-    return (business?.availableReports?.length ?? 0) > 0;
-  }, [business?.availableReports?.length]);
-
   const businessActionsMap = useMemo(
-    () => [
-      ...(hasAvailableReports
+    () =>
+      showEquifaxButton
         ? [
             {
               label: 'Equifax Reports',
-              onClick: openEquifax,
+              onClick: handleOpenEquifaxDrawer,
             },
           ]
-        : []),
-    ],
-    [hasAvailableReports, openEquifax]
+        : [],
+    [handleOpenEquifaxDrawer, showEquifaxButton]
   );
 
   return (
@@ -131,13 +129,14 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
         </FormProvider>
       </PageContent>
 
-      {hasAvailableReports && (
+      {hasEquifaxAccess && (
         <EquifaxBusinessReportDrawer
           application={application}
           availableProducts={business?.availableReports ?? []}
           businessData={{ legalEntityName, businessName, abn, acn }}
         />
       )}
+      <EquifaxEnableIntegrationDrawer />
 
       <PageActions
         primaryAction={{

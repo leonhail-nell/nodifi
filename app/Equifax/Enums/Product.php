@@ -46,7 +46,8 @@ enum Product: string
             $application->application_form_type === ApplicationFormType::Commercial => [
                 self::CompanyFileCurrent,
                 self::CompanyBeneficialOwnership,
-            ]
+            ],
+            default => [],
         };
     }
 

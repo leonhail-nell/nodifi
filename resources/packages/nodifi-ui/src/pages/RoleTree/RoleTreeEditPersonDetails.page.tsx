@@ -5,6 +5,7 @@ import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   EditPersonDetails,
+  EquifaxEnableIntegrationDrawer,
   EquifaxPersonReportDrawer,
   PageActions,
   PageContainer,
@@ -15,7 +16,14 @@ import {
   UnsavedChangesDialog,
 } from '../../components';
 import { IdInformationDefaultValues, Modal } from '../../constants';
-import { useDeleteAddress, useModal, useNode, usePerson, usePersonAddresses, useUpdatePerson } from '../../hooks';
+import {
+  useDeleteAddress,
+  useEquifaxIntegration,
+  useNode,
+  usePerson,
+  usePersonAddresses,
+  useUpdatePerson,
+} from '../../hooks';
 import { useNotifications } from '../../providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../schemas';
 import { EquifaxThemeProvider } from '../../themes';
@@ -37,8 +45,9 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   const addresses = usePersonAddresses(application, node.data?.entity.id);
   const deleteAddress = useDeleteAddress();
   const { data: person, isSuccess, isFetching } = usePerson(application, node.data?.entity.id);
-
-  const [open] = useModal(Modal.EquifaxPersonReportDrawer);
+  const { hasEquifaxAccess, handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(
+    Modal.EquifaxPersonReportDrawer
+  );
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: {
@@ -113,22 +122,17 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     );
   };
 
-  const hasAvailableReports = useMemo(() => {
-    return (person?.availableReports?.length ?? 0) > 0;
-  }, [person?.availableReports?.length]);
-
   const peopleActionsMap = useMemo(
-    () => [
-      ...(hasAvailableReports
+    () =>
+      showEquifaxButton
         ? [
             {
               label: 'Equifax Reports',
-              onClick: open,
+              onClick: handleOpenEquifaxDrawer,
             },
           ]
-        : []),
-    ],
-    [hasAvailableReports, open]
+        : [],
+    [handleOpenEquifaxDrawer, showEquifaxButton]
   );
 
   const getIdInformation = useCallback(
@@ -169,7 +173,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
       'personalDetails.gender',
       'idInformation.driversLicence.licenceNumber',
     ],
-    disabled: !hasAvailableReports,
+    disabled: !hasEquifaxAccess,
   });
 
   const applyReportData = useMemo(() => {
@@ -250,13 +254,14 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
         </FormProvider>
       </PageContent>
 
-      {hasAvailableReports && (
+      {hasEquifaxAccess && (
         <EquifaxPersonReportDrawer
           application={application}
           availableProducts={person?.availableReports ?? []}
           personData={applyReportData}
         />
       )}
+      <EquifaxEnableIntegrationDrawer />
 
       <PageActions
         primaryAction={{

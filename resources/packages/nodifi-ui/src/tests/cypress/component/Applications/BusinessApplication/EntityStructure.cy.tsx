@@ -72,7 +72,7 @@ describe('Entity Structure', () => {
               ...currentUser.initial.user.defaultGroup,
               canUseEquifax: true,
             },
-            features: currentUser.initial.tenant.features,
+            features: currentUser.initial.user.features,
           },
         });
       }),
@@ -129,7 +129,7 @@ describe('Entity Structure', () => {
               ...currentUser.initial.user.defaultGroup,
               canUseEquifax: true,
             },
-            features: currentUser.initial.tenant.features,
+            features: currentUser.initial.user.features,
           },
         });
       }),

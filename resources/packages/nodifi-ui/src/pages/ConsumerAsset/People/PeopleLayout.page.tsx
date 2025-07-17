@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';
 import { PageContainer, PageHeader, PageTitle } from '../../../components';
 import { Modal } from '../../../constants';
-import { useApplicants, useApplication, useModal, usePerson } from '../../../hooks';
+import { useApplicants, useApplication, useEquifaxIntegration } from '../../../hooks';
 import { EquifaxThemeProvider } from '../../../themes';
 
 export const PeopleLayout = () => {
@@ -12,31 +12,24 @@ export const PeopleLayout = () => {
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
   const { data: applicants, isSuccess, isFetching } = useApplicants(application);
   const { data: applicationData } = useApplication(application);
-  const { data: personData } = usePerson(application, person);
-
-  const [open] = useModal(Modal.EquifaxPersonReportDrawer);
+  const { handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(Modal.EquifaxPersonReportDrawer);
 
   const canAddApplicant = useMemo(
     () => applicants && applicants?.length < 2 && !applicationData?.isCommercial,
     [applicants, applicationData?.isCommercial]
   );
 
-  const hasAvailableReports = useMemo(() => {
-    return (personData?.availableReports?.length ?? 0) > 0;
-  }, [personData?.availableReports?.length]);
-
   const peopleActionsMap = useMemo(
-    () => [
-      ...(hasAvailableReports
+    () =>
+      showEquifaxButton
         ? [
             {
               label: 'Equifax Reports',
-              onClick: open,
+              onClick: handleOpenEquifaxDrawer,
             },
           ]
-        : []),
-    ],
-    [hasAvailableReports, open]
+        : [],
+    [handleOpenEquifaxDrawer, showEquifaxButton]
   );
 
   const checkApplicantExists = useCallback(

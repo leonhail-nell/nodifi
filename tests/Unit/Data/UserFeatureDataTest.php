@@ -67,3 +67,19 @@ it('resolves false-ey features from a user', function () {
         ->internalUserFeatures->toBeFalse()
         ->applicationForms->toBeFalse();
 });
+
+it('resolves equifax access based on group crm_id or if enabled', function () {
+    $user = User::factory()
+        ->withDefaultGroup([
+            'mycrm_id' => '12324',
+        ])
+        ->create([
+            'email' => 'foo@bar.com.au',
+        ]);
+
+    $user->defaultGroup->settings->canUseEquifax = false;
+    $user->defaultGroup->save();
+
+    expect(UserFeatureData::fromUser($user))
+        ->equifax->toBeTrue();
+});

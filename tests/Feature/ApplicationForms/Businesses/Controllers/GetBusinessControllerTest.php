@@ -67,10 +67,7 @@ describe(GetBusinessController::class, function () {
             });
     });
 
-    it('returns available equifax reports where appropriate', function (Application $application, array $expectedReports): void {
-        $this->actor->defaultGroup->settings->canUseEquifax = true;
-        $this->actor->defaultGroup->save();
-
+    it('returns available equifax reports by default', function (Application $application, array $expectedReports): void {
         getJson(
             route('api.v2.applications.forms.businesses.show', [
                 'application' => $application->guid,

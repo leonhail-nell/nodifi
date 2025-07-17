@@ -295,6 +295,7 @@ export { useEquifaxGetApplyReport } from './Equifax/useEquifaxGetApplyReport';
 export { useEquifaxGetBeneficialOwnership } from './Equifax/useEquifaxGetBeneficialOwnership';
 export { useEquifaxGetPPSRDetails } from './Equifax/useEquifaxGetPPSRDetails';
 export { useEquifaxGetScoreSeekerReport } from './Equifax/useEquifaxGetScoreSeekerReport';
+export { useEquifaxIntegration } from './Equifax/useEquifaxIntegration';
 export { useEquifaxReports } from './Equifax/useEquifaxReports';
 export { useEquifaxRunBeneficialOwnership } from './Equifax/useEquifaxRunBeneficialOwnership';
 export { useEquifaxRunCompanyFileCurrent } from './Equifax/useEquifaxRunCompanyFileCurrent';

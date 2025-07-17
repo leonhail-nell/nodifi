@@ -66,7 +66,7 @@ class GroupData extends Data
             $group->settings->lenders->topSix,
             $group->settings->widget,
             $group->crm,
-            $group->settings->canSubmitCoPilot,
+            $group->isEquifaxEnabled(),
             filled($group->referralHub),
             $group->settings->canUseEquifax,
             $group->settings->showBrokerAcknowledgement,

@@ -18,6 +18,10 @@ describe('Equifax', () => {
           ...currentUser.initial,
           user: {
             ...currentUser.initial.user,
+            userSettings: {
+              ...currentUser.initial.user.userSettings,
+              canViewGroups: true,
+            },
             defaultGroup: {
               ...currentUser.initial.user.defaultGroup,
               canUseEquifax: true,
