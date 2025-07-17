@@ -1,5 +1,7 @@
 /// <reference types="@nodifi/types" />
 
+import { DefaultPrivacyLevel } from '@datadog/browser-rum';
+
 export interface DatadogRumConfig {
   applicationId: string;
   clientToken: string;
@@ -9,4 +11,8 @@ export interface DatadogRumConfig {
   sessionSampleRate?: number;
   sessionReplaySampleRate?: number;
   allowedTracingUrls?: RegExp[];
+  trackUserInteractions: boolean;
+  trackResources: boolean;
+  trackLongTasks: boolean;
+  defaultPrivacyLevel?: DefaultPrivacyLevel;
 }

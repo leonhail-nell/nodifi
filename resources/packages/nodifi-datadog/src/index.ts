@@ -8,3 +8,4 @@ export {
   resetInitializationState,
 } from './core/DatadogInitializer';
 export { debugDatadogConfig, monitorDatadogSessions } from './utils/debug';
+export { setDatadogUser } from './utils/setDatadogUser';

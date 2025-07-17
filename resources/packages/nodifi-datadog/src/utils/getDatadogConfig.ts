@@ -10,8 +10,12 @@ export const getDatadogConfig = (): DatadogRumConfig => {
       env: 'unknown',
       site: 'datadoghq.com',
       sessionSampleRate: 100,
-      sessionReplaySampleRate: 10,
+      sessionReplaySampleRate: 100,
       allowedTracingUrls: [],
+      trackUserInteractions: true,
+      trackResources: true,
+      trackLongTasks: true,
+      defaultPrivacyLevel: 'mask-user-input',
     };
   }
 
@@ -22,7 +26,11 @@ export const getDatadogConfig = (): DatadogRumConfig => {
     env: window.appConfig.datadogEnv ?? 'unknown',
     site: 'datadoghq.com',
     sessionSampleRate: 100,
-    sessionReplaySampleRate: 10,
+    sessionReplaySampleRate: 100,
+    trackUserInteractions: true,
+    trackResources: true,
+    trackLongTasks: true,
+    defaultPrivacyLevel: 'mask-user-input',
     allowedTracingUrls: [
       new RegExp(`^${window.appConfig.apiUrl || ''}`),
       new RegExp(`^${window.appConfig.authUrl || ''}`),

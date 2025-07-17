@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getAuthConfig } from "../utils/getAuthConfig";
+import { setDatadogUser } from "@nodifi/datadog";
 
 type UseAuthClientProps = {
   checkOnInit: boolean;
@@ -43,6 +44,7 @@ export const useAuthClient = ({
   const setUser = useCallback(
     (user: App.Data.UserData, authenticated: boolean = true) => {
       setSanctumState((prev) => ({ ...prev, user, authenticated }));
+      setDatadogUser({ currentUser: user });
     },
     [],
   );

@@ -186,6 +186,7 @@
       "name": "@nodifi/auth",
       "version": "1.0.1",
       "dependencies": {
+        "@nodifi/datadog": "*",
         "@nodifi/types": "*",
       },
       "devDependencies": {
