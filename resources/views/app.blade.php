@@ -23,7 +23,10 @@
     {
         "authUrl": "https://{{ request()->host() }}",
         "apiUrl": "https://{{ request()->host() }}/api/v2",
-        "appName": "Nodifi"
+        "appName": "Nodifi",
+        "feature": {
+          "enableWindowToken": {{config('features.enable_window_token.enabled', false) ? "true" : "false"}}
+        }
     }
     </script>
 
