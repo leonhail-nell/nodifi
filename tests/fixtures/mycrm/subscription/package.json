@@ -49,6 +49,7 @@
         },
         "address": {
           "postCode": "3207",
+          "streetAddress": "100 Collins Street",
           "streetNumber": "100",
           "streetName": "Collins",
           "streetType": "Street",

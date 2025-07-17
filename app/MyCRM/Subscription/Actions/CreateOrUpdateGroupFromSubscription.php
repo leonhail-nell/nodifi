@@ -61,7 +61,7 @@ final readonly class CreateOrUpdateGroupFromSubscription
             'enterprise_id' => $subscription->business->loanMarket ? 'loanmarket' : ($subscription->business->enterpriseId ?: null),
             'can_own_applications' => true,
             'group_type' => 'Organisation',
-            'address' => $subscription->address->addressLine1(),
+            'address' => $subscription->address->streetAddress,
             'suburb' => $subscription->address->suburb,
             'state' => AuState::fromName($subscription->address->state),
             'postcode' => $subscription->address->postCode,

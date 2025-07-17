@@ -45,6 +45,7 @@
         },
         "address": {
           "postCode": "3000",
+          "streetAddress": "35 Melbourne Victoria",
           "streetNumber": "35",
           "streetName": null,
           "streetType": null,

@@ -297,4 +297,16 @@ describe('it can process subscriptions from mycrm', function () {
         'Active User' => [true, 1],
         'Inactive User' => [false, 0],
     ]);
+
+    it('maps the group street address correctly', function () {
+        $data = test()->fixture('mycrm/subscription/package');
+
+        $subscription = Subscription::fromArray(data_get($data, 'data.attributes.input'));
+
+        app(CreateOrUpdateGroupFromSubscription::class)->__invoke($subscription);
+
+        expect(Group::firstWhere('mycrm_id', '27523'))
+            ->not()->toBeNull()
+            ->address->toBe('100 Collins Street');
+    });
 });

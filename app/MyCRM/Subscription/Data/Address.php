@@ -13,6 +13,7 @@ final readonly class Address
         public ?string $suburb = null,
         public ?string $state = null,
         public ?string $postCode = null,
+        public ?string $streetAddress = null,
     ) {}
 
     /**
@@ -27,6 +28,7 @@ final readonly class Address
             suburb: $address['suburb'],
             state: $address['state'],
             postCode: $address['postCode'],
+            streetAddress: $address['streetAddress'],
         );
     }
 
