@@ -116,3 +116,18 @@ it('returns whether the user default group has equifax access enabled', function
                 ->user->defaultGroup->canUseEquifax->toBeTrue();
         });
 });
+
+it('returns whether the user default group has co-pilot enabled', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $user->defaultGroup->settings->canSubmitCoPilot = true;
+    $user->defaultGroup->save();
+
+    $this
+        ->getJson(route('api.v2.users.current-user'), $this->authenticateAs($user->refresh()))
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->user->defaultGroup->canSubmitCoPilot->toBeTrue();
+        });
+});

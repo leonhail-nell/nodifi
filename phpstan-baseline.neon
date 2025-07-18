@@ -3106,11 +3106,6 @@ parameters:
 			path: app/Data/FullAddress.php
 
 		-
-			message: "#^Parameter \\#3 \\$slug of class App\\\\Data\\\\Groups\\\\GroupData constructor expects string, string\\|null given\\.$#"
-			count: 1
-			path: app/Data/Groups/GroupData.php
-
-		-
 			message: "#^Unsafe usage of new static\\(\\)\\.$#"
 			count: 1
 			path: app/Data/Groups/GroupListData.php

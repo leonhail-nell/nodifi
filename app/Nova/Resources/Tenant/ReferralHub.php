@@ -117,10 +117,6 @@ class ReferralHub extends Resource
                 ->default(false)
                 ->required(),
 
-            Boolean::make('Trigger Assister Submission')
-                ->default(false)
-                ->required(),
-
             Boolean::make('Only Enterprise Accessible')
                 ->default(false)
                 ->required(),
