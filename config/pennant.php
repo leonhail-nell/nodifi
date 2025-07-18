@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'default' => env('PENNANT_STORE', 'array'),
+    'default' => env('PENNANT_STORE', 'database'),
 
     /*
     |--------------------------------------------------------------------------
