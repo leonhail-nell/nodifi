@@ -554,6 +554,8 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                 Route::prefix('document-collection')->name('document-collection.')->group(function () {
                     Route::get('/', DocumentCollection\GetDocumentCollectionRequestsController::class)->name('index');
+                    Route::post('/', DocumentCollection\CreateDocumentCollectionRequestsController::class)->name('store');
+                    Route::patch('/{documentCollectionRequest}', DocumentCollection\UpdateDocumentCollectionRequestsController::class)->name('update');
                 });
             });
         });

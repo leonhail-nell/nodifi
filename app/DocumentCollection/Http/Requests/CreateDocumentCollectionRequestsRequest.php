@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\DocumentCollection\Http\Requests;
+
+use App\DocumentCollection\Rules\Ruleset;
+use App\Models\Application\Person;
+use App\Rules\AustralianPhone;
+use Illuminate\Validation\Rule;
+
+/**
+ * @property-read \App\Models\Application\Application $application
+ */
+final class CreateDocumentCollectionRequestsRequest extends PersistDocumentCollectionRequestsRequest
+{
+    public function rules(): array
+    {
+        return [
+            'recipient' => [
+                'required',
+                'string',
+                Rule::when($this->hasRecipientPerson(), [
+                    Rule::exists(Person::class, 'id')->where('application_id', $this->application->id),
+                ]),
+                Rule::when($this->hasRecipientEmail(), [
+                    'email:strict',
+                ]),
+                Rule::when($this->hasRecipientPhone(), [
+                    new AustralianPhone(),
+                ]),
+            ],
+            'isExternal' => [
+                'required',
+                'bool',
+            ],
+            'sendToPhone' => [
+                'required',
+                'bool',
+            ],
+            ...Ruleset::subjects($this->application),
+        ];
+    }
+
+    public function hasRecipientPerson(): bool
+    {
+        return ! $this->boolean('isExternal');
+    }
+
+    public function hasRecipientEmail(): bool
+    {
+        return $this->boolean('isExternal') && ! $this->boolean('sendToPhone');
+    }
+
+    public function hasRecipientPhone(): bool
+    {
+        return $this->boolean('isExternal') && $this->boolean('sendToPhone');
+    }
+}
