@@ -45,6 +45,11 @@ export const initializeRum = async (): Promise<boolean> => {
       return false;
     }
 
+    if (datadogRum.getUser().id !== undefined) {
+      console.warn('DataDog RUM: User already set, skipping initialization');
+      return false;
+    }
+
     datadogRum.init({
       applicationId: config.applicationId,
       clientToken: config.clientToken,
