@@ -31,7 +31,9 @@ class GetReferralHubGroups
             ->defaultGroup
             ->referralHub
             ->agreements()
-            ->active()->get()
+            ->active()
+            ->with('group')
+            ->get()
             ->map->group;
 
         return $referralAgreementsGroups;
