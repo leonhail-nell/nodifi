@@ -6,7 +6,6 @@ namespace App\Data\Applications;
 
 use App\Data\Data;
 use App\Enums\Applications\ApplicationFormType;
-use App\Features\BankStatements;
 use App\Features\DocumentCollection;
 use App\Models\Application\Application;
 use App\User;
@@ -19,6 +18,7 @@ class ApplicationUserContext extends Data
         public bool $isCoPilotReferredBy,
         public bool $isEditApplicationDisabled,
         public bool $isBankStatementsAvailable,
+        public bool $isBankStatementsDisabled,
         public bool $isDocumentCollectionAvailable,
         public bool $canUpdateApplicationOwner = false,
     ) {}
@@ -31,9 +31,8 @@ class ApplicationUserContext extends Data
             isCoPilotReferredBy: $isCoPilotReferredBy,
             isEditApplicationDisabled: $application->isLocked() && $isCoPilotReferredBy,
             isBankStatementsAvailable: (! $application->isCoPilot())
-                && $application->application_form_type !== ApplicationFormType::Commercial
-                && filled($application->group?->mycrm_id)
-                && $user->features()->active(BankStatements::class),
+                && $application->application_form_type !== ApplicationFormType::Commercial,
+            isBankStatementsDisabled: blank($application->group?->mycrm_id),
             isDocumentCollectionAvailable: (! $application->isCoPilot())
                 && $application->application_form_type !== ApplicationFormType::Commercial
                 && $user->features()->active(DocumentCollection::class),

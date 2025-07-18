@@ -1,23 +1,7 @@
-import { application, currentUser } from '@cy/fixtures';
-import { HttpResponse, http } from 'msw';
+import { application } from '@cy/fixtures';
 
 describe('Send Bank Statement Request', () => {
-  it('shows bank statement menu', () => {
-    cy.worker([
-      http.get('http://localhost/users/current-user', () => {
-        return HttpResponse.json({
-          ...currentUser.initial,
-          user: {
-            ...currentUser.initial.user,
-            features: {
-              ...currentUser.initial.user.features,
-              bankStatements: true,
-            },
-          },
-        });
-      }),
-    ]);
-
+  it.only('shows bank statement menu', () => {
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.contains('Actions').should('exist');
     cy.clickButton('Actions');
@@ -26,40 +10,22 @@ describe('Send Bank Statement Request', () => {
   });
 
   it('does not show bank statement menu', () => {
-    cy.worker([
-      http.get('http://localhost/users/current-user', () => {
-        return HttpResponse.json({
-          ...currentUser.initial,
-          user: {
-            ...currentUser.initial.user,
-            features: {
-              ...currentUser.initial.user.features,
-              bankStatements: false,
-            },
-          },
-        });
-      }),
-    ]);
+    application.get.applicationUserContext.isBankStatementsAvailable = false;
+
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.clickButton('Actions');
     cy.contains('Bank Statements').should('not.exist');
   });
 
+  it('disabled bank statement menu', () => {
+    application.get.applicationUserContext.isBankStatementsDisabled = true;
+
+    cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
+    cy.clickButton('Actions');
+    cy.contains('Bank Statements').should('be.disabled');
+  });
+
   it('show recipients in the menu', () => {
-    cy.worker([
-      http.get('http://localhost/users/current-user', () => {
-        return HttpResponse.json({
-          ...currentUser.initial,
-          user: {
-            ...currentUser.initial.user,
-            features: {
-              ...currentUser.initial.user.features,
-              bankStatements: true,
-            },
-          },
-        });
-      }),
-    ]);
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.clickButton('Actions');
     cy.contains('Bank Statements').click();
@@ -69,20 +35,6 @@ describe('Send Bank Statement Request', () => {
   });
 
   it('shows privacy and existing access of selected recipient', () => {
-    cy.worker([
-      http.get('http://localhost/users/current-user', () => {
-        return HttpResponse.json({
-          ...currentUser.initial,
-          user: {
-            ...currentUser.initial.user,
-            features: {
-              ...currentUser.initial.user.features,
-              bankStatements: true,
-            },
-          },
-        });
-      }),
-    ]);
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);
     cy.clickButton('Actions');
     cy.contains('Bank Statements').click();

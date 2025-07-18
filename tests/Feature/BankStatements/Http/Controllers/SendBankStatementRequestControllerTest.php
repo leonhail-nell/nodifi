@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\BankStatements\Http\Controllers\SendBankStatementRequestController;
 use App\BankStatements\Notifications\BankStatementsRequested;
-use App\Features\BankStatements;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
@@ -70,8 +69,6 @@ describe(SendBankStatementRequestController::class, function () {
 
     it('saves bank statement request', function () {
         Passport::actingAs($this->actor);
-
-        $this->actor->features()->activate(BankStatements::class);
 
         $anotherDirector = Person::factory()
             ->director()

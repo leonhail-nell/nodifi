@@ -28,7 +28,6 @@ it('returns_the_user', function () {
                 'integrations' => false,
                 'internalUserFeatures' => true,
                 'newSubmitViaApi' => false,
-                'bankStatements' => false,
                 'canCreateReferral' => false,
             ],
         ]);

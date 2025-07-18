@@ -58,7 +58,8 @@
     "applicationUserContext": {
       "isCoPilotReferredBy": false,
       "isEditApplicationDisabled": false,
-      "isBankStatementsAvailable": true
+      "isBankStatementsAvailable": true,
+      "isBankStatementsDisabled": false
     },
     "loan": {
       "id": "242858332650815488",

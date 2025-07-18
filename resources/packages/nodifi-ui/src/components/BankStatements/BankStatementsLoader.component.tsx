@@ -10,5 +10,9 @@ export const BankStatementsLoader = ({ children }: BankStatementsLoaderProps) =>
   const { application } = useParams();
   const { data, isSuccess } = useApplication(application, { useErrorBoundary: true });
 
-  return isSuccess && data?.applicationUserContext?.isBankStatementsAvailable ? children : null;
+  return isSuccess &&
+    data?.applicationUserContext?.isBankStatementsAvailable &&
+    !data?.applicationUserContext?.isEditApplicationDisabled
+    ? children
+    : null;
 };

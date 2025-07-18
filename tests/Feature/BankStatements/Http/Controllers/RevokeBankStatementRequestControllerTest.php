@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\BankStatements\Enums\StatementPeriod;
 use App\BankStatements\Http\Controllers\RevokeBankStatementRequestController;
-use App\Features\BankStatements;
 use App\Models\Application\Application;
 use App\Models\Application\BankStatementRequest;
 use App\Models\Application\Business;
@@ -86,8 +85,6 @@ describe(RevokeBankStatementRequestController::class, function () {
 
     it('revokes bank statement request', function () {
         Passport::actingAs($this->actor);
-
-        $this->actor->features()->activate(BankStatements::class);
 
         postJson(route('api.v2.applications.enablement.bank-statements.revoke', [
             'application' => $this->application->guid,

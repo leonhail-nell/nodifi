@@ -206,13 +206,13 @@ export const ApplicationHeaderMenu = ({
         onClick: handleSendPrivacyAndCreditGuide,
         icon: <PrivacyTipOutlinedIcon />,
       },
-      ...(currentUser?.user?.features?.bankStatements
+      ...(applicationData?.applicationUserContext?.isBankStatementsAvailable
         ? [
             {
               label: 'Bank Statements',
               onClick: handleSendBankStatementRequest,
               icon: <AccountBalanceOutlinedIcon />,
-              disabled: !applicationData?.applicationUserContext?.isBankStatementsAvailable,
+              disabled: applicationData?.applicationUserContext?.isBankStatementsDisabled,
             },
           ]
         : []),
@@ -304,6 +304,7 @@ export const ApplicationHeaderMenu = ({
     applicationData?.applicationUserContext?.isEditApplicationDisabled,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
     applicationData?.applicationUserContext?.isBankStatementsAvailable,
+    applicationData?.applicationUserContext?.isBankStatementsDisabled,
     applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
     applicationData?.complianceDocumentType,
     applicationData?.loan?.financeForBusiness,
@@ -319,7 +320,6 @@ export const ApplicationHeaderMenu = ({
     handleSubmitCoPilotApplication,
     currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
     handleRedirectBugReport,
-    currentUser?.user?.features?.bankStatements,
     handleSendBankStatementRequest,
     handleClientDocumentRequest,
   ]);

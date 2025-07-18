@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\Features\BankStatements;
 use App\Features\NewSubmitViaApi;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -22,7 +21,6 @@ class UserFeatureData
         public bool $integrations,
         public bool $internalUserFeatures,
         public bool $newSubmitViaApi,
-        public bool $bankStatements,
         public bool $canCreateReferral,
     ) {}
 
@@ -38,7 +36,6 @@ class UserFeatureData
             integrations: (bool) $user->userSetting?->can_select_integrations,
             internalUserFeatures: (bool) $user->isInternal(),
             newSubmitViaApi: $user->features()->active(NewSubmitViaApi::class),
-            bankStatements: $user->features()->active(BankStatements::class),
             canCreateReferral: $user->canCreateDirectReferral(),
         );
     }
