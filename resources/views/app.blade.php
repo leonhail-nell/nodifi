@@ -24,9 +24,10 @@
         "authUrl": "https://{{ request()->host() }}",
         "apiUrl": "https://{{ request()->host() }}/api/v2",
         "appName": "Nodifi",
-        "feature": {
-          "enableWindowToken": {{config('features.enable_window_token.enabled', false) ? "true" : "false"}}
-        }
+        "datadogEnv": "{{app()->environment()}}",
+        "datadogApplicationId": "4721e2a5-7db4-431f-b08b-dc367ccc675f",
+        "datadogClientToken": "pubb3bf8dfda1f3aca4e1a4c10f698afae7",
+        "datadogService": "inertia-frontend"
     }
     </script>
 

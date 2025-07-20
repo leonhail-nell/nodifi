@@ -7,7 +7,7 @@ declare global {
       authUrl: string;
       apiUrl: string;
       appName: string;
-      datadogEnv?: "prod" | "staging" | "dev";
+      datadogEnv?: "production" | "staging" | "dev";
       datadogService?: string;
       datadogApplicationId?: string;
       datadogClientToken?: string;

@@ -4,25 +4,27 @@ import { router } from '@inertiajs/core';
 import { nextTick } from 'process';
 
 export const datadog = () => {
-  if (import.meta.env.VITE_APP_VERSION === undefined || import.meta.env.MODE !== 'production') {
+  if (typeof window === 'undefined' || !window.appConfig || window.appConfig.datadogEnv !== 'production') {
     return;
   }
 
   datadogRum.init({
-    applicationId: '4721e2a5-7db4-431f-b08b-dc367ccc675f',
-    clientToken: 'pubb3bf8dfda1f3aca4e1a4c10f698afae7',
+    applicationId: window.appConfig.datadogApplicationId ?? '',
+    clientToken: window.appConfig.datadogClientToken ?? '',
     site: 'datadoghq.com',
-    service: 'inertia-frontend',
-    env: import.meta.env.VITE_DATADOG_ENV,
-    version: import.meta.env.VITE_APP_VERSION,
+    service: window.appConfig.datadogService ?? 'unknown',
+    env: window.appConfig.datadogEnv ?? 'unknown',
     sessionSampleRate: 100,
     sessionReplaySampleRate: 100,
     trackUserInteractions: true,
     trackResources: true,
     trackLongTasks: true,
     defaultPrivacyLevel: 'mask-user-input',
-    allowedTracingUrls: [/https:\/\/.*\.nodifi.cloud\/api.+/],
     usePartitionedCrossSiteSessionCookie: true,
+    allowedTracingUrls: [
+      new RegExp(`^${window.appConfig.apiUrl || ''}`),
+      new RegExp(`^${window.appConfig.authUrl || ''}`),
+    ].filter(Boolean),
     // ...(import.meta.env.VITE_DATADOG_PROXY_URL
     //   ? { proxy: ({ path, parameters }) => `${import.meta.env.VITE_DATADOG_PROXY_URL}${path}?${parameters}` }
     //   : {}),

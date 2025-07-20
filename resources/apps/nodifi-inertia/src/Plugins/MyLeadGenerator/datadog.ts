@@ -5,6 +5,11 @@ export const datadog = () => {
     return;
   }
 
+  if (datadogRum.getUser().id !== undefined) {
+    // Prevent re-initialization if already set
+    return;
+  }
+
   datadogRum.init({
     applicationId: 'f904eaf2-9d32-498a-afb8-e5df38ea7a35',
     clientToken: 'pub8a79a005b3d4d6f0626768a285997e45',
