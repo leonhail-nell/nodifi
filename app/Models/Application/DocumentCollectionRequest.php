@@ -110,6 +110,15 @@ class DocumentCollectionRequest extends Model
         );
     }
 
+    public function revoke(): self
+    {
+        $this->update([
+            'revoked_at' => Date::now(),
+        ]);
+
+        return $this;
+    }
+
     public function routeNotificationForMail(): array
     {
         if ($this->is_for_custom_recipient) {
