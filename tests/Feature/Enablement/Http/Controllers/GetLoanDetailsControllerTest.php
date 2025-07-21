@@ -310,7 +310,7 @@ it('returns an amortisation schedule', function () {
         );
 });
 
-it('fails gracefully if an amortisation schedule cannot be generated due to invalid input', function () {
+it('still returns an amortisation schedule with 0% interest rate', function () {
     $application = Application::factory()
         ->owned($actor = test()->resolveActor('user'))
         ->amortisation()
@@ -329,8 +329,8 @@ it('fails gracefully if an amortisation schedule cannot be generated due to inva
     ]))
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())
-            ->isAmortisationSuccessful->toBeFalse()
-            ->amortisationOutput->toBeNull()
+            ->isAmortisationSuccessful->toBeTrue()
+            ->amortisationOutput->not->toBeNull()
         );
 });
 

@@ -139,13 +139,15 @@ class AmortisationCalculator
             return;
         }
 
-        $this->effectiveRatePerPeriod = BigDecimal::of(Finance::rate(
+        $effectiveRatePerPeriod = Finance::rate(
             periods: $this->periodCount,
             payment: $this->standardPayment->toFloat(),
             present_value: $this->input->financedAmountExBrokerage->negated()->toFloat(),
             future_value: $this->input->balloon->amount->toFloat(),
             beginning: $this->input->paymentTerm->isInAdvance(),
-        ));
+        );
+
+        $this->effectiveRatePerPeriod = BigDecimal::of(is_nan($effectiveRatePerPeriod) ? 0 : $effectiveRatePerPeriod);
 
         $this->effectiveRate = $this->effectiveRatePerPeriod
             ->multipliedBy($this->input->paymentFrequency->annualMultiplier())

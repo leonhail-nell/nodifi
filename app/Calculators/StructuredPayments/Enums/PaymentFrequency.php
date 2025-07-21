@@ -85,7 +85,7 @@ enum PaymentFrequency: string
             self::Quarterly => Values\Frequency::quarterly(),
             self::HalfYearly => Values\Frequency::halfYearly(),
             self::Annual => Values\Frequency::annual(),
-            self::Structured => Values\Frequency::monthly(),
+            self::Structured => Values\Frequency::structured(),
         };
     }
 }

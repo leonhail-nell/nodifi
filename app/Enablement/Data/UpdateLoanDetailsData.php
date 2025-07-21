@@ -10,6 +10,7 @@ use App\Enablement\Enums\BrokerageMethod;
 use App\Enablement\Http\Requests\UpdateLoanDetailsRequest;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
+use App\Enums\GstMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\Lender;
@@ -253,10 +254,13 @@ final class UpdateLoanDetailsData
             loanReference: $this->loanReference,
             lenderNotes: $this->lenderNotes,
             saleType: $this->saleType,
-            brokerageMethod: $this->brokerageMethod,
-            brokerageAmountIncGst: $this->brokerageAmountIncGst,
-            brokerageAmountExGst: $this->brokerageAmountExGst,
-            brokeragePercentageExGst: $this->brokeragePercentageExGst,
+            brokerageMethod: BrokerageMethod::fromFinancialMethodAndGstMethod(
+                gstMethod: GstMethod::ExGst,
+                financialMethod: $input->brokerageMethod,
+            ),
+            brokerageAmountIncGst: $input->brokerageAmount->add($input->brokerageGst),
+            brokerageAmountExGst: $input->brokerageAmount,
+            brokeragePercentageExGst: $input->brokeragePercentage,
             requiredLoanAmount: $input->fundingAmount,
             paymentTerm: $input->periods,
             balloon: $input->balloon,

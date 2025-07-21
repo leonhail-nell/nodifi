@@ -8,6 +8,7 @@ use App\Calculators\StructuredPayments\Data\AmortisationFormData;
 use App\Calculators\StructuredPayments\Data\Input\FixedPayment;
 use App\Calculators\StructuredPayments\Enums\PaymentFrequency;
 use App\Enablement\Data\UpdateLoanDetailsData;
+use App\Enablement\Enums\BrokerageMethod;
 use App\Enums\Applications\ProductType;
 use App\Enums\FinancialMethod;
 use App\Enums\GstMethod;
@@ -184,6 +185,10 @@ it('maps values from a loan calculator', function () {
         ->balloon->method->toBe(FinancialMethod::Dollar)
         ->balloon->percentage->toFloat()->toBe(0.1502505)
         ->balloon->amount->toFloat()->toBe(10000.0)
+        ->brokerageMethod->toBe(BrokerageMethod::ExGstDollar)
+        ->brokerageAmountExGst->toFloat()->toBe(2_000.00)
+        ->brokerageAmountIncGst->toFloat()->toBe(2_200.00)
+        ->brokeragePercentageExGst->toFloat()->toBe(0.0)
         ->baseRate->toBe(8.54)
         ->loanRate->toBe(11.14)
         ->itcApplies->toBeTrue()

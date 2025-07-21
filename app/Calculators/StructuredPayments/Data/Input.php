@@ -219,9 +219,11 @@ final readonly class Input
 
     private function calculateBalloon(): void
     {
-        $this->balloon = FixedPayment::amount(
+        $this->balloon = FixedPayment::forMethod(
+            method: $this->balloonMethod,
             amount: $this->balloonAmount,
             ofAmount: $this->financedAmountExBrokerage,
+            percentage: $this->balloonPercentage,
         );
 
         $this->balloonExInterest = $this->balloon->amount->dividedBy(

@@ -64,6 +64,25 @@ describe('calculate amortisation rates', function () {
         'Advance' => [fn () => PaymentTerm::inAdvance(), 0.0974633],
     ]);
 
+    it('zeroes the effective rate rather than returning a NAN', function () {
+        // This input produces a `Finance::rate()` output of `NAN` due to the zero interest rate.
+        $calculator = new AmortisationCalculator(
+            input: new Input(
+                type: ProductType::ChattelMortgageSSA,
+                annualInterestRate: 0.00,
+                paymentFrequency: PaymentFrequency::Monthly,
+                periods: 60,
+                paymentTerm: PaymentTerm::inAdvance(),
+                balloonMethod: FinancialMethod::Dollar,
+                balloonAmount: Money::make(0),
+                fundingAmount: Money::make(30_000),
+                brokerageAmount: Money::make(0),
+            )
+        );
+
+        expect($calculator)->effectiveRate->toFloat()->toBe(0.00);
+    });
+
     it('accounts for financed fees when calculating effective rate', function () {
         $input = new Input(
             type: ProductType::ChattelMortgageSSA,
