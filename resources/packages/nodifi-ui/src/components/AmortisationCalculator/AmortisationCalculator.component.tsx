@@ -111,10 +111,19 @@ export const AmortisationCalculator = ({
     name: 'structuredPayments',
   });
 
-  const [type, wholesaleRate, paymentFrequency, brokerageAmount] = useWatch({
-    control,
-    name: ['type', 'wholesaleRate', 'paymentFrequency', 'brokerage.amount'],
-  });
+  const [type, wholesaleRate, paymentFrequency, brokerageAmount, estimatedSettlementDate, paymentTerms, term] =
+    useWatch({
+      control,
+      name: [
+        'type',
+        'wholesaleRate',
+        'paymentFrequency',
+        'brokerage.amount',
+        'estimatedSettlementDate',
+        'paymentTerms',
+        'term',
+      ],
+    });
 
   const handleLenderChange = useCallback(
     (slug: string) => {
@@ -255,6 +264,20 @@ export const AmortisationCalculator = ({
   }, [results?.regularPayment.value, results?.repaymentExGst.value, type]);
 
   useEffect(() => {
+    if (
+      !structuredPaymentPeriods.length &&
+      paymentFrequency === 'Structured' &&
+      estimatedSettlementDate &&
+      term &&
+      paymentTerms
+    ) {
+      onSetStructuredPayments({
+        estimatedSettlementDate,
+        term,
+        paymentTerms,
+      });
+    }
+
     const formWatch = watch(
       (
         {
@@ -344,7 +367,16 @@ export const AmortisationCalculator = ({
     );
 
     return () => formWatch.unsubscribe();
-  }, [onSetStructuredPayments, setValue, watch]);
+  }, [
+    onSetStructuredPayments,
+    setValue,
+    watch,
+    estimatedSettlementDate,
+    term,
+    paymentTerms,
+    paymentFrequency,
+    structuredPaymentPeriods,
+  ]);
 
   return (
     <>

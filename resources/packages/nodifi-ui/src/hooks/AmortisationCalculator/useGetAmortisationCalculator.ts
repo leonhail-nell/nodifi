@@ -33,7 +33,7 @@ export const useGetAmortisationCalculator = (application?: string, calculator?: 
       clientApi.get<GetAmortisationCalculatorResponse>(
         `/calculators/${application}/structured-payments/${calculator ?? 'for-loan'}`
       ),
-    enabled: !!application,
+    enabled: !!application && !!calculator,
     select: transformRequest,
   });
 };
