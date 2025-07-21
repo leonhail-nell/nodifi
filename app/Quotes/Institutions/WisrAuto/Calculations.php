@@ -311,14 +311,9 @@ class Calculations implements Definitions
         return $this->getRequestedRate();
     }
 
-    public function getMaxBrokerage()
-    {
-        return ($this->input['credit_score_range'] > 834 || $this->actual_term === 36) ? 0.05 : 0.04;
-    }
-
     public function getMaxBrokerageIncGST()
     {
-        return $this->input['amount_required'] * $this->getMaxBrokerage();
+        return $this->input['amount_required'] * self::MAX_BROKERAGE_PERCENTAGE;
     }
 
     public function getActualBrokerageInc()

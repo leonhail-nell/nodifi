@@ -24,6 +24,8 @@ interface Definitions
 
     public const float PRIVATE_SALE_LEASE_BACK_CHATTEL_MORTGAGE_FEE = 790;
 
+    public const float PROMO_RATE = 6.89;
+
     /** @var array<string, float> */
     public const array RATE_LOADINGS = [
         'Director Score < 500' => 2.0,

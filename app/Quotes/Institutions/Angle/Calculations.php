@@ -2,6 +2,7 @@
 
 namespace App\Quotes\Institutions\Angle;
 
+use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
@@ -173,7 +174,7 @@ class Calculations implements Definitions
 
     public function getNaf()
     {
-        return $this->getNafBeforeFees() + $this->getActualBrokerFee();
+        return $this->getNafBeforeFees() + $this->getActualBrokerFee() + $this->getTotalActualLenderFees();
     }
 
     public function getDepositPercent()
@@ -239,8 +240,6 @@ class Calculations implements Definitions
         $gstTerm = $this->input['gst_registered_term'];
 
         return match (true) {
-            $this->isBirthdaySpecial() && $this->getAssetCategory() === 'MV & Primary (Property Owner)' => 'Birthday Special',
-            $this->isAPlusEligible() => 'A+ Rate',
             $abnTerm < 2 && $abnTerm > 0 => 'ABN < 2 - EOT 15',
             $abnTerm >= 2 && $gstTerm < 1 => 'ABN >2years, <1 or no GST',
             $this->getAdjustedAgeEOT() <= 10 => 'ABN >2 - EOT 10',
@@ -285,12 +284,18 @@ class Calculations implements Definitions
 
     public function getBaseRate()
     {
+        [$assetCategory, $age] = match (true) {
+            $this->isBirthdaySpecial() => ['MV & Primary (Non Property Owner)', 'Birthday Special'],
+            $this->isAPlusEligible() => ['MV & Primary (Non Property Owner)', 'A+ Rate'],
+            default => [$this->getAssetCategory(), $this->getRateColumn()],
+        };
+
         $rate = AngleBaseRate::where([
-            'asset_category' => $this->getAssetCategory(),
-            'age' => $this->getRateColumn(),
+            'asset_category' => $assetCategory,
+            'age' => $age,
         ])->value('rate') ?: 0;
 
-        return $rate > 0 ? $rate + $this->getRateDiscount() : 0;
+        return $rate > 0 ? $rate + $this->getRateDiscount() : 0.0;
     }
 
     public function getBrokerageLoading()
@@ -411,8 +416,14 @@ class Calculations implements Definitions
 
     public function getRateDiscount(): float
     {
-        return ($this->isAPlusEligible() || $this->isBirthdaySpecial())
-            && ($this->getNaf() > 300000) ? static::RATE_DISCOUNT : 0.0;
+        if (! $this->isAPlusEligible() && ! $this->isBirthdaySpecial()) {
+            return 0.0;
+        }
+
+        return ($this->getNaf() > 300000
+            && IncomeVerificationMethod::tryFrom($this->input->businessIncomeVerificationMethod)?->isFullDocumentation())
+                ? static::RATE_DISCOUNT
+                : 0.0;
     }
 
     // A+ Eligibility
@@ -483,30 +494,11 @@ class Calculations implements Definitions
 
         $variables['requested'] = ((InputHelper::checkInputValue($this->input, 'brokerage_amount')) ? $this->input['brokerage_amount'] / $this->getNafBeforeFees() : 0) * 100;
 
-        $variables['adjusted_requested'] = $this->getAdjustedRequested($variables['requested']);
-
-        $variables['actual'] = min($variables['max_brokerage'], $variables['adjusted_requested']);
+        $variables['actual'] = min($variables['max_brokerage'], $variables['requested']);
 
         $variables['brokerage'] = $variables['actual'] / 100 * $this->getNafBeforeFees();
 
         return $variables;
-    }
-
-    private function getAdjustedRequested($requested)
-    {
-        if ($requested > 8) {
-            return 8;
-        }
-
-        for ($i = 7; $i > 0; $i--) {
-            if (round($requested, 2) >= $i) {
-                return $i;
-            }
-        }
-
-        if ($requested < 1) {
-            return 0;
-        }
     }
 
     private function getAsPercentage()

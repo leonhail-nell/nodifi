@@ -34,16 +34,25 @@ describe(Calculations::class, function () {
         'No GST registration date' => [null, ProductType::Accelerate],
     ]);
 
-    it('correctly gets rate loading add ons', function (string $vendorType, float $expected) {
+    it('correctly gets rate loading add ons', function (
+        string $vendorType,
+        string $subAssetType,
+        int $year,
+        float $expected,
+    ) {
         $azora = new Calculations(Input::fromArray([
             'vendor_type' => $vendorType,
+            'sub_asset_type' => $subAssetType,
+            'vehicle_year' => $year,
         ]));
 
         expect($azora->getRateLoadings())->toBe($expected);
     })->with([
-        'Non-Dealer vendor type' => ['Private Sale', 1.0],
-        'Dealer vendor type' => ['Dealer', 0.0],
-        'No inputs' => ['', 1.0],
+        'Non-Dealer vendor type' => ['Private Sale', '', 0, 1.0],
+        'Dealer vendor type' => ['Dealer', '', 0, 0.0],
+        'Trailer Trucks with gt 20 years age' => ['Private Sale', 'Trailer (truck)', 2001, -.5],
+        'Trailer Trucks with lt 20 years age' => ['Private Sale', 'Trailer (truck)', 2023, 1.0],
+        'No inputs' => ['', '', 0, 1.0],
     ]);
 
     it('correctly gets the asset type', function (

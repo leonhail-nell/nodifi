@@ -95,4 +95,24 @@ describe(Dynamoney::class, function () {
         expect($dynamoney->getBrokerageLoading('lender_rate'))
             ->toBe(10.04);
     });
+
+    it('qualifies promo rate', function (
+        int $gst,
+        string $assetType,
+        string $subAssetType,
+        bool $expected,
+    ) {
+        $dynamoney = new Calculations(Input::fromArray([
+            'gst_registered_term' => $gst,
+            'asset_type' => $assetType,
+            'sub_asset_type' => $subAssetType,
+        ]));
+
+        expect($dynamoney->qualifiesForPromoRate())
+            ->toBe($expected);
+    })->with([
+        'Happy inputs' => [6, 'Motor Vehicle', '', true],
+        'Bad inputs' => [4, 'Motor Vehicle', '', false],
+        'No inputs' => [0, '', '', false],
+    ]);
 });

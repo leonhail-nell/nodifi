@@ -109,7 +109,7 @@ describe('Wisr consumer scenarios', function () {
                 'customer-rate' => 15.49,
                 'term-in-months' => 60,
                 'monthly-payment' => 540.74,
-                'commission-inc-gst' => 600.0,
+                'commission-inc-gst' => 750.0,
                 'bank-fees' => 570.0,
                 'broker-fee' => 1_500.0,
             ])->etc());

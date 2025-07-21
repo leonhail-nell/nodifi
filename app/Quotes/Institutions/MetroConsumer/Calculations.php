@@ -2,10 +2,11 @@
 
 namespace App\Quotes\Institutions\MetroConsumer;
 
-use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
-use Illuminate\Support\Facades\DB;
+use App\Quotes\Institutions\MetroConsumer\Enums\Category;
+use App\Quotes\Institutions\MetroConsumer\Enums\VehicleAgeRange;
+use App\Quotes\Models\Rates\MetroConsumerBaseRate;
 
 class Calculations implements Definitions
 {
@@ -63,7 +64,7 @@ class Calculations implements Definitions
         $brokerFee = $actualBrokerFee / 11;
         $discountedBrokerFee = ($actualBrokerFee / 11) * .25;
 
-        return $naf - ($brokerFee + $discountedBrokerFee);
+        return $naf - $brokerFee + $discountedBrokerFee;
     }
 
     public function getMaxAllowableLTV()
@@ -97,45 +98,27 @@ class Calculations implements Definitions
 
     public function getMaxLend()
     {
-        return ($this->getRatesRow() == 3) ? 50000 : 250000;
+        return ($this->getRatesRow() === 3) ? 50000 : 250000;
     }
 
-    public function getChartRate()
+    public function getChartRate(): float
     {
-        $tier = 'Tier '.$this->getRatesRow();
-        $age = $this->getRatesColumn();
+        $rate = MetroConsumerBaseRate::where([
+            'category' => $this->category(),
+            'tier' => 'Tier '.$this->getRatesRow(),
+            'age' => $this->vehicleAgeRange(),
+        ])->value('rate') ?: 0;
 
-        $result = DB::connection('quotes')->table('metro_consumer_base_rates')
-            ->where('tier', $tier)
-            ->where('age', $age)
-            ->first();
-
-        return ! (empty($result)) ? $result->rate + $this->rateAddOns() : 0;
+        return $rate > 0 ? $rate + $this->rateAddOns() : 0.0;
     }
 
     public function rateAddOns(): float
     {
-        $rateAddOn = 0.0;
-
-        // Non Property Owner
-        if (! $this->input->isPropertyOwner()) {
-            if ($this->getRatesRow() == 1) {
-                $rateAddOn += static::RATE_ADD_ONS['Non property owner']['Tier 1'];
-            } elseif ($this->getRatesRow() == 2) {
-                $rateAddOn += static::RATE_ADD_ONS['Non property owner']['Tier 2'];
-            } else {
-                $rateAddOn += static::RATE_ADD_ONS['Non property owner']['Tier 3'];
-            }
-        }
-
-        // Electric Vehicle
-        if ($this->input['amount_required'] < 90000
+        return ($this->input['amount_required'] < 90000
             && $this->input['vehicle_condition'] === 'New'
-            && $this->input['electric_vehicle'] === 'Full Electric') {
-            $rateAddOn += static::RATE_ADD_ONS['Electric Vehicle'];
-        }
-
-        return $rateAddOn;
+            && $this->input['electric_vehicle'] === 'Full Electric')
+                ? static::RATE_ADD_ONS['Electric Vehicle']
+                : 0.0;
     }
 
     public function getWritingRate()
@@ -171,19 +154,15 @@ class Calculations implements Definitions
 
     public function getMonthlyPayment($customerRate, $type)
     {
-        $paymentTerms = ($this->input['payment_terms'] == 'In Arrears') ? 0 : 1;
+        $residual = $this->getResidualAmount();
+        $term = $this->getActualTerm();
+        $naf = $this->getNAF();
+        $ratePerMonth = $customerRate / 12;
+        $adjustedTerm = ($residual != 0) ? $term - 1 : $term;
 
-        if ($type == 'actual') {
-            if ($this->getResidualAmount() != 0) {
-                return CommonHelper::pmt($customerRate / 12, $this->getActualTerm() - 1, $this->getNAF(), $this->getResidualAmount(), 0);
-            }
+        $basePayment = CommonHelper::pmt($ratePerMonth, $adjustedTerm, $naf, $residual, 0);
 
-            return CommonHelper::pmt($customerRate / 12, $this->getActualTerm(), $this->getNAF(), $this->getResidualAmount(), 0) + static::MONTHLY_ACCOUNT_FEE;
-        }
-
-        return (($this->getResidualAmount() == 0)
-            ? CommonHelper::pmt($customerRate / 12, $this->getActualTerm(), $this->getNAF(), $this->getResidualAmount(), 0)
-            : CommonHelper::pmt($customerRate / 12, $this->getActualTerm() - 1, $this->getNAF(), $this->getResidualAmount(), 0)) + static::MONTHLY_ACCOUNT_FEE;
+        return $basePayment + static::MONTHLY_ACCOUNT_FEE;
     }
 
     public function getComparisonRate()
@@ -196,16 +175,23 @@ class Calculations implements Definitions
         return ($this->input['vendor_type'] == 'Dealer') ? 495 : 605;
     }
 
-    public function getRatesColumn(): string
+    public function vehicleAgeRange(): VehicleAgeRange
     {
         $age = $this->input->securityAge();
 
         return match (true) {
-            $this->input['vehicle_condition'] === 'New' => 'New',
-            $age <= 2 => '0-2 years',
-            $age <= 5 => '3-5 years',
-            default => '6+',
+            $this->input->vehicleCondition?->isNew() => VehicleAgeRange::New,
+            $age <= 2 => VehicleAgeRange::ZeroToTwoYears,
+            $age <= 5 => VehicleAgeRange::ThreeToFiveYears,
+            default => VehicleAgeRange::SixPlusYears,
         };
+    }
+
+    private function category(): Category
+    {
+        return $this->input->isPropertyOwner()
+            ? Category::AssetBackedRates
+            : Category::NonAssetBackedRates;
     }
 
     private function getRetailValue()
@@ -215,20 +201,17 @@ class Calculations implements Definitions
             : data_get($this->input, 'retail_value');
     }
 
-    private function getRatesRow()
+    private function getRatesRow(): int
     {
-        if (in_array($this->input->residentialStatus, [
-            ResidentialSituation::boarder(),
-            ResidentialSituation::livingWithParents(),
-        ])) {
-            return 3;
-        } elseif ($this->input['credit_score_range'] > 749) {
-            return 1;
-        } elseif (($this->input['credit_score_range'] > 599 && $this->input['credit_score_range'] < 750) || $this->input['credit_score_range'] == 0) {
-            return 2;
-        }
+        $creditScore = $this->input->creditScoreRange;
 
-        return 3;
+        return match (true) {
+            $this->input->isPropertyOwner() => 1,
+            $this->input->isLivingWithOthers() => 3,
+            $creditScore > 749 => 1,
+            $creditScore >= 600 || $creditScore === 0 => 2,
+            default => 3,
+        };
     }
 
     private function getMaxAllowableResidual()

@@ -235,11 +235,7 @@ class Calculations implements Definitions
 
     public function getRateLoadings(): float
     {
-        if ($this->input->vendorType?->isDealer()) {
-            return 0.0;
-        }
-
-        return static::PRIVATE_SALE_LOADINGS;
+        return $this->privateSaleLoading() + $this->trailerDiscount();
     }
 
     public function getAsPercentageA(): array
@@ -438,6 +434,20 @@ class Calculations implements Definitions
             'base' => 0.0,
             'max' => $maxEntry['max_earn_net_gst'] ?? 0.0,
         ];
+    }
+
+    private function privateSaleLoading(): float
+    {
+        return ! $this->input->vendorType?->isDealer()
+            ? static::PRIVATE_SALE_LOADINGS
+            : 0.0;
+    }
+
+    private function trailerDiscount(): float
+    {
+        return $this->input->subAssetType === AssetTypeHeavyVehicle::TrailerTruck->value && $this->input->securityAge() > 20
+            ? static::TRAILER_DISCOUNT
+            : 0.0;
     }
 
     private function hasReducedMaxLoanCriteria(): bool

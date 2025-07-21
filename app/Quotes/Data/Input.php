@@ -203,6 +203,14 @@ class Input extends Data implements ArrayAccess
         ]);
     }
 
+    public function isLivingWithOthers(): bool
+    {
+        return in_array($this->residentialStatus, [
+            ResidentialSituation::boarder(),
+            ResidentialSituation::livingWithParents(),
+        ]);
+    }
+
     public function securityAge(): int
     {
         if (blank($this->vehicleYear) || $this->vehicleYear === 0) {

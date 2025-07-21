@@ -100,6 +100,8 @@ interface Definitions
 
     public const int STREAMLINE_TERM_NAF_THRESHOLD = 50_000;
 
+    public const float TRAILER_DISCOUNT = -1.5;
+
     /** @var array<string, int> */
     public const array SUB_ASSET_TYPE_LOOKUP = [
         'Prime Mover' => 2,

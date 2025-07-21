@@ -144,4 +144,15 @@ describe(Input::class, function () {
         'No input' => ['', false],
         'Null' => [null, false],
     ]);
+
+    it('identifies if its living with others', function (string $residentialStatus, bool $expected) {
+        expect(Input::fromArray([
+            'residential_status' => $residentialStatus,
+        ]))->isLivingWithOthers()->toBe($expected);
+    })->with([
+        'Boarder' => ['Boarder', true],
+        'Living With Parents' => ['Living With Parents', true],
+        'Mortgage' => ['Mortgage - Owner Occupied', false],
+        'No input' => ['', false],
+    ]);
 });

@@ -6,19 +6,21 @@ namespace App\Quotes\Institutions\Morris;
 
 interface Definitions
 {
-    /** @var array<int, float> */
-    public const array LENDER_FEE_TABLE = [
-        '75000' => 595,
-        '100000' => 795,
-        '125000' => 1095,
-        '175000' => 1345,
-    ];
+    public const int LENDER_FEE_NON_DEALER = 195;
+
+    public const int LENDER_FEE_PRIMARY = 795;
+
+    public const int LENDER_FEE_PREMIUM = 1395;
+
+    public const int LENDER_FEE_PREMIUM_PLUS = 1495;
+
+    public const int LENDER_FEE_STREAMLINE = 895;
 
     public const float MAX_BROKER_FEE = 0;
 
     public const float MIN_BROKER_FEE = 0;
 
-    public const float MONTHLY_ACCOUNT_FEE = 0;
+    public const float MONTHLY_ACCOUNT_FEE = 7.95;
 
     public const float PPSR = 55;
 

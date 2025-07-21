@@ -6,6 +6,7 @@ use AllowDynamicProperties;
 use App\Quotes\Data\Input;
 use App\Quotes\Helpers\Common as CommonHelper;
 use App\Quotes\Helpers\Input as InputHelper;
+use App\Quotes\Institutions\Morris\Enums\ProductType;
 use Illuminate\Support\Facades\DB;
 
 #[AllowDynamicProperties]
@@ -197,10 +198,6 @@ class Calculations implements Definitions
         $pv = $this->naf;
         $fv = $this->residual_amount;
 
-        if ($type == 'actual') {
-            $pv = $this->input['amount_required'];
-        }
-
         $monthly_payment = CommonHelper::pmt($rate / 12, $nper, $pv, $fv, $this->payment_terms) + static::MONTHLY_ACCOUNT_FEE;
 
         return number_format((float) $monthly_payment, 2, '.', '');
@@ -231,18 +228,20 @@ class Calculations implements Definitions
             ? $writing_rate : $this->getAsPercentageB()['customer_rate'];
     }
 
-    private function getLenderFee()
+    private function getLenderFee(): int
     {
-        switch ($this->product[1]) {
-            case 'Streamline':
-                return 650;
+        $productFee = match ($this->product[1]) {
+            ProductType::Streamline->value => self::LENDER_FEE_STREAMLINE,
+            ProductType::Primary->value => self::LENDER_FEE_PRIMARY,
+            ProductType::Premium->value => self::LENDER_FEE_PREMIUM,
+            default => self::LENDER_FEE_PREMIUM_PLUS,
+        };
 
-            case 'Primary':
-                return 695;
+        $saleTypeFee = (! $this->input->vendorType?->isDealer())
+            ? self::LENDER_FEE_NON_DEALER
+            : 0;
 
-            default:
-                return 1095;
-        }
+        return $productFee + $saleTypeFee;
     }
 
     private function getResidualAmount()

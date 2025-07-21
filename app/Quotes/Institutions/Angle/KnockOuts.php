@@ -88,13 +88,9 @@ class KnockOuts
         $this->commercialOnly = ($loanProduct == 'Commercial Asset') ? true : false;
     }
 
-    public function assessMaxAssetPriceOrNaf($assetType, $amountRequired, $naf, $maxLend)
+    public function assessMaxAssetPriceOrNaf(int $naf, int $maxLend): void
     {
-        if ($assetType == 'Motor Vehicle') {
-            $this->maxAssetPriceOrNaf = ! ($amountRequired > $maxLend);
-        } else {
-            $this->maxAssetPriceOrNaf = ! ($naf > $maxLend);
-        }
+        $this->maxAssetPriceOrNaf = ! ($naf > $maxLend);
     }
 
     public function assessLtv($retailGlassesValue, $assetType, $ltvApplicable, $maxAllowableLtv)

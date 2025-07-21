@@ -19,7 +19,7 @@ class Angle extends Institution implements Definitions
         $knockouts->assessAgeEot($calc->getAdjustedAgeEOT(), $calc->getMaxAgeEot());
         $knockouts->assessCommercialOnly($this->input['loan_product']);
         $knockouts->assessPreviousBankrupt($this->input['previous_bankrupt']);
-        $knockouts->assessMaxAssetPriceOrNaf($this->input['asset_type'], $this->input['amount_required'], $calc->getNaf(), $calc->getMaxLend());
+        $knockouts->assessMaxAssetPriceOrNaf($calc->getNaf(), $calc->getMaxLend());
         $knockouts->assessLtv($calc->getRetailGlassesValue(), $this->input['asset_type'], $calc->getLTVApplicable(), $calc->getMaxAllowableLTV());
         $knockouts->assessUnacceptableAssets($calc->getAssetCategory());
         $knockouts->assessVendorType($this->input['vendor_type']);
