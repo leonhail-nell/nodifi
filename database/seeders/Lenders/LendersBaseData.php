@@ -748,5 +748,14 @@ class LendersBaseData
             'active' => true,
             'on_panel' => true,
         ],
+        [
+            'name' => 'TP24',
+            'slug' => Enums\LenderSlug::TradePlus24->value,
+            'logo' => 'lender-logo-trade_plus_24',
+            'business_name' => 'Tradeplus24 Australia Pty Ltd',
+            'website_url' => 'https://tp24group.com/au',
+            'active' => true,
+            'on_panel' => true,
+        ],
     ];
 }
