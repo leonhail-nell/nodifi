@@ -1,3 +1,6 @@
+import { datadogLogs } from '@datadog/browser-logs';
+import { datadogRum } from '@datadog/browser-rum';
+import { reactPlugin } from '@datadog/browser-rum-react';
 import { getDatadogConfig } from '../utils/getDatadogConfig';
 
 let rumInitialized = false;
@@ -30,14 +33,12 @@ export const initializeRum = async (): Promise<boolean> => {
   }
 
   const configAvailable = await waitForAppConfig();
+
   if (!configAvailable) {
     return false;
   }
 
   try {
-    const { datadogRum } = await import('@datadog/browser-rum');
-    const { reactPlugin } = await import('@datadog/browser-rum-react');
-
     const config = getDatadogConfig();
 
     if (!config.applicationId || !config.clientToken) {
@@ -45,8 +46,8 @@ export const initializeRum = async (): Promise<boolean> => {
       return false;
     }
 
-    if (datadogRum.getUser().id !== undefined) {
-      console.warn('DataDog RUM: User already set, skipping initialization');
+    if (datadogRum.getInitConfiguration()) {
+      console.warn('DataDog RUM: configuration already exists, skipping initialization');
       return false;
     }
 
@@ -96,12 +97,15 @@ export const initializeLogs = async (): Promise<boolean> => {
   }
 
   try {
-    const { datadogLogs } = await import('@datadog/browser-logs');
-
     const config = getDatadogConfig();
 
     if (!config.clientToken) {
       console.warn('DataDog Logs: Missing client token');
+      return false;
+    }
+
+    if (datadogLogs.getInitConfiguration()) {
+      console.warn('DataDog Logs: configuration already exists, skipping initialization');
       return false;
     }
 

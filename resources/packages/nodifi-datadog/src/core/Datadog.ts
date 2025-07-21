@@ -16,11 +16,14 @@ export const Datadog = () => {
         if (!rumSuccess && !logsSuccess) {
           console.warn('DataDog: Partial initialization failure', { rumSuccess, logsSuccess });
         }
+
+        if (rumSuccess && logsSuccess) {
+          console.warn('DataDog: Successfully initialized RUM and Logs');
+          hasInitialized.current = true;
+        }
       } catch (error) {
         console.error('DataDog: Initialization error:', error);
       }
-
-      hasInitialized.current = true;
     };
 
     initialize();
