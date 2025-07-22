@@ -10,16 +10,15 @@ import {
   PageTitleProps,
   PropertyDevelopmentFundingWorksheetForm,
 } from '../components';
-import { NodifiIntegrations } from '../constants';
 import {
-  useEmbed,
+  useCurrentUser,
   usePropertyDevelopmentFundingWorksheetForm,
   usePropertyDevelopmentFundingWorksheetFormExport,
 } from '../hooks';
 
 export const PropertyDevelopmentFundingWorksheet = () => {
+  const { isNodifiCRM } = useCurrentUser();
   const { methods } = usePropertyDevelopmentFundingWorksheetForm();
-  const { isContext } = useEmbed();
   const navigate = useNavigate();
 
   const {
@@ -49,11 +48,7 @@ export const PropertyDevelopmentFundingWorksheet = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Tools"
-          buttonProps={{ onClick: () => navigate('/tools') }}
-          hide={!isContext(NodifiIntegrations.mycrm)}
-        />
+        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
         <PageTitle title={'Property Development Funding Worksheet'} actions={pageActions} />
       </PageHeader>
       <PageContent>

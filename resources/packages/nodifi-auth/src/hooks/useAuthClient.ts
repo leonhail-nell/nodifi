@@ -2,6 +2,7 @@ import axios from "axios";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getAuthConfig } from "../utils/getAuthConfig";
 import { setDatadogUser } from "@nodifi/datadog";
+import { useQueryClient } from "@tanstack/react-query";
 
 type UseAuthClientProps = {
   checkOnInit: boolean;
@@ -36,6 +37,7 @@ export const useAuthClient = ({
   const authenticated = sanctumState.authenticated;
   const isLoading = sanctumState.isLoading;
   const isInitialized = useRef(false);
+  const queryClient = useQueryClient();
 
   const csrf = useCallback(() => {
     return axiosInstance.get(csrfCookieRoute);
@@ -123,7 +125,8 @@ export const useAuthClient = ({
       isLoading: false,
     });
     setDatadogUser({ currentUser: null });
-  }, [signOutRoute, axiosInstance]);
+    queryClient.clear();
+  }, [axiosInstance, signOutRoute, queryClient]);
 
   const twoFactorChallenge = useCallback(
     async ({

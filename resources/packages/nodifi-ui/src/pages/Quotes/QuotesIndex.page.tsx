@@ -17,13 +17,12 @@ import {
   Typography,
 } from '@mui/material';
 import { t } from '@nodifi/i18n';
-import { EnumsCrm, EnumsQuoteSourceType } from '@nodifi/types';
+import { EnumsQuoteSourceType } from '@nodifi/types';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ActionsMenu,
   DeleteDialog,
-  NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
@@ -32,7 +31,7 @@ import {
   StyledTableRow,
 } from '../../components';
 import { Modal, MuiColours, PageOptionsDefault, PageRowDefault } from '../../constants';
-import { useCurrentUser, useDeleteLoanCalculator, useDeleteQuote, useGetQuotes, useModal } from '../../hooks';
+import { useDeleteLoanCalculator, useDeleteQuote, useGetQuotes, useModal } from '../../hooks';
 import { useNotifications } from '../../providers';
 
 interface PaginationState {
@@ -54,7 +53,6 @@ export const QuotesIndex = () => {
   });
   const [setOpen, setClose, isOpen] = useModal(Modal.QuoteDeleteDialog);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
-  const { data: currentUser } = useCurrentUser();
 
   const { data, isLoading, isSuccess, isError } = useGetQuotes({
     filter,
@@ -193,12 +191,6 @@ export const QuotesIndex = () => {
   return (
     <PageContainer disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Tools"
-          buttonProps={{ onClick: () => navigate('/tools') }}
-          hide={currentUser?.user?.defaultGroup?.crm !== EnumsCrm.MyCRM}
-        />
-
         <PageTitle title="Quotes" actions={pageActions} />
       </PageHeader>
 

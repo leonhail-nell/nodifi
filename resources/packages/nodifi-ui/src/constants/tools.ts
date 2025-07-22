@@ -6,17 +6,9 @@ import FeedOutlined from '@mui/icons-material/FeedOutlined';
 import FormatListBulletedOutlined from '@mui/icons-material/FormatListBulletedOutlined';
 import MapsHomeWorkOutlined from '@mui/icons-material/MapsHomeWorkOutlined';
 import MonetizationOnOutlined from '@mui/icons-material/MonetizationOnOutlined';
-import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
 import SearchOutlined from '@mui/icons-material/SearchOutlined';
 
 export const CRMTools = [
-  {
-    id: 'quoteTool',
-    label: `Quotes`,
-    link: '/quotes',
-    description: 'Run an instant quote for a scenario requiring minimal data or access a loan calculator.',
-    icon: RequestQuoteOutlined,
-  },
   {
     id: 'glassGuide',
     label: `Glass's Guide`,

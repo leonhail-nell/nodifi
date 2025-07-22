@@ -1,4 +1,4 @@
-import { Stack, useMediaQuery } from '@mui/material';
+import { Stack } from '@mui/material';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { MobileApplicationNotes } from '../ApplicationNotes/MobileApplicationNotes.component';
@@ -11,12 +11,10 @@ import { LendingRequirements } from './LendingRequirements.component';
 export interface ReferralDetailsProps {
   referral: App.PartnerPortal.Referrals.Data.Responses.ReferralData;
   hideSubmittedTo?: boolean;
-  showRecentActivity?: boolean;
+  showMobileRecentActivity?: boolean;
 }
 
-export const ReferralDetails = ({ referral, hideSubmittedTo, showRecentActivity }: ReferralDetailsProps) => {
-  const isMobile = useMediaQuery((theme) => theme.breakpoints.down('md'));
-
+export const ReferralDetails = ({ referral, hideSubmittedTo, showMobileRecentActivity }: ReferralDetailsProps) => {
   const dateCreated = useMemo(() => {
     return format(new Date(referral?.createdAt), "dd/MM/yyyy 'at' h:mmaaa");
   }, [referral?.createdAt]);
@@ -29,7 +27,7 @@ export const ReferralDetails = ({ referral, hideSubmittedTo, showRecentActivity 
         statusChip={{ label: referral.stage ?? '', props: { variant: 'info' } }}
       />
 
-      {isMobile && showRecentActivity && <MobileApplicationNotes applicationId={referral.applicationGuid} />}
+      {showMobileRecentActivity && <MobileApplicationNotes applicationId={referral.applicationGuid} />}
 
       <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
         {!hideSubmittedTo && <KeyValue keyText={'Submitted To'} valueText={referral.submittedTo.name} />}

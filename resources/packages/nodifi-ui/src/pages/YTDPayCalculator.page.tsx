@@ -6,14 +6,14 @@ import { ReactElement, useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { NavigationBack, PageContainer, PageHeader, PageTitle, YTDPayCalculatorForm } from '../components';
-import { NodifiIntegrations, ytdPayCalculatorHeader } from '../constants';
-import { useEmbed, useYTDPayCalculator } from '../hooks';
+import { ytdPayCalculatorHeader } from '../constants';
+import { useCurrentUser, useYTDPayCalculator } from '../hooks';
 import { YTDPayCalculatorFormSchema, YTDPayCalculatorFormSchemaType } from '../schemas';
 
 export const YTDPayCalculator = (): ReactElement => {
   const [ytdPayCalculatorForm, setYTDPayCalculatorForm] = useState<YTDPayCalculatorFormSchemaType>();
-  const { isContext } = useEmbed();
   const navigate = useNavigate();
+  const { isNodifiCRM } = useCurrentUser();
 
   const { data: ytdPayCalculatorData, isFetching: ytdPayCalculatorFetching } =
     useYTDPayCalculator(ytdPayCalculatorForm);
@@ -65,11 +65,7 @@ export const YTDPayCalculator = (): ReactElement => {
   return (
     <PageContainer size="md">
       <PageHeader>
-        <NavigationBack
-          label="Tools"
-          buttonProps={{ onClick: () => navigate('/tools') }}
-          hide={!isContext(NodifiIntegrations.mycrm)}
-        />
+        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
         <PageTitle title="Year to Date Pay Calculator" />
       </PageHeader>
 

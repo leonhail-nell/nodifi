@@ -23,8 +23,7 @@ import {
   PageLoader,
   PageTitle,
 } from '../components';
-import { NodifiIntegrations } from '../constants';
-import { useEmbed, useServiceabilityCalculator } from '../hooks';
+import { useCurrentUser, useServiceabilityCalculator } from '../hooks';
 import { serviceabilityCalculatorSchema, ServiceabilityCalculatorSchemaType } from '../schemas';
 import { FormHandle } from '../types';
 
@@ -52,6 +51,8 @@ export const ServiceabilityCalculator = forwardRef<FormHandle<ServiceabilityCalc
     mode: 'onChange',
   });
   const { getValues, watch } = methods;
+
+  const { isNodifiCRM } = useCurrentUser();
 
   const [hasChange, setHasChange] = useState(false);
 
@@ -92,7 +93,6 @@ export const ServiceabilityCalculator = forwardRef<FormHandle<ServiceabilityCalc
     hasChange
   );
 
-  const { isContext } = useEmbed();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -112,11 +112,7 @@ export const ServiceabilityCalculator = forwardRef<FormHandle<ServiceabilityCalc
   return (
     <PageContainer size={'lg'}>
       <PageHeader>
-        <NavigationBack
-          label="Tools"
-          buttonProps={{ onClick: () => navigate('/tools') }}
-          hide={!isContext(NodifiIntegrations.mycrm)}
-        />
+        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
         <PageTitle title="Servicing Calculator" />
       </PageHeader>
 

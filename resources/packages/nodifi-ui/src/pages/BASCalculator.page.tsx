@@ -10,12 +10,11 @@ import {
   PageTitle,
   PageTitleProps,
 } from '../components';
-import { NodifiIntegrations } from '../constants';
-import { useBASCalculatorExport, useBusinessActivityStatementForm, useEmbed } from '../hooks';
+import { useBASCalculatorExport, useBusinessActivityStatementForm, useCurrentUser } from '../hooks';
 
 export const BASCalculator = () => {
   const { methods, getValues } = useBusinessActivityStatementForm();
-  const { isContext } = useEmbed();
+  const { isNodifiCRM } = useCurrentUser();
   const navigate = useNavigate();
   const { mutate: calculatorExport, isLoading } = useBASCalculatorExport();
 
@@ -49,11 +48,7 @@ export const BASCalculator = () => {
   return (
     <PageContainer size={'lg'}>
       <PageHeader>
-        <NavigationBack
-          label="Tools"
-          buttonProps={{ onClick: () => navigate('/tools') }}
-          hide={!isContext(NodifiIntegrations.mycrm)}
-        />
+        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
         <PageTitle title="BAS Profit Calculator" actions={pageTitleActions} />
       </PageHeader>
       <PageContent>

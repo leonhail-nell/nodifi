@@ -12,7 +12,6 @@ import {
   YTDPayCalculator,
 } from '../pages';
 import { equifaxRoutes } from './equifax.routes';
-import { quotesRoutes } from './quotes.routes';
 
 export const nodifiToolsRoutes = (): RouteObject[] => [
   {
@@ -54,7 +53,6 @@ export const nodifiToolsRoutes = (): RouteObject[] => [
         path: `bas-calculator`,
         element: <BASCalculator />,
       },
-      ...quotesRoutes(),
       ...equifaxRoutes(),
     ],
   },

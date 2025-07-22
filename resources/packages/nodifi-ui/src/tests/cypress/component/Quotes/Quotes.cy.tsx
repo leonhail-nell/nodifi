@@ -1,4 +1,4 @@
-import { currentUser, loanCalculator } from '@cy/fixtures';
+import { loanCalculator } from '@cy/fixtures';
 import { format } from 'date-fns';
 import { http, HttpResponse } from 'msw';
 
@@ -76,28 +76,5 @@ describe('Quotes', () => {
     cy.clickButton('Back');
     cy.contains('New Lender Comparison Wizard').should('exist');
     cy.contains('Create a custom lender comparison.').should('exist');
-  });
-
-  it('navigates correctly for mycrm users', () => {
-    cy.worker([
-      http.get('http://localhost/users/current-user', () => {
-        return HttpResponse.json(currentUser.get.mycrm);
-      }),
-    ]);
-
-    cy.navigateTo('/tools');
-
-    cy.contains('Tools').should('exist');
-    cy.contains('Quotes').should('exist');
-
-    cy.clickByData('quoteTool');
-
-    cy.contains('Quotes').should('exist');
-    cy.contains('Tools').should('exist');
-
-    cy.clickButton('Tools');
-
-    cy.contains('Tools').should('exist');
-    cy.contains('Quotes').should('exist');
   });
 });

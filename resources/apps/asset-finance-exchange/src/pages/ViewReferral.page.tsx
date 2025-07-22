@@ -21,7 +21,7 @@ const ViewReferralPage = (): ReactElement => {
     <Stack direction={'row'} divider={<Divider orientation="vertical" flexItem />} height={'100vh'}>
       <Box width={'100%'} overflow={'auto'}>
         <PageContainer size={'lg'} disableGutters={false} sx={{ paddingTop: 4 }}>
-          <ReferralDetails referral={referral} showRecentActivity={isMobile} />
+          <ReferralDetails referral={referral} showMobileRecentActivity={isMobile} />
         </PageContainer>
       </Box>
 

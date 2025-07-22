@@ -1,21 +1,36 @@
+import Add from '@mui/icons-material/Add';
 import { Stack } from '@mui/material';
 import {
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleProps,
   ReferralOverview,
   ReferralsTable,
   useGetReferralHubs,
 } from '@nodifi/ui';
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const DashboardPage = () => {
+  const navigate = useNavigate();
   const { items: referralHubs } = useGetReferralHubs({ perPage: 10 });
+
+  const pageActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        label: 'Referral',
+        icon: Add,
+        onClick: () => navigate('/new-referral'),
+      },
+    ];
+  }, [navigate]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'AFX Referrals'} />
+        <PageTitle title={'AFX Referrals'} actions={pageActions} />
       </PageHeader>
       <PageContent>
         <Stack spacing={2}>

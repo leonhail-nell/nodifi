@@ -1,7 +1,5 @@
 import HubOutlined from '@mui/icons-material/HubOutlined';
 import { Box, Stack, Typography } from '@mui/material';
-import { EnumsCrm } from '@nodifi/types';
-import { useMemo } from 'react';
 import {
   NavigationBack,
   PageContainer,
@@ -14,18 +12,13 @@ import { AssetFinanceExchangeLogo } from '../../constants';
 import { useCurrentUser } from '../../hooks';
 
 export const ReferralHubsMarketplace = () => {
-  const { data: currentUser } = useCurrentUser();
-
-  const hideBackButton = useMemo(
-    () => currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM || !currentUser?.user?.defaultGroup?.crm,
-    [currentUser]
-  );
+  const { isMyCRM } = useCurrentUser();
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack to={'/system-management'} label={'Back'} hide={hideBackButton} />
-        {currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM ? (
+        <NavigationBack to={'/system-management'} label={'Back'} hide={isMyCRM} />
+        {isMyCRM ? (
           <Box component={'img'} width={150} src={AssetFinanceExchangeLogo} loading={'lazy'} />
         ) : (
           <PageTitleWithIcon title={'Marketplace'} icon={HubOutlined} />
@@ -34,7 +27,7 @@ export const ReferralHubsMarketplace = () => {
 
       <PageContent>
         <Stack spacing={2}>
-          {currentUser?.user?.defaultGroup?.crm === EnumsCrm.MyCRM && (
+          {isMyCRM && (
             <>
               <Typography variant={'body2'}>
                 Manage the referral hubs your group has access to, each referral hub specialises in different referral

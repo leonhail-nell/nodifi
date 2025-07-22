@@ -15,7 +15,7 @@ const ViewReferral = () => {
     <Stack direction={'row'} divider={<Divider orientation="vertical" flexItem />} height={'100vh'}>
       <Box width={'100%'} overflow={'auto'}>
         <PageContainer size={'lg'} disableGutters={false} sx={{ paddingTop: 4 }}>
-          <ReferralDetails referral={referral} hideSubmittedTo showRecentActivity={isMobile} />
+          <ReferralDetails referral={referral} hideSubmittedTo showMobileRecentActivity={isMobile} />
         </PageContainer>
       </Box>
 

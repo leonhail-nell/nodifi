@@ -10,12 +10,11 @@ import {
   PageTitleProps,
   StatementOfPositionForm,
 } from '../components';
-import { NodifiIntegrations } from '../constants';
-import { useEmbed, useStatementOfPositionForm, useStatementOfPositionFormExport } from '../hooks';
+import { useCurrentUser, useStatementOfPositionForm, useStatementOfPositionFormExport } from '../hooks';
 
 export const StatementOfPosition = () => {
   const { methods } = useStatementOfPositionForm();
-  const { isContext } = useEmbed();
+  const { isNodifiCRM } = useCurrentUser();
   const navigate = useNavigate();
 
   const { handleSubmit } = methods;
@@ -42,11 +41,7 @@ export const StatementOfPosition = () => {
   return (
     <PageContainer size="lg">
       <PageHeader>
-        <NavigationBack
-          label="Tools"
-          buttonProps={{ onClick: () => navigate('/tools') }}
-          hide={!isContext(NodifiIntegrations.mycrm)}
-        />
+        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
         <PageTitle title="Statement of Position" actions={pageActions} />
       </PageHeader>
       <PageContent>

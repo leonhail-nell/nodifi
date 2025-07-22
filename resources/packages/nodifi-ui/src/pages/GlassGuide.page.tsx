@@ -1,21 +1,16 @@
 import { ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GlassGuide as GlassGuideComponent, NavigationBack, PageContainer, PageHeader, PageTitle } from '../components';
-import { NodifiIntegrations } from '../constants';
-import { useEmbed } from '../hooks';
+import { useCurrentUser } from '../hooks';
 
 export const GlassGuide = (): ReactElement => {
-  const { isContext } = useEmbed();
   const navigate = useNavigate();
+  const { isNodifiCRM } = useCurrentUser();
 
   return (
     <PageContainer size="md">
       <PageHeader>
-        <NavigationBack
-          label="Tools"
-          buttonProps={{ onClick: () => navigate('/tools') }}
-          hide={!isContext(NodifiIntegrations.mycrm)}
-        />
+        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
         <PageTitle title="Glass's Guide" />
       </PageHeader>
 

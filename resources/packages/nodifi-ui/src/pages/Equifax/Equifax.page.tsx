@@ -17,8 +17,8 @@ import {
   PageHeader,
   PageTitle,
 } from '../../components';
-import { EquifaxReportRouteMap, EquifaxTabs, LenderResultsLogo, Modal, NodifiIntegrations } from '../../constants';
-import { useCurrentUser, useEmbed, useEquifaxProducts, useModal } from '../../hooks';
+import { EquifaxReportRouteMap, EquifaxTabs, LenderResultsLogo, Modal } from '../../constants';
+import { useCurrentUser, useEquifaxProducts, useModal } from '../../hooks';
 import { EquifaxThemeProvider } from '../../themes';
 import { palette as equifaxPalette } from '../../themes/equifax/palette';
 
@@ -27,9 +27,8 @@ export const EquifaxPage = () => {
   const { state } = location;
   const [tabValue, setTabValue] = useState(state?.tab ?? EquifaxTabs.AvailableReports);
   const [open] = useModal(Modal.EquifaxEnableIntegrationModal);
-  const { isContext } = useEmbed();
   const navigate = useNavigate();
-  const { data: currentUser } = useCurrentUser();
+  const { data: currentUser, isNodifiCRM } = useCurrentUser();
   const { data: products } = useEquifaxProducts();
 
   const canUseEquifax = useMemo(
@@ -56,11 +55,7 @@ export const EquifaxPage = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack
-          label="Tools"
-          buttonProps={{ onClick: () => navigate('/tools') }}
-          hide={!isContext(NodifiIntegrations.mycrm)}
-        />
+        <NavigationBack label="Tools" buttonProps={{ onClick: () => navigate('/tools') }} hide={isNodifiCRM} />
         <PageTitle
           logo={{
             src: LenderResultsLogo.equifax,

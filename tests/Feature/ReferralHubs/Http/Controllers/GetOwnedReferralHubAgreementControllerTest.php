@@ -10,6 +10,7 @@ use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Http\Controllers\GetOwnedReferralHubAgreementController;
 use App\User;
 use Illuminate\Testing\TestResponse;
+use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -109,5 +110,31 @@ describe(GetOwnedReferralHubAgreementController::class, function () {
                 ->address->toBe('')
                 ->photo->toBe('')
             );
+    });
+
+    it('rejects a user accessing a different hubs owned agreement', function () {
+        $user = $this->resolveActor('user');
+
+        $newHub = ReferralHub::factory()->open()->create(['name' => 'Unsafe Hub']);
+
+        $agreement = ReferralHubAgreement::factory([
+            'referral_hub_id' => $newHub->id,
+            'group_id' => Group::factory()->create()->id,
+        ])->create();
+
+        Passport::actingAs($user);
+
+        getJson(
+            uri: route(
+                name: 'api.v2.referral-hubs.owned.agreements.show',
+                parameters: [
+                    'referralHubAgreement' => $agreement->id,
+                ]
+            ),
+        )
+            ->assertForbidden()
+            ->assertJson([
+                'message' => 'You do not own this agreement.',
+            ]);
     });
 });
