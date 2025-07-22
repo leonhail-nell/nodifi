@@ -6,6 +6,7 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\Enums\PdfGenerator;
 use App\Enums\Applications\ProductType;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
 use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
@@ -24,7 +25,6 @@ use DateTimeInterface;
 
 class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
 {
-    use DefaultPdfGenerator;
     use GeneratesPdfUrl;
 
     private Person|Business|null $primaryApplicant;
@@ -96,6 +96,11 @@ class BrokerageAndOriginationFeeInvoice implements CanGeneratePdf, Document
             'wholeSaleRate' => $this->application->loan?->actual_base_rate,
             'amountFinanced' => $this->application->loan?->actual_total_amount_financed,
         ];
+    }
+
+    public function pdfGenerator(): PdfGenerator
+    {
+        return PdfGenerator::Gotenberg;
     }
 
     private function invoiceToName(): string

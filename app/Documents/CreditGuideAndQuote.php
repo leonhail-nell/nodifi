@@ -6,11 +6,10 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\Enums\PdfGenerator;
 
 abstract class CreditGuideAndQuote implements CanGeneratePdf, Document
 {
-    use DefaultPdfGenerator;
-
     public function __construct(
         private string $applicantName,
     ) {}
@@ -23,5 +22,10 @@ abstract class CreditGuideAndQuote implements CanGeneratePdf, Document
     public function name(): string
     {
         return "Credit Guide and Quote for Applicant {$this->applicantName}";
+    }
+
+    public function pdfGenerator(): PdfGenerator
+    {
+        return PdfGenerator::Gotenberg;
     }
 }

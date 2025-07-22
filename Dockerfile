@@ -81,10 +81,7 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN apt-get update && \
-    apt-get install git unzip bc fontconfig libjpeg62-turbo libx11-dev libxext-dev libxrender-dev xfonts-75dpi xfonts-base xfonts-utils xfonts-encodings libzip-dev libpng-dev libxml2-dev libxslt1-dev nodejs mariadb-client --yes --no-install-recommends && \
-    curl -sLO https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
-    dpkg -i wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
-    rm wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
+    apt-get install git unzip bc libzip-dev libpng-dev libxml2-dev libxslt1-dev nodejs mariadb-client --yes --no-install-recommends && \
     a2enmod rewrite headers && \
     docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl xsl && \
     curl -LO https://github.com/DataDog/dd-trace-php/releases/download/1.10.0/datadog-setup.php && \

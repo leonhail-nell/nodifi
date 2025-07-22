@@ -7,7 +7,6 @@ namespace App\Providers;
 use App\Documents\Contracts\PdfGeneratorInterface;
 use App\Documents\Documents;
 use App\Documents\Generators\GotenbergGenerator;
-use App\Documents\Generators\SnappyGenerator;
 use Gotenberg\Gotenberg;
 use Gotenberg\Modules\ChromiumPdf;
 use Illuminate\Support\ServiceProvider;
@@ -32,7 +31,6 @@ class DocumentsServiceProvider extends ServiceProvider
         $this->app->when(Documents::class)
             ->needs(PdfGeneratorInterface::class)
             ->give([
-                SnappyGenerator::class,
                 GotenbergGenerator::class,
             ]);
     }

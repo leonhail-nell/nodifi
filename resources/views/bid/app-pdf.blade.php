@@ -111,6 +111,11 @@ $base_color = $pdfData['broker']['branding_color'];
             background: <?php echo hex2rgba($base_color);
                         ?>;
         }
+
+        body {
+            line-height: 1.3!Important;
+            font-size: 0.83rem!Important;
+        }
     </style>
 
 

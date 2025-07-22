@@ -3,11 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Documents\Actions\BuildBestInterestDutyDocument;
+use App\Documents\Documents;
+use App\Documents\DynamicDocument;
 use App\Models\Application\Application;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\Traits\BidPDF;
 use Illuminate\Support\Facades\Storage;
-use PDF;
 use RuntimeException;
 
 class BidPDFController extends Controller
@@ -75,20 +76,10 @@ class BidPDFController extends Controller
             Storage::delete($filepath);
         }
 
-        /** @var \Barryvdh\Snappy\PdfWrapper $pdf */
-        $pdf = PDF::loadView('bid.app-pdf', compact('pdfData'));
+        $generator = app(Documents::class);
+        $bidDocument = new DynamicDocument('bid.app-pdf', $bid->bidFilename, compact('pdfData'));
 
-        $pdf->setPaper('a4');
-        $pdf->setOption('margin-left', 0)
-            ->setOption('margin-right', 0)
-            ->setOption('margin-top', 0)
-            ->setOption('margin-bottom', 0)
-            ->setOption('dpi', 96)
-            ->setOption('disable-smart-shrinking', true)
-            ->setOption('enable-local-file-access', true)
-            ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
-
-        Storage::put($filepath, $pdf->output());
+        $generator->generatePdf($bidDocument)->save($filepath);
 
         // Only store a reference to the path, as a signed/temporary URL must be generated using this url as a path.
         $bid->file_url = $filepath;

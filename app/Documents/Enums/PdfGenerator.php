@@ -6,7 +6,5 @@ namespace App\Documents\Enums;
 
 enum PdfGenerator
 {
-    case Snappy;
-
     case Gotenberg;
 }

@@ -7,6 +7,7 @@ namespace App\Documents;
 use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -16,7 +17,6 @@ use Illuminate\Support\Facades\Date;
 
 class PrivacyDisclosure implements CanGeneratePdf, Document
 {
-    use DefaultPdfGenerator;
     use RendersImages;
 
     public ?string $logoUrl = null;
@@ -110,5 +110,10 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
             'dateSigned' => $this->dateSigned,
             'signature' => $this->signature,
         ];
+    }
+
+    public function pdfGenerator(): PdfGenerator
+    {
+        return PdfGenerator::Gotenberg;
     }
 }

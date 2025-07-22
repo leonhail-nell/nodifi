@@ -17,7 +17,9 @@
                 <tr>
                     <td style="text-align: left;">
                         @if ($logoPath)
-                            <div class="logo">@inlinedImage($logoPath)</div>
+                            <div class="logo">
+                                <img src="@inlinedImage($logoPath)" />
+                            </div>
                         @endif
                     </td>
                     <td style="text-align: right;">

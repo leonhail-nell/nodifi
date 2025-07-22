@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Documents\Documents;
+use App\Documents\DynamicDocument;
 use Illuminate\Support\Facades\Storage;
-use PDF;
 
 class GeneratePDFController extends Controller
 {
@@ -14,19 +15,12 @@ class GeneratePDFController extends Controller
             Storage::delete($filePath);
         }
 
-        /** @var \Barryvdh\Snappy\PdfWrapper $pdf */
-        $pdf = PDF::loadView($blade, compact('pdfData'));
+        $paths = explode('/', $filePath);
 
-        $pdf->setPaper('a4');
-        $pdf->setOption('margin-left', 0)
-            ->setOption('margin-right', 0)
-            ->setOption('margin-top', 0)
-            ->setOption('margin-bottom', 0)
-            ->setOption('dpi', 96)
-            ->setOption('disable-smart-shrinking', true)
-            ->setOption('zoom', env('WKHTML_TO_PDF_ZOOM', 1));
+        $generator = app(Documents::class);
+        $document = new DynamicDocument($blade, array_pop($paths), compact('pdfData'));
 
-        Storage::put($filePath, $pdf->output());
+        $generator->generatePdf($document)->save($filePath);
 
         if ($isSave) {
             // Only store a reference to the path, as a signed/temporary URL must be generated using this url as a path.

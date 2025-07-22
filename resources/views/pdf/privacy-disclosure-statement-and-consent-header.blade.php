@@ -2,7 +2,7 @@
 
 @section('left')
     @if($logoPath)
-        <img class="width-auto" style="height: 24px;" src="{{ $logoPath }}" />
+        <img class="width-auto" style="height: 24px;" src="@inlinedImage($logoPath)" />
     @endif
 @endsection
 

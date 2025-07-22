@@ -200,7 +200,6 @@ jobs:
           SOCIETYONE_AGGREGATOR_ID: ${{secrets.SOCIETYONE_AGGREGATOR_ID_UAT}}
           SOCIETYONE_BROKER_ID: ${{secrets.SOCIETYONE_BROKER_ID_UAT}}
           SOCIETYONE_API_KEY: ${{secrets.SOCIETYONE_API_KEY_UAT}}
-          WKHTML_TO_PDF: /usr/bin/wkhtmltopdf
           WISR_URL: https://apis.sandbox.wisr.tech/apply/v2
           WISR_SUBSCRIPTION_KEY: ${{secrets.WISR_SUBSCRIPTION_KEY}}
           WISR_PARTNER_COMPANY_ID: ${{secrets.WISR_PARTNER_COMPANY_ID}}
@@ -256,7 +255,6 @@ jobs:
           GOTENBERG_URL: http://localhost:3000
         run: |
           sudo apt-get update --allow-releaseinfo-change
-          sudo apt-get install wkhtmltopdf -y
           composer ptest
   typecheck:
     runs-on: ubuntu-latest-4-cores

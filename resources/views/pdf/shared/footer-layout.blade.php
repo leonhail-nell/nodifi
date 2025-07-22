@@ -28,8 +28,8 @@
         </script>
     </head>
 
-    <body style="padding: 0 32px 0 32px; height: 72px;" onload="subst()">
-        <table class="height-full">
+    <body>
+        <table style="margin: 32px 32px 8px 32px; zoom: 1.33;">
             <tr>
                 <td class="text-middle">
                     @yield('left')

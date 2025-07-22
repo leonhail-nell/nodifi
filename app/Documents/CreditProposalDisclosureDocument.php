@@ -6,12 +6,11 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Person;
 
 abstract class CreditProposalDisclosureDocument implements CanGeneratePdf, Document
 {
-    use DefaultPdfGenerator;
-
     public function __construct(
         private Person $applicant,
     ) {}
@@ -27,5 +26,10 @@ abstract class CreditProposalDisclosureDocument implements CanGeneratePdf, Docum
     public function pdfTemplate(): string
     {
         return 'pdf.credit-proposal-disclosure-document';
+    }
+
+    public function pdfGenerator(): PdfGenerator
+    {
+        return PdfGenerator::Gotenberg;
     }
 }

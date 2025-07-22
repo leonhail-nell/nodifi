@@ -89,6 +89,8 @@ spec:
               value: {{ printf "https://%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
             - name: APP_API_URL_AFX
               value: {{ printf "https://%s.%s/api/v2" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
+            - name: APP_URL
+              value: {{ printf "https://%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
           {{- end }}
             - name: DD_AGENT_HOST
               value: {{ .Values.nodifi.datadog.agentHost | default "datadog-agent.datadog.svc.cluster.local" }}

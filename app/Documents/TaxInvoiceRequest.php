@@ -6,13 +6,12 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Date;
 
 class TaxInvoiceRequest implements CanGeneratePdf, Document
 {
-    use DefaultPdfGenerator;
-
     public function __construct(private Application $application) {}
 
     public function name(): string
@@ -48,5 +47,10 @@ class TaxInvoiceRequest implements CanGeneratePdf, Document
             'brokerEmail' => 'john.smith@email.com',
             'brokerMobile' => '08 8000 8000',
         ];
+    }
+
+    public function pdfGenerator(): PdfGenerator
+    {
+        return PdfGenerator::Gotenberg;
     }
 }
