@@ -17,6 +17,10 @@ class GroupPolicy
 
     public function view(User $user, Group $group): bool
     {
+        if ($user->hasRole([RoleName::Admin, RoleName::TenantAppManager])) {
+            return true;
+        }
+
         return Group::query()
             ->accessible($user)
             ->where('id', $group->id)

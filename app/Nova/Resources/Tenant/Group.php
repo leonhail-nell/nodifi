@@ -103,7 +103,7 @@ class Group extends Resource
             Select::make('Enterprise', 'enterprise_id')
                 ->nullable()
                 ->filterable()
-                ->options(Models\Group::enterprise()->pluck('name', 'enterprise_id')),
+                ->options(fn () => Models\Group::enterprise()->pluck('name', 'enterprise_id')),
 
             Text::make('Address'),
 
@@ -167,7 +167,7 @@ class Group extends Resource
                     ->map(function (int $index) {
                         return Text::make(name: sprintf('Top Lender %d', $index + 1), resolveCallback: $this->getTopLenderByIndex($index))
                             ->hideFromIndex()
-                            ->suggestions(Lender::pluck('name')->all())
+                            ->suggestions(fn () => Lender::pluck('name')->all())
                             ->displayUsing($this->getTopLenderByIndex($index))
                             ->fillUsing($this->storeTopLenderByIndex($index));
                     }),

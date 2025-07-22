@@ -70,6 +70,7 @@ class UserFactory extends Factory
     {
         return $this->afterCreating(function (User $user) {
             $user->roles()->attach(['5-1']);
+            $user->load('roles');
         });
     }
 
@@ -77,6 +78,7 @@ class UserFactory extends Factory
     {
         return $this->afterCreating(function (User $user) {
             $user->roles()->attach(['4-1', '5-1']);
+            $user->load('roles');
         });
     }
 
@@ -84,6 +86,7 @@ class UserFactory extends Factory
     {
         return $this->afterCreating(function (User $user) {
             $user->roles()->attach(['1-1', '5-1']);
+            $user->load('roles');
         });
     }
 

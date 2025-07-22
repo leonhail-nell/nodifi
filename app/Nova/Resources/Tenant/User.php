@@ -61,6 +61,8 @@ class User extends Resource
         'id', 'username', 'email', 'name', 'first_name', 'last_name', 'phone', 'email', 'mycrm_id',
     ];
 
+    public static $with = ['groups'];
+
     /**
      * Sync the group after creating a user.
      *
@@ -130,7 +132,7 @@ class User extends Resource
                 ->updateRules('nullable', Rules\Password::defaults()),
 
             Select::make('Group', 'group')
-                ->options(Group::pluck('name', 'id'))
+                ->options(fn () => Group::pluck('name', 'id'))
                 ->searchable()
                 ->showOnCreating()
                 ->hideWhenUpdating()

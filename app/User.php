@@ -331,10 +331,13 @@ class User extends Authenticatable implements LodataReadonly
     public function hasRole($names): bool
     {
         return $this
-            ->roles()
-            ->active()
-            ->whereIn('name', Arr::wrap($names))
-            ->exists();
+            ->roles
+            ->filter(fn ($role) => $role->active === 1)
+            ->filter(fn ($role) => collect(Arr::wrap($names))
+                ->map(fn ($name) => is_string($name) ? $name : $name->value)
+                ->contains($role->name)
+            )
+            ->isNotEmpty();
     }
 
     public function hasRoles(array $roles)
