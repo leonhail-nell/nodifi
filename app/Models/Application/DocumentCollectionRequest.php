@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\DocumentCollection\Notifications\DocumentsReceived;
 use App\Models\Concerns\HashesIds;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -135,6 +136,21 @@ class DocumentCollectionRequest extends Model
         }
 
         return $this->recipient?->routeNotificationForSms() ?: '';
+    }
+
+    public function shouldNotifyOwnerOfNewUploads(): bool
+    {
+        if (is_null($this->application?->owner)) {
+            return false;
+        }
+
+        return $this
+            ->application
+            ->owner
+            ->notifications
+            ->filter(fn ($notification) => $notification->type === DocumentsReceived::class)
+            ->filter(fn ($notification) => Date::parse($notification->created_at)->isAfter(Date::now()->subHour()))
+            ->isEmpty();
     }
 
     protected function recipientPhoneOrEmail(): Attribute

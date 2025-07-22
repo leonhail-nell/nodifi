@@ -3,12 +3,14 @@
 declare(strict_types=1);
 
 use App\DocumentCollection\Enums\DocumentType;
+use App\DocumentCollection\Notifications\DocumentsReceived;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\DocumentCollectionDocument;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\DocumentCollectionSubject;
 use App\Models\Application\Person;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -228,4 +230,28 @@ it('can identify the type of a document collection document', function () {
     expect($document3)
         ->isType(DocumentType::Custom)->toBeTrue()
         ->isType(DocumentType::TaxReturn)->toBeFalse();
+});
+
+it('can check when a user should be notified of new document uploads', function () {
+    /** @var \App\Models\Application\DocumentCollectionRequest $request */
+    $request = DocumentCollectionRequest::factory()
+        ->withApplication(Application::factory()->owned()->create())
+        ->withSubject(DocumentCollectionSubject::factory()->withPerson()->withDocument()->create())
+        ->create();
+
+    Date::setTestNow('2026-01-01 00:00:00');
+
+    expect($request->shouldNotifyOwnerOfNewUploads())->toBeTrue();
+
+    $request->application->owner->notify(new DocumentsReceived($request));
+
+    expect($request->refresh()->shouldNotifyOwnerOfNewUploads())->toBeFalse();
+
+    Date::setTestNow('2026-01-01 00:30:00');
+
+    expect($request->shouldNotifyOwnerOfNewUploads())->toBeFalse();
+
+    Date::setTestNow('2026-01-01 10:00:00');
+
+    expect($request->shouldNotifyOwnerOfNewUploads())->toBeTrue();
 });
