@@ -27,6 +27,7 @@ export const useDatadogLogs = () => {
         forwardErrorsToLogs: true,
         forwardConsoleLogs: 'all',
         sessionSampleRate: config.sessionSampleRate,
+        usePartitionedCrossSiteSessionCookie: true,
       });
 
       isInitialized.current = true;

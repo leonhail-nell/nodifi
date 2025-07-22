@@ -122,6 +122,7 @@ export const useAuthClient = ({
       authenticated: false,
       isLoading: false,
     });
+    setDatadogUser({ currentUser: null });
   }, [signOutRoute, axiosInstance]);
 
   const twoFactorChallenge = useCallback(
