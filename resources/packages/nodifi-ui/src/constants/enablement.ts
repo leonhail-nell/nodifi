@@ -5,6 +5,7 @@ import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
 import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
 import LanOutlined from '@mui/icons-material/LanOutlined';
 import Notes from '@mui/icons-material/Notes';
+import PlaylistAddCheckCircleOutlined from '@mui/icons-material/PlaylistAddCheckCircleOutlined';
 import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
 import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import Wallet from '@mui/icons-material/Wallet';
@@ -194,6 +195,14 @@ export const CommercialTabs: ApplicationTab[] = [
     label: 'Documents',
     route: 'documents',
     icon: FolderOpenOutlined,
+  },
+];
+
+export const PrimaryScenarioDetailsTabs: ApplicationTab[] = [
+  {
+    label: 'Scenario',
+    route: 'primary-scenario-details',
+    icon: PlaylistAddCheckCircleOutlined,
   },
 ];
 

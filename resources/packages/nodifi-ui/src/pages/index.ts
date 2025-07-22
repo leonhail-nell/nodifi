@@ -27,6 +27,7 @@ export { ApplicationLayout } from './Applications/ApplicationLayout.page';
 export { CreditPapers } from './Applications/CreditPapers.page';
 export { Feasibility } from './Applications/Feasibility.page';
 export { LoanDetails } from './Applications/LoanDetails.page';
+export { PrimaryScenarioDetails } from './Applications/PrimaryScenarioDetails.page';
 export { Quotes } from './Applications/Quotes.page';
 export { Servicing } from './Applications/Servicing.page';
 export { SubmissionAcknowledgements } from './Applications/SubmissionAcknowledgements.page';

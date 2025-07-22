@@ -282,6 +282,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
 
                 Route::prefix('commercial-scenarios')->name('commercial-scenarios.')->group(function () {
                     Route::get('/', CommercialScenarios\GetScenariosController::class)->name('index');
+                    Route::get('/primary', CommercialScenarios\GetPrimaryScenarioController::class)->name('primary');
                     Route::post('/', CommercialScenarios\CreateScenarioController::class)->name('store');
                     Route::get('{commercialScenario:id}', CommercialScenarios\GetScenarioController::class)->name('show');
                     Route::patch('{commercialScenario:id}', CommercialScenarios\UpdateScenarioController::class)->name('update');
@@ -291,6 +292,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::get('{commercialScenario:id}/available-businesses', CommercialScenarios\GetAvailableBusinessesForScenarioEntity::class)->name('available-businesses');
                     Route::post('{commercialScenario:id}/calculate-debt-servicing', CommercialScenarios\CalculateDebtServicingRatiosController::class)->name('calculate-debt-servicing');
                     Route::get('{commercialScenario:id}/available-securities-owners', CommercialScenarios\GetAvailableScenarioSecuritiesOwners::class)->name('available-securities-owners');
+                    Route::post('{commercialScenario:id}/set-primary', CommercialScenarios\SetScenarioAsPrimaryController::class)->name('set-primary');
 
                     Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
                         Route::post('/', CommercialScenarios\CreateScenarioEntityController::class)->name('store');

@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { Stack, TextField } from '@mui/material';
+import PlaylistAddCheckCircleOutlined from '@mui/icons-material/PlaylistAddCheckCircleOutlined';
+import { Button, Stack, TextField } from '@mui/material';
 import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -21,7 +22,9 @@ import {
   PageLoader,
   PageTitle,
   SecuritiesTable,
+  SetPrimaryScenarioDialog,
   TextEditorField,
+  UpdatePrimaryScenarioDialog,
   UseOfFundsTable,
 } from '../../../components';
 import { Modal } from '../../../constants';
@@ -31,30 +34,40 @@ import {
   useDeleteScenario,
   useModal,
   useScenario,
+  useSetPrimaryScenario,
   useUpdateScenario,
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { EditScenarioSchemaType, editScenarioSchema } from '../../../schemas';
+import { getServerError } from '../../../utils';
 
 export const EditScenario = () => {
   const { application, scenario: scenarioId } = useParams();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [error, setError] = useState('');
   const [security, setSecurity] =
     useState<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioSecurityData>();
   const [openSecurityDrawer] = useModal(Modal.EditScenarioSecurityDrawer);
+  const [openSetPrimaryScenarioDialog, closeSetPrimaryScenarioDialog] = useModal(Modal.SetPrimaryScenarioDialog);
+  const [openUpdatePrimaryScenarioDialog] = useModal(Modal.UpdatePrimaryScenarioDialog);
+  const isPrimaryScenarioAccessible = window.appConfig.features?.primaryScenario.enabled;
 
-  const scenario = useScenario(application, scenarioId, { useErrorBoundary: true });
+  const { data: scenario, isLoading: scenarioIsLoading } = useScenario(application, scenarioId, {
+    useErrorBoundary: true,
+  });
   const { data: availableScorecards } = useAvailableScorecards(application, scenarioId);
-  const updateScenario = useUpdateScenario();
-  const deleteScenario = useDeleteScenario();
+  const { mutate: setPrimaryScenario, isLoading: isSetPrimaryScenarioLoading } = useSetPrimaryScenario();
+
+  const { mutate: updateScenario, isLoading: updateScenarioLoading } = useUpdateScenario();
+  const { mutate: deleteScenario } = useDeleteScenario();
   const { addNotification } = useNotifications();
 
   const [formState, setFormState] = useState<
     Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingBusinesses'>
   >({
-    debtServicingMethod: scenario?.data?.debtServicingMethod ?? null,
-    debtServicingBusinesses: scenario?.data?.debtServicingBusinesses?.map((business) => business.id) ?? [],
+    debtServicingMethod: scenario?.debtServicingMethod ?? null,
+    debtServicingBusinesses: scenario?.debtServicingBusinesses?.map((business) => business.id) ?? [],
   });
   const { data: debtRatios } = useDebtServicingRatios({
     application,
@@ -74,20 +87,21 @@ export const EditScenario = () => {
       debtServicingMethod: null,
       debtServicingBusinesses: [],
     },
-    ...(scenario.data
+    ...(scenario
       ? {
           values: {
-            id: scenario.data.id,
-            name: scenario.data.name,
-            description: scenario.data.description,
-            securityComments: scenario.data.securityComments,
-            proposedCreditConditions: scenario.data.proposedCreditConditions,
-            proposedPricing: scenario.data.proposedPricing,
-            recommendations: scenario.data.recommendations,
-            debtServicingMethod: scenario.data.hasConsolidatedGroup
-              ? scenario.data.debtServicingMethod
+            id: scenario.id,
+            name: scenario.name,
+            description: scenario.description,
+            securityComments: scenario.securityComments,
+            proposedCreditConditions: scenario.proposedCreditConditions,
+            proposedPricing: scenario.proposedPricing,
+            recommendations: scenario.recommendations,
+            debtServicingMethod: scenario.hasConsolidatedGroup
+              ? scenario.debtServicingMethod
               : EnumsCommercialLendingDebtServicingMethod.SelectBusinesses,
-            debtServicingBusinesses: scenario.data.debtServicingBusinesses.map((business) => business.id),
+            debtServicingBusinesses: scenario.debtServicingBusinesses.map((business) => business.id),
+            isPrimary: scenario.isPrimary,
           },
         }
       : null),
@@ -96,10 +110,12 @@ export const EditScenario = () => {
   });
   const { control, register, watch, handleSubmit, getValues } = methods;
 
+  const isPrimary = useMemo(() => scenario?.isPrimary, [scenario]);
+
   const handleSaveScenario = useCallback(() => {
     handleSubmit(
       (data) => {
-        updateScenario.mutate(
+        updateScenario(
           {
             application,
             scenario: scenarioId,
@@ -107,18 +123,21 @@ export const EditScenario = () => {
           },
           {
             onSuccess: () => navigate('../'),
-            onError: () => addNotification({ title: 'Failed to update scenario', severity: 'error' }),
+            onError: (errors) => {
+              setError(getServerError(errors));
+              openUpdatePrimaryScenarioDialog();
+            },
           }
         );
       },
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [application, handleSubmit, navigate, addNotification, scenarioId, updateScenario]);
+  }, [application, handleSubmit, navigate, scenarioId, updateScenario, setError, openUpdatePrimaryScenarioDialog]);
 
   const handleDeleteScenario = useCallback(() => {
     if (!scenario) return;
 
-    deleteScenario.mutate(
+    deleteScenario(
       { application, scenario: scenarioId },
       {
         onSuccess: () => navigate('../'),
@@ -134,7 +153,7 @@ export const EditScenario = () => {
   }, [application, deleteScenario, addNotification, scenario, scenarioId, navigate]);
 
   const handleAddBorrowingEntity = useCallback(() => {
-    updateScenario.mutate(
+    updateScenario(
       {
         application,
         scenario: scenarioId,
@@ -154,6 +173,63 @@ export const EditScenario = () => {
     },
     [openSecurityDrawer]
   );
+
+  const handleUpdatePrimaryScenario = useCallback(() => {
+    if (isPrimary) {
+      handleSubmit(
+        (data) => {
+          updateScenario(
+            {
+              application,
+              scenario: scenarioId,
+              data,
+            },
+            {
+              onSuccess: () => {
+                setError('');
+                openUpdatePrimaryScenarioDialog();
+              },
+              onError: (errors) => {
+                setError(getServerError(errors));
+                openUpdatePrimaryScenarioDialog();
+              },
+            }
+          );
+        },
+        (errors) => console.error('Form errors: ', errors)
+      )();
+
+      return;
+    }
+
+    openSetPrimaryScenarioDialog();
+  }, [
+    openSetPrimaryScenarioDialog,
+    isPrimary,
+    handleSubmit,
+    updateScenario,
+    openUpdatePrimaryScenarioDialog,
+    scenarioId,
+    application,
+    setError,
+  ]);
+
+  const handleSetPrimaryScenario = useCallback(() => {
+    setPrimaryScenario(
+      {
+        application,
+        scenario: scenarioId,
+      },
+      {
+        onSuccess: () => {
+          closeSetPrimaryScenarioDialog();
+          addNotification({ title: 'Primary scenario updated', severity: 'success' });
+          navigate('../');
+        },
+        onError: () => addNotification({ title: 'Failed to set primary scenario', severity: 'error' }),
+      }
+    );
+  }, [setPrimaryScenario, navigate, closeSetPrimaryScenarioDialog, addNotification, application, scenarioId]);
 
   const debouncedHandleSubmit = useMemo(
     () =>
@@ -183,7 +259,7 @@ export const EditScenario = () => {
 
   const scenarioName = watch('name');
 
-  if (scenario.isLoading) {
+  if (scenarioIsLoading) {
     return <PageLoader isLoading />;
   }
 
@@ -192,7 +268,22 @@ export const EditScenario = () => {
       <PageHeader>
         <NavigationBack label={'Scenarios'} buttonProps={{ onClick: () => navigate('../') }} />
 
-        <PageTitle title={'Edit Scenario'} />
+        <PageTitle
+          title={'Edit Scenario'}
+          actions={
+            isPrimaryScenarioAccessible ? (
+              <Button
+                variant={'contained'}
+                color={'primary'}
+                startIcon={<PlaylistAddCheckCircleOutlined />}
+                loading={updateScenarioLoading}
+                onClick={handleUpdatePrimaryScenario}
+              >
+                {isPrimary ? 'Update Primary Scenario' : 'Set As Primary Scenario'}
+              </Button>
+            ) : undefined
+          }
+        />
       </PageHeader>
 
       <PageContent>
@@ -226,12 +317,12 @@ export const EditScenario = () => {
             />
 
             <BorrowingEntities
-              borrowingEntities={scenario.data?.entities}
-              totalExistingAmountFinanced={scenario.data?.totalExistingAmountFinanced}
-              totalExistingMonthlyRepayment={scenario.data?.totalExistingMonthlyRepayment}
-              totalProposedAmountFinanced={scenario.data?.totalProposedAmountFinanced}
-              totalProposedMonthlyRepayment={scenario.data?.totalProposedMonthlyRepayment}
-              totalFacilityCount={scenario.data?.totalFacilityCount}
+              borrowingEntities={scenario?.entities}
+              totalExistingAmountFinanced={scenario?.totalExistingAmountFinanced}
+              totalExistingMonthlyRepayment={scenario?.totalExistingMonthlyRepayment}
+              totalProposedAmountFinanced={scenario?.totalProposedAmountFinanced}
+              totalProposedMonthlyRepayment={scenario?.totalProposedMonthlyRepayment}
+              totalFacilityCount={scenario?.totalFacilityCount}
               addBorrowingEntityButtonProps={{
                 onClick: handleAddBorrowingEntity,
               }}
@@ -241,18 +332,18 @@ export const EditScenario = () => {
             />
 
             <UseOfFundsTable
-              totalAdditionalFunds={scenario.data?.totalAdditionalFunds}
-              totalAmountFinanced={scenario.data?.totalAmountFinanced}
-              sourcesOfAdditionalFunds={scenario.data?.sourcesOfAdditionalFunds}
+              totalAdditionalFunds={scenario?.totalAdditionalFunds}
+              totalAmountFinanced={scenario?.totalAmountFinanced}
+              sourcesOfAdditionalFunds={scenario?.sourcesOfAdditionalFunds}
             />
 
-            <SecuritiesTable securities={scenario.data?.securities} onClickAddEditSecurity={handleAddEditSecurity} />
+            <SecuritiesTable securities={scenario?.securities} onClickAddEditSecurity={handleAddEditSecurity} />
 
             <DebtServicingRatios
               debtRatios={debtRatios}
               scorecards={availableScorecards}
-              hasConsolidatedGroup={scenario.data?.hasConsolidatedGroup}
-              hasSummarisedFinancials={scenario.data?.hasSummarisedFinancials}
+              hasConsolidatedGroup={scenario?.hasConsolidatedGroup}
+              hasSummarisedFinancials={scenario?.hasSummarisedFinancials}
             />
 
             <CommentaryFields />
@@ -265,7 +356,7 @@ export const EditScenario = () => {
           text: 'Save',
           onClick: handleSaveScenario,
           buttonProps: {
-            loading: updateScenario.isLoading,
+            loading: updateScenarioLoading,
           },
         }}
         secondaryAction={{
@@ -284,6 +375,14 @@ export const EditScenario = () => {
       />
 
       <EditScenarioSecurityDrawer security={security} />
+
+      <SetPrimaryScenarioDialog
+        title={'Set Primary Scenario'}
+        isLoading={isSetPrimaryScenarioLoading}
+        onSetPrimary={handleSetPrimaryScenario}
+      />
+
+      <UpdatePrimaryScenarioDialog title={error ? 'Unable to update scenario.' : 'Scenario Updates'} error={error} />
 
       <DeleteDialog
         onDelete={handleDeleteScenario}

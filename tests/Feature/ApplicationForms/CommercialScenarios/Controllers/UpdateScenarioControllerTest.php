@@ -6,9 +6,13 @@ namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
 use App\ApplicationForms\CommercialScenarios\Controllers\UpdateScenarioController;
 use App\Enums\CommercialLending\DebtServicingMethod;
+use App\Enums\CommercialLending\FacilityType;
+use App\Enums\CommercialLending\Product;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
+use App\Models\Application\CommercialScenarioFacility;
+use App\Nodifi\Money\Money;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -84,6 +88,39 @@ describe(UpdateScenarioController::class, function () {
             ->proposed_pricing->toBe('Lorem 3')
             ->recommendations->toBe('Lorem 4')
             ->debt_servicing_method->toBe(DebtServicingMethod::ConsolidatedGroup);
+    });
+
+    it('validates a primary scenario with more than 1 lender set against any facilities', function () {
+        $this->scenario->is_primary = true;
+        $this->scenario->commercialScenarioEntities()->first()->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+            'key' => 'F1',
+            'type' => FacilityType::New,
+            'use_of_funds' => '',
+
+            'existing_product' => Product::Overdraft,
+            'proposed_lender' => 'ANZ',
+            'existing_lender' => 'ANZ',
+            'proposed_amount_financed' => Money::make(300000),
+            'proposed_has_manual_repayments_calculation' => true,
+            'proposed_manual_monthly_repayment' => Money::make(400000),
+        ]));
+        $this->scenario->save();
+
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: [
+                'name' => 'Super Scenario',
+                'description' => 'This is a super scenario that is very good.',
+                'securityComments' => 'Lorem 1',
+                'proposedCreditConditions' => 'Lorem 2',
+                'proposedPricing' => 'Lorem 3',
+                'recommendations' => 'Lorem 4',
+                'debtServicingMethod' => DebtServicingMethod::ConsolidatedGroup,
+            ])->assertUnprocessable()
+            ->assertJsonValidationErrors('primary-scenarios');
     });
 
     it('partial edits a scenario', function () {

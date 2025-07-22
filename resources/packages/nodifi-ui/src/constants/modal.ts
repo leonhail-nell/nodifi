@@ -72,4 +72,6 @@ export const Modal = {
   ChangeApplicationOwnerDialog: 'change-application-owner-dialog',
   EditQuoteSetupDrawer: 'edit-quote-setup-drawer',
   LenderKnowledgeComparisonDrawer: 'lender-knowledge-comparison-drawer',
+  SetPrimaryScenarioDialog: 'set-primary-scenario-dialog',
+  UpdatePrimaryScenarioDialog: 'update-primary-scenario-dialog',
 } as const;

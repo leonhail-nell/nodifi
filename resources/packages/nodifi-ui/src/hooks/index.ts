@@ -207,11 +207,13 @@ export { useDeleteScenarioFacility } from './CommercialLending/Scenarios/useDele
 export { useDeleteScenarioSecurity } from './CommercialLending/Scenarios/useDeleteScenarioSecurity';
 export { useDuplicateScenario } from './CommercialLending/Scenarios/useDuplicateScenario';
 export { usePaginatedScenarios } from './CommercialLending/Scenarios/usePaginatedScenarios';
+export { usePrimaryScenario } from './CommercialLending/Scenarios/usePrimaryScenario';
 export { useScenario } from './CommercialLending/Scenarios/useScenario';
 export { useScenarioEntities } from './CommercialLending/Scenarios/useScenarioEntities';
 export { useScenarioEntity } from './CommercialLending/Scenarios/useScenarioEntity';
 export { useScenarioFacility } from './CommercialLending/Scenarios/useScenarioFacility';
 export { useScenarioFacilityCalculations } from './CommercialLending/Scenarios/useScenarioFacilityCalculations';
+export { useSetPrimaryScenario } from './CommercialLending/Scenarios/useSetPrimaryScenario';
 export { useUpdateScenario } from './CommercialLending/Scenarios/useUpdateScenario';
 export { useUpdateScenarioEntity } from './CommercialLending/Scenarios/useUpdateScenarioEntity';
 export { useUpdateScenarioFacility } from './CommercialLending/Scenarios/useUpdateScenarioFacility';

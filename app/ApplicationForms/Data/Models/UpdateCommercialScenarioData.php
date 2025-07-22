@@ -22,6 +22,7 @@ class UpdateCommercialScenarioData extends Data
         public Optional|string $proposed_pricing,
         public Optional|string $recommendations,
         public Optional|string $debt_servicing_method,
+        public Optional|bool $is_primary,
     ) {}
 
     public static function fromRequest(UpdateScenarioRequest $request): self
@@ -36,7 +37,8 @@ class UpdateCommercialScenarioData extends Data
             debt_servicing_method: $request->optional(
                 'debtServicingMethod',
                 default: DebtServicingMethod::SelectBusinesses->value
-            )
+            ),
+            is_primary: $request->boolean('isPrimary')
         );
     }
 }

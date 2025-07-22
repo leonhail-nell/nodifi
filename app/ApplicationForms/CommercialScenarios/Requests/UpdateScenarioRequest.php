@@ -37,6 +37,10 @@ class UpdateScenarioRequest extends FormRequest
                 'nullable',
                 'string',
             ],
+            'isPrimary' => [
+                'nullable',
+                'boolean',
+            ],
             ...Ruleset::debtServicing('', $this->route('application')),
         ];
     }

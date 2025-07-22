@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Query\Builder;
 
 /**
  * @property-read \Illuminate\Support\Collection<array-key, \App\Models\Application\CommercialScenarioFacility> $sources_of_additional_funds
@@ -40,6 +41,7 @@ class CommercialScenario extends Model
         'proposed_pricing',
         'recommendations',
         'debt_servicing_method',
+        'is_primary',
     ];
 
     /**
@@ -49,6 +51,7 @@ class CommercialScenario extends Model
         'id' => 'string',
         'application_id' => 'string',
         'debt_servicing_method' => DebtServicingMethod::class,
+        'is_primary' => 'boolean',
     ];
 
     public function application(): BelongsTo
@@ -138,5 +141,10 @@ class CommercialScenario extends Model
             ->commercialScenarioEntities
             ->sum(fn ($entity) => $entity->commercialScenarioFacilities->count())
         );
+    }
+
+    public function scopePrimary(Builder $query)
+    {
+        return $query->where('is_primary', true);
     }
 }

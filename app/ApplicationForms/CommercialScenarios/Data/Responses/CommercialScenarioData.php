@@ -44,9 +44,10 @@ class CommercialScenarioData extends Data
         public Money $totalProposedAmountFinanced,
         public Money $totalProposedMonthlyRepayment,
         public int $totalFacilityCount,
+        public bool $isPrimary,
     ) {}
 
-    public static function fromCommercialScenario(CommercialScenario $commercialScenario)
+    public static function fromCommercialScenario(CommercialScenario $commercialScenario): static
     {
         $commercialScenario->load([
             'application',
@@ -85,14 +86,14 @@ class CommercialScenarioData extends Data
             proposedCreditConditions: $commercialScenario->proposed_credit_conditions,
             proposedPricing: $commercialScenario->proposed_pricing,
             recommendations: $commercialScenario->recommendations,
+            hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
+            hasSummarisedFinancials: $partTree->hasSummarisedFinancials(),
             proposedLending: Money::make(0)->add(...collect($entities->toCollection())
                 ->map->proposedAmountFinanced
             ),
             debtServicingMethod: $commercialScenario->debt_servicing_method,
             debtServicingBusinesses: $businesses,
             entities: $entities,
-            hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
-            hasSummarisedFinancials: $partTree->hasSummarisedFinancials(),
             securities: $securities,
             sourcesOfAdditionalFunds: $sourcesOfAdditionalFunds,
             totalAdditionalFunds: $commercialScenario->total_additional_funds,
@@ -102,6 +103,7 @@ class CommercialScenarioData extends Data
             totalProposedAmountFinanced: $commercialScenario->total_proposed_amount_financed,
             totalProposedMonthlyRepayment: $commercialScenario->total_proposed_monthly_repayment,
             totalFacilityCount: $commercialScenario->total_facility_count,
+            isPrimary: $commercialScenario->is_primary ?? false,
         );
     }
 }

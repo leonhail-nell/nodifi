@@ -57,5 +57,7 @@ enum Product: string
 
     case BillFacility = 'Bill Facility';
 
+    case CommercialLendingFacility = 'Commercial Lending Facility';
+
     case Other = 'Other';
 }

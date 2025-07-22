@@ -16,6 +16,7 @@ class CommercialScenarioRowData extends Data
         public string $id,
         public string $name,
         public string $description,
+        public bool $isPrimary,
         public Money $proposedLending,
     ) {}
 
@@ -29,6 +30,7 @@ class CommercialScenarioRowData extends Data
             id: $commercialScenario->id,
             name: $commercialScenario->name ?: 'Scenario',
             description: $commercialScenario->description ?: '',
+            isPrimary: $commercialScenario->is_primary ?? false,
             proposedLending: $commercialScenario->total_proposed_amount_financed,
         );
     }

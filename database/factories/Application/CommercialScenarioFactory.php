@@ -29,6 +29,13 @@ class CommercialScenarioFactory extends Factory
         ];
     }
 
+    public function primary()
+    {
+        return $this->state(fn () => [
+            'is_primary' => true,
+        ]);
+    }
+
     public function withEntity()
     {
         return $this->afterCreating(function (CommercialScenario $commercialScenario) {

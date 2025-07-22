@@ -1,9 +1,17 @@
 import { EnumsApplicationsProductType } from '@nodifi/types';
 import { useMemo } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
-import { AmortisationTabs, ApiSubmissionsTabs, BusinessTabs, CommercialTabs, IndividualTabs } from '../constants';
+import {
+  AmortisationTabs,
+  ApiSubmissionsTabs,
+  BusinessTabs,
+  CommercialTabs,
+  IndividualTabs,
+  PrimaryScenarioDetailsTabs,
+} from '../constants';
 import { ApplicationTab } from '../types';
 import { useGetLenderSubmissions } from './Applications/useGetLenderSubmissions';
+import { usePrimaryScenario } from './CommercialLending/Scenarios/usePrimaryScenario';
 import { useApplication } from './useApplication';
 import { useApplicationType } from './useApplicationType';
 import { useCurrentUser } from './useCurrentUser';
@@ -19,6 +27,7 @@ export const useApplicationTabs = (): ApplicationTab[] => {
       !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
       pathname.includes(ApiSubmissionsTabs[0].route)
   );
+  const { isSuccess: isSuccessPrimaryScenario } = usePrimaryScenario(application);
 
   const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
 
@@ -37,7 +46,11 @@ export const useApplicationTabs = (): ApplicationTab[] => {
   }
 
   if (isCommercial) {
-    return [...CommercialTabs, ...(includeSubmissions ? ApiSubmissionsTabs : [])];
+    return [
+      ...(isSuccessPrimaryScenario ? PrimaryScenarioDetailsTabs : []),
+      ...CommercialTabs,
+      ...(includeSubmissions ? ApiSubmissionsTabs : []),
+    ];
   }
 
   if (isBusiness) {

@@ -21,6 +21,7 @@ import {
   GenerateDocument,
   LoanDetails,
   NewApplicationQuote,
+  PrimaryScenarioDetails,
   Quotes,
   SecuritiesIndex,
   Servicing,
@@ -123,6 +124,10 @@ export const applicationRoutes = (): RouteObject[] => [
           {
             path: 'credit-papers',
             element: <CreditPapers />,
+          },
+          {
+            path: 'primary-scenario-details',
+            element: <PrimaryScenarioDetails />,
           },
         ],
       },

@@ -3,6 +3,7 @@ import ContentCopyOutlined from '@mui/icons-material/ContentCopyOutlined';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import EditOutlined from '@mui/icons-material/EditOutlined';
 import {
+  Chip,
   CircularProgress,
   Stack,
   Table,
@@ -41,9 +42,9 @@ export const ScenariosIndex = (): ReactElement => {
     hasNextPage,
     hasPreviousPage,
   } = usePaginatedScenarios(page, rowsPerPage, application, { useErrorBoundary: true });
-  const createScenario = useCreateScenario();
-  const deleteScenario = useDeleteScenario();
-  const duplicateScenario = useDuplicateScenario();
+  const { mutate: createScenario } = useCreateScenario();
+  const { mutate: deleteScenario } = useDeleteScenario();
+  const { mutate: duplicateScenario } = useDuplicateScenario();
   const [open, setOpen] = useState(false);
   const [selectedScenario, setSelectedScenario] =
     useState<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioRowData>();
@@ -51,7 +52,7 @@ export const ScenariosIndex = (): ReactElement => {
   const navigate = useNavigate();
 
   const handleCreateScenario = useCallback(() => {
-    createScenario.mutate(
+    createScenario(
       { application },
       {
         onSuccess: (scenario) => {
@@ -87,7 +88,7 @@ export const ScenariosIndex = (): ReactElement => {
 
   const handleDuplicateScenario = useCallback(
     (scenario: string) => {
-      duplicateScenario.mutate(
+      duplicateScenario(
         { application, scenario },
         {
           onError: () =>
@@ -103,7 +104,7 @@ export const ScenariosIndex = (): ReactElement => {
 
   const handleDeleteScenario = useCallback(
     (scenario?: string) => {
-      deleteScenario.mutate(
+      deleteScenario(
         { application, scenario },
         {
           onSuccess: handleSuccessfulDelete,
@@ -158,6 +159,7 @@ export const ScenariosIndex = (): ReactElement => {
             <TableHead>
               <TableRow>
                 <TableCell>Name</TableCell>
+                <TableCell width={60}></TableCell>
                 <TableCell width={200} align="right">
                   Proposed Amount
                 </TableCell>
@@ -181,11 +183,22 @@ export const ScenariosIndex = (): ReactElement => {
                     <TableCell>
                       <Stack maxWidth={400}>
                         <Typography>{scenario.name}</Typography>
-
                         <Typography variant="small" noWrap>
                           {scenario.description.replace(/(<([^>]+)>)/gi, ' ')}
                         </Typography>
                       </Stack>
+                    </TableCell>
+                    <TableCell>
+                      {scenario.isPrimary && (
+                        <Chip
+                          size="small"
+                          sx={(theme) => ({
+                            backgroundColor: theme.palette.primary.lighter,
+                            color: theme.palette.primary.main,
+                          })}
+                          label={'Primary'}
+                        />
+                      )}
                     </TableCell>
                     <TableCell align="right">{scenario.proposedLending.currency}</TableCell>
                     <TableCell size={'small'}>

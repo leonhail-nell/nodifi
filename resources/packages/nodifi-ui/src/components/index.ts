@@ -286,9 +286,14 @@ export { FacilitySetupDrawer } from './Blocks/CommercialLending/Scenarios/Facili
 export { FacilityTypeForm } from './Blocks/CommercialLending/Scenarios/FacilityTypeForm.component';
 export { FacilityUseOfFunds } from './Blocks/CommercialLending/Scenarios/FacilityUseOfFunds.component';
 export { ProposedFacilityRow } from './Blocks/CommercialLending/Scenarios/ProposedFacilityRow.component';
+export { ReadOnlyBorrowingEntities } from './Blocks/CommercialLending/Scenarios/ReadOnlyBorrowingEntities.component';
+export { ReadOnlyDebtServicingRatios } from './Blocks/CommercialLending/Scenarios/ReadOnlyDebtServicingRatios.component';
+export { ReadOnlySecuritiesTable } from './Blocks/CommercialLending/Scenarios/ReadOnlySecuritiesTable.component';
 export { SecuritiesTable } from './Blocks/CommercialLending/Scenarios/SecuritiesTable.component';
 export { ServiceRatiosTable } from './Blocks/CommercialLending/Scenarios/ServiceRatiosTable.component';
 export { ServicingExerciseTable } from './Blocks/CommercialLending/Scenarios/ServicingExerciseTable.component';
+export { SetPrimaryScenarioDialog } from './Blocks/CommercialLending/Scenarios/SetPrimaryScenarioDialog.component';
+export { UpdatePrimaryScenarioDialog } from './Blocks/CommercialLending/Scenarios/UpdatePrimaryScenarioDialog.component';
 export { UseOfFundsTable } from './Blocks/CommercialLending/Scenarios/UseOfFundsTable.component';
 
 // Blocks > Expenses components

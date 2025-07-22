@@ -12,6 +12,9 @@ declare global {
       datadogApplicationId?: string;
       datadogClientToken?: string;
       datadogProxyUrl?: string;
+      features?: {
+        primaryScenario: Record<string, boolean>;
+      };
     };
   }
 }
