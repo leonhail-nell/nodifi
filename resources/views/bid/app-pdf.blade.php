@@ -2024,13 +2024,12 @@ $base_color = $pdfData['broker']['branding_color'];
                             <table class="tbl-basic">
                                 <tr>
                                     <td class="pt-2">
-                                        Signature <font style="font-size:40px;color:transparent">[[s|{{($key+1)}} ]]
-                                        </font>
+                                        Signature <span style="font-size: 40px;color: #f2f4f7; z-index: -1;">[[s|{{($key+1)}} ]]</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="pt-2">
-                                        Date <font style="font-size:15px;color:transparent">[[d|1 ]]</font>
+                                        Date <span style="font-size: 15px;color: #f2f4f7; z-index: -1;">[[d|1 ]]</span>
                                     </td>
                                 </tr>
                                 <tr></tr>
@@ -2052,12 +2051,12 @@ $base_color = $pdfData['broker']['branding_color'];
                             <table class="tbl-basic">
                                 <tr>
                                     <td class="pt-2">
-                                        Signature <font style="font-size:40px;color:transparent">[[s|0 ]]</font>
+                                        Signature <span style="font-size: 40px;color: #f2f4f7; z-index: -1;">[[s|0 ]]</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="pt-2">
-                                        Date <font style="font-size:15px;color:transparent">[[d|0 ]]</font>
+                                        Date <span style="font-size: 15px;color: #f2f4f7; z-index: -1;">[[d|0 ]]</span>
                                     </td>
                                 </tr>
                                 <tr></tr>
