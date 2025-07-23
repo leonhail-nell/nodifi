@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 use App\DocumentCollection\Enums\DocumentType;
 use App\DocumentCollection\Http\Controllers\CreateDocumentCollectionRequestsController;
+use App\DocumentCollection\Notifications\DocumentRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\Person;
+use App\Notifications\SmsChannel;
 use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
@@ -15,6 +18,10 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    Notification::fake();
+});
 
 describe(CreateDocumentCollectionRequestsController::class, function () {
     it('authenticates the endpoint', function () {
@@ -357,6 +364,174 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                         ->where('files', [])
                     ))
             );
+    });
+
+    it('can send notifications to a person recipient via email', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $person = $application->primaryApplicant();
+
+        $response = postJson(
+            uri: route('api.v2.applications.enablement.document-collection.store', [
+                'application' => $application->guid,
+            ]),
+            data: [
+                'recipient' => $person->id,
+                'isExternal' => false,
+                'sendToPhone' => false,
+                'individuals' => [
+                    [
+                        'id' => $person->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        $documentCollectionRequest = DocumentCollectionRequest::find($response->json('id'));
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === ['mail', 'database'] &&
+                $notifiable->routeNotificationForMail() === ['johnsmith@emailaddress.com' => 'Jane Smith']
+        );
+    });
+
+    it('can send notifications to a person recipient via sms', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $person = $application->primaryApplicant();
+
+        $response = postJson(
+            uri: route('api.v2.applications.enablement.document-collection.store', [
+                'application' => $application->guid,
+            ]),
+            data: [
+                'recipient' => $person->id,
+                'isExternal' => false,
+                'sendToPhone' => true,
+                'individuals' => [
+                    [
+                        'id' => $person->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        $documentCollectionRequest = DocumentCollectionRequest::find($response->json('id'));
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === [SmsChannel::class, 'database'] &&
+                $notifiable->routeNotificationForSms() === '0413688492'
+        );
+    });
+
+    it('can send notifications to a custom email recipient', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $person = $application->primaryApplicant();
+
+        $response = postJson(
+            uri: route('api.v2.applications.enablement.document-collection.store', [
+                'application' => $application->guid,
+            ]),
+            data: [
+                'recipient' => 'some@example.test',
+                'isExternal' => true,
+                'sendToPhone' => false,
+                'individuals' => [
+                    [
+                        'id' => $person->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        $documentCollectionRequest = DocumentCollectionRequest::find($response->json('id'));
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === ['mail', 'database'] &&
+                $notifiable->routeNotificationForMail() === ['some@example.test']
+        );
+    });
+
+    it('can send notifications to a custom phone recipient', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $person = $application->primaryApplicant();
+
+        $response = postJson(
+            uri: route('api.v2.applications.enablement.document-collection.store', [
+                'application' => $application->guid,
+            ]),
+            data: [
+                'recipient' => '0400000000',
+                'isExternal' => true,
+                'sendToPhone' => true,
+                'individuals' => [
+                    [
+                        'id' => $person->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        $documentCollectionRequest = DocumentCollectionRequest::find($response->json('id'));
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === [SmsChannel::class, 'database'] &&
+                $notifiable->routeNotificationForSms() === '0400000000'
+        );
     });
 
     it('fails to create a document collection request with invalid email address', function () {

@@ -27,9 +27,9 @@ class ClientExperienceDetailsData extends Data
 
     public static function fromDocumentCollectionRequest(DocumentCollectionRequest $request): self
     {
-        $broker = $request->application?->owner;
+        $broker = $request->application->owner;
 
-        $group = $request->application?->group;
+        $group = $request->application->group;
 
         return new self(
             brandColour: $group->settings->theme->primaryColour ?? config('platforms.nodifi.tertiary_colour'),

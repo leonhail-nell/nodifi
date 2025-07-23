@@ -6,6 +6,7 @@ namespace App\DocumentCollection\Actions;
 
 use App\DocumentCollection\Data\Requests\RequestedDocumentData;
 use App\DocumentCollection\Data\Requests\SubjectData;
+use App\DocumentCollection\Notifications\DocumentRequest;
 use App\Models\Application\Business;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\DocumentCollectionSubject;
@@ -23,6 +24,7 @@ final readonly class SyncDocumentCollectionRequest
         DocumentCollectionRequest $documentCollectionRequest,
         Collection $individuals,
         Collection $entities,
+        bool $notifyRecipient = false,
     ): DocumentCollectionRequest {
         DB::transaction(function () use ($documentCollectionRequest, $individuals, $entities) {
             $documentCollectionRequest->subjects()->delete();
@@ -37,6 +39,10 @@ final readonly class SyncDocumentCollectionRequest
                 $this->attachRequestedDocuments($subject, collect($entity->requestedDocuments));
             });
         });
+
+        if ($notifyRecipient) {
+            $documentCollectionRequest->notify(new DocumentRequest($documentCollectionRequest));
+        }
 
         return $documentCollectionRequest;
     }

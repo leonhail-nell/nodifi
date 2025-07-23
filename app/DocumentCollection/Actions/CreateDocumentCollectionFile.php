@@ -36,7 +36,7 @@ class CreateDocumentCollectionFile
         if ($documentCollectionRequest->shouldNotifyOwnerOfNewUploads()) {
             $documentCollectionRequest
                 ->application
-                ?->owner
+                ->owner
                 ?->notify(new DocumentsReceived($documentCollectionRequest));
         }
 

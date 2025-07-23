@@ -22,7 +22,7 @@ class ExistingRequestData extends Data
     {
         return new self(
             id: $request->id,
-            link: 'https://todo.test',
+            link: $request->public_link,
             subjects: $request
                 ->subjects
                 ->map(SubjectData::fromDocumentCollectionSubject(...))

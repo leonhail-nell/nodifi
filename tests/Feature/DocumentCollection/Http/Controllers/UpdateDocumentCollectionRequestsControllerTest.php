@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 use App\DocumentCollection\Enums\DocumentType;
 use App\DocumentCollection\Http\Controllers\UpdateDocumentCollectionRequestsController;
+use App\DocumentCollection\Notifications\DocumentRequest;
 use App\Models\Application\Application;
 use App\Models\Application\DocumentCollectionDocument;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\DocumentCollectionSubject;
+use App\Notifications\SmsChannel;
 use App\User;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
@@ -106,6 +108,247 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                         ->where('files', [])
                     ))
             );
+    });
+
+    it('can send mail notifications to a person recipient', function () {
+        Notification::fake();
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($recipient = $application->primaryApplicant())
+            ->viaEmail()
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($recipient)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->create()
+            )
+            ->create();
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.document-collection.update', [
+                'application' => $application->guid,
+                'documentCollectionRequest' => $documentCollectionRequest->id,
+            ]),
+            data: [
+                'notifyRecipient' => true,
+                'individuals' => [
+                    [
+                        'id' => $recipient->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === ['mail', 'database'] &&
+                $notifiable->routeNotificationForMail() === ['johnsmith@emailaddress.com' => 'Jane Smith']
+        );
+    });
+
+    it('can send sms notifications to a person recipient', function () {
+        Notification::fake();
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($recipient = $application->primaryApplicant())
+            ->viaPhone()
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($recipient)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->create()
+            )
+            ->create();
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.document-collection.update', [
+                'application' => $application->guid,
+                'documentCollectionRequest' => $documentCollectionRequest->id,
+            ]),
+            data: [
+                'notifyRecipient' => true,
+                'individuals' => [
+                    [
+                        'id' => $recipient->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === [SmsChannel::class, 'database'] &&
+                $notifiable->routeNotificationForSms() === '0413688492'
+        );
+    });
+
+    it('can send notifications to a custom email recipient', function () {
+        Notification::fake();
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withCustomEmailRecipient('some@example.test')
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($recipient = $application->primaryApplicant())
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->create()
+            )
+            ->create();
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.document-collection.update', [
+                'application' => $application->guid,
+                'documentCollectionRequest' => $documentCollectionRequest->id,
+            ]),
+            data: [
+                'notifyRecipient' => true,
+                'individuals' => [
+                    [
+                        'id' => $recipient->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === ['mail', 'database'] &&
+                $notifiable->routeNotificationForMail() === ['some@example.test']
+        );
+    });
+
+    it('can send notifications to a custom phone recipient', function () {
+        Notification::fake();
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withCustomPhoneRecipient('0400000000')
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($recipient = $application->primaryApplicant())
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->create()
+            )
+            ->create();
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.document-collection.update', [
+                'application' => $application->guid,
+                'documentCollectionRequest' => $documentCollectionRequest->id,
+            ]),
+            data: [
+                'notifyRecipient' => true,
+                'individuals' => [
+                    [
+                        'id' => $recipient->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        Notification::assertCount(1);
+        Notification::assertSentTo(
+            $documentCollectionRequest,
+            DocumentRequest::class,
+            fn (DocumentRequest $notification, array $channels, DocumentCollectionRequest $notifiable) => $notification->via() === [SmsChannel::class, 'database'] &&
+                $notifiable->routeNotificationForSms() === '0400000000'
+        );
+    });
+
+    it('does not send notifications if `notifyRecipient` is not passed', function () {
+        Notification::fake();
+
+        Passport::actingAs($this->resolveActor('user'));
+
+        $application = Application::factory()
+            ->owned($this->resolveActor('user'))
+            ->consumerIndividual()
+            ->create();
+
+        $documentCollectionRequest = DocumentCollectionRequest::factory()
+            ->withApplication($application)
+            ->withRecipient($recipient = $application->primaryApplicant())
+            ->withSubject(DocumentCollectionSubject::factory()
+                ->withPerson($recipient)
+                ->withDocument(DocumentCollectionDocument::factory()->taxReturn()->create())
+                ->create()
+            )
+            ->create();
+
+        patchJson(
+            uri: route('api.v2.applications.enablement.document-collection.update', [
+                'application' => $application->guid,
+                'documentCollectionRequest' => $documentCollectionRequest->id,
+            ]),
+            data: [
+                'notifyRecipient' => false,
+                'individuals' => [
+                    [
+                        'id' => $recipient->id,
+                        'requestedDocuments' => [
+                            [
+                                'type' => DocumentType::Passport,
+                            ],
+                        ],
+                    ],
+                ],
+            ]
+        );
+
+        Notification::assertNothingSent();
     });
 
     it('fails to update a document collection request when custom document is missing name and description', function () {

@@ -18,11 +18,13 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Date;
 
 /**
+ * @property-read \App\Models\Application\Application $application
  * @property-read bool $is_for_custom_recipient
  * @property-read bool $is_expired
  * @property-read bool $is_revoked
  * @property-read bool $is_void
  * @property-read string $recipient_phone_or_email
+ * @property-read string $public_link
  */
 class DocumentCollectionRequest extends Model
 {
@@ -140,7 +142,7 @@ class DocumentCollectionRequest extends Model
 
     public function shouldNotifyOwnerOfNewUploads(): bool
     {
-        if (is_null($this->application?->owner)) {
+        if (is_null($this->application->owner)) {
             return false;
         }
 
@@ -151,6 +153,12 @@ class DocumentCollectionRequest extends Model
             ->filter(fn ($notification) => $notification->type === DocumentsReceived::class)
             ->filter(fn ($notification) => Date::parse($notification->created_at)->isAfter(Date::now()->subHour()))
             ->isEmpty();
+    }
+
+    protected function publicLink(): Attribute
+    {
+        // TODO: replace with real logic once we figure out where this will be hosted.
+        return Attribute::get(fn () => 'https://todo.test');
     }
 
     protected function recipientPhoneOrEmail(): Attribute
@@ -168,7 +176,7 @@ class DocumentCollectionRequest extends Model
     {
         return Attribute::get(fn () => $this->is_expired
             || $this->is_revoked
-            || $this->application?->isClosed()
+            || $this->application->isClosed()
         );
     }
 

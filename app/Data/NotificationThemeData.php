@@ -77,6 +77,9 @@ class NotificationThemeData
         return null;
     }
 
+    /**
+     * @return array{primaryColour: string, accentColour: string, logo: ?string}
+     */
     public function toArray(): array
     {
         return [

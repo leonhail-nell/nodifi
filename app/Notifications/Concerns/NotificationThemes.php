@@ -9,21 +9,30 @@ use App\User;
 
 trait NotificationThemes
 {
-    public function systemTheme(User $user)
+    /**
+     * @return array{primaryColour: string, accentColour: string, logo: ?string}
+     */
+    public function systemTheme(User $user): array
     {
         return (new ResolveNotificationThemeAction())
             ->forSystemNotification($user)
             ->toArray();
     }
 
-    public function clientTheme(User $user)
+    /**
+     * @return array{primaryColour: string, accentColour: string, logo: ?string}
+     */
+    public function clientTheme(User $user): array
     {
         return (new ResolveNotificationThemeAction())
             ->forClientNotification($user)
             ->toArray();
     }
 
-    public function contextTheme()
+    /**
+     * @return array{primaryColour: string, accentColour: string, logo: ?string}
+     */
+    public function contextTheme(): array
     {
         return (new ResolveNotificationThemeAction())
             ->forCurrentContext()

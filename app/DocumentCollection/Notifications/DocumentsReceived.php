@@ -26,8 +26,7 @@ class DocumentsReceived extends Notification
     public function __construct(
         private DocumentCollectionRequest $request,
     ) {
-        $this->application = $this->request->application
-            ?: throw new InvalidArgumentException('Document collection request must have an application.');
+        $this->application = $this->request->application;
 
         $this->group = $this->application->group
             ?: throw new InvalidArgumentException('Document collection request must have a group.');

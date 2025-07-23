@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\DocumentCollection\Http\Requests;
 
+use App\DocumentCollection\Data\Requests\RecipientType;
 use App\DocumentCollection\Rules\Ruleset;
 use App\Models\Application\Person;
 use App\Rules\AustralianPhone;
 use Illuminate\Validation\Rule;
+use RuntimeException;
 
 /**
  * @property-read \App\Models\Application\Application $application
@@ -55,5 +57,15 @@ final class CreateDocumentCollectionRequestsRequest extends PersistDocumentColle
     public function hasRecipientPhone(): bool
     {
         return $this->boolean('isExternal') && $this->boolean('sendToPhone');
+    }
+
+    public function recipientType(): RecipientType
+    {
+        return match (true) {
+            $this->hasRecipientPerson() => RecipientType::Person,
+            $this->hasRecipientEmail() => RecipientType::Email,
+            $this->hasRecipientPhone() => RecipientType::Phone,
+            default => throw new RuntimeException('Invalid recipient type specified.'),
+        };
     }
 }
