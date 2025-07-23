@@ -98,7 +98,13 @@ You will need to install the Bun runtime to install dependencies and run the fro
     ```
 
 ##### Running Applications Locally
+For MacOS users ONLY, you can run the cli tool to step through starting a frontend app:
+    ```bash
+    bun run app
+    ```
+Follow the prompts to get started. You will need pm2 installed globally to run the applications
 
+##### Running Applications in Watch Mode
 Each frontend application can be run independently. Use the following commands from the project root:
 
 - **Asset Finance Exchange**

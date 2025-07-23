@@ -18,7 +18,8 @@
     "app:nodifi-portal": "turbo watch dev --filter @nodifi/nodifi-portal",
     "app:customer-portal": "turbo watch dev --filter @nodifi/customer-portal",
     "app:watch": "turbo watch dev --filter",
-    "build": "turbo build"
+    "build": "turbo build",
+    "app": "bash apps.sh"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.5",
