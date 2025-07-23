@@ -241,11 +241,11 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
               {validatePrivacyAndCreditGuideErrorData.status === HTTP_STATUS.UNPROCESSABLE_ENTITY &&
               errors.length > 0 ? (
                 <Typography variant={'body2'} fontWeight={400}>
-                  The following data is missing, please contact your broker support manager for assistance.
+                  The following data is missing, please contact your broker success manager for assistance.
                 </Typography>
               ) : (
                 <Typography variant={'body2'} fontWeight={400}>
-                  Please contact your broker support manager for assistance.
+                  Please contact your broker success manager for assistance.
                 </Typography>
               )}
             </Stack>

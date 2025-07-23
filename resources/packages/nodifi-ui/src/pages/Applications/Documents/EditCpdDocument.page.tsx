@@ -189,14 +189,14 @@ export const EditCpdDocument = () => {
 
               {downloadCpddError.status === HTTP_STATUS.UNPROCESSABLE_ENTITY && downloadErrors.length > 0 ? (
                 <Typography variant={'body2'} fontWeight={400}>
-                  The following data is missing, please contact your broker support manager for assistance or submit a{' '}
+                  The following data is missing, please contact your broker success manager for assistance or submit a{' '}
                   <Link href={bugReportUrl} target={'_blank'} rel={'noreferrer'} color={'inherit'}>
                     bug report.
                   </Link>
                 </Typography>
               ) : (
                 <Typography variant={'body2'} fontWeight={400}>
-                  Please contact your broker support manager for assistance or submit a{' '}
+                  Please contact your broker success manager for assistance or submit a{' '}
                   <Link href={bugReportUrl} target={'_blank'} rel={'noreferrer'} color={'inherit'}>
                     bug report.
                   </Link>
