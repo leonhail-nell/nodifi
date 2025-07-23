@@ -27,11 +27,7 @@
         "datadogEnv": "{{app()->environment()}}",
         "datadogApplicationId": "4721e2a5-7db4-431f-b08b-dc367ccc675f",
         "datadogClientToken": "pubb3bf8dfda1f3aca4e1a4c10f698afae7",
-        "datadogService": "inertia-frontend",
-        "features": {
-            "primaryScenario": @json(config('features.primary_scenario', false))
-        }
-
+        "datadogService": "inertia-frontend"
     }
     </script>
 

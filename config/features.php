@@ -32,8 +32,4 @@ return [
     'new_submit_via_api' => [
         'enabled' => env('FEATURE_NEW_SUBMIT_VIA_API_ENABLED'),
     ],
-
-    'primary_scenario' => [
-        'enabled' => env('FEATURE_PRIMARY_SCENARIO_ENABLED', false),
-    ],
 ];

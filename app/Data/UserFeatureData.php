@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Features\NewSubmitViaApi;
+use App\Features\PrimaryScenarios;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -22,6 +23,7 @@ class UserFeatureData
         public bool $internalUserFeatures,
         public bool $newSubmitViaApi,
         public bool $canCreateReferral,
+        public bool $primaryScenarios,
     ) {}
 
     public static function fromUser(User $user): self
@@ -37,6 +39,7 @@ class UserFeatureData
             internalUserFeatures: (bool) $user->isInternal(),
             newSubmitViaApi: $user->features()->active(NewSubmitViaApi::class),
             canCreateReferral: $user->canCreateDirectReferral(),
+            primaryScenarios: $user->features()->active(PrimaryScenarios::class),
         );
     }
 }

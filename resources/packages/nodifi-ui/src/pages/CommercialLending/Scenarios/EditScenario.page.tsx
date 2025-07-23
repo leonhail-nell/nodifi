@@ -30,6 +30,7 @@ import {
 import { Modal } from '../../../constants';
 import {
   useAvailableScorecards,
+  useCurrentUser,
   useDebtServicingRatios,
   useDeleteScenario,
   useModal,
@@ -43,6 +44,7 @@ import { getServerError } from '../../../utils';
 
 export const EditScenario = () => {
   const { application, scenario: scenarioId } = useParams();
+  const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
@@ -51,8 +53,6 @@ export const EditScenario = () => {
   const [openSecurityDrawer] = useModal(Modal.EditScenarioSecurityDrawer);
   const [openSetPrimaryScenarioDialog, closeSetPrimaryScenarioDialog] = useModal(Modal.SetPrimaryScenarioDialog);
   const [openUpdatePrimaryScenarioDialog] = useModal(Modal.UpdatePrimaryScenarioDialog);
-  const isPrimaryScenarioAccessible = window.appConfig.features?.primaryScenario.enabled;
-
   const { data: scenario, isLoading: scenarioIsLoading } = useScenario(application, scenarioId, {
     useErrorBoundary: true,
   });
@@ -62,6 +62,8 @@ export const EditScenario = () => {
   const { mutate: updateScenario, isLoading: updateScenarioLoading } = useUpdateScenario();
   const { mutate: deleteScenario } = useDeleteScenario();
   const { addNotification } = useNotifications();
+
+  const isPrimaryScenarioAccessible = useMemo(() => currentUser?.user.features.primaryScenarios, [currentUser]);
 
   const [formState, setFormState] = useState<
     Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingBusinesses'>

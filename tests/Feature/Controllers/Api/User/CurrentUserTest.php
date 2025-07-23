@@ -29,6 +29,7 @@ it('returns_the_user', function () {
                 'internalUserFeatures' => true,
                 'newSubmitViaApi' => false,
                 'canCreateReferral' => false,
+                'primaryScenarios' => false,
             ],
         ]);
 });
