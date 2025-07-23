@@ -24,13 +24,9 @@ export const CustomerPriorities = () => {
 
   const container = useMemo(
     () =>
-      CustomerPriorityOptions.filter((option) =>
-        getValues('customerPriorities.customerPriorities').includes(option.value)
-      ).sort(
-        (a, b) =>
-          getValues('customerPriorities.customerPriorities').indexOf(a.value) -
-          getValues('customerPriorities.customerPriorities').indexOf(b.value)
-      ),
+      getValues('customerPriorities.customerPriorities')
+        .map((option) => CustomerPriorityOptions.find((o) => o.value === option))
+        .filter((o) => o !== undefined),
     [getValues]
   );
 
