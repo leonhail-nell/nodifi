@@ -17128,11 +17128,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Nodifi/Facades/SalesforceFacade.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Nodifi/Facades/SmsSender.php
 
 		-
@@ -33579,31 +33574,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: app/Nodifi/SMS/SendSMS.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Salesforce/Enum/SalesforceLoanType.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Salesforce/Enum/SalesforceOppLoanType.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Salesforce/Salesforce.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Salesforce/SalesforceException.php
-
-		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 2
-			path: app/Nodifi/Salesforce/SalesforceException.php
 
 		-
 			message: "#^Cannot call method getActionMethod\\(\\) on Illuminate\\\\Routing\\\\Route\\|null\\.$#"

@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Console\Commands\SyncApplicationsToNodifiCRM;
-use App\Nodifi\Salesforce\Salesforce;
 use App\NodifiCRM\Data\TROGenerator;
 use App\NodifiCRM\Jobs\PushApplicationToNodifiCrm;
 use App\NodifiCRM\Jobs\PushAttributionToNodifiCRM;
@@ -34,8 +33,6 @@ class SalesforceServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton('salesforce', fn () => new Salesforce());
-
         $this->app->bind('forrest.levin', function (Application $app) {
             /** @var \Omniphx\Forrest\Client $forrest */
             $forrest = $app->make('forrest');

@@ -3,7 +3,6 @@
 namespace App\Exceptions;
 
 use App\Http\Responses\InertiaError;
-use App\Nodifi\Salesforce\SalesforceException;
 use CloudCreativity\LaravelJsonApi\Exceptions\HandlesErrors;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Http\Request;
@@ -45,14 +44,6 @@ class Handler extends ExceptionHandler
         Log::info('Rendering default error.');
 
         return parent::render($request, $exception);
-    }
-
-    protected function prepareException(Throwable $e): Throwable
-    {
-        return match (true) {
-            $e instanceof SalesforceException => $e->prepareSalesforceException($e),
-            default => parent::prepareException($e)
-        };
     }
 
     private function isInertia(Request $request): bool

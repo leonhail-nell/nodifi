@@ -8,9 +8,6 @@ use App\Models\Model;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LeadType;
-use App\Nodifi\Enum\Values\LoanType;
-use App\Nodifi\Salesforce\Enum\SalesforceLoanType;
-use App\Nodifi\Salesforce\Enum\SalesforceOppLoanType;
 use App\Observers\Application\LeadObserver;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -181,32 +178,6 @@ class Lead extends Model implements FamResource
     public function scopeForm($query, ?Form $form): void
     {
         $query->unless(is_null($form), fn ($q) => $q->where('form', $form->value));
-    }
-
-    public function getSalesforceLoanTypeAttribute(): string
-    {
-        $loanType = LoanType::tryFrom($this->loan_type) ?: LoanType::unsecured();
-
-        return (string) match (true) {
-            $loanType->equals(LoanType::unsecured()) === false => SalesforceLoanType::tryFrom($this->loan_type),
-            filter_var($this->finance_for_business_purposes, FILTER_VALIDATE_BOOLEAN) => SalesforceLoanType::businessFunding(),
-            default => SalesforceLoanType::unsecuredPersonalLoan()
-        };
-    }
-
-    public function getSalesforceOppLoanTypeAttribute(): string
-    {
-        $loanType = LoanType::tryFrom($this->loan_type);
-        $isBusinessFinance = filter_var($this->finance_for_business_purposes, FILTER_VALIDATE_BOOLEAN);
-
-        return (string) match (true) {
-            is_null($loanType) => SalesforceOppLoanType::consumerAsset(),
-            $loanType->isNovatedLease() => SalesforceOppLoanType::novatedLease(),
-            $loanType->equals(LoanType::assetFinance()) && $isBusinessFinance => SalesforceOppLoanType::commercialAsset(),
-            $loanType->equals(LoanType::unsecured()) && $isBusinessFinance => SalesforceOppLoanType::commercialBusinessFunding(),
-            $loanType->equals(LoanType::unsecured()) && ! $isBusinessFinance => SalesforceOppLoanType::consumerPersonalLoan(),
-            default => SalesforceOppLoanType::consumerAsset()
-        };
     }
 
     public function getFormAttribute(): ?Form

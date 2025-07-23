@@ -30,6 +30,5 @@ return [
         'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
         'Redis' => Illuminate\Support\Facades\Redis::class,
         'Resources' => App\Http\Helpers\JsonApi\Resources::class,
-        'Salesforce' => App\Nodifi\Salesforce\Salesforce::class,
     ])->toArray(),
 ];

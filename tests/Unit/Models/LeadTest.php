@@ -11,17 +11,6 @@ use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
 
-it('correctly identifies the loan type', function (
-    ?string $loanType,
-    ?string $forBusinessPurposes,
-    string $expected,
-): void {
-    $this->assertSame($expected, Lead::factory()->make([
-        'loan_type' => $loanType,
-        'finance_for_business_purposes' => $forBusinessPurposes,
-    ])->salesforce_loan_type);
-})->with('leadLoanTypeProvider');
-
 it('identifies lead forms', function (): void {
     Lead::factory()->tickNFlick()->create();
 
@@ -38,17 +27,6 @@ it('handles empty form state', function (): void {
 
     $this->assertDatabaseCount(Lead::form($lead->form), 1);
 });
-
-it('correctly identifies the opportunity loan type', function (
-    ?string $loanType,
-    ?string $forBusinessPurposes,
-    string $expected,
-): void {
-    $this->assertSame($expected, Lead::factory()->make([
-        'loan_type' => $loanType,
-        'finance_for_business_purposes' => $forBusinessPurposes,
-    ])->salesforce_opp_loan_type);
-})->with('leadOpportunityLoanTypeProvider');
 
 it('identifies qualified lead type', function (): void {
     $lead = Lead::make([
