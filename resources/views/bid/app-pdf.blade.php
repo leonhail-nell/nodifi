@@ -2018,18 +2018,18 @@ $base_color = $pdfData['broker']['branding_color'];
             <table class="tbl-fancy">
                 <tr>
                     @foreach( $pdfData['applicants']['borrower'] as $key => $borrower)
-                    <td class="box light-blue left pb-2">
+                    <td class="box light-gray left pb-2">
                         <div class="inner">
                             <h5 class="mb-2">{{ $borrower['firstname'] . ' ' . $borrower['lastname']  }}</h5>
                             <table class="tbl-basic">
                                 <tr>
                                     <td class="pt-2">
-                                        Signature <span style="font-size: 40px;color: #f2f4f7; z-index: -1;">[[s|{{($key+1)}} ]]</span>
+                                        Signature <span style="font-size: 40px; color: #f2f4f7; z-index: -1;">[[s|{{($key+1)}} ]]</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="pt-2">
-                                        Date <span style="font-size: 15px;color: #f2f4f7; z-index: -1;">[[d|1 ]]</span>
+                                        Date <span style="font-size: 15px; color: #f2f4f7; z-index: -1;">[[d|1 ]]</span>
                                     </td>
                                 </tr>
                                 <tr></tr>
@@ -2051,12 +2051,12 @@ $base_color = $pdfData['broker']['branding_color'];
                             <table class="tbl-basic">
                                 <tr>
                                     <td class="pt-2">
-                                        Signature <span style="font-size: 40px;color: #f2f4f7; z-index: -1;">[[s|0 ]]</span>
+                                        Signature <span style="font-size: 40px; color: #f2f4f7; z-index: -1;">[[s|0 ]]</span>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="pt-2">
-                                        Date <span style="font-size: 15px;color: #f2f4f7; z-index: -1;">[[d|0 ]]</span>
+                                        Date <span style="font-size: 15px; color: #f2f4f7; z-index: -1;">[[d|0 ]]</span>
                                     </td>
                                 </tr>
                                 <tr></tr>
