@@ -8,6 +8,8 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\StructuredPayments\Actions\CalculateStructuredPayments;
+use Brick\Math\Exception\NumberFormatException;
+use Illuminate\Support\Facades\DB;
 
 class PersistAmortisationSchedule
 {
@@ -21,15 +23,26 @@ class PersistAmortisationSchedule
             return;
         }
 
+        /** @var \App\Calculators\StructuredPayments\Data\AmortisationFormData */
         $input = $event->calculator->input;
 
-        $output = $this->calculateStructuredPayments->__invoke($input->toInput());
+        if (! $input->type->supportsStructuredPayments()) {
+            return;
+        }
 
-        // We are replacing the existing schedule, so delete existing records
-        $event->calculator->amortisationSchedule()->delete();
+        DB::transaction(function () use ($input, $event) {
+            try {
+                $output = $this->calculateStructuredPayments->__invoke($input->toInput());
 
-        $event->calculator->amortisationSchedule()->saveMany(
-            $output->schedule->map->toModel()
-        );
+                // We are replacing the existing schedule, so delete existing records
+                $event->calculator->amortisationSchedule()->delete();
+
+                $event->calculator->amortisationSchedule()->saveMany(
+                    $output->schedule->map->toModel()
+                );
+            } catch (NumberFormatException) {
+                //
+            }
+        });
     }
 }

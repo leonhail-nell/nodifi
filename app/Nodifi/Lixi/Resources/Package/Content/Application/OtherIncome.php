@@ -106,14 +106,19 @@ class OtherIncome extends LixiDataTransferObject implements IdentifiesOwnership
 
     public function toNodifi(): array
     {
+        $amount = match (true) {
+            filled($this->netAmount) => $this->netAmount,
+            default => $this->amount,
+        };
+
         return [
             'kind_id' => $this->type?->incomeKind(),
             'additional_notes' => $this->benefitsDescription,
             'income_situation' => IncomeSituation::secondary()->value,
             'income_period' => $this->frequency?->toNodifi(),
             'employment_job_status' => EmploymentJobStatus::otherIncome()->value,
-            'net_income' => $this->amount && $this->frequency ? ($normalisedNet = NormalisePaymentFrequency::make($this->frequency, $this->amount))->toAnnual() : null,
-            'net_monthly_amount' => isset($normalisedNet) ? $normalisedNet->toMonthly() : null,
+            'net_income' => $amount,
+            'net_monthly_amount' => filled($amount) ? NormalisePaymentFrequency::make($this->frequency, $amount)->toMonthly() : null,
             'start_date' => $this->startDate?->toDateString(),
             'end_date' => $this->endDate?->toDateString(),
         ];

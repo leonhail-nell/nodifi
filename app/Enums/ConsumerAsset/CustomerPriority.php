@@ -21,4 +21,14 @@ enum CustomerPriority: string
     case LoanFlexibility = 'Loan Flexibility';
 
     case MaximumPreapprovalLimit = 'Maximum Pre-Approval Limit';
+
+    public static function fromLixi(?string $priority): ?self
+    {
+        return match ($priority) {
+            'LOWEST_REPAYMENT' => self::LowestRepayments,
+            'FAST_APPROVAL' => self::FastSettlement,
+            'FLEXIBILITY' => self::LoanFlexibility,
+            default => null,
+        };
+    }
 }

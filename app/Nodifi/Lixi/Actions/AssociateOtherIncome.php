@@ -6,6 +6,7 @@ namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Income;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\OtherIncome;
+use App\Nodifi\Support\IncomeAmounts\IncomeAmounts;
 
 class AssociateOtherIncome extends LixiAction
 {
@@ -14,9 +15,12 @@ class AssociateOtherIncome extends LixiAction
         collect($this->getPackage()->application()->otherIncome)
             ->reject(fn (OtherIncome $income) => blank($income->type?->incomeKind()))
             ->each(function (OtherIncome $otherIncome) {
-                $income = $this->traveler->getApplication()->incomes()->save(
-                    Income::make()->forceFill($otherIncome->toNodifi())
-                );
+                $model = Income::make()->forceFill($otherIncome->toNodifi());
+                $model->fill([
+                    IncomeAmounts::make($model)->column() => $model->income_amount,
+                ]);
+
+                $income = $this->traveler->getApplication()->incomes()->save($model);
 
                 $otherIncome->ownership()->each(function (float $percentage, string $party) use ($income) {
                     if (is_null($entity = $this->getRelatedEntity($party))) {

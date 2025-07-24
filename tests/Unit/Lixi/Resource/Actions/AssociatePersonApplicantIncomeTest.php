@@ -86,7 +86,7 @@ it('associates gross annual income correctly', function () {
     $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
 
     expect($person->incomes->first())
-        ->net_income->toBeNull()
+        ->net_standard_pay->toBeNull()
         ->gross_annual_income->toBe(151_000.0);
 });
 
@@ -103,7 +103,7 @@ it('associates gross annual income when frequency is not annual correctly', func
     $this->invokeAction(AssociatePersonApplicantIncome::class, $traveler);
 
     expect($person->incomes->first())
-        ->net_income->toBeNull()
+        ->net_standard_pay->toBeNull()
         ->gross_annual_income->toBe(60_000.0);
 });
 
@@ -121,7 +121,7 @@ it('associates net income correctly when present', function () {
 
     expect($person->incomes->first())
         ->income_period->toEqual(Frequency::weekly())
-        ->net_income->toBe(5_555.0)
+        ->net_standard_pay->toBe(5_555.0)
         ->net_monthly_amount->toBe(24_071.67);
 });
 
@@ -139,6 +139,6 @@ it('handles missing net income correctly', function () {
 
     expect($person->incomes->first())
         ->income_period->toBeNull()
-        ->net_income->toBeNull()
+        ->net_standard_pay->toBeNull()
         ->net_monthly_amount->toBeNull();
 });

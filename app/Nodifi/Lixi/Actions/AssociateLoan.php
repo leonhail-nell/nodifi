@@ -33,9 +33,9 @@ class AssociateLoan extends LixiAction
             'product_type' => ProductType::fromLixiLoanType($this->getPackage()->loanDetails()->loanType, $this->isFinanceForBusinessPurposes()),
             'lead_purpose' => $this->request->input('loans.product'),
             'finance_for_business_purposes' => (YesNo::fromBooleanValue($this->isFinanceForBusinessPurposes()) ?: YesNo::No)->value,
-            'actual_balloon' => $loanDetails->balloonRepaymentAmount,
-            'actual_required_loan_amount' => $loanDetails->amountRequested,
-            'actual_term_months' => $loanDetails->term?->toMonths(),
+            'requested_balloon' => $loanDetails->balloonRepaymentAmount,
+            'requested_required_loan_amount' => $loanDetails->amountRequested,
+            'requested_term_months' => $loanDetails->term?->toMonths(),
         ]));
     }
 

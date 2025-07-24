@@ -40,7 +40,7 @@ describe(Income::class, function () {
 
         expect($income->toNodifi())->toMatchArray([
             'income_period' => $incomePeriod,
-            'net_income' => $netIncome,
+            'net_standard_pay' => $netIncome,
             'net_monthly_amount' => $netMonthlyAmount,
         ]);
     })->with([
@@ -59,7 +59,7 @@ it('correctly maps net income without frequency', function () {
 
     expect($income->toNodifi())->toMatchArray([
         'income_period' => 'Monthly',
-        'net_income' => 100,
+        'net_standard_pay' => 100,
         'net_monthly_amount' => 100,
     ]);
 });
@@ -72,7 +72,7 @@ it('correctly maps net income without data', function () {
 
     expect($income->toNodifi())->toMatchArray([
         'income_period' => null,
-        'net_income' => null,
+        'net_standard_pay' => null,
         'net_monthly_amount' => null,
     ]);
 });

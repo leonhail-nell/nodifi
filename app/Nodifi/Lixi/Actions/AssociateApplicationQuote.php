@@ -7,6 +7,7 @@ namespace App\Nodifi\Lixi\Actions;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
 use App\Enums\Applications\ProductType;
+use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 
 class AssociateApplicationQuote extends LixiAction
 {
@@ -22,14 +23,30 @@ class AssociateApplicationQuote extends LixiAction
             return;
         }
 
+        $references = $this->getPackage()->securities()->pluck('x_Security');
+
+        $securities = collect($this->getPackage()->application()->nonRealEstateAsset)
+            ->merge(collect($this->getPackage()->application()->realEstateAsset))
+            ->filter(fn (UniquelyIdentifiable $asset) => $references->contains($asset->identifier()))
+            ->map->toSecurity()
+            ->values();
+
         $calculator = app(StoreCalculatorAction::class)->__invoke(
             type: CalculatorType::AmortisationCalculator,
             application: $this->getApplication(),
-            input: [
+            input: array_filter([
                 'type' => $type->value,
-                'term' => (string) $loanDetails->term?->toMonths(),
+                'wholesaleRate' => (string) $loanDetails->proposedAnnualInterestRate,
                 'purchaseAmount' => (string) $loanDetails->amountRequested,
-            ],
+                'cashDeposit' => (string) $securities->sum('cash_deposit'),
+                'tradeInAmount' => (string) $securities->sum('trade_in_amount'),
+                'payoutAmount' => (string) $securities->sum('payout_amount'),
+                'loanReason' => (string) $loanDetails->loanPurpose?->primaryPurpose?->value,
+                'term' => (string) $loanDetails->term?->toMonths(),
+                'balloon' => [
+                    'amount' => (string) $loanDetails->balloonRepaymentAmount,
+                ],
+            ]),
         );
 
         $this->getApplication()->applicationQuotes()->forceCreate([

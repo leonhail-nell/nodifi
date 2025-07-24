@@ -257,8 +257,8 @@ describe(AssociateLoan::class, function () {
         $this->invokeAction(AssociateLoan::class, $traveler);
 
         expect($traveler->getApplication()->loan)
-            ->actual_required_loan_amount->toBe(15_000.00)
-            ->actual_term_months->toBe(48)
+            ->requested_required_loan_amount->toBe(15_000.00)
+            ->requested_term_months->toBe(48)
             ->finance_for_business_purposes->toBe('No')
             ->loan_type->toEqual(LoanType::unsecured());
     })->group('LoanOptions');
@@ -271,6 +271,6 @@ describe(AssociateLoan::class, function () {
         $this->invokeAction(AssociateLoan::class, $traveler);
 
         expect($traveler->getApplication()->loan)
-            ->actual_balloon->toBe(2_500.0);
+            ->requested_balloon->toBe(2_500.0);
     });
 });

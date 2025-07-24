@@ -141,7 +141,7 @@ class Income extends LixiDataTransferObject
             'overtime_pay_monthly_net' => ($amount = $this->netMonthlyOvertime()) ? floor($amount) : null,
             'work_allowance_net_monthly' => ($amount = $this->netMonthlyWorkAllowance()) ? floor($amount) : null,
             'income_verification_method' => $this->proofCode?->toNodifi(),
-            'net_income' => $this->netSalaryAmount,
+            'net_standard_pay' => $this->netSalaryAmount,
             'net_monthly_amount' => $this->netSalaryAmount ? NormalisePaymentFrequency::make(
                 Frequency::tryFromNull($this->netSalaryFrequency?->toNodifi()) ?: Frequency::monthly(),
                 $this->netSalaryAmount,

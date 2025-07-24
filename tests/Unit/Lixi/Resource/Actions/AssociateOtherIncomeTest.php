@@ -38,7 +38,7 @@ describe(AssociateOtherIncome::class, function () {
             'end_date' => null,
             'income_period' => Frequency::weekly()->value,
             'income_situation' => IncomeSituation::secondary()->value,
-            'net_income' => 62_400.0,
+            'net_income' => 1_200.0,
             'net_monthly_amount' => 5_200.0,
         ])->exists())->toBeTrue();
     });
