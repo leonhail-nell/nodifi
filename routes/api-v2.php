@@ -120,6 +120,7 @@ use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
+use App\Http\Middleware\DefaultHeaders;
 use App\Leads\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Leads\Http\Controllers\Api\CreateLeadController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateCoPilotController;
@@ -170,7 +171,7 @@ Route::group([], function () {
 });
 
 // Client credentials routes.
-Route::middleware('client')->prefix('client')->name('client.')->group(function () {
+Route::middleware(['client', DefaultHeaders::class])->prefix('client')->name('client.')->group(function () {
     Route::prefix('groups')->name('groups.')->group(function () {
         Route::get('{group:id}/team-members', TeamMembersController::class)
             ->name('team-members')
