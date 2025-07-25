@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Nodifi\Lixi\Enum\FeeType;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Attachment;
@@ -159,6 +160,100 @@ describe(LixiPackage::class, function () {
 
         (new LixiPackage($fixture))->applicant();
     })->throws(ValidationException::class, 'Unable to determine loan applicant from package content.');
+
+    it('can extract quoted fees from lixi package', function (FeeType $type, ?float $expected, ?float $monthly) {
+        $package = new LixiPackage([
+            'Package' => [
+                'Content' => [
+                    'Application' => [
+                        'Summary' => [
+                            'Fee' => [
+                                [
+                                    '@UniqueID' => 'fee-1',
+                                    '@Amount' => 10,
+                                    '@Type' => 'Other',
+                                    '@Frequency' => 'Monthly',
+                                ],
+                                [
+                                    '@UniqueID' => 'fee-2',
+                                    '@Amount' => 500,
+                                    '@Type' => 'Establishment Fee',
+                                    '@Frequency' => 'One Off',
+                                ],
+                                [
+                                    '@UniqueID' => 'fee-3',
+                                    '@Amount' => 500,
+                                    '@Type' => 'Annual Fee',
+                                    '@Frequency' => 'Yearly',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+        expect($package->getApplicationFee($type))
+            ->amount->toBe($expected)
+            ->toMonthly()->toBe($monthly);
+    })->with([
+        'Establishment fee' => [fn () => FeeType::establishmentFee(), 500.0, null],
+        'Other fee' => [fn () => FeeType::other(), null, null],
+        'Annual fee' => [fn () => FeeType::annualFee(), null, null],
+    ]);
+
+    it('can extracts monthly fees from lixi package', function () {
+        $package = new LixiPackage([
+            'Package' => [
+                'Content' => [
+                    'Application' => [
+                        'Summary' => [
+                            'Fee' => [
+                                [
+                                    '@UniqueID' => 'fee-1',
+                                    '@Amount' => 10,
+                                    '@Type' => 'Other',
+                                    '@Frequency' => 'Monthly',
+                                ],
+                                [
+                                    '@UniqueID' => 'fee-2',
+                                    '@Amount' => 500,
+                                    '@Type' => 'Establishment Fee',
+                                    '@Frequency' => 'One Off',
+                                ],
+                                [
+                                    '@UniqueID' => 'fee-3',
+                                    '@Amount' => 7.5,
+                                    '@Type' => 'Package Fee',
+                                    '@Frequency' => 'Monthly',
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+        expect($package->getMonthlyFees())->toBe(17.50);
+    });
+
+    it('handles fee not present', function () {
+        $package = new LixiPackage([
+            'Package' => [
+                'Content' => [
+                    'Application' => [
+                        'Summary' => [
+                            'Fee' => [],
+                        ],
+                    ],
+                ],
+            ],
+        ]);
+
+        expect($package->getApplicationFee(FeeType::establishmentFee()))
+            ->amount->toBeNull()
+            ->toMonthly()->toBeNull();
+    });
 });
 
 dataset('lixiPackageProvider', [

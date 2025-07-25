@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Lixi\Resources\Package\Content\Application\Summary;
 
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Lixi\Concerns\ParsesDates;
 use App\Nodifi\Lixi\Concerns\Sequenced;
 use App\Nodifi\Lixi\Concerns\UniquelyIdentified;
@@ -18,6 +19,7 @@ use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee\CreditCard
 use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee\Percentage;
 use App\Nodifi\Lixi\Resources\Types\Duration;
 use App\Nodifi\Lixi\Resources\Types\FinancialAccount;
+use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 
 class Fee extends LixiDataTransferObject
@@ -88,6 +90,7 @@ class Fee extends LixiDataTransferObject
         $parameters = $this->normalise($parameters);
 
         parent::__construct(array_merge($parameters, [
+            'amount' => ($fee = data_get($parameters, 'amount')) ? (float) $fee : null,
             'capitaliseFee' => YesNo::tryFrom(data_get($parameters, 'capitaliseFee')),
             'category' => FeeCategory::tryFrom(data_get($parameters, 'category')),
             'frequency' => FrequencyFull::tryFrom(data_get($parameters, 'frequency')),
@@ -110,5 +113,21 @@ class Fee extends LixiDataTransferObject
             'x_ProductSet',
             'x_Security',
         ];
+    }
+
+    public function toMonthly(): ?float
+    {
+        if (in_array($this->frequency, [
+            null,
+            FrequencyFull::oneOff(),
+            FrequencyFull::seasonal(),
+        ])) {
+            return null;
+        }
+
+        return Money::make($this->amount)->normaliseFrequency(
+            $this->frequency,
+            Frequency::monthly(),
+        )->toFloat();
     }
 }

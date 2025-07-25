@@ -6,11 +6,14 @@ namespace App\Nodifi\Lixi;
 
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Enum\ApplicantType;
+use App\Nodifi\Lixi\Enum\FeeType;
+use App\Nodifi\Lixi\Enum\FrequencyFull;
 use App\Nodifi\Lixi\Resources\Contracts\Applicant;
 use App\Nodifi\Lixi\Resources\Package;
 use App\Nodifi\Lixi\Resources\Package\Content\Application;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\LoanDetails;
 use App\Nodifi\Lixi\Resources\Package\Content\Application\SalesChannel\Introducer;
+use App\Nodifi\Lixi\Resources\Package\Content\Application\Summary\Fee;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 use RecursiveArrayIterator;
@@ -130,6 +133,20 @@ class LixiPackage
                 default => $this->package->content->application->salesChannel->loanWriter->contact->email,
             },
         ]);
+    }
+
+    public function getApplicationFee(FeeType $type): Fee
+    {
+        return once(fn () => collect($this->package->content->application->summary->fee ?? []))
+            ->where('frequency', FrequencyFull::oneOff())
+            ->firstWhere('type', $type->value) ?: new Fee();
+    }
+
+    public function getMonthlyFees(): float
+    {
+        return (float) once(fn () => collect($this->package->content->application->summary->fee ?? []))
+            ->where('frequency', FrequencyFull::monthly())
+            ->sum('amount');
     }
 
     /**

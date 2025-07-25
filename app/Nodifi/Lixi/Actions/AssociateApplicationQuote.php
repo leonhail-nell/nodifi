@@ -7,6 +7,7 @@ namespace App\Nodifi\Lixi\Actions;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Enums\CalculatorType;
 use App\Enums\Applications\ProductType;
+use App\Nodifi\Lixi\Enum\FeeType;
 use App\Nodifi\Lixi\Resources\Contracts\UniquelyIdentifiable;
 
 class AssociateApplicationQuote extends LixiAction
@@ -42,9 +43,15 @@ class AssociateApplicationQuote extends LixiAction
                 'tradeInAmount' => (string) $securities->sum('trade_in_amount'),
                 'payoutAmount' => (string) $securities->sum('payout_amount'),
                 'loanReason' => (string) $loanDetails->loanPurpose?->primaryPurpose?->value,
+                'establishmentFee' => (string) $this->getPackage()->getApplicationFee(FeeType::establishmentFee())->amount,
+                'originationFee' => (string) $this->getPackage()->getApplicationFee(FeeType::brokerageFee())->amount,
+                'riskFee' => (string) $this->getPackage()->getApplicationFee(FeeType::riskFee())->amount,
+                'ppsrFee' => (string) $this->getPackage()->getApplicationFee(FeeType::PPSRFee())->amount,
+                'otherBankFees' => (string) $this->getPackage()->getApplicationFee(FeeType::other())->amount,
+                'monthlyFee' => (string) $this->getPackage()->getMonthlyFees(),
                 'term' => (string) $loanDetails->term?->toMonths(),
                 'balloon' => [
-                    'amount' => (string) $loanDetails->balloonRepaymentAmount,
+                    'amount' => (string) ($loanDetails->balloonRepaymentAmount ?: 0),
                 ],
             ]),
         );

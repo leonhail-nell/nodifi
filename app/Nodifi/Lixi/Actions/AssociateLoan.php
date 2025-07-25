@@ -30,11 +30,12 @@ class AssociateLoan extends LixiAction
         $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
             'kind_id' => $this->getLoanKind(),
             'loan_type' => $this->getLoanType()->value,
-            'product_type' => ProductType::fromLixiLoanType($this->getPackage()->loanDetails()->loanType, $this->isFinanceForBusinessPurposes()),
+            'product_type' => $productType = ProductType::fromLixiLoanType($this->getPackage()->loanDetails()->loanType, $this->isFinanceForBusinessPurposes()),
             'lead_purpose' => $this->request->input('loans.product'),
             'finance_for_business_purposes' => (YesNo::fromBooleanValue($this->isFinanceForBusinessPurposes()) ?: YesNo::No)->value,
+            'actual_required_loan_amount' => ($productType->isSecured() === false && $this->isFinanceForBusinessPurposes()) ? $loanDetails->amountRequested : null,
             'requested_balloon' => $loanDetails->balloonRepaymentAmount,
-            'requested_required_loan_amount' => $loanDetails->amountRequested,
+            'requested_required_loan_amount' => $this->isFinanceForBusinessPurposes() === false ? $loanDetails->amountRequested : null,
             'requested_term_months' => $loanDetails->term?->toMonths(),
         ]));
     }
