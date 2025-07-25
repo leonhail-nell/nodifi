@@ -1,6 +1,7 @@
 import { application, cpdd, loanDetails } from '@cy/fixtures';
 import { format } from 'date-fns';
 import { HttpResponse, http } from 'msw';
+import { transformAppNameForPdf } from '../../../../utils';
 
 describe('Generate CPD Document', () => {
   it('can render cpd document', () => {
@@ -229,7 +230,7 @@ describe('Generate CPD Document', () => {
 
   it('can generate cpd document', () => {
     const downloadsFolder = Cypress.config('downloadsFolder');
-    const fileName = `cpdd-${format(new Date(), 'dd_MM_yyyy')}.pdf`;
+    const fileName = `cpdd-${transformAppNameForPdf(application.get.name)}-${format(new Date(), 'dd_MM_yyyy')}.pdf`;
     const pdfBlob = new Blob(['Mock PDF Content'], { type: 'application/pdf' });
 
     cy.navigateTo(`/v2/applications/${application.get.guid}/loan-details`);

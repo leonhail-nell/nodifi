@@ -21,7 +21,7 @@ interface UseDownloadCpddRequest {
   };
 }
 
-export const useDownloadCpdd = () => {
+export const useDownloadCpdd = (applicationName: string) => {
   const { download } = useDownload();
 
   return useMutation<Blob, AxiosError<ValidationErrorResponse>, UseDownloadCpddRequest>({
@@ -36,7 +36,7 @@ export const useDownloadCpdd = () => {
     onSuccess: (data) => {
       download({
         data,
-        filename: `cpdd-${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`,
+        filename: `cpdd-${applicationName}-${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`,
       });
     },
   });

@@ -20,6 +20,7 @@ import {
 } from '../../../components';
 import { HTTP_STATUS, Modal, UnsavedChangesDialogContent } from '../../../constants';
 import {
+  useApplication,
   useBugReport,
   useDownloadCpdd,
   useGetCpddDetails,
@@ -29,7 +30,7 @@ import {
 } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { EditCpdDocumentSchemaType, editCpdDocumentSchema } from '../../../schemas';
-import { itemExists } from '../../../utils';
+import { itemExists, transformAppNameForPdf } from '../../../utils';
 
 export const EditCpdDocument = () => {
   const { application } = useParams();
@@ -37,8 +38,13 @@ export const EditCpdDocument = () => {
   const { bugReportUrl } = useBugReport();
   const { data: cpddDetails, isSuccess, isLoading } = useGetCpddDetails(application);
   const { data: loanDetails } = useGetLoanSpecificDetails(application, { useErrorBoundary: true });
-  const { mutate: downloadPdf, isLoading: downloadPdfIsLoading, error: downloadCpddError } = useDownloadCpdd();
-  const { mutate: updateCpdd, isLoading: cpddUpdating } = useUpdateCpddDetails();
+  const { data: applicationData } = useApplication(application);
+  const {
+    mutate: downloadPdf,
+    isPending: downloadPdfIsLoading,
+    error: downloadCpddError,
+  } = useDownloadCpdd(transformAppNameForPdf(applicationData?.name ?? ''));
+  const { mutate: updateCpdd, isPending: cpddUpdating } = useUpdateCpddDetails();
   const [open] = useModal(Modal.EditLoanDetailsDrawer);
   const [dialogContent, setDialogContent] = useState(UnsavedChangesDialogContent);
 

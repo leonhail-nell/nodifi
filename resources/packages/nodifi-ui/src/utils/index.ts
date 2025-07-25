@@ -76,6 +76,7 @@ export {
 } from './roleTree';
 export { toPascalCase } from './toPascalCase';
 export { totalExpenses } from './totalExpenses';
+export { transformAppNameForPdf } from './transformAppNameForPdf';
 export { transformBusinessDataResponse } from './transformBusinessData';
 export { transformEnquiryResponse } from './transformEnquiryData';
 export { transformKeyContactDataResponse } from './transformKeyContactData';
