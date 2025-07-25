@@ -1253,4 +1253,8 @@ it('will map the introducer contact details correctly', function (
         null,
         [],
     ],
+    'Phone has area code' => [
+        '+61 450 142 515',
+        ['MobilePhone' => '0450142515'],
+    ],
 ]);

@@ -80,7 +80,7 @@ class SyncIntroducer extends NodifiCrmJob implements ShouldQueue
         $phone = AustralianPhoneNumber::make($this->introducer->phone ?: '');
 
         $contactData = array_merge($contactData, array_filter([
-            'MobilePhone' => $phone->isMobile() ? $this->introducer->phone : null,
+            'MobilePhone' => $phone->isMobile() ? $phone->value() : null,
             'Phone' => $phone->isLandline() ? $this->introducer->phone : null,
         ]));
 
