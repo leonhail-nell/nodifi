@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\DocumentCollection\Notifications\DocumentsReceived;
+use App\Enums\Platform;
 use App\Models\Concerns\HashesIds;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Date;
+use RuntimeException;
 
 /**
  * @property-read \App\Models\Application\Application $application
@@ -157,8 +159,11 @@ class DocumentCollectionRequest extends Model
 
     protected function publicLink(): Attribute
     {
-        // TODO: replace with real logic once we figure out where this will be hosted.
-        return Attribute::get(fn () => 'https://todo.test');
+        return Attribute::get(fn () => vsprintf('https://%s/document-collection/%s', [
+            PlatformDomain::firstWhere('platform_id', Platform::Nodifi->id())?->domain
+                ?: throw new RuntimeException('Unable to resolve domain for nodifi portal!'),
+            $this->hashed_id,
+        ]));
     }
 
     protected function recipientPhoneOrEmail(): Attribute

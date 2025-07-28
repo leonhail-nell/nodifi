@@ -96,7 +96,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
             ->assertOk()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('link', 'https://todo.test')
+                ->where('link', 'https://nodifi-portal.test/document-collection/'.$documentCollectionRequest->hashed_id)
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('name', 'Jane Smith')

@@ -81,7 +81,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('link', 'https://todo.test')
+                ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('name', 'Jane Smith')
@@ -128,7 +128,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('link', 'https://todo.test')
+                ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('name', 'Jane Smith')
@@ -175,7 +175,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('link', 'https://todo.test')
+                ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('name', 'Jane Smith')
@@ -226,7 +226,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('link', 'https://todo.test')
+                ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('name', 'Conn and Sons')
@@ -275,7 +275,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('link', 'https://todo.test')
+                ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('name', 'Jane Smith')
@@ -342,7 +342,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
-                ->where('link', 'https://todo.test')
+                ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
                     ->where('name', 'Jane Smith')
