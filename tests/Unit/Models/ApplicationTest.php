@@ -546,14 +546,20 @@ it('returns no active lender submission', function () {
     $this->assertNull($application->getActiveLenderSubmission());
 });
 
-it('identifies if the application is commecial individual', function (
-    callable $applicationType, bool $expected,
+it('identifies if the application is commercial individual', function (
+    Kinds\Loan $kind,
+    string $financeForBusinessPurposes,
+    bool $expected,
 ) {
     /** @var \App\Models\Application\Application */
-    $application = Application::factory()->commercialIndividual()->create();
-    $application->calculation->update([
-        'application_type' => (string) $applicationType(),
-    ]);
+    $application = Application::factory()->create();
+
+    $application->loan()->save(
+        Loan::factory()->create([
+            'kind_id' => (string) $kind,
+            'finance_for_business_purposes' => $financeForBusinessPurposes,
+        ])
+    );
 
     $this->assertSame($expected, $application->isCommercialIndividual());
 })->with('commercialIndividualProvider');
@@ -1617,19 +1623,23 @@ dataset('purchaseKindProvider', function () {
 dataset('commercialIndividualProvider', function () {
     return [
         'Commercial - Sole Trader' => [
-            fn () => ApplicationType::commercialSoleTrader(),
+            fn () => Kinds\Loan::soleTrader(),
+            'Yes',
             true,
         ],
         'Commercial - PAYG Chattel Mortgage' => [
-            fn () => ApplicationType::commercialPAYGChattelMortgage(),
+            fn () => Kinds\Loan::individual(),
+            'Yes',
             true,
         ],
         'Commercial - Partnership' => [
-            fn () => ApplicationType::commercialPartnership(),
+            fn () => Kinds\Loan::partnership(),
+            'Yes',
             false,
         ],
         'Consumer - Individual' => [
-            fn () => ApplicationType::consumerIndividual(),
+            fn () => Kinds\Loan::individual(),
+            'No',
             false,
         ],
     ];
