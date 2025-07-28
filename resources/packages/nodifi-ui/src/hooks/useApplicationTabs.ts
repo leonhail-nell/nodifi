@@ -27,9 +27,12 @@ export const useApplicationTabs = (): ApplicationTab[] => {
       !applicationData?.applicationUserContext?.isCoPilotReferredBy &&
       pathname.includes(ApiSubmissionsTabs[0].route)
   );
-  const { isSuccess: isSuccessPrimaryScenario } = usePrimaryScenario(application);
 
   const { isCommercial, isBusiness, isIndividualForBusiness, isIndividualNotForBusiness } = useApplicationType();
+
+  const { isSuccess: isSuccessPrimaryScenario } = usePrimaryScenario(application, {
+    enabled: isCommercial,
+  });
 
   const includesAmortisation = useMemo(
     () => applicationData?.productType !== EnumsApplicationsProductType.BusinessFunding,

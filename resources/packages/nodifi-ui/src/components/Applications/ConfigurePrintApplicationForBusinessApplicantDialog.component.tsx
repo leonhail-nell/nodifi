@@ -21,6 +21,7 @@ import {
   ConfigurePrintApplicationForBusinessSchemaType,
 } from '../../schemas';
 import { BaseDrawer } from '../common/BaseDrawer/BaseDrawer.component';
+import { PageLoader } from '../common/Page/PageLoader';
 import { CheckboxField } from '../Forms/CheckboxField.component';
 
 const transformPrintApplicationForBusinessSchemaToRequest = (
@@ -78,8 +79,10 @@ const StyledAccordion = styled(Accordion)(() => ({
 
 export const ConfigurePrintApplicationForBusinessApplicant = () => {
   const { application } = useParams();
-  const { data: printBusinessData } = usePrintBusinessApplicationConfig(application);
   const [, close, isOpen] = useModal(Modal.ConfigurePrintApplicationForBusinessApplicantDialog);
+  const { data: printBusinessData, isLoading } = usePrintBusinessApplicationConfig(application, {
+    enabled: isOpen,
+  });
   const { mutateAsync: printApplication, isLoading: isPrintingApplication } = usePrintBusinessApplication(application);
 
   const { control, watch, setValue, handleSubmit } = useForm<ConfigurePrintApplicationForBusinessSchemaType>({
@@ -173,181 +176,189 @@ export const ConfigurePrintApplicationForBusinessApplicant = () => {
       }}
       disableContentPadding
     >
-      <StyledRow>
-        <FormControlLabel
-          label={'Application Summary'}
-          control={<CheckboxField control={control} name={'applicationSummary'} />}
-        />
-      </StyledRow>
-      <StyledRow>
-        <FormControlLabel label={'Securities'} control={<CheckboxField control={control} name={'securities'} />} />
-      </StyledRow>
-      <StyledRow>
-        <FormControlLabel label={'References'} control={<CheckboxField control={control} name={'references'} />} />
-      </StyledRow>
-      <StyledAccordion defaultExpanded>
-        <StyledAccordionSummary
-          expandIcon={<ExpandMore />}
-          aria-controls="business-structure-content"
-          id="business-structure"
-        >
-          <Typography variant={'body2'}>Business Structure</Typography>
-        </StyledAccordionSummary>
-        <StyledAccordionDetails>
-          <Stack sx={{ padding: 0, margin: 0 }}>
-            {printBusinessData?.structures &&
-              printBusinessData.structures.map((item: { id: string; title: string }, index) => (
-                <StyledChildRow key={item.id}>
-                  <FormControlLabel
-                    label={item.title}
-                    control={<CheckboxField control={control} name={`structures.${index}.checked`} defaultChecked />}
-                  />
-                </StyledChildRow>
-              ))}
-          </Stack>
-        </StyledAccordionDetails>
-      </StyledAccordion>
-      <StyledAccordion defaultExpanded>
-        <StyledAccordionSummary expandIcon={<ExpandMore />} aria-controls="businesses-content" id="businesses">
-          <Typography variant={'body2'}>Businesses</Typography>
-        </StyledAccordionSummary>
-        <StyledAccordionDetails>
-          <Stack sx={{ padding: 0, margin: 0 }}>
-            {printBusinessData?.businesses &&
-              printBusinessData.businesses.map((item: { id: string; title: string }, index) => (
-                <StyledChildRow key={item.id}>
-                  <FormControlLabel
-                    label={item.title}
-                    control={
-                      <CheckboxField
-                        control={control}
-                        name={`businesses.${index}.checked`}
-                        onChange={(e) => handleBusinessChange(e, index)}
-                        defaultChecked
+      {isLoading ? (
+        <PageLoader isLoading />
+      ) : (
+        <>
+          <StyledRow>
+            <FormControlLabel
+              label={'Application Summary'}
+              control={<CheckboxField control={control} name={'applicationSummary'} />}
+            />
+          </StyledRow>
+          <StyledRow>
+            <FormControlLabel label={'Securities'} control={<CheckboxField control={control} name={'securities'} />} />
+          </StyledRow>
+          <StyledRow>
+            <FormControlLabel label={'References'} control={<CheckboxField control={control} name={'references'} />} />
+          </StyledRow>
+          <StyledAccordion defaultExpanded>
+            <StyledAccordionSummary
+              expandIcon={<ExpandMore />}
+              aria-controls="business-structure-content"
+              id="business-structure"
+            >
+              <Typography variant={'body2'}>Business Structure</Typography>
+            </StyledAccordionSummary>
+            <StyledAccordionDetails>
+              <Stack sx={{ padding: 0, margin: 0 }}>
+                {printBusinessData?.structures &&
+                  printBusinessData.structures.map((item: { id: string; title: string }, index) => (
+                    <StyledChildRow key={item.id}>
+                      <FormControlLabel
+                        label={item.title}
+                        control={
+                          <CheckboxField control={control} name={`structures.${index}.checked`} defaultChecked />
+                        }
                       />
-                    }
-                  />
-                  <StyledChildRow>
-                    <FormControlLabel
-                      label={'Income'}
-                      control={
-                        <CheckboxField
-                          control={control}
-                          name={`businesses.${index}.income`}
-                          disabled={!watchBusinesses?.[index]?.checked}
-                          defaultChecked
-                        />
-                      }
-                    />
-                  </StyledChildRow>
-                  <StyledChildRow sx={{ borderBottom: 'none' }}>
-                    <FormControlLabel
-                      label={'Assets & Liabilities'}
-                      control={
-                        <CheckboxField
-                          control={control}
-                          name={`businesses.${index}.assetsAndLiabilities`}
-                          disabled={!watchBusinesses?.[index]?.checked}
-                          defaultChecked
-                        />
-                      }
-                    />
-                  </StyledChildRow>
-                </StyledChildRow>
-              ))}
-          </Stack>
-        </StyledAccordionDetails>
-      </StyledAccordion>
-      <StyledAccordion defaultExpanded>
-        <StyledAccordionSummary expandIcon={<ExpandMore />} aria-controls="people" id="people">
-          <Typography variant={'body2'}>People</Typography>
-        </StyledAccordionSummary>
-        <StyledAccordionDetails>
-          <Stack sx={{ padding: 0, margin: 0 }}>
-            {printBusinessData?.people &&
-              printBusinessData.people.map((item: { id: string; title: string }, index) => (
-                <StyledChildRow key={item.id}>
-                  <FormControlLabel
-                    label={item.title}
-                    control={
-                      <CheckboxField
-                        control={control}
-                        name={`people.${index}.checked`}
-                        onChange={(e) => handlePeopleChange(e, index)}
-                        defaultChecked
+                    </StyledChildRow>
+                  ))}
+              </Stack>
+            </StyledAccordionDetails>
+          </StyledAccordion>
+          <StyledAccordion defaultExpanded>
+            <StyledAccordionSummary expandIcon={<ExpandMore />} aria-controls="businesses-content" id="businesses">
+              <Typography variant={'body2'}>Businesses</Typography>
+            </StyledAccordionSummary>
+            <StyledAccordionDetails>
+              <Stack sx={{ padding: 0, margin: 0 }}>
+                {printBusinessData?.businesses &&
+                  printBusinessData.businesses.map((item: { id: string; title: string }, index) => (
+                    <StyledChildRow key={item.id}>
+                      <FormControlLabel
+                        label={item.title}
+                        control={
+                          <CheckboxField
+                            control={control}
+                            name={`businesses.${index}.checked`}
+                            onChange={(e) => handleBusinessChange(e, index)}
+                            defaultChecked
+                          />
+                        }
                       />
-                    }
-                  />
-                  <StyledChildRow>
-                    <FormControlLabel
-                      label={'Credit details'}
-                      control={
-                        <CheckboxField
-                          control={control}
-                          name={`people.${index}.creditDetails`}
-                          disabled={!watchPeople?.[index]?.checked}
-                          defaultChecked
+                      <StyledChildRow>
+                        <FormControlLabel
+                          label={'Income'}
+                          control={
+                            <CheckboxField
+                              control={control}
+                              name={`businesses.${index}.income`}
+                              disabled={!watchBusinesses?.[index]?.checked}
+                              defaultChecked
+                            />
+                          }
                         />
-                      }
-                    />
-                  </StyledChildRow>
-                  <StyledChildRow>
-                    <FormControlLabel
-                      label={'Address History'}
-                      control={
-                        <CheckboxField
-                          control={control}
-                          name={`people.${index}.addressHistory`}
-                          disabled={!watchPeople?.[index]?.checked}
-                          defaultChecked
+                      </StyledChildRow>
+                      <StyledChildRow sx={{ borderBottom: 'none' }}>
+                        <FormControlLabel
+                          label={'Assets & Liabilities'}
+                          control={
+                            <CheckboxField
+                              control={control}
+                              name={`businesses.${index}.assetsAndLiabilities`}
+                              disabled={!watchBusinesses?.[index]?.checked}
+                              defaultChecked
+                            />
+                          }
                         />
-                      }
-                    />
-                  </StyledChildRow>
-                  <StyledChildRow>
-                    <FormControlLabel
-                      label={'Income'}
-                      control={
-                        <CheckboxField
-                          control={control}
-                          name={`people.${index}.income`}
-                          disabled={!watchPeople?.[index]?.checked}
-                          defaultChecked
+                      </StyledChildRow>
+                    </StyledChildRow>
+                  ))}
+              </Stack>
+            </StyledAccordionDetails>
+          </StyledAccordion>
+          <StyledAccordion defaultExpanded>
+            <StyledAccordionSummary expandIcon={<ExpandMore />} aria-controls="people" id="people">
+              <Typography variant={'body2'}>People</Typography>
+            </StyledAccordionSummary>
+            <StyledAccordionDetails>
+              <Stack sx={{ padding: 0, margin: 0 }}>
+                {printBusinessData?.people &&
+                  printBusinessData.people.map((item: { id: string; title: string }, index) => (
+                    <StyledChildRow key={item.id}>
+                      <FormControlLabel
+                        label={item.title}
+                        control={
+                          <CheckboxField
+                            control={control}
+                            name={`people.${index}.checked`}
+                            onChange={(e) => handlePeopleChange(e, index)}
+                            defaultChecked
+                          />
+                        }
+                      />
+                      <StyledChildRow>
+                        <FormControlLabel
+                          label={'Credit details'}
+                          control={
+                            <CheckboxField
+                              control={control}
+                              name={`people.${index}.creditDetails`}
+                              disabled={!watchPeople?.[index]?.checked}
+                              defaultChecked
+                            />
+                          }
                         />
-                      }
-                    />
-                  </StyledChildRow>
-                  <StyledChildRow>
-                    <FormControlLabel
-                      label={'Assets & Liabilities'}
-                      control={
-                        <CheckboxField
-                          control={control}
-                          name={`people.${index}.assetsAndLiabilities`}
-                          disabled={!watchPeople?.[index]?.checked}
-                          defaultChecked
+                      </StyledChildRow>
+                      <StyledChildRow>
+                        <FormControlLabel
+                          label={'Address History'}
+                          control={
+                            <CheckboxField
+                              control={control}
+                              name={`people.${index}.addressHistory`}
+                              disabled={!watchPeople?.[index]?.checked}
+                              defaultChecked
+                            />
+                          }
                         />
-                      }
-                    />
-                  </StyledChildRow>
-                  <StyledChildRow sx={{ borderBottom: 'none' }}>
-                    <FormControlLabel
-                      label={'General household expenses'}
-                      control={
-                        <CheckboxField
-                          control={control}
-                          name={`people.${index}.expenses`}
-                          disabled={!watchPeople?.[index]?.checked}
-                          defaultChecked
+                      </StyledChildRow>
+                      <StyledChildRow>
+                        <FormControlLabel
+                          label={'Income'}
+                          control={
+                            <CheckboxField
+                              control={control}
+                              name={`people.${index}.income`}
+                              disabled={!watchPeople?.[index]?.checked}
+                              defaultChecked
+                            />
+                          }
                         />
-                      }
-                    />
-                  </StyledChildRow>
-                </StyledChildRow>
-              ))}
-          </Stack>
-        </StyledAccordionDetails>
-      </StyledAccordion>
+                      </StyledChildRow>
+                      <StyledChildRow>
+                        <FormControlLabel
+                          label={'Assets & Liabilities'}
+                          control={
+                            <CheckboxField
+                              control={control}
+                              name={`people.${index}.assetsAndLiabilities`}
+                              disabled={!watchPeople?.[index]?.checked}
+                              defaultChecked
+                            />
+                          }
+                        />
+                      </StyledChildRow>
+                      <StyledChildRow sx={{ borderBottom: 'none' }}>
+                        <FormControlLabel
+                          label={'General household expenses'}
+                          control={
+                            <CheckboxField
+                              control={control}
+                              name={`people.${index}.expenses`}
+                              disabled={!watchPeople?.[index]?.checked}
+                              defaultChecked
+                            />
+                          }
+                        />
+                      </StyledChildRow>
+                    </StyledChildRow>
+                  ))}
+              </Stack>
+            </StyledAccordionDetails>
+          </StyledAccordion>
+        </>
+      )}
     </BaseDrawer>
   );
 };
