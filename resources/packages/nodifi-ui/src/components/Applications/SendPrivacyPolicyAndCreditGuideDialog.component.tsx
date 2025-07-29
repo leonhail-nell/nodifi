@@ -175,12 +175,14 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
       }}
       maxWidth={'md'}
     >
-      <Stack spacing={1} mb={2}>
-        <Typography color={'text.secondary'}>
-          <strong>Applicants</strong> will receive a privacy statement, credit guide & quote to sign. A{' '}
-          <strong>non-borrowing spouse</strong> will only receive a privacy statement.
-        </Typography>
-      </Stack>
+      {!isCommercial && (
+        <Stack spacing={1} mb={2}>
+          <Typography color={'text.secondary'}>
+            <strong>Applicants</strong> will receive a privacy statement, credit guide & quote to sign. A
+            <strong>non-borrowing spouse</strong> will only receive a privacy statement.
+          </Typography>
+        </Stack>
+      )}
 
       <FieldWrapper
         fieldId={'person'}
@@ -228,6 +230,8 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
             There is an existing link for the person selected that can be sent directly to the client for signing.
             <br />
             <Typography color={'info'}>{activeLink}</Typography>
+            <br />
+            Note: This link will be re-generated if the document is sent via the action below.
           </Typography>
         </Stack>
       )}

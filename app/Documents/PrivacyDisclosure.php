@@ -8,6 +8,7 @@ use App\Documents\Concerns\RendersImages;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
+use App\Enums\Applications\ApplicationFormType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
@@ -31,6 +32,7 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
         private readonly string $partnerFullAddress,
         private readonly string $partnerPhone,
         private readonly Collection $lenders,
+        private readonly bool $isCommercial = false,
         private ?string $dateSigned = null,
         private ?string $signature = null,
         private ?string $currentDate = null,
@@ -55,6 +57,7 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
             partnerFullAddress: $partnerFullAddress,
             partnerPhone: $partnerPhone,
             lenders: $application->group?->lendersForPrivacy ?: collect(),
+            isCommercial: $application->application_form_type === ApplicationFormType::Commercial,
         );
 
         $privacy->logoUrl = $privacy->applicationLogoUrl($application);
@@ -109,6 +112,7 @@ class PrivacyDisclosure implements CanGeneratePdf, Document
             'customerName' => $this->applicantName,
             'dateSigned' => $this->dateSigned,
             'signature' => $this->signature,
+            'isCommercial' => $this->isCommercial,
         ];
     }
 

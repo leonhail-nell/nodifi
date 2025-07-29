@@ -197,7 +197,8 @@
             </tr>
         </table>
     </div>
-
+    
+    @if(!$isCommercial)
     <div class="page-with-header">
         <h2 style="font-size: 12px; margin-bottom: 12px;">Schedule of Credit and Insurance Providers</h2>
 
@@ -214,4 +215,5 @@
                 @endforeach
         </table>
     </div>
+    @endif
 @endsection

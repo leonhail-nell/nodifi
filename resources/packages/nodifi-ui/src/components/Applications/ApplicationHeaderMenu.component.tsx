@@ -167,6 +167,12 @@ export const ApplicationHeaderMenu = ({
   const applicationHeaderMenuActions: ApplicationHeaderMenuAction[] = useMemo(() => {
     if (isCommercial) {
       return [
+        {
+          label: 'Send Privacy',
+          disabled: applicationData?.applicationUserContext?.isEditApplicationDisabled,
+          onClick: handleSendPrivacyAndCreditGuide,
+          icon: <PrivacyTipOutlinedIcon />,
+        },
         ...(currentUser?.user?.defaultGroup?.showBrokerAcknowledgement
           ? [
               {

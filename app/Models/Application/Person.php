@@ -981,7 +981,6 @@ class Person extends Model implements FamResource, Nameable
     {
         return Attribute::make(
             get: fn () => match (true) {
-                $this->application?->application_form_type === ApplicationFormType::Commercial => null,
                 $this->privacyDisclosures()->latest()->first()?->isVoid() => IndividualDetailsStatus::Void,
                 $this->privacyDisclosure?->isExpiring(),
                 $this->privacyDisclosures()->latest()->first()?->isExpired() => IndividualDetailsStatus::Expired,

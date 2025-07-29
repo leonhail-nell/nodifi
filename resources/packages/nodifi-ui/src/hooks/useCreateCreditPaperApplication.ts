@@ -10,6 +10,9 @@ type CreateCreditPaperApplicationRequest = {
 export const useCreateCreditPaperApplication = () => {
   return useMutation({
     mutationFn: ({ ...data }: CreateCreditPaperApplicationRequest) =>
-      clientApi.post<App.Data.Applications.ApplicationData, CreateCreditPaperApplicationRequest>(`applications`, data),
+      clientApi.post<App.Data.Applications.ApplicationData, CreateCreditPaperApplicationRequest>(
+        `applications/credit-paper`,
+        data
+      ),
   });
 };

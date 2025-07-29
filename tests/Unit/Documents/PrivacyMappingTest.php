@@ -65,7 +65,6 @@ it('gets data from mycrm to generate a privacy disclosure', function () {
 
     unset($privacy['logoPath']);
     unset($privacy['lenders']);
-
     expect($privacy)->toEqualCanonicalizing([
         'currentDate' => '15-06-2017',
         'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',
@@ -75,5 +74,6 @@ it('gets data from mycrm to generate a privacy disclosure', function () {
         'customerName' => 'Jane Smith',
         'customerSignature' => '[[s|1]]',
         'dateSigned' => '[[d|1]]',
+        'isCommercial' => false,
     ]);
 });

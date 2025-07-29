@@ -79,7 +79,7 @@ describe(SendPrivacyPolicyController::class, function () {
             });
     });
 
-    it('will prevent sending a privacy policy for commercial lending application', function () {
+    it('will allow sending a privacy policy for commercial lending application', function () {
         Queue::fake();
 
         withoutExceptionHandling();
@@ -133,6 +133,6 @@ describe(SendPrivacyPolicyController::class, function () {
         postJson(route('api.v2.applications.enablement.send-privacy-policy', [
             'application' => $application->guid,
             'person' => $person->id,
-        ]));
-    })->throws(RuntimeException::class, 'Cannot send privacy policy on commercial applications.');
+        ]))->assertCreated();
+    });
 });

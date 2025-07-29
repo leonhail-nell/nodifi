@@ -68,7 +68,7 @@ describe(GetNodeController::class, function () {
             ->tap(fn ($response) => expect($response->json('id'))->toBe($part->id));
     });
 
-    it('returns null for privacy and fact find person node data on a commercial application', function () {
+    it('returns null for fact find person node data on a commercial application', function () {
         $application = Application::factory()
             ->commercialLending()
             ->withLoan()
@@ -99,7 +99,7 @@ describe(GetNodeController::class, function () {
             ->tap(fn ($response) => expect($response->json())
                 ->id->toBe($part->id)
                 ->children->{0}->entity->name->toBe('John Doe')
-                ->children->{0}->entity->privacyStatus->toBeNull()
+                ->children->{0}->entity->privacyStatus->toBe(IndividualDetailsStatus::NotSigned->value)
                 ->children->{0}->entity->factFindStatus->toBeNull()
                 ->children->{0}->entity->brokerAcknowledgementStatus->toBe(IndividualDetailsStatus::NotSent->value)
             );

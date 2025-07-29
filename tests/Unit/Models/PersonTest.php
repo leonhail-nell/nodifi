@@ -1225,7 +1225,7 @@ it('resolves the sent status of a privacy policy', function (Person $person, ?In
     ],
     'commercial application' => [
         fn () => Person::factory()->for(Application::factory()->commercialLending())->has(PrivacyDisclosure::factory()->signed())->create(),
-        fn () => null,
+        fn () => IndividualDetailsStatus::Signed,
     ],
 ]);
 
