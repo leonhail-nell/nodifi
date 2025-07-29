@@ -41,10 +41,11 @@ final readonly class ApplyFormInput implements Arrayable
         public array $consentAndReport,
     ) {}
 
-    public static function fromApplicationApplyRequestAndAddress(
+    public static function fromApplicationApplyRequestAndAddresses(
         Application $application,
         ApplicationApplyRequest $request,
         ?Address $currentAddress,
+        ?Address $previousAddress,
     ): self {
         return new self(
             reportMethod: $request->enum('reportMethod', ReportMethod::class) ?: ReportMethod::PersonalDetails,
@@ -60,7 +61,7 @@ final readonly class ApplyFormInput implements Arrayable
                 NodifiGender::whenFilled($request->input('gender'))
             ),
             currentAddress: filled($currentAddress) ? AddressFormInput::fromAddress($currentAddress) : null,
-            previousAddress: null,
+            previousAddress: filled($previousAddress) ? AddressFormInput::fromAddress($previousAddress, isPrevious: true) : null,
             permissionType: $permissionType = $request->enum('permissionType', PermissionType::class) ?: PermissionType::Consumer,
             scorecards: $permissionType === PermissionType::Commercial
                 ? [

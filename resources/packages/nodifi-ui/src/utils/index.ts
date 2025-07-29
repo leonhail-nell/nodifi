@@ -20,6 +20,7 @@ export { formatBytes } from './formatBytes';
 export { formatCurrency } from './formatCurrency';
 export { formatNumber } from './formatNumber';
 export { formatPhoneWithPattern } from './formatPhoneWithPattern';
+export { generatePersonData } from './generateEquifaxReportData';
 export { generateQuarters } from './generateQuarters';
 export { calculateYearsToAdd, generateYearOptions } from './generateYearsOptions';
 export { getApplicationType } from './getApplicationType';

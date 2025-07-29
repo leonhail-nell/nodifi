@@ -36,6 +36,9 @@ export const EquifaxApplicationApplySchema = z
       currentStreetName: z.string().min(1),
       currentStreetType: z.string().min(1),
       currentState: z.string().min(1),
+      previousStreetName: z.string(),
+      previousStreetType: z.string(),
+      previousState: z.string(),
       scorecardId: z.array(z.string()).max(3, t('common.maximumSelected', { ns: 'fields', max: '3' })),
       permissionType: z.nativeEnum(EquifaxEnumsFormRequestPermissionType).nullable(),
       creditFileConsent: z

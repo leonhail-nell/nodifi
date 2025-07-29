@@ -27,7 +27,7 @@ final readonly class AddressFormInput implements Arrayable
         public AddressType $addressType,
     ) {}
 
-    public static function fromAddress(Address $address): self
+    public static function fromAddress(Address $address, bool $isPrevious = false): self
     {
         $state = Str::replace(' ', '', $address->state ?: '');
 
@@ -40,7 +40,7 @@ final readonly class AddressFormInput implements Arrayable
             state: State::tryFromName($state) ?: State::tryFrom($state),
             postcode: $address->postcode,
             countryCode: CountryCodeType::Australia,
-            addressType: AddressType::Current,
+            addressType: $isPrevious ? AddressType::Previous : AddressType::Current,
         );
     }
 
@@ -72,5 +72,12 @@ final readonly class AddressFormInput implements Arrayable
             'countryCode' => $this->countryCode->value,
             'type' => $this->addressType->value,
         ];
+    }
+
+    public function isValid(): bool
+    {
+        return filled($this->streetName)
+            && filled($this->streetType)
+            && filled($this->state);
     }
 }

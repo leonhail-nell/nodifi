@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -27,7 +26,8 @@ import {
 import { useNotifications } from '../../providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../schemas';
 import { EquifaxThemeProvider } from '../../themes';
-import { ApplicationFormNavigationButtonProps } from '../../types';
+import { ApplicationFormNavigationButtonProps, EquifaxApplyPersonData } from '../../types';
+import { generatePersonData } from '../../utils';
 
 type RoleTreeEditPersonDetailsPageProps = {
   nextButtonProps: ApplicationFormNavigationButtonProps;
@@ -177,29 +177,20 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     disabled: !hasEquifaxAccess,
   });
 
-  const applyReportData = useMemo(() => {
-    const currentAddress = addresses?.find(
-      (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
-        address.type === NodifiEnumValuesOccupancySituation.Current
-    );
-
-    return {
-      id: node.data?.entity.id,
-      firstName: firstName,
-      middleName: middleName,
-      lastName: lastName,
-      fullName: [firstName, middleName, lastName].filter(Boolean).join(' '),
-      dateOfBirth: dateOfBirth,
-      gender: gender,
-      driversLicenceNumber: driversLicenceNumber ?? '',
-      currentAddress: {
-        streetName: currentAddress?.address?.streetName ?? '',
-        streetType: currentAddress?.address?.streetType ?? '',
-        state: currentAddress?.address?.state ?? '',
-        fullAddress: currentAddress?.address?.fullAddress ?? '',
-      },
-    };
-  }, [addresses, dateOfBirth, driversLicenceNumber, firstName, gender, lastName, middleName, node.data?.entity.id]);
+  const applyReportData = useMemo<EquifaxApplyPersonData>(
+    () =>
+      generatePersonData(
+        firstName,
+        middleName,
+        lastName,
+        dateOfBirth,
+        gender,
+        driversLicenceNumber,
+        addresses,
+        node.data?.entity.id
+      ),
+    [addresses, dateOfBirth, driversLicenceNumber, firstName, middleName, lastName, gender, node.data?.entity.id]
+  );
 
   const handleUpdate = () => {
     if (!isDirty) {

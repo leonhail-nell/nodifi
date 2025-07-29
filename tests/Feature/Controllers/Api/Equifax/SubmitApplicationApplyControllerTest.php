@@ -11,9 +11,12 @@ use App\Equifax\Enums\State;
 use App\Equifax\Enums\Status;
 use App\Equifax\Enums\StreetType;
 use App\Jobs\SubmitEquifaxApply;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Gender;
+use App\Nodifi\Enum\Values\OccupancySituation;
+use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\User;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Testing\TestResponse;
@@ -288,6 +291,181 @@ describe(SubmitApplicationApplyController::class, function () {
         )->assertUnprocessable()
             ->assertValidationFields(
                 'currentAddress',
+            );
+    });
+
+    it('creates an application scoped report with previous address if one exists', function () {
+        Bus::fake(SubmitEquifaxApply::class);
+
+        $address = Address::factory()->create([
+            'street_number' => '2A/123',
+            'street_name' => 'Main',
+            'street_type' => 'Street',
+            'suburb' => 'Springfield',
+            'state' => 'NSW',
+            'postcode' => '2000',
+        ]);
+
+        $this->primaryApplicant->occupancies()->forceCreate([
+            'start_date' => now()->subMonths(6),
+            'end_date' => now()->subMonths(4),
+            'residential_situation' => ResidentialSituation::renterAgent()->value,
+            'occupancy_situation' => OccupancySituation::previous()->value,
+            'address_id' => $address->id,
+        ]);
+
+        $this->user->defaultGroup->update([
+            'settings' => [
+                'canUseEquifax' => true,
+            ],
+        ]);
+
+        Passport::actingAs($this->user);
+
+        postJson(
+            uri: route('api.v2.equifax-reports.reports.apply.create', [
+                'application' => $this->application->guid,
+                'person' => $this->primaryApplicant->id,
+            ]),
+            data: [
+                'permissionType' => PermissionType::Consumer->value,
+                'reportMethod' => ReportMethod::PersonalDetails->value,
+                'fullName' => 'John Doe Smith',
+                'firstName' => 'John',
+                'middleName' => 'Doe',
+                'lastName' => 'Smith',
+                'dateOfBirth' => '1980-01-01',
+                'gender' => Gender::male()->value,
+                'driversLicenceNumber' => '123456789',
+                'scorecardId' => [
+                    InterfaceScoreCard::OneScore->value,
+                    InterfaceScoreCard::Comprehensive->value,
+                ],
+                'creditFileConsent' => true,
+                'consumerCommercialConsent' => false,
+            ],
+        )->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response->json())
+                ->reportMethod->toBe(ReportMethod::PersonalDetails->value)
+                ->reportType->toBe(ReportType::Apply->value)
+                ->status->toBe(Status::Pending->value)
+                ->selectedScorecards->toBe([
+                    InterfaceScoreCard::OneScore->value,
+                    InterfaceScoreCard::Comprehensive->value,
+                ])
+                ->creditFileConsent->toBeTrue()
+                ->consumerCommercialConsent->toBeFalse()
+                ->and($response->json('individualData'))
+                ->firstName->toBe('John')
+                ->middleName->toBe('Doe')
+                ->lastName->toBe('Smith')
+                ->dateOfBirth->toBe('1980-01-01')
+                ->gender->toBe(Gender::male()->value)
+                ->driversLicenceNumber->toBe('123456789')
+                ->and($response->json('currentAddress'))
+                ->unitNumber->toBe('1A')
+                ->streetNumber->toBe('123')
+                ->streetName->toBe('Main')
+                ->streetType->toBe(StreetType::Street->name)
+                ->suburb->toBe('Springfield')
+                ->state->toBe(State::NewSouthWales->value)
+                ->postcode->toBe('2000')
+                ->countryCode->toBe('AUS')
+                ->fullAddress->toBe('1A 123 Main Street, Springfield 2000')
+                ->and($response->json('previousAddress'))
+                ->unitNumber->toBe('2A')
+                ->streetNumber->toBe('123')
+                ->streetName->toBe('Main')
+                ->streetType->toBe(StreetType::Street->name)
+                ->suburb->toBe('Springfield')
+                ->state->toBe(State::NewSouthWales->value)
+                ->postcode->toBe('2000')
+                ->countryCode->toBe('AUS')
+                ->fullAddress->toBe('2A 123 Main Street, Springfield 2000')
+            );
+    });
+
+    it('will exclude providing the address if required information missing', function () {
+        Bus::fake(SubmitEquifaxApply::class);
+
+        $address = Address::factory()->create([
+            'street_number' => '2A/123',
+            'street_name' => null,
+            'street_type' => null,
+            'suburb' => 'Springfield',
+            'state' => null,
+            'postcode' => '2000',
+        ]);
+
+        $this->primaryApplicant->occupancies()->forceCreate([
+            'start_date' => now()->subMonths(6),
+            'end_date' => now()->subMonths(4),
+            'residential_situation' => ResidentialSituation::renterAgent()->value,
+            'occupancy_situation' => OccupancySituation::previous()->value,
+            'address_id' => $address->id,
+        ]);
+
+        $this->user->defaultGroup->update([
+            'settings' => [
+                'canUseEquifax' => true,
+            ],
+        ]);
+
+        Passport::actingAs($this->user);
+
+        postJson(
+            uri: route('api.v2.equifax-reports.reports.apply.create', [
+                'application' => $this->application->guid,
+                'person' => $this->primaryApplicant->id,
+            ]),
+            data: [
+                'permissionType' => PermissionType::Consumer->value,
+                'reportMethod' => ReportMethod::PersonalDetails->value,
+                'fullName' => 'John Doe Smith',
+                'firstName' => 'John',
+                'middleName' => 'Doe',
+                'lastName' => 'Smith',
+                'dateOfBirth' => '1980-01-01',
+                'gender' => Gender::male()->value,
+                'driversLicenceNumber' => '123456789',
+                'scorecardId' => [
+                    InterfaceScoreCard::OneScore->value,
+                    InterfaceScoreCard::Comprehensive->value,
+                ],
+                'creditFileConsent' => true,
+                'consumerCommercialConsent' => false,
+            ],
+        )->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response->json())
+                ->reportMethod->toBe(ReportMethod::PersonalDetails->value)
+                ->reportType->toBe(ReportType::Apply->value)
+                ->status->toBe(Status::Pending->value)
+                ->selectedScorecards->toBe([
+                    InterfaceScoreCard::OneScore->value,
+                    InterfaceScoreCard::Comprehensive->value,
+                ])
+                ->creditFileConsent->toBeTrue()
+                ->consumerCommercialConsent->toBeFalse()
+                ->and($response->json('individualData'))
+                ->firstName->toBe('John')
+                ->middleName->toBe('Doe')
+                ->lastName->toBe('Smith')
+                ->dateOfBirth->toBe('1980-01-01')
+                ->gender->toBe(Gender::male()->value)
+                ->driversLicenceNumber->toBe('123456789')
+                ->and($response->json('currentAddress'))
+                ->unitNumber->toBe('1A')
+                ->streetNumber->toBe('123')
+                ->streetName->toBe('Main')
+                ->streetType->toBe(StreetType::Street->name)
+                ->suburb->toBe('Springfield')
+                ->state->toBe(State::NewSouthWales->value)
+                ->postcode->toBe('2000')
+                ->countryCode->toBe('AUS')
+                ->fullAddress->toBe('1A 123 Main Street, Springfield 2000')
+                ->and($response->json('previousAddress'))
+                ->streetType->toBeNull()
+                ->state->toBeNull()
             );
     });
 });

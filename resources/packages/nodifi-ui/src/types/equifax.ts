@@ -87,6 +87,12 @@ export type EquifaxApplyPersonData = {
     state: string;
     fullAddress: string;
   };
+  previousAddress?: {
+    streetName: string;
+    streetType: string;
+    state: string;
+    fullAddress: string;
+  };
 };
 
 export type EquifaxApplyBusinessData = {

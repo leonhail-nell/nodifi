@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Enums\AuState;
+use App\Equifax\Data\Requests\AddressFormInput;
 use App\Equifax\Data\Requests\ApplyFormInput;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
@@ -13,6 +15,7 @@ use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Enums\State;
 use App\Equifax\Enums\StreetType;
 use App\Equifax\Requests\ApplicationApplyRequest;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Business;
 use App\Nodifi\Enum\Values\LoanType;
@@ -27,9 +30,9 @@ it('creates the standardised form input structure from an application request', 
             'actual_required_loan_amount' => 1500,
         ])->create();
 
-    $input = ApplyFormInput::fromApplicationApplyRequestAndAddress(
-        $application,
-        new ApplicationApplyRequest([
+    $input = ApplyFormInput::fromApplicationApplyRequestAndAddresses(
+        application: $application,
+        request: new ApplicationApplyRequest([
             'firstName' => 'John',
             'middleName' => 'A',
             'lastName' => 'Smith',
@@ -42,7 +45,8 @@ it('creates the standardised form input structure from an application request', 
             'consumerCommercialConsent' => false,
             'reportMethod' => ReportMethod::PersonalDetails->value,
         ]),
-        null
+        currentAddress: null,
+        previousAddress: null
     );
 
     expect($input)
@@ -105,9 +109,9 @@ it('always set the account type code into lending proposal if commercial apply',
             'loan_type' => LoanType::unsecured(),
         ])->create();
 
-    $input = ApplyFormInput::fromApplicationApplyRequestAndAddress(
-        $application,
-        new ApplicationApplyRequest([
+    $input = ApplyFormInput::fromApplicationApplyRequestAndAddresses(
+        application: $application,
+        request: new ApplicationApplyRequest([
             'firstName' => 'John',
             'middleName' => 'A',
             'lastName' => 'Smith',
@@ -120,8 +124,56 @@ it('always set the account type code into lending proposal if commercial apply',
             'consumerCommercialConsent' => false,
             'reportMethod' => ReportMethod::PersonalDetails->value,
         ]),
-        null
+        currentAddress: null,
+        previousAddress: null
     );
 
     expect($input)->accountCode->toBe(CommercialAccountTypeCode::LendingProposal);
+});
+
+it('adds previous address to the input structure', function () {
+    $application = Application::factory()
+        ->withLoan([
+            'kind_id' => Business::company()->value,
+            'loan_type' => LoanType::unsecured(),
+        ])->create();
+
+    $previousAddress = Address::factory()->create([
+        'street_number' => '2A',
+        'street_name' => 'Main',
+        'street_type' => 'Street',
+        'suburb' => 'Springfield',
+        'state' => AuState::NSW->value,
+        'postcode' => '2000',
+    ]);
+
+    $input = ApplyFormInput::fromApplicationApplyRequestAndAddresses(
+        application: $application,
+        request: new ApplicationApplyRequest([
+            'firstName' => 'John',
+            'middleName' => 'A',
+            'lastName' => 'Smith',
+            'dateOfBirth' => '1990-01-01',
+            'driversLicenceNumber' => '123456789',
+            'gender' => 'male',
+            'permissionType' => PermissionType::Commercial->value,
+            'scorecardId' => [InterfaceScoreCard::Comprehensive->value],
+            'creditFileConsent' => true,
+            'consumerCommercialConsent' => false,
+            'reportMethod' => ReportMethod::PersonalDetails->value,
+        ]),
+        currentAddress: null,
+        previousAddress: $previousAddress
+    );
+
+    expect($input)->previousAddress->toBeInstanceOf(AddressFormInput::class)
+        ->previousAddress->unitNumber->toBeNull()
+        ->previousAddress->streetNumber->toBe('2A')
+        ->previousAddress->streetName->toBe('Main')
+        ->previousAddress->streetType->toBe(StreetType::Street)
+        ->previousAddress->suburb->toBe('Springfield')
+        ->previousAddress->state->toBe(State::NewSouthWales)
+        ->previousAddress->postcode->toBe('2000')
+        ->previousAddress->countryCode->toBe(CountryCodeType::Australia)
+        ->previousAddress->addressType->toBe(AddressType::Previous);
 });

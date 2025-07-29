@@ -120,6 +120,11 @@ export const EquifaxApplicationApplyForm = ({
               <KeyValue keyText={'Address'} valueText={personData.currentAddress.fullAddress ?? '-'} />
             </LayoutGridItem>
             <KeyValue keyText={'Drivers Licence'} valueText={personData.driversLicenceNumber ?? '-'} />
+            {personData.previousAddress && (
+              <LayoutGridItem breakPoints={{ xs: 12, md: 9 }}>
+                <KeyValue keyText={'Previous Address'} valueText={personData.previousAddress.fullAddress ?? '-'} />
+              </LayoutGridItem>
+            )}
           </LayoutGrid>
           {errorList && (
             <Alert severity={'warning'}>
