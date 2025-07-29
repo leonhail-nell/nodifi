@@ -33,6 +33,7 @@ export { AmortisationCalculatorSummary } from './AmortisationCalculator/Amortisa
 export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/AmortisationCalculatorSummaryValues.component';
 
 // Applications components
+export { AddIndividualPerson } from './Applications/AddIndividualPerson.component';
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
 export { ApplicationFilters } from './Applications/ApplicationFilters.component';
 export { ApplicationHeader } from './Applications/ApplicationHeader.component';
