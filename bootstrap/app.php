@@ -29,6 +29,19 @@ return Application::configure(basePath: dirname(__DIR__))
                 InitializeTenancyByPlatformContextOrDomain::class,
             ])->group(__DIR__.'/../routes/tenant.php');
 
+            Route::middleware([
+                PreventAccessFromCentralDomains::class,
+                ResolvePlatformContext::class,
+                InitializeTenancyByPlatformContextOrDomain::class,
+                'throttle:tenant',
+                'auth.token',
+                'store.keys',
+                'guest.app.validation',
+                'resource.links',
+                'nodifi.services',
+                'wildcard.include',
+            ])->group(__DIR__.'/../routes/json-api.php');
+
             foreach (
                 [
                     ...array_filter(config('app.nodifi_domains')),
@@ -55,19 +68,6 @@ return Application::configure(basePath: dirname(__DIR__))
                     'web',
                 ])->group(__DIR__.'/../routes/inertia.php');
             }
-
-            Route::middleware([
-                PreventAccessFromCentralDomains::class,
-                ResolvePlatformContext::class,
-                InitializeTenancyByPlatformContextOrDomain::class,
-                'throttle:tenant',
-                'auth.token',
-                'store.keys',
-                'guest.app.validation',
-                'resource.links',
-                'nodifi.services',
-                'wildcard.include',
-            ])->group(__DIR__.'/../routes/json-api.php');
 
             Route::name('passport.')
                 ->middleware([
