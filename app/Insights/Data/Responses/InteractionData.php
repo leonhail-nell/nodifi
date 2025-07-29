@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Insights\Data\Responses;
+
+use App\Data\Data;
+use App\Insights\Enums\KnowledgeBase;
+use App\Insights\Enums\LlmModel;
+use App\Models\Application\InsightsInteraction;
+
+final class InteractionData extends Data
+{
+    public function __construct(
+        public string $id,
+        public LlmModel $llmModel,
+        public KnowledgeBase $knowledgeBase,
+        /** @var \App\Insights\Data\Responses\InteractionMessageData[] */
+        public array $messages = [],
+    ) {}
+
+    public static function fromInteraction(InsightsInteraction $interaction): self
+    {
+        return new self(
+            id: $interaction->id,
+            llmModel: $interaction->llm_model,
+            knowledgeBase: $interaction->knowledge_base,
+            messages: $interaction
+                ->messages()
+                ->orderBy('created_at')
+                ->get()
+                ->map(InteractionMessageData::fromInteractionMessage(...))
+                ->values()
+                ->all(),
+        );
+    }
+}

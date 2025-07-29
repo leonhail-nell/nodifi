@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Features\NewSubmitViaApi;
+use App\Features\NodifiInsights;
 use App\Features\PrimaryScenarios;
 use App\User;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -24,6 +25,7 @@ class UserFeatureData
         public bool $newSubmitViaApi,
         public bool $canCreateReferral,
         public bool $primaryScenarios,
+        public bool $nodifiInsights,
     ) {}
 
     public static function fromUser(User $user): self
@@ -40,6 +42,7 @@ class UserFeatureData
             newSubmitViaApi: $user->features()->active(NewSubmitViaApi::class),
             canCreateReferral: $user->canCreateDirectReferral(),
             primaryScenarios: $user->features()->active(PrimaryScenarios::class),
+            nodifiInsights: $user->features()->active(NodifiInsights::class),
         );
     }
 }

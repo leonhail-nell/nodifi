@@ -30,6 +30,7 @@ it('returns_the_user', function () {
                 'newSubmitViaApi' => false,
                 'canCreateReferral' => false,
                 'primaryScenarios' => false,
+                'nodifiInsights' => false,
             ],
         ]);
 });

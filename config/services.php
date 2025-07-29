@@ -275,4 +275,16 @@ return [
             'referral_code_365_days' => env('BANK_STATEMENTS_REFERRAL_CODE_365_DAYS', ''),
         ],
     ],
+
+    'insights' => [
+        'bedrock' => [
+            'credentials' => [
+                'key' => env('INSIGHTS_BEDROCK_ACCESS_KEY_ID', ''),
+                'secret' => env('INSIGHTS_BEDROCK_SECRET_ACCESS_KEY', ''),
+            ],
+            'knowledge_base' => [
+                'lender_facets' => env('INSIGHTS_BEDROCK_KNOWLEDGE_BASE_LENDER_FACETS', ''),
+            ],
+        ],
+    ],
 ];

@@ -80,6 +80,7 @@ use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Equifax\Http\Middleware\AuthoriseEquifax;
 use App\Features\InternalUser;
+use App\Features\NodifiInsights;
 use App\Http\Controllers\Api\Abr\SearchAbnController;
 use App\Http\Controllers\Api\Abr\SearchAcnController;
 use App\Http\Controllers\Api\Abr\SearchByNameController;
@@ -121,6 +122,7 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Http\Middleware\DefaultHeaders;
+use App\Insights\Http\Controllers as Insights;
 use App\Leads\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Leads\Http\Controllers\Api\CreateLeadController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateCoPilotController;
@@ -790,4 +792,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
     Route::get('formulas', GetFormulasController::class)->name('formulas.index');
+
+    Route::prefix('insights')->name('insights.')->group(function () {
+        Route::prefix('interactions')->name('interactions.')->group(function () {
+            Route::post('/', Insights\CreateInteractionController::class)->name('store');
+            Route::post('/{interaction}/messages', Insights\CreateInteractionMessageController::class)->name('messages.store');
+        });
+    })->middleware(EnsureFeaturesAreActive::using(NodifiInsights::class));
 });
