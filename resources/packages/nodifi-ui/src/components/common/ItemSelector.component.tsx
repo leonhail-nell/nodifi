@@ -7,10 +7,11 @@ export interface ItemSelectorProps<T> {
   onClick?: (item: ItemSelectorItem<T>) => void;
 }
 
-type ItemSelectorItem<T> = {
+export type ItemSelectorItem<T> = {
   id: string;
   label: string;
   value: T;
+  disabled?: boolean;
 };
 
 export const ItemSelector = <T,>({ items, onClick }: ItemSelectorProps<T>) => {
@@ -28,7 +29,11 @@ export const ItemSelector = <T,>({ items, onClick }: ItemSelectorProps<T>) => {
       {items.map((item) => (
         <Box key={item.id}>
           <ListItem disablePadding>
-            <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickItem(item)}>
+            <ListItemButton
+              sx={{ paddingY: 1.5, paddingX: 2.5 }}
+              onClick={() => handleClickItem(item)}
+              disabled={item.disabled}
+            >
               <ListItemText>
                 <Typography lineHeight={1}>{item.label}</Typography>
               </ListItemText>

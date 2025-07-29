@@ -74,4 +74,7 @@ export const Modal = {
   LenderKnowledgeComparisonDrawer: 'lender-knowledge-comparison-drawer',
   SetPrimaryScenarioDialog: 'set-primary-scenario-dialog',
   UpdatePrimaryScenarioDialog: 'update-primary-scenario-dialog',
+  IdInformationDrawer: 'id-information-drawer',
+  ChangeToNonBorrowingSpouseDialog: 'change-to-non-borrowing-spouse-dialog',
+  ChangeToApplicantDialog: 'change-to-applicant-dialog',
 } as const;

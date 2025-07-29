@@ -2,13 +2,13 @@ import { Box, ToggleButton, Typography } from '@mui/material';
 import { NodifiEnumValuesMedicareColourOfCard } from '@nodifi/types';
 import { useFormContext } from 'react-hook-form';
 import { IdInformationSchemaType } from '../../../schemas';
-import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LayoutGrid, LayoutGridProps } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { MaskedNumberField } from '../../Forms/MaskedNumberField.component';
 import { MonthYearField } from '../../Forms/MonthYearField.component';
 import { ToggleButtonField } from '../../Forms/ToggleButtonField.component';
 
-export const MedicareIdInformation = () => {
+export const MedicareIdInformation = ({ breakPoints = { xs: 12, sm: 6, md: 3 }, ...rest }: LayoutGridProps) => {
   const {
     control,
     formState: { errors },
@@ -20,7 +20,7 @@ export const MedicareIdInformation = () => {
         <Typography variant="h6">Medicare</Typography>
       </Box>
 
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+      <LayoutGrid container columnSpacing={3} breakPoints={breakPoints} {...rest}>
         <FieldWrapper
           fieldId={'medicareNumber'}
           label={'Medicare Number'}

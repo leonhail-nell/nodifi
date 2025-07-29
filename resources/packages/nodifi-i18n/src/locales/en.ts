@@ -22,6 +22,8 @@ import {
 } from "@nodifi/types";
 
 import translation from "zod-i18n-map/locales/en/zod.json";
+import { country } from "../constants/countries";
+import { state } from "../constants/states";
 
 export default {
   zod: translation,
@@ -459,5 +461,11 @@ export default {
       [EnumsApplicationsListStatus.ClosedLost]: "Closed - Lost",
       [EnumsApplicationsListStatus.ClosedWon]: "Closed - Won",
     },
+  },
+  country: {
+    adjectives: country.countryAdjectives,
+  },
+  state: {
+    adjectives: state.stateAdjectives,
   },
 } as const;

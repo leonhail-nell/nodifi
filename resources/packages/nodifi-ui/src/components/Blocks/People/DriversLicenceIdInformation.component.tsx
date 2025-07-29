@@ -2,11 +2,12 @@ import { Box, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 import { DateFormat } from '../../../constants';
 import { IdInformationSchemaType } from '../../../schemas';
-import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LayoutGrid, LayoutGridProps } from '../../common/LayoutGrid/LayoutGrid';
 import { DatePickerField } from '../../Forms/DatePickerField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { StateAutocompleteField } from '../../Forms/StateAutocompleteField.component';
-export const DriversLicenceIdInformation = () => {
+
+export const DriversLicenceIdInformation = ({ breakPoints = { xs: 12, sm: 6, md: 3 }, ...rest }: LayoutGridProps) => {
   const {
     control,
     formState: { errors },
@@ -19,7 +20,7 @@ export const DriversLicenceIdInformation = () => {
         <Typography variant="h6">Drivers Licence</Typography>
       </Box>
 
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+      <LayoutGrid container columnSpacing={3} breakPoints={breakPoints} {...rest}>
         <FieldWrapper
           fieldId={'licenceNumber'}
           label={'Licence Number'}

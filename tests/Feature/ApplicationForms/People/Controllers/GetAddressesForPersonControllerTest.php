@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\People\Controllers\People;
 
-use App\ApplicationForms\People\Data\Responses\OccupancyData;
+use App\ApplicationForms\People\Data\Responses\PersonOccupancyHistoryData;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -27,11 +28,26 @@ beforeEach(function () {
         'owner_user_id' => $this->actor->id,
     ]);
 
-    $occupancies = Occupancy::factory()->times(3)->withInvestmentPropertyFinancials()->create();
+    $occupancy = Occupancy::factory()
+        ->withInvestmentPropertyFinancials()
+        ->create();
 
     // The financial objects need to be attached to the occupancy, address,
     // person, and application.
-    $this->application->people->first()->occupancies()->saveMany($occupancies);
+    $this->application->people->first()->occupancies()->saveMany($occupancies = [
+        Occupancy::factory()->create([
+            'start_date' => Date::parse('2010-01-01'),
+            'end_date' => Date::parse('2020-01-01'),
+        ]),
+        Occupancy::factory()->create([
+            'start_date' => Date::parse('2020-01-01'),
+            'end_date' => Date::parse('2020-01-02'),
+        ]),
+        Occupancy::factory()->create([
+            'start_date' => Date::parse('2020-01-02'),
+            'end_date' => Date::parse('2025-07-25'),
+        ]),
+    ]);
     $this->application->people->first()->assets()->saveMany(Asset::all());
     $this->application->people->first()->expenses()->saveMany(Expense::all());
     $this->application->people->first()->liabilities()->saveMany($liabilities = Liability::all());
@@ -79,26 +95,16 @@ describe('the get addresses for person controller endpoint', function () {
             $this->authenticateAsActor()
         )
             ->assertOk()
-            ->tap(function ($response) {
-                expect($response->json())->toHaveCount(3);
-                expect($response)->toHaveDataStructureInCollection(OccupancyData::class);
-            });
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(PersonOccupancyHistoryData::class)
+                ->and($response->json())
+                ->toHaveKeys(['totalOccupancyTime', 'addresses'])
+                ->addresses->toHaveCount(3)
+                ->totalOccupancyTime->toBe('15 years, 7 months')
+            );
     });
 
     it('sorts addresses by start date descending', function () {
-        $person = $this->application->people->first();
-
-        $person->occupancies()->delete();
-
-        $person->occupancies()->saveMany([
-            Occupancy::factory()->create([
-                'start_date' => Date::parse('2020-01-01'),
-            ]),
-            Occupancy::factory()->create([
-                'start_date' => Date::parse('2020-01-02'),
-            ]),
-        ]);
-
         getJson(
             route('api.v2.applications.forms.people.addresses.index', [
                 'application' => $this->application->guid,
@@ -107,13 +113,12 @@ describe('the get addresses for person controller endpoint', function () {
             $this->authenticateAsActor()
         )
             ->assertOk()
-            ->assertJson([
-                [
-                    'startDate' => '2020-01-02',
-                ],
-                [
-                    'startDate' => '2020-01-01',
-                ],
-            ]);
+            ->tap(fn (TestResponse $response) => expect($response->json())
+                ->totalOccupancyTime->toBe('15 years, 7 months')
+                ->addresses->toHaveCount(3)
+                ->addresses->{0}->startDate->toBe('2020-01-02')
+                ->addresses->{1}->startDate->toBe('2020-01-01')
+                ->addresses->{2}->startDate->toBe('2010-01-01')
+            );
     });
 });

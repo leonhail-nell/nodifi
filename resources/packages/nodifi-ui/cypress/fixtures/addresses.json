@@ -1,65 +1,71 @@
 {
   "initial": [],
-  "get": [
-    {
-      "id": "244571942107713536",
-      "applicationGuid": "5a8fbe9d-bd0a-4272-ba79-81313280bb0b",
-      "address": {
-        "id": "244571942170628096",
-        "streetNumber": "15",
-        "streetName": "Lightsview",
-        "streetType": "Street",
-        "suburb": "Lightsview",
-        "postcode": "5085",
-        "state": "South Australia",
-        "country": null,
-        "fullAddress": "15 Lightsview Street, Lightsview, South Australia, 5085",
-        "addressLine1": "15 Lightsview Street",
-        "addressLine2": "Lightsview, South Australia, 5085"
-      },
-      "assetDetails": {
-        "assetValue": {
-          "value": "1000000.00",
-          "currency": "$1,000,000.00"
-        }
-      },
-      "expenseDetails": null,
-      "liabilityDetails": null,
-      "type": "Current",
-      "situation": "Own Outright",
-      "startDate": "2020-01-01",
-      "endDate": null
-    }
-  ],
-  "patch": [
-    {
-      "id": "244571942107713536",
-      "applicationGuid": "5a8fbe9d-bd0a-4272-ba79-81313280bb0b",
-      "address": {
-        "id": "244571942170628096",
-        "streetNumber": "1",
-        "streetName": "Main",
-        "streetType": "Street",
-        "suburb": "Adelaide",
-        "postcode": "5000",
-        "state": "Western Australia",
-        "country": null,
-        "fullAddress": "1 Main Street, Adelaide, Western Australia, 5000",
-        "addressLine1": "1 Main Street",
-        "addressLine2": "Adelaide, Western Australia, 5000"
-      },
-      "assetDetails": {
-        "assetValue": {
-          "value": "1000000.00",
-          "currency": "$1,000,000.00"
-        }
-      },
-      "expenseDetails": null,
-      "liabilityDetails": null,
-      "type": "Current",
-      "situation": "Renter - Private",
-      "startDate": "2020-01-01",
-      "endDate": null
-    }
-  ]
+  "get": {
+    "totalOccupancyTime": "5 years, 1 month",
+    "addresses": [
+      {
+        "id": "244571942107713536",
+        "applicationGuid": "5a8fbe9d-bd0a-4272-ba79-81313280bb0b",
+        "address": {
+          "id": "244571942170628096",
+          "streetNumber": "15",
+          "streetName": "Lightsview",
+          "streetType": "Street",
+          "suburb": "Lightsview",
+          "postcode": "5085",
+          "state": "South Australia",
+          "country": null,
+          "fullAddress": "15 Lightsview Street, Lightsview, South Australia, 5085",
+          "addressLine1": "15 Lightsview Street",
+          "addressLine2": "Lightsview, South Australia, 5085"
+        },
+        "assetDetails": {
+          "assetValue": {
+            "value": "1000000.00",
+            "currency": "$1,000,000.00"
+          }
+        },
+        "expenseDetails": null,
+        "liabilityDetails": null,
+        "type": "Current",
+        "situation": "Own Outright",
+        "startDate": "2020-01-01",
+        "endDate": null
+      }
+    ]
+  },
+  "patch": {
+    "totalOccupancyTime": "5 years, 1 month",
+    "addresses": [
+      {
+        "id": "244571942107713536",
+        "applicationGuid": "5a8fbe9d-bd0a-4272-ba79-81313280bb0b",
+        "address": {
+          "id": "244571942170628096",
+          "streetNumber": "1",
+          "streetName": "Main",
+          "streetType": "Street",
+          "suburb": "Adelaide",
+          "postcode": "5000",
+          "state": "Western Australia",
+          "country": null,
+          "fullAddress": "1 Main Street, Adelaide, Western Australia, 5000",
+          "addressLine1": "1 Main Street",
+          "addressLine2": "Adelaide, Western Australia, 5000"
+        },
+        "assetDetails": {
+          "assetValue": {
+            "value": "1000000.00",
+            "currency": "$1,000,000.00"
+          }
+        },
+        "expenseDetails": null,
+        "liabilityDetails": null,
+        "type": "Current",
+        "situation": "Renter - Private",
+        "startDate": "2020-01-01",
+        "endDate": null
+      }
+    ]
+  }
 }

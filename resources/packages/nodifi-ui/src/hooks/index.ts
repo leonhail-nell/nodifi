@@ -32,6 +32,7 @@ export { useCheckPpsrAccess } from './Applications/useCheckPpsrAccess';
 export { useCreateApplicationQuote } from './Applications/useCreateApplicationQuote';
 export { useCreateSubmissionAcknowledgements } from './Applications/useCreateSubmissionAcknowledgements';
 export { useDeleteApplicationQuote } from './Applications/useDeleteApplicationQuote';
+export { useDeletePersonIdInformation } from './Applications/useDeletePersonIdInformation';
 export { useDeleteSecurity } from './Applications/useDeleteSecurity';
 export { useDownloadCpdd } from './Applications/useDownloadCpdd';
 export { useDuplicateApplication } from './Applications/useDuplicateApplication';

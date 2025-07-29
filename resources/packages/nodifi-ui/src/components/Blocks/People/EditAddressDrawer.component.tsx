@@ -8,7 +8,6 @@ import {
 } from '@nodifi/types';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
 import { DateFormat, Modal, PeopleFrequencyOptions } from '../../../constants';
 import { useAddAddress, useAddress, useModal, useUpdateAddress } from '../../../hooks';
 import { useNotifications } from '../../../providers/NotificationsProvider';
@@ -19,7 +18,9 @@ import { CurrencyField } from '../../Forms/CurrencyField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 
 interface EditAddressDrawerProps {
+  onDelete?: () => void;
   onClose?: () => void;
+  applicationId?: string;
   personId?: string;
   addressId?: string;
   prefilledEndDate?: Date;
@@ -58,7 +59,9 @@ const EditAddressDrawerFormDefaults = {
 };
 
 export const EditAddressDrawer = ({
+  onDelete,
   onClose,
+  applicationId,
   personId,
   addressId,
   prefilledEndDate,
@@ -66,10 +69,9 @@ export const EditAddressDrawer = ({
   addAddress = false,
 }: EditAddressDrawerProps) => {
   const [, close, isOpen] = useModal(addAddress ? Modal.PeopleAddAddress : Modal.PeopleEditAddress);
-  const { application } = useParams();
   const { mutate: updateAddressMutation, isLoading: updateAddressIsLoading } = useUpdateAddress();
   const { mutate: addAddressMutation, isLoading: addAddressIsLoading } = useAddAddress();
-  const { data: address, isSuccess: addressIsSuccess } = useAddress(application, addressId);
+  const { data: address, isSuccess: addressIsSuccess } = useAddress(applicationId, addressId);
   const { addNotification } = useNotifications();
 
   const methods = useForm<EditAddressDrawerSchemaType>({
@@ -127,7 +129,7 @@ export const EditAddressDrawer = ({
   }, [close, reset]);
 
   const handleAddAddress = useCallback(() => {
-    if (!application || !personId) {
+    if (!applicationId || !personId) {
       return addNotification({
         title: 'Application or person ID is missing',
         severity: 'error',
@@ -138,7 +140,7 @@ export const EditAddressDrawer = ({
       (data) =>
         addAddressMutation(
           {
-            application,
+            application: applicationId,
             people: personId,
             data,
           },
@@ -148,12 +150,12 @@ export const EditAddressDrawer = ({
         ),
       (errors) => console.error('Form errors: ', errors)
     )();
-  }, [application, personId, handleSubmit, addNotification, addAddressMutation, handleSuccessfulMutation]);
+  }, [applicationId, personId, handleSubmit, addNotification, addAddressMutation, handleSuccessfulMutation]);
 
   const handleUpdateAddress = useCallback(() => {
-    if (!application || !personId || !addressId) {
+    if (!applicationId || !personId || !addressId) {
       return addNotification({
-        title: 'Application, person ID or address ID is missing',
+        title: 'Application or person ID is missing',
         severity: 'error',
       });
     }
@@ -162,7 +164,7 @@ export const EditAddressDrawer = ({
       (data) =>
         updateAddressMutation(
           {
-            application,
+            application: applicationId,
             people: personId,
             occupancy: addressId,
             data,
@@ -174,7 +176,7 @@ export const EditAddressDrawer = ({
       (errors) => console.error('Form errors: ', errors)
     )();
   }, [
-    application,
+    applicationId,
     personId,
     addressId,
     handleSubmit,
@@ -225,6 +227,15 @@ export const EditAddressDrawer = ({
         text: 'Cancel',
         onClick: handleCancel,
       }}
+      tertiaryAction={
+        onDelete
+          ? {
+              text: 'Delete',
+              buttonProps: { variant: 'text', color: 'error' },
+              onClick: onDelete,
+            }
+          : undefined
+      }
       PaperProps={{ sx: { overflow: 'hidden', width: { xs: '100%', sm: '95%', md: '80%', lg: '35%', xl: '35%' } } }}
     >
       <FormProvider {...methods}>

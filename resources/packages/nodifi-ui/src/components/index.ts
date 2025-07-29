@@ -352,12 +352,18 @@ export { CitizenshipInformation } from './Blocks/People/CitizenshipInformation.c
 export { CopyApplicantAddressHistoryDrawer } from './Blocks/People/CopyApplicantAddressHistoryDrawer.component';
 export { CopyExistingAddressDrawer } from './Blocks/People/CopyExistingAddressDrawer.component';
 export { CreditInformation } from './Blocks/People/CreditInformation.component';
+export { CustomerAddressHistory } from './Blocks/People/CustomerAddressHistory.component';
+export { CustomerCreditInformation } from './Blocks/People/CustomerCreditInformation.component';
+export { CustomerIdInformation } from './Blocks/People/CustomerIdInformation.component';
+export { CustomerPersonalDetails } from './Blocks/People/CustomerPersonalDetails.component';
 export { Dependants } from './Blocks/People/Dependants.component';
 export { DriversLicenceIdInformation } from './Blocks/People/DriversLicenceIdInformation.component';
 export { EditAddressDrawer } from './Blocks/People/EditAddressDrawer.component';
 export { IdInformation } from './Blocks/People/IdInformation.component';
+export { IdInformationDrawer } from './Blocks/People/IdInformationDrawer.component';
 export { MedicareIdInformation } from './Blocks/People/MedicareIdInformation.component';
 export { PassportIdInformation } from './Blocks/People/PassportIdInformation.component';
+export { PeopleActions } from './Blocks/People/PeopleActions.component';
 export { PeopleDetails } from './Blocks/People/PeopleDetails.component';
 export { ProofOfAgeIdInformation } from './Blocks/People/ProofOfAgeIdInformation.component';
 

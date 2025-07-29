@@ -10,7 +10,7 @@ export type Dependants = {
   dependants: DependantsSchemaType;
 };
 
-export const Dependants = () => {
+export const Dependants = ({ showDescription }: { showDescription?: boolean }) => {
   const {
     watch,
     control,
@@ -44,6 +44,12 @@ export const Dependants = () => {
   return (
     <Stack spacing={{ xs: 0, sm: 1 }}>
       <Typography variant="h3">Dependants</Typography>
+      {showDescription && (
+        <Typography color={'textSecondary'}>
+          A dependant is an individual such as another family member under the age of 18 who relies on the applicant(s)
+          for financial support.
+        </Typography>
+      )}
 
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
         <FieldWrapper

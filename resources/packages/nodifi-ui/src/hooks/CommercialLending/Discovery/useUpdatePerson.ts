@@ -19,7 +19,7 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
     }: {
       application: string;
       person: string;
-      data?: EditPersonDetailsSchemaType;
+      data?: Partial<EditPersonDetailsSchemaType>;
     }) =>
       clientApi.patch<App.ApplicationForms.People.Data.Responses.PersonData, unknown>(
         `applications/${application}/forms/people/${person}`,

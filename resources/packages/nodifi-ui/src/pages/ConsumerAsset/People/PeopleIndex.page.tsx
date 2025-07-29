@@ -1,7 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import RemoveCircleOutline from '@mui/icons-material/RemoveCircleOutline';
-import ShuffleOutlined from '@mui/icons-material/ShuffleOutlined';
-import { Box, Button, Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { NodifiEnumKindsPart, NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
@@ -19,6 +17,7 @@ import {
   IdInformation,
   PageActions,
   PageContent,
+  PeopleActions,
   PeopleDetails,
   UnsavedChangesDialog,
 } from '../../../components';
@@ -39,57 +38,6 @@ import { useNotifications } from '../../../providers';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from '../../../schemas';
 import { EquifaxApplyPersonData } from '../../../types';
 
-interface PeopleActionsProps {
-  onClickRemoveFromApplication: () => void;
-  onClickChangeToApplicant: () => void;
-  onClickChangeToNonBorrowingSpouse: () => void;
-  removeFromApplication?: boolean;
-  changeToApplicant?: boolean;
-  changeToNonBorrowingSpouse?: boolean;
-}
-
-const PeopleActions = ({
-  onClickRemoveFromApplication,
-  onClickChangeToApplicant,
-  onClickChangeToNonBorrowingSpouse,
-  removeFromApplication,
-  changeToApplicant,
-  changeToNonBorrowingSpouse,
-}: PeopleActionsProps) => {
-  const showActions = removeFromApplication || changeToApplicant || changeToNonBorrowingSpouse;
-
-  return (
-    showActions && (
-      <Stack
-        direction={'row'}
-        spacing={1}
-        alignItems={'self-start'}
-        padding={1}
-        border={'solid'}
-        borderColor={(theme) => theme.palette.grey[300]}
-        borderRadius={1}
-        sx={{ borderWidth: 1 }}
-      >
-        {removeFromApplication && (
-          <Button startIcon={<RemoveCircleOutline />} color={'error'} onClick={onClickRemoveFromApplication}>
-            Remove From Application
-          </Button>
-        )}
-        {changeToApplicant && (
-          <Button startIcon={<ShuffleOutlined />} color={'info'} onClick={onClickChangeToApplicant}>
-            Change To Applicant
-          </Button>
-        )}
-        {changeToNonBorrowingSpouse && (
-          <Button startIcon={<ShuffleOutlined />} color={'info'} onClick={onClickChangeToNonBorrowingSpouse}>
-            Change To Non-Borrowing Spouse
-          </Button>
-        )}
-      </Stack>
-    )
-  );
-};
-
 export const PeopleIndex = () => {
   const [openEditAddress] = useModal(Modal.PeopleEditAddress);
   const [openAddAddress] = useModal(Modal.PeopleAddAddress);
@@ -99,7 +47,7 @@ export const PeopleIndex = () => {
   const { application, person: personId } = useParams();
   const { isIndividualForBusiness } = useApplicationType();
   const person = usePerson(application, personId, { useErrorBoundary: true });
-  const addresses = usePersonAddresses(application, personId);
+  const { data: personOccupancyHistory } = usePersonAddresses(application, personId);
   const { mutate: updatePerson } = useUpdatePerson({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved people details' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save people details' }),
@@ -111,6 +59,8 @@ export const PeopleIndex = () => {
   const navigate = useNavigate();
   const applicants = useApplicants(application);
   const { mutate: removePerson } = useRemovePerson();
+
+  const addresses = useMemo(() => personOccupancyHistory?.addresses, [personOccupancyHistory]);
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: {
@@ -275,16 +225,16 @@ export const PeopleIndex = () => {
   }, [addNotification, application, changePersonRole, personId]);
 
   const hasCurrentAddress = useMemo(() => {
-    return addresses.data?.some(
+    return addresses?.some(
       (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
         address.type === NodifiEnumValuesOccupancySituation.Current
     );
-  }, [addresses.data]);
+  }, [addresses]);
 
   const earliestOccupancyStartDate = useMemo(() => {
-    if (!addresses.data || addresses.data.length === 0) return;
+    if (!addresses || addresses.length === 0) return;
 
-    return addresses.data?.reduce((latest, current) => {
+    return addresses?.reduce((latest, current) => {
       const currentStartDate = new Date(current.startDate ?? '');
       return currentStartDate < latest ? currentStartDate : latest;
     }, new Date());
@@ -322,7 +272,7 @@ export const PeopleIndex = () => {
   });
 
   const applyReportData = useMemo<EquifaxApplyPersonData>(() => {
-    const currentAddress = addresses.data?.find(
+    const currentAddress = addresses?.find(
       (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
         address.type === NodifiEnumValuesOccupancySituation.Current
     );
@@ -343,7 +293,7 @@ export const PeopleIndex = () => {
         fullAddress: currentAddress?.address?.fullAddress ?? '',
       },
     };
-  }, [addresses.data, dateOfBirth, driversLicenceNumber, firstName, gender, lastName, middleName, personId]);
+  }, [addresses, dateOfBirth, driversLicenceNumber, firstName, gender, lastName, middleName, personId]);
 
   return (
     <>
@@ -364,7 +314,7 @@ export const PeopleIndex = () => {
 
             <Box marginBottom={2}>
               <AddressHistory
-                addresses={addresses.data ?? []}
+                addresses={addresses ?? []}
                 onEdit={handleOpenEditAddress}
                 onAddAddress={openAddAddress}
                 onCopyExistingAddress={openCopyExistingDrawer}
@@ -384,12 +334,14 @@ export const PeopleIndex = () => {
           </Stack>
 
           <EditAddressDrawer
+            applicationId={application}
             personId={personId}
             addressId={editAddressId}
             hasCurrentAddress={hasCurrentAddress}
             onClose={() => setEditAddressId(undefined)}
           />
           <EditAddressDrawer
+            applicationId={application}
             personId={personId}
             addAddress
             hasCurrentAddress={hasCurrentAddress}

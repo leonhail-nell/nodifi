@@ -1,4 +1,5 @@
 import {
+  ApplicationFormsEnumsIdInformationType,
   EnumsApplicationsBankruptcyClaimed,
   NodifiEnumValuesCreditStatus,
   NodifiEnumValuesFrequency,
@@ -72,5 +73,28 @@ export const PeopleFrequencyOptions = [
   {
     value: NodifiEnumValuesFrequency.Monthly,
     label: NodifiEnumValuesFrequency.Monthly,
+  },
+];
+
+export const IndividualIDInformationType = [
+  {
+    id: ApplicationFormsEnumsIdInformationType.DriversLicence,
+    label: ApplicationFormsEnumsIdInformationType.DriversLicence,
+    value: ApplicationFormsEnumsIdInformationType.DriversLicence,
+  },
+  {
+    id: ApplicationFormsEnumsIdInformationType.Medicare,
+    label: ApplicationFormsEnumsIdInformationType.Medicare,
+    value: ApplicationFormsEnumsIdInformationType.Medicare,
+  },
+  {
+    id: ApplicationFormsEnumsIdInformationType.Passport,
+    label: ApplicationFormsEnumsIdInformationType.Passport,
+    value: ApplicationFormsEnumsIdInformationType.Passport,
+  },
+  {
+    id: ApplicationFormsEnumsIdInformationType.ProofOfAge,
+    label: ApplicationFormsEnumsIdInformationType.ProofOfAge,
+    value: ApplicationFormsEnumsIdInformationType.ProofOfAge,
   },
 ];

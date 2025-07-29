@@ -42,12 +42,13 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   });
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId);
-  const addresses = usePersonAddresses(application, node.data?.entity.id);
+  const { data: personOccupancyHistory } = usePersonAddresses(application, node.data?.entity.id);
   const deleteAddress = useDeleteAddress();
   const { data: person, isSuccess, isFetching } = usePerson(application, node.data?.entity.id);
   const { hasEquifaxAccess, handleOpenEquifaxDrawer, showEquifaxButton } = useEquifaxIntegration(
     Modal.EquifaxPersonReportDrawer
   );
+  const addresses = useMemo(() => personOccupancyHistory?.addresses, [personOccupancyHistory]);
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: {
@@ -177,7 +178,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
   });
 
   const applyReportData = useMemo(() => {
-    const currentAddress = addresses.data?.find(
+    const currentAddress = addresses?.find(
       (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
         address.type === NodifiEnumValuesOccupancySituation.Current
     );
@@ -198,16 +199,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
         fullAddress: currentAddress?.address?.fullAddress ?? '',
       },
     };
-  }, [
-    addresses.data,
-    dateOfBirth,
-    driversLicenceNumber,
-    firstName,
-    gender,
-    lastName,
-    middleName,
-    node.data?.entity.id,
-  ]);
+  }, [addresses, dateOfBirth, driversLicenceNumber, firstName, gender, lastName, middleName, node.data?.entity.id]);
 
   const handleUpdate = () => {
     if (!isDirty) {
@@ -250,7 +242,7 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
         <UnsavedChangesDialog shouldBlock={!isValid} onBlocked={trigger} onNavigate={handleUpdate} />
 
         <FormProvider {...methods}>
-          <EditPersonDetails addresses={addresses.data} onDeleteAddress={handleDeleteAddress} />
+          <EditPersonDetails addresses={addresses} onDeleteAddress={handleDeleteAddress} />
         </FormProvider>
       </PageContent>
 

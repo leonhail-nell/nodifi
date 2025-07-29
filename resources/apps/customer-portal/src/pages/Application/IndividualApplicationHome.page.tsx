@@ -50,7 +50,7 @@ export const IndividualApplicationHome = () => {
                   <Typography variant="h6">{applicant.entity.name}</Typography>
 
                   <Typography variant={'body2'} color={'textSecondary'} fontWeight={400}>
-                    Applicant
+                    {applicant.kind.name}
                   </Typography>
                 </Stack>
 
@@ -62,13 +62,19 @@ export const IndividualApplicationHome = () => {
                   <ApplicationHomeNavButton
                     icon={<Portrait />}
                     label={'Personal Information'}
-                    to={paths.applications.application.individual.people.person.href(applicationId, applicant.id)}
+                    to={paths.applications.application.individual.people.person.href(
+                      applicationId,
+                      applicant.entity.id
+                    )}
                   />
 
                   <ApplicationHomeNavButton
                     icon={<AttachMoney />}
                     label={'Income'}
-                    to={paths.applications.application.individual.income.person.href(applicationId, applicant.id)}
+                    to={paths.applications.application.individual.income.person.href(
+                      applicationId,
+                      applicant.entity.id
+                    )}
                   />
                 </Stack>
               </StyledCard>

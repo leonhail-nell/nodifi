@@ -3,10 +3,10 @@ import { NodifiEnumValuesCountry } from '@nodifi/types';
 import { Controller, useFormContext } from 'react-hook-form';
 import { DateFormat } from '../../../constants';
 import { IdInformationSchemaType } from '../../../schemas';
-import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
+import { LayoutGrid, LayoutGridProps } from '../../common/LayoutGrid/LayoutGrid';
 import { DatePickerField } from '../../Forms/DatePickerField.component';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-export const PassportIdInformation = () => {
+export const PassportIdInformation = ({ breakPoints = { xs: 12, sm: 6, md: 3 }, ...rest }: LayoutGridProps) => {
   const {
     control,
     formState: { errors },
@@ -22,7 +22,7 @@ export const PassportIdInformation = () => {
         <Typography variant="h6">Passport</Typography>
       </Box>
 
-      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+      <LayoutGrid container columnSpacing={3} breakPoints={breakPoints} {...rest}>
         <FieldWrapper
           fieldId={'passportNumber'}
           label={'Passport Number'}

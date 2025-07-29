@@ -417,6 +417,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                     Route::get('{person:id}/expenses/accommodation', Expenses\GetAccommodationExpensesForPersonController::class)->name('expenses.accommodation');
                     Route::get('{person:id}/expenses/living', Expenses\GetLivingExpensesForPersonController::class)->name('expenses.living');
                     Route::patch('{person:id}/expenses/living', Expenses\UpdateLivingExpenseForPersonController::class)->name('expenses.living.update');
+                    Route::delete('{person:id}/id-information/delete', People\DeletePersonIdInformationController::class)->name('id-information.delete');
                 });
 
                 Route::prefix('preferences-and-priorities')->name('preferences-and-priorities.')->group(function () {

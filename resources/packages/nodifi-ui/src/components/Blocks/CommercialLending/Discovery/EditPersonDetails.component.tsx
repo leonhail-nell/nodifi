@@ -70,11 +70,13 @@ export const EditPersonDetails = ({ addresses, onDeleteAddress }: EditPersonDeta
       </Stack>
 
       <EditAddressDrawer
+        applicationId={application}
         personId={node?.entity.id}
         addressId={editAddressId}
         onClose={() => setEditAddressId(undefined)}
       />
       <EditAddressDrawer
+        applicationId={application}
         personId={personId}
         addAddress
         prefilledEndDate={earliestOccupancyStartDate}
