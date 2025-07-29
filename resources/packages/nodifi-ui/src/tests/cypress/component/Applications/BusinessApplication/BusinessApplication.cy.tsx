@@ -37,6 +37,29 @@ describe('Business application', () => {
     cy.contains('h6', 'Primary Entity').should('exist');
   });
 
+  it('can navigate between nodes in the entity structure step', () => {
+    cy.navigateTo(`/v2/applications/${application.get.guid}/business/entity-structure`);
+
+    cy.getByData('rf__node-267795914533191680').should('exist');
+    cy.getByData('rf__node-267795914533191680').click();
+    cy.wait(500);
+
+    cy.contains('Details').should('exist');
+    cy.contains('Income').should('exist');
+    cy.contains('Assets & Liabilities').should('exist');
+
+    cy.contains('Income').click();
+    cy.clickByData('node-267795914533191680');
+    cy.getByData('rf__node-267795914533191680').should('exist');
+
+    cy.getByData('rf__node-267795914533191680').click();
+    cy.wait(500);
+    cy.contains('Details').should('exist');
+    cy.contains('Details').click();
+    cy.clickByData('node-267795914533191680');
+    cy.getByData('rf__node-267795914533191680').should('exist');
+  });
+
   it('can complete the references step', () => {
     // STEP: REFERENCES STEP
     cy.navigateTo(`/v2/applications/${application.get.guid}/business/references`);

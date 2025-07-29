@@ -5,7 +5,7 @@ import {
   TypeOfNodifiEnumValuesApplicationType,
 } from '@nodifi/types';
 import { useCallback, useMemo } from 'react';
-import { Link, NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   BusinessEntityNavigationItems,
   BusinessNavigationItems,
@@ -180,6 +180,14 @@ export const NavigationSidebar = () => {
     return `/v2/applications/${application?.guid}/loan-details`;
   }, [isCommercial, application?.guid]);
 
+  const backPathName = useMemo(
+    () =>
+      `/v2/applications/${application?.guid}/${isCommercial ? 'commercial/discovery' : 'business/entity-structure'}`,
+    [application?.guid, isCommercial]
+  );
+
+  const handleNodeClickBack = useCallback(() => navigate(backPathName), [navigate, backPathName]);
+
   return (
     <Stack
       direction="column"
@@ -205,11 +213,7 @@ export const NavigationSidebar = () => {
       {node && nodeNavigation && (
         <Node
           primary
-          onClickBack={() =>
-            pathname.includes('financial-analysis')
-              ? navigate(resolvePath('../../..', pathname).pathname)
-              : navigate(resolvePath('../..', pathname).pathname)
-          }
+          onClickBack={handleNodeClickBack}
           showBackButton
           hideDeleteAction
           data={{
@@ -230,11 +234,7 @@ export const NavigationSidebar = () => {
       {isConsolidatedGroup && (
         <Node
           primary
-          onClickBack={() =>
-            pathname.includes('financial-analysis')
-              ? navigate(resolvePath('../..', pathname).pathname)
-              : navigate(resolvePath('..', pathname).pathname)
-          }
+          onClickBack={handleNodeClickBack}
           showBackButton
           hideDeleteAction
           data={{

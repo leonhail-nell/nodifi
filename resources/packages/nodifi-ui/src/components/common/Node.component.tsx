@@ -254,8 +254,16 @@ export const Node = ({
   roleTreeNode = false,
   data,
 }: Node) => {
-  const { entityName, kindId, kindName, partKindName, privacyStatus, factFindStatus, brokerAcknowledgementStatus } =
-    data;
+  const {
+    entityName,
+    nodeId,
+    kindId,
+    kindName,
+    partKindName,
+    privacyStatus,
+    factFindStatus,
+    brokerAcknowledgementStatus,
+  } = data;
 
   const getNodeDetails = (data: NodeData) => {
     const { kindId, email, mobileNumber, abn, acn } = data;
@@ -278,6 +286,7 @@ export const Node = ({
     <Stack
       width={roleTreeNode || fixedWidth ? NODE_WIDTH : '100%'}
       minHeight={roleTreeNode ? NODE_HEIGHT : 0}
+      data-testid={`node-${nodeId ? nodeId : 'consolidated-group'}`}
       direction={'row'}
     >
       {showBackButton && !roleTreeNode && <NodeBack onClick={onClickBack} />}
