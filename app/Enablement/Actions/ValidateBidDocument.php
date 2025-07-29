@@ -49,9 +49,7 @@ class ValidateBidDocument
                     'preferredLoanAmount' => filled($loan->requested_required_loan_amount)
                         ? Money::make($loan->requested_required_loan_amount)
                         : null,
-                    'preferredBalloon' => filled($loan->requested_balloon)
-                        ? Money::make($loan->requested_balloon)
-                        : null,
+                    'preferredBalloon' => Money::make($loan->requested_balloon ?: 0),
                     'personalLoanReason' => PersonalLoanReason::tryFromNull($loan->personal_loan_reason),
                     'preferredTerm' => LoanTerm::tryFromNull($loan->requested_term_months),
                     'preferredSettlement' => Settlement::tryFromNull($bid?->client_settlement),
