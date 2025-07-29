@@ -3,20 +3,20 @@ import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import PhoneAndroidIcon from '@mui/icons-material/PhoneAndroid';
 import { Box, ListItem, ListItemIcon, ListItemProps, ListItemText, Stack, Typography } from '@mui/material';
 
-interface ClientDocumentRequestRecipientListItemProps extends ListItemProps {
+interface DocumentCollectionRequestsRecipientListItemProps extends ListItemProps {
   email?: string;
   phone?: string;
   hasRequestsViaEmail?: boolean;
   hasRequestsViaPhone?: boolean;
 }
 
-export const ClientDocumentRequestRecipientListItem = ({
+export const DocumentCollectionRequestsRecipientListItem = ({
   email,
   phone,
   hasRequestsViaEmail,
   hasRequestsViaPhone,
   ...rest
-}: ClientDocumentRequestRecipientListItemProps) => {
+}: DocumentCollectionRequestsRecipientListItemProps) => {
   if (!email && !phone) return;
 
   return (

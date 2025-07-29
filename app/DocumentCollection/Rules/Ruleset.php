@@ -35,6 +35,7 @@ final readonly class Ruleset
                 'string',
             ],
             'individuals.*.requestedDocuments.*.description' => [
+                'nullable',
                 'string',
             ],
             'entities' => [
@@ -57,6 +58,7 @@ final readonly class Ruleset
                 'string',
             ],
             'entities.*.requestedDocuments.*.description' => [
+                'nullable',
                 'string',
             ],
         ];

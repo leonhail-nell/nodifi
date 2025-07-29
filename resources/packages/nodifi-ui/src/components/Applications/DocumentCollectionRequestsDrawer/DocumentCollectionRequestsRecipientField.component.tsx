@@ -1,33 +1,25 @@
-import {
-  Autocomplete,
-  createFilterOptions,
-  FilterOptionsState,
-  List,
-  ListItem,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Autocomplete, createFilterOptions, FilterOptionsState, List, TextField, Typography } from '@mui/material';
 import { Children, cloneElement, isValidElement, useCallback, useMemo } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
-import { ClientDocumentRequestFormSchemaType } from '../../../schemas';
+import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
 import { ClientDocumentRequestSendToOptionsType } from '../../../types';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
-import { ClientDocumentRequestRecipientListItem } from './ClientDocumentRequestRecipientListItem.component';
+import { DocumentCollectionRequestsRecipientListItem } from './DocumentCollectionRequestsRecipientListItem.component';
 
-export interface ClientDocumentRequestRecipientFieldProps {
+export interface DocumentCollectionRequestsRecipientFieldProps {
   options: ClientDocumentRequestSendToOptionsType[];
   onChange: () => void;
 }
 
-export const ClientDocumentRequestRecipientField = ({
+export const DocumentCollectionRequestsRecipientField = ({
   options,
   onChange,
-}: ClientDocumentRequestRecipientFieldProps) => {
+}: DocumentCollectionRequestsRecipientFieldProps) => {
   const {
     setValue,
     control,
     formState: { errors },
-  } = useFormContext<ClientDocumentRequestFormSchemaType>();
+  } = useFormContext<DocumentCollectionRequestsFormSchemaType>();
 
   const [sendToPhoneValue] = useWatch({
     control,
@@ -95,12 +87,12 @@ export const ClientDocumentRequestRecipientField = ({
               filterOptions={sendToFilterOptions}
               renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
               renderOption={(props, option) => (
-                <ClientDocumentRequestRecipientListItem
+                <DocumentCollectionRequestsRecipientListItem
                   phone={option.phone}
                   email={option.email}
+                  {...props}
                   hasRequestsViaEmail={option.hasRequestsViaEmail}
                   hasRequestsViaPhone={option.hasRequestsViaPhone}
-                  {...props}
                 />
               )}
               renderGroup={(params) => (
@@ -109,7 +101,7 @@ export const ClientDocumentRequestRecipientField = ({
                     {params.group}
                   </Typography>
                   {Children.map(params.children, (child) =>
-                    isValidElement(child) ? <ListItem disablePadding>{cloneElement(child)}</ListItem> : child
+                    isValidElement(child) ? <List disablePadding>{cloneElement(child)}</List> : child
                   )}
                 </List>
               )}

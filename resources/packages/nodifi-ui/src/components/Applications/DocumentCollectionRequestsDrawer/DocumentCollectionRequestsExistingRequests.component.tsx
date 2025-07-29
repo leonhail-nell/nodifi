@@ -13,26 +13,31 @@ import {
 import { useCallback, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
+import { useRevokeDocumentCollectionRequests } from '../../../hooks';
 import { useNotifications } from '../../../providers';
-import { ClientDocumentRequestFormSchemaType } from '../../../schemas';
+import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface ClientDocumentRequestExistingRequestsProps extends RadioGroupProps {
+export interface DocumentCollectionRequestsExistingRequestsProps extends RadioGroupProps {
   options: App.DocumentCollection.Data.Responses.ExistingRequestData[];
   onReset?: () => void;
   onChangeRequest?: (existingRequest: App.DocumentCollection.Data.Responses.ExistingRequestData | null) => void;
 }
 
-export const ClientDocumentRequestExistingRequests = ({
+export const DocumentCollectionRequestsExistingRequests = ({
   options,
   onReset,
   onChangeRequest,
   ...rest
-}: ClientDocumentRequestExistingRequestsProps) => {
+}: DocumentCollectionRequestsExistingRequestsProps) => {
   const { application } = useParams();
   const [copiedValue, setCopiedValue] = useState<string>();
   const { addNotification } = useNotifications();
-  const { control, setValue } = useFormContext<ClientDocumentRequestFormSchemaType>();
+  const { control, setValue } = useFormContext<DocumentCollectionRequestsFormSchemaType>();
+  const [revokeAccessId, setRevokeAccessId] = useState<number>();
+
+  const { mutate: revokeDocumentCollectionRequests, isLoading: isLoadingRevokeDocumentCollectionRequests } =
+    useRevokeDocumentCollectionRequests();
 
   const [subjectsValue] = useWatch({
     control,
@@ -45,21 +50,41 @@ export const ClientDocumentRequestExistingRequests = ({
     setTimeout(() => setCopiedValue(undefined), 1500);
   }, []);
 
+  const handleReset = useCallback(() => {
+    onReset?.();
+  }, [onReset]);
+
   const handleRevokeAccess = useCallback(
     ({ id }: App.DocumentCollection.Data.Responses.ExistingRequestData) => {
       if (!application || !id) {
         return addNotification({
-          title: 'Failed to revoke bank statement',
+          title: 'Failed to revoke client document request.',
           severity: 'error',
         });
       }
-    },
-    [application, addNotification]
-  );
 
-  const handleReset = useCallback(() => {
-    onReset?.();
-  }, [onReset]);
+      setRevokeAccessId(id);
+
+      revokeDocumentCollectionRequests(
+        {
+          application,
+          documentCollectionRequest: `${id}`,
+        },
+        {
+          onSuccess: () => {
+            handleReset();
+            onChangeRequest?.(null);
+
+            addNotification({
+              title: 'Successfully revoked client document request.',
+              severity: 'success',
+            });
+          },
+        }
+      );
+    },
+    [revokeDocumentCollectionRequests, application, handleReset, onChangeRequest, addNotification]
+  );
 
   const handleChangeExistingRequest = useCallback(
     (existingRequest: App.DocumentCollection.Data.Responses.ExistingRequestData | null) => {
@@ -110,7 +135,13 @@ export const ClientDocumentRequestExistingRequests = ({
                     </Stack>
                   </Tooltip>
                 </Stack>
-                <Button variant="text" color="error" onClick={() => handleRevokeAccess(request)}>
+                <Button
+                  variant="text"
+                  color="error"
+                  disabled={isLoadingRevokeDocumentCollectionRequests && revokeAccessId === request.id}
+                  loading={isLoadingRevokeDocumentCollectionRequests && revokeAccessId === request.id}
+                  onClick={() => handleRevokeAccess(request)}
+                >
                   Revoke Access
                 </Button>
               </Stack>

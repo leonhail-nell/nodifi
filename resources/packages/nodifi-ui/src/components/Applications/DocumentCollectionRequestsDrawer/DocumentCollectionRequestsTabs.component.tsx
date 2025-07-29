@@ -2,18 +2,18 @@ import CheckOutlined from '@mui/icons-material/CheckOutlined';
 import { Box, Stack, Typography } from '@mui/material';
 import Tab, { TabOwnProps } from '@mui/material/Tab';
 
-export interface ClientDocumentRequestTabsProps extends TabOwnProps {
+export interface DocumentCollectionRequestsTabsProps extends TabOwnProps {
   label: string;
   isHeading?: boolean;
   isChecked?: boolean;
 }
 
-export const ClientDocumentRequestTabs = ({
+export const DocumentCollectionRequestsTabs = ({
   label,
   isHeading = false,
   isChecked = false,
   ...rest
-}: ClientDocumentRequestTabsProps) => {
+}: DocumentCollectionRequestsTabsProps) => {
   return isHeading ? (
     <Tab
       sx={{ textTransform: 'none', p: 0, alignItems: 'start', pointerEvents: 'none' }}

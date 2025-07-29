@@ -1,19 +1,40 @@
+import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import { z } from 'zod';
 import { isValidAustralianMobileNumber, isValidEmail } from '../utils';
 
-const documentRequestFormSchema = z.object({
-  name: z.string().optional(),
-  type: z.string(),
-  description: z.string().optional(),
-});
+const documentRequestFormSchema = z
+  .object({
+    name: z.string().optional(),
+    type: z.nativeEnum(DocumentCollectionEnumsDocumentType),
+    description: z.string().optional(),
+  })
+  .superRefine((value, ctx) => {
+    if (value.type === DocumentCollectionEnumsDocumentType.Custom) {
+      if (!value.name) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Name is required',
+          path: ['name'],
+        });
+      }
+      if (!value.description) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Description is required',
+          path: ['description'],
+        });
+      }
+    }
+  });
 
 const subjectsDocumentRequestFormSchema = z.object({
   id: z.string(),
   name: z.string(),
+  type: z.string(),
   requestedDocuments: z.array(documentRequestFormSchema),
 });
 
-export const clientDocumentRequestFormSchema = z
+export const documentCollectionRequestsFormSchema = z
   .object({
     recipient: z.string(),
     sendToPhone: z.boolean(),
@@ -37,4 +58,4 @@ export const clientDocumentRequestFormSchema = z
     }
   });
 
-export type ClientDocumentRequestFormSchemaType = z.infer<typeof clientDocumentRequestFormSchema>;
+export type DocumentCollectionRequestsFormSchemaType = z.infer<typeof documentCollectionRequestsFormSchema>;

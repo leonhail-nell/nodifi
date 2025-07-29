@@ -14,8 +14,8 @@ import { ChangeApplicationOwnerDialog } from '..';
 import {
   ChangeApplicationStatusDialog,
   ChangeApplicationTypeDialog,
-  ClientDocumentRequestDrawer,
   ConfigurePrintApplicationForBusinessApplicant,
+  DocumentCollectionRequestsDrawer,
   GenerateBrokerAcknowledgementDialog,
   SendBankStatementRequestDrawer,
   SendFactFindDialog,
@@ -56,7 +56,7 @@ export const ApplicationHeaderMenu = ({
   const [openPrivacyPolicyAndCreditGuide] = useModal(Modal.SendPrivacyPolicyAndCreditGuideDialog);
   const [openBrokerAcknowledgement] = useModal(Modal.GenerateBrokerAcknowledgementDialog);
   const [openBankStatementRequest] = useModal(Modal.SendBankStatementRequestDrawer);
-  const [openClientDocumentRequest] = useModal(Modal.ClientDocumentRequestDrawer);
+  const [openClientDocumentRequest] = useModal(Modal.DocumentCollectionRequestsDrawer);
 
   const [openSubmitCoPilotDialog] = useModal(Modal.SubmitCoPilotDialog);
   const [openConfigurePrintApplicationPdfForBusinessApplicantDialog] = useModal(
@@ -360,7 +360,7 @@ export const ApplicationHeaderMenu = ({
       <ChangeApplicationStatusDialog />
       <ChangeApplicationOwnerDialog application={application} ownerId={applicationData?.ownerId} />
       <SendBankStatementRequestDrawer />
-      <ClientDocumentRequestDrawer />
+      <DocumentCollectionRequestsDrawer />
       <SendFactFindDialog application={application} />
       <SendPrivacyPolicyAndCreditGuideDialog application={application} isCommercial={!!applicationData?.isCommercial} />
       <GenerateBrokerAcknowledgementDialog application={application} />

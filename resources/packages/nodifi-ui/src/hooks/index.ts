@@ -103,9 +103,6 @@ export { useRevokeBankStatement } from './BankStatements/useRevokeBankStatement'
 export { useSendBankStatement } from './BankStatements/useSendBankStatement';
 export { useUpdateBankStatement } from './BankStatements/useUpdateBankStatement';
 
-// Client Document Requests
-export { useGetClientDocumentRequests } from './ClientDocumentRequests/useGetClientDocumentRequests';
-
 // Broker Hub
 export { useLenderResources } from './BrokerHub/useLenderResources';
 
@@ -288,7 +285,11 @@ export { useReferences } from './ConsumerAsset/References/useReferences';
 export { useUpdateReference } from './ConsumerAsset/References/useUpdateReference';
 
 // Document Collection
+export { useCreateDocumentCollectionRequests } from './DocumentCollection/useCreateDocumentCollectionRequests';
 export { useDocumentCollectionClientExperienceDetails } from './DocumentCollection/useDocumentCollectionClientExperienceDetails';
+export { useGetDocumentCollectionRequests } from './DocumentCollection/useGetDocumentCollectionRequests';
+export { useRevokeDocumentCollectionRequests } from './DocumentCollection/useRevokeDocumentCollectionRequests';
+export { useUpdateDocumentCollectionRequests } from './DocumentCollection/useUpdateDocumentCollectionRequests';
 
 // Equifax
 export { useCreateApplicationApplyReport } from './Equifax/useCreateApplicationApplyReport';

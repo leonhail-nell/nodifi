@@ -11,23 +11,27 @@ import {
   DocumentCollectionIndividualIdentificationOptions,
   DocumentCollectionIndividualIncomeOptions,
 } from '../../../constants';
-import { ClientDocumentRequestFormSchemaType } from '../../../schemas';
+import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
 import { LayoutGrid } from '../../common/LayoutGrid/LayoutGrid';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 
-export interface ClientDocumentRequestTabPanelsProps extends TabPanelProps {
+export interface DocumentCollectionRequestsTabPanelsProps extends TabPanelProps {
   index: number;
   title: string;
   isBusiness?: boolean;
 }
 
-export const ClientDocumentRequestTabPanels = ({
+export const DocumentCollectionRequestsTabPanels = ({
   index,
   title,
   isBusiness = false,
   ...rest
-}: ClientDocumentRequestTabPanelsProps) => {
-  const { register, control } = useFormContext<ClientDocumentRequestFormSchemaType>();
+}: DocumentCollectionRequestsTabPanelsProps) => {
+  const {
+    register,
+    control,
+    formState: { errors },
+  } = useFormContext<DocumentCollectionRequestsFormSchemaType>();
 
   const [subjectsValue] = useWatch({
     control,
@@ -159,24 +163,30 @@ export const ClientDocumentRequestTabPanels = ({
                       <FieldWrapper
                         fieldId={'document'}
                         label={''}
-                        disableHelperText
-                        renderField={() => (
+                        error={!!errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.name}
+                        errorMessage={errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.name?.message}
+                        renderField={(error) => (
                           <TextField
                             placeholder="Document"
                             {...register(`subjects.${index}.requestedDocuments.${customIndex}.name`)}
+                            error={error}
                           />
                         )}
                       />
                       <FieldWrapper
                         fieldId={'description'}
                         label={''}
-                        disableHelperText
-                        renderField={() => (
+                        error={!!errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.description}
+                        errorMessage={
+                          errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.description?.message
+                        }
+                        renderField={(error) => (
                           <TextField
                             placeholder="Description"
                             {...register(`subjects.${index}.requestedDocuments.${customIndex}.description`)}
                             multiline
                             rows={2}
+                            error={error}
                           />
                         )}
                       />

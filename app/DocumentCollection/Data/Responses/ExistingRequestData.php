@@ -14,6 +14,7 @@ class ExistingRequestData extends Data
     public function __construct(
         public int $id,
         public string $link,
+        public bool $viaPhone,
         /** @var \App\DocumentCollection\Data\Responses\SubjectData[] $subjects */
         public array $subjects,
     ) {}
@@ -23,6 +24,7 @@ class ExistingRequestData extends Data
         return new self(
             id: $request->id,
             link: $request->public_link,
+            viaPhone: $request->via_phone ?? false,
             subjects: $request
                 ->subjects
                 ->map(SubjectData::fromDocumentCollectionSubject(...))

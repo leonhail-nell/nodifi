@@ -50,6 +50,7 @@ class DocumentCollectionRequest extends Model
         'recipient_id' => 'string',
         'recipient_email' => 'string',
         'recipient_phone' => 'string',
+        'via_phone' => 'boolean',
         'revoked_at' => 'datetime',
         'expires_at' => 'datetime',
         'created_at' => 'datetime',

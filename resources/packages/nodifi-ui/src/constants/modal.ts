@@ -66,7 +66,7 @@ export const Modal = {
   ApplicationNoteDrawer: 'application-note-drawer',
   MobileApplicationNoteDrawer: 'mobile-application-note-drawer',
   SendBankStatementRequestDrawer: 'send-bank-statement-request-drawer',
-  ClientDocumentRequestDrawer: 'client-document-request-drawer',
+  DocumentCollectionRequestsDrawer: 'document-collection-requests-drawer',
   IllionInsightsDrawer: 'illion-insights-drawer',
   BankStatementDataDrawer: 'bank-statement-data-drawer',
   ChangeApplicationOwnerDialog: 'change-application-owner-dialog',

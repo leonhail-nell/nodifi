@@ -34,14 +34,18 @@ class RecipientData extends Data
             hasRequestsViaEmail: $person
                 ->documentCollectionRequests
                 ->reject->via_phone
+                ->reject->is_void
                 ->isNotEmpty(),
             hasRequestsViaPhone: $person
                 ->documentCollectionRequests
                 ->filter->via_phone
+                ->reject->is_void
                 ->isNotEmpty(),
             existingRequests: $person
                 ->documentCollectionRequests
+                ->reject->is_void
                 ->map(ExistingRequestData::fromDocumentCollectionRequest(...))
+                ->values()
                 ->all(),
         );
     }
@@ -61,12 +65,16 @@ class RecipientData extends Data
                 : '',
             hasRequestsViaEmail: $requests
                 ->reject->via_phone
+                ->reject->is_void
                 ->isNotEmpty(),
             hasRequestsViaPhone: $requests
                 ->filter->via_phone
+                ->reject->is_void
                 ->isNotEmpty(),
             existingRequests: $requests
+                ->reject->is_void
                 ->map(ExistingRequestData::fromDocumentCollectionRequest(...))
+                ->values()
                 ->all(),
         );
     }
