@@ -55,15 +55,12 @@ class GroupFactory extends Factory
         ]);
     }
 
-    public function customer(string $domain = 'portal.customer.test')
+    public function customer()
     {
         return $this->state([
             'crm' => null,
-            'destination_group_id' => Models\Group::factory(),
             'platform' => Platform::CustomerPortal,
-        ])->afterCreating(function (Models\Group $group) use ($domain) {
-            Models\PlatformDomain::firstWhere('domain', $domain)->group()->associate($group->destination_group_id)->save();
-        });
+        ]);
     }
 
     public function canOwnApplications()

@@ -71,7 +71,7 @@ describe(User::class, function () {
         Url::forceRootUrl('http://asset-finance-exchange.test');
 
         /** @var User $user */
-        $user = User::factory()->afx()->create();
+        $user = User::factory()->afx()->active()->create();
 
         postJson(route('password.email'), [
             'email' => $user->email,
@@ -92,7 +92,7 @@ describe(User::class, function () {
         Url::forceRootUrl('http://asset-finance-exchange.test');
 
         /** @var User $user */
-        $user = User::factory()->afx()->create([
+        $user = User::factory()->afx()->active()->create([
             'password' => null,
         ]);
 
@@ -116,7 +116,7 @@ describe(User::class, function () {
         $this->setTenantDomain('introducer.test');
 
         /** @var User $user */
-        $user = User::factory()->introducer()->create();
+        $user = User::factory()->introducer()->active()->create();
 
         postJson(route('password.email'), [
             'email' => $user->email,
@@ -134,11 +134,11 @@ describe(User::class, function () {
     it('sends introducer portal account created notification if no password set', function () {
         Notification::fake();
 
-        Url::forceRootUrl('http://pilot.introducer.test');
+        Url::forceRootUrl('http://portal.introducer.test');
         $this->setTenantDomain('introducer.test');
 
         /** @var User $user */
-        $user = User::factory()->introducer()->create([
+        $user = User::factory()->introducer()->active()->create([
             'password' => null,
         ]);
 
@@ -159,7 +159,7 @@ describe(User::class, function () {
         Notification::fake();
 
         /** @var User $user */
-        $user = User::factory()->introducer()->create([
+        $user = User::factory()->introducer()->active()->create([
             'password' => null,
         ]);
 

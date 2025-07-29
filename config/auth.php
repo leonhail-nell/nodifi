@@ -13,6 +13,13 @@ return [
         ],
     ],
 
+    'providers' => [
+        'users' => [
+            'driver' => 'nodifi',
+            'model' => env('AUTH_MODEL', \App\Models\User::class),
+        ],
+    ],
+
     'passwords' => [
         'users' => [
             'provider' => 'users',

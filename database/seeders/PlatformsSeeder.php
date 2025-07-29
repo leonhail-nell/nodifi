@@ -162,7 +162,7 @@ class PlatformsSeeder extends Seeder
                     ],
                     [
                         'platform_id' => Enums\Platform::CustomerPortal->id(),
-                        'group_id' => 1,
+                        'group_id' => null,
                         'domain' => 'portal.customer.test',
                         'created_at' => $now,
                         'updated_at' => $now,

@@ -2,14 +2,17 @@
 
 namespace App\Providers;
 
+use App\Auth\NodifiUserProvider;
 use App\Exceptions\Handler;
 use App\Http\Controllers\EmailController;
 use App\Nodifi\NodifiData;
+use Auth;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Exception;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
@@ -48,6 +51,10 @@ class AppServiceProvider extends ServiceProvider
         if (! $this->app->environment('production', 'staging', 'review')) {
             $this->app->register(ParallelTestingProvider::class);
         }
+
+        Auth::provider('nodifi', function (Application $app, array $config) {
+            return new NodifiUserProvider($app['hash'], $config['model']);
+        });
     }
 
     /**

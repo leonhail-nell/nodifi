@@ -10,10 +10,9 @@ use App\Actions\Fortify\RedirectToTwoFactorSetup;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Enums\Platform;
-use App\User;
 use Illuminate\Cache\RateLimiting\Limit;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
@@ -35,30 +34,13 @@ class FortifyServiceProvider extends ServiceProvider
         $this->bootViews();
 
         Fortify::authenticateUsing(function (Request $request) {
-            $user = User::query()
-                ->where(
-                    fn (Builder $query) => $query
-                        ->where('email', $request->input(Fortify::username()))
-                        ->orWhere('username', $request->input(Fortify::username()))
-                )
-                ->when(Context::has('platform-group'), function ($query) {
-                    $query->whereHas('defaultGroup', function ($query) {
-                        $query->where('destination_group_id', Context::get('platform-group')?->id);
-                    });
-                })
-                ->when(Context::has('platform') && ! Context::get('platform')->isNodifi(), function ($query) {
-                    $query->where('platform', Context::get('platform')?->type->value);
-                })
-                ->when(tenancy()->initialized, fn ($query) => $query->active())
-                ->first();
+            $user = Auth::getProvider()->retrieveByCredentials([
+                'email' => $request->get(Fortify::username()),
+            ]) ?? Auth::getProvider()->retrieveByCredentials([
+                'username' => $request->get(Fortify::username()),
+            ]);
 
-            if (
-                $user
-                && filled($user->password)
-                && Hash::check($request->password, $user->password)
-            ) {
-                return $user;
-            }
+            return ($user && Hash::check($request->get('password'), $user->getAuthPassword())) ? $user : null;
         });
 
         Fortify::authenticateThrough(function (Request $request) {

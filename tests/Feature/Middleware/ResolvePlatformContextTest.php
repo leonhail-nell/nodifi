@@ -5,7 +5,10 @@ declare(strict_types=1);
 use App\Enums\Platform;
 use App\Http\Controllers\PlatformController;
 use App\Http\Middleware\ResolvePlatformContext;
+use App\Models\Application\PlatformDomain;
+use App\User;
 use Database\Seeders\PlatformsSeeder;
+use Database\Seeders\Tenant\GroupSeeder;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Route;
 use Tests\TenantedTestCase;
@@ -15,9 +18,8 @@ use function Pest\Laravel\get;
 uses(TenantedTestCase::class)->group('Platform');
 
 beforeEach(function () {
-    $this->artisan('db:seed', [
-        '--class' => PlatformsSeeder::class,
-    ]);
+    $this->seed(PlatformsSeeder::class);
+    $this->seed(GroupSeeder::class);
 });
 
 describe(ResolvePlatformContext::class, function () {
@@ -50,16 +52,16 @@ describe(ResolvePlatformContext::class, function () {
     });
 
     it('can reach introducer portal', function () {
-        $this->call('GET', 'http://pilot.introducer.test/testing');
+        $this->call('GET', 'http://portal.introducer.test/testing');
 
         expect(Context::get('platform')->id)->toBe(Platform::IntroducerPortal->id());
         expect(Context::get('platform-domain'))
-            ->domain->toBe('pilot.introducer.test')
+            ->domain->toBe('portal.introducer.test')
             ->group_id->toBe('1');
 
         expect(Context::get('platform-group'))->id->toBe('1');
 
-        $this->call('GET', 'http://pilot.introducer.test/login')->assertOk();
+        $this->call('GET', 'http://portal.introducer.test/login')->assertOk();
 
         $this->call('GET', 'http://portal.introducer.test/testing');
 
@@ -74,16 +76,26 @@ describe(ResolvePlatformContext::class, function () {
     });
 
     it('can reach customer portal', function () {
-        $this->call('GET', 'http://portal.customer.test/testing');
+        $user = User::factory()->active()->customer()->create([
+            'email' => 'customer@nodifi.test',
+        ]);
+
+        $platformDomain = PlatformDomain::factory()->create([
+            'domain' => 'portal.customer.squirtle',
+            'platform_id' => Platform::CustomerPortal->id(),
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+        $this->call('GET', 'http://portal.customer.squirtle/testing');
 
         expect(Context::get('platform')->id)->toBe(Platform::CustomerPortal->id());
         expect(Context::get('platform-domain'))
-            ->domain->toBe('portal.customer.test')
-            ->group_id->toBe('1');
+            ->domain->toBe('portal.customer.squirtle')
+            ->group_id->toBe($platformDomain->group_id);
 
-        expect(Context::get('platform-group'))->id->toBe('1');
+        expect(Context::get('platform-group'))->id->toBe($platformDomain->group_id);
 
-        $this->call('GET', 'http://portal.customer.test/login')->assertViewIs('customer-portal')->assertOk();
+        $this->call('GET', 'http://portal.customer.squirtle/login')->assertViewIs('customer-portal')->assertOk();
     });
 
     it('handles an unexpected request to the platform controller', function () {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Auth\AccountSetupController;
 use App\Models\Application\Commitment;
 use App\Models\Application\Term;
+use App\User;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Support\Facades\Hash;
@@ -20,12 +21,14 @@ beforeEach(function () {
 
 describe(AccountSetupController::class, function () {
     it('successfully setup account and attach commitment & terms', function () {
-        $user = $this->resolveActor('user');
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'introducer@nodifi.test',
+        ]);
 
         $token = app(PasswordBroker::class)->createToken($user);
         $newPassword = 'Passwordislong!2';
 
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => $newPassword,
             'password_confirmation' => $newPassword,
@@ -44,9 +47,11 @@ describe(AccountSetupController::class, function () {
     });
 
     it('returns failed response when password reset token is invalid', function () {
-        $user = $this->resolveActor('user');
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'introducer@nodifi.test',
+        ]);
 
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -59,7 +64,9 @@ describe(AccountSetupController::class, function () {
     });
 
     it('returns failed response when password reset token is expired', function () {
-        $user = $this->resolveActor('user');
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'introducer@nodifi.test',
+        ]);
         $token = app(PasswordBroker::class)->createToken($user);
 
         $this->travel(-config('auth.passwords.users.expire') * 60 - 1)->seconds();
@@ -77,7 +84,7 @@ describe(AccountSetupController::class, function () {
     });
 
     it('returns failed response when user does not exist', function () {
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => 'nonexistent@example.com',
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -87,13 +94,15 @@ describe(AccountSetupController::class, function () {
     });
 
     it('handles case when user is not found after successful password reset', function () {
-        $user = $this->resolveActor('user');
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'introducer@nodifi.test',
+        ]);
         $token = app(PasswordBroker::class)->createToken($user);
 
         $originalEmail = $user->email;
         $user->delete();
 
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => $originalEmail,
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -128,10 +137,12 @@ describe(AccountSetupController::class, function () {
     });
 
     it('validates terms of use acceptance', function () {
-        $user = $this->resolveActor('user');
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'introducer@nodifi.test',
+        ]);
         $token = app(PasswordBroker::class)->createToken($user);
 
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'newPassword123!',
             'password_confirmation' => 'newPassword123!',
@@ -141,12 +152,14 @@ describe(AccountSetupController::class, function () {
     });
 
     it('only attaches terms that exist', function () {
-        $user = $this->resolveActor('user');
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'introducer@nodifi.test',
+        ]);
         $token = app(PasswordBroker::class)->createToken($user);
 
         Term::where('slug', 'introducer-portal-privacy')->delete();
 
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'Passwordislong!2',
             'password_confirmation' => 'Passwordislong!2',
@@ -162,10 +175,12 @@ describe(AccountSetupController::class, function () {
     });
 
     it('creates commitment with correct committer user id', function () {
-        $user = $this->resolveActor('user');
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'introducer@nodifi.test',
+        ]);
         $token = app(PasswordBroker::class)->createToken($user);
 
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'Passwordislong!2',
             'password_confirmation' => 'Passwordislong!2',
@@ -179,10 +194,12 @@ describe(AccountSetupController::class, function () {
     });
 
     it('does not create multiple commitments for same user', function () {
-        $user = $this->resolveActor('user');
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'introducer@nodifi.test',
+        ]);
         $token = app(PasswordBroker::class)->createToken($user);
 
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'Passwordislong!2',
             'password_confirmation' => 'Passwordislong!2',
@@ -192,7 +209,7 @@ describe(AccountSetupController::class, function () {
 
         $newToken = app(PasswordBroker::class)->createToken($user);
 
-        postJson('http://pilot.introducer.test/account-setup', [
+        postJson('http://portal.introducer.test/account-setup', [
             'email' => $user->email,
             'password' => 'Passwordisreallylong!2',
             'password_confirmation' => 'Passwordisreallylong!2',
@@ -202,5 +219,37 @@ describe(AccountSetupController::class, function () {
 
         $commitmentCount = Commitment::where('committer_user_id', $user->id)->count();
         expect($commitmentCount)->toBe(2);
+    });
+
+    it('successfully retrieves user with duplicate email for password reset', function () {
+        User::factory()->active()->customer()->create([
+            'email' => 'squirtle@nodifi.test',
+        ]);
+
+        $user = User::factory()->active()->introducer()->create([
+            'email' => 'squirtle@nodifi.test',
+        ]);
+
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        $newPassword = 'Passwordislong!2';
+
+        postJson('http://portal.introducer.test/account-setup', [
+            'email' => $user->email,
+            'password' => $newPassword,
+            'password_confirmation' => $newPassword,
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertOk();
+
+        $user->refresh();
+        expect(Hash::check($newPassword, $user->password))->toBeTrue();
+
+        $commitment = Commitment::where('committer_user_id', $user->id)->first();
+
+        expect($commitment)->not->toBeNull();
+
+        $attachedTerms = $commitment->terms->pluck('slug')->toArray();
+        expect($attachedTerms)->toContain('broker-portal-terms-of-use-and-privacy-policy');
     });
 });

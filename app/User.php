@@ -558,6 +558,11 @@ class User extends Authenticatable implements LodataReadonly
         return $this->platform === Platform::IntroducerPortal->value;
     }
 
+    public function isCustomerPortalUser(): bool
+    {
+        return $this->platform === Platform::CustomerPortal->value;
+    }
+
     public function isMyCrmUser(): bool
     {
         return filled($this->mycrm_id);

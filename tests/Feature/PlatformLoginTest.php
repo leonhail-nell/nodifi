@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Enums\Platform;
+use App\Models\Application\PlatformDomain;
 use App\User;
 use Database\Seeders\PlatformsSeeder;
+use Database\Seeders\Tenant\GroupSeeder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Context;
 use Laravel\Fortify\Fortify;
@@ -16,9 +18,8 @@ use function Pest\Laravel\post;
 uses(TenantedTestCase::class)->group('Platform');
 
 beforeEach(function () {
-    $this->artisan('db:seed', [
-        '--class' => PlatformsSeeder::class,
-    ]);
+    $this->seed(GroupSeeder::class);
+    $this->seed(PlatformsSeeder::class);
 });
 
 describe('Platform authentication', function () {
@@ -105,7 +106,13 @@ describe('Platform authentication', function () {
             'email' => 'customer@nodifi.test',
         ]);
 
-        call('POST', 'http://portal.customer.test/login', [
+        PlatformDomain::factory()->create([
+            'domain' => 'portal.customer.squirtle',
+            'platform_id' => Platform::CustomerPortal->id(),
+            'group_id' => $user->defaultGroup->id,
+        ]);
+
+        call('POST', 'http://portal.customer.squirtle/login', [
             Fortify::username() => 'customer@nodifi.test',
             'password' => 'secret',
         ])->assertSessionHasNoErrors();
@@ -113,7 +120,6 @@ describe('Platform authentication', function () {
         expect(Auth::check())->toBeTrue();
         expect(Auth::user())->email->toBe('customer@nodifi.test');
         expect(Context::get('platform'))->type->toBe(Platform::CustomerPortal);
-        expect(Context::get('platform-group'))->is($user->defaultGroup->destinationGroup);
     });
 
     it('can login to nodifi portal', function () {

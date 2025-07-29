@@ -186,10 +186,10 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function customer(string $domain = 'portal.customer.test')
+    public function customer()
     {
         return $this->state([
-            'default_group_id' => Group::factory()->customer($domain),
+            'default_group_id' => Group::factory()->customer(),
             'platform' => Platform::CustomerPortal,
         ]);
     }

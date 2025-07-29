@@ -7,8 +7,8 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Auth\Request\AccountSetupRequest;
 use App\Models\Application\Commitment;
 use App\Models\Application\Term;
-use App\User;
 use Illuminate\Contracts\Auth\StatefulGuard;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\CompletePasswordReset;
@@ -47,17 +47,18 @@ class AccountSetupController
             ])
         );
 
-        $user = User::where('email', $request->input('email'))->first();
+        /** @var \App\User $user */
+        $user = Auth::getProvider()->retrieveByCredentials([
+            'email' => $request->input('email'),
+        ]);
 
-        if ($user) {
-            $commitment = Commitment::create([
-                'committer_user_id' => $user->id,
-            ]);
+        $commitment = Commitment::create([
+            'committer_user_id' => $user->id,
+        ]);
 
-            $commitment->terms()->attach(
-                Term::where('slug', 'broker-portal-terms-of-use-and-privacy-policy')->firstOrFail()->id,
-            );
-        }
+        $commitment->terms()->attach(
+            Term::where('slug', 'broker-portal-terms-of-use-and-privacy-policy')->firstOrFail()->id,
+        );
 
         return ['status' => $status];
     }
