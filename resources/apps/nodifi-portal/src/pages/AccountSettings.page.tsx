@@ -1,7 +1,7 @@
 import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import { Divider, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
-import { AccountDetails, PageContainer, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
+import { AccountDetails, AccountSecurity, PageContainer, PageHeader, PageTitleWithIcon } from '@nodifi/ui';
 
 const AccountSettings = () => {
   const { user } = useAuth();
@@ -14,6 +14,8 @@ const AccountSettings = () => {
 
       <Stack spacing={{ xs: 2, md: 4 }} divider={<Divider />}>
         <AccountDetails firstName={user?.firstName} lastName={user?.lastName} email={user?.email} />
+
+        <AccountSecurity />
       </Stack>
     </PageContainer>
   );

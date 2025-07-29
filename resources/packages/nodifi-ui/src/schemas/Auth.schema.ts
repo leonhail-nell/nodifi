@@ -59,10 +59,12 @@ export const twoFactorSetupFormSchema = z.object({
 export const accountSecurityChangePasswordFormSchema = z
   .object({
     currentPassword: z.string().min(1, 'Current password is required.'),
-    newPassword: passwordSchema,
-    repeatPassword: passwordSchema,
+    password: passwordSchema,
+    passwordConfirmation: passwordSchema,
   })
-  .refine((data) => data.newPassword === data.repeatPassword, {
+  .refine((data) => data.password === data.passwordConfirmation, {
     message: 'Passwords must match',
-    path: ['repeatPassword'],
+    path: ['passwordConfirmation'],
   });
+
+export type AccountSecurityChangePasswordFormSchemaType = z.infer<typeof accountSecurityChangePasswordFormSchema>;
