@@ -100,6 +100,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 ->where('link', 'https://nodifi-portal.test/document-collection/'.$documentCollectionRequest->hashed_id)
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('isForBusiness', false)
                     ->where('name', 'Jane Smith')
                     ->has('requestedDocuments.0', fn (AssertableJson $json) => $json
                         ->has('id')

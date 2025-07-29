@@ -1,4 +1,5 @@
 import {
+  DocumentCollectionEnumsDocumentType,
   EnablementQuotesEnumsClientRecommendationReason,
   EnumsApplicationsApplicationFormType,
   EnumsApplicationsListStatus,
@@ -467,5 +468,23 @@ export default {
   },
   state: {
     adjectives: state.stateAdjectives,
+  },
+  documentCollection: {
+    [DocumentCollectionEnumsDocumentType.DriversLicense]:
+      "Include the front and back of the driver's licence, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
+    [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]: "-",
+    [DocumentCollectionEnumsDocumentType.Medicare]:
+      "Front of the Medicare Card, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
+    [DocumentCollectionEnumsDocumentType.NoticeOfAssessment]: "-",
+    [DocumentCollectionEnumsDocumentType.Passport]:
+      "Colour copy of the details page of passport including the photograph of the individual.",
+    [DocumentCollectionEnumsDocumentType.Payslip]: "-",
+    [DocumentCollectionEnumsDocumentType.ProofOfAgeCard]: "-",
+    [DocumentCollectionEnumsDocumentType.RentalIncome]: "-",
+    [DocumentCollectionEnumsDocumentType.SelfieID]:
+      "As we have not met you face to face we are required by law to verify your identification.\r\n\r\n Please upload an image of yourself holding one of your photographic ID documents where both yourself and the ID are visible with the details on the document readable.\r\n\r\n Note: Before settlement the lender may require you to provide additional ID documents certified by a registered third party. Instructions on this process will be provided if required before settlement.",
+    [DocumentCollectionEnumsDocumentType.TaxReturn]: "-",
+    [DocumentCollectionEnumsDocumentType.VisaDocumentation]:
+      "Visa Grant / VEVO documentation downloaded from the Department of Home Affairs (ImmiAccount).\n• VISA Approval Date\n• VISA Expiry Date\n• VISA Conditions",
   },
 } as const;

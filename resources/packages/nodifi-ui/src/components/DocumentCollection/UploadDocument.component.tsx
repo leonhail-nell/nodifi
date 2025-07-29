@@ -1,7 +1,8 @@
-import Description from '@mui/icons-material/Description';
-import Image from '@mui/icons-material/Image';
-import PictureAsPdf from '@mui/icons-material/PictureAsPdf';
-import { Stack, styled, TextField, Typography } from '@mui/material';
+import { Add } from '@mui/icons-material';
+import Description from '@mui/icons-material/DescriptionOutlined';
+import Image from '@mui/icons-material/ImageOutlined';
+import PictureAsPdf from '@mui/icons-material/PictureAsPdfOutlined';
+import { Box, Divider, Stack, TextField, Typography } from '@mui/material';
 import { TypeOfDocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import { range } from 'lodash';
 import { ChangeEvent, useCallback, useState } from 'react';
@@ -15,27 +16,11 @@ const iconForFileExtension = (filename: string) => {
   }
 
   if (extension === 'pdf') {
-    return <PictureAsPdf color="primary" />;
+    return <PictureAsPdf color="error" />;
   }
 
   return <Description color="primary" />;
 };
-
-const StyledTextField = styled(TextField)(({ theme }) => ({
-  '.MuiInputBase-root': {
-    paddingTop: 4,
-    paddingBottom: 6,
-    paddingLeft: 10,
-    paddingRight: 10,
-  },
-  '.MuiOutlinedInput-notchedOutline': {
-    borderRadius: 4,
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    borderColor: theme.palette.primary.main,
-    transition: '0.25s all',
-  },
-}));
 
 export interface DocumentCollectionFile {
   id: string;
@@ -47,9 +32,22 @@ interface UploadDocumentProps {
   onChange?: (files: DocumentCollectionFile[]) => void;
   previouslyUploaded?: string[];
   type: TypeOfDocumentCollectionEnumsDocumentType;
+  name: string;
+  id: number;
+  subjectId: string;
+  isForBusiness: boolean;
 }
 
-export const UploadDocument = ({ hashId, onChange, previouslyUploaded = [], type }: UploadDocumentProps) => {
+export const UploadDocument = ({
+  hashId,
+  onChange,
+  previouslyUploaded = [],
+  type,
+  name,
+  id,
+  subjectId,
+  isForBusiness,
+}: UploadDocumentProps) => {
   const [files, setFiles] = useState<DocumentCollectionFile[]>([]);
 
   const handleChange = useCallback(
@@ -71,38 +69,72 @@ export const UploadDocument = ({ hashId, onChange, previouslyUploaded = [], type
   );
 
   return (
-    <Stack spacing={2}>
-      <StyledTextField
-        type="file"
-        slotProps={{
-          input: {
-            inputProps: {
-              multiple: true,
-              accept: '.png,.jpeg,.pdf,.doc,.docx',
-            },
-          },
-        }}
-        onChange={handleChange}
-      />
+    <Stack spacing={1}>
+      <Stack>
+        <Box
+          component="label"
+          htmlFor={`file-upload-${type}-${id}`}
+          sx={(theme) => ({
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 1,
+            cursor: 'pointer',
+            borderRadius: 2,
+            borderWidth: 2,
+            borderStyle: 'dashed',
+            borderColor: theme.palette.primary.main,
+            transition: '0.25s all',
+          })}
+        >
+          <TextField
+            id={`file-upload-${type}-${id}`}
+            type="file"
+            sx={{
+              display: 'none',
+            }}
+            slotProps={{
+              input: {
+                inputProps: {
+                  multiple: true,
+                  accept: '.png,.jpeg,.pdf,.doc,.docx',
+                },
+              },
+            }}
+            onChange={handleChange}
+          />
+          <Typography display={'flex'} alignItems={'center'} gap={1} variant="body2" color="primary">
+            <Add /> Add Files
+          </Typography>
+        </Box>
+      </Stack>
 
       {previouslyUploaded.map((name, i) => (
-        <Stack direction="row" alignItems="center" spacing={2} key={i}>
-          {iconForFileExtension(name)}
-          <Stack flexGrow={1}>
-            <Typography>{name}</Typography>
-            <Typography variant="small">Previously Uploaded</Typography>
+        <Stack key={i} spacing={2}>
+          <Stack direction="row" alignItems="center" spacing={2}>
+            {iconForFileExtension(name)}
+            <Stack flexGrow={1}>
+              <Typography sx={{ wordBreak: 'break-all' }}>{name}</Typography>
+              <Typography variant="small">Previously Uploaded</Typography>
+            </Stack>
           </Stack>
+          {(files.length || i + 1 !== previouslyUploaded.length) && <Divider />}
         </Stack>
       ))}
 
-      {files.map((file) => (
-        <UploadDocumentFile
-          key={file.id}
-          hashId={hashId}
-          file={file}
-          type={type}
-          icon={iconForFileExtension(file.file.name)}
-        />
+      {files.map((file, i) => (
+        <Stack key={file.id} spacing={2}>
+          <UploadDocumentFile
+            hashId={hashId}
+            file={file}
+            type={type}
+            name={name}
+            icon={iconForFileExtension(file.file.name)}
+            subjectId={subjectId}
+            isForBusiness={isForBusiness}
+          />
+          {i + 1 !== files.length && <Divider />}
+        </Stack>
       ))}
     </Stack>
   );

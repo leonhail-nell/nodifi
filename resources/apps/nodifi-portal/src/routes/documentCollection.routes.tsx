@@ -13,6 +13,13 @@ export const documentCollectionRoutes = ({ queryClient }: { queryClient: QueryCl
         loader: ({ params }) => documentCollectionLoader({ params, queryClient }),
         lazy: async () =>
           await import('@/pages/DocumentCollection/ViewDocumentCollectionRequest.page').then(convertModule()),
+        children: [
+          {
+            path: paths.documentCollection.request.subjects.path,
+            lazy: async () =>
+              await import('@/pages/DocumentCollection/ViewDocumentCollectionUpload.page').then(convertModule()),
+          },
+        ],
       },
     ],
   },

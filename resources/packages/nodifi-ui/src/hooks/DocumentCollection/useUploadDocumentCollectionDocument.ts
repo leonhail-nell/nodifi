@@ -9,6 +9,9 @@ type UseUploadDocumentCollectionDocumentRequest = {
   data: {
     type: TypeOfDocumentCollectionEnumsDocumentType;
     file: File;
+    name?: string;
+    personId?: string;
+    businessId?: string;
   };
 };
 

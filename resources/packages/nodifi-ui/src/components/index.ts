@@ -417,6 +417,10 @@ export { ClientExperienceHeroLayout } from './ClientExperience/ClientExperienceH
 export { ClientExperiencePageLayout } from './ClientExperience/ClientExperiencePageLayout.component';
 
 // Document Collection Components
+export { DocumentCollectionSubjectsList } from './DocumentCollection/DocumentCollectionSubjectsList.component';
+export { DocumentCollectionSubjectsListItem } from './DocumentCollection/DocumentCollectionSubjectsListItem.component';
+export { DocumentCollectionUploadTable } from './DocumentCollection/DocumentCollectionUploadTable.component';
+export { DocumentCollectionUploadTableRow } from './DocumentCollection/DocumentCollectionUploadTableRow.component';
 export { UploadDocument } from './DocumentCollection/UploadDocument.component';
 export type { DocumentCollectionFile } from './DocumentCollection/UploadDocument.component';
 

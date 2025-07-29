@@ -85,6 +85,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                 ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('isForBusiness', false)
                     ->where('name', 'Jane Smith')
                     ->has('requestedDocuments.0', fn (AssertableJson $json) => $json
                         ->has('id')
@@ -133,6 +134,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                 ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('isForBusiness', false)
                     ->where('name', 'Jane Smith')
                     ->has('requestedDocuments.0', fn (AssertableJson $json) => $json
                         ->has('id')
@@ -181,6 +183,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                 ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('isForBusiness', false)
                     ->where('name', 'Jane Smith')
                     ->has('requestedDocuments.0', fn (AssertableJson $json) => $json
                         ->has('id')
@@ -233,6 +236,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                 ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('isForBusiness', true)
                     ->where('name', 'Conn and Sons')
                     ->has('requestedDocuments.0', fn (AssertableJson $json) => $json
                         ->has('id')
@@ -283,6 +287,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                 ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('isForBusiness', false)
                     ->where('name', 'Jane Smith')
                     ->has('requestedDocuments.0', fn (AssertableJson $json) => $json
                         ->has('id')
@@ -351,6 +356,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                 ->where('link', fn ($value) => str_contains($value, 'https://nodifi-portal.test/document-collection/'))
                 ->has('subjects.0', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('isForBusiness', false)
                     ->where('name', 'Jane Smith')
                     ->has('requestedDocuments.0', fn (AssertableJson $json) => $json
                         ->has('id')
@@ -361,6 +367,7 @@ describe(CreateDocumentCollectionRequestsController::class, function () {
                     ))
                 ->has('subjects.1', fn (AssertableJson $json) => $json
                     ->has('id')
+                    ->where('isForBusiness', true)
                     ->where('name', 'Tech Solutions Ltd')
                     ->has('requestedDocuments.0', fn (AssertableJson $json) => $json
                         ->has('id')

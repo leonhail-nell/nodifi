@@ -1,35 +1,40 @@
-import { Stack, Typography } from '@mui/material';
-import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
-import { PageContainer, PageContent, PageHeader, UploadDocument } from '@nodifi/ui';
-import { useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { paths } from '@/routes/paths';
+import { Stack } from '@mui/material';
+import {
+  DocumentCollectionSubjectsList,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  useDocumentCollectionClientExperienceDetails,
+} from '@nodifi/ui';
+import { Outlet, useNavigate, useParams } from 'react-router-dom';
 
 const ViewDocumentCollectionRequest = () => {
-  const { hashId } = useParams();
+  const { hashId, subject } = useParams();
+  const navigate = useNavigate();
 
-  const previouslyUploaded = useMemo(() => ['foo.png', 'bar.pdf', 'baz.txt'], []);
+  const { data: clientExperienceDetails, isSuccess } = useDocumentCollectionClientExperienceDetails(hashId, {
+    useErrorBoundary: true,
+  });
 
-  const [fileCount, setFileCount] = useState(0);
+  if (!isSuccess || !hashId) {
+    return;
+  }
 
-  const filesWithPreviouslyUploaded = useMemo(
-    () => fileCount + previouslyUploaded.length,
-    [fileCount, previouslyUploaded]
-  );
-
-  return (
-    <PageContainer size="sm">
+  return subject ? (
+    <Outlet />
+  ) : (
+    <PageContainer size={subject ? 'md' : 'sm'}>
       <PageHeader mt={0} mb={4}>
-        <Typography variant="h2">Document Collection</Typography>
+        <PageTitle title={'Document Upload'} />
       </PageHeader>
 
       <PageContent>
         <Stack spacing={2}>
-          <Typography>File Count: {filesWithPreviouslyUploaded}</Typography>
-          <UploadDocument
-            hashId={hashId ?? ''}
-            type={DocumentCollectionEnumsDocumentType.Payslip}
-            previouslyUploaded={previouslyUploaded}
-            onChange={(files) => setFileCount(files.length)}
+          <DocumentCollectionSubjectsList
+            subjects={clientExperienceDetails.existingRequest.subjects}
+            onClick={(type, subject) => navigate(paths.documentCollection.request.subjects.href(hashId, subject, type))}
           />
         </Stack>
       </PageContent>

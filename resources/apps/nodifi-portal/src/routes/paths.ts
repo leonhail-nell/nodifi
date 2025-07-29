@@ -340,6 +340,12 @@ export const paths = {
     request: {
       path: ':hashId',
       href: (hashId: string) => `/document-collection/${hashId}`,
+
+      subjects: {
+        path: 'subjects/:subject/:documentType',
+        href: (hashId: string, subject: string, documentType: string) =>
+          `/document-collection/${hashId}/subjects/${subject}/${documentType}`,
+      },
     },
   },
 } as const;
