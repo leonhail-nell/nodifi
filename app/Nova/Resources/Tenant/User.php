@@ -8,6 +8,7 @@ use App\Enums\AuState;
 use App\Enums\Platform;
 use App\Models\Application\Group;
 use App\Nova\Actions\Tenants\DisableTwoFactor;
+use App\Nova\Actions\Tenants\EmailAccountCreated;
 use App\Nova\Actions\ValidateBrokerSetup;
 use App\Nova\Resource;
 use App\User as UserModel;
@@ -128,7 +129,7 @@ class User extends Resource
 
             Password::make('Password')
                 ->onlyOnForms()
-                ->creationRules('required', Rules\Password::defaults())
+                ->creationRules('nullable', Rules\Password::defaults())
                 ->updateRules('nullable', Rules\Password::defaults()),
 
             Select::make('Group', 'group')
@@ -217,6 +218,7 @@ class User extends Resource
                 ->confirmText('Are you sure you want to validate the broker credit license?')
                 ->confirmButtonText('Validate')
                 ->cancelButtonText('Cancel'),
+            new EmailAccountCreated(),
         ];
     }
 }

@@ -45,7 +45,7 @@ class ResetPasswordNotification extends Notification
 
         return (new ResetPassword($notifiable, $url, $this->platformDomain))
             ->to($notifiable->email)
-            ->from(config('mail.from.introducer-portal.address'), $this->platformDomain->group?->name)
+            ->from($this->fromEmailAddress(), $this->platformDomain->group?->name)
             ->with($this->systemTheme($notifiable))
             ->subject('Reset Account Password');
     }
@@ -53,5 +53,13 @@ class ResetPasswordNotification extends Notification
     public function toArray(): array
     {
         return [];
+    }
+
+    private function fromEmailAddress(): string
+    {
+        return match (true) {
+            $this->platformDomain->platform->isNodifi() => config('mail.from.nodifi.address') ?: '',
+            default => config('mail.from.introducer-portal.address') ?: '',
+        };
     }
 }

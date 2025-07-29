@@ -15,6 +15,8 @@ Please use the link below to complete your account setup. Please note this link 
 Complete Setup
 </x-themed-message.button>
 
+<a href="{{ $url }}" class="text-secondary">{{ $url }}</a>
+
 <x-slot:message-footer>
 {{ $messageFooter }}
 </x-slot:message-footer>

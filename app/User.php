@@ -577,7 +577,7 @@ class User extends Authenticatable implements LodataReadonly
             new RuntimeException('Platform domain is not able to be resolved.')
         );
 
-        if (empty($this->password) && $this->isIntroducerUser()) {
+        if (empty($this->password) && ($this->isIntroducerUser() || $this->isNodifiUser())) {
             $this->notify(new AccountCreatedNotification($token, $platformDomain));
         } else {
             $this->notify(new ResetPasswordNotification($token, $platformDomain));

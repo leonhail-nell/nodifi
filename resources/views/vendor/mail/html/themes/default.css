@@ -317,3 +317,8 @@ img {
 .break-all {
     word-break: break-all;
 }
+
+/* Text Styles */
+.text-secondary {
+    color: rgba(0, 0, 0, 0.60);
+}

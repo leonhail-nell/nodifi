@@ -59,8 +59,8 @@ describe(User::class, function () {
         Notification::assertCount(1);
         Notification::assertSentTo(
             $user,
-            function (ResetPasswordNotification $notification) use ($user) {
-                return $notification->toMail($user) instanceof ResetPassword;
+            function (AccountCreatedNotification $notification) use ($user) {
+                return $notification->toMail($user) instanceof AccountCreated;
             }
         );
     });
