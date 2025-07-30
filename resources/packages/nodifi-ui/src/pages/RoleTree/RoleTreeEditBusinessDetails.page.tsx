@@ -82,7 +82,7 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
   });
 
   const handleSave = useCallback(() => {
-    if (!isDirty) {
+    if (!isDirty || !application) {
       return;
     }
 

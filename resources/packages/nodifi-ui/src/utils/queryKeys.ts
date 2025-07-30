@@ -35,6 +35,10 @@ export const QueryKeys = {
       },
       roleTree: {
         all: (application: string) => [...QueryKeys.applications.show(application), 'forms', 'role-tree'] as const,
+        businesses: (application: string) =>
+          [...QueryKeys.applications.forms.roleTree.all(application), 'businesses', 'attached'] as const,
+        people: (application: string) =>
+          [...QueryKeys.applications.forms.roleTree.all(application), 'people', 'attached'] as const,
       },
     },
     enablement: {
@@ -46,6 +50,8 @@ export const QueryKeys = {
         [...QueryKeys.applications.enablement.all(application), 'bank-statements'] as const,
       individualDetails: (application: string) =>
         [...QueryKeys.applications.enablement.all(application), 'individual-details'] as const,
+      documentCollection: (application: string) =>
+        [...QueryKeys.applications.enablement.all(application), 'document-collection'] as const,
     },
   },
   accountSettings: {

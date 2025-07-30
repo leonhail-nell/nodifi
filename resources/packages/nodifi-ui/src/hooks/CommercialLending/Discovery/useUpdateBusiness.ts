@@ -1,6 +1,7 @@
 import { clientApi } from '@nodifi/client-api';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CommercialEntitySchemaType } from '../../../schemas';
+import { QueryKeys } from '../../../utils';
 
 type UseUpdateBusiness = {
   onSuccess?: () => void;
@@ -16,7 +17,7 @@ export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}
       business,
       data,
     }: {
-      application?: string;
+      application: string;
       business?: string;
       data?: CommercialEntitySchemaType;
     }) =>
@@ -27,6 +28,9 @@ export const useUpdateBusiness = ({ onSuccess, onError }: UseUpdateBusiness = {}
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'businesses'] });
       queryClient.invalidateQueries({ queryKey: ['applications', application, 'forms', 'role-tree'] });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.bankStatements(application) });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.documentCollection(application) });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.roleTree.businesses(application) });
       onSuccess?.();
     },
     onError: () => onError?.(),

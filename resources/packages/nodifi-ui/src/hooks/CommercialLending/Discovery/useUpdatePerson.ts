@@ -33,6 +33,9 @@ export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) =>
       });
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.bankStatements(application) });
       queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.individualDetails(application) });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.enablement.documentCollection(application) });
+      queryClient.invalidateQueries({ queryKey: QueryKeys.applications.forms.roleTree.people(application) });
+
       onSuccess?.();
     },
     onError: () => onError?.(),
