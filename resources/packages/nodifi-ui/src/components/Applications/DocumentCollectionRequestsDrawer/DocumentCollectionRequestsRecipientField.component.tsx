@@ -3,6 +3,7 @@ import { Children, cloneElement, isValidElement, useCallback, useMemo } from 're
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
 import { ClientDocumentRequestSendToOptionsType } from '../../../types';
+import { isValidAustralianMobileNumber } from '../../../utils';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { DocumentCollectionRequestsRecipientListItem } from './DocumentCollectionRequestsRecipientListItem.component';
 
@@ -79,6 +80,7 @@ export const DocumentCollectionRequestsRecipientField = ({
                 if (reason === 'input') {
                   onChange(inputValue);
                   setValue('isExternal', true);
+                  setValue('sendToPhone', isValidAustralianMobileNumber(inputValue));
                   handleChange();
                 }
               }}
