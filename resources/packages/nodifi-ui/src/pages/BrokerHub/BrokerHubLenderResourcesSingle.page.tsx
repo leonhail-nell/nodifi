@@ -1,26 +1,16 @@
-import Business from '@mui/icons-material/Business';
-import FolderOutlined from '@mui/icons-material/FolderOutlined';
-import LocalOfferOutlined from '@mui/icons-material/LocalOfferOutlined';
-import PeopleAltOutlined from '@mui/icons-material/PeopleAltOutlined';
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
-import TabPanel from '@mui/lab/TabPanel';
-import { Box, Chip, Stack, Tab } from '@mui/material';
-import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  BusinessContacts,
-  IndividualContacts,
+  BrokerHubLenderResourcesSinglePageContent,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  Resources,
 } from '../../components';
-import { LenderLogos, LoadingStatus } from '../../constants';
+import { LoadingStatus } from '../../constants';
 import { useLenderResources } from '../../hooks';
-import { KeyOfLenderLogos, LenderResource } from '../../types';
+import { LenderResource } from '../../types';
 import { BusinessContactsProps, IndividualContactsData } from './BrokerHub.page';
 
 export const BrokerHubLenderResourcesSinglePage = () => {
@@ -34,7 +24,7 @@ export const BrokerHubLenderResourcesSinglePage = () => {
   const navigate = useNavigate();
   const { data, status } = useLenderResources({ type: 'knowledge' });
 
-  const handleChange = useCallback((_: SyntheticEvent, newValue: string) => {
+  const handleChange = useCallback((newValue: string) => {
     setValue(newValue);
   }, []);
 
@@ -69,61 +59,17 @@ export const BrokerHubLenderResourcesSinglePage = () => {
       </PageHeader>
       {lender && (
         <PageContent>
-          <TabContext value={value}>
-            <Stack spacing={4}>
-              <Stack direction="row" spacing={4}>
-                <Box
-                  component="img"
-                  sx={{
-                    maxWidth: '150px',
-                    maxHeight: '40px',
-                    justifySelf: 'center',
-                  }}
-                  src={LenderLogos[lender.name as KeyOfLenderLogos]}
-                  alt={lender.name}
-                />
-                <Stack direction="row" spacing={1}>
-                  {tags &&
-                    tags.map((tag, index) => (
-                      <Chip
-                        key={`chip-${index}`}
-                        icon={<LocalOfferOutlined />}
-                        sx={{ pl: 0.5 }}
-                        color="primary"
-                        label={tag}
-                      />
-                    ))}
-                </Stack>
-              </Stack>
-
-              <TabList onChange={handleChange} sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                <Tab value="1" icon={<Business />} iconPosition="start" label="Business Contacts" />
-                <Tab value="2" icon={<PeopleAltOutlined />} iconPosition="start" label="Individual Contacts" />
-                <Tab value="3" icon={<FolderOutlined />} iconPosition="start" label="Resources" />
-              </TabList>
-            </Stack>
-
-            <TabPanel value="1" sx={{ padding: 0 }}>
-              {businessContacts && (
-                <BusinessContacts
-                  abn={businessContacts?.abn}
-                  acn={businessContacts?.acn}
-                  brokerSupport={businessContacts.brokerSupport}
-                  customerSupport={businessContacts.customerSupport}
-                />
-              )}
-            </TabPanel>
-
-            <TabPanel value="2" sx={{ padding: 0 }}>
-              <IndividualContacts contacts={individualContacts} />
-            </TabPanel>
-
-            <TabPanel value="3" sx={{ padding: 0 }}>
-              {lender && <Resources boxFolderId={lender['box-folder-id']} />}
-            </TabPanel>
-          </TabContext>
+          <BrokerHubLenderResourcesSinglePageContent
+            lender={lender}
+            businessContacts={businessContacts}
+            value={value}
+            individualContacts={individualContacts}
+            tags={tags}
+            onChange={handleChange}
+          />
         </PageContent>
       )}
     </PageContainer>
   );
 };
+export default BrokerHubLenderResourcesSinglePage;

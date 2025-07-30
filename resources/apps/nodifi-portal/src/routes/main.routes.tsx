@@ -7,7 +7,7 @@ import { ProtectedRoute } from '@nodifi/auth';
 import { clientApi } from '@nodifi/client-api';
 import {
   applicationRoutes,
-  brokerHubRoutes,
+  BrokerHubProvider,
   ErrorBoundary,
   nodifiToolsRoutes,
   PageLoader,
@@ -97,8 +97,71 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             path: paths.newReferral.path,
             lazy: async () => await import('@/pages/NewReferralWizard.page').then(convertModule()),
           },
+          {
+            path: paths.brokerHub.path,
+            errorElement: <ErrorBoundary />,
+            element: <BrokerHubProvider />,
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/BrokerHub/BrokerHub.page').then(convertModule()),
+              },
+              {
+                path: paths.brokerHub.lmgAssetFinanceKnowledge.path,
+                lazy: async () => await import('@/pages/BrokerHub/BrokerHubAssetFinance.page').then(convertModule()),
+              },
+              {
+                path: paths.brokerHub.lmgCommercialFinanceKnowledge.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () =>
+                      await import('@/pages/BrokerHub/BrokerHubCommercialFinance.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.brokerHub.lmgCommercialFinanceKnowledge.lmgAssetFinanceKnowledgeIndustry.path,
+                    children: [
+                      {
+                        index: true,
+                        lazy: async () =>
+                          await import('@/pages/BrokerHub/BrokerHubCommercialFinanceIndustry.page').then(
+                            convertModule()
+                          ),
+                      },
+                      {
+                        path: paths.brokerHub.lmgCommercialFinanceKnowledge.lmgAssetFinanceKnowledgeIndustry.industry
+                          .path,
+                        lazy: async () =>
+                          await import('@/pages/BrokerHub/BrokerHubCommercialFinanceIndustry.page').then(
+                            convertModule()
+                          ),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                path: paths.brokerHub.lenderResources.path,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () =>
+                      await import('@/pages/BrokerHub/BrokerHubLenderResources.page').then(convertModule()),
+                  },
+                  {
+                    path: paths.brokerHub.lenderResources.lender.path,
+                    lazy: async () =>
+                      await import('@/pages/BrokerHub/BrokerHubLenderResourcesSingle.page').then(convertModule()),
+                  },
+                ],
+              },
+              {
+                path: paths.brokerHub.brokerResources.path,
+                lazy: async () => await import('@/pages/BrokerHub/BrokerHubBrokerResources.page').then(convertModule()),
+              },
+            ],
+          },
           ...applicationRoutes(),
-          ...brokerHubRoutes(),
           ...quotesRoutes(),
           ...nodifiToolsRoutes(),
           ...systemManagementRoutes(),

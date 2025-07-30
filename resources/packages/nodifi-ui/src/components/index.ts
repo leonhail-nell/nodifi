@@ -390,7 +390,12 @@ export { VendorDetails } from './Blocks/Securities/VendorDetails.component';
 export { YellowGoods } from './Blocks/Securities/YellowGoods.component';
 
 // BrokerHub components
+export { BrokerHubAssetFinancePageContent } from './BrokerHub/BrokerHubAssetFinancePageContent.component';
 export { BrokerHubCards } from './BrokerHub/BrokerHubCards.component';
+export { BrokerHubCommercialFinanceIndustryPageContent } from './BrokerHub/BrokerHubCommercialFinanceIndustryPageContent.component';
+export { BrokerHubCommercialFinancePageContent } from './BrokerHub/BrokerHubCommercialFinancePageContent.component';
+export { BrokerHubLenderResourcesPageContent } from './BrokerHub/BrokerHubLenderResourcesPageContent.component';
+export { BrokerHubLenderResourcesSinglePageContent } from './BrokerHub/BrokerHubLenderResourcesSinglePageContent.component';
 export { BusinessContacts } from './BrokerHub/BusinessContacts.component';
 export { IndividualContacts } from './BrokerHub/IndividualContacts.components';
 export { IndustryCards } from './BrokerHub/IndustryCards';

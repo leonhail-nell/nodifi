@@ -34,3 +34,4 @@ export const BrokerHubPage = () => {
     </PageContainer>
   );
 };
+export default BrokerHubPage;
