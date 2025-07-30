@@ -581,6 +581,7 @@ export { PropertiesTable } from './PropertyDevelopmentFundingWorksheet/Propertie
 export { PropertyDevelopmentFundingWorksheetForm } from './PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheetForm.component';
 
 // Quotes components
+export { AddQuoteSelector } from './Quotes/AddQuoteSelector.component';
 export { ApplicantSituationForm } from './Quotes/ApplicantSituationForm.component';
 export { ApplicantSituationFormCommercial } from './Quotes/ApplicantSituationFormCommercial.component';
 export { ApplicationQuoteBidPrimaryPreferenceForm } from './Quotes/ApplicationQuoteBidPrimaryPreferenceForm.component';
@@ -591,10 +592,13 @@ export { ApplicationQuoteSetPreferencesDrawer } from './Quotes/ApplicationQuoteS
 export type { ApplicationQuotePreferenceType } from './Quotes/ApplicationQuoteSetPreferencesDrawer.component';
 export { ApplicationQuoteUpdateLoanDetailsDrawer } from './Quotes/ApplicationQuoteUpdateLoanDetailsDrawer.component';
 export { AssetInformationForm } from './Quotes/AssetInformationForm.component';
+export { CreateQuoteContent } from './Quotes/CreateQuoteContent.component';
 export { EditQuoteTemplate } from './Quotes/EditQuoteTemplate.component';
 export { LoanPurposeStep } from './Quotes/LoanPurposeStep.component';
 export { LoanRequirementsForm } from './Quotes/LoanRequirementsForm.component';
 export { QuoteCustomisationForm } from './Quotes/QuoteCustomisationForm.component';
+export { QuotesContent } from './Quotes/QuotesContent.component';
+export { QuoteWizardContent } from './Quotes/QuoteWizardContent.component';
 export { TemplateDetailsForm } from './Quotes/TemplateDetailsForm.component';
 
 // Quotes > QuoteResults components

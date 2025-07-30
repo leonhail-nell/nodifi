@@ -224,3 +224,4 @@ export const EditQuoteLoanCalculator = () => {
     </PageContainer>
   );
 };
+export default EditQuoteLoanCalculator;
