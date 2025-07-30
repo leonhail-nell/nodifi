@@ -158,6 +158,11 @@ class DocumentCollectionRequest extends Model
             ->isEmpty();
     }
 
+    public function atomicLockKey(): string
+    {
+        return "document-collection-request.{$this->id}.lock";
+    }
+
     protected function publicLink(): Attribute
     {
         return Attribute::get(fn () => vsprintf('https://%s/document-collection/%s', [

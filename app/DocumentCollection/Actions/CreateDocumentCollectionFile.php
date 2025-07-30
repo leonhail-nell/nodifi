@@ -10,6 +10,7 @@ use App\DocumentCollection\Notifications\DocumentsReceived;
 use App\Models\Application\DocumentCollectionFile;
 use App\Models\Application\DocumentCollectionRequest;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 
 class CreateDocumentCollectionFile
 {
@@ -33,12 +34,16 @@ class CreateDocumentCollectionFile
 
         UploadDocumentCollectionFileToBox::dispatch($file);
 
-        if ($documentCollectionRequest->shouldNotifyOwnerOfNewUploads()) {
-            $documentCollectionRequest
-                ->application
-                ->owner
-                ?->notify(new DocumentsReceived($documentCollectionRequest));
-        }
+        // We aquire an atomic lock here as we only want to send one email
+        // even when this endpoint is hit multiple times simultaneously.
+        Cache::lock($documentCollectionRequest->atomicLockKey(), 10)->get(function () use ($documentCollectionRequest) {
+            if ($documentCollectionRequest->shouldNotifyOwnerOfNewUploads()) {
+                $documentCollectionRequest
+                    ->application
+                    ->owner
+                    ?->notify(new DocumentsReceived($documentCollectionRequest));
+            }
+        });
 
         return $file;
     }
