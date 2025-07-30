@@ -45,7 +45,9 @@ spec:
             - name: REVIEW_TENANT_DOMAIN
               value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
             - name: REVIEW_INTRODUCER_PORTAL_DOMAIN
-              value: {{ printf "%s.%s" .Values.release .Values.review.introducerPortalDomain | default "dev.portal.broker" }}
+              value: {{ printf "%s.%s" .Values.release .Values.review.introducerPortalDomain | default "dev.partner.broker" }}
+            - name: REVIEW_CUSTOMER_PORTAL_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.review.customerPortalDomain | default "dev.portal.broker" }}
             - name: REVIEW_AFX_DOMAIN
               value: {{ printf "%s.%s" .Values.release .Values.review.afxDomain | default "dev.assetfinance.exchange" }}
       restartPolicy: Never

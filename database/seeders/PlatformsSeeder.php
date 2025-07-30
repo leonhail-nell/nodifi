@@ -73,6 +73,13 @@ class PlatformsSeeder extends Seeder
                     [
                         'platform_id' => Enums\Platform::IntroducerPortal->id(),
                         'group_id' => null,
+                        'domain' => 'partner.broker',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::CustomerPortal->id(),
+                        'group_id' => null,
                         'domain' => 'portal.broker',
                         'created_at' => $now,
                         'updated_at' => $now,
@@ -103,6 +110,13 @@ class PlatformsSeeder extends Seeder
                     [
                         'platform_id' => Enums\Platform::IntroducerPortal->id(),
                         'group_id' => null,
+                        'domain' => 'stg.partner.broker',
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::CustomerPortal->id(),
+                        'group_id' => null,
                         'domain' => 'stg.portal.broker',
                         'created_at' => $now,
                         'updated_at' => $now,
@@ -127,6 +141,13 @@ class PlatformsSeeder extends Seeder
                         'platform_id' => Enums\Platform::IntroducerPortal->id(),
                         'group_id' => Group::firstWhere('slug', 'lmg')?->id,
                         'domain' => env('REVIEW_INTRODUCER_PORTAL_DOMAIN'),
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ],
+                    [
+                        'platform_id' => Enums\Platform::CustomerPortal->id(),
+                        'group_id' => Group::firstWhere('slug', 'lmg')?->id,
+                        'domain' => env('REVIEW_CUSTOMER_PORTAL_DOMAIN'),
                         'created_at' => $now,
                         'updated_at' => $now,
                     ],

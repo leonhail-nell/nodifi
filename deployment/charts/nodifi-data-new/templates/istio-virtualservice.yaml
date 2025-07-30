@@ -12,6 +12,7 @@ spec:
     - {{ .Values.release }}.{{ .Values.review.centralDomain }}
     - {{ .Values.release }}.{{ .Values.review.afxDomain }}
     - {{ .Values.release }}.{{ .Values.review.introducerPortalDomain }}
+    - {{ .Values.release }}.{{ .Values.review.customerPortalDomain }}
     {{- else }}
     {{- range .Values.domains }}
     - {{ . }}
