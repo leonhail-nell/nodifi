@@ -37,6 +37,7 @@ class ReferralData extends Data
         public ?Money $proposedLoanAmount,
         public ?ApplicationStatus $status,
         public ?ApplicationStage $stage,
+        public ?Money $referralCommission = null,
     ) {}
 
     public static function fromApplication(Application $application): self
@@ -54,17 +55,18 @@ class ReferralData extends Data
                 ? ReferredToData::fromReferralHub($application->group->referralHub)
                 : ReferredToData::tryFromGroup($application->group),
             submittedBy: ReferrerData::fromUser($application->referredBy),
+            client: ClientData::fromApplication($application),
+            employerName: $application->lead?->employer_name ?: '',
+            notes: $application->lead?->notes ?: '',
+            security: Kind::find($application->lead?->purchase_1_kind)?->name ?: 'No',
             referralType: $application->referral_type,
             isForBusiness: $isForBusiness && ! $isNovatedLease,
+            createdAt: $application->created_at,
             proposedLoanAmount: Money::makeWhen($application->lead?->purchase_1_purchase_price)
                 ?: Money::makeWhen($application->loan?->sum_purchase_price),
-            employerName: $application->lead?->employer_name ?: '',
-            security: Kind::find($application->lead?->purchase_1_kind)?->name ?: 'No',
-            notes: $application->lead?->notes ?: '',
-            client: ClientData::fromApplication($application),
             status: $application->status,
             stage: $application->stage,
-            createdAt: $application->created_at,
+            referralCommission: Money::makeWhen($application->loan?->actual_partner_split),
         );
     }
 }

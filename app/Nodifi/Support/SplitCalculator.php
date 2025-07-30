@@ -31,11 +31,42 @@ final readonly class SplitCalculator
 
     public function toMoney(): Money
     {
+        return $this->totalSplit();
+    }
+
+    public function totalSplit(): Money
+    {
         return match (true) {
             filled($this->loan->actual_partner_split) => Money::make($this->loan->actual_partner_split),
             filled($agreement = $this->loan->application?->associated_referral_hub_agreement) => $this->calculatePartnerSplitFromAgreement($agreement),
             default => Money::make(0),
         };
+    }
+
+    public function aggregatorSplit(): Money
+    {
+        return $this->calculateAggregatorSplit($this->totalSplit());
+    }
+
+    public function partnerSplit(): Money
+    {
+        return $this->totalSplit()->minus($this->aggregatorSplit());
+    }
+
+    /**
+     * Apply the aggregator's percentage split to the total partner split amount.
+     * Returns the aggregator's portion.
+     */
+    public function calculateAggregatorSplit(Money $amount): Money
+    {
+        $group = $this->loan->application?->group;
+
+        // If there's no group or no aggregator split defined, return zero
+        if (! $group || is_null($group->aggregator_upfront_split)) {
+            return Money::make(0);
+        }
+
+        return $amount->multipliedBy($group->aggregator_upfront_split / 100);
     }
 
     private function calculatePartnerSplitFromAgreement(ReferralHubAgreement $agreement): Money
@@ -47,11 +78,14 @@ final readonly class SplitCalculator
                 : $this->loan->getAppLoanType()->toReferralHubLoanType()
         );
 
-        return match ($agreementFee?->fee_type) {
+        $totalPartnerSplit = match ($agreementFee?->fee_type) {
             ReferralHubFeeType::FlatFee => $this->calculateFlatFeeBasedSplit($agreementFee->flat_fees),
             ReferralHubFeeType::Percentage => $this->calculatePercentageBasedSplit($agreementFee->percentage_fees->first()),
             default => Money::make(0),
         };
+
+        // Calculate the aggregator's split if applicable and return the remaining amount to the broker
+        return $this->applyAggregatorSplit($totalPartnerSplit);
     }
 
     /**
@@ -82,5 +116,25 @@ final readonly class SplitCalculator
         return filled($percentageFee->maximum) && $calculatedFeePaid->isGreaterThan($percentageFee->maximum)
             ? $percentageFee->maximum
             : $calculatedFeePaid;
+    }
+
+    /**
+     * Apply the aggregator's percentage split to the total partner split amount.
+     * Returns the remaining amount which is the broker's portion.
+     */
+    private function applyAggregatorSplit(Money $totalPartnerSplit): Money
+    {
+        $group = $this->loan->application?->group;
+
+        // If there's no group or no aggregator split defined, return the full amount
+        if (! $group || is_null($group->aggregator_upfront_split)) {
+            return $totalPartnerSplit;
+        }
+
+        // Calculate the aggregator's portion
+        $aggregatorSplit = $this->calculateAggregatorSplit($totalPartnerSplit);
+
+        // Return the remaining amount (broker's portion)
+        return $totalPartnerSplit->minus($aggregatorSplit);
     }
 }

@@ -158,4 +158,46 @@ describe(SplitCalculator::class, function () {
         expect(SplitCalculator::fromLoan($loan)->toFloat())
             ->toBe(100.5);
     });
+
+    it('applies aggregator upfront split to the partner split amount', function () {
+        $introducer = User::factory()
+            ->withDefaultGroup()
+            ->create();
+
+        // Set aggregator_upfront_split to 10% on the group
+        $introducer->defaultGroup->update([
+            'aggregator_upfront_split' => 10.0,
+        ]);
+
+        $agreement = ReferralHubAgreement::factory()
+            ->has(ReferralHubAgreementFee::factory()->consumerAsset()->percentage(), 'fees')
+            ->create([
+                'group_id' => $introducer->defaultGroup->id,
+            ]);
+
+        $loan = Loan::factory()
+            ->for(Application::factory()->withTickNFlick()->create([
+                'referred_to_id' => $agreement->referral_hub_id,
+                'referred_by_id' => $introducer->id,
+                'group_id' => $introducer->defaultGroup->id, // Ensure the group is associated with the application
+            ]))
+            ->create([
+                'loan_type' => LoanType::assetFinance(),
+                'finance_for_business_purposes' => YesNo::No->value,
+                'actual_broker_commission_inc_gst' => 1000,
+                'actual_broker_fee' => 0,
+                'actual_lender_rebate' => 0,
+                'actual_partner_split' => null,
+            ]);
+
+        // With a $1000 commission, 20% partner split, and 10% aggregator split:
+        // 1. Aggregator split: $1000 * 0.1 = $100
+        // 2. Remaining: $1000 - $100 = $900
+        // 3. Partner amount: 10% of $900 = $90
+        // 4. Broker retains: $720
+
+        expect(SplitCalculator::fromLoan($loan)->toFloat())
+            ->toBe(90.0)
+            ->and($loan->application->actualPartnerSplit)->toBe(90.0);
+    });
 });

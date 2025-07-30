@@ -65,7 +65,7 @@ final class ReferralResponse extends JsonResource
             /**
              * The name of the broker the referral has been assigned to
              *
-             * @var stirng
+             * @var string
              *
              * @example John Ultimo
              */
@@ -74,7 +74,7 @@ final class ReferralResponse extends JsonResource
             /**
              * The name of the broker the referral has been assigned to
              *
-             * @var stirng
+             * @var string
              *
              * @example john@ultimo.finance
              */
@@ -83,11 +83,20 @@ final class ReferralResponse extends JsonResource
             /**
              * The name of the broker the referral has been assigned to
              *
-             * @var stirng
+             * @var string
              *
              * @example 0400 123 456
              */
             'broker_phone' => $this->owner?->phone,
+
+            /**
+             * Estimated commission for the referral
+             *
+             * @var float
+             *
+             * @example 100.00
+             */
+            'estimated_commission' => $this->actual_partner_split,
         ];
     }
 }

@@ -50,7 +50,7 @@ class LeadData extends Data
             ),
             address: new AddressData(
                 state: $request->input('state'),
-                postcode: $request->input('postcode'),
+                postcode: $request->string('postcode')->toString(),
             ),
             form: $request->form(),
             groupId: (int) ($request->headers->get(RequestHeader::NodifiGroupId->value) ?: Auth::guard('api')->user()?->default_group_id),
@@ -98,7 +98,7 @@ class LeadData extends Data
             address: new AddressData(
                 suburb: $request->input('city'),
                 state: $request->input('state'),
-                postcode: $request->input('postcode'),
+                postcode: $request->string('postcode')->toString()
             ),
             form: Form::embr(),
             groupId: $request->integer('broker_group_id'),

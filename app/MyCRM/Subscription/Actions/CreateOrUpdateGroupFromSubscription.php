@@ -73,6 +73,7 @@ final readonly class CreateOrUpdateGroupFromSubscription
         if ($group->wasRecentlyCreated) {
             $group->fill([
                 'crm' => in_array($subscription->business->servicePlanCode, self::USES_NODIFICRM, true) ? Crm::NodifiCRM : Crm::MyCRM,
+                'aggregator_upfront_split' => $subscription->business->servicePlanCode === 'FSST.01' ? 10 : null,
             ]);
         }
     }

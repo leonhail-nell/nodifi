@@ -101,6 +101,7 @@ class Group extends Model implements LodataReadonly
         'phone',
         'credit_license_source',
         'active',
+        'aggregator_upfront_split',
     ];
 
     protected $hidden = [
@@ -136,6 +137,7 @@ class Group extends Model implements LodataReadonly
         'state' => AuState::class,
         'broker_type' => BrokerType::class,
         'credit_license_source' => CreditLicenseSource::class,
+        'aggregator_upfront_split' => 'integer',
     ];
 
     public static function foreignKeyName()

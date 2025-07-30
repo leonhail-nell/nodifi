@@ -167,6 +167,7 @@ class InitPageService extends Service
                     'destination_group_id',
                     'active',
                     'nodificrm_id',
+                    'aggregator_upfront_split'
                 ],
             ],
             [
@@ -195,6 +196,7 @@ class InitPageService extends Service
                     'destination_group_id',
                     'active',
                     'nodificrm_id',
+                    'aggregator_upfront_split'
                 ],
             ],
             [

@@ -21,6 +21,7 @@ class Schema extends BaseSchema
             'broker-type',
             'credit-license-source',
             'destination-group-id',
+            'aggregator-upfront-split',
         ]);
     }
 
