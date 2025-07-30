@@ -43,7 +43,7 @@ describe(AccountSetupController::class, function () {
         expect($commitment)->not->toBeNull();
 
         $attachedTerms = $commitment->terms->pluck('slug')->toArray();
-        expect($attachedTerms)->toContain('broker-portal-terms-of-use-and-privacy-policy');
+        expect($attachedTerms)->toContain('portal-terms-of-use-and-privacy-policy');
     });
 
     it('returns failed response when password reset token is invalid', function () {
@@ -171,7 +171,28 @@ describe(AccountSetupController::class, function () {
         expect($commitment)->not->toBeNull();
 
         $attachedTerms = $commitment->terms->pluck('slug')->toArray();
-        expect($attachedTerms)->toContain('broker-portal-terms-of-use-and-privacy-policy');
+        expect($attachedTerms)->toContain('portal-terms-of-use-and-privacy-policy');
+    });
+
+    it('attaches the broker portal terms for Nodifi internal portal user', function () {
+        $user = User::factory()->active()->nodifi()->create([
+            'email' => 'internal@nodifi.test',
+        ]);
+        $token = app(PasswordBroker::class)->createToken($user);
+
+        postJson('http://nodifi-portal.test/account-setup', [
+            'email' => $user->email,
+            'password' => 'Passwordislong!2',
+            'password_confirmation' => 'Passwordislong!2',
+            'token' => $token,
+            'termsOfUse' => true,
+        ])->assertOk();
+
+        $commitment = Commitment::where('committer_user_id', $user->id)->first();
+        expect($commitment)->not->toBeNull();
+
+        $attachedTerms = $commitment->terms->pluck('slug')->toArray();
+        expect($attachedTerms)->toContain('portal-terms-of-use-and-privacy-policy');
     });
 
     it('creates commitment with correct committer user id', function () {
@@ -250,6 +271,6 @@ describe(AccountSetupController::class, function () {
         expect($commitment)->not->toBeNull();
 
         $attachedTerms = $commitment->terms->pluck('slug')->toArray();
-        expect($attachedTerms)->toContain('broker-portal-terms-of-use-and-privacy-policy');
+        expect($attachedTerms)->toContain('portal-terms-of-use-and-privacy-policy');
     });
 });

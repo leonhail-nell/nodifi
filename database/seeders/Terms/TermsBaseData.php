@@ -263,12 +263,12 @@ class TermsBaseData
             'content' => 'submission-acknowledgements/bid.jsonc',
         ],
 
-        // Broker portal
+        // Generic portal terms
 
         [
-            'slug' => 'broker-portal-terms-of-use-and-privacy-policy',
-            'description' => 'Acknowledgement of the broker portal terms of use and privacy policy',
-            'content' => 'broker-portal/terms-of-use-and-privacy-policy.jsonc',
+            'slug' => 'portal-terms-of-use-and-privacy-policy',
+            'description' => 'Acknowledgement of the portal terms of use and privacy policy',
+            'content' => 'portal/terms-of-use-and-privacy-policy.jsonc',
         ],
     ];
 }

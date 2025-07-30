@@ -106,9 +106,10 @@ describe('Platform authentication', function () {
             'email' => 'customer@nodifi.test',
         ]);
 
-        PlatformDomain::factory()->create([
+        PlatformDomain::updateOrCreate([
             'domain' => 'portal.customer.squirtle',
             'platform_id' => Platform::CustomerPortal->id(),
+        ], [
             'group_id' => $user->defaultGroup->id,
         ]);
 

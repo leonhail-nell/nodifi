@@ -80,9 +80,10 @@ describe(ResolvePlatformContext::class, function () {
             'email' => 'customer@nodifi.test',
         ]);
 
-        $platformDomain = PlatformDomain::factory()->create([
+        $platformDomain = PlatformDomain::updateOrCreate([
             'domain' => 'portal.customer.squirtle',
             'platform_id' => Platform::CustomerPortal->id(),
+        ], [
             'group_id' => $user->defaultGroup->id,
         ]);
 

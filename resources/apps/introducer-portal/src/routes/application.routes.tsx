@@ -1,9 +1,8 @@
 import { DefaultLayout } from '@/components/Layout/DefaultLayout.component';
 import { ProtectedRoute } from '@nodifi/auth';
 import { ApplicationErrorBoundary, AuthLayout, PageLoader } from '@nodifi/ui';
-import { convertModule } from '@nodifi/utils';
-import { Navigate, RouteObject } from 'react-router-dom';
-import { validateResetPasswordTokenLoader } from './loaders/validateResetPasswordTokenLoader';
+import { convertModule, validateResetPasswordTokenLoader } from '@nodifi/utils';
+import { LoaderFunctionArgs, Navigate, RouteObject } from 'react-router-dom';
 import { paths } from './paths';
 
 export const applicationRoutes: RouteObject[] = [
@@ -35,12 +34,14 @@ export const applicationRoutes: RouteObject[] = [
         lazy: async () => await import('@/pages/Auth/TwoFactorSetup.page').then(convertModule()),
       },
       {
-        loader: validateResetPasswordTokenLoader,
+        loader: async ({ request, params }: LoaderFunctionArgs) =>
+          validateResetPasswordTokenLoader({ loginPath: paths.login.href(), request, params }),
         path: paths.resetPassword.path,
         lazy: async () => await import('@/pages/Auth/ResetPassword.page').then(convertModule()),
       },
       {
-        loader: validateResetPasswordTokenLoader,
+        loader: async ({ request, params }: LoaderFunctionArgs) =>
+          validateResetPasswordTokenLoader({ loginPath: paths.login.href(), request, params }),
         path: paths.accountSetup.path,
         lazy: async () => await import('@/pages/Auth/AccountSetup.page').then(convertModule()),
       },

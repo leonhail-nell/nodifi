@@ -1,14 +1,21 @@
 import { clientApi } from '@nodifi/client-api';
 import { LoaderFunctionArgs, redirect } from 'react-router-dom';
-import { paths } from '../paths';
 
-export const validateResetPasswordTokenLoader = async ({ params, request }: LoaderFunctionArgs) => {
+interface ValidateResetPasswordTokenLoaderParams extends LoaderFunctionArgs {
+  loginPath: string;
+}
+
+export const validateResetPasswordTokenLoader = async ({
+  loginPath,
+  params,
+  request,
+}: ValidateResetPasswordTokenLoaderParams) => {
   const { token } = params;
   const url = new URL(request.url);
   const email = url.searchParams.get('email');
 
   if (!token || !email) {
-    return redirect(paths.login.href());
+    return redirect(loginPath);
   }
 
   try {
@@ -18,6 +25,6 @@ export const validateResetPasswordTokenLoader = async ({ params, request }: Load
     });
     return null;
   } catch {
-    return redirect(paths.login.href());
+    return redirect(loginPath);
   }
 };

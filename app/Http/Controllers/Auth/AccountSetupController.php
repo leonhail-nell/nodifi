@@ -57,7 +57,7 @@ class AccountSetupController
         ]);
 
         $commitment->terms()->attach(
-            Term::where('slug', 'broker-portal-terms-of-use-and-privacy-policy')->firstOrFail()->id,
+            Term::where('slug', 'portal-terms-of-use-and-privacy-policy')->firstOrFail()->id,
         );
 
         return ['status' => $status];

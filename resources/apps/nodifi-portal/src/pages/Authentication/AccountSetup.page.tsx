@@ -1,0 +1,70 @@
+import { nodifiLogos } from '@/constants';
+import { paths } from '@/routes/paths';
+import { useAuth } from '@nodifi/auth';
+import { AccountSetupForm, PageTitleMeta } from '@nodifi/ui';
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+
+const AccountSetup = () => {
+  const { accountSetup } = useAuth();
+  const { token } = useParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const email = searchParams.get('email');
+  const { mutate, isError } = useMutation({
+    mutationFn: ({
+      email,
+      password,
+      repeatPassword,
+      token,
+      termsOfUse,
+    }: {
+      email: string;
+      password: string;
+      repeatPassword: string;
+      token: string;
+      termsOfUse: boolean;
+    }) => accountSetup(email, password, repeatPassword, termsOfUse, token),
+  });
+
+  const handlePasswordReset = async (email: string, password: string, repeatPassword: string, termsOfUse: boolean) => {
+    if (!token) {
+      throw Error('Token is required');
+    }
+
+    mutate(
+      {
+        email,
+        password,
+        repeatPassword,
+        token,
+        termsOfUse,
+      },
+      {
+        onSuccess: () => {
+          navigate(paths.applications.href());
+        },
+      }
+    );
+  };
+
+  return (
+    <>
+      <PageTitleMeta>
+        <title>Account Setup - {email}</title>
+      </PageTitleMeta>
+
+      <AccountSetupForm
+        backToLoginPath={paths.login.href()}
+        email={email}
+        onPasswordReset={handlePasswordReset}
+        error={isError}
+        brandLogo={nodifiLogos.large.dark}
+        privacyPolicyUrl={'https://lmg.broker/asset/privacy-policy'}
+        termsOfUseUrl={'https://lmg.broker/asset/terms-and-conditions'}
+      />
+    </>
+  );
+};
+
+export default AccountSetup;

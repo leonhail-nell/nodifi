@@ -69,7 +69,10 @@ export const AuthenticationLayout = () => {
         }}
       >
         <Outlet />
-        <AuthFooter privacyPolicyLink={'https://assetfinanceexchange.com.au/privacy-policy/'} />
+        <AuthFooter
+          privacyPolicyLink={'https://lmg.broker/asset/privacy-policy'}
+          termsOfUseLink={'https://lmg.broker/asset/terms-and-conditions'}
+        />
       </Stack>
     </Stack>
   );
