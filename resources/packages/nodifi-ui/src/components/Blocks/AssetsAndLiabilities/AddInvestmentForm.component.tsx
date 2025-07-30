@@ -5,18 +5,18 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateInvestmentProperty, useGetUnmappedLiabilities } from '../../../hooks';
-import { ComponentMapperFormProps } from '../../../pages';
 import { useNotifications } from '../../../providers';
 import {
   AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
   assetsAndLiabilitiesPropertyInvestmentFormSchema,
 } from '../../../schemas';
+import { AddAssetsAndLiabilitiesComponentMapperFormProps } from '../../../types';
 import { PageActions } from '../../common/Page/PageActions.component';
 import { PropertyInvestmentForm } from './PropertyInvestmentForm.component';
 
 type AddInvestmentFormProps = {
   liability?: Extract<TypeOfNodifiEnumKindsLiability, '13-19' | '13-20'>;
-} & ComponentMapperFormProps;
+} & AddAssetsAndLiabilitiesComponentMapperFormProps;
 
 export const AddInvestmentForm = ({
   liability,

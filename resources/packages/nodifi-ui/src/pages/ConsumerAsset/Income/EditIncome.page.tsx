@@ -1,16 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
-import { Alert, Box, Stack } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useMatch, useNavigate, useParams } from 'react-router-dom';
 import {
-  ContentSection,
   DeleteDialog,
-  IncomeFormMapper,
-  IncomeSummaryTable,
+  EditIncomeContent,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -21,7 +18,6 @@ import {
 import { Modal } from '../../../constants';
 import {
   useApplicant,
-  useApplicants,
   useApplicationType,
   useDeleteIncome,
   useIncome,
@@ -52,8 +48,6 @@ export const EditIncome = () => {
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
-  const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
-  const [expanded, setExpanded] = useState(true);
 
   const methods = useForm<EditIncomeFormSchemaType>({
     resolver: zodResolver(editIncomeFormSchema),
@@ -161,11 +155,10 @@ export const EditIncome = () => {
     ...(isSuccess && { values: income }),
     mode: 'onBlur',
   });
-  const { watch, handleSubmit } = methods;
+  const { watch, handleSubmit, control } = methods;
 
   const kind = watch('kind');
   const situation = watch('situation');
-  const isPreviousIncome = useMemo(() => situation === NodifiEnumValuesIncomeSituation.Previous, [situation]);
 
   const navigationRoute = useCallback(
     (route: string = '') => {
@@ -246,23 +239,12 @@ export const EditIncome = () => {
       </PageHeader>
 
       <PageContent isLoading={isFetching}>
-        <Box marginBottom={2}>
-          <ContentSection heading="Income Summary" expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
-            <IncomeSummaryTable
-              incomes={[...(applicantIncomes?.currentIncomes ?? []), ...(applicantIncomes?.previousIncomes ?? [])]}
-            />
-          </ContentSection>
-        </Box>
-
         <FormProvider {...methods}>
-          <Stack spacing={2}>
-            {showDuplicatePrimaryWarning && (
-              <Alert severity={'warning'} sx={{ width: '100%' }}>
-                This will remove any existing primary income already set.
-              </Alert>
-            )}
-            <IncomeFormMapper kind={kind} applicants={applicants} isPreviousIncome={isPreviousIncome} />
-          </Stack>
+          <EditIncomeContent
+            control={control}
+            applicantIncomes={applicantIncomes}
+            showDuplicatePrimaryWarning={showDuplicatePrimaryWarning}
+          />
         </FormProvider>
       </PageContent>
 
@@ -300,3 +282,4 @@ export const EditIncome = () => {
     </PageContainer>
   );
 };
+export default EditIncome;

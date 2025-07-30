@@ -7,10 +7,12 @@ import {
   NodifiServiceabilityEnumRelationshipStatus,
   NodifiServiceabilityEnumResidentialStatus,
   TypeOfEnumsAuState,
+  TypeOfNodifiEnumKindsBusiness,
+  TypeOfNodifiEnumKindsPerson,
   TypeOfNodifiServiceabilityEnumRelationshipStatus,
   TypeOfNodifiServiceabilityEnumResidentialStatus,
 } from '@nodifi/types';
-import { LoadingStatus, NodifiIntegrations } from '../constants';
+import { AssetsAndLiabilitiesTypeSelectorValue, LoadingStatus, NodifiIntegrations } from '../constants';
 
 export type featureAccessType =
   | Array<keyof App.Data.UserSettingData | keyof App.Data.FeatureData>
@@ -223,3 +225,19 @@ export interface errorResponse {
   isError: boolean;
   message?: string;
 }
+
+export type ComponentMapperProps = {
+  option: AssetsAndLiabilitiesTypeSelectorValue;
+  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  assignedTo: string[];
+  assignedToKind: Extract<TypeOfNodifiEnumKindsPerson, '4-1'> | Extract<TypeOfNodifiEnumKindsBusiness, '5-1'>;
+  backButtonProps: {
+    to: string;
+  };
+  onSuccess?: () => void;
+};
+
+export type AddAssetsAndLiabilitiesComponentMapperFormProps = Pick<
+  ComponentMapperProps,
+  'applicants' | 'assignedTo' | 'assignedToKind' | 'backButtonProps' | 'onSuccess'
+>;

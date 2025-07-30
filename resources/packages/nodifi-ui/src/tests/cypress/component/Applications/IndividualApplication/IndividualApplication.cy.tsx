@@ -279,7 +279,7 @@ describe('Individual application', () => {
         `http://localhost/applications/${application.get.guid}/forms/incomes/people/${person.initial.id}`,
         () => {
           return HttpResponse.json({
-            ...incomes.get,
+            ...incomes.initial,
             currentIncomes: [],
           });
         }

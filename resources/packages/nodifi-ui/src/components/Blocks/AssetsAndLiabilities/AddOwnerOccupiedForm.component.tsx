@@ -5,18 +5,18 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateOwnerOccupiedProperty, useGetUnmappedLiabilities } from '../../../hooks';
-import { ComponentMapperFormProps } from '../../../pages';
 import { useNotifications } from '../../../providers';
 import {
   AssetsAndLiabilitiesMortgageOwnerOccupiedFormSchemaType,
   assetsAndLiabilitiesMortgageOwnerOccupiedFormSchema,
 } from '../../../schemas';
+import { AddAssetsAndLiabilitiesComponentMapperFormProps } from '../../../types';
 import { PageActions } from '../../common/Page/PageActions.component';
 import { MortgageOwnerOccupiedForm } from './MortgageOwnerOccupiedForm.component';
 
 type AddOwnerOccupiedFormProps = {
   liability?: Extract<TypeOfNodifiEnumKindsLiability, '13-21'>;
-} & ComponentMapperFormProps;
+} & AddAssetsAndLiabilitiesComponentMapperFormProps;
 
 export const AddOwnerOccupiedForm = ({
   liability,

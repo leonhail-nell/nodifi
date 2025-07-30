@@ -4,19 +4,19 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApplicationType, useCreateAssetWithLiability, useGetUnmappedLiabilities } from '../../../hooks';
-import { ComponentMapperFormProps } from '../../../pages';
 import { useNotifications } from '../../../providers';
 import {
   AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
   assetsAndLiabilitiesAssetAndLiabilityFormSchema,
 } from '../../../schemas';
+import { AddAssetsAndLiabilitiesComponentMapperFormProps } from '../../../types';
 import { PageActions } from '../../common/Page/PageActions.component';
 import { AssetAndLiabilityForm } from './AssetAndLiabilityForm.component';
 
 export type AddAssetAndLiabilityFormProps = {
   kind: string;
   liability?: string;
-} & ComponentMapperFormProps;
+} & AddAssetsAndLiabilitiesComponentMapperFormProps;
 
 export const AddAssetsAndLiabilitiesForm = ({
   kind,

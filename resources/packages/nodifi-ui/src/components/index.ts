@@ -194,6 +194,7 @@ export type { ApplicationOwnerAccess } from './Blocks/Application/ApplicationOwn
 
 // Blocks > AssetsAndLiabilities components
 export { AddAssetForm } from './Blocks/AssetsAndLiabilities/AddAssetForm.component';
+export { AddAssetsAndLiabilitiesComponentMapperForm } from './Blocks/AssetsAndLiabilities/AddAssetsAndLiabilitiesComponentMapperForm.component';
 export { AddAssetsAndLiabilitiesForm } from './Blocks/AssetsAndLiabilities/AddAssetsAndLiabilitiesForm.component';
 export { AddInvestmentForm } from './Blocks/AssetsAndLiabilities/AddInvestmentForm.component';
 export { AddLiabilityForm } from './Blocks/AssetsAndLiabilities/AddLiabilityForm.component';
@@ -206,6 +207,7 @@ export { AssetsAndLiabilitiesTableCategory } from './Blocks/AssetsAndLiabilities
 export { AssetsAndLiabilitiesTableRow } from './Blocks/AssetsAndLiabilities/AssetsAndLiabilitiesTableRow.component';
 export { AssetsAndLiabilitiesTypeSelector } from './Blocks/AssetsAndLiabilities/AssetsAndLiabilitiesTypeSelector.component';
 export { EditAssetForm } from './Blocks/AssetsAndLiabilities/EditAssetForm.component';
+export { EditAssetsAndLiabilitiesComponentMapperForm } from './Blocks/AssetsAndLiabilities/EditAssetsAndLiabilitiesComponentMapperForm.component';
 export { EditAssetsAndLiabilitiesForm } from './Blocks/AssetsAndLiabilities/EditAssetsAndLiabilitiesForm.component';
 export { EditInvestmentForm } from './Blocks/AssetsAndLiabilities/EditInvestmentForm.component';
 export { EditLiabilityForm } from './Blocks/AssetsAndLiabilities/EditLiabilityForm.component';
@@ -731,6 +733,11 @@ export { SplitButton } from './common/SplitButton.component';
 export { Steps } from './common/Steps.component';
 export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
+
+// ConsumerAsset components
+export { AddIncomeContent } from './ConsumerAsset/Income/AddIncomeContent.component';
+export { EditIncomeContent } from './ConsumerAsset/Income/EditIncomeContent.component';
+export { IncomeContent } from './ConsumerAsset/Income/IncomeContent.component';
 
 // common > Navigation
 export { DesktopNavigation as BlockDesktopNavigation } from './common/Navigation/Block/DesktopNavigation.component';

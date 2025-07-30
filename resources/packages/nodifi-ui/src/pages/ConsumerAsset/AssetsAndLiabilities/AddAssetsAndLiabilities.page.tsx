@@ -1,18 +1,9 @@
-import {
-  NodifiEnumKindsBusiness,
-  NodifiEnumKindsPerson,
-  TypeOfNodifiEnumKindsBusiness,
-  TypeOfNodifiEnumKindsPerson,
-} from '@nodifi/types';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { NodifiEnumKindsBusiness, NodifiEnumKindsPerson } from '@nodifi/types';
+import { useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   AccordionSelectorItem,
-  AddAssetForm,
-  AddAssetsAndLiabilitiesForm,
-  AddInvestmentForm,
-  AddLiabilityForm,
-  AddOwnerOccupiedForm,
+  AddAssetsAndLiabilitiesComponentMapperForm,
   AssetsAndLiabilitiesTypeSelector,
   NavigationBack,
   PageContainer,
@@ -132,7 +123,7 @@ export const AddAssetsAndLiabilities = ({
 
       <PageContent pb={0}>
         {currentValue && !showSelector ? (
-          <ComponentMapper
+          <AddAssetsAndLiabilitiesComponentMapperForm
             option={currentValue.value}
             applicants={applicants}
             assignedTo={assignedTo}
@@ -147,84 +138,4 @@ export const AddAssetsAndLiabilities = ({
     </PageContainer>
   );
 };
-
-export type ComponentMapperProps = {
-  option: AssetsAndLiabilitiesTypeSelectorValue;
-  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  assignedTo: string[];
-  assignedToKind: Extract<TypeOfNodifiEnumKindsPerson, '4-1'> | Extract<TypeOfNodifiEnumKindsBusiness, '5-1'>;
-  backButtonProps: {
-    to: string;
-  };
-  onSuccess?: () => void;
-};
-
-export type ComponentMapperFormProps = Pick<
-  ComponentMapperProps,
-  'applicants' | 'assignedTo' | 'assignedToKind' | 'backButtonProps' | 'onSuccess'
->;
-
-export const ComponentMapper = memo(
-  ({ option, applicants, assignedToKind, backButtonProps, assignedTo, onSuccess }: ComponentMapperProps) => {
-    switch (option.type) {
-      case 'AssetForm':
-        return (
-          <AddAssetForm
-            kind={option.kind}
-            applicants={applicants}
-            assignedTo={assignedTo}
-            assignedToKind={assignedToKind}
-            backButtonProps={backButtonProps}
-            onSuccess={onSuccess}
-          />
-        );
-      case 'LiabilityForm':
-        return (
-          <AddLiabilityForm
-            kind={option.kind}
-            applicants={applicants}
-            assignedToKind={assignedToKind}
-            assignedTo={assignedTo}
-            backButtonProps={backButtonProps}
-            onSuccess={onSuccess}
-          />
-        );
-      case 'AssetAndLiabilityForm':
-        return (
-          <AddAssetsAndLiabilitiesForm
-            kind={option.kind}
-            liability={option.liability}
-            applicants={applicants}
-            assignedTo={assignedTo}
-            assignedToKind={assignedToKind}
-            backButtonProps={backButtonProps}
-            onSuccess={onSuccess}
-          />
-        );
-      case 'MortgageOwnerOccupiedForm':
-        return (
-          <AddOwnerOccupiedForm
-            applicants={applicants}
-            liability={option.liability}
-            assignedTo={assignedTo}
-            assignedToKind={assignedToKind}
-            backButtonProps={backButtonProps}
-            onSuccess={onSuccess}
-          />
-        );
-      case 'PropertyInvestmentForm':
-        return (
-          <AddInvestmentForm
-            applicants={applicants}
-            liability={option.liability}
-            assignedTo={assignedTo}
-            assignedToKind={assignedToKind}
-            backButtonProps={backButtonProps}
-            onSuccess={onSuccess}
-          />
-        );
-      default:
-        throw new Error('No mapping defined for this form type');
-    }
-  }
-);
+export default AddAssetsAndLiabilities;

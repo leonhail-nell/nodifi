@@ -145,7 +145,6 @@ export { ScenariosIndex } from './CommercialLending/Scenarios/ScenariosIndex.pag
 
 // Consumer Asset > Assets And Liabilities
 export { AddAssetsAndLiabilities } from './ConsumerAsset/AssetsAndLiabilities/AddAssetsAndLiabilities.page';
-export type { ComponentMapperFormProps } from './ConsumerAsset/AssetsAndLiabilities/AddAssetsAndLiabilities.page';
 export { AssetsAndLiabilitiesIndex } from './ConsumerAsset/AssetsAndLiabilities/AssetsAndLiabilitiesIndex.page';
 export { AssetsAndLiabilitiesLayout } from './ConsumerAsset/AssetsAndLiabilities/AssetsAndLiabilitiesLayout.page';
 export { EditAssetsAndLiabilities } from './ConsumerAsset/AssetsAndLiabilities/EditAssetsAndLiabilities.page';

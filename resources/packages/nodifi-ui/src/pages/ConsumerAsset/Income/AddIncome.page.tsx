@@ -1,15 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Alert, Box } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { NodifiEnumValuesIncomeSituation } from '@nodifi/types';
 import { subDays } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm, useWatch } from 'react-hook-form';
 import { useMatch, useNavigate, useParams } from 'react-router-dom';
 import {
-  ContentSection,
-  IncomeFormMapper,
-  IncomeSummaryTable,
+  AddIncomeContent,
   IncomeTypeSelector,
   NavigationBack,
   PageActions,
@@ -19,7 +16,7 @@ import {
   PageTitle,
 } from '../../../components';
 import { AddEmploymentFormDefaults, AddIncomeFormDefaults } from '../../../constants';
-import { useApplicant, useApplicants, useApplicationType, useCreateIncome, useIncomes } from '../../../hooks';
+import { useApplicant, useApplicationType, useCreateIncome, useIncomes } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { EditIncomeFormSchemaType, editIncomeFormSchema } from '../../../schemas';
 
@@ -44,8 +41,6 @@ export const AddIncome = () => {
   const { mutate: createIncome, isLoading: createIncomeIsLoading } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
-  const [expanded, setExpanded] = useState(true);
-  const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
 
   const shouldDefaultToSecondary = useMemo(
     () =>
@@ -85,8 +80,8 @@ export const AddIncome = () => {
   }, [applicantIncomes?.currentIncomes, applicantIncomes?.previousIncomes, isPreviousIncome]);
 
   const handleSelect = useCallback(
-    (selectedItem: { value: { kind: string } }) => {
-      setValue('kind', selectedItem.value.kind);
+    (kind: string) => {
+      setValue('kind', kind);
 
       if (earliestIncomeStartDate) {
         setValue('individualIncome.endDate', earliestIncomeStartDate);
@@ -158,26 +153,16 @@ export const AddIncome = () => {
 
       <PageContent>
         {!kind ? (
-          <IncomeTypeSelector onSelected={handleSelect} />
+          <IncomeTypeSelector onSelected={(item) => handleSelect(item.id)} />
         ) : (
-          <>
-            <Box marginBottom={2}>
-              <ContentSection heading={'Income Summary'} expanded={expanded} onExpanded={() => setExpanded(!expanded)}>
-                <IncomeSummaryTable
-                  incomes={[...(applicantIncomes?.currentIncomes ?? []), ...(applicantIncomes?.previousIncomes ?? [])]}
-                />
-              </ContentSection>
-            </Box>
-
-            <FormProvider {...methods}>
-              {shouldDefaultToSecondary && situation === NodifiEnumValuesIncomeSituation.Current && (
-                <Alert severity={'warning'} sx={{ width: '100%' }}>
-                  This will remove any existing primary income already set.
-                </Alert>
-              )}
-              <IncomeFormMapper kind={kind} applicants={applicants} isPreviousIncome={isPreviousIncome} />
-            </FormProvider>
-          </>
+          <FormProvider {...methods}>
+            <AddIncomeContent
+              control={control}
+              applicantIncomes={applicantIncomes}
+              shouldDefaultToSecondary={shouldDefaultToSecondary}
+              onSelect={handleSelect}
+            />
+          </FormProvider>
         )}
       </PageContent>
 
@@ -204,3 +189,4 @@ export const AddIncome = () => {
     </PageContainer>
   );
 };
+export default AddIncome;
