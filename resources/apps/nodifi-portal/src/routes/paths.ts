@@ -42,6 +42,10 @@ export const paths = {
   accountSettings: {
     path: 'account-settings',
     href: () => '/account-settings',
+    twoFactorSetup: {
+      path: 'two-factor-setup',
+      href: () => '/account-settings/two-factor-setup',
+    },
   },
   applications: {
     path: 'applications',

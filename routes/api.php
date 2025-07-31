@@ -36,7 +36,6 @@ use App\Http\Controllers\Api\Widget\ServeScriptController;
 use App\Http\Controllers\Api\Widget\SubmitController;
 use App\Http\Controllers\Api\WisrPartnerController;
 use App\Http\Controllers\Auth\ConfirmTwoFactorAuthenticationController;
-use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
 use App\Http\Controllers\BidPdfSignController;
 use App\Http\Controllers\BoxController;
 use App\Http\Controllers\CreditProposalDisclosureController;
@@ -174,7 +173,6 @@ Route::middleware([
             Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
 
             Route::post('two-factor-enable', [TwoFactorAuthenticationController::class, 'store'])->name('api.v1.2fa.enable');
-            Route::delete('two-factor-disable', DisableTwoFactorAuthenticationController::class)->name('api.v1.2fa.disable');
             Route::post('two-factor-confirm', ConfirmTwoFactorAuthenticationController::class)->name('api.v1.2fa.confirm');
             Route::get('two-factor-qr-code', [TwoFactorQrCodeController::class, 'show'])->name('api.v1.2fa.qr-code');
             Route::get('two-factor-recovery-codes', [RecoveryCodeController::class, 'index'])->name('api.v1.2fa.recovery-codes');

@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import AccountCircleOutlined from '@mui/icons-material/AccountCircleOutlined';
 import { Divider, Stack } from '@mui/material';
 import { useAuth } from '@nodifi/auth';
@@ -15,7 +16,7 @@ const MyAccountPage = () => {
       <Stack spacing={{ xs: 2, md: 4 }} divider={<Divider />}>
         <AccountDetails firstName={user?.firstName} lastName={user?.lastName} email={user?.email} />
 
-        <AccountSecurity />
+        <AccountSecurity onResetTwoFactorPath={paths.myAccount.twoFactorSetup.href()} />
       </Stack>
     </PageContainer>
   );

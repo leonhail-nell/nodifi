@@ -68,3 +68,9 @@ export const accountSecurityChangePasswordFormSchema = z
   });
 
 export type AccountSecurityChangePasswordFormSchemaType = z.infer<typeof accountSecurityChangePasswordFormSchema>;
+
+export const accountSecurityResetTwoFactorFormSchema = z.object({
+  currentPassword: z.string().min(1, 'Current password is required.'),
+});
+
+export type AccountSecurityResetTwoFactorFormSchema = z.infer<typeof accountSecurityResetTwoFactorFormSchema>;

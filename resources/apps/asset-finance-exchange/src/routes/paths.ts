@@ -60,6 +60,10 @@ export const paths = {
   myAccount: {
     path: 'my-account',
     href: () => '/my-account',
+    twoFactorSetup: {
+      path: 'two-factor-setup',
+      href: () => '/my-account/two-factor-setup',
+    },
   },
   marketplace: {
     path: 'marketplace',

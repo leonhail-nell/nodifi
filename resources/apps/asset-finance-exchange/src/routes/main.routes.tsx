@@ -99,6 +99,19 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
             lazy: async () => await import('@/pages/MyAccount.page').then(convertModule()),
           },
           {
+            path: paths.myAccount.path,
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/MyAccount.page').then(convertModule()),
+              },
+              {
+                path: paths.myAccount.twoFactorSetup.path,
+                lazy: async () => await import('@/pages/TwoFactorSetup.page').then(convertModule()),
+              },
+            ],
+          },
+          {
             path: paths.marketplace.path,
             children: [
               {

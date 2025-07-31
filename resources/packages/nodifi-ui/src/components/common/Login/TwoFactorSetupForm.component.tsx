@@ -5,32 +5,18 @@ import { useForm } from 'react-hook-form';
 import { twoFactorSetupFormSchema } from '../../../schemas';
 import { FieldWrapper } from '../../Forms/FieldWrapper/FieldWrapper.component';
 import { ContentLoader } from '../ContentLoader.component';
-import { AuthContainer } from './AuthContainer.component';
-import { TwoFactorRecoveryCodesForm } from './TwoFactorRecoveryCodesForm.component';
 
 type TwoFactorSetupFormProps = {
   qrCode?: string;
   qrSecret?: string;
   recoveryCodes?: string[];
   isLoading: boolean;
-  backToLoginPath: string;
   onVerify: (code: string) => void;
   error?: boolean;
   showRecoveryCodesStep?: boolean;
-  brandLogo: string;
 };
 
-export const TwoFactorSetupForm = ({
-  qrCode,
-  qrSecret,
-  backToLoginPath,
-  onVerify,
-  error,
-  isLoading,
-  showRecoveryCodesStep,
-  brandLogo,
-  recoveryCodes = [],
-}: TwoFactorSetupFormProps) => {
+export const TwoFactorSetupForm = ({ qrCode, qrSecret, onVerify, error, isLoading }: TwoFactorSetupFormProps) => {
   const {
     register,
     handleSubmit,
@@ -55,19 +41,9 @@ export const TwoFactorSetupForm = ({
     )();
   }, [handleSubmit, onVerify]);
 
-  if (showRecoveryCodesStep) {
-    return (
-      <TwoFactorRecoveryCodesForm
-        backToLoginPath={backToLoginPath}
-        recoveryCodes={recoveryCodes}
-        brandLogo={brandLogo}
-      />
-    );
-  }
-
   return (
-    <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
-      <Typography variant="h2">2-Factor Authentication Setup</Typography>
+    <Stack spacing={2}>
+      <Typography variant="h2">App Authentication Setup</Typography>
 
       <Typography color={'text.secondary'}>
         A second factor of authentication help us keep your account more secure. The instruction below will allow you
@@ -119,6 +95,6 @@ export const TwoFactorSetupForm = ({
           </Button>
         </Stack>
       </Stack>
-    </AuthContainer>
+    </Stack>
   );
 };

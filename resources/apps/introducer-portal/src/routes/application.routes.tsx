@@ -73,12 +73,21 @@ export const applicationRoutes: RouteObject[] = [
             ],
           },
           {
-            path: paths.accountSettings.path,
-            lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
-          },
-          {
             path: paths.newReferral.path,
             lazy: async () => await import('@/pages/CreateReferral.page').then(convertModule()),
+          },
+          {
+            path: paths.accountSettings.path,
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
+              },
+              {
+                path: paths.accountSettings.twoFactorSetup.path,
+                lazy: async () => await import('@/pages/TwoFactorSetup.page').then(convertModule()),
+              },
+            ],
           },
         ],
       },

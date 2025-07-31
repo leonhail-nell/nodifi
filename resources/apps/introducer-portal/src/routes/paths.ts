@@ -14,6 +14,10 @@ export const paths = {
   accountSettings: {
     path: 'account-settings',
     href: () => '/account-settings' as const,
+    twoFactorSetup: {
+      path: 'two-factor-setup',
+      href: () => '/account-settings/two-factor-setup',
+    },
   },
   newReferral: {
     path: 'new-referral',

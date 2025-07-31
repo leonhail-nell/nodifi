@@ -6,19 +6,12 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { twoFactoryRecoveryCodesFormSchema } from '../../../schemas';
 import { CheckboxField } from '../../Forms/CheckboxField.component';
-import { AuthContainer } from './AuthContainer.component';
 
 type TwoFactorRecoveryCodesFormProps = {
-  recoveryCodes: string[];
-  backToLoginPath: string;
-  brandLogo: string;
+  recoveryCodes?: string[];
 };
 
-export const TwoFactorRecoveryCodesForm = ({
-  recoveryCodes,
-  backToLoginPath,
-  brandLogo,
-}: TwoFactorRecoveryCodesFormProps) => {
+export const TwoFactorRecoveryCodesForm = ({ recoveryCodes = [] }: TwoFactorRecoveryCodesFormProps) => {
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
   const {
@@ -54,7 +47,7 @@ export const TwoFactorRecoveryCodesForm = ({
   }, [handleSubmit, navigate]);
 
   return (
-    <AuthContainer backToLoginPath={backToLoginPath} brandLogo={brandLogo}>
+    <Stack spacing={1}>
       <Typography variant="h2">Recovery Codes</Typography>
 
       <Stack spacing={1}>
@@ -103,6 +96,6 @@ export const TwoFactorRecoveryCodesForm = ({
           </Button>
         </Stack>
       </Stack>
-    </AuthContainer>
+    </Stack>
   );
 };

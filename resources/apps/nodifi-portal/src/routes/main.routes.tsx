@@ -65,7 +65,16 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
           },
           {
             path: paths.accountSettings.path,
-            lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
+            children: [
+              {
+                index: true,
+                lazy: async () => await import('@/pages/AccountSettings.page').then(convertModule()),
+              },
+              {
+                path: paths.accountSettings.twoFactorSetup.path,
+                lazy: async () => await import('@/pages/TwoFactorSetup.page').then(convertModule()),
+              },
+            ],
           },
           {
             path: paths.applications.path,

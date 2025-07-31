@@ -114,7 +114,7 @@ use App\Http\Controllers\Api\Portal\GetPortalThemeController;
 use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\User\DefaultGroupUsersController;
-use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
+use App\Http\Controllers\Auth\ResetTwoFactorAuthenticationController;
 use App\Http\Controllers\Auth\SetupTwoFactorAuthenticationController;
 use App\Http\Controllers\Auth\ValidateResetPasswordTokenController;
 use App\Http\Controllers\KycApplicationController;
@@ -755,7 +755,7 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
         });
 
         Route::prefix('/two-factor')->name('two-factor.')->group(function () {
-            Route::delete('/disable', DisableTwoFactorAuthenticationController::class)->middleware(['password.require'])->name('disable');
+            Route::post('/reset', ResetTwoFactorAuthenticationController::class)->middleware(['password.require'])->name('reset');
         });
     });
 

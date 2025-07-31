@@ -458,6 +458,7 @@ export { usePaginated } from './usePaginated';
 export { usePaginatedApplicationNotes } from './usePaginatedApplicationNotes';
 export { usePaginatedInfiniteScroll } from './usePaginatedInfiniteScroll';
 export { usePostMessages } from './usePostMessages';
+export { useResetTwoFactor } from './useResetTwoFactor';
 export { useRouteMatch } from './useRouteMatch';
 export { useRouter } from './useRouter';
 export { useServiceabilityCalculator } from './useServiceabilityCalculator';
