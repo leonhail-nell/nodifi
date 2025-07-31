@@ -1,1 +1,1 @@
-@if($firstName)Hi {{ $firstName }}@else{{'Hi'}}@endif, please upload the requested documents for your finance application using this secure link {{ $url }}. If you have questions, please reach out. {{ $brokerName }} {{ $brokerPhone }}
+@if($firstName)Hi {{ $firstName }}@else{{'Hi'}}@endif, please upload the requested documents for your finance application using this secure link {{ $url }} if you have questions, please reach out. {{ $brokerName }} {{ $brokerPhone }}

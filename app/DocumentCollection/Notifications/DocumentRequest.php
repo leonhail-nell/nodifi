@@ -11,6 +11,7 @@ use App\Notifications\Concerns\NotificationThemes;
 use App\Notifications\Data\SmsMessage;
 use App\Notifications\SmsChannel;
 use App\User;
+use App\Values\AustralianPhoneNumber;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -68,7 +69,7 @@ final class DocumentRequest extends Notification
                 'firstName' => $this->recipient?->first_name,
                 'url' => $this->documentCollectionRequest->public_link,
                 'brokerName' => $this->broker->name ?? '',
-                'brokerPhone' => $this->broker->phone ?? '',
+                'brokerPhone' => $this->broker->phone ? AustralianPhoneNumber::format($this->broker->phone) : '',
             ]);
     }
 
@@ -80,7 +81,7 @@ final class DocumentRequest extends Notification
             'url' => $this->documentCollectionRequest->public_link,
             'brokerName' => $this->broker->name,
             'brokerEmail' => $this->broker->email,
-            'brokerPhone' => $this->broker->phone,
+            'brokerPhone' => $this->broker->phone ? AustralianPhoneNumber::format($this->broker->phone) : null,
         ];
     }
 }
