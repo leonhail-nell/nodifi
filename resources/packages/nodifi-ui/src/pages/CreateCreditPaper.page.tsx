@@ -122,3 +122,4 @@ export const CreateCreditPaper = () => {
     </PageContainer>
   );
 };
+export default CreateCreditPaper;

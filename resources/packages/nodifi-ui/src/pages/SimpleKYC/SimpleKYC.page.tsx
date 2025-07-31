@@ -5,3 +5,4 @@ export const SimpleKYCPage = () => {
   const { hasConnectors } = useSimpleKYCContext();
   return hasConnectors ? <SimpleKYCReports /> : <SimpleKYCSplashScreen />;
 };
+export default SimpleKYCPage;

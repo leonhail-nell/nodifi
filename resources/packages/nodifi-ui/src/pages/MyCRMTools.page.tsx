@@ -27,3 +27,4 @@ export const MyCRMTools = () => {
     </PageContainer>
   );
 };
+export default MyCRMTools;

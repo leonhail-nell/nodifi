@@ -1,6 +1,13 @@
 import { ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AbnLookup as AbnLookupComponent, NavigationBack, PageContainer, PageHeader, PageTitle } from '../components';
+import {
+  AbnLookup as AbnLookupComponent,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+} from '../components';
 import { useCurrentUser } from '../hooks';
 
 export const AbnLookup = (): ReactElement => {
@@ -14,7 +21,10 @@ export const AbnLookup = (): ReactElement => {
         <PageTitle title="ABN Lookup" />
       </PageHeader>
 
-      <AbnLookupComponent />
+      <PageContent>
+        <AbnLookupComponent />
+      </PageContent>
     </PageContainer>
   );
 };
+export default AbnLookup;

@@ -3,13 +3,13 @@ import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { CalculatorsYearToDateWagesEnumsType } from '@nodifi/types';
 import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { DateFormat, ytdPayCalculatorFinancialYear, ytdPayCalculatorFrequency } from '../constants';
-import { type YTDPayCalculatorFormSchemaType } from '../schemas';
-import { getFinancialYearEnd, getFinancialYearStart } from '../utils';
-import { LayoutGrid } from './common/LayoutGrid/LayoutGrid';
-import { CurrencyField } from './Forms/CurrencyField.component';
-import { FieldWrapper } from './Forms/FieldWrapper/FieldWrapper.component';
-import { ToggleButtonField } from './Forms/ToggleButtonField.component';
+import { DateFormat, ytdPayCalculatorFinancialYear, ytdPayCalculatorFrequency } from '../../constants';
+import { type YTDPayCalculatorFormSchemaType } from '../../schemas';
+import { getFinancialYearEnd, getFinancialYearStart } from '../../utils';
+import { LayoutGrid } from '../common/LayoutGrid/LayoutGrid';
+import { CurrencyField } from '../Forms/CurrencyField.component';
+import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
+import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 interface YTDPayCalculatorFormProps {
   onCalculate: () => void;

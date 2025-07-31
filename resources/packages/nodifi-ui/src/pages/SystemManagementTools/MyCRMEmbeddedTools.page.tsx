@@ -43,3 +43,4 @@ export const MyCRMEmbeddedToolsPage = () => {
     </PageContainer>
   );
 };
+export default MyCRMEmbeddedToolsPage;

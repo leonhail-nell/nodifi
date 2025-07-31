@@ -249,3 +249,4 @@ export const AmortisationCalculator = () => {
     </PageContainer>
   );
 };
+export default AmortisationCalculator;

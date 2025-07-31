@@ -15,7 +15,8 @@ export { PageTitleMeta } from './common/Page/PageTitleMeta.component';
 // Root components
 export { AddScenarioForm } from './AddScenarioForm.component';
 export { ContentExplorer } from './ContentExplorer.component';
-export { YTDPayCalculatorForm } from './YTDPayCalculatorForm.component';
+export { NodifiCRMEmbeddedToolsPageContent } from './NodifiCRMEmbeddedToolsPageContent.component';
+export { ServiceabilityCalculatorForm } from './ServiceabilityCalculatorForm.component';
 
 // AmortisationCalculator components
 export { AmortisationCalculator } from './AmortisationCalculator/AmortisationCalculator.component';
@@ -658,6 +659,7 @@ export { MonthlyCommitmentForm } from './ServiceabilityCalculator/MonthlyCommitm
 export { SimpleKYCGroupSelectDialog } from './SimpleKYC/SimpleKYCGroupSelectDialog.component';
 export { SimpleKYCLoadingScreen } from './SimpleKYC/SimpleKYCLoadingScreen.component';
 export { SimpleKYCMenu } from './SimpleKYC/SimpleKYCMenu.component';
+export { SimpleKYCNewReportContent } from './SimpleKYC/SimpleKYCNewReportContent.component';
 export { SimpleKYCReportOptions } from './SimpleKYC/SimpleKYCReportOptions.component';
 export { SimpleKYCReports } from './SimpleKYC/SimpleKYCReports.component';
 export { SimpleKYCSplashScreen } from './SimpleKYC/SimpleKYCSplashScreen.component';
@@ -707,6 +709,10 @@ export { PropertiesAndLeasesTable } from './WeightedAverageLeaseExpiry/Propertie
 export { WaleCalculation } from './WeightedAverageLeaseExpiry/WaleCalculation.component';
 export { WaleNameAndDescription } from './WeightedAverageLeaseExpiry/WaleNameAndDescription.component';
 export { WeightedAverageLeaseExpiryForm } from './WeightedAverageLeaseExpiry/WeightedAverageLeaseExpiryForm.component';
+
+// YTD components
+export { YTDPayCalculatorContent } from './YTD/YTDPayCalculatorContent.component';
+export { YTDPayCalculatorForm } from './YTD/YTDPayCalculatorForm.component';
 
 // common components
 export { ActionBar } from './common/ActionBar.component';

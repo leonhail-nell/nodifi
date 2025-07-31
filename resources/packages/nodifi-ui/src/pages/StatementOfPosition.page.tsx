@@ -52,3 +52,4 @@ export const StatementOfPosition = () => {
     </PageContainer>
   );
 };
+export default StatementOfPosition;

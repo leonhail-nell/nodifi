@@ -59,3 +59,4 @@ export const BASCalculator = () => {
     </PageContainer>
   );
 };
+export default BASCalculator;

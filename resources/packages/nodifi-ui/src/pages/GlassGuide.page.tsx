@@ -1,6 +1,13 @@
 import { ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { GlassGuide as GlassGuideComponent, NavigationBack, PageContainer, PageHeader, PageTitle } from '../components';
+import {
+  GlassGuide as GlassGuideComponent,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+} from '../components';
 import { useCurrentUser } from '../hooks';
 
 export const GlassGuide = (): ReactElement => {
@@ -14,7 +21,10 @@ export const GlassGuide = (): ReactElement => {
         <PageTitle title="Glass's Guide" />
       </PageHeader>
 
-      <GlassGuideComponent />
+      <PageContent>
+        <GlassGuideComponent />
+      </PageContent>
     </PageContainer>
   );
 };
+export default GlassGuide;
