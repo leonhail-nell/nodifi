@@ -13,6 +13,7 @@ review:
   # enable a review instance
   enabled: false
   centralDomain: dev.nodifi.cloud
+  nodifiDomain: dev.nodifi.cloud
   afxDomain: dev.assetfinance.exchange
   introducerPortalDomain: dev.partner.broker
   customerPortalDomain: dev.portal.broker
