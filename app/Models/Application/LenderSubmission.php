@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Data\UserListData;
 use App\Enums\LenderSlug;
+use App\Lenders\Integrations\Westpac\Actions\ExtractErrorFromWestpacResponse;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Encryption\Encrypter;
@@ -30,6 +31,7 @@ use Illuminate\Support\Facades\Storage;
  * @property-read ?UserListData $owner
  * @property-read ?UserListData $submitted_by
  * @property-read ?string $lender_portal_link
+ * @property-read ?string $human_readable_error
  * @property-read array $submission_response
  */
 #[
@@ -269,5 +271,21 @@ class LenderSubmission extends Model
     protected function submissionResponse(): Attribute
     {
         return Attribute::make(fn () => $this->external_data ?? []);
+    }
+
+    protected function humanReadableError(): Attribute
+    {
+        return Attribute::get(function () {
+            if ($this->status !== LenderSubmissionStatus::lenderSubmissionFailed()) {
+                return null;
+            }
+
+            return match ($this->lender?->slug) {
+                LenderSlug::Westpac->value,
+                LenderSlug::Capital->value => (new ExtractErrorFromWestpacResponse())
+                    ->__invoke($this->submission_response['response'] ?? ''),
+                default => $this->failure_reason,
+            };
+        });
     }
 }

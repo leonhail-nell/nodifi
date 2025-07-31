@@ -200,13 +200,13 @@ export const SubmitViaApiResult = (): ReactElement => {
                   <Stack spacing={1}>
                     <Typography>{lenderSubmission.failureReason}</Typography>
                     <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
-                      {JSON.stringify(lenderSubmission?.submissionResponse)}
+                      {lenderSubmission.humanReadableError || JSON.stringify(lenderSubmission.submissionResponse)}
                     </Typography>
                   </Stack>
                 ) : (
                   <Box p={2} bgcolor={'grey.50'} borderRadius={1}>
                     <Typography variant="small" color="error" sx={{ wordBreak: 'break-word' }}>
-                      {JSON.stringify(lenderSubmission?.submissionResponse)}
+                      {lenderSubmission.humanReadableError || JSON.stringify(lenderSubmission.submissionResponse)}
                     </Typography>
                   </Box>
                 )}

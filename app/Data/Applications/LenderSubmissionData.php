@@ -33,6 +33,7 @@ class LenderSubmissionData extends Data
         public array $submissionResponse,
         public LenderData $lender,
         public ?string $failureReason,
+        public ?string $humanReadableError,
         #[WithTransformer(DateTimeInterfaceTransformer::class, format: DATE_ATOM)]
         public ?DateTimeImmutable $createdAt,
         public ?DateTimeImmutable $updatedAt,
@@ -55,6 +56,7 @@ class LenderSubmissionData extends Data
             $lenderSubmission->submission_response,
             LenderData::from($lenderSubmission->lender),
             $lenderSubmission->failure_reason,
+            $lenderSubmission->human_readable_error,
             $lenderSubmission->created_at,
             $lenderSubmission->updated_at,
         );

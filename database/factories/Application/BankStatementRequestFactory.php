@@ -16,7 +16,7 @@ class BankStatementRequestFactory extends Factory
     public function definition(): array
     {
         return [
-            'expires_at' => $this->faker->date,
+            'expires_at' => $this->faker->dateTimeBetween('now', '+1 week'),
         ];
     }
 
