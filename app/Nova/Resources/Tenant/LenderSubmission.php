@@ -98,7 +98,10 @@ class LenderSubmission extends Resource
                             ! is_null(json_decode($payload)) => json_encode(json_decode($payload), JSON_PRETTY_PRINT),
                             default => $payload
                         }
-                    })->language($extension)->options(['mode' => $mode])->readonly();
+                    })
+                        ->language($extension->toString())
+                        ->options(['mode' => $mode])
+                        ->readonly();
                 })
                 ->all(),
         ];

@@ -35441,11 +35441,6 @@ parameters:
 			path: app/Nova/Resources/Tenant/LenderSubmission.php
 
 		-
-			message: "#^Parameter \\#1 \\$language of method Laravel\\\\Nova\\\\Fields\\\\Code\\:\\:language\\(\\) expects string, Illuminate\\\\Support\\\\Stringable given\\.$#"
-			count: 1
-			path: app/Nova/Resources/Tenant/LenderSubmission.php
-
-		-
 			message: "#^Cannot call method items\\(\\) on \\(iterable\\<App\\\\ReferralHubs\\\\Data\\\\ReferralFees\\\\FlatFeeData\\|App\\\\ReferralHubs\\\\Data\\\\ReferralFees\\\\PercentageFeeData\\>&Spatie\\\\LaravelData\\\\DataCollection\\)\\|null\\.$#"
 			count: 2
 			path: app/Nova/Resources/Tenant/ReferralHubAgreement.php
