@@ -154,6 +154,7 @@ class DocumentCollectionRequest extends Model
             ->owner
             ->notifications
             ->filter(fn ($notification) => $notification->type === DocumentsReceived::class)
+            ->filter(fn ($notification) => $this->id === ($notification->data['documentCollectionRequest'] ?? 0))
             ->filter(fn ($notification) => Date::parse($notification->created_at)->isAfter(Date::now()->subHour()))
             ->isEmpty();
     }

@@ -10,6 +10,7 @@ use App\Models\Application\DocumentCollectionDocument;
 use App\Models\Application\DocumentCollectionRequest;
 use App\Models\Application\DocumentCollectionSubject;
 use App\Models\Application\Person;
+use App\User;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -233,25 +234,36 @@ it('can identify the type of a document collection document', function () {
 });
 
 it('can check when a user should be notified of new document uploads', function () {
+    $owner = User::factory()->active()->create();
+
     /** @var \App\Models\Application\DocumentCollectionRequest $request */
-    $request = DocumentCollectionRequest::factory()
-        ->withApplication(Application::factory()->owned()->create())
+    $request1 = DocumentCollectionRequest::factory()
+        ->withApplication(Application::factory()->owned($owner)->create())
+        ->withSubject(DocumentCollectionSubject::factory()->withPerson()->withDocument()->create())
+        ->create();
+
+    $request2 = DocumentCollectionRequest::factory()
+        ->withApplication(Application::factory()->owned($owner)->create())
         ->withSubject(DocumentCollectionSubject::factory()->withPerson()->withDocument()->create())
         ->create();
 
     Date::setTestNow('2026-01-01 00:00:00');
 
-    expect($request->shouldNotifyOwnerOfNewUploads())->toBeTrue();
+    expect($request1->shouldNotifyOwnerOfNewUploads())->toBeTrue();
+    expect($request2->shouldNotifyOwnerOfNewUploads())->toBeTrue();
 
-    $request->application->owner->notify(new DocumentsReceived($request));
+    $request1->application->owner->notify(new DocumentsReceived($request1));
 
-    expect($request->refresh()->shouldNotifyOwnerOfNewUploads())->toBeFalse();
+    expect($request1->refresh()->shouldNotifyOwnerOfNewUploads())->toBeFalse();
+    expect($request2->refresh()->shouldNotifyOwnerOfNewUploads())->toBeTrue();
 
     Date::setTestNow('2026-01-01 00:30:00');
 
-    expect($request->shouldNotifyOwnerOfNewUploads())->toBeFalse();
+    expect($request1->refresh()->shouldNotifyOwnerOfNewUploads())->toBeFalse();
+    expect($request2->refresh()->shouldNotifyOwnerOfNewUploads())->toBeTrue();
 
     Date::setTestNow('2026-01-01 10:00:00');
 
-    expect($request->shouldNotifyOwnerOfNewUploads())->toBeTrue();
+    expect($request1->refresh()->shouldNotifyOwnerOfNewUploads())->toBeTrue();
+    expect($request2->refresh()->shouldNotifyOwnerOfNewUploads())->toBeTrue();
 });
