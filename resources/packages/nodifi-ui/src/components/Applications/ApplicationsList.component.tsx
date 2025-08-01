@@ -19,7 +19,7 @@ import { EnumsApplicationsListStatus, TypeOfEnumsApplicationsListStatus } from '
 import { format } from 'date-fns';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { DateFormat, Modal } from '../../constants';
+import { DateFormat, Modal, PageRowDefault } from '../../constants';
 import { useApplications, useDebounce, useDuplicateApplication, useFeatureAccess, useModal } from '../../hooks';
 import { ApplicationFilter, DefaultApplicationFilters, SortableFields } from '../../hooks/useApplications';
 import { useNotifications } from '../../providers';
@@ -198,7 +198,7 @@ export const ApplicationsList = ({
   });
   const debouncedFilters = useDebounce<ApplicationFilter>(filters, 400);
   const [searchTerm, setSearchTerm] = useState('');
-  const [rowsPerPage, setRowsPerPage] = useState(100);
+  const [rowsPerPage, setRowsPerPage] = useState(PageRowDefault);
   const { data, total, perPage, hasNextPage, hasPreviousPage, isLoading } = useApplications(page, rowsPerPage, {
     filters: debouncedFilters,
     searchTerm,

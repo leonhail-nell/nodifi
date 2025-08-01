@@ -40,15 +40,12 @@ export const CreateApplicationForm = () => {
   const handleSubmitForm = useCallback(async () => {
     handleSubmit((data) => {
       createApplication(data, {
-        onSuccess: () => {
-          navigate('/applications');
-        },
-        onError: () => {
+        onSuccess: (application) => navigate(`/v2/applications/${application.guid}`),
+        onError: () =>
           addNotification({
             title: 'Failed to create referral',
             severity: 'error',
-          });
-        },
+          }),
       });
     })();
   }, [handleSubmit, addNotification, createApplication, navigate]);

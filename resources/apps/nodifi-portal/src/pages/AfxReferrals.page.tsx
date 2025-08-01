@@ -1,3 +1,4 @@
+import { defaults } from '@/constants';
 import Add from '@mui/icons-material/Add';
 import { Stack } from '@mui/material';
 import {
@@ -15,7 +16,7 @@ import { useNavigate } from 'react-router-dom';
 
 const DashboardPage = () => {
   const navigate = useNavigate();
-  const { items: referralHubs } = useGetReferralHubs({ perPage: 10 });
+  const { items: referralHubs } = useGetReferralHubs({ perPage: defaults.perPage });
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [

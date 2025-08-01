@@ -1,6 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
-import { DashboardDefaultFilter } from '../../constants';
+import { DashboardDefaultFilter, PageRowDefault } from '../../constants';
 import { useDebounce, useFeatureAccess, usePaginatedReferrals } from '../../hooks';
 import { DashboardFiltersType } from '../../types';
 import { SearchField } from '../Forms/SearchField.component';
@@ -23,7 +23,7 @@ export const ReferralsTable = ({
   const { isAccessible } = useFeatureAccess();
   const [searchTerm, setSearchTerm] = useState('');
   const [page, setPage] = useState(0);
-  const [perPage, setPerPage] = useState(10);
+  const [perPage, setPerPage] = useState(PageRowDefault);
 
   const defaultUserFilter = useMemo(() => {
     return {

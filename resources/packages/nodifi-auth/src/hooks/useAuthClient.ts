@@ -158,7 +158,7 @@ export const useAuthClient = ({
     async (
       username: string,
       password: string,
-      remember: boolean = false,
+      remember: boolean = true,
     ): Promise<{
       twoFactor: boolean;
       signedIn: boolean;

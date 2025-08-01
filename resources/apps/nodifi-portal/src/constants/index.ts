@@ -6,6 +6,11 @@ import RequestQuoteOutlinedIcon from '@mui/icons-material/RequestQuoteOutlined';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 
+export const defaults = {
+  perPage: 100,
+  pageOptions: [10, 25, 50, 100],
+} as const;
+
 export const navigationItems = [
   { route: paths.applications.href(), label: 'Applications', icon: FolderOutlinedIcon },
   { route: paths.afxReferrals.href(), label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
