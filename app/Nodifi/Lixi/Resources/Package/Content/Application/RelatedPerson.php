@@ -53,6 +53,18 @@ class RelatedPerson extends LixiDataTransferObject
         return $this->personName->name();
     }
 
+    public function contactEmail(): ?string
+    {
+        return $this->contact?->email;
+    }
+
+    public function contactMobile(): ?string
+    {
+        return Str::of($this->contact?->mobile?->number ?: '')
+            ->toMobileNumber(replaceCountryPrefix: true)
+            ->toString();
+    }
+
     public function toNodifi(): array
     {
         return [
@@ -62,11 +74,9 @@ class RelatedPerson extends LixiDataTransferObject
             'middle_name' => $this->personName?->middleNames,
             'last_name' => $this->personName?->surname,
             'date_of_birth' => $this->dateOfBirth?->toDateString(),
-            'mobile_phone' => Str::of($this->contact?->mobile?->number ?: '')
-                ->toMobileNumber(replaceCountryPrefix: true)
-                ->toString(),
+            'mobile_phone' => $this->contactMobile(),
             'other_phone' => $this->contact?->workPhone?->number,
-            'email' => $this->contact?->email,
+            'email' => $this->contactEmail(),
         ];
     }
 }

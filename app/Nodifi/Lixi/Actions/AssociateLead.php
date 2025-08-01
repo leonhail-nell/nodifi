@@ -108,7 +108,7 @@ class AssociateLead extends LixiAction
             /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
             $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
 
-            return (string) $contact->contact?->email;
+            return (string) $contact->contactEmail();
         }
 
         return (string) $this->applicant->contactEmail();
@@ -120,7 +120,7 @@ class AssociateLead extends LixiAction
             /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
             $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
 
-            return (string) $contact->contact?->mobile;
+            return (string) $contact->contactMobile();
         }
 
         return (string) $this->applicant->contactMobile();
@@ -132,7 +132,7 @@ class AssociateLead extends LixiAction
             /** @var \App\Nodifi\Lixi\Resources\Package\Content\Application\RelatedPerson */
             $contact = $this->traveler->getRelatedEntity($this->applicant->relatedPerson());
 
-            if (filter_var($contact->contact?->email, FILTER_VALIDATE_EMAIL) !== false) {
+            if (filter_var($contact->contactEmail(), FILTER_VALIDATE_EMAIL) !== false) {
                 return false;
             }
         }
