@@ -31,6 +31,7 @@ it('returns_the_user', function () {
                 'canCreateReferral' => false,
                 'primaryScenarios' => false,
                 'nodifiInsights' => false,
+                'clientPortal' => false,
             ],
         ]);
 });

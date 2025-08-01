@@ -55,6 +55,7 @@ use App\Calculators\StructuredPayments\Controllers\UpdateLoanFromLoanCalculatorC
 use App\Calculators\WALE\Controllers\CalculateWaleController;
 use App\Calculators\WALE\Controllers\DownloadWaleController;
 use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
+use App\ClientPortal\Http\Controllers as ClientPortal;
 use App\DocumentCollection\Http\Controllers as DocumentCollection;
 use App\Enablement\Http\Controllers as Enablement;
 use App\Enablement\Quotes\Http\Controllers as EnablementQuotes;
@@ -79,6 +80,7 @@ use App\Equifax\Controllers\SubmitApplicationBusinessReportController;
 use App\Equifax\Controllers\SubmitApplicationPpsrController;
 use App\Equifax\Controllers\SummaryEquifaxReportsController;
 use App\Equifax\Http\Middleware\AuthoriseEquifax;
+use App\Features\ClientPortal as ClientPortalFeature;
 use App\Features\InternalUser;
 use App\Features\NodifiInsights;
 use App\Http\Controllers\Api\Abr\SearchAbnController;
@@ -462,6 +464,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
                 Route::prefix('broker-acknowledgement/recipients')->name('broker-acknowledgement.recipients.')->group(function () {
                     Route::get('/', Enablement\GetRecipientsController::class)->name('index');
                     Route::post('{person:id}/generate', Enablement\GenerateBrokerAcknowledgementController::class)->name('generate');
+                });
+
+                Route::middleware(EnsureFeaturesAreActive::using(ClientPortalFeature::class))->prefix('client-portal')->name('client-portal.')->group(function () {
+                    Route::get('people', ClientPortal\GetClientPortalPeopleController::class)->name('people');
+                    Route::post('send-invite', ClientPortal\SendClientPortalInviteController::class)->name('send-invite');
                 });
 
                 Route::patch('change-application-type', Enablement\ChangeApplicationTypeController::class)->name('change-application-type');

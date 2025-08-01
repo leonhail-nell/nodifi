@@ -9,7 +9,7 @@ export interface CheckButtonFieldProps<
   name: TName;
   control: Control<TFieldValues>;
   shouldUnregister?: ControllerProps['shouldUnregister'];
-  children: ReactElement[];
+  children: ReactElement[] | ReactElement;
 }
 
 export const CheckButtonField = <

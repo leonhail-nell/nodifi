@@ -56,17 +56,6 @@ class UserEventSubscriber
         $user->userSetting()->create($setting);
     }
 
-    /*
-        public function addDefaultPreference($event)
-        {
-            $user = $event->user;
-
-            if ($user->preference) return; // a user preference record was provided in the api request
-
-            $user->preference()->create([]);
-        }
-    */
-
     public function attachCreator($event)
     {
         $authUser = Auth::user();

@@ -33,7 +33,7 @@ class AccountCreatedNotification extends Notification
         return (new AccountCreated($notifiable, $url, $this->platformDomain))
             ->to($notifiable->email)
             ->from($this->fromEmailAddress(), $this->platformDomain->group?->name)
-            ->with($this->systemTheme($notifiable))
+            ->with($this->systemTheme($notifiable)->toArray())
             ->subject('Account Created');
     }
 

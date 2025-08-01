@@ -340,7 +340,12 @@ class Application extends Model
 
     public function users(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'application_user');
+        return $this->belongsToMany(User::class)
+            ->using(ApplicationUser::class)
+            ->withPivot([
+                'people_id',
+            ])
+            ->withTimestamps();
     }
 
     /**

@@ -103,6 +103,10 @@ export { useRevokeBankStatement } from './BankStatements/useRevokeBankStatement'
 export { useSendBankStatement } from './BankStatements/useSendBankStatement';
 export { useUpdateBankStatement } from './BankStatements/useUpdateBankStatement';
 
+// Client Portal
+export { useClientPortalPeople } from './ClientPortal/useClientPortalPeople';
+export { useSendClientPortalInvite } from './ClientPortal/useSendClientPortalInvite';
+
 // Broker Hub
 export { useLenderResources } from './BrokerHub/useLenderResources';
 

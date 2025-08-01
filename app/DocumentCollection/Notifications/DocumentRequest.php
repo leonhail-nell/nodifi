@@ -76,7 +76,7 @@ final class DocumentRequest extends Notification
     public function toArray(): array
     {
         return [
-            ...$this->clientTheme($this->broker),
+            ...$this->clientTheme($this->broker)->toArray(),
             'name' => $this->recipient?->display_name,
             'url' => $this->documentCollectionRequest->public_link,
             'brokerName' => $this->broker->name,

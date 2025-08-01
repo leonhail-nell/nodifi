@@ -12,6 +12,7 @@ use App\Models\Application\ReferralHubAgreement;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
+use Database\Seeders\PlatformsSeeder;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
@@ -236,6 +237,54 @@ it('can identify if a user can submit a co-pilot', function (
     'Active User without Group Setting set and platform' => [fn () => User::factory()->active()->withDefaultGroup(['settings' => ['canSubmitCoPilot' => false]])->create(), true],
     'Active User without Default Group' => [fn () => User::factory()->active()->create(), false],
 ]);
+
+it('returns correct platform domain for nodifi user', function () {
+    $this->seed(PlatformsSeeder::class);
+
+    $nodifiGroup = Group::factory()->nodifi()->create();
+
+    $user = User::factory()->nodifi()->create([
+        'default_group_id' => $nodifiGroup->id,
+    ]);
+
+    expect($user->platformDomain()->domain)->toBe('nodifi-portal.test');
+});
+
+it('returns correct platform domain for afx user', function () {
+    $this->seed(PlatformsSeeder::class);
+
+    $afxGroup = Group::factory()->afx()->create();
+
+    $user = User::factory()->afx()->create([
+        'default_group_id' => $afxGroup->id,
+    ]);
+
+    expect($user->platformDomain()->domain)->toBe('asset-finance-exchange.test');
+});
+
+it('returns correct platform domain for introducer user', function () {
+    $this->seed(PlatformsSeeder::class);
+
+    $introducerGroup = Group::factory()->introducer()->create();
+
+    $user = User::factory()->introducer()->create([
+        'default_group_id' => $introducerGroup->id,
+    ]);
+
+    expect($user->platformDomain()->domain)->toBe('portal.introducer.test');
+});
+
+it('returns correct platform domain for customer portal user', function () {
+    $this->seed(PlatformsSeeder::class);
+
+    $customerGroup = Group::factory()->customer()->create();
+
+    $user = User::factory()->customer()->create([
+        'default_group_id' => $customerGroup->id,
+    ]);
+
+    expect($user->platformDomain()->domain)->toBe('portal.customer.test');
+});
 
 dataset('usernameDataProvider', function () {
     yield 'All null' => [null, null, null, 'michael.scott'];

@@ -60,7 +60,7 @@ class BankStatementsReceived extends Notification
     public function toArray(): array
     {
         return [
-            ...$this->systemTheme($this->broker),
+            ...$this->systemTheme($this->broker)->toArray(),
             'bankStatementRequest' => $this->bankStatementRequest->id,
             'name' => $this->broker->name ?? '',
             'sentTo' => $this->recipient->display_name ?? '',

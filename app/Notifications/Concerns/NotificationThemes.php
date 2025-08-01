@@ -5,37 +5,26 @@ declare(strict_types=1);
 namespace App\Notifications\Concerns;
 
 use App\Actions\Notifications\ResolveNotificationThemeAction;
+use App\Data\NotificationThemeData;
 use App\User;
 
 trait NotificationThemes
 {
-    /**
-     * @return array{primaryColour: string, accentColour: string, logo: ?string}
-     */
-    public function systemTheme(User $user): array
+    public function systemTheme(User $user): NotificationThemeData
     {
         return (new ResolveNotificationThemeAction())
-            ->forSystemNotification($user)
-            ->toArray();
+            ->forSystemNotification($user);
     }
 
-    /**
-     * @return array{primaryColour: string, accentColour: string, logo: ?string}
-     */
-    public function clientTheme(User $user): array
+    public function clientTheme(User $user): NotificationThemeData
     {
         return (new ResolveNotificationThemeAction())
-            ->forClientNotification($user)
-            ->toArray();
+            ->forClientNotification($user);
     }
 
-    /**
-     * @return array{primaryColour: string, accentColour: string, logo: ?string}
-     */
-    public function contextTheme(): array
+    public function contextTheme(): NotificationThemeData
     {
         return (new ResolveNotificationThemeAction())
-            ->forCurrentContext()
-            ->toArray();
+            ->forCurrentContext();
     }
 }

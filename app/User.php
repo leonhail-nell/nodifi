@@ -575,26 +575,35 @@ class User extends Authenticatable implements LodataReadonly
 
     public function sendPasswordResetNotification($token)
     {
-        $platformDomain = $this->platformDomain();
-
-        throw_if(
-            is_null($platformDomain),
-            new RuntimeException('Platform domain is not able to be resolved.')
-        );
-
         if (empty($this->password) && ($this->isIntroducerUser() || $this->isNodifiUser())) {
-            $this->notify(new AccountCreatedNotification($token, $platformDomain));
+            $this->notify(new AccountCreatedNotification($token, $this->platformDomain()));
         } else {
-            $this->notify(new ResetPasswordNotification($token, $platformDomain));
+            $this->notify(new ResetPasswordNotification($token, $this->platformDomain()));
         }
     }
 
-    public function platformDomain(): ?PlatformDomain
+    public function platformDomain(): PlatformDomain
     {
-        return PlatformDomain::firstWhere(collect(
-            ['platform_id' => $this->defaultGroup?->platform?->id()]
-        )->mergeWhen($this->isIntroducerUser(), [
-            'group_id' => $this->defaultGroup?->destination_group_id,
-        ])->toArray());
+        $q = PlatformDomain::query();
+
+        $platformDomain = match (true) {
+            $this->isAfxUser() => $q
+                ->wherePlatformId(Platform::Afx->id())
+                ->first(),
+            $this->isNodifiUser() => $q
+                ->wherePlatformId(Platform::Nodifi->id())
+                ->first(),
+            $this->isCustomerPortalUser() => $q
+                ->wherePlatformId(Platform::CustomerPortal->id())
+                ->whereGroupId($this->defaultGroup?->id)
+                ->first(),
+            $this->isIntroducerUser() => $q
+                ->wherePlatformId(Platform::IntroducerPortal->id())
+                ->whereGroupId($this->defaultGroup?->destination_group_id)
+                ->first(),
+            default => null,
+        };
+
+        return $platformDomain ?? throw new RuntimeException('Platform domain is not able to be resolved.');
     }
 }

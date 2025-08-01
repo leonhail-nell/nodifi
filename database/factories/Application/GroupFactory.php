@@ -43,7 +43,7 @@ class GroupFactory extends Factory
             'destination_group_id' => Models\Group::factory(),
             'platform' => Platform::IntroducerPortal,
         ])->afterCreating(function (Models\Group $group) use ($domain) {
-            Models\PlatformDomain::firstWhere('domain', $domain)->group()->associate($group->destination_group_id)->save();
+            Models\PlatformDomain::firstWhere('domain', $domain)?->group()->associate($group->destination_group_id)->save();
         });
     }
 
@@ -55,12 +55,14 @@ class GroupFactory extends Factory
         ]);
     }
 
-    public function customer()
+    public function customer(string $domain = 'portal.customer.test')
     {
         return $this->state([
             'crm' => null,
             'platform' => Platform::CustomerPortal,
-        ]);
+        ])->afterCreating(function (Models\Group $group) use ($domain) {
+            Models\PlatformDomain::firstWhere('domain', $domain)?->group()->associate($group->id)->save();
+        });
     }
 
     public function canOwnApplications()

@@ -57,7 +57,7 @@ class DocumentsReceived extends Notification
     public function toArray(): array
     {
         return [
-            ...$this->systemTheme($this->broker),
+            ...$this->systemTheme($this->broker)->toArray(),
             'documentCollectionRequest' => $this->request->id,
             'name' => $this->broker->name ?? '',
             'sentTo' => $this->request->recipient?->display_name

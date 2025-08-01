@@ -116,6 +116,14 @@ export const ApplicationHeaderMenu = ({
     [openFactFind, handleClose]
   );
 
+  const handleClientPortalAccess = useCallback(
+    (e: MouseEvent<HTMLElement>) => {
+      navigate('./client-portal-configuration');
+      handleClose(e);
+    },
+    [navigate, handleClose]
+  );
+
   const handleSendPrivacyAndCreditGuide = useCallback(
     (e: MouseEvent<HTMLElement>) => {
       openPrivacyPolicyAndCreditGuide();
@@ -237,6 +245,15 @@ export const ApplicationHeaderMenu = ({
             },
           ]
         : []),
+      ...(currentUser?.user.features.clientPortal
+        ? [
+            {
+              label: 'Client Portal Access',
+              onClick: handleClientPortalAccess,
+              icon: <QuizOutlinedIcon />,
+            },
+          ]
+        : []),
       ...(currentUser?.user?.defaultGroup?.showBrokerAcknowledgement && applicationData?.isCommercial
         ? [
             {
@@ -305,29 +322,31 @@ export const ApplicationHeaderMenu = ({
     ];
   }, [
     isCommercial,
-    handleSendFactFind,
     applicationData?.isCommercial,
     applicationData?.applicationUserContext?.isEditApplicationDisabled,
-    applicationData?.applicationUserContext?.isCoPilotReferredBy,
     applicationData?.applicationUserContext?.isBankStatementsAvailable,
     applicationData?.applicationUserContext?.isBankStatementsDisabled,
     applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
+    applicationData?.applicationUserContext?.isCoPilotReferredBy,
     applicationData?.complianceDocumentType,
     applicationData?.loan?.financeForBusiness,
     applicationData?.crm,
     handleSendPrivacyAndCreditGuide,
+    handleSendBankStatementRequest,
+    handleSendFactFind,
+    handleClientDocumentRequest,
+    currentUser?.user.features.clientPortal,
+    currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
+    currentUser?.user?.defaultGroup?.canSubmitCoPilot,
+    handleClientPortalAccess,
     handleGenerateBrokerAcknowledgement,
     handleGenerateCpdd,
     handleSendBid,
     handleNewPrintApplication,
     isPrintingIndividualPdf,
     handleChangeApplicationType,
-    currentUser?.user?.defaultGroup?.canSubmitCoPilot,
     handleSubmitCoPilotApplication,
-    currentUser?.user?.defaultGroup?.showBrokerAcknowledgement,
     handleRedirectBugReport,
-    handleSendBankStatementRequest,
-    handleClientDocumentRequest,
   ]);
 
   return (

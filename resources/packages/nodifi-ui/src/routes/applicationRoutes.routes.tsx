@@ -8,6 +8,7 @@ import {
   ApplicationDetails,
   ApplicationLayout,
   BrokerageAndOriginationFeeInvoiceIndex,
+  ClientPortalConfiguration,
   CommercialLendingIndex,
   CreateCreditPaper,
   CreditPapers,
@@ -130,6 +131,10 @@ export const applicationRoutes = (): RouteObject[] => [
             element: <PrimaryScenarioDetails />,
           },
         ],
+      },
+      {
+        path: 'client-portal-configuration',
+        element: <ClientPortalConfiguration />,
       },
       {
         path: 'loan-calculator',

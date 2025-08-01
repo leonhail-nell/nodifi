@@ -68,7 +68,7 @@ class BankStatementsRequested extends Notification
     public function toArray(): array
     {
         return [
-            ...$this->clientTheme($this->broker),
+            ...$this->clientTheme($this->broker)->toArray(),
             'bankStatementRequest' => $this->bankStatementRequest->id,
             'name' => $this->bankStatementRequest->recipient->display_name ?? '',
             'url' => $this->bankStatementRequest->link,

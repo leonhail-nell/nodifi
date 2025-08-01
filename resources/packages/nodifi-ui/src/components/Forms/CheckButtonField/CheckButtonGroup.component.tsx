@@ -5,7 +5,7 @@ import { CheckButtonGroupContext } from './CheckButtonGroupContext';
 export type CheckButtonGroupProps = {
   onChange?: (event: MouseEvent<HTMLButtonElement>, value: string[]) => void;
   value: string[];
-  children: ReactElement[];
+  children: ReactElement[] | ReactElement;
 };
 
 export const CheckButtonGroup = ({ value, onChange, children }: CheckButtonGroupProps) => {
