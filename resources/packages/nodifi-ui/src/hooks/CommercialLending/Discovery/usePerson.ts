@@ -13,7 +13,11 @@ const transformResponse = (
       middleName: data.personalDetails.middleName,
       firstName: data.personalDetails.firstName,
       lastName: data.personalDetails.lastName,
-      dateOfBirth: data.personalDetails.dateOfBirth ? new Date(data.personalDetails.dateOfBirth) : null,
+      // MUI datepicker breaks if the date is set to epoch (1970-01-01T00:00:00.000Z)
+      // so we add 1 millisecond to ensure it is not set to epoch
+      dateOfBirth: data.personalDetails.dateOfBirth
+        ? new Date(new Date(data.personalDetails.dateOfBirth).getTime() + 1)
+        : null,
       phone: data.personalDetails.phone,
       otherPhone: data.personalDetails.otherPhone,
       email: data.personalDetails.email,
