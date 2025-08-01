@@ -62,9 +62,12 @@ export const BasicTermsAndFeesDrawer = ({ lender }: BasicTermsAndFeesDrawerProps
               />
               <QuoteDetailsRow fieldName={'Base Rate'} value={lender?.rate ? `${lender.rate}%` : ''} />
               <QuoteDetailsRow fieldName={'Brokerage Inc GST'} value={lender?.commission ?? ''} />
+              <QuoteDetailsRow fieldName={'Origination Fee'} value={lender?.originationFee ?? ''} />
               {lender?.paymentTerms && <QuoteDetailsRow fieldName={'Payment Terms'} value={lender.paymentTerms} />}
               <QuoteDetailsRow fieldName={'Monthly Account Keeping (AKF)'} value={lender?.monthlyAccountFee ?? ''} />
-              <QuoteDetailsRow fieldName={'Bank Fees'} value={lender?.bankSetupFee ?? ''} />
+              <QuoteDetailsRow fieldName={'Establishment Fee'} value={lender?.bankSetupFee ?? ''} />
+              <QuoteDetailsRow fieldName={'PPSR Fee'} value={lender?.ppsrFee ?? ''} />
+              <QuoteDetailsRow fieldName={'Risk Fee'} value={lender?.riskFee ?? ''} />
               <QuoteDetailsRow fieldName={'Total Commission'} value={lender?.totalCommission ?? ''} noBorderBottom />
             </TableBody>
           </Table>

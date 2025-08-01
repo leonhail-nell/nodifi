@@ -50,7 +50,7 @@ const QuoteTableRow = ({
     customerRate,
     bankSetupFee,
     originationFee,
-    totalCommission,
+    commission,
     repayments,
   } = row;
 
@@ -98,7 +98,7 @@ const QuoteTableRow = ({
         <Typography>{originationFee}</Typography>
       </TableCell>
       <TableCell align={'right'}>
-        <Typography>{totalCommission}</Typography>
+        <Typography>{commission}</Typography>
       </TableCell>
       <TableCell align={'right'}>
         <Typography noWrap>{amountFinanced}</Typography>
