@@ -81,3 +81,4 @@ export const AddPersonConsumer = () => {
     </PageContainer>
   );
 };
+export default AddPersonConsumer;

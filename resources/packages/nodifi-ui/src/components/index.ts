@@ -740,10 +740,17 @@ export { Steps } from './common/Steps.component';
 export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
 
-// ConsumerAsset components
+// ConsumerAsset > Income components
 export { AddIncomeContent } from './ConsumerAsset/Income/AddIncomeContent.component';
 export { EditIncomeContent } from './ConsumerAsset/Income/EditIncomeContent.component';
 export { IncomeContent } from './ConsumerAsset/Income/IncomeContent.component';
+
+// ConsumerAsset > Expenses components
+export { ExpensesContent } from './ConsumerAsset/Expenses/ExpensesContent.component';
+export { ExpensesWizardContent } from './ConsumerAsset/Expenses/ExpensesWizardContent.component';
+
+// ConsumerAsset > People components
+export { PeopleContent } from './ConsumerAsset/People/PeopleContent.component';
 
 // common > Navigation
 export { DesktopNavigation as BlockDesktopNavigation } from './common/Navigation/Block/DesktopNavigation.component';

@@ -1,24 +1,17 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Box, Stack, Typography } from '@mui/material';
 import { useCallback, useEffect } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  EducationExpenses,
-  ExpenseHeading,
-  InsuranceExpenses,
+  ExpensesWizardContent,
   NavigationBack,
-  OtherGeneralLivingExpenses,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  PropertyExpenses,
   Steps,
   UnsavedChangesDialog,
-  UtilitiesAndCommunicationExpenses,
-  VehicleRunningCostExpenses,
 } from '../../../components';
 import { useEditMonthlyLivingExpenses, useMonthlyLivingExpenses, useStepper } from '../../../hooks';
 import { useNotifications } from '../../../providers';
@@ -247,27 +240,9 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
       <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
 
       <PageContent>
-        <Stack spacing={3}>
-          {consumer && (
-            <Box paddingX={{ xs: 2, sm: 0 }}>
-              <Typography variant="body2">Enter the amount you would spend on the following per month.</Typography>
-            </Box>
-          )}
-
-          <Box>
-            {!consumer && <ExpenseHeading title={'Type'} value={'Monthly Total'} background />}
-            <FormProvider {...methods}>
-              {stepper.isCurrent(ExpensesWizardSteps.propertyExpenses) && <PropertyExpenses footerTotal />}
-              {stepper.isCurrent(ExpensesWizardSteps.utilitiesAndCommunications) && (
-                <UtilitiesAndCommunicationExpenses footerTotal />
-              )}
-              {stepper.isCurrent(ExpensesWizardSteps.insurances) && <InsuranceExpenses footerTotal />}
-              {stepper.isCurrent(ExpensesWizardSteps.education) && <EducationExpenses footerTotal />}
-              {stepper.isCurrent(ExpensesWizardSteps.vehicleRunningCosts) && <VehicleRunningCostExpenses footerTotal />}
-              {stepper.isCurrent(ExpensesWizardSteps.otherGeneralLiving) && <OtherGeneralLivingExpenses footerTotal />}
-            </FormProvider>
-          </Box>
-        </Stack>
+        <FormProvider {...methods}>
+          <ExpensesWizardContent consumer={consumer} stepper={stepper} />
+        </FormProvider>
       </PageContent>
 
       <PageActions
@@ -288,3 +263,4 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
     </PageContainer>
   );
 };
+export default ExpensesWizard;

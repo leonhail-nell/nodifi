@@ -78,3 +78,4 @@ export const ReferencesConsumerIndex = () => {
     </PageContainer>
   );
 };
+export default ReferencesConsumerIndex;

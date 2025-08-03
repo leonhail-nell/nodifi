@@ -111,3 +111,4 @@ export const ReferencesConsumerWizard = () => {
     </PageContainer>
   );
 };
+export default ReferencesConsumerWizard;
