@@ -42,3 +42,4 @@ export const CreditPaperViewExisting = () => {
     </Box>
   );
 };
+export default CreditPaperViewExisting;

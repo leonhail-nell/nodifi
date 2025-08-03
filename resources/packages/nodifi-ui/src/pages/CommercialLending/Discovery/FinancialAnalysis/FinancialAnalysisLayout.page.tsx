@@ -128,3 +128,4 @@ export const FinancialAnalysisLayout = () => {
     </Stack>
   );
 };
+export default FinancialAnalysisLayout;

@@ -47,3 +47,4 @@ export const FeasibilityIndex = (): ReactElement => {
     </PageContainer>
   );
 };
+export default FeasibilityIndex;

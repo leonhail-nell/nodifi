@@ -4,24 +4,12 @@ import { ReactElement, useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  BrokerContactDetailsForm,
-  BusinessDetailsForm,
-  BusinessStructureTreeForm,
-  ClientOverviewForm,
-  ConsolidatedGroupForm,
   ContentLoader,
-  CoverPageForm,
-  CreditPaperNameForm,
-  FeasibilityForm,
-  FormulasForm,
+  CreditPaperContentForm,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
-  PeopleDetailsForm,
-  ProposedScenarioForm,
-  PurposeForm,
-  TableOfContentsForm,
   UnsavedChangesDialog,
 } from '../../../components';
 import { useCreditPaper, useGetTheme, useRoleTree, useUpdateCreditPaper } from '../../../hooks';
@@ -201,25 +189,11 @@ export const CreditPaperContent = (): ReactElement => {
           </Box>
 
           <FormProvider {...methods}>
-            <CreditPaperNameForm />
-            <CoverPageForm
-              defaults={{
-                title: 'Finance Submission',
-                subtitle: `Prepared for ${roleTreeData?.structures[0]?.entity.name}`,
-                documentColour: themeData?.primaryColour || '#000000',
-              }}
+            <CreditPaperContentForm
+              creditPaperData={creditPaperData}
+              themeData={themeData}
+              roleTreeData={roleTreeData}
             />
-            <TableOfContentsForm />
-            <BrokerContactDetailsForm brokerContactDetails={creditPaperData?.brokerContactDetails} />
-            <PurposeForm />
-            <ClientOverviewForm />
-            {roleTreeData?.hasConsolidatedGroup && <ConsolidatedGroupForm />}
-            <BusinessStructureTreeForm />
-            <ProposedScenarioForm />
-            <BusinessDetailsForm />
-            <FeasibilityForm />
-            <PeopleDetailsForm />
-            <FormulasForm />
           </FormProvider>
         </PageContent>
 
@@ -236,3 +210,4 @@ export const CreditPaperContent = (): ReactElement => {
     </>
   );
 };
+export default CreditPaperContent;

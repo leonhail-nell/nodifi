@@ -1,19 +1,16 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import PlaylistAddCheckCircleOutlined from '@mui/icons-material/PlaylistAddCheckCircleOutlined';
-import { Button, Stack, TextField } from '@mui/material';
+import { Button } from '@mui/material';
 import { EnumsCommercialLendingDebtServicingMethod } from '@nodifi/types';
 import debounce from 'lodash/debounce';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Controller, FormProvider, useForm } from 'react-hook-form';
+import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  BorrowingEntities,
-  CommentaryFields,
-  DebtServicingRatios,
   DeleteDialog,
+  EditScenarioForm,
   EditScenarioSecurityDrawer,
-  FieldWrapper,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -21,11 +18,8 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
-  SecuritiesTable,
   SetPrimaryScenarioDialog,
-  TextEditorField,
   UpdatePrimaryScenarioDialog,
-  UseOfFundsTable,
 } from '../../../components';
 import { Modal } from '../../../constants';
 import {
@@ -323,66 +317,16 @@ export const EditScenario = () => {
 
       <PageContent>
         <FormProvider {...methods}>
-          <Stack spacing={2}>
-            <FieldWrapper
-              fieldId={'scenarioName'}
-              label={'Scenario Name'}
-              renderField={() => <TextField id={'scenarioName'} {...register('name')} />}
-            />
-
-            <FieldWrapper
-              fieldId={'scenarioDescription'}
-              label={'Scenario Description'}
-              renderField={(error) => (
-                <Controller
-                  control={control}
-                  name={'description'}
-                  render={({ field }) => (
-                    <TextEditorField
-                      {...field}
-                      error={error}
-                      editable={true}
-                      sx={(theme) => ({
-                        minHeight: theme.spacing(25),
-                      })}
-                    />
-                  )}
-                />
-              )}
-            />
-
-            <BorrowingEntities
-              borrowingEntities={scenario?.entities}
-              totalExistingAmountFinanced={scenario?.totalExistingAmountFinanced}
-              totalExistingMonthlyRepayment={scenario?.totalExistingMonthlyRepayment}
-              totalProposedAmountFinanced={scenario?.totalProposedAmountFinanced}
-              totalProposedMonthlyRepayment={scenario?.totalProposedMonthlyRepayment}
-              totalFacilityCount={scenario?.totalFacilityCount}
-              addBorrowingEntityButtonProps={{
-                onClick: handleAddBorrowingEntity,
-              }}
-              onClickBorrowingEntity={(entity) => {
-                navigate(`./${entity.id}`);
-              }}
-            />
-
-            <UseOfFundsTable
-              totalAdditionalFunds={scenario?.totalAdditionalFunds}
-              totalAmountFinanced={scenario?.totalAmountFinanced}
-              sourcesOfAdditionalFunds={scenario?.sourcesOfAdditionalFunds}
-            />
-
-            <SecuritiesTable securities={scenario?.securities} onClickAddEditSecurity={handleAddEditSecurity} />
-
-            <DebtServicingRatios
-              debtRatios={debtRatios}
-              scorecards={availableScorecards}
-              hasConsolidatedGroup={scenario?.hasConsolidatedGroup}
-              hasSummarisedFinancials={scenario?.hasSummarisedFinancials}
-            />
-
-            <CommentaryFields />
-          </Stack>
+          <EditScenarioForm
+            control={control}
+            scenario={scenario}
+            debtServicingBusinesses={scenario?.debtServicingBusinesses}
+            register={register}
+            availableScorecards={availableScorecards}
+            debtRatios={debtRatios}
+            onAddBorrowingEntity={handleAddBorrowingEntity}
+            onEditSecurity={handleAddEditSecurity}
+          />
         </FormProvider>
       </PageContent>
 
@@ -430,3 +374,4 @@ export const EditScenario = () => {
     </PageContainer>
   );
 };
+export default EditScenario;

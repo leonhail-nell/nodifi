@@ -183,3 +183,4 @@ export const EditKeyContact = () => {
     </PageContainer>
   );
 };
+export default EditKeyContact;

@@ -1,5 +1,5 @@
 import { Navigate, RouteObject } from 'react-router-dom';
-import { ConsolidatedGroupOverview, ErrorBoundary } from '../components';
+import { ErrorBoundary } from '../components';
 import {
   AddAssetsAndLiabilities,
   AddIncome,
@@ -9,6 +9,7 @@ import {
   CashFlow,
   CommercialAssetExpensesIndex,
   CommercialAssetIncomesIndex,
+  ConsolidatedGroupOverviewIndex,
   EditAssetsAndLiabilities,
   EditIncome,
   FinancialAnalysisLayout,
@@ -21,8 +22,8 @@ import {
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
   RoleTreeEditDetails,
+  RoleTreeIndex,
   RoleTreeLayout,
-  RoleTreePage,
 } from '../pages';
 import { BusinessIncomeLoader, DiscoveryLoader, NodeLoader } from './loaders';
 
@@ -45,7 +46,7 @@ export const discoveryRoutes = (): RouteObject[] => {
               children: [
                 {
                   index: true,
-                  element: <RoleTreePage allowDeleteNode={false} />,
+                  element: <RoleTreeIndex allowDeleteNode={false} />,
                 },
                 {
                   path: ':node',
@@ -217,7 +218,7 @@ export const discoveryRoutes = (): RouteObject[] => {
               children: [
                 {
                   index: true,
-                  element: <ConsolidatedGroupOverview />,
+                  element: <ConsolidatedGroupOverviewIndex />,
                 },
                 {
                   path: 'financial-data',

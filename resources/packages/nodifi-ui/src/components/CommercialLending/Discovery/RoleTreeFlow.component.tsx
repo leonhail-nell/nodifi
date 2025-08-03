@@ -2,28 +2,23 @@ import EditOutlined from '@mui/icons-material/EditOutlined';
 import Shuffle from '@mui/icons-material/Shuffle';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import { NodifiEnumKindsPart } from '@nodifi/types';
-import { Dispatch, SetStateAction, useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
+import { useCallback, useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
-import {
-  DeleteDialog,
-  EditSpvDialog,
-  EntitySearchDrawer,
-  PageLoader,
-  RoleTree as RoleTreeBlock,
-} from '../../../components';
+import { DeleteDialog, EditSpvDialog, EntitySearchDrawer, RoleTree as RoleTreeBlock } from '../../../components';
 import { Modal } from '../../../constants';
-import { useDeleteNode, useModal, useNode } from '../../../hooks';
+import { useDeleteNode, useModal } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { getNodeTitle } from '../../../utils';
 
-type RoleTreeProps = {
+type RoleTreeFlowProps = {
   allowDeleteNode?: boolean;
+  data: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
 };
 
-export const RoleTree = ({ allowDeleteNode = true }: RoleTreeProps) => {
-  const { application, structure } = useParams();
+export const RoleTreeFlow = ({ allowDeleteNode = true, data }: RoleTreeFlowProps) => {
+  const { application } = useParams();
   const notifications = useNotifications();
   const deleteNode = useDeleteNode();
   const navigate = useNavigate();
@@ -31,9 +26,6 @@ export const RoleTree = ({ allowDeleteNode = true }: RoleTreeProps) => {
 
   const [openEditSpvDialog, setOpenEditSpvDialog] = useState(false);
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
-
-  const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
-  const { data } = useNode(application, structure, { useErrorBoundary: true });
 
   const title = useMemo(() => (data ? getNodeTitle(data) : ''), [data]);
 
@@ -52,15 +44,6 @@ export const RoleTree = ({ allowDeleteNode = true }: RoleTreeProps) => {
     );
   }, [deleteNode, notifications, application, data, setOpenDeleteDialog, navigate]);
 
-  useEffect(() => {
-    setCurrentTab(structure || '');
-  }, [setCurrentTab, structure]);
-
-  if (!data) {
-    return <PageLoader isLoading={true} />;
-  }
-
-  // Note: ReactFlowProvider needs to be a parent of RoleTree as per: https://reactflow.dev/learn/troubleshooting#001
   return (
     <ReactFlowProvider>
       <EditSpvDialog

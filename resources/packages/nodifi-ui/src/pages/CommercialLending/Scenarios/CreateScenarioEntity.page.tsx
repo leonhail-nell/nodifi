@@ -74,3 +74,4 @@ export const CreateScenarioEntity = () => {
     </PageContainer>
   );
 };
+export default CreateScenarioEntity;

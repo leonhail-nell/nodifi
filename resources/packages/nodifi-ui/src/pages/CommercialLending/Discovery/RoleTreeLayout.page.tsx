@@ -101,3 +101,4 @@ export const RoleTreeLayout = () => {
     </Stack>
   );
 };
+export default RoleTreeLayout;

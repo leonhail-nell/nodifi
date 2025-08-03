@@ -20,7 +20,7 @@ import {
   ReferencesBrokerIndex,
   RoleTreeAddBusiness,
   RoleTreeAddPerson,
-  RoleTreePage,
+  RoleTreeIndex,
 } from '../pages';
 import { BusinessIncomeLoader, EntityStructureLoader, NodeLoader } from './loaders';
 
@@ -51,7 +51,7 @@ export const businessApplicationRoutes = (): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      element: <RoleTreePage />,
+                      element: <RoleTreeIndex />,
                     },
                     {
                       path: ':node',

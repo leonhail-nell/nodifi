@@ -1,14 +1,13 @@
-import { Box, Stack, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 import { useOutletContext, useParams } from 'react-router-dom';
 import {
+  IndustryAnalysisContent,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  TextEditorField,
 } from '../../../../components';
 import { useBusiness, useNode, useRoleTree, useUpdateFinancialAnalysis } from '../../../../hooks';
 import { useNotifications } from '../../../../providers';
@@ -62,57 +61,7 @@ export const IndustryAnalysis = () => {
       </PageHeader>
 
       <PageContent>
-        <Stack spacing={2}>
-          <Stack spacing={2}>
-            <Typography>The key insights of the customers' primary industry(ies) including:</Typography>
-
-            <Box component="ul">
-              <Stack spacing={1} direction={'row'}>
-                <span>&bull;</span>
-                <Typography component="li">Industry Definition</Typography>
-              </Stack>
-
-              <Stack spacing={1} direction={'row'}>
-                <span>&bull;</span>
-                <Typography component="li">Industry Overview</Typography>
-              </Stack>
-
-              <Stack spacing={1} direction={'row'}>
-                <span>&bull;</span>
-                <Typography component="li">Current Performance</Typography>
-              </Stack>
-
-              <Stack spacing={1} direction={'row'}>
-                <span>&bull;</span>
-                <Typography component="li">Revenue Growth</Typography>
-              </Stack>
-
-              <Stack spacing={1} direction={'row'}>
-                <span>&bull;</span>
-                <Typography component="li">Sector v Industry Costs</Typography>
-              </Stack>
-
-              <Stack spacing={1} direction={'row'}>
-                <span>&bull;</span>
-                <Typography component="li">Competitor Analysis</Typography>
-              </Stack>
-            </Box>
-          </Stack>
-
-          <Controller
-            control={control}
-            name={'industryAnalysis'}
-            render={({ field }) => (
-              <TextEditorField
-                {...field}
-                editable={true}
-                sx={(theme) => ({
-                  minHeight: theme.spacing(25),
-                })}
-              />
-            )}
-          />
-        </Stack>
+        <IndustryAnalysisContent control={control} />
       </PageContent>
 
       <PageActions
@@ -127,3 +76,4 @@ export const IndustryAnalysis = () => {
     </PageContainer>
   );
 };
+export default IndustryAnalysis;

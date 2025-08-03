@@ -271,3 +271,4 @@ export const FeasibilityTool = () => {
     </PageContainer>
   );
 };
+export default FeasibilityTool;

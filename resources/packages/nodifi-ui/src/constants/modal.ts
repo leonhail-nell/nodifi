@@ -77,4 +77,6 @@ export const Modal = {
   IdInformationDrawer: 'id-information-drawer',
   ChangeToNonBorrowingSpouseDialog: 'change-to-non-borrowing-spouse-dialog',
   ChangeToApplicantDialog: 'change-to-applicant-dialog',
+  EditConsolidatedGroupNameDialog: 'edit-consolidated-group-name-dialog',
+  NodeDeleteDialog: 'node-delete-dialog',
 } as const;

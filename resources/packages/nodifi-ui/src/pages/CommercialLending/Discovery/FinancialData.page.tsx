@@ -57,3 +57,4 @@ export const FinancialData = () => {
     </PageContainer>
   );
 };
+export default FinancialData;

@@ -76,3 +76,4 @@ export const CreditPaperExport = (): ReactElement => {
     </PageContainer>
   );
 };
+export default CreditPaperExport;

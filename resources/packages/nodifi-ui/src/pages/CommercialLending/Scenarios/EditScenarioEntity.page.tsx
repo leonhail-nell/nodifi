@@ -99,3 +99,4 @@ export const EditScenarioEntity = () => {
     </PageContainer>
   );
 };
+export default EditScenarioEntity;

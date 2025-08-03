@@ -424,6 +424,28 @@ export { ClientExperienceBrandedMessage } from './ClientExperience/ClientExperie
 export { ClientExperienceHeroLayout } from './ClientExperience/ClientExperienceHeroLayout.component';
 export { ClientExperiencePageLayout } from './ClientExperience/ClientExperiencePageLayout.component';
 
+// CommercialLending > CreditPaper components
+export { CreditPaperContentForm } from './CommercialLending/CreditPapers/CreditPaperContentForm.component';
+
+// CommercialLending > Discovery components
+export { BusinessValueContent } from './CommercialLending/Discovery/BusinessValueContent.component';
+export { CashFlowContent } from './CommercialLending/Discovery/CashFlowContent.component';
+export { FundingAndDebtServicingContent } from './CommercialLending/Discovery/FundingAndDebtServicingContent.component';
+export { IndustryAnalysisContent } from './CommercialLending/Discovery/IndustryAnalysisContent.component';
+export { ObservationsContent } from './CommercialLending/Discovery/ObservationsContent.component';
+export { ProfitabilityContent } from './CommercialLending/Discovery/ProfitabilityContent.component';
+export { RoleTreeFlow } from './CommercialLending/Discovery/RoleTreeFlow.component';
+
+// CommercialLending > Enquiry components
+export { EditEnquiryForm } from './CommercialLending/Enquiry/EditEnquiryForm.component';
+
+// CommercialLending > Scenarios components
+export { EditScenarioForm } from './CommercialLending/Scenarios/EditScenarioForm.component';
+export { ScenariosTable } from './CommercialLending/Scenarios/ScenariosTable.component';
+
+// CommercialLending > root components
+export { CommercialLendingTable } from './CommercialLending/CommercialLendingTable.component';
+
 // Document Collection Components
 export { DocumentCollectionSubjectsList } from './DocumentCollection/DocumentCollectionSubjectsList.component';
 export { DocumentCollectionSubjectsListItem } from './DocumentCollection/DocumentCollectionSubjectsListItem.component';

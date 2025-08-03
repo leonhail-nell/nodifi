@@ -112,9 +112,10 @@ export { CreditPaperViewExisting } from './CommercialLending/CreditPapers/Credit
 
 // Commercial Lending > Discovery
 export { AddSpv } from './CommercialLending/Discovery/AddSpv.page';
+export { ConsolidatedGroupOverviewIndex } from './CommercialLending/Discovery/ConsolidatedGroupOverviewIndex.page';
 export { FinancialData } from './CommercialLending/Discovery/FinancialData.page';
 export { NoPrimaryEntity } from './CommercialLending/Discovery/NoPrimaryEntity.page';
-export { RoleTree as RoleTreePage } from './CommercialLending/Discovery/RoleTree.page';
+export { RoleTreeIndex } from './CommercialLending/Discovery/RoleTreeIndex.page';
 export { RoleTreeLayout } from './CommercialLending/Discovery/RoleTreeLayout.page';
 
 // Commercial Lending > Discovery > Financial Analysis
