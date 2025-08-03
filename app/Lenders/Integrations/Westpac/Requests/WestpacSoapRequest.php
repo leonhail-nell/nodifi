@@ -11,6 +11,7 @@ use App\Lenders\Integrations\Westpac\Connectors\WestpacConnector;
 use App\Lenders\Requests\AuthenticatedLenderRequest;
 use App\Models\Application\LenderSubmission;
 use Saloon\Enums\Method;
+use Saloon\Http\PendingRequest;
 use Spatie\ArrayToXml\ArrayToXml;
 
 abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements ShouldTraceRequest
@@ -21,7 +22,6 @@ abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements 
 
     protected ?string $connector = WestpacConnector::class;
 
-    /** @var \App\Lenders\Integrations\Westpac\Credentials\Westpac */
     protected Credentials $credentials;
 
     protected WsSecurityHeaders $header;
@@ -39,16 +39,16 @@ abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements 
         parent::__construct($submission);
     }
 
-    public static function forSubmission(LenderSubmission $submission): self
-    {
-        return tap(new static($submission), function (WestpacSoapRequest $request) {
-            $request->config()->add('body', $request->defineXmlBody());
-        });
-    }
-
     abstract public function soapAction(): string;
 
     abstract public function defaultData(): array;
+
+    public function boot(PendingRequest $pendingRequest): void
+    {
+        $pendingRequest->config()->add('body', $this->defineXmlBody());
+
+        parent::boot($pendingRequest);
+    }
 
     public function defaultHeaders(): array
     {

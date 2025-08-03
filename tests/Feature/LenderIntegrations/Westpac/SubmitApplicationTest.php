@@ -3,8 +3,10 @@
 namespace Tests\Feature\LenderIntegrations\Westpac;
 
 use App\Enums\LenderSlug;
+use App\Lenders\Integrations\Westpac\Credentials\Westpac;
 use App\Lenders\Integrations\Westpac\Requests\SubmitApplicationRequest;
 use App\Lenders\Integrations\Westpac\Responses\SendApplicationRequestResponse;
+use App\Models\Application\Connector;
 use App\Models\Application\LenderSubmission;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -71,11 +73,122 @@ class SubmitApplicationTest extends TenantedTestCase
             LenderSubmission::factory()->activeLender(LenderSlug::from($application->loan->actualLender->slug))->make()
         );
 
-        $request = SubmitApplicationRequest::forSubmission($submission);
+        $request = SubmitApplicationRequest::forSubmission(
+            submission: $submission,
+            submitAs: $application->owner,
+        );
+
         $response = $request->send();
 
         $this->assertTrue($response->ok());
         $this->assertInstanceOf(SendApplicationRequestResponse::class, $response);
+    }
+
+    #[Test]
+    public function it_builds_a_request_when_submitting_for_oneself()
+    {
+        $application = $this->seedScenario(Scenarios\CompanyWithPrivateMotorVehicleSale::class);
+        $user = $this->resolveActor('user');
+
+        $connector = Connector::factory()
+            ->active()
+            ->westpac()
+            ->create([
+                'owner_user_id' => $user->id,
+                'settings' => Westpac::make([
+                    'client-id' => 'user.westpac',
+                    'client-password' => 'user.password',
+                    'user-id' => 'user.westpac',
+                ]),
+            ]);
+
+        $application
+            ->owner()
+            ->associate($user)
+            ->save();
+
+        $application
+            ->group()
+            ->associate($user->defaultGroup)
+            ->save();
+
+        $submission = $application
+            ->lenderSubmissions()
+            ->save(LenderSubmission::factory()
+                ->activeLender(LenderSlug::from($application->loan->actualLender->slug))
+                ->make()
+            );
+
+        $request = SubmitApplicationRequest::forSubmission(
+            submission: $submission,
+            submitAs: $user,
+        );
+
+        expect($request->defaultData())
+            ->{'ns:SendApplicationRequest'}->{'ns:request'}->{'ns:ClientId'}->toBe('user.westpac')
+            ->{'ns:SendApplicationRequest'}->{'ns:request'}->{'ns:ClientPassword'}->toBe('user.password')
+            ->{'ns:SendApplicationRequest'}->{'ns:request'}->{'ns:UserId'}->toBe('user.westpac')
+            ->{'ns:SendApplicationRequest'}->{'ns:request'}->{'ns:ApplicationOwnerId'}->toBeNull();
+    }
+
+    #[Test]
+    public function it_builds_a_request_when_submitting_on_behalf_of_user()
+    {
+        $application = $this->seedScenario(Scenarios\CompanyWithPrivateMotorVehicleSale::class);
+        $user = $this->resolveActor('user');
+        $supportUser = $this->resolveActor('group_app_manager');
+
+        $connector = Connector::factory()
+            ->active()
+            ->westpac()
+            ->create([
+                'owner_user_id' => $user->id,
+                'settings' => Westpac::make([
+                    'client-id' => 'user.westpac',
+                    'client-password' => 'user.password',
+                    'user-id' => 'user.westpac',
+                ]),
+            ]);
+
+        $supportConnector = Connector::factory()
+            ->active()
+            ->westpac()
+            ->create([
+                'owner_user_id' => $supportUser->id,
+                'settings' => Westpac::make([
+                    'client-id' => 'manager.westpac',
+                    'client-password' => 'manager.password',
+                    'user-id' => 'manager.westpac',
+                ]),
+            ]);
+
+        $application
+            ->owner()
+            ->associate($user)
+            ->save();
+
+        $application
+            ->group()
+            ->associate($user->defaultGroup)
+            ->save();
+
+        $submission = $application
+            ->lenderSubmissions()
+            ->save(LenderSubmission::factory()
+                ->activeLender(LenderSlug::from($application->loan->actualLender->slug))
+                ->make()
+            );
+
+        $request = SubmitApplicationRequest::forSubmission(
+            submission: $submission,
+            submitAs: $supportUser,
+        );
+
+        expect($request->defaultData())
+            ->{'ns:SendApplicationRequest'}->{'ns:request'}->{'ns:ClientId'}->toBe('manager.westpac')
+            ->{'ns:SendApplicationRequest'}->{'ns:request'}->{'ns:ClientPassword'}->toBe('manager.password')
+            ->{'ns:SendApplicationRequest'}->{'ns:request'}->{'ns:UserId'}->toBe('user.westpac')
+            ->{'ns:SendApplicationRequest'}->{'ns:request'}->{'ns:ApplicationOwnerId'}->toBe('user.westpac');
     }
 
     #[Test]

@@ -115,6 +115,16 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         return static::forLenderApplication($application);
     }
 
+    public static function forApplicationAsUser(Application $application, ?User $user): self
+    {
+        if (is_null($user)) {
+            return self::forApplication($application);
+        }
+
+        return self::credentialsForUser($user, $application)?->settings
+            ?: self::forApplication($application);
+    }
+
     /**
      * @return class-string<\App\Lenders\Credentials\Credentials>
      *

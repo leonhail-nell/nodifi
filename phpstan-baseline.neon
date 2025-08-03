@@ -14566,19 +14566,9 @@ parameters:
 			path: app/Lenders/Integrations/Westpac/Enum/Transmission.php
 
 		-
-			message: "#^Unsafe usage of new static\\(\\)\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/Requests/WestpacSoapRequest.php
-
-		-
 			message: "#^Cannot call method xpath\\(\\) on SimpleXMLElement\\|true\\.$#"
 			count: 1
 			path: app/Lenders/Integrations/Westpac/Responses/SendApplicationRequestResponse.php
-
-		-
-			message: "#^Parameter \\#1 \\$submission of static method App\\\\Lenders\\\\Integrations\\\\Westpac\\\\Requests\\\\WestpacSoapRequest\\:\\:forSubmission\\(\\) expects App\\\\Models\\\\Application\\\\LenderSubmission, App\\\\Models\\\\Application\\\\LenderSubmission\\|null given\\.$#"
-			count: 1
-			path: app/Lenders/Integrations/Westpac/SubmitApplication.php
 
 		-
 			message: "#^PHPDoc tag @param has invalid value \\(callable\\(\\\\App\\\\Lenders\\\\Integrations\\\\Wisr\\\\Travelers\\\\SubmissionTraveler\\)  \\$next\\)\\: Unexpected token \"\\(\", expected variable at offset 27$#"
