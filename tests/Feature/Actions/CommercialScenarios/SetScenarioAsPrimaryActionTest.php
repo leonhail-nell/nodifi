@@ -104,29 +104,3 @@ it('sets other_lender_name when no matching lender exists', function () {
     expect($application->loan->actual_lender_id)->toBeNull($lender->id);
     expect($application->loan->other_lender_name)->toBe('Non Existent Lender');
 });
-
-it('concatenates multiple lenders in other_lender_name', function () {
-    // Create an application with a loan
-    $application = Application::factory()->withLoan()->create();
-
-    // Create a lender
-    $lender = Lender::factory()->create(['name' => 'Test Lender']);
-
-    // Create a scenario with an entity and facility
-    $scenario = CommercialScenario::factory()->withEntity()->create([
-        'application_id' => $application->id,
-        'is_primary' => false,
-    ]);
-
-    $scenario->commercialScenarioEntities->flatMap->commercialScenarioFacilities->first()->update(['proposed_lender' => 'Lender A']);
-    $scenario->commercialScenarioEntities->flatMap->commercialScenarioFacilities->last()->update(['proposed_lender' => 'Lender B']);
-
-    // Execute the action
-    app(SetScenarioAsPrimaryAction::class)($scenario);
-
-    $application->loan->refresh();
-
-    // Assert the lender was matched correctly
-    expect($application->loan->actual_lender_id)->toBeNull($lender->id);
-    expect($application->loan->other_lender_name)->toBe('Lender A, Lender B');
-});

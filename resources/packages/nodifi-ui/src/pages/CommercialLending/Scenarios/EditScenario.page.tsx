@@ -57,9 +57,9 @@ export const EditScenario = () => {
     useErrorBoundary: true,
   });
   const { data: availableScorecards } = useAvailableScorecards(application, scenarioId);
-  const { mutate: setPrimaryScenario, isLoading: isSetPrimaryScenarioLoading } = useSetPrimaryScenario();
+  const { mutate: setPrimaryScenario, isPending: isSetPrimaryScenarioLoading } = useSetPrimaryScenario();
 
-  const { mutate: updateScenario, isLoading: updateScenarioLoading } = useUpdateScenario();
+  const { mutate: updateScenario, isPending: updateScenarioLoading } = useUpdateScenario();
   const { mutate: deleteScenario } = useDeleteScenario();
   const { addNotification } = useNotifications();
 
@@ -113,6 +113,16 @@ export const EditScenario = () => {
   const { control, register, watch, handleSubmit, getValues } = methods;
 
   const isPrimary = useMemo(() => scenario?.isPrimary, [scenario]);
+
+  const canSetPrimaryScenario = useMemo(() => {
+    const funds = scenario?.sourcesOfAdditionalFunds ?? [];
+
+    if (funds.length === 0) return false;
+
+    const uniqueLenderCount = new Set(funds.map((fund) => fund.lender)).size;
+
+    return uniqueLenderCount === 1;
+  }, [scenario?.sourcesOfAdditionalFunds]);
 
   const handleSaveScenario = useCallback(() => {
     handleSubmit(
@@ -177,6 +187,15 @@ export const EditScenario = () => {
   );
 
   const handleUpdatePrimaryScenario = useCallback(() => {
+    if (!canSetPrimaryScenario) {
+      setError(
+        `Primary scenarios only allow for new funding or refinancing through a single lender. Any additional funds or updated facilities must also come from this sole lender if their proposed value isn't $0.`
+      );
+
+      openUpdatePrimaryScenarioDialog();
+      return;
+    }
+
     if (isPrimary) {
       handleSubmit(
         (data) => {
@@ -214,6 +233,7 @@ export const EditScenario = () => {
     scenarioId,
     application,
     setError,
+    canSetPrimaryScenario,
   ]);
 
   const handleSetPrimaryScenario = useCallback(() => {
@@ -228,10 +248,23 @@ export const EditScenario = () => {
           addNotification({ title: 'Primary scenario updated', severity: 'success' });
           navigate('../');
         },
-        onError: () => addNotification({ title: 'Failed to set primary scenario', severity: 'error' }),
+        onError: (errors) => {
+          closeSetPrimaryScenarioDialog();
+          setError(getServerError(errors));
+          openUpdatePrimaryScenarioDialog();
+        },
       }
     );
-  }, [setPrimaryScenario, navigate, closeSetPrimaryScenarioDialog, addNotification, application, scenarioId]);
+  }, [
+    setPrimaryScenario,
+    navigate,
+    closeSetPrimaryScenarioDialog,
+    addNotification,
+    application,
+    scenarioId,
+    setError,
+    openUpdatePrimaryScenarioDialog,
+  ]);
 
   const debouncedHandleSubmit = useMemo(
     () =>

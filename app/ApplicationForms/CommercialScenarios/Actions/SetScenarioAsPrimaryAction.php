@@ -35,10 +35,6 @@ class SetScenarioAsPrimaryAction
                 $lender = Lender::firstWhere('name', $lenderNames->first());
                 $loan->actual_lender_id = $lender ? $lender->id : null;
                 $loan->other_lender_name = $lender ? null : $lenderNames->first();
-            } else {
-                // Multiple or no lenders, use concatenated string
-                $loan->actual_lender_id = null;
-                $loan->other_lender_name = $lenderNames->implode(', ');
             }
 
             $loan->save();

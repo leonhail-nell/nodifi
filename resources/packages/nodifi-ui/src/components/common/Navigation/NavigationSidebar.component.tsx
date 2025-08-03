@@ -174,7 +174,7 @@ export const NavigationSidebar = () => {
 
   const exitApplicationTo = useMemo(() => {
     if (isCommercial) {
-      return `/v2/applications/${application?.guid}/entities`;
+      return `/v2/applications/${application?.guid}`;
     }
 
     return `/v2/applications/${application?.guid}/loan-details`;

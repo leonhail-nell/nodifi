@@ -4,6 +4,10 @@ use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\Lender;
 use App\User;
+use App\Models\Application\CommercialScenarioFacility;
+use App\Nodifi\Money\Money;
+use App\Enums\CommercialLending\Product;
+use App\Enums\CommercialLending\FacilityType;
 use Illuminate\Testing\Fluent\AssertableJson;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -50,6 +54,43 @@ it('can set a scenario as primary via api', function () {
         ->toEqual($scenario->total_amount_financed->toFloat());
 });
 
+it('validates a primary scenario with more than 1 lender set against any facilities', function () {
+    $user = User::factory()->create();
+    // Create an application with a loan
+    $application = Application::factory()->commercialLending()->withLoan()->owned($user)->create();
+
+    $this->actingAs($user);
+
+    $scenario = CommercialScenario::factory()
+        ->for($application)
+        ->withEntity()
+        ->withEntity()
+        ->create();
+
+    $scenario->commercialScenarioEntities()->first()->commercialScenarioFacilities()->save(CommercialScenarioFacility::make([
+        'key' => 'F1',
+        'type' => FacilityType::New,
+        'use_of_funds' => '',
+
+        'existing_product' => Product::Overdraft,
+        'proposed_lender' => 'ANZ',
+        'existing_lender' => 'ANZ',
+        'proposed_amount_financed' => Money::make(300000),
+        'proposed_has_manual_repayments_calculation' => true,
+        'proposed_manual_monthly_repayment' => Money::make(400000),
+    ]));
+
+    $scenario->save();
+
+    $response = $this->postJson(
+        route('api.v2.applications.forms.commercial-scenarios.set-primary', [
+            'application' => $application->guid,
+            'commercialScenario' =>$scenario->id,
+        ])
+    )->assertUnprocessable()
+        ->assertJsonValidationErrors('primary-scenarios');
+});
+
 it('updates the loan with lender information when setting a scenario as primary', function () {
     Passport::actingAs($this->resolveActor('admin'));
 
@@ -83,42 +124,6 @@ it('updates the loan with lender information when setting a scenario as primary'
     // Assert the loan's lender information has been updated correctly
     expect($application->loan->actual_lender_id)->toEqual($lender->id)
         ->and($application->loan->other_lender_name)->toBeNull();
-});
-
-it('handles multiple lenders when setting a scenario as primary', function () {
-    Passport::actingAs($this->resolveActor('admin'));
-
-    // Create an application with a loan
-    $application = Application::factory()->withLoan()->create();
-
-    // Create a scenario with an entity and multiple facilities
-    $scenario = CommercialScenario::factory()->withEntity()->create([
-        'application_id' => $application->id,
-        'is_primary' => false,
-    ]);
-
-    // Create additional facility for the entity
-    $entity = $scenario->commercialScenarioEntities->first();
-    $facilities = $entity->commercialScenarioFacilities;
-
-    // Update the facilities with different lenders
-    $facilities->first()->update(['proposed_lender' => 'Lender A']);
-    $facilities->last()->update(['proposed_lender' => 'Lender B']);
-
-    // Call the API endpoint to set the scenario as primary using route helper
-    $this->postJson(
-        route('api.v2.applications.forms.commercial-scenarios.set-primary', [
-            'application' => $application->guid,
-            'commercialScenario' => $scenario->id,
-        ])
-    )->assertSuccessful();
-
-    // Refresh the loan from the database
-    $application->loan->refresh();
-
-    // Assert the loan's lender information has been updated correctly
-    expect($application->loan->actual_lender_id)->toBeNull()
-        ->and($application->loan->other_lender_name)->toBe('Lender A, Lender B');
 });
 
 it('ensures only one scenario can be primary at a time', function () {

@@ -1,10 +1,11 @@
 import { Navigate, useParams } from 'react-router-dom';
 import { PageLoader } from '../../components';
-import { useApplication, useApplicationType } from '../../hooks';
+import { useApplication, useApplicationType, usePrimaryScenario } from '../../hooks';
 
 export const ApplicationLoader = () => {
   const { application: applicationGuid } = useParams();
   const { isLoading } = useApplication(applicationGuid);
+  const { isSuccess: isSuccessPrimaryScenario } = usePrimaryScenario(applicationGuid);
   const { isCommercial } = useApplicationType();
 
   if (isLoading) {
@@ -12,7 +13,7 @@ export const ApplicationLoader = () => {
   }
 
   if (isCommercial) {
-    return <Navigate to={'./entities'} />;
+    return <Navigate to={isSuccessPrimaryScenario ? './primary-scenario-details' : './entities'} />;
   }
 
   return <Navigate to={'./loan-details'} />;
