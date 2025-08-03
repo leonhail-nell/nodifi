@@ -12,7 +12,9 @@ import {
   TableContainer,
   TablePagination,
   TableRow,
+  Tooltip,
   Typography,
+  useMediaQuery,
 } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import { EnumsApplicationsListStatus, TypeOfEnumsApplicationsListStatus } from '@nodifi/types';
@@ -53,26 +55,32 @@ const ApplicationRow = memo(
 
     return (
       <TableRow onClick={() => onRowClick(application)}>
-        <TableCell>
+        <TableCell sx={{ maxWidth: 250 }}>
           <Stack direction={'row'} spacing={1} alignItems={'center'}>
             {application.isCoPilot && (
-              <Box
-                component={'img'}
-                maxWidth={16}
-                maxHeight={16}
-                src={`${import.meta.env.VITE_S3_URL}/img/copilot-icon.svg`}
-              />
+              <Tooltip title={'Co-Pilot Application'} placement={'top'}>
+                <Box
+                  component={'img'}
+                  maxWidth={16}
+                  maxHeight={16}
+                  src={`${import.meta.env.VITE_S3_URL}/img/copilot-icon.svg`}
+                />
+              </Tooltip>
             )}
-            {application.name}
+            <Typography noWrap>{application.name}</Typography>
           </Stack>
         </TableCell>
-        <TableCell>{application.owner?.name}</TableCell>
+        <TableCell sx={{ maxWidth: 150 }}>
+          <Typography noWrap>{application.owner?.name}</Typography>
+        </TableCell>
         <TableCell>{application.product}</TableCell>
         <TableCell>{application.statusStage}</TableCell>
         <TableCell>
-          {application.lender && (
-            <LenderLogo slug={application.lender.slug} name={application.lender.name} maxWidth={100} maxHeight={100} />
-          )}
+          <Stack direction={'row'} alignItems={'center'}>
+            {application.lender && (
+              <LenderLogo slug={application.lender.slug} name={application.lender.name} maxWidth={100} maxHeight={20} />
+            )}
+          </Stack>
         </TableCell>
         <TableCell align={'right'}>{application.requiredLoanAmount.currency}</TableCell>
         <TableCell>{application.createdAt ? format(application.createdAt, DateFormat.DAY_MONTH_YEAR) : ''}</TableCell>
@@ -213,6 +221,8 @@ export const ApplicationsList = ({
 
   const handleChipClick = useCallback((status: TypeOfEnumsApplicationsListStatus) => {
     setFilters((prevFilters) => {
+      setPage(1);
+
       const newStatuses = prevFilters.statuses?.value?.includes(status)
         ? [...(prevFilters.statuses?.value || [])].filter((s) => s !== status)
         : [...(prevFilters.statuses?.value || []), status];
@@ -230,6 +240,8 @@ export const ApplicationsList = ({
 
   const handleOwnerToggle = useCallback(() => {
     setFilters((prevFilters) => {
+      setPage(1);
+
       const currentUserId = currentUser?.user?.id || '';
       const newOwner = prevFilters.ownerUserFilter?.value?.includes(currentUserId)
         ? [...(prevFilters.ownerUserFilter?.value || [])].filter((s) => s !== currentUserId)
@@ -246,21 +258,22 @@ export const ApplicationsList = ({
     });
   }, [currentUser?.user?.id]);
 
-  const handleClear = useCallback(
-    () =>
-      setFilters((prevFilter) => ({
-        ...prevFilter,
-        ...DefaultApplicationFilters,
-      })),
-    []
-  );
+  const handleClear = useCallback(() => {
+    setPage(1);
+    setFilters((prevFilter) => ({
+      ...prevFilter,
+      ...DefaultApplicationFilters,
+    }));
+  }, []);
 
   const handleChangeFilter = useCallback(
-    (data: ApplicationFilter) =>
+    (data: ApplicationFilter) => {
+      setPage(1);
       setFilters((prevFilter) => ({
         ...prevFilter,
         ...data,
-      })),
+      }));
+    },
     [setFilters]
   );
 
@@ -276,26 +289,30 @@ export const ApplicationsList = ({
     [currentUser?.user?.id, filters.ownerUserFilter?.value]
   );
 
+  const isDesktop = useMediaQuery((theme) => theme.breakpoints.up('md'));
+
   const headCells: SortableHeadCell<SortableFields>[] = [
     {
       label: 'App Name',
-      props: { width: 282 },
     },
     {
       label: 'Assigned To',
     },
     {
       label: 'Product',
+      props: { sx: { minWidth: 200 } },
     },
     {
       label: 'Status & Stage',
+      props: { sx: { minWidth: 250 } },
     },
     {
       label: 'Lender',
+      props: { sx: { minWidth: 150 } },
     },
     {
       label: 'Required Amount',
-      props: { align: 'right' },
+      props: { align: 'right', sx: { minWidth: 150 } },
     },
     {
       id: 'created_at',
@@ -331,9 +348,15 @@ export const ApplicationsList = ({
           }
         />
       )}
-      <Stack direction={'row'} spacing={1} justifyContent={'space-between'} alignItems={'center'} py={2}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        spacing={1}
+        justifyContent={'space-between'}
+        alignItems={'flex-start'}
+        py={2}
+      >
         {statusChips && (
-          <Stack direction="row" spacing={1} sx={{ width: '100%', overflowX: 'auto' }}>
+          <Stack direction={'row'} spacing={1} sx={{ width: '100%', flexWrap: 'wrap' }}>
             {Object.values(EnumsApplicationsListStatus).map((status: TypeOfEnumsApplicationsListStatus) => (
               <Chip
                 key={`${status}-chip`}
@@ -362,7 +385,7 @@ export const ApplicationsList = ({
         )}
       </Stack>
 
-      <TableContainer sx={{ flex: 1 }}>
+      <TableContainer sx={{ flex: 1, maxHeight: { xs: '60vh', md: '70vh' } }}>
         <Table data-testid="application-list-table" stickyHeader>
           <SortableTableHead
             order={order}
@@ -400,27 +423,28 @@ export const ApplicationsList = ({
             )}
           </TableBody>
         </Table>
-        <TablePagination
-          count={total}
-          page={page - 1}
-          component="div"
-          onPageChange={(_, page: number) => setPage(page + 1)}
-          onRowsPerPageChange={(event) => setRowsPerPage(Number(event.target.value))}
-          rowsPerPage={perPage}
-          showFirstButton
-          showLastButton
-          slotProps={{
-            actions: {
-              nextButton: {
-                disabled: !hasNextPage,
-              },
-              previousButton: {
-                disabled: !hasPreviousPage,
-              },
-            },
-          }}
-        />
       </TableContainer>
+      <TablePagination
+        count={total}
+        page={page - 1}
+        component="div"
+        onPageChange={(_, page: number) => setPage(page + 1)}
+        onRowsPerPageChange={(event) => setRowsPerPage(Number(event.target.value))}
+        rowsPerPage={perPage}
+        showFirstButton={isDesktop}
+        showLastButton={isDesktop}
+        sx={{ borderTop: '1px solid', borderColor: 'grey.300' }}
+        slotProps={{
+          actions: {
+            nextButton: {
+              disabled: !hasNextPage,
+            },
+            previousButton: {
+              disabled: !hasPreviousPage,
+            },
+          },
+        }}
+      />
 
       <ChangeApplicationOwnerDialog
         application={selectedApplication?.guid || ''}

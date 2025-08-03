@@ -30,11 +30,13 @@ final class CreateApplicationRequest extends FormRequest
             ],
             'isForBusiness' => [
                 'required_if:applicationType,individual',
+                'exclude_if:applicationType,commercial,business',
                 'boolean',
             ],
             'productType' => [
                 'nullable',
                 'required_if:applicationType,individual,business',
+                'exclude_if:applicationType,commercial',
                 Rule::enum(ProductType::class),
                 Rule::in(ProductType::validFor(
                     applicationFormType: $type = $this->enum('applicationType', ApplicationFormType::class),

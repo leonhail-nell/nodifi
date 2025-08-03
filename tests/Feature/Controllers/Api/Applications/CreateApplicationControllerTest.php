@@ -217,4 +217,29 @@ describe(CreateApplicationController::class, function () {
         'Insurance Premium Funding' => ProductType::InsurancePremiumFunding,
         'Lease Novated Lease' => ProductType::LeaseNovatedLease,
     ]);
+
+    it('excludes the product type validation for commercial applications if provided in the payload', function () {
+        $this->actor = $this->resolveActor('user');
+
+        postJson(
+            uri: route('api.v2.applications.store'),
+            data: [
+                'applicationType' => ApplicationFormType::Commercial->value,
+                'assignTo' => $this->actor->id,
+                'productType' => ProductType::ChattelMortgageSSA->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->tap(function (TestResponse $response) {
+                expect($response)->toHaveDataStructure(ApplicationData::class);
+                expect($response->json())
+                    ->applicationFormType->toBe(ApplicationFormType::Commercial->value)
+                    ->isCommercial->toBeTrue();
+            });
+
+        expect(Application::query()->count())
+            ->toBeOne()
+            ->and(Application::query()->first())
+            ->applicationFormType->toBe(ApplicationFormType::Commercial);
+    });
 });

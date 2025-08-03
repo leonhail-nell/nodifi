@@ -43,7 +43,7 @@ export const CreateApplicationForm = () => {
         onSuccess: (application) => navigate(`/v2/applications/${application.guid}`),
         onError: () =>
           addNotification({
-            title: 'Failed to create referral',
+            title: 'Failed to create application',
             severity: 'error',
           }),
       });
