@@ -68,14 +68,14 @@ const headCells: readonly HeadCell[] = [
     width: 140,
   },
   {
-    id: 'amountFinanced',
-    label: 'Total Amount Financed',
+    id: 'commission',
+    label: 'Total Commission',
     align: 'right',
     width: 140,
   },
   {
-    id: 'commission',
-    label: 'Total Commission',
+    id: 'amountFinanced',
+    label: 'Total Amount Financed',
     align: 'right',
     width: 140,
   },
