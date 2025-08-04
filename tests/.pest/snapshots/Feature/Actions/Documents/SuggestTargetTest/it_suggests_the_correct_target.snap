@@ -1402,5 +1402,17 @@
     {
         "Rebate-zip-business-consumer": "Customer",
         "Rebate-zip-business-commercial": "Customer"
+    },
+    {
+        "Brokerage-finance-one-commercial-consumer": "Customer",
+        "Brokerage-finance-one-commercial-commercial": "Customer"
+    },
+    {
+        "Origination-finance-one-commercial-consumer": "Customer",
+        "Origination-finance-one-commercial-commercial": "Customer"
+    },
+    {
+        "Rebate-finance-one-commercial-consumer": "Customer",
+        "Rebate-finance-one-commercial-commercial": "Customer"
     }
 ]

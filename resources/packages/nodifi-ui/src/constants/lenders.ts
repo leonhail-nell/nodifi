@@ -66,6 +66,7 @@ export const LenderLogos = {
   WISR: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-wisr.png`,
   ZIP: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-zip.png`,
   TP24: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-trade_plus_24.png`,
+  'Finance One Commercial': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-finance-one-commercial.svg`,
 } as const;
 
 export const LenderLogosFromSlug: Record<string, string> = {
@@ -131,6 +132,7 @@ export const LenderLogosFromSlug: Record<string, string> = {
   wisr: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-wisr.png`,
   zip: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-zip.png`,
   'trade-plus-24': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-trade_plus_24.png`,
+  'finance-one-commercial': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-finance-one-commercial.svg`,
 } as const;
 
 export const LenderResultsLogo = {
@@ -213,6 +215,7 @@ export const LenderResultsLogo = {
   zip: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-zip.png`,
   zip_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-zip_white.png`,
   trade_plus_24: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-trade_plus_24.png`,
+  finance_one_commercial: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-finance-one-commercial.svg`,
 } as const;
 
 export const OtherLenderConnectorsLogo: Record<string, string> = {

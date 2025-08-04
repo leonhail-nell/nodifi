@@ -249,6 +249,8 @@ enum LenderSlug: string
 
     case ZipBusiness = 'zip-business';
 
+    case FinanceOneCommercial = 'finance-one-commercial';
+
     public function toApplicationLender(): Lender
     {
         return Lender::whereSlug($this->value)->first() ?: throw new RuntimeException("No lender for slug {$this->value}");

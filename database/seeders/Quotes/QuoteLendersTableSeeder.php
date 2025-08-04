@@ -518,6 +518,14 @@ class QuoteLendersTableSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
+            [
+                'id' => 68,
+                'name' => 'Finance One Commercial',
+                'logo_class' => 'lender-logo-finance-one-commercial',
+                'sf_lender_name' => 'Finance One',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
         ]);
     }
 }
