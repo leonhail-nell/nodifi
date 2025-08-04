@@ -69,7 +69,7 @@ const headCells: readonly HeadCell[] = [
   },
   {
     id: 'commission',
-    label: 'Total Commission',
+    label: 'Brokerage Inc GST',
     align: 'right',
     width: 140,
   },
