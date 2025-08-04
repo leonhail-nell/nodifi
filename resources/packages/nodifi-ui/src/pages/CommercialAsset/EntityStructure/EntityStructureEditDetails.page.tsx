@@ -24,3 +24,4 @@ export const EntityStructureEditDetails = ({ nextButtonProps }: EntityStructureE
     <RoleTreeEditBusinessDetails nextButtonProps={nextButtonProps} />
   );
 };
+export default EntityStructureEditDetails;

@@ -150,3 +150,4 @@ export const AddPrimaryBorrower = () => {
     </PageContainer>
   );
 };
+export default AddPrimaryBorrower;

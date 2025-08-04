@@ -1,15 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import Map from '@mui/icons-material/Map';
-import { Button, Stack, Typography } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
-  AccommodationExpenses,
-  BankStatementDataCard,
-  BankStatementsLoader,
-  EditAccommodationExpensesDrawer,
-  MonthlyLivingExpenses,
+  CommercialAssetExpensesIndexContent,
   PageActions,
   PageContainer,
   PageContent,
@@ -128,22 +122,6 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps }: ExpensesIndexP
     [open]
   );
 
-  const applicants = useMemo(() => {
-    if (node) {
-      return [node];
-    }
-
-    return [];
-  }, [node]);
-
-  const assignedTo = useMemo(() => {
-    if (node?.entity.id) {
-      return [node.entity.id];
-    }
-
-    return [];
-  }, [node?.entity.id]);
-
   const handleSave = useCallback(() => {
     if (!application || !node?.entity.id) return;
 
@@ -163,35 +141,15 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps }: ExpensesIndexP
         <PageTitle title="Expenses" />
       </PageHeader>
 
-      <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
-
-      <EditAccommodationExpensesDrawer applicants={applicants} assignedTo={assignedTo} expense={accommodationExpense} />
-
       <PageContent isLoading={isMonthlyLivingExpensesLoading}>
+        <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
         <FormProvider {...methods}>
-          <Stack spacing={2}>
-            <Stack spacing={2}>
-              <Typography variant="h4">Accommodation Expenses</Typography>
-
-              <AccommodationExpenses expenses={accommodationExpenses} onClickEditRow={handleEditAccommodationExpense} />
-            </Stack>
-
-            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-              <Typography variant="h4">Monthly Household Living Expenses</Typography>
-
-              <Link to={'./edit'}>
-                <Button variant="light" startIcon={<Map />}>
-                  Guided Form
-                </Button>
-              </Link>
-            </Stack>
-
-            <BankStatementsLoader>
-              <BankStatementDataCard monthlyLivingExpenses={monthlyLivingExpenses} />
-            </BankStatementsLoader>
-
-            <MonthlyLivingExpenses />
-          </Stack>
+          <CommercialAssetExpensesIndexContent
+            monthlyLivingExpenses={monthlyLivingExpenses}
+            accommodationExpenses={accommodationExpenses}
+            accommodationExpense={accommodationExpense}
+            onEditAccommodationExpense={handleEditAccommodationExpense}
+          />
         </FormProvider>
       </PageContent>
 
@@ -208,3 +166,4 @@ export const CommercialAssetExpensesIndex = ({ backButtonProps }: ExpensesIndexP
     </PageContainer>
   );
 };
+export default CommercialAssetExpensesIndex;

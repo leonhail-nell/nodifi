@@ -148,3 +148,4 @@ export const EntityStructureAddIndividualSpv = ({ backButtonProps }: EntityStruc
     </PageContainer>
   );
 };
+export default EntityStructureAddIndividualSpv;

@@ -122,3 +122,4 @@ export const AssetsAndLiabilitiesOverview = () => {
     </PageContainer>
   );
 };
+export default AssetsAndLiabilitiesOverview;

@@ -19,3 +19,4 @@ export const RoleTreeEditDetails = () => {
     <RoleTreeEditBusinessDetails nextButtonProps={{ to: '../financial-data' }} />
   );
 };
+export default RoleTreeEditDetails;

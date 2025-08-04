@@ -294,3 +294,4 @@ export const CommercialAssetExpensesWizard = ({ consumer = false }: { consumer?:
     </PageContainer>
   );
 };
+export default CommercialAssetExpensesWizard;

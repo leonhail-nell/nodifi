@@ -159,3 +159,4 @@ export const RoleTreeAddPerson = ({ backButtonProps }: RoleTreeAddPersonProps) =
     </PageContainer>
   );
 };
+export default RoleTreeAddPerson;

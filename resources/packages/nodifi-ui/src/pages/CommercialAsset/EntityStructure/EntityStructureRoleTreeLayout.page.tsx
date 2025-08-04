@@ -67,3 +67,4 @@ export const EntityStructureRoleTreeLayout = () => {
     </Stack>
   );
 };
+export default EntityStructureRoleTreeLayout;

@@ -26,3 +26,4 @@ export const CommercialAssetIncomesIndex = ({ nextButtonProps, backButtonProps }
     </PageContainer>
   );
 };
+export default CommercialAssetIncomesIndex;

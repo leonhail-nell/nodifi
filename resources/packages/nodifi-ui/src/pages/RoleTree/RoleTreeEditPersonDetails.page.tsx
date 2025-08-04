@@ -255,3 +255,4 @@ export const RoleTreeEditPersonDetailsPage = ({ nextButtonProps }: RoleTreeEditP
     </PageContainer>
   );
 };
+export default RoleTreeEditPersonDetailsPage;

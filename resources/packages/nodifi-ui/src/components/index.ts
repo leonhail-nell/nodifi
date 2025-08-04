@@ -456,6 +456,10 @@ export { ScenariosTable } from './CommercialLending/Scenarios/ScenariosTable.com
 // CommercialLending > root components
 export { CommercialLendingTable } from './CommercialLending/CommercialLendingTable.component';
 
+// Commercial Asset Components
+export { CommercialAssetExpensesIndexContent } from './CommercialAsset/CommercialAssetExpensesIndexContent.component';
+export { EditBusinessIncomeForm } from './CommercialAsset/EditBusinessIncomeForm.component';
+
 // Document Collection Components
 export { DocumentCollectionSubjectsList } from './DocumentCollection/DocumentCollectionSubjectsList.component';
 export { DocumentCollectionSubjectsListItem } from './DocumentCollection/DocumentCollectionSubjectsListItem.component';

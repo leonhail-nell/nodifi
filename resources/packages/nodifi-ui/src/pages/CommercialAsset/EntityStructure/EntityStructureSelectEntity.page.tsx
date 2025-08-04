@@ -38,3 +38,4 @@ export const EntityStructureSelectEntity = ({ backButtonProps }: EntityStructure
     </PageContainer>
   );
 };
+export default EntityStructureSelectEntity;

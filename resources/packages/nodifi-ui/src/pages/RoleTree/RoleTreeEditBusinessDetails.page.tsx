@@ -147,3 +147,4 @@ export const RoleTreeEditBusinessDetails = ({ nextButtonProps }: RoleTreeEditBus
     </PageContainer>
   );
 };
+export default RoleTreeEditBusinessDetails;

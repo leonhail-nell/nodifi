@@ -165,3 +165,4 @@ export const RoleTreeAddBusiness = ({ backButtonProps }: RoleTreeAddBusinessProp
     </PageContainer>
   );
 };
+export default RoleTreeAddBusiness;
