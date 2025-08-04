@@ -20,9 +20,7 @@ uses(TenantedTestCase::class, HasPayloads::class, MocksGuzzle::class);
 
 describe('Quote proxy payloads', function () {
     it('the v2 quote endpoint generates the same payload to the proxy as the v1 quote endpoint', function (array $payload, string $expectedQuotePayload) {
-        Lottery::alwaysWin();
-
-        config(['features.quotes.fetch_from_lightning' => true]);
+        config(['features.quotes.fetch_from_lightning' => false]);
 
         Date::setTestNow('2024-02-07');
 

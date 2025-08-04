@@ -238,6 +238,8 @@ it('throws when attempting to create a lender comparison for a personal loan app
 })->throws(QuoteException::class);
 
 it('correctly maps a quote setting from a commercial application', function (Application $application) {
+    config(['features.quotes.fetch_from_lightning' => false]);
+
     Date::setTestNow('2024-10-31 00:00:00');
 
     $applicationQuote = app(CreateApplicationQuote::class)->__invoke(
