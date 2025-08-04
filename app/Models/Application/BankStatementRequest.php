@@ -25,6 +25,7 @@ use Vinkla\Hashids\Facades\Hashids;
  * @property-read string $external_reference
  * @property-read bool $is_expired
  * @property-read bool $is_completed
+ * @property-read bool $is_void
  * @property-read \App\Models\Application\BankStatementCallback|null $callback
  */
 class BankStatementRequest extends Model
@@ -219,6 +220,15 @@ class BankStatementRequest extends Model
             ->filter()
             ->values()
             ->join('-')
+        );
+    }
+
+    protected function isVoid(): Attribute
+    {
+        return Attribute::get(fn () => $this->is_expired
+            || $this->is_revoked
+            || $this->is_completed
+            || $this->application?->isClosed()
         );
     }
 

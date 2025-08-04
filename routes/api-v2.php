@@ -28,7 +28,6 @@ use App\ApplicationForms\PreferencesAndPriorities\Controllers as PreferencesAndP
 use App\ApplicationForms\References\Controllers as References;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
 use App\BankStatements\Http\Controllers as BankStatements;
-use App\BankStatements\Http\Controllers\BankStatementsCallbackController;
 use App\BankStatements\Http\Middleware\BankStatementsBasicAuth;
 use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasController;
 use App\Calculators\BusinessActivityStatements\Controllers\DownloadBasController;
@@ -165,6 +164,15 @@ Route::group([], function () {
         Route::get('theme', GetPortalThemeController::class)->name('theme');
     });
 
+    Route::prefix('bank-statements')->name('bank-statements.')->group(function () {
+        Route::post('/callback', BankStatements\BankStatementsCallbackController::class)
+            ->middleware(BankStatementsBasicAuth::class)
+            ->name('callback');
+
+        Route::get('{hashId}/details', BankStatements\GetClientExperienceDetailsController::class)
+            ->name('details');
+    });
+
     Route::prefix('document-collection')->name('document-collection.')->group(function () {
         Route::get('{hashId}/details', DocumentCollection\GetClientExperienceDetailsController::class)
             ->name('details');
@@ -194,10 +202,6 @@ Route::middleware(['client', DefaultHeaders::class])->prefix('client')->name('cl
             ->middleware('client:'.Scope::SubmitLeads->value);
     });
 });
-
-Route::post('/bank-statements/callback', BankStatementsCallbackController::class)
-    ->middleware(BankStatementsBasicAuth::class)
-    ->name('bank-statements.callback');
 
 Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
 
