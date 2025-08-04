@@ -38,6 +38,7 @@ use Illuminate\Support\Str;
  * @property-read string $full_address
  * @property \App\Data\Groups\GroupSettingsData $settings
  * @property \Illuminate\Support\Collection<int, \App\Models\Application\Lender> $lendersForPrivacy
+ * @property-read string $crm_label
  */
 #[
     LodataIdentifier('Groups'),
@@ -419,6 +420,13 @@ class Group extends Model implements LodataReadonly
             ])->filter()->join(', '))
                 ->squish()
                 ->value()
+        );
+    }
+
+    protected function crmLabel(): Attribute
+    {
+        return Attribute::get(
+            fn () => $this->crm?->toLabel() ?: 'Nodifi'
         );
     }
 }

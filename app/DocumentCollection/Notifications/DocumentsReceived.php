@@ -47,7 +47,7 @@ class DocumentsReceived extends Notification
     {
         return (new MailMessage())
             ->from(config('mail.from.nodifi.address'), 'Documents Received')
-            ->subject("Documents Received | {$this->group->name}")
+            ->subject("Documents Received | {$this->group->crm_label}")
             ->markdown(
                 'mail.document-collection.documents-received',
                 $this->toArray()
