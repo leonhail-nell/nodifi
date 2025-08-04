@@ -1,41 +1,65 @@
 import { ChevronRightOutlined } from '@mui/icons-material';
 import { ListItem, ListItemButton, ListItemText, Stack, Typography } from '@mui/material';
-import { useCallback } from 'react';
+import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
+import {
+  DocumentCollectionEntityIdentificationItems,
+  DocumentCollectionEntityIncomeItems,
+  DocumentCollectionIndividualIdentificationItems,
+  DocumentCollectionIndividualIncomeItems,
+  DocumentCollectionType,
+  DocumentCollectionTypeOptions,
+  TypeOfDocumentCollectionType,
+} from '@nodifi/ui';
+import { useMemo } from 'react';
 
 interface DocumentCollectionSubjectsListItemProps {
-  label: string;
+  documentType: TypeOfDocumentCollectionType;
   subject: App.DocumentCollection.Data.Responses.SubjectData;
   onClick: (type: string, subject: string) => void;
-  options: string[];
-  disabled?: boolean;
+  noBorderBottom?: boolean;
 }
 
 export const DocumentCollectionSubjectsListItem = ({
-  label,
+  documentType,
   subject,
   onClick,
-  options,
-  disabled,
+  noBorderBottom,
 }: DocumentCollectionSubjectsListItemProps) => {
-  const getDocumentCount = useCallback((count: number) => {
-    if (count < 1) {
-      return '';
+  const documentName = useMemo(
+    () => DocumentCollectionTypeOptions.find((option) => option.value === documentType)?.label ?? '',
+    [documentType]
+  );
+
+  const documentOptions = useMemo(() => {
+    if (documentType === DocumentCollectionType.identification) {
+      return subject.isForBusiness
+        ? DocumentCollectionEntityIdentificationItems
+        : DocumentCollectionIndividualIdentificationItems;
     }
-    return count === 1 ? `${count} document` : `${count} documents`;
-  }, []);
+    if (documentType === DocumentCollectionType.income) {
+      return subject.isForBusiness ? DocumentCollectionEntityIncomeItems : DocumentCollectionIndividualIncomeItems;
+    }
+
+    return [DocumentCollectionEnumsDocumentType.Custom];
+  }, [subject.isForBusiness, documentType]);
+
+  const countRequestedDocuments = useMemo(
+    () => subject.requestedDocuments.filter((doc) => documentOptions.find((option) => option === doc.type)).length,
+    [subject.requestedDocuments, documentOptions]
+  );
 
   return (
-    <ListItem disablePadding divider>
-      <ListItemButton onClick={() => onClick('identification', subject.id)} dense disabled={disabled}>
+    <ListItem disablePadding divider={!noBorderBottom}>
+      <ListItemButton onClick={() => onClick('identification', subject.id)} dense sx={{ py: '7px' }}>
         <ListItemText>
           <Stack direction={'row'} spacing={1} alignItems={'start'} justifyContent={'space-between'}>
-            <Typography flexGrow={1}>{label}</Typography>
-            <Typography sx={{ color: (theme) => theme.palette.text.secondary }} noWrap>
-              {getDocumentCount(
-                subject.requestedDocuments.filter((doc) => options.find((option) => option === doc.type)).length
-              )}
+            <Typography flexGrow={1}>{documentName}</Typography>
+            <Typography color="textSecondary" noWrap display={'flex'} alignItems={'center'} gap={1}>
+              {countRequestedDocuments > 1
+                ? `${countRequestedDocuments} documents`
+                : `${countRequestedDocuments} document`}
+              <ChevronRightOutlined />
             </Typography>
-            <ChevronRightOutlined />
           </Stack>
         </ListItemText>
       </ListItemButton>

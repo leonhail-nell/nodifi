@@ -164,6 +164,7 @@ export const DocumentCollectionRequestsTabPanels = ({
                         fieldId={'document'}
                         label={''}
                         error={!!errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.name}
+                        disableHelperText={!errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.name}
                         errorMessage={errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.name?.message}
                         renderField={(error) => (
                           <TextField
@@ -176,17 +177,13 @@ export const DocumentCollectionRequestsTabPanels = ({
                       <FieldWrapper
                         fieldId={'description'}
                         label={''}
-                        error={!!errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.description}
-                        errorMessage={
-                          errors?.subjects?.[index]?.requestedDocuments?.[customIndex]?.description?.message
-                        }
-                        renderField={(error) => (
+                        disableHelperText
+                        renderField={() => (
                           <TextField
                             placeholder="Description"
                             {...register(`subjects.${index}.requestedDocuments.${customIndex}.description`)}
                             multiline
                             rows={2}
-                            error={error}
                           />
                         )}
                       />

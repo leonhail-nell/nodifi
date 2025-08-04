@@ -1,12 +1,15 @@
 import { List, Stack, Typography } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import {
-  DocumentCollectionSubjectsIdentificationOptions,
-  DocumentCollectionSubjectsIncomeOptions,
+  DocumentCollectionEntityIdentificationItems,
+  DocumentCollectionEntityIncomeItems,
+  DocumentCollectionIndividualIdentificationItems,
+  DocumentCollectionIndividualIncomeItems,
   DocumentCollectionSubjectsListItem,
   DocumentCollectionType,
   DocumentCollectionTypeOptions,
 } from '@nodifi/ui';
+import { useCallback } from 'react';
 
 interface DocumentCollectionSubjectsListProps {
   subjects: App.DocumentCollection.Data.Responses.SubjectData[];
@@ -14,54 +17,44 @@ interface DocumentCollectionSubjectsListProps {
 }
 
 export const DocumentCollectionSubjectsList = ({ subjects, onClick }: DocumentCollectionSubjectsListProps) => {
+  const availableDocumentTypes = useCallback((subject: App.DocumentCollection.Data.Responses.SubjectData) => {
+    return DocumentCollectionTypeOptions.filter(
+      (type) =>
+        subject.requestedDocuments.filter((doc) => {
+          if (type.value === DocumentCollectionType.identification) {
+            return [
+              ...(subject.isForBusiness
+                ? DocumentCollectionEntityIdentificationItems
+                : DocumentCollectionIndividualIdentificationItems),
+            ].find((option) => option === doc.type);
+          }
+          if (type.value === DocumentCollectionType.income) {
+            return [
+              ...(subject.isForBusiness
+                ? DocumentCollectionEntityIncomeItems
+                : DocumentCollectionIndividualIncomeItems),
+            ].find((option) => option === doc.type);
+          }
+          return DocumentCollectionEnumsDocumentType.Custom === doc.type;
+        }).length
+    );
+  }, []);
+
   return (
     <Stack spacing={2}>
       {subjects.map((subject) => (
         <Stack spacing={2} key={subject.id}>
           <Typography variant="h4">{subject.name}</Typography>
           <List>
-            <DocumentCollectionSubjectsListItem
-              label={
-                DocumentCollectionTypeOptions.find((option) => option.value === DocumentCollectionType.identification)
-                  ?.label ?? ''
-              }
-              onClick={() => onClick(DocumentCollectionType.identification, subject.id)}
-              subject={subject}
-              options={[...DocumentCollectionSubjectsIdentificationOptions]}
-              disabled={
-                !subject.requestedDocuments.filter((doc) =>
-                  DocumentCollectionSubjectsIdentificationOptions.find((option) => option === doc.type)
-                ).length
-              }
-            />
-            <DocumentCollectionSubjectsListItem
-              label={
-                DocumentCollectionTypeOptions.find((option) => option.value === DocumentCollectionType.income)?.label ??
-                ''
-              }
-              onClick={() => onClick(DocumentCollectionType.income, subject.id)}
-              subject={subject}
-              options={[...DocumentCollectionSubjectsIncomeOptions]}
-              disabled={
-                !subject.requestedDocuments.filter((doc) =>
-                  DocumentCollectionSubjectsIncomeOptions.find((option) => option === doc.type)
-                ).length
-              }
-            />
-            <DocumentCollectionSubjectsListItem
-              label={
-                DocumentCollectionTypeOptions.find((option) => option.value === DocumentCollectionType.custom)?.label ??
-                ''
-              }
-              onClick={() => onClick(DocumentCollectionType.custom, subject.id)}
-              subject={subject}
-              options={[DocumentCollectionEnumsDocumentType.Custom]}
-              disabled={
-                !subject.requestedDocuments.filter((doc) =>
-                  [DocumentCollectionEnumsDocumentType.Custom].find((option) => option === doc.type)
-                ).length
-              }
-            />
+            {availableDocumentTypes(subject).map((option, index) => (
+              <DocumentCollectionSubjectsListItem
+                key={`${subject.id}-${option.value}`}
+                onClick={() => onClick(option.value, subject.id)}
+                subject={subject}
+                documentType={option.value}
+                noBorderBottom={index === availableDocumentTypes(subject).length - 1}
+              />
+            ))}
           </List>
         </Stack>
       ))}

@@ -3,7 +3,7 @@ import { Collapse, IconButton, TableBody, TableCell, Typography } from '@mui/mat
 import { t } from '@nodifi/i18n';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import { LayoutGrid, UploadDocument } from '@nodifi/ui';
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Motion } from '../common/Motion';
 import { StyledTableRow } from '../Tables/StyledTableRow.component';
 
@@ -22,20 +22,28 @@ export const DocumentCollectionUploadTableRow = ({
   document,
   noBorderBottom,
 }: DocumentCollectionUploadTableRowProps) => {
-  const [open, setOpen] = useState<number[]>([]);
+  const [open, setOpen] = useState(true);
   const [fileCount, setFileCount] = useState(0);
-
-  const handleClick = useCallback(
-    (docId: number) => {
-      setOpen((prev) => (prev.includes(docId) ? prev.filter((id) => id !== docId) : [...prev, docId]));
-    },
-    [setOpen]
-  );
 
   const documentName = useMemo(
     () => (document.type === DocumentCollectionEnumsDocumentType.Custom ? document.name : document.type),
     [document]
   );
+
+  const documentDescription = useMemo(() => {
+    if (document.type === DocumentCollectionEnumsDocumentType.Custom) {
+      return document.description;
+    }
+    if (
+      isForBusiness &&
+      (document.type === DocumentCollectionEnumsDocumentType.TaxReturn ||
+        document.type === DocumentCollectionEnumsDocumentType.CertifiedTrustDeed)
+    ) {
+      return t(`entity.${document.type}`, { ns: 'documentCollection' });
+    }
+
+    return t(`individual.${document.type}`, { ns: 'documentCollection' });
+  }, [document.type, document.description, isForBusiness]);
 
   return (
     <TableBody>
@@ -51,10 +59,10 @@ export const DocumentCollectionUploadTableRow = ({
             size={'small'}
             onClick={(e) => {
               e.stopPropagation();
-              handleClick(document.id);
+              setOpen(!open);
             }}
           >
-            <Motion type="rotate" animate={open.includes(document.id)}>
+            <Motion type="rotate" animate={open}>
               <ExpandMoreOutlined fontSize={'small'} />
             </Motion>
           </IconButton>
@@ -62,12 +70,10 @@ export const DocumentCollectionUploadTableRow = ({
       </StyledTableRow>
       <StyledTableRow noCursor noHover noBorderBottom={noBorderBottom}>
         <TableCell colSpan={3} sx={{ p: '0 !important' }}>
-          <Collapse in={open.includes(document.id)} timeout="auto" unmountOnExit={false}>
+          <Collapse in={open} timeout="auto" unmountOnExit={false}>
             <LayoutGrid breakPoints={{ xs: 12, md: 6 }} rowSpacing={3} columnSpacing={3} mb={2}>
               <Typography whiteSpace={'pre-line'} color="textSecondary">
-                {document.type === DocumentCollectionEnumsDocumentType.Custom
-                  ? document.description
-                  : t(document.type, { ns: 'documentCollection' })}
+                {documentDescription}
               </Typography>
               <UploadDocument
                 id={document.id}

@@ -5,5 +5,5 @@
  * @returns - Returns true if the provided string is a valid email
  */
 export function isValidEmail(value: string) {
-  return /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(value);
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value);
 }

@@ -24,18 +24,17 @@ export const DocumentCollectionUploadTable = ({
 }: DocumentCollectionUploadTableProps) => {
   const documentTypes = useMemo(() => {
     if (documentType === DocumentCollectionType.identification) {
-      return [
-        ...DocumentCollectionEntityIdentificationOptions,
-        ...DocumentCollectionIndividualIdentificationOptions,
-      ].map((doc) => doc.value);
+      return subject.isForBusiness
+        ? DocumentCollectionEntityIdentificationOptions.map((doc) => doc.value)
+        : DocumentCollectionIndividualIdentificationOptions.map((doc) => doc.value);
     } else if (documentType === DocumentCollectionType.income) {
-      return [...DocumentCollectionEntityIncomeOptions, ...DocumentCollectionIndividualIncomeOptions].map(
-        (doc) => doc.value
-      );
+      return subject.isForBusiness
+        ? DocumentCollectionEntityIncomeOptions.map((doc) => doc.value)
+        : DocumentCollectionIndividualIncomeOptions.map((doc) => doc.value);
     } else {
       return [DocumentCollectionEnumsDocumentType.Custom];
     }
-  }, [documentType]);
+  }, [documentType, subject.isForBusiness]);
 
   const requestedDocuments = useMemo(() => {
     return subject.requestedDocuments.filter((doc) => {

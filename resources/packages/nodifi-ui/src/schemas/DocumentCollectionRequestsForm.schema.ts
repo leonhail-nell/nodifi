@@ -17,13 +17,6 @@ const documentRequestFormSchema = z
           path: ['name'],
         });
       }
-      if (!value.description) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: 'Description is required',
-          path: ['description'],
-        });
-      }
     }
   });
 

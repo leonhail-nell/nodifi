@@ -80,10 +80,10 @@ export const UploadDocument = ({
             justifyContent: 'center',
             padding: 1,
             cursor: 'pointer',
-            borderRadius: 2,
+            borderRadius: '4px',
             borderWidth: 2,
             borderStyle: 'dashed',
-            borderColor: theme.palette.primary.main,
+            borderColor: theme.palette.info.main,
             transition: '0.25s all',
           })}
         >
@@ -103,7 +103,7 @@ export const UploadDocument = ({
             }}
             onChange={handleChange}
           />
-          <Typography display={'flex'} alignItems={'center'} gap={1} variant="body2" color="primary">
+          <Typography display={'flex'} alignItems={'center'} gap={1} variant="body2" color="info">
             <Add /> Add Files
           </Typography>
         </Box>

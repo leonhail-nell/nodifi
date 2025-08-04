@@ -6,7 +6,16 @@ import PrivacyTipOutlinedIcon from '@mui/icons-material/PrivacyTipOutlined';
 import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined';
 import SwapHoriz from '@mui/icons-material/SwapHoriz';
 import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
-import { CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem, MenuItemProps } from '@mui/material';
+import {
+  CircularProgress,
+  ListItemIcon,
+  ListItemText,
+  Menu,
+  MenuItem,
+  MenuItemProps,
+  Stack,
+  Tooltip,
+} from '@mui/material';
 import { EnablementEnumsComplianceDocumentType, EnumsCrm, NodifiEnumApplicantType } from '@nodifi/types';
 import { MouseEvent, ReactElement, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -36,6 +45,7 @@ type ApplicationHeaderMenuAction = Pick<MenuItemProps, 'onClick' | 'disabled' | 
   label: string;
   icon: ReactElement;
   listItemSx?: MenuItemProps['sx'];
+  tooltip?: string;
 };
 
 export const ApplicationHeaderMenu = ({
@@ -242,6 +252,10 @@ export const ApplicationHeaderMenu = ({
               label: 'Client Document Request',
               onClick: handleClientDocumentRequest,
               icon: <UploadFileOutlinedIcon />,
+              disabled: applicationData?.applicationUserContext?.isDocumentCollectionDisabled,
+              ...(applicationData?.applicationUserContext?.isDocumentCollectionDisabled
+                ? { tooltip: 'Application status is Closed' }
+                : {}),
             },
           ]
         : []),
@@ -328,6 +342,7 @@ export const ApplicationHeaderMenu = ({
     applicationData?.applicationUserContext?.isBankStatementsDisabled,
     applicationData?.applicationUserContext?.isDocumentCollectionAvailable,
     applicationData?.applicationUserContext?.isCoPilotReferredBy,
+    applicationData?.applicationUserContext?.isDocumentCollectionDisabled,
     applicationData?.complianceDocumentType,
     applicationData?.loan?.financeForBusiness,
     applicationData?.crm,
@@ -364,10 +379,14 @@ export const ApplicationHeaderMenu = ({
         }}
       >
         {applicationHeaderMenuActions.map((action, index) => (
-          <MenuItem key={index} onClick={action.onClick} disabled={action.disabled} divider={action.divider}>
-            <ListItemIcon sx={{ color: 'text.secondary' }}>{action.icon}</ListItemIcon>
-            <ListItemText sx={action.listItemSx}>{action.label}</ListItemText>
-          </MenuItem>
+          <Tooltip title={action.tooltip} placement="auto" arrow key={index}>
+            <Stack component={'li'}>
+              <MenuItem onClick={action.onClick} disabled={action.disabled} divider={action.divider} component={`span`}>
+                <ListItemIcon sx={{ color: 'text.secondary' }}>{action.icon}</ListItemIcon>
+                <ListItemText sx={action.listItemSx}>{action.label}</ListItemText>
+              </MenuItem>
+            </Stack>
+          </Tooltip>
         ))}
       </Menu>
 

@@ -100,6 +100,10 @@ export const DocumentCollectionRequestsDrawer = () => {
   const sendToOptions = useMemo(
     () =>
       recipientData?.reduce<ClientDocumentRequestSendToOptionsType[]>((acc, person) => {
+        if (!person.phone && !person.email) {
+          acc.push(person);
+          return acc;
+        }
         if (person.id === person.name) {
           acc.push({
             ...person,
@@ -292,7 +296,6 @@ export const DocumentCollectionRequestsDrawer = () => {
             <Stack flex={1}>
               <DocumentCollectionRequestsRecipientField
                 onChange={() => {
-                  handleResetConfiguration();
                   setSelectedExistingRequest(null);
                 }}
                 options={sendToOptions ?? []}

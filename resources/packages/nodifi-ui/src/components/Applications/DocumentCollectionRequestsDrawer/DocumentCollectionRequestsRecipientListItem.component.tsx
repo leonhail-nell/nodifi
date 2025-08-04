@@ -6,6 +6,7 @@ import { Box, ListItem, ListItemIcon, ListItemProps, ListItemText, Stack, Typogr
 interface DocumentCollectionRequestsRecipientListItemProps extends ListItemProps {
   email?: string;
   phone?: string;
+  isExternal?: boolean;
   hasRequestsViaEmail?: boolean;
   hasRequestsViaPhone?: boolean;
 }
@@ -13,11 +14,12 @@ interface DocumentCollectionRequestsRecipientListItemProps extends ListItemProps
 export const DocumentCollectionRequestsRecipientListItem = ({
   email,
   phone,
+  isExternal,
   hasRequestsViaEmail,
   hasRequestsViaPhone,
   ...rest
 }: DocumentCollectionRequestsRecipientListItemProps) => {
-  if (!email && !phone) return;
+  if (isExternal) return;
 
   return (
     <ListItem {...rest}>
@@ -61,6 +63,7 @@ export const DocumentCollectionRequestsRecipientListItem = ({
                 )}
               </Box>
             )}
+            {!email && !phone && <Typography>No phone or email address entered.</Typography>}
           </Box>
         }
       />

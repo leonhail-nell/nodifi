@@ -1,5 +1,5 @@
 import { Autocomplete, createFilterOptions, FilterOptionsState, List, TextField, Typography } from '@mui/material';
-import { Children, cloneElement, isValidElement, useCallback, useMemo } from 'react';
+import { Children, cloneElement, isValidElement, useMemo } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
 import { DocumentCollectionRequestsFormSchemaType } from '../../../schemas';
 import { ClientDocumentRequestSendToOptionsType } from '../../../types';
@@ -39,16 +39,13 @@ export const DocumentCollectionRequestsRecipientField = ({
         filtered.push({
           id: params.inputValue,
           name: `Send to "${params.inputValue}"`,
+          isExternal: true,
         });
       }
 
       return filtered;
     };
   }, []);
-
-  const handleChange = useCallback(() => {
-    onChange();
-  }, [onChange]);
 
   return (
     <FieldWrapper
@@ -60,10 +57,11 @@ export const DocumentCollectionRequestsRecipientField = ({
         <Controller
           control={control}
           name={'recipient'}
-          render={({ field: { ref, onChange, value, ...field } }) => (
+          render={({ field: { ref, onChange: handleChange, value, ...field } }) => (
             <Autocomplete
               id={id}
               freeSolo
+              forcePopupIcon
               disableClearable
               groupBy={(option) => option.name}
               getOptionLabel={(option) => {
@@ -71,27 +69,29 @@ export const DocumentCollectionRequestsRecipientField = ({
                 return option.phone ? `${option.name} - ${option.phone}` : `${option.name} - ${option.email}`;
               }}
               onChange={(_, data) => {
-                onChange(typeof data === 'string' ? data : data.id);
+                handleChange(typeof data === 'string' ? data : data.id);
                 setValue('isExternal', false);
                 setValue('sendToPhone', typeof data !== 'string' && !!data.phone);
-                handleChange();
+                onChange();
               }}
               onInputChange={(_, inputValue, reason) => {
                 if (reason === 'input') {
-                  onChange(inputValue);
+                  handleChange(inputValue);
                   setValue('isExternal', true);
                   setValue('sendToPhone', isValidAustralianMobileNumber(inputValue));
-                  handleChange();
+                  onChange();
                 }
               }}
               value={options?.find((o) => o.id === value && sendToPhoneValue === !!o.phone) ?? value}
               options={options ?? []}
+              getOptionDisabled={(option) => !option.email && !option.phone}
               filterOptions={sendToFilterOptions}
               renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
               renderOption={(props, option) => (
                 <DocumentCollectionRequestsRecipientListItem
                   phone={option.phone}
                   email={option.email}
+                  isExternal={option.isExternal}
                   {...props}
                   hasRequestsViaEmail={option.hasRequestsViaEmail}
                   hasRequestsViaPhone={option.hasRequestsViaPhone}

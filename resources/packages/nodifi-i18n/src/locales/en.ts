@@ -470,21 +470,34 @@ export default {
     adjectives: state.stateAdjectives,
   },
   documentCollection: {
-    [DocumentCollectionEnumsDocumentType.DriversLicense]:
-      "Include the front and back of the driver's licence, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
-    [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]: "-",
-    [DocumentCollectionEnumsDocumentType.Medicare]:
-      "Front of the Medicare Card, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
-    [DocumentCollectionEnumsDocumentType.NoticeOfAssessment]: "-",
-    [DocumentCollectionEnumsDocumentType.Passport]:
-      "Colour copy of the details page of passport including the photograph of the individual.",
-    [DocumentCollectionEnumsDocumentType.Payslip]: "-",
-    [DocumentCollectionEnumsDocumentType.ProofOfAgeCard]: "-",
-    [DocumentCollectionEnumsDocumentType.RentalIncome]: "-",
-    [DocumentCollectionEnumsDocumentType.SelfieID]:
-      "As we have not met you face to face we are required by law to verify your identification.\r\n\r\n Please upload an image of yourself holding one of your photographic ID documents where both yourself and the ID are visible with the details on the document readable.\r\n\r\n Note: Before settlement the lender may require you to provide additional ID documents certified by a registered third party. Instructions on this process will be provided if required before settlement.",
-    [DocumentCollectionEnumsDocumentType.TaxReturn]: "-",
-    [DocumentCollectionEnumsDocumentType.VisaDocumentation]:
-      "Visa Grant / VEVO documentation downloaded from the Department of Home Affairs (ImmiAccount).\n• VISA Approval Date\n• VISA Expiry Date\n• VISA Conditions",
+    individual: {
+      [DocumentCollectionEnumsDocumentType.DriversLicense]:
+        "Include the front and back of the driver's licence, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
+      [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]: "-",
+      [DocumentCollectionEnumsDocumentType.Medicare]:
+        "Front of the Medicare Card, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
+      [DocumentCollectionEnumsDocumentType.NoticeOfAssessment]:
+        "Most recent Notice of Assessment (NOA) generated from the Australian Taxation Office.",
+      [DocumentCollectionEnumsDocumentType.Passport]:
+        "Colour copy of the details page of passport including the photograph of the individual.",
+      [DocumentCollectionEnumsDocumentType.Payslip]:
+        "Two most recent, consecutive payslips for all current employment income",
+      [DocumentCollectionEnumsDocumentType.ProofOfAgeCard]:
+        "Front of the Proof of Age Card, please ensure the image is clear and readable, free of glare and all 4 corners of the ID is visible.",
+      [DocumentCollectionEnumsDocumentType.RentalIncome]:
+        "Please provide evidence of rental income prepared by your rental agent.",
+      [DocumentCollectionEnumsDocumentType.SelfieID]:
+        "As we have not met you face to face we are required by law to verify your identification.\r\n\r\n Please upload an image of yourself holding one of your photographic ID documents where both yourself and the ID are visible with the details on the document readable.\r\n\r\n Note: Before settlement the lender may require you to provide additional ID documents certified by a registered third party. Instructions on this process will be provided if required before settlement.",
+      [DocumentCollectionEnumsDocumentType.TaxReturn]:
+        "Two most recent personal tax returns, prepared by an accountant.",
+      [DocumentCollectionEnumsDocumentType.VisaDocumentation]:
+        "Visa Grant / VEVO documentation downloaded from the Department of Home Affairs (ImmiAccount).\n• VISA Approval Date\n• VISA Expiry Date\n• VISA Conditions",
+    },
+    entity: {
+      [DocumentCollectionEnumsDocumentType.TaxReturn]:
+        "Two most recent personal tax returns, prepared by an accountant.\r\n\r\n Please ensure the following is details for your accountant is included on the uploaded document:\r\n \n• Accountant's name \n• Best contact phone number \n• Email address \n• Business name",
+      [DocumentCollectionEnumsDocumentType.CertifiedTrustDeed]:
+        "Please upload the following business structure verification documents:\r\n Cover page, schedule page, execution page, and deed of amendment (if applicable) certified by an acceptable certifier \r\n \nAcceptable certifiers include:\n• Justice of the Peace\n• Police Officer\n• Pharmacist\n• Chartered practicing accountant",
+    },
   },
 } as const;

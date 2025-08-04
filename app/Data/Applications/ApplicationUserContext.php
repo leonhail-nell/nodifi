@@ -20,6 +20,7 @@ class ApplicationUserContext extends Data
         public bool $isBankStatementsAvailable,
         public bool $isBankStatementsDisabled,
         public bool $isDocumentCollectionAvailable,
+        public bool $isDocumentCollectionDisabled,
         public bool $canUpdateApplicationOwner = false,
     ) {}
 
@@ -36,6 +37,7 @@ class ApplicationUserContext extends Data
             isDocumentCollectionAvailable: (! $application->isCoPilot())
                 && $application->application_form_type !== ApplicationFormType::Commercial
                 && $user->features()->active(DocumentCollection::class),
+            isDocumentCollectionDisabled: $application->isClosed(),
             canUpdateApplicationOwner: is_null($application->group?->crm)
                 && User::query()
                     ->active()

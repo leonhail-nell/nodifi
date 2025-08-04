@@ -2,8 +2,10 @@ import { paths } from '@/routes/paths';
 import { Button, Stack } from '@mui/material';
 import { DocumentCollectionEnumsDocumentType } from '@nodifi/types';
 import {
-  DocumentCollectionSubjectsIdentificationOptions,
-  DocumentCollectionSubjectsIncomeOptions,
+  DocumentCollectionEntityIdentificationItems,
+  DocumentCollectionEntityIncomeItems,
+  DocumentCollectionIndividualIdentificationItems,
+  DocumentCollectionIndividualIncomeItems,
   DocumentCollectionType,
   DocumentCollectionTypeOptions,
   DocumentCollectionUploadTable,
@@ -47,10 +49,18 @@ const ViewDocumentCollectionUpload = () => {
     }
     return {
       [DocumentCollectionType.identification]: selectedSubject.requestedDocuments.some((doc) =>
-        DocumentCollectionSubjectsIdentificationOptions.find((option) => option === doc.type)
+        [
+          ...(selectedSubject.isForBusiness
+            ? DocumentCollectionEntityIdentificationItems
+            : DocumentCollectionIndividualIdentificationItems),
+        ].find((option) => option === doc.type)
       ),
       [DocumentCollectionType.income]: selectedSubject.requestedDocuments.some((doc) =>
-        DocumentCollectionSubjectsIncomeOptions.find((option) => option === doc.type)
+        [
+          ...(selectedSubject.isForBusiness
+            ? DocumentCollectionEntityIncomeItems
+            : DocumentCollectionIndividualIncomeItems),
+        ].find((option) => option === doc.type)
       ),
       [DocumentCollectionType.custom]: selectedSubject.requestedDocuments.some(
         (doc) => doc.type === DocumentCollectionEnumsDocumentType.Custom
@@ -102,6 +112,7 @@ const ViewDocumentCollectionUpload = () => {
           {!!nextDocumentType && (
             <Stack alignItems={'center'}>
               <Button
+                color="info"
                 variant={'light'}
                 onClick={() =>
                   navigate(paths.documentCollection.request.subjects.href(hashId, subject, nextDocumentType.value))

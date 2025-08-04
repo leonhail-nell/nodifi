@@ -16,9 +16,7 @@ abstract class PersistDocumentCollectionRequestsRequest extends FormRequest
     public function withValidator(Validator $validator): void
     {
         $this->requireFieldForCustomDocument($validator, 'individuals.*.requestedDocuments.*.name');
-        $this->requireFieldForCustomDocument($validator, 'individuals.*.requestedDocuments.*.description');
         $this->requireFieldForCustomDocument($validator, 'entities.*.requestedDocuments.*.name');
-        $this->requireFieldForCustomDocument($validator, 'entities.*.requestedDocuments.*.description');
     }
 
     /**

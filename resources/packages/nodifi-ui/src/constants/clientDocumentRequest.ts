@@ -87,21 +87,25 @@ export const DocumentCollectionEntityIncomeOptions = [
   },
 ] as const;
 
-export const DocumentCollectionSubjectsIdentificationOptions = [
+export const DocumentCollectionIndividualIdentificationItems = [
   DocumentCollectionEnumsDocumentType.DriversLicense,
   DocumentCollectionEnumsDocumentType.Passport,
   DocumentCollectionEnumsDocumentType.Medicare,
   DocumentCollectionEnumsDocumentType.ProofOfAgeCard,
   DocumentCollectionEnumsDocumentType.SelfieID,
   DocumentCollectionEnumsDocumentType.VisaDocumentation,
+] as const;
+
+export const DocumentCollectionEntityIdentificationItems = [
   DocumentCollectionEnumsDocumentType.CertifiedTrustDeed,
 ] as const;
 
-export const DocumentCollectionSubjectsIncomeOptions = [
+export const DocumentCollectionIndividualIncomeItems = [
   DocumentCollectionEnumsDocumentType.TaxReturn,
   DocumentCollectionEnumsDocumentType.Payslip,
   DocumentCollectionEnumsDocumentType.RentalIncome,
-  DocumentCollectionEnumsDocumentType.TaxReturn,
   DocumentCollectionEnumsDocumentType.NoticeOfAssessment,
   DocumentCollectionEnumsDocumentType.CertifiedTrustDeed,
 ] as const;
+
+export const DocumentCollectionEntityIncomeItems = [DocumentCollectionEnumsDocumentType.TaxReturn] as const;

@@ -387,7 +387,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
             ]
         )
             ->assertUnprocessable()
-            ->assertValidationFields('individuals.0.requestedDocuments.0.name', 'individuals.0.requestedDocuments.0.description');
+            ->assertValidationFields('individuals.0.requestedDocuments.0.name');
     });
 
     it('fails to update a document collection request when custom document is missing name', function () {
@@ -428,7 +428,7 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
             ->assertValidationFields('individuals.0.requestedDocuments.0.name');
     });
 
-    it('fails to update a document collection request when custom document is missing description', function () {
+    it('updates a document collection request even if custom document is missing description', function () {
         Passport::actingAs($this->resolveActor('user'));
 
         $application = Application::factory()
@@ -462,7 +462,6 @@ describe(UpdateDocumentCollectionRequestsController::class, function () {
                 ],
             ]
         )
-            ->assertUnprocessable()
-            ->assertValidationFields('individuals.0.requestedDocuments.0.description');
+            ->assertOk();
     });
 });
