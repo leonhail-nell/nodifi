@@ -10,6 +10,7 @@ import { IdInformationDefaultValues, Modal } from '../../../constants';
 import {
   useApplicants,
   useChangePersonRole,
+  useCurrentUser,
   useDeleteAddress,
   useModal,
   usePerson,
@@ -20,6 +21,7 @@ import {
 import { useNotifications } from '../../../providers';
 import { editPersonDetailsSchema, EditPersonDetailsSchemaType } from '../../../schemas';
 import { EquifaxApplyPersonData } from '../../../types';
+import { generatePersonData } from '../../../utils';
 import { AddressHistory } from '../../Blocks/People/AddressHistory.component';
 import { CitizenshipInformation } from '../../Blocks/People/CitizenshipInformation.component';
 import { CopyApplicantAddressHistoryDrawer } from '../../Blocks/People/CopyApplicantAddressHistoryDrawer.component';
@@ -30,6 +32,7 @@ import { EditAddressDrawer } from '../../Blocks/People/EditAddressDrawer.compone
 import { IdInformation } from '../../Blocks/People/IdInformation.component';
 import { PeopleDetails } from '../../Blocks/People/PeopleDetails.component';
 import { PageLoader } from '../../common/Page/PageLoader';
+import { EquifaxEnableIntegrationDrawer } from '../../Equifax/EquifaxEnableIntegrationDrawer.component';
 import { EquifaxPersonReportDrawer } from '../../Equifax/EquifaxPersonReportDrawer.component';
 import { UnsavedChangesDialog } from '../../FinancialScorecard/UnsavedChangesDialog.component';
 
@@ -107,6 +110,7 @@ export const PeopleContent = () => {
   const navigate = useNavigate();
   const applicants = useApplicants(applicationId);
   const { mutate: removePerson } = useRemovePerson();
+  const { data: currentUser } = useCurrentUser();
 
   const methods = useForm<EditPersonDetailsSchemaType>({
     defaultValues: {
@@ -301,9 +305,10 @@ export const PeopleContent = () => {
   const canRemoveFromApplication =
     applicants.isSuccess && greaterThanOneApplicant && allPeopleAreApplicants ? true : applicantIsNonBorrowingSpouse;
 
-  const hasAvailableReports = useMemo(() => {
-    return (person?.availableReports?.length ?? 0) > 0;
-  }, [person?.availableReports?.length]);
+  const hasEquifaxAccess = useMemo(
+    () => currentUser?.user?.defaultGroup?.canUseEquifax ?? false,
+    [currentUser?.user?.defaultGroup?.canUseEquifax]
+  );
 
   const [firstName, middleName, lastName, dateOfBirth, gender, driversLicenceNumber] = useWatch({
     control,
@@ -315,32 +320,23 @@ export const PeopleContent = () => {
       'personalDetails.gender',
       'idInformation.driversLicence.licenceNumber',
     ],
-    disabled: !hasAvailableReports,
+    disabled: !hasEquifaxAccess,
   });
 
-  const applyReportData = useMemo<EquifaxApplyPersonData>(() => {
-    const currentAddress = addresses?.find(
-      (address: App.ApplicationForms.People.Data.Responses.OccupancyData) =>
-        address.type === NodifiEnumValuesOccupancySituation.Current
-    );
-
-    return {
-      id: personId,
-      firstName: firstName,
-      middleName: middleName,
-      lastName: lastName,
-      fullName: [firstName, middleName, lastName].filter(Boolean).join(' '),
-      dateOfBirth: dateOfBirth,
-      gender: gender,
-      driversLicenceNumber: driversLicenceNumber,
-      currentAddress: {
-        streetName: currentAddress?.address?.streetName ?? '',
-        streetType: currentAddress?.address?.streetType ?? '',
-        state: currentAddress?.address?.state ?? '',
-        fullAddress: currentAddress?.address?.fullAddress ?? '',
-      },
-    };
-  }, [addresses, dateOfBirth, driversLicenceNumber, firstName, gender, lastName, middleName, personId]);
+  const applyReportData = useMemo<EquifaxApplyPersonData>(
+    () =>
+      generatePersonData(
+        firstName,
+        middleName,
+        lastName,
+        dateOfBirth,
+        gender,
+        driversLicenceNumber,
+        addresses,
+        personId
+      ),
+    [addresses, dateOfBirth, driversLicenceNumber, firstName, middleName, lastName, gender, personId]
+  );
 
   if (personIsLoading) {
     return <PageLoader isLoading />;
@@ -400,13 +396,14 @@ export const PeopleContent = () => {
         <CopyExistingAddressDrawer personId={personId} hasCurrentAddress={hasCurrentAddress} />
         <CopyApplicantAddressHistoryDrawer personId={personId} />
       </FormProvider>
-      {hasAvailableReports && (
+      {hasEquifaxAccess && (
         <EquifaxPersonReportDrawer
           application={applicationId}
           availableProducts={person?.availableReports ?? []}
           personData={applyReportData}
         />
       )}
+      <EquifaxEnableIntegrationDrawer />
     </Stack>
   );
 };
