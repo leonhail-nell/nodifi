@@ -44,3 +44,4 @@ export const Servicing = () => {
     </PageContainer>
   );
 };
+export default Servicing;

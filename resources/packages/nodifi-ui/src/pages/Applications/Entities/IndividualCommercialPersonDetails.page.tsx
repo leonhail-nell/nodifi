@@ -166,3 +166,4 @@ export const IndividualCommercialPersonDetails = ({
     </PageContent>
   );
 };
+export default IndividualCommercialPersonDetails;

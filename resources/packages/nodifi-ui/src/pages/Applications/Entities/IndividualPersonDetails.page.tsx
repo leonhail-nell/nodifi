@@ -162,3 +162,4 @@ export const IndividualPersonDetails = ({ node }: { node: App.ApplicationForms.R
     </PageContent>
   );
 };
+export default IndividualPersonDetails;

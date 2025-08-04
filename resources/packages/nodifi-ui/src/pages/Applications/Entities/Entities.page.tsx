@@ -32,3 +32,4 @@ export const Entities = () => {
     </ReactFlowProvider>
   );
 };
+export default Entities;

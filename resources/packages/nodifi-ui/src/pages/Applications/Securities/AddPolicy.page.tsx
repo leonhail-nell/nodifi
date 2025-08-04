@@ -126,3 +126,4 @@ export const AddPolicy = () => {
     </PageContainer>
   );
 };
+export default AddPolicy;

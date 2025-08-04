@@ -244,3 +244,4 @@ export const EditSecurity = () => {
     </PageContainer>
   );
 };
+export default EditSecurity;

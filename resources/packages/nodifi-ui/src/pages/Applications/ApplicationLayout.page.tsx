@@ -68,3 +68,4 @@ export const ApplicationLayout = (): ReactElement => {
     </PageContainer>
   );
 };
+export default ApplicationLayout;

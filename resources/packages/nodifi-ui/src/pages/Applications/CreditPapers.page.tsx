@@ -46,3 +46,4 @@ export const CreditPapers = () => {
     </PageContainer>
   );
 };
+export default CreditPapers;

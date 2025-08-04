@@ -145,3 +145,4 @@ export const EditPolicy = () => {
     </PageContainer>
   );
 };
+export default EditPolicy;

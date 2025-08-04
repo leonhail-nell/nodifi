@@ -32,3 +32,4 @@ export const GenerateDocument = () => {
     </PageContainer>
   );
 };
+export default GenerateDocument;

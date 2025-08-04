@@ -92,3 +92,4 @@ export const Amortisation = () => {
     </PageContainer>
   );
 };
+export default Amortisation;

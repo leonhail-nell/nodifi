@@ -89,3 +89,4 @@ export const IndividualCommercialBusinessDetails = ({
     </PageContent>
   );
 };
+export default IndividualCommercialBusinessDetails;

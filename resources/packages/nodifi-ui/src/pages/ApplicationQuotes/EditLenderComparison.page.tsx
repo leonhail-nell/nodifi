@@ -400,3 +400,4 @@ export const EditLenderComparison = () => {
     </PageContainer>
   );
 };
+export default EditLenderComparison;

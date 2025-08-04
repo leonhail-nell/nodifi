@@ -148,3 +148,4 @@ export const BrokerageAndOriginationFeeInvoiceIndex = () => {
     </PageContainer>
   );
 };
+export default BrokerageAndOriginationFeeInvoiceIndex;

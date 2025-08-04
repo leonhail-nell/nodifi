@@ -122,3 +122,4 @@ export const IndividualBusinessDetails = ({
     </PageContent>
   );
 };
+export default IndividualBusinessDetails;

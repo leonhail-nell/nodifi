@@ -116,3 +116,4 @@ export const SubmitViaApi = (): ReactElement => {
     </Stack>
   );
 };
+export default SubmitViaApi;

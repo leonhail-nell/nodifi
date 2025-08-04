@@ -36,15 +36,18 @@ export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/Am
 // Applications components
 export { AddIndividualPerson } from './Applications/AddIndividualPerson.component';
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
+export { ApplicationDetailsContent } from './Applications/ApplicationDetailsContent.component';
 export { ApplicationFilters } from './Applications/ApplicationFilters.component';
 export { ApplicationHeader } from './Applications/ApplicationHeader.component';
 export { ApplicationHeaderMenu } from './Applications/ApplicationHeaderMenu.component';
+export { ApplicationQuotesTable } from './Applications/ApplicationQuotesTable.component';
 export { ApplicationsList } from './Applications/ApplicationsList.component';
 export { ApplicationStatusStage } from './Applications/ApplicationStatusStage.component';
 export { ApplicationTabs } from './Applications/ApplicationTabs.component';
 export { ApplicationType } from './Applications/ApplicationType.component';
 export { AssetsAndLiabilitiesReadOnly } from './Applications/AssetsAndLiabilitiesReadOnly.component';
 export { BankStatementDataDrawer } from './Applications/BankStatementDataDrawer/BankStatementDataDrawer.component';
+export { BankStatementsContent } from './Applications/BankStatementsContent.component';
 export { BidDocumentEditorForm } from './Applications/BidDocumentEditorForm.component';
 export { BusinessFinancials } from './Applications/BusinessFinancials.component';
 export { ChangeApplicationOwnerDialog } from './Applications/ChangeApplicationOwnerDialog.component';
@@ -57,15 +60,19 @@ export { CreateApplicationForm } from './Applications/CreateApplicationForm.comp
 export { CreditPapersTable } from './Applications/CreditPapersTable.component';
 export { CreditPaperTabs } from './Applications/CreditPaperTabs.component';
 export { DocumentCollectionRequestsDrawer } from './Applications/DocumentCollectionRequestsDrawer/DocumentCollectionRequestsDrawer.component';
+export { EditBidDocumentContent } from './Applications/EditBidDocumentContent.component';
 export { EditBidSecondaryLenderDrawer } from './Applications/EditBidSecondaryLenderDrawer.component';
+export { EditCpdDocumentContent } from './Applications/EditCpdDocumentContent.component';
 export { EditLenderSubmissionNotesDrawer } from './Applications/EditLenderSubmissionNotesDrawer/EditLenderSubmissionNotesDrawer.component';
 export { EmbeddedLoanDetailsDrawer } from './Applications/EditLoanDetailsDrawer/EmbeddedLoanDetailsDrawer.component';
 export { GenerateBrokerAcknowledgementDialog } from './Applications/GenerateBrokerAcknowledgementDialog.component';
 export { IllionInsightsDrawer } from './Applications/IllionInsightsDrawer/IllionInsightsDrawer.component';
 export { IndividualDetails } from './Applications/IndividualDetails.component';
 export { LenderLoanDetails } from './Applications/LenderLoanDetails.component';
+export { LoanDetailsContent } from './Applications/LoanDetailsContent.component';
 export { LoanPayoutDetails } from './Applications/LoanPayoutDetails.component';
 export { LoanSummaryPanel } from './Applications/LoanSummaryPanel.component';
+export { NewApplicationQuoteSelector } from './Applications/NewApplicationQuoteSelector.component';
 export { PayoutDetails } from './Applications/PayoutDetails.component';
 export { PersonalDetails } from './Applications/PersonalDetails.component';
 export { PolicyEditForm } from './Applications/PolicyEditForm.component';
@@ -75,6 +82,7 @@ export { PrimaryLenderDetails } from './Applications/PrimaryLenderDetails.compon
 export { SecondaryLenderSummaryCard } from './Applications/SecondaryLenderSummaryCard.component';
 export { SectionHeader } from './Applications/SectionHeader.component';
 export { SecuritiesEditForm } from './Applications/SecuritiesEditForm.component';
+export { SecuritiesIndexContent } from './Applications/SecuritiesIndexContent.component';
 export { SecuritiesTypeSelector } from './Applications/SecuritiesTypeSelector.component';
 export type { SecuritiesTypeSelectorProps, TypeSelectorValue } from './Applications/SecuritiesTypeSelector.component';
 export { SecurityInformation } from './Applications/SecurityInformation.component';
@@ -88,7 +96,9 @@ export { ServicingMonthlyExpenses } from './Applications/ServicingMonthlyExpense
 export { ServicingMonthlyIncome } from './Applications/ServicingMonthlyIncome.component';
 export { ServicingOverview } from './Applications/ServicingOverview.component';
 export { SetPeopleDialog } from './Applications/SetPeopleDialog.component';
+export { SubmissionAcknowledgementContent } from './Applications/SubmissionAcknowledgementContent.component';
 export { SubmitCoPilotDialog } from './Applications/SubmitCoPilotDialog.component';
+export { SubmitViaApiResultContent } from './Applications/SubmitViaApiResultContent.component';
 export { VendorDetailsInformation } from './Applications/VendorDetailsInformation.component';
 
 // Applications > AdditionalInformation components

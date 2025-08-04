@@ -52,3 +52,4 @@ export const EntitiesLayout = () => {
     </>
   );
 };
+export default EntitiesLayout;

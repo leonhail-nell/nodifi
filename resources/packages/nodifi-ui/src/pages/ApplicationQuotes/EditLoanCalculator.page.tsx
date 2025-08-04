@@ -481,3 +481,4 @@ export const EditLoanCalculator = () => {
     </>
   );
 };
+export default EditLoanCalculator;

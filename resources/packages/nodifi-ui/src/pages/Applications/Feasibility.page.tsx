@@ -18,3 +18,4 @@ export const Feasibility = () => {
     </Stack>
   );
 };
+export default Feasibility;

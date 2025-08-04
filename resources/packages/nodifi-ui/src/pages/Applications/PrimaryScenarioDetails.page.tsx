@@ -53,3 +53,4 @@ export const PrimaryScenarioDetails = () => {
     </PageContainer>
   );
 };
+export default PrimaryScenarioDetails;

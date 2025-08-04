@@ -228,3 +228,4 @@ export const AddSecurity = () => {
     </PageContainer>
   );
 };
+export default AddSecurity;

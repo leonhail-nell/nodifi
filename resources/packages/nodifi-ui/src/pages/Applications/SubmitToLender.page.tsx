@@ -30,3 +30,4 @@ export const SubmitToLender = (): ReactElement => {
     <iframe width={'100%'} height={'100%'} src={submitToLenderSource} title={'LMG Asset Finance Submit to Lender'} />
   );
 };
+export default SubmitToLender;

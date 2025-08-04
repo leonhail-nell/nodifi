@@ -18,3 +18,4 @@ export const TaxInvoiceRequestIndex = () => {
     </PageContainer>
   );
 };
+export default TaxInvoiceRequestIndex;
