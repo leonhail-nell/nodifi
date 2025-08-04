@@ -12,7 +12,7 @@ import {
 } from '@nodifi/ui';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const MarketplaceAgreementExecutedPage = () => {
+const MarketplaceAgreementExecutedPage = () => {
   const { id } = useParams();
   const { data, isFetching } = useGetReferralHubAgreement(id, { useErrorBoundary: true });
 

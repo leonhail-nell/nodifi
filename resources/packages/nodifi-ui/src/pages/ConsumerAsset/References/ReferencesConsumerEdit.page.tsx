@@ -95,4 +95,3 @@ export const ReferencesConsumerEdit = () => {
     </PageContainer>
   );
 };
-export default ReferencesConsumerEdit;

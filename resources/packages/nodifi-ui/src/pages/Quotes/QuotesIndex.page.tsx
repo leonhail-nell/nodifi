@@ -28,4 +28,3 @@ export const QuotesIndex = () => {
     </PageContainer>
   );
 };
-export default QuotesIndex;

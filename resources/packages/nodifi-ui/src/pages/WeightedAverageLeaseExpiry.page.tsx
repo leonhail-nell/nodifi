@@ -52,4 +52,3 @@ export const WeightedAverageLeaseExpiry = () => {
     </PageContainer>
   );
 };
-export default WeightedAverageLeaseExpiry;

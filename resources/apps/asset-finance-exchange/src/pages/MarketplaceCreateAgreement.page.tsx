@@ -15,7 +15,7 @@ import {
 } from '@nodifi/ui';
 import { useParams } from 'react-router-dom';
 
-export const MarketplaceCreateAgreementPage = () => {
+const MarketplaceCreateAgreementPage = () => {
   const { id } = useParams();
   const { data, isLoading } = useGetReferralHubAgreement(id, { useErrorBoundary: true });
 
@@ -63,4 +63,5 @@ export const MarketplaceCreateAgreementPage = () => {
     </PageContainer>
   );
 };
+
 export default MarketplaceCreateAgreementPage;

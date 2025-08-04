@@ -10,7 +10,7 @@ import {
 } from '@nodifi/ui';
 import { useNavigate } from 'react-router-dom';
 
-export const BrokerHubAssetFinancePage = () => {
+const AssetFinanceKnowledge = () => {
   const { parsedLenders, loanType, setApplicantType, setLoanType, setLoanCategory } = useBrokerHubContext();
   const navigate = useNavigate();
 
@@ -35,4 +35,5 @@ export const BrokerHubAssetFinancePage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubAssetFinancePage;
+
+export default AssetFinanceKnowledge;

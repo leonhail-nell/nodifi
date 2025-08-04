@@ -37,4 +37,3 @@ export const BrokerHubBrokerResourcesPage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubBrokerResourcesPage;

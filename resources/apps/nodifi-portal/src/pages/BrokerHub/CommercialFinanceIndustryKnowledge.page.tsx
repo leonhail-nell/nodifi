@@ -10,7 +10,7 @@ import {
 import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const BrokerHubCommercialFinanceIndustryPage = () => {
+const CommercialFinanceIndustryKnowledge = () => {
   const navigate = useNavigate();
   const { industry: industryParam } = useParams();
   const { classification, industry, setLoanType, setIndustry, setClassification } = useBrokerHubContext();
@@ -33,10 +33,12 @@ export const BrokerHubCommercialFinanceIndustryPage = () => {
 
         <PageTitle title="LMG Commercial Finance Knowledge" />
       </PageHeader>
+
       <PageContent>
         <BrokerHubCommercialFinanceIndustryPageContent industryParam={industryParam} />
       </PageContent>
     </PageContainer>
   );
 };
-export default BrokerHubCommercialFinanceIndustryPage;
+
+export default CommercialFinanceIndustryKnowledge;

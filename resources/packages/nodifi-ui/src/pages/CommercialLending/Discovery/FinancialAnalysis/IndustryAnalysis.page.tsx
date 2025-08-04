@@ -76,4 +76,3 @@ export const IndustryAnalysis = () => {
     </PageContainer>
   );
 };
-export default IndustryAnalysis;

@@ -152,4 +152,3 @@ export const AddSpv = ({ backButtonProps }: AddSpvProps) => {
     </PageContainer>
   );
 };
-export default AddSpv;

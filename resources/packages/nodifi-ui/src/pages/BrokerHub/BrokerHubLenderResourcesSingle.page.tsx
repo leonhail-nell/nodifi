@@ -72,4 +72,3 @@ export const BrokerHubLenderResourcesSinglePage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubLenderResourcesSinglePage;

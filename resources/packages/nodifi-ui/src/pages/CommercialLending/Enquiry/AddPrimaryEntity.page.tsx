@@ -191,4 +191,3 @@ export const AddPrimaryEntity = () => {
     </PageContainer>
   );
 };
-export default AddPrimaryEntity;

@@ -21,4 +21,3 @@ export const CreateQuote = () => {
     </PageContainer>
   );
 };
-export default CreateQuote;

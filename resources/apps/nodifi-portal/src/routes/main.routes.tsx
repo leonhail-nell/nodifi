@@ -117,7 +117,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
               {
                 path: paths.brokerHub.lmgAssetFinanceKnowledge.path,
-                lazy: async () => await import('@/pages/BrokerHub/BrokerHubAssetFinance.page').then(convertModule()),
+                lazy: async () => await import('@/pages/BrokerHub/AssetFinanceKnowledge.page').then(convertModule()),
               },
               {
                 path: paths.brokerHub.lmgCommercialFinanceKnowledge.path,
@@ -125,7 +125,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                   {
                     index: true,
                     lazy: async () =>
-                      await import('@/pages/BrokerHub/BrokerHubCommercialFinance.page').then(convertModule()),
+                      await import('@/pages/BrokerHub/CommercialFinanceKnowledge.page').then(convertModule()),
                   },
                   {
                     path: paths.brokerHub.lmgCommercialFinanceKnowledge.lmgAssetFinanceKnowledgeIndustry.path,
@@ -133,7 +133,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                       {
                         index: true,
                         lazy: async () =>
-                          await import('@/pages/BrokerHub/BrokerHubCommercialFinanceIndustry.page').then(
+                          await import('@/pages/BrokerHub/CommercialFinanceIndustryKnowledge.page').then(
                             convertModule()
                           ),
                       },
@@ -141,7 +141,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                         path: paths.brokerHub.lmgCommercialFinanceKnowledge.lmgAssetFinanceKnowledgeIndustry.industry
                           .path,
                         lazy: async () =>
-                          await import('@/pages/BrokerHub/BrokerHubCommercialFinanceIndustry.page').then(
+                          await import('@/pages/BrokerHub/CommercialFinanceIndustryKnowledge.page').then(
                             convertModule()
                           ),
                       },
@@ -154,19 +154,18 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                 children: [
                   {
                     index: true,
-                    lazy: async () =>
-                      await import('@/pages/BrokerHub/BrokerHubLenderResources.page').then(convertModule()),
+                    lazy: async () => await import('@/pages/BrokerHub/LenderResources.page').then(convertModule()),
                   },
                   {
                     path: paths.brokerHub.lenderResources.lender.path,
                     lazy: async () =>
-                      await import('@/pages/BrokerHub/BrokerHubLenderResourcesSingle.page').then(convertModule()),
+                      await import('@/pages/BrokerHub/LenderResourcesSingle.page').then(convertModule()),
                   },
                 ],
               },
               {
                 path: paths.brokerHub.brokerResources.path,
-                lazy: async () => await import('@/pages/BrokerHub/BrokerHubBrokerResources.page').then(convertModule()),
+                lazy: async () => await import('@/pages/BrokerHub/BrokerResources.page').then(convertModule()),
               },
             ],
           },

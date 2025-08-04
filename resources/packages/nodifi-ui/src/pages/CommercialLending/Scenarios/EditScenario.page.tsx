@@ -374,4 +374,3 @@ export const EditScenario = () => {
     </PageContainer>
   );
 };
-export default EditScenario;

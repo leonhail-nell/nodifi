@@ -27,4 +27,3 @@ export const GlassGuide = (): ReactElement => {
     </PageContainer>
   );
 };
-export default GlassGuide;

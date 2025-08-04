@@ -58,4 +58,3 @@ export const CreditPapersIndex = (): ReactElement => {
     </PageContainer>
   );
 };
-export default CreditPapersIndex;

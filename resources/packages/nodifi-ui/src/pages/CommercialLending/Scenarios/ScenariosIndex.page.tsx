@@ -60,4 +60,3 @@ export const ScenariosIndex = (): ReactElement => {
     </PageContainer>
   );
 };
-export default ScenariosIndex;

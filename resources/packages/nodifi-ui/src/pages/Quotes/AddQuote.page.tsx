@@ -14,4 +14,3 @@ export const AddQuote = () => {
     </PageContainer>
   );
 };
-export default AddQuote;

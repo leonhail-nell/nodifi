@@ -12,4 +12,3 @@ export const SystemManagementToolsPage = () => {
     <NodifiCRMEmbeddedToolsPage />
   );
 };
-export default SystemManagementToolsPage;

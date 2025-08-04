@@ -35,4 +35,3 @@ export const ExpensesIndex = ({ backButtonProps, nextButtonProps }: ExpensesInde
     </PageContainer>
   );
 };
-export default ExpensesIndex;

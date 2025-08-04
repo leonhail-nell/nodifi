@@ -166,4 +166,3 @@ export const ReferencesBrokerEdit = () => {
     </>
   );
 };
-export default ReferencesBrokerEdit;

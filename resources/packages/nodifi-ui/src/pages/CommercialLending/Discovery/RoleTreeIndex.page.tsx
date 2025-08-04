@@ -30,4 +30,3 @@ export const RoleTreeIndex = ({ allowDeleteNode = true }: RoleTreeProps) => {
     </PageContainer>
   );
 };
-export default RoleTreeIndex;

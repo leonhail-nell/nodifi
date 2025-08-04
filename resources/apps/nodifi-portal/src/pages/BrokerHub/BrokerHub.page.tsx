@@ -23,7 +23,7 @@ export interface BusinessContactsProps {
   customerSupport: Contact[];
 }
 
-export const BrokerHubPage = () => {
+const BrokerHubPage = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageHeader>
@@ -33,4 +33,5 @@ export const BrokerHubPage = () => {
     </PageContainer>
   );
 };
+
 export default BrokerHubPage;

@@ -25,4 +25,3 @@ export const IntegrationSettingsPage = () => {
     </PageContainer>
   );
 };
-export default IntegrationSettingsPage;

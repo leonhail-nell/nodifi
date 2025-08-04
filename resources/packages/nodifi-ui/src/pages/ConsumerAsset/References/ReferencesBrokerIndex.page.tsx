@@ -102,4 +102,3 @@ export const ReferencesBrokerIndex = ({ backButtonProps }: ReferencesBrokerIndex
     </PageContainer>
   );
 };
-export default ReferencesBrokerIndex;

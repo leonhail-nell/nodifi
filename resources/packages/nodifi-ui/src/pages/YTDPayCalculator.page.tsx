@@ -27,4 +27,3 @@ export const YTDPayCalculator = (): ReactElement => {
     </PageContainer>
   );
 };
-export default YTDPayCalculator;

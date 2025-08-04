@@ -85,4 +85,3 @@ export const GroupSettingsPage = () => {
     </PageContainer>
   );
 };
-export default GroupSettingsPage;

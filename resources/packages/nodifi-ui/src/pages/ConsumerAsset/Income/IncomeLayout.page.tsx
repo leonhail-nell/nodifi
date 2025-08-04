@@ -66,4 +66,3 @@ export const IncomeLayout = () => {
     </PageContainer>
   );
 };
-export default IncomeLayout;

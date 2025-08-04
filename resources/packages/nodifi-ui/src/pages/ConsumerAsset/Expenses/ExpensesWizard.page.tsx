@@ -263,4 +263,3 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
     </PageContainer>
   );
 };
-export default ExpensesWizard;

@@ -34,4 +34,3 @@ export const IncomeIndex = ({ backButtonProps, nextButtonProps }: IncomeIndexPro
     </>
   );
 };
-export default IncomeIndex;

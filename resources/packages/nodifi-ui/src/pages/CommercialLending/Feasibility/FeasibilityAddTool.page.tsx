@@ -23,4 +23,3 @@ export const FeasibilityAddTool = () => {
     </PageContainer>
   );
 };
-export default FeasibilityAddTool;

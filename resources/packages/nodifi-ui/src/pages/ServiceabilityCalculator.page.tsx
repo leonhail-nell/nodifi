@@ -29,4 +29,3 @@ export const ServiceabilityCalculator = forwardRef<FormHandle<ServiceabilityCalc
     </PageContainer>
   );
 });
-export default ServiceabilityCalculator;

@@ -342,4 +342,3 @@ export const SaveScenarioFacility = () => {
     </PageContainer>
   );
 };
-export default SaveScenarioFacility;

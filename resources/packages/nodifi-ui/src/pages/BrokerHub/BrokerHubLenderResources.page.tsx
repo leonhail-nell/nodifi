@@ -28,4 +28,3 @@ export const BrokerHubLenderResourcesPage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubLenderResourcesPage;

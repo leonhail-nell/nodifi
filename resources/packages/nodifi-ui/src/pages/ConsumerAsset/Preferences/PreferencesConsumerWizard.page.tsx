@@ -189,4 +189,3 @@ export const PreferencesConsumerWizard = () => {
     </>
   );
 };
-export default PreferencesConsumerWizard;

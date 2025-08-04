@@ -50,4 +50,3 @@ export const CommercialLendingIndex = () => {
     </PageContainer>
   );
 };
-export default CommercialLendingIndex;

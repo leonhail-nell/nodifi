@@ -134,4 +134,3 @@ export const AssetsAndLiabilitiesLayout = () => {
     </PageContainer>
   );
 };
-export default AssetsAndLiabilitiesLayout;

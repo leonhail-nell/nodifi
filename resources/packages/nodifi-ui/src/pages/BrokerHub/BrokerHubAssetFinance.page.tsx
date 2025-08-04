@@ -35,4 +35,3 @@ export const BrokerHubAssetFinancePage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubAssetFinancePage;

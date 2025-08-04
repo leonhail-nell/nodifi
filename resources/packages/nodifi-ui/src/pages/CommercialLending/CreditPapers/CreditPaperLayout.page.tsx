@@ -9,4 +9,3 @@ export const CreditPaperLayout = (): ReactElement => {
     </Stack>
   );
 };
-export default CreditPaperLayout;

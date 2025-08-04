@@ -25,4 +25,3 @@ export const NewReferral = () => {
     </PageContainer>
   );
 };
-export default NewReferral;

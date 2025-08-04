@@ -106,4 +106,3 @@ export const PeopleLayout = () => {
     </PageContainer>
   );
 };
-export default PeopleLayout;

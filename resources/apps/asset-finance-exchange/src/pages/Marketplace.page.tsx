@@ -2,7 +2,7 @@ import HubOutlined from '@mui/icons-material/HubOutlined';
 import { Stack } from '@mui/material';
 import { PageContainer, PageContent, PageHeader, PageTitleWithIcon, ReferralHubsMarketplaceList } from '@nodifi/ui';
 
-export const MarketplacePage = () => {
+const MarketplacePage = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false} sx={{ pt: '3vh' }}>
       <PageHeader>
@@ -17,4 +17,5 @@ export const MarketplacePage = () => {
     </PageContainer>
   );
 };
+
 export default MarketplacePage;

@@ -153,4 +153,3 @@ export const BusinessValue = () => {
     </PageContainer>
   );
 };
-export default BusinessValue;

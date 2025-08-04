@@ -85,4 +85,3 @@ export const SimpleKYCTreeViewPage = () => {
     </PageContainer>
   );
 };
-export default SimpleKYCTreeViewPage;

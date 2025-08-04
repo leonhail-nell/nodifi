@@ -10,7 +10,7 @@ import {
 } from '@nodifi/ui';
 import { useNavigate } from 'react-router-dom';
 
-export const BrokerHubLenderResourcesPage = () => {
+const LenderResources = () => {
   const { isContext } = useEmbed();
   const navigate = useNavigate();
 
@@ -28,4 +28,5 @@ export const BrokerHubLenderResourcesPage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubLenderResourcesPage;
+
+export default LenderResources;

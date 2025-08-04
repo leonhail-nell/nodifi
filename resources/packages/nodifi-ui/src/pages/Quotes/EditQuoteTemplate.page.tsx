@@ -9,4 +9,3 @@ export const EditQuoteTemplatePage = () => {
 
   return <EditQuoteTemplate quoteTemplate={quoteTemplate.data} isNewTemplate={!hasExistingId} />;
 };
-export default EditQuoteTemplatePage;

@@ -13,7 +13,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { BusinessContactsProps, IndividualContactsData } from './BrokerHub.page';
 
-export const BrokerHubLenderResourcesSinglePage = () => {
+const LenderResourcesSingle = () => {
   const [lender, setLender] = useState<LenderResource | null>(null);
   const [businessContacts, setBusinessContacts] = useState<BusinessContactsProps | null>(null);
   const [value, setValue] = useState('1');
@@ -57,6 +57,7 @@ export const BrokerHubLenderResourcesSinglePage = () => {
 
         <PageTitle title={`${lender?.name ?? ''} Resources`} />
       </PageHeader>
+
       {lender && (
         <PageContent>
           <BrokerHubLenderResourcesSinglePageContent
@@ -72,4 +73,5 @@ export const BrokerHubLenderResourcesSinglePage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubLenderResourcesSinglePage;
+
+export default LenderResourcesSingle;

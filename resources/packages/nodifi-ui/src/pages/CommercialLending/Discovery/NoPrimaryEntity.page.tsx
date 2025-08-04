@@ -16,4 +16,3 @@ export const NoPrimaryEntity = ({ description }: NoPrimaryEntityProps) => {
     </PageContainer>
   );
 };
-export default NoPrimaryEntity;

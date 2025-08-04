@@ -118,4 +118,3 @@ export const AddKeyContact = () => {
     </PageContainer>
   );
 };
-export default AddKeyContact;

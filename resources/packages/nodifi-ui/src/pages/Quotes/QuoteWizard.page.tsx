@@ -327,4 +327,3 @@ export const QuoteWizardPage = () => {
     </PageContainer>
   );
 };
-export default QuoteWizardPage;

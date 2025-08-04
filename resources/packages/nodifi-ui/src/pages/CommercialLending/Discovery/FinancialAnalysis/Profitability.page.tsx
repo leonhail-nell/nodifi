@@ -96,4 +96,3 @@ export const Profitability = () => {
     </PageContainer>
   );
 };
-export default Profitability;

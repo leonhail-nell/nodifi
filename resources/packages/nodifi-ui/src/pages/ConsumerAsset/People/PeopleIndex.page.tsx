@@ -29,4 +29,3 @@ export const PeopleIndex = () => {
     </>
   );
 };
-export default PeopleIndex;

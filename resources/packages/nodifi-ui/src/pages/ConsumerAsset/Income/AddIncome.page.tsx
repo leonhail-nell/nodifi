@@ -189,4 +189,3 @@ export const AddIncome = () => {
     </PageContainer>
   );
 };
-export default AddIncome;

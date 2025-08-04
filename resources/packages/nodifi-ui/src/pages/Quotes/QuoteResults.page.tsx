@@ -244,4 +244,3 @@ export const QuoteResultsPage = () => {
     </PageContainer>
   );
 };
-export default QuoteResultsPage;

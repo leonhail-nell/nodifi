@@ -128,4 +128,3 @@ export const NodifiTools = () => {
     </PageContainer>
   );
 };
-export default NodifiTools;

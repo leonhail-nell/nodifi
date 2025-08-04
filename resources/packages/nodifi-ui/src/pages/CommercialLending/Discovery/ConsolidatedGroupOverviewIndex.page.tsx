@@ -40,4 +40,3 @@ export const ConsolidatedGroupOverviewIndex = () => {
     </PageContainer>
   );
 };
-export default ConsolidatedGroupOverviewIndex;

@@ -65,4 +65,3 @@ export const AssetsAndLiabilitiesIndex = ({ household = false }: AssetsAndLiabil
     />
   );
 };
-export default AssetsAndLiabilitiesIndex;

@@ -12,7 +12,7 @@ import {
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export const BrokerHubBrokerResourcesPage = () => {
+const BrokerResources = () => {
   const {
     getBoxToken: { data, status },
   } = useBoxToken({ folderId: LENDER_RESOURCES_FOLDER_ID });
@@ -45,4 +45,5 @@ export const BrokerHubBrokerResourcesPage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubBrokerResourcesPage;
+
+export default BrokerResources;

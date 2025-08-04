@@ -69,4 +69,3 @@ export const EditAssetsAndLiabilities = ({ isCommercial = false, backButtonProps
     </PageContainer>
   );
 };
-export default EditAssetsAndLiabilities;

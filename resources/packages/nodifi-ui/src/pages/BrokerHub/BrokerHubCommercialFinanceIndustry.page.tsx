@@ -39,4 +39,3 @@ export const BrokerHubCommercialFinanceIndustryPage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubCommercialFinanceIndustryPage;

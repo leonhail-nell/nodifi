@@ -282,4 +282,3 @@ export const EditIncome = () => {
     </PageContainer>
   );
 };
-export default EditIncome;

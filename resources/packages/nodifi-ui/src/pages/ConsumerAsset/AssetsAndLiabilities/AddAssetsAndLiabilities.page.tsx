@@ -138,4 +138,3 @@ export const AddAssetsAndLiabilities = ({
     </PageContainer>
   );
 };
-export default AddAssetsAndLiabilities;

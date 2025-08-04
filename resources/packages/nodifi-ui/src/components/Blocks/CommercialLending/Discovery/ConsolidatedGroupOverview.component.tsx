@@ -179,4 +179,3 @@ export const ConsolidatedGroupOverview = ({
     </Stack>
   );
 };
-export default ConsolidatedGroupOverview;

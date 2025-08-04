@@ -1,6 +1,6 @@
 import { BrokerHubCommercialFinancePageContent, PageContainer, PageContent, PageTitle } from '@nodifi/ui';
 
-export const BrokerHubCommercialFinancePage = () => {
+const CommercialFinanceKnowledge = () => {
   return (
     <PageContainer size={'xl'} disableGutters={false}>
       <PageTitle title="LMG Commercial Finance Knowledge" />
@@ -10,4 +10,5 @@ export const BrokerHubCommercialFinancePage = () => {
     </PageContainer>
   );
 };
-export default BrokerHubCommercialFinancePage;
+
+export default CommercialFinanceKnowledge;

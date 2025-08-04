@@ -210,4 +210,3 @@ export const CreditPaperContent = (): ReactElement => {
     </>
   );
 };
-export default CreditPaperContent;

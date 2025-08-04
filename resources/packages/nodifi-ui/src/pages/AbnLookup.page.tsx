@@ -27,4 +27,3 @@ export const AbnLookup = (): ReactElement => {
     </PageContainer>
   );
 };
-export default AbnLookup;

@@ -97,4 +97,3 @@ export const CashFlow = () => {
     </PageContainer>
   );
 };
-export default CashFlow;

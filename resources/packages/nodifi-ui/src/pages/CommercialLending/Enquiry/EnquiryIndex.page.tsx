@@ -23,4 +23,3 @@ export const EnquiryIndex = () => {
     </PageContainer>
   );
 };
-export default EnquiryIndex;
