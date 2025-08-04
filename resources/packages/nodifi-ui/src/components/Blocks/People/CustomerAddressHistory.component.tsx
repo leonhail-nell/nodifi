@@ -1,35 +1,10 @@
 import Add from '@mui/icons-material/Add';
-import Edit from '@mui/icons-material/Edit';
-import { Button, IconButton, ListItem, ListItemText, Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { NodifiEnumValuesOccupancySituation } from '@nodifi/types';
 import { format } from 'date-fns';
-import { memo, useCallback, useMemo } from 'react';
-import { KeyValue, LayoutGrid } from '../../../components';
+import { useCallback, useMemo } from 'react';
+import { KeyValue, LayoutGrid, StyledListItem } from '../../../components';
 import { DateFormat } from '../../../constants';
-
-const AddressRow = memo(
-  ({
-    label,
-    subtitle,
-    onEdit,
-    isLastRow,
-  }: {
-    label: string;
-    subtitle: string;
-    onEdit: () => void;
-    isLastRow: boolean;
-  }) => (
-    <ListItem divider={!isLastRow} disablePadding>
-      <ListItemText>
-        <Typography>{label}</Typography>
-        <Typography variant={'small'}>{subtitle}</Typography>
-      </ListItemText>
-      <IconButton size={'small'} onClick={onEdit}>
-        <Edit fontSize={'small'} />
-      </IconButton>
-    </ListItem>
-  )
-);
 
 export interface CustomerAddressHistoryProps {
   addressHistory?: App.ApplicationForms.People.Data.Responses.PersonOccupancyHistoryData;
@@ -91,11 +66,11 @@ export const CustomerAddressHistory = ({ addressHistory, onAddAddress, onEdit }:
 
         {hasCurrentAddress ? (
           currentAddress?.map((address, index) => (
-            <AddressRow
+            <StyledListItem
               key={address.id}
-              label={`${address.address?.addressLine1}, ${address.address?.suburb}, ${address.address?.state} ${address.address?.postcode}`}
+              title={`${address.address?.addressLine1}, ${address.address?.suburb}, ${address.address?.state} ${address.address?.postcode}`}
               subtitle={getDateText(address.endDate, address.startDate, true)}
-              onEdit={() => onEdit?.(address.id)}
+              onClick={() => onEdit?.(address.id)}
               isLastRow={index === currentAddress?.length - 1}
             />
           ))
@@ -109,11 +84,12 @@ export const CustomerAddressHistory = ({ addressHistory, onAddAddress, onEdit }:
 
         {hasPreviousAddress ? (
           previousAddresses?.map((address, index) => (
-            <AddressRow
+            <StyledListItem
               key={address.id}
-              label={`${address.address?.addressLine1}, ${address.address?.suburb}, ${address.address?.state} ${address.address?.postcode}`}
+              title={`${address.address?.addressLine1}, ${address.address?.suburb}, ${address.address?.state} ${address.address?.postcode}`}
+              titleVariant={'body1'}
               subtitle={getDateText(address.endDate, address.startDate)}
-              onEdit={() => onEdit?.(address.id)}
+              onClick={() => onEdit?.(address.id)}
               isLastRow={index === previousAddresses.length - 1}
             />
           ))

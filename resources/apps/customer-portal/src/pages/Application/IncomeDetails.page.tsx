@@ -1,23 +1,38 @@
+import { IncomesEmpty } from '@/components/Income/IncomesEmpty.component';
+import { IncomesIndex } from '@/components/Income/IncomesIndex.component';
 import { paths } from '@/routes';
-import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
+import { NavigationBack, PageContainer, PageContent, PageHeader, PageTitle, useIncomes } from '@nodifi/ui';
+import { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
 const IncomeDetails = () => {
-  const { applicationId } = useParams();
+  const { applicationId, personId } = useParams();
+  const { data: incomeData, isFetching } = useIncomes(applicationId, personId, { useErrorBoundary: true });
 
-  if (!applicationId) {
+  const hasIncome = useMemo(
+    () => (incomeData?.currentIncomes?.length ?? 0) > 0 || (incomeData?.previousIncomes?.length ?? 0) > 0,
+    [incomeData]
+  );
+
+  if (!applicationId || !personId) {
     return null;
   }
 
   return (
     <PageContainer disableGutters={false} size={'lg'} sx={{ paddingTop: 4, height: 'auto' }}>
-      <PageHeader marginBottom={4}>
+      <PageHeader>
         <NavigationBack to={paths.applications.application.href(applicationId)} />
 
-        <PageTitle title={'Income Details'} />
+        <PageTitle title={'Income & Employment History'} subtitle={incomeData?.name} />
       </PageHeader>
 
-      <PageContent>income details</PageContent>
+      <PageContent isLoading={isFetching}>
+        {hasIncome ? (
+          <IncomesIndex applicationId={applicationId} personId={personId} incomeData={incomeData} />
+        ) : (
+          <IncomesEmpty applicationId={applicationId} personId={personId} />
+        )}
+      </PageContent>
     </PageContainer>
   );
 };

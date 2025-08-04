@@ -95,8 +95,23 @@ export const mainRoutes: RouteObject[] = [
                         children: [
                           {
                             path: paths.applications.application.individual.income.person.path,
-                            lazy: async () =>
-                              await import('@/pages/Application/IncomeDetails.page').then(convertModule()),
+                            children: [
+                              {
+                                index: true,
+                                lazy: async () =>
+                                  await import('@/pages/Application/IncomeDetails.page').then(convertModule()),
+                              },
+                              {
+                                path: paths.applications.application.individual.income.create.path,
+                                lazy: async () =>
+                                  await import('@/pages/Application/AddIncome.page').then(convertModule()),
+                              },
+                              {
+                                path: paths.applications.application.individual.income.edit.path,
+                                lazy: async () =>
+                                  await import('@/pages/Application/EditIncome.page').then(convertModule()),
+                              },
+                            ],
                           },
                         ],
                       },

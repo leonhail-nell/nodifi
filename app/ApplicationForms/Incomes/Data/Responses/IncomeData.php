@@ -33,6 +33,7 @@ class IncomeData extends Data
         public ?IncomeSituation $situation,
         public ?DateTimeInterface $startDate,
         public ?DateTimeInterface $endDate,
+        public ?string $dateRange,
         public string $duration,
         public ?Money $amount,
         public ?Frequency $period,
@@ -74,6 +75,9 @@ class IncomeData extends Data
             situation: IncomeSituation::tryFromNull($income->income_situation),
             startDate: $income->start_date,
             endDate: $income->end_date,
+            dateRange: filled($income->start_date)
+                ? $income->start_date->format('d/m/Y').' - '.($income->end_date?->format('d/m/Y') ?? 'Current')
+                : null,
             duration: self::toYearsMonths($income->duration),
             isOnProbation: YesNo::tryFromNull($income->employment_on_probation)?->toBoolean(),
             employmentStatus: EmploymentJobStatus::whenFilled($income->employment_job_status),

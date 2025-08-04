@@ -70,6 +70,7 @@ it('returns applicant with incomes', function () {
             ->previousPaygEmployment()
             ->create([
                 'start_date' => '2021-01-01',
+                'end_date' => '2025-05-01',
             ])
         )
         ->create();
@@ -102,6 +103,7 @@ it('returns applicant with incomes', function () {
                 ->currentIncomes->{0}->situation->toBe(IncomeSituation::current()->value)
                 ->currentIncomes->{0}->startDate->toBe('2022-01-01')
                 ->currentIncomes->{0}->endDate->toBeNull()
+                ->currentIncomes->{0}->dateRange->toBe('01/01/2022 - Current')
                 ->currentIncomes->{0}->isOnProbation->toBeFalse()
                 ->currentIncomes->{0}->employmentStatus->toBe(EmploymentJobStatus::fullTime()->value)
                 ->currentIncomes->{0}->jobTitle->toBe('Web Developer')
@@ -136,7 +138,8 @@ it('returns applicant with incomes', function () {
                 ->currentIncomes->{0}->annualProfitBeforeTax->value->toBe('7.11')
 
                 ->previousIncomes->toHaveCount(1)
-                ->previousIncomes->{0}->id->toBe($previous->id);
+                ->previousIncomes->{0}->id->toBe($previous->id)
+                ->previousIncomes->{0}->dateRange->toBe('01/01/2021 - 01/05/2025');
         });
 });
 

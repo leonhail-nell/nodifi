@@ -19,7 +19,7 @@ export interface NavigationItemProps extends Omit<ListItemProps, 'onClick'> {
   isComplete?: boolean;
 }
 
-export const StyledListItem = styled(ListItem, {
+export const NavigationListItem = styled(ListItem, {
   shouldForwardProp: (prop) => prop !== 'isActive',
 })<{ isActive?: boolean }>(({ theme, isActive }) => ({
   backgroundColor: isActive ? theme.palette.primary.lighter : theme.palette.grey[200],
@@ -49,7 +49,7 @@ export const NavigationItem = ({ title, onClick, icon, isActive, isComplete, ...
   const Icon = icon;
 
   return (
-    <StyledListItem isActive={isActive} {...rest}>
+    <NavigationListItem isActive={isActive} {...rest}>
       <ListItemButton onClick={onClick}>
         {Icon && (
           <ListItemIcon sx={{ justifyContent: 'flex-start', minWidth: 'inherit', marginRight: 0.75 }}>
@@ -67,6 +67,6 @@ export const NavigationItem = ({ title, onClick, icon, isActive, isComplete, ...
           </ListItemIcon>
         )}
       </ListItemButton>
-    </StyledListItem>
+    </NavigationListItem>
   );
 };

@@ -1,6 +1,5 @@
 import Add from '@mui/icons-material/Add';
-import Edit from '@mui/icons-material/Edit';
-import { Button, IconButton, List, ListItem, ListItemText, Stack, Typography } from '@mui/material';
+import { Button, List, Stack, Typography } from '@mui/material';
 import { t } from '@nodifi/i18n';
 import {
   ApplicationFormsEnumsIdInformationType,
@@ -8,26 +7,14 @@ import {
   TypeOfNodifiEnumValuesCountry,
   TypeOfNodifiEnumValuesState,
 } from '@nodifi/types';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { Modal } from '../../../constants';
 import { useDeletePersonIdInformation, useModal, useUpdatePerson } from '../../../hooks';
 import { useNotifications } from '../../../providers';
 import { EditPersonDetailsSchemaType } from '../../../schemas';
+import { StyledListItem } from '../../common/StyledListItem.component';
 import { IdInformationDrawer } from './IdInformationDrawer.component';
-
-const IdInformationRow = memo(
-  ({ label, onEdit, isLastRow }: { label: string; onEdit: () => void; isLastRow: boolean }) => (
-    <ListItem divider={!isLastRow}>
-      <ListItemText>
-        <Typography variant={'body2'}>{label}</Typography>
-      </ListItemText>
-      <IconButton size={'small'} onClick={onEdit}>
-        <Edit fontSize={'small'} />
-      </IconButton>
-    </ListItem>
-  )
-);
 
 export const CustomerIdInformation = ({
   applicationId,
@@ -170,38 +157,38 @@ export const CustomerIdInformation = ({
 
       <List disablePadding>
         {hasDriversLicenseInformation && (
-          <IdInformationRow
-            label={
+          <StyledListItem
+            title={
               driversLicenceState
                 ? `${t(`adjectives.${driversLicenceState}`, '', { ns: 'state' })} Drivers Licence`
                 : 'Drivers Licence'
             }
-            onEdit={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.DriversLicence)}
+            onChange={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.DriversLicence)}
             isLastRow={!hasPassportInformation && !hasProofOfAgeInformation && !hasMedicareInformation}
           />
         )}
         {hasMedicareInformation && (
-          <IdInformationRow
-            label={'Medicare'}
-            onEdit={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Medicare)}
+          <StyledListItem
+            title={'Medicare'}
+            onChange={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Medicare)}
             isLastRow={!hasPassportInformation && !hasProofOfAgeInformation}
           />
         )}
         {hasPassportInformation && (
-          <IdInformationRow
-            label={
+          <StyledListItem
+            title={
               passportCountryOfIssue
                 ? `${t(`adjectives.${passportCountryOfIssue}`, '', { ns: 'country' })} Passport`
                 : 'Passport'
             }
-            onEdit={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Passport)}
+            onChange={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.Passport)}
             isLastRow={!hasProofOfAgeInformation}
           />
         )}
         {hasProofOfAgeInformation && (
-          <IdInformationRow
-            label={'Proof of Age Card'}
-            onEdit={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.ProofOfAge)}
+          <StyledListItem
+            title={'Proof of Age Card'}
+            onChange={() => handleDrawerOpen(ApplicationFormsEnumsIdInformationType.ProofOfAge)}
             isLastRow
           />
         )}

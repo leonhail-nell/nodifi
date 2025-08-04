@@ -32,7 +32,7 @@ export type AccordionSelectorItem<T> = {
   children?: AccordionSelectorItem<T>[];
 };
 
-const StyledListItem = styled(ListItem, {
+const AccordionListItem = styled(ListItem, {
   shouldForwardProp: (prop) => prop !== 'noChildren',
 })<{ noChildren?: boolean }>(({ noChildren, theme }) => ({
   backgroundColor: noChildren ? 'transparent' : theme.palette.grey[100],
@@ -112,7 +112,7 @@ export const AccordionSelector = <T,>({
         <List data-testid={'type-selector'}>
           {filteredItems.map((item) => (
             <Box key={item.id} marginBottom={noChildren ? 0 : 1.5}>
-              <StyledListItem disablePadding noChildren={noChildren}>
+              <AccordionListItem disablePadding noChildren={noChildren}>
                 <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickParent(item)}>
                   <ListItemText>
                     <Typography lineHeight={1} variant={noChildren ? 'body1' : 'body2'}>
@@ -121,12 +121,12 @@ export const AccordionSelector = <T,>({
                   </ListItemText>
                   <ListItemIcon sx={{ justifyContent: 'flex-end' }}>{itemIcon(item)}</ListItemIcon>
                 </ListItemButton>
-              </StyledListItem>
+              </AccordionListItem>
               {item.children && !noChildren && (
                 <Collapse in={openItems.includes(item.id)} timeout={500}>
                   <List component="div" disablePadding data-testid={`${item.label}-type-selector-collapse`}>
                     {item.children?.map((child) => (
-                      <StyledListItem key={child.id} disablePadding noChildren>
+                      <AccordionListItem key={child.id} disablePadding noChildren>
                         <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickChild(child)}>
                           <ListItemText>
                             <Typography lineHeight={1} variant={'body1'}>
@@ -137,7 +137,7 @@ export const AccordionSelector = <T,>({
                             <ChevronRight />
                           </ListItemIcon>
                         </ListItemButton>
-                      </StyledListItem>
+                      </AccordionListItem>
                     ))}
                   </List>
                 </Collapse>

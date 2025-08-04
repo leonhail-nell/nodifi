@@ -34,7 +34,6 @@ export { AmortisationCalculatorSummary } from './AmortisationCalculator/Amortisa
 export { AmortisationCalculatorSummaryValues } from './AmortisationCalculator/AmortisationCalculatorSummaryValues.component';
 
 // Applications components
-export { AddIndividualPerson } from './Applications/AddIndividualPerson.component';
 export { AddressHistoryDetails } from './Applications/AddressHistoryDetails.component';
 export { ApplicationDetailsContent } from './Applications/ApplicationDetailsContent.component';
 export { ApplicationFilters } from './Applications/ApplicationFilters.component';
@@ -192,6 +191,7 @@ export { BusinessNameAndDescription } from './BASCalculator/BusinessNameAndDescr
 
 // Blocks components
 export { AddBusiness } from './Blocks/AddBusiness.component';
+export { AddIndividualPerson } from './Blocks/AddIndividualPerson.component';
 export { ConsumerNoEntries } from './Blocks/ConsumerNoEntries.component';
 
 // Blocks > AccountSettings components
@@ -773,6 +773,7 @@ export { PdfEmbed } from './common/PdfEmbed.component';
 export { SortableTableHead } from './common/SortableTableHead.component';
 export { SplitButton } from './common/SplitButton.component';
 export { Steps } from './common/Steps.component';
+export { StyledListItem } from './common/StyledListItem.component';
 export { TooltipWrapper } from './common/TooltipWrapper.component';
 export { UnorderedList, UnorderedListItem } from './common/UnorderedList.component';
 

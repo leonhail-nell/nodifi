@@ -70,6 +70,16 @@ export const paths = {
             href: (applicationId: string, personId: string) =>
               `/applications/${applicationId}/individual/income/${personId}` as const,
           },
+          create: {
+            path: 'create',
+            href: (applicationId: string, personId: string) =>
+              `/applications/${applicationId}/individual/income/${personId}/create` as const,
+          },
+          edit: {
+            path: ':incomeId',
+            href: (applicationId: string, personId: string, incomeId: string) =>
+              `/applications/${applicationId}/individual/income/${personId}/${incomeId}` as const,
+          },
         },
         assetsAndLiabilities: {
           path: 'assets-and-liabilities',
