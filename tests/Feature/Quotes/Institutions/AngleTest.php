@@ -110,7 +110,7 @@ describe(Angle::class, function () {
     ) {
         AngleBaseRate::query()->delete();
         AngleBaseRate::create([
-            'asset_category' => 'MV & Primary (Non Property Owner)',
+            'asset_category' => 'MV & Primary (Property Owner)',
             'age' => $age,
             'rate' => $rate,
         ]);

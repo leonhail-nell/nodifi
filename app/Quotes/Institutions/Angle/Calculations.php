@@ -285,8 +285,8 @@ class Calculations implements Definitions
     public function getBaseRate()
     {
         [$assetCategory, $age] = match (true) {
-            $this->isBirthdaySpecial() => ['MV & Primary (Non Property Owner)', 'Birthday Special'],
-            $this->isAPlusEligible() => ['MV & Primary (Non Property Owner)', 'A+ Rate'],
+            $this->isBirthdaySpecial() => ['MV & Primary (Property Owner)', 'Birthday Special'],
+            $this->isAPlusEligible() => ['MV & Primary (Property Owner)', 'A+ Rate'],
             default => [$this->getAssetCategory(), $this->getRateColumn()],
         };
 
