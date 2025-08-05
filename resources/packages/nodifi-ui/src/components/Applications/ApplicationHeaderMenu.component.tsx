@@ -237,6 +237,7 @@ export const ApplicationHeaderMenu = ({
               onClick: handleSendBankStatementRequest,
               icon: <AccountBalanceOutlinedIcon />,
               disabled: applicationData?.applicationUserContext?.isBankStatementsDisabled,
+              ...(applicationData?.closed ? { tooltip: 'Application status is Closed' } : {}),
             },
           ]
         : []),
@@ -346,6 +347,7 @@ export const ApplicationHeaderMenu = ({
     applicationData?.complianceDocumentType,
     applicationData?.loan?.financeForBusiness,
     applicationData?.crm,
+    applicationData?.closed,
     handleSendPrivacyAndCreditGuide,
     handleSendBankStatementRequest,
     handleSendFactFind,

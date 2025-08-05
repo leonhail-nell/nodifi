@@ -33,7 +33,7 @@ class ApplicationUserContext extends Data
             isEditApplicationDisabled: $application->isLocked() && $isCoPilotReferredBy,
             isBankStatementsAvailable: (! $application->isCoPilot())
                 && $application->application_form_type !== ApplicationFormType::Commercial,
-            isBankStatementsDisabled: blank($application->group?->mycrm_id),
+            isBankStatementsDisabled: blank($application->group?->mycrm_id) || $application->isClosed(),
             isDocumentCollectionAvailable: (! $application->isCoPilot())
                 && $application->application_form_type !== ApplicationFormType::Commercial
                 && $user->features()->active(DocumentCollection::class),
