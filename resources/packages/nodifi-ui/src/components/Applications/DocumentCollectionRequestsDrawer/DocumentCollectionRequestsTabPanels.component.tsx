@@ -152,7 +152,9 @@ export const DocumentCollectionRequestsTabPanels = ({
         <Typography variant="body2">Custom Documents</Typography>
         <LayoutGrid columnSpacing={2} breakPoints={{ sm: 12, md: 6 }}>
           <Typography color="textSecondary">
-            Create additional custom documents to collect from the individual.
+            Create additional custom documents to collect. <br /> <br />
+            Please include a clear title and description with instructions for the document as these are shown to the
+            client when they upload files.
           </Typography>
           <Stack spacing={2}>
             {requestedDocumentsFields.map((document, customIndex) =>

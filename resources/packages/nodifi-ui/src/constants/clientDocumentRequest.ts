@@ -67,10 +67,6 @@ export const DocumentCollectionIndividualIncomeOptions = [
     label: DocumentCollectionEnumsDocumentType.NoticeOfAssessment,
     value: DocumentCollectionEnumsDocumentType.NoticeOfAssessment,
   },
-  {
-    label: DocumentCollectionEnumsDocumentType.CertifiedTrustDeed,
-    value: DocumentCollectionEnumsDocumentType.CertifiedTrustDeed,
-  },
 ] as const;
 
 export const DocumentCollectionEntityIdentificationOptions = [
@@ -105,7 +101,6 @@ export const DocumentCollectionIndividualIncomeItems = [
   DocumentCollectionEnumsDocumentType.Payslip,
   DocumentCollectionEnumsDocumentType.RentalIncome,
   DocumentCollectionEnumsDocumentType.NoticeOfAssessment,
-  DocumentCollectionEnumsDocumentType.CertifiedTrustDeed,
 ] as const;
 
 export const DocumentCollectionEntityIncomeItems = [DocumentCollectionEnumsDocumentType.TaxReturn] as const;
