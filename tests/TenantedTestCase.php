@@ -10,6 +10,7 @@ use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\Lenders\LenderGroupSeeder;
 use Database\Seeders\Scenarios\SubmissionScenarioSeeder;
 use Database\Seeders\Tests\TestingSeeder;
+use Illuminate\Database\Connection;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\App;
@@ -122,7 +123,10 @@ abstract class TenantedTestCase extends TestCase
             TenantDatabaseState::$initialised = true;
         }
 
-        $this->beginTenantDatabaseTransaction();
+        $this->beginTenantDatabaseTransaction($this->app['db']->connection('tenant'));
+        $this->beginTenantDatabaseTransaction($this->app['db']->connection('app'));
+
+        $this->runSeeders();
 
         return TenantDatabaseState::$tenant;
     }
@@ -134,18 +138,13 @@ abstract class TenantedTestCase extends TestCase
         App::make('url')->forceRootUrl("http://{$domain}");
     }
 
-    protected function beginTenantDatabaseTransaction(): void
+    protected function beginTenantDatabaseTransaction(Connection $connection): void
     {
-        /** @var \Illuminate\Database\Connection $connection */
-        $connection = $this->app['db']->connection('tenant');
-
         $dispatcher = $connection->getEventDispatcher();
 
         $connection->unsetEventDispatcher();
         $connection->beginTransaction();
         $connection->setEventDispatcher($dispatcher);
-
-        $this->runSeeders();
 
         $this->beforeApplicationDestroyed(function () use ($connection) {
             $dispatcher = $connection->getEventDispatcher();
