@@ -18,11 +18,21 @@ interface Definitions
 
     public const float MAX_BROKER_FEE = 0;
 
+    public const float MAXIMUM_LOAN_AMOUNT = 200_000.0;
+
     public const float MIN_BROKER_FEE = 0;
+
+    public const float MINIMUM_LOAN_AMOUNT = 5_000.0;
 
     public const float MONTHLY_ACCOUNT_FEE = 7.95;
 
     public const float PPSR = 55;
+
+    public const float PREMIUM_MAXIMUM_LOAN_AMOUNT = 150_000;
+
+    public const float PREMIUM_MINIMUM_LOAN_AMOUNT = 100_000;
+
+    public const float PREMIUM_PLUS_MINIMUM_LOAN_AMOUNT = 150_000;
 
     public const float RISK_FEE = 0.0;
 

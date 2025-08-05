@@ -15,7 +15,7 @@ uses(
 beforeEach(function () {
     // Fix time such that all the relative dates, ages, etc. are consistent. This should
     // probably change whenever making updates to calculations from the ultimate calc.
-    test()->travelTo('2025-07-11');
+    test()->travelTo('2025-07-31');
 });
 
 describe(RunQuote::class, function () {

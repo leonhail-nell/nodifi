@@ -27,7 +27,7 @@ interface Definitions
     /** @var array<string, float> */
     public const array RATE_DISCOUNTS = [
         'EV Discount' => -0.1,
-        'Premium Plus' => -0.5,
+        'Premium Plus' => -0.25,
     ];
 
     /** @var array<string, float> */

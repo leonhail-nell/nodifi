@@ -35,7 +35,7 @@ describe('Azora commmercial scenarios', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_3'))['lenders'])
             ->has('nod-asset-azora-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 12.8,
-                'customer-rate' => 17.35,
+                'customer-rate' => 17.48,
                 'term-in-months' => 60,
                 'monthly-payment' => 1_733.63,
                 'commission-inc-gst' => 7_000.0,
@@ -48,7 +48,7 @@ describe('Azora commmercial scenarios', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_4'))['lenders'])
             ->has('nod-asset-azora-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 14.24,
-                'customer-rate' => 17.52,
+                'customer-rate' => 17.61,
                 'term-in-months' => 60,
                 'monthly-payment' => 2_470.53,
                 'commission-inc-gst' => 7_000.0,
@@ -61,7 +61,7 @@ describe('Azora commmercial scenarios', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_5'))['lenders'])
             ->has('nod-asset-azora-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 8.99,
-                'customer-rate' => 9.83,
+                'customer-rate' => 9.86,
                 'term-in-months' => 48,
                 'monthly-payment' => 3_278.61,
                 'commission-inc-gst' => 1_950.0,
@@ -89,7 +89,7 @@ describe('Azora commmercial scenarios', function () {
         AssertableJson::fromArray(app(RunQuote::class)($this->fixture('quotes/commercial_9'))['lenders'])
             ->has('nod-asset-azora-commercial.actual-payment', fn (AssertableJson $json) => $json->whereAll([
                 'base-rate' => 10.99,
-                'customer-rate' => 11.91,
+                'customer-rate' => 11.93,
                 'term-in-months' => 60,
                 'monthly-payment' => 879.43,
                 'commission-inc-gst' => 800.0,

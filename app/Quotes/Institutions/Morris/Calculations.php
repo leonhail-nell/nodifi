@@ -99,7 +99,7 @@ class Calculations implements Definitions
         $arr['Primary']['Total'] = (array_sum($arr['Primary']) == 5) ? 5 : 0;
 
         // * Premium
-        $arr['Premium']['Loan Amount'] = $this->input['amount_required'] > 100000 && $this->input['amount_required'] < 140000 ? 1 : 0;
+        $arr['Premium']['Loan Amount'] = $this->input->amountRequired > self::PREMIUM_MINIMUM_LOAN_AMOUNT && $this->input->amountRequired < self::PREMIUM_MAXIMUM_LOAN_AMOUNT ? 1 : 0;
         $arr['Premium']['ABN Reg'] = 1;
         $arr['Premium']['GST Reg'] = $this->input['gst_registered_term'] > 0 ? 1 : 0;
         $arr['Premium']['Residence'] = (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes') ? 1 : 0;
@@ -107,12 +107,12 @@ class Calculations implements Definitions
         $arr['Premium']['Total'] = (array_sum($arr['Premium']) == 5) ? 5 : 0;
 
         // * Premium Plus
-        $arr['Premium Plus']['Loan Amount'] = $this->input['amount_required'] > 140000 ? 0 : 1;
+        $arr['Premium Plus']['Loan Amount'] = $this->input->amountRequired > self::PREMIUM_PLUS_MINIMUM_LOAN_AMOUNT ? 1 : 0;
         $arr['Premium Plus']['ABN Reg'] = $this->input['abn_registered_term'] < 1 || empty($this->input['abn_registered_term']) ? 0 : 1;
         $arr['Premium Plus']['GST Reg'] = $this->input['gst_registered_term'] > 0 ? 1 : 0;
         $arr['Premium Plus']['Residence'] = (in_array($this->input['residential_status'], ['Mortgage', 'Own Outright']) || $this->input['property_owner'] == 'Yes') ? 1 : 0;
         $arr['Premium Plus']['Financials'] = (in_array($this->input['business_income_verification_method'], ['Lite Documentation', 'Full Documentation'])) ? 1 : 0;
-        $arr['Premium Plus']['Total'] = (array_sum($arr['Premium']) == 5) ? 5 : 0;
+        $arr['Premium Plus']['Total'] = (array_sum($arr['Premium Plus']) === 5) ? 5 : 0;
 
         // dd($arr);
         $keys = [];

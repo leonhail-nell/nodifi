@@ -4,7 +4,7 @@ namespace App\Quotes\Institutions\Morris;
 
 use App\Quotes\Data\Input;
 
-class KnockOuts
+class KnockOuts implements Definitions
 {
     protected $product_ok = false;
 
@@ -61,6 +61,6 @@ class KnockOuts
 
     public function assessLoanAmount()
     {
-        $this->loan_amount = ($this->input['amount_required'] < 5000 || $this->input['amount_required'] > 180000) ? false : true;
+        $this->loan_amount = $this->input->amountRequired >= self::MINIMUM_LOAN_AMOUNT && $this->input->amountRequired <= self::MAXIMUM_LOAN_AMOUNT;
     }
 }
