@@ -104,6 +104,7 @@ export { useSendBankStatement } from './BankStatements/useSendBankStatement';
 export { useUpdateBankStatement } from './BankStatements/useUpdateBankStatement';
 
 // Client Portal
+export { useClientPortalConfiguration } from './ClientPortal/useClientPortalConfiguration';
 export { useClientPortalPeople } from './ClientPortal/useClientPortalPeople';
 export { useSendClientPortalInvite } from './ClientPortal/useSendClientPortalInvite';
 

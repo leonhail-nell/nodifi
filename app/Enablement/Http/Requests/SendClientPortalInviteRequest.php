@@ -17,6 +17,10 @@ class SendClientPortalInviteRequest extends FormRequest
                 'required',
                 Rule::exists(Person::class, 'id'),
             ],
+            'factFindEnabled' => [
+                'required',
+                'boolean',
+            ],
         ];
     }
 }

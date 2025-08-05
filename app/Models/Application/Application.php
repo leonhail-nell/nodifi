@@ -343,7 +343,8 @@ class Application extends Model
         return $this->belongsToMany(User::class)
             ->using(ApplicationUser::class)
             ->withPivot([
-                'people_id',
+                'person_id',
+                'fact_find_enabled',
             ])
             ->withTimestamps();
     }

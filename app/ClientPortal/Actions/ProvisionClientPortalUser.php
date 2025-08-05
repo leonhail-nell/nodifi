@@ -7,18 +7,15 @@ namespace App\ClientPortal\Actions;
 use App\ClientPortal\Notifications\ClientPortalWelcomeNotification;
 use App\Enums\Platform;
 use App\Models\Application\Application;
-use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\User;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
 class ProvisionClientPortalUser
 {
-    public function __invoke(Person $person, Group $group, User $brokerUser, Application $application): User
+    public function __invoke(Person $person, User $brokerUser, Application $application, bool $factFindEnabled): User
     {
         throw_unless(
             filled($person->email),
@@ -27,7 +24,7 @@ class ProvisionClientPortalUser
             ])
         );
 
-        $user = $this->findOrCreateUser($person, $group, $brokerUser);
+        $user = $this->findOrCreateUser($person, $brokerUser);
 
         throw_if(
             $user->platform !== Platform::CustomerPortal->value,
@@ -37,25 +34,34 @@ class ProvisionClientPortalUser
         $this->sendWelcomeNotification($user, $brokerUser, $person);
 
         $application->users()->syncWithPivotValues(
-            [$user->id],
-            ['people_id' => $person->id],
+            $user,
+            [
+                'person_id' => $person->id,
+                'fact_find_enabled' => $factFindEnabled,
+            ],
             false
         );
 
         return $user;
     }
 
-    private function findOrCreateUser(Person $person, Group $group, User $brokerUser): User
+    private function findOrCreateUser(Person $person, User $brokerUser): User
     {
-        /** @var \App\User|null $user */
-        $user = Auth::createUserProvider('users')?->retrieveByCredentials([
-            'email' => $person->email,
-        ]);
+        throw_if(
+            is_null($brokerUser->defaultGroup),
+            new RuntimeException('User does not have a default group.'),
+        );
+
+        $user = User::query()
+            ->whereEmail($person->email)
+            ->wherePlatform(Platform::CustomerPortal->value)
+            ->whereDefaultGroupId($brokerUser->defaultGroup->id)
+            ->first() ?? null;
 
         if (is_null($user)) {
             $user = User::forceCreate([
                 'email' => $person->email,
-                'default_group_id' => $group->id,
+                'default_group_id' => $brokerUser->defaultGroup->id,
                 'platform' => Platform::CustomerPortal->value,
                 'active' => 1,
             ]);
@@ -68,7 +74,7 @@ class ProvisionClientPortalUser
             $user->creator()->associate($brokerUser)->save();
 
             $user->groups()->syncWithoutDetaching([
-                $group->id,
+                $brokerUser->defaultGroup->id,
             ]);
         }
 
@@ -79,11 +85,6 @@ class ProvisionClientPortalUser
     {
         /** @var \Illuminate\Auth\Passwords\PasswordBroker $broker */
         $broker = Password::broker(config('fortify.passwords'));
-
-        abort_if(
-            $broker->getRepository()->recentlyCreatedToken($user),
-            Response::HTTP_TOO_MANY_REQUESTS
-        );
 
         $token = $broker->createToken($user);
 

@@ -61,6 +61,7 @@ use Illuminate\Support\Str;
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus|null $fact_find_status
  * @property-read \App\Enablement\Enums\IndividualDetailsStatus $broker_acknowledgement_status
  * @property-read string|null $external_link
+ * @property-read bool $fact_find_enabled
  */
 #[
     LodataIdentifier('People'),
@@ -1042,5 +1043,17 @@ class Person extends Model implements FamResource, Nameable
             ]),
             default => null,
         });
+    }
+
+    protected function factFindEnabled(): Attribute
+    {
+        return Attribute::get(fn () => $this->belongsToMany(Application::class, 'application_user')
+            ->using(ApplicationUser::class)
+            ->withPivot('fact_find_enabled')
+            ->wherePivot('application_id', $this->application_id)
+            ->first()
+            ?->pivot
+            ?->fact_find_enabled ?? false
+        );
     }
 }

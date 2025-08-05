@@ -15,8 +15,8 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import { useCallback, useMemo } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useCallback, useMemo, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   CheckButton,
@@ -31,31 +31,28 @@ import {
   PageHeader,
   PageTitle,
 } from '../../components';
-import { useClientPortalPeople, useSendClientPortalInvite } from '../../hooks';
+import { useClientPortalConfiguration, useClientPortalPeople, useSendClientPortalInvite } from '../../hooks';
 import { useNotifications } from '../../providers';
 
 export const ClientPortalConfiguration = () => {
   const { application } = useParams();
   const navigate = useNavigate();
   const { mutate, isPending } = useSendClientPortalInvite();
+  const [recipient, setRecipient] = useState<App.ClientPortal.Data.Responses.ClientPortalPeopleData | null>(null);
   const { data: peopleData } = useClientPortalPeople(application);
   const { addNotification } = useNotifications();
+  const { data: configurationData } = useClientPortalConfiguration(application, recipient?.id);
 
-  const {
-    control,
-    watch,
-    formState: { errors },
-  } = useForm<{
-    recipient: App.ClientPortal.Data.Responses.ClientPortalPeopleData | null;
-    factFindAccess: string[];
+  const { control, handleSubmit } = useForm<{
+    factFindEnabled: string[];
   }>({
     defaultValues: {
-      recipient: null,
-      factFindAccess: [],
+      factFindEnabled: [],
+    },
+    values: {
+      factFindEnabled: configurationData?.factFindEnabled ? ['enabled'] : [],
     },
   });
-
-  const recipient = watch('recipient');
 
   const filterOptions = useMemo(
     () =>
@@ -69,24 +66,26 @@ export const ClientPortalConfiguration = () => {
 
   const handleSendInvite = useCallback(() => {
     if (!application || !recipient) {
-      return console.error('Application ID is required to send an invite.', application);
+      return console.error('Application ID and recipient are required to send an invite.', application, recipient);
     }
 
-    mutate(
-      {
-        application,
-        personId: recipient.id,
-        factFind: true,
-      },
-      {
-        onSuccess: () =>
-          addNotification({
-            severity: 'success',
-            title: 'Client portal invite sent successfully.',
-          }),
-      }
-    );
-  }, [addNotification, application, mutate, recipient]);
+    handleSubmit((data) => {
+      mutate(
+        {
+          application,
+          personId: recipient.id,
+          factFindEnabled: data.factFindEnabled.includes('enabled'),
+        },
+        {
+          onSuccess: () =>
+            addNotification({
+              severity: 'success',
+              title: 'Client portal invite sent successfully.',
+            }),
+        }
+      );
+    })();
+  }, [addNotification, application, handleSubmit, mutate, recipient]);
 
   return (
     <PageContainer size={'xl'} disableGutters={false}>
@@ -100,48 +99,38 @@ export const ClientPortalConfiguration = () => {
         <FieldWrapper
           fieldId={'recipient'}
           label={'Send To'}
-          error={!!errors.recipient}
-          errorMessage={errors.recipient?.message}
           renderField={(error, id) => (
-            <Controller
-              control={control}
-              name={'recipient'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={id}
-                  groupBy={(option) => option.name}
-                  getOptionLabel={(option) => `${option.name} - ${option.email}`}
-                  onChange={(_, data) => {
-                    onChange(data || null);
-                  }}
-                  value={value}
-                  options={peopleData ?? []}
-                  filterOptions={filterOptions}
-                  getOptionDisabled={(option) => !option.email}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                  renderOption={({ key, ...optionProps }, { email, clientPortalAccessSent }) => (
-                    <ListItem key={key} {...optionProps}>
-                      <ListItemIcon sx={{ minWidth: 'unset', mr: 1 }}>
-                        <MailOutline />
-                      </ListItemIcon>
-                      <ListItemText primary={email ? email : 'No email address entered.'} />
-                      {clientPortalAccessSent && <Link color="primary" />}
-                    </ListItem>
-                  )}
-                  renderGroup={(params) => (
-                    <Box component={'li'} key={params.key}>
-                      <ListSubheader>{params.group}</ListSubheader>
-                      <ListItem sx={{ paddingLeft: 0 }}>{params.children}</ListItem>
-                    </Box>
-                  )}
-                />
+            <Autocomplete
+              id={id}
+              groupBy={(option) => option.name}
+              getOptionLabel={(option) => `${option.name} - ${option.email}`}
+              onChange={(_, data) => {
+                setRecipient(data || null);
+              }}
+              value={recipient ?? null}
+              options={peopleData ?? []}
+              filterOptions={filterOptions}
+              getOptionDisabled={(option) => !option.email}
+              renderInput={(params) => <TextField {...params} error={error} />}
+              renderOption={({ key, ...optionProps }, { email, clientPortalAccessSent }) => (
+                <ListItem key={key} {...optionProps}>
+                  <ListItemIcon sx={{ minWidth: 'unset', mr: 1 }}>
+                    <MailOutline />
+                  </ListItemIcon>
+                  <ListItemText primary={email ? email : 'No email address entered.'} />
+                  {clientPortalAccessSent && <Link color="primary" />}
+                </ListItem>
+              )}
+              renderGroup={(params) => (
+                <Box component={'li'} key={params.key}>
+                  <ListSubheader>{params.group}</ListSubheader>
+                  <ListItem sx={{ paddingLeft: 0 }}>{params.children}</ListItem>
+                </Box>
               )}
             />
           )}
         />
-
         <Divider />
-
         <LayoutGrid breakPoints={{ xs: 3 }} columnSpacing={2} sx={{ width: '100%' }}>
           <Stack spacing={2}>
             <Typography variant={'h3'}>Fact Find</Typography>
@@ -150,15 +139,14 @@ export const ClientPortalConfiguration = () => {
           </Stack>
 
           <LayoutGridItem breakPoints={{ xs: 9 }}>
-            <CheckButtonField control={control} name={'factFindAccess'}>
-              <CheckButton fullWidth title={'Enabled'} value={'enabled'} />
+            <CheckButtonField control={control} name={'factFindEnabled'}>
+              <CheckButton fullWidth title={'Enabled'} value={'enabled'} disabled={!recipient} />
             </CheckButtonField>
           </LayoutGridItem>
         </LayoutGrid>
 
         <Divider />
 
-        {/* THIS WILL BE INCLUDED IN A FUTURE UPDATE
         <LayoutGrid breakPoints={{ xs: 3 }} columnSpacing={2} sx={{ width: '100%' }}>
           <Stack spacing={2}>
             <Typography variant={'h3'}>Bank Statements</Typography>
@@ -175,7 +163,7 @@ export const ClientPortalConfiguration = () => {
           <LayoutGridItem breakPoints={{ xs: 9 }}>
             <></>
           </LayoutGridItem>
-        </LayoutGrid> */}
+        </LayoutGrid>
       </PageContent>
 
       <PageActions
@@ -200,6 +188,7 @@ export const ClientPortalConfiguration = () => {
           text: 'Revoke Access',
           onClick: () => console.log('Revoke Access clicked'),
           buttonProps: {
+            disabled: !recipient,
             variant: 'text',
             color: 'error',
             startIcon: <Delete />,

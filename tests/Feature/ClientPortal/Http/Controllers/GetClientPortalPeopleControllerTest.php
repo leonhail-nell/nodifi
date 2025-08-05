@@ -129,7 +129,7 @@ describe(GetClientPortalPeopleController::class, function () {
         ]);
 
         $this->application->users()->attach($user, [
-            'people_id' => $this->application->people()->first()->id,
+            'person_id' => $this->application->people()->first()->id,
         ]);
 
         Passport::actingAs($this->actor);

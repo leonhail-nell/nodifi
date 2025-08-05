@@ -4,17 +4,17 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 type UseSendClientPortalInviteType = {
   application: string;
   personId: string;
-  factFind: boolean;
+  factFindEnabled: boolean;
 };
 
 export const useSendClientPortalInvite = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ application, personId, factFind }: UseSendClientPortalInviteType) =>
+    mutationFn: ({ application, personId, factFindEnabled }: UseSendClientPortalInviteType) =>
       clientApi.post(`applications/${application}/enablement/client-portal/send-invite`, {
         personId,
-        factFind,
+        factFindEnabled,
       }),
     onSuccess: (_, { application }) => {
       queryClient.invalidateQueries({

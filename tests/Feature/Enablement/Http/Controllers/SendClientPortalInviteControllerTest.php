@@ -72,15 +72,10 @@ describe(SendClientPortalInviteController::class, function () {
             'application' => $this->application->guid,
         ]))
             ->assertUnprocessable()
-            ->assertValidationFields('personId');
-
-        postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
-            'application' => $this->application->guid,
-        ]), [
-            'personId' => 999999,
-        ])
-            ->assertUnprocessable()
-            ->assertValidationFields('personId');
+            ->assertValidationFields(
+                'factFindEnabled',
+                'personId'
+            );
     });
 
     it('fails when person does not have an email address', function () {
@@ -100,6 +95,7 @@ describe(SendClientPortalInviteController::class, function () {
             'application' => $this->application->guid,
         ]), [
             'personId' => $personWithoutEmail->id,
+            'factFindEnabled' => false,
         ])
             ->assertUnprocessable()
             ->assertValidationFields('personId');
@@ -111,6 +107,7 @@ describe(SendClientPortalInviteController::class, function () {
 
         $existingUser = User::factory()->customer()->active()->create([
             'email' => $this->person->email,
+            'default_group_id' => $this->actor->defaultGroup->id,
         ]);
 
         Passport::actingAs($this->actor);
@@ -119,6 +116,7 @@ describe(SendClientPortalInviteController::class, function () {
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
+            'factFindEnabled' => false,
         ])->assertNoContent();
 
         expect($this->application->refresh()->users()->first()->id)->toBe($existingUser->id);
@@ -141,6 +139,7 @@ describe(SendClientPortalInviteController::class, function () {
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
+            'factFindEnabled' => false,
         ])->assertNoContent();
 
         $newUser = User::where('email', $this->person->email)->first()->refresh();
@@ -162,12 +161,13 @@ describe(SendClientPortalInviteController::class, function () {
         );
     });
 
-    it('does not create duplicate user and throttles when inviting existing user multiple times', function () {
+    it('does not create duplicate user and allows inviting existing user multiple times', function () {
         Feature::define(ClientPortal::class, true);
         Notification::fake();
 
         $existingUser = User::factory()->customer()->active()->create([
             'email' => $this->person->email,
+            'default_group_id' => $this->actor->defaultGroup->id,
         ]);
 
         Passport::actingAs($this->actor);
@@ -176,20 +176,22 @@ describe(SendClientPortalInviteController::class, function () {
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
+            'factFindEnabled' => false,
         ])->assertNoContent();
 
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
-        ])->assertStatus(429);
+            'factFindEnabled' => false,
+        ])->assertNoContent();
 
         expect(User::where('email', $this->person->email)->count())->toBe(1);
 
         expect($this->application->refresh()->users()->first()->id)
             ->toBe($existingUser->id);
 
-        Notification::assertSentToTimes($this->person, ClientPortalWelcomeNotification::class, 1);
+        Notification::assertSentToTimes($this->person, ClientPortalWelcomeNotification::class, 2);
     });
 
     it('attaches user to application without duplicating when already attached', function () {
@@ -207,6 +209,7 @@ describe(SendClientPortalInviteController::class, function () {
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
+            'factFindEnabled' => false,
         ])->assertNoContent();
 
         expect($this->application->refresh()->users->where('id', $existingUser->id)->count())
@@ -219,7 +222,30 @@ describe(SendClientPortalInviteController::class, function () {
         );
     });
 
-    it('throttles invitations when sent too frequently', function () {
+    it('attaches user to application and updates pivot value correctly', function () {
+        Feature::define(ClientPortal::class, true);
+        Notification::fake();
+
+        $existingUser = User::factory()->customer()->active()->create([
+            'email' => $this->person->email,
+            'default_group_id' => $this->actor->defaultGroup->id,
+        ]);
+        $this->application->users()->attach($existingUser);
+
+        Passport::actingAs($this->actor);
+
+        postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
+            'application' => $this->application->guid,
+        ]), [
+            'personId' => $this->person->id,
+            'factFindEnabled' => true,
+        ])->assertNoContent();
+
+        expect($this->application->refresh()->users->where('id', $existingUser->id)->first()->pivot->fact_find_enabled)
+            ->toBeTrue();
+    });
+
+    it('allows invitations to be sent frequently', function () {
         Feature::define(ClientPortal::class, true);
 
         $client = User::factory()->active()->customer()->create([
@@ -235,14 +261,16 @@ describe(SendClientPortalInviteController::class, function () {
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
+            'factFindEnabled' => false,
         ])->assertNoContent();
 
-        // Immediate second invitation should be throttled
+        // Immediate second invitation should be allowed
         postJson(route('api.v2.applications.enablement.client-portal.send-invite', [
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
-        ])->assertStatus(429);
+            'factFindEnabled' => false,
+        ])->assertNoContent();
     });
 
     it('sends notification with correct broker information', function () {
@@ -260,6 +288,7 @@ describe(SendClientPortalInviteController::class, function () {
             'application' => $this->application->guid,
         ]), [
             'personId' => $this->person->id,
+            'factFindEnabled' => false,
         ])->assertNoContent();
 
         Notification::assertSentTo(

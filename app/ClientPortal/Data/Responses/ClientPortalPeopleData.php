@@ -31,7 +31,7 @@ final class ClientPortalPeopleData extends Data
                 ->exists(),
             $person->application
                 ?->users()
-                ->where('people_id', $person->id)
+                ->where('person_id', $person->id)
                 ->exists() ?: false,
         );
     }
