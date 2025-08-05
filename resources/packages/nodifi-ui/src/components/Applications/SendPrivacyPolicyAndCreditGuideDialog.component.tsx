@@ -179,7 +179,7 @@ export const SendPrivacyPolicyAndCreditGuideDialog = ({
         <Stack spacing={1} mb={2}>
           <Typography color={'text.secondary'}>
             <strong>Applicants</strong> will receive a privacy statement, credit guide & quote to sign. A
-            <strong>non-borrowing spouse</strong> will only receive a privacy statement.
+            <strong> non-borrowing spouse</strong> will only receive a privacy statement.
           </Typography>
         </Stack>
       )}
