@@ -1,4 +1,5 @@
-import { Box, Stack } from '@mui/material';
+import { Box, ButtonProps, Stack } from '@mui/material';
+import { NavigationBack } from '@nodifi/ui';
 import { ReactNode } from 'react';
 import { Logo } from '../common/Logo.component';
 
@@ -7,6 +8,8 @@ interface ClientExperiencePageLayoutProps {
   removePadding?: boolean;
   sidebarContent?: ReactNode;
   children?: ReactNode;
+  showNavigationBack?: boolean;
+  backButtonProps?: ButtonProps;
 }
 
 export const ClientExperiencePageLayout = ({
@@ -14,6 +17,8 @@ export const ClientExperiencePageLayout = ({
   removePadding = false,
   sidebarContent = undefined,
   children = undefined,
+  showNavigationBack,
+  backButtonProps,
 }: ClientExperiencePageLayoutProps) => {
   return (
     <Stack direction={{ md: 'row', xs: 'column' }}>
@@ -60,7 +65,18 @@ export const ClientExperiencePageLayout = ({
           display: { md: 'none', xs: 'block' },
         }}
       >
-        {brandLogo && <Logo height={64} src={brandLogo} alt={'Brand logo'} maxWidth={'80%'} mr={'auto'} />}
+        {brandLogo && (
+          <Stack
+            direction={'row'}
+            justifyContent={showNavigationBack ? 'space-between' : 'flex-end'}
+            alignItems={'center'}
+          >
+            {showNavigationBack && <NavigationBack buttonProps={{ variant: 'text', ...backButtonProps }} />}
+            <Box height={32} textAlign={'right'} alignItems={'center'} justifyContent={'center'}>
+              <Logo src={brandLogo} alt={'Brand logo'} height={'auto'} maxHeight={'100%'} />
+            </Box>
+          </Stack>
+        )}
       </Stack>
 
       <Box height="auto" flex={1} p={removePadding ? 0 : 3} m={0}>

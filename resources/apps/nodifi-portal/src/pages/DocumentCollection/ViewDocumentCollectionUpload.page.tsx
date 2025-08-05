@@ -11,6 +11,7 @@ import {
   DocumentCollectionUploadTable,
   KeyOfDocumentCollectionType,
   NavigationBack,
+  PageActions,
   PageContainer,
   PageContent,
   PageHeader,
@@ -89,9 +90,12 @@ const ViewDocumentCollectionUpload = () => {
   }
 
   return (
-    <PageContainer size={subject ? 'md' : 'sm'}>
-      <PageHeader mt={0} mb={4}>
+    <PageContainer size={subject ? 'md' : 'sm'} sx={{ px: 3 }}>
+      <PageHeader mt={{ xs: 0, md: 3 }}>
         <NavigationBack
+          sx={{
+            display: { xs: 'none', md: 'flex' },
+          }}
           buttonProps={{
             onClick: () => {
               refetchDocumentCollectionClientExperienceDetails();
@@ -101,7 +105,6 @@ const ViewDocumentCollectionUpload = () => {
         />
         <PageTitle title={selectedSubject.name} subtitle={currentDocumentType.label} />
       </PageHeader>
-
       <PageContent>
         <Stack spacing={2}>
           <DocumentCollectionUploadTable
@@ -110,7 +113,7 @@ const ViewDocumentCollectionUpload = () => {
             documentType={currentDocumentType.value}
           />
           {!!nextDocumentType && (
-            <Stack alignItems={'center'}>
+            <Stack alignItems={'center'} display={{ xs: 'none', md: 'flex' }}>
               <Button
                 color="info"
                 variant={'light'}
@@ -125,6 +128,21 @@ const ViewDocumentCollectionUpload = () => {
           )}
         </Stack>
       </PageContent>
+
+      {!!nextDocumentType && (
+        <PageActions
+          sx={{ top: 'auto', bottom: 0, zIndex: 999, boxShadow: '0px 5px 0px 5px white', display: { md: 'none' } }}
+          primaryAction={{
+            text: `Next - ${nextDocumentType.label}`,
+            onClick: () =>
+              navigate(paths.documentCollection.request.subjects.href(hashId, subject, nextDocumentType.value)),
+            buttonProps: {
+              variant: 'text',
+              fullWidth: true,
+            },
+          }}
+        />
+      )}
     </PageContainer>
   );
 };

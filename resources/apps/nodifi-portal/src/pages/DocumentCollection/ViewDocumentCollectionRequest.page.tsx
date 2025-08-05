@@ -25,8 +25,8 @@ const ViewDocumentCollectionRequest = () => {
   return subject ? (
     <Outlet />
   ) : (
-    <PageContainer size={subject ? 'md' : 'sm'}>
-      <PageHeader mt={0} mb={4}>
+    <PageContainer size={subject ? 'md' : 'sm'} sx={{ px: 3 }}>
+      <PageHeader mt={{ xs: 0, md: 3 }}>
         <PageTitle title={'Document Upload'} />
       </PageHeader>
 

@@ -1,3 +1,4 @@
+import { paths } from '@/routes/paths';
 import { Stack, Typography } from '@mui/material';
 import {
   ClientExperiencePageLayout,
@@ -6,16 +7,17 @@ import {
   ThemeProvider,
   useDocumentCollectionClientExperienceDetails,
 } from '@nodifi/ui';
-import { Outlet, useParams } from 'react-router-dom';
+import { Outlet, useNavigate, useParams } from 'react-router-dom';
 
 export const DocumentCollectionLayout = () => {
-  const { hashId } = useParams();
+  const { hashId, subject } = useParams();
+  const navigate = useNavigate();
 
   const { data: clientExperienceDetails, isSuccess } = useDocumentCollectionClientExperienceDetails(hashId, {
     useErrorBoundary: true,
   });
 
-  if (!isSuccess) {
+  if (!isSuccess || !hashId) {
     return;
   }
 
@@ -29,6 +31,8 @@ export const DocumentCollectionLayout = () => {
     >
       <ClientExperiencePageLayout
         brandLogo={clientExperienceDetails.brandLogo}
+        removePadding
+        showNavigationBack={!!subject}
         sidebarContent={
           <Stack spacing={3}>
             <Stack spacing={0.5}>
@@ -41,6 +45,9 @@ export const DocumentCollectionLayout = () => {
             </Stack>
           </Stack>
         }
+        backButtonProps={{
+          onClick: () => navigate(paths.documentCollection.request.href(hashId)),
+        }}
       >
         <PageTitleMeta showAppName={false}>
           <title>{`Document Collection | ${clientExperienceDetails.groupName}`}</title>

@@ -47,7 +47,13 @@ export const DocumentCollectionUploadTableRow = ({
 
   return (
     <TableBody>
-      <StyledTableRow noCursor noHover noBorderBottom>
+      <StyledTableRow
+        noHover
+        noBorderBottom
+        onClick={() => {
+          setOpen(!open);
+        }}
+      >
         <TableCell sx={{ pl: 0 }}>
           <Typography variant="body2">{documentName}</Typography>
         </TableCell>
@@ -55,13 +61,7 @@ export const DocumentCollectionUploadTableRow = ({
           <Typography>{`${fileCount + document.files.length} ${fileCount + document.files.length === 1 ? 'File' : 'Files'}`}</Typography>
         </TableCell>
         <TableCell align={'right'} width={10}>
-          <IconButton
-            size={'small'}
-            onClick={(e) => {
-              e.stopPropagation();
-              setOpen(!open);
-            }}
-          >
+          <IconButton size={'small'} disableRipple>
             <Motion type="rotate" animate={open}>
               <ExpandMoreOutlined fontSize={'small'} />
             </Motion>
