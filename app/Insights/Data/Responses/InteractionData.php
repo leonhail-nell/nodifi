@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Insights\Data\Responses;
 
 use App\Data\Data;
+use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Models\Application\InsightsInteraction;
@@ -13,6 +14,7 @@ final class InteractionData extends Data
 {
     public function __construct(
         public string $id,
+        public Insight $insight,
         public LlmModel $llmModel,
         public KnowledgeBase $knowledgeBase,
         /** @var \App\Insights\Data\Responses\InteractionMessageData[] */
@@ -23,6 +25,7 @@ final class InteractionData extends Data
     {
         return new self(
             id: $interaction->id,
+            insight: $interaction->insight,
             llmModel: $interaction->llm_model,
             knowledgeBase: $interaction->knowledge_base,
             messages: $interaction

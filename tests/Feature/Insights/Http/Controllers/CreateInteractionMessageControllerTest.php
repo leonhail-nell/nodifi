@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Features\NodifiInsights;
+use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Insights\Enums\Role;
@@ -17,6 +19,10 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    Feature::define(NodifiInsights::class, true);
+});
 
 describe(CreateInteractionMessageController::class, function () {
     it('authenticates the endpoint', function () {
@@ -49,6 +55,7 @@ describe(CreateInteractionMessageController::class, function () {
             ->assertCreated()
             ->assertJson(fn (AssertableJson $json) => $json
                 ->has('id')
+                ->where('insight', Insight::KnowledgeBase->value)
                 ->where('llmModel', LlmModel::default())
                 ->where('knowledgeBase', KnowledgeBase::default())
                 ->has('messages.0', fn (AssertableJson $json) => $json

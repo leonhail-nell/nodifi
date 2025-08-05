@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Insights\Enums;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Illuminate\Support\Facades\Config;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -13,7 +14,9 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum KnowledgeBase: string
 {
-    case LenderFacets = 'lender-facets';
+    use TriesFromNull;
+
+    case LenderFacets = 'LenderFacets';
 
     public static function default(): self
     {

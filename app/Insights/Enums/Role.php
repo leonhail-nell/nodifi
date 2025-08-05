@@ -12,7 +12,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum Role: string
 {
-    case User = 'user';
+    case User = 'User';
 
-    case Assistant = 'assistant';
+    case Assistant = 'Assistant';
 }

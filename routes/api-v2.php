@@ -806,10 +806,11 @@ Route::middleware('auth:mycrm,api,sanctum')->group(function () {
     Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
     Route::get('formulas', GetFormulasController::class)->name('formulas.index');
 
-    Route::prefix('insights')->name('insights.')->group(function () {
+    Route::middleware(EnsureFeaturesAreActive::using(NodifiInsights::class))->prefix('insights')->name('insights.')->group(function () {
         Route::prefix('interactions')->name('interactions.')->group(function () {
             Route::post('/', Insights\CreateInteractionController::class)->name('store');
+            Route::get('/prompts', Insights\GetInteractionPromptsController::class)->name('prompts');
             Route::post('/{interaction}/messages', Insights\CreateInteractionMessageController::class)->name('messages.store');
         });
-    })->middleware(EnsureFeaturesAreActive::using(NodifiInsights::class));
+    });
 });

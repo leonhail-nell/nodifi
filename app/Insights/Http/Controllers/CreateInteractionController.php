@@ -4,23 +4,28 @@ declare(strict_types=1);
 
 namespace App\Insights\Http\Controllers;
 
+use App\Insights\Actions\CreateInteraction;
 use App\Insights\Data\Responses\InteractionData;
+use App\Insights\Enums\Insight;
 use App\Insights\Enums\KnowledgeBase;
 use App\Insights\Enums\LlmModel;
 use App\Insights\Http\Requests\CreateInteractionRequest;
-use App\Models\Application\InsightsInteraction;
 
 final readonly class CreateInteractionController
 {
     public function __invoke(
         CreateInteractionRequest $request,
+        CreateInteraction $createInteraction,
     ): InteractionData {
-        return InteractionData::fromInteraction(
-            InsightsInteraction::create([
-                'user_id' => $request->authenticatedUser()->id,
-                'llm_model' => $request->enum('llmModel', LlmModel::class) ?: LlmModel::default(),
-                'knowledge_base' => $request->enum('knowledgeBase', KnowledgeBase::class) ?: KnowledgeBase::default(),
-            ])
-        );
+        /** @var Insight $insight */
+        $insight = $request->enum('insight', Insight::class);
+
+        return InteractionData::fromInteraction($createInteraction(
+            createdBy: $request->authenticatedUser(),
+            insight: $insight,
+            promptId: $request->string('promptId')->toString(),
+            llmModel: $request->enum('llmModel', LlmModel::class),
+            knowledgeBase: $request->enum('knowledgeBase', KnowledgeBase::class),
+        ));
     }
 }

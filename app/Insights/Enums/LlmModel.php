@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Insights\Enums;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -12,11 +13,13 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum LlmModel: string
 {
-    case ClaudeSonnet35 = 'claude-sonnet-35';
+    use TriesFromNull;
 
-    case ClaudeSonnet37 = 'claude-sonnet-37';
+    case ClaudeSonnet35 = 'ClaudeSonnet35';
 
-    case ClaudeSonnet4 = 'claude-sonnet-4';
+    case ClaudeSonnet37 = 'ClaudeSonnet37';
+
+    case ClaudeSonnet4 = 'ClaudeSonnet4';
 
     public static function default(): self
     {
