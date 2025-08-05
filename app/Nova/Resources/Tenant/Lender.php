@@ -66,13 +66,10 @@ class Lender extends Resource
                     $file = $request->file('logo_url');
 
                     return [
-                        'logo_url' => $file->storePubliclyAs('logos', $file->getClientOriginalName(), [
-                            'disk' => 'assets',
-                        ]),
+                        'logo_url' => $file->storePubliclyAs("lenders/{$this->model()?->getKey()}/logos", $file->getClientOriginalName()),
                     ];
-                })->preview(function (?string $value) {
-                    return $value ? Storage::disk('assets')->url($value) : null;
-                }),
+                })
+                ->preview(fn (?string $value) => $value ? Storage::url($value) : null),
 
             URL::make('Website URL')
                 ->required(),
