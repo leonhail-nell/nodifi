@@ -33,6 +33,7 @@
     "php": "^8.4",
     "ext-zip": "^1.15",
     "archtechx/enums": "^0.3.2",
+    "aws/aws-sdk-php": "^3.337",
     "based/momentum-trail": "^0.3",
     "brick/math": "^0.12.1",
     "brick/money": "^0.10.0",
@@ -154,6 +155,9 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "scripts": {
+    "pre-autoload-dump": [
+      "Aws\\Script\\Composer\\Composer::removeUnusedServices"
+    ],
     "post-autoload-dump": [
       "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
       "@php artisan package:discover --ansi"
@@ -194,6 +198,11 @@
     ],
     "stan-baseline": [
       "@php vendor/bin/phpstan analyse --level 5 --configuration phpstan.neon  --generate-baseline --memory-limit=-1"
+    ]
+  },
+  "extra": {
+    "aws/aws-sdk-php": [
+      "BedrockAgentRuntime"
     ]
   }
 }
