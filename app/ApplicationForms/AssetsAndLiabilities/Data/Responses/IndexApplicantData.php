@@ -30,6 +30,7 @@ class IndexApplicantData extends Data
         public IndexGroupedRowData $otherLiabilities,
         public IndexGroupedRowData $homeContents,
         public ?KindData $kind = null,
+        public bool $hasNoAssetsOrLiabilities = false,
     ) {}
 
     public static function fromHousehold(
@@ -58,6 +59,7 @@ class IndexApplicantData extends Data
             otherLoans: self::group($liabilities, LiabilityKindsMap::otherLoans()),
             otherLiabilities: self::group($liabilities, LiabilityKindsMap::otherLiabilities()),
             homeContents: self::group($assets, AssetKindsMap::homeContents()),
+            hasNoAssetsOrLiabilities: $assets->isEmpty() && $liabilities->isEmpty(),
         );
     }
 
@@ -86,6 +88,7 @@ class IndexApplicantData extends Data
             otherLoans: self::group($person->liabilities, LiabilityKindsMap::otherLoans()),
             otherLiabilities: self::group($person->liabilities, LiabilityKindsMap::otherLiabilities()),
             homeContents: self::group($person->assets, AssetKindsMap::homeContents()),
+            hasNoAssetsOrLiabilities: $assetsLiabilities->isEmpty(),
         );
     }
 
@@ -110,6 +113,7 @@ class IndexApplicantData extends Data
             otherLoans: self::group($business->liabilities, LiabilityKindsMap::otherLoans()),
             otherLiabilities: self::group($business->liabilities, LiabilityKindsMap::otherLiabilities()),
             homeContents: self::group($business->assets, AssetKindsMap::homeContents()),
+            hasNoAssetsOrLiabilities: $assetsLiabilities->isEmpty(),
         );
     }
 

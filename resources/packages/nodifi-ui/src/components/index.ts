@@ -217,6 +217,7 @@ export { AssetsAndLiabilitiesTable } from './Blocks/AssetsAndLiabilities/AssetsA
 export { AssetsAndLiabilitiesTableCategory } from './Blocks/AssetsAndLiabilities/AssetsAndLiabilitiesTableCategory.component';
 export { AssetsAndLiabilitiesTableRow } from './Blocks/AssetsAndLiabilities/AssetsAndLiabilitiesTableRow.component';
 export { AssetsAndLiabilitiesTypeSelector } from './Blocks/AssetsAndLiabilities/AssetsAndLiabilitiesTypeSelector.component';
+export { CustomerAssetsAndLiabilitiesTable } from './Blocks/AssetsAndLiabilities/CustomerAssetsAndLiabilitiesTable.component';
 export { EditAssetForm } from './Blocks/AssetsAndLiabilities/EditAssetForm.component';
 export { EditAssetsAndLiabilitiesComponentMapperForm } from './Blocks/AssetsAndLiabilities/EditAssetsAndLiabilitiesComponentMapperForm.component';
 export { EditAssetsAndLiabilitiesForm } from './Blocks/AssetsAndLiabilities/EditAssetsAndLiabilitiesForm.component';

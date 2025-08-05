@@ -232,3 +232,24 @@ it('shows missing secured liabilities with flag to show when unmapped', function
             ->{2}->isUnmappedLiability->toBeTrue()
         );
 });
+
+it('will return a flag indicating no assets or liabilities on the application', function () {
+    $application = Application::factory()
+        ->commercialIndividual()
+        ->create([
+            'owner_user_id' => $actor = $this->resolveActor('user'),
+        ]);
+
+    Passport::actingAs($actor);
+
+    $application->expenses()->delete();
+    $application->liabilities()->delete();
+
+    getJson(route('api.v2.applications.forms.assets-liabilities.index', [
+        'application' => $application->guid,
+    ]))
+        ->assertOk()
+        ->tap(fn (TestResponse $response) => expect($response->json('primary'))
+            ->hasNoAssetsOrLiabilities->toBeTrue()
+        );
+});

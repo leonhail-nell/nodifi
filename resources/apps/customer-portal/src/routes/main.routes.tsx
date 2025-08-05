@@ -120,10 +120,29 @@ export const mainRoutes: RouteObject[] = [
                         children: [
                           {
                             path: paths.applications.application.individual.assetsAndLiabilities.household.path,
-                            lazy: async () =>
-                              await import('@/pages/Application/AssetsAndLiabilitiesDetails.page').then(
-                                convertModule()
-                              ),
+                            children: [
+                              {
+                                index: true,
+                                lazy: async () =>
+                                  await import('@/pages/Application/AssetsAndLiabilitiesDetails.page').then(
+                                    convertModule()
+                                  ),
+                              },
+                              {
+                                path: paths.applications.application.individual.assetsAndLiabilities.create.path,
+                                lazy: async () =>
+                                  await import('@/pages/Application/CreateAssetsAndLiabilities.page').then(
+                                    convertModule()
+                                  ),
+                              },
+                              {
+                                path: paths.applications.application.individual.assetsAndLiabilities.edit.path,
+                                lazy: async () =>
+                                  await import('@/pages/Application/EditAssetsAndLiabilities.page').then(
+                                    convertModule()
+                                  ),
+                              },
+                            ],
                           },
                         ],
                       },
