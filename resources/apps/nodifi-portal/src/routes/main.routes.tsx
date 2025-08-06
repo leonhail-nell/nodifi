@@ -71,7 +71,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
               {
                 path: paths.accountSettings.twoFactorSetup.path,
-                lazy: async () => await import('@/pages/TwoFactorSetup.page').then(convertModule()),
+                lazy: async () => await import('@/pages/AccountSettings/TwoFactorSetup.page').then(convertModule()),
               },
             ],
           },
@@ -84,7 +84,7 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
               {
                 path: paths.applications.create.path,
-                lazy: async () => await import('@/pages/NewApplication.page').then(convertModule()),
+                lazy: async () => await import('@/pages/Applications/Create.page').then(convertModule()),
               },
             ],
           },
@@ -97,7 +97,8 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
               {
                 path: paths.afxReferrals.referrals.referral.path,
-                lazy: async () => await import('@/pages/ViewReferral.page').then(convertModule()),
+                lazy: async () =>
+                  await import('@/pages/AfxReferrals/Referrals/ViewReferral.page').then(convertModule()),
               },
             ],
           },

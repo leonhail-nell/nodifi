@@ -6,27 +6,28 @@ import { useCallback } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { productTypeOptionsForApplication } from '../../constants';
-import { useAccessibleUsers, useCreateApplication } from '../../hooks';
+import { useAccessibleUsers, useCreateApplication, useCurrentUser } from '../../hooks';
 import { useNotifications } from '../../providers';
 import { createApplicationSchema, CreateApplicationSchemaType } from '../../schemas';
 import { FieldWrapper } from '../Forms/FieldWrapper/FieldWrapper.component';
 import { ToggleButtonField } from '../Forms/ToggleButtonField.component';
 
 export const CreateApplicationForm = () => {
+  const { data: currentUser } = useCurrentUser();
   const { mutate: createApplication, isPending } = useCreateApplication();
-  const { data: assignees, isFetching: isFetchingAssignees } = useAccessibleUsers({});
+  const { data: assignees, isFetching: isFetchingAssignees } = useAccessibleUsers({ canOwnApplications: true });
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
 
   const methods = useForm<CreateApplicationSchemaType>({
     resolver: zodResolver(createApplicationSchema),
     defaultValues: {
-      assignTo: '',
-      applicationType: null as unknown as undefined,
+      assignTo: currentUser?.user?.id,
+      applicationType: EnumsApplicationsApplicationFormType.Individual,
       isForBusiness: false,
       productType: null,
     },
-    mode: 'onBlur',
+    mode: 'onChange',
   });
 
   const {
@@ -59,21 +60,27 @@ export const CreateApplicationForm = () => {
           <Controller
             control={control}
             name={'assignTo'}
-            render={({ field: { ref, onChange, value, ...field } }) => (
-              <Autocomplete
-                id={'assignTo'}
-                noOptionsText={'No assignees found'}
-                getOptionLabel={(option) => option?.name || ''}
-                disabled={isFetchingAssignees}
-                loading={isFetchingAssignees}
-                onChange={(_, data) => {
-                  onChange(data?.id || null);
-                }}
-                value={assignees?.find((option) => option.id === value) || null}
-                options={assignees || []}
-                renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-              />
-            )}
+            render={({ field: { ref, onChange, value, ...field } }) => {
+              if (!value && assignees && assignees?.length > 0) {
+                onChange(assignees.find((assignee) => assignee.id === currentUser?.user?.id)?.id || null);
+              }
+
+              return (
+                <Autocomplete
+                  id={'assignTo'}
+                  noOptionsText={'No assignees found'}
+                  getOptionLabel={(option) => option?.name || ''}
+                  disabled={isFetchingAssignees}
+                  loading={isFetchingAssignees}
+                  onChange={(_, data) => {
+                    onChange(data?.id || null);
+                  }}
+                  value={assignees?.find((option) => option.id === value) || null}
+                  options={assignees || []}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              );
+            }}
           />
         )}
       />
@@ -131,25 +138,30 @@ export const CreateApplicationForm = () => {
             <Controller
               control={control}
               name={'productType'}
-              render={({ field: { ref, onChange, value, ...field } }) => (
-                <Autocomplete
-                  id={'productType'}
-                  noOptionsText={'No product types found'}
-                  disabled={isFetchingAssignees}
-                  getOptionLabel={(option) => option?.label || ''}
-                  isOptionEqualToValue={(option, value) => option === value}
-                  onChange={(_, data) => {
-                    onChange(data?.value || null);
-                  }}
-                  value={
-                    productTypeOptionsForApplication(applicationType, isForBusiness)?.find(
-                      (option) => option.value === value
-                    ) || null
-                  }
-                  options={productTypeOptionsForApplication(applicationType, isForBusiness)}
-                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                />
-              )}
+              defaultValue={productTypeOptionsForApplication(applicationType, isForBusiness)?.[0]?.value || null}
+              render={({ field: { ref, onChange, value, ...field } }) => {
+                const options = productTypeOptionsForApplication(applicationType, isForBusiness);
+
+                if (!value && options?.length > 0) {
+                  onChange(options[0].value);
+                }
+
+                return (
+                  <Autocomplete
+                    id={'productType'}
+                    noOptionsText={'No product types found'}
+                    disabled={isFetchingAssignees}
+                    getOptionLabel={(option) => option?.label || ''}
+                    isOptionEqualToValue={(option, value) => option === value}
+                    onChange={(_, data) => {
+                      onChange(data?.value || null);
+                    }}
+                    value={options?.find((option) => option.value === value) || null}
+                    options={productTypeOptionsForApplication(applicationType, isForBusiness)}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                );
+              }}
             />
           )}
         />

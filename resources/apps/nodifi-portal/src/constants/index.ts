@@ -12,25 +12,25 @@ export const defaults = {
 } as const;
 
 export const navigationItems = [
-  { route: paths.applications.href(), label: 'Applications', icon: FolderOutlinedIcon },
-  { route: paths.afxReferrals.href(), label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
+  { route: paths.applications.path, label: 'Applications', icon: FolderOutlinedIcon },
+  { route: paths.afxReferrals.path, label: 'AFX Referrals', icon: ForwardToInboxOutlinedIcon },
   {
-    route: paths.quotes.href(),
+    route: paths.quotes.path,
     label: 'Quotes',
     icon: RequestQuoteOutlinedIcon,
   },
   {
-    route: paths.brokerHub.href(),
+    route: paths.brokerHub.path,
     label: 'Broker Hub',
     icon: SchoolOutlinedIcon,
   },
   {
-    route: paths.tools.href(),
+    route: paths.tools.path,
     label: 'Tools',
     icon: BuildOutlinedIcon,
   },
   {
-    route: paths.systemManagement.href(),
+    route: paths.systemManagement.path,
     label: 'System Management',
     icon: SettingsOutlinedIcon,
   },

@@ -1,7 +1,7 @@
 import { Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useBankStatementsIframeResizer, usePostMessages } from '../../hooks';
-import { isCentrelinkComplete } from '../../utils/bankStatements';
+import { isCentrelinkComplete } from '../../utils';
 import { BankStatementsSecurityInformation } from './BankStatementsSecurityInformation.component';
 
 interface BankStatementsCentrelinkIframeProps {

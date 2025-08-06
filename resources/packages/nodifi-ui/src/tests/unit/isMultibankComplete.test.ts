@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isMultibankComplete } from '../../../utils/bankStatements';
+import { isMultibankComplete } from '../../utils';
 
 describe('isMultibankComplete', () => {
   it.each([

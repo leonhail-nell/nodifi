@@ -21,15 +21,15 @@ export const paths = {
   },
   twoFactorSetup: {
     path: 'two-factor-setup',
-    href: () => '/two-factor-setup',
+    href: () => '/two-factor-setup' as const,
   },
   twoFactorRecoveryCodes: {
     path: 'two-factor-recovery-codes',
-    href: () => '/two-factor-recovery-codes',
+    href: () => '/two-factor-recovery-codes' as const,
   },
   resetPassword: {
     path: 'reset-password/:token',
-    href: (token: string, email: string) => `/reset-password/${token}?email=${encodeURIComponent(email)}`,
+    href: (token: string, email: string) => `/reset-password/${token}?email=${encodeURIComponent(email)}` as const,
   },
   accountSetup: {
     path: 'account-setup/:token',
@@ -37,119 +37,122 @@ export const paths = {
   },
   marketplace: {
     path: 'marketplace',
-    href: () => '/marketplace',
+    href: () => '/marketplace' as const,
   },
   accountSettings: {
     path: 'account-settings',
-    href: () => '/account-settings',
+    href: () => '/account-settings' as const,
     twoFactorSetup: {
       path: 'two-factor-setup',
-      href: () => '/account-settings/two-factor-setup',
+      href: () => '/account-settings/two-factor-setup' as const,
     },
   },
   applications: {
     path: 'applications',
-    href: () => '/applications',
+    href: () => '/applications' as const,
 
     create: {
       path: 'create',
-      href: () => '/applications/create',
+      href: () => '/applications/create' as const,
     },
     application: {
       path: 'v2/applications/:application',
-      href: (application: string) => `/v2/applications/${application}`,
+      href: (application: string) => `/v2/applications/${application}` as const,
 
       loanDetails: {
         path: 'loan-details',
-        href: (application: string) => `/v2/applications/${application}/loan-details`,
+        href: (application: string) => `/v2/applications/${application}/loan-details` as const,
       },
       servicing: {
         path: 'servicing',
-        href: (application: string) => `/v2/applications/${application}/servicing`,
+        href: (application: string) => `/v2/applications/${application}/servicing` as const,
       },
       applicationDetails: {
         path: 'application',
-        href: (application: string) => `/v2/applications/${application}/application`,
+        href: (application: string) => `/v2/applications/${application}/application` as const,
       },
       documents: {
         path: 'documents',
-        href: (application: string) => `/v2/applications/${application}/documents`,
+        href: (application: string) => `/v2/applications/${application}/documents` as const,
       },
 
       amortisation: {
         path: 'amortisation',
-        href: (application: string) => `/v2/applications/${application}/amortisation`,
+        href: (application: string) => `/v2/applications/${application}/amortisation` as const,
       },
       apiSubmissions: {
         path: 'api-submissions',
-        href: (application: string) => `/v2/applications/${application}/api-submissions`,
+        href: (application: string) => `/v2/applications/${application}/api-submissions` as const,
       },
       entities: {
         path: 'entities',
-        href: (application: string) => `/v2/applications/${application}/entities`,
+        href: (application: string) => `/v2/applications/${application}/entities` as const,
 
         structure: {
           path: ':structure',
-          href: (application: string, structure: string) => `/v2/applications/${application}/entities/${structure}`,
+          href: (application: string, structure: string) =>
+            `/v2/applications/${application}/entities/${structure}` as const,
 
           node: {
             path: ':node',
             href: (application: string, structure: string, node: string) =>
-              `/v2/applications/${application}/entities/${structure}/${node}`,
+              `/v2/applications/${application}/entities/${structure}/${node}` as const,
 
             details: {
               path: 'details',
               href: (application: string, structure: string, node: string) =>
-                `/v2/applications/${application}/entities/${structure}/${node}/details`,
+                `/v2/applications/${application}/entities/${structure}/${node}/details` as const,
             },
           },
         },
       },
       feasibility: {
         path: 'feasibility',
-        href: (application: string) => `/v2/applications/${application}/feasibility`,
+        href: (application: string) => `/v2/applications/${application}/feasibility` as const,
       },
       creditPapers: {
         path: 'credit-papers',
-        href: (application: string) => `/v2/applications/${application}/credit-papers`,
+        href: (application: string) => `/v2/applications/${application}/credit-papers` as const,
       },
       loanCalculator: {
         path: 'loan-calculator',
-        href: (application: string) => `/v2/applications/${application}/loan-calculator`,
+        href: (application: string) => `/v2/applications/${application}/loan-calculator` as const,
       },
       cpdd: {
         path: 'cpdd',
-        href: (application: string) => `/v2/applications/${application}/cpdd`,
+        href: (application: string) => `/v2/applications/${application}/cpdd` as const,
       },
       bid: {
         path: 'bid',
-        href: (application: string) => `/v2/applications/${application}/bid`,
+        href: (application: string) => `/v2/applications/${application}/bid` as const,
       },
       generateDocuments: {
         path: 'generate-documents',
-        href: (application: string) => `/v2/applications/${application}/generate-documents`,
+        href: (application: string) => `/v2/applications/${application}/generate-documents` as const,
 
         taxInvoiceRequest: {
           path: 'tax-invoice-request',
-          href: (application: string) => `/v2/applications/${application}/generate-documents/tax-invoice-request`,
+          href: (application: string) =>
+            `/v2/applications/${application}/generate-documents/tax-invoice-request` as const,
         },
         brokerageOriginationFeeInvoice: {
           path: 'brokerage-origination-fee-invoice',
           href: (application: string) =>
-            `/v2/applications/${application}/generate-documents/brokerage-origination-fee-invoice`,
+            `/v2/applications/${application}/generate-documents/brokerage-origination-fee-invoice` as const,
         },
       },
       purchases: {
         path: 'purchases',
-        href: (application: string) => `/v2/applications/${application}/purchases`,
+        href: (application: string) => `/v2/applications/${application}/purchases` as const,
 
         create: {
           path: 'create',
-          href: (application: string) => `/v2/applications/${application}/purchases/create`,
+          href: (application: string) => `/v2/applications/${application}/purchases/create` as const,
         },
         security: {
           path: ':security',
-          href: (application: string, security: string) => `/v2/applications/${application}/purchases/${security}`,
+          href: (application: string, security: string) =>
+            `/v2/applications/${application}/purchases/${security}` as const,
         },
         policy: {
           path: 'policy',

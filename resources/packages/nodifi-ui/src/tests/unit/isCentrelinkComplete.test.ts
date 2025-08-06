@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isCentrelinkComplete } from '../../../utils/bankStatements/';
+import { isCentrelinkComplete } from '../../utils';
 
 describe('isCentrelinkComplete', () => {
   it.each([

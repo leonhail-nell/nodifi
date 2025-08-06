@@ -1,4 +1,5 @@
 import { NoReferralPartners } from '@/components/NoReferralPartners.component';
+import { paths } from '@/routes/paths';
 import { zodResolver } from '@hookform/resolvers/zod';
 import ChevronLeft from '@mui/icons-material/ChevronLeft';
 import ChevronRight from '@mui/icons-material/ChevronRight';
@@ -119,7 +120,8 @@ const NewReferralWizard = () => {
         createReferral(
           { ...data.createReferralForm, ...data.createReferralFormSummary },
           {
-            onSuccess: (data) => (window.location.href = `/dashboard/referrals/${data.applicationGuid}`),
+            onSuccess: (data) =>
+              (window.location.href = paths.afxReferrals.referrals.referral.href(data.applicationGuid)),
             onError: () =>
               addNotification({
                 title: 'Failed to create referral',

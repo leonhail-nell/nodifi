@@ -1,7 +1,7 @@
 import { paths } from '@/routes/paths';
 import { CreateApplicationForm, NavigationBack, PageContainer, PageContent, PageHeader, PageTitle } from '@nodifi/ui';
 
-const NewApplicationPage = () => {
+const CreateApplication = () => {
   return (
     <PageContainer size={'sm'} disableGutters={false}>
       <PageHeader>
@@ -16,4 +16,4 @@ const NewApplicationPage = () => {
   );
 };
 
-export default NewApplicationPage;
+export default CreateApplication;
