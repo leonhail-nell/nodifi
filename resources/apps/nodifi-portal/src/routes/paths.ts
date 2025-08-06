@@ -422,7 +422,7 @@ export const paths = {
     path: 'system-management',
     href: () => '/system-management',
     integrations: {
-      path: '/integrations',
+      path: 'integrations',
       href: () => '/system-management/integrations',
     },
     groupSettings: {
