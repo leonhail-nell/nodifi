@@ -8,11 +8,10 @@ import { clientApi } from '@nodifi/client-api';
 import {
   applicationRoutes,
   BrokerHubProvider,
+  equifaxRoutes,
   ErrorBoundary,
-  nodifiToolsRoutes,
   PageLoader,
   quotesRoutes,
-  systemManagementRoutes,
 } from '@nodifi/ui';
 import { convertModule } from '@nodifi/utils';
 import { QueryClient } from '@tanstack/react-query';
@@ -125,7 +124,9 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                   {
                     index: true,
                     lazy: async () =>
-                      await import('@/pages/BrokerHub/CommercialFinanceKnowledge.page').then(convertModule()),
+                      await import(
+                        '@/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceKnowledge.page'
+                      ).then(convertModule()),
                   },
                   {
                     path: paths.brokerHub.lmgCommercialFinanceKnowledge.lmgAssetFinanceKnowledgeIndustry.path,
@@ -133,17 +134,17 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
                       {
                         index: true,
                         lazy: async () =>
-                          await import('@/pages/BrokerHub/CommercialFinanceIndustryKnowledge.page').then(
-                            convertModule()
-                          ),
+                          await import(
+                            '@/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceIndustryKnowledge.page'
+                          ).then(convertModule()),
                       },
                       {
                         path: paths.brokerHub.lmgCommercialFinanceKnowledge.lmgAssetFinanceKnowledgeIndustry.industry
                           .path,
                         lazy: async () =>
-                          await import('@/pages/BrokerHub/CommercialFinanceIndustryKnowledge.page').then(
-                            convertModule()
-                          ),
+                          await import(
+                            '@/pages/BrokerHub/LmgCommercialFinanceKnowledge/CommercialFinanceIndustryKnowledge.page'
+                          ).then(convertModule()),
                       },
                     ],
                   },
@@ -169,10 +170,63 @@ export const mainRoutes = ({ queryClient }: { queryClient: QueryClient }): Route
               },
             ],
           },
+          {
+            path: paths.systemManagement.path,
+            lazy: async () => await import('@/pages/SystemManagement/SystemManagementTools.page').then(convertModule()),
+            children: [
+              {
+                path: paths.systemManagement.integrations.path,
+                lazy: async () =>
+                  await import('@/pages/SystemManagement/IntegrationSettings.page').then(convertModule()),
+              },
+              {
+                path: paths.systemManagement.groupSettings.path,
+                lazy: async () => await import('@/pages/SystemManagement/GroupSettings.page').then(convertModule()),
+              },
+            ],
+          },
+          {
+            path: paths.tools.path,
+            lazy: async () => await import('@/pages/Tools/MyCRMTools.page').then(convertModule()),
+            children: [
+              {
+                path: paths.tools.glassGuide.path,
+                lazy: async () => await import('@/pages/Tools/GlassGuide.page').then(convertModule()),
+              },
+              {
+                path: paths.tools.abnLookup.path,
+                lazy: async () => await import('@/pages/Tools/AbnLookup.page').then(convertModule()),
+              },
+              {
+                path: paths.tools.servicingCalculator.path,
+                lazy: async () => await import('@/pages/Tools/ServiceabilityCalculator.page').then(convertModule()),
+              },
+              {
+                path: paths.tools.ytdPayCalculator.path,
+                lazy: async () => await import('@/pages/Tools/YTDPayCalculator.page').then(convertModule()),
+              },
+              {
+                path: paths.tools.propertyDevelopmentFundingWorksheet.path,
+                lazy: async () =>
+                  await import('@/pages/Tools/PropertyDevelopmentFundingWorksheet.page').then(convertModule()),
+              },
+              {
+                path: paths.tools.weightedAverageLeaseExpiry.path,
+                lazy: async () => await import('@/pages/Tools/WeightedAverageLeaseExpiry.page').then(convertModule()),
+              },
+              {
+                path: paths.tools.statementOfPosition.path,
+                lazy: async () => await import('@/pages/Tools/StatementOfPosition.page').then(convertModule()),
+              },
+              {
+                path: paths.tools.basCalculator.path,
+                lazy: async () => await import('@/pages/Tools/BASCalculator.page').then(convertModule()),
+              },
+              ...equifaxRoutes(),
+            ],
+          },
           ...applicationRoutes(),
           ...quotesRoutes(),
-          ...nodifiToolsRoutes(),
-          ...systemManagementRoutes(),
         ],
       },
     ],

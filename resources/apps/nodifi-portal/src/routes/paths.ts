@@ -337,10 +337,95 @@ export const paths = {
       path: 'bas-calculator',
       href: () => '/tools/bas-calculator',
     },
+    equifax: {
+      path: 'equifax',
+      href: () => '/tools/equifax',
+
+      scoreSeeker: {
+        path: 'score-seeker',
+        href: () => '/tools/equifax/score-seeker',
+        report: {
+          path: ':id',
+          href: (id: string) => `/tools/equifax/score-seeker/${id}`,
+        },
+        edit: {
+          path: 'edit',
+          href: '/tools/equifax/score-seeker/edit',
+        },
+      },
+      apply: {
+        path: 'apply',
+        href: () => '/tools/equifax/apply',
+        report: {
+          path: ':id',
+          href: (id: string) => `/tools/equifax/apply/${id}`,
+        },
+        edit: {
+          path: 'edit',
+          href: '/tools/equifax/apply/edit',
+        },
+      },
+      commercialApply: {
+        path: 'commercial-apply',
+        href: () => '/tools/equifax/commercial-apply',
+        report: {
+          path: ':id',
+          href: (id: string) => `/tools/equifax/commercial-apply/${id}`,
+        },
+        edit: {
+          path: 'edit',
+          href: '/tools/equifax/commercial-apply/edit',
+        },
+      },
+      ppsr: {
+        path: 'ppsr',
+        href: () => '/tools/equifax/ppsr',
+        report: {
+          path: ':id',
+          href: (id: string) => `/tools/equifax/ppsr/${id}`,
+        },
+        edit: {
+          path: 'edit',
+          href: '/tools/equifax/ppsr/edit',
+        },
+      },
+      beneficialOwner: {
+        path: 'beneficial-owner',
+        href: () => '/tools/equifax/beneficial-owner',
+        report: {
+          path: ':id',
+          href: (id: string) => `/tools/equifax/beneficial-owner/${id}`,
+        },
+        edit: {
+          path: 'edit',
+          href: '/tools/equifax/beneficial-owner/edit',
+        },
+      },
+      companyFileCurrent: {
+        path: 'company-file-current',
+        href: () => '/tools/equifax/company-file-current',
+        report: {
+          path: ':id',
+          href: (id: string) => `/tools/equifax/company-file-current/${id}`,
+        },
+        edit: {
+          path: 'edit',
+          href: '/tools/equifax/company-file-current/edit',
+        },
+      },
+    },
   },
   systemManagement: {
     path: 'system-management',
     href: () => '/system-management',
+    integrations: {
+      path: '/integrations',
+      href: () => '/system-management/integrations',
+    },
+    groupSettings: {
+      path: 'group-settings',
+      href: () => '/system-management/group-settings',
+    },
   },
   documentCollection: {
     path: 'document-collection',
