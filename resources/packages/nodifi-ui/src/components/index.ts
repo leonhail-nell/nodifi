@@ -476,14 +476,18 @@ export { EquifaxApplicationApplyReport } from './Equifax/EquifaxApplicationApply
 export { EquifaxApplicationBusinessReport } from './Equifax/EquifaxApplicationBusinessReport.component';
 export { EquifaxApplicationPPSRReport } from './Equifax/EquifaxApplicationPPSRReport.component';
 export { EquifaxApplicationReportHistory } from './Equifax/EquifaxApplicationReportHistory.component';
+export { EquifaxApplyReportContent } from './Equifax/EquifaxApplyReportContent.component';
 export { EquifaxBeneficialOwnershipForm } from './Equifax/EquifaxBeneficialOwnershipForm.component';
 export { EquifaxBusinessReportDrawer } from './Equifax/EquifaxBusinessReportDrawer.component';
 export { EquifaxBusinessReportForm } from './Equifax/EquifaxBusinessReportForm.component';
+export { EquifaxCommercialApplyReportContent } from './Equifax/EquifaxCommercialApplyReportContent.component';
 export { EquifaxCompanyFileCurrentForm } from './Equifax/EquifaxCompanyFileCurrentForm.component';
+export { EquifaxContent } from './Equifax/EquifaxContent.component';
 export { EquifaxEnableIntegrationDrawer } from './Equifax/EquifaxEnableIntegrationDrawer.component';
 export { EquifaxManualAddressForm } from './Equifax/EquifaxManualAddressForm.component';
 export { EquifaxPersonReportDrawer } from './Equifax/EquifaxPersonReportDrawer.component';
 export { EquifaxPPSRDetails } from './Equifax/EquifaxPPSRDetails.component';
+export { EquifaxPPSRDetailsContent } from './Equifax/EquifaxPPSRDetailsContent.component';
 export { EquifaxPPSRDrawer } from './Equifax/EquifaxPPSRDrawer.component';
 export { EquifaxPPSRSearch } from './Equifax/EquifaxPPSRSearch.component';
 export { EquifaxReportCard } from './Equifax/EquifaxReportCard.component';
@@ -498,6 +502,7 @@ export { EquifaxReportSelector } from './Equifax/EquifaxReportSelector.component
 export { EquifaxReportsScoreSeekerOptions } from './Equifax/EquifaxReportsScoreSeekerOptions.component';
 export { EquifaxReportSummary } from './Equifax/EquifaxReportSummary.component';
 export { EquifaxScoreSeekerDetails } from './Equifax/EquifaxScoreSeekerDetails.component';
+export { EquifaxScoreSeekerReportContent } from './Equifax/EquifaxScoreSeekerReportContent.component';
 
 // FinancialScorecard components
 export { AnnualiseDataDrawer } from './FinancialScorecard/AnnualiseDataDrawer.component';

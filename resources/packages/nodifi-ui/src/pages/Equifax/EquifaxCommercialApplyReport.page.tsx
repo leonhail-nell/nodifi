@@ -1,21 +1,16 @@
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
-import { EquifaxEnumsStatus } from '@nodifi/types';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
-  EquifaxReportError,
-  EquifaxReportRunning,
-  FileNotAvailable,
+  EquifaxCommercialApplyReportContent,
   NavigationBack,
   PageContainer,
-  PageContent,
   PageHeader,
   PageTitle,
   PageTitleProps,
-  PdfEmbed,
 } from '../../components';
-import { DateFormat, EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '../../constants';
+import { EquifaxTabs } from '../../constants';
 import { useEquifaxGetApplyReport } from '../../hooks';
 
 export const EquifaxCommercialApplyReportPage = () => {
@@ -46,33 +41,7 @@ export const EquifaxCommercialApplyReportPage = () => {
         />
         <PageTitle title={'Equifax Commercial Apply Report'} actions={pageActions} />
       </PageHeader>
-      {!isFetching && !!reportData && (
-        <>
-          {(reportData.status === EquifaxEnumsStatus.Running || reportData.status === EquifaxEnumsStatus.Pending) && (
-            <EquifaxReportRunning title={`Retrieving Equifax Commercial Apply Report for ${reportData.fullName}`} />
-          )}
-          {reportData.status === EquifaxEnumsStatus.Complete && (
-            <PageContent height={'100%'}>
-              {reportData.links?.pdf ? (
-                <PdfEmbed
-                  file={reportData.links.pdf}
-                  filename={`equifax-apply-report${format(new Date(), DateFormat.YEAR_MONTH_DAY_SECOND)}.pdf`}
-                />
-              ) : (
-                <FileNotAvailable />
-              )}
-            </PageContent>
-          )}
-          {(reportData.status === EquifaxEnumsStatus.Failed || isError) && (
-            <EquifaxReportError
-              title={reportData.failure?.title}
-              message={reportData.failure?.message ?? ''}
-              code={reportData.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
-              buttonProps={{ onClick: () => navigate(`./edit`) }}
-            />
-          )}
-        </>
-      )}
+      {!isFetching && !!reportData && <EquifaxCommercialApplyReportContent reportData={reportData} isError={isError} />}
     </PageContainer>
   );
 };

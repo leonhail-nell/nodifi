@@ -3,7 +3,7 @@ import { EquifaxEnumsStatus } from '@nodifi/types';
 import { useQuery } from '@tanstack/react-query';
 import { EquifaxReportRequestDetailsSchemaType, EquifaxReportsApplyOptionsSchemaType } from '../../schemas';
 
-type ApplyReportResponse = App.Equifax.Data.EquifaxReportData & {
+export type ApplyReportResponse = App.Equifax.Data.EquifaxReportData & {
   success: App.Equifax.Data.ScoreSeeker.Responses.ScoreSeekerData & {
     accountType?: App.Equifax.Data.ConsumerAccountType;
   };

@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { EquifaxPPSRSearchSchemaType } from '../../schemas';
 import { PpsrAttachmentsType } from '../../types';
 
-type PPSRDetailsResponse = App.Equifax.Data.EquifaxReportData & {
+export type PPSRDetailsResponse = App.Equifax.Data.EquifaxReportData & {
   success: App.Equifax.Ppsr.Data.Responses.PpsrDetailData & {
     ppsrAttachments: PpsrAttachmentsType[];
   };
