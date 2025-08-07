@@ -53,7 +53,7 @@ class UserSetting extends Resource
                 Boolean::make('Introducer Support'),
             ])->help('Setting/not setting these fields will cause other fields to set/not set automatically on updating.'),
 
-            Boolean::make('Enabled', 'b2b')->help('User has access to the platform'),
+            Boolean::make('B2B', 'b2b')->help('Is the user a B2B user?'),
             Boolean::make('Bid', 'bid')->help('Is the user subject to best interest duty?'),
             Boolean::make('Assister', 'assister')->help('User is an assister'),
             Boolean::make('Locked Rate', 'locked_rate')->help('Locked rate for user'),

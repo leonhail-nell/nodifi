@@ -65,13 +65,20 @@ class User extends Resource
     public static $with = ['groups'];
 
     /**
-     * Sync the group after creating a user.
+     * Sync the group and creates the user setting (if not setup already) after creating the user.
      *
      * @param  \App\User  $model
      */
     public static function afterCreate(NovaRequest $request, $model): void
     {
         $model->groups()->syncWithoutDetaching($request->group);
+
+        $model->userSetting()->updateOrCreate([
+            'settingable_id' => $model->id,
+            'settingable_type' => 'users',
+        ], [
+            'b2b' => ! $model->isCustomerPortalUser(),
+        ]);
     }
 
     /**
